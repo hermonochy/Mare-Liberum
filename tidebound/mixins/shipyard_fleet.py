@@ -461,8 +461,11 @@ class ShipyardFleetMixin:
         dy = target_y - escort.y
         distance = math.hypot(dx, dy)
         if distance > 34.0:
-            desired = math.degrees(math.atan2(dy, dx))
-            desired = self.reef_avoidance_heading(escort.x, escort.y, desired, lookahead=580.0, clearance=140.0)
+            desired = self.navigation_heading_for_vessel(
+                escort, target_x, target_y, dt,
+                clearance=SHIP_COLLISION_RADII.get(escort.ship_type, 21.0) + 76.0,
+                horizon=2050.0, repath_interval=1.35,
+            )
             difference = angle_difference(desired, escort.heading)
             escort.heading = (escort.heading + clamp(difference, -turn_rate * dt, turn_rate * dt)) % 360.0
             angle = math.radians(escort.heading)
@@ -548,9 +551,6 @@ class ShipyardFleetMixin:
                 elif target_pirate and self.fleet_order == "gather" and getattr(target_pirate, "npc_target_name", "") in {escort.name, "__player__"} and 105.0 < enemy_distance < 690.0:
                     self.aim_and_fire_fleet_broadside(escort, target_pirate, dt)
 
-            escort.heading = self.reef_avoidance_heading(
-                escort.x, escort.y, escort.heading, lookahead=520.0, clearance=135.0
-            )
             escort.vx *= math.exp(-0.19 * dt)
             escort.vy *= math.exp(-0.19 * dt)
             speed = math.hypot(escort.vx, escort.vy)

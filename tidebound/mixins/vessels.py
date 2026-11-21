@@ -2,6 +2,43 @@ from ..common import *
 
 
 class VesselsMixin:
+    def trigger_combat_speed_override(self, seconds=3.0):
+        self.combat_speed_override_timer = max(float(getattr(self, "combat_speed_override_timer", 0.0)), float(seconds))
+        self.simulation_speed = 1.0
+
+    def player_under_attack(self):
+        if getattr(self, "player_sinking_active", False) or getattr(self, "player_lost", False):
+            return False
+        if getattr(self, "player_recent_damage_timer", 0.0) > 0.0:
+            return True
+        for pirate in getattr(self, "pirates", []):
+            if pirate.dead or pirate.hull <= 0 or pirate.retreating:
+                continue
+            if getattr(pirate, "npc_target_name", "") == "__player__":
+                if math.hypot(pirate.x - self.ship_x, pirate.y - self.ship_y) <= 1850.0:
+                    return True
+            elif (pirate.objective_target or pirate.player_provoked
+                  or getattr(pirate, "player_attitude", "neutral") == "hostile"):
+                if math.hypot(pirate.x - self.ship_x, pirate.y - self.ship_y) <= 1350.0:
+                    return True
+        for ship in getattr(self, "traffic_ships", []):
+            if ship.hull <= 0 or ship.retreating:
+                continue
+            hostile = bool(getattr(ship, "hostile_to_player", False)
+                           or getattr(ship, "combat_target_name", "") == "__player__")
+            if hostile and math.hypot(ship.x - self.ship_x, ship.y - self.ship_y) <= 1450.0:
+                return True
+        enemy_owners = {"enemy", "npc_pirate", "event_pirate", "npc_traffic_hostile", "npc_navy", "npc_merchant", "hostile_port"}
+        for ball in getattr(self, "projectiles", []):
+            if ball.owner not in enemy_owners or ball.life <= 0.0:
+                continue
+            travel = min(float(ball.life), 2.4)
+            end_x = ball.x + ball.vx * travel
+            end_y = ball.y + ball.vy * travel
+            if segment_point_distance_squared(ball.x, ball.y, end_x, end_y, self.ship_x, self.ship_y) <= 190.0 * 190.0:
+                return True
+        return False
+
     def spawn_cannon_smoke(self, x, y, direction_x, direction_y, amount=1):
         """Spawn a brief, tight powder puff at one gun muzzle."""
         if not hasattr(self, "cannon_smoke"):
@@ -117,8 +154,11 @@ class VesselsMixin:
         offset = (gun_index - (gun_count - 1) / 2) * spacing
         x = self.ship_x + forward[0] * offset + firing_direction[0] * CANNON_MUZZLE_OFFSET
         y = self.ship_y + forward[1] * offset + firing_direction[1] * CANNON_MUZZLE_OFFSET
-        vx = firing_direction[0] * cannon_profile["speed"] + self.ship_vx * 0.18
-        vy = firing_direction[1] * cannon_profile["speed"] + self.ship_vy * 0.18
+        spread = self.rng.uniform(-0.018, 0.018) * self.weather_cannon_factor()
+        shot_angle = firing_angle + spread
+        wind_drift = self.wind_strength * (self.weather_cannon_factor() - 0.85) * 18.0
+        vx = math.cos(shot_angle) * cannon_profile["speed"] + self.ship_vx * 0.18 + math.sin(shot_angle) * wind_drift
+        vy = math.sin(shot_angle) * cannon_profile["speed"] + self.ship_vy * 0.18 - math.cos(shot_angle) * wind_drift
         damage = cannon_profile["damage"] * ship_damage_quality(getattr(self, "ship_quality", None))
         self.projectiles.append(Cannonball(x, y, vx, vy, cannon_profile["life"], "player", damage=damage))
         self.apply_cannon_recoil(self, firing_direction[0], firing_direction[1], 12.0 / max(1, gun_count))
@@ -208,7 +248,7 @@ class VesselsMixin:
             rudder = autopilot_controls["rudder"]
         speed = math.hypot(self.ship_vx, self.ship_vy)
         stats = self.player_ship_stats()
-        turn_rate = (7.0 + min(speed, 170.0) * 0.19) * stats["turn"] * (1.0 + self.upgrades["rudder"] * 0.12)
+        turn_rate = (7.0 + min(speed, 170.0) * 0.19) * stats["turn"] * (1.0 + self.upgrades["rudder"] * 0.12) * self.weather_turn_factor()
         self.ship_heading = (self.ship_heading + rudder * turn_rate * dt) % 360.0
         angle = math.radians(self.ship_heading)
         forward = (math.cos(angle), math.sin(angle))
@@ -223,13 +263,13 @@ class VesselsMixin:
             stats.get("oar_power", 34.0),
             self.world_time,
         )
-        thrust = oar_thrust + sail_thrust * stats.get("sail_force", 1.0)
+        thrust = oar_thrust + sail_thrust * stats.get("sail_force", 1.0) * self.weather_sailing_factor()
         self.ship_vx += forward[0] * thrust * dt
         self.ship_vy += forward[1] * thrust * dt
         forward_speed = self.ship_vx * forward[0] + self.ship_vy * forward[1]
         lateral_speed = self.ship_vx * side[0] + self.ship_vy * side[1]
-        lateral_speed *= math.exp(-0.92 * dt)
-        forward_speed *= math.exp(-0.115 * dt)
+        lateral_speed *= math.exp(-(0.92 + self.WEATHER_PROFILES[self.weather_name]["sea"] * 1.1) * dt)
+        forward_speed *= math.exp(-(0.115 + self.WEATHER_PROFILES[self.weather_name]["sea"] * 0.24) * dt)
         if autopilot_controls is not None:
             current_speed = math.hypot(self.ship_vx, self.ship_vy)
             target_speed = autopilot_controls["target_speed"]
@@ -411,7 +451,16 @@ class VesselsMixin:
                 pirate.wander += dt * 0.22
                 desired = pirate.heading + math.sin(pirate.wander) * 17.0
                 thrust = 18.0
-            desired = self.reef_avoidance_heading(pirate.x, pirate.y, desired, lookahead=700.0, clearance=145.0)
+            hostile_to_player = bool(
+                pirate.objective_target or pirate.player_provoked
+                or getattr(pirate, "player_attitude", "neutral") == "hostile"
+            )
+            desired = self.npc_yielding_heading(pirate, desired, target_player=(npc_target is self or hostile_to_player))
+            desired = self.navigation_heading_for_course(
+                pirate, desired, dt,
+                clearance=SHIP_COLLISION_RADII.get(getattr(pirate, "ship_type", "Sloop"), 21.0) + 120.0,
+                horizon=1900.0, repath_interval=1.55,
+            )
             difference = angle_difference(desired, pirate.heading)
             pirate.heading = (pirate.heading + clamp(difference, -43.0 * dt, 43.0 * dt)) % 360.0
             angle = math.radians(pirate.heading)
@@ -475,6 +524,7 @@ class VesselsMixin:
                     target = self
                     target_x, target_y = self.ship_x, self.ship_y
                     owner = "hostile_port"
+                    self.trigger_combat_speed_override()
             if target is None:
                 continue
 
@@ -518,6 +568,8 @@ class VesselsMixin:
         shot_count = max(1, int(getattr(pirate, "gun_count", 3)))
         volley_error = math.radians(self.rng.gauss(0.0, 2.1 / max(0.84, ship_aim_quality(quality))))
         damage = profile["damage"] * ship_damage_quality(quality)
+        if math.hypot(pirate.x - self.ship_x, pirate.y - self.ship_y) < 1800.0:
+            self.trigger_combat_speed_override()
         for index in range(shot_count):
             offset = (index - (shot_count - 1) / 2.0) * 13.0
             spread = (index - (shot_count - 1) / 2.0) * 0.012
@@ -689,6 +741,8 @@ class VesselsMixin:
             self.audio.play("cannon_impact", volume=0.36)
             damage = max(0.25, float(getattr(ball, "damage", 1.0))) * NPC_TO_PLAYER_DAMAGE_SCALE
             self.player_hull = max(0.0, self.player_hull - damage)
+            self.player_recent_damage_timer = 4.0
+            self.trigger_combat_speed_override(4.0)
             self.player_hit_flash = 0.38
             self.record_ship_damage_mark(None, ball.x, ball.y, player=True)
             self.toast_message(f"Enemy broadside hit! Hull: {int(100 * self.player_hull / max(1, self.player_max_hull))}%", 1.4)
@@ -827,6 +881,7 @@ class VesselsMixin:
         if getattr(self, "menu_mode", None) or getattr(self, "save_dialog_open", False):
             return
         self.world_time += dt
+        self.player_recent_damage_timer = max(0.0, getattr(self, "player_recent_damage_timer", 0.0) - dt)
         self._mission_event_elapsed = getattr(self, "_mission_event_elapsed", 0.0) + dt
         if self._mission_event_elapsed >= 0.20:
             elapsed = self._mission_event_elapsed
@@ -839,6 +894,7 @@ class VesselsMixin:
         self.mission_result_timer = max(0.0, self.mission_result_timer - dt)
         self.wind_angle = 24.0 + math.sin(self.world_time * 0.035) * 11.0
         self.wind_strength = 0.92 + math.sin(self.world_time * 0.06) * 0.08
+        self.update_weather(dt)
         wind_override = getattr(self, "mission_wind_override", None)
         if wind_override:
             wind_override["remaining"] = max(0.0, float(wind_override.get("remaining", 0.0)) - dt)

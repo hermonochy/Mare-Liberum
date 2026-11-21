@@ -86,6 +86,8 @@ class AutopilotMixin:
         self.autopilot_repath_timer = 0.0
         self.autopilot_course_heading = self.ship_heading
         self.autopilot_harbour_stage = "approach"
+        self._navigation_route = []
+        self._navigation_repath_timer = 0.0
         self.toast_message(f"First mate has the helm. Making for {port.name}. Press any arrow key to take command.", 5.0)
         return True
 
@@ -97,6 +99,8 @@ class AutopilotMixin:
         self.autopilot_port_name = None
         self.autopilot_repath_timer = 0.0
         self.autopilot_harbour_stage = None
+        self._navigation_route = []
+        self._navigation_repath_timer = 0.0
         if restore_oars and previous_oars is not None and not self.docked_port:
             stats = self.player_ship_stats()
             self.oars_deployed = bool(previous_oars and stats.get("rowers", 0) >= 8 and stats.get("oar_power", 0.0) > 0.0)
@@ -104,24 +108,6 @@ class AutopilotMixin:
         if show_message:
             self.toast_message("You have taken the helm. The first mate stands down.", 3.2)
         return True
-
-    def _autopilot_obstacles(self, destination):
-        obstacles = []
-        for polygon in getattr(self, "land", []):
-            obstacles.append((polygon, (min(p[0] for p in polygon), min(p[1] for p in polygon),
-                                        max(p[0] for p in polygon), max(p[1] for p in polygon)), "land"))
-        for site in getattr(self, "treasure_sites", []):
-            if getattr(site, "revealed", False):
-                polygon = site.polygon
-                obstacles.append((polygon, (min(p[0] for p in polygon), min(p[1] for p in polygon),
-                                            max(p[0] for p in polygon), max(p[1] for p in polygon)), "land"))
-        for reef in getattr(self, "reefs", []):
-            obstacles.append((reef.polygon, reef.bounds, "reef"))
-        for polygon in getattr(self, "harbour_wall_polygons", []):
-            bounds = (min(point[0] for point in polygon), min(point[1] for point in polygon),
-                      max(point[0] for point in polygon), max(point[1] for point in polygon))
-            obstacles.append((polygon, bounds, "wall"))
-        return obstacles
 
     def autopilot_harbour_approach_point(self, port):
         layout = getattr(self, "harbour_layouts", {}).get(port.name)
@@ -132,50 +118,20 @@ class AutopilotMixin:
         return (float(port.shore_x) + axis_x * approach_distance,
                 float(port.shore_y) + axis_y * approach_distance)
 
-    def autopilot_navigation_heading(self, port, target_point=None):
+    def autopilot_navigation_heading(self, port, target_point=None, dt=0.04):
         target_x, target_y = target_point if target_point is not None else (port.x, port.y)
-        dx = float(target_x) - float(self.ship_x)
-        dy = float(target_y) - float(self.ship_y)
-        distance = max(1.0, math.hypot(dx, dy))
-        desired = math.degrees(math.atan2(dy, dx)) % 360.0
-        lookahead = min(900.0, max(140.0, distance - 62.0))
-        clearance = max(42.0, SHIP_COLLISION_RADII.get(self.current_ship, PLAYER_RADIUS) + 48.0)
-        obstacles = self._autopilot_obstacles(port)
-        offsets = [0.0]
-        for step in range(12, 181, 12):
-            offsets.extend((-float(step), float(step)))
-        sample_distances = [float(value) for value in range(70, int(lookahead) + 1, 75)]
-        if not sample_distances or sample_distances[-1] < lookahead:
-            sample_distances.append(lookahead)
-        best_heading = desired
-        best_score = float("inf")
-        for offset in offsets:
-            heading = (desired + offset) % 360.0
-            angle = math.radians(heading)
-            direction_x, direction_y = math.cos(angle), math.sin(angle)
-            obstruction = 0.0
-            for travelled in sample_distances:
-                px = self.ship_x + direction_x * travelled
-                py = self.ship_y + direction_y * travelled
-                for polygon, bounds, kind in obstacles:
-                    margin = clearance + (28.0 if kind == "reef" else 0.0)
-                    if px < bounds[0] - margin or px > bounds[2] + margin or py < bounds[1] - margin or py > bounds[3] + margin:
-                        continue
-                    if point_in_polygon((px, py), polygon):
-                        obstruction += 1500.0 + (lookahead - travelled) * 1.2
-                        continue
-                    _, edge_distance = nearest_polygon_edge(px, py, polygon)
-                    if edge_distance < margin:
-                        severity = (margin - edge_distance) / max(1.0, margin)
-                        obstruction += severity * severity * (360.0 if kind == "reef" else 290.0)
-            projected_x = self.ship_x + direction_x * lookahead
-            projected_y = self.ship_y + direction_y * lookahead
-            remaining = math.hypot(target_x - projected_x, target_y - projected_y)
-            score = remaining + abs(offset) * 2.1 + obstruction
-            if score < best_score:
-                best_score = score
-                best_heading = heading
-        return best_heading
+        distance = math.hypot(target_x - self.ship_x, target_y - self.ship_y)
+        if getattr(self, "autopilot_harbour_stage", "approach") == "enter":
+            turn_margin = 18.0
+        elif distance < 650.0:
+            turn_margin = 32.0 + min(45.0, distance * 0.04)
+        else:
+            turn_margin = 40.0 + min(66.0, distance * 0.035)
+        clearance = max(48.0, SHIP_COLLISION_RADII.get(self.current_ship, PLAYER_RADIUS) + turn_margin)
+        return self.navigation_heading_for_vessel(
+            self, target_x, target_y, dt, clearance=clearance,
+            horizon=3200.0, repath_interval=0.82,
+        )
 
     def autopilot_control_inputs(self, dt):
         destination_name = getattr(self, "autopilot_port_name", None)
@@ -198,6 +154,8 @@ class AutopilotMixin:
         if getattr(self, "autopilot_harbour_stage", "approach") == "approach" and approach_distance <= 105.0:
             self.autopilot_harbour_stage = "enter"
             self.autopilot_repath_timer = 0.0
+            self._navigation_repath_timer = 0.0
+            self._navigation_route = []
             self.toast_message(f"Harbour entrance ahead. The first mate is bringing her in through the breakwaters at {port.name}.", 3.5)
         if distance <= 88.0 and speed <= 48.0:
             self.cancel_port_autopilot(show_message=False, restore_oars=False)
@@ -205,11 +163,12 @@ class AutopilotMixin:
                 self.toast_message(f"Could not secure a berth at {port.name}. The helm is yours again.", 4.0)
             return {"docked": True}
 
-        self.autopilot_repath_timer = max(0.0, self.autopilot_repath_timer - dt)
+        navigation_speed = max(1.0, min(16.0, float(getattr(self, "simulation_speed", 1.0))))
+        self.autopilot_repath_timer = max(0.0, self.autopilot_repath_timer - dt / navigation_speed)
         if self.autopilot_repath_timer <= 0.0:
             route_target = approach_point if getattr(self, "autopilot_harbour_stage", "approach") == "approach" else (port.x, port.y)
-            self.autopilot_course_heading = self.autopilot_navigation_heading(port, route_target)
-            self.autopilot_repath_timer = 0.32
+            self.autopilot_course_heading = self.autopilot_navigation_heading(port, route_target, dt)
+            self.autopilot_repath_timer = 0.78
         course_error = angle_difference(self.autopilot_course_heading, self.ship_heading)
         stats = self.player_ship_stats()
         turn_rate = (7.0 + min(speed, 170.0) * 0.19) * stats["turn"] * (1.0 + self.upgrades["rudder"] * 0.12)

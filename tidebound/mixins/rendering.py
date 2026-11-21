@@ -788,13 +788,14 @@ class RenderingMixin:
         self.screen.blit(fleet_line, (panel.x + 16, panel.y + 171))
         cargo_text = fit_text_surface(self.tiny_font, f"Cargo: {self.cargo_load():.1f} / {self.cargo_capacity():.0f} units", (255, 236, 193), panel.width - 32, 22)
         self.screen.blit(cargo_text, (panel.x + 16, panel.y + 194))
-        speed_label = fit_text_surface(self.tiny_font, "SIMULATION SPEED  ·  KEYS 1–5", (255, 221, 166), panel.width - 32, 18)
+        speed_label_text = "UNDER ATTACK  ·  SPEED AUTO-REDUCED TO 1×" if self.combat_speed_override_timer > 0.0 else "SIMULATION SPEED  ·  +/- KEYS"
+        speed_label = fit_text_surface(self.tiny_font, speed_label_text, (255, 175, 130) if self.combat_speed_override_timer > 0.0 else (255, 221, 166), panel.width - 32, 18)
         self.screen.blit(speed_label, (panel.x + 16, panel.y + 218))
         for button_index, (multiplier, button) in enumerate(self.simulation_speed_buttons(), start=1):
             selected = multiplier == self.simulation_speed
             pygame.draw.rect(self.screen, (150, 99, 49) if selected else (68, 48, 33), button, border_radius=4)
             pygame.draw.rect(self.screen, (245, 218, 165) if selected else (157, 116, 71), button, 2, border_radius=4)
-            button_text = fit_text_surface(self.tiny_font, f"{button_index} {multiplier}×", (255, 243, 216), button.width - 6, button.height - 4)
+            button_text = fit_text_surface(self.tiny_font, f"{multiplier}×", (255, 243, 216), button.width - 6, button.height - 4)
             self.screen.blit(button_text, button_text.get_rect(center=button.center))
         right_x = width - 285
         info = pygame.Rect(right_x, 16, 267, 160)

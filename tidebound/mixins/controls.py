@@ -16,27 +16,28 @@ class ControlsMixin:
     def set_simulation_speed(self, multiplier):
         if multiplier not in (1, 2, 4, 8, 16):
             return
-        self.simulation_speed = float(multiplier)
-        self.toast_message(f"Simulation speed: {multiplier}×", 2.2)
+        self.requested_simulation_speed = float(multiplier)
+        if self.combat_speed_override_timer > 0.0 or self.player_under_attack():
+            self.simulation_speed = 1.0
+            self.toast_message(f"Combat is slowing the simulation. {multiplier}× will resume when the danger passes.", 3.0)
+        else:
+            self.simulation_speed = float(multiplier)
+            self.toast_message(f"Simulation speed: {multiplier}×", 2.2)
 
     def set_simulation_speed_from_key(self, key):
-        multipliers = {
-            pygame.K_1: 1,
-            pygame.K_2: 2,
-            pygame.K_3: 4,
-            pygame.K_4: 8,
-            pygame.K_5: 16,
-            pygame.K_KP1: 1,
-            pygame.K_KP2: 2,
-            pygame.K_KP3: 4,
-            pygame.K_KP4: 8,
-            pygame.K_KP5: 16,
-        }
-        multiplier = multipliers.get(key)
-        if multiplier is None:
-            return False
-        self.set_simulation_speed(multiplier)
-        return True
+        increase_keys = (pygame.K_EQUALS, pygame.K_PLUS, pygame.K_KP_PLUS)
+        decrease_keys = (pygame.K_MINUS, pygame.K_KP_MINUS)
+        speeds = (1, 2, 4, 8, 16)
+        current = int(getattr(self, "requested_simulation_speed", 1.0))
+        if key in increase_keys:
+            index = speeds.index(current) if current in speeds else 0
+            self.set_simulation_speed(speeds[min(len(speeds) - 1, index + 1)])
+            return True
+        if key in decrease_keys:
+            index = speeds.index(current) if current in speeds else 0
+            self.set_simulation_speed(speeds[max(0, index - 1)])
+            return True
+        return False
 
     def handle_simulation_speed_click(self, position):
         blocked = (

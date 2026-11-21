@@ -552,6 +552,8 @@ class TrafficMixin:
         shot_count = max(1, int(shot_count))
         volley_error = math.radians(self.rng.gauss(0.0, 2.1 / max(0.84, ship_aim_quality(quality))))
         damage = float(profile["damage"]) * ship_damage_quality(quality)
+        if target is self:
+            self.trigger_combat_speed_override()
         for index in range(shot_count):
             offset = (index - (shot_count - 1) / 2.0) * 12.0
             spread = (index - (shot_count - 1) / 2.0) * 0.012
@@ -655,6 +657,16 @@ class TrafficMixin:
                     continue
                 ship.destination = destination.name
 
+            if getattr(ship, "port_dwell", 0.0) > 0.0 and getattr(ship, "berth_port", "") and not self.docked_port:
+                player_distance = math.hypot(ship.x - self.ship_x, ship.y - self.ship_y)
+                if player_distance < 360.0:
+                    ship.port_dwell = 0.0
+                    ship.berth_port = ""
+                    ship.berth_slot = -1
+                    destination = self.choose_traffic_destination(ship.destination)
+                    if destination is not None:
+                        ship.destination = destination.name
+
             combat_target = None if ship.retreating else self._combat_target_for_traffic(ship)
             # Merchantmen and patrols can spend a little time alongside. This
             # creates a visible multi-ship anchorage rather than passing through
@@ -704,6 +716,7 @@ class TrafficMixin:
                     dy = destination.y - ship.y
                     distance = max(1.0, math.hypot(dx, dy))
 
+            navigation_target = (destination.x, destination.y)
             if ship.retreating:
                 desired = ship.heading
             elif combat_target is not None:
@@ -724,8 +737,24 @@ class TrafficMixin:
                 desired = math.degrees(math.atan2(dy, dx))
                 point = self.fleet_formation_point(ship)
                 if point and not ship.retreating:
+                    navigation_target = point
                     desired = math.degrees(math.atan2(point[1]-ship.y, point[0]-ship.x))
-            desired = self.reef_avoidance_heading(ship.x, ship.y, desired, lookahead=720.0, clearance=145.0)
+            ship_clearance_radius = SHIP_COLLISION_RADII.get(ship.ship_type, 32.0)
+            if combat_target is None and not ship.retreating:
+                route_distance = math.hypot(navigation_target[0] - ship.x, navigation_target[1] - ship.y)
+                turn_margin = 18.0 if route_distance < 480.0 else 42.0 + min(55.0, route_distance * 0.028)
+                desired = self.navigation_heading_for_vessel(
+                    ship, navigation_target[0], navigation_target[1], dt,
+                    clearance=ship_clearance_radius + turn_margin,
+                    horizon=3200.0, repath_interval=1.6,
+                )
+            else:
+                desired = self.navigation_heading_for_course(
+                    ship, desired, dt, clearance=ship_clearance_radius + 82.0,
+                    horizon=1900.0, repath_interval=1.5,
+                )
+            desired = self.npc_yielding_heading(ship, desired, target_player=(combat_target is self),
+                                                target_x=navigation_target[0], target_y=navigation_target[1])
             difference = angle_difference(desired, ship.heading)
             turn_rate = 25.0 if ship.role == "whaler" else (38.0 if combat_target is not None else 34.0)
             ship.heading = (ship.heading + clamp(difference, -turn_rate * dt, turn_rate * dt)) % 360.0
@@ -835,8 +864,8 @@ class TrafficMixin:
                                 else:
                                     nx, ny = dx / distance, dy / distance
                                 overlap = minimum - distance + 0.8
-                                inverse_a = 0.0 if a["static"] else 1.0 / max(0.25, a["mass"])
-                                inverse_b = 0.0 if b["static"] else 1.0 / max(0.25, b["mass"])
+                                inverse_a = 0.0 if a["static"] or a["player"] else 1.0 / max(0.25, a["mass"])
+                                inverse_b = 0.0 if b["static"] or b["player"] else 1.0 / max(0.25, b["mass"])
                                 inverse_total = inverse_a + inverse_b
                                 if inverse_total <= 0.0:
                                     continue

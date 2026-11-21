@@ -59,13 +59,15 @@ There is no single way to spend your time. Follow the main story, accept optiona
 
 ### Sailing and navigation
 
-Your ship responds to wind, sail setting, momentum and steering. Use **Up** to make sail and **Down** to reduce sail. Turn with **Left** and **Right**. Use **A / D** for port and starboard broadsides, and **W / S** for bow and stern chasers. On oared craft such as launches, cutters, sloops, yawls and xebecs, deploy the oars with **O** when the wind is unfavourable. Oars provide slower, steady propulsion and can help you manoeuvre in tight approaches. Both banks row together in a synchronized stroke.
+Your ship responds to wind, sail setting, momentum, steering, and changing weather and sea conditions. Weather shifts among clear skies, cloud, rain, squalls, storms and fog; wind and waves affect speed and turning, visibility changes in fog and rain, cannon accuracy worsens in rough weather, and severe storms can damage your hull. Ships can also encounter storm conditions while underway. Use **Up** to make sail and **Down** to reduce sail. Turn with **Left** and **Right**. Use **A / D** for port and starboard broadsides, and **W / S** for bow and stern chasers. On oared craft such as launches, cutters, sloops, yawls and xebecs, deploy the oars with **O** when the wind is unfavourable. Oars provide slower, steady propulsion and can help you manoeuvre in tight approaches. Both banks row together in a synchronized stroke.
 
 The compass points towards your current story objective or, when you have no active story mission, a useful nearby harbour task. Open the world atlas with **M** to inspect the chart. Use the mouse wheel or **+ / -** to zoom, drag inside the chart to pan, and press **Home** to reset the atlas. Port names and region labels use dark ink on parchment-backed markers for clear reading. The bottom selector groups and colours ports by faction or your diplomatic hostility towards them. Your living escorts appear as blue diamond markers. Press **C** outside the atlas to centre the sailing camera on your ship.
 
 Approach a harbour slowly and press **E** to take the nearest available berth. The nine quay slots are shared with visiting ships; no berth is permanently reserved for the player. If the harbour is full, wait for a vessel to leave and try again. Docking opens the port services screen automatically. Choose **Depart** to cast off; press **Esc** to close the screen and **E** to reopen it while still berthed.
 
-Watch for reefs. Nine shoals of varied sizes are scattered through the navigable channels; their warning areas are marked in translucent red on the chart and in the world. Crossing a reef damages the hull, with greater danger at speed. NPC ships try to steer around reefs, but a battle or a poor approach can still put them in danger.
+Watch for reefs. Nine shoals of varied sizes are scattered through the navigable channels; their warning areas are marked in translucent red on the chart and in the world. Crossing a reef damages the hull, with greater danger at speed. The first-mate autopilot and NPC navigation plot courses around island shores, reefs, harbour breakwaters, quay walls and piers rather than repeatedly trying to sail through them. Passing traffic gives the flagship more room and yields to avoid pinning it against the coast or blocking a harbour exit.
+
+When an enemy targets your flagship or fires on it, the simulation automatically drops to **1×** so you have time to react. Your chosen speed resumes after the danger has passed.
 
 ### Ports, people and local work
 
@@ -121,7 +123,7 @@ The journal, opened with **J**, records story leads, discoveries and important e
 | --- | --- |
 | Set sails / reduce sail | **Up / Down arrow** |
 | Steer | **Left / Right arrow** |
-| Simulation speed | **1: 1× · 2: 2× · 3: 4× · 4: 8× · 5: 16×**, or click the HUD buttons |
+| Simulation speed | Press **+** to increase and **−** to decrease through **1×, 2×, 4×, 8×, 16×**; or click a speed button in the HUD. Automatically drops to 1× under attack |
 | Deploy / stow oars | **O** |
 | Fire port / starboard cannons | Hold **A / D** |
 | Fire bow / stern chasers (when fitted, at sea) | **W / S** |

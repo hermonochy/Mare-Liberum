@@ -5,6 +5,7 @@ from .day_jobs import DayJobsMixin
 from .diplomacy import DiplomacyMixin
 from .mission_events import MissionEventsMixin
 from .missions import MissionMixin
+from .navigation import NavigationMixin
 from .port_menu import PortMenuMixin
 from .reefs import ReefsMixin
 from .rendering import RenderingMixin
@@ -15,6 +16,7 @@ from .trade import TradeMixin
 from .traffic import TrafficMixin
 from .treasure import TreasureMixin
 from .vessels import VesselsMixin
+from .weather import WeatherMixin
 
 __all__ = [
     "AutopilotMixin",
@@ -24,6 +26,7 @@ __all__ = [
     "DiplomacyMixin",
     "MissionEventsMixin",
     "MissionMixin",
+    "NavigationMixin",
     "PortMenuMixin",
     "ReefsMixin",
     "RenderingMixin",
@@ -34,4 +37,5 @@ __all__ = [
     "TrafficMixin",
     "TreasureMixin",
     "VesselsMixin",
+    "WeatherMixin",
 ]

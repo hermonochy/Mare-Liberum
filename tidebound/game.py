@@ -3,14 +3,14 @@ from .audio import AudioEngine
 from .harbour_geometry import harbour_layout, position_port_anchor
 from .settlements import build_port_settlements
 from .mixins import (
-    AutopilotMixin, TreasureMixin, MissionMixin, MissionEventsMixin, DayJobsMixin, ShipyardFleetMixin, ControlsMixin,
-    VesselsMixin, CameraMixin, RenderingMixin, TrafficMixin, SaveLoadMixin, DiplomacyMixin, ReefsMixin, ShipwreckMixin, TradeMixin, PortMenuMixin,
+    AutopilotMixin, NavigationMixin, TreasureMixin, MissionMixin, MissionEventsMixin, DayJobsMixin, ShipyardFleetMixin, ControlsMixin,
+    VesselsMixin, CameraMixin, RenderingMixin, TrafficMixin, SaveLoadMixin, DiplomacyMixin, ReefsMixin, ShipwreckMixin, TradeMixin, PortMenuMixin, WeatherMixin,
 )
 
 
 class Game(
-    AutopilotMixin, TreasureMixin, MissionMixin, MissionEventsMixin, DayJobsMixin, ShipyardFleetMixin, ControlsMixin,
-    VesselsMixin, CameraMixin, RenderingMixin, TrafficMixin, SaveLoadMixin, DiplomacyMixin, ReefsMixin, ShipwreckMixin, TradeMixin, PortMenuMixin,
+    AutopilotMixin, NavigationMixin, TreasureMixin, MissionMixin, MissionEventsMixin, DayJobsMixin, ShipyardFleetMixin, ControlsMixin,
+    VesselsMixin, CameraMixin, RenderingMixin, TrafficMixin, SaveLoadMixin, DiplomacyMixin, ReefsMixin, ShipwreckMixin, TradeMixin, PortMenuMixin, WeatherMixin,
 ):
     def __init__(self):
         pygame.init()
@@ -23,8 +23,12 @@ class Game(
         self.apply_audio_settings()
         self.running = True
         self.rng = random.Random(STARTING_RANDOM_SEED)
+        self.initialise_weather()
         self.world_time = 0.0
         self.simulation_speed = 1.0
+        self.requested_simulation_speed = 1.0
+        self.combat_speed_override_timer = 0.0
+        self.player_recent_damage_timer = 0.0
         self.camera_zoom = STARTING_CAMERA_ZOOM
         self.camera_x = STARTING_SHIP_POSITION[0]
         self.camera_y = STARTING_SHIP_POSITION[1]
@@ -435,16 +439,29 @@ class Game(
 
     def advance_simulation(self, frame_dt):
         frame_dt = max(0.0, float(frame_dt))
-        speed = max(1.0, min(16.0, float(self.simulation_speed)))
         if self.menu_mode == "game_over":
-            self.update(frame_dt * speed)
+            self.update(frame_dt)
         elif not self.menu_mode and not getattr(self, "save_dialog_open", False):
-            remaining = frame_dt * speed
-            max_step = GAME_FRAME_TIME_LIMIT * min(4.0, math.sqrt(speed))
-            while remaining > 1e-9:
-                step = min(remaining, max_step)
-                self.update(step)
-                remaining -= step
+            remaining_real = frame_dt
+            while remaining_real > 1e-9:
+                under_attack = self.player_under_attack()
+                if under_attack:
+                    self.combat_speed_override_timer = 3.0
+                active_speed = 1.0 if self.combat_speed_override_timer > 0.0 else max(
+                    1.0, min(16.0, float(self.requested_simulation_speed))
+                )
+                self.simulation_speed = active_speed
+                max_step = GAME_FRAME_TIME_LIMIT * min(4.0, math.sqrt(active_speed))
+                simulation_step = min(remaining_real * active_speed, max_step)
+                self.update(simulation_step)
+                consumed_real = simulation_step / active_speed
+                remaining_real = max(0.0, remaining_real - consumed_real)
+                if self.player_under_attack():
+                    self.combat_speed_override_timer = 3.0
+                    self.simulation_speed = 1.0
+                elif self.combat_speed_override_timer > 0.0:
+                    self.combat_speed_override_timer = max(0.0, self.combat_speed_override_timer - consumed_real)
+                    self.simulation_speed = 1.0 if self.combat_speed_override_timer > 0.0 else self.requested_simulation_speed
         self.update_audio_frame(frame_dt)
 
     def run(self):
