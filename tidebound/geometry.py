@@ -1,6 +1,26 @@
 import math
 
 
+_POLYGON_BOUNDS_CACHE = {}
+
+
+def polygon_bounds(polygon):
+    key = id(polygon)
+    cached = _POLYGON_BOUNDS_CACHE.get(key)
+    if cached is not None and cached[0] is polygon and cached[1] == len(polygon):
+        return cached[2]
+    if not polygon:
+        bounds = (0.0, 0.0, 0.0, 0.0)
+    else:
+        xs = [point[0] for point in polygon]
+        ys = [point[1] for point in polygon]
+        bounds = (min(xs), min(ys), max(xs), max(ys))
+    if len(_POLYGON_BOUNDS_CACHE) > 4096:
+        _POLYGON_BOUNDS_CACHE.clear()
+    _POLYGON_BOUNDS_CACHE[key] = (polygon, len(polygon), bounds)
+    return bounds
+
+
 def clamp(value, low, high):
     return max(low, min(high, value))
 
@@ -11,6 +31,9 @@ def angle_difference(target, current):
 
 def point_in_polygon(point, polygon):
     x, y = point
+    min_x, min_y, max_x, max_y = polygon_bounds(polygon)
+    if x < min_x or x > max_x or y < min_y or y > max_y:
+        return False
     inside = False
     count = len(polygon)
     for index in range(count):
@@ -21,6 +44,64 @@ def point_in_polygon(point, polygon):
             if x < crossing:
                 inside = not inside
     return inside
+
+
+def segment_point_distance_squared(x1, y1, x2, y2, px, py):
+    dx = x2 - x1
+    dy = y2 - y1
+    length_squared = dx * dx + dy * dy
+    if length_squared <= 1e-12:
+        return (px - x1) ** 2 + (py - y1) ** 2
+    amount = clamp(((px - x1) * dx + (py - y1) * dy) / length_squared, 0.0, 1.0)
+    nearest_x = x1 + dx * amount
+    nearest_y = y1 + dy * amount
+    return (px - nearest_x) ** 2 + (py - nearest_y) ** 2
+
+
+def _orientation(ax, ay, bx, by, cx, cy):
+    return (bx - ax) * (cy - ay) - (by - ay) * (cx - ax)
+
+
+def _on_segment(ax, ay, bx, by, px, py):
+    return (min(ax, bx) - 1e-9 <= px <= max(ax, bx) + 1e-9
+            and min(ay, by) - 1e-9 <= py <= max(ay, by) + 1e-9)
+
+
+def _segments_intersect(ax, ay, bx, by, cx, cy, dx, dy):
+    if (max(ax, bx) < min(cx, dx) or max(cx, dx) < min(ax, bx)
+            or max(ay, by) < min(cy, dy) or max(cy, dy) < min(ay, by)):
+        return False
+    first = _orientation(ax, ay, bx, by, cx, cy)
+    second = _orientation(ax, ay, bx, by, dx, dy)
+    third = _orientation(cx, cy, dx, dy, ax, ay)
+    fourth = _orientation(cx, cy, dx, dy, bx, by)
+    if abs(first) <= 1e-9 and _on_segment(ax, ay, bx, by, cx, cy):
+        return True
+    if abs(second) <= 1e-9 and _on_segment(ax, ay, bx, by, dx, dy):
+        return True
+    if abs(third) <= 1e-9 and _on_segment(cx, cy, dx, dy, ax, ay):
+        return True
+    if abs(fourth) <= 1e-9 and _on_segment(cx, cy, dx, dy, bx, by):
+        return True
+    return (first > 0.0) != (second > 0.0) and (third > 0.0) != (fourth > 0.0)
+
+
+def segment_intersects_polygon(start, end, polygon):
+    x1, y1 = start
+    x2, y2 = end
+    min_x, min_y, max_x, max_y = polygon_bounds(polygon)
+    if (max(x1, x2) < min_x or min(x1, x2) > max_x
+            or max(y1, y2) < min_y or min(y1, y2) > max_y):
+        return False
+    if point_in_polygon(start, polygon) or point_in_polygon(end, polygon):
+        return True
+    count = len(polygon)
+    for index in range(count):
+        ax, ay = polygon[index]
+        bx, by = polygon[(index + 1) % count]
+        if _segments_intersect(x1, y1, x2, y2, ax, ay, bx, by):
+            return True
+    return False
 
 
 def closest_point_on_segment(px, py, ax, ay, bx, by):
@@ -50,6 +131,10 @@ def nearest_polygon_edge(x, y, polygon):
 def resolve_land_collision(x, y, vx, vy, radius, polygons):
     collided = False
     for polygon in polygons:
+        min_x, min_y, max_x, max_y = polygon_bounds(polygon)
+        if (x < min_x - radius or x > max_x + radius
+                or y < min_y - radius or y > max_y + radius):
+            continue
         inside = point_in_polygon((x, y), polygon)
         nearest, distance = nearest_polygon_edge(x, y, polygon)
         if not inside and distance >= radius:

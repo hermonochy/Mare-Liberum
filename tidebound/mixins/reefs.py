@@ -152,12 +152,14 @@ class ReefsMixin:
 
     def find_safe_water_position(self, x, y, clearance=100.0, max_radius=1700.0):
         """Find nearby open water for a vessel whose position overlaps a reef."""
+        land_polygons = self.collision_land_polygons()
+
         def safe(px, py):
             if not (80.0 < px < WORLD_WIDTH - 80.0 and 80.0 < py < WORLD_HEIGHT - 80.0):
                 return False
             if not self.reef_clear_at(px, py, clearance):
                 return False
-            for polygon in self.collision_land_polygons():
+            for polygon in land_polygons:
                 if point_in_polygon((px, py), polygon):
                     return False
                 if nearest_polygon_edge(px, py, polygon)[1] < 65.0:

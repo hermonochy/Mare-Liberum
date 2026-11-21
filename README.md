@@ -121,6 +121,7 @@ The journal, opened with **J**, records story leads, discoveries and important e
 | --- | --- |
 | Set sails / reduce sail | **Up / Down arrow** |
 | Steer | **Left / Right arrow** |
+| Simulation speed | **1: 1× · 2: 2× · 3: 4× · 4: 8× · 5: 16×**, or click the HUD buttons |
 | Deploy / stow oars | **O** |
 | Fire port / starboard cannons | Hold **A / D** |
 | Fire bow / stern chasers (when fitted, at sea) | **W / S** |

@@ -2,6 +2,57 @@ from ..common import *
 
 
 class ControlsMixin:
+    def simulation_speed_buttons(self):
+        panel = pygame.Rect(18, 16, 480, 271)
+        multipliers = (1, 2, 4, 8, 16)
+        button_width = 57
+        button_gap = 8
+        top = panel.y + 239
+        return [
+            (multiplier, pygame.Rect(panel.x + 16 + index * (button_width + button_gap), top, button_width, 25))
+            for index, multiplier in enumerate(multipliers)
+        ]
+
+    def set_simulation_speed(self, multiplier):
+        if multiplier not in (1, 2, 4, 8, 16):
+            return
+        self.simulation_speed = float(multiplier)
+        self.toast_message(f"Simulation speed: {multiplier}×", 2.2)
+
+    def set_simulation_speed_from_key(self, key):
+        multipliers = {
+            pygame.K_1: 1,
+            pygame.K_2: 2,
+            pygame.K_3: 4,
+            pygame.K_4: 8,
+            pygame.K_5: 16,
+            pygame.K_KP1: 1,
+            pygame.K_KP2: 2,
+            pygame.K_KP3: 4,
+            pygame.K_KP4: 8,
+            pygame.K_KP5: 16,
+        }
+        multiplier = multipliers.get(key)
+        if multiplier is None:
+            return False
+        self.set_simulation_speed(multiplier)
+        return True
+
+    def handle_simulation_speed_click(self, position):
+        blocked = (
+            self.menu_mode or self.save_dialog_open or getattr(self, "port_menu_open", False)
+            or self.world_map_open or self.conversation or self.journal_open or self.treasure_chart_open
+            or self.shipyard_open or self.job_board_open or getattr(self, "market_open", False)
+            or getattr(self, "commander_ledger_open", False) or getattr(self, "diplomacy_open", False)
+            or self.player_sinking_active or self.player_lost
+        )
+        if blocked:
+            return False
+        for multiplier, rect in self.simulation_speed_buttons():
+            if rect.collidepoint(position):
+                self.set_simulation_speed(multiplier)
+                return True
+        return False
     def handle_keydown(self, event):
         key = event.key
         if getattr(self, "autopilot_port_name", None) and key in (pygame.K_UP, pygame.K_DOWN, pygame.K_LEFT, pygame.K_RIGHT):
@@ -12,6 +63,8 @@ class ControlsMixin:
         # Once the flagship is sinking, the player cannot steer, fire or create
         # a new save; only the brief sinking animation and game-over screen remain.
         if getattr(self, "player_sinking_active", False) or getattr(self, "player_lost", False):
+            return
+        if not getattr(self, "ship_rename_mode", False) and self.set_simulation_speed_from_key(key):
             return
         if getattr(self, "port_menu_open", False):
             self.handle_port_menu_key(key)
@@ -191,6 +244,8 @@ class ControlsMixin:
     def handle_event(self, event):
         if event.type == pygame.QUIT:
             self.running = False
+            return
+        if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1 and self.handle_simulation_speed_click(event.pos):
             return
         if getattr(self, "port_menu_open", False):
             if event.type == pygame.TEXTINPUT and self.ship_rename_mode:

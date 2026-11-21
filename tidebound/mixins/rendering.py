@@ -3,6 +3,14 @@ from ..ship_rendering import build_ship_surface
 
 
 class RenderingMixin:
+    def world_point_visible(self, x, y, margin=120.0):
+        width, height = self.screen.get_size()
+        zoom = max(0.1, self.camera_zoom)
+        half_width = width / (2.0 * zoom) + margin
+        half_height = height / (2.0 * zoom) + margin
+        return (self.camera_x - half_width <= x <= self.camera_x + half_width
+                and self.camera_y - half_height <= y <= self.camera_y + half_height)
+
     def toast_message(self, message, duration=3.0):
         self.toast = message
         self.toast_time = duration
@@ -32,7 +40,18 @@ class RenderingMixin:
 
     def draw_islands(self):
         visible_sites = [site for site in self.treasure_sites if site.revealed]
-        for polygon in self.land + [site.polygon for site in visible_sites]:
+        width, height = self.screen.get_size()
+        margin_x = 100.0 / max(0.1, self.camera_zoom)
+        margin_y = 100.0 / max(0.1, self.camera_zoom)
+        view_left = self.camera_x - width / (2.0 * self.camera_zoom) - margin_x
+        view_right = self.camera_x + width / (2.0 * self.camera_zoom) + margin_x
+        view_top = self.camera_y - height / (2.0 * self.camera_zoom) - margin_y
+        view_bottom = self.camera_y + height / (2.0 * self.camera_zoom) + margin_y
+        polygons = self.land + [site.polygon for site in visible_sites]
+        for polygon in polygons:
+            min_x, min_y, max_x, max_y = polygon_bounds(polygon)
+            if max_x < view_left or min_x > view_right or max_y < view_top or min_y > view_bottom:
+                continue
             points = self.polygon_to_screen(polygon)
             pygame.draw.polygon(self.screen, (199, 178, 122), points)
             center_x = sum(point[0] for point in polygon) / len(polygon)
@@ -57,6 +76,8 @@ class RenderingMixin:
                 self.screen.blit(label, label_rect)
         visible_trees = self.tree_positions + [point for site in visible_sites for point in site.trees]
         for x, y in visible_trees:
+            if x < view_left or x > view_right or y < view_top or y > view_bottom:
+                continue
             sx, sy = self.world_to_screen(x, y)
             radius = max(2, int(4 * self.camera_zoom))
             if -15 <= sx <= self.screen.get_width() + 15 and -15 <= sy <= self.screen.get_height() + 15:
@@ -77,7 +98,17 @@ class RenderingMixin:
             overlay = pygame.Surface(overlay_size, pygame.SRCALPHA)
             self._reef_overlay_surface = overlay
         overlay.fill((0, 0, 0, 0))
+        width, height = self.screen.get_size()
+        margin_x = 24.0 / max(0.1, self.camera_zoom)
+        margin_y = 24.0 / max(0.1, self.camera_zoom)
+        view_left = self.camera_x - width / (2.0 * self.camera_zoom) - margin_x
+        view_right = self.camera_x + width / (2.0 * self.camera_zoom) + margin_x
+        view_top = self.camera_y - height / (2.0 * self.camera_zoom) - margin_y
+        view_bottom = self.camera_y + height / (2.0 * self.camera_zoom) + margin_y
         for reef in self.reefs:
+            min_x, min_y, max_x, max_y = reef.bounds
+            if max_x < view_left or min_x > view_right or max_y < view_top or min_y > view_bottom:
+                continue
             points = self.polygon_to_screen(reef.polygon)
             xs = [p[0] for p in points]
             ys = [p[1] for p in points]
@@ -143,7 +174,7 @@ class RenderingMixin:
     def draw_shipwrecks(self):
         """Draw discovered wreck silhouettes as debris embedded in the sea."""
         for site in getattr(self, "shipwrecks", []):
-            if not site.discovered:
+            if not site.discovered or not self.world_point_visible(site.x, site.y, 120.0):
                 continue
             sx, sy = self.world_to_screen(site.x, site.y)
             if sx < -90 or sx > self.screen.get_width() + 90 or sy < -70 or sy > self.screen.get_height() + 70:
@@ -271,6 +302,16 @@ class RenderingMixin:
     def draw_port(self, port):
         layout = getattr(self, "harbour_layouts", {}).get(port.name)
         if layout is None:
+            return
+        width, height = self.screen.get_size()
+        zoom = max(0.1, self.camera_zoom)
+        margin_x = 150.0 / zoom
+        margin_y = 150.0 / zoom
+        min_x, min_y, max_x, max_y = polygon_bounds(layout["basin"])
+        if (max_x < self.camera_x - width / (2.0 * zoom) - margin_x
+                or min_x > self.camera_x + width / (2.0 * zoom) + margin_x
+                or max_y < self.camera_y - height / (2.0 * zoom) - margin_y
+                or min_y > self.camera_y + height / (2.0 * zoom) + margin_y):
             return
         basin_points = self.polygon_to_screen(layout["basin"])
         screen_width, screen_height = self.screen.get_size()
@@ -511,6 +552,8 @@ class RenderingMixin:
 
     def draw_floating_debris(self):
         for piece in getattr(self, "floating_debris", []):
+            if not self.world_point_visible(piece["x"], piece["y"], 100.0):
+                continue
             sx, sy = self.world_to_screen(piece["x"], piece["y"])
             if sx < -80 or sy < -80 or sx > self.screen.get_width() + 80 or sy > self.screen.get_height() + 80:
                 continue
@@ -576,6 +619,8 @@ class RenderingMixin:
 
     def draw_cannonballs(self):
         for ball in self.projectiles:
+            if not self.world_point_visible(ball.x, ball.y, 40.0):
+                continue
             pos = self.world_to_screen(ball.x, ball.y)
             radius = max(2, int(4.5 * self.camera_zoom))
             pygame.draw.circle(self.screen, (23, 22, 21), pos, radius)
@@ -596,7 +641,7 @@ class RenderingMixin:
             self.draw_port(port)
         self.draw_mission_waypoint()
         for escort in self.fleet:
-            if escort.hull > 0 or getattr(escort, "sinking", False):
+            if (escort.hull > 0 or getattr(escort, "sinking", False)) and self.world_point_visible(escort.x, escort.y, 240.0):
                 progress = min(1.0, escort.sink_elapsed / NPC_SINK_DURATION) if getattr(escort, "sinking", False) else 0.0
                 self.draw_ship(escort.x, escort.y, escort.heading, False, escort.hull, escort.max_hull,
                                allied=True, ship_type=escort.ship_type, hit_flash=getattr(escort, "hit_flash", 0.0),
@@ -615,7 +660,7 @@ class RenderingMixin:
                     pygame.draw.rect(self.screen, (25, 48, 42), label_rect.inflate(8, 4), border_radius=3)
                     self.screen.blit(label, label_rect)
         for traffic in self.traffic_ships:
-            if traffic.hull > 0 or getattr(traffic, "sinking", False):
+            if (traffic.hull > 0 or getattr(traffic, "sinking", False)) and self.world_point_visible(traffic.x, traffic.y, 240.0):
                 progress = min(1.0, traffic.sink_elapsed / NPC_SINK_DURATION) if getattr(traffic, "sinking", False) else 0.0
                 self.draw_ship(traffic.x, traffic.y, traffic.heading, False, traffic.hull, traffic.max_hull,
                                ship_type=traffic.ship_type, faction=traffic.role,
@@ -632,7 +677,7 @@ class RenderingMixin:
                     pygame.draw.rect(self.screen, (29, 47, 53), label_rect.inflate(8, 4), border_radius=3)
                     self.screen.blit(label, label_rect)
         for pirate in self.pirates:
-            if not pirate.dead or getattr(pirate, "sinking", False):
+            if (not pirate.dead or getattr(pirate, "sinking", False)) and self.world_point_visible(pirate.x, pirate.y, 240.0):
                 progress = min(1.0, pirate.sink_elapsed / NPC_SINK_DURATION) if getattr(pirate, "sinking", False) else 0.0
                 self.draw_ship(pirate.x, pirate.y, pirate.heading, False, pirate.hull, pirate.max_hull,
                                ship_type=pirate.ship_type, hit_flash=getattr(pirate, "hit_flash", 0.0),
@@ -718,7 +763,7 @@ class RenderingMixin:
 
     def draw_hud(self):
         width, height = self.screen.get_size()
-        panel = pygame.Rect(18, 16, 480, 222)
+        panel = pygame.Rect(18, 16, 480, 271)
         pygame.draw.rect(self.screen, (38, 25, 19), panel.inflate(6, 6), border_radius=7)
         pygame.draw.rect(self.screen, (120, 77, 43), panel, border_radius=6)
         pygame.draw.rect(self.screen, (221, 185, 122), panel.inflate(-6, -6), 2, border_radius=5)
@@ -743,6 +788,14 @@ class RenderingMixin:
         self.screen.blit(fleet_line, (panel.x + 16, panel.y + 171))
         cargo_text = fit_text_surface(self.tiny_font, f"Cargo: {self.cargo_load():.1f} / {self.cargo_capacity():.0f} units", (255, 236, 193), panel.width - 32, 22)
         self.screen.blit(cargo_text, (panel.x + 16, panel.y + 194))
+        speed_label = fit_text_surface(self.tiny_font, "SIMULATION SPEED  ·  KEYS 1–5", (255, 221, 166), panel.width - 32, 18)
+        self.screen.blit(speed_label, (panel.x + 16, panel.y + 218))
+        for button_index, (multiplier, button) in enumerate(self.simulation_speed_buttons(), start=1):
+            selected = multiplier == self.simulation_speed
+            pygame.draw.rect(self.screen, (150, 99, 49) if selected else (68, 48, 33), button, border_radius=4)
+            pygame.draw.rect(self.screen, (245, 218, 165) if selected else (157, 116, 71), button, 2, border_radius=4)
+            button_text = fit_text_surface(self.tiny_font, f"{button_index} {multiplier}×", (255, 243, 216), button.width - 6, button.height - 4)
+            self.screen.blit(button_text, button_text.get_rect(center=button.center))
         right_x = width - 285
         info = pygame.Rect(right_x, 16, 267, 160)
         pygame.draw.rect(self.screen, (38, 25, 19), info.inflate(6, 6), border_radius=7)
@@ -1213,7 +1266,7 @@ class RenderingMixin:
         self.screen.blit(heading, heading.get_rect(center=(box.centerx, box.y + 18)))
         pygame.draw.line(self.screen, (130, 95, 61), (box.x + 14, box.y + 39), (box.right - 14, box.y + 39), 1)
         lines = [
-            "Up / Down  Set / reef sails", "Left / Right  Steer", "O  Deploy / stow oars",
+            "Up / Down  Set / reef sails", "Left / Right  Steer", "1–5  Set 1× / 2× / 4× / 8× / 16×", "O  Deploy / stow oars",
             "Hold A / D  Port / starboard guns", "W / S  Bow / stern chasers",
             "E  Dock / cast off", "Q  Harbour office / jobs",
             "R  Interact / salvage / treasure", "B  Shipyard (in port)",

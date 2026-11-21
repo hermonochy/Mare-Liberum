@@ -283,6 +283,7 @@ class VesselsMixin:
     def spawn_pirate_reinforcement(self):
         spawned = 0
         group_size = self.pirate_reinforcement_group_size()
+        land_polygons = self.collision_land_polygons()
         for group_index in range(group_size):
             position = None
             for _ in range(300):
@@ -290,7 +291,7 @@ class VesselsMixin:
                 distance = self.rng.uniform(1180.0, 2480.0)
                 x = self.ship_x + math.cos(angle) * distance
                 y = self.ship_y + math.sin(angle) * distance
-                if any(point_in_polygon((x, y), polygon) for polygon in self.collision_land_polygons()):
+                if any(point_in_polygon((x, y), polygon) for polygon in land_polygons):
                     continue
                 if not self.reef_clear_at(x, y, 110.0):
                     continue
@@ -354,6 +355,7 @@ class VesselsMixin:
             if self.reinforcement_timer <= 0.0:
                 self.spawn_pirate_reinforcement()
                 self.reinforcement_timer = self.pirate_reinforcement_interval()
+        land_polygons = self.collision_land_polygons()
         for pirate in self.pirates:
             if pirate.dead:
                 continue
@@ -425,7 +427,7 @@ class VesselsMixin:
             pirate.y += pirate.vy * dt
             pirate_radius = SHIP_COLLISION_RADII.get(getattr(pirate, "ship_type", "Sloop"), 21.0)
             pirate.x, pirate.y, pirate.vx, pirate.vy, _ = resolve_land_collision(
-                pirate.x, pirate.y, pirate.vx, pirate.vy, pirate_radius, self.collision_land_polygons()
+                pirate.x, pirate.y, pirate.vx, pirate.vy, pirate_radius, land_polygons
             )
             self.apply_reef_damage(pirate, dt, kind="npc", ship_radius=SHIP_COLLISION_RADII.get(getattr(pirate, "ship_type", "Sloop"), 21.0))
             if pirate.dead:
@@ -679,10 +681,11 @@ class VesselsMixin:
                 self.toast_message("Your flagship has gone beneath the waves. The last saved voyage remains untouched.", 8.0)
                 self.add_journal("The flagship was lost at sea. This voyage ended; only a previous saved log can restore it.")
 
-    def apply_enemy_projectile_to_player_fleet(self, ball):
+    def apply_enemy_projectile_to_player_fleet(self, ball, previous_position=None):
         if self.docked_port or self.player_sinking_active or self.player_lost:
             return False
-        if math.hypot(ball.x - self.ship_x, ball.y - self.ship_y) < 23:
+        previous_x, previous_y = previous_position if previous_position is not None else (ball.x, ball.y)
+        if segment_point_distance_squared(previous_x, previous_y, ball.x, ball.y, self.ship_x, self.ship_y) < 23 * 23:
             self.audio.play("cannon_impact", volume=0.36)
             damage = max(0.25, float(getattr(ball, "damage", 1.0))) * NPC_TO_PLAYER_DAMAGE_SCALE
             self.player_hull = max(0.0, self.player_hull - damage)
@@ -692,7 +695,7 @@ class VesselsMixin:
             if self.player_hull <= 0:
                 self.player_sunk()
             return True
-        escort_hit = next((escort for escort in self.fleet if escort.hull > 0 and not escort.sinking and math.hypot(ball.x - escort.x, ball.y - escort.y) < 23), None)
+        escort_hit = next((escort for escort in self.fleet if escort.hull > 0 and not escort.sinking and segment_point_distance_squared(previous_x, previous_y, ball.x, ball.y, escort.x, escort.y) < 23 * 23), None)
         if escort_hit:
             self.audio.play("cannon_impact", volume=0.28)
             damage = max(0.25, float(getattr(ball, "damage", 1.0))) * NPC_TO_PLAYER_DAMAGE_SCALE
@@ -709,20 +712,22 @@ class VesselsMixin:
 
     def update_projectiles(self, dt):
         remaining = []
+        land_polygons = self.collision_land_polygons()
         for ball in self.projectiles:
+            previous_x, previous_y = ball.x, ball.y
             ball.x += ball.vx * dt
             ball.y += ball.vy * dt
             ball.life -= dt
             if ball.life <= 0:
                 continue
-            if any(point_in_polygon((ball.x, ball.y), polygon) for polygon in self.collision_land_polygons()):
+            if any(segment_intersects_polygon((previous_x, previous_y), (ball.x, ball.y), polygon) for polygon in land_polygons):
                 continue
             if ball.owner in {"player", "fleet", "port", "npc_navy", "npc_merchant"}:
                 hit = False
                 for pirate in self.pirates:
                     if pirate.dead or pirate.hull <= 0 or pirate.sinking:
                         continue
-                    if math.hypot(ball.x - pirate.x, ball.y - pirate.y) < 27:
+                    if segment_point_distance_squared(previous_x, previous_y, ball.x, ball.y, pirate.x, pirate.y) < 27 * 27:
                         if ball.owner in {"player", "fleet"}:
                             source = "your flagship" if ball.owner == "player" else "your escort fleet"
                             self.record_player_attack_on_pirate(pirate, source)
@@ -753,7 +758,7 @@ class VesselsMixin:
                 if hit:
                     continue
                 if ball.owner in {"player", "fleet"}:
-                    traffic_hit = next((ship for ship in self.traffic_ships if ship.hull > 0 and not ship.sinking and math.hypot(ball.x - ship.x, ball.y - ship.y) < 27), None)
+                    traffic_hit = next((ship for ship in self.traffic_ships if ship.hull > 0 and not ship.sinking and segment_point_distance_squared(previous_x, previous_y, ball.x, ball.y, ship.x, ship.y) < 27 * 27), None)
                     if traffic_hit:
                         self.audio.play("cannon_impact", volume=0.26)
                         source = "Your broadside" if ball.owner == "player" else "Your escort fleet"
@@ -770,7 +775,7 @@ class VesselsMixin:
                             self.toast_message(f"A ball strikes {traffic_hit.name}!", 1.3)
                         continue
             elif ball.owner in {"npc_pirate", "event_pirate"}:
-                traffic_hit = next((ship for ship in self.traffic_ships if ship.hull > 0 and not ship.sinking and math.hypot(ball.x - ship.x, ball.y - ship.y) < 29), None)
+                traffic_hit = next((ship for ship in self.traffic_ships if ship.hull > 0 and not ship.sinking and segment_point_distance_squared(previous_x, previous_y, ball.x, ball.y, ship.x, ship.y) < 29 * 29), None)
                 if traffic_hit:
                     self.audio.play("cannon_impact", volume=0.24)
                     traffic_hit.hull = max(0.0, traffic_hit.hull - max(0.25, float(getattr(ball, "damage", 1.0))))
@@ -784,9 +789,9 @@ class VesselsMixin:
                             self.toast_message(f"{traffic_hit.name} is going down under pirate fire!", 3.0)
                             self.npc_battle_notice_timer = 3.0
                     continue
-                if self.apply_enemy_projectile_to_player_fleet(ball):
+                if self.apply_enemy_projectile_to_player_fleet(ball, (previous_x, previous_y)):
                     continue
-            elif self.apply_enemy_projectile_to_player_fleet(ball):
+            elif self.apply_enemy_projectile_to_player_fleet(ball, (previous_x, previous_y)):
                 continue
             remaining.append(ball)
         self.projectiles = remaining
@@ -818,18 +823,15 @@ class VesselsMixin:
         if getattr(self, "menu_mode", None) == "game_over":
             self.update_sinking_visuals(dt)
             self.update_floating_debris(dt)
-            nearest = min((math.hypot(self.ship_x - port.x, self.ship_y - port.y) for port in self.ports), default=None)
-            self.audio.update(dt, docked=False, near_port_distance=nearest,
-                              speed=0.0, wind_strength=self.wind_strength)
             return
         if getattr(self, "menu_mode", None) or getattr(self, "save_dialog_open", False):
-            nearest = min((math.hypot(self.ship_x - port.x, self.ship_y - port.y) for port in self.ports), default=None)
-            self.audio.update(dt, docked=bool(self.docked_port), near_port_distance=nearest,
-                              speed=math.hypot(self.ship_vx, self.ship_vy),
-                              wind_strength=self.wind_strength)
             return
         self.world_time += dt
-        self.update_mission_events(dt)
+        self._mission_event_elapsed = getattr(self, "_mission_event_elapsed", 0.0) + dt
+        if self._mission_event_elapsed >= 0.20:
+            elapsed = self._mission_event_elapsed
+            self._mission_event_elapsed = 0.0
+            self.update_mission_events(elapsed)
         self.update_sinking_visuals(dt)
         self.update_floating_debris(dt)
         self.update_trade_economy(dt)
@@ -846,19 +848,33 @@ class VesselsMixin:
             else:
                 self.mission_wind_override = None
         if hasattr(self, "update_mission_script_conditions"):
-            self.update_mission_script_conditions(dt)
-        nearest_harbour = min((math.hypot(self.ship_x - port.x, self.ship_y - port.y) for port in self.ports), default=None)
-        self.audio.update(
-            dt, docked=bool(self.docked_port), near_port_distance=nearest_harbour,
-            speed=math.hypot(self.ship_vx, self.ship_vy), wind_strength=self.wind_strength,
-        )
+            self._mission_script_elapsed = getattr(self, "_mission_script_elapsed", 0.0) + dt
+            if self._mission_script_elapsed >= 0.20:
+                elapsed = self._mission_script_elapsed
+                self._mission_script_elapsed = 0.0
+                self.update_mission_script_conditions(elapsed)
 
-        # Ambient shipping and hostile sails keep moving even while the player
-        # is moored, speaking to harbour officials, or browsing a shipyard.
-        self.organise_npc_fleets()
-        self.update_fleet_commanders(dt)
-        self.refresh_npc_attitudes()
-        self.assign_npc_battle_targets()
+        self._npc_fleet_elapsed = getattr(self, "_npc_fleet_elapsed", 0.0) + dt
+        if self._npc_fleet_elapsed >= 8.0:
+            self._npc_fleet_elapsed = 0.0
+            self.organise_npc_fleets()
+
+        self._npc_attitude_elapsed = getattr(self, "_npc_attitude_elapsed", 0.0) + dt
+        if self._npc_attitude_elapsed >= 1.0:
+            self._npc_attitude_elapsed = 0.0
+            self.refresh_npc_attitudes()
+
+        self._fleet_command_elapsed = getattr(self, "_fleet_command_elapsed", 0.0) + dt
+        if self._fleet_command_elapsed >= 0.20:
+            elapsed = self._fleet_command_elapsed
+            self._fleet_command_elapsed = 0.0
+            self.update_fleet_commanders(elapsed)
+
+        self._npc_target_elapsed = getattr(self, "_npc_target_elapsed", 0.0) + dt
+        if self._npc_target_elapsed >= 0.20:
+            self._npc_target_elapsed = 0.0
+            self.assign_npc_battle_targets()
+
         self.update_pirates(dt)
         self.update_traffic_ships(dt)
         self.update_npc_battles(dt)

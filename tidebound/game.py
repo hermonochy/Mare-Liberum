@@ -24,6 +24,7 @@ class Game(
         self.running = True
         self.rng = random.Random(STARTING_RANDOM_SEED)
         self.world_time = 0.0
+        self.simulation_speed = 1.0
         self.camera_zoom = STARTING_CAMERA_ZOOM
         self.camera_x = STARTING_SHIP_POSITION[0]
         self.camera_y = STARTING_SHIP_POSITION[1]
@@ -411,14 +412,47 @@ class Game(
         return positions
 
     def collision_land_polygons(self):
-        return self.land + [site.polygon for site in self.treasure_sites if site.revealed] + list(getattr(self, "harbour_wall_polygons", []))
+        revealed = tuple(id(site.polygon) for site in self.treasure_sites if site.revealed)
+        walls = getattr(self, "harbour_wall_polygons", [])
+        key = (id(self.land), len(self.land), revealed, id(walls), len(walls))
+        if getattr(self, "_collision_land_cache_key", None) != key:
+            self._collision_land_cache_key = key
+            self._collision_land_cache = list(self.land) + [site.polygon for site in self.treasure_sites if site.revealed] + list(walls)
+        return self._collision_land_cache
+
+    def update_audio_frame(self, frame_dt):
+        if getattr(self, "menu_mode", None) == "game_over":
+            docked = False
+            speed = 0.0
+        else:
+            docked = bool(self.docked_port)
+            speed = math.hypot(self.ship_vx, self.ship_vy)
+        nearest_harbour = min((math.hypot(self.ship_x - port.x, self.ship_y - port.y) for port in self.ports), default=None)
+        self.audio.update(
+            max(0.0, float(frame_dt)), docked=docked, near_port_distance=nearest_harbour,
+            speed=speed, wind_strength=self.wind_strength,
+        )
+
+    def advance_simulation(self, frame_dt):
+        frame_dt = max(0.0, float(frame_dt))
+        speed = max(1.0, min(16.0, float(self.simulation_speed)))
+        if self.menu_mode == "game_over":
+            self.update(frame_dt * speed)
+        elif not self.menu_mode and not getattr(self, "save_dialog_open", False):
+            remaining = frame_dt * speed
+            max_step = GAME_FRAME_TIME_LIMIT * min(4.0, math.sqrt(speed))
+            while remaining > 1e-9:
+                step = min(remaining, max_step)
+                self.update(step)
+                remaining -= step
+        self.update_audio_frame(frame_dt)
 
     def run(self):
         while self.running:
             dt = min(self.clock.tick(GAME_TARGET_FPS) / 1000.0, GAME_FRAME_TIME_LIMIT)
             for event in pygame.event.get():
                 self.handle_event(event)
-            self.update(dt)
+            self.advance_simulation(dt)
             self.draw()
         self.audio.close()
         pygame.quit()

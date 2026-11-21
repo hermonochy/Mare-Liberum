@@ -66,12 +66,13 @@ class TrafficMixin:
         if destination is None:
             return False
         position = None
+        land_polygons = self.collision_land_polygons()
         for _ in range(1400):
             x = self.rng.uniform(260.0, WORLD_WIDTH - 260.0)
             y = self.rng.uniform(260.0, WORLD_HEIGHT - 260.0)
             if math.hypot(x - self.ship_x, y - self.ship_y) < 620.0:
                 continue
-            if any(point_in_polygon((x, y), polygon) for polygon in self.collision_land_polygons()):
+            if any(point_in_polygon((x, y), polygon) for polygon in land_polygons):
                 continue
             if not self.reef_clear_at(x, y, 105.0):
                 continue
@@ -633,12 +634,18 @@ class TrafficMixin:
 
         land_polygons = self.collision_land_polygons()
         occupied_berths = {}
-        for port in self.ports:
-            slots = self.occupied_harbour_slots(port)
-            if slots:
-                occupied_berths[port.name] = slots
+        if self.docked_port:
+            player_slot = int(getattr(self, "player_berth_slot", PORT_BERTH_CENTER_SLOT))
+            if player_slot in range(PORT_BERTH_COUNT):
+                occupied_berths.setdefault(self.docked_port, set()).add(player_slot)
+        for berthed_ship in self.traffic_ships:
+            slot = int(getattr(berthed_ship, "berth_slot", -1))
+            berth_port = getattr(berthed_ship, "berth_port", "")
+            if (berthed_ship.hull > 0 and getattr(berthed_ship, "port_dwell", 0.0) > 0.0
+                    and berth_port and slot in range(PORT_BERTH_COUNT)):
+                occupied_berths.setdefault(berth_port, set()).add(slot)
 
-        for ship in list(self.traffic_ships):
+        for ship in self.traffic_ships:
             if ship.hull <= 0:
                 continue
             destination = self.ports_by_name.get(ship.destination)
