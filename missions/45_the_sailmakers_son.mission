@@ -3,6 +3,8 @@ mission "The Sailmaker's Son"
     name "The Sailmaker's Son"
     description "Find a runaway sailmaker's apprentice and bring him to Port Azure."
     source "Tortuga"
+    offer_at "port"
+    offer_expression "docked and docked_port == 'Tortuga' and mission('45') == 'available'"
     destination "Port Azure"
     reward 350
     speaker offer "Madame Celine"

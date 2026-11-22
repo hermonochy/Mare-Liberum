@@ -561,6 +561,10 @@ class SaveLoadMixin:
         self.menu_mode = None
         self.show_help = True
         self.open_port_menu("overview")
+        self.close_port_menu()
+        intro = self.intro_mission_record()
+        if intro is not None and self.mission_state(intro) == "available":
+            self.start_conversation(intro, "offer")
 
     def menu_visible_count(self, option_count):
         width, height = self.screen.get_size()

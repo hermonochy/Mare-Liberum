@@ -1,0 +1,132 @@
+mission "A Hidden Passenger"
+    category "side"
+    name "A Hidden Passenger"
+    description "A stowaway has been found aboard your ship. Carry him to Port Royal, then decide what should become of the evidence he carries."
+    destination "Port Royal"
+    offer_at "sea"
+    offer_expression "at_sea and speed > 4 and world_time > 60 and mission('a_hidden_passenger') == 'available'"
+    cooldown 240
+    reward 85
+    speaker offer "Jonas Vale"
+    speaker visit "Jonas Vale"
+    speaker complete "Jonas Vale"
+    objective port
+    on offer
+        conversation
+            `The first sign is a sound from the aft stores: three slow knocks, a pause, then two more. You ask the boatswain whether anyone has been sent below. He shakes his head. The stores were checked before you left the last harbour, and the only men assigned to that part of the ship are standing on deck. If the sound comes again, it is not the timbers settling.`
+            `You take a lantern below. Behind a stack of spare sailcloth, a narrow board has been wedged across the frame of the lazarette. Someone has made a small space between the hull and the stores. A man is crouched inside it, cramped so tightly that he can barely straighten his back. His lips are cracked, his cuffs are stiff with salt, and the fingers he raises to shield his face are stained dark with ink.`
+            `He does not try to run. He looks first at the lantern, then at the door behind you. "Please, captain. Don't call the watch. I know what this looks like. I only need to reach Port Royal. I can explain. I can explain all of it."`
+            choice
+                `"Give me your name, and start at the beginning."`
+                    goto account
+                `"What is in that oilskin packet?"`
+                    goto papers
+                `"I'll take you to Port Royal. You can explain on the way."`
+                    goto passage
+                `"Not now. Stay hidden until I have time to decide."`
+                    defer
+                `"I won't carry a fugitive. This is not my concern."`
+                    decline
+            label account
+                `"Jonas Vale. I was a tally clerk aboard a hired cutter called the Cinder Gull. We moved timber, barrels and men between the smaller islands. The cargo papers called the men debtors. Some had signed. Some hadn't. I copied the names into the ledger because that was my work."`
+                `He rubs his thumb against the ink on his forefinger. "At first I changed numbers when the captain told me to. A man missing from the count became a man who had never boarded. A week's wages became a debt. I told myself I was only keeping books. Then I found the same men listed as drowned in one book and delivered alive to Blackwater Reach in another."`
+                `The cutter's captain, Rafe Sloane, discovered that Jonas had copied a page from the manifest. Jonas says he was locked below and accused of stealing the ship's papers. He escaped during a squall, climbed over the stern, and hid aboard your ship while your crew were taking on water and provisions.`
+                choice
+                    `"You helped them before you turned against them. Why should I believe you now?"`
+                        goto challenge
+                    `"Show me the page. I want to see what you risked your life for."`
+                        goto papers
+                    `"I'll take you to Port Royal. You can explain on the way."`
+                        goto passage
+                    `"I need time to think. Stay below."`
+                        defer
+                    `"I won't carry you."`
+                        decline
+            label challenge
+                `Jonas nods, accepting the accusation. "You shouldn't take my word for it. I took their money. I entered names I knew were false. I did it for months before I understood where the men were being sent. When I tried to undo one entry, Sloane said the next name in the book would be mine."`
+                `He looks up at you. "I am not asking you to call me innocent. I am asking you not to let the only surviving copy of the record vanish with me."`
+                choice
+                    `"Then you can put your evidence before someone who can judge it. Port Royal."`
+                        goto passage
+                    `"I will not make myself part of this. Be gone when we reach land."`
+                        decline
+                    `"Not yet. I need to consider it."`
+                        defer
+            label papers
+                `He draws a small oilskin packet from inside his shirt. The wax seal has been broken and pressed shut again. Inside is a page of cramped figures: names, dates, weights of cargo and payments. Three men have been entered twice. In the margin beside each name is the same short mark: B.R.`
+                `"Blackwater Reach," Jonas says. "The Cinder Gull took them there. The public manifest says they were lost overboard. The private account says they were delivered alive, and that someone was paid for each one. I copied this before Sloane caught me."`
+                `The page bears Jonas's own initials beside several earlier entries. He does not try to hide them. "I helped make the false books. I can tell you who ordered it, but I can't pretend my hands are clean."`
+                choice
+                    `"I'll take you to Port Royal. The papers go with you."`
+                        goto passage
+                    `"I need time to decide what to do with you."`
+                        defer
+                    `"I will not help you. This ends here."`
+                        decline
+            label passage
+                `You tell Jonas that he will remain below, keep away from the powder and stores, and make no attempt to speak to the crew without your permission. He agrees at once. The boatswain brings him water and a blanket, then reports that the false board has been put back in place. You have taken on a passenger who is not on the manifest, and whose arrival in Port Royal may prove more troublesome than the voyage itself.`
+                action
+                    set_flag "hidden_passenger_carried" true
+                accept
+    on accept
+        log "A stowaway named Jonas Vale was discovered in the aft stores. He admitted helping falsify the Cinder Gull's books before stealing a copy of its secret manifest. I agreed to take him to Port Royal."
+    on defer
+        conversation
+            `You tell Jonas that you have not made up your mind. He retreats behind the false board, but you leave him water and a little food. The boatswain is instructed to keep the stores under watch. The man remains aboard, and the decision remains yours.`
+    on decline
+        conversation
+            `You refuse to take responsibility for Jonas or his papers. He asks for enough water to make the nearest inhabited shore and does not argue when you refuse to hear the rest. Before the next dawn, the boatswain lowers the small tender in the lee of a cay. Jonas takes the oilskin packet and rows towards the beach. You watch until the darkness hides him. Whatever happens to the Cinder Gull's books, it will not be because you carried him there.`
+            action
+                set_flag "hidden_passenger_abandoned" true
+            log "I declined to help Jonas Vale. He left the ship by tender near an inhabited cay, carrying his copy of the Cinder Gull's manifest."
+    on visit
+        conversation
+            `Port Royal's harbour comes into view beneath a haze of smoke from the boiling houses. Jonas has been quiet for most of the approach. As the anchor goes down, he comes on deck with the oilskin packet held flat against his chest.`
+            `A clerk in a blue sash steps out from the customs shed. He looks at Jonas, then at a folded paper in his hand. "Jonas Vale? Clerk from the Cinder Gull? There is a warrant for the theft of a ship's ledger and the encouragement of mutiny. The captain has offered a reward for his return."`
+            `Jonas goes very still. "That is the story Sloane paid to have written. I stole one page. I did not start the mutiny. The men below deck had already been sold before I ever put pen to paper."`
+            `The clerk glances towards the harbour office. "Captain, I will need to know whether this man is your prisoner, your passenger, or neither. Harbourmaster Briggs will hear the matter, but I cannot promise what happens after that."`
+            choice
+                `"Take him to Harbourmaster Briggs. The papers go with him."`
+                    goto official
+                `"I promised him passage. Let him disappear into the town."`
+                    goto free
+                `"Give me the second copy. I'll take it to a printer in Tortuga."`
+                    goto printer
+            label official
+                action
+                    set_flag "hidden_passenger_official_route" true
+                `You hand Jonas and the oilskin packet to the clerk. Jonas does not resist, but he looks back once as the clerk leads him towards the harbour office. "At least this time the names are written down," he says. You have put the evidence into official hands. Whether those hands are clean is another matter.`
+                goto visit_end
+            label free
+                action
+                    set_flag "hidden_passenger_free_route" true
+                `You draw the clerk's attention to a vessel arriving at the outer pier. While he turns to look, Jonas slips into the crowd around the fish market. The oilskin packet disappears beneath his coat. He gives you one brief nod before the people close around him. You have kept your promise, but the page may never be seen by anyone else.`
+                goto visit_end
+            label printer
+                action
+                    set_flag "hidden_passenger_printer_route" true
+                `Jonas gives you a second, thinner packet. This one contains a clean copy of the account page and a short statement in his own hand. "Nell Pike prints broadsheets in Tortuga," he says. "She has compared harbour lists for years. If anyone can prove these names were not lost at sea, it is her. I will stay here and keep out of sight. Please take this to her. Don't let the only copy be locked in Briggs's office."`
+                goto visit_end
+            label visit_end
+                `The clerk waits for your answer, but the choice has already been made. You return to your ship with the feeling that this small delivery has placed you in the middle of a much larger matter.`
+    on complete
+        branch official
+            has "hidden_passenger_official_route"
+        branch free
+            has "hidden_passenger_free_route"
+        branch printer
+            has "hidden_passenger_printer_route"
+        label official
+            `Harbourmaster Briggs accepts the packet and orders that Jonas be held until the charges can be examined. The clerk gives you a written receipt and a modest purse for bringing in a wanted man without violence. Jonas may yet be punished for the entries he altered, but the names in the private ledger will now be difficult to erase.`
+            log "I delivered Jonas Vale and the Cinder Gull's copied manifest to Harbourmaster Briggs. Jonas admitted altering the books, but the private entries may prove that sailors reported drowned were instead sold into forced labour at Blackwater Reach."
+            goto completed
+        label free
+            `By the time you have finished your business, Jonas is gone. No one at the harbour office can say which street he took, and you do not ask too many questions. You have delivered him alive, but he has chosen to disappear rather than trust the law with evidence that could implicate him as well as his captain.`
+            log "I let Jonas Vale disappear into Port Royal rather than hand him to the harbour watch. He kept the copied manifest, and I do not know whether he will ever use it."
+            goto completed
+        label printer
+            `You look again at the packet Jonas gave you. The handwriting is cramped but careful. The account page lists three sailors as drowned, yet records payments for their delivery to Blackwater Reach. The copy is addressed to Nell Pike in Tortuga, a printer who has spent years collecting the names that official notices leave out.`
+            `Jonas has stayed in Port Royal. You have agreed to carry the evidence in his place. It is no longer only a question of giving one frightened man a safe landing; someone must decide whether the truth should be printed.`
+            log "Jonas Vale asked me to carry a second copy of the Cinder Gull's manifest to Nell Pike, a printer in Tortuga."
+        label completed
+            `The ship is ready to leave Port Royal. Jonas is ashore, but the consequences of finding him may travel farther than he ever did.`

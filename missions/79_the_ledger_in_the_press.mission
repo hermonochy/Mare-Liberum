@@ -1,0 +1,94 @@
+mission "The Ledger in the Press"
+    category "side"
+    name "The Ledger in the Press"
+    description "Carry Jonas Vale's copied manifest from Port Royal to Nell Pike in Tortuga, where it can be checked against the harbour records."
+    source "Port Royal"
+    destination "Tortuga"
+    offer_at "port"
+    offer_expression "docked_port == 'Port Royal' and flag('hidden_passenger_printer_route') == true and mission('the_ledger_in_the_press') == 'available'"
+    cooldown 240
+    reward 180
+    speaker offer "Jonas Vale"
+    speaker visit "Nell Pike"
+    speaker complete "Nell Pike"
+    objective port
+    on offer
+        conversation
+            `Jonas is waiting beneath the awning of a shuttered chandlery. He has changed his coat and shaved the rough growth from his jaw, but the bruised skin around one eye is still visible. He does not invite you inside. Instead, he passes you the second packet and watches the harbour as he speaks.`
+            `"Nell Pike has a small press in Tortuga. She keeps old shipping notices and knows which captains have paid to make a name disappear. This is a copy of the Cinder Gull's private account. The public page says three men drowned. The private page records a payment for each delivery to Blackwater Reach."`
+            `He taps the bottom of the page. His own initials appear beside several entries. "I wrote those numbers. I was paid to write them. I will not ask you to believe I was always on the right side. I only ask you to let the record be seen before Sloane can buy another version of it."`
+            `Jonas has no money to offer beyond the purse he has already given you. Nell will pay for a safe delivery and, more importantly, will be able to check the names against the records she keeps.`
+            choice
+                `"I'll carry the packet to Nell Pike in Tortuga."`
+                    goto accept_route
+                `"Keep it hidden. I may return when I have time."`
+                    defer
+                `"I have changed my mind. I will not be part of this."`
+                    decline
+            label accept_route
+                `Jonas lets out a breath he seems to have been holding since you first found him. "Then take the southern passage. Nell keeps her press behind the old chandlery, near the net-makers' sheds. Give the packet to her and no one else."`
+                action
+                    set_flag "hidden_passenger_ledger_carried" true
+                accept
+    on accept
+        log "I agreed to carry Jonas Vale's copy of the Cinder Gull's private manifest to Nell Pike in Tortuga."
+    on defer
+        conversation
+            `Jonas puts the packet back inside his coat. "I understand. I'll keep it dry and out of sight. Come back when you can, but don't leave it too long. Sloane has friends in more harbours than I do."`
+    on decline
+        conversation
+            `Jonas studies you for a moment, then folds the packet and slips it into his coat. "Then I'll have to decide what to do with it myself." He does not ask again. You leave him beneath the awning, watching the ships come and go.`
+            action
+                set_flag "hidden_passenger_ledger_abandoned" true
+            log "I declined to carry Jonas Vale's second copy of the Cinder Gull's manifest."
+    on visit
+        conversation
+            `Nell Pike's print room is wedged behind a chandlery in Tortuga. The front windows are crowded with coils of rope and patched sailcloth; the press itself sits in a narrow room that smells of ink, salt and hot metal. Nell reads the first page without speaking. Then she lays it beside a stack of harbour notices and begins comparing dates.`
+            `"These three names were entered as drowned," she says at last. "But the same week, this account records a delivery fee at Blackwater Reach. I have seen the public notices. I have never seen the private copy."`
+            `She turns another sheet over. "There is a fourth name. Not a sailor, but the man who signed for the payments. Rafe Sloane did not act alone. The factor who arranged the contracts used the same seal on the port records. If I print this, the whole chain will be visible. If I send it to the Admiralty, the inquiry may be quieter, and slower. Either way, Jonas's own initials are here. He will have to answer for what he did."`
+            choice
+                `"Print the names and the figures. Let the ports judge the record."`
+                    goto publish
+                `"Send a sealed copy to the Admiralty first."`
+                    goto official_copy
+                `"Destroy the page. More people will suffer if this is made public."`
+                    goto destroy
+            label publish
+                action
+                    set_flag "hidden_passenger_public" true
+                    set_flag "hidden_passenger_evidence_delivered" true
+                `Nell nods once. She sets fresh type and begins laying out the names. "It will not be a pleasant read," she says. "But the dead deserve better than a line in a false register, and the living deserve to know who sold them."`
+                goto visit_end
+            label official_copy
+                action
+                    set_flag "hidden_passenger_official" true
+                    set_flag "hidden_passenger_evidence_delivered" true
+                `Nell wraps the original in oilskin and prepares a sworn copy for the Admiralty. "It may take months," she says, "and someone may try to lose the papers on the way. But the seal will be recorded, and there will be a trail that cannot be quietly burned."`
+                goto visit_end
+            label destroy
+                action
+                    set_flag "hidden_passenger_burned" true
+                `Nell waits for you to confirm. Then she feeds the page into the small stove, one corner at a time. The ink blackens, curls and disappears. "Perhaps you have saved Jonas," she says. "Perhaps you have saved Sloane. I cannot tell which."`
+                goto visit_end
+            label visit_end
+                `The press room falls quiet again. Nell folds her hands and waits while the last of the paper is put away.`
+    on complete
+        branch public
+            has "hidden_passenger_public"
+        branch official
+            has "hidden_passenger_official"
+        branch destroyed
+            has "hidden_passenger_burned"
+        label public
+            `By nightfall the first broadsheets are already being carried from the print room. Nell has written the names in full and copied the payment marks exactly as they appear. She warns you that Sloane will deny everything and that the factor will try to find the source of the leak. But the account is now in more hands than his.`
+            log "Nell Pike printed the Cinder Gull's private account. The names of three sailors marked as drowned were published beside payments recording their delivery to Blackwater Reach. Jonas Vale's own initials appeared in the ledger, along with those of Captain Rafe Sloane and the factor who arranged the contracts."
+            goto finished
+        label official
+            `Nell seals the sworn copy and gives it to a courier whose route is recorded in two separate ledgers. She cannot promise that the Admiralty will act quickly, but the evidence is now dated, witnessed and registered. Jonas will have to answer for his part in the false entries; Sloane and the factor will have to answer for theirs.`
+            log "Nell Pike sent a sealed, witnessed copy of the Cinder Gull's private manifest to the Admiralty rather than printing it. The evidence names the men who were reported drowned and records payments for their delivery to Blackwater Reach."
+            goto finished
+        label destroyed
+            `There is no printed account and no sworn statement. Nell gives you the ash from the stove in a folded scrap of paper. Jonas may never know what became of his evidence. You have prevented the page from being used against him, but you have also left the men in the ledger without a public record.`
+            log "I chose to destroy the Cinder Gull's copied manifest. The evidence against Rafe Sloane and the Blackwater Reach factor is gone."
+        label finished
+            `Nell pays you for the passage and the risk. As you leave the print room, she says that a story does not end when the ink dries. It ends when the people named in it can stand in the same harbour as everyone else and be counted.`

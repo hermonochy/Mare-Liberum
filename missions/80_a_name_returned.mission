@@ -1,0 +1,24 @@
+mission "A Name Returned"
+    category "ambient"
+    ambient true
+    offer_at "port"
+    offer_expression "docked_port == 'Port Royal' and visits('Port Royal') > 1 and (flag('hidden_passenger_public') == true or flag('hidden_passenger_official') == true) and mission('a_name_returned') == 'available'"
+    priority 2
+    speaker offer "A broadsheet seller"
+    on offer
+        conversation
+            branch public
+                has "hidden_passenger_public"
+            branch official
+                has "hidden_passenger_official"
+            label public
+                `A boy selling broadsheets on the Port Royal quay calls out that the Cinder Gull's captain has been named in a printed account of false shipwreck reports and illegal deliveries to Blackwater Reach. The story has travelled farther than Nell Pike expected. Two of the three sailors listed as drowned have been found alive. The third is still missing.`
+                `At the bottom of the page is a short note in a different hand: Jonas Vale has given a statement and will answer for the entries he altered. He has not been cleared, but he is no longer the only person expected to answer questions.`
+                log "On a later visit to Port Royal I saw Nell Pike's account in circulation. Two of the sailors recorded as drowned had been found alive, and Jonas Vale had given a statement about the false manifests."
+                goto epilogue_end
+            label official
+                `A clerk at the harbour office has pinned a notice to the door. The Admiralty has acknowledged receipt of Nell Pike's sworn copy and ordered the Cinder Gull's old accounts preserved. No charges have been announced, but the clerk says the matter can no longer be dismissed as a rumour.`
+                `A smaller note has been added beneath the official seal: Jonas Vale is being held as a witness, not yet as a convicted man. He has agreed to give a full account of the entries he altered.`
+                log "On a later visit to Port Royal I learned that the Admiralty had registered Nell Pike's sworn copy of the Cinder Gull's manifest. Jonas Vale was being held as a witness while the false accounts were investigated."
+            label epilogue_end
+                `The notice is taken down by the evening watch, but several copies have already been carried inland. Whatever comes of the inquiry, the names in the ledger are now part of the record.`

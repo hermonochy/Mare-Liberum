@@ -5,7 +5,7 @@ from .mission_system import BranchNode, ChoiceNode, CommandNode, GotoNode, Label
 
 
 class Conversation:
-    def __init__(self, game, mission, nodes, on_end=None):
+    def __init__(self, game, mission, nodes, on_end=None, section_name=""):
         self.game = game
         self.mission = mission
         self.nodes = []
@@ -14,6 +14,7 @@ class Conversation:
         self.current = None
         self.selected = 0
         self.on_end = on_end
+        self.section_name = section_name
         self.ended = False
         self.flatten(nodes)
         self.advance()
@@ -55,12 +56,21 @@ class Conversation:
             return True
         if node.command in {"close", "launch", "decline", "defer", "depart", "flee"}:
             mission = self.mission
-            if node.command == "decline":
-                self.game.toast_message("The offer remains open. Fair winds, captain.", 3.2)
-            if node.command == "defer" and mission is not None:
+            is_offer = mission is not None and self.section_name == "offer"
+            if node.command == "decline" and is_offer:
+                self.game.decline_mission_offer(mission)
+                if getattr(mission, "repeatable", False):
+                    self.game.toast_message(f"Declined: {mission.name}. It may be offered again later.", 4.0)
+                else:
+                    self.game.toast_message(f"Declined: {mission.name}. This offer will not return.", 4.0)
+            if node.command == "defer" and is_offer:
+                if self.on_end is not None:
+                    self.game.set_world_flag(f"mission_deferred:{mission.mission_id}", True)
+                self.game.toast_message(f"Deferred: {mission.name}. The offer may return later.", 4.0)
+            if node.command == "close" and is_offer and self.on_end is not None:
                 self.game.set_world_flag(f"mission_deferred:{mission.mission_id}", True)
             self.finish()
-            if mission is not None and node.command in {"decline", "defer"} and mission.sections.get(node.command):
+            if is_offer and node.command in {"decline", "defer"} and mission.sections.get(node.command):
                 self.game.start_conversation(mission, node.command)
             return True
         if node.command == "abort_mission":

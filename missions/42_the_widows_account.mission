@@ -3,6 +3,8 @@ mission "The Widow's Account"
     name "The Widow's Account"
     description "Deliver a sealed account book to a merchant widow in Nueva Esperanza."
     source "Port Royal"
+    offer_at "port"
+    offer_expression "docked and docked_port == 'Port Royal' and mission('42') == 'available'"
     destination "Nueva Esperanza"
     reward 330
     speaker offer "Mrs. Eliza Crow"

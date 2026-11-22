@@ -132,6 +132,8 @@ Conversation commands include `accept`, `decline`, `defer`, `close`, `launch`, `
 
 Mission sections `on offer`, `on accept`, `on decline`, `on defer`, `on abort`, `on visit`, `on waypoint_N`, `on waypoint`, `on stopover`, `on enter`, `on depart`, `on leave`, `on kill`, `on provoke`, `on encounter`, `on timeup`, `on complete`, and `on fail` can contain dialogue and actions. `on enter` runs when the player makes port; `on depart` (or `on leave` as a fallback) runs when casting off; `on stopover` runs after a required route stop; `on kill` runs after a mission target is sunk; `on provoke` runs when player fire turns a previously neutral vessel or pirate into a hostile; `on encounter` runs the first time a living traffic or pirate vessel comes within encounter range during the active mission; and `on timeup` runs instead of `on fail` when a deadline expires (falling back to `on fail` if absent).
 
+Offer outcomes are distinct. `decline` permanently records a non-repeatable mission as declined, removing it from future automatic offers and the special-jobs list. A mission declared `repeatable true` can be offered again after a decline, subject to its cooldown and trigger limit. `defer` leaves the mission available and schedules another offer after its cooldown. Closing an automatic offer without choosing accept or decline is treated as a defer; closing a regular special-job conversation simply leaves the job available in the ledger.
+
 ## World events
 
 An event is a `.mission` file with an `event` trigger expression. It is loaded by the same mission loader but is not offered as a contract.

@@ -23,12 +23,22 @@ class MissionMixin:
     def mission_state(self, mission):
         return self.mission_states.get(mission.mission_id, "available")
 
+    def decline_mission_offer(self, mission):
+        if mission is None or self.active_mission_id == mission.mission_id:
+            return False
+        if getattr(mission, "repeatable", False):
+            self.add_journal(f"Declined offer: {mission.name}. This offer may return later.")
+            return True
+        self.mission_states[mission.mission_id] = "declined"
+        self.add_journal(f"Declined: {mission.name}. This offer will not be available again.")
+        return True
+
     def intro_mission_record(self):
         return next((mission for mission in self.missions if mission.category == "intro"), None)
 
     def intro_mission_completed(self):
         mission = self.intro_mission_record()
-        return mission is None or self.mission_state(mission) == "done"
+        return mission is None or self.mission_state(mission) in {"done", "declined"}
 
     def requirements_met(self, mission):
         for requirement in mission.requires_done:
@@ -67,7 +77,7 @@ class MissionMixin:
 
     def mission_is_visible(self, mission):
         intro = next((item for item in getattr(self, "missions", []) if getattr(item, "category", "main") == "intro"), None)
-        intro_done = intro is None or getattr(self, "mission_states", {}).get(intro.mission_id, "available") == "done"
+        intro_done = intro is None or getattr(self, "mission_states", {}).get(intro.mission_id, "available") in {"done", "declined"}
         if intro is not None and mission.mission_id != intro.mission_id and not intro_done:
             return False
         for expression in (getattr(mission, "show_expression", ""), getattr(mission, "display_expression", "")):
@@ -83,6 +93,7 @@ class MissionMixin:
             if mission.category not in {"intro", "ambient", "event"}
             and not mission.ambient
             and not mission.event_expression
+            and not getattr(mission, "offer_expression", "")
             and self.mission_state(mission) == "available"
             and (mission.source == self.docked_port or (mission.offer_at in {"anywhere", "port"} and not mission.source))
             and self.mission_offer_location_matches(mission)
@@ -362,7 +373,7 @@ class MissionMixin:
             return
         self.dialogue_speaker = mission.section_speakers.get(event, mission.speaker) if mission else "Harbourmaster"
         self.conversation = None
-        conversation = Conversation(self, mission, nodes, on_end)
+        conversation = Conversation(self, mission, nodes, on_end, event)
         if not conversation.ended:
             self.conversation = conversation
 
@@ -403,7 +414,7 @@ class MissionMixin:
             self.add_journal(f"A new lead: {lead}")
         self.dialogue_speaker = mission.section_speakers.get("complete", mission.speaker)
         self.conversation = None
-        conversation = Conversation(self, mission, nodes, on_end)
+        conversation = Conversation(self, mission, nodes, on_end, "complete")
         if not conversation.ended:
             self.conversation = conversation
 
@@ -416,13 +427,7 @@ class MissionMixin:
 
     def open_port_talk(self):
         available = self.available_missions_at_port()
-        intro = self.available_intro_mission_at_port()
         options = []
-        if intro:
-            options.append(OptionNode(
-                f"Special commission: {intro.name} — {intro.description}",
-                [CommandNode("intro_mission")],
-            ))
         for mission in available:
             route = " → ".join([mission.source] + [stop.port for stop in getattr(mission, "waypoints", [])] + [mission.destination])
             options.append(OptionNode(

@@ -15,7 +15,7 @@ class MissionEventsMixin:
                 "cooldown_remaining": 0.0,
             }
             for mission in self.missions
-            if getattr(mission, "ambient", False) or getattr(mission, "offer_at", "port") != "port"
+            if getattr(mission, "ambient", False) or getattr(mission, "offer_at", "port") != "port" or getattr(mission, "offer_expression", "")
         }
         self.dynamic_islands = []
         self.mission_event_states = {
@@ -214,13 +214,16 @@ class MissionEventsMixin:
             return
         candidates = sorted(
             (mission for mission in self.missions
-             if getattr(mission, "ambient", False) or getattr(mission, "offer_at", "port") != "port"),
+             if getattr(mission, "ambient", False) or getattr(mission, "offer_at", "port") != "port" or getattr(mission, "offer_expression", "")),
             key=lambda item: (-int(getattr(item, "priority", 0)), item.name),
         )
         for mission in candidates:
             state = self.ambient_mission_states.setdefault(mission.mission_id, {
                 "status": "waiting", "trigger_count": 0, "cooldown_remaining": 0.0
             })
+            if self.mission_state(mission) == "declined":
+                state["status"] = "completed"
+                continue
             if state["status"] == "active":
                 continue
             if state["cooldown_remaining"] > 0.0:
@@ -237,7 +240,7 @@ class MissionEventsMixin:
                 continue
             if not self.mission_offer_location_matches(mission):
                 continue
-            if not self.mission_is_visible(mission):
+            if not self.mission_is_visible(mission) or not self.requirements_met(mission):
                 continue
             if mission.source and self.docked_port and mission.source != self.docked_port and mission.offer_at == "port":
                 continue
@@ -257,6 +260,8 @@ class MissionEventsMixin:
                 if deferred:
                     current["status"] = "waiting"
                     current["cooldown_remaining"] = max(30.0, float(record.cooldown_seconds))
+                elif self.mission_state(record) == "declined":
+                    current["status"] = "completed"
                 elif self.mission_state(record) in {"active", "done"}:
                     current["status"] = "completed"
                 elif record.repeatable and (not record.max_triggers or current["trigger_count"] < record.max_triggers):
