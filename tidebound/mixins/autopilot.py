@@ -83,7 +83,6 @@ class AutopilotMixin:
         self.camera_follow = True
         self.autopilot_port_name = port.name
         self.autopilot_previous_oars = bool(self.oars_deployed)
-        self.autopilot_repath_timer = 0.0
         self.autopilot_course_heading = self.ship_heading
         self.autopilot_harbour_stage = "approach"
         self._navigation_route = []
@@ -97,7 +96,6 @@ class AutopilotMixin:
             return False
         previous_oars = getattr(self, "autopilot_previous_oars", None)
         self.autopilot_port_name = None
-        self.autopilot_repath_timer = 0.0
         self.autopilot_harbour_stage = None
         self._navigation_route = []
         self._navigation_repath_timer = 0.0
@@ -153,9 +151,7 @@ class AutopilotMixin:
         approach_distance = math.hypot(approach_point[0] - self.ship_x, approach_point[1] - self.ship_y)
         if getattr(self, "autopilot_harbour_stage", "approach") == "approach" and approach_distance <= 105.0:
             self.autopilot_harbour_stage = "enter"
-            self.autopilot_repath_timer = 0.0
-            self._navigation_repath_timer = 0.0
-            self._navigation_route = []
+            self.invalidate_navigation_route(self)
             self.toast_message(f"Harbour entrance ahead. The first mate is bringing her in through the breakwaters at {port.name}.", 3.5)
         if distance <= 88.0 and speed <= 48.0:
             self.cancel_port_autopilot(show_message=False, restore_oars=False)
@@ -163,36 +159,30 @@ class AutopilotMixin:
                 self.toast_message(f"Could not secure a berth at {port.name}. The helm is yours again.", 4.0)
             return {"docked": True}
 
-        navigation_speed = max(1.0, min(16.0, float(getattr(self, "simulation_speed", 1.0))))
-        self.autopilot_repath_timer = max(0.0, self.autopilot_repath_timer - dt / navigation_speed)
-        if self.autopilot_repath_timer <= 0.0:
-            route_target = approach_point if getattr(self, "autopilot_harbour_stage", "approach") == "approach" else (port.x, port.y)
-            self.autopilot_course_heading = self.autopilot_navigation_heading(port, route_target, dt)
-            self.autopilot_repath_timer = 0.78
+        route_target = approach_point if getattr(self, "autopilot_harbour_stage", "approach") == "approach" else (port.x, port.y)
+        self.autopilot_course_heading = self.autopilot_navigation_heading(port, route_target, dt)
         course_error = angle_difference(self.autopilot_course_heading, self.ship_heading)
         stats = self.player_ship_stats()
         turn_rate = (7.0 + min(speed, 170.0) * 0.19) * stats["turn"] * (1.0 + self.upgrades["rudder"] * 0.12)
         rudder = clamp(course_error / max(8.0, turn_rate * 1.35), -1.0, 1.0)
 
-        if distance > 760.0:
-            sail_target = 1.0
-        elif distance > 470.0:
-            sail_target = 0.84
-        elif distance > 260.0:
-            sail_target = 0.62
-        elif distance > 150.0:
-            sail_target = 0.25
-        else:
-            sail_target = 0.07
-        if abs(course_error) > 72.0:
-            sail_target = min(sail_target, 0.34)
-        elif abs(course_error) > 38.0:
-            sail_target = min(sail_target, 0.58)
+        sail_target = 1.0
+        harbour_stage = getattr(self, "autopilot_harbour_stage", "approach")
+        if harbour_stage == "enter":
+            if distance < 150.0:
+                sail_target = 0.34
+            elif distance < 300.0:
+                sail_target = 0.68
+        weather_name = getattr(self, "weather_name", "Clear")
+        wind_strength = float(getattr(self, "wind_strength", 0.0))
+        if weather_name == "Storm" and wind_strength >= 1.15:
+            sail_target = min(sail_target, 0.72)
+        elif weather_name == "Squall" and wind_strength >= 1.10:
+            sail_target = min(sail_target, 0.86)
         target_speed = clamp(distance * 0.27, 18.0, min(138.0, stats["speed"] * 0.88))
-        if speed > target_speed + 9.0:
-            sail_target = min(sail_target, 0.04 if distance < 260.0 else 0.32)
-        sail_rate = 0.88 if sail_target < self.sail_setting else 0.42
-        self.sail_setting += clamp(sail_target - self.sail_setting, -sail_rate * dt, sail_rate * dt)
+        sail_rate = 0.72 if sail_target < self.sail_setting else 0.48
+        if abs(sail_target - self.sail_setting) > 0.01:
+            self.sail_setting += clamp(sail_target - self.sail_setting, -sail_rate * dt, sail_rate * dt)
 
         angle_to_target = math.radians(self.autopilot_course_heading)
         wind_power = max(0.075, 0.5 + 0.5 * math.cos(angle_to_target - math.radians(self.wind_angle)))

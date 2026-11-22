@@ -17,7 +17,7 @@ class ControlsMixin:
         if multiplier not in (1, 2, 4, 8, 16):
             return
         self.requested_simulation_speed = float(multiplier)
-        if self.combat_speed_override_timer > 0.0 or self.player_under_attack():
+        if self.auto_slowdown_under_attack and (self.combat_speed_override_timer > 0.0 or self.player_under_attack()):
             self.simulation_speed = 1.0
             self.toast_message(f"Combat is slowing the simulation. {multiplier}× will resume when the danger passes.", 3.0)
         else:

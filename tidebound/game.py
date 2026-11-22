@@ -48,7 +48,6 @@ class Game(
         self.camera_drag_last = (0, 0)
         self.autopilot_port_name = None
         self.autopilot_previous_oars = None
-        self.autopilot_repath_timer = 0.0
         self.autopilot_course_heading = STARTING_SHIP_HEADING
         self.autopilot_last_port_click = None
         self.toast = "Port Royal. Set sail with the arrow keys, or use the oars when the wind turns against you."
@@ -444,10 +443,13 @@ class Game(
         elif not self.menu_mode and not getattr(self, "save_dialog_open", False):
             remaining_real = frame_dt
             while remaining_real > 1e-9:
-                under_attack = self.player_under_attack()
+                auto_combat_slowdown = bool(getattr(self, "auto_slowdown_under_attack", True))
+                under_attack = auto_combat_slowdown and self.player_under_attack()
                 if under_attack:
                     self.combat_speed_override_timer = 3.0
-                active_speed = 1.0 if self.combat_speed_override_timer > 0.0 else max(
+                elif not auto_combat_slowdown:
+                    self.combat_speed_override_timer = 0.0
+                active_speed = 1.0 if auto_combat_slowdown and self.combat_speed_override_timer > 0.0 else max(
                     1.0, min(16.0, float(self.requested_simulation_speed))
                 )
                 self.simulation_speed = active_speed
@@ -456,12 +458,15 @@ class Game(
                 self.update(simulation_step)
                 consumed_real = simulation_step / active_speed
                 remaining_real = max(0.0, remaining_real - consumed_real)
-                if self.player_under_attack():
+                if auto_combat_slowdown and self.player_under_attack():
                     self.combat_speed_override_timer = 3.0
                     self.simulation_speed = 1.0
-                elif self.combat_speed_override_timer > 0.0:
+                elif auto_combat_slowdown and self.combat_speed_override_timer > 0.0:
                     self.combat_speed_override_timer = max(0.0, self.combat_speed_override_timer - consumed_real)
                     self.simulation_speed = 1.0 if self.combat_speed_override_timer > 0.0 else self.requested_simulation_speed
+                elif not auto_combat_slowdown:
+                    self.combat_speed_override_timer = 0.0
+                    self.simulation_speed = self.requested_simulation_speed
         self.update_audio_frame(frame_dt)
 
     def run(self):

@@ -3,6 +3,10 @@ from ..common import *
 
 class VesselsMixin:
     def trigger_combat_speed_override(self, seconds=3.0):
+        if not getattr(self, "auto_slowdown_under_attack", True):
+            self.combat_speed_override_timer = 0.0
+            self.simulation_speed = float(getattr(self, "requested_simulation_speed", 1.0))
+            return
         self.combat_speed_override_timer = max(float(getattr(self, "combat_speed_override_timer", 0.0)), float(seconds))
         self.simulation_speed = 1.0
 
@@ -291,6 +295,8 @@ class VesselsMixin:
         self.ship_x, self.ship_y, self.ship_vx, self.ship_vy, collided = resolve_land_collision(
             self.ship_x, self.ship_y, self.ship_vx, self.ship_vy, ship_radius, self.collision_land_polygons()
         )
+        if collided and getattr(self, "autopilot_port_name", None):
+            self.invalidate_navigation_route(self)
         if collided and not getattr(self, "shore_warning", False):
             self.toast_message("Shore! The hull scrapes the shallows.", 1.7)
             self.shore_warning = True
@@ -475,9 +481,12 @@ class VesselsMixin:
             pirate.x += pirate.vx * dt
             pirate.y += pirate.vy * dt
             pirate_radius = SHIP_COLLISION_RADII.get(getattr(pirate, "ship_type", "Sloop"), 21.0)
-            pirate.x, pirate.y, pirate.vx, pirate.vy, _ = resolve_land_collision(
+            pirate.x, pirate.y, pirate.vx, pirate.vy, collided = resolve_land_collision(
                 pirate.x, pirate.y, pirate.vx, pirate.vy, pirate_radius, land_polygons
             )
+            if collided:
+                self.invalidate_navigation_route(pirate)
+                setattr(pirate, "_navigation_course_heading", None)
             self.apply_reef_damage(pirate, dt, kind="npc", ship_radius=SHIP_COLLISION_RADII.get(getattr(pirate, "ship_type", "Sloop"), 21.0))
             if pirate.dead:
                 continue
@@ -894,6 +903,7 @@ class VesselsMixin:
         self.mission_result_timer = max(0.0, self.mission_result_timer - dt)
         self.wind_angle = 24.0 + math.sin(self.world_time * 0.035) * 11.0
         self.wind_strength = 0.92 + math.sin(self.world_time * 0.06) * 0.08
+        self._weather_base_wind = self.wind_strength
         self.update_weather(dt)
         wind_override = getattr(self, "mission_wind_override", None)
         if wind_override:

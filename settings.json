@@ -1,5 +1,6 @@
 {
   "text_scale": 1.5,
   "effects_volume": 1.0,
-  "ambience_volume": 1.0
+  "ambience_volume": 1.0,
+  "auto_slowdown_under_attack": true
 }

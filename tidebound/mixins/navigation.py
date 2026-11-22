@@ -142,7 +142,7 @@ class NavigationMixin:
             if found is not None:
                 local_goal = found
 
-        margin = 1450.0 if expanded else 1050.0
+        margin = 2600.0 if expanded else 1450.0
         cell = 72.0 if distance < 900.0 else (96.0 if distance < 1850.0 else 126.0)
         min_x = min(start[0], local_goal[0]) - margin
         min_y = min(start[1], local_goal[1]) - margin
@@ -202,7 +202,7 @@ class NavigationMixin:
         cost_so_far = {start_node: 0.0}
         found = False
         expansions = 0
-        while frontier and expansions < 16000:
+        while frontier and expansions < 48000:
             _, current_cost, current = heapq.heappop(frontier)
             if current == goal_cell:
                 found = True
@@ -253,34 +253,55 @@ class NavigationMixin:
                 smoothed.append(local_goal)
         return smoothed
 
-    def _navigation_fallback_heading(self, x, y, desired_heading, clearance, lookahead=1500.0):
+    def _navigation_fallback_heading(self, x, y, desired_heading, clearance, lookahead=1500.0,
+                                     target_x=None, target_y=None, preferred_heading=None):
         obstacles = self.navigation_obstacles()
-        best_heading = desired_heading % 360.0
+        desired_heading %= 360.0
+        if target_x is None:
+            target_x = x + math.cos(math.radians(desired_heading)) * lookahead
+        if target_y is None:
+            target_y = y + math.sin(math.radians(desired_heading)) * lookahead
+        target_angle = math.atan2(target_y - y, target_x - x)
+        offsets = (0, -10, 10, -20, 20, -32, 32, -45, 45, -60, 60, -78, 78,
+                   -100, 100, -125, 125, -155, 155, 180)
+        best_heading = desired_heading
         best_score = float("inf")
-        offsets = (0, -15, 15, -30, 30, -45, 45, -60, 60, -78, 78, -100, 100, -125, 125, -155, 155, 180)
+        sample_step = max(46.0, min(76.0, clearance * 0.52))
         for offset in offsets:
             heading = (desired_heading + offset) % 360.0
             angle = math.radians(heading)
-            obstruction = 0.0
-            sample_step = max(48.0, min(88.0, clearance * 0.65))
-            travelled = sample_step
-            while travelled < lookahead:
-                px = x + math.cos(angle) * travelled
-                py = y + math.sin(angle) * travelled
+            travelled = 0.0
+            while travelled + sample_step <= lookahead:
+                next_distance = travelled + sample_step
+                px = x + math.cos(angle) * next_distance
+                py = y + math.sin(angle) * next_distance
                 if not self._navigation_point_clear(px, py, clearance, obstacles):
-                    obstruction = 1350.0 + (lookahead - travelled) * 1.6
                     break
-                travelled += sample_step
-            if obstruction == 0.0:
-                px = x + math.cos(angle) * lookahead
-                py = y + math.sin(angle) * lookahead
-                if not self._navigation_point_clear(px, py, clearance, obstacles):
-                    obstruction = 1350.0
-            score = abs(offset) * 2.0 + obstruction
+                travelled = next_distance
+            end_x = x + math.cos(angle) * travelled
+            end_y = y + math.sin(angle) * travelled
+            progress = (end_x - x) * math.cos(target_angle) + (end_y - y) * math.sin(target_angle)
+            obstruction_cost = (lookahead - travelled) * 3.2
+            progress_cost = max(0.0, lookahead - progress) * 0.72
+            turn_cost = abs(offset) * 1.55
+            continuity_cost = 0.0
+            if preferred_heading is not None:
+                continuity_cost = abs(angle_difference(heading, preferred_heading)) * 1.05
+            score = obstruction_cost + progress_cost + turn_cost + continuity_cost
             if score < best_score:
                 best_score = score
                 best_heading = heading
         return best_heading
+
+    def invalidate_navigation_route(self, vessel):
+        setattr(vessel, "_navigation_route", [])
+        setattr(vessel, "_navigation_route_failed", False)
+        setattr(vessel, "_navigation_goal", None)
+        setattr(vessel, "_navigation_repath_timer", 0.0)
+        setattr(vessel, "_navigation_progress_target", None)
+        setattr(vessel, "_navigation_progress_distance", float("inf"))
+        setattr(vessel, "_navigation_progress_timer", 0.0)
+        setattr(vessel, "_navigation_fallback_course", None)
 
     def navigation_heading_for_vessel(self, vessel, target_x, target_y, dt, clearance=90.0,
                                       horizon=2700.0, repath_interval=1.7):
@@ -295,49 +316,109 @@ class NavigationMixin:
         simulation_speed = max(1.0, min(16.0, float(getattr(self, "simulation_speed", 1.0))))
         timer = max(0.0, float(getattr(vessel, "_navigation_repath_timer", 0.0)) - max(0.0, dt) / simulation_speed)
         last_goal = getattr(vessel, "_navigation_goal", None)
-        goal_changed = (last_goal is None or math.hypot(target_x - last_goal[0], target_y - last_goal[1]) > 260.0)
+        course_mode = bool(getattr(vessel, "_navigation_course_mode", False))
+        goal_threshold = 520.0 if course_mode else 260.0
+        setattr(vessel, "_navigation_course_mode", False)
+        goal_changed = (last_goal is None or math.hypot(target_x - last_goal[0], target_y - last_goal[1]) > goal_threshold)
         route = list(getattr(vessel, "_navigation_route", []))
         route_failed = bool(getattr(vessel, "_navigation_route_failed", False))
         clearance = max(38.0, float(clearance))
-        while route and math.hypot(route[0][0] - x, route[0][1] - y) < max(78.0, clearance * 0.82):
-            route.pop(0)
+        last_position = getattr(vessel, "_navigation_last_position", (x, y))
+        previous_x, previous_y = float(last_position[0]), float(last_position[1])
+        while route:
+            waypoint_x, waypoint_y = route[0]
+            waypoint_distance = math.hypot(waypoint_x - x, waypoint_y - y)
+            segment_x = waypoint_x - previous_x
+            segment_y = waypoint_y - previous_y
+            segment_length_sq = segment_x * segment_x + segment_y * segment_y
+            passed = False
+            if segment_length_sq > 16.0:
+                travelled = (x - previous_x) * segment_x + (y - previous_y) * segment_y
+                cross_track = abs((x - previous_x) * segment_y - (y - previous_y) * segment_x) / math.sqrt(segment_length_sq)
+                passed = travelled >= segment_length_sq and cross_track <= max(190.0, clearance * 1.8)
+            if waypoint_distance <= max(66.0, clearance * 0.72) or passed:
+                route.pop(0)
+            else:
+                break
 
-        progress_position = getattr(vessel, "_navigation_progress_position", (x, y))
-        progress_timer = float(getattr(vessel, "_navigation_progress_timer", 0.0)) + max(0.0, dt)
-        if math.hypot(x - progress_position[0], y - progress_position[1]) >= 34.0:
-            progress_position = (x, y)
+        progress_target = route[0] if route else (target_x, target_y)
+        progress_distance = math.hypot(progress_target[0] - x, progress_target[1] - y)
+        previous_progress_target = getattr(vessel, "_navigation_progress_target", None)
+        progress_best = float(getattr(vessel, "_navigation_progress_distance", float("inf")))
+        progress_timer = float(getattr(vessel, "_navigation_progress_timer", 0.0))
+        if (goal_changed or previous_progress_target is None
+                or math.hypot(progress_target[0] - previous_progress_target[0],
+                              progress_target[1] - previous_progress_target[1]) > 36.0):
+            progress_best = progress_distance
             progress_timer = 0.0
-        stuck = progress_timer >= 5.0 and distance > 260.0
+        elif progress_distance < progress_best - max(9.0, clearance * 0.055):
+            progress_best = progress_distance
+            progress_timer = 0.0
+        else:
+            progress_timer += max(0.0, dt)
+        stuck = progress_timer >= 7.0 and distance > 240.0
+
         if goal_changed or timer <= 0.0 or (not route and not route_failed) or stuck:
-            plan_horizon = min(max(950.0, horizon + (650.0 if stuck else 0.0)), max(950.0, distance))
+            plan_horizon = min(max(1050.0, horizon + (1900.0 if stuck else 0.0)), max(1050.0, distance))
             route = self._navigation_plan((x, y), (target_x, target_y), clearance, plan_horizon, expanded=stuck)
-            if route is None and not stuck:
-                route = self._navigation_plan((x, y), (target_x, target_y), clearance, plan_horizon, expanded=True)
+            if route is None:
+                expanded_horizon = min(max(plan_horizon + 1700.0, 4800.0), max(1050.0, distance))
+                route = self._navigation_plan((x, y), (target_x, target_y), clearance, expanded_horizon, expanded=True)
             route_failed = not route
             if route is None:
                 route = []
-            timer = max(0.55, repath_interval * (0.55 if stuck else 1.0))
+            if route_failed:
+                previous_fallback = getattr(vessel, "_navigation_fallback_course", None)
+                fallback_heading = math.degrees(math.atan2(target_y - y, target_x - x)) % 360.0
+                fallback_heading = self._navigation_fallback_heading(
+                    x, y, fallback_heading, clearance, lookahead=min(2400.0, max(700.0, distance)),
+                    target_x=target_x, target_y=target_y, preferred_heading=previous_fallback,
+                )
+                setattr(vessel, "_navigation_fallback_course", fallback_heading)
+            else:
+                setattr(vessel, "_navigation_fallback_course", None)
+            timer = max(0.72, repath_interval * (0.52 if stuck else 1.0))
             if stuck:
-                progress_position = (x, y)
                 progress_timer = 0.0
+            progress_target = route[0] if route else (target_x, target_y)
+            progress_distance = math.hypot(progress_target[0] - x, progress_target[1] - y)
+            target_shift = (previous_progress_target is None or
+                            math.hypot(progress_target[0] - previous_progress_target[0],
+                                       progress_target[1] - previous_progress_target[1]) > max(220.0, clearance * 1.4))
+            if stuck or goal_changed or target_shift:
+                progress_timer = 0.0
+                progress_best = progress_distance
+            else:
+                progress_best = min(progress_best, progress_distance)
+
         setattr(vessel, "_navigation_route", route)
         setattr(vessel, "_navigation_route_failed", route_failed)
         setattr(vessel, "_navigation_goal", (target_x, target_y))
         setattr(vessel, "_navigation_repath_timer", timer)
-        setattr(vessel, "_navigation_progress_position", progress_position)
+        setattr(vessel, "_navigation_progress_target", progress_target)
+        setattr(vessel, "_navigation_progress_distance", progress_best)
         setattr(vessel, "_navigation_progress_timer", progress_timer)
+        setattr(vessel, "_navigation_last_position", (x, y))
 
         if route:
             waypoint_x, waypoint_y = route[0]
             return math.degrees(math.atan2(waypoint_y - y, waypoint_x - x)) % 360.0
-        desired = math.degrees(math.atan2(target_y - y, target_x - x)) % 360.0
-        return self._navigation_fallback_heading(x, y, desired, clearance, lookahead=min(1650.0, distance))
+        if route_failed:
+            fallback_heading = getattr(vessel, "_navigation_fallback_course", None)
+            if fallback_heading is not None:
+                return float(fallback_heading) % 360.0
+        return math.degrees(math.atan2(target_y - y, target_x - x)) % 360.0
 
     def navigation_heading_for_course(self, vessel, desired_heading, dt, clearance=90.0,
                                       horizon=1900.0, repath_interval=1.8):
         x = float(vessel.x if vessel is not self else self.ship_x)
         y = float(vessel.y if vessel is not self else self.ship_y)
-        angle = math.radians(desired_heading)
+        previous_course = getattr(vessel, "_navigation_course_heading", None)
+        if previous_course is None or abs(angle_difference(desired_heading, previous_course)) >= 18.0:
+            previous_course = float(desired_heading) % 360.0
+            setattr(vessel, "_navigation_course_heading", previous_course)
+        setattr(vessel, "_navigation_course_mode", True)
+        angle = math.radians(previous_course)
         target_x = x + math.cos(angle) * horizon
         target_y = y + math.sin(angle) * horizon
         return self.navigation_heading_for_vessel(

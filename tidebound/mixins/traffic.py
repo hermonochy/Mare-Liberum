@@ -543,15 +543,23 @@ class TrafficMixin:
         bearing = math.degrees(math.atan2(aim_y, aim_x))
         port_alignment = abs(angle_difference((attacker.heading - 90.0) % 360.0, bearing))
         starboard_alignment = abs(angle_difference((attacker.heading + 90.0) % 360.0, bearing))
-        if min(port_alignment, starboard_alignment) > 42.0:
+        pirate_gunnery = isinstance(attacker, PirateShip)
+        if min(port_alignment, starboard_alignment) > (34.0 if pirate_gunnery else 38.0):
             return False
 
         side = -1.0 if port_alignment <= starboard_alignment else 1.0
         forward = math.radians(attacker.heading)
         broadside = forward + side * math.pi / 2.0
         shot_count = max(1, int(shot_count))
-        volley_error = math.radians(self.rng.gauss(0.0, 2.1 / max(0.84, ship_aim_quality(quality))))
-        damage = float(profile["damage"]) * ship_damage_quality(quality)
+        weather = getattr(self, "weather_name", "Clear")
+        sea_penalty = float(self.WEATHER_PROFILES.get(weather, {}).get("sea", 0.12)) * 1.7
+        target_speed = math.hypot(target_vx, target_vy)
+        range_penalty = clamp(distance / max(1.0, range_limit), 0.0, 1.0) * 3.8
+        motion_penalty = clamp(target_speed / 100.0, 0.0, 1.5) * 1.25
+        base_dispersion = (6.0 if pirate_gunnery else 4.0) + range_penalty + motion_penalty + sea_penalty
+        base_dispersion /= max(0.78, ship_aim_quality(quality))
+        volley_error = math.radians(self.rng.gauss(0.0, base_dispersion * 0.70))
+        damage = float(profile["damage"]) * ship_damage_quality(quality) * (0.84 if pirate_gunnery else 1.0)
         if target is self:
             self.trigger_combat_speed_override()
         for index in range(shot_count):
@@ -559,7 +567,11 @@ class TrafficMixin:
             spread = (index - (shot_count - 1) / 2.0) * 0.012
             muzzle_x = attacker.x + math.cos(forward) * offset + math.cos(broadside) * CANNON_MUZZLE_OFFSET
             muzzle_y = attacker.y + math.sin(forward) * offset + math.sin(broadside) * CANNON_MUZZLE_OFFSET
-            aim = math.atan2(aim_y + attacker.y - muzzle_y, aim_x + attacker.x - muzzle_x) + volley_error + spread
+            shot_error = math.radians(self.rng.gauss(0.0, base_dispersion * 0.72))
+            target_angle = math.atan2(aim_y + attacker.y - muzzle_y, aim_x + attacker.x - muzzle_x)
+            traverse_limit = 16.0 if pirate_gunnery else 19.0
+            traverse = clamp(angle_difference(math.degrees(broadside), math.degrees(target_angle)), -traverse_limit, traverse_limit)
+            aim = broadside + math.radians(traverse) + volley_error + shot_error + spread
             self.projectiles.append(Cannonball(
                 muzzle_x, muzzle_y,
                 math.cos(aim) * projectile_speed + attacker.vx * 0.12,
@@ -588,7 +600,7 @@ class TrafficMixin:
             if target is None:
                 continue
             is_event_ship = bool(getattr(pirate, "event_id", ""))
-            pirate_shots = max(3, min(10, int(getattr(pirate, "gun_count", 3))))
+            pirate_shots = max(2, min(8, int(round(getattr(pirate, "gun_count", 3) * 0.72))))
             projectile_owner = "event_pirate" if is_event_ship else "npc_pirate"
             if pirate.cooldown <= 0.0 and self.fire_npc_broadside(
                     pirate, target, projectile_owner, shot_count=pirate_shots):
@@ -780,6 +792,8 @@ class TrafficMixin:
                 ship.heading = (old_heading + self.rng.choice([-1, 1]) * self.rng.uniform(48.0, 82.0)) % 360.0
                 ship.vx *= 0.42
                 ship.vy *= 0.42
+                self.invalidate_navigation_route(ship)
+                setattr(ship, "_navigation_course_heading", None)
             self.apply_reef_damage(ship, dt, kind="npc", ship_radius=SHIP_COLLISION_RADII.get(ship.ship_type, 32.0))
 
     def _ship_collision_bodies(self):

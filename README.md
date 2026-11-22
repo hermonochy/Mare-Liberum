@@ -47,7 +47,7 @@ python main.py
 
 On systems where Python is invoked as `python3`, use `python3 main.py` instead.
 
-The main menu lets you begin a new voyage, load a saved voyage, adjust display and sound settings, open the Captain's Guide, or quit.
+The main menu lets you begin a new voyage, load a saved voyage, adjust gameplay, display and sound settings, open the Captain's Guide, or quit.
 
 ## Your first voyage
 
@@ -65,9 +65,9 @@ The compass points towards your current story objective or, when you have no act
 
 Approach a harbour slowly and press **E** to take the nearest available berth. The nine quay slots are shared with visiting ships; no berth is permanently reserved for the player. If the harbour is full, wait for a vessel to leave and try again. Docking opens the port services screen automatically. Choose **Depart** to cast off; press **Esc** to close the screen and **E** to reopen it while still berthed.
 
-Watch for reefs. Nine shoals of varied sizes are scattered through the navigable channels; their warning areas are marked in translucent red on the chart and in the world. Crossing a reef damages the hull, with greater danger at speed. The first-mate autopilot and NPC navigation plot courses around island shores, reefs, harbour breakwaters, quay walls and piers rather than repeatedly trying to sail through them. Passing traffic gives the flagship more room and yields to avoid pinning it against the coast or blocking a harbour exit.
+Watch for reefs. Nine shoals of varied sizes are scattered through the navigable channels; their warning areas are marked in translucent red on the chart and in the world. Crossing a reef damages the hull, with greater danger at speed. The first-mate autopilot and NPC navigation plot courses around island shores, reefs, harbour breakwaters, quay walls and piers rather than repeatedly trying to sail through them. The first mate normally keeps all sails set during open-water passages, only reducing sail for severe weather or the final harbour approach. Passing traffic gives the flagship more room and yields to avoid pinning it against the coast or blocking a harbour exit.
 
-When an enemy targets your flagship or fires on it, the simulation automatically drops to **1×** so you have time to react. Your chosen speed resumes after the danger has passed.
+When an enemy targets your flagship or fires on it, the simulation can automatically drop to **1×** so you have time to react. This behaviour can be switched off in **Game Settings**; when disabled, your chosen speed is maintained during combat.
 
 ### Ports, people and local work
 
@@ -123,7 +123,7 @@ The journal, opened with **J**, records story leads, discoveries and important e
 | --- | --- |
 | Set sails / reduce sail | **Up / Down arrow** |
 | Steer | **Left / Right arrow** |
-| Simulation speed | Press **+** to increase and **−** to decrease through **1×, 2×, 4×, 8×, 16×**; or click a speed button in the HUD. Automatically drops to 1× under attack |
+| Simulation speed | Press **+** to increase and **−** to decrease through **1×, 2×, 4×, 8×, 16×**; or click a speed button in the HUD. Automatic combat slow-down can be enabled or disabled in Game Settings |
 | Deploy / stow oars | **O** |
 | Fire port / starboard cannons | Hold **A / D** |
 | Fire bow / stern chasers (when fitted, at sea) | **W / S** |
@@ -167,7 +167,7 @@ The included `black_armada.mission` triggers when the player has more than ten l
 
 ## Settings
 
-Open **Text & Display Settings** from the main menu or pause menu to adjust text size, sound effects and sea ambience. The preferences are saved automatically and apply the next time you play. Sound can be disabled or reduced independently for effects and ambience.
+Open **Game Settings** from the main menu or pause menu to adjust text size, sound effects, sea ambience and whether combat automatically reduces simulation speed to 1×. The preferences are saved automatically and apply the next time you play. Sound can be disabled or reduced independently for effects and ambience.
 
 The Captain's Guide is available from the main menu and pause menu. It contains a shorter in-game reference for sailing, combat, charts, discoveries and harbour life.
 

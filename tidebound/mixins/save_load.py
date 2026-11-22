@@ -15,12 +15,14 @@ class SaveLoadMixin:
         self.text_scale = DEFAULT_TEXT_SCALE
         self.effects_volume = DEFAULT_EFFECTS_VOLUME
         self.ambience_volume = DEFAULT_AMBIENCE_VOLUME
+        self.auto_slowdown_under_attack = True
         path = self.settings_path()
         try:
             settings = json.loads(path.read_text(encoding="utf-8"))
             self.text_scale = max(MIN_TEXT_SCALE, min(MAX_TEXT_SCALE, float(settings.get("text_scale", DEFAULT_TEXT_SCALE))))
             self.effects_volume = max(0.0, min(1.0, float(settings.get("effects_volume", DEFAULT_EFFECTS_VOLUME))))
             self.ambience_volume = max(0.0, min(1.0, float(settings.get("ambience_volume", DEFAULT_AMBIENCE_VOLUME))))
+            self.auto_slowdown_under_attack = bool(settings.get("auto_slowdown_under_attack", True))
         except (OSError, ValueError, TypeError, json.JSONDecodeError):
             # A missing or malformed preference file should never stop a voyage.
             pass
@@ -31,6 +33,7 @@ class SaveLoadMixin:
             "text_scale": round(self.text_scale, 2),
             "effects_volume": round(self.effects_volume, 2),
             "ambience_volume": round(self.ambience_volume, 2),
+            "auto_slowdown_under_attack": bool(self.auto_slowdown_under_attack),
         }
         try:
             temporary = path.with_suffix(path.suffix + ".tmp")
@@ -73,6 +76,9 @@ class SaveLoadMixin:
         self.text_scale = DEFAULT_TEXT_SCALE
         self.effects_volume = DEFAULT_EFFECTS_VOLUME
         self.ambience_volume = DEFAULT_AMBIENCE_VOLUME
+        self.auto_slowdown_under_attack = True
+        self.combat_speed_override_timer = 3.0 if self.player_under_attack() else 0.0
+        self.simulation_speed = 1.0 if self.combat_speed_override_timer > 0.0 else self.requested_simulation_speed
         self.apply_text_scale()
         self.apply_audio_settings()
         self.save_user_settings()
@@ -583,11 +589,11 @@ class SaveLoadMixin:
         if self.save_dialog_open:
             return False
         if self.menu_mode == "main":
-            options = ["New Voyage", "Load Voyage", "Captain's Guide", "Text & Sound Settings", "Quit"]
+            options = ["New Voyage", "Load Voyage", "Captain's Guide", "Game Settings", "Quit"]
         elif self.menu_mode == "settings":
             options = self.settings_menu_options()
         elif self.menu_mode == "pause":
-            options = ["Resume Sailing", "Save Voyage", "Load Voyage", "Captain's Guide", "Text & Sound Settings", "Main Menu", "Quit"]
+            options = ["Resume Sailing", "Save Voyage", "Load Voyage", "Captain's Guide", "Game Settings", "Main Menu", "Quit"]
         elif self.menu_mode == "game_over":
             options = ["Load Last Save", "Choose a Save", "Return to Main Menu", "Quit"]
         elif self.menu_mode == "load":
@@ -696,11 +702,11 @@ class SaveLoadMixin:
             return
 
         if self.menu_mode == "main":
-            options = ["New Voyage", "Load Voyage", "Captain's Guide", "Text & Sound Settings", "Quit"]
+            options = ["New Voyage", "Load Voyage", "Captain's Guide", "Game Settings", "Quit"]
         elif self.menu_mode == "settings":
             options = self.settings_menu_options()
         elif self.menu_mode == "pause":
-            options = ["Resume Sailing", "Save Voyage", "Load Voyage", "Captain's Guide", "Text & Sound Settings", "Main Menu", "Quit"]
+            options = ["Resume Sailing", "Save Voyage", "Load Voyage", "Captain's Guide", "Game Settings", "Main Menu", "Quit"]
         elif self.menu_mode == "load":
             options = self.save_files()
             if key == pygame.K_ESCAPE:
@@ -735,6 +741,8 @@ class SaveLoadMixin:
                 choice = options[self.menu_selection]
                 if self.menu_selection in (0, 1, 2):
                     self.adjust_selected_setting(0.05)
+                elif self.menu_selection == 3:
+                    self.set_auto_combat_slowdown(not self.auto_slowdown_under_attack)
                 elif choice == "Reset defaults":
                     self.reset_user_settings()
                 elif choice == "Back":
@@ -758,7 +766,7 @@ class SaveLoadMixin:
                     self.open_load_menu("main")
                 elif choice == "Captain's Guide":
                     self.open_guide("main")
-                elif choice == "Text & Sound Settings":
+                elif choice == "Game Settings":
                     self.open_settings("main")
                 else:
                     self.running = False
@@ -771,7 +779,7 @@ class SaveLoadMixin:
                     self.open_load_menu("pause")
                 elif choice == "Captain's Guide":
                     self.open_guide("pause")
-                elif choice == "Text & Sound Settings":
+                elif choice == "Game Settings":
                     self.open_settings("pause")
                 elif choice == "Main Menu":
                     self.menu_mode = "main"
@@ -784,6 +792,7 @@ class SaveLoadMixin:
             f"Text size: {round(self.text_scale * 100)}%",
             f"Sound effects: {round(self.effects_volume * 100)}%",
             f"Sea ambience: {round(self.ambience_volume * 100)}%",
+            f"Automatically reduce speed under attack: {'On' if self.auto_slowdown_under_attack else 'Off'}",
             "Reset defaults",
             "Back",
         ]
@@ -795,6 +804,21 @@ class SaveLoadMixin:
             self.adjust_audio_volume("effects", amount)
         elif self.menu_selection == 2:
             self.adjust_audio_volume("ambience", amount)
+        elif self.menu_selection == 3:
+            self.set_auto_combat_slowdown(amount > 0)
+
+    def set_auto_combat_slowdown(self, enabled):
+        self.auto_slowdown_under_attack = bool(enabled)
+        if not self.auto_slowdown_under_attack:
+            self.combat_speed_override_timer = 0.0
+            self.simulation_speed = float(self.requested_simulation_speed)
+            self.toast_message("Automatic combat slow-down disabled.", 2.8)
+        else:
+            if self.player_under_attack():
+                self.combat_speed_override_timer = 3.0
+                self.simulation_speed = 1.0
+            self.toast_message("Automatic combat slow-down enabled.", 2.8)
+        self.save_user_settings()
 
     def open_settings(self, return_mode="main"):
         self.settings_return_mode = return_mode
@@ -849,17 +873,17 @@ class SaveLoadMixin:
 
     def draw_main_menu(self):
         self.draw_menu_panel("MARE LIBERUM", "A Caribbean life under sail", 
-                             ["New Voyage", "Load Voyage", "Captain's Guide", "Text & Sound Settings", "Quit"],
+                             ["New Voyage", "Load Voyage", "Captain's Guide", "Game Settings", "Quit"],
                              selected=self.menu_selection, footer="Up / Down: choose    Enter: select")
 
     def draw_settings_menu(self):
-        self.draw_menu_panel("TEXT & SOUND", "Choose comfortable text and sound levels. Changes are saved automatically.",
+        self.draw_menu_panel("GAME SETTINGS", "Adjust gameplay, text and sound preferences. Changes are saved automatically.",
                              self.settings_menu_options(), selected=self.menu_selection,
-                             footer="Select a level; use Left / Right or click either side of its row    Esc: back")
+                             footer="Left / Right adjusts settings and toggles options    Enter: toggle    Esc: back")
 
     def draw_pause_menu(self):
         self.draw_menu_panel("PAUSED", "The sea can wait a moment, captain.",
-                             ["Resume Sailing", "Save Voyage", "Load Voyage", "Captain's Guide", "Text & Sound Settings", "Main Menu", "Quit"],
+                             ["Resume Sailing", "Save Voyage", "Load Voyage", "Captain's Guide", "Game Settings", "Main Menu", "Quit"],
                              selected=self.menu_selection, footer="Esc / F9: resume    Enter: select")
 
     def draw_guide_menu(self):

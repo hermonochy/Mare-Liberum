@@ -716,6 +716,7 @@ class RenderingMixin:
         self.draw_floating_debris()
         self.draw_cannon_smoke()
         self.draw_cannonballs()
+        self.draw_weather_effects()
 
     def draw_navigation_compass(self):
         target = self.navigation_target()
@@ -788,8 +789,13 @@ class RenderingMixin:
         self.screen.blit(fleet_line, (panel.x + 16, panel.y + 171))
         cargo_text = fit_text_surface(self.tiny_font, f"Cargo: {self.cargo_load():.1f} / {self.cargo_capacity():.0f} units", (255, 236, 193), panel.width - 32, 22)
         self.screen.blit(cargo_text, (panel.x + 16, panel.y + 194))
-        speed_label_text = "UNDER ATTACK  ·  SPEED AUTO-REDUCED TO 1×" if self.combat_speed_override_timer > 0.0 else "SIMULATION SPEED  ·  +/- KEYS"
-        speed_label = fit_text_surface(self.tiny_font, speed_label_text, (255, 175, 130) if self.combat_speed_override_timer > 0.0 else (255, 221, 166), panel.width - 32, 18)
+        if self.combat_speed_override_timer > 0.0 and self.auto_slowdown_under_attack:
+            speed_label_text = "UNDER ATTACK  ·  SPEED AUTO-REDUCED TO 1×"
+            speed_label_color = (255, 175, 130)
+        else:
+            speed_label_text = f"ATTACK SLOW-DOWN: {'ON' if self.auto_slowdown_under_attack else 'OFF'}  ·  +/- KEYS"
+            speed_label_color = (255, 221, 166)
+        speed_label = fit_text_surface(self.tiny_font, speed_label_text, speed_label_color, panel.width - 32, 18)
         self.screen.blit(speed_label, (panel.x + 16, panel.y + 218))
         for button_index, (multiplier, button) in enumerate(self.simulation_speed_buttons(), start=1):
             selected = multiplier == self.simulation_speed
@@ -1267,7 +1273,7 @@ class RenderingMixin:
         self.screen.blit(heading, heading.get_rect(center=(box.centerx, box.y + 18)))
         pygame.draw.line(self.screen, (130, 95, 61), (box.x + 14, box.y + 39), (box.right - 14, box.y + 39), 1)
         lines = [
-            "Up / Down  Set / reef sails", "Left / Right  Steer", "1–5  Set 1× / 2× / 4× / 8× / 16×", "O  Deploy / stow oars",
+            "Up / Down  Set / reef sails", "Left / Right  Steer", "+ / −  Change simulation speed", "O  Deploy / stow oars",
             "Hold A / D  Port / starboard guns", "W / S  Bow / stern chasers",
             "E  Dock / cast off", "Q  Harbour office / jobs",
             "R  Interact / salvage / treasure", "B  Shipyard (in port)",

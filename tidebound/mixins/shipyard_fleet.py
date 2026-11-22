@@ -564,9 +564,11 @@ class ShipyardFleetMixin:
             escort.x += escort.vx * dt
             escort.y += escort.vy * dt
             escort_radius = SHIP_COLLISION_RADII.get(escort.ship_type, 21.0)
-            escort.x, escort.y, escort.vx, escort.vy, _ = resolve_land_collision(
+            escort.x, escort.y, escort.vx, escort.vy, collided = resolve_land_collision(
                 escort.x, escort.y, escort.vx, escort.vy, escort_radius, land_polygons
             )
+            if collided:
+                self.invalidate_navigation_route(escort)
             self.apply_reef_damage(escort, dt, kind="npc", ship_radius=SHIP_COLLISION_RADII.get(escort.ship_type, 21.0))
 
     def fire_fleet_broadside(self, escort, target):
