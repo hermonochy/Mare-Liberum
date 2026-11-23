@@ -9,6 +9,7 @@ mission "The Battle of Lantern Passage"
     speaker complete "Commodore Wycliffe"
     to offer
         has "The Company Beneath the Sand: done"
+        expression since_mission('the_company_beneath_the_sand') >= 120
     objective kills 2
     battlefield "Lantern Passage" 9000 3200
     enemy "Wycliffe's Vanguard"
@@ -16,6 +17,7 @@ mission "The Battle of Lantern Passage"
     on offer
         conversation
             `The scholar's charts are being moved under guard at Lantern Passage. A hired squadron has taken station across the channel, close enough to seize the papers before the survey ships can clear the harbour.`
+            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
             `Commodore Wycliffe watches the squadron through a spyglass. "The syndicate has hired warships to take the charts. They do not need the islands if they can own the only route into them. I need that squadron broken before the papers change hands."`
             choice
                 `"I will help you get to the bottom of it."`

@@ -6,7 +6,7 @@ mission "A Passing Sailor's Warning"
     cooldown 240
     max_triggers 1
     priority 20
-    offer_expression "at_sea and ships_nearby(650) > 0 and flag('passing_sailor_warned') == false"
+    offer_expression "at_sea and time >= 600 and jobs >= 1 and mission('A Map in the Bottle') == 'done' and visits('Port Royal') >= 2 and ships_nearby(650) > 0 and flag('passing_sailor_warned') == false"
     speaker offer "A captain aboard a nearby vessel"
     on offer
         conversation

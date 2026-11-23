@@ -11,10 +11,22 @@ class DayJobsMixin:
         self.job_board_open = False
         self.job_board_selected_index = 0
         self.job_board_selected_ids = set()
+        self.day_job_result_open = False
+        self.day_job_result_jobs = []
+        self.day_job_result_total = 0
+        self.day_job_result_port = ""
+        self.day_job_result_heading = "DAY WORK COMPLETE"
+        self.day_job_refresh_timer = self.rng.uniform(30.0, 48.0)
+        self.day_job_pending_changes = {port.name: 0 for port in self.ports}
+        for port in self.ports:
+            self.ensure_day_job_board(port.name)
 
     @property
     def active_day_job(self):
         return self.active_day_jobs[0] if self.active_day_jobs else None
+
+    def day_job_expiry(self):
+        return self.world_time + self.rng.uniform(180.0, 360.0)
 
     def make_day_job(self, source_name, kind=None, exclude_destinations=None):
         excluded = set(exclude_destinations or ())
@@ -29,72 +41,167 @@ class DayJobsMixin:
         distance = math.hypot(destination.x - source.x, destination.y - source.y)
         if kind is None:
             kind = self.rng.choices(
-                ["cargo", "letter", "passenger", "rescue"],
-                weights=[34, 24, 24, 18],
+                ["cargo", "letter", "passenger", "rescue", "bounty", "smuggling", "survey", "salvage"],
+                weights=[16, 9, 16, 14, 12, 11, 11, 11],
                 k=1,
             )[0]
         serial = self.day_job_serial
         self.day_job_serial += 1
-        rescue_x = None
-        rescue_y = None
+        target_x = None
+        target_y = None
+        target_name = ""
+        target_event_id = ""
+        inspection_chance = 0.0
+        payload = ""
+        objective = ""
 
         if kind == "cargo":
-            goods = self.rng.choice(["coffee sacks", "sugar barrels", "indigo crates", "lime casks", "sailcloth bales", "salted fish"])
-            amount = self.rng.randint(4, 9)
-            reward = 38 + round(distance * 0.004) + self.rng.randint(0, 5)
-            title = "A Few Honest Barrels"
+            goods = self.rng.choice(["coffee sacks", "sugar barrels", "indigo crates", "lime casks", "sailcloth bales", "salted fish", "cocoa pods", "copper fittings"])
+            amount = self.rng.randint(4, 11)
+            reward = 38 + round(distance * 0.004) + self.rng.randint(0, 8)
+            title = self.rng.choice(["A Few Honest Barrels", "The Merchant's Shortfall", "Stores Before Sundown", "A Cargo for the Tide"])
             speaker = self.rng.choice(["A merchant's factor", "The quay master", "A warehouse keeper"])
             offer_text = (
                 f"{speaker} catches your eye beside the warehouse doors, a ledger tucked beneath one arm. "
-                f"\"Captain, I have {amount} lots of {goods} that must reach {destination.name} before market day. "
-                f"Our regular coaster is laid up for want of a mast, and the buyers will not wait. No contraband, "
-                f"no privateering, and no mystery cargo—just honest freight for a captain who keeps an appointment.\""
+                f"\"Captain, I have {amount} lots of {goods} that must reach {destination.name} before the next market. "
+                f"Our regular coaster is laid up, and the buyers will not wait. No privateering and no hidden cargo— "
+                f"just honest freight for a captain who can keep an appointment. The freight is yours to guard until delivery.\""
             )
             payload = f"{amount} lots of {goods}"
+            objective = f"Carry {payload} from {source_name} to {destination.name}."
         elif kind == "letter":
-            sender = self.rng.choice(["the parish clerk", "a ship's surgeon", "the harbour pilot", "a retired boatswain", "a merchant's widow"])
-            recipient = self.rng.choice(["the customs clerk", "the apothecary", "the parish priest", "the harbour master", "the schoolmistress"])
-            reward = 25 + round(distance * 0.003) + self.rng.randint(0, 4)
-            title = "A Sealed Letter"
+            sender = self.rng.choice(["the parish clerk", "a ship's surgeon", "the harbour pilot", "a retired boatswain", "a merchant's widow", "the schoolmistress"])
+            recipient = self.rng.choice(["the customs clerk", "the apothecary", "the parish priest", "the harbour master", "the schoolmistress", "the naval paymaster"])
+            reward = 25 + round(distance * 0.003) + self.rng.randint(0, 7)
+            title = self.rng.choice(["A Sealed Letter", "News for the Governor", "A Private Reckoning", "The Surgeon’s Packet"])
             speaker = "A local clerk"
             offer_text = (
                 f"A local clerk checks the red wax on a small packet before offering it to you. "
-                f"\"This is from {sender}, for {recipient} at {destination.name}. I would be obliged if you put it "
-                f"directly into their hands. It is not a dangerous letter, captain, but it is a private one; "
-                f"I would rather it did not take the grand tour of every tavern between here and there.\""
+                f"\"This is from {sender}, for {recipient} at {destination.name}. Put it directly into their hands, if you please. "
+                f"It is not a dangerous letter, captain, but it is private; I would rather it did not take the grand tour "
+                f"of every tavern between here and there.\""
             )
             payload = f"a sealed letter for {recipient}"
+            objective = f"Deliver {payload} from {source_name} to {destination.name}."
         elif kind == "passenger":
-            passenger = self.rng.choice(["a schoolmaster", "a cooper's apprentice", "a retired sailor", "a travelling midwife", "a quiet bookseller", "a young fiddler"])
-            reward = 43 + round(distance * 0.004) + self.rng.randint(0, 5)
-            title = "Passage for a Passenger"
+            passenger, detail = self.rng.choice([
+                ("a travelling midwife", "She carries a leather case of instruments and asks for a berth away from the powder store."),
+                ("a schoolmaster", "He has a trunk of books and promises to keep the young hands occupied with sums and letters."),
+                ("a retired boatswain", "His sea chest is small, but he insists on inspecting every line before he trusts a ship."),
+                ("a cooper's apprentice", "He is travelling to join his aunt's workshop and has never crossed open water."),
+                ("a quiet bookseller", "She carries several locked cases and asks that they remain dry and untouched."),
+                ("a young fiddler", "He offers music at supper, provided the weather allows him to keep his instrument out of the spray."),
+                ("an injured surveyor", "His leg is splinted, and the harbour surgeon asks you to keep the passage as steady as the sea permits."),
+                ("a widowed aunt and her niece", "They have two small chests and request a cabin where the child can sleep undisturbed."),
+            ])
+            reward = 43 + round(distance * 0.004) + self.rng.randint(0, 9)
+            title = self.rng.choice(["Passage for a Passenger", "A Quiet Berth", "The Long Way Home", "Fare Paid in Full"])
             speaker = "A tavern keeper"
             offer_text = (
-                f"The tavern keeper brings {passenger} over from a quiet table near the window. "
-                f"\"The fare is paid, and there is only one sea chest. {passenger.capitalize()} needs passage to "
-                f"{destination.name}. They ask for a steady berth and a little privacy; I told them you were "
-                f"a captain who knows how to bring a passenger into port without making a story of it.\""
+                f"The tavern keeper brings {passenger} over from a quiet table near the window. {detail} "
+                f"\"The fare is paid, and there is room for the luggage. {passenger.capitalize()} needs passage to "
+                f"{destination.name}. They ask for a steady berth and a little privacy; I told them you were a captain "
+                f"who can bring a passenger into port without making a story of it.\""
             )
             payload = passenger
-        else:
-            reward = 48 + round(distance * 0.004) + self.rng.randint(0, 5)
-            title = "A Boat Adrift"
+            objective = f"Carry {passenger} and their belongings safely to {destination.name}."
+        elif kind == "rescue":
+            target_x, target_y = self.find_day_job_rescue_position(source_name, destination.name)
+            people = self.rng.randint(2, 5)
+            rescue_situation = self.rng.choice([
+                ("a fishing boat stove in by a sudden squall", "The survivors have little water left, and one has a badly cut arm."),
+                ("a coaster's longboat separated from its ship", "The crew have been rowing in circles and are close to exhaustion."),
+                ("a family driven from a damaged coastal sloop", "A child is aboard, wrapped in a sail and suffering from the cold."),
+                ("two deckhands clinging to a waterlogged launch", "Their vessel foundered on a reef, and the nearest harbour is beyond their rowing strength."),
+            ])
+            situation, detail = rescue_situation
+            reward = 58 + round(distance * 0.004) + people * 5 + self.rng.randint(0, 8)
+            title = self.rng.choice(["A Boat Adrift", "Help Beyond the Shoals", "The Living from the Wreck", "No Soul Left Behind"])
             speaker = "A fishing master"
-            rescue_x, rescue_y = self.find_day_job_rescue_position(source_name, destination.name)
             offer_text = (
-                f"A fishing master comes ashore with salt dried white on his sleeves. "
-                f"\"I saw a longboat drifting between {source_name} and {destination.name}. There were people aboard, "
-                f"waving a bit of cloth until their arms gave out. Could be a coaster's crew, or folk from a fishing boat. "
-                f"Find them, get them aboard, and put them ashore at {destination.name}. They need a rescue, not a fight.\""
+                f"A fishing master comes ashore with salt dried white on his sleeves. \"I saw {situation} between "
+                f"{source_name} and {destination.name}. There are {people} souls still afloat. {detail} Find them, "
+                f"bring them aboard, and put them ashore at {destination.name}. They need a rescue, not a fight.\""
             )
-            payload = "a stranded crew"
-
-        if kind == "rescue":
-            objective = f"Find the drifting longboat, rescue the crew with R, then deliver them to {destination.name}."
+            payload = f"{people} shipwreck survivors"
+            objective = f"Find the survivors, bring them aboard with R, then deliver them safely to {destination.name}."
+        elif kind == "bounty":
+            target_x, target_y = self.find_day_job_rescue_position(source_name, destination.name)
+            target_name = self.rng.choice([
+                "The Red Morrow", "The Wasp of Nevis", "The Widow's Due", "The Salt Crow",
+                "The Black Pennant", "The Mercy's End", "The Fox's Wake", "The Pale Jackal",
+            ])
+            target_event_id = f"day_job_bounty_{serial}"
+            reward = 115 + round(distance * 0.007) + self.rng.randint(15, 55)
+            title = self.rng.choice(["A Pirate's Price", "Wanted: No Quarter", "A Name on the Black List", "The Privateer's Due"])
+            speaker = "A port magistrate"
+            offer_text = (
+                f"The magistrate lays a weather-stained broadside on the table. \"The vessel known as {target_name} "
+                f"has been preying on coastal traffic. Her captain has ignored two warnings and taken three merchant crews. "
+                f"The ship was last reported in the waters between {source_name} and {destination.name}. Sink her and "
+                f"bring me proof from the wreck. The Crown will honour the posted bounty if she is destroyed, "
+                f"whether by your guns, another captain, a patrol, or the hazards of the sea.\""
+            )
+            payload = f"the pirate vessel {target_name}"
+            objective = f"Find {target_name} and ensure the vessel is sunk. The contract is completed even if another force destroys the target."
+        elif kind == "survey":
+            target_x, target_y = self.find_day_job_rescue_position(source_name, destination.name)
+            target_name = self.rng.choice([
+                "the outer shoals", "the deep-water passage", "the western soundings",
+                "the channel beyond the reef", "the merchant anchorage",
+            ])
+            reward = 66 + round(distance * 0.0045) + self.rng.randint(8, 22)
+            title = self.rng.choice(["Soundings for the Admiralty", "A Channel Uncharted", "The Shoals Must Be Marked", "A Chart Worth Trusting"])
+            speaker = self.rng.choice(["A harbour pilot", "A chartmaker", "A naval surveyor"])
+            offer_text = (
+                f"{speaker} spreads a salt-stained chart across the table. Several soundings are missing from the waters "
+                f"between {source_name} and {destination.name}. "
+                f"\"I need a careful captain to take the lead line out to {target_name}. Keep clear of the reef marks, "
+                f"take the readings, and bring the figures to {destination.name}. A good chart keeps more sailors alive "
+                f"than a dozen warning bells.\""
+            )
+            payload = f"survey readings from {target_name}"
+            objective = f"Sail to {target_name}, take the soundings with R, then deliver the chart to {destination.name}."
+        elif kind == "salvage":
+            available_wrecks = [site for site in self.shipwrecks if not site.fully_salvaged]
+            if available_wrecks:
+                wreck = self.rng.choice(available_wrecks)
+                target_x, target_y = wreck.x, wreck.y
+                target_name = wreck.name
+            else:
+                target_x, target_y = self.find_day_job_rescue_position(source_name, destination.name)
+                target_name = "a drifting merchant hulk"
+            reward = 82 + round(distance * 0.005) + self.rng.randint(12, 30)
+            title = self.rng.choice(["A Dispatch in the Deep", "The Wreck's Last Secret", "A Case Beneath the Waves", "Salvage for a Living Heir"])
+            speaker = "A shipowner's agent"
+            offer_text = (
+                f"An agent places a water-warped manifest before you. "
+                f"\"The wreck of {target_name} went down with a sealed dispatch case aboard. Its owner is dead, "
+                f"but the papers inside may settle several outstanding claims. Find the wreck, recover the case, "
+                f"and bring it to {destination.name}. The sea has kept it long enough.\""
+            )
+            payload = f"the sealed dispatch case from {target_name}"
+            objective = f"Locate the wreck of {target_name}, recover the dispatch case with R, and deliver it to {destination.name}."
         else:
-            objective = f"Carry {payload} from {source_name} to {destination.name}."
+            contraband = self.rng.choice([
+                "untaxed molasses", "unregistered gun flints", "a crate of forbidden pamphlets",
+                "counterfeit customs seals", "fine Dutch powder", "unlicensed medicinal spirits",
+            ])
+            reward = 92 + round(distance * 0.006) + self.rng.randint(12, 34)
+            title = self.rng.choice(["A Cargo Best Left Uncounted", "The Quiet Manifest", "No Questions at the Quay", "A Favour in the Dark"])
+            speaker = self.rng.choice(["A discreet warehouse factor", "A tavern broker", "A well-dressed stranger"])
+            destination_faction = getattr(destination, "faction", "Independent")
+            inspection_chance = 0.06 if destination_faction == "Pirate Brotherhood" else 0.30 if destination_faction in {"British Crown", "Spanish Crown", "French Crown"} else 0.18
+            offer_text = (
+                f"{speaker} waits until the quay is quiet before speaking. \"I have {contraband} that must reach "
+                f"{destination.name}. The manifest will call it ordinary stores. Do not open the sealed cases, do not "
+                f"let them be searched, and do not volunteer your business to the harbour watch. The fee is generous "
+                f"because an inspection would be expensive for us both.\""
+            )
+            payload = contraband
+            objective = f"Carry the sealed {contraband} to {destination.name} without allowing the harbour watch to discover it."
 
-        return DayJob(
+        job = DayJob(
             job_id=f"day_job_{serial}",
             kind=kind,
             title=title,
@@ -105,21 +212,93 @@ class DayJobsMixin:
             offer_text=offer_text,
             payload=payload,
             objective=objective,
-            target_x=rescue_x,
-            target_y=rescue_y,
+            target_x=target_x,
+            target_y=target_y,
+            expires_at=self.day_job_expiry(),
+            target_name=target_name,
+            target_event_id=target_event_id,
+            inspection_chance=inspection_chance,
         )
+        return job
 
     def ensure_day_job_board(self, source_name):
+        first_visit = source_name not in self.day_job_offers
         offers = self.day_job_offers.setdefault(source_name, [])
-        missing = max(0, DAY_JOB_BOARD_SIZE - len(offers))
-        kinds = ["cargo", "letter", "passenger", "rescue"]
-        self.rng.shuffle(kinds)
-        kinds.extend(self.rng.choice(["cargo", "letter", "passenger", "rescue"]) for _ in range(missing))
+        if first_visit:
+            initial_count = self.rng.randint(4, 8)
+            kinds = ["cargo", "letter", "passenger", "rescue", "bounty", "smuggling", "survey", "salvage"]
+            self.rng.shuffle(kinds)
+            used_destinations = set()
+            for index in range(initial_count):
+                kind = kinds[index % len(kinds)]
+                job = self.make_day_job(source_name, kind, used_destinations)
+                offers.append(job)
+                used_destinations.add(job.destination)
+        return offers
+
+    def expire_day_job_offers(self, source_name):
+        offers = self.day_job_offers.get(source_name, [])
+        retained = []
+        for job in offers:
+            if float(getattr(job, "expires_at", 0.0) or 0.0) <= 0.0:
+                job.expires_at = self.day_job_expiry()
+            if self.world_time < job.expires_at:
+                retained.append(job)
+            else:
+                self.job_board_selected_ids.discard(job.job_id)
+        offers[:] = retained
+        self.day_job_offers[source_name] = offers
+        return offers
+
+    def update_day_job_boards(self, dt):
+        if self.docked_port:
+            return
+        self.day_job_refresh_timer = max(0.0, self.day_job_refresh_timer - dt)
+        while self.day_job_refresh_timer <= 0.0:
+            self.day_job_refresh_timer += self.rng.uniform(35.0, 55.0)
+            for port in self.ports:
+                port_name = port.name
+                offers = self.day_job_offers.get(port_name, [])
+                pending = int(self.day_job_pending_changes.get(port_name, 0))
+                projected_count = len(offers) + pending
+                if projected_count <= DAY_JOB_BOARD_MIN_SIZE:
+                    pending += 1
+                elif projected_count >= DAY_JOB_BOARD_MAX_SIZE:
+                    pending -= 1
+                else:
+                    pending += 1 if self.rng.random() < 0.5 else -1
+                self.day_job_pending_changes[port_name] = pending
+
+    def refresh_day_job_board_on_docking(self, source_name):
+        offers = self.ensure_day_job_board(source_name)
+        self.expire_day_job_offers(source_name)
+        current_count = len(offers)
+        pending = int(self.day_job_pending_changes.get(source_name, 0))
+        target_count = max(DAY_JOB_BOARD_MIN_SIZE, min(DAY_JOB_BOARD_MAX_SIZE, current_count + pending))
+        if target_count == current_count and current_count > 0:
+            target_count = current_count
+            remove_count = self.rng.randint(1, min(2, current_count))
+        else:
+            remove_count = max(0, current_count - target_count)
+        if remove_count:
+            removed = self.rng.sample(list(offers), min(remove_count, len(offers)))
+            for job in removed:
+                offers.remove(job)
+                self.job_board_selected_ids.discard(job.job_id)
+        add_count = max(0, target_count - len(offers))
         used_destinations = {job.destination for job in offers}
-        for kind in kinds[:missing]:
+        kinds = ["cargo", "letter", "passenger", "rescue", "bounty", "smuggling", "survey", "salvage"]
+        for _ in range(add_count):
+            kind = self.rng.choices(kinds, weights=[16, 9, 16, 14, 12, 11, 11, 11], k=1)[0]
             job = self.make_day_job(source_name, kind, used_destinations)
             offers.append(job)
             used_destinations.add(job.destination)
+        self.day_job_pending_changes[source_name] = 0
+        valid_ids = {job.job_id for job in offers}
+        self.job_board_selected_ids.intersection_update(valid_ids)
+        self.job_board_selected_index = min(self.job_board_selected_index, max(0, len(offers) - 1))
+        if getattr(self, "port_menu_page", None) == "jobs":
+            self.port_menu_selection = min(self.port_menu_selection, max(0, len(offers) - 1))
         return offers
 
     def find_day_job_rescue_position(self, source_name, destination_name):
@@ -134,17 +313,26 @@ class DayJobsMixin:
         for fraction in (0.28, 0.38, 0.48, 0.58, 0.68, 0.76):
             base_x = source.x + dx * fraction
             base_y = source.y + dy * fraction
-            for offset in (0, 170, -170, 330, -330, 500, -500):
+            for offset in (0, 170, -170, 330, -330, 500, -500, 720, -720):
                 x = base_x + perpendicular[0] * offset
                 y = base_y + perpendicular[1] * offset
+                if not (80.0 < x < WORLD_WIDTH - 80.0 and 80.0 < y < WORLD_HEIGHT - 80.0):
+                    continue
                 if any(point_in_polygon((x, y), polygon) for polygon in polygons):
                     continue
-                if any(math.hypot(x - port.x, y - port.y) < 245 for port in self.ports):
+                if any(math.hypot(x - port.x, y - port.y) < 330 for port in self.ports):
+                    continue
+                if hasattr(self, "reef_clear_at") and not self.reef_clear_at(x, y, 130.0):
                     continue
                 candidates.append((x, y))
         if candidates:
             return self.rng.choice(candidates)
-        return (source.x + dx * 0.5, source.y + dy * 0.5)
+        fallback = (source.x + dx * 0.5, source.y + dy * 0.5)
+        if hasattr(self, "find_safe_water_position"):
+            safe = self.find_safe_water_position(*fallback, clearance=130.0)
+            if safe:
+                return safe
+        return fallback
 
     def open_day_job_board(self):
         if not self.intro_mission_completed():
@@ -157,22 +345,24 @@ class DayJobsMixin:
         if hasattr(self, "open_port_menu"):
             self.job_board_selected_ids.clear()
             self.open_port_menu("jobs")
-            self.toast_message(f"{len(offers)} harbour jobs are posted at {self.docked_port}.", 3.0)
+            self.toast_message(f"{len(offers)} harbour jobs are currently posted at {self.docked_port}.", 3.0)
             return
         self.job_board_selected_ids.clear()
         self.job_board_selected_index = 0
         self.job_board_open = True
-        self.toast_message(f"{len(offers)} harbour jobs are posted at {self.docked_port}. Select any number to take aboard.", 4.0)
+        self.toast_message(f"{len(offers)} harbour jobs are currently posted at {self.docked_port}. Select any number to take aboard.", 4.0)
 
     def job_board_layout(self):
         width, height = self.screen.get_size()
         panel_width = min(930, width - 48)
         panel_height = min(660, height - 40)
         panel = pygame.Rect((width - panel_width) // 2, (height - panel_height) // 2, panel_width, panel_height)
-        row_stride = min(78, max(40, (panel_height - 245) // DAY_JOB_BOARD_SIZE))
-        row_height = max(34, row_stride - 7)
+        offers = self.day_job_offers.get(self.docked_port, [])
+        visible_count = max(1, min(DAY_JOB_BOARD_MAX_SIZE, len(offers)))
+        row_stride = min(58, max(24, (panel_height - 247) // visible_count))
+        row_height = max(20, row_stride - 4)
         rows_top = panel.y + 122
-        rows = [pygame.Rect(panel.x + 28, rows_top + index * row_stride, panel.width - 56, row_height) for index in range(DAY_JOB_BOARD_SIZE)]
+        rows = [pygame.Rect(panel.x + 28, rows_top + index * row_stride, panel.width - 56, row_height) for index in range(visible_count)]
         button_y = panel.bottom - 66
         accept = pygame.Rect(panel.right - 260, button_y, 224, 42)
         close = pygame.Rect(panel.x + 36, button_y, 170, 42)
@@ -208,6 +398,48 @@ class DayJobsMixin:
         self.job_board_open = False
         self.job_board_selected_ids.clear()
 
+    def spawn_day_job_bounty_target(self, job):
+        if not job.target_event_id or any(getattr(pirate, "event_id", "") == job.target_event_id and not pirate.dead for pirate in self.pirates):
+            return
+        position = (job.target_x, job.target_y) if job.target_x is not None and job.target_y is not None else None
+        if position and hasattr(self, "find_safe_water_position"):
+            position = self.find_safe_water_position(*position, clearance=145.0) or position
+        if position is None:
+            position = self.find_day_job_rescue_position(job.source, job.destination)
+        x, y = position
+        dx = self.ship_x - x
+        dy = self.ship_y - y
+        heading = math.degrees(math.atan2(dy, dx))
+        ship_type = self.rng.choice(["Cutter", "Sloop", "Schooner", "Brigantine"])
+        stats = SHIP_CLASSES[ship_type]
+        quality = roll_ship_quality(self.rng)
+        hull = max(6, int(round(stats["hull"] / 20.0 * ship_hull_quality(quality))))
+        target = PirateShip(
+            job.target_name or "The Wanted Vessel",
+            x,
+            y,
+            heading,
+            hull=hull,
+            max_hull=hull,
+            wander=self.rng.random() * 6.0,
+            mission_id=job.job_id,
+            objective_target=True,
+            ship_type=ship_type,
+            player_attitude="hostile",
+            npc_target_name="__player__",
+            event_id=job.target_event_id,
+            gun_count=min(10, max_broadside_guns(ship_type)),
+            reload_seconds=float(stats["reload"]),
+            cannon_type=roll_npc_cannon_type(self.rng, ship_type, "pirate"),
+            quality=quality,
+        )
+        target.player_attitude = "hostile"
+        self.pirates.append(target)
+        job.target_x = x
+        job.target_y = y
+        self.add_journal(f"Bounty accepted: find and sink {job.target_name}. The target is believed to be operating between {job.source} and {job.destination}.")
+        self.toast_message(f"BOUNTY TARGET SIGHTED ON THE CHART: {job.target_name} is somewhere at sea.", 5.0)
+
     def accept_selected_day_jobs(self):
         if not self.docked_port:
             self.close_day_job_board()
@@ -218,7 +450,13 @@ class DayJobsMixin:
             self.toast_message("Tick one or more jobs before accepting them.", 3.0)
             return
         for job in selected:
-            job.stage = "rescue" if job.kind == "rescue" else "deliver"
+            if job.kind == "bounty":
+                job.stage = "hunt"
+                self.spawn_day_job_bounty_target(job)
+            elif job.kind in {"rescue", "survey", "salvage"}:
+                job.stage = job.kind
+            else:
+                job.stage = "deliver"
             self.active_day_jobs.append(job)
             self.add_journal(f"Accepted day work: {job.title}. {job.objective}")
         selected_ids = {job.job_id for job in selected}
@@ -240,8 +478,27 @@ class DayJobsMixin:
         if not job:
             return "No day work accepted."
         if job.kind == "rescue" and not job.rescued:
-            return f"Find the drifting longboat; press R nearby, then sail to {job.destination}."
+            return f"Find the stranded survivors; press R nearby, then sail to {job.destination}."
+        if job.kind == "survey" and job.stage == "survey":
+            return f"Reach {job.target_name}; press R to take the soundings, then deliver them to {job.destination}."
+        if job.kind == "salvage" and job.stage == "salvage":
+            return f"Locate {job.target_name}; press R to recover the dispatch case, then deliver it to {job.destination}."
+        if job.kind == "bounty" and job.stage == "hunt":
+            return f"Find {job.target_name} and ensure the vessel is sunk. The contract is complete even if another force destroys the target."
+        if job.kind == "smuggling":
+            return f"Deliver the sealed {job.payload} to {job.destination} and avoid a customs inspection."
         return f"Deliver {job.payload} to {job.destination}."
+
+    def day_job_target_position(self, job):
+        if job.kind == "bounty" and job.target_event_id:
+            target = next((pirate for pirate in self.pirates
+                           if getattr(pirate, "event_id", "") == job.target_event_id
+                           and not pirate.dead and pirate.hull > 0), None)
+            if target is not None:
+                return target.x, target.y
+        if job.target_x is not None and job.target_y is not None:
+            return job.target_x, job.target_y
+        return None
 
     def day_job_rescue_distance(self, job=None):
         if job is not None:
@@ -258,28 +515,43 @@ class DayJobsMixin:
     def try_interact_day_job(self):
         candidates = [
             job for job in self.active_day_jobs
-            if job.kind == "rescue" and not job.rescued and job.target_x is not None
+            if job.kind in {"rescue", "survey", "salvage"}
+            and job.stage in {"rescue", "survey", "salvage"}
+            and job.target_x is not None and job.target_y is not None
         ]
-        candidates.sort(key=self.day_job_rescue_distance)
+        candidates.sort(key=lambda job: math.hypot(self.ship_x - job.target_x, self.ship_y - job.target_y))
         for job in candidates:
-            if self.day_job_rescue_distance(job) <= 135:
-                job.rescued = True
-                job.stage = "deliver"
+            distance = math.hypot(self.ship_x - job.target_x, self.ship_y - job.target_y)
+            interaction_range = 185.0 if job.kind == "salvage" else 145.0
+            if distance > interaction_range:
+                continue
+            job.rescued = True
+            job.stage = "deliver"
+            if job.kind == "rescue":
                 self.add_journal(f"Recovered {job.payload}. Take them safely to {job.destination}.")
-                self.toast_message(f"The stranded crew for {job.destination} are aboard. Deliver them safely.", 4.2)
-                return True
+                self.toast_message(f"The survivors for {job.destination} are aboard. Deliver them safely.", 4.2)
+            elif job.kind == "survey":
+                self.add_journal(f"Completed the soundings at {job.target_name}. Deliver the chart to {job.destination}.")
+                self.toast_message(f"SURVEY COMPLETE: readings secured. Return to {job.destination}.", 4.5)
+            else:
+                self.add_journal(f"Recovered {job.payload}. Deliver the dispatch case to {job.destination}.")
+                self.toast_message(f"SALVAGE RECOVERED: dispatch case secured. Return to {job.destination}.", 4.5)
+            return True
         return False
 
     def draw_day_job_target(self):
         for job in self.active_day_jobs:
-            if job.kind == "rescue" and not job.rescued and job.target_x is not None:
-                center = self.world_to_screen(job.target_x, job.target_y)
-                pygame.draw.circle(self.screen, (244, 211, 142), center, max(12, int(18 * self.camera_zoom)), 2)
+            target_position = self.day_job_target_position(job) if job.kind in {"rescue", "bounty", "survey", "salvage"} else None
+            if target_position and job.stage in {"rescue", "hunt", "survey", "salvage"}:
+                center = self.world_to_screen(*target_position)
+                colour = {"rescue": (244, 211, 142), "bounty": (231, 100, 78), "survey": (105, 193, 211), "salvage": (196, 167, 118)}[job.kind]
+                pygame.draw.circle(self.screen, colour, center, max(12, int(18 * self.camera_zoom)), 2)
                 pygame.draw.line(self.screen, (246, 224, 180), (center[0] - 18, center[1] + 5), (center[0] + 18, center[1] + 5), max(2, int(3 * self.camera_zoom)))
                 pygame.draw.line(self.screen, (225, 235, 226), (center[0], center[1] + 4), (center[0], center[1] - 19), max(2, int(2 * self.camera_zoom)))
                 pygame.draw.polygon(self.screen, (173, 57, 42), [center, (center[0] + 15, center[1] - 15), (center[0], center[1] - 12)])
                 if self.camera_zoom > 0.55:
-                    label = fit_text_surface(self.tiny_font, f"RESCUE: {job.destination.upper()}", (255, 235, 191), 260, 20)
+                    marker_name = "RESCUE" if job.kind == "rescue" else "BOUNTY"
+                    label = fit_text_surface(self.tiny_font, f"{marker_name}: {job.target_name or job.destination.upper()}", (255, 235, 191), 260, 20)
                     rect = label.get_rect(center=(center[0], center[1] - 34)).clamp(self.screen.get_rect())
                     pygame.draw.rect(self.screen, (40, 30, 22), rect.inflate(10, 5), border_radius=3)
                     self.screen.blit(label, rect)
@@ -290,29 +562,85 @@ class DayJobsMixin:
                     if -45 <= sx <= self.screen.get_width() + 45 and -45 <= sy <= self.screen.get_height() + 45:
                         pygame.draw.circle(self.screen, (238, 197, 119), (sx, sy), max(8, int(12 * self.camera_zoom)), 2)
 
+    def show_day_job_results(self, results, total, location, heading="DAY WORK COMPLETE"):
+        self.day_job_result_jobs = list(results)
+        self.day_job_result_total = int(total)
+        self.day_job_result_port = str(location)
+        self.day_job_result_heading = heading
+        self.day_job_result_open = True
+        if total > 0:
+            self.toast_message(f"{heading}: +{total:,} gold", 8.0)
+        else:
+            self.toast_message(f"{heading}: contract closed without payment.", 8.0)
+
+    def settle_day_job_bounty(self, pirate, by_player):
+        matched = next((job for job in self.active_day_jobs if job.kind == "bounty" and job.target_event_id and job.target_event_id == getattr(pirate, "event_id", "")), None)
+        if matched is None:
+            return False
+        self.active_day_jobs.remove(matched)
+        reward = matched.reward
+        self.completed_day_jobs += 1
+        self.gold += reward
+        if by_player:
+            outcome = f"{matched.target_name} was sunk by your forces. The contract is complete and the bounty has been paid."
+            self.add_journal(f"Completed bounty: {matched.target_name}. Earned {reward} gold.")
+            self.toast_message(f"BOUNTY PAID: {matched.target_name}  ·  +{reward:,} gold", 6.0)
+        else:
+            outcome = f"{matched.target_name} was destroyed by another force. The contract is complete and the posted bounty has been paid."
+            self.add_journal(f"Completed bounty: {matched.target_name} was sunk by another force. Earned {reward} gold.")
+            self.toast_message(f"BOUNTY COMPLETE: {matched.target_name} destroyed  ·  +{reward:,} gold", 6.0)
+        self.show_day_job_results([{"title": matched.title, "reward": reward, "detail": outcome}], reward, "Open sea", "BOUNTY SETTLED")
+        return True
+
     def complete_day_job_at_port(self, port):
         completed = [job for job in self.active_day_jobs if job.stage == "deliver" and job.destination == port.name]
         if not completed:
             return
         self.active_day_jobs = [job for job in self.active_day_jobs if job not in completed]
-        total_reward = sum(job.reward for job in completed)
-        self.gold += total_reward
+        total_reward = 0
+        results = []
         for job in completed:
-            self.completed_day_jobs += 1
-            self.add_journal(f"Completed day work: {job.title}. Earned {job.reward} gold at {port.name}.")
-            self.reward_day_job_diplomacy(port)
-        if len(completed) == 1:
-            self.toast_message(f"DAY JOB COMPLETE: {completed[0].title}. +{total_reward} gold", 4.8)
-        else:
-            self.toast_message(f"{len(completed)} DAY JOBS COMPLETE at {port.name}. +{total_reward} gold", 5.2)
+            reward = int(job.reward)
+            detail = f"Delivered to {port.name}."
+            if job.kind == "smuggling":
+                if self.rng.random() < float(getattr(job, "inspection_chance", 0.18)):
+                    reward = 0
+                    detail = f"Customs discovered {job.payload} at {port.name}. The cargo was confiscated and no payment was made."
+                    self.add_journal(f"Smuggling contract failed at {port.name}: customs confiscated {job.payload}.")
+                    if hasattr(self, "adjust_faction_relation"):
+                        self.adjust_faction_relation(getattr(port, "faction", "Independent"), -2, "A smuggling attempt was discovered in the harbour.", announce=False)
+                else:
+                    detail = f"The sealed cargo was delivered unnoticed at {port.name}."
+                    self.add_journal(f"Completed smuggling contract: delivered {job.payload} to {port.name}. Earned {reward} gold.")
+            else:
+                self.add_journal(f"Completed day work: {job.title}. Earned {reward} gold at {port.name}.")
+            if reward > 0:
+                if job.kind != "smuggling":
+                    self.reward_day_job_diplomacy(port)
+                self.completed_day_jobs += 1
+            total_reward += reward
+            results.append({"title": job.title, "reward": reward, "detail": detail})
+        self.gold += total_reward
+        heading = "DAY WORK SETTLED" if any(result["reward"] <= 0 for result in results) else "DAY WORK COMPLETE"
+        self.show_day_job_results(results, total_reward, port.name, heading)
 
     def day_job_hud_texts(self):
         lines = []
         for job in self.active_day_jobs[:3]:
-            if job.kind == "rescue" and not job.rescued:
-                lines.append(f"RESCUE CREW EN ROUTE TO {job.destination.upper()}")
+            if job.kind == "rescue" and job.stage == "rescue":
+                lines.append(f"RESCUE: FIND SURVIVORS → {job.destination.upper()}")
+            elif job.kind == "bounty" and job.stage == "hunt":
+                lines.append(f"BOUNTY: {job.target_name.upper()}  |  {job.reward}g")
+            elif job.kind == "survey" and job.stage == "survey":
+                lines.append(f"SURVEY: {job.target_name.upper()}  |  PRESS R NEARBY")
+            elif job.kind == "salvage" and job.stage == "salvage":
+                lines.append(f"SALVAGE: {job.target_name.upper()}  |  PRESS R NEARBY")
             else:
-                kind = {"cargo": "CARGO", "letter": "LETTER", "passenger": "PASSENGER", "rescue": "RESCUED CREW"}.get(job.kind, "DELIVERY")
+                kind = {
+                    "cargo": "CARGO", "letter": "LETTER", "passenger": "PASSENGER",
+                    "rescue": "RESCUED CREW", "smuggling": "SMUGGLING",
+                    "survey": "SURVEY CHART", "salvage": "SALVAGE CASE",
+                }.get(job.kind, "DELIVERY")
                 lines.append(f"{kind} → {job.destination.upper()}  |  {job.reward}g")
         if len(self.active_day_jobs) > 3:
             lines.append(f"...and {len(self.active_day_jobs) - 3} more active jobs")

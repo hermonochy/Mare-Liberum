@@ -9,6 +9,7 @@ mission "The Monk Who Burned His Maps"
     speaker complete "Brother Mateo"
     to offer
         has "The Observatory's Blue Flame: done"
+        expression since_mission('the_observatory_s_blue_flame') >= 120
     on offer
         conversation
             `Brother Mateo keeps the door barred. A bundle of map fragments smoulders in the brazier, while one chart remains hidden beneath a stack of monastery papers.`

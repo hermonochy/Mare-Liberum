@@ -9,10 +9,11 @@ mission "A House Above the Reefs"
     speaker complete "Captain Ines Calderon"
     to offer
         has "The Cormorant Convoy: done"
+        expression since_mission('the_cormorant_convoy') >= 120
     on offer
         conversation
             `The convoy manifests identify a Company storehouse above the reefs at Puerto Cielo.`
-            `The harbour clerk has been ordered to destroy the old shipping records. He has sent a private request for help before the papers are burned.`
+            `The harbour clerk has been ordered to transfer the old shipping records to a central registry. He fears that once the originals leave Puerto Cielo, the island councils will have no way to check the contracts or challenge disputed charges.`
             `Calderon turns the chart toward you. "The route is the easy part. Before you agree, you should know what has made this so urgent."`
             choice
                 `"I will help you get to the bottom of it."`
@@ -38,8 +39,8 @@ mission "A House Above the Reefs"
         log "Accepted A House Above the Reefs. Carry the convoy manifests to Clerk Mateo at Puerto Cielo and help him secure the archive."
     on visit
         conversation
-            `Mateo finds orders for a chain boom across Cormorant Quay and a gun battery at the river mouth. The Company intends to stop every independent ship entering the region.`
+            `Mateo finds orders for a chain boom across Cormorant Quay and a gun battery at the river mouth. The stated purpose is to stop pirate gunrunners entering the river. The orders also require independent ships to pay a high inspection fee and give Company patrols authority to turn them away without a local hearing.`
     on complete
         conversation
-            `A local shipwright says the boom can be disabled if the gunboats guarding it are removed.`
-        log "Completed A House Above the Reefs. Received 570 gold. A local shipwright says the boom can be disabled if the gunboats guarding it are removed."
+            `A local shipwright says the boom could protect the river from raiders if its tolls and inspection rules were agreed locally. As written, it gives one office too much control over the only supply channel.`
+        log "Completed A House Above the Reefs. Received 570 gold. The boom has a sound defensive purpose, but its fees and powers lack local review."

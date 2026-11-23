@@ -1,0 +1,42 @@
+mission "A Council Without Colours"
+    category "main"
+    name "A Council Without Colours"
+    description "Carry the testimony to Port Royal and help convene a council between Company officers and the island ports."
+    source "Mermaid's Rest"
+    destination "Port Royal"
+    reward 910
+    speaker offer "Doctor Maren Vale"
+    speaker visit "Marta Bell"
+    speaker complete "Commissioner Elara Voss"
+    to offer
+        has "The Cost of the Line: done"
+        expression since_mission('the_cost_of_the_line') >= 180
+    on offer
+        conversation
+            `Doctor Vale has asked the injured sailors to sign their own statements. The papers include a Company gunner, a fisherman, and one of the contractors' deckhands. None has been asked to write what the council wants to hear.`
+            `"Marta Bell has agreed to convene a meeting in Port Royal. Voss will attend, and so will the harbourmasters. Take the statements there, and keep them together. We have heard enough speeches about the sea. It is time to hear from the people who work on it."`
+            choice
+                `"I will take the statements to Port Royal."`
+                    accept
+                `"What will the meeting be asked to decide?"`
+                    goto details
+                `"I have no place in a council."`
+                    close
+            label details
+                `"Who pays for lights, pilots, and patrols; who can set the fees; who may order an armed ship to stop a merchant; and how a village can appeal," Vale says. "No flag should answer those questions alone."`
+                choice
+                    `"Then let us put the questions to the council."`
+                        accept
+                    `"I will leave it to those who live there."`
+                        close
+    on accept
+        log "Carrying signed testimony from the patrol battle to the Port Royal council."
+    on visit
+        conversation
+            `Marta reads the statements aloud. Bonny listens from the far side of the room, while Voss writes down each objection without interrupting.`
+            `Bonny says, "A common patrol can be useful. A common patrol with no common law is a danger."`
+            `Voss replies, "And a harbour code that cannot maintain a light or pay a pilot is only ink. We need both the service and the consent."`
+    on complete
+        conversation
+            `The council agrees to draft a compact: port representatives will approve the service budget; the Company may organise patrols and insurance only under published rules; fishing boats will have a reduced levy; and any armed order can be reviewed by the port councils.`
+            `No one calls it a victory. Voss says it is a beginning, and Bonny says a beginning must be watched as carefully as a fleet.`

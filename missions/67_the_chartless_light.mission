@@ -9,6 +9,7 @@ mission "The Chartless Light"
     speaker complete "Warden Sloane"
     to offer
         has "A Bargain with Black Jack: done"
+        expression since_mission('a_bargain_with_black_jack') >= 120
     objective kills 2
     battlefield "False Beacon Reach" 16953.9 2537.6
     enemy "Rook's Vanguard"
@@ -16,6 +17,7 @@ mission "The Chartless Light"
     on offer
         conversation
             `Warden Sloane has laid several wreck reports beside a chart of the reef. Every ship struck the same stretch of stone, and every master swore they had followed the lighthouse.`
+            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
             `Sloane taps the lighthouse mark. "The light is false. Someone has been showing ships a safe channel that does not exist, and the reef has been collecting the wreckage. I want the signal stopped before another crew follows it."`
             choice
                 `"I will take the job. Mark the place on my chart."`

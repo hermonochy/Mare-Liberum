@@ -9,10 +9,11 @@ mission "The Bells of Port Royal"
     speaker complete "Commodore Anne Bonny"
     to offer
         has "The Meridian Screen: done"
+        expression since_mission('the_meridian_screen') >= 120
     on offer
         conversation
-            `Port Royal is preparing for the arrival of the Meridian Star and its captain.`
-            `The harbourmaster has ordered the old chain boom repaired, and every battery along the quay is being loaded. Bonny wants the free fleet to keep the harbour clear for the final engagement.`
+            `Port Royal is preparing for the arrival of the Meridian Star and its captain. The harbourmaster has ordered the chain boom checked, but the council has also prepared a signal to offer the crew safe conduct if they stand down.`
+            `The harbourmaster has ordered the old chain boom repaired and the batteries made ready. Bonny wants the final engagement fought outside the harbour, with the town and its rescue stations kept clear of fire.`
             `Bonny watches your expression. "I have given you the outline. The rest is less comfortable, but you may as well hear it before deciding."`
             choice
                 `"I will lend a hand. Tell me where to begin."`
@@ -22,7 +23,7 @@ mission "The Bells of Port Royal"
                 `"I will not put my crew between old enemies."`
                     goto decline_job
             label more_details
-                `Commodore Anne Bonny leans closer and speaks plainly. "Carry the shipwright's report to the harbourmaster and help prepare the old port for a fleet action."`
+                `Commodore Anne Bonny leans closer. "Carry the shipwright's report to the harbourmaster and prepare the old port. We will defend it if we must, but first we will offer Ashcombe a way to surrender without endangering his crew or the town."`
                 choice
                     `"Then you have my word. I will see it through."`
                         goto accept_job
@@ -38,8 +39,8 @@ mission "The Bells of Port Royal"
         log "Accepted The Bells of Port Royal. Return to Port Royal and report to the harbourmaster and Commodore Bonny."
     on visit
         conversation
-            `Bonny has assembled every available captain. Ashcombe is expected at dawn, and the battle must be fought outside the harbour to spare the town.`
+            `Bonny has assembled every available captain. Ashcombe is expected at dawn. The council has sent terms offering safe passage to any Company ship that withdraws, and the battle will be fought outside the harbour to spare the town.`
     on complete
         conversation
-            `The old Caribbean is ready to defend itself.`
+            `The old Caribbean is ready to defend itself without becoming the sort of power it opposes.`
         log "Completed The Bells of Port Royal. Received 960 gold. The old Caribbean is ready to defend itself."

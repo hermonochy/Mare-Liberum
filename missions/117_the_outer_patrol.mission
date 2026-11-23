@@ -1,0 +1,45 @@
+mission "The Outer Patrol"
+    category "main"
+    name "The Outer Patrol"
+    description "Defeat the two armed contractors refusing the new patrol rules, then report to Stormhaven."
+    source "Havana"
+    destination "Stormhaven"
+    reward 1180
+    objective kills 2
+    battlefield "The Western Approaches" 11800 7100
+    enemy "The Private Warrant"
+    enemy "The Unmarked Cutter"
+    speaker offer "Admiral Danforth"
+    speaker visit "Admiral Danforth"
+    speaker complete "Commissioner Elara Voss"
+    to offer
+        has "A Hearing for the Living: done"
+        expression since_mission('a_hearing_for_the_living') >= 300
+    on offer
+        conversation
+            `Two former escort contractors have refused to surrender their private commissions. They have stopped a relief convoy outside the Western Approaches and are demanding payment for protection that the port councils have already cancelled.`
+            `Danforth lays a chart on the table. "The Company cannot ask the islands to obey a new charter while allowing armed contractors to ignore it. These ships are not the whole patrol service. They are two captains who have decided their old warrants still give them a right to collect fees."`
+            `A Company frigate and two harbour brigs have volunteered to support the operation. Their orders are to protect the relief convoy, give the contractors a chance to stand down, and prevent them from reaching the harbour.`
+            choice
+                `"I will help bring the contractors in and protect the convoy."`
+                    accept
+                `"Why not let the harbour batteries handle them?"`
+                    goto details
+                `"I will not take part in a battle."`
+                    close
+            label details
+                `Danforth answers, "The convoy is beyond the batteries, and the contractors have already fired across its bow. We will call on them to surrender. If they refuse and keep shooting, the patrol must stop them. Do not mistake this for a campaign against every Company sailor."`
+                choice
+                    `"Then I will sail with the patrol."`
+                        accept
+                    `"I will leave the operation to you."`
+                        close
+    on accept
+        log "Accepted The Outer Patrol. Protect the relief convoy and stop two armed contractors who refuse the new charter."
+    on visit
+        conversation
+            `The relief convoy is safe. The two contractors' signal books show that both had been collecting fees after their commissions expired. Their crews say they were promised that the old warrants would be honoured.`
+            `Danforth orders the crews treated as prisoners, not pirates. "The men at the guns were paid to obey a paper. We will find the people who wrote it."`
+    on complete
+        conversation
+            `Voss receives the signal books and the testimony of the crews. "This is the first time the Company has had to enforce its own new limits against its own contractors," she says. "I will make certain the hearing is public."`

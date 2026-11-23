@@ -14,10 +14,12 @@ mission "The Cane Wharf Raid"
     speaker complete "Harbourmaster"
     to offer
         has "The Notary of Crown's Fall: done"
+        expression since_mission('the_notary_of_crown_s_fall') >= 120
     on offer
         conversation
-            `Three Company vessels are loading chained labourers and seized cargo at Sugarhook Roads.`
-            `The governor claims the workers are debtors. The manifests show that many were taken from fishing villages that refused to pay the new harbour taxes.`
+            `Three transports hired by a Company supply contractor are loading workers held under disputed debt orders at Sugarhook Roads.`
+            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
+            `The governor claims the workers are debtors. The manifests show that many came from fishing villages, but the debt totals do not match the harbour rolls. A contractor has been marking unpaid fees as labour contracts and shipping people to the yards. No evidence yet shows that the Company's central office knew the records were false.`
             `The harbourmaster closes the ledger with one hand. "That is the public account. There is a little more to it, if you care to hear."`
             choice
                 `"Very well. I will take responsibility for the next leg."`
@@ -27,14 +29,14 @@ mission "The Cane Wharf Raid"
                 `"I will not be drawn into it. Good day."`
                     goto decline_job
             label more_details
-                `The harbourmaster leans closer and speaks plainly. "The ships are guarded by hired marines. Stop the transfer before they clear the roads."`
+                `The harbourmaster leans closer. "The ships are guarded by hired marines working for the contractor. Their master has ordered the transports out despite the council's warrant. Stop the transfer and bring the workers ashore. The Company's local agent has agreed to give evidence if the original manifests are recovered."`
                 choice
                     `"Then let us stop talking and set sail."`
                         goto accept_job
                     `"Not for me. Let another captain take the work."`
                         goto decline_job
             label accept_job
-                `Notary Bell sends a copy of the charter with you. “A paper trail is useful, captain, but sometimes a ship must be stopped before its cargo disappears.”`
+                `Notary Bell sends a copy of the charter with you. “The Company charter does not excuse this. If the records are true, the contractor has broken the law and the people must be freed. Do not confuse the whole service with the men abusing it.”`
                 accept
             label decline_job
                 `The harbourmaster draws a neat line through the posting. "I will not press you, captain. The offer can stand until another ship takes it."`
@@ -43,8 +45,8 @@ mission "The Cane Wharf Raid"
         log "Accepted The Cane Wharf Raid. Sink the three Company transports at Sugarhook Roads, then return to Sugarhook and meet the island council."
     on visit
         conversation
-            `The transports are destroyed and the prisoners are brought ashore. The island council gives you the names of the shipyard foremen at Port de Lune.`
+            `The transports are stopped and the workers are brought ashore. The contractor's agent surrenders the original manifests, which show that the Company paid for ordinary labour while the contractor billed the villages for debt collection. The island council gives you the names of the shipyard foremen at Port de Lune.`
     on complete
         conversation
-            `The Company has been converting merchant hulls into warships in secret.`
-        log "Completed The Cane Wharf Raid. Received 820 gold. The Company has been converting merchant hulls into warships in secret."
+            `The manifests also show that the Company has commissioned armed convoy escorts from Port de Lune. The contracts are public, but their intended limits are unclear.`
+        log "Completed The Cane Wharf Raid. Received 820 gold. The workers are free, and evidence points to a corrupt contractor exploiting a legitimate Company labour order."

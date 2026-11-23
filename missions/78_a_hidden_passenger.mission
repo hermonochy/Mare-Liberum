@@ -4,7 +4,7 @@ mission "A Hidden Passenger"
     description "A stowaway has been found aboard your ship. Carry him to Port Royal, then decide what should become of the evidence he carries."
     destination "Port Royal"
     offer_at "sea"
-    offer_expression "at_sea and speed > 4 and world_time > 60 and mission('a_hidden_passenger') == 'available'"
+    offer_expression "at_sea and speed > 4 and world_time >= 2400 and jobs >= 3 and visits('Port Royal') >= 2 and visits('Tortuga') >= 2 and mission('the_governor_s_ledger') == 'done' and mission('a_hidden_passenger') == 'available'"
     cooldown 240
     reward 85
     speaker offer "Jonas Vale"

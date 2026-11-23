@@ -6,7 +6,7 @@ mission "A Rumour on the Water"
     cooldown 180
     max_triggers 1
     priority 10
-    offer_expression "at_sea and speed > 5 and flag('sea_rumour_heard') == false"
+    offer_expression "at_sea and speed > 5 and time >= 1200 and jobs >= 2 and mission('A Map in the Bottle') == 'done' and visits('Tortuga') >= 2 and flag('sea_rumour_heard') == false"
     speaker offer "A sailor in a passing launch"
     on offer
         conversation

@@ -1,0 +1,68 @@
+mission "The Missing Hour"
+    category "side"
+    name "The Missing Hour"
+    description "Carry Sister Lucia's restored fragments to Mateo Arce at Puerto Cielo and recover the chronometer setting that was removed from the archive."
+    source "Puerto Cielo"
+    destination "Santa Isabela"
+    waypoint "San Telmo" "Collect the old harbour clock's noon comparison sheet from the weather station."
+    reward 590
+    offer_at "port"
+    offer_expression "mission('Ink Under Salt') == 'done'"
+    cooldown 180
+    priority -1
+    speaker offer "Mateo Arce"
+    speaker waypoint_1 "Weather Clerk Ines"
+    speaker visit "Mateo Arce"
+    speaker complete "Mateo Arce"
+    on offer
+        conversation
+            `Mateo Arce's workshop is built into the lower storey of Puerto Cielo's old signal tower. A heavy brass chronometer sits on a felt pad beside a set of small tools. Its case is polished, but a screw has been replaced with a rough iron pin.`
+            `Mateo reads Sister Lucia's restored fragments and slowly turns the chronometer over.`
+            `"This instrument was sent here for comparison after the great tide of '94. The official record says the water rose at midnight. The clock says it rose an hour before. That is not a small disagreement when a pilot is trying to clear a bar."`
+            `He shows you a mark on the inner plate where a thin brass index has been removed. The missing piece would have fixed the clock's reference to the old harbour bell at San Telmo.`
+            `"The weather station at San Telmo kept a noon comparison sheet. If it still exists, we can set the instrument correctly and return the lost hour to the archive."`
+            choice
+                `"I'll collect the comparison sheet."`
+                    accept
+                `"Can the chronometer be used without it?"`
+                    goto question
+                `"I cannot add another stop to my voyage."`
+                    defer
+                `"I will leave the old instrument alone."`
+                    decline
+            label question
+            `Mateo shakes his head. "Not without guessing. The instrument may be wrong by a quarter-hour or by a whole hour. If we publish a guess as a measurement, we will do the same harm as the person who cut the pages from the archive."`
+            choice
+                `"Then we'll find the sheet."`
+                    accept
+                `"A guess is better than nothing."`
+                    action
+                        set_flag "chronometer_guess" true
+                    accept
+                `"I do not want the responsibility."`
+                    decline
+    on accept
+        log "Accepted Mateo Arce's request to recover the harbour clock comparison sheet from the San Telmo weather station."
+    on waypoint_1
+        conversation
+            `Weather Clerk Ines finds the comparison sheet in a drawer beneath the station's barometer. It is folded around a narrow strip of blue paper, on which a previous clerk has written: the bell was rung late; the tide was not.`
+            `She explains that the old harbour clock lost several minutes each day during the wet season, while the brass chronometer was regulated against the sun. The missing hour was a deliberate correction, not a mistake.`
+            `Ines signs a copy and gives you the original to carry back to Mateo.`
+    on visit
+        conversation
+            `Mateo compares the San Telmo sheet with the restored fragments. The removed index had shifted the chronometer's reading by almost exactly one hour.`
+            branch guess
+                has "chronometer_guess"
+            label measured
+            `He sets the brass index back into its slot and winds the chronometer. Its tick is slow, even, and unmistakable.`
+                goto result
+            label guess
+            `He sees the mark where you made your own estimate and sighs. "We can still use the records, but we will have to publish your uncertainty with them. I will not pretend a guess is a measurement."`
+            label result
+            `The restored setting points to an old tide gauge near Bellweather Cay. Mateo says the instrument and the gauge should be compared before anyone makes a new chart.`
+    on complete
+        conversation
+            `Mateo pays you for the passage and gives you a sealed report addressed to the observatory at Bellweather Cay.`
+            `"The records agree now. The hour was removed to make one harbour's reports match another's, not because the sea behaved differently. Someone wanted the pilots to trust a false table."`
+            `He asks you to carry the report to the observatory and to make certain the archive is restored before the next spring tide.`
+        log "The San Telmo comparison sheet restored the chronometer's missing hour. Mateo Arce prepared a report for Bellweather Cay."

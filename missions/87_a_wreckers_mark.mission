@@ -1,0 +1,52 @@
+mission "A Wrecker's Mark"
+    category "side"
+    name "A Wrecker's Mark"
+    description "Carry a waterlogged salvage ledger from an unclaimed wreck to Harbourmaster Venn at Gallows Key."
+    source "Gallows Key"
+    destination "Gallows Key"
+    offer_at "near_wreck"
+    offer_expression "at_sea and speed > 2"
+    cooldown 240
+    priority -1
+    reward 430
+    speaker offer "Silas Crow"
+    speaker visit "Harbourmaster Venn"
+    speaker complete "Harbourmaster Venn"
+    on offer
+        conversation
+            `A small boat rises and falls beside a half-salvaged wreck. Its single occupant waves a strip of white sailcloth, then holds it low when he sees your guns. The man is soaked to the waist and has a split lip.`
+            `"Captain, I have no quarrel with you. Name's Silas Crow. I dive wrecks for the families who still have a claim to what was lost. This one had a ledger wedged under the cabin floor. I found it before the tide turned, but the men who stamped the claims have seen me."`
+            `He holds up a leather book swollen with seawater. Each page lists a vessel, the cargo recovered, the names of the people who claimed it, and the amount eventually paid. In most cases the final column is blank. Beside the blank entries is a mark of three iron nails crossed together.`
+            `"The harbourmaster at Gallows Key keeps the old salvage register. If this book is true, some of the wrecks were claimed by men who had no right to them. Their crews survived, or their families came looking, and the money went somewhere else."`
+            `Silas says he cannot carry the ledger home while the salvage guild is watching the coast. He asks you to take it to Harbourmaster Venn before the pages fall apart.`
+            choice
+                `"Come alongside. I'll carry the ledger to Gallows Key."`
+                    accept
+                `"Show me one claim before I agree."`
+                    goto evidence
+                `"I will not take a stranger aboard in open water."`
+                    defer
+                `"Keep your book. I want no part in salvage disputes."`
+                    decline
+            label evidence
+            `Silas opens the book to a page dated eight years earlier. The ship is the Mercy Jane. Its cargo was recovered intact and sold at Gallows Key, but the payment column is blank. The owners' names are written in the margin, followed by a note that the crew had been found alive on a small cay.`
+            `"The guild filed the vessel as abandoned. The crew were still living when the claim was settled. Their families never received a copper."`
+            choice
+                `"I'll take the ledger. Get aboard."`
+                    accept
+                `"I cannot risk being dragged into this."`
+                    decline
+                `"I need a little time."`
+                    defer
+    on accept
+        log "Silas Crow came aboard with a waterlogged salvage ledger recovered from a wreck. I agreed to take him and the book to Gallows Key."
+    on visit
+        conversation
+            `Harbourmaster Venn reads the first three pages without speaking. He has a wooden board behind his desk, filled with the names of vessels whose salvage claims were closed as abandoned.`
+            `"I signed some of these notices myself," he says. "The guild said the crews had been lost and the cargo had to be secured before it was stolen. If these entries are true, I helped close the books on men who were still alive."`
+            `He asks you to leave the ledger in his keeping while he checks the names against the local families. Silas refuses to leave the harbour until he knows the evidence will not be buried again.`
+    on complete
+        conversation
+            `Venn pays you from the harbour's recovered-property fund and admits that the ledger is only the beginning. Several of the named crews settled at Mermaid's Rest after their ships were written off.`
+            `"Go there," he says. "Ask after the old net-mender, Elsie Ward. She has spent years keeping the names of sailors who came home without their cargo. If she still has her list, it may tell us who was paid and who was left with nothing."`
+        log "The Gallows Key harbourmaster matched the recovered salvage ledger to several missing crews and directed me to Elsie Ward at Mermaid's Rest."

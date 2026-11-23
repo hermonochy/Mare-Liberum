@@ -1,0 +1,69 @@
+mission "A Place on the Chart"
+    category "side"
+    name "A Place on the Chart"
+    description "Carry Orla Finch's recommendation to San Telmo and help Nico Salvat choose where to begin his work as a pilot."
+    source "San Telmo"
+    destination "Redoubt"
+    reward 680
+    offer_at "port"
+    offer_expression "mission('The Pilot\'s Examination') == 'done'"
+    cooldown 180
+    priority -1
+    speaker offer "Nico Salvat"
+    speaker visit "Ysabel Salvat"
+    speaker complete "Nico Salvat"
+    on offer
+        conversation
+            `Nico is standing beside the weather station at San Telmo. He has a clean shirt, a new chart case, and the same brass divider he carried when you first found him adrift. Orla's recommendation is tucked into the case.`
+            `"I can go to the harbour pilots at Redoubt," he says, "or take a place with the merchant coasters at Mariner's Rest. The first will teach me to read the outer channel. The second will teach me to read people, which Orla says may be harder."`
+            `He asks you to carry the recommendation to Redoubt and speak with Ysabel before he makes his choice.`
+            choice
+                `"I'll take the letter to Ysabel."`
+                    accept
+                `"A pilot should choose his own port. I won't advise you."`
+                    action
+                        set_flag "pilot_choice_unadvised" true
+                    accept
+                `"Finish your training before you decide."`
+                    defer
+                `"I cannot take the letter."`
+                    decline
+    on accept
+        log "Accepted Nico Salvat's request to carry Orla Finch's recommendation to Ysabel at Redoubt."
+    on visit
+        conversation
+            `Ysabel reads Orla's letter beside the harbour signal board. She checks the corrected soundings, then asks Nico to lay out the two routes he is considering.`
+            branch unadvised
+                has "pilot_choice_unadvised"
+            `Ysabel suggests the Redoubt pilots first. They will make him repeat the outer channel until he can steer it in fog, but the work will be difficult and the pay poor.`
+                goto decision
+            label unadvised
+            `Nico has already decided. He points to the merchant route and says he wants to learn the coasts where the cargo ships sail, not only the channels that warships use.`
+            label decision
+            choice
+                `"Begin at Redoubt. Learn the difficult channel first."`
+                    action
+                        set_flag "pilot_redoubt_path" true
+                    `Nico nods. "I would rather be frightened by a reef while I still have a teacher."`
+                `"Go to the merchant coasters. There is more to learn than soundings."`
+                    action
+                        set_flag "pilot_merchant_path" true
+                    `Nico smiles. "Then I will learn the ports as well as the water. A ship needs both."`
+    on complete
+        branch redoubt
+            has "pilot_redoubt_path"
+        branch merchant
+            has "pilot_merchant_path"
+        label redoubt
+            `Nico signs his name to the Redoubt pilot register. Ysabel gives him a spare signal coat and assigns him to the outer channel under an experienced guide. He pays you the last of his family purse and promises to mark your name correctly on every chart he ever signs.`
+            log "Nico Salvat joined the Redoubt harbour pilots and began training on the outer channel."
+            goto end
+        label merchant
+            `Nico signs on with a coaster captain based at Mariner's Rest. He will spend his first season learning the routes between the trading ports and checking every berth against Orla's old soundings. He gives you a small chart of safe anchorages as thanks.`
+            log "Nico Salvat joined the merchant coasters and began charting the trading routes."
+            goto end
+        label fallback
+            `Nico chooses the merchant route himself. Ysabel gives him a letter of introduction and asks him to keep copies of every new sounding for the Redoubt archive.`
+            log "Nico Salvat chose to begin as a merchant coaster pilot while keeping his new soundings available to the Redoubt pilots."
+        label end
+            `When you cast off, Nico is already learning the harbour signals. He raises one hand in farewell, then turns back to the chart.`

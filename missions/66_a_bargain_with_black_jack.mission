@@ -9,6 +9,7 @@ mission "A Bargain with Black Jack"
     speaker complete "Black Jack Rourke"
     to offer
         has "The Fleet at the Blue Line: done"
+        expression since_mission('the_fleet_at_the_blue_line') >= 120
     on offer
         conversation
             `Black Jack Rourke is waiting in a room above the tavern. The shutters are closed, and the captain has placed a chart between two untouched glasses of rum.`

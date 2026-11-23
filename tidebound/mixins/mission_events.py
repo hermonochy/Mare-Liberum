@@ -93,6 +93,18 @@ class MissionEventsMixin:
             mission = self.find_event_mission(target)
             return self.mission_state(mission) if mission else "missing"
 
+        def time_since_mission(target):
+            mission = self.find_event_mission(target)
+            if mission is None:
+                return 0.0
+            completed_at = self.world_flags.get(f"mission_completed_at:{mission.mission_id}")
+            if completed_at is None:
+                return 1e9 if self.mission_state(mission) == "done" else 0.0
+            try:
+                return max(0.0, float(self.world_time) - float(completed_at))
+            except (TypeError, ValueError):
+                return 0.0
+
         def near_port(name, radius=1200.0):
             port = self.ports_by_name.get(str(name))
             return bool(port and math.hypot(port.x - self.ship_x, port.y - self.ship_y) <= float(radius))
@@ -151,8 +163,8 @@ class MissionEventsMixin:
             "sail_percent": float(self.sail_setting) * 100.0,
             "oars_deployed": bool(self.oars_deployed),
             "speed": math.hypot(self.ship_vx, self.ship_vy),
-            "fleet": sum(1 for ship in self.fleet if ship.hull > 0 and not ship.sinking),
-            "escorts": sum(1 for ship in self.fleet if ship.hull > 0 and not ship.sinking),
+            "fleet": sum(1 for ship in self.fleet if ship.hull > 0 and not ship.sinking and not getattr(ship, "mission_support_for", "")),
+            "escorts": sum(1 for ship in self.fleet if ship.hull > 0 and not ship.sinking and not getattr(ship, "mission_support_for", "")),
             "fleet_power": self.player_fleet_power(),
             "jobs": self.completed_day_jobs,
             "relics": len(self.relics),
@@ -168,6 +180,7 @@ class MissionEventsMixin:
             "visited": lambda name: bool(self.world_flags.get(f"visited_port:{name}", False)),
             "visits": lambda name: int(self.world_flags.get(f"port_visits:{name}", 0)),
             "mission": mission_state_value,
+            "since_mission": time_since_mission,
             "event": lambda key: self.mission_event_states.get(str(key), {}).get("status", "missing"),
             "standing": lambda faction: self.faction_standing(str(faction)),
             "upgrade": lambda key: int(self.upgrades.get(str(key), 0)),
@@ -321,9 +334,9 @@ class MissionEventsMixin:
     def mission_event_condition_value(self, condition):
         kind = condition["type"]
         if kind == "escort_count":
-            return sum(1 for ship in self.fleet if ship.hull > 0 and not ship.sinking)
+            return sum(1 for ship in self.fleet if ship.hull > 0 and not ship.sinking and not getattr(ship, "mission_support_for", ""))
         if kind == "fleet_ship_count":
-            escorts = sum(1 for ship in self.fleet if ship.hull > 0 and not ship.sinking)
+            escorts = sum(1 for ship in self.fleet if ship.hull > 0 and not ship.sinking and not getattr(ship, "mission_support_for", ""))
             return escorts + int(self.player_hull > 0)
         if kind == "fleet_power":
             return self.player_fleet_power()
@@ -452,6 +465,8 @@ class MissionEventsMixin:
             self.player_hull / max(1, self.player_max_hull),
         )
         for escort in self.fleet:
+            if getattr(escort, "mission_support_for", ""):
+                continue
             if escort.hull <= 0 or escort.sinking:
                 continue
             stats = SHIP_CLASSES.get(escort.ship_type, SHIP_CLASSES["Sloop"])

@@ -1,6 +1,6 @@
 mission "The Governor's Ledger"
     name "The Governor's Ledger"
-    description "Travel from Tortuga to Port Royal and obtain the ledger page that exposes the governor's secret dealings with Captain Vane."
+    description "Travel to Port Royal and obtain a duplicate account page so the harbour watch can verify payments made to Captain Vane."
     source "Port Azure"
     destination "Port Royal"
     lead "Don Rafael slides a folded note across the table. “A factor in Port Azure knows where these duplicate books were printed. His name is Amaro Velez. He has been asking after anyone who can keep a confidence. No need to rush there tonight; the islands are full of work between here and there.”"
@@ -10,31 +10,45 @@ mission "The Governor's Ledger"
     speaker complete "Nell the Chandlery Keeper"
     to offer
         has "Clear the Cutlass Shoals: done"
+        has "The Other Side of the Ledger: done"
+        expression since_mission('the_other_side_of_the_ledger') >= 300
     on offer
         conversation
-            `Don Rafael waits beside the harbour guns after sunset. The lantern light catches the silver braid on his coat, but his face is drawn and tired.`
-            `"You have done more for this coast than the governor's whole fleet. There is something I need you to see. A clerk stole a page from the governor's private ledger. It records payments to Captain Vane, made before the attacks began."`
-            `"The clerk is hiding in Port Royal. Her name is Nell. Take this seal to her. She will know you come from me."`
+            `Don Rafael waits in a quiet room above the harbour watch. He does not offer you a chair until you have placed the pilot's notes and the convoy accounts on the table. He reads them in silence, comparing dates and cargo marks.`
+            `"You have carried reports, medicine, and records between people who do not much care for one another. You kept the papers sealed and returned with the accounts intact. That is not the same as trust, but it is enough for me to show you something I have not put in the public ledger."`
+            `He opens a narrow book. Several payments to Captain Vane appear beside convoy routes and patrol schedules. "The governor's office says these were payments for intelligence against pirates. The merchants who lost ships say the same routes were passed to Vane. Either could be true in part. We need the duplicate account before we accuse anyone."`
             choice
-                `"Why would the governor pay a pirate?"`
-                    goto truth
-                `"Give me the seal. I'll find this clerk."`
+                `"I will take the seal to Port Royal and ask Nell what she copied."`
                     goto accept_job
-                `"I won't meddle in a governor's affairs."`
+                `"Why not arrest the governor now?"`
+                    goto details
+                `"I have no wish to become part of a political dispute."`
                     goto decline_job
-            label truth
-                `Rafael looks toward the governor's palace. "Vane was given patrol routes, convoy dates, and the names of ships carrying silver. The governor calls it intelligence work. I call it treason."`
+            label details
+                `Rafael closes the book. "Because a ledger can record a payment without recording what was promised in return. If we act on half a fact, the governor will call the whole inquiry a private revenge. I want the duplicate, the shipmasters' accounts, and a chance for the accused to answer."`
                 choice
-                    `"I'll get the ledger page to Port Royal."`
+                    `"Then I will bring you the duplicate and let the evidence speak."`
                         goto accept_job
-                    `"That sounds like a quick way to hang. No."`
+                    `"No. This is more than I agreed to carry."`
                         goto decline_job
             label accept_job
-                `Rafael presses a small brass seal into your palm. "Find Nell at the chandlery near the western quay. Bring back the truth, not another rumour."`
+                `He gives you a small brass seal, but keeps the original ledger in his own locked drawer. "Nell Pike at Port Royal made a copy before the book was removed from the public office. Show her this. Do not promise her protection you cannot provide."`
                 accept
             label decline_job
-                `Rafael puts the seal away. "I cannot blame you. Some truths cost more than gold."`
+                `Rafael nods and puts the seal away. "I would rather have a cautious captain than a careless ally. Fair winds."`
                 close
+    on accept
+        log "Don Rafael has asked me to obtain a duplicate ledger page from Nell Pike in Port Royal. The entries suggest payments to Captain Vane, but the purpose of those payments is not yet established."
+    on visit
+        conversation
+            `Nell studies Rafael's seal for a long time before opening the door. She has moved the papers twice since the first copy was made, and the room contains no furniture that could hide a visitor.`
+            `"I copied the page because the public account and the private account do not agree. Some payments could have been for information about pirate movements. Others are dated before attacks on ships whose routes were known only to the governor's office."`
+            `She gives you a sealed duplicate. "I do not know whether the governor ordered those attacks, paid Vane to leave certain ships alone, or believed he could buy information and keep control of it. Take this to Marta. She has the surviving convoy records, and she will know which captains can confirm the dates."`
+    on complete
+        conversation
+            `Marta lays Nell's copy beside the names of missing ships. She does not celebrate. She checks the dates, then asks for the original reports from three merchants.`
+            `"There is something here, but a payment is not yet proof of a crime. I will compare this with the records from the shoals. You have brought the paper to us without trying to sell it to the highest bidder. That matters. It is the first reason I have had to believe we can work together."`
+        log "Delivered Nell's duplicate ledger page to Marta. The payments to Vane are suspicious, but the purpose of the payments still needs to be established."
     on accept
         log "Don Rafael has sent you to Port Royal to find Nell and obtain a page from the governor's ledger."
     on visit

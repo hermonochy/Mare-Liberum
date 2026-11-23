@@ -54,5 +54,5 @@ mission "An Old Captain's Farewell"
         conversation
             `Mara presses a small purse into your hand. "For the passage, captain. And a little extra for listening to an old sailor. If you stay in these waters, you will find plenty of honest work, and enough trouble to keep you sharp."`
             `Outside, the harbour is busy with vessels coming and going. For the first time, the whole sea seems open to you.`
-            `Mara catches your sleeve before you leave. "One more thing. If you put back into Port Royal, ask after Harbourmaster Briggs. He has been trying to find a cartographer named Isabel Crowe. I believe he has a fair sum to offer whoever can bring her home."`
+            `Mara catches your sleeve before you leave. "One more thing. If your course brings you back to Port Royal, you may ask after Harbourmaster Briggs. He has been trying to find a cartographer named Isabel Crowe. It is not urgent, and you need not take every piece of work offered to you. Learn these waters first. A captain who knows when to wait lasts longer than one who chases every rumour."`
         log "Mara Bell suggested returning to Port Royal to ask Harbourmaster Briggs about the missing cartographer Isabel Crowe."

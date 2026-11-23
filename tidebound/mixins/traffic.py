@@ -413,6 +413,12 @@ class TrafficMixin:
 
         target_load = {}
         fleet_targets = {}
+        active_mission_id = getattr(self, "active_mission_id", "")
+        active_bounty_ids = {
+            getattr(job, "target_event_id", "")
+            for job in getattr(self, "active_day_jobs", [])
+            if getattr(job, "kind", "") == "bounty" and getattr(job, "target_event_id", "")
+        }
         for pirate in living_pirates:
             pirate.npc_target_name = ""
             if pirate.retreating:
@@ -420,8 +426,7 @@ class TrafficMixin:
 
             player_relation = self.faction_standing("Pirate Brotherhood")
             forced_player_engagement = bool(
-                pirate.objective_target or pirate.player_provoked
-                or getattr(pirate, "player_attitude", "neutral") == "hostile"
+                (pirate.player_attitude == "hostile" and not pirate.objective_target) or pirate.player_provoked
                 or player_relation <= -30
             )
             candidates = []
@@ -437,6 +442,11 @@ class TrafficMixin:
             if can_attack_player:
                 preferred_fleet_target = fleet_targets.get(pirate.fleet_id) if pirate.fleet_id else None
                 for target_name, target, x, y in player_targets:
+                    support_mission_id = getattr(target, "mission_support_for", "")
+                    if support_mission_id and not (
+                        pirate.objective_target and pirate.mission_id == support_mission_id
+                    ):
+                        continue
                     distance = math.hypot(x - pirate.x, y - pirate.y)
                     if distance > player_range:
                         continue
@@ -471,7 +481,11 @@ class TrafficMixin:
             candidates = []
             for pirate in living_pirates:
                 if pirate.objective_target:
-                    continue
+                    mission_target = bool(active_mission_id and pirate.mission_id == active_mission_id)
+                    event_id = getattr(pirate, "event_id", "")
+                    bounty_target = bool(event_id and event_id in active_bounty_ids)
+                    if not (mission_target or bounty_target):
+                        continue
                 distance = math.hypot(pirate.x - ship.x, pirate.y - ship.y)
                 limit = 1650.0 if ship.role == "naval patrol" else 760.0
                 if distance <= limit:

@@ -1,0 +1,73 @@
+mission "The Signalman of Port Azure"
+    category "side"
+    name "The Signalman of Port Azure"
+    description "Find Elias Morant in Nueva Esperanza, hear his account of the missing signal flags, and carry his statement to Port Azure."
+    source "Nueva Esperanza"
+    destination "Port Azure"
+    waypoint "Santa Isabela" "Collect the old patrol log that records the disputed signal."
+    reward 610
+    offer_at "port"
+    offer_expression "mission('The Missing Colours') == 'done'"
+    cooldown 180
+    priority -1
+    speaker offer "Elias Morant"
+    speaker waypoint_1 "Captain Belmonte"
+    speaker visit "Elias Morant"
+    speaker complete "Elias Morant"
+    on offer
+        conversation
+            `Elias Morant lives above a sailmaker's shop in Nueva Esperanza. His room is crowded with old flags, each one folded around a strip of linen to keep the colours from cracking. He reads Beatriz's transfer order and gives a short, humourless laugh.`
+            `"They called it a transfer. I called it being put where no one would ask me to open the signal book."`
+            `Morant says he found a second entry in the station log: the missing colours had been signed out to a patrol cutter that was already at sea. The cutter's captain later denied receiving them. The official record was changed to make the clerk appear responsible.`
+            `"I kept a copy of the original signal. Captain Belmonte at Santa Isabela has the patrol log that should match it. Take me and my statement to Port Azure, but call at Santa Isabela first. I will not accuse a captain without the log beside my own paper."`
+            choice
+                `"I'll carry your statement and make the required call."`
+                    accept
+                `"Show me the original signal first."`
+                    goto signal
+                `"I cannot take a passenger on this route."`
+                    defer
+                `"The Crown can settle its own quarrels."`
+                    decline
+            label signal
+            `Morant unfolds a narrow strip of cloth. The signal is three colours: blue above white, then red. He explains that it means a patrol is to hold position and wait for a second order. The false entry says it was a command to close the channel.`
+            choice
+                `"I'll take the statement to Belmonte and the harbour office."`
+                    accept
+                `"I will not get involved in a dispute between officers."`
+                    decline
+                `"I need to think."`
+                    defer
+    on accept
+        log "Elias Morant joined the voyage. The required route is Nueva Esperanza → Santa Isabela → Port Azure."
+    on waypoint_1
+        conversation
+            `Captain Belmonte brings the old patrol log from a locked cabinet. The entry shows that his cutter was at sea when the colours were signed out, but the signal itself was not received.`
+            `"Someone used the patrol's name after the fact," he says. "The colours might have been taken by a shore party. I was blamed because my vessel was the one written into the book."`
+            `He signs a copy of the log and warns you that the inquiry may anger someone at King's Sounding.`
+    on visit
+        conversation
+            `Morant lays his statement beside Belmonte's copy and asks the harbour clerk to compare the ink. The entries were made on different days. The false signal was added after the patrol returned.`
+            `"I kept the flags because I knew they would be used again," Morant says. "I did not steal them. I hid them in a place where a dishonest officer could not issue them as an order."`
+            `He asks whether the inquiry should name the officer who altered the book or simply record that the signal was false.`
+            choice
+                `"Name the officer. The record should be complete."`
+                    action
+                        set_flag "signalman_named_officer" true
+                    `Morant nods and writes the name beneath his statement.`
+                `"Record the false signal, but keep the officer's name sealed."`
+                    action
+                        set_flag "signalman_sealed_name" true
+                    `Morant folds the name into a separate sheet and seals it with wax.`
+    on complete
+        branch named
+            has "signalman_named_officer"
+        label sealed
+            `Morant pays you for the passage. The false signal is entered into the public record, but the officer's name is sealed until the inquiry can hear the evidence.`
+            log "I carried Elias Morant's statement and the Santa Isabela patrol log to Port Azure. The officer's name was sealed pending a hearing."
+            goto end
+        label named
+            `Morant pays you for the passage and gives the harbour office the full statement. The officer's name is entered in the public inquiry, where it can be challenged in person.`
+            log "I carried Elias Morant's statement and the Santa Isabela patrol log to Port Azure. The officer who altered the signal record was named publicly."
+        label end
+            `The missing colours are no longer missing. Morant has kept them safe for years, and the inquiry now has the original signal, the patrol log, and a living witness.`

@@ -9,6 +9,7 @@ mission "The Long Blue Road"
     speaker complete "Commodore Anne Bonny"
     to offer
         has "A Signal at Pelican Point: done"
+        expression since_mission('a_signal_at_pelican_point') >= 150
     on offer
         conversation
             `The deserter will only testify before a magistrate beyond the Company patrols.`
@@ -38,8 +39,8 @@ mission "The Long Blue Road"
         log "Accepted The Long Blue Road. Carry the deserter and his statement to Magistrate Ortez at Blackwater Reach."
     on visit
         conversation
-            `Magistrate Ortez takes the statement under seal. He says the Company has bought forts along the Leeward Expanse and is preparing to control the western convoy routes.`
+            `Magistrate Ortez takes the statement under seal. He confirms that several forts were purchased by the Company under contracts signed by local governors. Some councils approved the sales to fund repairs; others say the governors exceeded their authority. The forts now command the western convoy routes, and no common register shows who may order their guns.`
     on complete
         conversation
-            `Ortez asks you to meet his harbour pilot at San Telmo.`
+            `Ortez asks you to meet his harbour pilot at San Telmo. "A fort can protect a convoy or command a harbour. The difference is not the stonework; it is who gives the orders."`
         log "Completed The Long Blue Road. Received 470 gold. Ortez asks you to meet his harbour pilot at San Telmo."

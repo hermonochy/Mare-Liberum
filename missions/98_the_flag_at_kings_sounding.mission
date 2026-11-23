@@ -1,0 +1,73 @@
+mission "The Flag at King's Sounding"
+    category "side"
+    name "The Flag at King's Sounding"
+    description "Return the completed signal inquiry to Lieutenant Harcourt at King's Sounding and decide how the restored colours should be held."
+    source "Port Azure"
+    destination "King's Sounding"
+    reward 780
+    offer_at "port"
+    offer_expression "mission('The Signalman of Port Azure') == 'done'"
+    cooldown 180
+    priority -1
+    speaker offer "Elias Morant"
+    speaker visit "Lieutenant Harcourt"
+    speaker complete "Lieutenant Harcourt"
+    on offer
+        conversation
+            `Elias Morant has finished restoring the missing signal colours. The old cloth has been patched, cleaned, and folded in the order used by the naval station. He asks you to carry the inquiry back to King's Sounding.`
+            `"The flags should not be kept in a private room again. If they belong to the station, their movements should be written down in a book that more than one person can inspect."`
+            `Morant has prepared two copies of his statement. One names the officer who altered the signal record; the other records the false order without naming him.`
+            choice
+                `"Take the full statement to Harcourt. The officer should answer for it."`
+                    action
+                        set_flag "king_soundings_full_record" true
+                    accept
+                `"Take the sealed statement. Let the hearing decide when to name him."`
+                    action
+                        set_flag "king_soundings_sealed_record" true
+                    accept
+                `"Keep the flags out of the station. They have caused enough trouble."`
+                    action
+                        set_flag "king_soundings_public_guard" true
+                    accept
+                `"I will not carry the inquiry farther."`
+                    decline
+                `"I need more time."`
+                    defer
+    on accept
+        log "Accepted the completed signal inquiry and restored colours for delivery to Lieutenant Harcourt at King's Sounding."
+    on visit
+        conversation
+            `Lieutenant Harcourt reads the inquiry in the signal tower. He is not pleased to see his own name in the original chain of custody, but he does not deny signing the revised record.`
+            branch public
+                has "king_soundings_public_guard"
+            branch full
+                has "king_soundings_full_record"
+            label sealed
+            `You hand over the sealed statement. Harcourt agrees to keep the officer's name out of the public copy until the hearing. The original will be held by two clerks, each with a separate key.`
+                goto decision
+            label full
+            `You hand over the full statement. Harcourt calls for the officer named by Morant and orders the inquiry entered in the public station book. The officer will have a chance to answer, but the false signal can no longer be blamed on the patrol.`
+                goto decision
+            label public
+            `You ask that the flags be placed in a public signal room, where pilots and merchants can inspect the code. Harcourt objects that the colours are naval property, but the harbourmaster points out that a false order at sea endangers every flag.`
+            label decision
+            `The restored colours are hung in the signal room, each beside a copy of the code and the date on which it was last checked. Morant watches them go up without speaking.`
+    on complete
+        branch public
+            has "king_soundings_public_guard"
+        branch full
+            has "king_soundings_full_record"
+        label sealed
+            `Harcourt pays you and seals the record under two keys. The signal code is restored, though the officer's name will remain private until the hearing is complete.`
+            log "The signal inquiry was returned to King's Sounding with the officer's name sealed pending a hearing."
+            goto end
+        label full
+            `The named officer is suspended pending a hearing. Harcourt pays you and orders a second clerk to inspect every signal entry from this date forward. The station's reputation is badly shaken, but the record is complete.`
+            log "The full inquiry named the officer who altered the King's Sounding signal record. The station opened a formal hearing and introduced a second clerk for signal entries."
+            goto end
+        label public
+            `The flags are placed in a room open to licensed pilots and merchant captains. Harcourt pays you from the station fund, then admits that the arrangement may be safer than trusting one officer with the only key.`
+            log "The restored signal colours were placed in a public inspection room at King's Sounding so pilots and merchants can verify the code."
+        label end
+            `As you leave the station, the flags rise once more above the tower. This time, the signal book is open on the desk below them, and every entry has a witness.`

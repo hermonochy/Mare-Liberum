@@ -1,0 +1,65 @@
+mission "The Short Weight"
+    category "side"
+    name "The Short Weight"
+    description "Carry a sugar factor's disputed weighing book from Sugarhook to the Merchant League auditors at St Anne's Exchange."
+    source "Sugarhook"
+    destination "St Anne's Exchange"
+    reward 410
+    offer_at "port"
+    offer_expression "visited('Sugarhook')"
+    cooldown 180
+    priority -1
+    speaker offer "Mateo Rivas"
+    speaker visit "Auditor Sabine Holt"
+    speaker complete "Auditor Sabine Holt"
+    on offer
+        conversation
+            `The scales on Sugarhook's main wharf are still moving when the market closes. Barrels are weighed, marked, rolled away, and replaced before the next cart reaches the quay. A clerk stands apart from the bustle with a book held beneath his coat.`
+            `He introduces himself as Mateo Rivas, a tallyman who has worked the sugar sheds for eleven years. There is a strip of white cloth tied around one wrist, the sign used by the night weighers when they are asked to keep a second account.`
+            `"The printed weights are wrong," he says. "Not by enough to make a merchant notice one barrel, but by a little from every hundred. The planters call it loss in transit. The dockers call it theft. I kept the night figures because I was tired of being told I had counted badly."`
+            `He opens the book just long enough for you to see two columns. One records the weight paid to the growers; the other records the weight entered at the warehouse. The difference is always in the League's favour.`
+            `"Take this to Sabine Holt at St Anne's Exchange. She is an auditor who still believes a number ought to mean what it says. Do not let the book pass through the hands of the local factor."`
+            choice
+                `"I'll carry the original book to Sabine."`
+                    accept
+                `"Give me a copy instead. I will not risk the only one."`
+                    goto copy
+                `"I cannot get involved in a quarrel over weights."`
+                    defer
+                `"Keep your book. I want no trouble with the factors."`
+                    decline
+            label copy
+            `Mateo turns several pages, then copies the totals onto a smaller sheet. He works quickly but not carelessly.`
+            `"This copy will prove the pattern, but not every entry. If Sabine asks for the original, she will need to see the signatures and the night marks. I will keep the book hidden until I know you have reached her."`
+            choice
+                `"The copy will do. I'll take it."`
+                    action
+                        set_flag "short_weight_copy_only" true
+                    accept
+                `"I should carry the original after all."`
+                    action
+                        set_flag "short_weight_copy_only" false
+                    accept
+                `"I need more time."`
+                    defer
+    on accept
+        log "Accepted Mateo Rivas's weighing records for delivery to Auditor Sabine Holt at St Anne's Exchange."
+    on visit
+        conversation
+            `Sabine Holt receives you in a counting room where every wall is lined with shelves of bound accounts. She compares Mateo's figures with the official warehouse summaries and stops at the same row three times.`
+            `"This is not a clerical error," she says. "The shortfall has been entered as spoilage, then charged back to the growers. The money is being collected twice: once from the crop and once from the men who moved it."`
+            `She asks whether Mateo gave you the original or a copy. She does not sound surprised by either answer.`
+            branch copy
+                has "short_weight_copy_only"
+            label original
+            `The original signatures make the case stronger, but the men who wrote them may be punished for taking part in the scheme. Sabine asks whether you know where the weighman's daughter, Ines, has gone.`
+                goto next
+            label copy
+            `A copy is enough to open an inquiry, but not enough to name everyone who signed the false entries. Sabine closes the book and says she will need a witness who can speak for the night crews.`
+            label next
+            `She gives you a sealed note addressed to a mutual-aid house at Blackwater Reach. "Ines Rivas left Sugarhook before the last audit. Her father believes she has proof of the instructions that changed the scales. Find her before the factor does."`
+    on complete
+        conversation
+            `Sabine pays the freight and puts the sealed note in your hand. "A book can show that money is missing. A witness can show who ordered it missing, and who was threatened into silence."`
+            `She warns you that the inquiry will not be quick. The Merchant League has paid for clean warehouses and reliable scales for a generation; its officials will not enjoy being told that one of their own houses has been cheating the coast.`
+        log "The Merchant League auditors confirmed systematic under-weighing at Sugarhook and asked me to find Ines Rivas at Blackwater Reach."

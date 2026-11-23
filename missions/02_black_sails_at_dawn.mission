@@ -9,10 +9,11 @@ mission "Black Sails at Dawn"
     speaker complete "Havana Harbour Commander"
     to offer
         has "A Map in the Bottle: done"
+        expression jobs >= 2 and since_mission('a_map_in_the_bottle') >= 180
     on offer
         conversation
-            `Marta bars the tavern door behind you. The room smells of rum, wet rope, and woodsmoke. She unrolls a scrap of sailcloth marked with three black crosses.`
-            `"Those are the colours of Captain Vane. His ships have been gathering in the cays, and a lookout saw them steering for Havana. The governor there thinks the old walls will keep him safe. They won't, not without warning."`
+            `Marta waits at the end of the Broken Mast bar. She checks Briggs's seal before she speaks, then turns the scrap of sailcloth on the table so that the three black crosses face you. She has not yet decided what sort of captain you are.`
+            `"Those are the colours used by Captain Vane. A lookout saw two of his vessels taking soundings near the cays. We do not know whether they mean to attack Havana or simply frighten the merchant traffic. The harbour commander should hear of it before anyone makes a foolish move."`
             choice
                 `"I'll take the warning to Havana."`
                     goto accept_job
@@ -21,14 +22,14 @@ mission "Black Sails at Dawn"
                 `"I'm no messenger. Count me out."`
                     goto decline_job
             label details
-                `"Three that we know of," Marta says. "A brig, a sloop, and a little gunboat that bites like a shark. Vane wants the harbour's silver fleet. Reach Havana before dawn and they'll have time to close the chain across the channel."`
+                `"Three, if the lookout counted correctly," Marta says. "A brig, a sloop, and a gunboat. There are rumours about the silver fleet, but rumours grow teeth in a tavern. Carry the warning, let the commander judge it, and do not go looking for a fight."`
                 choice
                     `"Then I'll make all sail for Havana."`
                         goto accept_job
                     `"I won't risk my ship for the governor."`
                         goto decline_job
             label accept_job
-                `Marta presses a wax-sealed letter into your hand. "Give this to the harbour commander. Don't stop for cards, drink, or trouble. Especially trouble."`
+                `Marta presses a wax-sealed letter into your hand. "Give this to the harbour commander. It is a warning, not a commission to fight. I will remember whether you deliver it as promised."`
                 accept
             label decline_job
                 `Marta folds the marked sailcloth and slips it beneath the counter. "Then may the wind be kinder to Havana than Vane will be."`
@@ -41,5 +42,5 @@ mission "Black Sails at Dawn"
             `Bells begin clanging along the seawall. Far beyond the reefs, black sails appear against the red morning sky, but the harbour is ready. Vane's squadron veers away under a hail of warning shot.`
     on complete
         conversation
-            `The commander clasps your forearm. "You got here in time. Havana owes you more than a purse of gold." He glances toward the eastern sea. "Vane's scouts are still out there. We need a captain willing to hunt them down before they return."`
+            `The commander reads the letter twice before giving orders to the harbour watch. When the warning has been distributed, he pays you from the harbour fund. "You delivered what you were given, and that is enough for today. We have not met before, captain, so I will not pretend we are old friends. If I need another service, I will send for you."`
         log "Havana was warned before Vane's squadron arrived. The harbour is safe for now."

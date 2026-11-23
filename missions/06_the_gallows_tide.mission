@@ -14,11 +14,13 @@ mission "The Gallows Tide"
     speaker complete "Marta, the Tavern Keeper"
     to offer
         has "The Price of Silence: done"
+        expression since_mission('the_price_of_silence') >= 240
     on offer
         conversation
             `The Broken Mast is crowded, but the room falls quiet when Marta climbs onto a bench. She spreads a chart across the table. Three black marks sit along the shoals south of Tortuga.`
             `"Vane's men have taken sailors from six ships. They keep them aboard the prison flotilla and force them to work the pumps and guns. The Gallows Tide is its name, though there are other vessels guarding it."`
             `"The flotilla is marked on this chart, south of Tortuga. Sink its three guard ships and the surviving prisoners can take the boats. Then sail to Port Royal. Its free captains have offered the prisoners a safe harbour."`
+            `Marta has already spoken to three captains who owe her favours. The brigantine Marta's Mercy, the brig The Free Wind, and the schooner Peregrine will sail with you. Their crews know the coast and will cover your approach while you break the guard line.`
             choice
                 `"I'll break his prison fleet."`
                     goto accept_job
@@ -27,7 +29,7 @@ mission "The Gallows Tide"
                 `"I'm not risking my crew for strangers."`
                     goto decline_job
             label details
-                `Marta points to the chart. "The prison ship keeps its boats trailing astern. The guards are the ones who fight. Give them a chance to strike their colours, but do not let them regroup. The prisoners know how to swim, and we will have boats waiting."`
+                `Marta points to the chart. "The prison ship keeps its boats trailing astern. The guards are the ones who fight. Give them a chance to strike their colours, but do not let them regroup. The Mercy can hold the centre, while the Free Wind and Peregrine watch the flanks. The prisoners know how to swim, and we will have boats waiting."`
                 choice
                     `"Then I'll give them their chance. Ready the boats."`
                         goto accept_job

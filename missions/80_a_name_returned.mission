@@ -2,7 +2,7 @@ mission "A Name Returned"
     category "ambient"
     ambient true
     offer_at "port"
-    offer_expression "docked_port == 'Port Royal' and visits('Port Royal') > 1 and (flag('hidden_passenger_public') == true or flag('hidden_passenger_official') == true) and mission('a_name_returned') == 'available'"
+    offer_expression "docked_port == 'Port Royal' and visits('Port Royal') > 1 and (flag('hidden_passenger_public') == true or flag('hidden_passenger_official') == true) and mission('the_ledger_in_the_press') == 'done' and since_mission('the_ledger_in_the_press') >= 600 and mission('a_name_returned') == 'available'"
     priority 2
     speaker offer "A broadsheet seller"
     on offer

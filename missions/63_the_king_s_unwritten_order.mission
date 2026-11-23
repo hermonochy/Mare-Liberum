@@ -9,6 +9,7 @@ mission "The King's Unwritten Order"
     speaker complete "Brother Mateo"
     to offer
         has "A Debt in the Admiralty: done"
+        expression since_mission('a_debt_in_the_admiralty') >= 120
     on offer
         conversation
             `Brother Mateo has opened the monastery register to a page where the binding has been cut. The missing leaf was removed carefully, not torn out by accident.`

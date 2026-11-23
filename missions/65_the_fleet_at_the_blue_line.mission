@@ -9,6 +9,7 @@ mission "The Fleet at the Blue Line"
     speaker complete "Admiral Horatio Vale"
     to offer
         has "The Drowned Crown Coordinates: done"
+        expression since_mission('the_drowned_crown_coordinates') >= 120
     objective kills 2
     battlefield "The Blue Line" 14597.8 5501.5
     enemy "Vale's Vanguard"
@@ -16,6 +17,7 @@ mission "The Fleet at the Blue Line"
     on offer
         conversation
             `The survey ships are taking their lantern stations along the blue line. Their code marks safe water, but another squadron has mistaken it for a signal to a treasure fleet.`
+            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
             `Admiral Horatio Vale watches the approaching sails. "If those ships reach the survey vessels before we explain the code, they will fire first and ask questions after. I need you between them long enough for the captains to understand."`
             choice
                 `"All right. Put me on the course."`

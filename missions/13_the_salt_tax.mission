@@ -1,6 +1,6 @@
 mission "The Salt Tax"
     name "The Salt Tax"
-    description "Take the tariff book to Sister Agnes at Saint Brigid. She keeps records of the old fishing rights and can prove the new tax was never agreed."
+    description "Take the tariff book to Sister Agnes at Saint Brigid and compare its charges with the old harbour rolls."
     source "Isla Verde"
     destination "Saint Brigid"
     reward 390
@@ -9,10 +9,11 @@ mission "The Salt Tax"
     speaker complete "Harbourmaster"
     to offer
         has "A Chart Beyond the Trade Winds: done"
+        expression since_mission('a_chart_beyond_the_trade_winds') >= 150
     on offer
         conversation
-            `The people of Isla Verde are being charged a new harbour tax by agents claiming to speak for the Meridian Company.`
-            `Tomas has copied the Company tariff book. It lists payments demanded from fishing boats, water sellers, and even the chapel that shelters shipwrecked sailors.`
+            `The Meridian Company has introduced a harbour levy along the western route. It pays for beacon oil, licensed pilots, and rescue boats; those services have made the passage safer. The dispute is over the rate: fishing boats and water sellers pay the same flat charge as wealthy merchantmen, and the island councils say they never approved it.`
+            `Tomas has copied the tariff book and the matching expenditure column. Most of the money reaches the beacon stations and rescue crews, but a large share is listed as administration and armed collection costs. Even the chapel that shelters shipwrecked sailors is charged the flat rate.`
             `The harbourmaster glances toward the quay before speaking again. "The posting tells you where to go. It does not tell you why I am asking."`
             choice
                 `"All right. Put me on the course."`
@@ -22,7 +23,7 @@ mission "The Salt Tax"
                 `"My ship has enough trouble without this. I will pass."`
                     goto decline_job
             label more_details
-                `The harbourmaster leans closer and speaks plainly. "The Company insists the fees are lawful. The islanders say no one voted for them, and the governor who signed the charter has never visited the reach."`
+                `The harbourmaster leans closer. "The Company points to a charter signed by three governors and says the levy keeps the route open. The islanders answer that those governors never asked the fishing councils, and that a flat fee takes more from a poor boat than from a merchant fleet. Both claims are in the records. That is why I want the books compared, not burned."`
                 choice
                     `"Mark the course. My ship is ready."`
                         goto accept_job
@@ -38,8 +39,8 @@ mission "The Salt Tax"
         log "Accepted The Salt Tax. Take the tariff book to Sister Agnes at Saint Brigid. She keeps records of the old fishing rights and can prove the new tax was never agreed."
     on visit
         conversation
-            `Sister Agnes compares the new tariff with the old harbour rolls. The taxes are unlawful, but the Company has already put armed collectors on the islands.`
+            `Sister Agnes compares the tariff with the old harbour rolls. She finds no vote approving the flat rate, but she also finds payments for new lanterns and two rescues that would otherwise never have been funded. "The question is not whether the service is useful," she says. "It is whether those who pay may set the terms, and whether a fisherman can appeal a collector with a musket."`
     on complete
         conversation
-            `The chapel records give the free captains their first proof that the Meridian charter is a fraud.`
-        log "Completed The Salt Tax. Received 390 gold. The chapel records give the free captains their first proof that the Meridian charter is a fraud."
+            `The chapel records give the free captains their first complete account of the levy: real services, real costs, and a charge imposed without the consent of the people who carry most of its burden.`
+        log "Completed The Salt Tax. Received 390 gold. The records show that the route services are valuable, but the levy lacks local consent and fair exemptions."

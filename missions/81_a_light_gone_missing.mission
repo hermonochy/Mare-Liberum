@@ -1,0 +1,56 @@
+mission "A Light Gone Missing"
+    category "side"
+    name "A Light Gone Missing"
+    description "Carry the damaged lantern lens and the keeper's tide record from Last Light to a glassworker at Mariner's Rest."
+    source "Last Light"
+    destination "Mariner's Rest"
+    reward 380
+    offer_at "port"
+    offer_expression "visited('Last Light')"
+    cooldown 180
+    priority -1
+    speaker offer "Mara Voss, Keeper of Last Light"
+    speaker visit "Elias Quill"
+    speaker complete "Elias Quill"
+    on offer
+        conversation
+            `The lighthouse at Last Light is still burning, but its beam is thin and uneven. From the upper gallery you can see one pane of the great lantern lens has been replaced with a sheet of ordinary glass. It throws a weak yellow stripe across the water, and the light seems to shiver each time the wind presses against the tower.`
+            `Mara Voss, the keeper, is waiting beside a padded wooden case. She is a small woman with a sailor's posture and a voice made rough by years of shouting over surf. A brass key hangs from a cord at her neck.`
+            `"The storm did not break this lens," she says. "It finished the work that someone began. One panel was cut out cleanly before the gale. The rest cracked when the wind got in. I can keep the lamp burning with this poor substitute, but ships will mistake the bearing once the fog comes down."`
+            `Inside the case are fragments of thick, green-edged glass wrapped in wool. Beneath them lies a tide record with three entries scratched through so deeply that the paper has torn.`
+            `"Elias Quill at Mariner's Rest used to work glass for the old survey ships. He may be able to tell whether this was an accident or a warning. Take him the fragments and the record. Do not let the case be left in a public warehouse."`
+            choice
+                `"I'll carry it to Elias and keep it out of careless hands."`
+                    accept
+                `"Tell me more about the missing entries first."`
+                    goto entries
+                `"I cannot take another responsibility aboard."`
+                    defer
+                `"Find another captain."`
+                    decline
+            label entries
+            `Mara turns the record towards you. The missing entries all fall on nights when the lamp was reported dark for a short interval, though the keeper's own log says it remained lit. Beside each date is a small mark like a hook with a broken tip.`
+            `"Someone was using the lighthouse to send a signal," she says. "I have kept quiet because I do not know who was watching the quay. If Elias can restore the glass, perhaps he can also tell us why the lamp was made to lie."`
+            choice
+                `"I'll take both the lens and the record."`
+                    accept
+                `"I need to think before I involve myself."`
+                    defer
+                `"I want no part in this."`
+                    decline
+    on accept
+        conversation
+            `Mara wraps the case in sailcloth and has two of her keepers carry it aboard. She gives you a second copy of the tide record, folded into the lining of the case.`
+            `"If anyone asks, you are carrying broken glass for repair. The record is only paper. It is the sort of paper that can make a comfortable man very uncomfortable."`
+        log "I agreed to carry the damaged lens fragments and the altered tide record from Last Light to Elias Quill at Mariner's Rest."
+    on visit
+        conversation
+            `Elias Quill does not open the case at once. He clears a bench, closes the workshop shutters, and lays a square of black cloth across the glass. The fragments catch the light in a faint green line.`
+            `"This was cut with a diamond point, not broken by a falling spar. Whoever removed the panel knew how to work around the lead. And this mark here..." He touches the hooked symbol on the tide record. "I've seen it on invoices for silvered glass. The last order came from a shop in Port de Lune."`
+            `He looks at the torn entries again. "I'll write to the glassworker who handled it. You have done the difficult part by bringing the original pieces. Give me a little time to make a proper copy."`
+    on complete
+        conversation
+            `Quill pays the agreed freight and places a narrow envelope beside the empty case. The seal bears a maker's mark: a crescent over three small waves.`
+            `"Take this with you. It is addressed to a woman named Celeste Aubert in Port de Lune. She made the silvering for this lens, and I would rather she explain the order herself than have me guess at it from broken glass."`
+            `He pauses, then adds, "The light at Last Light is not merely a convenience. It is the difference between a ship entering harbour and a family waiting on a beach for a vessel that will never come."`
+        log "Elias Quill identified deliberate cutting on the Last Light lens and traced its silvering to Celeste Aubert in Port de Lune."

@@ -9,10 +9,11 @@ mission "The Stormhaven Refuge"
     speaker complete "Harbourmaster"
     to offer
         has "The Edge of the Chart: done"
+        expression since_mission('the_edge_of_the_chart') >= 120
     on offer
         conversation
-            `Stormhaven has become a refuge for crews driven from their homes by Company patrols.`
-            `The harbour is full of damaged fishing boats and families living under sailcloth. The harbourmaster needs spare rigging, medicine, and a message from Ysabel.`
+            `Stormhaven has become a refuge for crews displaced by the new patrol rules and by the piracy they were meant to prevent.`
+            `The harbour is full of damaged fishing boats and families living under sailcloth. Some fled after Company patrols enforced the new harbour fees; others lost homes when raiders returned to coves left unguarded during the dispute. The harbourmaster needs spare rigging, medicine, and a message from Ysabel.`
             `The harbourmaster closes the ledger with one hand. "That is the public account. There is a little more to it, if you care to hear."`
             choice
                 `"I will take the job. Mark the place on my chart."`
@@ -22,7 +23,7 @@ mission "The Stormhaven Refuge"
                 `"Keep me out of it. I have other waters to sail."`
                     goto decline_job
             label more_details
-                `The harbourmaster leans closer and speaks plainly. "No battle is required. Bring the news that the free captains are coming and that the Company can be challenged."`
+                `The harbourmaster leans closer. "No battle is required. Bring the news that the free captains are coming. The people here do not want another flag over the harbour; they want a hearing, safe passage, and a say in the rules. Some still speak well of the Company rescue crews. They want those services back without the collectors."`
                 choice
                     `"I will take the next leg. Give me the heading."`
                         goto accept_job
@@ -38,8 +39,8 @@ mission "The Stormhaven Refuge"
         log "Accepted The Stormhaven Refuge. Deliver Ysabel's message to Harbourmaster Fen at Stormhaven."
     on visit
         conversation
-            `Fen says the Company has seized the old signal fort at Redoubt and is using it to direct patrols across the Outer Antilles.`
+            `Fen says the Company has taken over the old signal fort at Redoubt under the emergency charter. The fort once warned of pirate sails and summoned rescue craft. The refuge council fears that its signal network now reports every independent vessel to Ashcombe's patrol command.`
     on complete
         conversation
-            `The fort can be retaken if the patrol ships around it are driven off.`
+            `The fort must be returned to local oversight, while keeping its warning bells and rescue signals in service.`
         log "Completed The Stormhaven Refuge. Received 720 gold. The fort can be retaken if the patrol ships around it are driven off."

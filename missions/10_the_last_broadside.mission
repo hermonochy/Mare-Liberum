@@ -15,10 +15,12 @@ mission "The Last Broadside"
     speaker complete "Commodore Anne Bonny"
     to offer
         has "The Black Fleet Rises: done"
+        expression since_mission('the_black_fleet_rises') >= 150
     on offer
         conversation
             `Port Azure is awake before dawn. Lanterns burn along the quay, and the harbour is full of ships flying every colour except Vane's black. Bonny waits beside a chart covered in chalk marks.`
             `"The fleet is at Dead Man's Cay. Vane's flagship is called the King's Ruin. Four named escorts guard the mouth of the lagoon; their positions are marked on this chart. Sink them, then return to Tortuga. The free captains will be waiting there."`
+            `Bonny points out the ships assigned to your line: her corvette Bonny's Resolve, the frigate The Resolute, the brig The Fortune, and the brigantine The Free Wind. They will fight beside you and concentrate on the four marked escorts. Your task is to keep the formation moving and make sure no enemy ship slips past to reach the flagship's guns.`
             choice
                 `"I'll take the outer line and break the escorts."`
                     goto accept_job
@@ -27,7 +29,7 @@ mission "The Last Broadside"
                 `"I will not sail into a trap."`
                     goto decline_job
             label details
-                `Bonny points to a sketch of a tall, dark-hulled ship. "Three decks of guns, a reinforced bow, and more sail than sense. Do not try to outgun it alone. We need its escorts scattered first. Keep your ship moving, use the wind, and bring your broadsides to bear only when you have a clean shot."`
+                `Bonny points to a sketch of a tall, dark-hulled ship. "Three decks of guns, a reinforced bow, and more sail than sense. You will not face its screen alone: the Resolute can take the heavier fire, while the Fortune and Free Wind can turn on a ship that tries to break away. We need its escorts scattered first. Keep your ship moving, use the wind, and bring your broadsides to bear only when you have a clean shot."`
                 choice
                     `"Then I'll clear the escorts. For the free captains!"`
                         goto accept_job

@@ -1,0 +1,41 @@
+mission "An Offer in Good Faith"
+    category "main"
+    name "An Offer in Good Faith"
+    description "Meet Commissioner Elara Voss at Port Azure and hear the Company's case for a maritime compact."
+    source "Tortuga"
+    destination "Port Azure"
+    reward 480
+    speaker offer "Commissioner Elara Voss"
+    speaker visit "Commissioner Elara Voss"
+    speaker complete "Commissioner Elara Voss"
+    to offer
+        has "The Last Broadside: done"
+        expression flag('campaign_side_compact') == true and since_mission('the_last_broadside') >= 120
+    on offer
+        conversation
+            `Commissioner Elara Voss has not brought a guard. She has brought a clerk, a sealed case of shipping records, and a letter from the Port Azure merchants' council.`
+            `"I will not ask you to defend every Company decision," she says. "Some were wrong. Some were made in fear after convoys vanished and the watch could not protect the smaller harbours. The Company can insure ships, maintain pilots, and provision rescue stations across a distance no single island treasury can manage. But we have confused the ability to provide a service with the right to command the people who use it."`
+            `She asks you to carry the records to Port Azure, where a public hearing can compare the Company accounts with the losses recorded by independent merchants. "I do not know whether the review will vindicate my office. I know only that it should be held before another fleet sails under orders no one can inspect."`
+            choice
+                `"I chose this course because I want the Company to answer for its actions. I will carry the records."`
+                    accept
+                `"What if the records prove that the Company was protecting the islands?"`
+                    goto details
+                `"I have changed my mind. I will not work for the Company."`
+                    decline
+            label details
+                `Voss closes the case. "Then the review should show that too. If the patrols kept a harbour open or delivered grain during a blockade, the records should say so. If an officer used those patrols to collect a private debt, the records should say that as well. I am asking for an account, not a verdict."`
+                choice
+                    `"An open account is worth carrying. I will go."`
+                        accept
+                    `"I will not take the voyage."`
+                        decline
+    on accept
+        log "I agreed to work with Commissioner Elara Voss on a public review of the Meridian Company's western operations."
+    on visit
+        conversation
+            `The Port Azure merchants' council accepts the case only after its seals are checked in front of two witnesses. Voss does not object when the clerk records every page that changes hands.`
+            `"This is how it should have been done from the beginning," she says. "A charter is not made honest by the character of the person holding it. It is made honest by allowing others to inspect it."`
+    on complete
+        conversation
+            `Voss pays the agreed fee and keeps the signed receipt. "You have made the first delivery. That proves you can keep a document intact. It does not yet prove we agree on what it means. The next task is to find out what the Company actually paid for."`

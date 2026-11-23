@@ -1,0 +1,54 @@
+mission "Ink Under Salt"
+    category "side"
+    name "Ink Under Salt"
+    description "Carry Bellweather Cay's water-damaged tide archive to the monastery records room at San Aurelio for restoration."
+    source "Bellweather Cay"
+    destination "San Aurelio"
+    reward 440
+    offer_at "port"
+    offer_expression "visited('Bellweather Cay')"
+    cooldown 180
+    priority -1
+    speaker offer "Archivist Tomas Vale"
+    speaker visit "Sister Lucia"
+    speaker complete "Sister Lucia"
+    on offer
+        conversation
+            `The observatory at Bellweather Cay is still turning its brass instruments towards the evening sky. Below it, the archive room smells of wet paper and hot metal. A stack of tide books has been laid out on a table, each page pressed between boards to keep it from curling.`
+            `Tomas Vale, the archivist, points to a dark tide mark running across the lower shelves.`
+            `"The storm surge came through the western door. The books at the top are safe, but these older volumes have taken salt water. If they dry too quickly, the ink will lift. If they stay damp, the pages will rot. Sister Lucia at San Aurelio has the only press in the islands that can separate the sheets without tearing them."`
+            `He shows you a book of storm observations from twenty years ago. Several entries have been cut from the binding rather than washed away.`
+            `"I can replace the paper. I cannot replace the missing dates. Carry the books to San Aurelio and ask Lucia to tell us what survived."`
+            choice
+                `"I'll carry the archive carefully."`
+                    accept
+                `"Why were pages cut out before the storm?"`
+                    goto missing
+                `"I cannot take fragile cargo on my ship."`
+                    defer
+                `"Find another carrier."`
+                    decline
+            label missing
+            `Tomas opens a second volume. The cuts line up with years when the sea rose above the old harbour wall. Beside each gap is a note in another hand: unusual tide, no storm, moon clear.`
+            `"The observatory recorded those tides before the harbour office did. Someone took the pages because they showed the water moving without the weather to explain it."`
+            choice
+                `"I'll take the books to Lucia and ask her to restore every mark."`
+                    accept
+                `"This sounds like a private matter. I will leave it."`
+                    decline
+                `"Let me finish my other work first."`
+                    defer
+    on accept
+        log "Accepted the water-damaged tide archive for careful passage from Bellweather Cay to Sister Lucia at San Aurelio."
+    on visit
+        conversation
+            `Sister Lucia clears a long table in the monastery records room. She does not touch the books until she has washed and dried her hands. The pages are separated with thin strips of linen, and the surviving ink is tested beneath a small glass lens.`
+            `"These entries were not cut by the storm," she says. "They were removed with a sharp knife. The gaps are too regular, and the binding thread has been replaced."`
+            `She finds a surviving note that refers to a brass chronometer sent to Puerto Cielo. The instrument was used to compare the tide tables with the moon and with the pressure readings taken by the observatory.`
+            `"The chronometer may still be there. An engineer named Mateo Arce repaired it once. If he can read the old settings, we may learn why those tides were hidden."`
+    on complete
+        conversation
+            `Lucia pays the handling fee and gives you a narrow packet of restored fragments.`
+            `"These are not the missing pages, but they contain enough to show the sequence. Take them to Puerto Cielo. Ask for Mateo Arce and the brass chronometer. I would rather have a working instrument than another argument about what the old books say."`
+            `She closes the archive and places a small weight on the cover so the pages will dry evenly.`
+        log "Sister Lucia restored the surviving entries and identified a brass tide chronometer held by Mateo Arce at Puerto Cielo."

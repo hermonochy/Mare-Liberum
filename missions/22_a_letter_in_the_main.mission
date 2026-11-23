@@ -9,10 +9,11 @@ mission "A Letter in the Main"
     speaker complete "Commodore Anne Bonny"
     to offer
         has "The Boom at Cormorant Quay: done"
+        expression since_mission('the_boom_at_cormorant_quay') >= 120
     on offer
         conversation
             `A sealed letter from Magistrate Ortez must reach an honest judge in Nueva Esperanza.`
-            `The letter names Ashcombe and the governors who signed the false charter. It asks the judge to protect witnesses travelling between the islands.`
+            `The letter asks Judge Valera to examine the charter under which Ashcombe's emergency command was extended. It names the governors who signed it and asks that witnesses from both the Company and the island councils be protected while the terms are reviewed.`
             `Bonny watches your expression. "I have given you the outline. The rest is less comfortable, but you may as well hear it before deciding."`
             choice
                 `"I will not leave this unanswered. Tell me where to go."`
@@ -38,7 +39,7 @@ mission "A Letter in the Main"
         log "Accepted A Letter in the Main. Deliver Ortez's letter to Judge Valera at Nueva Esperanza."
     on visit
         conversation
-            `Judge Valera confirms the charter was issued under false authority. The Company has been paying Crown's Fall to conceal the original document.`
+            `Judge Valera finds that the charter was validly issued during a piracy emergency, but its surviving copies disagree about the duration and limits of the emergency powers. A later amendment was never entered in the public register. He asks you to find the notary who holds the original, rather than declare the whole charter false.`
     on complete
         conversation
             `Valera asks you to meet a former royal notary at Crown's Fall.`

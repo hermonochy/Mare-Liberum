@@ -1,0 +1,74 @@
+mission "The Wrecker's Due"
+    category "side"
+    name "The Wrecker's Due"
+    description "Take Elsie Ward's note to retired salvage clerk Dorran Pike at Gallows Key and decide how the stolen claims should be settled."
+    source "Gallows Key"
+    destination "Wreckers' Moon"
+    reward 760
+    offer_at "port"
+    offer_expression "mission('The Names Beneath the Keel') == 'done'"
+    cooldown 180
+    priority -1
+    speaker offer "Dorran Pike"
+    speaker visit "Harbourmaster Venn"
+    speaker complete "Dorran Pike"
+    on offer
+        conversation
+            `Dorran Pike has not opened his old account locker in years. The paint has blistered, and a rusted padlock hangs from the hasp. When you show him Elsie's note, he looks at the handwriting for a long time.`
+            `"I know that hand. Her husband was a better sailor than I was, and I approved the claim on his ship. I told myself the cargo had to be secured and the paperwork had to be settled. That was the story I used to sleep."`
+            `Dorran says the salvage guild paid a broker to file claims before the owners could appear. The broker used false signatures and divided the recovered cargo between the guild and the men who carried the papers. Dorran kept a private account of every payment.`
+            `"I can give you the final list. But if you take it to Venn, every man who ever worked these waters may be called a thief. Some of them have spent ten years rescuing ships and returning cargo without asking for a share."`
+            choice
+                `"Give me the list. The families deserve the whole truth."`
+                    action
+                        set_flag "wreckers_truth_public" true
+                    accept
+                `"Give me the names of the organisers only. Leave the rescue crews out of it."`
+                    action
+                        set_flag "wreckers_ringleaders_only" true
+                    accept
+                `"Destroy the list and let the past remain buried."`
+                    action
+                        set_flag "wreckers_list_destroyed" true
+                    accept
+                `"I need time to decide."`
+                    defer
+                `"I will not carry this."`
+                    decline
+    on accept
+        log "Dorran Pike admitted approving false salvage claims and gave me the private payment list, with instructions about how the names should be handled."
+    on visit
+        conversation
+            `Harbourmaster Venn lays the recovered ledger, Elsie's list, Amos Bale's receipts, and Dorran's payment sheet across his desk. The figures agree. For the first time, the names of the missing cargo owners are written together with the people who received their shares.`
+            branch public
+                has "wreckers_truth_public"
+            branch leaders
+                has "wreckers_ringleaders_only"
+            label destroyed
+            `You hand over the payment sheet long enough for Venn to see its mark, then feed it into the harbour stove. The ledger and the receipts remain, but the final link to the organisers is gone. Venn does not approve, yet he does not stop you.`
+                goto settled
+            label public
+            `Venn orders the full account read in the harbour square. Several former salvage hands arrive to give testimony, including two who now work as rescue pilots. The crowd is angry, but the names of the rescuers are entered separately from the men who arranged the false claims.`
+                goto settled
+            label leaders
+            `Venn marks the broker, the two senior claim clerks, and the men who carried the payments. He agrees not to publish the names of the ordinary crews who later used their knowledge to return cargo to its owners. The full papers remain sealed for a future hearing.`
+            label settled
+            `When the harbourmaster looks up, his voice is quieter. "Whatever we do now, the cargo is gone. We can at least stop pretending that every owner abandoned it."`
+    on complete
+        branch public
+            has "wreckers_truth_public"
+        branch leaders
+            has "wreckers_ringleaders_only"
+        label destroyed
+            `The harbourmaster seals the inquiry. The surviving ledger and the witness accounts remain, but the final payment sheet is gone. Dorran gives you his brass tally token as a reminder that a claim is not proof of ownership.`
+            log "I let the final salvage payment sheet be destroyed. The surviving ledger and witness accounts remain, but the organisers cannot yet be proved from the missing document."
+            goto end
+        label leaders
+            `The worst of the false-claim network is named, but the rescue crews who later returned cargo are not publicly condemned. Dorran gives you his brass tally token as a sign that the old account has finally been closed.`
+            log "The salvage inquiry named the organisers without condemning the later rescue crews."
+            goto end
+        label public
+            `The payment list is published alongside the testimony. A few men leave the island before the watch can question them, but the families finally have names and figures. Dorran gives you his brass tally token and says he will never approve another claim without the owner's mark.`
+            log "I helped publish the full salvage payment list and testimony. The organisers were named, while former rescue crews were allowed to give separate accounts of their later work."
+        label end
+            `The token is warm from Dorran's hand. As you leave Gallows Key, the harbour board is being rewritten with the names of the people who are owed, not only the names of the people who collected.`

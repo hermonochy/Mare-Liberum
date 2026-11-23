@@ -1,19 +1,20 @@
 mission "A Chart Beyond the Trade Winds"
     name "A Chart Beyond the Trade Winds"
-    description "Carry the chart to Isla Verde and find the pilot named Tomas Vale. He once mapped the Windward Reach for the Company."
+    description "Carry the chart to Isla Verde and ask former Company pilot Tomas Vale why the Windward Reach was surveyed."
     source "Havana"
     destination "Isla Verde"
-    lead "Anne Bonny draws you aside as the council disperses. “A surveyor in Havana has found a chart that should not exist. I would hear what he knows before the Company gets to him. Go when you have finished celebrating; it can wait until you have had a proper meal.”"
+    lead "Anne Bonny draws you aside as the council disperses. “A surveyor in Havana has a chart from one of the Company's old expeditions. Tomas Vale helped map that reach. I would hear what he knows before the next council meets; there is no need to hurry, and I would rather you went with a rested crew.”"
     reward 360
     speaker offer "Commodore Anne Bonny"
     speaker visit "Commodore Anne Bonny"
     speaker complete "Commodore Anne Bonny"
     to offer
         has "A Free Caribbean: done"
+        expression since_mission('a_free_caribbean') >= 150
     on offer
         conversation
             `A stranger arrives with a salt-stained chart bearing the mark of a survey ship that vanished beyond the eastern trade winds.`
-            `Nell recognises the seal as belonging to the Meridian Company, a chartered concern buying harbours and hiring private warships. The chart points east to the Windward Reach, beyond the nearest familiar ports but still within a manageable passage.`
+            `Nell recognises the seal as belonging to the Meridian Company. Its survey office charts convoy lanes, rescue stations, and safe anchorages for merchants who pay into the common insurance fund. Some ports welcome the work; others fear that a chart made for safety can become a map of places the Company expects to control. The chart points east to the Windward Reach.`
             `Bonny rests two fingers on the chart. "There is a reason I have not put all of this in the public notice. Ask, and I will tell you what I can."`
             choice
                 `"I will lend a hand. Tell me where to begin."`
@@ -23,7 +24,7 @@ mission "A Chart Beyond the Trade Winds"
                 `"I will not put my crew between old enemies."`
                     goto decline_job
             label more_details
-                `Commodore Anne Bonny leans closer and speaks plainly. "The chart is not a treasure map. It is a survey of deep-water routes, anchorages, and fresh-water springs. Whoever owns it could move a fleet unseen."`
+                `Commodore Anne Bonny leans closer. "The chart is not a treasure map. It marks deep-water routes, anchorages, and fresh-water springs. Voss will tell you it is for rescue ships and convoys. She may be right. But a fleet that knows every safe anchorage can also decide who is allowed to use it."`
                 choice
                     `"Then you have my word. I will see it through."`
                         goto accept_job
@@ -39,8 +40,8 @@ mission "A Chart Beyond the Trade Winds"
         log "Accepted A Chart Beyond the Trade Winds. Carry the chart to Isla Verde and find the pilot named Tomas Vale. He once mapped the Windward Reach for the Company."
     on visit
         conversation
-            `At Isla Verde, Tomas Vale studies the chart and turns pale. The Company has begun marking islands for seizure, and the survey ship was ordered to chart every safe anchorage.`
+            `At Isla Verde, Tomas Vale studies the chart for a long while. He confirms that he surveyed the anchorages for the Company after three merchant ships were lost in poorly sounded water. The same charts were to guide rescue launches and supply convoys. He also says no one told the island councils whether the finished charts would remain public or become Company property.`
     on complete
         conversation
-            `Tomas agrees to help, but warns that the Meridian Company is already moving into the Windward Reach.`
-        log "Completed A Chart Beyond the Trade Winds. Received 360 gold. Tomas agrees to help, but warns that the Meridian Company is already moving into the Windward Reach."
+            `Tomas agrees to help. He does not call the survey a fraud: the charts have already saved ships. His concern is that the Company may use a service everyone needs to claim authority no island ever granted.`
+        log "Completed A Chart Beyond the Trade Winds. Received 360 gold. Tomas confirms the charts have saved lives, but questions who has the right to control their use."

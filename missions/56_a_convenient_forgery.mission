@@ -9,6 +9,7 @@ mission "A Convenient Forgery"
     speaker complete "Silas Rook"
     to offer
         has "The Sound Beneath the Soundings: done"
+        expression since_mission('the_sound_beneath_the_soundings') >= 120
     on offer
         conversation
             `Silas Rook has spread brass instruments across his counter. Their royal stamps look convincing at a glance, but the graduations do not match from one instrument to the next.`

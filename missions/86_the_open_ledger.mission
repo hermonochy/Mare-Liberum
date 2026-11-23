@@ -1,0 +1,57 @@
+mission "The Open Ledger"
+    category "side"
+    name "The Open Ledger"
+    description "Carry the independent council's ruling from the Free Sailors' Haven to Sugarhook and see whether the weighers will be allowed to use honest scales."
+    source "Free Sailors' Haven"
+    destination "Sugarhook"
+    reward 690
+    offer_at "port"
+    offer_expression "mission('The Weighman\'s Daughter') == 'done'"
+    cooldown 180
+    priority -1
+    speaker offer "Mara Bell"
+    speaker visit "Mateo Rivas"
+    speaker complete "Mara Bell"
+    on offer
+        conversation
+            `Mara Bell waits beside the council noticeboard at the Free Sailors' Haven. The ledger and the testimony from Port Azure have been compared with the original accounts, and the council has reached its first ruling.`
+            `"The scales at Sugarhook are to be inspected by an independent measureman. The paymaster whose initials appear in the false instructions has been suspended from the weighing office, but the growers must hear the order before the factor can replace him quietly."`
+            `Mara gives you a sealed copy addressed to Mateo Rivas. "Carry this to the wharf. The order must be read in front of the growers and dockers, not delivered to the factor's private office."`
+            choice
+                `"I'll carry the ruling and stand with you while it is read."`
+                    accept
+                `"I can deliver the paper, but I will not stand in the dispute."`
+                    action
+                        set_flag "open_ledger_distant" true
+                    accept
+                `"Wait until the factor has left the island."`
+                    defer
+                `"I will not return to Sugarhook with this."`
+                    decline
+    on accept
+        log "Accepted the independent council's ruling for delivery to Mateo Rivas at Sugarhook."
+    on visit
+        conversation
+            `The wharf is crowded when the ruling is opened. Growers stand beside the weighing tables; the night crew keep to the back, watching the factor's office. Mateo reads the order slowly, stumbling only once over the paymaster's name.`
+            `A factor's clerk pushes through the crowd and demands that the document be surrendered. Mateo keeps hold of it.`
+            branch distant
+                has "open_ledger_distant"
+            label present
+            `You stand beside Mateo. The clerk threatens to have both of you detained, but the growers begin reading the figures from the original book. The night crew repeat the marks they were ordered to make. No one strikes a blow; the argument is too public for the factor to settle it with a quiet threat.`
+                goto aftermath
+            label distant
+            `You remain near the ship while the harbourmaster and several growers step forward. The clerk is forced to wait until the whole ruling has been read aloud.`
+            label aftermath
+            `By the end of the afternoon, the old scales have been sealed for inspection. The factor's men remove their sign from the warehouse door, and the growers agree to wait for the council's measureman rather than accept another private weighing.`
+    on complete
+        branch distant
+            has "open_ledger_distant"
+        label present
+            `A representative of the Haven's council pays you from the common fund. Ines sends a second note: she has heard that her father read the ruling aloud and that the night crew stood with him. The first honest weighing will take place under a watch of growers and dockers.`
+            log "I stood with Mateo Rivas while the independent ruling was read at Sugarhook. The false scales were sealed, and the growers will oversee the inspection."
+            goto end
+        label distant
+            `The Haven's council pays you for carrying the ruling. The change at Sugarhook will take time, but the order is now public and the growers have a copy of it. Mateo sends his thanks through the harbourmaster.`
+            log "I delivered the council's ruling to Sugarhook but stayed clear of the public dispute. The scales were sealed for independent inspection."
+        label end
+            `The work is not finished, but the measures are no longer secret. On the quay, a child chalks two words on the warehouse wall: FULL WEIGHT.`

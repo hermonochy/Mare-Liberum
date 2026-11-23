@@ -9,10 +9,12 @@ mission "A Free Caribbean"
     speaker complete "Commodore Anne Bonny"
     to offer
         has "The Last Broadside: done"
+        expression since_mission('the_last_broadside') >= 150
+        expression flag('campaign_side_freedom') == true
     on offer
         conversation
             `Tortuga's harbour is crowded with ships. Their crews fill the quay, the taverns, and every patch of shade beneath the palms. Commodore Bonny stands on a table in the Broken Mast, trying to make herself heard.`
-            `"Vane's fleet is broken, but a free sea is not the same as a peaceful one. Some captains want to take the governor's place. Others want every ship to sail alone. Marta has written a code that might keep us from becoming the very thing we fought."`
+            `"Vane's fleet is broken, but a free sea is not the same as a peaceful one. The Company can point to safe convoys, maintained lights, and food delivered through bad seasons. Those things matter. But a system that asks the islands to pay without giving them a voice will eventually turn protection into obedience. Some captains want to take the governor's place; others want every ship to sail alone. Marta has written a code that might keep us from becoming the very thing we fought."`
             choice
                 `"I'll help carry the code to Port Royal. Let the captains sign it."`
                     goto accept_job
@@ -22,7 +24,7 @@ mission "A Free Caribbean"
                     goto decline_job
             label details
                 `Marta steps forward with a sheet of sailcloth. "No selling prisoners. No burning fishing villages. No taking a ship that has struck its colours. Every port may govern itself, but no captain may claim the sea as his own."`
-                `Bonny adds, "It is not perfect. It is a promise, and promises are worth something when enough people keep them."`
+                `Bonny adds, "A common code will not build every lighthouse or organise every convoy. We shall need agreements with the merchants and with the ports that know how to do those things. But the rules must be chosen by the people who live under them. It is not perfect. It is a promise, and promises are worth something when enough people keep them."`
                 choice
                     `"Then I will carry it. Let Port Royal be the first to sign."`
                         goto accept_job

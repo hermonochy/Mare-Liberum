@@ -9,6 +9,7 @@ mission "The Crown's True Owner"
     speaker complete "Commodore Anne Bonny"
     to offer
         has "The Kingdom Below: done"
+        expression since_mission('the_kingdom_below') >= 120
     on offer
         conversation
             `The stone record has been placed before the island councils. Each wants the discovery protected; each also knows that the first claimant may try to turn it into a crown's possession.`

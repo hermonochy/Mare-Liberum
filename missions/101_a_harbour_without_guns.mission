@@ -1,0 +1,45 @@
+mission "A Harbour Without Guns"
+    category "main"
+    name "A Harbour Without Guns"
+    description "Carry the medicine chest and a list of rescued sailors from Port Royal to the infirmary at Havana."
+    source "Port Royal"
+    destination "Havana"
+    reward 360
+    speaker offer "Harbourmaster Briggs"
+    speaker visit "Havana Harbour Commander"
+    speaker complete "Don Rafael"
+    to offer
+        has "The Boatman's Account: done"
+        expression since_mission('the_boatman_s_account') >= 180
+    on offer
+        conversation
+            `Briggs has opened the dry cabinet and placed a small medicine chest beside the pilot log. A list of names is pinned beneath its handle.`
+            `"The fighting at the shoals left more than broken ships. These men were picked up by fishing boats, and the infirmary at Havana has agreed to take them. The medicine is paid for by the merchants whose cargoes they once guarded. No one has asked what flag they served under."`
+            `Briggs checks the manifest. "The names are on the list. The medicine is sealed. I will pay you for a safe passage, not for asking questions. There is no military order attached to this."`
+            choice
+                `"I will take the chest and list to Havana."`
+                    accept
+                `"Are any of the sailors still missing?"`
+                    goto details
+                `"I cannot spare the room or the time."`
+                    close
+            label details
+                `"Two are still unaccounted for," Briggs says. "One was last seen aboard a fishing launch near the southern reefs. The harbour watch is searching, but the list is all we can send today. If you hear anything, tell Rafael. He keeps the infirmary supplied even when the council is arguing."`
+                choice
+                    `"Then I will make the delivery and pass on the word."`
+                        accept
+                    `"I cannot take this voyage."`
+                        close
+    on accept
+        log "Accepted a humanitarian delivery: medicine and the names of rescued sailors for the Havana infirmary."
+    on visit
+        conversation
+            `The harbour commander brings the medicine directly to the infirmary. The first sailor on the list is a Crown gunner; the second served aboard a private merchant brig. They share a room and have been arguing about cards rather than the battle.`
+            `Rafael checks the list, then looks at you. "The sea does not ask which flag a wounded man served beneath. Thank you for bringing them what they need."`
+    on complete
+        conversation
+            `Don Rafael meets you outside the infirmary. He gives you the signed receipt and the names of the two men still missing.`
+            `"You have now seen the part of this coast that does not fit on a battle chart. I am not asking you to choose a side. I am asking you to keep the names, and to remember that there are people behind every cargo mark."`
+            action
+                set_flag "rafael_trust_earned" true
+        log "Delivered medicine and the rescued sailors' list to Havana. Don Rafael has begun to trust my judgement."

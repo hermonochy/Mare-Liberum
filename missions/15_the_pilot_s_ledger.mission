@@ -9,10 +9,11 @@ mission "The Pilot's Ledger"
     speaker complete "Harbourmaster"
     to offer
         has "Lanterns Under Black Sails: done"
+        expression since_mission('lanterns_under_black_sails') >= 150
     on offer
         conversation
-            `A rescued pilot has a ledger listing Company ships, cargoes, and secret rendezvous points.`
-            `The ledger is written in shorthand. Only a retired clerk at Port Azure can read it, and Company agents are watching the coast.`
+            `A rescued pilot has a ledger listing Company patrol ships, convoy expenses, and rendezvous with privately contracted vessels.`
+            `The ledger is written in shorthand. It records legitimate patrol expenses alongside payments to armed contractors. Only a retired clerk at Port Azure can tell which contracts were approved by the port councils and which were authorised under the Company's emergency powers.`
             `The harbourmaster lowers their voice. "I have told you what the work is. The reason for it is a different matter."`
             choice
                 `"I will take the job. Mark the place on my chart."`
@@ -22,7 +23,7 @@ mission "The Pilot's Ledger"
                 `"Keep me out of it. I have other waters to sail."`
                     goto decline_job
             label more_details
-                `The harbourmaster leans closer and speaks plainly. "The names include ordinary merchants as well as privateers. Someone is financing the operation through respectable trading houses."`
+                `The harbourmaster leans closer. "Some of these are respectable convoy firms. Some are gun crews hired after Vane's raids. Ashcombe says a common fleet must be strong enough that another pirate prince cannot close the sea. The question is who inspected these contracts, and who can dismiss the men paid by them."`
                 choice
                     `"I will take the next leg. Give me the heading."`
                         goto accept_job
@@ -38,8 +39,8 @@ mission "The Pilot's Ledger"
         log "Accepted The Pilot's Ledger. Carry the ledger to Elian Rusk at Port Azure. Keep it below deck and out of the inspectors' sight."
     on visit
         conversation
-            `Elian deciphers the entries. One name appears again and again: Commodore Silas Ashcombe, the Company officer recruiting Vane's former crew.`
+            `Elian deciphers the entries. Commodore Silas Ashcombe appears beside lawful patrol accounts and several emergency contracts. The payments are not proof of theft: most match real convoy losses and rescue operations. But the ledger does not show which councils approved the contracts, what limits were placed on the armed crews, or when the emergency authority was meant to expire.`
     on complete
         conversation
-            `The Company is not merely taxing ports. It is building a private navy under Ashcombe.`
-        log "Completed The Pilot's Ledger. Received 430 gold. The Company is not merely taxing ports. It is building a private navy under Ashcombe."
+            `Elian closes the book. "A common fleet might be the only way to protect a hundred small harbours. But a fleet that answers only to one commodore is not a common fleet. It is a power that the ports cannot question."`
+        log "Completed The Pilot's Ledger. Received 430 gold. The ledger shows a genuine security programme operating under emergency contracts with too little public oversight."

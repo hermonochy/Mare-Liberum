@@ -78,7 +78,7 @@ class NavigationMixin:
         dx = end[0] - start[0]
         dy = end[1] - start[1]
         length = math.hypot(dx, dy)
-        steps = max(1, int(math.ceil(length / max(32.0, clearance * 0.72))))
+        steps = max(1, int(math.ceil(length / max(18.0, clearance * 0.42))))
         for index in range(1, steps + 1):
             amount = index / steps
             if not self._navigation_point_clear(start[0] + dx * amount, start[1] + dy * amount, clearance, obstacles):
@@ -143,7 +143,11 @@ class NavigationMixin:
                 local_goal = found
 
         margin = 2600.0 if expanded else 1450.0
-        cell = 72.0 if distance < 900.0 else (96.0 if distance < 1850.0 else 126.0)
+        cell = min(108.0, max(40.0, clearance * 0.90))
+        if distance < 900.0:
+            cell = min(cell, 58.0)
+        elif distance < 1850.0:
+            cell = min(cell, 78.0)
         min_x = min(start[0], local_goal[0]) - margin
         min_y = min(start[1], local_goal[1]) - margin
         max_x = max(start[0], local_goal[0]) + margin
@@ -262,24 +266,29 @@ class NavigationMixin:
         if target_y is None:
             target_y = y + math.sin(math.radians(desired_heading)) * lookahead
         target_angle = math.atan2(target_y - y, target_x - x)
-        offsets = (0, -10, 10, -20, 20, -32, 32, -45, 45, -60, 60, -78, 78,
-                   -100, 100, -125, 125, -155, 155, 180)
-        best_heading = desired_heading
+        offsets = (0, -8, 8, -16, 16, -26, 26, -38, 38, -52, 52, -68, 68,
+                   -88, 88, -112, 112, -140, 140, 180)
+        best_heading = None
         best_score = float("inf")
-        sample_step = max(46.0, min(76.0, clearance * 0.52))
+        best_distance = 0.0
+        sample_step = max(28.0, min(58.0, clearance * 0.42))
+        minimum_run = max(96.0, clearance * 2.2)
         for offset in offsets:
             heading = (desired_heading + offset) % 360.0
             angle = math.radians(heading)
+            previous = (x, y)
             travelled = 0.0
             while travelled + sample_step <= lookahead:
                 next_distance = travelled + sample_step
-                px = x + math.cos(angle) * next_distance
-                py = y + math.sin(angle) * next_distance
-                if not self._navigation_point_clear(px, py, clearance, obstacles):
+                point = (x + math.cos(angle) * next_distance,
+                         y + math.sin(angle) * next_distance)
+                if not self._navigation_segment_clear(previous, point, clearance, obstacles):
                     break
+                previous = point
                 travelled = next_distance
-            end_x = x + math.cos(angle) * travelled
-            end_y = y + math.sin(angle) * travelled
+            if travelled < minimum_run:
+                continue
+            end_x, end_y = previous
             progress = (end_x - x) * math.cos(target_angle) + (end_y - y) * math.sin(target_angle)
             obstruction_cost = (lookahead - travelled) * 3.2
             progress_cost = max(0.0, lookahead - progress) * 0.72
@@ -291,6 +300,9 @@ class NavigationMixin:
             if score < best_score:
                 best_score = score
                 best_heading = heading
+                best_distance = travelled
+        if best_heading is None or best_distance < minimum_run:
+            return None
         return best_heading
 
     def invalidate_navigation_route(self, vessel):
@@ -302,6 +314,7 @@ class NavigationMixin:
         setattr(vessel, "_navigation_progress_distance", float("inf"))
         setattr(vessel, "_navigation_progress_timer", 0.0)
         setattr(vessel, "_navigation_fallback_course", None)
+        setattr(vessel, "_navigation_no_safe_heading", False)
 
     def navigation_heading_for_vessel(self, vessel, target_x, target_y, dt, clearance=90.0,
                                       horizon=2700.0, repath_interval=1.7):
@@ -370,13 +383,21 @@ class NavigationMixin:
             if route_failed:
                 previous_fallback = getattr(vessel, "_navigation_fallback_course", None)
                 fallback_heading = math.degrees(math.atan2(target_y - y, target_x - x)) % 360.0
+                fallback_clearance = clearance
+                if vessel is self:
+                    fallback_clearance = min(
+                        clearance, SHIP_COLLISION_RADII.get(self.current_ship, PLAYER_RADIUS) + 8.0
+                    )
                 fallback_heading = self._navigation_fallback_heading(
-                    x, y, fallback_heading, clearance, lookahead=min(2400.0, max(700.0, distance)),
+                    x, y, fallback_heading, fallback_clearance,
+                    lookahead=min(2400.0, max(700.0, distance)),
                     target_x=target_x, target_y=target_y, preferred_heading=previous_fallback,
                 )
                 setattr(vessel, "_navigation_fallback_course", fallback_heading)
+                setattr(vessel, "_navigation_no_safe_heading", fallback_heading is None)
             else:
                 setattr(vessel, "_navigation_fallback_course", None)
+                setattr(vessel, "_navigation_no_safe_heading", False)
             timer = max(0.72, repath_interval * (0.52 if stuck else 1.0))
             if stuck:
                 progress_timer = 0.0
@@ -401,12 +422,25 @@ class NavigationMixin:
         setattr(vessel, "_navigation_last_position", (x, y))
 
         if route:
-            waypoint_x, waypoint_y = route[0]
-            return math.degrees(math.atan2(waypoint_y - y, waypoint_x - x)) % 360.0
+            aim_x, aim_y = route[0]
+            velocity_x = float(getattr(vessel, "vx", self.ship_vx if vessel is self else 0.0))
+            velocity_y = float(getattr(vessel, "vy", self.ship_vy if vessel is self else 0.0))
+            speed = math.hypot(velocity_x, velocity_y)
+            lookahead = clamp(180.0 + speed * 1.25, 220.0, 560.0)
+            obstacles = self.navigation_obstacles()
+            for waypoint_x, waypoint_y in route[1:]:
+                waypoint_distance = math.hypot(waypoint_x - x, waypoint_y - y)
+                if waypoint_distance > lookahead:
+                    break
+                if not self._navigation_segment_clear((x, y), (waypoint_x, waypoint_y), clearance, obstacles):
+                    break
+                aim_x, aim_y = waypoint_x, waypoint_y
+            return math.degrees(math.atan2(aim_y - y, aim_x - x)) % 360.0
         if route_failed:
             fallback_heading = getattr(vessel, "_navigation_fallback_course", None)
             if fallback_heading is not None:
                 return float(fallback_heading) % 360.0
+            return float(getattr(vessel, "heading", self.ship_heading)) % 360.0
         return math.degrees(math.atan2(target_y - y, target_x - x)) % 360.0
 
     def navigation_heading_for_course(self, vessel, desired_heading, dt, clearance=90.0,
@@ -414,9 +448,18 @@ class NavigationMixin:
         x = float(vessel.x if vessel is not self else self.ship_x)
         y = float(vessel.y if vessel is not self else self.ship_y)
         previous_course = getattr(vessel, "_navigation_course_heading", None)
-        if previous_course is None or abs(angle_difference(desired_heading, previous_course)) >= 18.0:
-            previous_course = float(desired_heading) % 360.0
-            setattr(vessel, "_navigation_course_heading", previous_course)
+        if not isinstance(previous_course, (int, float)) or not math.isfinite(previous_course):
+            previous_course = getattr(vessel, "heading", self.ship_heading)
+        if not isinstance(previous_course, (int, float)) or not math.isfinite(previous_course):
+            previous_course = float(self.ship_heading)
+        previous_course = float(previous_course) % 360.0
+        if not isinstance(desired_heading, (int, float)) or not math.isfinite(desired_heading):
+            desired_heading = previous_course
+        else:
+            desired_heading = float(desired_heading) % 360.0
+        if abs(angle_difference(desired_heading, previous_course)) >= 18.0:
+            previous_course = desired_heading
+        setattr(vessel, "_navigation_course_heading", previous_course)
         setattr(vessel, "_navigation_course_mode", True)
         angle = math.radians(previous_course)
         target_x = x + math.cos(angle) * horizon
@@ -498,4 +541,7 @@ class NavigationMixin:
                 combined_y += bearing_y / bearing_length * 0.55
         yielded_heading = math.degrees(math.atan2(combined_y, combined_x)) % 360.0
         clearance = SHIP_COLLISION_RADII.get(getattr(vessel, "ship_type", "Sloop"), 30.0) + 52.0
-        return self._navigation_fallback_heading(x, y, yielded_heading, clearance, lookahead=950.0)
+        safe_heading = self._navigation_fallback_heading(x, y, yielded_heading, clearance, lookahead=950.0)
+        if safe_heading is None:
+            return float(getattr(vessel, "heading", desired_heading)) % 360.0
+        return safe_heading

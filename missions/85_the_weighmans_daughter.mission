@@ -1,0 +1,79 @@
+mission "The Weighman's Daughter"
+    category "side"
+    name "The Weighman's Daughter"
+    description "Find Ines Rivas at Blackwater Reach and carry her testimony to the Free Sailors' Haven."
+    source "Blackwater Reach"
+    destination "Free Sailors' Haven"
+    waypoint "Port Azure" "Allow Ines to meet the dockworkers who copied the second set of weighing marks."
+    reward 560
+    offer_at "port"
+    offer_expression "mission('The Short Weight') == 'done'"
+    cooldown 180
+    priority -1
+    speaker offer "Ines Rivas"
+    speaker waypoint_1 "Old Jory"
+    speaker visit "Mara Bell"
+    speaker complete "Ines Rivas"
+    on offer
+        conversation
+            `The mutual-aid house at Blackwater Reach is a low building behind the ropewalk. Its door is open, but the windows are covered with old sailcloth. Ines Rivas is waiting at a table with a small travelling chest and a ledger wrapped in a flour sack.`
+            `She looks at the note from Sabine Holt, then at you.`
+            `"My father sent you, not the factor. That is a good beginning. I left Sugarhook because they told me I had been stealing from the weighing room. I copied the instructions before I went: the false tare, the second entry, the name of the man who ordered both."`
+            `Ines will not hand the book over until she knows what will happen to the people whose names appear in it. She says the night crews were paid to follow the false weights, but some were threatened with losing their homes if they refused.`
+            choice
+                `"I'll take you and the ledger to the Free Sailors' Haven. The dockworkers there can keep a record safe."`
+                    goto harbour
+                `"First tell me who wrote the instructions."`
+                    goto names
+                `"You should stay hidden. I cannot promise protection."`
+                    defer
+                `"I will not carry evidence against the League."`
+                    decline
+            label names
+            `She opens the ledger. The top page bears the seal of the Sugarhook factor, but the instruction beneath it is written in a different hand. Beside the altered figures are initials belonging to the regional paymaster at St Anne's Exchange.`
+            `"I copied the page because the factor told my father to burn it. He said the order had come from above him. If I take this into a League office, the same people who approved the false weights will decide whether the evidence is genuine."`
+            choice
+                `"Then the Free Sailors' Haven will hear you first."`
+                    goto harbour
+                `"I cannot promise that the Haven will be safer."`
+                    defer
+                `"I will not get involved."`
+                    decline
+            label harbour
+            `Ines agrees to travel, but insists that the ship call at Port Azure. An old dockworker there, Jory Vale, kept a second set of tally marks when the night scales were changed. He can confirm which orders reached the quay and which were invented after the fact.`
+            action
+                set_flag "weighmans_daughter_carried" true
+            accept
+    on accept
+        log "Ines Rivas joined the voyage. The route is Blackwater Reach → Port Azure → Free Sailors' Haven, where her testimony and the weighing ledger will be placed before an independent council."
+    on waypoint_1
+        conversation
+            `Old Jory is waiting near the outer market with a cane tucked beneath one arm. He has kept the same oilskin notebook for twenty years and carries it in a tin box sealed with wax.`
+            `"I remember those marks," he says after Ines shows him the ledger. "They told us the scales were being adjusted for the damp. That was a lie. The weights were altered on dry days too."`
+            `He copies three entries onto a separate sheet and signs it with a mark that the dockworkers will recognize. Ines thanks him, but he shakes his head.`
+            `"Do not thank me until someone changes the scales. A signed page is only a page until the next barrel is weighed honestly."`
+    on visit
+        conversation
+            `Mara Bell of the Free Sailors' Haven receives Ines beneath the council awning. She asks for the ledger, the copy from Port Azure, and Mateo's original figures. The three records agree.`
+            `"We can protect the witness," Mara says, "but we cannot decide what the coast should do with her evidence. Some ports need League credit to buy food and timber. Others are already paying for the shortfall. The truth will cost somebody, whichever way it goes."`
+            choice
+                `"Publish the records in every harbour."`
+                    action
+                        set_flag "short_weight_public" true
+                    `Ines looks frightened, then steadies herself. "If they are going to call me a thief, let them do it where everyone can read why."`
+                `"Give the records to a council of independent merchants first."`
+                    action
+                        set_flag "short_weight_council" true
+                    `Mara nods. "A slower road, but perhaps one that leaves fewer families paying for the argument."`
+    on complete
+        branch public
+            has "short_weight_public"
+        label public
+            `The first printed copies are already being carried out of the Haven when you are paid. The records name the paymaster and the factor, but they also show which dockworkers were forced to sign false totals. Ines asks that those men be treated as witnesses, not accomplices.`
+            log "I helped Ines Rivas publish the Sugarhook weighing records after gathering confirmation from the Port Azure dockworkers."
+            goto end
+        label fallback
+            `The independent council accepts the three matching records and agrees to hear the case before the League can seize the books. Ines will be protected while the auditors decide which officials must answer for the false weights.`
+            log "I placed Ines Rivas and the Sugarhook weighing evidence under the protection of an independent council."
+        label end
+            `Ines decides to remain at the Haven until her father's position is secure. She gives you a folded note addressed to him, with only four words written inside: The scales will speak.`

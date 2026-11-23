@@ -362,7 +362,8 @@ PORT_NEWS_TEXT = {
     "Havana": "The merchants complain that no convoy dares leave harbour. The governor promises safety, but the harbour guns have been loaded for days.",
 }
 
-DAY_JOB_BOARD_SIZE = 10
+DAY_JOB_BOARD_MIN_SIZE = 2
+DAY_JOB_BOARD_MAX_SIZE = 9
 
 FACTION_NAMES = (
         "British Crown",

@@ -71,7 +71,7 @@ class TreasureMixin:
                 _, chosen = min(candidates, key=lambda item: item[0])
                 site.bottle_x, site.bottle_y = chosen
 
-    def nearest_unfound_bottle(self, maximum_distance=115.0):
+    def nearest_unfound_bottle(self, maximum_distance=175.0):
         candidates = [
             (math.hypot(self.ship_x - site.bottle_x, self.ship_y - site.bottle_y), site)
             for site in self.treasure_sites if not site.map_found
@@ -83,13 +83,114 @@ class TreasureMixin:
 
     def nearest_treasure_shore(self, maximum_distance=210.0):
         candidates = [
-            (math.hypot(self.ship_x - site.chest_x, self.ship_y - site.chest_y), site)
+            (nearest_polygon_edge(self.ship_x, self.ship_y, site.polygon)[1], site)
             for site in self.treasure_sites if site.revealed
         ]
         if not candidates:
             return None
         distance, site = min(candidates, key=lambda item: item[0])
         return site if distance <= maximum_distance else None
+
+    def treasure_chart_sites(self):
+        return [site for site in self.treasure_sites if site.map_found]
+
+    def selected_treasure_site(self):
+        sites = self.treasure_chart_sites()
+        selected_id = getattr(self, "treasure_chart_selected_id", None)
+        selected = next((site for site in sites if site.treasure_id == selected_id), None)
+        if selected is None and sites:
+            selected = sites[0]
+            self.treasure_chart_selected_id = selected.treasure_id
+        return selected
+
+    def select_treasure_chart_site(self, index):
+        sites = self.treasure_chart_sites()
+        if not sites:
+            self.treasure_chart_selected_id = None
+            self.treasure_chart_scroll = 0
+            return None
+        index = max(0, min(len(sites) - 1, int(index)))
+        self.treasure_chart_selected_id = sites[index].treasure_id
+        visible = max(1, int(getattr(self, "treasure_chart_visible_rows", 5)))
+        scroll = max(0, int(getattr(self, "treasure_chart_scroll", 0)))
+        if index < scroll:
+            scroll = index
+        elif index >= scroll + visible:
+            scroll = index - visible + 1
+        self.treasure_chart_scroll = scroll
+        return sites[index]
+
+    def move_treasure_chart_selection(self, amount):
+        sites = self.treasure_chart_sites()
+        if not sites:
+            return None
+        selected = self.selected_treasure_site()
+        index = next((i for i, site in enumerate(sites) if site is selected), 0)
+        return self.select_treasure_chart_site(index + amount)
+
+    def treasure_shore_approach_point(self, site, distance=145.0):
+        edge, _ = nearest_polygon_edge(self.ship_x, self.ship_y, site.polygon)
+        if edge is None:
+            return site.chest_x, site.chest_y
+        center_x = sum(point[0] for point in site.polygon) / len(site.polygon)
+        center_y = sum(point[1] for point in site.polygon) / len(site.polygon)
+        dx, dy = edge[0] - center_x, edge[1] - center_y
+        length = max(0.001, math.hypot(dx, dy))
+        return edge[0] + dx / length * distance, edge[1] + dy / length * distance
+
+    def treasure_navigation_target(self):
+        treasure_id = getattr(self, "treasure_navigation_id", None)
+        if not treasure_id:
+            return None
+        site = next((item for item in self.treasure_sites if item.treasure_id == treasure_id), None)
+        if site is None or not site.map_found or site.dug:
+            self.treasure_navigation_id = None
+            self.treasure_navigation_point = None
+            return None
+        point = getattr(self, "treasure_navigation_point", None)
+        if point is None:
+            point = self.treasure_shore_approach_point(site)
+            self.treasure_navigation_point = point
+        x, y = point
+        return f"{site.island_name} beach", x, y, "treasure"
+
+    def plot_selected_treasure_course(self):
+        site = self.selected_treasure_site()
+        if site is None:
+            self.toast_message("Recover a treasure chart before plotting a course.", 3.0)
+            return False
+        if site.dug:
+            self.toast_message("That treasure has already been recovered.", 3.0)
+            return False
+        self.treasure_navigation_id = site.treasure_id
+        self.treasure_navigation_point = self.treasure_shore_approach_point(site)
+        self.treasure_chart_open = False
+        self.toast_message(f"Course plotted for {site.island_name}. Approach the marked beach and press R to search.", 5.0)
+        return True
+
+    def clear_treasure_course(self):
+        self.treasure_navigation_id = None
+        self.treasure_navigation_point = None
+        self.toast_message("Treasure course cleared.", 2.5)
+
+    def handle_treasure_chart_click(self, position):
+        for index, rect in enumerate(getattr(self, "treasure_chart_row_rects", [])):
+            if rect.collidepoint(position):
+                self.select_treasure_chart_site(self.treasure_chart_scroll + index)
+                return True
+        plot_rect = getattr(self, "treasure_chart_plot_rect", None)
+        if plot_rect and plot_rect.collidepoint(position):
+            self.plot_selected_treasure_course()
+            return True
+        clear_rect = getattr(self, "treasure_chart_clear_rect", None)
+        if clear_rect and clear_rect.collidepoint(position):
+            self.clear_treasure_course()
+            return True
+        close_rect = getattr(self, "treasure_chart_close_rect", None)
+        if close_rect and close_rect.collidepoint(position):
+            self.treasure_chart_open = False
+            return True
+        return False
 
     def update_treasure_discovery(self):
         for site in self.treasure_sites:
@@ -143,6 +244,9 @@ class TreasureMixin:
         if site is None or site.dug:
             return
         site.dug = True
+        if getattr(self, "treasure_navigation_id", None) == site.treasure_id:
+            self.treasure_navigation_id = None
+            self.treasure_navigation_point = None
         self.gold += site.reward
         self.relics.append(site.relic)
         self.add_journal(f"Unearthed the treasure of {site.island_name}: {site.reward} gold and {site.relic}.")

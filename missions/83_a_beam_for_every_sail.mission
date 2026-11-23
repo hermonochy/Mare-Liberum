@@ -1,0 +1,77 @@
+mission "A Beam for Every Sail"
+    category "side"
+    name "A Beam for Every Sail"
+    description "Return the payment order and repaired lantern lens to Mara Voss at Last Light, then decide how the beacon should serve the coast."
+    source "Wreckers' Moon"
+    destination "Last Light"
+    reward 620
+    offer_at "port"
+    offer_expression "mission('The Glassmaker\'s Measure') == 'done'"
+    cooldown 180
+    priority -1
+    speaker offer "Pilot Renaud"
+    speaker visit "Mara Voss, Keeper of Last Light"
+    speaker complete "Mara Voss, Keeper of Last Light"
+    on offer
+        conversation
+            `Renaud is waiting beside his boat when you return to Wreckers' Moon. The oilskin packet has been replaced by a long wooden case, fitted with felt and brass corners.`
+            `"Aubert has finished the lens," he says. "She would not trust it to a carrier who did not know the channel. Take it to Mara with the payment order. What happens to the light after that is her decision, though I suspect she will ask yours."`
+            `Inside the case the glass is whole again. The silvered surface is so carefully worked that the room behind you appears in it, clear and undistorted.`
+            choice
+                `"I'll take the lens and the account to Last Light."`
+                    accept
+                `"I want to examine the false bearing before I carry it."`
+                    goto bearing
+                `"Not today. I have other passages to make."`
+                    defer
+                `"I am finished with the matter."`
+                    decline
+            label bearing
+            `Renaud lays the old tracing beside the repaired lens. The false bearing points towards a narrow passage between two reefs. A small vessel could use it at high tide, but a laden merchantman would strike rock if it followed the line after dark.`
+            `"The wreckers did not need to sink every ship," he says. "They only needed to make a captain believe the lighthouse had shown him the safe water."`
+            choice
+                `"Then the keeper must know exactly what was done."`
+                    accept
+                `"This is a matter for the authorities, not me."`
+                    decline
+                `"I will return when I have a clear course."`
+                    defer
+    on accept
+        log "Accepted the repaired lantern lens and the original payment order for delivery to Mara Voss at Last Light."
+    on visit
+        conversation
+            `Mara waits in the lantern room. When the case is opened, she runs one finger along the repaired edge and closes her eyes for a moment.`
+            `"My father used to say that a light belongs to every sailor who can see it. I have kept that promise for thirty years. Now I know someone used it to lead ships onto the rocks."`
+            `She reads the payment order and sets it beside her keeper's log. "The harbour watch will want the paper. The fishermen will want the light. Neither will be served by pretending that nothing happened."`
+            choice
+                `"Restore the old bearing and publish the account. Every captain should know."`
+                    action
+                        set_flag "last_light_public_account" true
+                    `Mara nods. "Then we will tell the truth plainly. The false bearing will be marked on every chart, and the keeper's log will be open to any pilot who asks."`
+                `"Keep the account private, but add a second warning light for local craft."`
+                    action
+                        set_flag "last_light_quiet_channel" true
+                    `Mara studies the channel again. "A private warning will protect the small boats, but it will not answer every question. I can live with that, for now."`
+                `"Give the payment order to the harbour watch and let them choose."`
+                    action
+                        set_flag "last_light_watch_report" true
+                    `Mara folds the paper carefully. "The watch will have to act. I only hope they do not lose it in a drawer."`
+            `She turns the new lens towards the sea. Its clean beam crosses the harbour mouth and reaches the outer markers without wavering.`
+    on complete
+        branch public
+            has "last_light_public_account"
+        branch quiet
+            has "last_light_quiet_channel"
+        label fallback
+            `The harbour watch takes custody of the payment order. Mara restores the light but keeps her own copy of the record, unwilling to trust the whole matter to an office.`
+            log "I delivered the evidence to the harbour watch. Mara Voss restored the true lantern bearing at Last Light."
+            goto end
+        label public
+            `Within a week the false bearing is crossed out on the local charts. Copies of the payment order are posted in the harbours, and pilots begin using the restored light again. Mara pays you from the keeper's reserve and says that no ship should have to learn the truth by wrecking on a reef.`
+            log "I helped Mara Voss restore the true bearing at Last Light and publish the evidence that the lighthouse had been used to mislead ships."
+            goto end
+        label quiet
+            `Mara establishes a second, lower light for the fishing boats and keeps the original account in a locked box. The larger ships see the restored beacon; the small craft see the warning that marks the old false channel. She pays you and asks you not to make a public tale of the arrangement.`
+            log "I helped Mara Voss restore the beacon and add a quiet warning light for local craft, while keeping the payment order private."
+        label end
+            `As your ship clears the harbour, the beam holds steady across the water. For the first time in many months, the light at Last Light shows exactly what it promises.`

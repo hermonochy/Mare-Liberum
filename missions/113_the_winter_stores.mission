@@ -1,0 +1,40 @@
+mission "The Winter Stores"
+    category "main"
+    name "The Winter Stores"
+    description "Deliver winter grain, medicine, and lamp oil to Isla Verde under the revised harbour relief agreement."
+    source "Saint Brigid"
+    destination "Isla Verde"
+    reward 640
+    speaker offer "Sister Agnes"
+    speaker visit "Harbourmaster of Isla Verde"
+    speaker complete "Commissioner Elara Voss"
+    to offer
+        has "A Tax Paid in Lantern Oil: done"
+        expression since_mission('a_tax_paid_in_lantern_oil') >= 180
+    on offer
+        conversation
+            `Sister Agnes has arranged a relief cargo for Isla Verde. The stores include grain, medicine, and lamp oil for the outer light. The Company has offered to pay the freight, but the local council will record the delivery and distribute the goods.`
+            `"This is the part the arguments often leave out," she says. "When a route fails, the people on the smallest island do not have another market to visit. Take the stores to the harbourmaster and make sure the council records every crate."`
+            choice
+                `"I will take the relief cargo to Isla Verde."`
+                    accept
+                `"Who decides how the stores are divided?"`
+                    goto details
+                `"I cannot carry the cargo this voyage."`
+                    close
+            label details
+                `"The council will decide, not the Company agent," she says. "There are families on the east quay who lost their boats, and there are crews who keep the lighthouse and rescue launch working. Both need supplies. The list is on the top of the chest."`
+                choice
+                    `"I will deliver the stores and the list."`
+                        accept
+                    `"I will leave this to another ship."`
+                        close
+    on accept
+        log "Accepted a humanitarian freight mission carrying grain, medicine, and lamp oil to Isla Verde."
+    on visit
+        conversation
+            `The harbourmaster checks the list in front of two council members. The goods are divided between the fishing families and the lighthouse crew. A Company agent objects to the amount of oil set aside for the rescue launch, but the council shows him the damaged lantern records.`
+            `The agent signs the receipt. He looks embarrassed, rather than angry. "The boats did answer the call," he says. "I will put the figures in the next report."`
+    on complete
+        conversation
+            `Voss reads the council's receipt and makes no attempt to shorten the list. "This is what the Compact should be for: a service paid for in common, with the people who depend on it deciding whether it is being delivered."`

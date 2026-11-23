@@ -16,10 +16,12 @@ mission "The Stormhaven Engagement"
     speaker complete "Harbourmaster"
     to offer
         has "The False Beacon: done"
+        expression since_mission('the_false_beacon') >= 120
     on offer
         conversation
-            `Five Company escorts have taken station in the Outer Roadstead while the Meridian Star is being repaired.`
-            `The repair crews work day and night. If the escorts hold their line until the flagship is ready, Ashcombe will escape again.`
+            `Five Company escorts have taken station in the Outer Roadstead while the Meridian Star is being repaired. Their captains have been told the flagship is needed to protect the convoy and rescue network across the outer islands.`
+            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
+            `The repair crews work day and night. If the escorts hold their line until the flagship is ready, Ashcombe can continue his emergency command without a public review. The yard itself is a vital service station; the council wants it kept intact and returned to shared use.`
             `The harbourmaster lowers their voice. "I have told you what the work is. The reason for it is a different matter."`
             choice
                 `"I will not leave this unanswered. Tell me where to go."`
@@ -29,7 +31,7 @@ mission "The Stormhaven Engagement"
                 `"The sea is dangerous enough without old grudges. No."`
                     goto decline_job
             label more_details
-                `The harbourmaster leans closer and speaks plainly. "The ships are spread across a wide anchorage. The free fleet must disable the screen before the repair work is complete."`
+                `The harbourmaster leans closer. "The ships are spread across a wide anchorage. Our objective is to take the yard and stop the flagship leaving. The escort captains have refused the council's request to let neutral observers inspect the repairs, and they are holding the channel under fire. Give them room to withdraw if they choose; the shipwrights and rescue crews are not our enemies."`
                 choice
                     `"The trail is mine to follow. I will sail now."`
                         goto accept_job
@@ -45,8 +47,8 @@ mission "The Stormhaven Engagement"
         log "Accepted The Stormhaven Engagement. Sink the five escorts in the Outer Roadstead, then return to Stormhaven and secure the repair yard."
     on visit
         conversation
-            `The repair yard is captured, but the Meridian Star has already left. Its course points toward Last Light and the edge of the chart.`
+            `The repair yard is secured under a joint harbour watch, and its rescue stores are left untouched. The Meridian Star has already departed; its course points toward Last Light and the edge of the chart.`
     on complete
         conversation
-            `Ashcombe is running out of safe harbours.`
+            `Ashcombe is running out of places where he can continue the emergency command without answering to the ports.`
         log "Completed The Stormhaven Engagement. Received 1320 gold. Ashcombe is running out of safe harbours."

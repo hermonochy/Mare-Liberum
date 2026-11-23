@@ -9,10 +9,11 @@ mission "A Harbour for the Hunted"
     speaker complete "Harbourmaster"
     to offer
         has "The Guns of Redoubt: done"
+        expression since_mission('the_guns_of_redoubt') >= 120
     on offer
         conversation
-            `The people of Saint's Refuge have sheltered deserters from the Meridian Company and need a guarantee they will not be handed back.`
-            `Several deserters are skilled gunners who know the Meridian Star. They will join the free captains if the refuge council protects their families.`
+            `The people of Saint's Refuge have sheltered Company sailors who refuse to serve under Ashcombe's extended emergency orders. They need a guarantee that the sailors will receive a hearing rather than be treated as pirates.`
+            `Several sailors are skilled gunners who know the Meridian Star. They still believe in the Company's original purpose, but will not serve a command that has no review or expiry. They will share what they know if the refuge council protects their families and records their testimony fairly.`
             `The harbourmaster taps the margin of the ledger. "There are details I would not put on the noticeboard. Ask, and I will explain."`
             choice
                 `"You can count on my ship. What is the first step?"`
@@ -29,7 +30,7 @@ mission "A Harbour for the Hunted"
                     `"That risk is not mine to take."`
                         goto decline_job
             label accept_job
-                `The militia at Redoubt signs the pledge. “A sailor who lays down his arms should have a chance to live by them again.”`
+                `The militia at Redoubt signs the pledge. “A sailor who lays down his arms should have a fair hearing. The Company built many of the lights that saved this coast; we will not pretend every man in its colours is our enemy.”`
                 accept
             label decline_job
                 `The harbourmaster sets the papers aside. "Then I shall trouble you no further. Good sailing, captain."`
@@ -38,7 +39,7 @@ mission "A Harbour for the Hunted"
         log "Accepted A Harbour for the Hunted. Take the pledge to Saint's Refuge and speak with the refuge council."
     on visit
         conversation
-            `The deserters share the flagship's watch schedule. Ashcombe will move at night and use the storm line to hide his approach.`
+            `The sailors share the flagship's watch schedule. They explain that Ashcombe believes a single command is the only way to prevent the pirate fleets from returning. They disagree with him about the limits of that command, not about the need to protect the islands.`
     on complete
         conversation
             `Their information points to a battle east of Last Light.`

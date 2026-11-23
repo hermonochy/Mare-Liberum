@@ -1,0 +1,51 @@
+mission "A Pilot Adrift"
+    category "side"
+    name "A Pilot Adrift"
+    description "Give a young coastal pilot safe passage from his damaged cutter to Redoubt, where he hopes to complete his training."
+    source "San Telmo"
+    destination "Redoubt"
+    offer_at "near_ship"
+    offer_expression "at_sea and visited('San Telmo') and speed > 2"
+    cooldown 240
+    priority -1
+    reward 390
+    speaker offer "Nico Salvat"
+    speaker visit "Harbourmaster Rook"
+    speaker complete "Nico Salvat"
+    on offer
+        conversation
+            `A small cutter is drifting broadside to the swell. Its mainsail is tied down, and a strip of red cloth has been lashed to the foremast as a distress signal. The boat keeps just far enough off your bow to avoid being run down.`
+            `A young man calls across the water. He is sunburned, exhausted, and trying hard to sound older than he is.`
+            `"Captain, my name is Nico Salvat. I am a pilot's apprentice out of San Telmo. The cutter lost her rudder in the night, and my master has gone ashore in a boat with the only working chart. I can sail, but I cannot keep her off the reef alone."`
+            `He asks for passage to Redoubt, where his aunt works among the signal pilots. He has a small sea chest and a brass divider, but no money to offer beyond what his family can pay later.`
+            choice
+                `"Bring the cutter alongside. I'll take you to Redoubt."`
+                    accept
+                `"Show me your chart before I decide."`
+                    goto chart
+                `"I cannot spare crew or space."`
+                    defer
+                `"You will have to wait for another vessel."`
+                    decline
+            label chart
+            `Nico passes his chart across on a line. The paper is badly worn, but the shoal marks are precise. Several of the soundings have been corrected in a different hand.`
+            `"My master says I have a good eye for water and a poor sense of when to ask for help," he says. "I suppose this is the part he meant."`
+            choice
+                `"That is a fair chart. Come aboard."`
+                    accept
+                `"A good chart does not make a good pilot. I cannot help."`
+                    decline
+                `"I need to consider it."`
+                    defer
+    on accept
+        log "Nico Salvat, a coastal pilot's apprentice, joined the ship for passage to Redoubt after losing the rudder of his cutter."
+    on visit
+        conversation
+            `Harbourmaster Rook meets you at the Redoubt quay. Nico's aunt, a signal pilot named Ysabel, is waiting beside the harbour bell. She inspects the damaged cutter's papers and then looks at the young man.`
+            `"You are late," she says. "But you are alive, and that counts for more than a perfect arrival."`
+            `Nico admits that he left San Telmo before his master had finished teaching him how to read the outer reefs. Ysabel does not scold him. Instead, she asks whether he would like to learn properly or return to the sea at once.`
+    on complete
+        conversation
+            `Nico pays you a small family purse and gives you his brass divider as a token. Ysabel says the boy will need a proper set of soundings before he can sit a pilot's examination.`
+            `"The old chart at Mermaid's Rest is held by a retired pilot called Orla Finch. Take Nico's note to her when your course next runs that way. She may give him the practical test that I cannot."`
+        log "Nico Salvat reached Redoubt safely. Ysabel directed him to Orla Finch at Mermaid's Rest for a practical pilot examination."

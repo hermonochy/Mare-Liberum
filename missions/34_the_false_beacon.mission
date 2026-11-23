@@ -9,10 +9,11 @@ mission "The False Beacon"
     speaker complete "Captain Ines Calderon"
     to offer
         has "A Fleet in Open Water: done"
+        expression since_mission('a_fleet_in_open_water') >= 120
     on offer
         conversation
             `A false beacon has been lit on the coast, drawing merchant ships toward a dangerous reef.`
-            `The Company hopes the wrecks will look like ordinary accidents. The pilot at Mariner's Rest knows the true beacon code and can expose the trick.`
+            `The altered signal makes the wrecks look like ordinary accidents. The pilot at Mariner's Rest knows the true beacon code. The false sequence appears to have been issued by a private contractor, though the Company patrols have been using it without checking the local chart.`
             `Calderon rests a hand on the table. "There is more to this than the order itself. Ask what concerns you."`
             choice
                 `"Fair enough. Give me a heading and I will sail."`
@@ -32,13 +33,13 @@ mission "The False Beacon"
                 `Ortez sends a fresh copy of the signal book. “A false light is a quiet weapon. Put the true one back where every sailor can see it.”`
                 accept
             label decline_job
-                `Calderon gathers the papers. "Then we are finished. Keep your distance from the Company cutters until this blows over."`
+                `Calderon gathers the papers. "Then we are finished. Keep your distance from the patrols until the harbour court can establish who changed the signals. Some of those crews may not know the beacons are wrong."`
                 close
     on accept
         log "Accepted The False Beacon. Deliver the signal book to Mariner's Rest and speak with Captain Calderon."
     on visit
         conversation
-            `Calderon restores the beacon sequence. The true signals show Ashcombe moving toward Stormhaven to repair his flagship.`
+            `Calderon restores the beacon sequence. The true signals show Ashcombe moving toward Stormhaven to repair his flagship. The pilot also identifies the false sequence as the work of a private contractor whose contract was signed by Ashcombe's office.`
     on complete
         conversation
             `The free fleet must reach Stormhaven before the Meridian Star can be made ready.`

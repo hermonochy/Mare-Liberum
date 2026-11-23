@@ -8,7 +8,8 @@ mission "The Wreck of the Saint Oria"
     speaker visit "Marda Quill"
     speaker complete "Marda Quill"
     to offer
-        has "The False Beacon: done"
+        has "The Chartless Light: done"
+        expression since_mission('the_chartless_light') >= 120
     on offer
         conversation
             `The outer reef has given up a section of hull from the Saint Oria. The ship's name is still visible beneath the weed, and the wreck lies beyond the usual salvage grounds.`

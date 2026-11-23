@@ -1,0 +1,50 @@
+mission "The Missing Colours"
+    category "side"
+    name "The Missing Colours"
+    description "Carry a sealed inquiry from King's Sounding to Crown's Fall after a set of naval signal flags disappears from the station."
+    source "King's Sounding"
+    destination "Crown's Fall"
+    reward 420
+    offer_at "port"
+    offer_expression "visited('King\'s Sounding')"
+    cooldown 180
+    priority -1
+    speaker offer "Lieutenant Harcourt"
+    speaker visit "Harbour Clerk Beatriz"
+    speaker complete "Lieutenant Harcourt"
+    on offer
+        conversation
+            `The naval station at King's Sounding is built low against the wind. Its signal tower has a clear view of the western approach, but the flag locker is open and several hooks are empty. A sentry stands beside it, refusing to look towards the officers' quarters.`
+            `Lieutenant Harcourt meets you in the powder store. He has a neat uniform and a tired expression.`
+            `"A set of signal colours has gone missing. They were old flags, not worth selling, but the code they carry is current. Someone could use them to give a false order to a patrol or make a merchantman believe the channel is closed."`
+            `The last person to sign for the flags was a clerk who has since been transferred to Crown's Fall. Harcourt asks you to deliver a sealed inquiry to the harbour office there and bring back the clerk's account.`
+            choice
+                `"I'll take the inquiry to Crown's Fall."`
+                    accept
+                `"Why was the locker left open?"`
+                    goto locker
+                `"This is naval business. I should stay out of it."`
+                    defer
+                `"I will not carry orders for the Crown."`
+                    decline
+            label locker
+            `Harcourt looks towards the empty hooks. "The lock was not forced. The person who opened it had a key or knew where the spare was kept. That is why I want the clerk's account before I accuse a sentry."`
+            choice
+                `"I'll take the sealed inquiry."`
+                    accept
+                `"Then speak to your own officers."`
+                    decline
+                `"I will decide later."`
+                    defer
+    on accept
+        log "Accepted Lieutenant Harcourt's sealed inquiry into the missing naval signal colours."
+    on visit
+        conversation
+            `Harbour Clerk Beatriz at Crown's Fall reads the inquiry and closes the office door. She remembers the clerk named in the order: a quiet man called Elias Morant, who left the station after reporting that the signal book had been altered.`
+            `"He said the flags were missing before he signed for them," she says. "The record was changed afterwards. He was sent here because he would not agree to the revised entry."`
+            `Beatriz believes Morant has gone to Nueva Esperanza, where a retired signalman repairs flags for the merchant houses. She can give you his last address, but asks that you not call him a thief until you have heard him speak.`
+    on complete
+        conversation
+            `Harcourt's payment is smaller than the purse promised in the inquiry, but Beatriz adds a copy of the clerk's transfer order.`
+            `"Take this to Nueva Esperanza. If Morant was dismissed for refusing to change the record, he may be the only person who can tell us what happened to the colours."`
+        log "The clerk's transfer record points to Elias Morant, a retired signalman now living in Nueva Esperanza."

@@ -15,10 +15,12 @@ mission "The Meridian Star"
     speaker complete "Harbourmaster"
     to offer
         has "The Shipwrights of Port de Lune: done"
+        expression since_mission('the_shipwrights_of_port_de_lune') >= 120
     on offer
         conversation
-            `The Meridian Star is undergoing trials beyond Santa Isabela, protected by four Company escorts.`
-            `The new flagship is not yet finished, but its escorts carry the heavy guns and powder that will make it formidable.`
+            `The Meridian Star is undergoing trials beyond Santa Isabela, protected by four Company escorts. The Company presents the trials as a test of whether one fast flagship can coordinate rescue and convoy patrols across the outer islands.`
+            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
+            `The new flagship is not yet finished, but its escorts carry heavy guns and powder. Its presence could deter a pirate fleet; without a public charter, it could also place too much force under one commander.`
             `The harbourmaster taps the margin of the ledger. "There are details I would not put on the noticeboard. Ask, and I will explain."`
             choice
                 `"All right. Put me on the course."`
@@ -28,7 +30,7 @@ mission "The Meridian Star"
                 `"My ship has enough trouble without this. I will pass."`
                     goto decline_job
             label more_details
-                `The harbourmaster leans closer and speaks plainly. "The shipwrights' plans show a weak stern gallery. The Company escorts must be scattered before the flagship can be approached safely."`
+                `The harbourmaster leans closer. "The shipwrights' plans show a weakness in the stern gallery. The Company has invited no independent observer to the trial, and its escorts will not allow the free captains close enough to inspect the vessel. We need to know what she can do before any council is asked to accept her patrols. If you approach the exclusion line, expect the escorts to defend the trial."`
                 choice
                     `"Mark the course. My ship is ready."`
                         goto accept_job
@@ -44,8 +46,8 @@ mission "The Meridian Star"
         log "Accepted The Meridian Star. Sink the four escorts at the Glasswater Trials, then return to Santa Isabela and report to Captain Calderon."
     on visit
         conversation
-            `The escorts are gone. Ashcombe has taken the Meridian Star east into the Outer Antilles, where the Company is buying a remote harbour.`
+            `The escorts withdraw and the Meridian Star sails east into the Outer Antilles. A signal from the trial confirms the flagship is intended to coordinate patrols beyond the established convoy lanes, but the Company has not published which ports approved the expansion.`
     on complete
         conversation
-            `The free captains prepare to follow him beyond the usual trade routes.`
+            `The free captains prepare to follow. Bonny admits that a common fleet could be useful in those remote waters; she will not accept one whose orders are beyond local review.`
         log "Completed The Meridian Star. Received 980 gold. The free captains prepare to follow him beyond the usual trade routes."

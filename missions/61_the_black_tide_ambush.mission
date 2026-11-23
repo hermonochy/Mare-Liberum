@@ -9,6 +9,7 @@ mission "The Black Tide Ambush"
     speaker complete "Captain Sabine Voss"
     to offer
         has "Three Flags at Dusk: done"
+        expression since_mission('three_flags_at_dusk') >= 120
     objective kills 2
     battlefield "The Black Tide" 10400 5500
     enemy "Voss's Vanguard"
@@ -16,6 +17,7 @@ mission "The Black Tide Ambush"
     on offer
         conversation
             `A scholar's launch lies outside the harbour, unable to reach the shoals. Pirate ships have formed a loose screen across the approach.`
+            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
             `Captain Sabine Voss points toward the waiting launch. "It carries the instruments we need. Those pirates are not merely robbing passers-by; they are keeping the scholar from reaching the water where the old expedition's trail leads."`
             choice
                 `"I will not leave this unanswered. Tell me where to go."`

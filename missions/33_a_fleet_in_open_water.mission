@@ -16,10 +16,12 @@ mission "A Fleet in Open Water"
     speaker complete "Commodore Anne Bonny"
     to offer
         has "The Western Return: done"
+        expression since_mission('the_western_return') >= 120
     on offer
         conversation
-            `At Port Azure, Commodore Bonny has received the convoy master’s report: four hired Company ships have formed a blockade in the Blue Expanse between the old Caribbean and the Leeward Reach.`
-            `They are not protecting a port. They are forcing the free captains into a narrow approach where the Meridian Star can strike from behind.`
+            `At Port Azure, Commodore Bonny has received the convoy master’s report: four Company-contracted ships have formed a blockade in the Blue Expanse between the old Caribbean and the Leeward Reach. Their signal claims they are enforcing a safety inspection after several armed vessels used false registries.`
+            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
+            `The blockade may be intended to keep unregistered gunships away from the convoy lanes, but its orders give the contractors power to stop any independent vessel. The narrow approach also gives the Meridian Star a tactical advantage if the free fleet resists.`
             `Bonny turns the paper so the light catches its marks. "The route is only part of it. I would rather you knew the risk before you take the work."`
             choice
                 `"I will help you get to the bottom of it."`
@@ -45,8 +47,8 @@ mission "A Fleet in Open Water"
         log "Accepted A Fleet in Open Water. Sink the four blockade ships in the Blue Expanse, then sail to Blackwater Reach for the next signal."
     on visit
         conversation
-            `The blockade is broken. A captured signal book reveals that Ashcombe sent a false message toward Mariner's Rest to draw the free fleet away.`
+            `The blockade is broken and the contractors scatter. A captured signal book reveals that Ashcombe sent a false message toward Mariner's Rest to draw the free fleet away. Several entries describe genuine anti-piracy inspections; the false dispatch is signed by Ashcombe's private staff, not the Company tariff office.`
     on complete
         conversation
-            `The signal book gives you the real heading of the Meridian Star.`
+            `The signal book gives you the real heading of the Meridian Star and separates the Company's regular patrol orders from Ashcombe's private instructions.`
         log "Completed A Fleet in Open Water. Received 1150 gold. The signal book gives you the real heading of the Meridian Star."

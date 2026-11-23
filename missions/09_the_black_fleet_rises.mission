@@ -15,10 +15,12 @@ mission "The Black Fleet Rises"
     speaker complete "Commodore Anne Bonny"
     to offer
         has "The Compass of Dead Man's Cay: done"
+        expression since_mission('the_compass_of_dead_man_s_cay') >= 150
     on offer
         conversation
             `A woman in a weather-beaten red coat stands on the end of the quay. Her crew are loading powder into a pair of armed sloops. She introduces herself as Commodore Anne Bonny, elected commander of the free captains.`
             `"Nell found the lagoon. Vane's scouts are already carrying word to his fleet. The three raiders are marked on this chart in the Windward Cays. Find them and send them to the bottom, then return to Port Azure. I want your report before we sail for the lagoon."`
+            `Bonny has not left you to make the passage alone. Her corvette Bonny's Resolve, the brig The Fortune, and the brigantine The Sea Flower are detailed to your squadron. They will engage the three scouts while you keep the ships together and prevent any raider escaping to warn Vane.`
             choice
                 `"I'll hunt the scouts. They won't reach the lagoon."`
                     goto accept_job
@@ -27,7 +29,7 @@ mission "The Black Fleet Rises"
                 `"I did not sign on to fight a war."`
                     goto decline_job
             label details
-                `Bonny folds her arms. "Then we meet them together. Every captain who joins us will take a station at the entrance to the lagoon. But if Vane's scouts bring him word that we are coming, he will choose the time and place of the battle. I would rather choose it myself."`
+                `Bonny folds her arms. "Then we meet them together. The Resolve is a hard ship, and the Fortune and Sea Flower can move quickly between the cays. Every captain who joins us will take a station at the entrance to the lagoon. But if Vane's scouts bring him word that we are coming, he will choose the time and place of the battle. I would rather choose it myself."`
                 choice
                     `"I'll buy us that time. Three ships, no more."`
                         goto accept_job

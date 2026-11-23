@@ -1,0 +1,40 @@
+mission "The Audited Charter"
+    category "main"
+    name "The Audited Charter"
+    description "Carry the draft maritime compact to Port de Lune for an independent audit and final amendments."
+    source "Port Royal"
+    destination "Port de Lune"
+    reward 980
+    speaker offer "Commissioner Elara Voss"
+    speaker visit "Doctor Inez Salvatierra"
+    speaker complete "Doctor Inez Salvatierra"
+    to offer
+        has "A Council Without Colours: done"
+        expression since_mission('a_council_without_colours') >= 180
+    on offer
+        conversation
+            `Voss has turned the council's terms into a draft charter. It sets a common patrol fund, publishes every levy, gives port councils power to inspect the accounts, and allows fishing villages to appeal charges that would prevent them from earning a living.`
+            `"The Company board will object to the inspection clause," she says. "Some of the free captains will object to the patrol fund. That is why the draft must be audited by someone who owes neither side a favour."`
+            choice
+                `"I will take it to Doctor Salvatierra."`
+                    accept
+                `"Can a charter really restrain the people who enforce it?"`
+                    goto details
+                `"This sounds like a compromise no one will keep."`
+                    close
+            label details
+                `Voss answers, "A written rule will not restrain everyone. But a public account gives people a place to object, and a council vote gives them a way to change the rule without taking up arms. That is more than we have now."`
+                choice
+                    `"Then let the audit test it."`
+                        accept
+                    `"I will not carry the draft."`
+                        close
+    on accept
+        log "Accepted The Audited Charter. Carry the draft compact to Doctor Inez Salvatierra for an independent audit."
+    on visit
+        conversation
+            `Inez checks the tariff formulas and the patrol fund against the records you carried earlier. She finds that the fund can meet its costs if the Company stops charging ports for private warehouse guards.`
+            `"This is a workable arrangement," she says. "It will not make the islands agree on everything. It does mean they can see what they are paying for."`
+    on complete
+        conversation
+            `Inez signs the audit and adds one clause: each port must publish the number of rescue calls answered and the ships escorted, not only the money collected. The charter now measures its promises as well as its fees.`

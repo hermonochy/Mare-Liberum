@@ -1,0 +1,59 @@
+mission "The Pilot's Examination"
+    category "side"
+    name "The Pilot's Examination"
+    description "Carry Nico Salvat's note to Orla Finch at Mermaid's Rest and bring him the chart corrections needed for his examination."
+    source "Mermaid's Rest"
+    destination "Mariner's Rest"
+    waypoint "Port de Lune" "Collect the old Admiralty soundings kept by the chart seller."
+    reward 560
+    offer_at "port"
+    offer_expression "mission('A Pilot Adrift') == 'done'"
+    cooldown 180
+    priority -1
+    speaker offer "Orla Finch"
+    speaker waypoint_1 "Chart Seller Luc"
+    speaker visit "Orla Finch"
+    speaker complete "Orla Finch"
+    on offer
+        conversation
+            `Orla Finch lives in a small house above Mermaid's Rest, where the sound of the warm springs can be heard through the floorboards. Her walls are covered with charts that have been corrected so many times the original coastlines are almost hidden.`
+            `She reads Nico's note and gives a short laugh.`
+            `"Ysabel thinks he can be a pilot. That is good. A pilot needs confidence, but a young man with confidence and no caution is only a wreck waiting for a tide."`
+            `Orla agrees to examine him, but says the old soundings were divided between her own chart and a set of Admiralty notes sold in Port de Lune. She asks you to collect the second set, then carry both to Mariner's Rest, where Nico can meet her at a neutral harbour.`
+            choice
+                `"I'll collect the old soundings and bring them to Mariner's Rest."`
+                    accept
+                `"What will you test him on?"`
+                    goto test
+                `"I cannot take another chart across the islands."`
+                    defer
+                `"Nico must find another tutor."`
+                    decline
+            label test
+            `Orla points to a chart of the outer reef. Several channels are marked in pencil, but only one remains deep enough at the lowest tide.`
+            `"He must learn to distrust the obvious passage. The safest water is not always the widest water, and the nearest marker is not always the one that matters. Bring the old notes. I will set him a course he cannot solve by memorising the chart."`
+            choice
+                `"I'll bring the notes."`
+                    accept
+                `"I will not make the trip."`
+                    decline
+                `"Perhaps after my next voyage."`
+                    defer
+    on accept
+        log "Accepted Orla Finch's request to collect the Admiralty soundings in Port de Lune and carry both chart sets to Mariner's Rest."
+    on waypoint_1
+        conversation
+            `The chart seller, Luc, keeps the Admiralty notes in a locked drawer beneath his counter. He checks Orla's seal before he lets you see them.`
+            `"These were copied before the last harbour survey. Some are wrong, some are simply old, and a few are better than the new charts because the new surveyors never went close enough to the reef."`
+            `He marks the known errors in red and signs the margin. You leave with the original notes wrapped in oilskin.`
+    on visit
+        conversation
+            `Nico is waiting at Mariner's Rest with his aunt's old divider and a borrowed compass. Orla spreads both soundings on a table and gives him a course across the outer shoals.`
+            `He makes one mistake, corrects it, and then finds the safe passage by comparing the tide marks with the angle of the swell. Orla watches without helping.`
+            `"You were taught to read a chart," she says. "Now you have shown me that you can read the water as well."`
+            `She passes him a sealed note and tells him to carry it to San Telmo.`
+    on complete
+        conversation
+            `Orla pays you for the chart passage and gives you a copy of her corrected soundings.`
+            `"Nico has passed the practical part. The harbour pilots at San Telmo will decide whether to take him as an apprentice, but he has earned the chance to ask."`
+        log "Nico Salvat passed Orla Finch's practical examination after comparing the Mermaid's Rest chart with the old Admiralty soundings."

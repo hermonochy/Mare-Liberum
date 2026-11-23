@@ -9,6 +9,7 @@ mission "Three Flags at Dusk"
     speaker complete "Admiral Vale"
     to offer
         has "The Convoy That Never Arrived: done"
+        expression since_mission('the_convoy_that_never_arrived') >= 120
     on offer
         conversation
             `The meeting place is a quiet quay at dusk. Three commanders have agreed to attend under separate flags, and none has brought more than a handful of guards.`

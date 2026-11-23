@@ -9,6 +9,7 @@ mission "The Compass of Dead Man's Cay"
     speaker complete "Nell the Chandlery Keeper"
     to offer
         has "The Shipwright's Secret: done"
+        expression since_mission('the_shipwright_s_secret') >= 150
     on offer
         conversation
             `Rafael waits by the eastern gate with a small leather case. "The compass inside belonged to a patrol captain who disappeared near Dead Man's Cay. The governor claimed his ship was lost in a storm. Tomas's plans suggest it was carrying supplies to Vane."`

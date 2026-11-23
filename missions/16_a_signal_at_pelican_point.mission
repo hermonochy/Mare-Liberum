@@ -13,10 +13,12 @@ mission "A Signal at Pelican Point"
     speaker complete "Harbourmaster"
     to offer
         has "The Pilot's Ledger: done"
+        expression since_mission('the_pilot_s_ledger') >= 150
     on offer
         conversation
-            `A fishing family has lit a distress beacon at Pelican Point. Company men are searching their village for a missing tariff book.`
-            `The family hid a Company paymaster who deserted after learning that the firm planned to seize the Windward harbours by force.`
+            `A fishing family has lit a distress beacon at Pelican Point. Company investigators are searching their village for a missing paymaster and a set of contract accounts.`
+            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
+            `The family hid a Company paymaster who left his post after being asked to approve a long extension of emergency patrol powers. He says the Company needs a common fleet, but no single office should be able to keep emergency authority indefinitely.`
             `The harbourmaster closes the ledger with one hand. "That is the public account. There is a little more to it, if you care to hear."`
             choice
                 `"If there is a truth to find, I will help find it."`
@@ -26,14 +28,14 @@ mission "A Signal at Pelican Point"
                 `"I will not chase a secret on promises alone."`
                     goto decline_job
             label more_details
-                `The harbourmaster leans closer and speaks plainly. "Two armed launches are circling the point. The family cannot leave until the launches are driven away."`
+                `The harbourmaster leans closer. "Two armed launches are circling the point. The investigators say the paymaster has taken the original accounts and must return them. The family says he asked for shelter. Get them out safely and do not let a frightened village become a battlefield."`
                 choice
                     `"Very well. Let us bring this into the open."`
                         goto accept_job
                     `"I have heard enough. I must be on my way."`
                         goto decline_job
             label accept_job
-                `Elian gives you a copy of the decoded ledger. “If Ashcombe is building a navy, he will need men, powder, and safe anchorages.”`
+                `Elian gives you a copy of the decoded ledger. “The fleet was built to stop another Vane. The paymaster fears that the emergency contracts have become permanent. We need to know whether Ashcombe will accept limits before we decide what must be stopped.”`
                 accept
             label decline_job
                 `The harbourmaster sets the papers aside. "Then I shall trouble you no further. Good sailing, captain."`
@@ -42,8 +44,8 @@ mission "A Signal at Pelican Point"
         log "Accepted A Signal at Pelican Point. Break the two launches at Pelican Point, then sail to Pelican's Rest and escort the paymaster ashore."
     on visit
         conversation
-            `The family reaches the harbour with the deserter. He names the next Company supply depot at Blackwater Reach and offers to testify.`
+            `The family reaches the harbour with the paymaster. He agrees to testify, but asks that the record also acknowledge the convoys the Company protected and the sailors it rescued. He names the supply depot at Blackwater Reach.`
     on complete
         conversation
             `The paymaster confirms that Company ships carry sealed orders from a governor far to the south.`
-        log "Completed A Signal at Pelican Point. Received 620 gold. The paymaster confirms that Company ships carry sealed orders from a governor far to the south."
+        log "Completed A Signal at Pelican Point. Received 620 gold. The paymaster offers evidence about emergency contracts and insists the Company's genuine rescue and convoy work be included in the record."

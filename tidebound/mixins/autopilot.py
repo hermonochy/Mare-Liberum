@@ -85,8 +85,9 @@ class AutopilotMixin:
         self.autopilot_previous_oars = bool(self.oars_deployed)
         self.autopilot_course_heading = self.ship_heading
         self.autopilot_harbour_stage = "approach"
-        self._navigation_route = []
-        self._navigation_repath_timer = 0.0
+        self._autopilot_navigation_hold_notified = False
+        self.autopilot_collision_brake_timer = 0.0
+        self.invalidate_navigation_route(self)
         self.toast_message(f"First mate has the helm. Making for {port.name}. Press any arrow key to take command.", 5.0)
         return True
 
@@ -97,12 +98,12 @@ class AutopilotMixin:
         previous_oars = getattr(self, "autopilot_previous_oars", None)
         self.autopilot_port_name = None
         self.autopilot_harbour_stage = None
-        self._navigation_route = []
-        self._navigation_repath_timer = 0.0
+        self.invalidate_navigation_route(self)
         if restore_oars and previous_oars is not None and not self.docked_port:
             stats = self.player_ship_stats()
             self.oars_deployed = bool(previous_oars and stats.get("rowers", 0) >= 8 and stats.get("oar_power", 0.0) > 0.0)
         self.autopilot_previous_oars = None
+        self._autopilot_navigation_hold_notified = False
         if show_message:
             self.toast_message("You have taken the helm. The first mate stands down.", 3.2)
         return True
@@ -112,23 +113,65 @@ class AutopilotMixin:
         if not layout:
             return float(port.x), float(port.y)
         axis_x, axis_y = layout["axis"]
-        approach_distance = float(layout.get("end_distance", 360.0)) + 112.0
+        approach_distance = float(layout.get("end_distance", 360.0)) + 700.0
         return (float(port.shore_x) + axis_x * approach_distance,
                 float(port.shore_y) + axis_y * approach_distance)
 
+    def autopilot_harbour_alignment_point(self, port):
+        layout = getattr(self, "harbour_layouts", {}).get(port.name)
+        if not layout:
+            return float(port.x), float(port.y)
+        axis_x, axis_y = layout["axis"]
+        alignment_distance = float(layout.get("end_distance", 360.0)) + 120.0
+        return (float(port.shore_x) + axis_x * alignment_distance,
+                float(port.shore_y) + axis_y * alignment_distance)
+
     def autopilot_navigation_heading(self, port, target_point=None, dt=0.04):
         target_x, target_y = target_point if target_point is not None else (port.x, port.y)
-        distance = math.hypot(target_x - self.ship_x, target_y - self.ship_y)
-        if getattr(self, "autopilot_harbour_stage", "approach") == "enter":
-            turn_margin = 18.0
-        elif distance < 650.0:
-            turn_margin = 32.0 + min(45.0, distance * 0.04)
+        speed = math.hypot(self.ship_vx, self.ship_vy)
+        radius = SHIP_COLLISION_RADII.get(self.current_ship, PLAYER_RADIUS)
+        stage = getattr(self, "autopilot_harbour_stage", "approach")
+        if stage == "enter":
+            clearance = radius + 8.0
+        elif stage == "align":
+            clearance = radius + 12.0
         else:
-            turn_margin = 40.0 + min(66.0, distance * 0.035)
-        clearance = max(48.0, SHIP_COLLISION_RADII.get(self.current_ship, PLAYER_RADIUS) + turn_margin)
+            clearance = radius + 16.0 + min(58.0, speed * 0.28)
         return self.navigation_heading_for_vessel(
             self, target_x, target_y, dt, clearance=clearance,
-            horizon=3200.0, repath_interval=0.82,
+            horizon=3600.0, repath_interval=0.68,
+        )
+
+    def autopilot_in_harbour_approach_corridor(self, port):
+        layout = getattr(self, "harbour_layouts", {}).get(port.name)
+        if not layout:
+            return True
+        axis_x, axis_y = layout["axis"]
+        perpendicular_x, perpendicular_y = layout["perpendicular"]
+        relative_x = self.ship_x - float(port.shore_x)
+        relative_y = self.ship_y - float(port.shore_y)
+        along = relative_x * axis_x + relative_y * axis_y
+        across = abs(relative_x * perpendicular_x + relative_y * perpendicular_y)
+        radius = SHIP_COLLISION_RADII.get(self.current_ship, PLAYER_RADIUS)
+        half_width = float(layout.get("half_width", 140.0))
+        return (
+            float(layout.get("shore_to_berth", 245.0)) - 115.0 <= along
+            <= float(layout.get("end_distance", 360.0)) - 18.0
+            and across <= max(24.0, half_width - radius - 10.0)
+        )
+
+    def autopilot_current_track_clear(self):
+        speed = math.hypot(self.ship_vx, self.ship_vy)
+        if speed < 3.0:
+            return True
+        travel = min(620.0, max(110.0, speed * 3.0))
+        end = (
+            self.ship_x + self.ship_vx / speed * travel,
+            self.ship_y + self.ship_vy / speed * travel,
+        )
+        radius = SHIP_COLLISION_RADII.get(self.current_ship, PLAYER_RADIUS) + 14.0
+        return self._navigation_segment_clear(
+            (self.ship_x, self.ship_y), end, radius, self.navigation_obstacles()
         )
 
     def autopilot_control_inputs(self, dt):
@@ -143,55 +186,99 @@ class AutopilotMixin:
             self.cancel_port_autopilot(show_message=False)
             self.toast_message(f"The harbour at {port.name} has turned hostile. The first mate abandons the approach.", 4.0)
             return None
-        dx = port.x - self.ship_x
-        dy = port.y - self.ship_y
-        distance = math.hypot(dx, dy)
+
+        distance = math.hypot(port.x - self.ship_x, port.y - self.ship_y)
         speed = math.hypot(self.ship_vx, self.ship_vy)
+        stage = getattr(self, "autopilot_harbour_stage", "approach")
         approach_point = self.autopilot_harbour_approach_point(port)
+        alignment_point = self.autopilot_harbour_alignment_point(port)
         approach_distance = math.hypot(approach_point[0] - self.ship_x, approach_point[1] - self.ship_y)
-        if getattr(self, "autopilot_harbour_stage", "approach") == "approach" and approach_distance <= 105.0:
-            self.autopilot_harbour_stage = "enter"
+        alignment_distance = math.hypot(alignment_point[0] - self.ship_x, alignment_point[1] - self.ship_y)
+
+        if stage == "approach" and approach_distance <= 170.0:
+            stage = "align"
+            self.autopilot_harbour_stage = stage
             self.invalidate_navigation_route(self)
-            self.toast_message(f"Harbour entrance ahead. The first mate is bringing her in through the breakwaters at {port.name}.", 3.5)
-        if distance <= 88.0 and speed <= 48.0:
+            self.toast_message(f"The first mate is slowing and lining up with the entrance at {port.name}.", 4.0)
+
+        layout = getattr(self, "harbour_layouts", {}).get(port.name)
+        if stage == "align" and layout:
+            axis_x, axis_y = layout["axis"]
+            inbound_heading = math.degrees(math.atan2(-axis_y, -axis_x)) % 360.0
+            lateral = abs(
+                (self.ship_x - port.shore_x) * layout["perpendicular"][0]
+                + (self.ship_y - port.shore_y) * layout["perpendicular"][1]
+            )
+            course_error = abs(angle_difference(inbound_heading, self.ship_heading))
+            if alignment_distance <= 150.0 and lateral <= 58.0 and course_error <= 30.0:
+                stage = "enter"
+                self.autopilot_harbour_stage = stage
+                self.invalidate_navigation_route(self)
+                self.toast_message(f"The approach is clear. The first mate is bringing her through the harbour entrance at {port.name}.", 4.0)
+
+        if distance <= 78.0 and speed <= 34.0 and self.autopilot_in_harbour_approach_corridor(port):
             self.cancel_port_autopilot(show_message=False, restore_oars=False)
             if not self.dock(port):
                 self.toast_message(f"Could not secure a berth at {port.name}. The helm is yours again.", 4.0)
             return {"docked": True}
 
-        route_target = approach_point if getattr(self, "autopilot_harbour_stage", "approach") == "approach" else (port.x, port.y)
+        if stage == "approach":
+            route_target = approach_point
+            target_speed = clamp(55.0 + max(0.0, distance - 380.0) * 0.10, 55.0, 126.0)
+            sail_target = 1.0 if distance > 1050.0 else 0.72
+            extra_drag = 0.62
+        elif stage == "align":
+            route_target = alignment_point
+            target_speed = clamp(34.0 + max(0.0, alignment_distance - 100.0) * 0.045, 34.0, 64.0)
+            sail_target = 0.22
+            extra_drag = 1.45
+        else:
+            route_target = (port.x, port.y)
+            target_speed = clamp(distance * 0.14, 16.0, 34.0)
+            sail_target = 0.24
+            extra_drag = 1.05
+
         self.autopilot_course_heading = self.autopilot_navigation_heading(port, route_target, dt)
         course_error = angle_difference(self.autopilot_course_heading, self.ship_heading)
         stats = self.player_ship_stats()
         turn_rate = (7.0 + min(speed, 170.0) * 0.19) * stats["turn"] * (1.0 + self.upgrades["rudder"] * 0.12)
         rudder = clamp(course_error / max(8.0, turn_rate * 1.35), -1.0, 1.0)
 
-        sail_target = 1.0
-        harbour_stage = getattr(self, "autopilot_harbour_stage", "approach")
-        if harbour_stage == "enter":
-            if distance < 150.0:
-                sail_target = 0.34
-            elif distance < 300.0:
-                sail_target = 0.68
-        weather_name = getattr(self, "weather_name", "Clear")
-        wind_strength = float(getattr(self, "wind_strength", 0.0))
-        if weather_name == "Storm" and wind_strength >= 1.15:
-            sail_target = min(sail_target, 0.72)
-        elif weather_name == "Squall" and wind_strength >= 1.10:
-            sail_target = min(sail_target, 0.86)
-        target_speed = clamp(distance * 0.27, 18.0, min(138.0, stats["speed"] * 0.88))
-        sail_rate = 0.72 if sail_target < self.sail_setting else 0.48
+        wind_power = max(0.075, 0.5 + 0.5 * math.cos(
+            math.radians(self.autopilot_course_heading - self.wind_angle)
+        ))
+        can_row = stage in ("approach", "align") and stats.get("rowers", 0) >= 8 and stats.get("oar_power", 0.0) > 0.0
+        rowing_distance = approach_distance if stage == "approach" else alignment_distance
+        self.oars_deployed = bool(
+            can_row and rowing_distance > 220.0 and wind_power < 0.30 and speed < target_speed * 0.82
+        )
+
+        if getattr(self, "_navigation_no_safe_heading", False):
+            sail_target = 0.0
+            self.oars_deployed = False
+            target_speed = 0.0
+            extra_drag = max(extra_drag, 3.0)
+            if not getattr(self, "_autopilot_navigation_hold_notified", False):
+                self.toast_message("The first mate is holding position while a safe passage is plotted.", 4.0)
+                self._autopilot_navigation_hold_notified = True
+        elif not self.autopilot_current_track_clear():
+            self._autopilot_navigation_hold_notified = False
+            sail_target = 0.0
+            self.oars_deployed = False
+            target_speed = min(target_speed, max(12.0, speed * 0.48))
+            extra_drag = max(extra_drag, 2.8)
+
+        collision_brake_timer = max(0.0, float(getattr(self, "autopilot_collision_brake_timer", 0.0)) - dt)
+        self.autopilot_collision_brake_timer = collision_brake_timer
+        if collision_brake_timer > 0.0:
+            sail_target = 0.0
+            self.oars_deployed = False
+            target_speed = min(target_speed, max(12.0, speed * 0.52))
+            extra_drag = max(extra_drag, 2.8)
+
+        sail_rate = 0.90 if sail_target < self.sail_setting else 0.48
         if abs(sail_target - self.sail_setting) > 0.01:
             self.sail_setting += clamp(sail_target - self.sail_setting, -sail_rate * dt, sail_rate * dt)
 
-        angle_to_target = math.radians(self.autopilot_course_heading)
-        wind_power = max(0.075, 0.5 + 0.5 * math.cos(angle_to_target - math.radians(self.wind_angle)))
-        can_row = stats.get("rowers", 0) >= 8 and stats.get("oar_power", 0.0) > 0.0
-        if distance > 220.0 and can_row and (wind_power < 0.30 or (speed < 16.0 and wind_power < 0.48)):
-            self.oars_deployed = True
-        else:
-            self.oars_deployed = False
-        extra_drag = 0.0
-        if distance < 520.0 and speed > target_speed:
-            extra_drag = 0.24 + 0.60 * (1.0 - clamp(distance / 520.0, 0.0, 1.0))
         return {"rudder": rudder, "target_speed": target_speed, "extra_drag": extra_drag}
+

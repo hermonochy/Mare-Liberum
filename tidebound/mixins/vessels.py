@@ -297,6 +297,11 @@ class VesselsMixin:
         )
         if collided and getattr(self, "autopilot_port_name", None):
             self.invalidate_navigation_route(self)
+            self.autopilot_collision_brake_timer = max(
+                float(getattr(self, "autopilot_collision_brake_timer", 0.0)), 2.2
+            )
+            self.ship_vx *= 0.72
+            self.ship_vy *= 0.72
         if collided and not getattr(self, "shore_warning", False):
             self.toast_message("Shore! The hull scrapes the shallows.", 1.7)
             self.shore_warning = True
@@ -313,7 +318,11 @@ class VesselsMixin:
 
     def estimated_player_wealth(self):
         flagship_value = SHIP_CLASSES.get(self.current_ship, {}).get("cost", 0)
-        escort_value = sum(SHIP_CLASSES.get(ship.ship_type, {}).get("cost", 0) for ship in self.fleet)
+        escort_value = sum(
+            SHIP_CLASSES.get(ship.ship_type, {}).get("cost", 0)
+            for ship in self.fleet
+            if not getattr(ship, "mission_support_for", "")
+        )
         upgrade_value = sum(self.upgrades.values()) * 220
         relic_value = len(self.relics) * 350
         return int(self.gold + flagship_value + escort_value * 0.65 + upgrade_value + relic_value)
@@ -469,11 +478,15 @@ class VesselsMixin:
             )
             difference = angle_difference(desired, pirate.heading)
             pirate.heading = (pirate.heading + clamp(difference, -43.0 * dt, 43.0 * dt)) % 360.0
+            no_safe_heading = bool(getattr(pirate, "_navigation_no_safe_heading", False))
+            if no_safe_heading:
+                thrust = 0.0
             angle = math.radians(pirate.heading)
             pirate.vx += math.cos(angle) * thrust * dt
             pirate.vy += math.sin(angle) * thrust * dt
-            pirate.vx *= math.exp(-0.11 * dt)
-            pirate.vy *= math.exp(-0.11 * dt)
+            drag = 0.72 if no_safe_heading else 0.11
+            pirate.vx *= math.exp(-drag * dt)
+            pirate.vy *= math.exp(-drag * dt)
             speed = math.hypot(pirate.vx, pirate.vy)
             if speed > 135:
                 pirate.vx *= 135 / speed
@@ -785,7 +798,7 @@ class VesselsMixin:
                 continue
             if any(segment_intersects_polygon((previous_x, previous_y), (ball.x, ball.y), polygon) for polygon in land_polygons):
                 continue
-            if ball.owner in {"player", "fleet", "port", "npc_navy", "npc_merchant"}:
+            if ball.owner in {"player", "fleet", "mission_support", "port", "npc_navy", "npc_merchant"}:
                 hit = False
                 for pirate in self.pirates:
                     if pirate.dead or pirate.hull <= 0 or pirate.sinking:
@@ -812,10 +825,13 @@ class VesselsMixin:
                                 self.record_commander_ship_loss(pirate, source, ball)
                                 self.add_journal(f"{pirate.name} was sunk by {source} in an independent sea battle.")
                                 self.toast_message(f"{pirate.name} is sinking after a broadside from {source}.", 3.0)
+                            elif ball.owner == "mission_support":
+                                self.record_commander_ship_loss(pirate, "the allied mission squadron", ball)
+                                self.add_journal(f"{pirate.name} was sunk by the allied squadron supporting the mission.")
                             else:
                                 self.record_commander_ship_loss(pirate, "the captain's guns")
                             self.register_pirate_sunk(pirate, by_player=ball.owner in {"player", "fleet"})
-                        elif ball.owner not in {"port", "npc_navy", "npc_merchant"}:
+                        elif ball.owner not in {"port", "npc_navy", "npc_merchant", "mission_support"}:
                             self.toast_message(f"Hit {pirate.name}! Hull remaining: {pirate.hull}.", 1.3)
                         break
                 if hit:
@@ -883,6 +899,8 @@ class VesselsMixin:
         self.toast_message("HULL BREACHED! Your ship is sinking. The last save will be your only way back.", 6.0)
 
     def update(self, dt):
+        if getattr(self, "mission_result_open", False) or getattr(self, "day_job_result_open", False):
+            return
         if getattr(self, "menu_mode", None) == "game_over":
             self.update_sinking_visuals(dt)
             self.update_floating_debris(dt)
@@ -890,6 +908,7 @@ class VesselsMixin:
         if getattr(self, "menu_mode", None) or getattr(self, "save_dialog_open", False):
             return
         self.world_time += dt
+        self.update_day_job_boards(dt)
         self.player_recent_damage_timer = max(0.0, getattr(self, "player_recent_damage_timer", 0.0) - dt)
         self._mission_event_elapsed = getattr(self, "_mission_event_elapsed", 0.0) + dt
         if self._mission_event_elapsed >= 0.20:

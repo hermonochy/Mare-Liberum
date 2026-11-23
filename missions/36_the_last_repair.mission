@@ -9,10 +9,11 @@ mission "The Last Repair"
     speaker complete "Harbourmaster"
     to offer
         has "The Stormhaven Engagement: done"
+        expression since_mission('the_stormhaven_engagement') >= 120
     on offer
         conversation
-            `The free captains need the Meridian Star's repair records to learn how much damage the flagship can survive.`
-            `A shipwright who fled the yard is hiding at Mermaid's Rest. He has a copy of the damage ledger and knows which timbers were replaced in haste.`
+            `The free captains need the Meridian Star's repair records to learn how much damage the flagship can survive, and which parts of its design are essential to its convoy role.`
+            `A shipwright who left the yard is staying at Mermaid's Rest. He has a copy of the damage ledger and knows which timbers were replaced in haste. He says the vessel is well built for long patrols, but the final alterations were rushed under Ashcombe's deadline.`
             `The harbourmaster closes the ledger with one hand. "That is the public account. There is a little more to it, if you care to hear."`
             choice
                 `"I will put my ship to it. Let us get underway."`
@@ -22,7 +23,7 @@ mission "The Last Repair"
                 `"I would rather not have my name in these papers."`
                     goto decline_job
             label more_details
-                `The harbourmaster leans closer and speaks plainly. "The records will tell you whether the flagship can withstand another full broadside or whether one careful strike could end the chase."`
+                `The harbourmaster leans closer. "The records will tell us where the flagship is vulnerable. We should know that before the next battle, but remember that the ship carries rescue gear and stores as well as guns. We mean to stop its command, not destroy what the islands may still need."`
                 choice
                     `"Agreed. Let us make certain the truth reaches daylight."`
                         goto accept_job
@@ -38,7 +39,7 @@ mission "The Last Repair"
         log "Accepted The Last Repair. Find the shipwright at Mermaid's Rest and bring his repair ledger to the fleet."
     on visit
         conversation
-            `The shipwright reveals that the Meridian Star's stern gallery was patched with green timber. It will split if hit repeatedly from the quarter.`
+            `The shipwright reveals that the Meridian Star's stern gallery was patched with green timber. It will split under repeated fire from the quarter. He asks that the repair plans be preserved: the same hull could serve as a shared rescue and convoy vessel under a different charter.`
     on complete
         conversation
             `Bonny asks you to lead the final pursuit toward Last Light.`

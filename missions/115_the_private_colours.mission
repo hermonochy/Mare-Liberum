@@ -1,0 +1,40 @@
+mission "The Private Colours"
+    category "main"
+    name "The Private Colours"
+    description "Carry Pilot Serrano's statement to Port Azure and identify the officer who diverted the convoy patrol."
+    source "Cormorant Bank"
+    destination "Port Azure"
+    reward 760
+    speaker offer "Pilot Ana Serrano"
+    speaker visit "Commissioner Elara Voss"
+    speaker complete "Commissioner Elara Voss"
+    to offer
+        has "The Missing Convoy: done"
+        expression since_mission('the_missing_convoy') >= 180
+    on offer
+        conversation
+            `Ana gives you a signed statement and a strip of signal cloth. The colours are used by the Company patrol, but the stitching is not regulation.`
+            `"Someone signalled the escort away from the convoy. The station keeper says the order carried a valid mark. I think the colours were copied from a private launch. Take both pieces to Voss. She knows who had authority to issue patrol orders."`
+            choice
+                `"I will put the statement before the commissioner."`
+                    accept
+                `"Why should Voss be trusted with evidence against her own office?"`
+                    goto details
+                `"I will not carry this accusation."`
+                    close
+            label details
+                `Ana folds the cloth. "She should not be trusted with it alone. That is why there are two copies. Keep one. Give the other to the harbour council, and let the hearing compare them."`
+                choice
+                    `"I will keep a copy and deliver the other."`
+                        accept
+                    `"I would rather not be involved."`
+                        close
+    on accept
+        log "Carrying Pilot Serrano's statement and a copy of the disputed signal cloth to Commissioner Voss."
+    on visit
+        conversation
+            `Voss does not deny that the signal resembles a Company patrol mark. She asks for the copy you kept and places the two pieces beside a sealed register.`
+            `"This mark was issued to a private escort contractor whose commission expired last season. The officer who signed the order had no authority to redirect a public patrol. We will need his testimony before we decide whether this was corruption or a mistake."`
+    on complete
+        conversation
+            `Voss gives you a written summons for the officer and a copy of the patrol commission. "I will not ask you to decide his guilt. I will ask you to make certain his account is heard beside Ana's."`

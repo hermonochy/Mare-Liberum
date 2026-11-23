@@ -9,6 +9,7 @@ mission "The Kingdom Below"
     speaker complete "Keeper Orlan"
     to offer
         has "A Door in the Reef: done"
+        expression since_mission('a_door_in_the_reef') >= 120
     on offer
         conversation
             `The outer chamber of the drowned settlement lies beyond the reef. The stone record is said to be there, but the guardians have been left undisturbed for generations.`

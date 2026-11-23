@@ -7,8 +7,7 @@ mission "A Chart Beneath the Bell"
     speaker offer "Marda Quill"
     speaker visit "Marda Quill"
     speaker complete "Marda Quill"
-    to offer
-        has "A Sea Without Masters: done"
+    offer_expression "mission('A Sea Without Masters') == 'done' or mission('The Meridian Accord') == 'done'"
     on offer
         conversation
             `A salvager lays a bell-shaped brass token on Marda Quill's table. It is green with age, and the wreck it came from should have been under the sea for three centuries.`
@@ -34,5 +33,5 @@ mission "A Chart Beneath the Bell"
             `At Bellweather Cay, Marda matches the token against the marks on her chart. "This is no merchant's tally. The expedition was searching for a place someone had taken off every official chart—not simply another pile of gold."`
     on complete
         conversation
-            `Marda wraps the chart in oilcloth. "A good find, captain, but not a comfortable one. Every answer points to another hand that would rather this story stayed buried. The people of these islands deserve the truth before a crown or company claims it."`
+            `Marda wraps the chart in oilcloth. "A good find, captain, but not a comfortable one. Every answer points to another hand that would rather this story stayed buried. No crown, company, or council should be allowed to erase the people who live beside these waters from their own history."`
         log "Completed A Chart Beneath the Bell. Received 680 gold. A salvager has recovered a bell-shaped brass token from a wreck that should be three hundred years old."

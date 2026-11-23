@@ -9,6 +9,7 @@ mission "The Last Pilot of the Crown"
     speaker complete "Tomas Vale"
     to offer
         has "A Convenient Forgery: done"
+        expression since_mission('a_convenient_forgery') >= 120
     on offer
         conversation
             `Tomas Vale has retired from piloting, but his old charts still hang in the back room. Several carry the same western marks found on the expedition's surviving papers.`

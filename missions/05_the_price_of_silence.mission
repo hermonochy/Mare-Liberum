@@ -9,6 +9,7 @@ mission "The Price of Silence"
     speaker complete "Marta, the Tavern Keeper"
     to offer
         has "The Governor's Ledger: done"
+        expression since_mission('the_governor_s_ledger') >= 240
     on offer
         conversation
             `Nell waits beneath the chandlery awning with a parcel wrapped in oilskin. She keeps glancing toward the customs house, where two soldiers are pretending not to watch her.`
@@ -41,8 +42,8 @@ mission "The Price of Silence"
             `"Vane did not build his fleet with plunder alone. Someone in Havana has been feeding him ships, powder, and safe harbour. This page is the first proof we can put in front of the free captains."`
     on complete
         conversation
-            `Marta locks the ledger page in an iron box. "We will copy it and send the names to every honest captain from here to the Main."`
-            `She leans closer. "But Vane has begun hanging crews who refuse to join him. His flotilla keeps prisoners on a ship called the Gallows Tide. We need those people freed before he uses them to crew his next attack."`
+            `Marta locks the ledger page in an iron box. "We will copy it, but not send it to every tavern. A false accusation could ruin a clerk and give Vane time to vanish. Let us compare the shipmasters' records first."`
+            `She leans closer. "Three crews have failed to return from the shoals. One sailor escaped and says they are held aboard a prison hulk called the Gallows Tide. If the account is true, we cannot leave them there. I have two captains willing to help, but we need a proper report before we act."`
             choice
                 `"I'll put a stop to the Gallows Tide."`
                     goto promise

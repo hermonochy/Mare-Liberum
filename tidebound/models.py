@@ -88,6 +88,7 @@ class FleetShip:
     customisation: dict = field(default_factory=default_ship_customisation)
     cannon_loadout: dict = field(default_factory=dict)
     quality: dict = field(default_factory=default_ship_quality)
+    mission_support_for: str = ""
 
 
 @dataclass
@@ -181,6 +182,10 @@ class DayJob:
     target_y: float = None
     stage: str = "offered"
     rescued: bool = False
+    expires_at: float = 0.0
+    target_name: str = ""
+    target_event_id: str = ""
+    inspection_chance: float = 0.0
 
 
 @dataclass

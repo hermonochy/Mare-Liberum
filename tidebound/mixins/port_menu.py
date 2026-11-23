@@ -145,7 +145,7 @@ class PortMenuMixin:
                     "max_hull": self.player_max_hull, "upgrades": self.upgrades,
                     "customisation": self.ship_customisation, "cannon_loadout": self.cannon_loadout,
                     "quality": normalise_ship_quality(getattr(self, "ship_quality", None))}]
-        for index, escort in enumerate(self.fleet):
+        for index, escort in self.personal_fleet_entries():
             records.append({"kind": "escort", "index": index, "name": escort.name,
                             "type": escort.ship_type, "hull": escort.hull,
                             "max_hull": escort.max_hull,
@@ -290,8 +290,13 @@ class PortMenuMixin:
         if page == "trade":
             return [{"key": good["id"], "label": good["name"], "detail": good["description"]} for good in TRADE_GOODS]
         if page == "jobs":
-            return [{"key": job.job_id, "label": job.title,
-                     "detail": f"To {job.destination}  ·  {job.reward:,} gold  ·  {job.payload}"} for job in self.day_job_offers.get(self.docked_port, [])]
+            items = []
+            kind_labels = {"cargo": "Cargo", "letter": "Letter", "passenger": "Passenger", "rescue": "Rescue", "bounty": "Bounty", "smuggling": "Smuggling", "survey": "Survey", "salvage": "Salvage"}
+            for job in self.day_job_offers.get(self.docked_port, []):
+                destination = f"Target: {job.target_name}" if job.kind in {"bounty", "survey", "salvage"} else f"To {job.destination}"
+                items.append({"key": job.job_id, "label": f"{job.title}  ·  {kind_labels.get(job.kind, 'Work')}",
+                              "detail": f"{destination}  ·  {job.reward:,} gold  ·  {job.payload}"})
+            return items
         if page == "shipyard":
             return self.port_menu_shipyard_items()
         if page == "outfitter":
@@ -332,7 +337,7 @@ class PortMenuMixin:
             self.port_menu_faction_selection = max(0, min(len(FACTION_NAMES) - 1, self.port_menu_faction_selection))
 
     def port_menu_select_ship(self, selection):
-        self.port_menu_ship_selection = max(-1, min(len(self.fleet) - 1, selection))
+        self.port_menu_ship_selection = max(-1, min(len(self.personal_fleet_entries()) - 1, selection))
         self.port_menu_selection = 0
 
     def port_menu_activate_action(self, action):
@@ -419,7 +424,8 @@ class PortMenuMixin:
                 return
             if action == "repair_all":
                 missing_flagship = max(0, self.player_max_hull - self.player_hull)
-                missing_fleet = sum(max(0, escort.max_hull - escort.hull) for escort in self.fleet)
+                personal_fleet = [escort for _, escort in self.personal_fleet_entries()]
+                missing_fleet = sum(max(0, escort.max_hull - escort.hull) for escort in personal_fleet)
                 total_cost = (missing_flagship + missing_fleet) * 2
                 if total_cost == 0:
                     self.toast_message("Your entire fleet is already shipshape.", 2.8)
@@ -428,7 +434,7 @@ class PortMenuMixin:
                 else:
                     self.gold -= total_cost
                     self.player_hull = self.player_max_hull
-                    for escort in self.fleet:
+                    for escort in personal_fleet:
                         escort.hull = escort.max_hull
                     self.toast_message(f"The entire fleet has been repaired for {total_cost:,} gold.", 3.5)
                 return
@@ -462,13 +468,15 @@ class PortMenuMixin:
             self.toast_message(f"Sold {escort.name} for {value:,} gold.", 3.4)
             self.add_journal(f"Sold escort {escort.name} at {self.docked_port} for {value} gold.")
             return
-        if not self.fleet:
+        personal_fleet = self.personal_fleet_entries()
+        if not personal_fleet:
             self.toast_message("You cannot sell your only ship. Commission a replacement or add an escort first.", 3.5)
             return
-        promote_index = next((index for index, escort in enumerate(self.fleet) if escort.hull > 0), None)
-        if promote_index is None:
+        promoted_entry = next(((index, escort) for index, escort in personal_fleet if escort.hull > 0), None)
+        if promoted_entry is None:
             self.toast_message("No surviving escort can take the flagship's place.", 3.3)
             return
+        promote_index, _ = promoted_entry
         promoted = self.fleet.pop(promote_index)
         old_name = self.player_ship_name
         port = self.ports_by_name[self.docked_port]
@@ -698,11 +706,13 @@ class PortMenuMixin:
         inner = rect.inflate(-8, -8)
         if inner.width > 2 and inner.height > 2:
             pygame.draw.rect(self.screen, (241, 226, 190), inner, 1, border_radius=max(2, radius - 2))
-    def draw_port_menu_text(self, text, pos, color=(70, 53, 37), width=None, font=None):
+    def draw_port_menu_text(self, text, pos, color=(70, 53, 37), width=None, font=None, max_height=None):
         font = font or self.small_font
         max_width = width or self.screen.get_width()
         lines = wrap_text(font, str(text), max_width)
         step = font.get_linesize() + 3
+        if max_height is not None:
+            lines = lines[:max(0, int(max_height) // step)]
         for index, line in enumerate(lines):
             self.screen.blit(font.render(line, True, color), (pos[0], pos[1] + index * step))
         return len(lines) * step
@@ -729,7 +739,7 @@ class PortMenuMixin:
         balance = fit_text_surface(self.font, f"{format_gold(self.gold)} gold", (73, 47, 31), 230, 30)
         self.screen.blit(balance, balance.get_rect(topright=(header.right - 9, header.y + 10)))
         cargo_line = fit_text_surface(self.small_font,
-            f"Cargo {self.cargo_load():.1f}/{self.cargo_capacity():.0f}  ·  Escorts {sum(1 for ship in self.fleet if ship.hull > 0)}  ·  Hull {self.player_hull:.0f}/{self.player_max_hull}",
+            f"Cargo {self.cargo_load():.1f}/{self.cargo_capacity():.0f}  ·  Escorts {sum(1 for _, ship in self.personal_fleet_entries() if ship.hull > 0)}  ·  Hull {self.player_hull:.0f}/{self.player_max_hull}",
             (104, 74, 48), header.width * 0.43, 24)
         self.screen.blit(cargo_line, cargo_line.get_rect(topright=(header.right - 9, header.y + 47)))
         pygame.draw.line(self.screen, (160, 125, 80), (panel.x + 25, header.bottom + 5),
@@ -795,7 +805,10 @@ class PortMenuMixin:
                        "shipyard": "SHIPYARD", "outfitter": "OUTFITTER", "repairs": "REPAIRS & REFITS",
                        "fleet": "FLEET ORDERS", "diplomacy": "DIPLOMACY", "harbourmaster": "HARBOURMASTER",
                        "captain": "CAPTAIN'S LOG"}
-        title = fit_text_surface(self.title_font, page_titles.get(page, page.upper()), (75, 44, 27), content.width - 18, 34)
+        page_title = page_titles.get(page, page.upper())
+        if page == "jobs":
+            page_title = f"AVAILABLE WORK  ·  {len(self.day_job_offers.get(self.docked_port, []))} POSTED"
+        title = fit_text_surface(self.title_font, page_title, (75, 44, 27), content.width - 18, 34)
         self.screen.blit(title, (content.x + 7, content.y + 8))
         pygame.draw.line(self.screen, (177, 143, 96), (content.x + 6, content.y + 45),
                          (content.right - 6, content.y + 45), 1)
@@ -806,20 +819,23 @@ class PortMenuMixin:
             status_surf = fit_text_surface(self.small_font, status, (104, 74, 48), content.width - 20, 25)
             self.screen.blit(status_surf, (content.x + 9, y))
             y += 42
-            y += self.draw_port_menu_text(port.description, (content.x + 10, y), (65, 49, 34), content.width - 20, self.font) + 20
+            description_height = max(48, content.bottom - y - 160)
+            y += self.draw_port_menu_text(port.description, (content.x + 10, y), (65, 49, 34), content.width - 20, self.font, description_height) + 16
+            if y + 34 >= content.bottom - 18:
+                return
             news_heading = fit_text_surface(self.small_font, "HARBOUR NEWS", (83, 52, 32), content.width - 20, 26)
             self.screen.blit(news_heading, (content.x + 10, y))
             y += 34
             pygame.draw.line(self.screen, (177, 143, 96), (content.x + 10, y), (content.right - 10, y), 1)
             y += 13
             news = self.news_by_port.get(port.name, "The harbour is full of rumours, though none worth repeating.")
-            self.draw_port_menu_text(news, (content.x + 10, y), (92, 68, 45), content.width - 20, self.small_font)
+            self.draw_port_menu_text(news, (content.x + 10, y), (92, 68, 45), content.width - 20, self.small_font, content.bottom - y - 10)
             return
         if page == "harbourmaster":
             info = "The harbourmaster handles special commissions and unusual contracts. Ordinary repeatable work is listed on the Job Board."
-            self.draw_port_menu_text(info, (content.x + 10, content.y + 72), (65, 49, 34), content.width - 20, self.font)
+            self.draw_port_menu_text(info, (content.x + 10, content.y + 72), (65, 49, 34), content.width - 20, self.font, content.height // 2)
             hint = "Choose the Special Jobs Ledger action below to speak with the harbourmaster."
-            self.draw_port_menu_text(hint, (content.x + 10, content.y + 145), (104, 74, 48), content.width - 20, self.small_font)
+            self.draw_port_menu_text(hint, (content.x + 10, content.y + 145), (104, 74, 48), content.width - 20, self.small_font, content.bottom - content.y - 160)
             return
         if page == "captain":
             active = self.active_mission()
@@ -827,12 +843,14 @@ class PortMenuMixin:
             lines = [f"Flagship: {self.player_ship_name} ({self.current_ship})", f"Hull: {self.player_hull:.0f}/{self.player_max_hull}",
                      f"Vessel quality: {ship_quality_description(getattr(self, 'ship_quality', None))}",
                      f"Armament: {self.ship_customisation.get('cannon_type', 'Standard Culverins')}",
-                     f"Crew: {self.player_ship_stats().get('crew', 0)}", f"Fleet size: {len(self.fleet)} escorts",
+                     f"Crew: {self.player_ship_stats().get('crew', 0)}", f"Fleet size: {len(self.personal_fleet_entries())} personal escorts",
                      f"Cargo: {self.cargo_load():.1f}/{self.cargo_capacity():.0f}", f"Current voyage: {active.name if active else 'None'}",
                      f"Objective: {objective}", f"Completed day jobs: {self.completed_day_jobs}"]
             y = content.y + 67
             for line in lines:
-                y += self.draw_port_menu_text(line, (content.x + 10, y), (65, 49, 34), content.width - 20, self.small_font) + 7
+                if y + self.small_font.get_linesize() >= content.bottom - 8:
+                    break
+                y += self.draw_port_menu_text(line, (content.x + 10, y), (65, 49, 34), content.width - 20, self.small_font, content.bottom - y - 8) + 7
             return
         items = self.port_menu_current_items()
         list_rect = layout["list"]
@@ -886,10 +904,13 @@ class PortMenuMixin:
         pygame.draw.line(self.screen, (177, 143, 96), (detail_rect.x + 10, detail_rect.y + 47),
                          (detail_rect.right - 9, detail_rect.y + 47), 1)
         details_y = detail_rect.y + 59
-        detail_text = selected_item.get("detail", "")
-        details_y += self.draw_port_menu_text(detail_text, (detail_rect.x + 12, details_y),
-                                               (75, 56, 38), detail_rect.width - 24, self.small_font) + 15
         detail_bottom = detail_rect.bottom - (88 if len(layout["actions"]) > 2 else 50)
+        detail_text = "" if page == "jobs" else selected_item.get("detail", "")
+        if detail_text:
+            details_y += self.draw_port_menu_text(detail_text, (detail_rect.x + 12, details_y),
+                                                   (75, 56, 38), detail_rect.width - 24, self.small_font,
+                                                   detail_bottom - details_y) + 12
+        details_y = min(details_y, detail_bottom)
         if page == "trade":
             good_id = selected_item["key"]
             good = TRADE_GOODS_BY_ID[good_id]
@@ -900,17 +921,28 @@ class PortMenuMixin:
                       f"Port stock: {stock:.0f}", f"Cargo aboard: {self.cargo_quantity(good_id)}",
                       f"Space per unit: {good['space']:.1f}", f"Selected quantity: {self.selected_trade_quantity()}"]
             for line in values:
-                if details_y > detail_bottom:
+                if details_y + 25 > detail_bottom:
                     break
                 surf = fit_text_surface(self.small_font, line, (73, 47, 31), detail_rect.width - 24, 25)
                 self.screen.blit(surf, (detail_rect.x + 12, details_y))
                 details_y += 29
         elif page == "jobs":
             job = self.day_job_offers.get(self.docked_port, [])[selected_index]
+            metadata_height = 4 * 27 + 12
             details_y += self.draw_port_menu_text(job.offer_text, (detail_rect.x + 12, details_y),
-                                                   (75, 56, 38), detail_rect.width - 24, self.small_font) + 12
-            for line in (f"Destination: {job.destination}", f"Reward: {job.reward:,} gold", f"Cargo: {job.payload}"):
-                if details_y > detail_bottom:
+                                                   (75, 56, 38), detail_rect.width - 24, self.small_font,
+                                                   max(0, detail_bottom - details_y - metadata_height)) + 8
+            if job.kind == "bounty":
+                metadata = [f"Target: {job.target_name}", f"Bounty: {job.reward:,} gold", "Proof: target must be sunk by you or your escorts"]
+            elif job.kind in {"survey", "salvage"}:
+                action = "Take soundings" if job.kind == "survey" else "Recover the sealed dispatch case"
+                metadata = [f"Sea target: {job.target_name}", f"Then deliver to: {job.destination}", f"Reward: {job.reward:,} gold", f"Task: {action}"]
+            else:
+                metadata = [f"Destination: {job.destination}", f"Reward: {job.reward:,} gold", f"Cargo / passenger: {job.payload}"]
+                if job.kind == "smuggling":
+                    metadata.append(f"Customs inspection risk: {int(job.inspection_chance * 100)}%")
+            for line in metadata:
+                if details_y + self.small_font.get_linesize() > detail_bottom:
                     break
                 surf = fit_text_surface(self.small_font, line, (104, 74, 48), detail_rect.width - 24, 25)
                 self.screen.blit(surf, (detail_rect.x + 12, details_y))
@@ -921,7 +953,7 @@ class PortMenuMixin:
                       f"Top speed: {stats['speed']:.0f}", f"Escort price: {selected_item['escort_cost']:,} gold",
                       f"Flagship price after trade-in: {selected_item['flagship_cost']:,} gold"]
             for line in values:
-                if details_y > detail_bottom:
+                if details_y + 25 > detail_bottom:
                     break
                 surf = fit_text_surface(self.small_font, line, (73, 47, 31), detail_rect.width - 24, 25)
                 self.screen.blit(surf, (detail_rect.x + 12, details_y))
@@ -930,7 +962,7 @@ class PortMenuMixin:
             ship = self.port_menu_selected_ship()
             values = outfitter_detail_lines(selected_item, ship)
             for line in values:
-                if details_y > detail_bottom:
+                if details_y + 25 > detail_bottom:
                     break
                 surf = fit_text_surface(self.small_font, line, (73, 47, 31), detail_rect.width - 24, 25)
                 self.screen.blit(surf, (detail_rect.x + 12, details_y))
@@ -947,7 +979,7 @@ class PortMenuMixin:
                       f"Harbours: {count}", f"Treasury: {econ['treasury']:,} gold",
                       f"Prosperity: {econ['prosperity']:.0f}/100"]
             for line in values:
-                if details_y > detail_bottom:
+                if details_y + 25 > detail_bottom:
                     break
                 surf = fit_text_surface(self.small_font, line, (73, 47, 31), detail_rect.width - 24, 25)
                 self.screen.blit(surf, (detail_rect.x + 12, details_y))
@@ -957,8 +989,11 @@ class PortMenuMixin:
                       f"Flagship colours: {SHIP_LIVERIES[self.player_livery][0]}",
                       "Select any vessel in Your Ships to sell it. Selling the flagship promotes a surviving escort."]
             for line in values:
+                if details_y >= detail_bottom:
+                    break
                 details_y += self.draw_port_menu_text(line, (detail_rect.x + 12, details_y),
-                                                       (73, 47, 31), detail_rect.width - 24, self.small_font) + 8
+                                                       (73, 47, 31), detail_rect.width - 24, self.small_font,
+                                                       detail_bottom - details_y) + 8
     def draw_port_menu_fleet(self, layout):
         rect = layout["fleet"]
         records = self.port_menu_ship_records()

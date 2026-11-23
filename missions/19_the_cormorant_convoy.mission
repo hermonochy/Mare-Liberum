@@ -14,10 +14,12 @@ mission "The Cormorant Convoy"
     speaker complete "Captain Ines Calderon"
     to offer
         has "The Soundings of San Telmo: done"
+        expression since_mission('the_soundings_of_san_telmo') >= 150
     on offer
         conversation
-            `Three Company gunboats are escorting a captured convoy through Cormorant Bank.`
-            `The convoy carries grain, medicine, and sailcloth for smaller islands. The Company plans to auction the cargo after declaring the ships abandoned.`
+            `Three Company gunboats are escorting a convoy held at Cormorant Bank while its registration and insurance claims are disputed.`
+            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
+            `The convoy carries grain, medicine, and sailcloth for smaller islands. A private contractor has declared the cargo unregistered and claims it should be held until the owners pay an inspection bond. The Company gunboats say they are preventing the cargo from being stolen; the convoy masters say the hold will ruin the food before the dispute is heard. The commander has refused a neutral harbour court and now trains his guns on the convoy masters who try to leave.`
             `Calderon glances once toward the door. "Some of this is best spoken quietly. If you want the whole account, ask."`
             choice
                 `"I will hear the whole story, then take the work."`
@@ -37,14 +39,14 @@ mission "The Cormorant Convoy"
                 `Calderon marks the bank on your chart. “The channel is broad enough to manoeuvre, but do not let them cross your stern together.”`
                 accept
             label decline_job
-                `Calderon gathers the papers. "Then we are finished. Keep your distance from the Company cutters until this blows over."`
+                `Calderon gathers the papers. "Then we are finished. Keep your distance from the gunboats until their commander agrees to put the dispute before a harbour court."`
                 close
     on accept
         log "Accepted The Cormorant Convoy. Sail to Cormorant Bank, sink the three gunboats, then return to Mariner's Rest to meet the freed convoy masters."
     on visit
         conversation
-            `The convoy masters thank you and offer their cargo records. The manifests show that Company agents have been moving powder and chain to Puerto Cielo.`
+            `The convoy masters thank you and offer their cargo records. The manifests show that the inspection bond was demanded by a private contractor, not set by the Company tariff office. The same records show powder and harbour chain being sent to Puerto Cielo for a new anti-piracy barrier.`
     on complete
         conversation
-            `The next target is a fortified storehouse in the high harbour of Puerto Cielo.`
+            `The records lead to a storehouse above the reefs at Puerto Cielo, where the barrier plans and the original convoy orders are held.`
         log "Completed The Cormorant Convoy. Received 680 gold. The next target is a fortified storehouse in the high harbour of Puerto Cielo."

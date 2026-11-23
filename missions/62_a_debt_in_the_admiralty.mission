@@ -9,6 +9,7 @@ mission "A Debt in the Admiralty"
     speaker complete "Commodore Wycliffe"
     to offer
         has "The Black Tide Ambush: done"
+        expression since_mission('the_black_tide_ambush') >= 120
     on offer
         conversation
             `A bundle of sealed orders lies on Wycliffe's desk. The wax is old, but the signatures appear to have survived the years.`

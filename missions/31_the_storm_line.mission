@@ -16,10 +16,12 @@ mission "The Storm Line"
     speaker complete "Harbourmaster"
     to offer
         has "A Harbour for the Hunted: done"
+        expression since_mission('a_harbour_for_the_hunted') >= 120
     on offer
         conversation
-            `Five Company warships patrol the storm line, screening the Meridian Star.`
-            `The deserters have given you the patrol schedule. If the screen is broken, Ashcombe must choose between fleeing into open ocean or defending his repair base.`
+            `Five Company warships patrol the storm line, screening the Meridian Star. Their captains have been told that breaking the screen will leave the outer islands open to pirates.`
+            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
+            `The deserters have given you the patrol schedule. If the screen is broken, Ashcombe must choose between retreating and defending his repair base. The crews are not all committed to his politics; most believe they are preventing the return of Vane and the wreckers.`
             `The harbourmaster lowers their voice. "I have told you what the work is. The reason for it is a different matter."`
             choice
                 `"Let us see where this trail leads. I am in."`
@@ -29,7 +31,7 @@ mission "The Storm Line"
                 `"I cannot spare the risk or the men."`
                     goto decline_job
             label more_details
-                `The harbourmaster leans closer and speaks plainly. "This is the largest fleet you have faced. Use your escorts, keep the wind on your quarter, and do not let all five ships bring their broadsides to bear."`
+                `The harbourmaster leans closer. "This is the largest fleet you have faced. Use your escorts and keep the wind on your quarter. The Company captains have been ordered to hold the line, but if they withdraw, let them. Our quarrel is with Ashcombe's authority, not with every sailor wearing his colours."`
                 choice
                     `"Then I will see it done. No more delays."`
                         goto accept_job
@@ -45,8 +47,8 @@ mission "The Storm Line"
         log "Accepted The Storm Line. Break the five warships at the Storm Line, then return to Last Light to meet the free captains."
     on visit
         conversation
-            `The patrol line is broken. Ashcombe has abandoned his repair base and fled west with the Meridian Star.`
+            `The patrol line breaks and several Company ships withdraw under flag of truce. Ashcombe abandons his repair base and flees west with the Meridian Star, while the remaining crews ask for terms.`
     on complete
         conversation
-            `The free captains have one last chance to stop him before he reaches the old Caribbean.`
+            `The free captains have one last chance to stop him before he reaches the old Caribbean, where the councils fear he will try to force a settlement before the charter can be reviewed.`
         log "Completed The Storm Line. Received 1250 gold. The free captains have one last chance to stop him before he reaches the old Caribbean."

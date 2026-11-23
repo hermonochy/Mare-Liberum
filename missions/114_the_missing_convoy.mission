@@ -1,0 +1,41 @@
+mission "The Missing Convoy"
+    category "main"
+    name "The Missing Convoy"
+    description "Compare the missing convoy's last route with the pilot records at Cormorant Bank."
+    source "Isla Verde"
+    destination "Cormorant Bank"
+    reward 720
+    speaker offer "Harbourmaster of Isla Verde"
+    speaker visit "Pilot Ana Serrano"
+    speaker complete "Pilot Ana Serrano"
+    to offer
+        has "The Winter Stores: done"
+        expression since_mission('the_winter_stores') >= 180
+    on offer
+        conversation
+            `A merchant convoy carrying flour and timber failed to arrive at Cormorant Bank. The Company register calls the vessels overdue; the families on Isla Verde say the ships were taken by force.`
+            `The harbourmaster hands you a copy of the departure orders. "The convoy sailed under a Company escort. If the escort was lost, the records should say so. If it left the route, the pilot at Cormorant Bank may know why. Take the orders to Ana Serrano. She will not be pleased to see a Company seal, but she reads a chart better than any clerk I know."`
+            choice
+                `"I will take the orders to Cormorant Bank."`
+                    accept
+                `"Could the convoy simply be delayed?"`
+                    goto details
+                `"I do not want to be caught between the companies and the islands."`
+                    close
+            label details
+                `"It could," the harbourmaster says. "That is why I want the pilot's account rather than a rumour. If the ships are safe, we will be glad to be wrong."`
+                choice
+                    `"Then I will ask the pilot."`
+                        accept
+                    `"I will not take the voyage."`
+                        close
+    on accept
+        log "Carrying the missing convoy's departure orders to Pilot Ana Serrano at Cormorant Bank."
+    on visit
+        conversation
+            `Ana checks the times against the tide and shakes her head. The convoy did not miss its window. It was ordered through the outer channel while the pilot boats were held at the station.`
+            `"The Company captain thought the main channel could be cleared by a gunboat," she says. "It could not. The convoy struck the shoals in the dark. The escort turned back to save its own crew, and no one sent a warning to the island."`
+            `She looks at the seal. "This was not a plot to sink them. It was a chain of decisions made by people who were not there. That does not bring the sailors home."`
+    on complete
+        conversation
+            `Ana hands you the pilot's statement and the last known positions of the wrecks. "I will testify, but I want the inquiry to include the station keeper who held the boats. He may have been following orders, too."`

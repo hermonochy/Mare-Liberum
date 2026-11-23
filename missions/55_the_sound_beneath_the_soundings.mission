@@ -9,6 +9,7 @@ mission "The Sound Beneath the Soundings"
     speaker complete "Keeper Orlan"
     to offer
         has "A Scholar Without a Flag: done"
+        expression since_mission('a_scholar_without_a_flag') >= 120
     on offer
         conversation
             `Keeper Orlan's lead line has been brought back from the test waters. The glass bead at its end is scored, and the sounding notes show an impossible change in depth.`

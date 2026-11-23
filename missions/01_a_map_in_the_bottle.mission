@@ -6,13 +6,14 @@ mission "A Map in the Bottle"
     reward 220
     to offer
         has "An Old Captain's Farewell: done"
+        expression jobs >= 1 and visits('Port Royal') >= 2 and since_mission('an_old_captain_s_farewell') >= 240
     speaker offer "Harbourmaster Briggs"
     speaker visit "Keeper Marta"
     speaker complete "Keeper Marta"
     on offer
         conversation
-            `A broad-shouldered harbourmaster waves you over from beneath the shade of the customs awning. His coat is salt-stained, his boots are muddy, and a brass spyglass hangs from his belt.`
-            `"You look like a captain who knows one end of a cutlass from the other. Name's Briggs. A cartographer called Isabel Crowe sailed for Tortuga with a chart hidden in a bottle. She's overdue, and that chart marks a safe passage through the Devil's Teeth."`
+            `A broad-shouldered harbourmaster is checking cargo marks beneath the customs awning. His coat is salt-stained, his boots are muddy, and a brass spyglass hangs from his belt. He watches you approach without putting down his ledger.`
+            `"I do not believe we have met. Briggs, harbourmaster. I have a small matter that may suit a captain with time to spare. A cartographer called Isabel Crowe sailed for Tortuga with a chart hidden in a bottle. She is overdue. The chart marks a safe passage through the Devil's Teeth, but I have no proof of what became of her."`
             choice
                 `"Why would anyone want this chart?"`
                     goto details
@@ -21,14 +22,14 @@ mission "A Map in the Bottle"
                 `"Find another captain. I'm not taking the work."`
                     goto decline_job
             label details
-                `Briggs lowers his voice. "Wreckers have been luring merchantmen onto the reefs. With that channel marked, they could take a dozen prizes in a month. Find the girl, find the bottle, and keep it out of their hands."`
+                `Briggs lowers his voice. "There have been wrecks on that passage. Some blame wreckers, others blame bad charts and careless masters. I will pay for the chart and a truthful account of what you find. Do not put yourself in danger on my account."`
                 choice
                     `"All right. I'll sail for Tortuga."`
                         goto accept_job
                     `"Sounds like a fine way to feed the sharks. No."`
                         goto decline_job
             label accept_job
-                `Briggs slides a sealed note across the desk. "Show this to the keeper at Tortuga. Isabel trusted her. Bring the chart back to the island, captain, and I'll see you paid."`
+                `Briggs slides a sealed note across the desk. "Show this to the keeper at Tortuga. She knew Isabel better than I did. Bring back whatever you can verify, and I will pay the agreed sum. That is all I ask of you for now."`
                 accept
             label decline_job
                 `Briggs shrugs and turns back to his ledger. "The sea's full of captains, then. The offer stands until another fool takes it."`

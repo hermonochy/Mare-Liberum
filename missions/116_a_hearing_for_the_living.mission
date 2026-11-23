@@ -1,0 +1,42 @@
+mission "A Hearing for the Living"
+    category "main"
+    name "A Hearing for the Living"
+    description "Carry the summons and convoy records to Havana so the patrol officer can answer the charges."
+    source "Port Azure"
+    destination "Havana"
+    reward 830
+    speaker offer "Commissioner Elara Voss"
+    speaker visit "Admiral Danforth"
+    speaker complete "Commissioner Elara Voss"
+    to offer
+        has "The Private Colours: done"
+        expression since_mission('the_private_colours') >= 180
+    on offer
+        conversation
+            `The patrol officer has agreed to answer questions in Havana. He insists that the signal was valid and that he redirected his ships because a pirate flotilla had been sighted beyond the shoals.`
+            `Voss gives you the officer's summons and the convoy's missing-ship reports. "A fair hearing will not restore the lost ships, but it may prevent the next officer from repeating the same mistake. Take the records to Admiral Danforth. He has agreed to sit as an independent witness."`
+            choice
+                `"I will carry the records to Havana."`
+                    accept
+                `"Why would the admiral involve himself?"`
+                    goto details
+                `"I do not want to stand between a sailor and his commission."`
+                    close
+            label details
+                `"Danforth served in the Navy before he joined the Company's advisory board," Voss says. "He believes a patrol must answer to the people it protects. He also believes an officer should be judged by the orders he received, not by a rumour about what he intended."`
+                choice
+                    `"Then let the evidence be heard."`
+                        accept
+                    `"I will not take the case."`
+                        close
+    on accept
+        log "Carrying the summons and convoy records to the independent hearing in Havana."
+    on visit
+        conversation
+            `Admiral Danforth reads both statements before he looks at you. He does not call the patrol officer a villain. He asks whether the officer knew that the private contractor's commission had expired.`
+            `The officer says he did not. The station keeper confirms that the signal looked genuine. Ana Serrano says the convoy's pilots were held because the harbour fees were overdue. Each person acted on a different part of the same order.`
+            `Danforth closes the register. "This is why authority must be clear, and why an order that affects a harbour should be recorded where the harbour can inspect it."`
+    on complete
+        conversation
+            `The hearing suspends the officer's command pending review, but records his testimony and does not dismiss the station keeper. The port council agrees that future patrol orders must carry a public counter-signature.`
+            `Voss tells you, "We have not cleared the Company. We have shown where its system failed. Now we must decide whether it can be made to work without asking the islands to surrender their voice."`

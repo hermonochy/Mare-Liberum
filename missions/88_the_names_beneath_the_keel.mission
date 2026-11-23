@@ -1,0 +1,60 @@
+mission "The Names Beneath the Keel"
+    category "side"
+    name "The Names Beneath the Keel"
+    description "Take the salvage ledger to Elsie Ward at Mermaid's Rest and bring the surviving claimants and their records to Wreckers' Moon."
+    source "Mermaid's Rest"
+    destination "Wreckers' Moon"
+    waypoint "Mariner's Rest" "Collect the surviving cargo receipts kept by retired tallyman Amos Bale."
+    reward 610
+    offer_at "port"
+    offer_expression "mission('A Wrecker\'s Mark') == 'done'"
+    cooldown 180
+    priority -1
+    speaker offer "Elsie Ward"
+    speaker waypoint_1 "Amos Bale"
+    speaker visit "Silas Crow"
+    speaker complete "Elsie Ward"
+    on offer
+        conversation
+            `Elsie Ward's net-mending shed stands above the warm spring pool. The nets hanging from its rafters are patched in many colours, each repair made with a different kind of thread. She keeps the names of missing sailors in a book beside her chair.`
+            `When you show her the ledger, she does not look surprised.`
+            `"I have been waiting for someone to find those pages. My husband sailed on the Mercy Jane. The notice said the vessel was abandoned, but a man from the southern islands told me he had seen the crew alive. They came home without their cargo, and the guild kept the money."`
+            `Elsie opens her own book. There are twelve names, four ports, and small notes beside each one: returned quietly, paid to leave, refused the bargain, never heard from again.`
+            `"Some are still alive. I will not send them to a harbour office that once called them abandoned. Take me and two of the claimants to Wreckers' Moon. The people who live by salvage should hear what was done in their name."`
+            choice
+                `"I'll carry you and the claimants. We'll call at Mariner's Rest on the way."`
+                    accept
+                `"First tell me who signed the claims."`
+                    goto names
+                `"I cannot take passengers on this voyage."`
+                    defer
+                `"I will not become part of this old grievance."`
+                    decline
+            label names
+            `Elsie turns the ledger to a page covered in signatures. Several are genuine marks from the crews. Others are written in the same hand, though the names belong to different islands.`
+            `"The guild used one clerk to sign for men who could not read the papers put in front of them. A tallyman at Mariner's Rest kept the receipts that were removed from the book. His name is Amos Bale."`
+            choice
+                `"Then we will collect his receipts and take the claimants to Wreckers' Moon."`
+                    accept
+                `"I cannot promise that the guild will leave them alone."`
+                    defer
+                `"I will not take them."`
+                    decline
+    on accept
+        log "Accepted the voyage with Elsie Ward and two surviving salvage claimants. Route: Mermaid's Rest → Mariner's Rest → Wreckers' Moon."
+    on waypoint_1
+        conversation
+            `Amos Bale is waiting beside the chandlery scales. He is an old tallyman with a careful hand and a memory for figures that he insists is better than his memory for faces.`
+            `"I kept the receipts because the guild told us to destroy them. A recovered crate of tools, a length of copper, three barrels of cloth: every item had an owner, and every owner had a right to a share."`
+            `He produces a tin box of duplicate receipts. The figures match the blank entries in the salvage ledger. He signs the outside of the box and gives it to Elsie.`
+            `"I was paid to write the wrong totals. I will say that in front of the council. I only wish I had said it sooner."`
+    on visit
+        conversation
+            `Silas Crow is waiting on the quay with Venn's wooden claim board. Elsie steps onto the wharf and reads the names aloud. Two old sailors in the crowd answer before she reaches the end.`
+            `One grips the rail and says, "I was on the Mercy Jane. We were alive when the guild filed the claim. They gave us a boat and told us to be grateful they had not left us on the cay."`
+            `For a long moment the people of Wreckers' Moon listen without interruption. Then the harbourmaster orders the old salvage notices brought out of storage.`
+    on complete
+        conversation
+            `Elsie pays you from the small fund she has saved for the search. It is not a rich purse, but she insists that the money be counted in front of the claimants.`
+            `"There is one name missing from the old receipts," she says. "The man who approved the false claims. Dorran Pike kept the guild's accounts at Gallows Key. He still has his old claim book. Take this note to him. He will know where the missing payments went."`
+        log "Elsie Ward and two surviving claimants reached Wreckers' Moon. Amos Bale's receipts confirmed that the salvage guild kept payments owed to living crews and their families."

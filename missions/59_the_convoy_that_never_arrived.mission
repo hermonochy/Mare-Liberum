@@ -9,6 +9,7 @@ mission "The Convoy That Never Arrived"
     speaker complete "Harbourmaster Rojas"
     to offer
         has "A Name Scratched in Brass: done"
+        expression since_mission('a_name_scratched_in_brass') >= 120
     on offer
         conversation
             `Three merchant captains have filed reports about a convoy that never reached port. There was no distress signal, no wreckage, and no survivors to say which way the ships turned.`

@@ -1,6 +1,6 @@
 mission "Ashcombe's Last Wager"
     name "Ashcombe's Last Wager"
-    description "Defeat the six Company warships at the Governor's Road, then return to Havana to learn whether Ashcombe escaped."
+    description "Defeat or drive off the six warships with Ashcombe at the Governor's Road, then return to Havana."
     source "Port Azure"
     destination "Havana"
     lead "Anne Bonny passes you a folded note from Port Azure. “A former Company purser has come ashore there and asked for protection. He says he knows where Ashcombe keeps his last reserve. I will meet you at the harbour and hear him out. No need to run blind into danger; speak with him when you reach the harbour.”"
@@ -18,10 +18,12 @@ mission "Ashcombe's Last Wager"
     speaker complete "Commodore Anne Bonny"
     to offer
         has "The Bells of Port Royal: done"
+        expression since_mission('the_bells_of_port_royal') >= 120
     on offer
         conversation
-            `At Port Azure, the former Company purser gives Bonny the last of Ashcombe’s sailing orders. They reveal that six ships are preparing to seize Havana and hold the governor as a bargaining piece.`
-            `The Meridian Star is among them. The Company hopes its flagship will convince the harbour batteries to surrender without firing.`
+            `At Port Azure, the former Company purser gives Bonny the last of Ashcombe’s sailing orders. They show that six ships are preparing to enter Havana and demand recognition of Ashcombe's emergency command before the charter review. The purser believes Ashcombe thinks he is preventing a return to piracy, but says the ultimatum leaves the governor no real choice.`
+            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
+            `The Meridian Star is among them. Ashcombe believes its presence will force the governor to accept a single maritime command before the convoy routes fall apart. The Company council has not authorised this ultimatum.`
             `Bonny folds her arms beside the chart. "If you mean to take this on, you should know what lies behind the simple version."`
             choice
                 `"All right. Put me on the course."`
@@ -31,14 +33,14 @@ mission "Ashcombe's Last Wager"
                 `"My ship has enough trouble without this. I will pass."`
                     goto decline_job
             label more_details
-                `Commodore Anne Bonny leans closer and speaks plainly. "The fleet is larger than any you have faced. The free captains will engage the escorts while you seek an opening against the named ships."`
+                `Commodore Anne Bonny leans closer. "The fleet is larger than any you have faced. The free captains will engage the escorts while you seek an opening against the named ships. We have sent terms to the crews: stand down and they will be protected. Ashcombe must not be allowed to dictate a charter at cannon point."`
                 choice
                     `"Mark the course. My ship is ready."`
                         goto accept_job
                     `"Not this voyage. Find another ship."`
                         goto decline_job
             label accept_job
-                `Bonny gives you command of the outer line. “Save the harbour, captain. He will not take Havana today.”`
+                `Bonny gives you command of the outer line. “Keep the harbour safe, captain. If Ashcombe will not accept the council's terms, we must stop his ships. But let the crews live wherever they give us the chance.”`
                 accept
             label decline_job
                 `Bonny rolls the chart closed. "I will not mistake a reluctant captain for a useful ally. Fair winds to you."`
@@ -47,8 +49,8 @@ mission "Ashcombe's Last Wager"
         log "Accepted Ashcombe's Last Wager. Defeat the six Company warships at the Governor's Road, then return to Havana to learn whether Ashcombe escaped."
     on visit
         conversation
-            `The Company fleet is scattered, and the Meridian Star is badly damaged. Ashcombe abandons ship and escapes into the harbour among the smoke.`
+            `The fleet breaks formation and the Meridian Star is badly damaged. Several Company captains surrender under the terms offered. Ashcombe abandons ship and escapes into the harbour among the smoke.`
     on complete
         conversation
-            `Havana has been saved, but the Company captain must answer for what he has done.`
-        log "Completed Ashcombe's Last Wager. Received 1650 gold. Havana has been saved, but the Company captain must answer for what he has done."
+            `Havana has been spared a forced settlement. Ashcombe must answer for extending emergency authority without the ports' consent, while the Company's ordinary crews and service offices await a public review.`
+        log "Completed Ashcombe's Last Wager. Received 1650 gold. Havana is safe; the Company's emergency command will face a public hearing, and surrendered crews will be protected."

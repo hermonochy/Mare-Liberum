@@ -9,11 +9,12 @@ mission "A Sea Without Masters"
     speaker complete "Commodore Anne Bonny"
     to offer
         has "Ashcombe's Last Wager: done"
+        expression since_mission('ashcombe_s_last_wager') >= 120
     on offer
         conversation
-            `With Ashcombe defeated, the free captains must decide what becomes of the Company ports and its captured crews.`
-            `Some island councils want the Company dissolved. Others want its warehouses returned to the people who built them. Bonny insists no new governor should inherit the same power under a different flag.`
-            `The final journey is not a battle. Carry the signed harbour articles to Port Royal, where the captains and island councils will establish a shared sea charter.`
+            `With Ashcombe defeated, the free captains and island councils must decide what becomes of the Company ports, its crews, and the services on which the islands have come to rely.`
+            `Some island councils want the Company dissolved. Others want its warehouses, pilots, and rescue stations kept in service under local contracts. Even Bonny accepts that no single island can fund every light and patrol alone. She insists that shared services must answer to the people who pay for them, and that no new governor should inherit Ashcombe's unchecked powers.`
+            `The final journey is not a battle. Carry the harbour articles to Port Royal, where the captains and island councils will establish a voluntary league: shared convoy funds and rescue routes, published accounts, local control of harbour rules, and a right to leave the agreement.`
             choice
                 `"You have my attention. What needs doing first?"`
                     goto accept_job
@@ -22,7 +23,7 @@ mission "A Sea Without Masters"
                 `"I have no wish to become a pawn in someone else's quarrel."`
                     goto decline_job
             label more_details
-                `Commodore Anne Bonny leans closer and speaks plainly. "The final journey is not a battle. Carry the signed harbour articles to Port Royal, where the captains and island councils will establish a shared sea charter."`
+                `Commodore Anne Bonny leans closer. "We will not tear down every Company light or send every pilot home. Those things saved lives. We will end the monopoly and place the services under a league the ports can inspect, amend, and leave. Carry the articles to Port Royal. Let the people who live with the rules sign them."`
                 choice
                     `"All right. I will follow the evidence."`
                         goto accept_job
@@ -38,8 +39,8 @@ mission "A Sea Without Masters"
         log "Accepted A Sea Without Masters. Take the articles to Port Royal and attend the final council."
     on visit
         conversation
-            `The free captains and island councils sign the new articles. The Meridian Company is dissolved, its ports restored, and its crews given the choice to return home or sail under fair contracts.`
+            `The free captains and island councils sign the new articles. Ashcombe's emergency command is dissolved and the Company loses its monopoly over the ports. Its pilots, repair yards, convoy crews, and rescue stations may continue under voluntary contracts, published tariffs, local oversight, and independent audits. Company sailors are offered fair terms to remain, or safe passage home.`
     on complete
         conversation
-            `The sea remains wide and dangerous, but no single company or governor can claim it. Your chart now shows thirty-three harbours across six island regions open to exploration.`
-        log "Completed A Sea Without Masters. Received 2200 gold. The sea remains wide and dangerous, but no single company or governor can claim it. Your chart now shows thirty-three harbours across six island regions open to exploration."
+            `The sea remains wide and dangerous. The islands have not chosen isolation: they have chosen to share what they need without surrendering the right to question it. Your chart now shows thirty-three harbours across six island regions open to exploration.`
+        log "Completed A Sea Without Masters. Received 2200 gold. Ashcombe's emergency command has ended; the islands retain shared convoy and rescue services under voluntary contracts, public accounts, and local oversight."

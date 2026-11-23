@@ -1,0 +1,58 @@
+mission "The Storms We Remember"
+    category "side"
+    name "The Storms We Remember"
+    description "Return Mateo Arce's corrected chronometer report to Bellweather Cay and decide whether the restored tide archive should be public."
+    source "San Aurelio"
+    destination "Bellweather Cay"
+    reward 720
+    offer_at "port"
+    offer_expression "mission('The Missing Hour') == 'done'"
+    cooldown 180
+    priority -1
+    speaker offer "Sister Lucia"
+    speaker visit "Archivist Tomas Vale"
+    speaker complete "Archivist Tomas Vale"
+    on offer
+        conversation
+            `Sister Lucia is waiting beside the monastery gate with the chronometer report wrapped in waxed cloth. She has copied the surviving tide entries into a new book, but has left the missing pages marked with a narrow red ribbon.`
+            `"The observatory must decide what to do with these records. They concern more than an old measurement. A false tide table can strand a ship, flood a quay, or make a harbourmaster look incompetent when the instrument was the thing that lied."`
+            `Lucia has heard that the governor at San Aurelio wants the report kept inside the monastery until the next official survey. Tomas Vale, however, asked for the complete record to be made available to every pilot.`
+            choice
+                `"I'll carry it to Tomas and let the pilots read it."`
+                    action
+                        set_flag "tide_archive_public" true
+                    accept
+                `"I'll carry it to Tomas, but ask him to release it only after the survey."`
+                    action
+                        set_flag "tide_archive_delayed" true
+                    accept
+                `"The archive is not my affair."`
+                    decline
+                `"I need to finish other passages first."`
+                    defer
+    on accept
+        log "Accepted Sister Lucia's request to return the corrected chronometer report and restored tide fragments to Bellweather Cay."
+    on visit
+        conversation
+            `Tomas Vale reads the report beside the great brass tide instrument. He checks the figures against the surviving notes, then turns to you.`
+            branch public
+                has "tide_archive_public"
+            label delayed
+            `Tomas closes the room and places the report in a locked drawer. He will publish it after the next survey, when the observatory can compare the corrected instrument against a full season of readings.`
+                goto outcome
+            label public
+            `He opens the archive room and orders the restored tables copied for every harbour pilot. The missing pages remain marked as missing, with the reason for their removal written beside the gap.`
+            label outcome
+            `Outside, the evening tide is turning. The harbour bell rings at the proper hour, and the small boats begin to move from the outer anchorage.`
+    on complete
+        branch public
+            has "tide_archive_public"
+        label delayed
+            `The report is sealed until the next survey. Tomas pays you and promises that no chart will be altered before the corrected readings are confirmed. The archive is safe, though the pilots will wait longer to see it.`
+            log "I returned the corrected tide report to Bellweather Cay and agreed to delay public release until the next survey."
+            goto end
+        label public
+            `The restored tables are carried to the lighthouse, the harbour office, and the pilot houses. Tomas pays you from the observatory fund and gives you a copy of the corrected chart.`
+            log "I returned the corrected tide report and helped Tomas Vale make the restored archive public to pilots across the islands."
+        label end
+            `The old brass instrument continues its slow turn above the observatory floor. Its hands mark the water as it is, not as someone wishes it to be.`

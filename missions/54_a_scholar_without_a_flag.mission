@@ -9,6 +9,7 @@ mission "A Scholar Without a Flag"
     speaker complete "Doctor Inez Salvatierra"
     to offer
         has "The Monk Who Burned His Maps: done"
+        expression since_mission('the_monk_who_burned_his_maps') >= 120
     on offer
         conversation
             `Doctor Inez Salvatierra has filled one end of the room with charts of the western shoals. Several bear fresh annotations; others have been bought from captains who would rather not say where they found them.`

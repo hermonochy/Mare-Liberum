@@ -45,6 +45,7 @@ class ControlsMixin:
             or self.world_map_open or self.conversation or self.journal_open or self.treasure_chart_open
             or self.shipyard_open or self.job_board_open or getattr(self, "market_open", False)
             or getattr(self, "commander_ledger_open", False) or getattr(self, "diplomacy_open", False)
+            or getattr(self, "day_job_result_open", False)
             or self.player_sinking_active or self.player_lost
         )
         if blocked:
@@ -58,6 +59,14 @@ class ControlsMixin:
         key = event.key
         if getattr(self, "autopilot_port_name", None) and key in (pygame.K_UP, pygame.K_DOWN, pygame.K_LEFT, pygame.K_RIGHT):
             self.cancel_port_autopilot()
+        if getattr(self, "mission_result_open", False):
+            if key in (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE, pygame.K_ESCAPE):
+                self.mission_result_open = False
+            return
+        if getattr(self, "day_job_result_open", False):
+            if key in (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE, pygame.K_ESCAPE):
+                self.day_job_result_open = False
+            return
         if self.menu_mode or self.save_dialog_open:
             self.handle_menu_key(key)
             return
@@ -161,6 +170,14 @@ class ControlsMixin:
         if self.treasure_chart_open:
             if key in (pygame.K_ESCAPE, pygame.K_t):
                 self.treasure_chart_open = False
+            elif key in (pygame.K_UP, pygame.K_w):
+                self.move_treasure_chart_selection(-1)
+            elif key in (pygame.K_DOWN, pygame.K_s):
+                self.move_treasure_chart_selection(1)
+            elif key in (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE):
+                self.plot_selected_treasure_course()
+            elif key == pygame.K_c:
+                self.clear_treasure_course()
             return
         if key in (pygame.K_ESCAPE, pygame.K_F9):
             self.cannon_held[-1] = False
@@ -245,6 +262,26 @@ class ControlsMixin:
     def handle_event(self, event):
         if event.type == pygame.QUIT:
             self.running = False
+            return
+        if getattr(self, "mission_result_open", False):
+            if event.type == pygame.KEYDOWN:
+                self.handle_keydown(event)
+            elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                self.mission_result_open = False
+            return
+        if getattr(self, "day_job_result_open", False):
+            if event.type == pygame.KEYDOWN:
+                self.handle_keydown(event)
+            elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                self.day_job_result_open = False
+            return
+        if self.treasure_chart_open:
+            if event.type == pygame.KEYDOWN:
+                self.handle_keydown(event)
+            elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                self.handle_treasure_chart_click(event.pos)
+            elif event.type == pygame.MOUSEWHEEL:
+                self.move_treasure_chart_selection(-event.y)
             return
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1 and self.handle_simulation_speed_click(event.pos):
             return

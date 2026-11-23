@@ -1,6 +1,6 @@
 mission "Lanterns Under Black Sails"
     name "Lanterns Under Black Sails"
-    description "Sail to the Lantern Shoals, sink the two Company cutters, then return to Lantern Bay and report to the harbourmaster."
+    description "Sail to the Lantern Shoals, break the two cutters holding the pilot boats, then return to Lantern Bay."
     source "Saint Brigid"
     destination "Lantern Bay"
     reward 520
@@ -13,10 +13,12 @@ mission "Lanterns Under Black Sails"
     speaker complete "Harbourmaster"
     to offer
         has "The Salt Tax: done"
+        expression since_mission('the_salt_tax') >= 150
     on offer
         conversation
-            `Two Company cutters have seized the pilot boats that guide ships through the Lantern Shoals.`
-            `The pilots know the safe channels. Without them, the Company can strand independent traders on reefs and claim the cargo as salvage.`
+            `Two Meridian Company cutters have detained the pilot boats that guide ships through the Lantern Shoals. The cutters claim the pilots ignored a newly marked safe channel after several vessels grounded on the old passage. The pilots answer that the new route adds a fee they cannot afford, and that they were guiding fishing boats through familiar water when the cutters seized their boats.`
+            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
+            `The pilots know the local channels; the Company charts mark the safer deep-water route. Neither system is sufficient by itself. The harbourmaster wants the boats released and the disagreement recorded before the next storm makes the passage dangerous again.`
             `The harbourmaster taps the margin of the ledger. "There are details I would not put on the noticeboard. Ask, and I will explain."`
             choice
                 `"You have my attention. What needs doing first?"`
@@ -26,7 +28,7 @@ mission "Lanterns Under Black Sails"
                 `"I have no wish to become a pawn in someone else's quarrel."`
                     goto decline_job
             label more_details
-                `The harbourmaster leans closer and speaks plainly. "The cutters are quick and likely carry a prize crew. The harbourmaster at Lantern Bay has sent a signal asking for help."`
+                `The harbourmaster leans closer. "The cutters have refused the harbour court's request to release the pilots pending a hearing. Their commander believes he is preventing another wreck. When the pilot boats tried to leave, the cutters fired across their bows. The boats must be freed, but leave the crews a way to stand down; most believe they are doing necessary work."`
                 choice
                     `"All right. I will follow the evidence."`
                         goto accept_job
@@ -42,8 +44,8 @@ mission "Lanterns Under Black Sails"
         log "Accepted Lanterns Under Black Sails. Sail to the Lantern Shoals, sink the two Company cutters, then return to Lantern Bay and report to the harbourmaster."
     on visit
         conversation
-            `The cutters are gone, and the pilot boats limp back toward the bay. The harbourmaster says the Company has used the same trick in other regions.`
+            `The cutters withdraw and the pilot boats limp back toward the bay. Their commander leaves a written protest: he says the old channel has caused fatal groundings and that the pilots refused to register their routes. The harbourmaster records the protest alongside the pilots' account rather than destroying it.`
     on complete
         conversation
-            `The pilots can guide larger ships through the reach again. Their charts reveal a second Company depot near Port Azure.`
-        log "Completed Lanterns Under Black Sails. Received 520 gold. The pilots can guide larger ships through the reach again. Their charts reveal a second Company depot near Port Azure."
+            `The pilots can guide smaller ships through the reach again, while Tomas offers to compare their local soundings with the Company chart. Their combined records reveal a second Company depot near Port Azure.`
+        log "Completed Lanterns Under Black Sails. Received 520 gold. The pilots are free, and both local and Company charts will be compared before the next convoy."

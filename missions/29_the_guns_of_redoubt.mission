@@ -15,10 +15,12 @@ mission "The Guns of Redoubt"
     speaker complete "Harbourmaster"
     to offer
         has "The Stormhaven Refuge: done"
+        expression since_mission('the_stormhaven_refuge') >= 120
     on offer
         conversation
-            `Four Company patrol ships guard the channel below Redoubt and relay signals from the captured fort.`
-            `The fort controls the safest passage through the Outer Antilles. If its signal station remains in Company hands, every refuge will be exposed.`
+            `Four Company patrol ships guard the channel below Redoubt and relay signals from the fort. Their crews believe the station is essential to spotting raiders before they reach the scattered islands.`
+            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
+            `The fort controls the safest passage through the Outer Antilles. The signal station should protect every refuge, but its present orders report to Ashcombe alone rather than to the local harbour councils.`
             `The harbourmaster glances toward the quay before speaking again. "The posting tells you where to go. It does not tell you why I am asking."`
             choice
                 `"If there is a truth to find, I will help find it."`
@@ -28,7 +30,7 @@ mission "The Guns of Redoubt"
                 `"I will not chase a secret on promises alone."`
                     goto decline_job
             label more_details
-                `The harbourmaster leans closer and speaks plainly. "The patrol ships sail in pairs. Draw one pair away from the channel before turning your broadside on the second."`
+                `The harbourmaster leans closer. "The patrol ships sail in pairs. Their captain says he is protecting the signal station, not occupying the island. The council has demanded the fort be placed under joint oversight, and he has refused while keeping the guns trained on the harbour. Give the crew a chance to withdraw once the screen is broken; the council wants the fort, not their lives."`
                 choice
                     `"Very well. Let us bring this into the open."`
                         goto accept_job
@@ -44,7 +46,7 @@ mission "The Guns of Redoubt"
         log "Accepted The Guns of Redoubt. Sink the four patrol ships at Redoubt Soundings, then return to Redoubt and help the militia restore the signal fort."
     on visit
         conversation
-            `The signal fort is returned to the islanders. A captured officer says Ashcombe is assembling the Meridian Star and a fleet at Saint's Refuge.`
+            `The signal fort is placed under a joint watch of island keepers and trained Company signalmen who volunteer to remain. A captured officer says Ashcombe is assembling the Meridian Star and a fleet at Saint's Refuge.`
     on complete
         conversation
             `The final Company anchorage lies near Last Light.`

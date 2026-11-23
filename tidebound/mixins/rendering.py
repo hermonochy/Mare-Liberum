@@ -15,6 +15,27 @@ class RenderingMixin:
         self.toast = message
         self.toast_time = duration
 
+    def draw_world_label(self, value, center, font=None, text_color=(245, 229, 185), background=(31, 45, 39),
+                         padding=(8, 4), max_width=240, offsets=None):
+        font = font or self.tiny_font
+        max_width = min(max(70, int(max_width)), max(70, self.screen.get_width() - 24))
+        label = fit_text_surface(font, value, text_color, max_width, max(16, font.get_linesize() + 3))
+        candidates = offsets or ((0, 0), (0, -28), (0, 28), (-45, 0), (45, 0), (0, -52), (0, 52), (-70, -25), (70, -25))
+        reserved = getattr(self, "_world_label_rects", [])
+        screen_bounds = self.screen.get_rect().inflate(-8, -8)
+        for offset_x, offset_y in candidates:
+            label_rect = label.get_rect(center=(int(center[0] + offset_x), int(center[1] + offset_y)))
+            label_rect.clamp_ip(screen_bounds)
+            background_rect = label_rect.inflate(padding[0], padding[1])
+            if any(background_rect.colliderect(existing) for existing in reserved):
+                continue
+            pygame.draw.rect(self.screen, background, background_rect, border_radius=3)
+            self.screen.blit(label, label_rect)
+            reserved.append(background_rect)
+            self._world_label_rects = reserved
+            return label_rect
+        return None
+
     def draw_ocean(self):
         self.screen.fill((22, 86, 112))
         width, height = self.screen.get_size()
@@ -71,9 +92,8 @@ class RenderingMixin:
             center_y = sum(point[1] for point in polygon) / len(polygon)
             sx, sy = self.world_to_screen(center_x, center_y)
             if -100 <= sx <= self.screen.get_width() + 100 and -40 <= sy <= self.screen.get_height() + 40:
-                label = fit_text_surface(self.small_font, island.get("name", "Uncharted Cay"), (245, 229, 185), 180, 24)
-                label_rect = label.get_rect(center=(sx, sy + 22))
-                self.screen.blit(label, label_rect)
+                self.draw_world_label(island.get("name", "Uncharted Cay"), (sx, sy + 22), self.small_font,
+                                      (245, 229, 185), (31, 62, 49), max_width=180)
         visible_trees = self.tree_positions + [point for site in visible_sites for point in site.trees]
         for x, y in visible_trees:
             if x < view_left or x > view_right or y < view_top or y > view_bottom:
@@ -127,10 +147,7 @@ class RenderingMixin:
             for reef in self.reefs:
                 sx, sy = self.world_to_screen(reef.center_x, reef.center_y)
                 if -80 <= sx <= self.screen.get_width() + 80 and -40 <= sy <= self.screen.get_height() + 40:
-                    label = fit_text_surface(self.tiny_font, "REEF", (255, 220, 203), 76, 20)
-                    label_rect = label.get_rect(center=(sx, sy))
-                    pygame.draw.rect(self.screen, (105, 28, 31), label_rect.inflate(8, 4), border_radius=3)
-                    self.screen.blit(label, label_rect)
+                    self.draw_world_label("REEF", (sx, sy), self.tiny_font, (255, 220, 203), (105, 28, 31), max_width=76)
 
     def draw_treasure_features(self):
         for site in self.treasure_sites:
@@ -142,17 +159,12 @@ class RenderingMixin:
                     pygame.draw.rect(self.screen, (188, 164, 115), (sx - 3, sy - 12, 6, 6), border_radius=2)
                     pygame.draw.line(self.screen, (232, 218, 175), (sx - 4, sy - 2), (sx + 4, sy - 6), 2)
                     if self.camera_zoom > 0.72:
-                        bottle_label = self.tiny_font.render("BOTTLE", True, (246, 231, 186))
-                        bottle_rect = bottle_label.get_rect(center=(sx, sy - 25))
-                        pygame.draw.rect(self.screen, (31, 45, 39), bottle_rect.inflate(8, 4), border_radius=3)
-                        self.screen.blit(bottle_label, bottle_rect)
+                        self.draw_world_label("BOTTLE", (sx, sy - 25), self.tiny_font, (246, 231, 186), (31, 45, 39), max_width=76)
             if not site.revealed:
                 continue
             label_pos = self.world_to_screen(sum(p[0] for p in site.polygon) / len(site.polygon), min(p[1] for p in site.polygon) - 22)
-            label = self.small_font.render(site.island_name.upper(), True, (255, 236, 190))
-            label_rect = label.get_rect(center=label_pos)
-            pygame.draw.rect(self.screen, (28, 45, 42), label_rect.inflate(12, 6), border_radius=4)
-            self.screen.blit(label, label_rect)
+            self.draw_world_label(site.island_name.upper(), label_pos, self.small_font,
+                                  (255, 236, 190), (28, 45, 42), max_width=220)
             chest_pos = self.world_to_screen(site.chest_x, site.chest_y)
             if site.dug:
                 pygame.draw.rect(self.screen, (98, 52, 25), (chest_pos[0] - 11, chest_pos[1] - 6, 22, 13), border_radius=3)
@@ -198,10 +210,8 @@ class RenderingMixin:
                 pygame.draw.line(self.screen, (133, 99, 62), (px - 4, py - 3), (px + 5, py + 4), max(1, int(2 * self.camera_zoom)))
             if self.camera_zoom >= 0.64:
                 label_text = "SALVAGED WRECK" if site.fully_salvaged else "SHIPWRECK"
-                label = fit_text_surface(self.tiny_font, label_text, (248, 222, 174), 145, 21)
-                label_rect = label.get_rect(center=(sx, sy - max(23, int(31 * self.camera_zoom))))
-                pygame.draw.rect(self.screen, (43, 35, 27), label_rect.inflate(8, 4), border_radius=3)
-                self.screen.blit(label, label_rect)
+                self.draw_world_label(label_text, (sx, sy - max(23, int(31 * self.camera_zoom))), self.tiny_font,
+                                      (248, 222, 174), (43, 35, 27), max_width=145)
 
     def draw_island_settlements(self):
         screen_width, screen_height = self.screen.get_size()
@@ -379,11 +389,10 @@ class RenderingMixin:
                          (crane_x + int(perp_x * 21 * self.camera_zoom), crane_y - crane_height), max(1, int(2 * self.camera_zoom)))
 
         label_x, label_y = self.world_to_screen(port.x, port.y + 42)
-        label = fit_text_surface(self.small_font, port.name, (255, 236, 190), 170, 28)
-        label_box = label.get_rect(center=(label_x, label_y))
-        pygame.draw.rect(self.screen, (28, 45, 42), label_box.inflate(12, 6), border_radius=4)
-        pygame.draw.circle(self.screen, faction_color, (label_box.left - 3, label_box.centery), max(3, int(4 * self.camera_zoom)))
-        self.screen.blit(label, label_box)
+        label_box = self.draw_world_label(port.name, (label_x, label_y), self.small_font,
+                                          (255, 236, 190), (28, 45, 42), max_width=170)
+        if label_box:
+            pygame.draw.circle(self.screen, faction_color, (label_box.left - 3, label_box.centery), max(3, int(4 * self.camera_zoom)))
 
     def create_ship_surface(self, player=True, allied=False, rowing=False, ship_type="Sloop", faction="", customisation=None, sail_setting=1.0, rower_count=None, cannon_loadout=None, cannon_upgrade=0):
         cache = getattr(self, "ship_surface_cache", None)
@@ -630,6 +639,7 @@ class RenderingMixin:
 
     def draw_world(self):
         self.update_camera()
+        self._world_label_rects = []
         self.draw_ocean()
         self.draw_islands()
         self.draw_island_settlements()
@@ -655,10 +665,9 @@ class RenderingMixin:
                                sinking_drift=(getattr(escort, "sink_drift_x", escort.vx), getattr(escort, "sink_drift_y", escort.vy)))
                 if progress < 0.85:
                     label_pos = self.world_to_screen(escort.x, escort.y - 56)
-                    label = self.tiny_font.render(escort.name, True, (210, 237, 220))
-                    label_rect = label.get_rect(center=label_pos)
-                    pygame.draw.rect(self.screen, (25, 48, 42), label_rect.inflate(8, 4), border_radius=3)
-                    self.screen.blit(label, label_rect)
+                    label = f"{escort.name} · allied support" if getattr(escort, "mission_support_for", "") else escort.name
+                    self.draw_world_label(label, label_pos, self.tiny_font,
+                                          (210, 237, 220), (25, 48, 42), max_width=190)
         for traffic in self.traffic_ships:
             if (traffic.hull > 0 or getattr(traffic, "sinking", False)) and self.world_point_visible(traffic.x, traffic.y, 240.0):
                 progress = min(1.0, traffic.sink_elapsed / NPC_SINK_DURATION) if getattr(traffic, "sinking", False) else 0.0
@@ -672,10 +681,8 @@ class RenderingMixin:
                                sinking_drift=(getattr(traffic, "sink_drift_x", traffic.vx), getattr(traffic, "sink_drift_y", traffic.vy)))
                 if self.camera_zoom > 0.82 and progress < 0.85:
                     label_pos = self.world_to_screen(traffic.x, traffic.y - 54)
-                    label = self.tiny_font.render(f"{traffic.name} · {traffic.role.title()}", True, (234, 229, 196))
-                    label_rect = label.get_rect(center=label_pos)
-                    pygame.draw.rect(self.screen, (29, 47, 53), label_rect.inflate(8, 4), border_radius=3)
-                    self.screen.blit(label, label_rect)
+                    self.draw_world_label(f"{traffic.name} · {traffic.role.title()}", label_pos, self.tiny_font,
+                                          (234, 229, 196), (29, 47, 53), max_width=220)
         for pirate in self.pirates:
             if (not pirate.dead or getattr(pirate, "sinking", False)) and self.world_point_visible(pirate.x, pirate.y, 240.0):
                 progress = min(1.0, pirate.sink_elapsed / NPC_SINK_DURATION) if getattr(pirate, "sinking", False) else 0.0
@@ -692,10 +699,8 @@ class RenderingMixin:
                 if self.camera_zoom > 0.72 and progress < 0.85:
                     label_pos = self.world_to_screen(pirate.x, pirate.y - 52)
                     label_color = (255, 191, 113) if pirate.objective_target else (255, 224, 185)
-                    label = self.tiny_font.render(pirate.name, True, label_color)
-                    label_rect = label.get_rect(center=label_pos)
-                    pygame.draw.rect(self.screen, (37, 28, 24), label_rect.inflate(8, 4), border_radius=3)
-                    self.screen.blit(label, label_rect)
+                    self.draw_world_label(pirate.name, label_pos, self.tiny_font, label_color,
+                                          (37, 28, 24), max_width=190)
         if self.player_sinking_active:
             self.draw_ship(self.ship_x, self.ship_y, self.ship_heading, True, self.player_hull, self.player_max_hull,
                            rowing=False, ship_type=self.current_ship,
@@ -730,7 +735,10 @@ class RenderingMixin:
         directions = ("E", "SE", "S", "SW", "W", "NW", "N", "NE")
         cardinal = directions[int((bearing + 22.5) // 45.0) % 8]
         width = self.screen.get_width()
-        box = pygame.Rect(width // 2 - 150, 16, 300, 58)
+        box_y = 16 if width >= 960 else 299
+        if box_y + 58 > self.screen.get_height() - 12:
+            box_y = max(12, self.screen.get_height() - 70)
+        box = pygame.Rect(width // 2 - 150, box_y, 300, 58)
         pygame.draw.rect(self.screen, (37, 27, 20), box.inflate(6, 6), border_radius=6)
         pygame.draw.rect(self.screen, (110, 76, 46), box, border_radius=6)
         pygame.draw.rect(self.screen, (220, 187, 126), box.inflate(-5, -5), 1, border_radius=5)
@@ -747,6 +755,8 @@ class RenderingMixin:
     def draw_mission_waypoint(self):
         target = self.mission_navigation_target()
         if not target:
+            target = self.treasure_navigation_target()
+        if not target:
             return
         target_name, target_x, target_y, target_kind = target
         sx, sy = self.world_to_screen(target_x, target_y)
@@ -756,11 +766,12 @@ class RenderingMixin:
             pygame.draw.circle(self.screen, color, (sx, sy), max(10, int(pulse * self.camera_zoom)), max(2, int(3 * self.camera_zoom)))
             pygame.draw.line(self.screen, color, (sx - 13, sy), (sx + 13, sy), max(2, int(3 * self.camera_zoom)))
             pygame.draw.line(self.screen, color, (sx, sy - 13), (sx, sy + 13), max(2, int(3 * self.camera_zoom)))
-            caption = "BATTLE WATERS" if target_kind == "battlefield" else "NEXT PORT CALL" if target_kind == "waypoint" else "MISSION PORT"
-            label = fit_text_surface(self.tiny_font, f"{caption}: {target_name.upper()}", (255, 229, 176), 270, 25)
-            label_rect = label.get_rect(center=(sx, sy - max(31, int(38 * self.camera_zoom))))
-            pygame.draw.rect(self.screen, (39, 29, 21), label_rect.inflate(10, 5), border_radius=3)
-            self.screen.blit(label, label_rect)
+            caption = ("BATTLE WATERS" if target_kind == "battlefield" else
+                       "TREASURE BEACH" if target_kind == "treasure" else
+                       "NEXT PORT CALL" if target_kind == "waypoint" else "MISSION PORT")
+            self.draw_world_label(f"{caption}: {target_name.upper()}",
+                                  (sx, sy - max(31, int(38 * self.camera_zoom))), self.tiny_font,
+                                  (255, 229, 176), (39, 29, 21), max_width=270)
 
     def draw_hud(self):
         width, height = self.screen.get_size()
@@ -784,7 +795,13 @@ class RenderingMixin:
         self.screen.blit(way_text, (panel.x + 231, panel.y + 112))
         ship_line = fit_text_surface(self.tiny_font, f"Flagship: {self.player_ship_name}", (255, 236, 193), panel.width - 32, 23)
         order_display = {"fight": "Fight", "hold_fire": "Hold fire", "gather": "Gather", "follow": "Follow"}.get(self.fleet_order, self.fleet_order.title())
-        fleet_line = fit_text_surface(self.tiny_font, f"{self.current_ship}  |  Escorts: {len(self.fleet)}  |  Orders: {order_display}", (255, 236, 193), panel.width - 32, 23)
+        personal_escort_count = len(self.personal_fleet_entries())
+        support_count = sum(1 for escort in self.fleet if getattr(escort, "mission_support_for", ""))
+        fleet_status = f"{self.current_ship}  |  Escorts: {personal_escort_count}"
+        if support_count:
+            fleet_status += f"  |  Allied support: {support_count}"
+        fleet_status += f"  |  Orders: {order_display}"
+        fleet_line = fit_text_surface(self.tiny_font, fleet_status, (255, 236, 193), panel.width - 32, 23)
         self.screen.blit(ship_line, (panel.x + 16, panel.y + 147))
         self.screen.blit(fleet_line, (panel.x + 16, panel.y + 171))
         cargo_text = fit_text_surface(self.tiny_font, f"Cargo: {self.cargo_load():.1f} / {self.cargo_capacity():.0f} units", (255, 236, 193), panel.width - 32, 22)
@@ -882,13 +899,27 @@ class RenderingMixin:
             pygame.draw.rect(self.screen, (36, 29, 21), box, border_radius=5)
             self.screen.blit(prompt, prompt.get_rect(center=box.center))
         if not self.docked_port:
-            bottle = self.nearest_unfound_bottle(130.0)
+            bottle = self.nearest_unfound_bottle(175.0)
             site = self.nearest_treasure_shore(230.0)
             wreck = self.nearest_shipwreck(230.0)
             prompt_text = None
-            rescue_distance = self.day_job_rescue_distance()
-            if rescue_distance <= 180:
-                prompt_text = "R  Bring the stranded crew aboard"
+            job_interactions = []
+            for job in self.active_day_jobs:
+                if job.kind not in {"rescue", "survey", "salvage"} or job.stage not in {"rescue", "survey", "salvage"}:
+                    continue
+                if job.target_x is None or job.target_y is None:
+                    continue
+                distance = math.hypot(self.ship_x - job.target_x, self.ship_y - job.target_y)
+                limit = 185.0 if job.kind == "salvage" else 145.0
+                if distance <= limit:
+                    job_interactions.append((distance, job))
+            if job_interactions:
+                nearest_job = min(job_interactions, key=lambda item: item[0])[1]
+                prompt_text = {
+                    "rescue": "R  Bring the stranded crew aboard",
+                    "survey": "R  Take the chart soundings",
+                    "salvage": "R  Recover the sealed dispatch case",
+                }[nearest_job.kind]
             elif wreck and not wreck.fully_salvaged:
                 prompt_text = f"R  Investigate the wreck of {wreck.name}"
             elif wreck and wreck.fully_salvaged:
@@ -910,15 +941,18 @@ class RenderingMixin:
                 self.screen.blit(prompt, prompt.get_rect(center=box.center))
 
     def draw_mini_map(self):
-        width = self.screen.get_width()
+        width, height = self.screen.get_size()
         rect = pygame.Rect(width - 230, 184, 210, 145)
         pygame.draw.rect(self.screen, (29, 39, 36), rect.inflate(6, 6), border_radius=5)
         pygame.draw.rect(self.screen, (154, 119, 76), rect, border_radius=4)
         inner = rect.inflate(-7, -7)
-        view_width = 5200.0
-        view_height = 3400.0
-        left = self.ship_x - view_width / 2
-        top = self.ship_y - view_height / 2
+        zoom = max(0.1, self.camera_zoom)
+        map_scale = min(inner.width / max(1.0, width / zoom * 1.3),
+                        inner.height / max(1.0, height / zoom * 1.3))
+        view_width = inner.width / max(0.0001, map_scale)
+        view_height = inner.height / max(0.0001, map_scale)
+        left = self.camera_x - view_width / 2
+        top = self.camera_y - view_height / 2
         sx = inner.width / view_width
         sy = inner.height / view_height
         previous_clip = self.screen.get_clip()
@@ -967,21 +1001,47 @@ class RenderingMixin:
                     points = [(ex, ey - 4), (ex + 4, ey), (ex, ey + 4), (ex - 4, ey)]
                     pygame.draw.polygon(self.screen, (15, 42, 52), points)
                     pygame.draw.polygon(self.screen, (107, 221, 229), points, 1)
-        navigation = self.mission_navigation_target()
+        viewport_left = inner.x + int((self.camera_x - width / (2.0 * zoom) - left) * sx)
+        viewport_right = inner.x + int((self.camera_x + width / (2.0 * zoom) - left) * sx)
+        viewport_top = inner.y + int((self.camera_y - height / (2.0 * zoom) - top) * sy)
+        viewport_bottom = inner.y + int((self.camera_y + height / (2.0 * zoom) - top) * sy)
+        viewport = pygame.Rect(viewport_left, viewport_top, max(1, viewport_right - viewport_left), max(1, viewport_bottom - viewport_top))
+        viewport_clip = viewport.clip(inner)
+        if viewport_clip.width > 0 and viewport_clip.height > 0:
+            pygame.draw.rect(self.screen, (221, 207, 159), viewport_clip, 1)
+        ship_raw_x = inner.x + int((self.ship_x - left) * sx)
+        ship_raw_y = inner.y + int((self.ship_y - top) * sy)
+        ship_visible = inner.collidepoint(ship_raw_x, ship_raw_y)
+        player_px = max(inner.left + 6, min(inner.right - 7, ship_raw_x))
+        player_py = max(inner.top + 6, min(inner.bottom - 7, ship_raw_y))
+        heading = math.radians(self.ship_heading)
+        if ship_visible:
+            tip = (player_px + int(math.cos(heading) * 6), player_py + int(math.sin(heading) * 6))
+            rear_left = (player_px + int(math.cos(heading + 2.45) * 5), player_py + int(math.sin(heading + 2.45) * 5))
+            rear_right = (player_px + int(math.cos(heading - 2.45) * 5), player_py + int(math.sin(heading - 2.45) * 5))
+            pygame.draw.polygon(self.screen, (255, 250, 222), [tip, rear_left, rear_right])
+        else:
+            bearing = math.atan2(ship_raw_y - inner.centery, ship_raw_x - inner.centerx)
+            tip = (player_px + int(math.cos(bearing) * 7), player_py + int(math.sin(bearing) * 7))
+            rear_left = (player_px + int(math.cos(bearing + 2.5) * 6), player_py + int(math.sin(bearing + 2.5) * 6))
+            rear_right = (player_px + int(math.cos(bearing - 2.5) * 6), player_py + int(math.sin(bearing - 2.5) * 6))
+            pygame.draw.polygon(self.screen, (255, 250, 222), [tip, rear_left, rear_right])
+        navigation = self.navigation_target()
         if navigation:
             target_name, target_x, target_y, target_kind = navigation
-            target_px = inner.x + int((target_x - left) * sx)
-            target_py = inner.y + int((target_y - top) * sy)
-            player_px = inner.centerx
-            player_py = inner.centery
-            dx = target_px - player_px
-            dy = target_py - player_py
-            outside = not inner.collidepoint(target_px, target_py)
+            target_raw_x = inner.x + int((target_x - left) * sx)
+            target_raw_y = inner.y + int((target_y - top) * sy)
+            dx = target_raw_x - player_px
+            dy = target_raw_y - player_py
+            outside = not inner.collidepoint(target_raw_x, target_raw_y)
             if outside:
                 scale = min((inner.width * 0.46) / max(1.0, abs(dx)), (inner.height * 0.42) / max(1.0, abs(dy)))
                 target_px = int(player_px + dx * scale)
                 target_py = int(player_py + dy * scale)
-            pygame.draw.line(self.screen, (255, 214, 130), (player_px, player_py), (target_px, target_py), 2)
+            else:
+                target_px, target_py = target_raw_x, target_raw_y
+            if ship_visible:
+                pygame.draw.line(self.screen, (255, 214, 130), (player_px, player_py), (target_px, target_py), 2)
             pygame.draw.circle(self.screen, (255, 222, 135), (target_px, target_py), 5 if outside else 6)
             if outside:
                 bearing = math.atan2(dy, dx)
@@ -989,32 +1049,35 @@ class RenderingMixin:
                 left_wing = (target_px + int(math.cos(bearing + 2.5) * 7), target_py + int(math.sin(bearing + 2.5) * 7))
                 right_wing = (target_px + int(math.cos(bearing - 2.5) * 7), target_py + int(math.sin(bearing - 2.5) * 7))
                 pygame.draw.polygon(self.screen, (255, 222, 135), [tip, left_wing, right_wing])
-        for job_index, day_job in enumerate(self.active_day_jobs[:8]):
-            destination = self.ports_by_name.get(day_job.destination)
-            if destination:
-                job_px = inner.x + int((destination.x - left) * sx)
-                job_py = inner.y + int((destination.y - top) * sy)
-                player_px, player_py = inner.centerx, inner.centery
-                dx, dy = job_px - player_px, job_py - player_py
-                outside = not inner.collidepoint(job_px, job_py)
+        for day_job in self.active_day_jobs[:8]:
+            target_position = self.day_job_target_position(day_job) if day_job.kind in {"rescue", "bounty", "survey", "salvage"} else None
+            if target_position and day_job.stage in {"rescue", "hunt", "survey", "salvage"}:
+                target_px = inner.x + int((target_position[0] - left) * sx)
+                target_py = inner.y + int((target_position[1] - top) * sy)
+                dx, dy = target_px - player_px, target_py - player_py
+                outside = not inner.collidepoint(target_px, target_py)
                 if outside:
                     scale = min((inner.width * 0.46) / max(1.0, abs(dx)), (inner.height * 0.42) / max(1.0, abs(dy)))
-                    job_px = int(player_px + dx * scale)
-                    job_py = int(player_py + dy * scale)
-                pygame.draw.line(self.screen, (222, 188, 121), (player_px, player_py), (job_px, job_py), 1)
-                pygame.draw.circle(self.screen, (255, 218, 146), (job_px, job_py), 3 if outside else 4, 1)
-                if outside:
-                    bearing = math.atan2(dy, dx)
-                    tip = (job_px + int(math.cos(bearing) * 5), job_py + int(math.sin(bearing) * 5))
-                    left_wing = (job_px + int(math.cos(bearing + 2.5) * 5), job_py + int(math.sin(bearing + 2.5) * 5))
-                    right_wing = (job_px + int(math.cos(bearing - 2.5) * 5), job_py + int(math.sin(bearing - 2.5) * 5))
-                    pygame.draw.polygon(self.screen, (255, 218, 146), [tip, left_wing, right_wing])
-            if day_job.kind == "rescue" and not day_job.rescued and day_job.target_x is not None:
-                rescue_px = inner.x + int((day_job.target_x - left) * sx)
-                rescue_py = inner.y + int((day_job.target_y - top) * sy)
-                if inner.collidepoint(rescue_px, rescue_py):
-                    pygame.draw.circle(self.screen, (255, 151, 101), (rescue_px, rescue_py), 4)
-        pygame.draw.circle(self.screen, (255, 250, 222), inner.center, 4)
+                    target_px = int(player_px + dx * scale)
+                    target_py = int(player_py + dy * scale)
+                marker_colour = {"rescue": (255, 151, 101), "bounty": (220, 95, 77), "survey": (105, 193, 211), "salvage": (196, 167, 118)}[day_job.kind]
+                pygame.draw.circle(self.screen, marker_colour, (target_px, target_py), 4 if outside else 5, 1)
+                if inner.collidepoint(player_px, player_py):
+                    pygame.draw.line(self.screen, marker_colour, (player_px, player_py), (target_px, target_py), 1)
+            else:
+                destination = self.ports_by_name.get(day_job.destination)
+                if destination:
+                    job_px = inner.x + int((destination.x - left) * sx)
+                    job_py = inner.y + int((destination.y - top) * sy)
+                    dx, dy = job_px - player_px, job_py - player_py
+                    outside = not inner.collidepoint(job_px, job_py)
+                    if outside:
+                        scale = min((inner.width * 0.46) / max(1.0, abs(dx)), (inner.height * 0.42) / max(1.0, abs(dy)))
+                        job_px = int(player_px + dx * scale)
+                        job_py = int(player_py + dy * scale)
+                    if inner.collidepoint(player_px, player_py):
+                        pygame.draw.line(self.screen, (222, 188, 121), (player_px, player_py), (job_px, job_py), 1)
+                    pygame.draw.circle(self.screen, (255, 218, 146), (job_px, job_py), 3 if outside else 4, 1)
         self.screen.set_clip(previous_clip)
         title = fit_text_surface(self.tiny_font, "LOCAL WATERS  •  M: FULL CHART", (246, 222, 174), rect.width - 16, 18)
         self.screen.blit(title, (rect.x + 8, rect.y + 5))
@@ -1307,6 +1370,47 @@ class RenderingMixin:
         pygame.draw.rect(self.screen, (157, 116, 71), box, 2, border_radius=6)
         self.screen.blit(text, text.get_rect(center=box.center))
 
+    def draw_conversation_choice_options(self, box, current, prompt_text):
+        prompt = fit_text_surface(self.font, prompt_text, (56, 43, 31), box.width - 64, 33)
+        self.screen.blit(prompt, (box.x + 30, box.y + 72))
+        start_y = box.y + 116
+        footer_top = box.bottom - 48
+        available_height = max(36, footer_top - start_y)
+        option_count = len(current.options)
+        if not option_count:
+            return
+        visible_count = max(1, min(option_count, available_height // 46))
+        row_height = max(34, min(70, available_height // visible_count))
+        visible_count = max(1, min(option_count, available_height // row_height))
+        selected_index = max(0, min(option_count - 1, self.conversation.selected))
+        self.conversation.selected = selected_index
+        first_index = max(0, min(selected_index - visible_count // 2, option_count - visible_count))
+        options_rect = pygame.Rect(box.x + 22, start_y, box.width - 44, row_height * visible_count)
+        previous_clip = self.screen.get_clip()
+        self.screen.set_clip(options_rect)
+        option_font = self.small_font if row_height >= 50 else self.tiny_font
+        line_step = max(16, option_font.get_linesize() + 2)
+        max_lines = max(1, min(2, (row_height - 8) // line_step))
+        for visible_index in range(visible_count):
+            option_index = first_index + visible_index
+            option = current.options[option_index]
+            row = pygame.Rect(options_rect.x, options_rect.y + visible_index * row_height,
+                              options_rect.width, row_height - 4)
+            selected = option_index == selected_index
+            if selected:
+                pygame.draw.rect(self.screen, (210, 188, 143), row, border_radius=4)
+                pygame.draw.rect(self.screen, (144, 105, 66), row, 1, border_radius=4)
+            text = ("▶  " if selected else "   ") + option.text
+            color = (93, 44, 26) if selected else (64, 51, 37)
+            lines = wrap_text(option_font, text, row.width - 28)
+            for line_index, line in enumerate(lines[:max_lines]):
+                rendered = fit_text_surface(option_font, line, color, row.width - 28, line_step - 2)
+                self.screen.blit(rendered, (row.x + 10, row.y + 3 + line_index * line_step))
+        self.screen.set_clip(previous_clip)
+        hint_text = f"Up / Down: choose   Enter: confirm   {selected_index + 1}/{option_count}"
+        hint = fit_text_surface(self.small_font, hint_text, (104, 74, 48), box.width - 50, 25)
+        self.screen.blit(hint, hint.get_rect(bottomright=(box.right - 24, box.bottom - 15)))
+
     def draw_port_menu_conversation(self):
         width, height = self.screen.get_size()
         box_height = min(390, height - 36)
@@ -1331,26 +1435,7 @@ class RenderingMixin:
             prompt = fit_text_surface(self.small_font, "Enter / Space: continue", (104, 74, 48), box.width - 60, 26)
             self.screen.blit(prompt, prompt.get_rect(bottomright=(box.right - 28, box.bottom - 15)))
         elif isinstance(current, ChoiceNode):
-            choice_prompt = fit_text_surface(self.font, "Available special commissions", (56, 43, 31), box.width - 64, 33)
-            self.screen.blit(choice_prompt, (box.x + 30, box.y + 72))
-            start_y = box.y + 116
-            available_height = max(120, box.bottom - 46 - start_y)
-            row_height = min(66, max(36, available_height // max(1, len(current.options))))
-            option_font = self.small_font if row_height >= 52 else self.tiny_font
-            line_step = max(18, option_font.get_linesize() + 2)
-            for index, option in enumerate(current.options):
-                selected = index == self.conversation.selected
-                row = pygame.Rect(box.x + 22, start_y + index * row_height - 4, box.width - 44, row_height - 5)
-                if selected:
-                    pygame.draw.rect(self.screen, (198, 180, 143), row, border_radius=4)
-                    pygame.draw.rect(self.screen, (144, 105, 66), row, 2, border_radius=4)
-                text = ("▶  " if selected else "   ") + option.text
-                lines = wrap_text(option_font, text, box.width - 90)
-                for line_index, line in enumerate(lines[:max(1, min(2, (row.height - 8) // line_step))]):
-                    rendered = fit_text_surface(option_font, line, (56, 43, 31), box.width - 90, line_step - 2)
-                    self.screen.blit(rendered, (row.x + 12, row.y + 4 + line_index * line_step))
-            hint = fit_text_surface(self.small_font, "Up / Down: select    Enter: accept    Esc: close", (104, 74, 48), box.width - 50, 25)
-            self.screen.blit(hint, hint.get_rect(bottomright=(box.right - 24, box.bottom - 15)))
+            self.draw_conversation_choice_options(box, current, "Available special commissions")
         self.screen.set_clip(previous_clip)
     def draw_conversation(self):
         if not self.conversation or not self.conversation.current:
@@ -1383,28 +1468,7 @@ class RenderingMixin:
             prompt = fit_text_surface(self.small_font, "Enter / Space: continue", (104, 74, 48), box.width - 60, 26)
             self.screen.blit(prompt, prompt.get_rect(bottomright=(box.right - 28, box.bottom - 15)))
         elif isinstance(current, ChoiceNode):
-            choice_prompt = fit_text_surface(self.font, "What do you say?", (56, 43, 31), box.width - 64, 33)
-            self.screen.blit(choice_prompt, (box.x + 30, box.y + 72))
-            start_y = box.y + 116
-            available_height = max(120, box.bottom - 46 - start_y)
-            row_height = min(66, max(36, available_height // max(1, len(current.options))))
-            option_font = self.small_font if row_height >= 52 else self.tiny_font
-            line_step = max(18, option_font.get_linesize() + 2)
-            max_lines = max(1, min(2, (row_height - 8) // line_step))
-            for index, option in enumerate(current.options):
-                selected = index == self.conversation.selected
-                text = ("▶  " if selected else "   ") + option.text
-                color = (93, 44, 26) if selected else (64, 51, 37)
-                lines = wrap_text(option_font, text, box.width - 90)
-                row_y = start_y + index * row_height
-                if selected:
-                    highlight = pygame.Rect(box.x + 22, row_y - 4, box.width - 44, row_height - 5)
-                    pygame.draw.rect(self.screen, (210, 188, 143), highlight, border_radius=4)
-                for line_index, line in enumerate(lines[:max_lines]):
-                    rendered_option = fit_text_surface(option_font, line, color, box.width - 90, line_step - 2)
-                    self.screen.blit(rendered_option, (box.x + 34, row_y + line_index * line_step))
-            prompt = fit_text_surface(self.small_font, "Up / Down to choose   Enter to speak", (104, 74, 48), box.width - 60, 26)
-            self.screen.blit(prompt, prompt.get_rect(bottomright=(box.right - 28, box.bottom - 15)))
+            self.draw_conversation_choice_options(box, current, "What do you say?")
         self.screen.set_clip(previous_clip)
 
     def draw_treasure_chart(self):
@@ -1412,54 +1476,210 @@ class RenderingMixin:
         overlay = pygame.Surface((width, height), pygame.SRCALPHA)
         overlay.fill((9, 17, 19, 205))
         self.screen.blit(overlay, (0, 0))
-        box_width = min(1040, width - 48)
-        box_height = min(720, height - 48)
-        box = pygame.Rect(width // 2 - box_width // 2, height // 2 - box_height // 2, box_width, box_height)
+        box_width = min(1100, max(320, width - 48))
+        box_height = min(720, max(360, height - 48))
+        box = pygame.Rect((width - box_width) // 2, (height - box_height) // 2, box_width, box_height)
         pygame.draw.rect(self.screen, (45, 27, 18), box.inflate(10, 10), border_radius=8)
         pygame.draw.rect(self.screen, (225, 207, 163), box, border_radius=5)
         pygame.draw.rect(self.screen, (144, 105, 66), box, 3, border_radius=5)
         previous_clip = self.screen.get_clip()
         self.screen.set_clip(box)
-        title = fit_text_surface(self.big_font, "BOTTLES, CHARTS & BURIED GOLD", (75, 44, 27), box.width - 60, 52)
-        title_rect = title.get_rect(midtop=(box.centerx, box.y + 18))
-        self.screen.blit(title, title_rect)
-        y = box.y + 92
-        found_sites = [site for site in self.treasure_sites if site.map_found]
-        if not found_sites:
-            message = "No treasure charts yet. Keep a sharp lookout while sailing: green-glass bottles bob on the open water. Sail close and press R to recover one."
-            for index, line in enumerate(wrap_text(self.font, message, box.width - 90)):
-                line_surface = fit_text_surface(self.font, line, (73, 47, 31), box.width - 90, max(22, self.font.get_linesize() + 2))
-                self.screen.blit(line_surface, (box.x + 40, y + index * max(22, self.font.get_linesize() + 3)))
-            y += 190
+        title = fit_text_surface(self.big_font, "BOTTLES, CHARTS & BURIED GOLD", (75, 44, 27), box.width - 105, 50)
+        self.screen.blit(title, (box.x + 24, box.y + 17))
+        self.treasure_chart_close_rect = pygame.Rect(box.right - 49, box.y + 17, 27, 27)
+        pygame.draw.rect(self.screen, (111, 72, 41), self.treasure_chart_close_rect, border_radius=4)
+        close_label = self.font.render("×", True, (255, 239, 211))
+        self.screen.blit(close_label, close_label.get_rect(center=self.treasure_chart_close_rect.center))
+        pygame.draw.line(self.screen, (156, 119, 77), (box.x + 20, box.y + 70), (box.right - 20, box.y + 70), 2)
+        body_top = box.y + 88
+        body_bottom = box.bottom - 84
+        list_width = max(150, min(340, int(box.width * 0.34)))
+        list_rect = pygame.Rect(box.x + 20, body_top, list_width, body_bottom - body_top)
+        detail_rect = pygame.Rect(list_rect.right + 18, body_top, box.right - list_rect.right - 38, body_bottom - body_top)
+        for panel_rect in (list_rect, detail_rect):
+            pygame.draw.rect(self.screen, (211, 192, 151), panel_rect, border_radius=5)
+            pygame.draw.rect(self.screen, (159, 123, 80), panel_rect, 2, border_radius=5)
+        list_heading = fit_text_surface(self.small_font, "RECOVERED CHARTS", (76, 43, 27), list_rect.width - 20, 25)
+        detail_heading = fit_text_surface(self.small_font, "CHART DETAILS", (76, 43, 27), detail_rect.width - 20, 25)
+        self.screen.blit(list_heading, (list_rect.x + 10, list_rect.y + 9))
+        self.screen.blit(detail_heading, (detail_rect.x + 13, detail_rect.y + 9))
+        sites = self.treasure_chart_sites()
+        row_area = pygame.Rect(list_rect.x + 7, list_rect.y + 39, list_rect.width - 14, list_rect.height - 47)
+        visible_count = max(1, min(8, row_area.height // 58))
+        self.treasure_chart_visible_rows = visible_count
+        selected = self.selected_treasure_site()
+        selected_index = next((i for i, site in enumerate(sites) if selected is site), 0) if sites else 0
+        self.select_treasure_chart_site(selected_index) if sites else None
+        self.treasure_chart_row_rects = []
+        if not sites:
+            message = "No charts recovered yet. Keep a lookout for green-glass bottles drifting on the open water. Sail close and press R to recover one."
+            lines = wrap_text(self.small_font, message, row_area.width - 16)
+            line_step = self.small_font.get_linesize() + 3
+            self.screen.set_clip(row_area)
+            for index, line in enumerate(lines[:max(1, row_area.height // line_step)]):
+                rendered = fit_text_surface(self.small_font, line, (78, 55, 35), row_area.width - 18, line_step - 2)
+                self.screen.blit(rendered, (row_area.x + 8, row_area.y + 10 + index * line_step))
+            self.screen.set_clip(box)
         else:
-            for site in found_sites:
-                if y > box.bottom - 150:
+            row_height = max(42, row_area.height // visible_count)
+            scroll = max(0, min(getattr(self, "treasure_chart_scroll", 0), max(0, len(sites) - visible_count)))
+            self.treasure_chart_scroll = scroll
+            self.screen.set_clip(row_area)
+            for visible_index, site_index in enumerate(range(scroll, min(len(sites), scroll + visible_count))):
+                site = sites[site_index]
+                row = pygame.Rect(row_area.x, row_area.y + visible_index * row_height, row_area.width, row_height - 5)
+                selected_row = site is selected
+                fill = (192, 166, 122) if selected_row else ((226, 210, 176) if visible_index % 2 == 0 else (216, 198, 160))
+                pygame.draw.rect(self.screen, fill, row, border_radius=4)
+                if selected_row:
+                    pygame.draw.rect(self.screen, (128, 83, 45), row, 2, border_radius=4)
+                status = "RECOVERED" if site.dug else ("ISLAND FOUND" if site.revealed else "UNLOCATED")
+                name = fit_text_surface(self.small_font, site.map_title, (66, 43, 28), row.width - 15, 23)
+                status_surface = fit_text_surface(self.tiny_font, status, (99, 69, 43), row.width - 15, 18)
+                self.screen.blit(name, (row.x + 8, row.y + 6))
+                self.screen.blit(status_surface, (row.x + 8, row.y + 29))
+                self.treasure_chart_row_rects.append(row.copy())
+            self.screen.set_clip(box)
+            if scroll > 0:
+                marker = self.tiny_font.render("▲ more above", True, (97, 66, 41))
+                self.screen.blit(marker, (row_area.x + 5, row_area.y - 1))
+            if scroll + visible_count < len(sites):
+                marker = self.tiny_font.render("▼ more below", True, (97, 66, 41))
+                self.screen.blit(marker, marker.get_rect(bottomright=(row_area.right - 4, row_area.bottom + 1)))
+        selected = self.selected_treasure_site()
+        detail_content = pygame.Rect(detail_rect.x + 14, detail_rect.y + 42, detail_rect.width - 28, detail_rect.height - 52)
+        self.screen.set_clip(detail_content)
+        if selected:
+            status = "CHEST RECOVERED" if selected.dug else ("ISLAND CHARTED" if selected.revealed else "ISLAND NOT YET SIGHTED")
+            name = fit_text_surface(self.title_font, selected.map_title, (76, 43, 27), detail_content.width, 34)
+            self.screen.blit(name, (detail_content.x, detail_content.y))
+            y = detail_content.y + 43
+            for label, value in (("DESTINATION", selected.island_name), ("STATUS", status), ("CHART CLUE", selected.clue), ("BEACH RIDDLE", selected.riddle)):
+                if y >= detail_content.bottom - 20:
                     break
-                card = pygame.Rect(box.x + 24, y, box.width - 48, 165)
-                pygame.draw.rect(self.screen, (211, 192, 151), card, border_radius=5)
-                pygame.draw.rect(self.screen, (159, 123, 80), card, 2, border_radius=5)
-                name = fit_text_surface(self.font, site.map_title, (76, 43, 27), card.width - 220, 32)
-                self.screen.blit(name, (card.x + 16, card.y + 10))
-                status = "CHEST RECOVERED" if site.dug else ("ISLAND CHARTED" if site.revealed else "ISLAND STILL HIDDEN")
-                status_surf = fit_text_surface(self.tiny_font, status, (111, 74, 43), 190, 24)
-                self.screen.blit(status_surf, (card.right - status_surf.get_width() - 14, card.y + 16))
-                clue_lines = wrap_text(self.tiny_font, f"{site.island_name}: {site.clue}", card.width - 36)
-                small_step = max(20, self.tiny_font.get_linesize() + 1)
-                for line_index, line in enumerate(clue_lines[:2]):
-                    line_surface = fit_text_surface(self.tiny_font, line, (67, 52, 37), card.width - 36, small_step - 2)
-                    self.screen.blit(line_surface, (card.x + 16, card.y + 48 + line_index * small_step))
-                riddle_lines = wrap_text(self.tiny_font, f"Beach riddle: {site.riddle}", card.width - 36)
-                for line_index, line in enumerate(riddle_lines[:2]):
-                    line_surface = fit_text_surface(self.tiny_font, line, (92, 66, 43), card.width - 36, small_step - 2)
-                    self.screen.blit(line_surface, (card.x + 16, card.y + 92 + line_index * small_step))
-                y += 176
-        if self.relics:
-            relic_text = fit_text_surface(self.small_font, "Keepsakes: " + ", ".join(self.relics), (82, 53, 32), box.width - 68, 30)
-            self.screen.blit(relic_text, (box.x + 34, min(y + 4, box.bottom - 74)))
-        footer = fit_text_surface(self.small_font, "Sail near a drifting bottle and press R. Find its cay, approach the marked beach, then press R to answer the riddle. T / Esc: close", (104, 74, 48), box.width - 54, 30)
-        footer_rect = footer.get_rect(midbottom=(box.centerx, box.bottom - 16))
-        self.screen.blit(footer, footer_rect)
+                heading = fit_text_surface(self.small_font, label, (111, 73, 42), detail_content.width, 22)
+                self.screen.blit(heading, (detail_content.x, y))
+                y += 25
+                lines = wrap_text(self.small_font, value, detail_content.width)
+                line_step = self.small_font.get_linesize() + 3
+                max_lines = max(0, min(len(lines), (detail_content.bottom - y - 12) // line_step))
+                for line_index, line in enumerate(lines[:max_lines]):
+                    rendered = fit_text_surface(self.small_font, line, (72, 54, 37), detail_content.width, line_step - 2)
+                    self.screen.blit(rendered, (detail_content.x, y + line_index * line_step))
+                y += max_lines * line_step + 12
+            if getattr(self, "treasure_navigation_id", None) == selected.treasure_id:
+                route_text = "COURSE PLOTTED · APPROACH THE MARKED BEACH"
+            elif selected.dug:
+                route_text = "THIS CHEST HAS ALREADY BEEN CLAIMED"
+            else:
+                route_text = "SELECT PLOT COURSE TO MARK A SAFE APPROACH"
+            route = fit_text_surface(self.tiny_font, route_text, (104, 74, 40), detail_content.width, 20)
+            self.screen.blit(route, (detail_content.x, min(y + 2, detail_content.bottom - route.get_height())))
+        else:
+            message = "Your recovered charts will appear here. Select a chart to study its clue, identify the island and plot a course to a safe point off the shore."
+            line_step = self.small_font.get_linesize() + 4
+            for index, line in enumerate(wrap_text(self.small_font, message, detail_content.width)[:max(1, detail_content.height // line_step)]):
+                rendered = fit_text_surface(self.small_font, line, (72, 54, 37), detail_content.width, line_step - 2)
+                self.screen.blit(rendered, (detail_content.x, detail_content.y + index * line_step))
+        self.screen.set_clip(box)
+        button_y = box.bottom - 64
+        button_width = max(110, min(190, (detail_rect.width - 14) // 2))
+        self.treasure_chart_plot_rect = pygame.Rect(detail_rect.x + 8, button_y, button_width, 36)
+        self.treasure_chart_clear_rect = pygame.Rect(self.treasure_chart_plot_rect.right + 10, button_y, button_width, 36)
+        for rect, label, active in (
+            (self.treasure_chart_plot_rect, "PLOT COURSE", bool(selected and not selected.dug)),
+            (self.treasure_chart_clear_rect, "CLEAR COURSE", bool(getattr(self, "treasure_navigation_id", None))),
+        ):
+            fill = (105, 75, 43) if active else (145, 128, 103)
+            pygame.draw.rect(self.screen, fill, rect, border_radius=5)
+            pygame.draw.rect(self.screen, (144, 105, 66), rect, 2, border_radius=5)
+            label_surface = fit_text_surface(self.small_font, label, (255, 239, 211), rect.width - 10, rect.height - 8)
+            self.screen.blit(label_surface, label_surface.get_rect(center=rect.center))
+        footer = fit_text_surface(self.tiny_font, "Click a chart to select  ·  Up/Down: browse  ·  Enter: plot course  ·  C: clear course  ·  T / Esc: close",
+                                  (104, 74, 48), box.width - 48, 21)
+        self.screen.blit(footer, footer.get_rect(midbottom=(box.centerx, box.bottom - 12)))
         self.screen.set_clip(previous_clip)
+
+    def draw_day_job_result_dialog(self):
+        width, height = self.screen.get_size()
+        overlay = pygame.Surface((width, height), pygame.SRCALPHA)
+        overlay.fill((7, 13, 15, 190))
+        self.screen.blit(overlay, (0, 0))
+        box_width = min(740, width - 40)
+        box_height = min(430, height - 40)
+        box = pygame.Rect((width - box_width) // 2, (height - box_height) // 2, box_width, box_height)
+        pygame.draw.rect(self.screen, (40, 25, 17), box.inflate(12, 12), border_radius=9)
+        pygame.draw.rect(self.screen, (225, 207, 163), box, border_radius=7)
+        pygame.draw.rect(self.screen, (144, 105, 66), box, 3, border_radius=7)
+        pygame.draw.rect(self.screen, (240, 224, 187), box.inflate(-12, -12), 1, border_radius=5)
+        heading_text = str(getattr(self, "day_job_result_heading", "DAY WORK COMPLETE"))
+        heading = fit_text_surface(self.big_font, heading_text, (75, 44, 27), box.width - 54, 52)
+        self.screen.blit(heading, heading.get_rect(midtop=(box.centerx, box.y + 22)))
+        jobs = list(getattr(self, "day_job_result_jobs", []))
+        if len(jobs) == 1:
+            summary = str(jobs[0].get("title", "Harbour contract"))
+        else:
+            summary = f"{len(jobs)} HARBOUR JOBS DELIVERED"
+        title = fit_text_surface(self.title_font, summary, (83, 57, 34), box.width - 66, 40)
+        self.screen.blit(title, title.get_rect(midtop=(box.centerx, box.y + 82)))
+        port_name = str(getattr(self, "day_job_result_port", "the harbour"))
+        location_text = f"Contract settled at {port_name}"
+        location = fit_text_surface(self.small_font, location_text, (104, 74, 48), box.width - 66, 26)
+        self.screen.blit(location, location.get_rect(midtop=(box.centerx, box.y + 125)))
+        pygame.draw.line(self.screen, (165, 126, 78), (box.x + 34, box.y + 157), (box.right - 34, box.y + 157), 2)
+        row_step = self.small_font.get_linesize() + self.tiny_font.get_linesize() + 9
+        reward_y = box.bottom - 87
+        available_rows = max(1, min(4, (reward_y - box.y - 166) // row_step))
+        visible_jobs = jobs[:available_rows]
+        for index, job in enumerate(visible_jobs):
+            row_y = box.y + 166 + index * row_step
+            line = f"{job.get('title', 'Harbour contract')}  ·  +{int(job.get('reward', 0)):,} gold"
+            rendered = fit_text_surface(self.small_font, line, (78, 58, 39), box.width - 84, self.small_font.get_linesize())
+            self.screen.blit(rendered, rendered.get_rect(midtop=(box.centerx, row_y)))
+            detail = str(job.get("detail", ""))
+            if detail:
+                detail_surface = fit_text_surface(self.tiny_font, detail, (104, 74, 48), box.width - 96, self.tiny_font.get_linesize())
+                self.screen.blit(detail_surface, detail_surface.get_rect(midtop=(box.centerx, row_y + self.small_font.get_linesize() + 1)))
+        remaining = len(jobs) - len(visible_jobs)
+        more_y = box.y + 166 + len(visible_jobs) * row_step
+        if remaining > 0 and more_y + self.small_font.get_linesize() <= reward_y - 8:
+            more = fit_text_surface(self.small_font, f"And {remaining} more completed job(s)", (104, 74, 48), box.width - 84, self.small_font.get_linesize())
+            self.screen.blit(more, more.get_rect(midtop=(box.centerx, more_y)))
+        total = int(getattr(self, "day_job_result_total", 0))
+        reward_text = f"PAYMENT RECEIVED: +{total:,} GOLD" if total > 0 else "NO PAYMENT RECEIVED"
+        reward = fit_text_surface(self.font, reward_text, (91, 105, 58) if total > 0 else (135, 72, 49), box.width - 62, 34)
+        self.screen.blit(reward, reward.get_rect(center=(box.centerx, reward_y)))
+        footer = fit_text_surface(self.small_font, "Press Enter, Space or Esc — or click anywhere — to continue", (104, 74, 48), box.width - 48, 26)
+        self.screen.blit(footer, footer.get_rect(midbottom=(box.centerx, box.bottom - 18)))
+
+    def draw_mission_result_dialog(self):
+        width, height = self.screen.get_size()
+        overlay = pygame.Surface((width, height), pygame.SRCALPHA)
+        overlay.fill((7, 13, 15, 190))
+        self.screen.blit(overlay, (0, 0))
+        box_width = min(720, width - 48)
+        box_height = min(330, height - 48)
+        box = pygame.Rect((width - box_width) // 2, (height - box_height) // 2, box_width, box_height)
+        pygame.draw.rect(self.screen, (40, 25, 17), box.inflate(12, 12), border_radius=9)
+        pygame.draw.rect(self.screen, (225, 207, 163), box, border_radius=7)
+        pygame.draw.rect(self.screen, (144, 105, 66), box, 3, border_radius=7)
+        inner = box.inflate(-12, -12)
+        pygame.draw.rect(self.screen, (240, 224, 187), inner, 1, border_radius=5)
+        heading = fit_text_surface(self.big_font, "MISSION COMPLETE", (75, 44, 27), box.width - 54, 52)
+        self.screen.blit(heading, heading.get_rect(midtop=(box.centerx, box.y + 24)))
+        title = fit_text_surface(self.title_font, self.mission_result_title, (83, 57, 34), box.width - 66, 40)
+        self.screen.blit(title, title.get_rect(midtop=(box.centerx, box.y + 88)))
+        pygame.draw.line(self.screen, (165, 126, 78), (box.x + 34, box.y + 140), (box.right - 34, box.y + 140), 2)
+        reward = fit_text_surface(self.font, f"REWARD RECEIVED: +{self.mission_result_reward:,} GOLD", (91, 105, 58), box.width - 62, 34)
+        self.screen.blit(reward, reward.get_rect(midtop=(box.centerx, box.y + 158)))
+        message = "The contract has been fulfilled. Your payment has been added to your purse, and the completion has been entered in the Captain's Log."
+        line_step = self.small_font.get_linesize() + 4
+        lines = wrap_text(self.small_font, message, box.width - 76)
+        for index, line in enumerate(lines[:3]):
+            rendered = fit_text_surface(self.small_font, line, (78, 58, 39), box.width - 76, line_step - 2)
+            self.screen.blit(rendered, rendered.get_rect(center=(box.centerx, box.y + 213 + index * line_step)))
+        footer = fit_text_surface(self.small_font, "Press Enter, Space or Esc — or click anywhere — to continue", (104, 74, 48), box.width - 48, 26)
+        self.screen.blit(footer, footer.get_rect(midbottom=(box.centerx, box.bottom - 18)))
 
     def draw_journal(self):
         width, height = self.screen.get_size()
@@ -1637,7 +1857,7 @@ class RenderingMixin:
         self.screen.set_clip(panel)
         title = fit_text_surface(self.big_font, "HARBOUR JOB BOARD", (76, 45, 28), panel.width - 56, 48)
         self.screen.blit(title, (panel.x + 28, panel.y + 17))
-        subtitle_text = f"{self.docked_port}  •  Pick one or several; accepted jobs remain active together."
+        subtitle_text = f"{self.docked_port}  •  {len(self.day_job_offers.get(self.docked_port, []))} posted now  ·  stock shifts between 2 and 9 as new work arrives and old contracts expire."
         subtitle = fit_text_surface(self.small_font, subtitle_text, (103, 74, 47), panel.width - 60, 28)
         self.screen.blit(subtitle, (panel.x + 30, panel.y + 76))
         offers = self.day_job_offers.get(self.docked_port, [])
@@ -1650,24 +1870,34 @@ class RenderingMixin:
                 pygame.draw.rect(self.screen, (116, 68, 34), row, 4, border_radius=5)
             else:
                 pygame.draw.rect(self.screen, (143, 103, 66), row, 2, border_radius=5)
-            checkbox = pygame.Rect(row.x + 13, row.y + 16, 27, 27)
+            checkbox_size = max(16, min(20, row.height - 6))
+            checkbox = pygame.Rect(row.x + 12, row.centery - checkbox_size // 2, checkbox_size, checkbox_size)
             pygame.draw.rect(self.screen, (246, 236, 210), checkbox, border_radius=3)
             pygame.draw.rect(self.screen, (91, 64, 42), checkbox, 2, border_radius=3)
             if selected:
-                pygame.draw.line(self.screen, (47, 112, 70), (checkbox.x + 5, checkbox.y + 14), (checkbox.x + 11, checkbox.y + 21), 4)
-                pygame.draw.line(self.screen, (47, 112, 70), (checkbox.x + 11, checkbox.y + 21), (checkbox.x + 23, checkbox.y + 5), 4)
-            kind_labels = {"cargo": "CARGO", "letter": "LETTER", "passenger": "PASSAGE", "rescue": "RESCUE"}
-            job_title = fit_text_surface(self.small_font, f"{job.title}  ·  {kind_labels.get(job.kind, 'WORK')}", (68, 43, 28), max(80, row.width - 240), 29)
-            self.screen.blit(job_title, (row.x + 54, row.y + 3))
-            reward = fit_text_surface(self.small_font, f"{job.reward} gold", (76, 105, 64), 150, 27)
-            self.screen.blit(reward, reward.get_rect(topright=(row.right - 16, row.y + 3)))
-            detail = fit_text_surface(self.tiny_font, f"To {job.destination}", (99, 69, 43), 190, 24)
-            self.screen.blit(detail, (row.x + 55, row.y + 36))
-            summary = job.payload if job.kind != "rescue" else "Recover the crew from a drifting longboat."
-            summary_lines = wrap_text(self.tiny_font, summary, row.width - 380)
-            for line_index, line in enumerate(summary_lines[:1]):
-                summary_surface = fit_text_surface(self.tiny_font, line, (105, 81, 54), max(80, row.width - 390), 24)
-                self.screen.blit(summary_surface, (row.x + 260, row.y + 36))
+                pygame.draw.line(self.screen, (47, 112, 70), (checkbox.x + 3, checkbox.y + checkbox.height // 2),
+                                 (checkbox.x + checkbox.width // 2 - 1, checkbox.bottom - 3), 2)
+                pygame.draw.line(self.screen, (47, 112, 70), (checkbox.x + checkbox.width // 2 - 1, checkbox.bottom - 3),
+                                 (checkbox.right - 3, checkbox.y + 3), 2)
+            kind_labels = {"cargo": "CARGO", "letter": "LETTER", "passenger": "PASSAGE", "rescue": "RESCUE", "bounty": "BOUNTY", "smuggling": "SMUGGLING", "survey": "SURVEY", "salvage": "SALVAGE"}
+            title_height = max(11, min(16, row.height // 2))
+            detail_height = max(10, min(16, row.height - title_height - 2))
+            job_title = fit_text_surface(self.tiny_font, f"{job.title}  ·  {kind_labels.get(job.kind, 'WORK')}", (68, 43, 28), max(80, row.width - 225), title_height)
+            self.screen.blit(job_title, (row.x + 43, row.y + 1))
+            reward = fit_text_surface(self.tiny_font, f"{job.reward:,} gold", (76, 105, 64), 140, title_height)
+            self.screen.blit(reward, reward.get_rect(topright=(row.right - 12, row.y + 1)))
+            if job.kind == "bounty":
+                detail_text = f"Target: {job.target_name}  ·  Hunt the vessel and claim the posted reward."
+            elif job.kind == "rescue":
+                detail_text = f"To {job.destination}  ·  Recover {job.payload} from the sea."
+            elif job.kind == "survey":
+                detail_text = f"{job.target_name}  ·  Take soundings, then deliver to {job.destination}."
+            elif job.kind == "salvage":
+                detail_text = f"Wreck: {job.target_name}  ·  Recover the dispatch case and deliver to {job.destination}."
+            else:
+                detail_text = f"To {job.destination}  ·  {job.payload}"
+            detail = fit_text_surface(self.tiny_font, detail_text, (99, 69, 43), row.width - 60, detail_height)
+            self.screen.blit(detail, (row.x + 43, row.y + title_height + 2))
         if not offers:
             empty = fit_text_surface(self.font, "No work is posted at this harbour just now.", (76, 48, 30), panel.width - 60, 34)
             self.screen.blit(empty, empty.get_rect(center=(panel.centerx, panel.centery)))
@@ -1689,6 +1919,14 @@ class RenderingMixin:
     def draw(self):
         self.draw_world()
         self.draw_hud()
+        if getattr(self, "mission_result_open", False):
+            self.draw_mission_result_dialog()
+            pygame.display.flip()
+            return
+        if getattr(self, "day_job_result_open", False):
+            self.draw_day_job_result_dialog()
+            pygame.display.flip()
+            return
         if self.menu_mode == "main":
             self.draw_main_menu()
             pygame.display.flip()

@@ -1,0 +1,55 @@
+mission "The Glassmaker's Measure"
+    category "side"
+    name "The Glassmaker's Measure"
+    description "Take Elias Quill's sealed letter to Celeste Aubert in Port de Lune and learn who ordered the lantern lens altered."
+    source "Port de Lune"
+    destination "Wreckers' Moon"
+    reward 460
+    offer_at "port"
+    offer_expression "mission('A Light Gone Missing') == 'done'"
+    cooldown 180
+    priority -1
+    speaker offer "Celeste Aubert"
+    speaker visit "Pilot Renaud"
+    speaker complete "Celeste Aubert"
+    on offer
+        conversation
+            `Celeste Aubert's workshop stands above the narrow water lane behind the chandlery. Blue shutters cover its lower windows, and every shelf is crowded with glass: bottle-green panes, clear discs, small lenses, and pieces of mirror wrapped in paper.`
+            `She reads Elias Quill's letter twice before looking at the fragments you carry.`
+            `"I silvered a lens for Last Light," she says. "The order came through a broker who called himself M. Derval. He paid in good coin and asked for a narrow alteration: one part of the lens was to throw its brightest line south-east, not along the charted channel."`
+            `She brings out a tracing of the old lantern plan. The altered bearing points towards a stretch of water used by wreckers, not towards the safe entrance.`
+            `"I did the work because I was told it was a correction to an old survey. I should have asked for the keeper's mark. I did not. The broker has since vanished, but he left a packet at Wreckers' Moon with the final payment. If you bring it here, I can give you the name on the account."`
+            choice
+                `"I'll find the packet. The keeper deserves the truth."`
+                    accept
+                `"You could give me the name now."`
+                    goto name
+                `"This is becoming more dangerous than glasswork."`
+                    defer
+                `"I will leave it to the harbour watch."`
+                    decline
+            label name
+            `Celeste folds the tracing along its old creases. "A name written on an account is not the same as a man caught with the money. The broker used a false one when he placed the order. The packet at Wreckers' Moon should contain the original mark and the date of payment. Without it, he will deny everything and say I made the whole tale up."`
+            choice
+                `"Then I'll bring back the packet."`
+                    accept
+                `"I will not chase a stranger for a piece of paper."`
+                    decline
+                `"Let me consider it."`
+                    defer
+    on accept
+        conversation
+            `Celeste gives you a copy of the lens bearing and wraps it around a brass rule. The paper has been marked with a fine red line.`
+            `"Do not use this as a sailing chart. It is only the direction the false beam was meant to indicate. The packet is held by a pilot at Wreckers' Moon, a man called Renaud. He has been paid to keep it dry and to ask no questions."`
+        log "Accepted Celeste Aubert's request to recover the original payment packet from Pilot Renaud at Wreckers' Moon."
+    on visit
+        conversation
+            `Pilot Renaud meets you on the lee side of the quay. He is old enough to move carefully but not so old that he has lost the habit of looking over his shoulder.`
+            `"Aubert sent you, then. I was told to hand this to a captain who could keep his own counsel." He gives you a narrow oilskin packet. "I did not know what the money was for. I knew the light was wrong, and I knew the ships that followed it did not come back."`
+            `He asks you not to mention his name until he has moved his family away from the island.`
+    on complete
+        conversation
+            `Celeste breaks the seal and finds a payment order bearing the initials of a merchant broker, O. Derval. Beneath the signature is a second mark: a black lantern drawn with its wick crossed out.`
+            `"That is enough to trace the account," she says. "The broker is dead, or he has changed his name. But the signal was not his alone. Someone at Last Light was paid to keep the false bearing in place."`
+            `She returns the original tide record to you. "Take this to Mara. The keeper must decide whether the old light should be restored exactly as it was, or whether the new channel should be marked for the small craft that use it."`
+        log "Recovered the original payment order for the altered Last Light beacon. The false light was part of a deliberate signal used by wreckers."

@@ -1,19 +1,20 @@
 mission "The Shipwrights of Port de Lune"
     name "The Shipwrights of Port de Lune"
-    description "Sail to Port de Lune and collect the plans from Master Shipwright Lenoir."
+    description "Sail to Port de Lune and ask Master Shipwright Lenoir about the new Company escort design."
     source "Crown's Fall"
     destination "Port de Lune"
-    lead "The harbourmaster passes you a note found among the cargo papers. “A broker in Crown’s Fall has been buying old ship plans and paying cash. Ask for Luc Vautrin. He has a message from the shipwrights at Port de Lune, who are being pressed into building gun decks for the Company. I do not know whether he is a fool or a Company man, but he may know who ordered the new hulls.”"
+    lead "The harbourmaster passes you a note found among the cargo papers. “A broker in Crown’s Fall has been buying old ship plans and paying cash. Ask for Luc Vautrin. The shipwrights at Port de Lune are uneasy about the new Company escort contract. They say the design is heavier than a convoy needs. Find out what has actually been ordered before anyone assumes the worst.”"
     reward 690
     speaker offer "Harbourmaster"
     speaker visit "Harbourmaster"
     speaker complete "Harbourmaster"
     to offer
         has "The Cane Wharf Raid: done"
+        expression since_mission('the_cane_wharf_raid') >= 120
     on offer
         conversation
-            `A broker named Luc Vautrin has sent word from Port de Lune. The shipwrights there have been forced to build gun decks for the Meridian Company.`
-            `They hid the plans for Ashcombe's new flagship inside a sailmaker's pattern book. The foreman will hand them over if you guarantee the workers safe passage.`
+            `A broker named Luc Vautrin has sent word from Port de Lune. The shipwrights have a contract to fit gun decks to the Meridian Company's new convoy escorts. The work is paid and lawful, but the yard foreman worries that the design is being enlarged beyond the contract.`
+            `They hid the plans for Ashcombe's flagship inside a sailmaker's pattern book. The foreman will hand over a copy if you guarantee safe passage for the workers who fear retaliation from private marines employed by the yard.`
             `The harbourmaster glances toward the quay before speaking again. "The posting tells you where to go. It does not tell you why I am asking."`
             choice
                 `"I will lend a hand. Tell me where to begin."`
@@ -23,14 +24,14 @@ mission "The Shipwrights of Port de Lune"
                 `"I will not put my crew between old enemies."`
                     goto decline_job
             label more_details
-                `The harbourmaster leans closer and speaks plainly. "The plans show a broadside twice as heavy as Vane's old ship. They also reveal a weakness in the stern galleries."`
+                `The harbourmaster leans closer. "The broadside is heavy, but the Company says it is meant to deter another Vane and protect the convoy lanes. The foreman is not certain who will command the vessel or whether the island councils will have any say in where it sails."`
                 choice
                     `"Then you have my word. I will see it through."`
                         goto accept_job
                     `"Then we part here. Fair winds."`
                         goto decline_job
             label accept_job
-                `The island council pays for the workers' passage. “No one should have to build the chain that binds them,” the speaker says.`
+                `The island council pays for the workers' passage. Lenoir asks that the design be judged fairly: “A strong escort can keep grain afloat and pirates cautious. But the people who live beneath its guns deserve to know who may give the order to fire.”`
                 accept
             label decline_job
                 `The harbourmaster replaces the papers in the ledger. "No matter. I will find a vessel with room in its schedule."`
@@ -39,8 +40,8 @@ mission "The Shipwrights of Port de Lune"
         log "Accepted The Shipwrights of Port de Lune. Sail to Port de Lune and collect the plans from Master Shipwright Lenoir."
     on visit
         conversation
-            `Lenoir gives you the plans and points to Santa Isabela, where Ashcombe is testing the new flagship.`
+            `Lenoir gives you the plans and points to Santa Isabela, where Ashcombe is testing the new flagship. He asks you to record the ship's capabilities accurately, not to call every armed escort a war of conquest.`
     on complete
         conversation
-            `The flagship is called the Meridian Star.`
+            `The flagship is called the Meridian Star, a vessel designed to make the Company's convoy promise credible across the full trade route.`
         log "Completed The Shipwrights of Port de Lune. Received 690 gold. The flagship is called the Meridian Star."

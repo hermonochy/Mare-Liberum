@@ -1,0 +1,40 @@
+mission "The Cost of the Line"
+    category "main"
+    name "The Cost of the Line"
+    description "Carry medical stores and the contractors' testimony to Mermaid's Rest, where the injured crews are being treated."
+    source "Stormhaven"
+    destination "Mermaid's Rest"
+    reward 870
+    speaker offer "Harbourmaster Fen"
+    speaker visit "Doctor Maren Vale"
+    speaker complete "Doctor Maren Vale"
+    to offer
+        has "The Outer Patrol: done"
+        expression since_mission('the_outer_patrol') >= 180
+    on offer
+        conversation
+            `Stormhaven's infirmary is full. The patrol brought in wounded convoy sailors and two men from the contractor ships. The Company has sent a medical chest, but the surgeon at Mermaid's Rest needs more bandages and clean water.`
+            `Fen hands you a list of names. "The new rules are worth little if they apply only to the men who lost. Take the stores and these statements to Doctor Vale. She is treating both crews. Let the people who were hurt tell the council what happened."`
+            choice
+                `"I will carry the stores and statements."`
+                    accept
+                `"Are the contractors being held under guard?"`
+                    goto details
+                `"I cannot take this voyage."`
+                    close
+            label details
+                `"They are under a watch, but not in chains," Fen says. "They have been promised a hearing. Their crews are not to be punished for the captain's decision. That order came from Danforth himself."`
+                choice
+                    `"Then I will make the delivery."`
+                        accept
+                    `"I must decline."`
+                        close
+    on accept
+        log "Carrying medical stores and crew testimony to the infirmary at Mermaid's Rest."
+    on visit
+        conversation
+            `Doctor Vale checks the medicine and places the testimony beside the patient register. One contractor's gunner is a boy of seventeen. The convoy's carpenter is older than the harbourmaster and has lost two fingers.`
+            `"They will not agree about the battle," Vale says. "But both were hurt by an arrangement in which no one knew whose orders were lawful. That is something the council can change."`
+    on complete
+        conversation
+            `Vale signs the receipt and gives you a letter for the Port Royal council. "Ask them to keep the medical account open. A charter should count the cost of keeping people alive, not only the cost of keeping a ship afloat."`

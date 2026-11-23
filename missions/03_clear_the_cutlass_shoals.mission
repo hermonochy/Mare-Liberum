@@ -13,10 +13,12 @@ mission "Clear the Cutlass Shoals"
     speaker complete "Don Rafael, Captain of the Watch"
     to offer
         has "Black Sails at Dawn: done"
+        expression jobs >= 2 and since_mission('black_sails_at_dawn') >= 240
     on offer
         conversation
             `A naval officer in a faded blue coat waits beside the harbour guns. He introduces himself as Don Rafael, commander of the watch. A chart on the table shows the Cutlass Shoals, with two fresh black crosses marking recent attacks.`
-            `"Vane's ships have scattered, but two of his captains are still preying on merchantmen. The Red Gull and the Sea Viper are cruising the Cutlass Shoals, marked on this chart. Sink them, then bring your report to Tortuga. The harbour will pay for every pirate flag you send to the bottom."`
+            `"Two vessels identified as the Red Gull and the Sea Viper have attacked merchant traffic near the Cutlass Shoals. The reports are credible, but I have not seen the ships myself. I want them stopped and their papers recovered if possible. Bring your report to Tortuga; we will decide what the evidence says before making accusations."`
+            `Rafael gestures to two naval vessels waiting beyond the harbour mouth. "You are new to our watch, and I will not ask you to face two raiders alone. The brigantine HMS Resolute and the schooner HMS Swift will sail as an independent patrol under Lieutenant Álvarez. They will engage the two marked ships and coordinate with you, but they remain under naval orders. Bring them home if you can; their crews have families in this port."`
             choice
                 `"I'll hunt them down. Ready the guns."`
                     goto accept_job
@@ -25,14 +27,14 @@ mission "Clear the Cutlass Shoals"
                 `"I've done enough fighting for one lifetime."`
                     goto decline_job
             label details
-                `Rafael taps the chart. "The Red Gull favours the western shoals. The Sea Viper prowls east of the reefs. They fight with broadsides, so don't give them your flank unless your own guns are loaded. Close the range, turn your side to them, and let fly."`
+                `Rafael taps the chart. "The Red Gull favours the western shoals. The Sea Viper prowls east of the reefs. They fight with broadsides, so don't give them your flank unless your own guns are loaded. The Resolute can take a great deal of punishment, while the Swift is best used to harry a ship that turns away. Close the range with them, turn your side to the enemy, and let fly."`
                 choice
                     `"I'll send both to the bottom."`
                         goto accept_job
                     `"Not my fight."`
                         goto decline_job
             label accept_job
-                `Rafael hands you a small brass token. "Show this to the quartermaster when the work is done. May the saints keep your powder dry."`
+                `Rafael hands you a small brass token. "Show this to the quartermaster when you return. It identifies you as the civilian captain assigned to the patrol. It is not a naval commission, and it carries no authority beyond this operation."`
                 accept
             label decline_job
                 `Rafael nods without argument. "Then I'll find another captain. Keep your eyes on the horizon."`
@@ -44,5 +46,5 @@ mission "Clear the Cutlass Shoals"
             `You come alongside in Tortuga with the smoke of the battle still hanging over the shoals. The Red Gull and the Sea Viper are both gone, and Don Rafael is waiting at the quay to hear your report.`
     on complete
         conversation
-            `A harbour gun fires a salute as word spreads that both pirate ships have gone down. Don Rafael meets you on the quay with a heavy purse. "The merchants can sail again. Tortuga is in your debt, captain. Your name will travel farther than these islands."`
+            `A harbour gun gives one measured report as the patrol returns. Don Rafael studies the recovered papers before he speaks. "You did what the orders required, and Lieutenant Álvarez has confirmed your report. That is a useful beginning. It does not make us friends, and I will not ask you to take my word for anything. There are ordinary matters still to settle before I ask you to carry anything important."`
         log "Sank two pirate ships around the Cutlass Shoals and cleared the merchant route."

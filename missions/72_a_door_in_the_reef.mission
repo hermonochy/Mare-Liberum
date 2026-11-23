@@ -9,6 +9,7 @@ mission "A Door in the Reef"
     speaker complete "Doctor Inez Salvatierra"
     to offer
         has "The Battle of Lantern Passage: done"
+        expression since_mission('the_battle_of_lantern_passage') >= 120
     on offer
         conversation
             `Doctor Inez places the tideglass in a padded case. It catches the light whenever the moon shifts above the reef, and the old notes say the current opens a passage only briefly.`

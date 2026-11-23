@@ -10,10 +10,11 @@ mission "The Soundings of San Telmo"
     speaker complete "Captain Ines Calderon"
     to offer
         has "The Long Blue Road: done"
+        expression since_mission('the_long_blue_road') >= 150
     on offer
         conversation
-            `The magistrate needs proof that the Company is preparing to close the western convoy route.`
-            `A pilot at San Telmo has found new buoys laid across the old passage. Some are false markers intended to drive ships toward hidden guns.`
+            `The magistrate needs to know whether the new Company convoy route is being marked for safety alone, or whether its rules will exclude independent pilots.`
+            `A pilot at San Telmo has found new buoys across the old passage. The Company says they mark the deep-water channel used by its rescue launches and insured convoys. Several buoys have been moved, however, and ships following them would be driven toward shoals. No one yet knows whether it is a survey error or deliberate tampering.`
             `Calderon rests a hand on the table. "There is more to this than the order itself. Ask what concerns you."`
             choice
                 `"Let us see where this trail leads. I am in."`
@@ -23,14 +24,14 @@ mission "The Soundings of San Telmo"
                 `"I cannot spare the risk or the men."`
                     goto decline_job
             label more_details
-                `Captain Ines Calderon leans closer and speaks plainly. "You must carry the magistrate's warrant and compare the pilot's soundings with the official sea chart."`
+                `Captain Ines Calderon leans closer. "Carry the magistrate's warrant and compare the pilot's soundings with the official chart. The Company has spent good money on these markers; if they are wrong, we must know whether the mistake is in the survey or in whoever moved them."`
                 choice
                     `"Then I will see it done. No more delays."`
                         goto accept_job
                     `"I will not be persuaded. Farewell."`
                         goto decline_job
             label accept_job
-                `Ortez seals the warrant with red wax. “A false buoy can sink more ships than a broadside. Find the truth before the next convoy sails.”`
+                `Ortez seals the warrant with red wax. “A misplaced buoy can sink a fishing boat or a convoy alike. Find the truth before the next ships trust it.”`
                 accept
             label decline_job
                 `Calderon turns back to the table. "Very well. I will not put your crew in danger against your judgment."`
@@ -39,7 +40,7 @@ mission "The Soundings of San Telmo"
         log "Accepted The Soundings of San Telmo. Sail to San Telmo and collect the pilot's new chart from Captain Ines Calderon."
     on visit
         conversation
-            `Captain Calderon shows you the false markers and a list of Company gunboats stationed behind the reefs.`
+            `Captain Calderon shows you the displaced markers. Company gunboats are stationed behind the reefs to protect the survey crew and the new channel, but Calderon cannot tell whether they have been ordered to enforce a closed passage or simply to guard the work.`
     on complete
         conversation
             `The soundings reveal a hidden anchorage near Mariner's Rest.`

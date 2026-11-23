@@ -9,6 +9,7 @@ mission "A Sea Worth Keeping"
     speaker complete "Commodore Anne Bonny"
     to offer
         has "The Crown's True Owner: done"
+        expression since_mission('the_crown_s_true_owner') >= 120
     on offer
         conversation
             `The council's compact is ready to be carried home. The secret of the drowned kingdom is no longer held by one archive or one captain, but the islands must still agree how much to share.`

@@ -9,6 +9,7 @@ mission "The Company Beneath the Sand"
     speaker complete "Mapmaker Jules Ardent"
     to offer
         has "The Captain's Other Journal: done"
+        expression since_mission('the_captain_s_other_journal') >= 120
     on offer
         conversation
             `The mapmaker's name has been struck from the syndicate's papers. Jules Ardent is being held at Sugarhook, while the men financing the search keep their own names out of the ledgers.`

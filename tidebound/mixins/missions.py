@@ -150,7 +150,101 @@ class MissionMixin:
             return x, y
         return None
 
+    def mission_support_roster(self, mission):
+        rosters = {
+            "Clear the Cutlass Shoals": [
+                ("HMS Resolute", "Brigantine"),
+                ("HMS Swift", "Schooner"),
+            ],
+            "The Gallows Tide": [
+                ("Marta's Mercy", "Brigantine"),
+                ("The Free Wind", "Brig"),
+                ("Peregrine", "Schooner"),
+            ],
+            "The Black Fleet Rises": [
+                ("Bonny's Resolve", "Corvette"),
+                ("The Fortune", "Brig"),
+                ("The Sea Flower", "Brigantine"),
+            ],
+            "The Last Broadside": [
+                ("Bonny's Resolve", "Corvette"),
+                ("The Resolute", "Frigate"),
+                ("The Fortune", "Brig"),
+                ("The Free Wind", "Brigantine"),
+            ],
+        }
+        if mission.category != "main" or mission.objective_type != "kills":
+            return []
+        if mission.name in rosters:
+            return rosters[mission.name]
+        target_count = max(1, int(mission.objective_count))
+        reward = int(mission.reward)
+        if reward < 800:
+            support_count = min(3, max(2, target_count))
+            ship_types = ["Brigantine", "Schooner", "Brig"]
+        elif reward < 1200:
+            support_count = min(4, max(3, target_count))
+            ship_types = ["Brig", "Brigantine", "Corvette", "Schooner"]
+        elif reward < 1600:
+            support_count = min(5, max(3, target_count))
+            ship_types = ["Corvette", "Brig", "Frigate", "Brigantine", "Schooner"]
+        else:
+            support_count = min(6, max(3, target_count + 1))
+            ship_types = ["Frigate", "Corvette", "Brig", "Brigantine", "Schooner", "Corvette"]
+        return [("", ship_types[index]) for index in range(support_count)]
+
+    def spawn_mission_support_fleet(self, mission):
+        roster = self.mission_support_roster(mission)
+        if not roster or any(getattr(ship, "mission_support_for", "") == mission.mission_id for ship in self.fleet):
+            return []
+        original_count = len(self.fleet)
+        total_count = original_count + len(roster)
+        spawned = []
+        for offset, (name, ship_type) in enumerate(roster):
+            if not name or name in self.used_ship_names:
+                name = generate_ship_name(self.rng, self.used_ship_names)
+            self.used_ship_names.add(name)
+            stats = SHIP_CLASSES[ship_type]
+            quality = roll_ship_quality(self.rng)
+            maximum_hull = max(1, int(round(stats["hull"] * ship_hull_quality(quality))))
+            hull = max(1, int(round(maximum_hull * 0.90)))
+            x, y = self.fleet_formation_target(original_count + offset, total_count, "follow")
+            safe_position = self.find_safe_water_position(
+                x, y, clearance=SHIP_COLLISION_RADII.get(ship_type, 32.0) + 24.0
+            ) if hasattr(self, "find_safe_water_position") else None
+            if safe_position:
+                x, y = safe_position
+            support = FleetShip(
+                name, ship_type, x, y, self.ship_heading, hull, maximum_hull,
+                quality=quality,
+            )
+            support.mission_support_for = mission.mission_id
+            support.customisation["cannon_type"] = roll_npc_cannon_type(self.rng, ship_type, "naval patrol")
+            support.cannon_loadout = default_cannon_loadout(
+                ship_type, support.customisation["cannon_type"], support.upgrades.get("cannons", 0)
+            )
+            support.anchor_x = x
+            support.anchor_y = y
+            support.cooldown = self.rng.uniform(0.5, 1.2)
+            self.fleet.append(support)
+            spawned.append(support)
+        if spawned:
+            names = ", ".join(ship.name for ship in spawned)
+            self.add_journal(f"Allied naval support assigned for {mission.name}: {names}. These ships will engage the mission's marked enemy vessels independently of your fleet orders.")
+            self.toast_message(f"ALLIED SUPPORT JOINED: {names}", 6.0)
+        return spawned
+
+    def remove_mission_support_fleet(self, mission_id):
+        departing = [ship for ship in self.fleet if getattr(ship, "mission_support_for", "") == mission_id]
+        if not departing:
+            return
+        for ship in departing:
+            self.fleet.remove(ship)
+        self.add_journal(f"The allied squadron assigned to {mission_id} has returned to its own station.")
+        self.toast_message("The allied squadron is released from the operation.", 4.0)
+
     def spawn_mission_fleet(self, mission):
+        self.spawn_mission_support_fleet(mission)
         existing = [
             pirate for pirate in self.pirates
             if not pirate.dead and pirate.mission_id == mission.mission_id and pirate.objective_target
@@ -291,12 +385,17 @@ class MissionMixin:
         story_target = self.mission_navigation_target()
         if story_target:
             return story_target
+        treasure_target = self.treasure_navigation_target()
+        if treasure_target:
+            return treasure_target
         candidates = []
         for job in getattr(self, "active_day_jobs", []):
-            if job.stage == "rescue" and not job.rescued and job.target_x is not None and job.target_y is not None:
-                x, y = job.target_x, job.target_y
-                label = f"Rescue · {job.destination}"
-                kind = "rescue"
+            target_position = self.day_job_target_position(job) if job.kind in {"rescue", "bounty", "survey", "salvage"} else None
+            if target_position and job.stage in {"rescue", "hunt", "survey", "salvage"}:
+                x, y = target_position
+                label_prefix = {"bounty": "Bounty", "rescue": "Rescue", "survey": "Survey", "salvage": "Salvage"}[job.kind]
+                label = f"{label_prefix} · {job.target_name or job.destination}"
+                kind = job.kind
             else:
                 port = self.ports_by_name.get(job.destination)
                 if port is None:
@@ -634,6 +733,7 @@ class MissionMixin:
             return False
         if self.mission_state(mission) != "active":
             return False
+        self.remove_mission_support_fleet(mission.mission_id)
         self.mission_states[mission.mission_id] = "available" if getattr(mission, "category", "main") == "intro" else "failed"
         self.active_mission_id = None
         self.mission_kills = 0
@@ -651,6 +751,7 @@ class MissionMixin:
         mission = self.active_mission()
         if mission is None:
             return None
+        self.remove_mission_support_fleet(mission.mission_id)
         self.mission_states[mission.mission_id] = "available" if getattr(mission, "category", "main") == "intro" else "failed"
         self.active_mission_id = None
         self.mission_kills = 0
@@ -715,14 +816,17 @@ class MissionMixin:
                 self.mission_states[mission.mission_id] = "failed"
 
     def complete_mission(self, mission):
+        self.remove_mission_support_fleet(mission.mission_id)
         self.reward_mission_diplomacy(mission)
+        self.world_flags[f"mission_completed_at:{mission.mission_id}"] = float(self.world_time)
         self.mission_states[mission.mission_id] = "available" if getattr(mission, "repeatable", False) else "done"
         self.gold += mission.reward
         self.add_journal(f"Completed {mission.name}. Received {mission.reward} gold.")
         self.mission_result_title = mission.name
         self.mission_result_reward = mission.reward
-        self.mission_result_timer = 15.0
-        self.toast_message(f"VOYAGE COMPLETE: {mission.name}  •  +{mission.reward} gold", 8.0)
+        self.mission_result_timer = 0.0
+        self.mission_result_open = True
+        self.toast_message(f"MISSION COMPLETE: {mission.name}  •  +{mission.reward:,} gold", 10.0)
         self.active_mission_id = None
         self.mission_kills = 0
         self.mission_waypoint_index = 0
@@ -783,9 +887,11 @@ class MissionMixin:
     def register_pirate_sunk(self, pirate, by_player=False):
         if by_player:
             self.record_player_sunk_pirate(pirate)
-        self.gold += 65
-        self.add_journal(f"Sank {pirate.name}. Salvaged 65 gold from the wreckage.")
-        self.toast_message(f"{pirate.name} is going down! +65 gold", 3.6)
+            if not getattr(pirate, "objective_target", False) and not getattr(pirate, "event_id", ""):
+                self.gold += 65
+                self.add_journal(f"Sank {pirate.name}. Salvaged 65 gold from the wreckage.")
+                self.toast_message(f"{pirate.name} is going down! +65 gold", 3.6)
+        self.settle_day_job_bounty(pirate, by_player)
         mission = self.active_mission()
         if (
             mission
@@ -824,6 +930,8 @@ class MissionMixin:
         self.last_docked_port_slot = slot
         self.docked_port = port.name
         self.last_docked_port = port.name
+        if hasattr(self, "refresh_day_job_board_on_docking"):
+            self.refresh_day_job_board_on_docking(port.name)
         if hasattr(self, "set_world_flag"):
             self.set_world_flag(f"visited_port:{port.name}", True)
             visit_key = f"port_visits:{port.name}"

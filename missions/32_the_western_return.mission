@@ -10,10 +10,11 @@ mission "The Western Return"
     speaker complete "Commodore Anne Bonny"
     to offer
         has "The Storm Line: done"
+        expression since_mission('the_storm_line') >= 120
     on offer
         conversation
-            `The free captains have called a council at Port Royal to plan the pursuit of Ashcombe.`
-            `The Meridian Star sails west across open water. Its stores are low, but it remains faster and better armed than most ships in the islands.`
+            `The free captains have called a council at Port Royal to plan the pursuit of Ashcombe and decide what terms to offer the Company crews who stand down.`
+            `The Meridian Star sails west across open water. Its stores are low, but it remains faster and better armed than most ships in the islands. Its convoy stores have also supplied several remote rescue stations, which the councils do not want to lose in the coming settlement.`
             `Bonny rests two fingers on the chart. "There is a reason I have not put all of this in the public notice. Ask, and I will tell you what I can."`
             choice
                 `"I will hear the whole story, then take the work."`
@@ -23,7 +24,7 @@ mission "The Western Return"
                 `"There are limits to what I will take on. This is one."`
                     goto decline_job
             label more_details
-                `Commodore Anne Bonny leans closer and speaks plainly. "Bring the patrol schedule and the deserters' testimony to Commodore Bonny. She will decide where the free fleet should intercept Ashcombe."`
+                `Commodore Anne Bonny leans closer. "Bring the patrol schedule and the deserters' testimony to the council. We must stop Ashcombe from imposing a settlement by force, but we must also decide how to keep the lights, pilots, and rescue boats running when the shooting ends."`
                 choice
                     `"You can rely on me. I will start at once."`
                         goto accept_job
@@ -39,7 +40,7 @@ mission "The Western Return"
         log "Accepted The Western Return. Sail back to Port Royal and deliver the Outer Antilles reports to Commodore Bonny."
     on visit
         conversation
-            `Bonny gathers the captains. Ashcombe is heading toward the Leeward Expanse to meet a fleet of hired ships.`
+            `Bonny gathers the captains. Ashcombe is heading toward the Leeward Expanse to meet a fleet of hired ships. The council agrees that any who surrender will be offered safe conduct and a hearing, provided they lay down their arms.`
     on complete
         conversation
             `The pursuit will cross the open sea, away from the safety of the old ports.`

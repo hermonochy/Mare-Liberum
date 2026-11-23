@@ -1,0 +1,33 @@
+mission "The Terms of the Sea"
+    category "ambient"
+    ambient true
+    offer_at "port"
+    source "Tortuga"
+    repeatable false
+    cooldown 360
+    priority 30
+    offer_expression "docked and docked_port == 'Tortuga' and mission('The Last Broadside') == 'done' and jobs >= 5 and time >= 7200 and flag('campaign_choice_made') == false"
+    speaker offer "Marta Bell"
+    on offer
+        conversation
+            `The Broken Mast is quiet enough to hear the harbour chain move. Marta has asked you to come upstairs, where Commodore Anne Bonny is speaking with a woman in a plain blue coat. The woman has no armed escort, only a clerk carrying two thick account books.`
+            `"Commissioner Elara Voss," Marta says. "She manages the Meridian Company's western ports. She has asked to speak before anyone decides what the islands should become."`
+            `Voss waits until Bonny has finished pouring the tea. "I know what the Company looks like from a fishing quay. A tariff collected by men with muskets. A pilot station that charges a boatman more than he earns in a week. I will not ask you to pretend those things have been handled well."`
+            `She opens one of her books. "But the Company did not begin as a fleet looking for islands to own. It began because merchant captains could not insure a passage, ports could not afford lights or pilots, and every island hired its own guns. A convoy with no common rules is not freedom to the families waiting for flour that never arrives. We made a system that can move food, repair ships, and keep a channel open through a storm. There are people alive because those routes were funded."`
+            `Bonny answers without raising her voice. "And there are people paying for those lights who never agreed to the price. A patrol that protects a merchant may also seize a fisherman's boat. A rule made in a counting house is still a rule imposed on people who cannot appeal it."`
+            `Voss nods. "That is why I am here. I believe the islands need common standards, dependable convoy protection, and a treasury large enough to maintain them. I do not believe a single office should be able to set every fee or send armed collectors without answering to the ports. If the Company is to remain, it must be made answerable."`
+            `Marta looks to you. "You have carried messages for us and for the watch. You have seen the accounts and the people who pay them. We will not ask you to choose on the strength of one conversation. But the next work will take you further into the dispute, and it is better to be honest about that now."`
+            choice
+                `"I will stand with the free captains. The ports should govern themselves, under a code they choose."`
+                    set_flag "campaign_choice_made" true
+                    set_flag "campaign_side_freedom" true
+                    accept
+                `"I will work with Voss for a regulated Compact, with local representation and common protection."`
+                    set_flag "campaign_choice_made" true
+                    set_flag "campaign_side_compact" true
+                    accept
+                `"I have heard both arguments. I need time before I choose."`
+                    defer
+    on defer
+        conversation
+            `Marta does not press you. "Then keep your ship out of their quarrels for a while. The question will still be here when you are ready."`

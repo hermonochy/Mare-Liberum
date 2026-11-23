@@ -9,6 +9,7 @@ mission "A Name Scratched in Brass"
     speaker complete "Archivist Celia Rojas"
     to offer
         has "The Last Pilot of the Crown: done"
+        expression since_mission('the_last_pilot_of_the_crown') >= 120
     on offer
         conversation
             `Archivist Celia Rojas has placed the brass token beneath a magnifying lens. The private seal scratched into its rim is faint, but she recognises the pattern.`

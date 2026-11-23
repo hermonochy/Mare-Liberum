@@ -9,10 +9,11 @@ mission "The Edge of the Chart"
     speaker complete "Commodore Anne Bonny"
     to offer
         has "The Meridian Star: done"
+        expression since_mission('the_meridian_star') >= 120
     on offer
         conversation
             `Captain Calderon has found a fresh chart leading beyond the Spanish Main to the Outer Antilles.`
-            `The chart shows remote islands where the Company has established a private repair station. The waters are poorly sounded and currents are strong.`
+            `The chart shows remote islands where the Company has established a repair station for convoy vessels and rescue launches. The station keeps ships from making a dangerous return passage for every repair, but local traders say its docks are reserved for Company vessels.`
             `Bonny folds her arms beside the chart. "If you mean to take this on, you should know what lies behind the simple version."`
             choice
                 `"You have my attention. What needs doing first?"`
@@ -22,7 +23,7 @@ mission "The Edge of the Chart"
                 `"I have no wish to become a pawn in someone else's quarrel."`
                     goto decline_job
             label more_details
-                `Commodore Anne Bonny leans closer and speaks plainly. "A navigator at Mermaid's Rest has crossed the passage before. He can guide you through the shoals and explain why the Company chose this strategically placed base just beyond the main Spanish Main trade lane."`
+                `Commodore Anne Bonny leans closer. "A navigator at Mermaid's Rest has crossed the passage before. She can guide you through the shoals and explain what the repair station provides. Ask, too, why the local boats cannot use a dock built in their own waters."`
                 choice
                     `"All right. I will follow the evidence."`
                         goto accept_job
@@ -38,7 +39,7 @@ mission "The Edge of the Chart"
         log "Accepted The Edge of the Chart. Carry Calderon's chart to Navigator Ysabel at Mermaid's Rest."
     on visit
         conversation
-            `Ysabel reveals a hidden route through the Outer Antilles and reports that Company agents have been buying every repair yard in the chain.`
+            `Ysabel reveals a safe route through the Outer Antilles. She says the repair station keeps convoy vessels seaworthy through the storm season, but its exclusive contract has forced local fishing boats to travel twice as far for even simple repairs. The issue is not the station's existence, but who may use it and at what price.`
     on complete
         conversation
             `Stormhaven is the next harbour on the route.`

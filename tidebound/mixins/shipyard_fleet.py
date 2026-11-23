@@ -2,6 +2,10 @@ from ..common import *
 
 
 class ShipyardFleetMixin:
+    def personal_fleet_entries(self):
+        return [(index, ship) for index, ship in enumerate(self.fleet)
+                if not getattr(ship, "mission_support_for", "")]
+
     def player_ship_stats(self):
         stats = dict(SHIP_CLASSES[self.current_ship])
         fitting_effects = ship_customisation_effects(getattr(self, "ship_customisation", None))
@@ -188,7 +192,7 @@ class ShipyardFleetMixin:
                 ("rigging", "Escort rigging", "Improves cruising speed and formation keeping."),
                 ("rudder", "Escort rudder", "Improves turning and manoeuvring in battle."),
             ]
-            for escort_index, escort in enumerate(self.fleet):
+            for escort_index, escort in self.personal_fleet_entries():
                 levels = getattr(escort, "upgrades", None) or {"hull": 0, "cannons": 0, "rigging": 0, "rudder": 0}
                 for upgrade_key, title, detail in escort_refits:
                     limit = ship_upgrade_limit(escort.ship_type, upgrade_key)
@@ -201,8 +205,8 @@ class ShipyardFleetMixin:
                              else f"{escort.name}: {title} — maximum fit reached")
                     items.append({"label": label, "detail": f"{detail} Current level: {level}/{limit}.",
                                   "action": action, "key": f"{escort_index}:{upgrade_key}", "cost": cost})
-            if not self.fleet:
-                items.append({"label": "No escorts in your fleet", "detail": "Hire ships on the Fleet page before fitting them.", "action": "none", "key": ""})
+            if not self.personal_fleet_entries():
+                items.append({"label": "No personal escorts in your fleet", "detail": "Hire ships on the Fleet page before fitting them. Allied mission vessels cannot be refitted.", "action": "none", "key": ""})
         elif self.shipyard_tab == 4:
             flagship_missing = max(0, self.player_max_hull - self.player_hull)
             flagship_cost = flagship_missing * 2
@@ -211,7 +215,7 @@ class ShipyardFleetMixin:
                 "detail": f"Restore your flagship to full hull. Current condition: {self.player_hull}/{self.player_max_hull}.",
                 "action": "repair_flagship", "key": "",
             })
-            fleet_missing = sum(max(0, escort.max_hull - escort.hull) for escort in self.fleet)
+            fleet_missing = sum(max(0, escort.max_hull - escort.hull) for _, escort in self.personal_fleet_entries())
             fleet_cost = fleet_missing * 2
             items.append({
                 "label": f"Repair all escorts  —  {fleet_cost} gold",
@@ -387,13 +391,14 @@ class ShipyardFleetMixin:
             else:
                 self.toast_message(f"Repairs cost {format_gold(cost)} gold. You have {format_gold(self.gold)}.", 3.0)
         elif action == "repair_fleet":
-            missing = sum(max(0, escort.max_hull - escort.hull) for escort in self.fleet)
+            personal_fleet = [escort for _, escort in self.personal_fleet_entries()]
+            missing = sum(max(0, escort.max_hull - escort.hull) for escort in personal_fleet)
             cost = missing * 2
             if missing == 0:
                 self.toast_message("Your escorts are already shipshape.", 2.5)
             elif self.gold >= cost:
                 self.gold -= cost
-                for escort in self.fleet:
+                for escort in personal_fleet:
                     escort.hull = escort.max_hull
                 self.toast_message(f"Fleet repaired. {cost} gold paid.", 3.0)
             else:
@@ -417,10 +422,10 @@ class ShipyardFleetMixin:
         if order not in order_names:
             return
         self.fleet_order = order
-        for escort in self.fleet:
+        for _, escort in self.personal_fleet_entries():
             escort.anchor_x = escort.x
             escort.anchor_y = escort.y
-        if self.fleet:
+        if self.personal_fleet_entries():
             self.toast_message(f"Fleet orders: {order_names[order]}.", 3.2)
         else:
             self.toast_message(f"Orders set: {order_names[order]}. They will apply when you hire escorts.", 3.2)
@@ -500,10 +505,25 @@ class ShipyardFleetMixin:
             if escort.hull <= 0:
                 continue
             escort.cooldown = max(0.0, escort.cooldown - dt)
+            support_mission_id = getattr(escort, "mission_support_for", "")
+            mission_support = bool(support_mission_id and self.active_mission_id == support_mission_id)
             target_pirate = None
             target_score = float("inf")
-            engage_radius = 1600.0 if self.fleet_order == "fight" else (980.0 if self.fleet_order == "follow" else 660.0)
-            if self.fleet_order != "hold_fire":
+            engage_radius = 2300.0 if mission_support else (1600.0 if self.fleet_order == "fight" else (980.0 if self.fleet_order == "follow" else 660.0))
+            if mission_support:
+                mission_targets = [
+                    pirate for pirate in nearby_pirates
+                    if pirate.objective_target and pirate.mission_id == support_mission_id
+                ]
+                for pirate in mission_targets:
+                    distance = math.hypot(pirate.x - escort.x, pirate.y - escort.y)
+                    if distance > engage_radius:
+                        continue
+                    score = distance + target_load.get(pirate.name, 0) * 310.0
+                    if score < target_score:
+                        target_score = score
+                        target_pirate = pirate
+            elif self.fleet_order != "hold_fire":
                 for pirate in nearby_pirates:
                     distance = math.hypot(pirate.x - escort.x, pirate.y - escort.y)
                     if distance > engage_radius:
@@ -523,7 +543,7 @@ class ShipyardFleetMixin:
                 target_load[target_pirate.name] = target_load.get(target_pirate.name, 0) + 1
 
             escort_rudder = (getattr(escort, "upgrades", {}) or {}).get("rudder", 0)
-            if self.fleet_order == "fight" and target_pirate:
+            if (mission_support or self.fleet_order == "fight") and target_pirate:
                 if enemy_distance > 455.0:
                     self.steer_escort_toward(
                         escort, target_pirate.x, target_pirate.y, dt,
@@ -557,7 +577,8 @@ class ShipyardFleetMixin:
             escort_upgrades = getattr(escort, "upgrades", {}) or {}
             customisation_effects = ship_customisation_effects(getattr(escort, "customisation", None))
             quality = normalise_ship_quality(getattr(escort, "quality", None))
-            max_speed = SHIP_CLASSES[escort.ship_type]["speed"] * customisation_effects["speed"] * quality["maintenance"] * 0.68 * (1.0 + escort_upgrades.get("rigging", 0) * ESCORT_RIGGING_SPEED_PER_LEVEL)
+            formation_speed = 0.84 if mission_support else 0.68
+            max_speed = SHIP_CLASSES[escort.ship_type]["speed"] * customisation_effects["speed"] * quality["maintenance"] * formation_speed * (1.0 + escort_upgrades.get("rigging", 0) * ESCORT_RIGGING_SPEED_PER_LEVEL)
             if speed > max_speed:
                 escort.vx *= max_speed / speed
                 escort.vy *= max_speed / speed
@@ -606,7 +627,11 @@ class ShipyardFleetMixin:
             vx = firing_direction[0] * profile["speed"] + escort.vx * 0.14
             vy = firing_direction[1] * profile["speed"] + escort.vy * 0.14
             damage = profile["damage"] * ship_damage_quality(quality)
-            self.projectiles.append(Cannonball(x, y, vx, vy, profile["life"], "fleet", damage=damage))
+            self.projectiles.append(Cannonball(
+                x, y, vx, vy, profile["life"],
+                "mission_support" if getattr(escort, "mission_support_for", "") else "fleet",
+                damage=damage,
+            ))
             self.spawn_cannon_smoke(x, y, firing_direction[0], firing_direction[1], amount=1)
             self.apply_cannon_recoil(escort, firing_direction[0], firing_direction[1], 8.0)
         else:
@@ -630,7 +655,11 @@ class ShipyardFleetMixin:
                 vx = math.cos(projectile_angle) * profile["speed"] + escort.vx * 0.14
                 vy = math.sin(projectile_angle) * profile["speed"] + escort.vy * 0.14
                 damage = profile["damage"] * ship_damage_quality(quality)
-                self.projectiles.append(Cannonball(x, y, vx, vy, profile["life"], "fleet", damage=damage))
+                self.projectiles.append(Cannonball(
+                x, y, vx, vy, profile["life"],
+                "mission_support" if getattr(escort, "mission_support_for", "") else "fleet",
+                damage=damage,
+            ))
                 self.spawn_cannon_smoke(x, y, broadside[0], broadside[1], amount=1)
             self.apply_cannon_recoil(escort, broadside[0], broadside[1], 8.0)
         if not fired_profiles:

@@ -9,6 +9,7 @@ mission "The Drowned Crown Coordinates"
     speaker complete "Doctor Inez Salvatierra"
     to offer
         has "The King's Unwritten Order: done"
+        expression since_mission('the_king_s_unwritten_order') >= 120
     on offer
         conversation
             `Doctor Inez has set the tideglass beside the old register. Its markings shift as the water level changes, and a set of coordinates is beginning to emerge.`

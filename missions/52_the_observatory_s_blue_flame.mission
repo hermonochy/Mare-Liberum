@@ -9,6 +9,7 @@ mission "The Observatory's Blue Flame"
     speaker complete "Keeper Orlan"
     to offer
         has "A Chart Beneath the Bell: done"
+        expression since_mission('a_chart_beneath_the_bell') >= 120
     on offer
         conversation
             `The observatory's brass instruments are laid out beneath a shuttered window. The blue lights have been seen again, and Keeper Orlan has set the recovered token beside the old sighting records.`

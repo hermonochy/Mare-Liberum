@@ -197,6 +197,8 @@ class SaveLoadMixin:
                     port_name: [asdict(job) for job in jobs]
                     for port_name, jobs in self.day_job_offers.items()
                 },
+                "refresh_timer": float(getattr(self, "day_job_refresh_timer", 38.0)),
+                "pending_changes": dict(getattr(self, "day_job_pending_changes", {})),
             },
             "world": {
                 "reinforcement_number": self.reinforcement_number,
@@ -321,6 +323,7 @@ class SaveLoadMixin:
             if port_name in self.ports_by_name:
                 self.ports_by_name[port_name].faction = str(faction)
         self.mission_result_timer = 0.0
+        self.mission_result_open = False
         if hasattr(self, "restore_mission_event_state"):
             self.restore_mission_event_state(
                 story.get("mission_event_states", {}),
@@ -491,6 +494,17 @@ class SaveLoadMixin:
             for port_name, jobs in day_work["port_boards"].items()
             if port_name in self.ports_by_name
         }
+        self.day_job_refresh_timer = max(0.0, float(day_work.get("refresh_timer", 38.0)))
+        saved_pending = day_work.get("pending_changes", {})
+        self.day_job_pending_changes = {
+            port.name: max(-DAY_JOB_BOARD_MAX_SIZE, min(DAY_JOB_BOARD_MAX_SIZE, int(saved_pending.get(port.name, 0))))
+            for port in self.ports
+        } if isinstance(saved_pending, dict) else {port.name: 0 for port in self.ports}
+        self.day_job_result_open = False
+        self.day_job_result_jobs = []
+        self.day_job_result_total = 0
+        self.day_job_result_port = ""
+        self.day_job_result_heading = "DAY WORK COMPLETE"
         self.reinforcement_number = max(1, int(world["reinforcement_number"]))
         self.reinforcement_timer = max(1.0, float(world["reinforcement_timer"]))
         self.traffic_spawn_timer = max(1.0, float(world["traffic_spawn_timer"]))
@@ -526,6 +540,10 @@ class SaveLoadMixin:
             self.open_port_menu("overview")
         self.journal_open = False
         self.treasure_chart_open = False
+        self.treasure_chart_selected_id = None
+        self.treasure_chart_scroll = 0
+        self.treasure_navigation_id = None
+        self.treasure_navigation_point = None
         self.world_map_open = False
         self.camera_follow = True
         self.recenter_camera()

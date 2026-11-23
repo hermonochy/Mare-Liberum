@@ -55,6 +55,15 @@ class Game(
         self.show_help = True
         self.journal_open = False
         self.treasure_chart_open = False
+        self.treasure_chart_selected_id = None
+        self.treasure_chart_scroll = 0
+        self.treasure_chart_visible_rows = 5
+        self.treasure_chart_row_rects = []
+        self.treasure_chart_plot_rect = None
+        self.treasure_chart_clear_rect = None
+        self.treasure_chart_close_rect = None
+        self.treasure_navigation_id = None
+        self.treasure_navigation_point = None
         self.relics = []
         self.unique_items = []
         self.conversation = None
@@ -149,6 +158,7 @@ class Game(
         self.mission_result_title = ""
         self.mission_result_reward = 0
         self.mission_result_timer = 0.0
+        self.mission_result_open = False
         self.initialise_mission_events()
         self.initialise_day_jobs()
         self.pirates = [PirateShip(*args, **kwargs) for args, kwargs in INITIAL_PIRATE_DATA]

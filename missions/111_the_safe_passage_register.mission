@@ -1,0 +1,40 @@
+mission "The Safe Passage Register"
+    category "main"
+    name "The Safe Passage Register"
+    description "Carry the convoy register to Havana and compare Company patrol costs with merchants' insurance records."
+    source "Port Azure"
+    destination "Havana"
+    reward 520
+    speaker offer "Commissioner Elara Voss"
+    speaker visit "Harbourmaster of Havana"
+    speaker complete "Commissioner Elara Voss"
+    to offer
+        has "An Offer in Good Faith: done"
+        expression since_mission('an_offer_in_good_faith') >= 180
+    on offer
+        conversation
+            `Voss has prepared two ledgers. One lists Company patrol expenses: wages, timber, powder, lighthouse oil, and rescue boats. The other is a set of insurance claims from independent merchants.`
+            `"The Company says its western patrols reduced losses by keeping channels marked and escorting grain ships. The merchants say the tariffs rose even in years when the routes were quiet. Both accounts may be true. I want the numbers compared by a harbourmaster who does not report to my office."`
+            choice
+                `"I will take the registers to Havana."`
+                    accept
+                `"Who pays when the accounts disagree?"`
+                    goto details
+                `"I have no wish to carry a dispute between merchants and officials."`
+                    close
+            label details
+                `"The public treasury pays at first," Voss says. "Then the cost is passed to the ports through the tariff. That is why the port councils must be able to challenge it. If the patrols did not provide the service, the charge should not stand."`
+                choice
+                    `"Then let us ask the harbourmaster to check the sums."`
+                        accept
+                    `"I will leave the account where it is."`
+                        close
+    on accept
+        log "Carrying the Company's patrol register and merchant insurance claims to Havana for independent comparison."
+    on visit
+        conversation
+            `The Havana harbourmaster checks the records against the list of ships repaired at the public yard. Several entries match. Two charges do not. One is for a rescue launch that never arrived; the other is for a patrol that was reassigned to guard a private warehouse.`
+            `"The Company does pay for useful things," the harbourmaster says. "That does not make every bill proper. Put the unmatched charges in the hearing file."`
+    on complete
+        conversation
+            `Voss reads the harbourmaster's annotations without defending them. "Good. I would rather correct an account than be praised for keeping a false one. There is a second matter: the same tariff is being charged to the fishing boats that use the rescue lights."`

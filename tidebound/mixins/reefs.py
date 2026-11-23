@@ -221,6 +221,7 @@ class ReefsMixin:
             self.record_commander_ship_loss(vessel, f"the reef at {reef.name}")
             self.start_ship_sinking(vessel, f"the reef at {reef.name}")
             if isinstance(vessel, PirateShip):
+                self.register_pirate_sunk(vessel, by_player=False)
                 self.add_journal(f"{vessel.name} struck {reef.name} and is sinking.")
             elif vessel in getattr(self, "traffic_ships", []):
                 self.add_journal(f"{vessel.name} struck {reef.name} and is sinking.")

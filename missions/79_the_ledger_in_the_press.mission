@@ -5,7 +5,7 @@ mission "The Ledger in the Press"
     source "Port Royal"
     destination "Tortuga"
     offer_at "port"
-    offer_expression "docked_port == 'Port Royal' and flag('hidden_passenger_printer_route') == true and mission('the_ledger_in_the_press') == 'available'"
+    offer_expression "docked_port == 'Port Royal' and flag('hidden_passenger_printer_route') == true and mission('a_hidden_passenger') == 'done' and since_mission('a_hidden_passenger') >= 300 and mission('the_ledger_in_the_press') == 'available'"
     cooldown 240
     reward 180
     speaker offer "Jonas Vale"
