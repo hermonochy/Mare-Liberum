@@ -12,8 +12,8 @@ mission "A Harbour for All"
         expression time >= 1350 and jobs >= 2 and visits('Stormhaven') >= 1
     on offer
         conversation
-            `Nerea Solano is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. A storm has driven families from three cays into a port already short of rooms, water and work.`
-            `"I am Nerea Solano. I have spent years dealing with refugees and resettlement, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `Nerea Solano is making room beside a crowded table and moves a cup out of the way. "Come in. Mind the cup; it has a habit of tipping on the important bits."`
+            `"I'm Nerea Solano. There are enough people talking past one another here. I thought it might help to have somebody carry the facts from one quay to the next."`
             `"A storm has driven families from three cays into a port already short of rooms, water and work. The harbour register lists only adult men, leaving women, children and unregistered labourers absent from the relief totals. I need you to carry a sealed packet from Stormhaven to Saint's Refuge, where a second witness can check it before anything is decided."`
             choice
                 `I will carry the papers and see the work through.`
@@ -33,8 +33,8 @@ mission "A Harbour for All"
         log "Accepted A Harbour for All. Refugees and resettlement: A storm has driven families from three cays into a port already short of rooms, water and work."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The harbour register lists only adult men, leaving women, children and unregistered labourers absent from the relief totals. A reply is prepared for Nerea Solano, with the disputed detail marked for the next meeting.`
+            `The clerk makes room for the papers beside the relief register; people have gathered to hear the result, though no one is asked to speak for another. The harbour register lists only adult men, leaving women, children and unregistered labourers absent from the relief totals. A reply is prepared for Nerea Solano, with the disputed detail marked for the next meeting.`
     on complete
         conversation
-            `Nerea Solano checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Nerea Solano smiles at the signatures. "There. Everyone who needed to be heard has had a chance. That is a start."`
             log "Completed A Harbour for All. Temporary shelter becomes a shared resettlement plan with named households, work guarantees and contributions from nearby ports."

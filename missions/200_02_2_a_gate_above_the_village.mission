@@ -12,7 +12,7 @@ mission "A Gate Above the Village"
         expression mission('The Tide Mill Agreement') == "done" and since_mission('The Tide Mill Agreement') >= 150 and visits('Santa Isabela') >= 1
     on offer
         conversation
-            `Mateo Cordero has laid two versions of the same record across the table. One is neat and official; the other has water damage, corrections and names written in a different hand.`
+            `Mateo Cordero pushes a muddy report across the table. "That's what we know. The rest is guesswork, and I've had my fill of that."`
             `"You returned from the first errand with the packet intact. That does not make us friends, captain, but it means I can show you the part I kept back."`
             `"The mill wheel is sound, but the sluice gate was altered years ago to favour the estate above the lower village. A witness at Havana can confirm the detail, but I need the original carried there without being copied or amended."`
             choice
@@ -33,8 +33,8 @@ mission "A Gate Above the Village"
         log "Accepted A Gate Above the Village. Water infrastructure: A tide mill has stopped turning, leaving two settlements arguing over who may draw from its fresh-water cistern."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The mill wheel is sound, but the sluice gate was altered years ago to favour the estate above the lower village. A reply is prepared for Mateo Cordero, with the disputed detail marked for the next meeting.`
+            `The clerk takes the packet, squints at the seal and gives a single nod; the work crews are already waiting for the decision. The mill wheel is sound, but the sluice gate was altered years ago to favour the estate above the lower village. A reply is prepared for Mateo Cordero, with the disputed detail marked for the next meeting.`
     on complete
         conversation
-            `Mateo Cordero checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Mateo Cordero lays the receipt flat. "Good enough. The crew can start work, and I can stop hearing about it."`
             log "Completed A Gate Above the Village. The mill is repaired under a rota whose measurements and obligations are visible to every household."

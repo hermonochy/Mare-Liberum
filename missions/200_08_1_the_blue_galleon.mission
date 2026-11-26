@@ -12,8 +12,8 @@ mission "The Blue Galleon"
         expression time >= 1690 and jobs >= 3 and visits('Port de Lune') >= 1
     on offer
         conversation
-            `Lucien Moreau is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. A new hull design promises to be faster, but two shipwrights claim the plans were copied from their workshop.`
-            `"I am Lucien Moreau. I have spent years dealing with shipbuilding and repair licensing, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `Lucien Moreau is holding down a fluttering sheaf of papers with a plate. "I tried using a paperweight. It walked off. Don't ask."`
+            `"I'm Lucien Moreau. I was advised to keep a sense of humour about this. It has not improved the paperwork, but it has kept me from throwing it in the sea."`
             `"A new hull design promises to be faster, but two shipwrights claim the plans were copied from their workshop. The disputed lines came from a common model book kept by a deceased master, with later alterations made by both yards. I need you to carry a sealed packet from Port de Lune to Port Azure, where a second witness can check it before anything is decided."`
             choice
                 `I will carry the papers and see the work through.`
@@ -33,8 +33,8 @@ mission "The Blue Galleon"
         log "Accepted The Blue Galleon. Shipbuilding and repair licensing: A new hull design promises to be faster, but two shipwrights claim the plans were copied from their workshop."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The disputed lines came from a common model book kept by a deceased master, with later alterations made by both yards. A reply is prepared for Lucien Moreau, with the disputed detail marked for the next meeting.`
+            `The clerk checks the seal, nearly spills the ink and saves the page at the last moment; the figures are copied carefully all the same. The disputed lines came from a common model book kept by a deceased master, with later alterations made by both yards. A reply is prepared for Lucien Moreau, with the disputed detail marked for the next meeting.`
     on complete
         conversation
-            `Lucien Moreau checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Lucien Moreau turns the receipt around and checks it upside down. "Well, it still says the same thing. That's more than I can say for half the arguments I've heard."`
             log "Completed The Blue Galleon. The design is entered as a shared standard with safety trials and credit for each builder’s contribution."

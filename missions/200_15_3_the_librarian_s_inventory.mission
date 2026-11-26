@@ -12,7 +12,7 @@ mission "The Librarian’s Inventory"
         expression mission('A Book under Seal') == "done" and since_mission('A Book under Seal') >= 150 and visits('Havana') >= 1
     on offer
         conversation
-            `Father Anselm has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `Father Anselm has arranged the witness statements in two neat piles. "They disagree, but the details are too consistent to dismiss."`
             `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
             `"The magistrate fears that unreviewed pamphlets will inflame an already divided port; the librarian argues that withholding knowledge makes every mistake harder to correct. The dispute is about who may decide what a sailor, apprentice or patient is allowed to read. I want you to carry our proposed terms to Port Azure and return with an answer that both sides can read."`
             choice
@@ -48,5 +48,5 @@ mission "The Librarian’s Inventory"
                     close
     on complete
         conversation
-            `Father Anselm checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Father Anselm files the receipt beside the original. "A second account, made by someone outside the dispute. That may prove more useful than a dozen speeches."`
             log "Completed The Librarian’s Inventory. A public reading room is established with open catalogues and a narrow, reviewable rule for material that poses a direct danger."

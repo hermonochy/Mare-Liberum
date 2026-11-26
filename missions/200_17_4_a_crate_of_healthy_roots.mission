@@ -18,7 +18,7 @@ mission "A Crate of Healthy Roots"
 
     on offer
         conversation
-            `A runner has arrived with news from Puerto Cielo. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `A runner arrives from Puerto Cielo. Catalina Velez reads the note, then looks towards the harbour. "They need us sooner than we thought. Let us not keep them waiting."`
             `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
             `"The islands need both a harvest this year and seed stock resilient enough to survive the next disease. We need the stores, witnesses and revised instructions at Puerto Cielo before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
             `The route is ordered: Nueva Esperanza before the final call at Puerto Cielo. Each stop is required; the harbourmaster will not accept a partial circuit.`
@@ -40,7 +40,7 @@ mission "A Crate of Healthy Roots"
         log "Accepted A Crate of Healthy Roots. Crop disease and seed conservation: A blight has spread through the island orchards, and merchants are buying healthy saplings before the growers can save them."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The disease follows one imported rootstock distributed by a single nursery, while several older local varieties remain resistant. A reply is prepared for Catalina Velez, with the disputed detail marked for the next meeting.`
+            `The clerk makes room for the papers beside the relief register; people have gathered to hear the result, though no one is asked to speak for another. The disease follows one imported rootstock distributed by a single nursery, while several older local varieties remain resistant. A reply is prepared for Catalina Velez, with the disputed detail marked for the next meeting.`
     on complete
         conversation
             `The route book now carries every required signature from Nueva Esperanza. At Puerto Cielo, the final clerk checks the entries against the sealed manifest and confirms the full passage was completed. Catalina Velez receives the finished record, including the delays and objections noted along the way.`

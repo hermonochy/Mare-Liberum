@@ -12,8 +12,8 @@ mission "The Long Table"
         expression mission('The Governor\'s Ledger') == "done" and time >= 10170 and jobs >= 5 and visits('Nueva Esperanza') >= 1
     on offer
         conversation
-            `Elias Mendez is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. A warehouse of grain is being held back while the island market price climbs beyond what ordinary families can pay.`
-            `"I am Elias Mendez. I have spent years dealing with food reserves and scarcity, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `Elias Mendez is balancing a coin on the edge of a ledger. "There you are. I was beginning to think every captain in the islands had taken the day off."`
+            `"Elias Mendez. I know what things cost, though I would prefer not to discover what this will cost us."`
             `"A warehouse of grain is being held back while the island market price climbs beyond what ordinary families can pay. The storehouse is not hoarding for profit alone: its keeper has been ordered to reserve seed grain for the next planting. I need you to carry a sealed packet from Nueva Esperanza to Puerto Cielo, where a second witness can check it before anything is decided."`
             choice
                 `I will carry the papers and see the work through.`
@@ -33,8 +33,8 @@ mission "The Long Table"
         log "Accepted The Long Table. Food reserves and scarcity: A warehouse of grain is being held back while the island market price climbs beyond what ordinary families can pay."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The storehouse is not hoarding for profit alone: its keeper has been ordered to reserve seed grain for the next planting. A reply is prepared for Elias Mendez, with the disputed detail marked for the next meeting.`
+            `The clerk checks the seal, then weighs the packet as though the papers might have changed value on the voyage; the accounts are copied for comparison. The storehouse is not hoarding for profit alone: its keeper has been ordered to reserve seed grain for the next planting. A reply is prepared for Elias Mendez, with the disputed detail marked for the next meeting.`
     on complete
         conversation
-            `Elias Mendez checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Elias Mendez closes the ledger. "The numbers agree for once. I will try not to frighten them by saying so aloud."`
             log "Completed The Long Table. A visible reserve separates seed, emergency and market grain, with contributions shared among the largest traders."

@@ -19,7 +19,7 @@ mission "A Passage in Broken Seas"
 
     on offer
         conversation
-            `A runner has arrived with news from Stormhaven. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `A runner arrives from Stormhaven. Miriam Cole reads the message standing up. "Of course it has become urgent. Nothing could possibly have happened at a convenient hour."`
             `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
             `"The question is how much risk a network of ports should share when no single port can protect itself. We need the stores, witnesses and revised instructions at Stormhaven before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
             `A raider has found the relief convoy in the weather and is trying to separate its slowest vessel from the escort. The marked vessel or vessels must be stopped before you return to the destination for your debrief.`
@@ -41,7 +41,7 @@ mission "A Passage in Broken Seas"
         log "Accepted A Passage in Broken Seas. Seasonal relief and shared logistics: An early storm has trapped several small ports before their winter stores have arrived."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The missing cargoes are safe in a sheltered roadstead, but the convoy leader refuses to sail without a full escort. A reply is prepared for Miriam Cole, with the disputed detail marked for the next meeting.`
+            `The clerk barely finishes checking the seal before Miriam Cole asks for the reply; the work has been held up long enough. The missing cargoes are safe in a sheltered roadstead, but the convoy leader refuses to sail without a full escort. A reply is prepared for Miriam Cole, with the disputed detail marked for the next meeting.`
     on complete
         conversation
             `The raider is stopped and the relief convoy remains together. The surviving convoy masters can now deliver the winter stores without abandoning the slowest vessel.`

@@ -705,7 +705,7 @@ class SaveLoadMixin:
                     self.running = False
             return
 
-        if self.menu_mode == "pause" and key in (pygame.K_ESCAPE, pygame.K_F9):
+        if self.menu_mode == "pause" and key in (pygame.K_ESCAPE, pygame.K_F9, pygame.K_p):
             self.menu_mode = None
             return
 
@@ -861,9 +861,9 @@ class SaveLoadMixin:
     def guide_pages(self):
         return [
             ("GETTING UNDER WAY", [
-                "Your first voyage begins at Port Royal. The old captain nearby introduces the basics; talk to him with Q while docked.",
+                "Your first voyage begins at Port Royal. Captain Elias Ward has stopped for a word and may have a small passage for you; talk with him using Q while docked.",
                 "Up sets more sail; Down reefs it. Left and Right steer. O deploys oars when the wind is unhelpful. Momentum matters, so slow down before entering a harbour.",
-                "E casts off or takes the nearest available harbour berth. When close to a pier, the prompt tells you when docking is possible.",
+                "L takes the nearest available harbour berth or casts off. When close to a pier, the prompt tells you when docking is possible. E reopens port services while berthed.",
                 "Use the mouse wheel to zoom around the pointer, drag the chart to look around, and press C to centre the view on your ship.",
                 "Double-click a port in the sailing view or atlas to let the first mate navigate and dock there. Any arrow key takes the helm back.",
             ]),
@@ -889,7 +889,7 @@ class SaveLoadMixin:
                 "The harbour office has authored stories and an ordinary job board. Several routine jobs can be active together; the main story is tracked separately.",
                 "B opens the shipyard. Y opens the port market: compare changing prices, buy and sell cargo, and plan profitable routes. Your hold has a fixed capacity, improved by cargo refits.",
                 "I opens faction diplomacy; N follows named admirals, pirate captains and merchant commanders. Supplying scarce goods can help a faction, while contraband may anger customs officers.",
-                "J opens your journal. F5 saves a named voyage at your last docked port, even while at sea. Esc or F9 pauses; Load Voyage offers your saved slots.",
+                "J opens your journal. F5 saves a named voyage at your last docked port, even while at sea. P, Esc or F9 opens the pause menu; press P again to resume.",
             ]),
         ]
 
@@ -906,7 +906,7 @@ class SaveLoadMixin:
     def draw_pause_menu(self):
         self.draw_menu_panel("PAUSED", "The sea can wait a moment, captain.",
                              ["Resume Sailing", "Save Voyage", "Load Voyage", "Captain's Guide", "Game Settings", "Main Menu", "Quit"],
-                             selected=self.menu_selection, footer="Esc / F9: resume    Enter: select")
+                             selected=self.menu_selection, footer="P / Esc / F9: resume    Enter: select")
 
     def draw_guide_menu(self):
         width, height = self.screen.get_size()

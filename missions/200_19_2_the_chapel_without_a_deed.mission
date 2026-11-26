@@ -12,7 +12,7 @@ mission "The Chapel without a Deed"
         expression mission('The Pilgrim\'s Crossing') == "done" and since_mission('The Pilgrim\'s Crossing') >= 150 and visits('Santa Isabela') >= 1
     on offer
         conversation
-            `Sister Lucía has laid two versions of the same record across the table. One is neat and official; the other has water damage, corrections and names written in a different hand.`
+            `Sister Lucía has gathered the latest notes from the people involved. "I brought everyone's words together. They do not all agree, but at least they are in the same room now."`
             `"You returned from the first errand with the packet intact. That does not make us friends, captain, but it means I can show you the part I kept back."`
             `"The chapel was built as a refuge for sailors of several traditions, but its later deeds name only the wealthiest donor. A witness at Mermaid's Rest can confirm the detail, but I need the original carried there without being copied or amended."`
             choice
@@ -33,8 +33,8 @@ mission "The Chapel without a Deed"
         log "Accepted The Chapel without a Deed. Pilgrimage and religious tolerance: A seasonal pilgrimage has been stopped after rival congregations disputed the use of a small island chapel."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The chapel was built as a refuge for sailors of several traditions, but its later deeds name only the wealthiest donor. A reply is prepared for Sister Lucía, with the disputed detail marked for the next meeting.`
+            `The clerk makes room for the papers beside the relief register; people have gathered to hear the result, though no one is asked to speak for another. The chapel was built as a refuge for sailors of several traditions, but its later deeds name only the wealthiest donor. A reply is prepared for Sister Lucía, with the disputed detail marked for the next meeting.`
     on complete
         conversation
-            `Sister Lucía checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Sister Lucía smiles at the signatures. "There. Everyone who needed to be heard has had a chance. That is a start."`
             log "Completed The Chapel without a Deed. The chapel is placed under a rotating caretaker trust and the crossing receives a neutral harbour escort."

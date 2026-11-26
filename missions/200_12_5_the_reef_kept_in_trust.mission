@@ -12,7 +12,7 @@ mission "The Reef Kept in Trust"
         expression mission('A Line of Floating Marks') == "done" and since_mission('A Line of Floating Marks') >= 150 and visits('Mermaid\'s Rest') >= 1
     on offer
         conversation
-            `Marisol Vega has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `Marisol Vega has removed the empty cups and left the agreement in their place. "At last, something on this table that does not need washing."`
             `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
             `"The ports agree on a mapped reserve, marked anchorage and seasonal passage rules. Carry the final register to Bellweather Cay. It must be signed there, where the people affected can see what has been agreed."`
             choice

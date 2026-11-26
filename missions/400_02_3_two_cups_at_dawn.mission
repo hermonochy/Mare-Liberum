@@ -1,0 +1,41 @@
+mission "Two Cups at Dawn"
+    category "side"
+    name "Two Cups at Dawn"
+    description "Give Agnes Calder a passage from Last Light to Port Royal so she can visit her sister Ruth."
+    source "Last Light"
+    destination "Port Royal"
+    passengers 1
+    speaker offer "Agnes Calder"
+    speaker visit "Ruth Calder"
+    speaker complete "Agnes Calder"
+    to show
+        expression mission('A Reply in the Lantern Room') == "done" and since_mission('A Reply in the Lantern Room') >= 1500 and visits('Last Light') >= 2
+    on offer
+        conversation
+            `Agnes is waiting beside a travel bag at the foot of the lighthouse steps. She has packed too much for a two-day visit and insists that the extra blanket is not negotiable.`
+            `"Ruth says she'll be at the quay when we arrive. She also says I am not to bring the old boat up again. I told her I wouldn't, which is not the same as promising."`
+            `She looks towards the harbour. "I have not been to Port Royal in years. Would you take me there? I can't pay you, but I can make a decent breakfast and I know how to keep a cabin tidy."`
+            choice
+                `"Come aboard. Ruth will be pleased to see you."`
+                    accept
+                `"Are you sure you're ready to go?"`
+                    goto ready
+                `"I can't take passengers today."`
+                    close
+            label ready
+                `Agnes smiles, just a little. "No. But if I wait until I'm sure, I'll never leave. I have kept a light burning for other people's journeys long enough. It's time I made one myself."`
+                choice
+                    `"Then let's get you to Port Royal."`
+                        accept
+                    `"I think you should wait for the supply boat."`
+                        close
+    on accept
+        log "Agreed to take Agnes Calder from Last Light to Port Royal so she can visit her sister Ruth. No fare was requested."
+    on visit
+        conversation
+            `Ruth is waiting on the quay with two cups wrapped in a towel. For a moment the sisters simply look at each other. Then Ruth says, "You brought the buttons." Agnes replies, "You kept them." They both begin talking at once.`
+    on complete
+        conversation
+            `You leave them at a small table outside the harbour kitchen. They have found plenty to disagree about already: the old boat, the rosemary, the best way to make tea. It sounds, from the laughter, like they have been saving up the arguments.`
+            `As you turn to go, Ruth raises her cup. Agnes lifts hers in answer. Neither calls after you. They do not need to. You have the pleasant sense that a long silence has finally ended, and that you were lucky enough to be there when it did.`
+        log "Took Agnes to Port Royal to visit Ruth. The sisters have reconciled enough to begin visiting one another again. The voyage brought no payment, but it brought two people back together."

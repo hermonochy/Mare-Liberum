@@ -18,7 +18,7 @@ mission "The Water Measure"
 
     on offer
         conversation
-            `A runner has arrived with news from Port Royal. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `A runner arrives from Port Royal. Rafael Ortiz reads the note, swears under their breath and reaches for the chart. "So much for waiting. We move now."`
             `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
             `"A water network is only public if its flow can be measured and no household can quietly divert the supply. We need the stores, witnesses and revised instructions at Port Royal before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
             `The route is ordered: Nueva Esperanza before the final call at Port Royal. Each stop is required; the harbourmaster will not accept a partial circuit.`
@@ -40,7 +40,7 @@ mission "The Water Measure"
         log "Accepted The Water Measure. Public water networks: The cisterns at Puerto Cielo are full, but water is not reaching the upper streets and the lower quarter is being blamed for waste."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. A private pipe was connected to the main channel before the public taps, and the pressure loss is greatest at the old stone junction. A reply is prepared for Rafael Ortiz, with the disputed detail marked for the next meeting.`
+            `The clerk takes the packet, squints at the seal and gives a single nod; the work crews are already waiting for the decision. A private pipe was connected to the main channel before the public taps, and the pressure loss is greatest at the old stone junction. A reply is prepared for Rafael Ortiz, with the disputed detail marked for the next meeting.`
     on complete
         conversation
             `The route book now carries every required signature from Nueva Esperanza. At Port Royal, the final clerk checks the entries against the sealed manifest and confirms the full passage was completed. Rafael Ortiz receives the finished record, including the delays and objections noted along the way.`

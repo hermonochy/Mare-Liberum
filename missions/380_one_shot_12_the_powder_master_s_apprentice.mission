@@ -12,7 +12,7 @@ mission "The Powder Master’s Apprentice"
         expression time >= 3010 and jobs >= 3 and visits('Redoubt') >= 1
     on offer
         conversation
-            `Silas Rook catches you near the harbour office and asks whether you can spare a passage.`
+            `Silas Rook stops you by the harbour office and gets straight to the point. "Captain. I need a ship, and I need one that sails today."`
             `"A young powder apprentice has vanished after an argument with the magazine master. He left because he was ordered to sign a false inspection report after finding damp powder."`
             `"The master claims he was trying to keep a convoy from missing its departure window, not conceal a dangerous magazine. The matter is small enough for one ship, but it should be handled carefully."`
             choice
@@ -35,7 +35,7 @@ mission "The Powder Master’s Apprentice"
         log "Accepted The Powder Master’s Apprentice. A young powder apprentice has vanished after an argument with the magazine master."
     on visit
         conversation
-            `He left because he was ordered to sign a false inspection report after finding damp powder. The person at Havana reads the message and asks you to stay while the matter is checked.`
+            `He left because he was ordered to sign a false inspection report after finding damp powder. The clerk takes the packet, squints at the seal and gives a single nod; the work crews are already waiting for the decision. The message is checked at Havana before anyone makes a decision.`
             `"The master claims he was trying to keep a convoy from missing its departure window, not conceal a dangerous magazine. We can settle this without pretending there was never a disagreement."`
     on complete
         conversation
@@ -46,5 +46,5 @@ mission "The Powder Master’s Apprentice"
             label alternative
                 `You chose the less direct course. He left because he was ordered to sign a false inspection report after finding damp powder. Silas Rook confirms that the compromise has been accepted, though it will take another season to see whether it works.`
             label finished
-            `Silas Rook thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            `Silas Rook grips your forearm. "You have done right by them. That is enough payment for one voyage."`
             log "Completed The Powder Master’s Apprentice. Bring the apprentice to a neutral inspection, or return his report to the harbour guard."

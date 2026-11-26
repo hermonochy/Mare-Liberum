@@ -12,7 +12,7 @@ mission "White Pans, Bitter Water"
         expression mission('The Saltworks Compact') == "done" and since_mission('The Saltworks Compact') >= 150 and visits('Saint Brigid') >= 1
     on offer
         conversation
-            `Rosa Benítez has laid two versions of the same record across the table. One is neat and official; the other has water damage, corrections and names written in a different hand.`
+            `Rosa Benítez has left a fresh cup beside the papers. "I thought we'd be celebrating by now, but apparently the paperwork has other plans."`
             `"You returned from the first errand with the packet intact. That does not make us friends, captain, but it means I can show you the part I kept back."`
             `"The salt pans have also begun draining brine into a nursery lagoon used by small fishing boats. A witness at Port de Lune can confirm the detail, but I need the original carried there without being copied or amended."`
             choice
@@ -33,8 +33,8 @@ mission "White Pans, Bitter Water"
         log "Accepted White Pans, Bitter Water. Trade, wages and environment: Workers at the salt pans have stopped loading after a new levy was taken from their wages."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The salt pans have also begun draining brine into a nursery lagoon used by small fishing boats. A reply is prepared for Rosa Benítez, with the disputed detail marked for the next meeting.`
+            `The clerk checks the seal, nearly spills the ink and saves the page at the last moment; the figures are copied carefully all the same. The salt pans have also begun draining brine into a nursery lagoon used by small fishing boats. A reply is prepared for Rosa Benítez, with the disputed detail marked for the next meeting.`
     on complete
         conversation
-            `Rosa Benítez checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Rosa Benítez turns the receipt around and checks it upside down. "Well, it still says the same thing. That's more than I can say for half the arguments I've heard."`
             log "Completed White Pans, Bitter Water. A seasonal compact fixes wages, repair contributions and limits on where brine may be discharged."

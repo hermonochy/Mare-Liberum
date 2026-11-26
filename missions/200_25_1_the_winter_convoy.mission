@@ -12,8 +12,8 @@ mission "The Winter Convoy"
         expression mission('The Last Broadside') == "done" and time >= 20640 and jobs >= 16 and visits('Stormhaven') >= 1
     on offer
         conversation
-            `Miriam Cole is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. An early storm has trapped several small ports before their winter stores have arrived.`
-            `"I am Miriam Cole. I have spent years dealing with seasonal relief and shared logistics, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `Miriam Cole is halfway through writing when you arrive. "Good. You're here. I can explain while I finish this, but try not to interrupt the numbers."`
+            `"I'm Miriam Cole. We have wasted enough time already, so I will get to it."`
             `"An early storm has trapped several small ports before their winter stores have arrived. The missing cargoes are safe in a sheltered roadstead, but the convoy leader refuses to sail without a full escort. I need you to carry a sealed packet from Stormhaven to Saint Brigid, where a second witness can check it before anything is decided."`
             choice
                 `I will carry the papers and see the work through.`
@@ -33,8 +33,8 @@ mission "The Winter Convoy"
         log "Accepted The Winter Convoy. Seasonal relief and shared logistics: An early storm has trapped several small ports before their winter stores have arrived."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The missing cargoes are safe in a sheltered roadstead, but the convoy leader refuses to sail without a full escort. A reply is prepared for Miriam Cole, with the disputed detail marked for the next meeting.`
+            `The clerk barely finishes checking the seal before Miriam Cole asks for the reply; the work has been held up long enough. The missing cargoes are safe in a sheltered roadstead, but the convoy leader refuses to sail without a full escort. A reply is prepared for Miriam Cole, with the disputed detail marked for the next meeting.`
     on complete
         conversation
-            `Miriam Cole checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Miriam Cole scans the receipt and taps it with a finger. "Fine. The delay has cost us a day. Let's not lose another one."`
             log "Completed The Winter Convoy. A tiered convoy fund pays for escorts according to need and publishes the risks before departure."

@@ -19,7 +19,7 @@ mission "The Rescue Mark"
 
     on offer
         conversation
-            `A runner has arrived with news from Free Sailors' Haven. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `A runner arrives from Free Sailors' Haven. Elena Marr reads the message standing up. "Of course it has become urgent. Nothing could possibly have happened at a convenient hour."`
             `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
             `"If rescue craft can be treated as enemy prizes, crews will hesitate to save anyone in disputed waters. We need the stores, witnesses and revised instructions at Free Sailors' Haven before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
             `A raider is closing on the neutral rescue launch. The patrol insists it is looking for a dispatch, but the launch has only wounded sailors aboard. The marked vessel or vessels must be stopped before you return to the destination for your debrief.`
@@ -41,7 +41,7 @@ mission "The Rescue Mark"
         log "Accepted The Rescue Mark. Rescue, neutrality and maritime law: A neutral rescue vessel has been seized by one faction after it carried wounded sailors from both sides of a skirmish."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The captain kept a careful log and treated every survivor, but one rescued officer carried a sealed dispatch that the patrol now wants. A reply is prepared for Elena Marr, with the disputed detail marked for the next meeting.`
+            `The clerk barely finishes checking the seal before Elena Marr asks for the reply; the work has been held up long enough. The captain kept a careful log and treated every survivor, but one rescued officer carried a sealed dispatch that the patrol now wants. A reply is prepared for Elena Marr, with the disputed detail marked for the next meeting.`
     on complete
         conversation
             `The raider is stopped before it can board the neutral rescue launch. Its dispatch confirms that the launch was pursued for carrying wounded sailors from both sides.`

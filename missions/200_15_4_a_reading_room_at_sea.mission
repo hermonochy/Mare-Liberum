@@ -18,7 +18,7 @@ mission "A Reading Room at Sea"
 
     on offer
         conversation
-            `A runner has arrived with news from Tortuga. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `A runner arrives from Tortuga. Father Anselm reads the note and places it between the open pages. "A useful reminder that events seldom wait for the chapter to end."`
             `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
             `"The dispute is about who may decide what a sailor, apprentice or patient is allowed to read. We need the stores, witnesses and revised instructions at Tortuga before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
             `The route is ordered: Saint Brigid before the final call at Tortuga. Each stop is required; the harbourmaster will not accept a partial circuit.`
@@ -40,7 +40,7 @@ mission "A Reading Room at Sea"
         log "Accepted A Reading Room at Sea. Books, censorship and shared learning: A travelling library has been seized because several books question the rights of the harbour authorities."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The disputed books include navigational treatises and medical notes, not only political arguments. A reply is prepared for Father Anselm, with the disputed detail marked for the next meeting.`
+            `The clerk compares the copied dates and asks for the source of each correction; the record is checked before an answer is sent onward. The disputed books include navigational treatises and medical notes, not only political arguments. A reply is prepared for Father Anselm, with the disputed detail marked for the next meeting.`
     on complete
         conversation
             `The route book now carries every required signature from Saint Brigid. At Tortuga, the final clerk checks the entries against the sealed manifest and confirms the full passage was completed. Father Anselm receives the finished record, including the delays and objections noted along the way.`

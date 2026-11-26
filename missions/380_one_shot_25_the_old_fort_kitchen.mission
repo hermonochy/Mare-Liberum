@@ -12,7 +12,7 @@ mission "The Old Fort Kitchen"
         expression time >= 5740 and jobs >= 5 and visits('Redoubt') >= 1
     on offer
         conversation
-            `Miriam Cole catches you near the harbour office and asks whether you can spare a passage.`
+            `Miriam Cole sees you and comes straight over. "Good. A captain. I have been waiting here for half the morning. Can you take this?"`
             `"The keepers of an abandoned fort ask for supplies to reopen its kitchen as a storm refuge. The fort’s old stores have spoiled, but the ovens and cistern are still sound."`
             `"The garrison wants the fort retained as a defensive position; local families want it used as shelter first. The matter is small enough for one ship, but it should be handled carefully."`
             choice
@@ -35,7 +35,7 @@ mission "The Old Fort Kitchen"
         log "Accepted The Old Fort Kitchen. The keepers of an abandoned fort ask for supplies to reopen its kitchen as a storm refuge."
     on visit
         conversation
-            `The fort’s old stores have spoiled, but the ovens and cistern are still sound. The person at Port Royal reads the message and asks you to stay while the matter is checked.`
+            `The fort’s old stores have spoiled, but the ovens and cistern are still sound. The clerk barely finishes checking the seal before Miriam Cole asks for the reply; the work has been held up long enough. The message is checked at Port Royal before anyone makes a decision.`
             `"The garrison wants the fort retained as a defensive position; local families want it used as shelter first. We can settle this without pretending there was never a disagreement."`
     on complete
         conversation
@@ -46,5 +46,5 @@ mission "The Old Fort Kitchen"
             label alternative
                 `You chose the less direct course. The fort’s old stores have spoiled, but the ovens and cistern are still sound. Miriam Cole confirms that the compromise has been accepted, though it will take another season to see whether it works.`
             label finished
-            `Miriam Cole thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            `Miriam Cole nods once. "Good. Now they can get on with their lives, and I can get on with mine."`
             log "Completed The Old Fort Kitchen. Bring the kitchen supplies, or deliver a petition asking that the refuge use be written into the fort charter."

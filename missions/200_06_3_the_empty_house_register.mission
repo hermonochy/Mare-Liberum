@@ -12,7 +12,7 @@ mission "The Empty House Register"
         expression mission('Names beneath the Sailcloth') == "done" and since_mission('Names beneath the Sailcloth') >= 150 and visits('Port Azure') >= 1
     on offer
         conversation
-            `Nerea Solano has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `Nerea Solano has invited the people affected to speak for themselves. "I thought it better you heard them than another person speaking on their behalf."`
             `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
             `"The council fears that promising permanent shelter will exhaust the town’s stores and draw more boats than it can support. The displaced families need more than a night under sailcloth, but the host port cannot carry the entire burden alone. I want you to carry our proposed terms to Nueva Esperanza and return with an answer that both sides can read."`
             choice
@@ -48,5 +48,5 @@ mission "The Empty House Register"
                     close
     on complete
         conversation
-            `Nerea Solano checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Nerea Solano smiles at the signatures. "There. Everyone who needed to be heard has had a chance. That is a start."`
             log "Completed The Empty House Register. Temporary shelter becomes a shared resettlement plan with named households, work guarantees and contributions from nearby ports."

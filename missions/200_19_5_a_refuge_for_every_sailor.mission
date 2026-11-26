@@ -12,7 +12,7 @@ mission "A Refuge for Every Sailor"
         expression mission('The Quiet Landing') == "done" and since_mission('The Quiet Landing') >= 150 and visits('Saint Brigid') >= 1
     on offer
         conversation
-            `Sister Lucía has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `Sister Lucía has laid out the final pages and invited everyone concerned to read them. "Take your time. It matters that each person sees their name here."`
             `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
             `"The chapel is placed under a rotating caretaker trust and the crossing receives a neutral harbour escort. Carry the final register to Mermaid's Rest. It must be signed there, where the people affected can see what has been agreed."`
             choice

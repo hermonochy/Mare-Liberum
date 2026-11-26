@@ -1,0 +1,32 @@
+mission "Supper under the New Roof"
+    category "side"
+    name "Supper under the New Roof"
+    description "Return to Saint's Refuge after the Valera family has settled in and accept their invitation to supper."
+    source "Tortuga"
+    destination "Saint's Refuge"
+    speaker offer "Nara Valera"
+    speaker visit "Ciro Valera"
+    speaker complete "Nara Valera"
+    to show
+        expression mission('A Roof Above the Lane') == "done" and since_mission('A Roof Above the Lane') >= 1400 and visits('Tortuga') >= 1
+    on offer
+        conversation
+            `A packet boat has brought a short letter to the Tortuga harbour office. It is from Nara Valera. The writing is steadier than before, and the paper smells faintly of woodsmoke.`
+            `"The roof held through the last rain. Isabel has started lessons with the chapel children, and Ciro has found work repairing nets. We would like you to come by if your course takes you to Saint's Refuge. There will be supper. It is not much, but there will be enough."`
+            choice
+                `"I'll come when I can."`
+                    accept
+                `"Tell them I'm glad things are going well."`
+                    decline
+    on accept
+        log "Accepted the Valera family's invitation to supper at Saint's Refuge."
+    on visit
+        conversation
+            `The house is louder than you remember. There are neighbours at the table, a pot bubbling near the hearth and a small wooden gull on the windowsill. Isabel insists it is a ship and not a bird.`
+            `Ciro has been repairing nets for the fishing boats. Nara has taken in mending. They are tired, but the tiredness has somewhere to go now; it is not the kind that comes from waiting for the next bad thing.`
+    on complete
+        conversation
+            `After supper, Nara gives you the little wooden gull from the windowsill. Its wings are uneven and one eye is larger than the other.`
+            `"Isabel made it," she says. "She wanted you to have it. She says it should remind you that a ship can find its way home, even when the map is not much good."`
+            `Ciro walks you back to the quay. He does not offer money again. He simply shakes your hand and says, "Good to see you, captain. Come back when you can."`
+        log "Visited the Valera family at Saint's Refuge. They have found work and a home, and gave you a small wooden gull made by their daughter."

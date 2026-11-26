@@ -12,7 +12,7 @@ mission "The Heir Returns"
         expression mission('A Notary at Sea') == "done" and since_mission('A Notary at Sea') >= 150 and visits('San Telmo') >= 1
     on offer
         conversation
-            `Beatriz de la Cruz has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `Beatriz de la Cruz has cleared the table, leaving the final copy in front of each witness. "Read every line. If something is wrong, now is the time to say so."`
             `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
             `"A settlement divides the estate, recognises wages and leaves the vessel under a trusted operating agreement. Carry the final register to Crown's Fall. It must be signed there, where the people affected can see what has been agreed."`
             choice

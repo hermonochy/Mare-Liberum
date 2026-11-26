@@ -12,7 +12,7 @@ mission "The Water Barge"
         expression mission('A Bell at the Outer Anchorage') == "done" and since_mission('A Bell at the Outer Anchorage') >= 150 and visits('Mermaid\'s Rest') >= 1
     on offer
         conversation
-            `Doctor Amara Sol has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `Doctor Amara Sol has called both sides in and placed the disputed page between them. "You have ten minutes to disagree usefully. After that, we sail."`
             `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
             `"The physician insists that separation is necessary while the cause is uncertain; the boatmen fear that quarantine will strand families without provisions. A careless rumour may spread faster than the illness, but opening the harbour too soon could cost lives. I want you to carry our proposed terms to Port Royal and return with an answer that both sides can read."`
             choice
@@ -48,5 +48,5 @@ mission "The Water Barge"
                     close
     on complete
         conversation
-            `Doctor Amara Sol checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Doctor Amara Sol scans the receipt and taps it with a finger. "Fine. The delay has cost us a day. Let's not lose another one."`
             log "Completed The Water Barge. A staffed shore station, fair supply schedule and clear release rules replace an indefinite cordon."

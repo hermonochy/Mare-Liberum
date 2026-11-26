@@ -548,7 +548,7 @@ class MissionMixin:
     def open_intro_mission_offer(self):
         mission = self.available_intro_mission_at_port()
         if mission is None:
-            self.start_custom_conversation("Harbour office", [TextNode("Captain Ward has already made his farewells. His advice is in your journal if you need a reminder.")])
+            self.start_custom_conversation("Harbour office", [TextNode("You have already delivered Elias Ward's chest and letter. The details are in your journal if you need them.")])
             return
         self.start_conversation(mission, "offer")
 

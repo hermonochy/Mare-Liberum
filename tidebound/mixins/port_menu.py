@@ -841,7 +841,7 @@ class PortMenuMixin:
             action = defaults.get(self.port_menu_page)
             if action:
                 self.port_menu_activate_action(action)
-        elif key == pygame.K_e and self.docked_port:
+        elif key == pygame.K_l and self.docked_port:
             self.undock()
         elif key == pygame.K_b:
             self.port_menu_set_page("shipyard")
@@ -1068,7 +1068,7 @@ class PortMenuMixin:
             pygame.draw.line(self.screen, (194, 168, 124), (nav.x + 8, nav_y),
                              (nav.right - 8, nav_y), 1)
             nav_y += 6
-        nav_footer = fit_text_surface(self.tiny_font, "ESC: close  ·  E: depart", (104, 74, 48), nav.width - 12, 22)
+        nav_footer = fit_text_surface(self.tiny_font, "ESC: close  ·  L: depart", (104, 74, 48), nav.width - 12, 22)
         self.screen.blit(nav_footer, nav_footer.get_rect(midbottom=(nav.centerx, nav.bottom - 8)))
         fleet_heading = fit_text_surface(self.small_font, "YOUR SHIPS", (83, 52, 32), fleet.width - 12, 25)
         self.screen.blit(fleet_heading, (fleet.x + 5, fleet.y + 11))

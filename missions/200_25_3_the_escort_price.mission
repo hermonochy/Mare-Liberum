@@ -12,7 +12,7 @@ mission "The Escort Price"
         expression mission('Stores beyond the Weather') == "done" and since_mission('Stores beyond the Weather') >= 150 and visits('Port Royal') >= 1
     on offer
         conversation
-            `Miriam Cole has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `Miriam Cole has called both sides in and placed the disputed page between them. "You have ten minutes to disagree usefully. After that, we sail."`
             `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
             `"The largest port argues that risking a convoy could cost more than the stores are worth; the smaller settlements have no reserves to wait for calmer weather. The question is how much risk a network of ports should share when no single port can protect itself. I want you to carry our proposed terms to Nueva Esperanza and return with an answer that both sides can read."`
             choice
@@ -48,5 +48,5 @@ mission "The Escort Price"
                     close
     on complete
         conversation
-            `Miriam Cole checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Miriam Cole scans the receipt and taps it with a finger. "Fine. The delay has cost us a day. Let's not lose another one."`
             log "Completed The Escort Price. A tiered convoy fund pays for escorts according to need and publishes the risks before departure."

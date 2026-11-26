@@ -13,7 +13,7 @@ mission "A Letter with No Name"
         expression time >= 910 and jobs >= 1 and visits('Tortuga') >= 1
     on offer
         conversation
-            `Nell Pike catches you near the harbour office and asks whether you can spare a passage.`
+            `Nell Pike catches you near the harbour office, a folded list in hand. "Captain, have you a moment? I have a small matter that needs doing properly."`
             `"A printer has received a letter addressed only to “the person who remembers the western crossing”. The paper bears a salt stain matching a wreck report from a ship officially declared lost five years ago."`
             `"The letter contains no treasure map, only the names of survivors who were never entered on the public roll. The matter is small enough for one ship, but it should be handled carefully."`
             `Locate the old fishing ketch and inspect the surviving crew papers for the missing names. The chart marker will lead you to the wreck; both surface and deep salvage are required.`
@@ -37,7 +37,7 @@ mission "A Letter with No Name"
         log "Accepted A Letter with No Name. A printer has received a letter addressed only to “the person who remembers the western crossing”."
     on visit
         conversation
-            `The paper bears a salt stain matching a wreck report from a ship officially declared lost five years ago. The person at Port Azure reads the message and asks you to stay while the matter is checked.`
+            `The paper bears a salt stain matching a wreck report from a ship officially declared lost five years ago. The clerk checks the dates, names the witnesses and copies the disputed passage into a second register. The message is checked at Port Azure before anyone makes a decision.`
             `"The letter contains no treasure map, only the names of survivors who were never entered on the public roll. We can settle this without pretending there was never a disagreement."`
     on complete
         conversation
@@ -49,5 +49,5 @@ mission "A Letter with No Name"
             label alternative
                 `You chose the less direct course. The paper bears a salt stain matching a wreck report from a ship officially declared lost five years ago. Nell Pike confirms that the compromise has been accepted, though it will take another season to see whether it works.`
             label finished
-            `Nell Pike thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            `Nell Pike gives you a copy of the corrected register. "Keep it. A record is only useful if somebody can check it later."`
             log "Completed A Letter with No Name. Carry the names to the families, or leave the letter with the harbour archive."

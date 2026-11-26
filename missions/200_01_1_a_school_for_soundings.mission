@@ -12,8 +12,8 @@ mission "A School for Soundings"
         expression time >= 500 and jobs >= 1 and visits('Bellweather Cay') >= 1
     on offer
         conversation
-            `Isabel Quill is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. A school for pilots has been closed after two merchant ships ground on a channel that the official chart still marks as deep.`
-            `"I am Isabel Quill. I have spent years dealing with navigation and public knowledge, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `Isabel Quill has arranged the papers in date order, with a ruler laid across the oldest page. "I have a question about these figures, and I would rather settle it before somebody sails on the wrong information."`
+            `"I am Isabel Quill. I prefer three honest corrections to one tidy lie. Here is the difficulty."`
             `"A school for pilots has been closed after two merchant ships ground on a channel that the official chart still marks as deep. The old soundings disagree with the new chart by nearly three fathoms, and the discrepancy follows a line of shifting sand rather than a careless survey. I need you to carry a sealed packet from Bellweather Cay to San Telmo, where a second witness can check it before anything is decided."`
             choice
                 `I will carry the papers and see the work through.`
@@ -33,8 +33,8 @@ mission "A School for Soundings"
         log "Accepted A School for Soundings. Navigation and public knowledge: A school for pilots has been closed after two merchant ships ground on a channel that the official chart still marks as deep."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The old soundings disagree with the new chart by nearly three fathoms, and the discrepancy follows a line of shifting sand rather than a careless survey. A reply is prepared for Isabel Quill, with the disputed detail marked for the next meeting.`
+            `The clerk checks the dates, names the witnesses and copies the disputed passage into a second register. The old soundings disagree with the new chart by nearly three fathoms, and the discrepancy follows a line of shifting sand rather than a careless survey. A reply is prepared for Isabel Quill, with the disputed detail marked for the next meeting.`
     on complete
         conversation
-            `Isabel Quill checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Isabel Quill checks each signature against the original. "Good. The next person can see exactly where these figures came from."`
             log "Completed A School for Soundings. A public sounding book is created, with named surveyors, dates and warnings instead of a single unquestionable chart."

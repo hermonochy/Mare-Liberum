@@ -12,7 +12,7 @@ mission "The Master’s Missing Pages"
         expression mission('Lines from an Old Model') == "done" and since_mission('Lines from an Old Model') >= 150 and visits('Havana') >= 1
     on offer
         conversation
-            `Lucien Moreau has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `Lucien Moreau has sat both witnesses at one table, with the kettle between them like a peace treaty. "I thought we might try tea before accusations."`
             `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
             `"The harbour guild says licensing is needed to ensure repairs are seaworthy; independent builders say the guild is using safety rules to protect its monopoly. The decision will affect who can build and repair vessels, and who can afford to keep a working ship. I want you to carry our proposed terms to Port de Lune and return with an answer that both sides can read."`
             choice
@@ -48,5 +48,5 @@ mission "The Master’s Missing Pages"
                     close
     on complete
         conversation
-            `Lucien Moreau checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Lucien Moreau turns the receipt around and checks it upside down. "Well, it still says the same thing. That's more than I can say for half the arguments I've heard."`
             log "Completed The Master’s Missing Pages. The design is entered as a shared standard with safety trials and credit for each builder’s contribution."

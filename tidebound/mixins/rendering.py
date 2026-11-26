@@ -885,7 +885,7 @@ class RenderingMixin:
                 self.screen.blit(fitted_line, (day_box.x + 14, day_box.y + 35 + line_index * 24))
         if self.near_port and not self.docked_port:
             faction_name = getattr(self.near_port, "faction", "Independent")
-            prompt = fit_text_surface(self.small_font, f"E  Take nearest open berth at {self.near_port.name} · {faction_name}", (255, 239, 198), width - 54, 34)
+            prompt = fit_text_surface(self.small_font, f"L  Take nearest open berth at {self.near_port.name} · {faction_name}", (255, 239, 198), width - 54, 34)
             box = prompt.get_rect(center=(width // 2, height - 35)).inflate(25, 13)
             pygame.draw.rect(self.screen, (36, 29, 21), box, border_radius=5)
             self.screen.blit(prompt, prompt.get_rect(center=box.center))
@@ -893,7 +893,7 @@ class RenderingMixin:
             port_record = self.ports_by_name.get(self.docked_port)
             faction_name = getattr(port_record, "faction", "Independent")
             standing = self.faction_attitude(faction_name)
-            prompt_text = f"{self.docked_port} · {faction_name} ({standing})  |  E: reopen port services"
+            prompt_text = f"{self.docked_port} · {faction_name} ({standing})  |  L: depart  ·  E: port services"
             prompt = fit_text_surface(self.small_font, prompt_text, (255, 239, 198), width - 54, 34)
             box = prompt.get_rect(center=(width // 2, height - 35)).inflate(25, 13)
             pygame.draw.rect(self.screen, (36, 29, 21), box, border_radius=5)
@@ -1338,12 +1338,12 @@ class RenderingMixin:
         lines = [
             "Up / Down  Set / reef sails", "Left / Right  Steer", "+ / −  Change simulation speed", "O  Deploy / stow oars",
             "Hold A / D  Port / starboard guns", "W / S  Bow / stern chasers",
-            "E  Dock / cast off", "Q  Harbour office / jobs",
+            "L  Dock / cast off", "Q  Harbour office / jobs",
             "R  Interact / salvage / treasure", "B  Shipyard (in port)",
             "F / H / G / V  Escort orders", "M  Full sea chart", "C  Centre camera",
             "Wheel / drag  Zoom / pan", "Home  Reset atlas", "J  Captain's journal", "T  Treasure charts",
             "N  Commanders' ledger", "I  Faction diplomacy", "F5  Save voyage", "Y  Trade market (in port)",
-            "Esc / F9  Pause menu", "F1  Hide these orders",
+            "P / Esc / F9  Pause menu", "F1  Hide these orders",
             "Red water  Reef hazard", "Gold marker  Story objective", "Gold cross  Discovered wreck",
         ]
         split = (len(lines) + 1) // 2

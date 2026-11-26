@@ -12,7 +12,7 @@ mission "Lessons after Watch"
         expression mission('The Mark beside the Wage') == "done" and since_mission('The Mark beside the Wage') >= 150 and visits('Port Azure') >= 1
     on offer
         conversation
-            `Clara Finch has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `Clara Finch has invited the people affected to speak for themselves. "I thought it better you heard them than another person speaking on their behalf."`
             `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
             `"The owner argues that a captain cannot spend half a day reading every contract to every hand; the crew says that is exactly why the clauses were hidden. A literate crew can protect itself, but the port must decide whether education is a private kindness or a public responsibility. I want you to carry our proposed terms to Havana and return with an answer that both sides can read."`
             choice
@@ -48,5 +48,5 @@ mission "Lessons after Watch"
                     close
     on complete
         conversation
-            `Clara Finch checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Clara Finch smiles at the signatures. "There. Everyone who needed to be heard has had a chance. That is a start."`
             log "Completed Lessons after Watch. A floating school and plain-language contract summary are funded by a small share of harbour dues."

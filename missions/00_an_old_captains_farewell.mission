@@ -58,7 +58,7 @@ mission "An Old Captain's Farewell"
                 `"I could wait, but the packet boat charges well for the privilege and won't leave until the end of the week. Mara isn't in a hurry. I thought I'd offer the run to someone who was already looking to sail."`
                 goto questions
             label sailing
-                `"Up raises your canvas; Down takes it in. Left and Right turn your bow. Give her time to answer the helm. O puts out the oars when the wind is against you. E is for making fast at a pier or casting off. Come into harbour slowly; a ship carries her way longer than you might expect."`
+                `"Up raises your canvas; Down takes it in. Left and Right turn your bow. Give her time to answer the helm. O puts out the oars when the wind is against you. L is for making fast at a pier or casting off. Come into harbour slowly; a ship carries her way longer than you might expect."`
                 goto questions
             label work
                 `"The job board has ordinary cargo and passenger work. Ask at the harbour office about special commissions; those tend to be one-off errands. A shipwright can repair your hull or sell you a better vessel. The atlas is worth studying before you leave. M opens it, and J brings up your journal."`

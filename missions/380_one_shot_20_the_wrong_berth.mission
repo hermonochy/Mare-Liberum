@@ -12,7 +12,7 @@ mission "The Wrong Berth"
         expression time >= 4690 and jobs >= 4 and visits('Port Royal') >= 1
     on offer
         conversation
-            `Bastien Morel catches you near the harbour office and asks whether you can spare a passage.`
+            `Bastien Morel sees you and comes straight over. "Good. A captain. I have been waiting here for half the morning. Can you take this?"`
             `"A merchant ship has been assigned a berth reserved for a small hospital vessel. The harbour clerk copied the arrival time incorrectly, and the hospital ship carries fever patients who cannot safely wait offshore."`
             `"The merchant has perishable cargo and a contract penalty if he misses the tide. The matter is small enough for one ship, but it should be handled carefully."`
             choice
@@ -35,7 +35,7 @@ mission "The Wrong Berth"
         log "Accepted The Wrong Berth. A merchant ship has been assigned a berth reserved for a small hospital vessel."
     on visit
         conversation
-            `The harbour clerk copied the arrival time incorrectly, and the hospital ship carries fever patients who cannot safely wait offshore. The person at Port Azure reads the message and asks you to stay while the matter is checked.`
+            `The harbour clerk copied the arrival time incorrectly, and the hospital ship carries fever patients who cannot safely wait offshore. The clerk barely finishes checking the seal before Bastien Morel asks for the reply; the work has been held up long enough. The message is checked at Port Azure before anyone makes a decision.`
             `"The merchant has perishable cargo and a contract penalty if he misses the tide. We can settle this without pretending there was never a disagreement."`
     on complete
         conversation
@@ -46,5 +46,5 @@ mission "The Wrong Berth"
             label alternative
                 `You chose the less direct course. The harbour clerk copied the arrival time incorrectly, and the hospital ship carries fever patients who cannot safely wait offshore. Bastien Morel confirms that the compromise has been accepted, though it will take another season to see whether it works.`
             label finished
-            `Bastien Morel thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            `Bastien Morel nods once. "Good. Now they can get on with their lives, and I can get on with mine."`
             log "Completed The Wrong Berth. Persuade him to exchange places, or find a temporary mooring for the hospital vessel."

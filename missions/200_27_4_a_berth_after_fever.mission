@@ -19,7 +19,7 @@ mission "A Berth after Fever"
 
     on offer
         conversation
-            `A runner has arrived with news from Mermaid's Rest. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `A runner arrives from Mermaid's Rest. Doctor Imani Bell reads the message and begins gathering the supplies. "The situation has changed. We should have left ten minutes ago."`
             `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
             `"The settlement must separate medical quarantine from poverty and decide what obligations remain after an illness ends. We need the stores, witnesses and revised instructions at Mermaid's Rest before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
             `A privateer has come to take the quarantine hulk as salvage. The people aboard have recovered from fever, but they have nowhere else to go. The marked vessel or vessels must be stopped before you return to the destination for your debrief.`
@@ -41,7 +41,7 @@ mission "A Berth after Fever"
         log "Accepted A Berth after Fever. Medical refuge and long-term care: An old quarantine hulk has been left at anchor after its patients recovered, but several former patients have nowhere else to go."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The hulk is structurally safe enough for temporary shelter, though its water tanks and ventilation need repair. A reply is prepared for Doctor Imani Bell, with the disputed detail marked for the next meeting.`
+            `The clerk checks the register, separates the names by need and sends the new instructions to Doctor Imani Bell; the people waiting outside are given a clear answer. The hulk is structurally safe enough for temporary shelter, though its water tanks and ventilation need repair. A reply is prepared for Doctor Imani Bell, with the disputed detail marked for the next meeting.`
     on complete
         conversation
             `The salvage vessel is stopped before it can seize the quarantine hulk. The former patients can remain aboard while the harbour council arranges permanent shelter.`

@@ -12,7 +12,7 @@ mission "The Dye Works at Low Tide"
         expression mission('Fish beneath Red Water') == "done" and since_mission('Fish beneath Red Water') >= 150 and visits('Port Azure') >= 1
     on offer
         conversation
-            `Tomás Alvar has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `Tomás Alvar has sat both witnesses at one table, with the kettle between them like a peace treaty. "I thought we might try tea before accusations."`
             `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
             `"The dye master says the bloom would have happened anyway and that closing the works will put fifty families out of work. The community needs a truthful account before it decides how much industry the bay can safely bear. I want you to carry our proposed terms to Mermaid's Rest and return with an answer that both sides can read."`
             choice
@@ -48,5 +48,5 @@ mission "The Dye Works at Low Tide"
                     close
     on complete
         conversation
-            `Tomás Alvar checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Tomás Alvar turns the receipt around and checks it upside down. "Well, it still says the same thing. That's more than I can say for half the arguments I've heard."`
             log "Completed The Dye Works at Low Tide. Seasonal water testing, a changed waste outlet and a temporary fishing closure are agreed with compensation for the crews."

@@ -12,7 +12,7 @@ mission "The Seed Boats"
         expression mission('A Crate of Healthy Roots') == "done" and since_mission('A Crate of Healthy Roots') >= 150 and visits('Puerto Cielo') >= 1
     on offer
         conversation
-            `Catalina Velez has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `Catalina Velez has laid out the final pages and invited everyone concerned to read them. "Take your time. It matters that each person sees their name here."`
             `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
             `"A seed exchange preserves local varieties while a clean-stock nursery keeps the productive imported strain under inspection. Carry the final register to Santa Isabela. It must be signed there, where the people affected can see what has been agreed."`
             choice

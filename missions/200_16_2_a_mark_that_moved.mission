@@ -12,7 +12,7 @@ mission "A Mark that Moved"
         expression mission('The Cartwright\'s Trial') == "done" and since_mission('The Cartwright\'s Trial') >= 150 and visits('Port Royal') >= 1
     on offer
         conversation
-            `Adrian Fenn has laid two versions of the same record across the table. One is neat and official; the other has water damage, corrections and names written in a different hand.`
+            `Adrian Fenn has pinned the old chart beside the new one and marked the differences in red. "The ink is dry. The argument is not."`
             `"You returned from the first errand with the packet intact. That does not make us friends, captain, but it means I can show you the part I kept back."`
             `"The chart was accurate when surveyed; the later correction was delivered to the harbour office but never copied into the printed sheets. A witness at King's Sounding can confirm the detail, but I need the original carried there without being copied or amended."`
             choice
@@ -33,8 +33,8 @@ mission "A Mark that Moved"
         log "Accepted A Mark that Moved. Chart liability and correction: A chartmaker is accused of causing a wreck after a merchant followed a depth mark that was no longer reliable."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The chart was accurate when surveyed; the later correction was delivered to the harbour office but never copied into the printed sheets. A reply is prepared for Adrian Fenn, with the disputed detail marked for the next meeting.`
+            `The clerk checks the dates, names the witnesses and copies the disputed passage into a second register. The chart was accurate when surveyed; the later correction was delivered to the harbour office but never copied into the printed sheets. A reply is prepared for Adrian Fenn, with the disputed detail marked for the next meeting.`
     on complete
         conversation
-            `Adrian Fenn checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Adrian Fenn checks each signature against the original. "Good. The next person can see exactly where these figures came from."`
             log "Completed A Mark that Moved. A correction register and tide-dated editions are adopted, with responsibility shared between surveyors and port offices."

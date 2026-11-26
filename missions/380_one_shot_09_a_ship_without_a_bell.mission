@@ -12,7 +12,7 @@ mission "A Ship without a Bell"
         expression time >= 2380 and jobs >= 2 and visits('Port Azure') >= 1
     on offer
         conversation
-            `Adrian Fenn catches you near the harbour office and asks whether you can spare a passage.`
+            `Adrian Fenn catches you near the harbour office, a folded list in hand. "Captain, have you a moment? I have a small matter that needs doing properly."`
             `"A small coastal vessel has lost its bell and cannot safely signal in fog. The bell was removed as payment for an old debt, though the debt was already settled."`
             `"The lender is willing to return it but fears admitting that his clerk kept the money. The matter is small enough for one ship, but it should be handled carefully."`
             choice
@@ -35,7 +35,7 @@ mission "A Ship without a Bell"
         log "Accepted A Ship without a Bell. A small coastal vessel has lost its bell and cannot safely signal in fog."
     on visit
         conversation
-            `The bell was removed as payment for an old debt, though the debt was already settled. The person at Port Royal reads the message and asks you to stay while the matter is checked.`
+            `The bell was removed as payment for an old debt, though the debt was already settled. The clerk checks the dates, names the witnesses and copies the disputed passage into a second register. The message is checked at Port Royal before anyone makes a decision.`
             `"The lender is willing to return it but fears admitting that his clerk kept the money. We can settle this without pretending there was never a disagreement."`
     on complete
         conversation
@@ -46,5 +46,5 @@ mission "A Ship without a Bell"
             label alternative
                 `You chose the less direct course. The bell was removed as payment for an old debt, though the debt was already settled. Adrian Fenn confirms that the compromise has been accepted, though it will take another season to see whether it works.`
             label finished
-            `Adrian Fenn thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            `Adrian Fenn gives you a copy of the corrected register. "Keep it. A record is only useful if somebody can check it later."`
             log "Completed A Ship without a Bell. Recover the bell with a signed receipt, or ask the harbour office to settle the record."

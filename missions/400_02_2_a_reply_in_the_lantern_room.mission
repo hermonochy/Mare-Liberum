@@ -1,0 +1,41 @@
+mission "A Reply in the Lantern Room"
+    category "side"
+    name "A Reply in the Lantern Room"
+    description "Carry Agnes Calder's reply from Last Light to Ruth in Port Royal."
+    source "Last Light"
+    destination "Port Royal"
+    speaker offer "Agnes Calder"
+    speaker visit "Ruth Calder"
+    speaker complete "Ruth Calder"
+    to show
+        expression mission('A Letter Between Sisters') == "done" and since_mission('A Letter Between Sisters') >= 500 and visits('Last Light') >= 1
+    on offer
+        conversation
+            `Agnes is at the lighthouse table with a sheet of paper, a bottle of ink and the brass buttons Ruth sent. One button is holding down the corner of the page.`
+            `"I've written back. It's not an apology," she says. "Not yet. But I did tell her the rosemary is alive, and I asked whether she still takes her tea without sugar. She'll know that's me trying."`
+            `Agnes seals the letter. "Will you take it to her? I could send it with the supply boat, but I would rather it didn't spend a week in somebody's coat pocket."`
+            choice
+                `"I'll take it to Port Royal."`
+                    accept
+                `"Why not go and see her yourself?"`
+                    goto visit
+                `"I can't promise when I'll be back in Port Royal."`
+                    close
+            label visit
+                `Agnes looks out through the lantern room window. "Because I have spent eleven years finding reasons not to. I suppose I can manage another voyage, but I'd rather have the letter arrive first."`
+                choice
+                    `"I'll carry it. She'll be glad to hear from you."`
+                        accept
+                    `"You should send it with the supply boat."`
+                        close
+    on accept
+        log "Agreed to carry Agnes Calder's reply to Ruth in Port Royal."
+    on visit
+        conversation
+            `Ruth reads the letter standing at the harbour wall. At the question about sugar, she laughs so suddenly that a nearby dockhand turns to look.`
+            `"She remembers. Of course she remembers. She used to say I was putting sugar in tea to disguise the taste of the water." Ruth folds the letter and puts it in her coat. "I'll go and see her. Someone has to be the sensible one, and it clearly won't be Agnes."`
+    on complete
+        conversation
+            `Ruth does not offer you money. Instead she asks you to sit while she writes a short note for her sister. "Tell her I'll come when the next supply boat goes. No, never mind. I'll go myself. If I wait for a boat, we'll be old women before we finish this."`
+            `She gives you a small paper twist of rosemary seeds. "Agnes sent a cutting. These are from the bush here. Take them. They're no use to you at sea, but perhaps you'll find somewhere to plant them."`
+        log "Delivered Agnes's reply to Ruth. Ruth has decided to visit her sister at Last Light. The two have begun writing to one another again."

@@ -12,7 +12,7 @@ mission "Seed for Another Season"
         expression mission('The Grain behind the Lock') == "done" and since_mission('The Grain behind the Lock') >= 150 and visits('Havana') >= 1
     on offer
         conversation
-            `Elias Mendez has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `Elias Mendez has set both ledgers in front of the disputants. "One of you can explain the difference, or we can spend another month shipping paper."`
             `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
             `"The merchant says releasing every sack now will leave the island hungry in six months; the market sellers say the poor cannot eat a future harvest. The port must decide how to protect both immediate hunger and the next season’s food supply. I want you to carry our proposed terms to Sugarhook and return with an answer that both sides can read."`
             choice
@@ -48,5 +48,5 @@ mission "Seed for Another Season"
                     close
     on complete
         conversation
-            `Elias Mendez checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Elias Mendez closes the ledger. "The numbers agree for once. I will try not to frighten them by saying so aloud."`
             log "Completed Seed for Another Season. A visible reserve separates seed, emergency and market grain, with contributions shared among the largest traders."

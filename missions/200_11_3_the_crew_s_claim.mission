@@ -12,7 +12,7 @@ mission "The Crew’s Claim"
         expression mission('A Will in Saltwater') == "done" and since_mission('A Will in Saltwater') >= 150 and visits('Port Royal') >= 1
     on offer
         conversation
-            `Beatriz de la Cruz has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `Beatriz de la Cruz has asked two witnesses to sit at the same table. Their statements differ in one important place, and the page is open between them.`
             `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
             `"The notary cannot simply award the ship to the crew: creditors, widows and the family all have claims recorded in different books. A ruling may determine whether a working crew can claim the value they created, or whether a family inheritance must be honoured. I want you to carry our proposed terms to Crown's Fall and return with an answer that both sides can read."`
             choice
@@ -48,5 +48,5 @@ mission "The Crew’s Claim"
                     close
     on complete
         conversation
-            `Beatriz de la Cruz checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Beatriz de la Cruz checks each signature against the original. "Good. The next person can see exactly where these figures came from."`
             log "Completed The Crew’s Claim. A settlement divides the estate, recognises wages and leaves the vessel under a trusted operating agreement."

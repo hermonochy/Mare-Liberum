@@ -1,0 +1,41 @@
+mission "A Letter Between Sisters"
+    category "side"
+    name "A Letter Between Sisters"
+    description "Carry Ruth Calder's private letter from Port Royal to her sister Agnes, who keeps the light at Last Light."
+    source "Port Royal"
+    destination "Last Light"
+    speaker offer "Ruth Calder"
+    speaker visit "Agnes Calder"
+    speaker complete "Agnes Calder"
+    to show
+        expression time >= 4700 and jobs >= 4 and visits('Port Royal') >= 2
+    on offer
+        conversation
+            `Ruth Calder is standing at the harbour wall with a letter in one hand and a small tin in the other. She watches the packet boat leave, then puts the letter back in her pocket.`
+            `"My sister Agnes keeps the light at Last Light. We haven't spoken properly in eleven years. We fell out over our father's boat. I said she should sell it; she said I was selling the last thing he ever built. We were both right, which made it worse."`
+            `Ruth taps the letter against her palm. "I've written. I could send it by packet, but I'd rather it went straight into her hands. There's no money in this for you. I know that. I just don't want another year to go by because neither of us can get over herself."`
+            choice
+                `"I'll take it to Agnes."`
+                    accept
+                `"What did you write to her?"`
+                    goto letter
+                `"I can't make that passage just now."`
+                    close
+            label letter
+                `"Nothing clever. I told her the rosemary bush outside our old kitchen is still alive. She'll know what I mean." Ruth looks down at the tin. "And I put in the two brass buttons she left behind when she moved to the lighthouse. She'll complain that I've kept them all this time. That's how I'll know she got them."`
+                choice
+                    `"I'll see that she gets both."`
+                        accept
+                    `"Perhaps the packet boat is safer."`
+                        close
+    on accept
+        log "Agreed to carry Ruth Calder's letter and two brass buttons to her sister Agnes at Last Light. Ruth has not spoken to her in eleven years."
+    on visit
+        conversation
+            `Agnes Calder takes the letter without sitting down. She reads it once, then again more slowly. When she finds the brass buttons, she gives a short laugh. "Typical Ruth. Eleven years and she still can't send a letter without telling me what to do with my own buttons."`
+            `She turns the paper over and smooths its creases. "Thank you for bringing it yourself. A packet clerk would have handed it to me and gone on with his day. I think I needed somebody to see that I read it."`
+    on complete
+        conversation
+            `Agnes folds the letter and puts it in the drawer beside the lighthouse log. "I'll write back. Don't expect an apology. She knows perfectly well that the boat was worth keeping."`
+            `After a moment she adds, more quietly, "Tell her the rosemary is alive here too. I took a cutting when I left. It has outlasted most of the people who said it wouldn't."`
+        log "Delivered Ruth Calder's letter to Agnes at Last Light. Agnes has agreed to reply, though she is not ready to admit she was wrong about the boat."

@@ -12,7 +12,7 @@ mission "A Pension Paid in Full"
         expression mission('The Old Convoy Muster') == "done" and since_mission('The Old Convoy Muster') >= 150 and visits('Saint Brigid') >= 1
     on offer
         conversation
-            `Edmund Shaw has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `Edmund Shaw has cleared the clutter and laid the signed paper flat. "There. It's written down. Now someone has to stand by it."`
             `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
             `"A pension register is reconstructed and funded through a monitored escrow, with claims reviewed by former crew representatives. Carry the final register to La Compagnie. It must be signed there, where the people affected can see what has been agreed."`
             choice

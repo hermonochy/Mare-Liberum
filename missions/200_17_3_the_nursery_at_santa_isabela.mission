@@ -12,7 +12,7 @@ mission "The Nursery at Santa Isabela"
         expression mission('Leaves with a Black Edge') == "done" and since_mission('Leaves with a Black Edge') >= 150 and visits('Havana') >= 1
     on offer
         conversation
-            `Catalina Velez has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `Catalina Velez has invited the people affected to speak for themselves. "I thought it better you heard them than another person speaking on their behalf."`
             `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
             `"The nursery owner argues that the new variety produces more fruit and that stopping trade will ruin growers already in debt. The islands need both a harvest this year and seed stock resilient enough to survive the next disease. I want you to carry our proposed terms to Santa Isabela and return with an answer that both sides can read."`
             choice
@@ -48,5 +48,5 @@ mission "The Nursery at Santa Isabela"
                     close
     on complete
         conversation
-            `Catalina Velez checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Catalina Velez smiles at the signatures. "There. Everyone who needed to be heard has had a chance. That is a start."`
             log "Completed The Nursery at Santa Isabela. A seed exchange preserves local varieties while a clean-stock nursery keeps the productive imported strain under inspection."

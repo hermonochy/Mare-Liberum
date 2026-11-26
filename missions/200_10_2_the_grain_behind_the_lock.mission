@@ -12,7 +12,7 @@ mission "The Grain behind the Lock"
         expression mission('The Long Table') == "done" and since_mission('The Long Table') >= 150 and visits('Puerto Cielo') >= 1
     on offer
         conversation
-            `Elias Mendez has laid two versions of the same record across the table. One is neat and official; the other has water damage, corrections and names written in a different hand.`
+            `Elias Mendez has two ledgers open. "One set of figures tells me what was paid; the other tells me what actually arrived. That's where the trouble starts."`
             `"You returned from the first errand with the packet intact. That does not make us friends, captain, but it means I can show you the part I kept back."`
             `"The storehouse is not hoarding for profit alone: its keeper has been ordered to reserve seed grain for the next planting. A witness at Havana can confirm the detail, but I need the original carried there without being copied or amended."`
             choice
@@ -33,8 +33,8 @@ mission "The Grain behind the Lock"
         log "Accepted The Grain behind the Lock. Food reserves and scarcity: A warehouse of grain is being held back while the island market price climbs beyond what ordinary families can pay."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The storehouse is not hoarding for profit alone: its keeper has been ordered to reserve seed grain for the next planting. A reply is prepared for Elias Mendez, with the disputed detail marked for the next meeting.`
+            `The clerk checks the seal, then weighs the packet as though the papers might have changed value on the voyage; the accounts are copied for comparison. The storehouse is not hoarding for profit alone: its keeper has been ordered to reserve seed grain for the next planting. A reply is prepared for Elias Mendez, with the disputed detail marked for the next meeting.`
     on complete
         conversation
-            `Elias Mendez checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Elias Mendez closes the ledger. "The numbers agree for once. I will try not to frighten them by saying so aloud."`
             log "Completed The Grain behind the Lock. A visible reserve separates seed, emergency and market grain, with contributions shared among the largest traders."

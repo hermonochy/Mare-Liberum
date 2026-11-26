@@ -12,7 +12,7 @@ mission "The Measure of Water"
         expression mission('A Gate Above the Village') == "done" and since_mission('A Gate Above the Village') >= 150 and visits('Havana') >= 1
     on offer
         conversation
-            `Mateo Cordero has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `Mateo Cordero has brought the two parties into the same room. "Say it to each other this time. I'm tired of carrying messages."`
             `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
             `"The estate paid for the mill and maintains the stonework; its owner argues that unrestricted access will leave every household short in a dry season. A broken water system is becoming a public dispute, and repairs alone will not settle who receives water. I want you to carry our proposed terms to Puerto Cielo and return with an answer that both sides can read."`
             choice
@@ -48,5 +48,5 @@ mission "The Measure of Water"
                     close
     on complete
         conversation
-            `Mateo Cordero checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Mateo Cordero lays the receipt flat. "Good enough. The crew can start work, and I can stop hearing about it."`
             log "Completed The Measure of Water. The mill is repaired under a rota whose measurements and obligations are visible to every household."

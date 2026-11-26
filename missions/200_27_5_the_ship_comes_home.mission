@@ -12,7 +12,7 @@ mission "The Ship Comes Home"
         expression mission('A Berth after Fever') == "done" and since_mission('A Berth after Fever') >= 150 and visits('Mermaid\'s Rest') >= 1
     on offer
         conversation
-            `Doctor Imani Bell has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `Doctor Imani Bell has arranged the final instructions beside the register. "This is the plan. It can be reviewed when the facts change."`
             `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
             `"The hulk becomes a temporary convalescent station with a review date, a supply fund and a route back to ordinary housing. Carry the final register to Saint Brigid. It must be signed there, where the people affected can see what has been agreed."`
             choice

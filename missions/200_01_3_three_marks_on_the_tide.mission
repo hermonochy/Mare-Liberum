@@ -12,7 +12,7 @@ mission "Three Marks on the Tide"
         expression mission('The Sand Beneath the Ink') == "done" and since_mission('The Sand Beneath the Ink') >= 150 and visits('Port Royal') >= 1
     on offer
         conversation
-            `Isabel Quill has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `Isabel Quill has asked two witnesses to sit at the same table. Their statements differ in one important place, and the page is open between them.`
             `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
             `"The harbour authority fears that publishing uncertain measurements will send ships into danger and expose the pilots to blame. Fishermen, packet captains and coastal traders all depend on a channel that is changing faster than its chart. I want you to carry our proposed terms to Tortuga and return with an answer that both sides can read."`
             choice
@@ -48,5 +48,5 @@ mission "Three Marks on the Tide"
                     close
     on complete
         conversation
-            `Isabel Quill checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Isabel Quill checks each signature against the original. "Good. The next person can see exactly where these figures came from."`
             log "Completed Three Marks on the Tide. A public sounding book is created, with named surveyors, dates and warnings instead of a single unquestionable chart."

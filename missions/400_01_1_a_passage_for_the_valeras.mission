@@ -1,0 +1,45 @@
+mission "A Passage for the Valeras"
+    category "side"
+    name "A Passage for the Valeras"
+    description "Take Ciro and Nara Valera and their young daughter from Port de Lune to Saint's Refuge. They have no fare, but a family member can give them a place to stay."
+    source "Port de Lune"
+    destination "Saint's Refuge"
+    passengers 3
+    speaker offer "Ciro Valera"
+    speaker visit "Nara Valera"
+    speaker complete "Nara Valera"
+    to show
+        expression time >= 3200 and jobs >= 3 and visits('Port de Lune') >= 2
+    on offer
+        conversation
+            `A woman and a tired-looking man sit on a sea chest near the harbour office. Their daughter has fallen asleep against a bundle of blankets. The man stands when you approach, then seems to think better of it and sits down again.`
+            `"Ciro Valera. This is Nara, and the little one is Isabel. My brother is at Saint's Refuge. He's written twice saying we can stay with him until we find our feet."`
+            `Nara gives him a look. "You can tell the captain the whole thing. It is not a confession."`
+            `Ciro clears his throat. "Our fishing shed went in the last storm. The boat was already in poor shape. There's work here if you can afford to wait for it, but we can't. We have a roof waiting at Saint's Refuge and not enough money for the packet boat."`
+            choice
+                `"There is room aboard. I'll take you to Saint's Refuge."`
+                    accept
+                `"Why not wait for the next packet boat?"`
+                    goto packet
+                `"I cannot take passengers on this voyage."`
+                    close
+            label packet
+                `"The next one is full," Nara says. "I asked yesterday. They said perhaps the one after that, but the landlord wants the room cleared by then."`
+                `Ciro looks embarrassed. "We are not asking you to work for nothing forever. Just get us there. My brother will see us right."`
+                choice
+                    `"All right. Get your things aboard."`
+                        accept
+                    `"I'm sorry. I can't do it this time."`
+                        close
+    on accept
+        log "Agreed to carry Ciro and Nara Valera and their daughter to Saint's Refuge. They have no fare and are hoping to stay with Ciro's brother."
+    on visit
+        conversation
+            `A broad-shouldered man waits at the end of the pier. When he sees the family, he lifts one hand and starts walking towards them. The little girl wakes, recognises him and runs the last few steps.`
+            `"You made it," he says, taking the bundle from Nara. "Come on. The kettle's on."`
+    on complete
+        conversation
+            `Nara comes back to the quay after settling the child inside her brother's house. "I know we said we'd pay you, but I don't know when that will be. I won't make promises I can't keep."`
+            `You tell her there is nothing to pay. For a moment she looks as though she might argue, then she nods. "All right. Then I'll remember it properly."`
+            `Ciro shakes your hand. Isabel, now wide awake, gives you a solemn little wave from the doorway. It is a small thing, but the house is warm and there is room for all three of them.`
+        log "Carried the Valera family to Saint's Refuge without taking payment. They have a place to stay with Ciro's brother."

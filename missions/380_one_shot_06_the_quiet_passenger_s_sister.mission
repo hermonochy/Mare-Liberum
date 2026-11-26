@@ -12,7 +12,7 @@ mission "The Quiet Passenger’s Sister"
         expression time >= 1750 and jobs >= 2 and visits('Port Royal') >= 1
     on offer
         conversation
-            `Mara Bell catches you near the harbour office and asks whether you can spare a passage.`
+            `Mara Bell catches you outside the harbour office. "Captain, I have a little errand. It is probably simple, which is why everyone has managed to complicate it."`
             `"A woman is waiting for news of a sailor who paid for a passage under a false name. The passenger is safe, but he has been avoiding his sister because he owes money to their late father’s creditors."`
             `"His sister wants to know he is alive, not to drag him back into the dispute. The matter is small enough for one ship, but it should be handled carefully."`
             choice
@@ -35,7 +35,7 @@ mission "The Quiet Passenger’s Sister"
         log "Accepted The Quiet Passenger’s Sister. A woman is waiting for news of a sailor who paid for a passage under a false name."
     on visit
         conversation
-            `The passenger is safe, but he has been avoiding his sister because he owes money to their late father’s creditors. The person at Tortuga reads the message and asks you to stay while the matter is checked.`
+            `The passenger is safe, but he has been avoiding his sister because he owes money to their late father’s creditors. The clerk checks the seal, nearly spills the ink and saves the page at the last moment; the figures are copied carefully all the same. The message is checked at Tortuga before anyone makes a decision.`
             `"His sister wants to know he is alive, not to drag him back into the dispute. We can settle this without pretending there was never a disagreement."`
     on complete
         conversation
@@ -46,5 +46,5 @@ mission "The Quiet Passenger’s Sister"
             label alternative
                 `You chose the less direct course. The passenger is safe, but he has been avoiding his sister because he owes money to their late father’s creditors. Mara Bell confirms that the compromise has been accepted, though it will take another season to see whether it works.`
             label finished
-            `Mara Bell thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            `Mara Bell presses a small keepsake into your hand. "No coin, I am afraid. But this one will not complain about the weather or ask for a berth."`
             log "Completed The Quiet Passenger’s Sister. Carry a private message, or tell her where he can be found and let them decide."

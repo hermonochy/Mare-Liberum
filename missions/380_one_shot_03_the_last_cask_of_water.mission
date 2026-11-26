@@ -12,7 +12,7 @@ mission "The Last Cask of Water"
         expression time >= 1120 and jobs >= 1 and visits('Puerto Cielo') >= 1
     on offer
         conversation
-            `Rafael Ortiz catches you near the harbour office and asks whether you can spare a passage.`
+            `Rafael Ortiz stops you by the harbour office and gets straight to the point. "Captain. I need a ship, and I need one that sails today."`
             `"A cistern keeper offers a generous fee for a final cask of fresh water before the well is sealed for repair. The cask is needed by a neighbouring village whose own supply has turned brackish."`
             `"The payment comes from the keeper’s private purse, not the public repair fund. The matter is small enough for one ship, but it should be handled carefully."`
             choice
@@ -35,7 +35,7 @@ mission "The Last Cask of Water"
         log "Accepted The Last Cask of Water. A cistern keeper offers a generous fee for a final cask of fresh water before the well is sealed for repair."
     on visit
         conversation
-            `The cask is needed by a neighbouring village whose own supply has turned brackish. The person at Santa Isabela reads the message and asks you to stay while the matter is checked.`
+            `The cask is needed by a neighbouring village whose own supply has turned brackish. The clerk takes the packet, squints at the seal and gives a single nod; the work crews are already waiting for the decision. The message is checked at Santa Isabela before anyone makes a decision.`
             `"The payment comes from the keeper’s private purse, not the public repair fund. We can settle this without pretending there was never a disagreement."`
     on complete
         conversation
@@ -46,5 +46,5 @@ mission "The Last Cask of Water"
             label alternative
                 `You chose the less direct course. The cask is needed by a neighbouring village whose own supply has turned brackish. Rafael Ortiz confirms that the compromise has been accepted, though it will take another season to see whether it works.`
             label finished
-            `Rafael Ortiz thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            `Rafael Ortiz grips your forearm. "You have done right by them. That is enough payment for one voyage."`
             log "Completed The Last Cask of Water. Deliver it to the village, or return it to the keeper and ask the council to provide a proper supply."

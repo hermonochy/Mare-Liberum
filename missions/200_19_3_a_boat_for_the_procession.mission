@@ -12,7 +12,7 @@ mission "A Boat for the Procession"
         expression mission('The Chapel without a Deed') == "done" and since_mission('The Chapel without a Deed') >= 150 and visits('Mermaid\'s Rest') >= 1
     on offer
         conversation
-            `Sister Lucía has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `Sister Lucía has invited the people affected to speak for themselves. "I thought it better you heard them than another person speaking on their behalf."`
             `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
             `"The port guard argues that competing processions could lead to violence; the pilgrims say denying passage makes peaceful worship impossible. The crossing must be safe for travellers without allowing one group to claim a shared refuge as private property. I want you to carry our proposed terms to Port Royal and return with an answer that both sides can read."`
             choice
@@ -48,5 +48,5 @@ mission "A Boat for the Procession"
                     close
     on complete
         conversation
-            `Sister Lucía checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Sister Lucía smiles at the signatures. "There. Everyone who needed to be heard has had a chance. That is a start."`
             log "Completed A Boat for the Procession. The chapel is placed under a rotating caretaker trust and the crossing receives a neutral harbour escort."

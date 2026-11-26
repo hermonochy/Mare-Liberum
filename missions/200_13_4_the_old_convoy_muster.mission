@@ -19,7 +19,7 @@ mission "The Old Convoy Muster"
 
     on offer
         conversation
-            `A runner has arrived with news from Saint Brigid. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `A runner arrives from Saint Brigid. Edmund Shaw reads the note, swears under their breath and reaches for the chart. "So much for waiting. We move now."`
             `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
             `"The issue is not only a lost purse but whether service to a public fleet creates an obligation beyond the written contract. We need the stores, witnesses and revised instructions at Saint Brigid before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
             `A fast cutter has been circling the former convoy hands. Its captain claims the pension papers are prize property and means to seize them before the muster is signed. Stop the cutter, then return to Saint Brigid with its log and the names of those involved.`
@@ -41,7 +41,7 @@ mission "The Old Convoy Muster"
         log "Accepted The Old Convoy Muster. Old convoy service and pensions: Retired convoy sailors have received no payments for months, though the Company ledger says their pensions were settled."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The payments were made to an intermediary who closed his office before distributing the money. A reply is prepared for Edmund Shaw, with the disputed detail marked for the next meeting.`
+            `The clerk takes the packet, squints at the seal and gives a single nod; the work crews are already waiting for the decision. The payments were made to an intermediary who closed his office before distributing the money. A reply is prepared for Edmund Shaw, with the disputed detail marked for the next meeting.`
     on complete
         conversation
             `The cutter attempting to seize the pension papers is stopped. Its log identifies the intermediary who received the convoy payments and never distributed them.`

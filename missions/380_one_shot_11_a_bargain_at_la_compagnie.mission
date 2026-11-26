@@ -12,7 +12,7 @@ mission "A Bargain at La Compagnie"
         expression time >= 2800 and jobs >= 3 and visits('La Compagnie') >= 1
     on offer
         conversation
-            `Étienne Belloc catches you near the harbour office and asks whether you can spare a passage.`
+            `Étienne Belloc catches you outside the harbour office. "Captain, I have a little errand. It is probably simple, which is why everyone has managed to complicate it."`
             `"A small foundry needs a crate of copper fittings before it can finish a repair order. The copper is being held as collateral for a debt that the foundry disputes."`
             `"The creditor offers a reduced payment if the shipwright confirms the fittings were made to the agreed measure. The matter is small enough for one ship, but it should be handled carefully."`
             choice
@@ -35,7 +35,7 @@ mission "A Bargain at La Compagnie"
         log "Accepted A Bargain at La Compagnie. A small foundry needs a crate of copper fittings before it can finish a repair order."
     on visit
         conversation
-            `The copper is being held as collateral for a debt that the foundry disputes. The person at Port de Lune reads the message and asks you to stay while the matter is checked.`
+            `The copper is being held as collateral for a debt that the foundry disputes. The clerk checks the seal, nearly spills the ink and saves the page at the last moment; the figures are copied carefully all the same. The message is checked at Port de Lune before anyone makes a decision.`
             `"The creditor offers a reduced payment if the shipwright confirms the fittings were made to the agreed measure. We can settle this without pretending there was never a disagreement."`
     on complete
         conversation
@@ -46,5 +46,5 @@ mission "A Bargain at La Compagnie"
             label alternative
                 `You chose the less direct course. The copper is being held as collateral for a debt that the foundry disputes. Étienne Belloc confirms that the compromise has been accepted, though it will take another season to see whether it works.`
             label finished
-            `Étienne Belloc thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            `Étienne Belloc presses a small keepsake into your hand. "No coin, I am afraid. But this one will not complain about the weather or ask for a berth."`
             log "Completed A Bargain at La Compagnie. Take the crate on trust, or carry the measurements first and settle the bargain openly."

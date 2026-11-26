@@ -23,7 +23,7 @@ mission "The Price of a Full Bowl"
 
     on offer
         conversation
-            `A runner has arrived with news from Nueva Esperanza. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `A runner arrives from Nueva Esperanza. Elias Mendez reads the note and shuts the ledger. "That will cost us if we leave it until tomorrow. Get the ship ready."`
             `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
             `"The port must decide how to protect both immediate hunger and the next season’s food supply. We need the stores, witnesses and revised instructions at Nueva Esperanza before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
             `The route is ordered: Havana → Port Royal before the final call at Nueva Esperanza. Each stop is required; the harbourmaster will not accept a partial circuit.`
@@ -45,7 +45,7 @@ mission "The Price of a Full Bowl"
         log "Accepted The Price of a Full Bowl. Food reserves and scarcity: A warehouse of grain is being held back while the island market price climbs beyond what ordinary families can pay."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The storehouse is not hoarding for profit alone: its keeper has been ordered to reserve seed grain for the next planting. A reply is prepared for Elias Mendez, with the disputed detail marked for the next meeting.`
+            `The clerk checks the seal, then weighs the packet as though the papers might have changed value on the voyage; the accounts are copied for comparison. The storehouse is not hoarding for profit alone: its keeper has been ordered to reserve seed grain for the next planting. A reply is prepared for Elias Mendez, with the disputed detail marked for the next meeting.`
     on complete
         conversation
             `The route book now carries every required signature from Havana, Port Royal. At Nueva Esperanza, the final clerk checks the entries against the sealed manifest and confirms the full passage was completed. Elias Mendez receives the finished record, including the delays and objections noted along the way.`

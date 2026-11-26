@@ -23,7 +23,7 @@ mission "The Winter Account"
 
     on offer
         conversation
-            `Miriam Cole has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `Miriam Cole has the final document ready, quill uncapped. "I have no intention of asking for another meeting. Read it and sign, or tell me what is missing."`
             `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
             `"A tiered convoy fund pays for escorts according to need and publishes the risks before departure. Carry the final register to Saint Brigid. It must be signed there, where the people affected can see what has been agreed."`
             `The route is ordered: Saint Brigid → Port Royal before the final call at Saint Brigid. Each stop is required; the harbourmaster will not accept a partial circuit.`

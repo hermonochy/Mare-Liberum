@@ -12,7 +12,7 @@ mission "The Open Catalogue"
         expression mission('A Reading Room at Sea') == "done" and since_mission('A Reading Room at Sea') >= 150 and visits('Tortuga') >= 1
     on offer
         conversation
-            `Father Anselm has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `Father Anselm has compared every amendment with the original. "The wording is not elegant, but it is accurate. That is more than I expected."`
             `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
             `"A public reading room is established with open catalogues and a narrow, reviewable rule for material that poses a direct danger. Carry the final register to Port Azure. It must be signed there, where the people affected can see what has been agreed."`
             choice

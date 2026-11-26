@@ -12,7 +12,7 @@ mission "The Order in the Squall"
         expression mission('Three Captains, One Convoy') == "done" and since_mission('Three Captains, One Convoy') >= 150 and visits('Port Azure') >= 1
     on offer
         conversation
-            `Commodore Anne Voss has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `Commodore Anne Voss has brought the two parties into the same room. "Say it to each other this time. I'm tired of carrying messages."`
             `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
             `"The largest contributors say command should follow financial responsibility; smaller ports fear that a common fleet will become an instrument of the richest harbour. A shared force needs clear command in danger and accountability when the danger has passed. I want you to carry our proposed terms to Havana and return with an answer that both sides can read."`
             choice
@@ -48,5 +48,5 @@ mission "The Order in the Squall"
                     close
     on complete
         conversation
-            `Commodore Anne Voss checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Commodore Anne Voss lays the receipt flat. "Good enough. The crew can start work, and I can stop hearing about it."`
             log "Completed The Order in the Squall. The convoy appoints a commander for each voyage under a rotating council mandate and a published after-action report."

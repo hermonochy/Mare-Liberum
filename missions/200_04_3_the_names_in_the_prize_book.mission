@@ -12,7 +12,7 @@ mission "The Names in the Prize Book"
         expression mission('A Flag Folded Away') == "done" and since_mission('A Flag Folded Away') >= 150 and visits('Port Royal') >= 1
     on offer
         conversation
-            `Captain Tomas Vale has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `Captain Tomas Vale has brought the two parties into the same room. "Say it to each other this time. I'm tired of carrying messages."`
             `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
             `"The harbour watch says a promise is not the same as proof and that admitting the crews may invite reprisals. A lawful escort service could protect small traders, but a single concealed act of piracy could destroy trust in it. I want you to carry our proposed terms to Blackwater Reach and return with an answer that both sides can read."`
             choice
@@ -48,5 +48,5 @@ mission "The Names in the Prize Book"
                     close
     on complete
         conversation
-            `Captain Tomas Vale checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Captain Tomas Vale lays the receipt flat. "Good enough. The crew can start work, and I can stop hearing about it."`
             log "Completed The Names in the Prize Book. The crews are admitted under a public charter, independent witnesses and a route-by-route trial period."

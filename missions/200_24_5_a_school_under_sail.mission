@@ -12,7 +12,7 @@ mission "A School under Sail"
         expression mission('The Contract Read Aloud') == "done" and since_mission('The Contract Read Aloud') >= 150 and visits('Tortuga') >= 1
     on offer
         conversation
-            `Clara Finch has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `Clara Finch has laid out the final pages and invited everyone concerned to read them. "Take your time. It matters that each person sees their name here."`
             `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
             `"A floating school and plain-language contract summary are funded by a small share of harbour dues. Carry the final register to Port Azure. It must be signed there, where the people affected can see what has been agreed."`
             choice

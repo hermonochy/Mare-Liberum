@@ -12,7 +12,7 @@ mission "The Cook’s Measure"
         expression time >= 4270 and jobs >= 4 and visits('Tortuga') >= 1
     on offer
         conversation
-            `Marta Reyes catches you near the harbour office and asks whether you can spare a passage.`
+            `Marta Reyes catches you outside the harbour office. "Captain, I have a little errand. It is probably simple, which is why everyone has managed to complicate it."`
             `"A ship’s cook asks you to deliver a set of ration measures to a shipyard before the next crew signs on. The measures show that the official ration was smaller than the one promised in the contract."`
             `"The owner says the difference was made up with occasional fresh provisions, but no record was kept. The matter is small enough for one ship, but it should be handled carefully."`
             choice
@@ -35,7 +35,7 @@ mission "The Cook’s Measure"
         log "Accepted The Cook’s Measure. A ship’s cook asks you to deliver a set of ration measures to a shipyard before the next crew signs on."
     on visit
         conversation
-            `The measures show that the official ration was smaller than the one promised in the contract. The person at Havana reads the message and asks you to stay while the matter is checked.`
+            `The measures show that the official ration was smaller than the one promised in the contract. The clerk checks the seal, nearly spills the ink and saves the page at the last moment; the figures are copied carefully all the same. The message is checked at Havana before anyone makes a decision.`
             `"The owner says the difference was made up with occasional fresh provisions, but no record was kept. We can settle this without pretending there was never a disagreement."`
     on complete
         conversation
@@ -46,5 +46,5 @@ mission "The Cook’s Measure"
             label alternative
                 `You chose the less direct course. The measures show that the official ration was smaller than the one promised in the contract. Marta Reyes confirms that the compromise has been accepted, though it will take another season to see whether it works.`
             label finished
-            `Marta Reyes thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            `Marta Reyes presses a small keepsake into your hand. "No coin, I am afraid. But this one will not complain about the weather or ask for a berth."`
             log "Completed The Cook’s Measure. Deliver the measures with a private warning, or submit them as evidence to the yard committee."

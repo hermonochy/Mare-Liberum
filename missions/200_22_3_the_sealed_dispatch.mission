@@ -12,7 +12,7 @@ mission "The Sealed Dispatch"
         expression mission('A Lantern for Both Sides') == "done" and since_mission('A Lantern for Both Sides') >= 150 and visits('Redoubt') >= 1
     on offer
         conversation
-            `Elena Marr has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `Elena Marr has called both sides in and placed the disputed page between them. "You have ten minutes to disagree usefully. After that, we sail."`
             `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
             `"The patrol says the vessel may have transported intelligence; the rescuers argue that medical aid cannot be conditional on a person’s uniform. If rescue craft can be treated as enemy prizes, crews will hesitate to save anyone in disputed waters. I want you to carry our proposed terms to Port Royal and return with an answer that both sides can read."`
             choice
@@ -48,5 +48,5 @@ mission "The Sealed Dispatch"
                     close
     on complete
         conversation
-            `Elena Marr checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Elena Marr scans the receipt and taps it with a finger. "Fine. The delay has cost us a day. Let's not lose another one."`
             log "Completed The Sealed Dispatch. A marked neutral rescue service is recognised with inspection rules that protect medical work and prevent concealed military cargo."

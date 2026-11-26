@@ -74,6 +74,13 @@ class ControlsMixin:
         # a new save; only the brief sinking animation and game-over screen remain.
         if getattr(self, "player_sinking_active", False) or getattr(self, "player_lost", False):
             return
+        if key == pygame.K_p and not getattr(self, "ship_rename_mode", False) and not getattr(self, "port_menu_open", False) and not self.conversation and not getattr(self, "diplomacy_open", False):
+            self.cannon_held[-1] = False
+            self.cannon_held[1] = False
+            self.menu_mode = "pause"
+            self.menu_selection = 0
+            self.menu_scroll = 0
+            return
         if not getattr(self, "ship_rename_mode", False) and self.set_simulation_speed_from_key(key):
             return
         if getattr(self, "port_menu_open", False):
@@ -233,7 +240,7 @@ class ControlsMixin:
                 self.open_shipyard()
             else:
                 self.toast_message("The shipyard is in port, captain. Make fast alongside first.", 3.0)
-        elif key == pygame.K_e:
+        elif key == pygame.K_l:
             if self.docked_port:
                 self.undock()
             elif self.near_port:

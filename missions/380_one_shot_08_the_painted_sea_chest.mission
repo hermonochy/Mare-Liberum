@@ -18,7 +18,7 @@ mission "The Painted Sea Chest"
 
     on offer
         conversation
-            `Inés Duarte catches you near the harbour office and asks whether you can spare a passage.`
+            `Inés Duarte catches you outside the harbour office. "Captain, I have a little errand. It is probably simple, which is why everyone has managed to complicate it."`
             `"An elderly musician asks you to carry a painted sea chest to a theatre in Havana. The chest contains instruments and letters from a troupe forced to disband during a fever season."`
             `"The theatre owner wants the instruments but has no room for the letters and old costumes. The matter is small enough for one ship, but it should be handled carefully."`
             `The route is ordered: Port de Lune before the final call at Havana. Each stop is required; the harbourmaster will not accept a partial circuit.`
@@ -42,7 +42,7 @@ mission "The Painted Sea Chest"
         log "Accepted The Painted Sea Chest. An elderly musician asks you to carry a painted sea chest to a theatre in Havana."
     on visit
         conversation
-            `The chest contains instruments and letters from a troupe forced to disband during a fever season. The person at Havana reads the message and asks you to stay while the matter is checked.`
+            `The chest contains instruments and letters from a troupe forced to disband during a fever season. The clerk checks the seal, nearly spills the ink and saves the page at the last moment; the figures are copied carefully all the same. The message is checked at Havana before anyone makes a decision.`
             `"The theatre owner wants the instruments but has no room for the letters and old costumes. We can settle this without pretending there was never a disagreement."`
     on complete
         conversation
@@ -53,5 +53,5 @@ mission "The Painted Sea Chest"
             label alternative
                 `You chose the less direct course. The chest contains instruments and letters from a troupe forced to disband during a fever season. Inés Duarte confirms that the compromise has been accepted, though it will take another season to see whether it works.`
             label finished
-            `Inés Duarte thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            `Inés Duarte presses a small keepsake into your hand. "No coin, I am afraid. But this one will not complain about the weather or ask for a berth."`
             log "Completed The Painted Sea Chest. Deliver the whole collection, or negotiate a public display of the troupe’s history."

@@ -13,7 +13,7 @@ mission "The Sand Beneath the Ink"
         expression mission('A School for Soundings') == "done" and since_mission('A School for Soundings') >= 150 and visits('San Telmo') >= 1
     on offer
         conversation
-            `Isabel Quill has laid two versions of the same record across the table. One is neat and official; the other has water damage, corrections and names written in a different hand.`
+            `Isabel Quill has pinned the old chart beside the new one and marked the differences in red. "The ink is dry. The argument is not."`
             `"You returned from the first errand with the packet intact. That does not make us friends, captain, but it means I can show you the part I kept back."`
             `"The old soundings disagree with the new chart by nearly three fathoms, and the discrepancy follows a line of shifting sand rather than a careless survey. A witness at Port Royal can confirm the detail, but I need the original carried there without being copied or amended."`
             `Make a close survey of the red-sand approach and compare the beach markers with the old depth notes. The commission is complete once you reach the island and make the close survey.`
@@ -35,7 +35,7 @@ mission "The Sand Beneath the Ink"
         log "Accepted The Sand Beneath the Ink. Navigation and public knowledge: A school for pilots has been closed after two merchant ships ground on a channel that the official chart still marks as deep."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The old soundings disagree with the new chart by nearly three fathoms, and the discrepancy follows a line of shifting sand rather than a careless survey. A reply is prepared for Isabel Quill, with the disputed detail marked for the next meeting.`
+            `The clerk checks the dates, names the witnesses and copies the disputed passage into a second register. The old soundings disagree with the new chart by nearly three fathoms, and the discrepancy follows a line of shifting sand rather than a careless survey. A reply is prepared for Isabel Quill, with the disputed detail marked for the next meeting.`
     on complete
         conversation
             `You sail close to Dead Man’s Cay and take soundings from three bearings. The old depth marks are plainly wrong, and the corrected line explains why the merchant ships grounded.`

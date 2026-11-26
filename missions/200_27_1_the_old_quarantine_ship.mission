@@ -12,8 +12,8 @@ mission "The Old Quarantine Ship"
         expression mission('The Last Broadside') == "done" and time >= 20860 and jobs >= 18 and visits('Saint Brigid') >= 1
     on offer
         conversation
-            `Doctor Imani Bell is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. An old quarantine hulk has been left at anchor after its patients recovered, but several former patients have nowhere else to go.`
-            `"I am Doctor Imani Bell. I have spent years dealing with medical refuge and long-term care, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `Doctor Imani Bell has sleeves rolled and is sorting labelled jars. "Close the door, please. Now, tell me whether you have a strong stomach."`
+            `"Doctor Imani Bell. I have no patience for speculation when people are waiting for help. Here is what we know."`
             `"An old quarantine hulk has been left at anchor after its patients recovered, but several former patients have nowhere else to go. The hulk is structurally safe enough for temporary shelter, though its water tanks and ventilation need repair. I need you to carry a sealed packet from Saint Brigid to Port Royal, where a second witness can check it before anything is decided."`
             choice
                 `I will carry the papers and see the work through.`
@@ -33,8 +33,8 @@ mission "The Old Quarantine Ship"
         log "Accepted The Old Quarantine Ship. Medical refuge and long-term care: An old quarantine hulk has been left at anchor after its patients recovered, but several former patients have nowhere else to go."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The hulk is structurally safe enough for temporary shelter, though its water tanks and ventilation need repair. A reply is prepared for Doctor Imani Bell, with the disputed detail marked for the next meeting.`
+            `The clerk checks the register, separates the names by need and sends the new instructions to Doctor Imani Bell; the people waiting outside are given a clear answer. The hulk is structurally safe enough for temporary shelter, though its water tanks and ventilation need repair. A reply is prepared for Doctor Imani Bell, with the disputed detail marked for the next meeting.`
     on complete
         conversation
-            `Doctor Imani Bell checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Doctor Imani Bell checks the final line, then nods. "The immediate problem is contained. We can make a longer plan now."`
             log "Completed The Old Quarantine Ship. The hulk becomes a temporary convalescent station with a review date, a supply fund and a route back to ordinary housing."

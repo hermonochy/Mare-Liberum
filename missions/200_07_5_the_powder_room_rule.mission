@@ -12,7 +12,7 @@ mission "The Powder Room Rule"
         expression mission('A Magazine with Two Keys') == "done" and since_mission('A Magazine with Two Keys') >= 150 and visits('Port Azure') >= 1
     on offer
         conversation
-            `Silas Rook has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `Silas Rook has cleared the clutter and laid the signed paper flat. "There. It's written down. Now someone has to stand by it."`
             `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
             `"A practical inspection schedule is funded and recorded, with emergency rules that cannot be waived by a single master. Carry the final register to Redoubt. It must be signed there, where the people affected can see what has been agreed."`
             choice

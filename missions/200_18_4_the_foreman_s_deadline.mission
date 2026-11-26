@@ -19,7 +19,7 @@ mission "The Foreman’s Deadline"
 
     on offer
         conversation
-            `A runner has arrived with news from San Telmo. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `A runner arrives from San Telmo. Jonas Pike reads the note, swears under their breath and reaches for the chart. "So much for waiting. We move now."`
             `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
             `"The port must protect sailors from unsafe rigging without making honest workers pay for a manager’s decision. We need the stores, witnesses and revised instructions at San Telmo before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
             `A hired brig has been sent to frighten the ropewalk workers into abandoning their claim. Its captain has been paid to make the dispute look like a dockside quarrel. The marked vessel or vessels must be stopped before you return to the destination for your debrief.`
@@ -41,7 +41,7 @@ mission "The Foreman’s Deadline"
         log "Accepted The Foreman’s Deadline. Rope quality and labour: A ropewalk has lost a contract after a new inspector rejected its hemp, leaving dozens of workers without wages."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The rope failed because a foreman shortened the drying period to meet the delivery date, not because the local hemp was poor. A reply is prepared for Jonas Pike, with the disputed detail marked for the next meeting.`
+            `The clerk takes the packet, squints at the seal and gives a single nod; the work crews are already waiting for the decision. The rope failed because a foreman shortened the drying period to meet the delivery date, not because the local hemp was poor. A reply is prepared for Jonas Pike, with the disputed detail marked for the next meeting.`
     on complete
         conversation
             `The hired brig is driven off. Its orders establish that the ropewalk dispute was deliberately escalated to intimidate the workers before the hearing.`

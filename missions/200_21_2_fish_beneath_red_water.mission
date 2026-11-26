@@ -12,7 +12,7 @@ mission "Fish beneath Red Water"
         expression mission('The Red Tide') == "done" and since_mission('The Red Tide') >= 150 and visits('Havana') >= 1
     on offer
         conversation
-            `Tomás Alvar has laid two versions of the same record across the table. One is neat and official; the other has water damage, corrections and names written in a different hand.`
+            `Tomás Alvar has left a fresh cup beside the papers. "I thought we'd be celebrating by now, but apparently the paperwork has other plans."`
             `"You returned from the first errand with the packet intact. That does not make us friends, captain, but it means I can show you the part I kept back."`
             `"The bloom is natural, but the dye works has been emptying hot wash water into the same sheltered inlet and worsening the oxygen loss. A witness at Port Azure can confirm the detail, but I need the original carried there without being copied or amended."`
             choice
@@ -33,8 +33,8 @@ mission "Fish beneath Red Water"
         log "Accepted Fish beneath Red Water. Fishing and sea ecology: Fishers have found dead shoals along a red-water bloom and accuse a nearby dye works of poisoning the bay."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The bloom is natural, but the dye works has been emptying hot wash water into the same sheltered inlet and worsening the oxygen loss. A reply is prepared for Tomás Alvar, with the disputed detail marked for the next meeting.`
+            `The clerk checks the seal, nearly spills the ink and saves the page at the last moment; the figures are copied carefully all the same. The bloom is natural, but the dye works has been emptying hot wash water into the same sheltered inlet and worsening the oxygen loss. A reply is prepared for Tomás Alvar, with the disputed detail marked for the next meeting.`
     on complete
         conversation
-            `Tomás Alvar checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Tomás Alvar turns the receipt around and checks it upside down. "Well, it still says the same thing. That's more than I can say for half the arguments I've heard."`
             log "Completed Fish beneath Red Water. Seasonal water testing, a changed waste outlet and a temporary fishing closure are agreed with compensation for the crews."

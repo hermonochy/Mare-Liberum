@@ -13,7 +13,7 @@ mission "The Programme in Blue Ink"
         expression mission('The Feast of Many Shores') == "done" and since_mission('The Feast of Many Shores') >= 150 and visits('Port de Lune') >= 1
     on offer
         conversation
-            `Inés Duarte has laid two versions of the same record across the table. One is neat and official; the other has water damage, corrections and names written in a different hand.`
+            `Inés Duarte has left a fresh cup beside the papers. "I thought we'd be celebrating by now, but apparently the paperwork has other plans."`
             `"You returned from the first errand with the packet intact. That does not make us friends, captain, but it means I can show you the part I kept back."`
             `"The old programme was written by a clerk who grouped several distinct island communities under one name. A witness at Tortuga can confirm the detail, but I need the original carried there without being copied or amended."`
             `Survey the old landing where the first festival songs were recorded. The commission is complete once you reach the island and make the close survey.`
@@ -35,7 +35,7 @@ mission "The Programme in Blue Ink"
         log "Accepted The Programme in Blue Ink. Culture and exchange: A festival of songs and stories has been cancelled after rival guilds argued over whose traditions may be performed in the main square."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The old programme was written by a clerk who grouped several distinct island communities under one name. A reply is prepared for Inés Duarte, with the disputed detail marked for the next meeting.`
+            `The clerk checks the seal, nearly spills the ink and saves the page at the last moment; the figures are copied carefully all the same. The old programme was written by a clerk who grouped several distinct island communities under one name. A reply is prepared for Inés Duarte, with the disputed detail marked for the next meeting.`
     on complete
         conversation
             `At Gannet Cay you find the old landing stone, its carved verses almost hidden beneath salt and lichen. The survey records the place as a shared gathering ground rather than a possession of any one guild.`

@@ -12,8 +12,8 @@ mission "The Feast of Many Shores"
         expression mission('The Governor\'s Ledger') == "done" and time >= 10040 and jobs >= 5 and visits('Santa Isabela') >= 1
     on offer
         conversation
-            `Inés Duarte is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. A festival of songs and stories has been cancelled after rival guilds argued over whose traditions may be performed in the main square.`
-            `"I am Inés Duarte. I have spent years dealing with culture and exchange, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `Inés Duarte is holding down a fluttering sheaf of papers with a plate. "I tried using a paperweight. It walked off. Don't ask."`
+            `"I'm Inés Duarte. I was advised to keep a sense of humour about this. It has not improved the paperwork, but it has kept me from throwing it in the sea."`
             `"A festival of songs and stories has been cancelled after rival guilds argued over whose traditions may be performed in the main square. The old programme was written by a clerk who grouped several distinct island communities under one name. I need you to carry a sealed packet from Santa Isabela to Port de Lune, where a second witness can check it before anything is decided."`
             choice
                 `I will carry the papers and see the work through.`
@@ -33,8 +33,8 @@ mission "The Feast of Many Shores"
         log "Accepted The Feast of Many Shores. Culture and exchange: A festival of songs and stories has been cancelled after rival guilds argued over whose traditions may be performed in the main square."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The old programme was written by a clerk who grouped several distinct island communities under one name. A reply is prepared for Inés Duarte, with the disputed detail marked for the next meeting.`
+            `The clerk checks the seal, nearly spills the ink and saves the page at the last moment; the figures are copied carefully all the same. The old programme was written by a clerk who grouped several distinct island communities under one name. A reply is prepared for Inés Duarte, with the disputed detail marked for the next meeting.`
     on complete
         conversation
-            `Inés Duarte checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Inés Duarte turns the receipt around and checks it upside down. "Well, it still says the same thing. That's more than I can say for half the arguments I've heard."`
             log "Completed The Feast of Many Shores. The festival is rebuilt around shared hosting, named contributors and performances chosen by the communities themselves."

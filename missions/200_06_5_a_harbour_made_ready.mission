@@ -12,7 +12,7 @@ mission "A Harbour Made Ready"
         expression mission('A Place at the Table') == "done" and since_mission('A Place at the Table') >= 150 and visits('Stormhaven') >= 1
     on offer
         conversation
-            `Nerea Solano has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `Nerea Solano has laid out the final pages and invited everyone concerned to read them. "Take your time. It matters that each person sees their name here."`
             `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
             `"Temporary shelter becomes a shared resettlement plan with named households, work guarantees and contributions from nearby ports. Carry the final register to Saint's Refuge. It must be signed there, where the people affected can see what has been agreed."`
             choice

@@ -13,7 +13,7 @@ mission "The Pattern Book"
         expression mission('A Bolt out of Place') == "done" and since_mission('A Bolt out of Place') >= 150 and visits('Port de Lune') >= 1
     on offer
         conversation
-            `Étienne Belloc has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `Étienne Belloc has sat both witnesses at one table, with the kettle between them like a peace treaty. "I thought we might try tea before accusations."`
             `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
             `"The inventor wants to keep experimenting before rivals copy the design; the shipwrights demand a public test before anyone sells it as safe. Innovation can make ships cheaper and safer, but an untested fitting can turn the first buyer into the test weight. I want you to carry our proposed terms to Port Azure and return with an answer that both sides can read."`
             `Make a close inspection of the sheltered rock landing before the anchor trial. The commission is complete once you reach the island and make the close survey.`

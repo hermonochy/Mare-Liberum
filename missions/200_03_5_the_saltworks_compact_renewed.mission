@@ -12,7 +12,7 @@ mission "The Saltworks Compact Renewed"
         expression mission('A Wage in Every Sack') == "done" and since_mission('A Wage in Every Sack') >= 150 and visits('Tortuga') >= 1
     on offer
         conversation
-            `Rosa Benítez has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `Rosa Benítez has removed the empty cups and left the agreement in their place. "At last, something on this table that does not need washing."`
             `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
             `"A seasonal compact fixes wages, repair contributions and limits on where brine may be discharged. Carry the final register to Sugarhook. It must be signed there, where the people affected can see what has been agreed."`
             choice

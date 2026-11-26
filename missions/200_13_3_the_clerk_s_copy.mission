@@ -12,7 +12,7 @@ mission "The Clerk’s Copy"
         expression mission('A Signature without Silver') == "done" and since_mission('A Signature without Silver') >= 150 and visits('Tortuga') >= 1
     on offer
         conversation
-            `Edmund Shaw has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `Edmund Shaw has brought the two parties into the same room. "Say it to each other this time. I'm tired of carrying messages."`
             `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
             `"The Company clerk says the contract was fulfilled; the sailors say a payment that never reached them is no payment at all. The issue is not only a lost purse but whether service to a public fleet creates an obligation beyond the written contract. I want you to carry our proposed terms to La Compagnie and return with an answer that both sides can read."`
             choice
@@ -48,5 +48,5 @@ mission "The Clerk’s Copy"
                     close
     on complete
         conversation
-            `Edmund Shaw checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Edmund Shaw lays the receipt flat. "Good enough. The crew can start work, and I can stop hearing about it."`
             log "Completed The Clerk’s Copy. A pension register is reconstructed and funded through a monitored escrow, with claims reviewed by former crew representatives."

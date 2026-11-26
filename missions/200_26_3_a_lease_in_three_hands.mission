@@ -12,7 +12,7 @@ mission "A Lease in Three Hands"
         expression mission('The Empty Stall') == "done" and since_mission('The Empty Stall') >= 150 and visits('Port Royal') >= 1
     on offer
         conversation
-            `Pablo Serrat has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `Pablo Serrat has sat both witnesses at one table, with the kettle between them like a peace treaty. "I thought we might try tea before accusations."`
             `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
             `"The factor argues that guaranteed volume keeps prices low and makes the port reliable for visiting merchants. A market that is efficient for large buyers may still leave local craftspeople with no way to sell. I want you to carry our proposed terms to Mariner's Rest and return with an answer that both sides can read."`
             choice
@@ -48,5 +48,5 @@ mission "A Lease in Three Hands"
                     close
     on complete
         conversation
-            `Pablo Serrat checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Pablo Serrat turns the receipt around and checks it upside down. "Well, it still says the same thing. That's more than I can say for half the arguments I've heard."`
             log "Completed A Lease in Three Hands. A shared quay schedule reserves space for small traders while keeping long-term storage contracts available."

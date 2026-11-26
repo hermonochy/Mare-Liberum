@@ -18,7 +18,7 @@ mission "The Lantern Rehearsal"
 
     on offer
         conversation
-            `A runner has arrived with news from Santa Isabela. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `A runner arrives from Santa Isabela. Inés Duarte reads the note, looks at the ceiling and lets out a short laugh. "Well, there goes the quiet afternoon."`
             `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
             `"A public celebration can make neighbours feel welcome, or make them feel displayed for visitors. We need the stores, witnesses and revised instructions at Santa Isabela before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
             `The route is ordered: first collect the musicians at Tortuga, then make the final delivery at Santa Isabela. Both calls must be completed in order before the festival party can disembark.`
@@ -40,7 +40,7 @@ mission "The Lantern Rehearsal"
         log "Accepted The Lantern Rehearsal. Culture and exchange: A festival of songs and stories has been cancelled after rival guilds argued over whose traditions may be performed in the main square."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The old programme was written by a clerk who grouped several distinct island communities under one name. A reply is prepared for Inés Duarte, with the disputed detail marked for the next meeting.`
+            `The clerk checks the seal, nearly spills the ink and saves the page at the last moment; the figures are copied carefully all the same. The old programme was written by a clerk who grouped several distinct island communities under one name. A reply is prepared for Inés Duarte, with the disputed detail marked for the next meeting.`
     on complete
         conversation
             `The route book now carries every required signature from Tortuga, Santa Isabela. At Santa Isabela, the final clerk checks the entries against the sealed manifest and confirms the full passage was completed. Inés Duarte receives the finished record, including the delays and objections noted along the way.`

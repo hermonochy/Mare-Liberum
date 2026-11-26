@@ -12,7 +12,7 @@ mission "A Bolt out of Place"
         expression mission('The Port Azure Foundry') == "done" and since_mission('The Port Azure Foundry') >= 150 and visits('Havana') >= 1
     on offer
         conversation
-            `Étienne Belloc has laid two versions of the same record across the table. One is neat and official; the other has water damage, corrections and names written in a different hand.`
+            `Étienne Belloc has left a fresh cup beside the papers. "I thought we'd be celebrating by now, but apparently the paperwork has other plans."`
             `"You returned from the first errand with the packet intact. That does not make us friends, captain, but it means I can show you the part I kept back."`
             `"The metal itself is sound; the failure came from using a bolt pattern designed for larger merchant hulls. A witness at Port de Lune can confirm the detail, but I need the original carried there without being copied or amended."`
             choice
@@ -33,8 +33,8 @@ mission "A Bolt out of Place"
         log "Accepted A Bolt out of Place. Industrial innovation and safety: A foundry has developed a lighter anchor fitting, but its first trial tore free and nearly wrecked a fishing boat."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The metal itself is sound; the failure came from using a bolt pattern designed for larger merchant hulls. A reply is prepared for Étienne Belloc, with the disputed detail marked for the next meeting.`
+            `The clerk checks the seal, nearly spills the ink and saves the page at the last moment; the figures are copied carefully all the same. The metal itself is sound; the failure came from using a bolt pattern designed for larger merchant hulls. A reply is prepared for Étienne Belloc, with the disputed detail marked for the next meeting.`
     on complete
         conversation
-            `Étienne Belloc checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Étienne Belloc turns the receipt around and checks it upside down. "Well, it still says the same thing. That's more than I can say for half the arguments I've heard."`
             log "Completed A Bolt out of Place. A public trial standard allows the design to be sold only with rated sizes and a recorded load limit."

@@ -12,8 +12,8 @@ mission "The Red Tide"
         expression mission('The Last Broadside') == "done" and time >= 20200 and jobs >= 12 and visits('Mermaid\'s Rest') >= 1
     on offer
         conversation
-            `Tomás Alvar is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. Fishers have found dead shoals along a red-water bloom and accuse a nearby dye works of poisoning the bay.`
-            `"I am Tomás Alvar. I have spent years dealing with fishing and sea ecology, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `Tomás Alvar is holding down a fluttering sheaf of papers with a plate. "I tried using a paperweight. It walked off. Don't ask."`
+            `"I'm Tomás Alvar. I was advised to keep a sense of humour about this. It has not improved the paperwork, but it has kept me from throwing it in the sea."`
             `"Fishers have found dead shoals along a red-water bloom and accuse a nearby dye works of poisoning the bay. The bloom is natural, but the dye works has been emptying hot wash water into the same sheltered inlet and worsening the oxygen loss. I need you to carry a sealed packet from Mermaid's Rest to Havana, where a second witness can check it before anything is decided."`
             choice
                 `I will carry the papers and see the work through.`
@@ -33,8 +33,8 @@ mission "The Red Tide"
         log "Accepted The Red Tide. Fishing and sea ecology: Fishers have found dead shoals along a red-water bloom and accuse a nearby dye works of poisoning the bay."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The bloom is natural, but the dye works has been emptying hot wash water into the same sheltered inlet and worsening the oxygen loss. A reply is prepared for Tomás Alvar, with the disputed detail marked for the next meeting.`
+            `The clerk checks the seal, nearly spills the ink and saves the page at the last moment; the figures are copied carefully all the same. The bloom is natural, but the dye works has been emptying hot wash water into the same sheltered inlet and worsening the oxygen loss. A reply is prepared for Tomás Alvar, with the disputed detail marked for the next meeting.`
     on complete
         conversation
-            `Tomás Alvar checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Tomás Alvar turns the receipt around and checks it upside down. "Well, it still says the same thing. That's more than I can say for half the arguments I've heard."`
             log "Completed The Red Tide. Seasonal water testing, a changed waste outlet and a temporary fishing closure are agreed with compensation for the crews."

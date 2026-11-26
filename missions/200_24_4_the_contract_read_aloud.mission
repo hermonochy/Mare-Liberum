@@ -18,7 +18,7 @@ mission "The Contract Read Aloud"
 
     on offer
         conversation
-            `A runner has arrived with news from Tortuga. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `A runner arrives from Tortuga. Clara Finch reads the note, then looks towards the harbour. "They need us sooner than we thought. Let us not keep them waiting."`
             `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
             `"A literate crew can protect itself, but the port must decide whether education is a private kindness or a public responsibility. We need the stores, witnesses and revised instructions at Tortuga before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
             `The route is ordered: Port Azure before the final call at Tortuga. Each stop is required; the harbourmaster will not accept a partial circuit.`
@@ -40,7 +40,7 @@ mission "The Contract Read Aloud"
         log "Accepted The Contract Read Aloud. Crew literacy and opportunity: A young sailor has been dismissed for signing a contract he could not read, and the shipowner claims the mark was witnessed."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The witness admits he read only the wage figure aloud and skipped the penalty clauses written on the reverse. A reply is prepared for Clara Finch, with the disputed detail marked for the next meeting.`
+            `The clerk makes room for the papers beside the relief register; people have gathered to hear the result, though no one is asked to speak for another. The witness admits he read only the wage figure aloud and skipped the penalty clauses written on the reverse. A reply is prepared for Clara Finch, with the disputed detail marked for the next meeting.`
     on complete
         conversation
             `The route book now carries every required signature from Port Azure. At Tortuga, the final clerk checks the entries against the sealed manifest and confirms the full passage was completed. Clara Finch receives the finished record, including the delays and objections noted along the way.`

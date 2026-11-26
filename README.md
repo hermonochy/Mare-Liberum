@@ -51,7 +51,7 @@ The main menu lets you begin a new voyage, load a saved voyage, adjust gameplay,
 
 ## Your first voyage
 
-You begin in Port Royal aboard a modest sloop. An introductory encounter with an old captain introduces the basics of sailing, harbour work, trading, treasure and combat through conversation. Speak with the harbour office to hear local news, meet people, find work and learn about the next leads in the story.
+You begin in Port Royal aboard a modest sloop. An introductory encounter with Captain Elias Ward offers a modest first passage and introduces the basics of sailing, harbour work, trading, treasure and combat through conversation. Speak with the harbour office to hear local news, meet people, find work and learn about the next leads in the story.
 
 There is no single way to spend your time. Follow the main story, accept optional adventures, carry passengers between several ports, earn money through trade, salvage wrecks, or simply explore. Many conversations are not job offers: people may share rumours, introduce a useful contact, offer a rare item, or try to sell you something of questionable value.
 
@@ -63,7 +63,7 @@ Your ship responds to wind, sail setting, momentum, steering, and changing weath
 
 The compass points towards your current story objective or, when you have no active story mission, a useful nearby harbour task. Open the world atlas with **M** to inspect the chart. Use the mouse wheel or **+ / -** to zoom, drag inside the chart to pan, and press **Home** to reset the atlas. Port names and region labels use dark ink on parchment-backed markers for clear reading. The bottom selector groups and colours ports by faction or your diplomatic hostility towards them. Your living escorts appear as blue diamond markers. Press **C** outside the atlas to centre the sailing camera on your ship.
 
-Approach a harbour slowly and press **E** to take the nearest available berth. The nine quay slots are shared with visiting ships; no berth is permanently reserved for the player. If the harbour is full, wait for a vessel to leave and try again. Docking opens the port services screen automatically. Choose **Depart** to cast off; press **Esc** to close the screen and **E** to reopen it while still berthed.
+Approach a harbour slowly and press **L** to take the nearest available berth. The nine quay slots are shared with visiting ships; no berth is permanently reserved for the player. If the harbour is full, wait for a vessel to leave and try again. Docking opens the port services screen automatically. Choose **Depart** or press **L** to cast off; press **Esc** to close the screen and **E** to reopen it while still berthed.
 
 Watch for reefs. Nine shoals of varied sizes are scattered through the navigable channels; their warning areas are marked in translucent red on the chart and in the world. Crossing a reef damages the hull, with greater danger at speed. The first-mate autopilot and NPC navigation plot courses around island shores, reefs, harbour breakwaters, quay walls and piers rather than repeatedly trying to sail through them. The first mate normally keeps all sails set during open-water passages, only reducing sail for severe weather or the final harbour approach. Passing traffic gives the flagship more room and yields to avoid pinning it against the coast or blocking a harbour exit.
 
@@ -71,7 +71,7 @@ When an enemy targets your flagship or fires on it, the simulation can automatic
 
 ### Ports, people and local work
 
-The port services screen brings the harbour's activities into one place. Its navigation column links the port overview, trade market, job board, harbourmaster, shipyard, outfitter, repairs, fleet orders, diplomacy and captain's log. The overview presents local harbour information and news. The harbourmaster conversation still handles story contracts, rumours, unusual purchases, local secrets and scams. The job board offers repeatable tasks such as cargo deliveries, letters, passenger passages and rescues. Several routine jobs can be active at the same time.
+The port services screen brings the harbour's activities into one place. Its navigation column links the port overview, trade market, job board, harbourmaster, shipyard, outfitter, repairs, fleet orders, diplomacy and captain's log. The overview presents local harbour information and news. The harbourmaster conversation still handles story contracts, rumours, unusual purchases, local secrets and scams. The job board offers repeatable tasks such as cargo deliveries, letters, passenger passages and rescues. Several routine jobs can be active at the same time. Longer side stories return to familiar characters over several voyages, and the people you meet do not all speak alike: some are blunt, some impatient, some dryly funny, and others more gentle. Not every worthwhile voyage pays gold. A few personal stories are about helping people through difficult circumstances, with the reward being able to see how their lives have changed.
 
 Some authored missions have several required port calls. Follow the route in order: collect passengers, documents or other items at each waypoint, then continue to the final destination. The compass and journal show the next required stop. Visiting the final port early will not complete a mission if an intermediate call remains outstanding.
 
@@ -127,8 +127,9 @@ The journal, opened with **J**, records story leads, discoveries and important e
 | Deploy / stow oars | **O** |
 | Fire port / starboard cannons | Hold **A / D** |
 | Fire bow / stern chasers (when fitted, at sea) | **W / S** |
-| Dock at nearest available berth / reopen port services | **E** |
-| Depart from port services screen | **E** or choose **Depart** |
+| Dock at nearest available berth / leave port | **L** |
+| Reopen port services while docked | **E** |
+| Depart from port services screen | **L** or choose **Depart** |
 | Speak with harbour office | Choose **Harbourmaster** (or **Q** when the port screen is closed) |
 | Open shipyard / trading | Choose **Shipyard** / **Trade & Cargo** (or **B / Y** when the port screen is closed) |
 | Close port services screen | **Esc** |
@@ -147,7 +148,10 @@ The journal, opened with **J**, records story leads, discoveries and important e
 | Open diplomacy ledger | **I** |
 | Show / hide Captain's Orders | **F1** |
 | Save voyage | **F5** |
-| Pause menu | **Esc / F9** |
+| Pause / resume | **P** |
+| Pause menu (alternative) | **Esc / F9** |
+
+The full key reference is also available in [docs/controls.md](docs/controls.md).
 
 ## Saving your voyage
 

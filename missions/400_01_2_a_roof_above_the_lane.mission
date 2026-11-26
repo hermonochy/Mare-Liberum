@@ -1,0 +1,43 @@
+mission "A Roof Above the Lane"
+    category "side"
+    name "A Roof Above the Lane"
+    description "Carry tarred canvas and roof battens from Port Royal to Saint's Refuge so the Valera family can repair the room they have been given."
+    source "Port Royal"
+    destination "Saint's Refuge"
+    speaker offer "Ciro Valera"
+    speaker visit "Nara Valera"
+    speaker complete "Nara Valera"
+    to show
+        expression mission('A Passage for the Valeras') == "done" and since_mission('A Passage for the Valeras') >= 480 and visits('Port Royal') >= 1
+    on offer
+        conversation
+            `A note has been left for you at the Port Royal harbour office. It is written in Nara Valera's careful hand. The first line reads: "We are all right. The roof is not."`
+            `Ciro explains when you find him. "My brother's spare room is sound enough, but the rain comes through the roof above it. The carpenter at Saint's Refuge can mend it if we get him canvas and a few battens. He's short of both."`
+            `Nara folds her arms. "We can do the work ourselves. We only need the materials brought over. And before you ask, no, we still haven't got money for a captain."`
+            choice
+                `"I'll bring the materials. No charge."`
+                    accept
+                `"Can the carpenter not find supplies locally?"`
+                    goto supplies
+                `"I cannot make the passage just now."`
+                    close
+            label supplies
+                `"He has enough for the council's work," Ciro says. "They've got a leaking storehouse and a dozen other people waiting. Ours is only one small roof."`
+                `Nara gives a tired smile. "We were lucky once already. I don't want to press it."`
+                choice
+                    `"I'll see what I can do."`
+                        accept
+                    `"I'll have to leave it to someone else."`
+                        close
+    on accept
+        log "Agreed to carry tarred canvas and roof battens to Saint's Refuge for the Valera family. No payment was requested."
+    on visit
+        conversation
+            `The carpenter has already measured the roof. Ciro and Nara are carrying the battens up a narrow lane while their daughter stands below, giving instructions that nobody has asked for.`
+            `"That end goes up! No, the other end!" she calls. The carpenter looks at you. "She's been foreman all morning."`
+    on complete
+        conversation
+            `By the time the last sheet of canvas is fixed, the clouds have gathered again. Nara watches the first drops run off the new roof and laughs when none come through the ceiling.`
+            `"There," she says. "A dry bed, a place for the child, and a door that shuts. You'd be surprised how much that feels like a fortune."`
+            `Ciro offers you a heel of warm bread for the voyage. It is all they have to spare, and he looks relieved when you accept it.`
+        log "Delivered the roof materials for the Valera family. Their room is dry, and they have begun to settle into life at Saint's Refuge."

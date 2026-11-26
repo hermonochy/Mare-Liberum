@@ -12,7 +12,7 @@ mission "A Test under Load"
         expression mission('The Hemp from the Hill') == "done" and since_mission('The Hemp from the Hill') >= 150 and visits('Tortuga') >= 1
     on offer
         conversation
-            `Jonas Pike has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `Jonas Pike has brought the two parties into the same room. "Say it to each other this time. I'm tired of carrying messages."`
             `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
             `"The inspector says the rejection prevented a mast failure; the workers say the inspector has allowed the whole workshop to be blamed for one foreman’s shortcut. The port must protect sailors from unsafe rigging without making honest workers pay for a manager’s decision. I want you to carry our proposed terms to Port de Lune and return with an answer that both sides can read."`
             choice
@@ -48,5 +48,5 @@ mission "A Test under Load"
                     close
     on complete
         conversation
-            `Jonas Pike checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Jonas Pike lays the receipt flat. "Good enough. The crew can start work, and I can stop hearing about it."`
             log "Completed A Test under Load. A witnessed test standard, worker safety committee and staged repayment contract are agreed."

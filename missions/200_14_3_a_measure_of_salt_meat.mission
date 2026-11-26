@@ -12,7 +12,7 @@ mission "A Measure of Salt Meat"
         expression mission('The Barrel beneath the Galley') == "done" and since_mission('The Barrel beneath the Galley') >= 150 and visits('Havana') >= 1
     on offer
         conversation
-            `Marta Reyes has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `Marta Reyes has sat both witnesses at one table, with the kettle between them like a peace treaty. "I thought we might try tea before accusations."`
             `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
             `"Owners insist that heavier provisions reduce cargo capacity and raise passage costs for everyone. The petition asks whether a safe voyage includes the people below deck, not only the passengers who pay for cabins. I want you to carry our proposed terms to Port Royal and return with an answer that both sides can read."`
             choice
@@ -48,5 +48,5 @@ mission "A Measure of Salt Meat"
                     close
     on complete
         conversation
-            `Marta Reyes checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Marta Reyes turns the receipt around and checks it upside down. "Well, it still says the same thing. That's more than I can say for half the arguments I've heard."`
             log "Completed A Measure of Salt Meat. A standard ration list, spoilage allowance and crew inspection right are adopted by the participating yards."

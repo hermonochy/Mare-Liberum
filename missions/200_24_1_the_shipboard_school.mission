@@ -12,8 +12,8 @@ mission "The Shipboard School"
         expression mission('The Last Broadside') == "done" and time >= 20530 and jobs >= 15 and visits('Tortuga') >= 1
     on offer
         conversation
-            `Clara Finch is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. A young sailor has been dismissed for signing a contract he could not read, and the shipowner claims the mark was witnessed.`
-            `"I am Clara Finch. I have spent years dealing with crew literacy and opportunity, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `Clara Finch is making room beside a crowded table and moves a cup out of the way. "Come in. Mind the cup; it has a habit of tipping on the important bits."`
+            `"I'm Clara Finch. There are enough people talking past one another here. I thought it might help to have somebody carry the facts from one quay to the next."`
             `"A young sailor has been dismissed for signing a contract he could not read, and the shipowner claims the mark was witnessed. The witness admits he read only the wage figure aloud and skipped the penalty clauses written on the reverse. I need you to carry a sealed packet from Tortuga to Port Royal, where a second witness can check it before anything is decided."`
             choice
                 `I will carry the papers and see the work through.`
@@ -33,8 +33,8 @@ mission "The Shipboard School"
         log "Accepted The Shipboard School. Crew literacy and opportunity: A young sailor has been dismissed for signing a contract he could not read, and the shipowner claims the mark was witnessed."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The witness admits he read only the wage figure aloud and skipped the penalty clauses written on the reverse. A reply is prepared for Clara Finch, with the disputed detail marked for the next meeting.`
+            `The clerk makes room for the papers beside the relief register; people have gathered to hear the result, though no one is asked to speak for another. The witness admits he read only the wage figure aloud and skipped the penalty clauses written on the reverse. A reply is prepared for Clara Finch, with the disputed detail marked for the next meeting.`
     on complete
         conversation
-            `Clara Finch checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Clara Finch smiles at the signatures. "There. Everyone who needed to be heard has had a chance. That is a start."`
             log "Completed The Shipboard School. A floating school and plain-language contract summary are funded by a small share of harbour dues."

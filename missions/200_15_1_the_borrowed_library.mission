@@ -12,8 +12,8 @@ mission "The Borrowed Library"
         expression mission('The Governor\'s Ledger') == "done" and time >= 10820 and jobs >= 8 and visits('Port Azure') >= 1
     on offer
         conversation
-            `Father Anselm is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. A travelling library has been seized because several books question the rights of the harbour authorities.`
-            `"I am Father Anselm. I have spent years dealing with books, censorship and shared learning, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `Father Anselm has a book open beside a neat stack of copied pages. "Ah, good. A practical person. I have had enough of discussing this with people who have only read about it."`
+            `"Father Anselm. I have learned that a book is most useful when someone is willing to carry its contents beyond the library."`
             `"A travelling library has been seized because several books question the rights of the harbour authorities. The disputed books include navigational treatises and medical notes, not only political arguments. I need you to carry a sealed packet from Port Azure to Saint Brigid, where a second witness can check it before anything is decided."`
             choice
                 `I will carry the papers and see the work through.`
@@ -33,8 +33,8 @@ mission "The Borrowed Library"
         log "Accepted The Borrowed Library. Books, censorship and shared learning: A travelling library has been seized because several books question the rights of the harbour authorities."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The disputed books include navigational treatises and medical notes, not only political arguments. A reply is prepared for Father Anselm, with the disputed detail marked for the next meeting.`
+            `The clerk compares the copied dates and asks for the source of each correction; the record is checked before an answer is sent onward. The disputed books include navigational treatises and medical notes, not only political arguments. A reply is prepared for Father Anselm, with the disputed detail marked for the next meeting.`
     on complete
         conversation
-            `Father Anselm checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Father Anselm files the receipt beside the original. "A second account, made by someone outside the dispute. That may prove more useful than a dozen speeches."`
             log "Completed The Borrowed Library. A public reading room is established with open catalogues and a narrow, reviewable rule for material that poses a direct danger."

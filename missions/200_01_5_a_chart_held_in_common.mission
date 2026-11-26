@@ -12,7 +12,7 @@ mission "A Chart Held in Common"
         expression mission('The Channel Moves') == "done" and since_mission('The Channel Moves') >= 150 and visits('King\'s Sounding') >= 1
     on offer
         conversation
-            `Isabel Quill has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `Isabel Quill has cleared the table, leaving the final copy in front of each witness. "Read every line. If something is wrong, now is the time to say so."`
             `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
             `"A public sounding book is created, with named surveyors, dates and warnings instead of a single unquestionable chart. Carry the final register to Bellweather Cay. It must be signed there, where the people affected can see what has been agreed."`
             choice

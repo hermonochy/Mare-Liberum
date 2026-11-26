@@ -12,7 +12,7 @@ mission "The Channel and the Nursery"
         expression mission('A Net among the Coral') == "done" and since_mission('A Net among the Coral') >= 150 and visits('San Telmo') >= 1
     on offer
         conversation
-            `Marisol Vega has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `Marisol Vega has sat both witnesses at one table, with the kettle between them like a peace treaty. "I thought we might try tea before accusations."`
             `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
             `"The harbour pilot argues that the marked channel is essential for safe passage; fishers argue that its width has grown beyond what is needed. A protected reef must not become a hidden hazard for ships, nor can commerce be allowed to erase the fishery on which the port depends. I want you to carry our proposed terms to Port Royal and return with an answer that both sides can read."`
             choice
@@ -48,5 +48,5 @@ mission "The Channel and the Nursery"
                     close
     on complete
         conversation
-            `Marisol Vega checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Marisol Vega turns the receipt around and checks it upside down. "Well, it still says the same thing. That's more than I can say for half the arguments I've heard."`
             log "Completed The Channel and the Nursery. The ports agree on a mapped reserve, marked anchorage and seasonal passage rules."

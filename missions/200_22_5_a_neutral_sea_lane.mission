@@ -12,7 +12,7 @@ mission "A Neutral Sea Lane"
         expression mission('The Rescue Mark') == "done" and since_mission('The Rescue Mark') >= 150 and visits('Free Sailors\' Haven') >= 1
     on offer
         conversation
-            `Elena Marr has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `Elena Marr has the final document ready, quill uncapped. "I have no intention of asking for another meeting. Read it and sign, or tell me what is missing."`
             `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
             `"A marked neutral rescue service is recognised with inspection rules that protect medical work and prevent concealed military cargo. Carry the final register to Port Azure. It must be signed there, where the people affected can see what has been agreed."`
             choice

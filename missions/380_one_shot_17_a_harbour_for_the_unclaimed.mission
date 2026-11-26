@@ -12,7 +12,7 @@ mission "A Harbour for the Unclaimed"
         expression time >= 4060 and jobs >= 4 and visits('Stormhaven') >= 1
     on offer
         conversation
-            `Nerea Solano catches you near the harbour office and asks whether you can spare a passage.`
+            `Nerea Solano approaches with a small, apologetic smile. "Captain, I wonder whether you could help us with a passage. It would mean a great deal."`
             `"A harbour clerk has a list of sailors whose ships were lost and whose families cannot be found. Some names belong to foreign crews whose home ports no longer recognise the vessels."`
             `"The clerk wants to publish the list; the refuge keeper fears it will expose survivors who chose to disappear. The matter is small enough for one ship, but it should be handled carefully."`
             choice
@@ -35,7 +35,7 @@ mission "A Harbour for the Unclaimed"
         log "Accepted A Harbour for the Unclaimed. A harbour clerk has a list of sailors whose ships were lost and whose families cannot be found."
     on visit
         conversation
-            `Some names belong to foreign crews whose home ports no longer recognise the vessels. The person at Saint's Refuge reads the message and asks you to stay while the matter is checked.`
+            `Some names belong to foreign crews whose home ports no longer recognise the vessels. The clerk makes room for the papers beside the relief register; people have gathered to hear the result, though no one is asked to speak for another. The message is checked at Saint's Refuge before anyone makes a decision.`
             `"The clerk wants to publish the list; the refuge keeper fears it will expose survivors who chose to disappear. We can settle this without pretending there was never a disagreement."`
     on complete
         conversation
@@ -46,5 +46,5 @@ mission "A Harbour for the Unclaimed"
             label alternative
                 `You chose the less direct course. Some names belong to foreign crews whose home ports no longer recognise the vessels. Nerea Solano confirms that the compromise has been accepted, though it will take another season to see whether it works.`
             label finished
-            `Nerea Solano thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            `Nerea Solano thanks you quietly and presses a small keepsake into your hand. "I hope you remember this one kindly. We certainly will."`
             log "Completed A Harbour for the Unclaimed. Create a public memorial with names only, or preserve private details for family claims."

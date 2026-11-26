@@ -18,7 +18,7 @@ mission "When the Wheel Turns"
 
     on offer
         conversation
-            `A runner has arrived with news from Nueva Esperanza. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `A runner arrives from Nueva Esperanza. Mateo Cordero reads the note, swears under their breath and reaches for the chart. "So much for waiting. We move now."`
             `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
             `"A broken water system is becoming a public dispute, and repairs alone will not settle who receives water. We need the stores, witnesses and revised instructions at Nueva Esperanza before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
             `The route is ordered: Santa Isabela before the final call at Nueva Esperanza. Each stop is required; the harbourmaster will not accept a partial circuit.`
@@ -40,7 +40,7 @@ mission "When the Wheel Turns"
         log "Accepted When the Wheel Turns. Water infrastructure: A tide mill has stopped turning, leaving two settlements arguing over who may draw from its fresh-water cistern."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The mill wheel is sound, but the sluice gate was altered years ago to favour the estate above the lower village. A reply is prepared for Mateo Cordero, with the disputed detail marked for the next meeting.`
+            `The clerk takes the packet, squints at the seal and gives a single nod; the work crews are already waiting for the decision. The mill wheel is sound, but the sluice gate was altered years ago to favour the estate above the lower village. A reply is prepared for Mateo Cordero, with the disputed detail marked for the next meeting.`
     on complete
         conversation
             `The route book now carries every required signature from Santa Isabela. At Nueva Esperanza, the final clerk checks the entries against the sealed manifest and confirms the full passage was completed. Mateo Cordero receives the finished record, including the delays and objections noted along the way.`

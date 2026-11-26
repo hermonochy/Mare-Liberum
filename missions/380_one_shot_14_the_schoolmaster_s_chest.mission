@@ -18,7 +18,7 @@ mission "The Schoolmaster’s Chest"
 
     on offer
         conversation
-            `Clara Finch catches you near the harbour office and asks whether you can spare a passage.`
+            `Clara Finch approaches with a small, apologetic smile. "Captain, I wonder whether you could help us with a passage. It would mean a great deal."`
             `"A schoolmaster needs a chest of slates and primers delivered before the end of the term. The chest also contains lesson sheets written by former sailors who learned arithmetic and navigation while at sea."`
             `"A merchant offers to buy the papers for a private academy, which would leave the village school without its best teaching material. The matter is small enough for one ship, but it should be handled carefully."`
             `The route is ordered: Tortuga before the final call at Saint Brigid. Each stop is required; the harbourmaster will not accept a partial circuit.`
@@ -42,7 +42,7 @@ mission "The Schoolmaster’s Chest"
         log "Accepted The Schoolmaster’s Chest. A schoolmaster needs a chest of slates and primers delivered before the end of the term."
     on visit
         conversation
-            `The chest also contains lesson sheets written by former sailors who learned arithmetic and navigation while at sea. The person at Saint Brigid reads the message and asks you to stay while the matter is checked.`
+            `The chest also contains lesson sheets written by former sailors who learned arithmetic and navigation while at sea. The clerk makes room for the papers beside the relief register; people have gathered to hear the result, though no one is asked to speak for another. The message is checked at Saint Brigid before anyone makes a decision.`
             `"A merchant offers to buy the papers for a private academy, which would leave the village school without its best teaching material. We can settle this without pretending there was never a disagreement."`
     on complete
         conversation
@@ -53,5 +53,5 @@ mission "The Schoolmaster’s Chest"
             label alternative
                 `You chose the less direct course. The chest also contains lesson sheets written by former sailors who learned arithmetic and navigation while at sea. Clara Finch confirms that the compromise has been accepted, though it will take another season to see whether it works.`
             label finished
-            `Clara Finch thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            `Clara Finch thanks you quietly and presses a small keepsake into your hand. "I hope you remember this one kindly. We certainly will."`
             log "Completed The Schoolmaster’s Chest. Deliver the entire chest to the village, or sell a copy while keeping the originals for the school."

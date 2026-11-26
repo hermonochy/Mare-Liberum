@@ -18,7 +18,7 @@ mission "Three Miles of Rope"
 
     on offer
         conversation
-            `Jonas Pike catches you near the harbour office and asks whether you can spare a passage.`
+            `Jonas Pike stops you by the harbour office and gets straight to the point. "Captain. I need a ship, and I need one that sails today."`
             `"A fishing fleet needs rope before the next tide, but the local ropewalk has run short of hemp. A merchant has spare rope aboard, though it is reserved for a naval contract."`
             `"The naval clerk agrees to release part of the stock if the fishing crews replace it after the next harvest. The matter is small enough for one ship, but it should be handled carefully."`
             `The route is ordered: Havana before the final call at San Telmo. Each stop is required; the harbourmaster will not accept a partial circuit.`
@@ -42,7 +42,7 @@ mission "Three Miles of Rope"
         log "Accepted Three Miles of Rope. A fishing fleet needs rope before the next tide, but the local ropewalk has run short of hemp."
     on visit
         conversation
-            `A merchant has spare rope aboard, though it is reserved for a naval contract. The person at San Telmo reads the message and asks you to stay while the matter is checked.`
+            `A merchant has spare rope aboard, though it is reserved for a naval contract. The clerk takes the packet, squints at the seal and gives a single nod; the work crews are already waiting for the decision. The message is checked at San Telmo before anyone makes a decision.`
             `"The naval clerk agrees to release part of the stock if the fishing crews replace it after the next harvest. We can settle this without pretending there was never a disagreement."`
     on complete
         conversation
@@ -53,5 +53,5 @@ mission "Three Miles of Rope"
             label alternative
                 `You chose the less direct course. A merchant has spare rope aboard, though it is reserved for a naval contract. Jonas Pike confirms that the compromise has been accepted, though it will take another season to see whether it works.`
             label finished
-            `Jonas Pike thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            `Jonas Pike grips your forearm. "You have done right by them. That is enough payment for one voyage."`
             log "Completed Three Miles of Rope. Take the conditional supply, or seek a smaller amount from independent chandlers."

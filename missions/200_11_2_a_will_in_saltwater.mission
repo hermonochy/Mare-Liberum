@@ -12,7 +12,7 @@ mission "A Will in Saltwater"
         expression mission('The Missing Heir of Crown\'s Fall') == "done" and since_mission('The Missing Heir of Crown\'s Fall') >= 150 and visits('Tortuga') >= 1
     on offer
         conversation
-            `Beatriz de la Cruz has laid two versions of the same record across the table. One is neat and official; the other has water damage, corrections and names written in a different hand.`
+            `Beatriz de la Cruz has pinned the old chart beside the new one and marked the differences in red. "The ink is dry. The argument is not."`
             `"You returned from the first errand with the packet intact. That does not make us friends, captain, but it means I can show you the part I kept back."`
             `"The apparent heir is a niece raised aboard the ship, while the dockside family claims the vessel and its cargo belong to the estate. A witness at Port Royal can confirm the detail, but I need the original carried there without being copied or amended."`
             choice
@@ -33,8 +33,8 @@ mission "A Will in Saltwater"
         log "Accepted A Will in Saltwater. Inheritance and crew rights: A disputed estate at Crown’s Fall has left an entire ship’s crew unpaid after its owner died without a clear will."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The apparent heir is a niece raised aboard the ship, while the dockside family claims the vessel and its cargo belong to the estate. A reply is prepared for Beatriz de la Cruz, with the disputed detail marked for the next meeting.`
+            `The clerk checks the dates, names the witnesses and copies the disputed passage into a second register. The apparent heir is a niece raised aboard the ship, while the dockside family claims the vessel and its cargo belong to the estate. A reply is prepared for Beatriz de la Cruz, with the disputed detail marked for the next meeting.`
     on complete
         conversation
-            `Beatriz de la Cruz checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Beatriz de la Cruz checks each signature against the original. "Good. The next person can see exactly where these figures came from."`
             log "Completed A Will in Saltwater. A settlement divides the estate, recognises wages and leaves the vessel under a trusted operating agreement."

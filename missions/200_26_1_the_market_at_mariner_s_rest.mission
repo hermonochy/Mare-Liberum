@@ -12,8 +12,8 @@ mission "The Market at Mariner's Rest"
         expression mission('The Last Broadside') == "done" and time >= 20750 and jobs >= 17 and visits('Mariner\'s Rest') >= 1
     on offer
         conversation
-            `Pablo Serrat is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. Small chandlers at Mariner’s Rest say a shipping house has reserved every warehouse berth for the season.`
-            `"I am Pablo Serrat. I have spent years dealing with small traders and market power, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `Pablo Serrat is holding down a fluttering sheaf of papers with a plate. "I tried using a paperweight. It walked off. Don't ask."`
+            `"I'm Pablo Serrat. I was advised to keep a sense of humour about this. It has not improved the paperwork, but it has kept me from throwing it in the sea."`
             `"Small chandlers at Mariner’s Rest say a shipping house has reserved every warehouse berth for the season. The shipping house has not bought the stalls, but its long leases and bundled storage fees make it impossible for smaller sellers to compete. I need you to carry a sealed packet from Mariner's Rest to Tortuga, where a second witness can check it before anything is decided."`
             choice
                 `I will carry the papers and see the work through.`
@@ -33,8 +33,8 @@ mission "The Market at Mariner's Rest"
         log "Accepted The Market at Mariner's Rest. Small traders and market power: Small chandlers at Mariner’s Rest say a shipping house has reserved every warehouse berth for the season."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The shipping house has not bought the stalls, but its long leases and bundled storage fees make it impossible for smaller sellers to compete. A reply is prepared for Pablo Serrat, with the disputed detail marked for the next meeting.`
+            `The clerk checks the seal, nearly spills the ink and saves the page at the last moment; the figures are copied carefully all the same. The shipping house has not bought the stalls, but its long leases and bundled storage fees make it impossible for smaller sellers to compete. A reply is prepared for Pablo Serrat, with the disputed detail marked for the next meeting.`
     on complete
         conversation
-            `Pablo Serrat checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Pablo Serrat turns the receipt around and checks it upside down. "Well, it still says the same thing. That's more than I can say for half the arguments I've heard."`
             log "Completed The Market at Mariner's Rest. A shared quay schedule reserves space for small traders while keeping long-term storage contracts available."

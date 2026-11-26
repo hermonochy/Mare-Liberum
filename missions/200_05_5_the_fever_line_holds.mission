@@ -12,7 +12,7 @@ mission "The Fever Line Holds"
         expression mission('A Quarantine with Doors') == "done" and since_mission('A Quarantine with Doors') >= 150 and visits('Saint Brigid') >= 1
     on offer
         conversation
-            `Doctor Amara Sol has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `Doctor Amara Sol has the final document ready, quill uncapped. "I have no intention of asking for another meeting. Read it and sign, or tell me what is missing."`
             `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
             `"A staffed shore station, fair supply schedule and clear release rules replace an indefinite cordon. Carry the final register to Mermaid's Rest. It must be signed there, where the people affected can see what has been agreed."`
             choice

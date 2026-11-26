@@ -12,7 +12,7 @@ mission "A Quarantine with Doors"
         expression mission('The Water Barge') == "done" and since_mission('The Water Barge') >= 150 and visits('Port Royal') >= 1
     on offer
         conversation
-            `A runner has arrived with news from Saint Brigid. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `A runner arrives from Saint Brigid. Doctor Amara Sol reads the message standing up. "Of course it has become urgent. Nothing could possibly have happened at a convenient hour."`
             `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
             `"A careless rumour may spread faster than the illness, but opening the harbour too soon could cost lives. We need the stores, witnesses and revised instructions at Saint Brigid before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
             choice
@@ -33,8 +33,8 @@ mission "A Quarantine with Doors"
         log "Accepted A Quarantine with Doors. Medical response and quarantine: A fever has appeared aboard three vessels, and the harbour council has closed the inner anchorage without explaining what is known."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The first cases came from a crowded water barge, not from the island village that has been blamed. A reply is prepared for Doctor Amara Sol, with the disputed detail marked for the next meeting.`
+            `The clerk barely finishes checking the seal before Doctor Amara Sol asks for the reply; the work has been held up long enough. The first cases came from a crowded water barge, not from the island village that has been blamed. A reply is prepared for Doctor Amara Sol, with the disputed detail marked for the next meeting.`
     on complete
         conversation
-            `Doctor Amara Sol checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Doctor Amara Sol scans the receipt and taps it with a finger. "Fine. The delay has cost us a day. Let's not lose another one."`
             log "Completed A Quarantine with Doors. A staffed shore station, fair supply schedule and clear release rules replace an indefinite cordon."

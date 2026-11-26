@@ -12,8 +12,8 @@ mission "The Cartwright's Trial"
         expression mission('The Governor\'s Ledger') == "done" and time >= 10950 and jobs >= 8 and visits('San Telmo') >= 1
     on offer
         conversation
-            `Adrian Fenn is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. A chartmaker is accused of causing a wreck after a merchant followed a depth mark that was no longer reliable.`
-            `"I am Adrian Fenn. I have spent years dealing with chart liability and correction, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `Adrian Fenn has arranged the papers in date order, with a ruler laid across the oldest page. "I have a question about these figures, and I would rather settle it before somebody sails on the wrong information."`
+            `"I am Adrian Fenn. I prefer three honest corrections to one tidy lie. Here is the difficulty."`
             `"A chartmaker is accused of causing a wreck after a merchant followed a depth mark that was no longer reliable. The chart was accurate when surveyed; the later correction was delivered to the harbour office but never copied into the printed sheets. I need you to carry a sealed packet from San Telmo to Port Royal, where a second witness can check it before anything is decided."`
             choice
                 `I will carry the papers and see the work through.`
@@ -33,8 +33,8 @@ mission "The Cartwright's Trial"
         log "Accepted The Cartwright's Trial. Chart liability and correction: A chartmaker is accused of causing a wreck after a merchant followed a depth mark that was no longer reliable."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The chart was accurate when surveyed; the later correction was delivered to the harbour office but never copied into the printed sheets. A reply is prepared for Adrian Fenn, with the disputed detail marked for the next meeting.`
+            `The clerk checks the dates, names the witnesses and copies the disputed passage into a second register. The chart was accurate when surveyed; the later correction was delivered to the harbour office but never copied into the printed sheets. A reply is prepared for Adrian Fenn, with the disputed detail marked for the next meeting.`
     on complete
         conversation
-            `Adrian Fenn checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Adrian Fenn checks each signature against the original. "Good. The next person can see exactly where these figures came from."`
             log "Completed The Cartwright's Trial. A correction register and tide-dated editions are adopted, with responsibility shared between surveyors and port offices."

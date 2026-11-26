@@ -12,7 +12,7 @@ mission "The Inspection after the Fire"
         expression mission('A Damp Keg') == "done" and since_mission('A Damp Keg') >= 150 and visits('Havana') >= 1
     on offer
         conversation
-            `Silas Rook has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `Silas Rook has brought the two parties into the same room. "Say it to each other this time. I'm tired of carrying messages."`
             `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
             `"The shipmaster argues that no one can keep every vessel idle while a full inspection is made, especially when convoys are waiting. The next careless shortcut could destroy a ship and everyone aboard it. I want you to carry our proposed terms to Redoubt and return with an answer that both sides can read."`
             choice
@@ -48,5 +48,5 @@ mission "The Inspection after the Fire"
                     close
     on complete
         conversation
-            `Silas Rook checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Silas Rook lays the receipt flat. "Good enough. The crew can start work, and I can stop hearing about it."`
             log "Completed The Inspection after the Fire. A practical inspection schedule is funded and recorded, with emergency rules that cannot be waived by a single master."

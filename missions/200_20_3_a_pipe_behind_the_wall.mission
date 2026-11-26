@@ -12,7 +12,7 @@ mission "A Pipe behind the Wall"
         expression mission('The Dry Upper Street') == "done" and since_mission('The Dry Upper Street') >= 150 and visits('Santa Isabela') >= 1
     on offer
         conversation
-            `Rafael Ortiz has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `Rafael Ortiz has brought the two parties into the same room. "Say it to each other this time. I'm tired of carrying messages."`
             `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
             `"The warehouse owner says the pipe protects stored food and medicine; residents say a private connection should not take precedence over drinking water. A water network is only public if its flow can be measured and no household can quietly divert the supply. I want you to carry our proposed terms to Puerto Cielo and return with an answer that both sides can read."`
             choice
@@ -48,5 +48,5 @@ mission "A Pipe behind the Wall"
                     close
     on complete
         conversation
-            `Rafael Ortiz checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Rafael Ortiz lays the receipt flat. "Good enough. The crew can start work, and I can stop hearing about it."`
             log "Completed A Pipe behind the Wall. A metered branch is retained for essential stores while the public supply receives priority and independent readings."

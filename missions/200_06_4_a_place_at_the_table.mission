@@ -18,7 +18,7 @@ mission "A Place at the Table"
 
     on offer
         conversation
-            `A runner has arrived with news from Stormhaven. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `A runner arrives from Stormhaven. Nerea Solano reads the note, then looks towards the harbour. "They need us sooner than we thought. Let us not keep them waiting."`
             `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
             `"The displaced families need more than a night under sailcloth, but the host port cannot carry the entire burden alone. We need the stores, witnesses and revised instructions at Stormhaven before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
             `The route is ordered: Port Azure before the final call at Stormhaven. Each stop is required; the harbourmaster will not accept a partial circuit.`
@@ -40,7 +40,7 @@ mission "A Place at the Table"
         log "Accepted A Place at the Table. Refugees and resettlement: A storm has driven families from three cays into a port already short of rooms, water and work."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The harbour register lists only adult men, leaving women, children and unregistered labourers absent from the relief totals. A reply is prepared for Nerea Solano, with the disputed detail marked for the next meeting.`
+            `The clerk makes room for the papers beside the relief register; people have gathered to hear the result, though no one is asked to speak for another. The harbour register lists only adult men, leaving women, children and unregistered labourers absent from the relief totals. A reply is prepared for Nerea Solano, with the disputed detail marked for the next meeting.`
     on complete
         conversation
             `The route book now carries every required signature from Port Azure. At Stormhaven, the final clerk checks the entries against the sealed manifest and confirms the full passage was completed. Nerea Solano receives the finished record, including the delays and objections noted along the way.`

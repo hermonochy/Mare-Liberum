@@ -13,7 +13,7 @@ mission "The Wreck Report"
         expression mission('The Copy in the Drawer') == "done" and since_mission('The Copy in the Drawer') >= 150 and visits('Havana') >= 1
     on offer
         conversation
-            `A runner has arrived with news from San Telmo. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `A runner arrives from San Telmo. Adrian Fenn reads the note twice, checks the time, and folds it. "That leaves less room for discussion than I had hoped."`
             `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
             `"The next chart must show not only depths but the date, source and uncertainty of every dangerous measurement. We need the stores, witnesses and revised instructions at San Telmo before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
             `Recover the sealed dispatch case from the wreck of HMS Tyrant. The case contains the original survey warning that never reached the chart office. The chart marker will lead you to the wreck; both surface and deep salvage are required.`
@@ -35,9 +35,9 @@ mission "The Wreck Report"
         log "Accepted The Wreck Report. Chart liability and correction: A chartmaker is accused of causing a wreck after a merchant followed a depth mark that was no longer reliable."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The chart was accurate when surveyed; the later correction was delivered to the harbour office but never copied into the printed sheets. A reply is prepared for Adrian Fenn, with the disputed detail marked for the next meeting.`
+            `The clerk checks the dates, names the witnesses and copies the disputed passage into a second register. The chart was accurate when surveyed; the later correction was delivered to the harbour office but never copied into the printed sheets. A reply is prepared for Adrian Fenn, with the disputed detail marked for the next meeting.`
     on complete
         conversation
             `The sealed dispatch case from HMS Tyrant is recovered from the wreck. Its original tide warning is added to the harbour chart archive, establishing when the chart office first received the missing information.`
-            `Adrian Fenn checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Adrian Fenn checks each signature against the original. "Good. The next person can see exactly where these figures came from."`
             log "Completed The Wreck Report. A correction register and tide-dated editions are adopted, with responsibility shared between surveyors and port offices."

@@ -12,7 +12,7 @@ mission "A Quay for Small Traders"
         expression mission('The Market Bell') == "done" and since_mission('The Market Bell') >= 150 and visits('Havana') >= 1
     on offer
         conversation
-            `Pablo Serrat has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `Pablo Serrat has removed the empty cups and left the agreement in their place. "At last, something on this table that does not need washing."`
             `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
             `"A shared quay schedule reserves space for small traders while keeping long-term storage contracts available. Carry the final register to Mariner's Rest. It must be signed there, where the people affected can see what has been agreed."`
             choice

@@ -12,7 +12,7 @@ mission "The Sailor’s Pension Letter"
         expression time >= 5950 and jobs >= 6 and visits('La Compagnie') >= 1
     on offer
         conversation
-            `Edmund Shaw catches you near the harbour office and asks whether you can spare a passage.`
+            `Edmund Shaw stops you by the harbour office and gets straight to the point. "Captain. I need a ship, and I need one that sails today."`
             `"A former convoy sailor asks you to deliver a pension appeal before the next accounts hearing. His service record is complete, but his name was entered under a ship that was later struck from the register."`
             `"The clerk cannot release public money without a matching record; the sailor cannot produce a ship that no longer exists. The matter is small enough for one ship, but it should be handled carefully."`
             choice
@@ -35,7 +35,7 @@ mission "The Sailor’s Pension Letter"
         log "Accepted The Sailor’s Pension Letter. A former convoy sailor asks you to deliver a pension appeal before the next accounts hearing."
     on visit
         conversation
-            `His service record is complete, but his name was entered under a ship that was later struck from the register. The person at Tortuga reads the message and asks you to stay while the matter is checked.`
+            `His service record is complete, but his name was entered under a ship that was later struck from the register. The clerk takes the packet, squints at the seal and gives a single nod; the work crews are already waiting for the decision. The message is checked at Tortuga before anyone makes a decision.`
             `"The clerk cannot release public money without a matching record; the sailor cannot produce a ship that no longer exists. We can settle this without pretending there was never a disagreement."`
     on complete
         conversation
@@ -46,5 +46,5 @@ mission "The Sailor’s Pension Letter"
             label alternative
                 `You chose the less direct course. His service record is complete, but his name was entered under a ship that was later struck from the register. Edmund Shaw confirms that the compromise has been accepted, though it will take another season to see whether it works.`
             label finished
-            `Edmund Shaw thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            `Edmund Shaw grips your forearm. "You have done right by them. That is enough payment for one voyage."`
             log "Completed The Sailor’s Pension Letter. Carry the evidence to the hearing, or help obtain witness statements from former shipmates."

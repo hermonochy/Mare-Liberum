@@ -12,7 +12,7 @@ mission "The Water in the Tanks"
         expression mission('Those Who Were Left Aboard') == "done" and since_mission('Those Who Were Left Aboard') >= 150 and visits('Havana') >= 1
     on offer
         conversation
-            `Doctor Imani Bell has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `Doctor Imani Bell has brought the people involved into the same room. "Please. One at a time. I can only treat the facts I am given."`
             `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
             `"The harbour council insists the vessel must leave before it becomes a permanent burden; the physician says sending healthy people back to the street is not a public-health plan. The settlement must separate medical quarantine from poverty and decide what obligations remain after an illness ends. I want you to carry our proposed terms to Saint Brigid and return with an answer that both sides can read."`
             choice
@@ -48,5 +48,5 @@ mission "The Water in the Tanks"
                     close
     on complete
         conversation
-            `Doctor Imani Bell checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Doctor Imani Bell checks the final line, then nods. "The immediate problem is contained. We can make a longer plan now."`
             log "Completed The Water in the Tanks. The hulk becomes a temporary convalescent station with a review date, a supply fund and a route back to ordinary housing."

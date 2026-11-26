@@ -12,7 +12,7 @@ mission "A Bell at the Outer Anchorage"
         expression mission('The Fever Line') == "done" and since_mission('The Fever Line') >= 150 and visits('Havana') >= 1
     on offer
         conversation
-            `Doctor Amara Sol has laid two versions of the same record across the table. One is neat and official; the other has water damage, corrections and names written in a different hand.`
+            `Doctor Amara Sol has circled three lines in red ink. "The first answer was wrong. The second is late. Let us try a third."`
             `"You returned from the first errand with the packet intact. That does not make us friends, captain, but it means I can show you the part I kept back."`
             `"The first cases came from a crowded water barge, not from the island village that has been blamed. A witness at Mermaid's Rest can confirm the detail, but I need the original carried there without being copied or amended."`
             choice
@@ -33,8 +33,8 @@ mission "A Bell at the Outer Anchorage"
         log "Accepted A Bell at the Outer Anchorage. Medical response and quarantine: A fever has appeared aboard three vessels, and the harbour council has closed the inner anchorage without explaining what is known."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The first cases came from a crowded water barge, not from the island village that has been blamed. A reply is prepared for Doctor Amara Sol, with the disputed detail marked for the next meeting.`
+            `The clerk barely finishes checking the seal before Doctor Amara Sol asks for the reply; the work has been held up long enough. The first cases came from a crowded water barge, not from the island village that has been blamed. A reply is prepared for Doctor Amara Sol, with the disputed detail marked for the next meeting.`
     on complete
         conversation
-            `Doctor Amara Sol checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            `Doctor Amara Sol scans the receipt and taps it with a finger. "Fine. The delay has cost us a day. Let's not lose another one."`
             log "Completed A Bell at the Outer Anchorage. A staffed shore station, fair supply schedule and clear release rules replace an indefinite cordon."

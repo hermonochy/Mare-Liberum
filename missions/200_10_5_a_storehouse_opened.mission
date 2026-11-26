@@ -12,7 +12,7 @@ mission "A Storehouse Opened"
         expression mission('The Price of a Full Bowl') == "done" and since_mission('The Price of a Full Bowl') >= 150 and visits('Nueva Esperanza') >= 1
     on offer
         conversation
-            `Elias Mendez has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `Elias Mendez has balanced the final ledger and closed the old one. "Right. We can stop paying for the same argument twice."`
             `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
             `"A visible reserve separates seed, emergency and market grain, with contributions shared among the largest traders. Carry the final register to Puerto Cielo. It must be signed there, where the people affected can see what has been agreed."`
             choice

@@ -20,7 +20,7 @@ mission "A Fleet by Agreement"
 
     on offer
         conversation
-            `A runner has arrived with news from San Telmo. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `A runner arrives from San Telmo. Commodore Anne Voss reads the note, swears under their breath and reaches for the chart. "So much for waiting. We move now."`
             `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
             `"A shared force needs clear command in danger and accountability when the danger has passed. We need the stores, witnesses and revised instructions at San Telmo before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
             `Two armed cutters have arrived to challenge the new convoy mandate. One claims the richest port has paid for command; the other says no captain should accept an order from a council. The marked vessel or vessels must be stopped before you return to the destination for your debrief.`
@@ -42,7 +42,7 @@ mission "A Fleet by Agreement"
         log "Accepted A Fleet by Agreement. Shared convoy command: Several ports have funded a common escort, but each insists that its own captain should command the fleet."
     on visit
         conversation
-            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The previous convoy failed because orders were issued from three flagships and none had authority to change the route during a squall. A reply is prepared for Commodore Anne Voss, with the disputed detail marked for the next meeting.`
+            `The clerk takes the packet, squints at the seal and gives a single nod; the work crews are already waiting for the decision. The previous convoy failed because orders were issued from three flagships and none had authority to change the route during a squall. A reply is prepared for Commodore Anne Voss, with the disputed detail marked for the next meeting.`
     on complete
         conversation
             `Both cutters are stopped and their orders recovered. The documents show that the challenge came from two opposing fears: that one port would dominate the fleet, and that no common order would be obeyed.`
