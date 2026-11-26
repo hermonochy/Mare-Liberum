@@ -1,0 +1,40 @@
+mission "A Will in Saltwater"
+    category "side"
+    name "A Will in Saltwater"
+    description "Inheritance and crew rights: A disputed estate at Crown’s Fall has left an entire ship’s crew unpaid after its owner died without a clear will."
+    source "Tortuga"
+    destination "Port Royal"
+    reward 525
+    speaker offer "Beatriz de la Cruz"
+    speaker visit "Beatriz de la Cruz"
+    speaker complete "Beatriz de la Cruz"
+    to show
+        expression mission('The Missing Heir of Crown\'s Fall') == "done" and since_mission('The Missing Heir of Crown\'s Fall') >= 150 and visits('Tortuga') >= 1
+    on offer
+        conversation
+            `Beatriz de la Cruz has laid two versions of the same record across the table. One is neat and official; the other has water damage, corrections and names written in a different hand.`
+            `"You returned from the first errand with the packet intact. That does not make us friends, captain, but it means I can show you the part I kept back."`
+            `"The apparent heir is a niece raised aboard the ship, while the dockside family claims the vessel and its cargo belong to the estate. A witness at Port Royal can confirm the detail, but I need the original carried there without being copied or amended."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The notary cannot simply award the ship to the crew: creditors, widows and the family all have claims recorded in different books. The apparent heir is a niece raised aboard the ship, while the dockside family claims the vessel and its cargo belong to the estate. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted A Will in Saltwater. Inheritance and crew rights: A disputed estate at Crown’s Fall has left an entire ship’s crew unpaid after its owner died without a clear will."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The apparent heir is a niece raised aboard the ship, while the dockside family claims the vessel and its cargo belong to the estate. A reply is prepared for Beatriz de la Cruz, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Beatriz de la Cruz checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed A Will in Saltwater. A settlement divides the estate, recognises wages and leaves the vessel under a trusted operating agreement."

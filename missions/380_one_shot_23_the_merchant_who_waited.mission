@@ -1,0 +1,53 @@
+mission "The Merchant Who Waited"
+    category "side"
+    name "The Merchant Who Waited"
+    description "A merchant has kept a small cargo untouched for months, waiting for a buyer who never arrived. Salvage objective: The tools and sealed buyer’s order from the Cormorant are recovered from the wreck. The order confirms that the cargo was promised to the village before the vessel was lost."
+    source "Havana"
+    destination "Tortuga"
+    objective salvage "cormorant"
+    reward 442
+    speaker offer "Pablo Serrat"
+    speaker visit "Pablo Serrat"
+    speaker complete "Pablo Serrat"
+    to show
+        expression time >= 5320 and jobs >= 5 and visits('Havana') >= 1
+    on offer
+        conversation
+            `Pablo Serrat catches you near the harbour office and asks whether you can spare a passage.`
+            `"A merchant has kept a small cargo untouched for months, waiting for a buyer who never arrived. The cargo is a collection of tools promised to a village rebuilding after a storm."`
+            `"The buyer is not dead or dishonest; the village simply has no money until its next harvest. The matter is small enough for one ship, but it should be handled carefully."`
+            `Recover the tools and sealed buyer’s order from the wreck of the Cormorant before the cargo claim expires. The chart marker will lead you to the wreck; both surface and deep salvage are required.`
+            choice
+                `I will take the job.`
+                    accept
+                `What happens if I choose the other course?`
+                    goto alternative
+                `I cannot take this on just now.`
+                    close
+            label alternative
+                `"Deliver on credit with a recorded guarantee, or sell the tools and send part of the proceeds. I can accept either answer, but I would rather you understood what each one means."`
+                choice
+                    `I will proceed as you first asked.`
+                        accept
+                    `I will take the alternative course.`
+                        action
+                            set_flag "one_shot_the_merchant_who_waited_alternate" true
+                        accept
+    on accept
+        log "Accepted The Merchant Who Waited. A merchant has kept a small cargo untouched for months, waiting for a buyer who never arrived."
+    on visit
+        conversation
+            `The cargo is a collection of tools promised to a village rebuilding after a storm. The person at Tortuga reads the message and asks you to stay while the matter is checked.`
+            `"The buyer is not dead or dishonest; the village simply has no money until its next harvest. We can settle this without pretending there was never a disagreement."`
+    on complete
+        conversation
+            `The tools and sealed buyer’s order from the Cormorant are recovered from the wreck. The order confirms that the cargo was promised to the village before the vessel was lost.`
+            branch alternative
+                has "one_shot_the_merchant_who_waited_alternate"
+            `Deliver on credit with a recorded guarantee, or sell the tools and send part of the proceeds. The alternative arrangement is entered into the harbour book, and the people affected are told exactly what was agreed.`
+            goto finished
+            label alternative
+                `You chose the less direct course. The cargo is a collection of tools promised to a village rebuilding after a storm. Pablo Serrat confirms that the compromise has been accepted, though it will take another season to see whether it works.`
+            label finished
+            `Pablo Serrat thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            log "Completed The Merchant Who Waited. Deliver on credit with a recorded guarantee, or sell the tools and send part of the proceeds."

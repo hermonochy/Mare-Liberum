@@ -1,0 +1,50 @@
+mission "The Cook’s Measure"
+    category "side"
+    name "The Cook’s Measure"
+    description "A ship’s cook asks you to deliver a set of ration measures to a shipyard before the next crew signs on."
+    source "Tortuga"
+    destination "Havana"
+    reward 257
+    speaker offer "Marta Reyes"
+    speaker visit "Marta Reyes"
+    speaker complete "Marta Reyes"
+    to show
+        expression time >= 4270 and jobs >= 4 and visits('Tortuga') >= 1
+    on offer
+        conversation
+            `Marta Reyes catches you near the harbour office and asks whether you can spare a passage.`
+            `"A ship’s cook asks you to deliver a set of ration measures to a shipyard before the next crew signs on. The measures show that the official ration was smaller than the one promised in the contract."`
+            `"The owner says the difference was made up with occasional fresh provisions, but no record was kept. The matter is small enough for one ship, but it should be handled carefully."`
+            choice
+                `I will take the job.`
+                    accept
+                `What happens if I choose the other course?`
+                    goto alternative
+                `I cannot take this on just now.`
+                    close
+            label alternative
+                `"Deliver the measures with a private warning, or submit them as evidence to the yard committee. I can accept either answer, but I would rather you understood what each one means."`
+                choice
+                    `I will proceed as you first asked.`
+                        accept
+                    `I will take the alternative course.`
+                        action
+                            set_flag "one_shot_the_cook_s_measure_alternate" true
+                        accept
+    on accept
+        log "Accepted The Cook’s Measure. A ship’s cook asks you to deliver a set of ration measures to a shipyard before the next crew signs on."
+    on visit
+        conversation
+            `The measures show that the official ration was smaller than the one promised in the contract. The person at Havana reads the message and asks you to stay while the matter is checked.`
+            `"The owner says the difference was made up with occasional fresh provisions, but no record was kept. We can settle this without pretending there was never a disagreement."`
+    on complete
+        conversation
+            branch alternative
+                has "one_shot_the_cook_s_measure_alternate"
+            `Deliver the measures with a private warning, or submit them as evidence to the yard committee. The alternative arrangement is entered into the harbour book, and the people affected are told exactly what was agreed.`
+            goto finished
+            label alternative
+                `You chose the less direct course. The measures show that the official ration was smaller than the one promised in the contract. Marta Reyes confirms that the compromise has been accepted, though it will take another season to see whether it works.`
+            label finished
+            `Marta Reyes thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            log "Completed The Cook’s Measure. Deliver the measures with a private warning, or submit them as evidence to the yard committee."

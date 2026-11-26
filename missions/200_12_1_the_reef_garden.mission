@@ -1,0 +1,40 @@
+mission "The Reef Garden"
+    category "side"
+    name "The Reef Garden"
+    description "Marine conservation and navigation: Fishers report that the nearshore reef is losing its nursery beds while larger merchant hulls cut across the shallow water."
+    source "Mermaid's Rest"
+    destination "Bellweather Cay"
+    reward 433
+    speaker offer "Marisol Vega"
+    speaker visit "Marisol Vega"
+    speaker complete "Marisol Vega"
+    to show
+        expression mission('The Governor\'s Ledger') == "done" and time >= 10430 and jobs >= 6 and visits('Mermaid\'s Rest') >= 1
+    on offer
+        conversation
+            `Marisol Vega is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. Fishers report that the nearshore reef is losing its nursery beds while larger merchant hulls cut across the shallow water.`
+            `"I am Marisol Vega. I have spent years dealing with marine conservation and navigation, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `"Fishers report that the nearshore reef is losing its nursery beds while larger merchant hulls cut across the shallow water. The reef is not dying from one cause: anchors, waste and a shifting channel have all damaged the same patch. I need you to carry a sealed packet from Mermaid's Rest to Bellweather Cay, where a second witness can check it before anything is decided."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The harbour pilot argues that the marked channel is essential for safe passage; fishers argue that its width has grown beyond what is needed. The reef is not dying from one cause: anchors, waste and a shifting channel have all damaged the same patch. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Reef Garden. Marine conservation and navigation: Fishers report that the nearshore reef is losing its nursery beds while larger merchant hulls cut across the shallow water."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The reef is not dying from one cause: anchors, waste and a shifting channel have all damaged the same patch. A reply is prepared for Marisol Vega, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Marisol Vega checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed The Reef Garden. The ports agree on a mapped reserve, marked anchorage and seasonal passage rules."

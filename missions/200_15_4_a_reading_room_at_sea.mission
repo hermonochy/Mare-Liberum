@@ -1,0 +1,47 @@
+mission "A Reading Room at Sea"
+    category "side"
+    name "A Reading Room at Sea"
+    description "Books, censorship and shared learning: A travelling library has been seized because several books question the rights of the harbour authorities. Required route calls: Saint Brigid."
+    source "Port Azure"
+    destination "Tortuga"
+    objective route
+    waypoint "Saint Brigid" "Collect the medical books from the chapel library."
+    reward 787
+    speaker offer "Father Anselm"
+    speaker visit "Father Anselm"
+    speaker complete "Father Anselm"
+    to show
+        expression mission('The Librarian’s Inventory') == "done" and since_mission('The Librarian’s Inventory') >= 150 and visits('Port Azure') >= 1
+    on waypoint_1
+        conversation
+            `Saint Brigid: Collect the medical books from the chapel library. The clerk signs the route book and sends the next instruction ahead.`
+
+    on offer
+        conversation
+            `A runner has arrived with news from Tortuga. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
+            `"The dispute is about who may decide what a sailor, apprentice or patient is allowed to read. We need the stores, witnesses and revised instructions at Tortuga before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
+            `The route is ordered: Saint Brigid before the final call at Tortuga. Each stop is required; the harbourmaster will not accept a partial circuit.`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The magistrate fears that unreviewed pamphlets will inflame an already divided port; the librarian argues that withholding knowledge makes every mistake harder to correct. The disputed books include navigational treatises and medical notes, not only political arguments. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted A Reading Room at Sea. Books, censorship and shared learning: A travelling library has been seized because several books question the rights of the harbour authorities."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The disputed books include navigational treatises and medical notes, not only political arguments. A reply is prepared for Father Anselm, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `The route book now carries every required signature from Saint Brigid. At Tortuga, the final clerk checks the entries against the sealed manifest and confirms the full passage was completed. Father Anselm receives the finished record, including the delays and objections noted along the way.`
+            log "Completed A Reading Room at Sea. A public reading room is established with open catalogues and a narrow, reviewable rule for material that poses a direct danger."

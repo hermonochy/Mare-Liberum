@@ -1,0 +1,40 @@
+mission "The Winter Convoy"
+    category "side"
+    name "The Winter Convoy"
+    description "Seasonal relief and shared logistics: An early storm has trapped several small ports before their winter stores have arrived."
+    source "Stormhaven"
+    destination "Saint Brigid"
+    reward 602
+    speaker offer "Miriam Cole"
+    speaker visit "Miriam Cole"
+    speaker complete "Miriam Cole"
+    to show
+        expression mission('The Last Broadside') == "done" and time >= 20640 and jobs >= 16 and visits('Stormhaven') >= 1
+    on offer
+        conversation
+            `Miriam Cole is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. An early storm has trapped several small ports before their winter stores have arrived.`
+            `"I am Miriam Cole. I have spent years dealing with seasonal relief and shared logistics, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `"An early storm has trapped several small ports before their winter stores have arrived. The missing cargoes are safe in a sheltered roadstead, but the convoy leader refuses to sail without a full escort. I need you to carry a sealed packet from Stormhaven to Saint Brigid, where a second witness can check it before anything is decided."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The largest port argues that risking a convoy could cost more than the stores are worth; the smaller settlements have no reserves to wait for calmer weather. The missing cargoes are safe in a sheltered roadstead, but the convoy leader refuses to sail without a full escort. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Winter Convoy. Seasonal relief and shared logistics: An early storm has trapped several small ports before their winter stores have arrived."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The missing cargoes are safe in a sheltered roadstead, but the convoy leader refuses to sail without a full escort. A reply is prepared for Miriam Cole, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Miriam Cole checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed The Winter Convoy. A tiered convoy fund pays for escorts according to need and publishes the risks before departure."

@@ -1,0 +1,57 @@
+mission "The Painted Sea Chest"
+    category "side"
+    name "The Painted Sea Chest"
+    description "An elderly musician asks you to carry a painted sea chest to a theatre in Havana. Required route calls: Port de Lune."
+    source "Santa Isabela"
+    destination "Havana"
+    objective route
+    waypoint "Port de Lune" "Collect the missing costumes and letters from the old troupe."
+    reward 479
+    speaker offer "Inés Duarte"
+    speaker visit "Inés Duarte"
+    speaker complete "Inés Duarte"
+    to show
+        expression time >= 2170 and jobs >= 2 and visits('Santa Isabela') >= 1
+    on waypoint_1
+        conversation
+            `Port de Lune: Collect the missing costumes and letters from the old troupe. The clerk signs the route book and sends the next instruction ahead.`
+
+    on offer
+        conversation
+            `Inés Duarte catches you near the harbour office and asks whether you can spare a passage.`
+            `"An elderly musician asks you to carry a painted sea chest to a theatre in Havana. The chest contains instruments and letters from a troupe forced to disband during a fever season."`
+            `"The theatre owner wants the instruments but has no room for the letters and old costumes. The matter is small enough for one ship, but it should be handled carefully."`
+            `The route is ordered: Port de Lune before the final call at Havana. Each stop is required; the harbourmaster will not accept a partial circuit.`
+            choice
+                `I will take the job.`
+                    accept
+                `What happens if I choose the other course?`
+                    goto alternative
+                `I cannot take this on just now.`
+                    close
+            label alternative
+                `"Deliver the whole collection, or negotiate a public display of the troupe’s history. I can accept either answer, but I would rather you understood what each one means."`
+                choice
+                    `I will proceed as you first asked.`
+                        accept
+                    `I will take the alternative course.`
+                        action
+                            set_flag "one_shot_the_painted_sea_chest_alternate" true
+                        accept
+    on accept
+        log "Accepted The Painted Sea Chest. An elderly musician asks you to carry a painted sea chest to a theatre in Havana."
+    on visit
+        conversation
+            `The chest contains instruments and letters from a troupe forced to disband during a fever season. The person at Havana reads the message and asks you to stay while the matter is checked.`
+            `"The theatre owner wants the instruments but has no room for the letters and old costumes. We can settle this without pretending there was never a disagreement."`
+    on complete
+        conversation
+            branch alternative
+                has "one_shot_the_painted_sea_chest_alternate"
+            `The route book now carries every required signature from Port de Lune. At Havana, the final clerk checks the entries against the sealed manifest and confirms the full passage was completed. Inés Duarte receives the finished record, including the delays and objections noted along the way.`
+            goto finished
+            label alternative
+                `You chose the less direct course. The chest contains instruments and letters from a troupe forced to disband during a fever season. Inés Duarte confirms that the compromise has been accepted, though it will take another season to see whether it works.`
+            label finished
+            `Inés Duarte thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            log "Completed The Painted Sea Chest. Deliver the whole collection, or negotiate a public display of the troupe’s history."

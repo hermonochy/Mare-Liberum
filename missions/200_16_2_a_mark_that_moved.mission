@@ -1,0 +1,40 @@
+mission "A Mark that Moved"
+    category "side"
+    name "A Mark that Moved"
+    description "Chart liability and correction: A chartmaker is accused of causing a wreck after a merchant followed a depth mark that was no longer reliable."
+    source "Port Royal"
+    destination "King's Sounding"
+    reward 590
+    speaker offer "Adrian Fenn"
+    speaker visit "Adrian Fenn"
+    speaker complete "Adrian Fenn"
+    to show
+        expression mission('The Cartwright\'s Trial') == "done" and since_mission('The Cartwright\'s Trial') >= 150 and visits('Port Royal') >= 1
+    on offer
+        conversation
+            `Adrian Fenn has laid two versions of the same record across the table. One is neat and official; the other has water damage, corrections and names written in a different hand.`
+            `"You returned from the first errand with the packet intact. That does not make us friends, captain, but it means I can show you the part I kept back."`
+            `"The chart was accurate when surveyed; the later correction was delivered to the harbour office but never copied into the printed sheets. A witness at King's Sounding can confirm the detail, but I need the original carried there without being copied or amended."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The chartmaker says no map can promise a sea will remain still; the insurer says a warning that stays in a drawer is no warning at all. The chart was accurate when surveyed; the later correction was delivered to the harbour office but never copied into the printed sheets. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted A Mark that Moved. Chart liability and correction: A chartmaker is accused of causing a wreck after a merchant followed a depth mark that was no longer reliable."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The chart was accurate when surveyed; the later correction was delivered to the harbour office but never copied into the printed sheets. A reply is prepared for Adrian Fenn, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Adrian Fenn checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed A Mark that Moved. A correction register and tide-dated editions are adopted, with responsibility shared between surveyors and port offices."

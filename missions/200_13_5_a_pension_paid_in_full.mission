@@ -1,0 +1,53 @@
+mission "A Pension Paid in Full"
+    category "side"
+    name "A Pension Paid in Full"
+    description "Old convoy service and pensions: Retired convoy sailors have received no payments for months, though the Company ledger says their pensions were settled."
+    source "Saint Brigid"
+    destination "La Compagnie"
+    reward 866
+    speaker offer "Edmund Shaw"
+    speaker visit "Edmund Shaw"
+    speaker complete "Edmund Shaw"
+    to show
+        expression mission('The Old Convoy Muster') == "done" and since_mission('The Old Convoy Muster') >= 150 and visits('Saint Brigid') >= 1
+    on offer
+        conversation
+            `Edmund Shaw has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
+            `"A pension register is reconstructed and funded through a monitored escrow, with claims reviewed by former crew representatives. Carry the final register to La Compagnie. It must be signed there, where the people affected can see what has been agreed."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The Company clerk says the contract was fulfilled; the sailors say a payment that never reached them is no payment at all. The payments were made to an intermediary who closed his office before distributing the money. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted A Pension Paid in Full. Old convoy service and pensions: Retired convoy sailors have received no payments for months, though the Company ledger says their pensions were settled."
+    on visit
+        conversation
+            `The register is read aloud. A pension register is reconstructed and funded through a monitored escrow, with claims reviewed by former crew representatives. It is not a perfect answer, and the people who disagree are not asked to pretend otherwise. The important thing is that the obligations and the means of challenging them are now written in the same book.`
+    on complete
+        conversation
+            branch local
+                has "expansion_company_pension_choice_local"
+            branch shared
+                has "expansion_company_pension_choice_shared"
+            label local
+                `"The local course will be harder to coordinate," Edmund Shaw says, "but no harbour will be asked to obey a rule it did not help make. We will begin with the ports that have signed."`
+                log "The company pension story concluded with locally administered rules and published accounts."
+                goto closing
+            label shared
+                `"A common compact gives us a better chance of meeting the same standard from island to island," Edmund Shaw says, "but it will only endure if the smaller ports can challenge it."`
+                log "The company pension story concluded with a shared compact and elected local representation."
+            label closing
+            `Edmund Shaw closes the register and thanks you for carrying each version without treating the first account as the whole truth. There will be other disputes, but this one now has a record that can be questioned by the people it affects.`
+            action
+                set_flag "expansion_company_pension_concluded" true

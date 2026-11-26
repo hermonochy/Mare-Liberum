@@ -1,0 +1,53 @@
+mission "A School under Sail"
+    category "side"
+    name "A School under Sail"
+    description "Crew literacy and opportunity: A young sailor has been dismissed for signing a contract he could not read, and the shipowner claims the mark was witnessed."
+    source "Tortuga"
+    destination "Port Azure"
+    reward 1009
+    speaker offer "Clara Finch"
+    speaker visit "Clara Finch"
+    speaker complete "Clara Finch"
+    to show
+        expression mission('The Contract Read Aloud') == "done" and since_mission('The Contract Read Aloud') >= 150 and visits('Tortuga') >= 1
+    on offer
+        conversation
+            `Clara Finch has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
+            `"A floating school and plain-language contract summary are funded by a small share of harbour dues. Carry the final register to Port Azure. It must be signed there, where the people affected can see what has been agreed."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The owner argues that a captain cannot spend half a day reading every contract to every hand; the crew says that is exactly why the clauses were hidden. The witness admits he read only the wage figure aloud and skipped the penalty clauses written on the reverse. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted A School under Sail. Crew literacy and opportunity: A young sailor has been dismissed for signing a contract he could not read, and the shipowner claims the mark was witnessed."
+    on visit
+        conversation
+            `The register is read aloud. A floating school and plain-language contract summary are funded by a small share of harbour dues. It is not a perfect answer, and the people who disagree are not asked to pretend otherwise. The important thing is that the obligations and the means of challenging them are now written in the same book.`
+    on complete
+        conversation
+            branch local
+                has "expansion_shipboard_school_choice_local"
+            branch shared
+                has "expansion_shipboard_school_choice_shared"
+            label local
+                `"The local course will be harder to coordinate," Clara Finch says, "but no harbour will be asked to obey a rule it did not help make. We will begin with the ports that have signed."`
+                log "The shipboard school story concluded with locally administered rules and published accounts."
+                goto closing
+            label shared
+                `"A common compact gives us a better chance of meeting the same standard from island to island," Clara Finch says, "but it will only endure if the smaller ports can challenge it."`
+                log "The shipboard school story concluded with a shared compact and elected local representation."
+            label closing
+            `Clara Finch closes the register and thanks you for carrying each version without treating the first account as the whole truth. There will be other disputes, but this one now has a record that can be questioned by the people it affects.`
+            action
+                set_flag "expansion_shipboard_school_concluded" true

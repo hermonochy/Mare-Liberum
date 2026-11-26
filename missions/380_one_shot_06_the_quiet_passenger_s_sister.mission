@@ -1,0 +1,50 @@
+mission "The Quiet Passenger’s Sister"
+    category "side"
+    name "The Quiet Passenger’s Sister"
+    description "A woman is waiting for news of a sailor who paid for a passage under a false name."
+    source "Port Royal"
+    destination "Tortuga"
+    reward 405
+    speaker offer "Mara Bell"
+    speaker visit "Mara Bell"
+    speaker complete "Mara Bell"
+    to show
+        expression time >= 1750 and jobs >= 2 and visits('Port Royal') >= 1
+    on offer
+        conversation
+            `Mara Bell catches you near the harbour office and asks whether you can spare a passage.`
+            `"A woman is waiting for news of a sailor who paid for a passage under a false name. The passenger is safe, but he has been avoiding his sister because he owes money to their late father’s creditors."`
+            `"His sister wants to know he is alive, not to drag him back into the dispute. The matter is small enough for one ship, but it should be handled carefully."`
+            choice
+                `I will take the job.`
+                    accept
+                `What happens if I choose the other course?`
+                    goto alternative
+                `I cannot take this on just now.`
+                    close
+            label alternative
+                `"Carry a private message, or tell her where he can be found and let them decide. I can accept either answer, but I would rather you understood what each one means."`
+                choice
+                    `I will proceed as you first asked.`
+                        accept
+                    `I will take the alternative course.`
+                        action
+                            set_flag "one_shot_the_quiet_passenger_s_sister_alternate" true
+                        accept
+    on accept
+        log "Accepted The Quiet Passenger’s Sister. A woman is waiting for news of a sailor who paid for a passage under a false name."
+    on visit
+        conversation
+            `The passenger is safe, but he has been avoiding his sister because he owes money to their late father’s creditors. The person at Tortuga reads the message and asks you to stay while the matter is checked.`
+            `"His sister wants to know he is alive, not to drag him back into the dispute. We can settle this without pretending there was never a disagreement."`
+    on complete
+        conversation
+            branch alternative
+                has "one_shot_the_quiet_passenger_s_sister_alternate"
+            `Carry a private message, or tell her where he can be found and let them decide. The alternative arrangement is entered into the harbour book, and the people affected are told exactly what was agreed.`
+            goto finished
+            label alternative
+                `You chose the less direct course. The passenger is safe, but he has been avoiding his sister because he owes money to their late father’s creditors. Mara Bell confirms that the compromise has been accepted, though it will take another season to see whether it works.`
+            label finished
+            `Mara Bell thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            log "Completed The Quiet Passenger’s Sister. Carry a private message, or tell her where he can be found and let them decide."

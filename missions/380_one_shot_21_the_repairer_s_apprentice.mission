@@ -1,0 +1,50 @@
+mission "The Repairer’s Apprentice"
+    category "side"
+    name "The Repairer’s Apprentice"
+    description "A young repairer needs a set of templates returned before a hull repair can begin."
+    source "Port de Lune"
+    destination "Port Azure"
+    reward 368
+    speaker offer "Lucien Moreau"
+    speaker visit "Lucien Moreau"
+    speaker complete "Lucien Moreau"
+    to show
+        expression time >= 4900 and jobs >= 5 and visits('Port de Lune') >= 1
+    on offer
+        conversation
+            `Lucien Moreau catches you near the harbour office and asks whether you can spare a passage.`
+            `"A young repairer needs a set of templates returned before a hull repair can begin. The templates were borrowed by a rival yard after a fire destroyed its own measurements."`
+            `"The rival yard has promised to replace them but has not yet finished the copies. The matter is small enough for one ship, but it should be handled carefully."`
+            choice
+                `I will take the job.`
+                    accept
+                `What happens if I choose the other course?`
+                    goto alternative
+                `I cannot take this on just now.`
+                    close
+            label alternative
+                `"Return the originals immediately, or arrange a shared pattern book for both yards. I can accept either answer, but I would rather you understood what each one means."`
+                choice
+                    `I will proceed as you first asked.`
+                        accept
+                    `I will take the alternative course.`
+                        action
+                            set_flag "one_shot_the_repairer_s_apprentice_alternate" true
+                        accept
+    on accept
+        log "Accepted The Repairer’s Apprentice. A young repairer needs a set of templates returned before a hull repair can begin."
+    on visit
+        conversation
+            `The templates were borrowed by a rival yard after a fire destroyed its own measurements. The person at Port Azure reads the message and asks you to stay while the matter is checked.`
+            `"The rival yard has promised to replace them but has not yet finished the copies. We can settle this without pretending there was never a disagreement."`
+    on complete
+        conversation
+            branch alternative
+                has "one_shot_the_repairer_s_apprentice_alternate"
+            `Return the originals immediately, or arrange a shared pattern book for both yards. The alternative arrangement is entered into the harbour book, and the people affected are told exactly what was agreed.`
+            goto finished
+            label alternative
+                `You chose the less direct course. The templates were borrowed by a rival yard after a fire destroyed its own measurements. Lucien Moreau confirms that the compromise has been accepted, though it will take another season to see whether it works.`
+            label finished
+            `Lucien Moreau thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            log "Completed The Repairer’s Apprentice. Return the originals immediately, or arrange a shared pattern book for both yards."

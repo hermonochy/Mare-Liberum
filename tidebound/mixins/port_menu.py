@@ -573,11 +573,12 @@ class PortMenuMixin:
         if int(escort_index) not in personal_indices:
             return False
         old_flagship = None
+        old_flagship_name = self.player_ship_name
         if demote_old:
             old_flagship = FleetShip(
-                self.player_ship_name, self.current_ship, promoted.x, promoted.y,
-                promoted.heading, max(1, int(self.player_hull)), max(1, int(self.player_max_hull)),
-                vx=promoted.vx, vy=promoted.vy,
+                old_flagship_name, self.current_ship, self.ship_x, self.ship_y,
+                self.ship_heading, max(1, int(self.player_hull)), max(1, int(self.player_max_hull)),
+                vx=getattr(self, "ship_vx", 0.0), vy=getattr(self, "ship_vy", 0.0),
                 quality=normalise_ship_quality(getattr(self, "ship_quality", None)),
             )
             old_flagship.upgrades = {key: int(value) for key, value in self.upgrades.items()}
@@ -623,7 +624,16 @@ class PortMenuMixin:
         self.port_menu_selected_ship_keys = {("flagship", -1)}
         self.port_menu_ship_selection_anchor = 0
         self.port_menu_fleet_scroll = 0
+        self.add_journal(f"Promoted {promoted_data['name']} to flagship at {self.docked_port}; {old_flagship_name} joined the personal fleet.")
+        self.toast_message(f"{promoted_data['name']} is now your flagship. {old_flagship_name} has joined your escorts.", 4.2)
         return True
+
+    def port_menu_set_selected_as_flagship(self):
+        selected = self.port_menu_selected_ship()
+        if selected["kind"] != "escort":
+            self.toast_message("Select one of your escorts before setting a new flagship.", 3.2)
+            return False
+        return self.port_menu_promote_escort_to_flagship(selected["index"], demote_old=True)
 
     def port_menu_move_ship_row(self, source_index, target_index):
         records = self.port_menu_ship_records()
@@ -853,6 +863,9 @@ class PortMenuMixin:
         if sidebar_actions["refit"].collidepoint(position):
             self.port_menu_set_page("outfitter")
             return True
+        if sidebar_actions["flagship"].collidepoint(position):
+            self.port_menu_set_selected_as_flagship()
+            return True
         if sidebar_actions["sell"].collidepoint(position):
             self.port_menu_sell_selected_ship()
             return True
@@ -921,10 +934,12 @@ class PortMenuMixin:
         gap = 7
         button_width = (rect.width - 24 - gap) // 2
         top = rect.bottom - 86
+        bottom = rect.bottom - 47
         rename = pygame.Rect(rect.x + 12, top, button_width, 31)
         refit = pygame.Rect(rename.right + gap, top, button_width, 31)
-        sell = pygame.Rect(rect.x + 12, rect.bottom - 47, rect.width - 24, 31)
-        return {"rename": rename, "refit": refit, "sell": sell}
+        flagship = pygame.Rect(rect.x + 12, bottom, button_width, 31)
+        sell = pygame.Rect(flagship.right + gap, bottom, button_width, 31)
+        return {"rename": rename, "refit": refit, "flagship": flagship, "sell": sell}
     def draw_port_menu_panel(self, rect, fill=(224, 207, 163), border=(144, 105, 66), radius=6):
         pygame.draw.rect(self.screen, (45, 27, 18), rect.inflate(10, 10), border_radius=8)
         pygame.draw.rect(self.screen, fill, rect, border_radius=radius)
@@ -1017,7 +1032,7 @@ class PortMenuMixin:
         self.draw_port_menu_content(layout)
         self.draw_port_menu_fleet(layout)
         footer = fit_text_surface(self.tiny_font,
-            "Shift-click: select multiple ships  ·  Drag to reorder (top = flagship)  ·  Enter: confirm",
+            "Select an escort and press Set as Flagship to take command; dragging is optional.",
             (104, 74, 48), panel.width - 52, 22)
         self.screen.blit(footer, footer.get_rect(midbottom=(panel.centerx, panel.bottom - 13)))
         for action, rect in layout["actions"].items():
@@ -1047,7 +1062,10 @@ class PortMenuMixin:
             status = f"{port.region}  ·  {port.faction}  ·  {self.relation_label(self.faction_standing(port.faction))}"
             status_surf = fit_text_surface(self.small_font, status, (104, 74, 48), content.width - 20, 25)
             self.screen.blit(status_surf, (content.x + 9, y))
-            y += 42
+            y += 35
+            battery = fit_text_surface(self.small_font, f"HARBOUR BATTERY  ·  {port.cannon_count} cannons", (91, 61, 37), content.width - 20, 24)
+            self.screen.blit(battery, (content.x + 9, y))
+            y += 38
             description_height = max(48, content.bottom - y - 160)
             y += self.draw_port_menu_text(port.description, (content.x + 10, y), (65, 49, 34), content.width - 20, self.font, description_height) + 16
             if y + 34 >= content.bottom - 18:
@@ -1281,16 +1299,23 @@ class PortMenuMixin:
             selected_label = f"Rename vessel: {self.ship_name_input or selected['name']}  ·  Enter to confirm"
         else:
             selected_label = (f"{selected['type']}  ·  {selected['hull']:.0f}/{selected['max_hull']:.0f} hull  ·  "
-                              f"{len(self.port_menu_selected_ships())} selected  ·  Shift-click / drag to reorder")
+                              f"{len(self.port_menu_selected_ships())} selected  ·  Select an escort, then Set as Flagship")
         selected_text = fit_text_surface(self.tiny_font, selected_label,
                                           (104, 74, 48), rect.width - 20, 20)
         self.screen.blit(selected_text, (rect.x + 8, info_y))
         actions = self.port_menu_sidebar_action_rects(rect)
-        for key, label in (("rename", "Rename"), ("refit", "Outfit / Refit"), ("sell", "Sell Selected Vessel")):
+        flagship_available = selected["kind"] == "escort" and selected["hull"] > 0
+        sidebar_labels = (("rename", "Rename"), ("refit", "Outfit / Refit"),
+                          ("flagship", "Set as Flagship"), ("sell", "Sell Vessel"))
+        for key, label in sidebar_labels:
             action_rect = actions[key]
-            pygame.draw.rect(self.screen, (111, 72, 41), action_rect, border_radius=5)
-            pygame.draw.rect(self.screen, (145, 104, 66), action_rect, 2, border_radius=5)
-            label_surface = fit_text_surface(self.small_font, label, (248, 221, 172), action_rect.width - 8, 23)
+            enabled = key != "flagship" or flagship_available
+            fill = (111, 72, 41) if enabled else (145, 130, 106)
+            border = (145, 104, 66) if enabled else (163, 151, 132)
+            text_color = (248, 221, 172) if enabled else (218, 207, 184)
+            pygame.draw.rect(self.screen, fill, action_rect, border_radius=5)
+            pygame.draw.rect(self.screen, border, action_rect, 2, border_radius=5)
+            label_surface = fit_text_surface(self.small_font, label, text_color, action_rect.width - 8, 23)
             self.screen.blit(label_surface, label_surface.get_rect(center=action_rect.center))
         if self.port_menu_dragging:
             drag_label = fit_text_surface(self.tiny_font, "DROP ON TOP TO MAKE FLAGSHIP",

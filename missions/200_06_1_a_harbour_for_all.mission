@@ -1,0 +1,40 @@
+mission "A Harbour for All"
+    category "side"
+    name "A Harbour for All"
+    description "Refugees and resettlement: A storm has driven families from three cays into a port already short of rooms, water and work."
+    source "Stormhaven"
+    destination "Saint's Refuge"
+    reward 355
+    speaker offer "Nerea Solano"
+    speaker visit "Nerea Solano"
+    speaker complete "Nerea Solano"
+    to show
+        expression time >= 1350 and jobs >= 2 and visits('Stormhaven') >= 1
+    on offer
+        conversation
+            `Nerea Solano is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. A storm has driven families from three cays into a port already short of rooms, water and work.`
+            `"I am Nerea Solano. I have spent years dealing with refugees and resettlement, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `"A storm has driven families from three cays into a port already short of rooms, water and work. The harbour register lists only adult men, leaving women, children and unregistered labourers absent from the relief totals. I need you to carry a sealed packet from Stormhaven to Saint's Refuge, where a second witness can check it before anything is decided."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The council fears that promising permanent shelter will exhaust the town’s stores and draw more boats than it can support. The harbour register lists only adult men, leaving women, children and unregistered labourers absent from the relief totals. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted A Harbour for All. Refugees and resettlement: A storm has driven families from three cays into a port already short of rooms, water and work."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The harbour register lists only adult men, leaving women, children and unregistered labourers absent from the relief totals. A reply is prepared for Nerea Solano, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Nerea Solano checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed A Harbour for All. Temporary shelter becomes a shared resettlement plan with named households, work guarantees and contributions from nearby ports."

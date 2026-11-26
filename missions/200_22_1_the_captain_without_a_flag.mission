@@ -1,0 +1,40 @@
+mission "The Captain without a Flag"
+    category "side"
+    name "The Captain without a Flag"
+    description "Rescue, neutrality and maritime law: A neutral rescue vessel has been seized by one faction after it carried wounded sailors from both sides of a skirmish."
+    source "Free Sailors' Haven"
+    destination "Port Azure"
+    reward 563
+    speaker offer "Elena Marr"
+    speaker visit "Elena Marr"
+    speaker complete "Elena Marr"
+    to show
+        expression mission('The Last Broadside') == "done" and time >= 20310 and jobs >= 13 and visits('Free Sailors\' Haven') >= 1
+    on offer
+        conversation
+            `Elena Marr is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. A neutral rescue vessel has been seized by one faction after it carried wounded sailors from both sides of a skirmish.`
+            `"I am Elena Marr. I have spent years dealing with rescue, neutrality and maritime law, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `"A neutral rescue vessel has been seized by one faction after it carried wounded sailors from both sides of a skirmish. The captain kept a careful log and treated every survivor, but one rescued officer carried a sealed dispatch that the patrol now wants. I need you to carry a sealed packet from Free Sailors' Haven to Port Azure, where a second witness can check it before anything is decided."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The patrol says the vessel may have transported intelligence; the rescuers argue that medical aid cannot be conditional on a person’s uniform. The captain kept a careful log and treated every survivor, but one rescued officer carried a sealed dispatch that the patrol now wants. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Captain without a Flag. Rescue, neutrality and maritime law: A neutral rescue vessel has been seized by one faction after it carried wounded sailors from both sides of a skirmish."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The captain kept a careful log and treated every survivor, but one rescued officer carried a sealed dispatch that the patrol now wants. A reply is prepared for Elena Marr, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Elena Marr checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed The Captain without a Flag. A marked neutral rescue service is recognised with inspection rules that protect medical work and prevent concealed military cargo."

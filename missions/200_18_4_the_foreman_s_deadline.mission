@@ -1,0 +1,48 @@
+mission "The Foreman’s Deadline"
+    category "side"
+    name "The Foreman’s Deadline"
+    description "Rope quality and labour: A ropewalk has lost a contract after a new inspector rejected its hemp, leaving dozens of workers without wages. Combat objective: The hired brig is driven off. Its orders establish that the ropewalk dispute was deliberately escalated to intimidate the workers before the hearing."
+    source "Port de Lune"
+    destination "San Telmo"
+    objective kills 1
+    battlefield "The Hemp Roadstead" 10500 6000
+    enemy "The Yard Dog"
+    reward 826
+    speaker offer "Jonas Pike"
+    speaker visit "Jonas Pike"
+    speaker complete "Jonas Pike"
+    to show
+        expression mission('A Test under Load') == "done" and since_mission('A Test under Load') >= 150 and visits('Port de Lune') >= 1
+    on kill
+        conversation
+            `The marked target is down. A hired brig has been sent to frighten the ropewalk workers into abandoning their claim. Its captain has been paid to make the dispute look like a dockside quarrel. The remaining work is to return with your report and the names from the target vessel.`
+
+    on offer
+        conversation
+            `A runner has arrived with news from San Telmo. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
+            `"The port must protect sailors from unsafe rigging without making honest workers pay for a manager’s decision. We need the stores, witnesses and revised instructions at San Telmo before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
+            `A hired brig has been sent to frighten the ropewalk workers into abandoning their claim. Its captain has been paid to make the dispute look like a dockside quarrel. The marked vessel or vessels must be stopped before you return to the destination for your debrief.`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The inspector says the rejection prevented a mast failure; the workers say the inspector has allowed the whole workshop to be blamed for one foreman’s shortcut. The rope failed because a foreman shortened the drying period to meet the delivery date, not because the local hemp was poor. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Foreman’s Deadline. Rope quality and labour: A ropewalk has lost a contract after a new inspector rejected its hemp, leaving dozens of workers without wages."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The rope failed because a foreman shortened the drying period to meet the delivery date, not because the local hemp was poor. A reply is prepared for Jonas Pike, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `The hired brig is driven off. Its orders establish that the ropewalk dispute was deliberately escalated to intimidate the workers before the hearing.`
+            log "Completed The Foreman’s Deadline. A witnessed test standard, worker safety committee and staged repayment contract are agreed."

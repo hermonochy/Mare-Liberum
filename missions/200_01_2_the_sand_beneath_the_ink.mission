@@ -1,0 +1,42 @@
+mission "The Sand Beneath the Ink"
+    category "side"
+    name "The Sand Beneath the Ink"
+    description "Navigation and public knowledge: A school for pilots has been closed after two merchant ships ground on a channel that the official chart still marks as deep. Field objective: You sail close to Dead Man’s Cay and take soundings from three bearings. The old depth marks are plainly wrong, and the corrected line explains why the merchant ships grounded."
+    source "San Telmo"
+    destination "Port Royal"
+    objective explore "Dead Man's Cay"
+    reward 395
+    speaker offer "Isabel Quill"
+    speaker visit "Isabel Quill"
+    speaker complete "Isabel Quill"
+    to show
+        expression mission('A School for Soundings') == "done" and since_mission('A School for Soundings') >= 150 and visits('San Telmo') >= 1
+    on offer
+        conversation
+            `Isabel Quill has laid two versions of the same record across the table. One is neat and official; the other has water damage, corrections and names written in a different hand.`
+            `"You returned from the first errand with the packet intact. That does not make us friends, captain, but it means I can show you the part I kept back."`
+            `"The old soundings disagree with the new chart by nearly three fathoms, and the discrepancy follows a line of shifting sand rather than a careless survey. A witness at Port Royal can confirm the detail, but I need the original carried there without being copied or amended."`
+            `Make a close survey of the red-sand approach and compare the beach markers with the old depth notes. The commission is complete once you reach the island and make the close survey.`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The harbour authority fears that publishing uncertain measurements will send ships into danger and expose the pilots to blame. The old soundings disagree with the new chart by nearly three fathoms, and the discrepancy follows a line of shifting sand rather than a careless survey. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Sand Beneath the Ink. Navigation and public knowledge: A school for pilots has been closed after two merchant ships ground on a channel that the official chart still marks as deep."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The old soundings disagree with the new chart by nearly three fathoms, and the discrepancy follows a line of shifting sand rather than a careless survey. A reply is prepared for Isabel Quill, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `You sail close to Dead Man’s Cay and take soundings from three bearings. The old depth marks are plainly wrong, and the corrected line explains why the merchant ships grounded.`
+            log "Completed The Sand Beneath the Ink. A public sounding book is created, with named surveyors, dates and warnings instead of a single unquestionable chart."

@@ -1,0 +1,53 @@
+mission "A Harbour Made Ready"
+    category "side"
+    name "A Harbour Made Ready"
+    description "Refugees and resettlement: A storm has driven families from three cays into a port already short of rooms, water and work."
+    source "Stormhaven"
+    destination "Saint's Refuge"
+    reward 775
+    speaker offer "Nerea Solano"
+    speaker visit "Nerea Solano"
+    speaker complete "Nerea Solano"
+    to show
+        expression mission('A Place at the Table') == "done" and since_mission('A Place at the Table') >= 150 and visits('Stormhaven') >= 1
+    on offer
+        conversation
+            `Nerea Solano has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
+            `"Temporary shelter becomes a shared resettlement plan with named households, work guarantees and contributions from nearby ports. Carry the final register to Saint's Refuge. It must be signed there, where the people affected can see what has been agreed."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The council fears that promising permanent shelter will exhaust the town’s stores and draw more boats than it can support. The harbour register lists only adult men, leaving women, children and unregistered labourers absent from the relief totals. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted A Harbour Made Ready. Refugees and resettlement: A storm has driven families from three cays into a port already short of rooms, water and work."
+    on visit
+        conversation
+            `The register is read aloud. Temporary shelter becomes a shared resettlement plan with named households, work guarantees and contributions from nearby ports. It is not a perfect answer, and the people who disagree are not asked to pretend otherwise. The important thing is that the obligations and the means of challenging them are now written in the same book.`
+    on complete
+        conversation
+            branch local
+                has "expansion_harbour_all_choice_local"
+            branch shared
+                has "expansion_harbour_all_choice_shared"
+            label local
+                `"The local course will be harder to coordinate," Nerea Solano says, "but no harbour will be asked to obey a rule it did not help make. We will begin with the ports that have signed."`
+                log "The harbour all story concluded with locally administered rules and published accounts."
+                goto closing
+            label shared
+                `"A common compact gives us a better chance of meeting the same standard from island to island," Nerea Solano says, "but it will only endure if the smaller ports can challenge it."`
+                log "The harbour all story concluded with a shared compact and elected local representation."
+            label closing
+            `Nerea Solano closes the register and thanks you for carrying each version without treating the first account as the whole truth. There will be other disputes, but this one now has a record that can be questioned by the people it affects.`
+            action
+                set_flag "expansion_harbour_all_concluded" true

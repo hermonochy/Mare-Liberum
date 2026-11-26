@@ -1,0 +1,50 @@
+mission "A Harbour for the Unclaimed"
+    category "side"
+    name "A Harbour for the Unclaimed"
+    description "A harbour clerk has a list of sailors whose ships were lost and whose families cannot be found."
+    source "Stormhaven"
+    destination "Saint's Refuge"
+    reward 220
+    speaker offer "Nerea Solano"
+    speaker visit "Nerea Solano"
+    speaker complete "Nerea Solano"
+    to show
+        expression time >= 4060 and jobs >= 4 and visits('Stormhaven') >= 1
+    on offer
+        conversation
+            `Nerea Solano catches you near the harbour office and asks whether you can spare a passage.`
+            `"A harbour clerk has a list of sailors whose ships were lost and whose families cannot be found. Some names belong to foreign crews whose home ports no longer recognise the vessels."`
+            `"The clerk wants to publish the list; the refuge keeper fears it will expose survivors who chose to disappear. The matter is small enough for one ship, but it should be handled carefully."`
+            choice
+                `I will take the job.`
+                    accept
+                `What happens if I choose the other course?`
+                    goto alternative
+                `I cannot take this on just now.`
+                    close
+            label alternative
+                `"Create a public memorial with names only, or preserve private details for family claims. I can accept either answer, but I would rather you understood what each one means."`
+                choice
+                    `I will proceed as you first asked.`
+                        accept
+                    `I will take the alternative course.`
+                        action
+                            set_flag "one_shot_a_harbour_for_the_unclaimed_alternate" true
+                        accept
+    on accept
+        log "Accepted A Harbour for the Unclaimed. A harbour clerk has a list of sailors whose ships were lost and whose families cannot be found."
+    on visit
+        conversation
+            `Some names belong to foreign crews whose home ports no longer recognise the vessels. The person at Saint's Refuge reads the message and asks you to stay while the matter is checked.`
+            `"The clerk wants to publish the list; the refuge keeper fears it will expose survivors who chose to disappear. We can settle this without pretending there was never a disagreement."`
+    on complete
+        conversation
+            branch alternative
+                has "one_shot_a_harbour_for_the_unclaimed_alternate"
+            `Create a public memorial with names only, or preserve private details for family claims. The alternative arrangement is entered into the harbour book, and the people affected are told exactly what was agreed.`
+            goto finished
+            label alternative
+                `You chose the less direct course. Some names belong to foreign crews whose home ports no longer recognise the vessels. Nerea Solano confirms that the compromise has been accepted, though it will take another season to see whether it works.`
+            label finished
+            `Nerea Solano thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            log "Completed A Harbour for the Unclaimed. Create a public memorial with names only, or preserve private details for family claims."

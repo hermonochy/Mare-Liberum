@@ -1,0 +1,40 @@
+mission "The Saltworks Compact"
+    category "side"
+    name "The Saltworks Compact"
+    description "Trade, wages and environment: Workers at the salt pans have stopped loading after a new levy was taken from their wages."
+    source "Sugarhook"
+    destination "Saint Brigid"
+    reward 316
+    speaker offer "Rosa Benítez"
+    speaker visit "Rosa Benítez"
+    speaker complete "Rosa Benítez"
+    to show
+        expression time >= 840 and jobs >= 1 and visits('Sugarhook') >= 1
+    on offer
+        conversation
+            `Rosa Benítez is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. Workers at the salt pans have stopped loading after a new levy was taken from their wages.`
+            `"I am Rosa Benítez. I have spent years dealing with trade, wages and environment, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `"Workers at the salt pans have stopped loading after a new levy was taken from their wages. The salt pans have also begun draining brine into a nursery lagoon used by small fishing boats. I need you to carry a sealed packet from Sugarhook to Saint Brigid, where a second witness can check it before anything is decided."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The factor claims the levy pays for embankments and storm repairs, and warns that closing the pans will end the season’s work. The salt pans have also begun draining brine into a nursery lagoon used by small fishing boats. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Saltworks Compact. Trade, wages and environment: Workers at the salt pans have stopped loading after a new levy was taken from their wages."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The salt pans have also begun draining brine into a nursery lagoon used by small fishing boats. A reply is prepared for Rosa Benítez, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Rosa Benítez checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed The Saltworks Compact. A seasonal compact fixes wages, repair contributions and limits on where brine may be discharged."

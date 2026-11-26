@@ -1,0 +1,40 @@
+mission "A Book under Seal"
+    category "side"
+    name "A Book under Seal"
+    description "Books, censorship and shared learning: A travelling library has been seized because several books question the rights of the harbour authorities."
+    source "Saint Brigid"
+    destination "Havana"
+    reward 577
+    speaker offer "Father Anselm"
+    speaker visit "Father Anselm"
+    speaker complete "Father Anselm"
+    to show
+        expression mission('The Borrowed Library') == "done" and since_mission('The Borrowed Library') >= 150 and visits('Saint Brigid') >= 1
+    on offer
+        conversation
+            `Father Anselm has laid two versions of the same record across the table. One is neat and official; the other has water damage, corrections and names written in a different hand.`
+            `"You returned from the first errand with the packet intact. That does not make us friends, captain, but it means I can show you the part I kept back."`
+            `"The disputed books include navigational treatises and medical notes, not only political arguments. A witness at Havana can confirm the detail, but I need the original carried there without being copied or amended."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The magistrate fears that unreviewed pamphlets will inflame an already divided port; the librarian argues that withholding knowledge makes every mistake harder to correct. The disputed books include navigational treatises and medical notes, not only political arguments. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted A Book under Seal. Books, censorship and shared learning: A travelling library has been seized because several books question the rights of the harbour authorities."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The disputed books include navigational treatises and medical notes, not only political arguments. A reply is prepared for Father Anselm, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Father Anselm checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed A Book under Seal. A public reading room is established with open catalogues and a narrow, reviewable rule for material that poses a direct danger."

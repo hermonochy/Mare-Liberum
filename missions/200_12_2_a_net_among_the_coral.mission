@@ -1,0 +1,40 @@
+mission "A Net among the Coral"
+    category "side"
+    name "A Net among the Coral"
+    description "Marine conservation and navigation: Fishers report that the nearshore reef is losing its nursery beds while larger merchant hulls cut across the shallow water."
+    source "Bellweather Cay"
+    destination "San Telmo"
+    reward 538
+    speaker offer "Marisol Vega"
+    speaker visit "Marisol Vega"
+    speaker complete "Marisol Vega"
+    to show
+        expression mission('The Reef Garden') == "done" and since_mission('The Reef Garden') >= 150 and visits('Bellweather Cay') >= 1
+    on offer
+        conversation
+            `Marisol Vega has laid two versions of the same record across the table. One is neat and official; the other has water damage, corrections and names written in a different hand.`
+            `"You returned from the first errand with the packet intact. That does not make us friends, captain, but it means I can show you the part I kept back."`
+            `"The reef is not dying from one cause: anchors, waste and a shifting channel have all damaged the same patch. A witness at San Telmo can confirm the detail, but I need the original carried there without being copied or amended."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The harbour pilot argues that the marked channel is essential for safe passage; fishers argue that its width has grown beyond what is needed. The reef is not dying from one cause: anchors, waste and a shifting channel have all damaged the same patch. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted A Net among the Coral. Marine conservation and navigation: Fishers report that the nearshore reef is losing its nursery beds while larger merchant hulls cut across the shallow water."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The reef is not dying from one cause: anchors, waste and a shifting channel have all damaged the same patch. A reply is prepared for Marisol Vega, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Marisol Vega checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed A Net among the Coral. The ports agree on a mapped reserve, marked anchorage and seasonal passage rules."

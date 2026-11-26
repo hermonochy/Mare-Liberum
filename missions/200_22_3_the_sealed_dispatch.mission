@@ -1,0 +1,52 @@
+mission "The Sealed Dispatch"
+    category "side"
+    name "The Sealed Dispatch"
+    description "Rescue, neutrality and maritime law: A neutral rescue vessel has been seized by one faction after it carried wounded sailors from both sides of a skirmish."
+    source "Redoubt"
+    destination "Port Royal"
+    reward 773
+    speaker offer "Elena Marr"
+    speaker visit "Elena Marr"
+    speaker complete "Elena Marr"
+    to show
+        expression mission('A Lantern for Both Sides') == "done" and since_mission('A Lantern for Both Sides') >= 150 and visits('Redoubt') >= 1
+    on offer
+        conversation
+            `Elena Marr has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
+            `"The patrol says the vessel may have transported intelligence; the rescuers argue that medical aid cannot be conditional on a person’s uniform. If rescue craft can be treated as enemy prizes, crews will hesitate to save anyone in disputed waters. I want you to carry our proposed terms to Port Royal and return with an answer that both sides can read."`
+            choice
+                `Keep the arrangement local, with each harbour deciding its own rules.`
+                    action
+                        set_flag "expansion_captain_no_flag_choice_local" true
+                        set_flag "expansion_captain_no_flag_choice_shared" false
+                    `"That gives the smaller ports more control, though they will have to fund and administer the work themselves," Elena Marr says. "I will put the proposal in writing."`
+                    accept
+                `Create a shared compact, with common standards and pooled resources.`
+                    action
+                        set_flag "expansion_captain_no_flag_choice_shared" true
+                        set_flag "expansion_captain_no_flag_choice_local" false
+                    `"A common rule can protect everyone, provided every harbour has a voice in it," Elena Marr replies. "I will insist on that safeguard."`
+                    accept
+                `I need more time before choosing.`
+                    close
+    on accept
+        log "Accepted The Sealed Dispatch. Rescue, neutrality and maritime law: A neutral rescue vessel has been seized by one faction after it carried wounded sailors from both sides of a skirmish."
+    on visit
+        conversation
+            `At Port Royal, the two delegations read the proposal aloud. One asks who will pay for the work; the other asks who will be allowed to change the rules later. Neither objection is dismissed.`
+            choice
+                `Keep the local arrangement, but publish its accounts.`
+                    action
+                        set_flag "expansion_captain_no_flag_choice_local" true
+                        set_flag "expansion_captain_no_flag_choice_shared" false
+                    close
+                `Use a shared compact, with elected port representatives.`
+                    action
+                        set_flag "expansion_captain_no_flag_choice_shared" true
+                        set_flag "expansion_captain_no_flag_choice_local" false
+                    close
+    on complete
+        conversation
+            `Elena Marr checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed The Sealed Dispatch. A marked neutral rescue service is recognised with inspection rules that protect medical work and prevent concealed military cargo."

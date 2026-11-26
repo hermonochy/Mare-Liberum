@@ -1,0 +1,52 @@
+mission "The Empty House Register"
+    category "side"
+    name "The Empty House Register"
+    description "Refugees and resettlement: A storm has driven families from three cays into a port already short of rooms, water and work."
+    source "Port Azure"
+    destination "Nueva Esperanza"
+    reward 565
+    speaker offer "Nerea Solano"
+    speaker visit "Nerea Solano"
+    speaker complete "Nerea Solano"
+    to show
+        expression mission('Names beneath the Sailcloth') == "done" and since_mission('Names beneath the Sailcloth') >= 150 and visits('Port Azure') >= 1
+    on offer
+        conversation
+            `Nerea Solano has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
+            `"The council fears that promising permanent shelter will exhaust the town’s stores and draw more boats than it can support. The displaced families need more than a night under sailcloth, but the host port cannot carry the entire burden alone. I want you to carry our proposed terms to Nueva Esperanza and return with an answer that both sides can read."`
+            choice
+                `Keep the arrangement local, with each harbour deciding its own rules.`
+                    action
+                        set_flag "expansion_harbour_all_choice_local" true
+                        set_flag "expansion_harbour_all_choice_shared" false
+                    `"That gives the smaller ports more control, though they will have to fund and administer the work themselves," Nerea Solano says. "I will put the proposal in writing."`
+                    accept
+                `Create a shared compact, with common standards and pooled resources.`
+                    action
+                        set_flag "expansion_harbour_all_choice_shared" true
+                        set_flag "expansion_harbour_all_choice_local" false
+                    `"A common rule can protect everyone, provided every harbour has a voice in it," Nerea Solano replies. "I will insist on that safeguard."`
+                    accept
+                `I need more time before choosing.`
+                    close
+    on accept
+        log "Accepted The Empty House Register. Refugees and resettlement: A storm has driven families from three cays into a port already short of rooms, water and work."
+    on visit
+        conversation
+            `At Nueva Esperanza, the two delegations read the proposal aloud. One asks who will pay for the work; the other asks who will be allowed to change the rules later. Neither objection is dismissed.`
+            choice
+                `Keep the local arrangement, but publish its accounts.`
+                    action
+                        set_flag "expansion_harbour_all_choice_local" true
+                        set_flag "expansion_harbour_all_choice_shared" false
+                    close
+                `Use a shared compact, with elected port representatives.`
+                    action
+                        set_flag "expansion_harbour_all_choice_shared" true
+                        set_flag "expansion_harbour_all_choice_local" false
+                    close
+    on complete
+        conversation
+            `Nerea Solano checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed The Empty House Register. Temporary shelter becomes a shared resettlement plan with named households, work guarantees and contributions from nearby ports."

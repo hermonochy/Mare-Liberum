@@ -1,0 +1,40 @@
+mission "The Cartwright's Trial"
+    category "side"
+    name "The Cartwright's Trial"
+    description "Chart liability and correction: A chartmaker is accused of causing a wreck after a merchant followed a depth mark that was no longer reliable."
+    source "San Telmo"
+    destination "Port Royal"
+    reward 485
+    speaker offer "Adrian Fenn"
+    speaker visit "Adrian Fenn"
+    speaker complete "Adrian Fenn"
+    to show
+        expression mission('The Governor\'s Ledger') == "done" and time >= 10950 and jobs >= 8 and visits('San Telmo') >= 1
+    on offer
+        conversation
+            `Adrian Fenn is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. A chartmaker is accused of causing a wreck after a merchant followed a depth mark that was no longer reliable.`
+            `"I am Adrian Fenn. I have spent years dealing with chart liability and correction, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `"A chartmaker is accused of causing a wreck after a merchant followed a depth mark that was no longer reliable. The chart was accurate when surveyed; the later correction was delivered to the harbour office but never copied into the printed sheets. I need you to carry a sealed packet from San Telmo to Port Royal, where a second witness can check it before anything is decided."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The chartmaker says no map can promise a sea will remain still; the insurer says a warning that stays in a drawer is no warning at all. The chart was accurate when surveyed; the later correction was delivered to the harbour office but never copied into the printed sheets. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Cartwright's Trial. Chart liability and correction: A chartmaker is accused of causing a wreck after a merchant followed a depth mark that was no longer reliable."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The chart was accurate when surveyed; the later correction was delivered to the harbour office but never copied into the printed sheets. A reply is prepared for Adrian Fenn, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Adrian Fenn checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed The Cartwright's Trial. A correction register and tide-dated editions are adopted, with responsibility shared between surveyors and port offices."

@@ -1,0 +1,53 @@
+mission "The Fitting with a Measure"
+    category "side"
+    name "The Fitting with a Measure"
+    description "Industrial innovation and safety: A foundry has developed a lighter anchor fitting, but its first trial tore free and nearly wrecked a fishing boat."
+    source "Tortuga"
+    destination "Port Azure"
+    reward 996
+    speaker offer "Étienne Belloc"
+    speaker visit "Étienne Belloc"
+    speaker complete "Étienne Belloc"
+    to show
+        expression mission('A Trial by Anchor') == "done" and since_mission('A Trial by Anchor') >= 150 and visits('Tortuga') >= 1
+    on offer
+        conversation
+            `Étienne Belloc has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
+            `"A public trial standard allows the design to be sold only with rated sizes and a recorded load limit. Carry the final register to Port Azure. It must be signed there, where the people affected can see what has been agreed."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The inventor wants to keep experimenting before rivals copy the design; the shipwrights demand a public test before anyone sells it as safe. The metal itself is sound; the failure came from using a bolt pattern designed for larger merchant hulls. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Fitting with a Measure. Industrial innovation and safety: A foundry has developed a lighter anchor fitting, but its first trial tore free and nearly wrecked a fishing boat."
+    on visit
+        conversation
+            `The register is read aloud. A public trial standard allows the design to be sold only with rated sizes and a recorded load limit. It is not a perfect answer, and the people who disagree are not asked to pretend otherwise. The important thing is that the obligations and the means of challenging them are now written in the same book.`
+    on complete
+        conversation
+            branch local
+                has "expansion_foundry_choice_local"
+            branch shared
+                has "expansion_foundry_choice_shared"
+            label local
+                `"The local course will be harder to coordinate," Étienne Belloc says, "but no harbour will be asked to obey a rule it did not help make. We will begin with the ports that have signed."`
+                log "The foundry story concluded with locally administered rules and published accounts."
+                goto closing
+            label shared
+                `"A common compact gives us a better chance of meeting the same standard from island to island," Étienne Belloc says, "but it will only endure if the smaller ports can challenge it."`
+                log "The foundry story concluded with a shared compact and elected local representation."
+            label closing
+            `Étienne Belloc closes the register and thanks you for carrying each version without treating the first account as the whole truth. There will be other disputes, but this one now has a record that can be questioned by the people it affects.`
+            action
+                set_flag "expansion_foundry_concluded" true

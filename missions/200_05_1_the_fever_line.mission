@@ -1,0 +1,40 @@
+mission "The Fever Line"
+    category "side"
+    name "The Fever Line"
+    description "Medical response and quarantine: A fever has appeared aboard three vessels, and the harbour council has closed the inner anchorage without explaining what is known."
+    source "Saint Brigid"
+    destination "Havana"
+    reward 342
+    speaker offer "Doctor Amara Sol"
+    speaker visit "Doctor Amara Sol"
+    speaker complete "Doctor Amara Sol"
+    to show
+        expression time >= 1180 and jobs >= 2 and visits('Saint Brigid') >= 1
+    on offer
+        conversation
+            `Doctor Amara Sol is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. A fever has appeared aboard three vessels, and the harbour council has closed the inner anchorage without explaining what is known.`
+            `"I am Doctor Amara Sol. I have spent years dealing with medical response and quarantine, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `"A fever has appeared aboard three vessels, and the harbour council has closed the inner anchorage without explaining what is known. The first cases came from a crowded water barge, not from the island village that has been blamed. I need you to carry a sealed packet from Saint Brigid to Havana, where a second witness can check it before anything is decided."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The physician insists that separation is necessary while the cause is uncertain; the boatmen fear that quarantine will strand families without provisions. The first cases came from a crowded water barge, not from the island village that has been blamed. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Fever Line. Medical response and quarantine: A fever has appeared aboard three vessels, and the harbour council has closed the inner anchorage without explaining what is known."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The first cases came from a crowded water barge, not from the island village that has been blamed. A reply is prepared for Doctor Amara Sol, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Doctor Amara Sol checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed The Fever Line. A staffed shore station, fair supply schedule and clear release rules replace an indefinite cordon."

@@ -1,0 +1,48 @@
+mission "A Passage in Broken Seas"
+    category "side"
+    name "A Passage in Broken Seas"
+    description "Seasonal relief and shared logistics: An early storm has trapped several small ports before their winter stores have arrived. Combat objective: The raider is stopped and the relief convoy remains together. The surviving convoy masters can now deliver the winter stores without abandoning the slowest vessel."
+    source "Nueva Esperanza"
+    destination "Stormhaven"
+    objective kills 1
+    battlefield "The Winter Roadstead" 11867 7066
+    enemy "The Ice-Hound"
+    reward 917
+    speaker offer "Miriam Cole"
+    speaker visit "Miriam Cole"
+    speaker complete "Miriam Cole"
+    to show
+        expression mission('The Escort Price') == "done" and since_mission('The Escort Price') >= 150 and visits('Nueva Esperanza') >= 1
+    on kill
+        conversation
+            `The marked target is down. A raider has found the relief convoy in the weather and is trying to separate its slowest vessel from the escort. The remaining work is to return with your report and the names from the target vessel.`
+
+    on offer
+        conversation
+            `A runner has arrived with news from Stormhaven. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
+            `"The question is how much risk a network of ports should share when no single port can protect itself. We need the stores, witnesses and revised instructions at Stormhaven before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
+            `A raider has found the relief convoy in the weather and is trying to separate its slowest vessel from the escort. The marked vessel or vessels must be stopped before you return to the destination for your debrief.`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The largest port argues that risking a convoy could cost more than the stores are worth; the smaller settlements have no reserves to wait for calmer weather. The missing cargoes are safe in a sheltered roadstead, but the convoy leader refuses to sail without a full escort. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted A Passage in Broken Seas. Seasonal relief and shared logistics: An early storm has trapped several small ports before their winter stores have arrived."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The missing cargoes are safe in a sheltered roadstead, but the convoy leader refuses to sail without a full escort. A reply is prepared for Miriam Cole, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `The raider is stopped and the relief convoy remains together. The surviving convoy masters can now deliver the winter stores without abandoning the slowest vessel.`
+            log "Completed A Passage in Broken Seas. A tiered convoy fund pays for escorts according to need and publishes the risks before departure."

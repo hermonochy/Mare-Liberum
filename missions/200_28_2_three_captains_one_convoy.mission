@@ -1,0 +1,40 @@
+mission "Three Captains, One Convoy"
+    category "side"
+    name "Three Captains, One Convoy"
+    description "Shared convoy command: Several ports have funded a common escort, but each insists that its own captain should command the fleet."
+    source "Tortuga"
+    destination "Port Azure"
+    reward 746
+    speaker offer "Commodore Anne Voss"
+    speaker visit "Commodore Anne Voss"
+    speaker complete "Commodore Anne Voss"
+    to show
+        expression mission('The Common Keel') == "done" and since_mission('The Common Keel') >= 150 and visits('Tortuga') >= 1
+    on offer
+        conversation
+            `Commodore Anne Voss has laid two versions of the same record across the table. One is neat and official; the other has water damage, corrections and names written in a different hand.`
+            `"You returned from the first errand with the packet intact. That does not make us friends, captain, but it means I can show you the part I kept back."`
+            `"The previous convoy failed because orders were issued from three flagships and none had authority to change the route during a squall. A witness at Port Azure can confirm the detail, but I need the original carried there without being copied or amended."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The largest contributors say command should follow financial responsibility; smaller ports fear that a common fleet will become an instrument of the richest harbour. The previous convoy failed because orders were issued from three flagships and none had authority to change the route during a squall. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted Three Captains, One Convoy. Shared convoy command: Several ports have funded a common escort, but each insists that its own captain should command the fleet."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The previous convoy failed because orders were issued from three flagships and none had authority to change the route during a squall. A reply is prepared for Commodore Anne Voss, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Commodore Anne Voss checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed Three Captains, One Convoy. The convoy appoints a commander for each voyage under a rotating council mandate and a published after-action report."

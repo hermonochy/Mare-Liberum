@@ -1,0 +1,40 @@
+mission "Those Who Were Left Aboard"
+    category "side"
+    name "Those Who Were Left Aboard"
+    description "Medical refuge and long-term care: An old quarantine hulk has been left at anchor after its patients recovered, but several former patients have nowhere else to go."
+    source "Port Royal"
+    destination "Havana"
+    reward 733
+    speaker offer "Doctor Imani Bell"
+    speaker visit "Doctor Imani Bell"
+    speaker complete "Doctor Imani Bell"
+    to show
+        expression mission('The Old Quarantine Ship') == "done" and since_mission('The Old Quarantine Ship') >= 150 and visits('Port Royal') >= 1
+    on offer
+        conversation
+            `Doctor Imani Bell has laid two versions of the same record across the table. One is neat and official; the other has water damage, corrections and names written in a different hand.`
+            `"You returned from the first errand with the packet intact. That does not make us friends, captain, but it means I can show you the part I kept back."`
+            `"The hulk is structurally safe enough for temporary shelter, though its water tanks and ventilation need repair. A witness at Havana can confirm the detail, but I need the original carried there without being copied or amended."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The harbour council insists the vessel must leave before it becomes a permanent burden; the physician says sending healthy people back to the street is not a public-health plan. The hulk is structurally safe enough for temporary shelter, though its water tanks and ventilation need repair. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted Those Who Were Left Aboard. Medical refuge and long-term care: An old quarantine hulk has been left at anchor after its patients recovered, but several former patients have nowhere else to go."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The hulk is structurally safe enough for temporary shelter, though its water tanks and ventilation need repair. A reply is prepared for Doctor Imani Bell, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Doctor Imani Bell checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed Those Who Were Left Aboard. The hulk becomes a temporary convalescent station with a review date, a supply fund and a route back to ordinary housing."

@@ -1,0 +1,53 @@
+mission "The Fever Line Holds"
+    category "side"
+    name "The Fever Line Holds"
+    description "Medical response and quarantine: A fever has appeared aboard three vessels, and the harbour council has closed the inner anchorage without explaining what is known."
+    source "Saint Brigid"
+    destination "Mermaid's Rest"
+    reward 762
+    speaker offer "Doctor Amara Sol"
+    speaker visit "Doctor Amara Sol"
+    speaker complete "Doctor Amara Sol"
+    to show
+        expression mission('A Quarantine with Doors') == "done" and since_mission('A Quarantine with Doors') >= 150 and visits('Saint Brigid') >= 1
+    on offer
+        conversation
+            `Doctor Amara Sol has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
+            `"A staffed shore station, fair supply schedule and clear release rules replace an indefinite cordon. Carry the final register to Mermaid's Rest. It must be signed there, where the people affected can see what has been agreed."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The physician insists that separation is necessary while the cause is uncertain; the boatmen fear that quarantine will strand families without provisions. The first cases came from a crowded water barge, not from the island village that has been blamed. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Fever Line Holds. Medical response and quarantine: A fever has appeared aboard three vessels, and the harbour council has closed the inner anchorage without explaining what is known."
+    on visit
+        conversation
+            `The register is read aloud. A staffed shore station, fair supply schedule and clear release rules replace an indefinite cordon. It is not a perfect answer, and the people who disagree are not asked to pretend otherwise. The important thing is that the obligations and the means of challenging them are now written in the same book.`
+    on complete
+        conversation
+            branch local
+                has "expansion_fever_line_choice_local"
+            branch shared
+                has "expansion_fever_line_choice_shared"
+            label local
+                `"The local course will be harder to coordinate," Doctor Amara Sol says, "but no harbour will be asked to obey a rule it did not help make. We will begin with the ports that have signed."`
+                log "The fever line story concluded with locally administered rules and published accounts."
+                goto closing
+            label shared
+                `"A common compact gives us a better chance of meeting the same standard from island to island," Doctor Amara Sol says, "but it will only endure if the smaller ports can challenge it."`
+                log "The fever line story concluded with a shared compact and elected local representation."
+            label closing
+            `Doctor Amara Sol closes the register and thanks you for carrying each version without treating the first account as the whole truth. There will be other disputes, but this one now has a record that can be questioned by the people it affects.`
+            action
+                set_flag "expansion_fever_line_concluded" true

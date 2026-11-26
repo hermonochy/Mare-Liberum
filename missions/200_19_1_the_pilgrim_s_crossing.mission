@@ -1,0 +1,40 @@
+mission "The Pilgrim's Crossing"
+    category "side"
+    name "The Pilgrim's Crossing"
+    description "Pilgrimage and religious tolerance: A seasonal pilgrimage has been stopped after rival congregations disputed the use of a small island chapel."
+    source "Saint Brigid"
+    destination "Santa Isabela"
+    reward 524
+    speaker offer "Sister Lucía"
+    speaker visit "Sister Lucía"
+    speaker complete "Sister Lucía"
+    to show
+        expression mission('The Last Broadside') == "done" and time >= 19980 and jobs >= 10 and visits('Saint Brigid') >= 1
+    on offer
+        conversation
+            `Sister Lucía is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. A seasonal pilgrimage has been stopped after rival congregations disputed the use of a small island chapel.`
+            `"I am Sister Lucía. I have spent years dealing with pilgrimage and religious tolerance, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `"A seasonal pilgrimage has been stopped after rival congregations disputed the use of a small island chapel. The chapel was built as a refuge for sailors of several traditions, but its later deeds name only the wealthiest donor. I need you to carry a sealed packet from Saint Brigid to Santa Isabela, where a second witness can check it before anything is decided."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The port guard argues that competing processions could lead to violence; the pilgrims say denying passage makes peaceful worship impossible. The chapel was built as a refuge for sailors of several traditions, but its later deeds name only the wealthiest donor. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Pilgrim's Crossing. Pilgrimage and religious tolerance: A seasonal pilgrimage has been stopped after rival congregations disputed the use of a small island chapel."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The chapel was built as a refuge for sailors of several traditions, but its later deeds name only the wealthiest donor. A reply is prepared for Sister Lucía, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Sister Lucía checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed The Pilgrim's Crossing. The chapel is placed under a rotating caretaker trust and the crossing receives a neutral harbour escort."

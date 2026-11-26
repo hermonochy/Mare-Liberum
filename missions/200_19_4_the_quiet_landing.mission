@@ -1,0 +1,47 @@
+mission "The Quiet Landing"
+    category "side"
+    name "The Quiet Landing"
+    description "Pilgrimage and religious tolerance: A seasonal pilgrimage has been stopped after rival congregations disputed the use of a small island chapel. Required route calls: Mermaid's Rest."
+    source "Port Royal"
+    destination "Saint Brigid"
+    objective route
+    waypoint "Mermaid's Rest" "Embark the pilgrims and their neutral escort."
+    reward 839
+    speaker offer "Sister Lucía"
+    speaker visit "Sister Lucía"
+    speaker complete "Sister Lucía"
+    to show
+        expression mission('A Boat for the Procession') == "done" and since_mission('A Boat for the Procession') >= 150 and visits('Port Royal') >= 1
+    on waypoint_1
+        conversation
+            `Mermaid's Rest: Embark the pilgrims and their neutral escort. The clerk signs the route book and sends the next instruction ahead.`
+
+    on offer
+        conversation
+            `A runner has arrived with news from Saint Brigid. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
+            `"The crossing must be safe for travellers without allowing one group to claim a shared refuge as private property. We need the stores, witnesses and revised instructions at Saint Brigid before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
+            `The route is ordered: Mermaid's Rest before the final call at Saint Brigid. Each stop is required; the harbourmaster will not accept a partial circuit.`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The port guard argues that competing processions could lead to violence; the pilgrims say denying passage makes peaceful worship impossible. The chapel was built as a refuge for sailors of several traditions, but its later deeds name only the wealthiest donor. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Quiet Landing. Pilgrimage and religious tolerance: A seasonal pilgrimage has been stopped after rival congregations disputed the use of a small island chapel."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The chapel was built as a refuge for sailors of several traditions, but its later deeds name only the wealthiest donor. A reply is prepared for Sister Lucía, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `The route book now carries every required signature from Mermaid's Rest. At Saint Brigid, the final clerk checks the entries against the sealed manifest and confirms the full passage was completed. Sister Lucía receives the finished record, including the delays and objections noted along the way.`
+            log "Completed The Quiet Landing. The chapel is placed under a rotating caretaker trust and the crossing receives a neutral harbour escort."

@@ -1,0 +1,47 @@
+mission "A Notary at Sea"
+    category "side"
+    name "A Notary at Sea"
+    description "Inheritance and crew rights: A disputed estate at Crown’s Fall has left an entire ship’s crew unpaid after its owner died without a clear will. Required route calls: Port Royal."
+    source "Crown's Fall"
+    destination "San Telmo"
+    objective route
+    waypoint "Port Royal" "Have the crew wage list witnessed by an independent clerk."
+    reward 735
+    speaker offer "Beatriz de la Cruz"
+    speaker visit "Beatriz de la Cruz"
+    speaker complete "Beatriz de la Cruz"
+    to show
+        expression mission('The Crew’s Claim') == "done" and since_mission('The Crew’s Claim') >= 150 and visits('Crown\'s Fall') >= 1
+    on waypoint_1
+        conversation
+            `Port Royal: Have the crew wage list witnessed by an independent clerk. The clerk signs the route book and sends the next instruction ahead.`
+
+    on offer
+        conversation
+            `A runner has arrived with news from San Telmo. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
+            `"A ruling may determine whether a working crew can claim the value they created, or whether a family inheritance must be honoured. We need the stores, witnesses and revised instructions at San Telmo before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
+            `The route is ordered: Port Royal before the final call at San Telmo. Each stop is required; the harbourmaster will not accept a partial circuit.`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The notary cannot simply award the ship to the crew: creditors, widows and the family all have claims recorded in different books. The apparent heir is a niece raised aboard the ship, while the dockside family claims the vessel and its cargo belong to the estate. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted A Notary at Sea. Inheritance and crew rights: A disputed estate at Crown’s Fall has left an entire ship’s crew unpaid after its owner died without a clear will."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The apparent heir is a niece raised aboard the ship, while the dockside family claims the vessel and its cargo belong to the estate. A reply is prepared for Beatriz de la Cruz, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `The route book now carries every required signature from Port Royal. At San Telmo, the final clerk checks the entries against the sealed manifest and confirms the full passage was completed. Beatriz de la Cruz receives the finished record, including the delays and objections noted along the way.`
+            log "Completed A Notary at Sea. A settlement divides the estate, recognises wages and leaves the vessel under a trusted operating agreement."

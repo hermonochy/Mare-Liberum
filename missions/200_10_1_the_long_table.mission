@@ -1,0 +1,40 @@
+mission "The Long Table"
+    category "side"
+    name "The Long Table"
+    description "Food reserves and scarcity: A warehouse of grain is being held back while the island market price climbs beyond what ordinary families can pay."
+    source "Nueva Esperanza"
+    destination "Puerto Cielo"
+    reward 407
+    speaker offer "Elias Mendez"
+    speaker visit "Elias Mendez"
+    speaker complete "Elias Mendez"
+    to show
+        expression mission('The Governor\'s Ledger') == "done" and time >= 10170 and jobs >= 5 and visits('Nueva Esperanza') >= 1
+    on offer
+        conversation
+            `Elias Mendez is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. A warehouse of grain is being held back while the island market price climbs beyond what ordinary families can pay.`
+            `"I am Elias Mendez. I have spent years dealing with food reserves and scarcity, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `"A warehouse of grain is being held back while the island market price climbs beyond what ordinary families can pay. The storehouse is not hoarding for profit alone: its keeper has been ordered to reserve seed grain for the next planting. I need you to carry a sealed packet from Nueva Esperanza to Puerto Cielo, where a second witness can check it before anything is decided."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The merchant says releasing every sack now will leave the island hungry in six months; the market sellers say the poor cannot eat a future harvest. The storehouse is not hoarding for profit alone: its keeper has been ordered to reserve seed grain for the next planting. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Long Table. Food reserves and scarcity: A warehouse of grain is being held back while the island market price climbs beyond what ordinary families can pay."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The storehouse is not hoarding for profit alone: its keeper has been ordered to reserve seed grain for the next planting. A reply is prepared for Elias Mendez, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Elias Mendez checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed The Long Table. A visible reserve separates seed, emergency and market grain, with contributions shared among the largest traders."

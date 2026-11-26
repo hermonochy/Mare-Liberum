@@ -1,0 +1,40 @@
+mission "The Hemp from the Hill"
+    category "side"
+    name "The Hemp from the Hill"
+    description "Rope quality and labour: A ropewalk has lost a contract after a new inspector rejected its hemp, leaving dozens of workers without wages."
+    source "Port Royal"
+    destination "Tortuga"
+    reward 616
+    speaker offer "Jonas Pike"
+    speaker visit "Jonas Pike"
+    speaker complete "Jonas Pike"
+    to show
+        expression mission('The Ropewalk Agreement') == "done" and since_mission('The Ropewalk Agreement') >= 150 and visits('Port Royal') >= 1
+    on offer
+        conversation
+            `Jonas Pike has laid two versions of the same record across the table. One is neat and official; the other has water damage, corrections and names written in a different hand.`
+            `"You returned from the first errand with the packet intact. That does not make us friends, captain, but it means I can show you the part I kept back."`
+            `"The rope failed because a foreman shortened the drying period to meet the delivery date, not because the local hemp was poor. A witness at Tortuga can confirm the detail, but I need the original carried there without being copied or amended."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The inspector says the rejection prevented a mast failure; the workers say the inspector has allowed the whole workshop to be blamed for one foreman’s shortcut. The rope failed because a foreman shortened the drying period to meet the delivery date, not because the local hemp was poor. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Hemp from the Hill. Rope quality and labour: A ropewalk has lost a contract after a new inspector rejected its hemp, leaving dozens of workers without wages."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The rope failed because a foreman shortened the drying period to meet the delivery date, not because the local hemp was poor. A reply is prepared for Jonas Pike, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Jonas Pike checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed The Hemp from the Hill. A witnessed test standard, worker safety committee and staged repayment contract are agreed."

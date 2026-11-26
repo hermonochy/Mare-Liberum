@@ -1,0 +1,40 @@
+mission "The Mark beside the Wage"
+    category "side"
+    name "The Mark beside the Wage"
+    description "Crew literacy and opportunity: A young sailor has been dismissed for signing a contract he could not read, and the shipowner claims the mark was witnessed."
+    source "Port Royal"
+    destination "Port Azure"
+    reward 694
+    speaker offer "Clara Finch"
+    speaker visit "Clara Finch"
+    speaker complete "Clara Finch"
+    to show
+        expression mission('The Shipboard School') == "done" and since_mission('The Shipboard School') >= 150 and visits('Port Royal') >= 1
+    on offer
+        conversation
+            `Clara Finch has laid two versions of the same record across the table. One is neat and official; the other has water damage, corrections and names written in a different hand.`
+            `"You returned from the first errand with the packet intact. That does not make us friends, captain, but it means I can show you the part I kept back."`
+            `"The witness admits he read only the wage figure aloud and skipped the penalty clauses written on the reverse. A witness at Port Azure can confirm the detail, but I need the original carried there without being copied or amended."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The owner argues that a captain cannot spend half a day reading every contract to every hand; the crew says that is exactly why the clauses were hidden. The witness admits he read only the wage figure aloud and skipped the penalty clauses written on the reverse. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Mark beside the Wage. Crew literacy and opportunity: A young sailor has been dismissed for signing a contract he could not read, and the shipowner claims the mark was witnessed."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The witness admits he read only the wage figure aloud and skipped the penalty clauses written on the reverse. A reply is prepared for Clara Finch, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Clara Finch checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed The Mark beside the Wage. A floating school and plain-language contract summary are funded by a small share of harbour dues."

@@ -1,0 +1,40 @@
+mission "Stores beyond the Weather"
+    category "side"
+    name "Stores beyond the Weather"
+    description "Seasonal relief and shared logistics: An early storm has trapped several small ports before their winter stores have arrived."
+    source "Saint Brigid"
+    destination "Port Royal"
+    reward 707
+    speaker offer "Miriam Cole"
+    speaker visit "Miriam Cole"
+    speaker complete "Miriam Cole"
+    to show
+        expression mission('The Winter Convoy') == "done" and since_mission('The Winter Convoy') >= 150 and visits('Saint Brigid') >= 1
+    on offer
+        conversation
+            `Miriam Cole has laid two versions of the same record across the table. One is neat and official; the other has water damage, corrections and names written in a different hand.`
+            `"You returned from the first errand with the packet intact. That does not make us friends, captain, but it means I can show you the part I kept back."`
+            `"The missing cargoes are safe in a sheltered roadstead, but the convoy leader refuses to sail without a full escort. A witness at Port Royal can confirm the detail, but I need the original carried there without being copied or amended."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The largest port argues that risking a convoy could cost more than the stores are worth; the smaller settlements have no reserves to wait for calmer weather. The missing cargoes are safe in a sheltered roadstead, but the convoy leader refuses to sail without a full escort. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted Stores beyond the Weather. Seasonal relief and shared logistics: An early storm has trapped several small ports before their winter stores have arrived."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The missing cargoes are safe in a sheltered roadstead, but the convoy leader refuses to sail without a full escort. A reply is prepared for Miriam Cole, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Miriam Cole checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed Stores beyond the Weather. A tiered convoy fund pays for escorts according to need and publishes the risks before departure."

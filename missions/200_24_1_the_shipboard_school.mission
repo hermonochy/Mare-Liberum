@@ -1,0 +1,40 @@
+mission "The Shipboard School"
+    category "side"
+    name "The Shipboard School"
+    description "Crew literacy and opportunity: A young sailor has been dismissed for signing a contract he could not read, and the shipowner claims the mark was witnessed."
+    source "Tortuga"
+    destination "Port Royal"
+    reward 589
+    speaker offer "Clara Finch"
+    speaker visit "Clara Finch"
+    speaker complete "Clara Finch"
+    to show
+        expression mission('The Last Broadside') == "done" and time >= 20530 and jobs >= 15 and visits('Tortuga') >= 1
+    on offer
+        conversation
+            `Clara Finch is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. A young sailor has been dismissed for signing a contract he could not read, and the shipowner claims the mark was witnessed.`
+            `"I am Clara Finch. I have spent years dealing with crew literacy and opportunity, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `"A young sailor has been dismissed for signing a contract he could not read, and the shipowner claims the mark was witnessed. The witness admits he read only the wage figure aloud and skipped the penalty clauses written on the reverse. I need you to carry a sealed packet from Tortuga to Port Royal, where a second witness can check it before anything is decided."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The owner argues that a captain cannot spend half a day reading every contract to every hand; the crew says that is exactly why the clauses were hidden. The witness admits he read only the wage figure aloud and skipped the penalty clauses written on the reverse. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Shipboard School. Crew literacy and opportunity: A young sailor has been dismissed for signing a contract he could not read, and the shipowner claims the mark was witnessed."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The witness admits he read only the wage figure aloud and skipped the penalty clauses written on the reverse. A reply is prepared for Clara Finch, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Clara Finch checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed The Shipboard School. A floating school and plain-language contract summary are funded by a small share of harbour dues."

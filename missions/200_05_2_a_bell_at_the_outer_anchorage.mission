@@ -1,0 +1,40 @@
+mission "A Bell at the Outer Anchorage"
+    category "side"
+    name "A Bell at the Outer Anchorage"
+    description "Medical response and quarantine: A fever has appeared aboard three vessels, and the harbour council has closed the inner anchorage without explaining what is known."
+    source "Havana"
+    destination "Mermaid's Rest"
+    reward 447
+    speaker offer "Doctor Amara Sol"
+    speaker visit "Doctor Amara Sol"
+    speaker complete "Doctor Amara Sol"
+    to show
+        expression mission('The Fever Line') == "done" and since_mission('The Fever Line') >= 150 and visits('Havana') >= 1
+    on offer
+        conversation
+            `Doctor Amara Sol has laid two versions of the same record across the table. One is neat and official; the other has water damage, corrections and names written in a different hand.`
+            `"You returned from the first errand with the packet intact. That does not make us friends, captain, but it means I can show you the part I kept back."`
+            `"The first cases came from a crowded water barge, not from the island village that has been blamed. A witness at Mermaid's Rest can confirm the detail, but I need the original carried there without being copied or amended."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The physician insists that separation is necessary while the cause is uncertain; the boatmen fear that quarantine will strand families without provisions. The first cases came from a crowded water barge, not from the island village that has been blamed. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted A Bell at the Outer Anchorage. Medical response and quarantine: A fever has appeared aboard three vessels, and the harbour council has closed the inner anchorage without explaining what is known."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The first cases came from a crowded water barge, not from the island village that has been blamed. A reply is prepared for Doctor Amara Sol, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Doctor Amara Sol checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed A Bell at the Outer Anchorage. A staffed shore station, fair supply schedule and clear release rules replace an indefinite cordon."

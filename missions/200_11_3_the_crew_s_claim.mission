@@ -1,0 +1,52 @@
+mission "The Crew’s Claim"
+    category "side"
+    name "The Crew’s Claim"
+    description "Inheritance and crew rights: A disputed estate at Crown’s Fall has left an entire ship’s crew unpaid after its owner died without a clear will."
+    source "Port Royal"
+    destination "Crown's Fall"
+    reward 630
+    speaker offer "Beatriz de la Cruz"
+    speaker visit "Beatriz de la Cruz"
+    speaker complete "Beatriz de la Cruz"
+    to show
+        expression mission('A Will in Saltwater') == "done" and since_mission('A Will in Saltwater') >= 150 and visits('Port Royal') >= 1
+    on offer
+        conversation
+            `Beatriz de la Cruz has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
+            `"The notary cannot simply award the ship to the crew: creditors, widows and the family all have claims recorded in different books. A ruling may determine whether a working crew can claim the value they created, or whether a family inheritance must be honoured. I want you to carry our proposed terms to Crown's Fall and return with an answer that both sides can read."`
+            choice
+                `Keep the arrangement local, with each harbour deciding its own rules.`
+                    action
+                        set_flag "expansion_missing_heir_choice_local" true
+                        set_flag "expansion_missing_heir_choice_shared" false
+                    `"That gives the smaller ports more control, though they will have to fund and administer the work themselves," Beatriz de la Cruz says. "I will put the proposal in writing."`
+                    accept
+                `Create a shared compact, with common standards and pooled resources.`
+                    action
+                        set_flag "expansion_missing_heir_choice_shared" true
+                        set_flag "expansion_missing_heir_choice_local" false
+                    `"A common rule can protect everyone, provided every harbour has a voice in it," Beatriz de la Cruz replies. "I will insist on that safeguard."`
+                    accept
+                `I need more time before choosing.`
+                    close
+    on accept
+        log "Accepted The Crew’s Claim. Inheritance and crew rights: A disputed estate at Crown’s Fall has left an entire ship’s crew unpaid after its owner died without a clear will."
+    on visit
+        conversation
+            `At Crown's Fall, the two delegations read the proposal aloud. One asks who will pay for the work; the other asks who will be allowed to change the rules later. Neither objection is dismissed.`
+            choice
+                `Keep the local arrangement, but publish its accounts.`
+                    action
+                        set_flag "expansion_missing_heir_choice_local" true
+                        set_flag "expansion_missing_heir_choice_shared" false
+                    close
+                `Use a shared compact, with elected port representatives.`
+                    action
+                        set_flag "expansion_missing_heir_choice_shared" true
+                        set_flag "expansion_missing_heir_choice_local" false
+                    close
+    on complete
+        conversation
+            `Beatriz de la Cruz checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed The Crew’s Claim. A settlement divides the estate, recognises wages and leaves the vessel under a trusted operating agreement."

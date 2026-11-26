@@ -1,0 +1,47 @@
+mission "The Channel Moves"
+    category "side"
+    name "The Channel Moves"
+    description "Navigation and public knowledge: A school for pilots has been closed after two merchant ships ground on a channel that the official chart still marks as deep. Required route calls: Bellweather Cay."
+    source "Tortuga"
+    destination "King's Sounding"
+    objective route
+    waypoint "Bellweather Cay" "Take a second set of soundings along the moving sandbar."
+    reward 605
+    speaker offer "Isabel Quill"
+    speaker visit "Isabel Quill"
+    speaker complete "Isabel Quill"
+    to show
+        expression mission('Three Marks on the Tide') == "done" and since_mission('Three Marks on the Tide') >= 150 and visits('Tortuga') >= 1
+    on waypoint_1
+        conversation
+            `Bellweather Cay: Take a second set of soundings along the moving sandbar. The clerk signs the route book and sends the next instruction ahead.`
+
+    on offer
+        conversation
+            `A runner has arrived with news from King's Sounding. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
+            `"Fishermen, packet captains and coastal traders all depend on a channel that is changing faster than its chart. We need the stores, witnesses and revised instructions at King's Sounding before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
+            `The route is ordered: Bellweather Cay before the final call at King's Sounding. Each stop is required; the harbourmaster will not accept a partial circuit.`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The harbour authority fears that publishing uncertain measurements will send ships into danger and expose the pilots to blame. The old soundings disagree with the new chart by nearly three fathoms, and the discrepancy follows a line of shifting sand rather than a careless survey. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Channel Moves. Navigation and public knowledge: A school for pilots has been closed after two merchant ships ground on a channel that the official chart still marks as deep."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The old soundings disagree with the new chart by nearly three fathoms, and the discrepancy follows a line of shifting sand rather than a careless survey. A reply is prepared for Isabel Quill, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `The route book now carries every required signature from Bellweather Cay. At King's Sounding, the final clerk checks the entries against the sealed manifest and confirms the full passage was completed. Isabel Quill receives the finished record, including the delays and objections noted along the way.`
+            log "Completed The Channel Moves. A public sounding book is created, with named surveyors, dates and warnings instead of a single unquestionable chart."

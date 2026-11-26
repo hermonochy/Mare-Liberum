@@ -1,0 +1,52 @@
+mission "A Boat for the Procession"
+    category "side"
+    name "A Boat for the Procession"
+    description "Pilgrimage and religious tolerance: A seasonal pilgrimage has been stopped after rival congregations disputed the use of a small island chapel."
+    source "Mermaid's Rest"
+    destination "Port Royal"
+    reward 734
+    speaker offer "Sister Lucía"
+    speaker visit "Sister Lucía"
+    speaker complete "Sister Lucía"
+    to show
+        expression mission('The Chapel without a Deed') == "done" and since_mission('The Chapel without a Deed') >= 150 and visits('Mermaid\'s Rest') >= 1
+    on offer
+        conversation
+            `Sister Lucía has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
+            `"The port guard argues that competing processions could lead to violence; the pilgrims say denying passage makes peaceful worship impossible. The crossing must be safe for travellers without allowing one group to claim a shared refuge as private property. I want you to carry our proposed terms to Port Royal and return with an answer that both sides can read."`
+            choice
+                `Keep the arrangement local, with each harbour deciding its own rules.`
+                    action
+                        set_flag "expansion_pilgrims_crossing_choice_local" true
+                        set_flag "expansion_pilgrims_crossing_choice_shared" false
+                    `"That gives the smaller ports more control, though they will have to fund and administer the work themselves," Sister Lucía says. "I will put the proposal in writing."`
+                    accept
+                `Create a shared compact, with common standards and pooled resources.`
+                    action
+                        set_flag "expansion_pilgrims_crossing_choice_shared" true
+                        set_flag "expansion_pilgrims_crossing_choice_local" false
+                    `"A common rule can protect everyone, provided every harbour has a voice in it," Sister Lucía replies. "I will insist on that safeguard."`
+                    accept
+                `I need more time before choosing.`
+                    close
+    on accept
+        log "Accepted A Boat for the Procession. Pilgrimage and religious tolerance: A seasonal pilgrimage has been stopped after rival congregations disputed the use of a small island chapel."
+    on visit
+        conversation
+            `At Port Royal, the two delegations read the proposal aloud. One asks who will pay for the work; the other asks who will be allowed to change the rules later. Neither objection is dismissed.`
+            choice
+                `Keep the local arrangement, but publish its accounts.`
+                    action
+                        set_flag "expansion_pilgrims_crossing_choice_local" true
+                        set_flag "expansion_pilgrims_crossing_choice_shared" false
+                    close
+                `Use a shared compact, with elected port representatives.`
+                    action
+                        set_flag "expansion_pilgrims_crossing_choice_shared" true
+                        set_flag "expansion_pilgrims_crossing_choice_local" false
+                    close
+    on complete
+        conversation
+            `Sister Lucía checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed A Boat for the Procession. The chapel is placed under a rotating caretaker trust and the crossing receives a neutral harbour escort."

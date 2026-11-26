@@ -1,0 +1,52 @@
+mission "The Price of a Full Bowl"
+    category "side"
+    name "The Price of a Full Bowl"
+    description "Food reserves and scarcity: A warehouse of grain is being held back while the island market price climbs beyond what ordinary families can pay. Required route calls: Havana, then Port Royal."
+    source "Sugarhook"
+    destination "Nueva Esperanza"
+    objective route
+    waypoint "Havana" "Collect the grain reserve tally."
+    waypoint "Port Royal" "Have the emergency price list copied for the market."
+    reward 722
+    speaker offer "Elias Mendez"
+    speaker visit "Elias Mendez"
+    speaker complete "Elias Mendez"
+    to show
+        expression mission('Seed for Another Season') == "done" and since_mission('Seed for Another Season') >= 150 and visits('Sugarhook') >= 1
+    on waypoint_2
+        conversation
+            `Port Royal: Have the emergency price list copied for the market. The clerk signs the route book and sends the next instruction ahead.`
+
+    on waypoint_1
+        conversation
+            `Havana: Collect the grain reserve tally. The clerk signs the route book and sends the next instruction ahead.`
+
+    on offer
+        conversation
+            `A runner has arrived with news from Nueva Esperanza. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
+            `"The port must decide how to protect both immediate hunger and the next season’s food supply. We need the stores, witnesses and revised instructions at Nueva Esperanza before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
+            `The route is ordered: Havana → Port Royal before the final call at Nueva Esperanza. Each stop is required; the harbourmaster will not accept a partial circuit.`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The merchant says releasing every sack now will leave the island hungry in six months; the market sellers say the poor cannot eat a future harvest. The storehouse is not hoarding for profit alone: its keeper has been ordered to reserve seed grain for the next planting. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Price of a Full Bowl. Food reserves and scarcity: A warehouse of grain is being held back while the island market price climbs beyond what ordinary families can pay."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The storehouse is not hoarding for profit alone: its keeper has been ordered to reserve seed grain for the next planting. A reply is prepared for Elias Mendez, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `The route book now carries every required signature from Havana, Port Royal. At Nueva Esperanza, the final clerk checks the entries against the sealed manifest and confirms the full passage was completed. Elias Mendez receives the finished record, including the delays and objections noted along the way.`
+            log "Completed The Price of a Full Bowl. A visible reserve separates seed, emergency and market grain, with contributions shared among the largest traders."

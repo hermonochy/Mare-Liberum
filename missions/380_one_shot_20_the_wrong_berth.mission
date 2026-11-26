@@ -1,0 +1,50 @@
+mission "The Wrong Berth"
+    category "side"
+    name "The Wrong Berth"
+    description "A merchant ship has been assigned a berth reserved for a small hospital vessel."
+    source "Port Royal"
+    destination "Port Azure"
+    reward 331
+    speaker offer "Bastien Morel"
+    speaker visit "Bastien Morel"
+    speaker complete "Bastien Morel"
+    to show
+        expression time >= 4690 and jobs >= 4 and visits('Port Royal') >= 1
+    on offer
+        conversation
+            `Bastien Morel catches you near the harbour office and asks whether you can spare a passage.`
+            `"A merchant ship has been assigned a berth reserved for a small hospital vessel. The harbour clerk copied the arrival time incorrectly, and the hospital ship carries fever patients who cannot safely wait offshore."`
+            `"The merchant has perishable cargo and a contract penalty if he misses the tide. The matter is small enough for one ship, but it should be handled carefully."`
+            choice
+                `I will take the job.`
+                    accept
+                `What happens if I choose the other course?`
+                    goto alternative
+                `I cannot take this on just now.`
+                    close
+            label alternative
+                `"Persuade him to exchange places, or find a temporary mooring for the hospital vessel. I can accept either answer, but I would rather you understood what each one means."`
+                choice
+                    `I will proceed as you first asked.`
+                        accept
+                    `I will take the alternative course.`
+                        action
+                            set_flag "one_shot_the_wrong_berth_alternate" true
+                        accept
+    on accept
+        log "Accepted The Wrong Berth. A merchant ship has been assigned a berth reserved for a small hospital vessel."
+    on visit
+        conversation
+            `The harbour clerk copied the arrival time incorrectly, and the hospital ship carries fever patients who cannot safely wait offshore. The person at Port Azure reads the message and asks you to stay while the matter is checked.`
+            `"The merchant has perishable cargo and a contract penalty if he misses the tide. We can settle this without pretending there was never a disagreement."`
+    on complete
+        conversation
+            branch alternative
+                has "one_shot_the_wrong_berth_alternate"
+            `Persuade him to exchange places, or find a temporary mooring for the hospital vessel. The alternative arrangement is entered into the harbour book, and the people affected are told exactly what was agreed.`
+            goto finished
+            label alternative
+                `You chose the less direct course. The harbour clerk copied the arrival time incorrectly, and the hospital ship carries fever patients who cannot safely wait offshore. Bastien Morel confirms that the compromise has been accepted, though it will take another season to see whether it works.`
+            label finished
+            `Bastien Morel thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            log "Completed The Wrong Berth. Persuade him to exchange places, or find a temporary mooring for the hospital vessel."

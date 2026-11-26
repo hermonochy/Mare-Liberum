@@ -1,0 +1,53 @@
+mission "A Better Provision"
+    category "side"
+    name "A Better Provision"
+    description "Crew nutrition and working conditions: Ship cooks have petitioned for better provisions after several crews fell ill on long passages."
+    source "Tortuga"
+    destination "Port de Lune"
+    reward 879
+    speaker offer "Marta Reyes"
+    speaker visit "Marta Reyes"
+    speaker complete "Marta Reyes"
+    to show
+        expression mission('The Galley Trial') == "done" and since_mission('The Galley Trial') >= 150 and visits('Tortuga') >= 1
+    on offer
+        conversation
+            `Marta Reyes has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
+            `"A standard ration list, spoilage allowance and crew inspection right are adopted by the participating yards. Carry the final register to Port de Lune. It must be signed there, where the people affected can see what has been agreed."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"Owners insist that heavier provisions reduce cargo capacity and raise passage costs for everyone. The supply lists show that spoiled hardtack was repeatedly reclassified as animal feed after the inspectors had signed the cargo. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted A Better Provision. Crew nutrition and working conditions: Ship cooks have petitioned for better provisions after several crews fell ill on long passages."
+    on visit
+        conversation
+            `The register is read aloud. A standard ration list, spoilage allowance and crew inspection right are adopted by the participating yards. It is not a perfect answer, and the people who disagree are not asked to pretend otherwise. The important thing is that the obligations and the means of challenging them are now written in the same book.`
+    on complete
+        conversation
+            branch local
+                has "expansion_cooks_petition_choice_local"
+            branch shared
+                has "expansion_cooks_petition_choice_shared"
+            label local
+                `"The local course will be harder to coordinate," Marta Reyes says, "but no harbour will be asked to obey a rule it did not help make. We will begin with the ports that have signed."`
+                log "The cooks petition story concluded with locally administered rules and published accounts."
+                goto closing
+            label shared
+                `"A common compact gives us a better chance of meeting the same standard from island to island," Marta Reyes says, "but it will only endure if the smaller ports can challenge it."`
+                log "The cooks petition story concluded with a shared compact and elected local representation."
+            label closing
+            `Marta Reyes closes the register and thanks you for carrying each version without treating the first account as the whole truth. There will be other disputes, but this one now has a record that can be questioned by the people it affects.`
+            action
+                set_flag "expansion_cooks_petition_concluded" true

@@ -1,0 +1,40 @@
+mission "The Blue Galleon"
+    category "side"
+    name "The Blue Galleon"
+    description "Shipbuilding and repair licensing: A new hull design promises to be faster, but two shipwrights claim the plans were copied from their workshop."
+    source "Port de Lune"
+    destination "Port Azure"
+    reward 381
+    speaker offer "Lucien Moreau"
+    speaker visit "Lucien Moreau"
+    speaker complete "Lucien Moreau"
+    to show
+        expression time >= 1690 and jobs >= 3 and visits('Port de Lune') >= 1
+    on offer
+        conversation
+            `Lucien Moreau is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. A new hull design promises to be faster, but two shipwrights claim the plans were copied from their workshop.`
+            `"I am Lucien Moreau. I have spent years dealing with shipbuilding and repair licensing, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `"A new hull design promises to be faster, but two shipwrights claim the plans were copied from their workshop. The disputed lines came from a common model book kept by a deceased master, with later alterations made by both yards. I need you to carry a sealed packet from Port de Lune to Port Azure, where a second witness can check it before anything is decided."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The harbour guild says licensing is needed to ensure repairs are seaworthy; independent builders say the guild is using safety rules to protect its monopoly. The disputed lines came from a common model book kept by a deceased master, with later alterations made by both yards. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Blue Galleon. Shipbuilding and repair licensing: A new hull design promises to be faster, but two shipwrights claim the plans were copied from their workshop."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The disputed lines came from a common model book kept by a deceased master, with later alterations made by both yards. A reply is prepared for Lucien Moreau, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Lucien Moreau checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed The Blue Galleon. The design is entered as a shared standard with safety trials and credit for each builder’s contribution."

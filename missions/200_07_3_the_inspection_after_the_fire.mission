@@ -1,0 +1,52 @@
+mission "The Inspection after the Fire"
+    category "side"
+    name "The Inspection after the Fire"
+    description "Powder safety and accountability: A gunner has been badly burned in a powder room where damp kegs were stored beside the magazine."
+    source "Havana"
+    destination "Redoubt"
+    reward 578
+    speaker offer "Silas Rook"
+    speaker visit "Silas Rook"
+    speaker complete "Silas Rook"
+    to show
+        expression mission('A Damp Keg') == "done" and since_mission('A Damp Keg') >= 150 and visits('Havana') >= 1
+    on offer
+        conversation
+            `Silas Rook has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
+            `"The shipmaster argues that no one can keep every vessel idle while a full inspection is made, especially when convoys are waiting. The next careless shortcut could destroy a ship and everyone aboard it. I want you to carry our proposed terms to Redoubt and return with an answer that both sides can read."`
+            choice
+                `Keep the arrangement local, with each harbour deciding its own rules.`
+                    action
+                        set_flag "expansion_powder_room_choice_local" true
+                        set_flag "expansion_powder_room_choice_shared" false
+                    `"That gives the smaller ports more control, though they will have to fund and administer the work themselves," Silas Rook says. "I will put the proposal in writing."`
+                    accept
+                `Create a shared compact, with common standards and pooled resources.`
+                    action
+                        set_flag "expansion_powder_room_choice_shared" true
+                        set_flag "expansion_powder_room_choice_local" false
+                    `"A common rule can protect everyone, provided every harbour has a voice in it," Silas Rook replies. "I will insist on that safeguard."`
+                    accept
+                `I need more time before choosing.`
+                    close
+    on accept
+        log "Accepted The Inspection after the Fire. Powder safety and accountability: A gunner has been badly burned in a powder room where damp kegs were stored beside the magazine."
+    on visit
+        conversation
+            `At Redoubt, the two delegations read the proposal aloud. One asks who will pay for the work; the other asks who will be allowed to change the rules later. Neither objection is dismissed.`
+            choice
+                `Keep the local arrangement, but publish its accounts.`
+                    action
+                        set_flag "expansion_powder_room_choice_local" true
+                        set_flag "expansion_powder_room_choice_shared" false
+                    close
+                `Use a shared compact, with elected port representatives.`
+                    action
+                        set_flag "expansion_powder_room_choice_shared" true
+                        set_flag "expansion_powder_room_choice_local" false
+                    close
+    on complete
+        conversation
+            `Silas Rook checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed The Inspection after the Fire. A practical inspection schedule is funded and recorded, with emergency rules that cannot be waived by a single master."

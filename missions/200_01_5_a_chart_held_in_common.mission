@@ -1,0 +1,53 @@
+mission "A Chart Held in Common"
+    category "side"
+    name "A Chart Held in Common"
+    description "Navigation and public knowledge: A school for pilots has been closed after two merchant ships ground on a channel that the official chart still marks as deep."
+    source "King's Sounding"
+    destination "Bellweather Cay"
+    reward 710
+    speaker offer "Isabel Quill"
+    speaker visit "Isabel Quill"
+    speaker complete "Isabel Quill"
+    to show
+        expression mission('The Channel Moves') == "done" and since_mission('The Channel Moves') >= 150 and visits('King\'s Sounding') >= 1
+    on offer
+        conversation
+            `Isabel Quill has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
+            `"A public sounding book is created, with named surveyors, dates and warnings instead of a single unquestionable chart. Carry the final register to Bellweather Cay. It must be signed there, where the people affected can see what has been agreed."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The harbour authority fears that publishing uncertain measurements will send ships into danger and expose the pilots to blame. The old soundings disagree with the new chart by nearly three fathoms, and the discrepancy follows a line of shifting sand rather than a careless survey. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted A Chart Held in Common. Navigation and public knowledge: A school for pilots has been closed after two merchant ships ground on a channel that the official chart still marks as deep."
+    on visit
+        conversation
+            `The register is read aloud. A public sounding book is created, with named surveyors, dates and warnings instead of a single unquestionable chart. It is not a perfect answer, and the people who disagree are not asked to pretend otherwise. The important thing is that the obligations and the means of challenging them are now written in the same book.`
+    on complete
+        conversation
+            branch local
+                has "expansion_soundings_school_choice_local"
+            branch shared
+                has "expansion_soundings_school_choice_shared"
+            label local
+                `"The local course will be harder to coordinate," Isabel Quill says, "but no harbour will be asked to obey a rule it did not help make. We will begin with the ports that have signed."`
+                log "The soundings school story concluded with locally administered rules and published accounts."
+                goto closing
+            label shared
+                `"A common compact gives us a better chance of meeting the same standard from island to island," Isabel Quill says, "but it will only endure if the smaller ports can challenge it."`
+                log "The soundings school story concluded with a shared compact and elected local representation."
+            label closing
+            `Isabel Quill closes the register and thanks you for carrying each version without treating the first account as the whole truth. There will be other disputes, but this one now has a record that can be questioned by the people it affects.`
+            action
+                set_flag "expansion_soundings_school_concluded" true

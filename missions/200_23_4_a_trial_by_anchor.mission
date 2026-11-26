@@ -1,0 +1,40 @@
+mission "A Trial by Anchor"
+    category "side"
+    name "A Trial by Anchor"
+    description "Industrial innovation and safety: A foundry has developed a lighter anchor fitting, but its first trial tore free and nearly wrecked a fishing boat."
+    source "Port Azure"
+    destination "Tortuga"
+    reward 891
+    speaker offer "Étienne Belloc"
+    speaker visit "Étienne Belloc"
+    speaker complete "Étienne Belloc"
+    to show
+        expression mission('The Pattern Book') == "done" and since_mission('The Pattern Book') >= 150 and visits('Port Azure') >= 1
+    on offer
+        conversation
+            `A runner has arrived with news from Tortuga. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
+            `"Innovation can make ships cheaper and safer, but an untested fitting can turn the first buyer into the test weight. We need the stores, witnesses and revised instructions at Tortuga before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The inventor wants to keep experimenting before rivals copy the design; the shipwrights demand a public test before anyone sells it as safe. The metal itself is sound; the failure came from using a bolt pattern designed for larger merchant hulls. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted A Trial by Anchor. Industrial innovation and safety: A foundry has developed a lighter anchor fitting, but its first trial tore free and nearly wrecked a fishing boat."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The metal itself is sound; the failure came from using a bolt pattern designed for larger merchant hulls. A reply is prepared for Étienne Belloc, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Étienne Belloc checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed A Trial by Anchor. A public trial standard allows the design to be sold only with rated sizes and a recorded load limit."

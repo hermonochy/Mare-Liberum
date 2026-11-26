@@ -1,0 +1,53 @@
+mission "A Storehouse Opened"
+    category "side"
+    name "A Storehouse Opened"
+    description "Food reserves and scarcity: A warehouse of grain is being held back while the island market price climbs beyond what ordinary families can pay."
+    source "Nueva Esperanza"
+    destination "Puerto Cielo"
+    reward 827
+    speaker offer "Elias Mendez"
+    speaker visit "Elias Mendez"
+    speaker complete "Elias Mendez"
+    to show
+        expression mission('The Price of a Full Bowl') == "done" and since_mission('The Price of a Full Bowl') >= 150 and visits('Nueva Esperanza') >= 1
+    on offer
+        conversation
+            `Elias Mendez has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
+            `"A visible reserve separates seed, emergency and market grain, with contributions shared among the largest traders. Carry the final register to Puerto Cielo. It must be signed there, where the people affected can see what has been agreed."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The merchant says releasing every sack now will leave the island hungry in six months; the market sellers say the poor cannot eat a future harvest. The storehouse is not hoarding for profit alone: its keeper has been ordered to reserve seed grain for the next planting. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted A Storehouse Opened. Food reserves and scarcity: A warehouse of grain is being held back while the island market price climbs beyond what ordinary families can pay."
+    on visit
+        conversation
+            `The register is read aloud. A visible reserve separates seed, emergency and market grain, with contributions shared among the largest traders. It is not a perfect answer, and the people who disagree are not asked to pretend otherwise. The important thing is that the obligations and the means of challenging them are now written in the same book.`
+    on complete
+        conversation
+            branch local
+                has "expansion_long_table_choice_local"
+            branch shared
+                has "expansion_long_table_choice_shared"
+            label local
+                `"The local course will be harder to coordinate," Elias Mendez says, "but no harbour will be asked to obey a rule it did not help make. We will begin with the ports that have signed."`
+                log "The long table story concluded with locally administered rules and published accounts."
+                goto closing
+            label shared
+                `"A common compact gives us a better chance of meeting the same standard from island to island," Elias Mendez says, "but it will only endure if the smaller ports can challenge it."`
+                log "The long table story concluded with a shared compact and elected local representation."
+            label closing
+            `Elias Mendez closes the register and thanks you for carrying each version without treating the first account as the whole truth. There will be other disputes, but this one now has a record that can be questioned by the people it affects.`
+            action
+                set_flag "expansion_long_table_concluded" true

@@ -1,0 +1,50 @@
+mission "The Chapel Garden Seeds"
+    category "side"
+    name "The Chapel Garden Seeds"
+    description "A chapel garden has lost its seed stock and asks for a parcel from a neighbouring island."
+    source "Saint Brigid"
+    destination "Puerto Cielo"
+    reward 405
+    speaker offer "Sister Ana"
+    speaker visit "Sister Ana"
+    speaker complete "Sister Ana"
+    to show
+        expression time >= 5110 and jobs >= 5 and visits('Saint Brigid') >= 1
+    on offer
+        conversation
+            `Sister Ana catches you near the harbour office and asks whether you can spare a passage.`
+            `"A chapel garden has lost its seed stock and asks for a parcel from a neighbouring island. The seeds were saved by a healer who used the garden to grow fever remedies."`
+            `"The garden keeper wants to preserve the plants for medicine, while residents need food crops for the coming season. The matter is small enough for one ship, but it should be handled carefully."`
+            choice
+                `I will take the job.`
+                    accept
+                `What happens if I choose the other course?`
+                    goto alternative
+                `I cannot take this on just now.`
+                    close
+            label alternative
+                `"Carry both seed parcels, or let the chapel decide which planting takes priority. I can accept either answer, but I would rather you understood what each one means."`
+                choice
+                    `I will proceed as you first asked.`
+                        accept
+                    `I will take the alternative course.`
+                        action
+                            set_flag "one_shot_the_chapel_garden_seeds_alternate" true
+                        accept
+    on accept
+        log "Accepted The Chapel Garden Seeds. A chapel garden has lost its seed stock and asks for a parcel from a neighbouring island."
+    on visit
+        conversation
+            `The seeds were saved by a healer who used the garden to grow fever remedies. The person at Puerto Cielo reads the message and asks you to stay while the matter is checked.`
+            `"The garden keeper wants to preserve the plants for medicine, while residents need food crops for the coming season. We can settle this without pretending there was never a disagreement."`
+    on complete
+        conversation
+            branch alternative
+                has "one_shot_the_chapel_garden_seeds_alternate"
+            `Carry both seed parcels, or let the chapel decide which planting takes priority. The alternative arrangement is entered into the harbour book, and the people affected are told exactly what was agreed.`
+            goto finished
+            label alternative
+                `You chose the less direct course. The seeds were saved by a healer who used the garden to grow fever remedies. Sister Ana confirms that the compromise has been accepted, though it will take another season to see whether it works.`
+            label finished
+            `Sister Ana thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            log "Completed The Chapel Garden Seeds. Carry both seed parcels, or let the chapel decide which planting takes priority."

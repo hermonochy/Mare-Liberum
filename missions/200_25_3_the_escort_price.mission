@@ -1,0 +1,52 @@
+mission "The Escort Price"
+    category "side"
+    name "The Escort Price"
+    description "Seasonal relief and shared logistics: An early storm has trapped several small ports before their winter stores have arrived."
+    source "Port Royal"
+    destination "Nueva Esperanza"
+    reward 812
+    speaker offer "Miriam Cole"
+    speaker visit "Miriam Cole"
+    speaker complete "Miriam Cole"
+    to show
+        expression mission('Stores beyond the Weather') == "done" and since_mission('Stores beyond the Weather') >= 150 and visits('Port Royal') >= 1
+    on offer
+        conversation
+            `Miriam Cole has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
+            `"The largest port argues that risking a convoy could cost more than the stores are worth; the smaller settlements have no reserves to wait for calmer weather. The question is how much risk a network of ports should share when no single port can protect itself. I want you to carry our proposed terms to Nueva Esperanza and return with an answer that both sides can read."`
+            choice
+                `Keep the arrangement local, with each harbour deciding its own rules.`
+                    action
+                        set_flag "expansion_winter_convoy_choice_local" true
+                        set_flag "expansion_winter_convoy_choice_shared" false
+                    `"That gives the smaller ports more control, though they will have to fund and administer the work themselves," Miriam Cole says. "I will put the proposal in writing."`
+                    accept
+                `Create a shared compact, with common standards and pooled resources.`
+                    action
+                        set_flag "expansion_winter_convoy_choice_shared" true
+                        set_flag "expansion_winter_convoy_choice_local" false
+                    `"A common rule can protect everyone, provided every harbour has a voice in it," Miriam Cole replies. "I will insist on that safeguard."`
+                    accept
+                `I need more time before choosing.`
+                    close
+    on accept
+        log "Accepted The Escort Price. Seasonal relief and shared logistics: An early storm has trapped several small ports before their winter stores have arrived."
+    on visit
+        conversation
+            `At Nueva Esperanza, the two delegations read the proposal aloud. One asks who will pay for the work; the other asks who will be allowed to change the rules later. Neither objection is dismissed.`
+            choice
+                `Keep the local arrangement, but publish its accounts.`
+                    action
+                        set_flag "expansion_winter_convoy_choice_local" true
+                        set_flag "expansion_winter_convoy_choice_shared" false
+                    close
+                `Use a shared compact, with elected port representatives.`
+                    action
+                        set_flag "expansion_winter_convoy_choice_shared" true
+                        set_flag "expansion_winter_convoy_choice_local" false
+                    close
+    on complete
+        conversation
+            `Miriam Cole checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed The Escort Price. A tiered convoy fund pays for escorts according to need and publishes the risks before departure."

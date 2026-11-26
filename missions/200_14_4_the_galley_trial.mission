@@ -1,0 +1,47 @@
+mission "The Galley Trial"
+    category "side"
+    name "The Galley Trial"
+    description "Crew nutrition and working conditions: Ship cooks have petitioned for better provisions after several crews fell ill on long passages. Required intermediate call: Havana, where fresh provisions are collected and ration measures checked before final delivery at Tortuga."
+    source "Port Royal"
+    destination "Tortuga"
+    objective route
+    waypoint "Havana" "Collect the fresh provisions and compare the ration measures with the naval depot clerk."
+    reward 774
+    speaker offer "Marta Reyes"
+    speaker visit "Marta Reyes"
+    speaker complete "Marta Reyes"
+    to show
+        expression mission('A Measure of Salt Meat') == "done" and since_mission('A Measure of Salt Meat') >= 150 and visits('Port Royal') >= 1
+    on offer
+        conversation
+            `A runner has arrived with news from Tortuga. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
+            `"The petition asks whether a safe voyage includes the people below deck, not only the passengers who pay for cabins. We need the stores, witnesses and revised instructions at Tortuga before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
+            `The route is ordered: collect the provisions and compare the ration measures at Havana, then make the final delivery at Tortuga. Both calls must be completed in order.`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"Owners insist that heavier provisions reduce cargo capacity and raise passage costs for everyone. The supply lists show that spoiled hardtack was repeatedly reclassified as animal feed after the inspectors had signed the cargo. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Galley Trial. Crew nutrition and working conditions: Ship cooks have petitioned for better provisions after several crews fell ill on long passages."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The supply lists show that spoiled hardtack was repeatedly reclassified as animal feed after the inspectors had signed the cargo. A reply is prepared for Marta Reyes, with the disputed detail marked for the next meeting.`
+    on waypoint_1
+        conversation
+            `At Havana you collect the fresh provisions and compare the ration measures against the depot standard. The clerk signs the galley account and seals the revised ration list for the cooks at Tortuga.`
+
+    on complete
+        conversation
+            `At Tortuga the galley crew checks the sealed stores against the revised ration list. The provisions are sufficient for the next passage, and the cooks can issue fair portions without hiding the shortage in the accounts. Marta Reyes confirms the trial has produced a measure the crew can verify for themselves.`
+            log "Completed The Galley Trial. A standard ration list, spoilage allowance and crew inspection right are adopted by the participating yards."

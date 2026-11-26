@@ -1,0 +1,52 @@
+mission "A Pipe behind the Wall"
+    category "side"
+    name "A Pipe behind the Wall"
+    description "Public water networks: The cisterns at Puerto Cielo are full, but water is not reaching the upper streets and the lower quarter is being blamed for waste."
+    source "Santa Isabela"
+    destination "Puerto Cielo"
+    reward 747
+    speaker offer "Rafael Ortiz"
+    speaker visit "Rafael Ortiz"
+    speaker complete "Rafael Ortiz"
+    to show
+        expression mission('The Dry Upper Street') == "done" and since_mission('The Dry Upper Street') >= 150 and visits('Santa Isabela') >= 1
+    on offer
+        conversation
+            `Rafael Ortiz has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
+            `"The warehouse owner says the pipe protects stored food and medicine; residents say a private connection should not take precedence over drinking water. A water network is only public if its flow can be measured and no household can quietly divert the supply. I want you to carry our proposed terms to Puerto Cielo and return with an answer that both sides can read."`
+            choice
+                `Keep the arrangement local, with each harbour deciding its own rules.`
+                    action
+                        set_flag "expansion_cisterns_choice_local" true
+                        set_flag "expansion_cisterns_choice_shared" false
+                    `"That gives the smaller ports more control, though they will have to fund and administer the work themselves," Rafael Ortiz says. "I will put the proposal in writing."`
+                    accept
+                `Create a shared compact, with common standards and pooled resources.`
+                    action
+                        set_flag "expansion_cisterns_choice_shared" true
+                        set_flag "expansion_cisterns_choice_local" false
+                    `"A common rule can protect everyone, provided every harbour has a voice in it," Rafael Ortiz replies. "I will insist on that safeguard."`
+                    accept
+                `I need more time before choosing.`
+                    close
+    on accept
+        log "Accepted A Pipe behind the Wall. Public water networks: The cisterns at Puerto Cielo are full, but water is not reaching the upper streets and the lower quarter is being blamed for waste."
+    on visit
+        conversation
+            `At Puerto Cielo, the two delegations read the proposal aloud. One asks who will pay for the work; the other asks who will be allowed to change the rules later. Neither objection is dismissed.`
+            choice
+                `Keep the local arrangement, but publish its accounts.`
+                    action
+                        set_flag "expansion_cisterns_choice_local" true
+                        set_flag "expansion_cisterns_choice_shared" false
+                    close
+                `Use a shared compact, with elected port representatives.`
+                    action
+                        set_flag "expansion_cisterns_choice_shared" true
+                        set_flag "expansion_cisterns_choice_local" false
+                    close
+    on complete
+        conversation
+            `Rafael Ortiz checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed A Pipe behind the Wall. A metered branch is retained for essential stores while the public supply receives priority and independent readings."

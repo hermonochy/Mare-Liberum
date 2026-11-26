@@ -1,0 +1,57 @@
+mission "The Fisherman’s Almanac"
+    category "side"
+    name "The Fisherman’s Almanac"
+    description "A fisher wants a weather almanac delivered to his daughter, who has begun piloting local boats. Required route calls: San Telmo."
+    source "Mermaid's Rest"
+    destination "Bellweather Cay"
+    objective route
+    waypoint "San Telmo" "Have the weather observations copied by the station keeper."
+    reward 257
+    speaker offer "Tomás Alvar"
+    speaker visit "Tomás Alvar"
+    speaker complete "Tomás Alvar"
+    to show
+        expression time >= 2590 and jobs >= 2 and visits('Mermaid\'s Rest') >= 1
+    on waypoint_1
+        conversation
+            `San Telmo: Have the weather observations copied by the station keeper. The clerk signs the route book and sends the next instruction ahead.`
+
+    on offer
+        conversation
+            `Tomás Alvar catches you near the harbour office and asks whether you can spare a passage.`
+            `"A fisher wants a weather almanac delivered to his daughter, who has begun piloting local boats. The notes include tide observations collected by three generations of the family."`
+            `"A chartmaker offers to copy the observations for public use if the originals remain with the family. The matter is small enough for one ship, but it should be handled carefully."`
+            `The route is ordered: San Telmo before the final call at Bellweather Cay. Each stop is required; the harbourmaster will not accept a partial circuit.`
+            choice
+                `I will take the job.`
+                    accept
+                `What happens if I choose the other course?`
+                    goto alternative
+                `I cannot take this on just now.`
+                    close
+            label alternative
+                `"Deliver the original only, or arrange a copied public edition. I can accept either answer, but I would rather you understood what each one means."`
+                choice
+                    `I will proceed as you first asked.`
+                        accept
+                    `I will take the alternative course.`
+                        action
+                            set_flag "one_shot_the_fisherman_s_almanac_alternate" true
+                        accept
+    on accept
+        log "Accepted The Fisherman’s Almanac. A fisher wants a weather almanac delivered to his daughter, who has begun piloting local boats."
+    on visit
+        conversation
+            `The notes include tide observations collected by three generations of the family. The person at Bellweather Cay reads the message and asks you to stay while the matter is checked.`
+            `"A chartmaker offers to copy the observations for public use if the originals remain with the family. We can settle this without pretending there was never a disagreement."`
+    on complete
+        conversation
+            branch alternative
+                has "one_shot_the_fisherman_s_almanac_alternate"
+            `The route book now carries every required signature from San Telmo. At Bellweather Cay, the final clerk checks the entries against the sealed manifest and confirms the full passage was completed. Tomás Alvar receives the finished record, including the delays and objections noted along the way.`
+            goto finished
+            label alternative
+                `You chose the less direct course. The notes include tide observations collected by three generations of the family. Tomás Alvar confirms that the compromise has been accepted, though it will take another season to see whether it works.`
+            label finished
+            `Tomás Alvar thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            log "Completed The Fisherman’s Almanac. Deliver the original only, or arrange a copied public edition."

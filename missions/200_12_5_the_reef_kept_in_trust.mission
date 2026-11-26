@@ -1,0 +1,53 @@
+mission "The Reef Kept in Trust"
+    category "side"
+    name "The Reef Kept in Trust"
+    description "Marine conservation and navigation: Fishers report that the nearshore reef is losing its nursery beds while larger merchant hulls cut across the shallow water."
+    source "Mermaid's Rest"
+    destination "Bellweather Cay"
+    reward 853
+    speaker offer "Marisol Vega"
+    speaker visit "Marisol Vega"
+    speaker complete "Marisol Vega"
+    to show
+        expression mission('A Line of Floating Marks') == "done" and since_mission('A Line of Floating Marks') >= 150 and visits('Mermaid\'s Rest') >= 1
+    on offer
+        conversation
+            `Marisol Vega has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
+            `"The ports agree on a mapped reserve, marked anchorage and seasonal passage rules. Carry the final register to Bellweather Cay. It must be signed there, where the people affected can see what has been agreed."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The harbour pilot argues that the marked channel is essential for safe passage; fishers argue that its width has grown beyond what is needed. The reef is not dying from one cause: anchors, waste and a shifting channel have all damaged the same patch. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Reef Kept in Trust. Marine conservation and navigation: Fishers report that the nearshore reef is losing its nursery beds while larger merchant hulls cut across the shallow water."
+    on visit
+        conversation
+            `The register is read aloud. The ports agree on a mapped reserve, marked anchorage and seasonal passage rules. It is not a perfect answer, and the people who disagree are not asked to pretend otherwise. The important thing is that the obligations and the means of challenging them are now written in the same book.`
+    on complete
+        conversation
+            branch local
+                has "expansion_reef_garden_choice_local"
+            branch shared
+                has "expansion_reef_garden_choice_shared"
+            label local
+                `"The local course will be harder to coordinate," Marisol Vega says, "but no harbour will be asked to obey a rule it did not help make. We will begin with the ports that have signed."`
+                log "The reef garden story concluded with locally administered rules and published accounts."
+                goto closing
+            label shared
+                `"A common compact gives us a better chance of meeting the same standard from island to island," Marisol Vega says, "but it will only endure if the smaller ports can challenge it."`
+                log "The reef garden story concluded with a shared compact and elected local representation."
+            label closing
+            `Marisol Vega closes the register and thanks you for carrying each version without treating the first account as the whole truth. There will be other disputes, but this one now has a record that can be questioned by the people it affects.`
+            action
+                set_flag "expansion_reef_garden_concluded" true

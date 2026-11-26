@@ -1,0 +1,53 @@
+mission "The Common Sluice"
+    category "side"
+    name "The Common Sluice"
+    description "Water infrastructure: A tide mill has stopped turning, leaving two settlements arguing over who may draw from its fresh-water cistern."
+    source "Nueva Esperanza"
+    destination "Puerto Cielo"
+    reward 723
+    speaker offer "Mateo Cordero"
+    speaker visit "Mateo Cordero"
+    speaker complete "Mateo Cordero"
+    to show
+        expression mission('When the Wheel Turns') == "done" and since_mission('When the Wheel Turns') >= 150 and visits('Nueva Esperanza') >= 1
+    on offer
+        conversation
+            `Mateo Cordero has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
+            `"The mill is repaired under a rota whose measurements and obligations are visible to every household. Carry the final register to Puerto Cielo. It must be signed there, where the people affected can see what has been agreed."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The estate paid for the mill and maintains the stonework; its owner argues that unrestricted access will leave every household short in a dry season. The mill wheel is sound, but the sluice gate was altered years ago to favour the estate above the lower village. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Common Sluice. Water infrastructure: A tide mill has stopped turning, leaving two settlements arguing over who may draw from its fresh-water cistern."
+    on visit
+        conversation
+            `The register is read aloud. The mill is repaired under a rota whose measurements and obligations are visible to every household. It is not a perfect answer, and the people who disagree are not asked to pretend otherwise. The important thing is that the obligations and the means of challenging them are now written in the same book.`
+    on complete
+        conversation
+            branch local
+                has "expansion_tide_mill_choice_local"
+            branch shared
+                has "expansion_tide_mill_choice_shared"
+            label local
+                `"The local course will be harder to coordinate," Mateo Cordero says, "but no harbour will be asked to obey a rule it did not help make. We will begin with the ports that have signed."`
+                log "The tide mill story concluded with locally administered rules and published accounts."
+                goto closing
+            label shared
+                `"A common compact gives us a better chance of meeting the same standard from island to island," Mateo Cordero says, "but it will only endure if the smaller ports can challenge it."`
+                log "The tide mill story concluded with a shared compact and elected local representation."
+            label closing
+            `Mateo Cordero closes the register and thanks you for carrying each version without treating the first account as the whole truth. There will be other disputes, but this one now has a record that can be questioned by the people it affects.`
+            action
+                set_flag "expansion_tide_mill_concluded" true

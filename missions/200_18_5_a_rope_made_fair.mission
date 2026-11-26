@@ -1,0 +1,53 @@
+mission "A Rope Made Fair"
+    category "side"
+    name "A Rope Made Fair"
+    description "Rope quality and labour: A ropewalk has lost a contract after a new inspector rejected its hemp, leaving dozens of workers without wages."
+    source "San Telmo"
+    destination "Port de Lune"
+    reward 931
+    speaker offer "Jonas Pike"
+    speaker visit "Jonas Pike"
+    speaker complete "Jonas Pike"
+    to show
+        expression mission('The Foreman’s Deadline') == "done" and since_mission('The Foreman’s Deadline') >= 150 and visits('San Telmo') >= 1
+    on offer
+        conversation
+            `Jonas Pike has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
+            `"A witnessed test standard, worker safety committee and staged repayment contract are agreed. Carry the final register to Port de Lune. It must be signed there, where the people affected can see what has been agreed."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The inspector says the rejection prevented a mast failure; the workers say the inspector has allowed the whole workshop to be blamed for one foreman’s shortcut. The rope failed because a foreman shortened the drying period to meet the delivery date, not because the local hemp was poor. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted A Rope Made Fair. Rope quality and labour: A ropewalk has lost a contract after a new inspector rejected its hemp, leaving dozens of workers without wages."
+    on visit
+        conversation
+            `The register is read aloud. A witnessed test standard, worker safety committee and staged repayment contract are agreed. It is not a perfect answer, and the people who disagree are not asked to pretend otherwise. The important thing is that the obligations and the means of challenging them are now written in the same book.`
+    on complete
+        conversation
+            branch local
+                has "expansion_ropewalk_choice_local"
+            branch shared
+                has "expansion_ropewalk_choice_shared"
+            label local
+                `"The local course will be harder to coordinate," Jonas Pike says, "but no harbour will be asked to obey a rule it did not help make. We will begin with the ports that have signed."`
+                log "The ropewalk story concluded with locally administered rules and published accounts."
+                goto closing
+            label shared
+                `"A common compact gives us a better chance of meeting the same standard from island to island," Jonas Pike says, "but it will only endure if the smaller ports can challenge it."`
+                log "The ropewalk story concluded with a shared compact and elected local representation."
+            label closing
+            `Jonas Pike closes the register and thanks you for carrying each version without treating the first account as the whole truth. There will be other disputes, but this one now has a record that can be questioned by the people it affects.`
+            action
+                set_flag "expansion_ropewalk_concluded" true

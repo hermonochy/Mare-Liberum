@@ -1,0 +1,55 @@
+mission "The Date beneath the Depth"
+    category "side"
+    name "The Date beneath the Depth"
+    description "Chart liability and correction: A chartmaker is accused of causing a wreck after a merchant followed a depth mark that was no longer reliable. Field objective: You check the shoreline at Dead Man’s Cay against the old chart. The wreck approach has changed over time, but the survey notes show when the change began and who had the latest copy."
+    source "San Telmo"
+    destination "King's Sounding"
+    objective explore "Dead Man's Cay"
+    reward 905
+    speaker offer "Adrian Fenn"
+    speaker visit "Adrian Fenn"
+    speaker complete "Adrian Fenn"
+    to show
+        expression mission('The Wreck Report') == "done" and since_mission('The Wreck Report') >= 150 and visits('San Telmo') >= 1
+    on offer
+        conversation
+            `Adrian Fenn has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
+            `"A correction register and tide-dated editions are adopted, with responsibility shared between surveyors and port offices. Carry the final register to King's Sounding. It must be signed there, where the people affected can see what has been agreed."`
+            `Check the shoreline and wreck approach against the disputed chart edition. The commission is complete once you reach the island and make the close survey.`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The chartmaker says no map can promise a sea will remain still; the insurer says a warning that stays in a drawer is no warning at all. The chart was accurate when surveyed; the later correction was delivered to the harbour office but never copied into the printed sheets. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Date beneath the Depth. Chart liability and correction: A chartmaker is accused of causing a wreck after a merchant followed a depth mark that was no longer reliable."
+    on visit
+        conversation
+            `The register is read aloud. A correction register and tide-dated editions are adopted, with responsibility shared between surveyors and port offices. It is not a perfect answer, and the people who disagree are not asked to pretend otherwise. The important thing is that the obligations and the means of challenging them are now written in the same book.`
+    on complete
+        conversation
+            branch local
+                has "expansion_cartwright_trial_choice_local"
+            branch shared
+                has "expansion_cartwright_trial_choice_shared"
+            label local
+            `You check the shoreline at Dead Man’s Cay against the old chart. The wreck approach has changed over time, but the survey notes show when the change began and who had the latest copy.`
+                log "The cartwright trial story concluded with locally administered rules and published accounts."
+                goto closing
+            label shared
+                `"A common compact gives us a better chance of meeting the same standard from island to island," Adrian Fenn says, "but it will only endure if the smaller ports can challenge it."`
+                log "The cartwright trial story concluded with a shared compact and elected local representation."
+            label closing
+            `Adrian Fenn closes the register and thanks you for carrying each version without treating the first account as the whole truth. There will be other disputes, but this one now has a record that can be questioned by the people it affects.`
+            action
+                set_flag "expansion_cartwright_trial_concluded" true

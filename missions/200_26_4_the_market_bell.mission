@@ -1,0 +1,47 @@
+mission "The Market Bell"
+    category "side"
+    name "The Market Bell"
+    description "Small traders and market power: Small chandlers at Mariner’s Rest say a shipping house has reserved every warehouse berth for the season. Required route calls: Tortuga."
+    source "Mariner's Rest"
+    destination "Havana"
+    objective route
+    waypoint "Tortuga" "Collect the small traders’ signed storage agreements."
+    reward 930
+    speaker offer "Pablo Serrat"
+    speaker visit "Pablo Serrat"
+    speaker complete "Pablo Serrat"
+    to show
+        expression mission('A Lease in Three Hands') == "done" and since_mission('A Lease in Three Hands') >= 150 and visits('Mariner\'s Rest') >= 1
+    on waypoint_1
+        conversation
+            `Tortuga: Collect the small traders’ signed storage agreements. The clerk signs the route book and sends the next instruction ahead.`
+
+    on offer
+        conversation
+            `A runner has arrived with news from Havana. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
+            `"A market that is efficient for large buyers may still leave local craftspeople with no way to sell. We need the stores, witnesses and revised instructions at Havana before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
+            `The route is ordered: Tortuga before the final call at Havana. Each stop is required; the harbourmaster will not accept a partial circuit.`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The factor argues that guaranteed volume keeps prices low and makes the port reliable for visiting merchants. The shipping house has not bought the stalls, but its long leases and bundled storage fees make it impossible for smaller sellers to compete. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Market Bell. Small traders and market power: Small chandlers at Mariner’s Rest say a shipping house has reserved every warehouse berth for the season."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The shipping house has not bought the stalls, but its long leases and bundled storage fees make it impossible for smaller sellers to compete. A reply is prepared for Pablo Serrat, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `The route book now carries every required signature from Tortuga. At Havana, the final clerk checks the entries against the sealed manifest and confirms the full passage was completed. Pablo Serrat receives the finished record, including the delays and objections noted along the way.`
+            log "Completed The Market Bell. A shared quay schedule reserves space for small traders while keeping long-term storage contracts available."

@@ -1,0 +1,47 @@
+mission "A Trial in Open Water"
+    category "side"
+    name "A Trial in Open Water"
+    description "Shipbuilding and repair licensing: A new hull design promises to be faster, but two shipwrights claim the plans were copied from their workshop. Required route calls: Bellweather Cay."
+    source "Port de Lune"
+    destination "Tortuga"
+    objective route
+    waypoint "Bellweather Cay" "Have the new hull lines checked against the observatory tide records."
+    reward 696
+    speaker offer "Lucien Moreau"
+    speaker visit "Lucien Moreau"
+    speaker complete "Lucien Moreau"
+    to show
+        expression mission('The Master’s Missing Pages') == "done" and since_mission('The Master’s Missing Pages') >= 150 and visits('Port de Lune') >= 1
+    on waypoint_1
+        conversation
+            `Bellweather Cay: Have the new hull lines checked against the observatory tide records. The clerk signs the route book and sends the next instruction ahead.`
+
+    on offer
+        conversation
+            `A runner has arrived with news from Tortuga. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
+            `"The decision will affect who can build and repair vessels, and who can afford to keep a working ship. We need the stores, witnesses and revised instructions at Tortuga before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
+            `The route is ordered: Bellweather Cay before the final call at Tortuga. Each stop is required; the harbourmaster will not accept a partial circuit.`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The harbour guild says licensing is needed to ensure repairs are seaworthy; independent builders say the guild is using safety rules to protect its monopoly. The disputed lines came from a common model book kept by a deceased master, with later alterations made by both yards. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted A Trial in Open Water. Shipbuilding and repair licensing: A new hull design promises to be faster, but two shipwrights claim the plans were copied from their workshop."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The disputed lines came from a common model book kept by a deceased master, with later alterations made by both yards. A reply is prepared for Lucien Moreau, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `The route book now carries every required signature from Bellweather Cay. At Tortuga, the final clerk checks the entries against the sealed manifest and confirms the full passage was completed. Lucien Moreau receives the finished record, including the delays and objections noted along the way.`
+            log "Completed A Trial in Open Water. The design is entered as a shared standard with safety trials and credit for each builder’s contribution."

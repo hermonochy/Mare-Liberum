@@ -1,0 +1,40 @@
+mission "Names beneath the Sailcloth"
+    category "side"
+    name "Names beneath the Sailcloth"
+    description "Refugees and resettlement: A storm has driven families from three cays into a port already short of rooms, water and work."
+    source "Saint's Refuge"
+    destination "Port Azure"
+    reward 460
+    speaker offer "Nerea Solano"
+    speaker visit "Nerea Solano"
+    speaker complete "Nerea Solano"
+    to show
+        expression mission('A Harbour for All') == "done" and since_mission('A Harbour for All') >= 150 and visits('Saint\'s Refuge') >= 1
+    on offer
+        conversation
+            `Nerea Solano has laid two versions of the same record across the table. One is neat and official; the other has water damage, corrections and names written in a different hand.`
+            `"You returned from the first errand with the packet intact. That does not make us friends, captain, but it means I can show you the part I kept back."`
+            `"The harbour register lists only adult men, leaving women, children and unregistered labourers absent from the relief totals. A witness at Port Azure can confirm the detail, but I need the original carried there without being copied or amended."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The council fears that promising permanent shelter will exhaust the town’s stores and draw more boats than it can support. The harbour register lists only adult men, leaving women, children and unregistered labourers absent from the relief totals. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted Names beneath the Sailcloth. Refugees and resettlement: A storm has driven families from three cays into a port already short of rooms, water and work."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The harbour register lists only adult men, leaving women, children and unregistered labourers absent from the relief totals. A reply is prepared for Nerea Solano, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Nerea Solano checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed Names beneath the Sailcloth. Temporary shelter becomes a shared resettlement plan with named households, work guarantees and contributions from nearby ports."

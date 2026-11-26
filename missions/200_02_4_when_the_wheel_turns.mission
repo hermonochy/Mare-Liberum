@@ -1,0 +1,47 @@
+mission "When the Wheel Turns"
+    category "side"
+    name "When the Wheel Turns"
+    description "Water infrastructure: A tide mill has stopped turning, leaving two settlements arguing over who may draw from its fresh-water cistern. Required route calls: Santa Isabela."
+    source "Puerto Cielo"
+    destination "Nueva Esperanza"
+    objective route
+    waypoint "Santa Isabela" "Collect the stonewrights’ measurements for the rebuilt sluice."
+    reward 618
+    speaker offer "Mateo Cordero"
+    speaker visit "Mateo Cordero"
+    speaker complete "Mateo Cordero"
+    to show
+        expression mission('The Measure of Water') == "done" and since_mission('The Measure of Water') >= 150 and visits('Puerto Cielo') >= 1
+    on waypoint_1
+        conversation
+            `Santa Isabela: Collect the stonewrights’ measurements for the rebuilt sluice. The clerk signs the route book and sends the next instruction ahead.`
+
+    on offer
+        conversation
+            `A runner has arrived with news from Nueva Esperanza. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
+            `"A broken water system is becoming a public dispute, and repairs alone will not settle who receives water. We need the stores, witnesses and revised instructions at Nueva Esperanza before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
+            `The route is ordered: Santa Isabela before the final call at Nueva Esperanza. Each stop is required; the harbourmaster will not accept a partial circuit.`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The estate paid for the mill and maintains the stonework; its owner argues that unrestricted access will leave every household short in a dry season. The mill wheel is sound, but the sluice gate was altered years ago to favour the estate above the lower village. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted When the Wheel Turns. Water infrastructure: A tide mill has stopped turning, leaving two settlements arguing over who may draw from its fresh-water cistern."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The mill wheel is sound, but the sluice gate was altered years ago to favour the estate above the lower village. A reply is prepared for Mateo Cordero, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `The route book now carries every required signature from Santa Isabela. At Nueva Esperanza, the final clerk checks the entries against the sealed manifest and confirms the full passage was completed. Mateo Cordero receives the finished record, including the delays and objections noted along the way.`
+            log "Completed When the Wheel Turns. The mill is repaired under a rota whose measurements and obligations are visible to every household."

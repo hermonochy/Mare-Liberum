@@ -1,0 +1,52 @@
+mission "The Measure of Water"
+    category "side"
+    name "The Measure of Water"
+    description "Water infrastructure: A tide mill has stopped turning, leaving two settlements arguing over who may draw from its fresh-water cistern."
+    source "Havana"
+    destination "Puerto Cielo"
+    reward 513
+    speaker offer "Mateo Cordero"
+    speaker visit "Mateo Cordero"
+    speaker complete "Mateo Cordero"
+    to show
+        expression mission('A Gate Above the Village') == "done" and since_mission('A Gate Above the Village') >= 150 and visits('Havana') >= 1
+    on offer
+        conversation
+            `Mateo Cordero has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
+            `"The estate paid for the mill and maintains the stonework; its owner argues that unrestricted access will leave every household short in a dry season. A broken water system is becoming a public dispute, and repairs alone will not settle who receives water. I want you to carry our proposed terms to Puerto Cielo and return with an answer that both sides can read."`
+            choice
+                `Keep the arrangement local, with each harbour deciding its own rules.`
+                    action
+                        set_flag "expansion_tide_mill_choice_local" true
+                        set_flag "expansion_tide_mill_choice_shared" false
+                    `"That gives the smaller ports more control, though they will have to fund and administer the work themselves," Mateo Cordero says. "I will put the proposal in writing."`
+                    accept
+                `Create a shared compact, with common standards and pooled resources.`
+                    action
+                        set_flag "expansion_tide_mill_choice_shared" true
+                        set_flag "expansion_tide_mill_choice_local" false
+                    `"A common rule can protect everyone, provided every harbour has a voice in it," Mateo Cordero replies. "I will insist on that safeguard."`
+                    accept
+                `I need more time before choosing.`
+                    close
+    on accept
+        log "Accepted The Measure of Water. Water infrastructure: A tide mill has stopped turning, leaving two settlements arguing over who may draw from its fresh-water cistern."
+    on visit
+        conversation
+            `At Puerto Cielo, the two delegations read the proposal aloud. One asks who will pay for the work; the other asks who will be allowed to change the rules later. Neither objection is dismissed.`
+            choice
+                `Keep the local arrangement, but publish its accounts.`
+                    action
+                        set_flag "expansion_tide_mill_choice_local" true
+                        set_flag "expansion_tide_mill_choice_shared" false
+                    close
+                `Use a shared compact, with elected port representatives.`
+                    action
+                        set_flag "expansion_tide_mill_choice_shared" true
+                        set_flag "expansion_tide_mill_choice_local" false
+                    close
+    on complete
+        conversation
+            `Mateo Cordero checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed The Measure of Water. The mill is repaired under a rota whose measurements and obligations are visible to every household."

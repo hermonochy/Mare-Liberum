@@ -1,0 +1,52 @@
+mission "The Librarian’s Inventory"
+    category "side"
+    name "The Librarian’s Inventory"
+    description "Books, censorship and shared learning: A travelling library has been seized because several books question the rights of the harbour authorities."
+    source "Havana"
+    destination "Port Azure"
+    reward 682
+    speaker offer "Father Anselm"
+    speaker visit "Father Anselm"
+    speaker complete "Father Anselm"
+    to show
+        expression mission('A Book under Seal') == "done" and since_mission('A Book under Seal') >= 150 and visits('Havana') >= 1
+    on offer
+        conversation
+            `Father Anselm has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
+            `"The magistrate fears that unreviewed pamphlets will inflame an already divided port; the librarian argues that withholding knowledge makes every mistake harder to correct. The dispute is about who may decide what a sailor, apprentice or patient is allowed to read. I want you to carry our proposed terms to Port Azure and return with an answer that both sides can read."`
+            choice
+                `Keep the arrangement local, with each harbour deciding its own rules.`
+                    action
+                        set_flag "expansion_borrowed_library_choice_local" true
+                        set_flag "expansion_borrowed_library_choice_shared" false
+                    `"That gives the smaller ports more control, though they will have to fund and administer the work themselves," Father Anselm says. "I will put the proposal in writing."`
+                    accept
+                `Create a shared compact, with common standards and pooled resources.`
+                    action
+                        set_flag "expansion_borrowed_library_choice_shared" true
+                        set_flag "expansion_borrowed_library_choice_local" false
+                    `"A common rule can protect everyone, provided every harbour has a voice in it," Father Anselm replies. "I will insist on that safeguard."`
+                    accept
+                `I need more time before choosing.`
+                    close
+    on accept
+        log "Accepted The Librarian’s Inventory. Books, censorship and shared learning: A travelling library has been seized because several books question the rights of the harbour authorities."
+    on visit
+        conversation
+            `At Port Azure, the two delegations read the proposal aloud. One asks who will pay for the work; the other asks who will be allowed to change the rules later. Neither objection is dismissed.`
+            choice
+                `Keep the local arrangement, but publish its accounts.`
+                    action
+                        set_flag "expansion_borrowed_library_choice_local" true
+                        set_flag "expansion_borrowed_library_choice_shared" false
+                    close
+                `Use a shared compact, with elected port representatives.`
+                    action
+                        set_flag "expansion_borrowed_library_choice_shared" true
+                        set_flag "expansion_borrowed_library_choice_local" false
+                    close
+    on complete
+        conversation
+            `Father Anselm checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed The Librarian’s Inventory. A public reading room is established with open catalogues and a narrow, reviewable rule for material that poses a direct danger."

@@ -1,0 +1,40 @@
+mission "A School for Soundings"
+    category "side"
+    name "A School for Soundings"
+    description "Navigation and public knowledge: A school for pilots has been closed after two merchant ships ground on a channel that the official chart still marks as deep."
+    source "Bellweather Cay"
+    destination "San Telmo"
+    reward 290
+    speaker offer "Isabel Quill"
+    speaker visit "Isabel Quill"
+    speaker complete "Isabel Quill"
+    to show
+        expression time >= 500 and jobs >= 1 and visits('Bellweather Cay') >= 1
+    on offer
+        conversation
+            `Isabel Quill is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. A school for pilots has been closed after two merchant ships ground on a channel that the official chart still marks as deep.`
+            `"I am Isabel Quill. I have spent years dealing with navigation and public knowledge, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `"A school for pilots has been closed after two merchant ships ground on a channel that the official chart still marks as deep. The old soundings disagree with the new chart by nearly three fathoms, and the discrepancy follows a line of shifting sand rather than a careless survey. I need you to carry a sealed packet from Bellweather Cay to San Telmo, where a second witness can check it before anything is decided."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The harbour authority fears that publishing uncertain measurements will send ships into danger and expose the pilots to blame. The old soundings disagree with the new chart by nearly three fathoms, and the discrepancy follows a line of shifting sand rather than a careless survey. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted A School for Soundings. Navigation and public knowledge: A school for pilots has been closed after two merchant ships ground on a channel that the official chart still marks as deep."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The old soundings disagree with the new chart by nearly three fathoms, and the discrepancy follows a line of shifting sand rather than a careless survey. A reply is prepared for Isabel Quill, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Isabel Quill checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed A School for Soundings. A public sounding book is created, with named surveyors, dates and warnings instead of a single unquestionable chart."

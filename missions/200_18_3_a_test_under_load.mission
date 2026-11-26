@@ -1,0 +1,52 @@
+mission "A Test under Load"
+    category "side"
+    name "A Test under Load"
+    description "Rope quality and labour: A ropewalk has lost a contract after a new inspector rejected its hemp, leaving dozens of workers without wages."
+    source "Tortuga"
+    destination "Port de Lune"
+    reward 721
+    speaker offer "Jonas Pike"
+    speaker visit "Jonas Pike"
+    speaker complete "Jonas Pike"
+    to show
+        expression mission('The Hemp from the Hill') == "done" and since_mission('The Hemp from the Hill') >= 150 and visits('Tortuga') >= 1
+    on offer
+        conversation
+            `Jonas Pike has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
+            `"The inspector says the rejection prevented a mast failure; the workers say the inspector has allowed the whole workshop to be blamed for one foreman’s shortcut. The port must protect sailors from unsafe rigging without making honest workers pay for a manager’s decision. I want you to carry our proposed terms to Port de Lune and return with an answer that both sides can read."`
+            choice
+                `Keep the arrangement local, with each harbour deciding its own rules.`
+                    action
+                        set_flag "expansion_ropewalk_choice_local" true
+                        set_flag "expansion_ropewalk_choice_shared" false
+                    `"That gives the smaller ports more control, though they will have to fund and administer the work themselves," Jonas Pike says. "I will put the proposal in writing."`
+                    accept
+                `Create a shared compact, with common standards and pooled resources.`
+                    action
+                        set_flag "expansion_ropewalk_choice_shared" true
+                        set_flag "expansion_ropewalk_choice_local" false
+                    `"A common rule can protect everyone, provided every harbour has a voice in it," Jonas Pike replies. "I will insist on that safeguard."`
+                    accept
+                `I need more time before choosing.`
+                    close
+    on accept
+        log "Accepted A Test under Load. Rope quality and labour: A ropewalk has lost a contract after a new inspector rejected its hemp, leaving dozens of workers without wages."
+    on visit
+        conversation
+            `At Port de Lune, the two delegations read the proposal aloud. One asks who will pay for the work; the other asks who will be allowed to change the rules later. Neither objection is dismissed.`
+            choice
+                `Keep the local arrangement, but publish its accounts.`
+                    action
+                        set_flag "expansion_ropewalk_choice_local" true
+                        set_flag "expansion_ropewalk_choice_shared" false
+                    close
+                `Use a shared compact, with elected port representatives.`
+                    action
+                        set_flag "expansion_ropewalk_choice_shared" true
+                        set_flag "expansion_ropewalk_choice_local" false
+                    close
+    on complete
+        conversation
+            `Jonas Pike checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed A Test under Load. A witnessed test standard, worker safety committee and staged repayment contract are agreed."

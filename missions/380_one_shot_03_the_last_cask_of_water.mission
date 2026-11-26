@@ -1,0 +1,50 @@
+mission "The Last Cask of Water"
+    category "side"
+    name "The Last Cask of Water"
+    description "A cistern keeper offers a generous fee for a final cask of fresh water before the well is sealed for repair."
+    source "Puerto Cielo"
+    destination "Santa Isabela"
+    reward 294
+    speaker offer "Rafael Ortiz"
+    speaker visit "Rafael Ortiz"
+    speaker complete "Rafael Ortiz"
+    to show
+        expression time >= 1120 and jobs >= 1 and visits('Puerto Cielo') >= 1
+    on offer
+        conversation
+            `Rafael Ortiz catches you near the harbour office and asks whether you can spare a passage.`
+            `"A cistern keeper offers a generous fee for a final cask of fresh water before the well is sealed for repair. The cask is needed by a neighbouring village whose own supply has turned brackish."`
+            `"The payment comes from the keeper’s private purse, not the public repair fund. The matter is small enough for one ship, but it should be handled carefully."`
+            choice
+                `I will take the job.`
+                    accept
+                `What happens if I choose the other course?`
+                    goto alternative
+                `I cannot take this on just now.`
+                    close
+            label alternative
+                `"Deliver it to the village, or return it to the keeper and ask the council to provide a proper supply. I can accept either answer, but I would rather you understood what each one means."`
+                choice
+                    `I will proceed as you first asked.`
+                        accept
+                    `I will take the alternative course.`
+                        action
+                            set_flag "one_shot_the_last_cask_of_water_alternate" true
+                        accept
+    on accept
+        log "Accepted The Last Cask of Water. A cistern keeper offers a generous fee for a final cask of fresh water before the well is sealed for repair."
+    on visit
+        conversation
+            `The cask is needed by a neighbouring village whose own supply has turned brackish. The person at Santa Isabela reads the message and asks you to stay while the matter is checked.`
+            `"The payment comes from the keeper’s private purse, not the public repair fund. We can settle this without pretending there was never a disagreement."`
+    on complete
+        conversation
+            branch alternative
+                has "one_shot_the_last_cask_of_water_alternate"
+            `Deliver it to the village, or return it to the keeper and ask the council to provide a proper supply. The alternative arrangement is entered into the harbour book, and the people affected are told exactly what was agreed.`
+            goto finished
+            label alternative
+                `You chose the less direct course. The cask is needed by a neighbouring village whose own supply has turned brackish. Rafael Ortiz confirms that the compromise has been accepted, though it will take another season to see whether it works.`
+            label finished
+            `Rafael Ortiz thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            log "Completed The Last Cask of Water. Deliver it to the village, or return it to the keeper and ask the council to provide a proper supply."

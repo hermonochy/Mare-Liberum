@@ -1,0 +1,52 @@
+mission "The Dye Works at Low Tide"
+    category "side"
+    name "The Dye Works at Low Tide"
+    description "Fishing and sea ecology: Fishers have found dead shoals along a red-water bloom and accuse a nearby dye works of poisoning the bay."
+    source "Port Azure"
+    destination "Mermaid's Rest"
+    reward 760
+    speaker offer "Tomás Alvar"
+    speaker visit "Tomás Alvar"
+    speaker complete "Tomás Alvar"
+    to show
+        expression mission('Fish beneath Red Water') == "done" and since_mission('Fish beneath Red Water') >= 150 and visits('Port Azure') >= 1
+    on offer
+        conversation
+            `Tomás Alvar has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
+            `"The dye master says the bloom would have happened anyway and that closing the works will put fifty families out of work. The community needs a truthful account before it decides how much industry the bay can safely bear. I want you to carry our proposed terms to Mermaid's Rest and return with an answer that both sides can read."`
+            choice
+                `Keep the arrangement local, with each harbour deciding its own rules.`
+                    action
+                        set_flag "expansion_red_tide_choice_local" true
+                        set_flag "expansion_red_tide_choice_shared" false
+                    `"That gives the smaller ports more control, though they will have to fund and administer the work themselves," Tomás Alvar says. "I will put the proposal in writing."`
+                    accept
+                `Create a shared compact, with common standards and pooled resources.`
+                    action
+                        set_flag "expansion_red_tide_choice_shared" true
+                        set_flag "expansion_red_tide_choice_local" false
+                    `"A common rule can protect everyone, provided every harbour has a voice in it," Tomás Alvar replies. "I will insist on that safeguard."`
+                    accept
+                `I need more time before choosing.`
+                    close
+    on accept
+        log "Accepted The Dye Works at Low Tide. Fishing and sea ecology: Fishers have found dead shoals along a red-water bloom and accuse a nearby dye works of poisoning the bay."
+    on visit
+        conversation
+            `At Mermaid's Rest, the two delegations read the proposal aloud. One asks who will pay for the work; the other asks who will be allowed to change the rules later. Neither objection is dismissed.`
+            choice
+                `Keep the local arrangement, but publish its accounts.`
+                    action
+                        set_flag "expansion_red_tide_choice_local" true
+                        set_flag "expansion_red_tide_choice_shared" false
+                    close
+                `Use a shared compact, with elected port representatives.`
+                    action
+                        set_flag "expansion_red_tide_choice_shared" true
+                        set_flag "expansion_red_tide_choice_local" false
+                    close
+    on complete
+        conversation
+            `Tomás Alvar checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed The Dye Works at Low Tide. Seasonal water testing, a changed waste outlet and a temporary fishing closure are agreed with compensation for the crews."

@@ -1,0 +1,40 @@
+mission "The Powder Room Ledger"
+    category "side"
+    name "The Powder Room Ledger"
+    description "Powder safety and accountability: A gunner has been badly burned in a powder room where damp kegs were stored beside the magazine."
+    source "Redoubt"
+    destination "Port Royal"
+    reward 368
+    speaker offer "Silas Rook"
+    speaker visit "Silas Rook"
+    speaker complete "Silas Rook"
+    to show
+        expression time >= 1520 and jobs >= 3 and visits('Redoubt') >= 1
+    on offer
+        conversation
+            `Silas Rook is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. A gunner has been badly burned in a powder room where damp kegs were stored beside the magazine.`
+            `"I am Silas Rook. I have spent years dealing with powder safety and accountability, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `"A gunner has been badly burned in a powder room where damp kegs were stored beside the magazine. The inspection book was signed after the inspection date, and the powder was moved to save space for a profitable cargo. I need you to carry a sealed packet from Redoubt to Port Royal, where a second witness can check it before anything is decided."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The shipmaster argues that no one can keep every vessel idle while a full inspection is made, especially when convoys are waiting. The inspection book was signed after the inspection date, and the powder was moved to save space for a profitable cargo. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Powder Room Ledger. Powder safety and accountability: A gunner has been badly burned in a powder room where damp kegs were stored beside the magazine."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The inspection book was signed after the inspection date, and the powder was moved to save space for a profitable cargo. A reply is prepared for Silas Rook, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Silas Rook checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed The Powder Room Ledger. A practical inspection schedule is funded and recorded, with emergency rules that cannot be waived by a single master."

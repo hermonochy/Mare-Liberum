@@ -1,0 +1,65 @@
+mission "The Winter Account"
+    category "side"
+    name "The Winter Account"
+    description "Seasonal relief and shared logistics: An early storm has trapped several small ports before their winter stores have arrived. Required route calls: Saint Brigid, then Port Royal."
+    source "Stormhaven"
+    destination "Saint Brigid"
+    objective route
+    waypoint "Saint Brigid" "Collect the rescue stores pledged by the chapel town."
+    waypoint "Port Royal" "Deliver the final convoy account to the relief committee."
+    reward 1022
+    speaker offer "Miriam Cole"
+    speaker visit "Miriam Cole"
+    speaker complete "Miriam Cole"
+    to show
+        expression mission('A Passage in Broken Seas') == "done" and since_mission('A Passage in Broken Seas') >= 150 and visits('Stormhaven') >= 1
+    on waypoint_2
+        conversation
+            `Port Royal: Deliver the final convoy account to the relief committee. The clerk signs the route book and sends the next instruction ahead.`
+
+    on waypoint_1
+        conversation
+            `Saint Brigid: Collect the rescue stores pledged by the chapel town. The clerk signs the route book and sends the next instruction ahead.`
+
+    on offer
+        conversation
+            `Miriam Cole has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
+            `"A tiered convoy fund pays for escorts according to need and publishes the risks before departure. Carry the final register to Saint Brigid. It must be signed there, where the people affected can see what has been agreed."`
+            `The route is ordered: Saint Brigid → Port Royal before the final call at Saint Brigid. Each stop is required; the harbourmaster will not accept a partial circuit.`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The largest port argues that risking a convoy could cost more than the stores are worth; the smaller settlements have no reserves to wait for calmer weather. The missing cargoes are safe in a sheltered roadstead, but the convoy leader refuses to sail without a full escort. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Winter Account. Seasonal relief and shared logistics: An early storm has trapped several small ports before their winter stores have arrived."
+    on visit
+        conversation
+            `The register is read aloud. A tiered convoy fund pays for escorts according to need and publishes the risks before departure. It is not a perfect answer, and the people who disagree are not asked to pretend otherwise. The important thing is that the obligations and the means of challenging them are now written in the same book.`
+    on complete
+        conversation
+            branch local
+                has "expansion_winter_convoy_choice_local"
+            branch shared
+                has "expansion_winter_convoy_choice_shared"
+            label local
+            `The route book now carries every required signature from Saint Brigid, Port Royal. At Saint Brigid, the final clerk checks the entries against the sealed manifest and confirms the full passage was completed. Miriam Cole receives the finished record, including the delays and objections noted along the way.`
+                log "The winter convoy story concluded with locally administered rules and published accounts."
+                goto closing
+            label shared
+                `"A common compact gives us a better chance of meeting the same standard from island to island," Miriam Cole says, "but it will only endure if the smaller ports can challenge it."`
+                log "The winter convoy story concluded with a shared compact and elected local representation."
+            label closing
+            `Miriam Cole closes the register and thanks you for carrying each version without treating the first account as the whole truth. There will be other disputes, but this one now has a record that can be questioned by the people it affects.`
+            action
+                set_flag "expansion_winter_convoy_concluded" true

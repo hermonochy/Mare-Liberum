@@ -1,0 +1,53 @@
+mission "A Quiet Fleet at Sea"
+    category "side"
+    name "A Quiet Fleet at Sea"
+    description "Privateers returning to lawful work: Former privateers have offered to escort coastal vessels, but merchants refuse to sail with men whose old colours are still feared."
+    source "Saint Brigid"
+    destination "Black Flag Anchorage"
+    reward 749
+    speaker offer "Captain Tomas Vale"
+    speaker visit "Captain Tomas Vale"
+    speaker complete "Captain Tomas Vale"
+    to show
+        expression mission('An Escort under Oath') == "done" and since_mission('An Escort under Oath') >= 150 and visits('Saint Brigid') >= 1
+    on offer
+        conversation
+            `Captain Tomas Vale has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
+            `"The crews are admitted under a public charter, independent witnesses and a route-by-route trial period. Carry the final register to Black Flag Anchorage. It must be signed there, where the people affected can see what has been agreed."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The harbour watch says a promise is not the same as proof and that admitting the crews may invite reprisals. Several of the crews have paid restitution and rescued survivors, while one former commander is suspected of keeping a private prize list. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted A Quiet Fleet at Sea. Privateers returning to lawful work: Former privateers have offered to escort coastal vessels, but merchants refuse to sail with men whose old colours are still feared."
+    on visit
+        conversation
+            `The register is read aloud. The crews are admitted under a public charter, independent witnesses and a route-by-route trial period. It is not a perfect answer, and the people who disagree are not asked to pretend otherwise. The important thing is that the obligations and the means of challenging them are now written in the same book.`
+    on complete
+        conversation
+            branch local
+                has "expansion_quiet_fleet_choice_local"
+            branch shared
+                has "expansion_quiet_fleet_choice_shared"
+            label local
+                `"The local course will be harder to coordinate," Captain Tomas Vale says, "but no harbour will be asked to obey a rule it did not help make. We will begin with the ports that have signed."`
+                log "The quiet fleet story concluded with locally administered rules and published accounts."
+                goto closing
+            label shared
+                `"A common compact gives us a better chance of meeting the same standard from island to island," Captain Tomas Vale says, "but it will only endure if the smaller ports can challenge it."`
+                log "The quiet fleet story concluded with a shared compact and elected local representation."
+            label closing
+            `Captain Tomas Vale closes the register and thanks you for carrying each version without treating the first account as the whole truth. There will be other disputes, but this one now has a record that can be questioned by the people it affects.`
+            action
+                set_flag "expansion_quiet_fleet_concluded" true

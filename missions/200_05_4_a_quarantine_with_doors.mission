@@ -1,0 +1,40 @@
+mission "A Quarantine with Doors"
+    category "side"
+    name "A Quarantine with Doors"
+    description "Medical response and quarantine: A fever has appeared aboard three vessels, and the harbour council has closed the inner anchorage without explaining what is known."
+    source "Port Royal"
+    destination "Saint Brigid"
+    reward 657
+    speaker offer "Doctor Amara Sol"
+    speaker visit "Doctor Amara Sol"
+    speaker complete "Doctor Amara Sol"
+    to show
+        expression mission('The Water Barge') == "done" and since_mission('The Water Barge') >= 150 and visits('Port Royal') >= 1
+    on offer
+        conversation
+            `A runner has arrived with news from Saint Brigid. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
+            `"A careless rumour may spread faster than the illness, but opening the harbour too soon could cost lives. We need the stores, witnesses and revised instructions at Saint Brigid before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The physician insists that separation is necessary while the cause is uncertain; the boatmen fear that quarantine will strand families without provisions. The first cases came from a crowded water barge, not from the island village that has been blamed. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted A Quarantine with Doors. Medical response and quarantine: A fever has appeared aboard three vessels, and the harbour council has closed the inner anchorage without explaining what is known."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The first cases came from a crowded water barge, not from the island village that has been blamed. A reply is prepared for Doctor Amara Sol, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Doctor Amara Sol checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed A Quarantine with Doors. A staffed shore station, fair supply schedule and clear release rules replace an indefinite cordon."

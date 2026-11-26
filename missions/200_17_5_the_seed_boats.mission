@@ -1,0 +1,53 @@
+mission "The Seed Boats"
+    category "side"
+    name "The Seed Boats"
+    description "Crop disease and seed conservation: A blight has spread through the island orchards, and merchants are buying healthy saplings before the growers can save them."
+    source "Puerto Cielo"
+    destination "Santa Isabela"
+    reward 918
+    speaker offer "Catalina Velez"
+    speaker visit "Catalina Velez"
+    speaker complete "Catalina Velez"
+    to show
+        expression mission('A Crate of Healthy Roots') == "done" and since_mission('A Crate of Healthy Roots') >= 150 and visits('Puerto Cielo') >= 1
+    on offer
+        conversation
+            `Catalina Velez has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
+            `"A seed exchange preserves local varieties while a clean-stock nursery keeps the productive imported strain under inspection. Carry the final register to Santa Isabela. It must be signed there, where the people affected can see what has been agreed."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The nursery owner argues that the new variety produces more fruit and that stopping trade will ruin growers already in debt. The disease follows one imported rootstock distributed by a single nursery, while several older local varieties remain resistant. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Seed Boats. Crop disease and seed conservation: A blight has spread through the island orchards, and merchants are buying healthy saplings before the growers can save them."
+    on visit
+        conversation
+            `The register is read aloud. A seed exchange preserves local varieties while a clean-stock nursery keeps the productive imported strain under inspection. It is not a perfect answer, and the people who disagree are not asked to pretend otherwise. The important thing is that the obligations and the means of challenging them are now written in the same book.`
+    on complete
+        conversation
+            branch local
+                has "expansion_orchard_fleet_choice_local"
+            branch shared
+                has "expansion_orchard_fleet_choice_shared"
+            label local
+                `"The local course will be harder to coordinate," Catalina Velez says, "but no harbour will be asked to obey a rule it did not help make. We will begin with the ports that have signed."`
+                log "The orchard fleet story concluded with locally administered rules and published accounts."
+                goto closing
+            label shared
+                `"A common compact gives us a better chance of meeting the same standard from island to island," Catalina Velez says, "but it will only endure if the smaller ports can challenge it."`
+                log "The orchard fleet story concluded with a shared compact and elected local representation."
+            label closing
+            `Catalina Velez closes the register and thanks you for carrying each version without treating the first account as the whole truth. There will be other disputes, but this one now has a record that can be questioned by the people it affects.`
+            action
+                set_flag "expansion_orchard_fleet_concluded" true

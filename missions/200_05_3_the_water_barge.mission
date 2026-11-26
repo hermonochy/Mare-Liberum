@@ -1,0 +1,52 @@
+mission "The Water Barge"
+    category "side"
+    name "The Water Barge"
+    description "Medical response and quarantine: A fever has appeared aboard three vessels, and the harbour council has closed the inner anchorage without explaining what is known."
+    source "Mermaid's Rest"
+    destination "Port Royal"
+    reward 552
+    speaker offer "Doctor Amara Sol"
+    speaker visit "Doctor Amara Sol"
+    speaker complete "Doctor Amara Sol"
+    to show
+        expression mission('A Bell at the Outer Anchorage') == "done" and since_mission('A Bell at the Outer Anchorage') >= 150 and visits('Mermaid\'s Rest') >= 1
+    on offer
+        conversation
+            `Doctor Amara Sol has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
+            `"The physician insists that separation is necessary while the cause is uncertain; the boatmen fear that quarantine will strand families without provisions. A careless rumour may spread faster than the illness, but opening the harbour too soon could cost lives. I want you to carry our proposed terms to Port Royal and return with an answer that both sides can read."`
+            choice
+                `Keep the arrangement local, with each harbour deciding its own rules.`
+                    action
+                        set_flag "expansion_fever_line_choice_local" true
+                        set_flag "expansion_fever_line_choice_shared" false
+                    `"That gives the smaller ports more control, though they will have to fund and administer the work themselves," Doctor Amara Sol says. "I will put the proposal in writing."`
+                    accept
+                `Create a shared compact, with common standards and pooled resources.`
+                    action
+                        set_flag "expansion_fever_line_choice_shared" true
+                        set_flag "expansion_fever_line_choice_local" false
+                    `"A common rule can protect everyone, provided every harbour has a voice in it," Doctor Amara Sol replies. "I will insist on that safeguard."`
+                    accept
+                `I need more time before choosing.`
+                    close
+    on accept
+        log "Accepted The Water Barge. Medical response and quarantine: A fever has appeared aboard three vessels, and the harbour council has closed the inner anchorage without explaining what is known."
+    on visit
+        conversation
+            `At Port Royal, the two delegations read the proposal aloud. One asks who will pay for the work; the other asks who will be allowed to change the rules later. Neither objection is dismissed.`
+            choice
+                `Keep the local arrangement, but publish its accounts.`
+                    action
+                        set_flag "expansion_fever_line_choice_local" true
+                        set_flag "expansion_fever_line_choice_shared" false
+                    close
+                `Use a shared compact, with elected port representatives.`
+                    action
+                        set_flag "expansion_fever_line_choice_shared" true
+                        set_flag "expansion_fever_line_choice_local" false
+                    close
+    on complete
+        conversation
+            `Doctor Amara Sol checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed The Water Barge. A staffed shore station, fair supply schedule and clear release rules replace an indefinite cordon."

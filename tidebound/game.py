@@ -450,7 +450,7 @@ class Game(
         frame_dt = max(0.0, float(frame_dt))
         if self.menu_mode == "game_over":
             self.update(frame_dt)
-        elif not self.menu_mode and not getattr(self, "save_dialog_open", False):
+        elif not self.menu_mode and not getattr(self, "save_dialog_open", False) and not self.docked_port and not self.conversation:
             remaining_real = frame_dt
             while remaining_real > 1e-9:
                 auto_combat_slowdown = bool(getattr(self, "auto_slowdown_under_attack", True))

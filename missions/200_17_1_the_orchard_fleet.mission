@@ -1,0 +1,40 @@
+mission "The Orchard Fleet"
+    category "side"
+    name "The Orchard Fleet"
+    description "Crop disease and seed conservation: A blight has spread through the island orchards, and merchants are buying healthy saplings before the growers can save them."
+    source "Santa Isabela"
+    destination "Nueva Esperanza"
+    reward 498
+    speaker offer "Catalina Velez"
+    speaker visit "Catalina Velez"
+    speaker complete "Catalina Velez"
+    to show
+        expression mission('The Governor\'s Ledger') == "done" and time >= 11080 and jobs >= 9 and visits('Santa Isabela') >= 1
+    on offer
+        conversation
+            `Catalina Velez is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. A blight has spread through the island orchards, and merchants are buying healthy saplings before the growers can save them.`
+            `"I am Catalina Velez. I have spent years dealing with crop disease and seed conservation, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `"A blight has spread through the island orchards, and merchants are buying healthy saplings before the growers can save them. The disease follows one imported rootstock distributed by a single nursery, while several older local varieties remain resistant. I need you to carry a sealed packet from Santa Isabela to Nueva Esperanza, where a second witness can check it before anything is decided."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The nursery owner argues that the new variety produces more fruit and that stopping trade will ruin growers already in debt. The disease follows one imported rootstock distributed by a single nursery, while several older local varieties remain resistant. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Orchard Fleet. Crop disease and seed conservation: A blight has spread through the island orchards, and merchants are buying healthy saplings before the growers can save them."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The disease follows one imported rootstock distributed by a single nursery, while several older local varieties remain resistant. A reply is prepared for Catalina Velez, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Catalina Velez checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed The Orchard Fleet. A seed exchange preserves local varieties while a clean-stock nursery keeps the productive imported strain under inspection."

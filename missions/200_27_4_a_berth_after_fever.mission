@@ -1,0 +1,48 @@
+mission "A Berth after Fever"
+    category "side"
+    name "A Berth after Fever"
+    description "Medical refuge and long-term care: An old quarantine hulk has been left at anchor after its patients recovered, but several former patients have nowhere else to go. Combat objective: The salvage vessel is stopped before it can seize the quarantine hulk. The former patients can remain aboard while the harbour council arranges permanent shelter."
+    source "Saint Brigid"
+    destination "Mermaid's Rest"
+    objective kills 1
+    battlefield "The Outer Anchorage" 12850 8900
+    enemy "The Black Quill"
+    reward 943
+    speaker offer "Doctor Imani Bell"
+    speaker visit "Doctor Imani Bell"
+    speaker complete "Doctor Imani Bell"
+    to show
+        expression mission('The Water in the Tanks') == "done" and since_mission('The Water in the Tanks') >= 150 and visits('Saint Brigid') >= 1
+    on kill
+        conversation
+            `The marked target is down. A privateer has come to take the quarantine hulk as salvage. The people aboard have recovered from fever, but they have nowhere else to go. The remaining work is to return with your report and the names from the target vessel.`
+
+    on offer
+        conversation
+            `A runner has arrived with news from Mermaid's Rest. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
+            `"The settlement must separate medical quarantine from poverty and decide what obligations remain after an illness ends. We need the stores, witnesses and revised instructions at Mermaid's Rest before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
+            `A privateer has come to take the quarantine hulk as salvage. The people aboard have recovered from fever, but they have nowhere else to go. The marked vessel or vessels must be stopped before you return to the destination for your debrief.`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The harbour council insists the vessel must leave before it becomes a permanent burden; the physician says sending healthy people back to the street is not a public-health plan. The hulk is structurally safe enough for temporary shelter, though its water tanks and ventilation need repair. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted A Berth after Fever. Medical refuge and long-term care: An old quarantine hulk has been left at anchor after its patients recovered, but several former patients have nowhere else to go."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The hulk is structurally safe enough for temporary shelter, though its water tanks and ventilation need repair. A reply is prepared for Doctor Imani Bell, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `The salvage vessel is stopped before it can seize the quarantine hulk. The former patients can remain aboard while the harbour council arranges permanent shelter.`
+            log "Completed A Berth after Fever. The hulk becomes a temporary convalescent station with a review date, a supply fund and a route back to ordinary housing."

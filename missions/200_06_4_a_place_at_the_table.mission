@@ -1,0 +1,47 @@
+mission "A Place at the Table"
+    category "side"
+    name "A Place at the Table"
+    description "Refugees and resettlement: A storm has driven families from three cays into a port already short of rooms, water and work. Required route calls: Port Azure."
+    source "Nueva Esperanza"
+    destination "Stormhaven"
+    objective route
+    waypoint "Port Azure" "Collect the shelter stores pledged by the chandlers."
+    reward 670
+    speaker offer "Nerea Solano"
+    speaker visit "Nerea Solano"
+    speaker complete "Nerea Solano"
+    to show
+        expression mission('The Empty House Register') == "done" and since_mission('The Empty House Register') >= 150 and visits('Nueva Esperanza') >= 1
+    on waypoint_1
+        conversation
+            `Port Azure: Collect the shelter stores pledged by the chandlers. The clerk signs the route book and sends the next instruction ahead.`
+
+    on offer
+        conversation
+            `A runner has arrived with news from Stormhaven. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
+            `"The displaced families need more than a night under sailcloth, but the host port cannot carry the entire burden alone. We need the stores, witnesses and revised instructions at Stormhaven before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
+            `The route is ordered: Port Azure before the final call at Stormhaven. Each stop is required; the harbourmaster will not accept a partial circuit.`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The council fears that promising permanent shelter will exhaust the town’s stores and draw more boats than it can support. The harbour register lists only adult men, leaving women, children and unregistered labourers absent from the relief totals. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted A Place at the Table. Refugees and resettlement: A storm has driven families from three cays into a port already short of rooms, water and work."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The harbour register lists only adult men, leaving women, children and unregistered labourers absent from the relief totals. A reply is prepared for Nerea Solano, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `The route book now carries every required signature from Port Azure. At Stormhaven, the final clerk checks the entries against the sealed manifest and confirms the full passage was completed. Nerea Solano receives the finished record, including the delays and objections noted along the way.`
+            log "Completed A Place at the Table. Temporary shelter becomes a shared resettlement plan with named households, work guarantees and contributions from nearby ports."

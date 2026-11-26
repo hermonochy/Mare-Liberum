@@ -1,0 +1,53 @@
+mission "Many Shores, One Harbour"
+    category "side"
+    name "Many Shores, One Harbour"
+    description "Culture and exchange: A festival of songs and stories has been cancelled after rival guilds argued over whose traditions may be performed in the main square."
+    source "Santa Isabela"
+    destination "Port de Lune"
+    reward 814
+    speaker offer "Inés Duarte"
+    speaker visit "Inés Duarte"
+    speaker complete "Inés Duarte"
+    to show
+        expression mission('The Lantern Rehearsal') == "done" and since_mission('The Lantern Rehearsal') >= 150 and visits('Santa Isabela') >= 1
+    on offer
+        conversation
+            `Inés Duarte has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
+            `"The festival is rebuilt around shared hosting, named contributors and performances chosen by the communities themselves. Carry the final register to Port de Lune. It must be signed there, where the people affected can see what has been agreed."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The organisers fear the event will become a political demonstration; performers fear their language and history will be reduced to decoration. The old programme was written by a clerk who grouped several distinct island communities under one name. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted Many Shores, One Harbour. Culture and exchange: A festival of songs and stories has been cancelled after rival guilds argued over whose traditions may be performed in the main square."
+    on visit
+        conversation
+            `The register is read aloud. The festival is rebuilt around shared hosting, named contributors and performances chosen by the communities themselves. It is not a perfect answer, and the people who disagree are not asked to pretend otherwise. The important thing is that the obligations and the means of challenging them are now written in the same book.`
+    on complete
+        conversation
+            branch local
+                has "expansion_many_shores_choice_local"
+            branch shared
+                has "expansion_many_shores_choice_shared"
+            label local
+                `"The local course will be harder to coordinate," Inés Duarte says, "but no harbour will be asked to obey a rule it did not help make. We will begin with the ports that have signed."`
+                log "The many shores story concluded with locally administered rules and published accounts."
+                goto closing
+            label shared
+                `"A common compact gives us a better chance of meeting the same standard from island to island," Inés Duarte says, "but it will only endure if the smaller ports can challenge it."`
+                log "The many shores story concluded with a shared compact and elected local representation."
+            label closing
+            `Inés Duarte closes the register and thanks you for carrying each version without treating the first account as the whole truth. There will be other disputes, but this one now has a record that can be questioned by the people it affects.`
+            action
+                set_flag "expansion_many_shores_concluded" true

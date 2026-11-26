@@ -1,0 +1,53 @@
+mission "A Letter with No Name"
+    category "side"
+    name "A Letter with No Name"
+    description "A printer has received a letter addressed only to “the person who remembers the western crossing”. Salvage objective: The old fishing ketch’s logbook and crew papers are brought up from the wreck. The names are copied carefully and checked against the printer’s letter before any family is contacted."
+    source "Tortuga"
+    destination "Port Azure"
+    objective salvage "old_hope"
+    reward 257
+    speaker offer "Nell Pike"
+    speaker visit "Nell Pike"
+    speaker complete "Nell Pike"
+    to show
+        expression time >= 910 and jobs >= 1 and visits('Tortuga') >= 1
+    on offer
+        conversation
+            `Nell Pike catches you near the harbour office and asks whether you can spare a passage.`
+            `"A printer has received a letter addressed only to “the person who remembers the western crossing”. The paper bears a salt stain matching a wreck report from a ship officially declared lost five years ago."`
+            `"The letter contains no treasure map, only the names of survivors who were never entered on the public roll. The matter is small enough for one ship, but it should be handled carefully."`
+            `Locate the old fishing ketch and inspect the surviving crew papers for the missing names. The chart marker will lead you to the wreck; both surface and deep salvage are required.`
+            choice
+                `I will take the job.`
+                    accept
+                `What happens if I choose the other course?`
+                    goto alternative
+                `I cannot take this on just now.`
+                    close
+            label alternative
+                `"Carry the names to the families, or leave the letter with the harbour archive. I can accept either answer, but I would rather you understood what each one means."`
+                choice
+                    `I will proceed as you first asked.`
+                        accept
+                    `I will take the alternative course.`
+                        action
+                            set_flag "one_shot_a_letter_with_no_name_alternate" true
+                        accept
+    on accept
+        log "Accepted A Letter with No Name. A printer has received a letter addressed only to “the person who remembers the western crossing”."
+    on visit
+        conversation
+            `The paper bears a salt stain matching a wreck report from a ship officially declared lost five years ago. The person at Port Azure reads the message and asks you to stay while the matter is checked.`
+            `"The letter contains no treasure map, only the names of survivors who were never entered on the public roll. We can settle this without pretending there was never a disagreement."`
+    on complete
+        conversation
+            `The old fishing ketch’s logbook and crew papers are brought up from the wreck. The names are copied carefully and checked against the printer’s letter before any family is contacted.`
+            branch alternative
+                has "one_shot_a_letter_with_no_name_alternate"
+            `Carry the names to the families, or leave the letter with the harbour archive. The alternative arrangement is entered into the harbour book, and the people affected are told exactly what was agreed.`
+            goto finished
+            label alternative
+                `You chose the less direct course. The paper bears a salt stain matching a wreck report from a ship officially declared lost five years ago. Nell Pike confirms that the compromise has been accepted, though it will take another season to see whether it works.`
+            label finished
+            `Nell Pike thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            log "Completed A Letter with No Name. Carry the names to the families, or leave the letter with the harbour archive."

@@ -1,0 +1,48 @@
+mission "The Rescue Mark"
+    category "side"
+    name "The Rescue Mark"
+    description "Rescue, neutrality and maritime law: A neutral rescue vessel has been seized by one faction after it carried wounded sailors from both sides of a skirmish. Combat objective: The raider is stopped before it can board the neutral rescue launch. Its dispatch confirms that the launch was pursued for carrying wounded sailors from both sides."
+    source "Port Royal"
+    destination "Free Sailors' Haven"
+    objective kills 1
+    battlefield "The Lantern Refuge" 16600 2600
+    enemy "The Pursuer"
+    reward 878
+    speaker offer "Elena Marr"
+    speaker visit "Elena Marr"
+    speaker complete "Elena Marr"
+    to show
+        expression mission('The Sealed Dispatch') == "done" and since_mission('The Sealed Dispatch') >= 150 and visits('Port Royal') >= 1
+    on kill
+        conversation
+            `The marked target is down. A raider is closing on the neutral rescue launch. The patrol insists it is looking for a dispatch, but the launch has only wounded sailors aboard. The remaining work is to return with your report and the names from the target vessel.`
+
+    on offer
+        conversation
+            `A runner has arrived with news from Free Sailors' Haven. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
+            `"If rescue craft can be treated as enemy prizes, crews will hesitate to save anyone in disputed waters. We need the stores, witnesses and revised instructions at Free Sailors' Haven before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
+            `A raider is closing on the neutral rescue launch. The patrol insists it is looking for a dispatch, but the launch has only wounded sailors aboard. The marked vessel or vessels must be stopped before you return to the destination for your debrief.`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The patrol says the vessel may have transported intelligence; the rescuers argue that medical aid cannot be conditional on a person’s uniform. The captain kept a careful log and treated every survivor, but one rescued officer carried a sealed dispatch that the patrol now wants. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Rescue Mark. Rescue, neutrality and maritime law: A neutral rescue vessel has been seized by one faction after it carried wounded sailors from both sides of a skirmish."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The captain kept a careful log and treated every survivor, but one rescued officer carried a sealed dispatch that the patrol now wants. A reply is prepared for Elena Marr, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `The raider is stopped before it can board the neutral rescue launch. Its dispatch confirms that the launch was pursued for carrying wounded sailors from both sides.`
+            log "Completed The Rescue Mark. A marked neutral rescue service is recognised with inspection rules that protect medical work and prevent concealed military cargo."

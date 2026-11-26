@@ -1,0 +1,47 @@
+mission "The Water Measure"
+    category "side"
+    name "The Water Measure"
+    description "Public water networks: The cisterns at Puerto Cielo are full, but water is not reaching the upper streets and the lower quarter is being blamed for waste. Required route calls: Nueva Esperanza."
+    source "Puerto Cielo"
+    destination "Port Royal"
+    objective route
+    waypoint "Nueva Esperanza" "Collect the calibrated brass water gauges."
+    reward 852
+    speaker offer "Rafael Ortiz"
+    speaker visit "Rafael Ortiz"
+    speaker complete "Rafael Ortiz"
+    to show
+        expression mission('A Pipe behind the Wall') == "done" and since_mission('A Pipe behind the Wall') >= 150 and visits('Puerto Cielo') >= 1
+    on waypoint_1
+        conversation
+            `Nueva Esperanza: Collect the calibrated brass water gauges. The clerk signs the route book and sends the next instruction ahead.`
+
+    on offer
+        conversation
+            `A runner has arrived with news from Port Royal. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
+            `"A water network is only public if its flow can be measured and no household can quietly divert the supply. We need the stores, witnesses and revised instructions at Port Royal before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
+            `The route is ordered: Nueva Esperanza before the final call at Port Royal. Each stop is required; the harbourmaster will not accept a partial circuit.`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The warehouse owner says the pipe protects stored food and medicine; residents say a private connection should not take precedence over drinking water. A private pipe was connected to the main channel before the public taps, and the pressure loss is greatest at the old stone junction. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Water Measure. Public water networks: The cisterns at Puerto Cielo are full, but water is not reaching the upper streets and the lower quarter is being blamed for waste."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. A private pipe was connected to the main channel before the public taps, and the pressure loss is greatest at the old stone junction. A reply is prepared for Rafael Ortiz, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `The route book now carries every required signature from Nueva Esperanza. At Port Royal, the final clerk checks the entries against the sealed manifest and confirms the full passage was completed. Rafael Ortiz receives the finished record, including the delays and objections noted along the way.`
+            log "Completed The Water Measure. A metered branch is retained for essential stores while the public supply receives priority and independent readings."

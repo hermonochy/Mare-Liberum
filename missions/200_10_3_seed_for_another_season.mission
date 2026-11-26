@@ -1,0 +1,52 @@
+mission "Seed for Another Season"
+    category "side"
+    name "Seed for Another Season"
+    description "Food reserves and scarcity: A warehouse of grain is being held back while the island market price climbs beyond what ordinary families can pay."
+    source "Havana"
+    destination "Sugarhook"
+    reward 617
+    speaker offer "Elias Mendez"
+    speaker visit "Elias Mendez"
+    speaker complete "Elias Mendez"
+    to show
+        expression mission('The Grain behind the Lock') == "done" and since_mission('The Grain behind the Lock') >= 150 and visits('Havana') >= 1
+    on offer
+        conversation
+            `Elias Mendez has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
+            `"The merchant says releasing every sack now will leave the island hungry in six months; the market sellers say the poor cannot eat a future harvest. The port must decide how to protect both immediate hunger and the next season’s food supply. I want you to carry our proposed terms to Sugarhook and return with an answer that both sides can read."`
+            choice
+                `Keep the arrangement local, with each harbour deciding its own rules.`
+                    action
+                        set_flag "expansion_long_table_choice_local" true
+                        set_flag "expansion_long_table_choice_shared" false
+                    `"That gives the smaller ports more control, though they will have to fund and administer the work themselves," Elias Mendez says. "I will put the proposal in writing."`
+                    accept
+                `Create a shared compact, with common standards and pooled resources.`
+                    action
+                        set_flag "expansion_long_table_choice_shared" true
+                        set_flag "expansion_long_table_choice_local" false
+                    `"A common rule can protect everyone, provided every harbour has a voice in it," Elias Mendez replies. "I will insist on that safeguard."`
+                    accept
+                `I need more time before choosing.`
+                    close
+    on accept
+        log "Accepted Seed for Another Season. Food reserves and scarcity: A warehouse of grain is being held back while the island market price climbs beyond what ordinary families can pay."
+    on visit
+        conversation
+            `At Sugarhook, the two delegations read the proposal aloud. One asks who will pay for the work; the other asks who will be allowed to change the rules later. Neither objection is dismissed.`
+            choice
+                `Keep the local arrangement, but publish its accounts.`
+                    action
+                        set_flag "expansion_long_table_choice_local" true
+                        set_flag "expansion_long_table_choice_shared" false
+                    close
+                `Use a shared compact, with elected port representatives.`
+                    action
+                        set_flag "expansion_long_table_choice_shared" true
+                        set_flag "expansion_long_table_choice_local" false
+                    close
+    on complete
+        conversation
+            `Elias Mendez checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed Seed for Another Season. A visible reserve separates seed, emergency and market grain, with contributions shared among the largest traders."

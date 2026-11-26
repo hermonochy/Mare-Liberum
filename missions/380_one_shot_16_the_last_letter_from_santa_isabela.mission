@@ -1,0 +1,57 @@
+mission "The Last Letter from Santa Isabela"
+    category "side"
+    name "The Last Letter from Santa Isabela"
+    description "A widow asks you to carry the final letter of an orchard keeper who died during the blight. Required route calls: Havana."
+    source "Santa Isabela"
+    destination "Nueva Esperanza"
+    objective route
+    waypoint "Havana" "Have the seed name entered in the growers’ register."
+    reward 479
+    speaker offer "Catalina Velez"
+    speaker visit "Catalina Velez"
+    speaker complete "Catalina Velez"
+    to show
+        expression time >= 3850 and jobs >= 4 and visits('Santa Isabela') >= 1
+    on waypoint_1
+        conversation
+            `Havana: Have the seed name entered in the growers’ register. The clerk signs the route book and sends the next instruction ahead.`
+
+    on offer
+        conversation
+            `Catalina Velez catches you near the harbour office and asks whether you can spare a passage.`
+            `"A widow asks you to carry the final letter of an orchard keeper who died during the blight. The letter names a seed variety that survived the disease but was never catalogued."`
+            `"The widow fears the name will be used by a nursery to claim ownership of the seed. The matter is small enough for one ship, but it should be handled carefully."`
+            `The route is ordered: Havana before the final call at Nueva Esperanza. Each stop is required; the harbourmaster will not accept a partial circuit.`
+            choice
+                `I will take the job.`
+                    accept
+                `What happens if I choose the other course?`
+                    goto alternative
+                `I cannot take this on just now.`
+                    close
+            label alternative
+                `"Share the location with the growers’ circle, or keep it within the family until the next planting. I can accept either answer, but I would rather you understood what each one means."`
+                choice
+                    `I will proceed as you first asked.`
+                        accept
+                    `I will take the alternative course.`
+                        action
+                            set_flag "one_shot_the_last_letter_from_santa_isabela_alternate" true
+                        accept
+    on accept
+        log "Accepted The Last Letter from Santa Isabela. A widow asks you to carry the final letter of an orchard keeper who died during the blight."
+    on visit
+        conversation
+            `The letter names a seed variety that survived the disease but was never catalogued. The person at Nueva Esperanza reads the message and asks you to stay while the matter is checked.`
+            `"The widow fears the name will be used by a nursery to claim ownership of the seed. We can settle this without pretending there was never a disagreement."`
+    on complete
+        conversation
+            branch alternative
+                has "one_shot_the_last_letter_from_santa_isabela_alternate"
+            `The route book now carries every required signature from Havana. At Nueva Esperanza, the final clerk checks the entries against the sealed manifest and confirms the full passage was completed. Catalina Velez receives the finished record, including the delays and objections noted along the way.`
+            goto finished
+            label alternative
+                `You chose the less direct course. The letter names a seed variety that survived the disease but was never catalogued. Catalina Velez confirms that the compromise has been accepted, though it will take another season to see whether it works.`
+            label finished
+            `Catalina Velez thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            log "Completed The Last Letter from Santa Isabela. Share the location with the growers’ circle, or keep it within the family until the next planting."

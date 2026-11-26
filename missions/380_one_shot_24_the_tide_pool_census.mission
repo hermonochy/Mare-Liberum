@@ -1,0 +1,50 @@
+mission "The Tide Pool Census"
+    category "side"
+    name "The Tide Pool Census"
+    description "A naturalist wants a passage to count the creatures in a chain of tide pools before the spring tides."
+    source "Bellweather Cay"
+    destination "San Telmo"
+    reward 479
+    speaker offer "Marisol Vega"
+    speaker visit "Marisol Vega"
+    speaker complete "Marisol Vega"
+    to show
+        expression time >= 5530 and jobs >= 5 and visits('Bellweather Cay') >= 1
+    on offer
+        conversation
+            `Marisol Vega catches you near the harbour office and asks whether you can spare a passage.`
+            `"A naturalist wants a passage to count the creatures in a chain of tide pools before the spring tides. The census will help distinguish a natural seasonal decline from damage caused by anchors and waste."`
+            `"Fishers worry that the data will be used to close their safest landing beach. The matter is small enough for one ship, but it should be handled carefully."`
+            choice
+                `I will take the job.`
+                    accept
+                `What happens if I choose the other course?`
+                    goto alternative
+                `I cannot take this on just now.`
+                    close
+            label alternative
+                `"Deliver the notes to the naturalist, or insist that the fishing crews receive the same report. I can accept either answer, but I would rather you understood what each one means."`
+                choice
+                    `I will proceed as you first asked.`
+                        accept
+                    `I will take the alternative course.`
+                        action
+                            set_flag "one_shot_the_tide_pool_census_alternate" true
+                        accept
+    on accept
+        log "Accepted The Tide Pool Census. A naturalist wants a passage to count the creatures in a chain of tide pools before the spring tides."
+    on visit
+        conversation
+            `The census will help distinguish a natural seasonal decline from damage caused by anchors and waste. The person at San Telmo reads the message and asks you to stay while the matter is checked.`
+            `"Fishers worry that the data will be used to close their safest landing beach. We can settle this without pretending there was never a disagreement."`
+    on complete
+        conversation
+            branch alternative
+                has "one_shot_the_tide_pool_census_alternate"
+            `Deliver the notes to the naturalist, or insist that the fishing crews receive the same report. The alternative arrangement is entered into the harbour book, and the people affected are told exactly what was agreed.`
+            goto finished
+            label alternative
+                `You chose the less direct course. The census will help distinguish a natural seasonal decline from damage caused by anchors and waste. Marisol Vega confirms that the compromise has been accepted, though it will take another season to see whether it works.`
+            label finished
+            `Marisol Vega thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            log "Completed The Tide Pool Census. Deliver the notes to the naturalist, or insist that the fishing crews receive the same report."

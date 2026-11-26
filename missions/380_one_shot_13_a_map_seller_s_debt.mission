@@ -1,0 +1,50 @@
+mission "A Map Seller’s Debt"
+    category "side"
+    name "A Map Seller’s Debt"
+    description "A map seller asks for help recovering a debt from a captain who has returned to port without his purse."
+    source "King's Sounding"
+    destination "Tortuga"
+    reward 368
+    speaker offer "Isabel Quill"
+    speaker visit "Isabel Quill"
+    speaker complete "Isabel Quill"
+    to show
+        expression time >= 3220 and jobs >= 3 and visits('King\'s Sounding') >= 1
+    on offer
+        conversation
+            `Isabel Quill catches you near the harbour office and asks whether you can spare a passage.`
+            `"A map seller asks for help recovering a debt from a captain who has returned to port without his purse. The captain lost his ship in a storm and has been paying the debt in repairs and pilot work."`
+            `"The map seller needs money for paper, but does not want the captain jailed. The matter is small enough for one ship, but it should be handled carefully."`
+            choice
+                `I will take the job.`
+                    accept
+                `What happens if I choose the other course?`
+                    goto alternative
+                `I cannot take this on just now.`
+                    close
+            label alternative
+                `"Arrange a written repayment in work, or return with a partial payment from the captain’s crew. I can accept either answer, but I would rather you understood what each one means."`
+                choice
+                    `I will proceed as you first asked.`
+                        accept
+                    `I will take the alternative course.`
+                        action
+                            set_flag "one_shot_a_map_seller_s_debt_alternate" true
+                        accept
+    on accept
+        log "Accepted A Map Seller’s Debt. A map seller asks for help recovering a debt from a captain who has returned to port without his purse."
+    on visit
+        conversation
+            `The captain lost his ship in a storm and has been paying the debt in repairs and pilot work. The person at Tortuga reads the message and asks you to stay while the matter is checked.`
+            `"The map seller needs money for paper, but does not want the captain jailed. We can settle this without pretending there was never a disagreement."`
+    on complete
+        conversation
+            branch alternative
+                has "one_shot_a_map_seller_s_debt_alternate"
+            `Arrange a written repayment in work, or return with a partial payment from the captain’s crew. The alternative arrangement is entered into the harbour book, and the people affected are told exactly what was agreed.`
+            goto finished
+            label alternative
+                `You chose the less direct course. The captain lost his ship in a storm and has been paying the debt in repairs and pilot work. Isabel Quill confirms that the compromise has been accepted, though it will take another season to see whether it works.`
+            label finished
+            `Isabel Quill thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            log "Completed A Map Seller’s Debt. Arrange a written repayment in work, or return with a partial payment from the captain’s crew."

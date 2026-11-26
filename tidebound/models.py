@@ -2,6 +2,7 @@ from .ship_fittings import default_ship_customisation
 from .ship_quality import default_ship_quality
 
 from dataclasses import dataclass, field
+import hashlib
 
 
 @dataclass
@@ -15,6 +16,18 @@ class Port:
     description: str
     region: str = "Old Caribbean"
     faction: str = "Independent"
+    cannon_count: int = 0
+
+    def __post_init__(self):
+        try:
+            count = int(self.cannon_count)
+        except (TypeError, ValueError):
+            count = 0
+        if not 5 <= count <= 15:
+            stable_value = int.from_bytes(hashlib.blake2s(self.name.encode("utf-8"), digest_size=4).digest(), "big")
+            self.cannon_count = 5 + stable_value % 11
+        else:
+            self.cannon_count = count
 
 @dataclass
 class Reef:

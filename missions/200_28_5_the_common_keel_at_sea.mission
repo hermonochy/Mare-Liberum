@@ -1,0 +1,65 @@
+mission "The Common Keel at Sea"
+    category "side"
+    name "The Common Keel at Sea"
+    description "Shared convoy command: Several ports have funded a common escort, but each insists that its own captain should command the fleet. Required route calls: Port Azure, then Havana."
+    source "San Telmo"
+    destination "Port Royal"
+    objective route
+    waypoint "Port Azure" "Collect the eastern patrol orders."
+    waypoint "Havana" "Carry the amended convoy mandate to the final assembly."
+    reward 1061
+    speaker offer "Commodore Anne Voss"
+    speaker visit "Commodore Anne Voss"
+    speaker complete "Commodore Anne Voss"
+    to show
+        expression mission('A Fleet by Agreement') == "done" and since_mission('A Fleet by Agreement') >= 150 and visits('San Telmo') >= 1
+    on waypoint_2
+        conversation
+            `Havana: Carry the amended convoy mandate to the final assembly. The clerk signs the route book and sends the next instruction ahead.`
+
+    on waypoint_1
+        conversation
+            `Port Azure: Collect the eastern patrol orders. The clerk signs the route book and sends the next instruction ahead.`
+
+    on offer
+        conversation
+            `Commodore Anne Voss has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
+            `"The convoy appoints a commander for each voyage under a rotating council mandate and a published after-action report. Carry the final register to Port Royal. It must be signed there, where the people affected can see what has been agreed."`
+            `The route is ordered: Port Azure → Havana before the final call at Port Royal. Each stop is required; the harbourmaster will not accept a partial circuit.`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The largest contributors say command should follow financial responsibility; smaller ports fear that a common fleet will become an instrument of the richest harbour. The previous convoy failed because orders were issued from three flagships and none had authority to change the route during a squall. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Common Keel at Sea. Shared convoy command: Several ports have funded a common escort, but each insists that its own captain should command the fleet."
+    on visit
+        conversation
+            `The register is read aloud. The convoy appoints a commander for each voyage under a rotating council mandate and a published after-action report. It is not a perfect answer, and the people who disagree are not asked to pretend otherwise. The important thing is that the obligations and the means of challenging them are now written in the same book.`
+    on complete
+        conversation
+            branch local
+                has "expansion_common_keel_choice_local"
+            branch shared
+                has "expansion_common_keel_choice_shared"
+            label local
+            `The route book now carries every required signature from Port Azure, Havana. At Port Royal, the final clerk checks the entries against the sealed manifest and confirms the full passage was completed. Commodore Anne Voss receives the finished record, including the delays and objections noted along the way.`
+                log "The common keel story concluded with locally administered rules and published accounts."
+                goto closing
+            label shared
+                `"A common compact gives us a better chance of meeting the same standard from island to island," Commodore Anne Voss says, "but it will only endure if the smaller ports can challenge it."`
+                log "The common keel story concluded with a shared compact and elected local representation."
+            label closing
+            `Commodore Anne Voss closes the register and thanks you for carrying each version without treating the first account as the whole truth. There will be other disputes, but this one now has a record that can be questioned by the people it affects.`
+            action
+                set_flag "expansion_common_keel_concluded" true

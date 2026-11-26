@@ -1,0 +1,53 @@
+mission "A Refuge for Every Sailor"
+    category "side"
+    name "A Refuge for Every Sailor"
+    description "Pilgrimage and religious tolerance: A seasonal pilgrimage has been stopped after rival congregations disputed the use of a small island chapel."
+    source "Saint Brigid"
+    destination "Mermaid's Rest"
+    reward 944
+    speaker offer "Sister Lucía"
+    speaker visit "Sister Lucía"
+    speaker complete "Sister Lucía"
+    to show
+        expression mission('The Quiet Landing') == "done" and since_mission('The Quiet Landing') >= 150 and visits('Saint Brigid') >= 1
+    on offer
+        conversation
+            `Sister Lucía has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
+            `"The chapel is placed under a rotating caretaker trust and the crossing receives a neutral harbour escort. Carry the final register to Mermaid's Rest. It must be signed there, where the people affected can see what has been agreed."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The port guard argues that competing processions could lead to violence; the pilgrims say denying passage makes peaceful worship impossible. The chapel was built as a refuge for sailors of several traditions, but its later deeds name only the wealthiest donor. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted A Refuge for Every Sailor. Pilgrimage and religious tolerance: A seasonal pilgrimage has been stopped after rival congregations disputed the use of a small island chapel."
+    on visit
+        conversation
+            `The register is read aloud. The chapel is placed under a rotating caretaker trust and the crossing receives a neutral harbour escort. It is not a perfect answer, and the people who disagree are not asked to pretend otherwise. The important thing is that the obligations and the means of challenging them are now written in the same book.`
+    on complete
+        conversation
+            branch local
+                has "expansion_pilgrims_crossing_choice_local"
+            branch shared
+                has "expansion_pilgrims_crossing_choice_shared"
+            label local
+                `"The local course will be harder to coordinate," Sister Lucía says, "but no harbour will be asked to obey a rule it did not help make. We will begin with the ports that have signed."`
+                log "The pilgrims crossing story concluded with locally administered rules and published accounts."
+                goto closing
+            label shared
+                `"A common compact gives us a better chance of meeting the same standard from island to island," Sister Lucía says, "but it will only endure if the smaller ports can challenge it."`
+                log "The pilgrims crossing story concluded with a shared compact and elected local representation."
+            label closing
+            `Sister Lucía closes the register and thanks you for carrying each version without treating the first account as the whole truth. There will be other disputes, but this one now has a record that can be questioned by the people it affects.`
+            action
+                set_flag "expansion_pilgrims_crossing_concluded" true

@@ -1,0 +1,40 @@
+mission "The Red Tide"
+    category "side"
+    name "The Red Tide"
+    description "Fishing and sea ecology: Fishers have found dead shoals along a red-water bloom and accuse a nearby dye works of poisoning the bay."
+    source "Mermaid's Rest"
+    destination "Havana"
+    reward 550
+    speaker offer "Tomás Alvar"
+    speaker visit "Tomás Alvar"
+    speaker complete "Tomás Alvar"
+    to show
+        expression mission('The Last Broadside') == "done" and time >= 20200 and jobs >= 12 and visits('Mermaid\'s Rest') >= 1
+    on offer
+        conversation
+            `Tomás Alvar is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. Fishers have found dead shoals along a red-water bloom and accuse a nearby dye works of poisoning the bay.`
+            `"I am Tomás Alvar. I have spent years dealing with fishing and sea ecology, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `"Fishers have found dead shoals along a red-water bloom and accuse a nearby dye works of poisoning the bay. The bloom is natural, but the dye works has been emptying hot wash water into the same sheltered inlet and worsening the oxygen loss. I need you to carry a sealed packet from Mermaid's Rest to Havana, where a second witness can check it before anything is decided."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The dye master says the bloom would have happened anyway and that closing the works will put fifty families out of work. The bloom is natural, but the dye works has been emptying hot wash water into the same sheltered inlet and worsening the oxygen loss. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Red Tide. Fishing and sea ecology: Fishers have found dead shoals along a red-water bloom and accuse a nearby dye works of poisoning the bay."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The bloom is natural, but the dye works has been emptying hot wash water into the same sheltered inlet and worsening the oxygen loss. A reply is prepared for Tomás Alvar, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Tomás Alvar checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed The Red Tide. Seasonal water testing, a changed waste outlet and a temporary fishing closure are agreed with compensation for the crews."

@@ -1,0 +1,40 @@
+mission "The Common Keel"
+    category "side"
+    name "The Common Keel"
+    description "Shared convoy command: Several ports have funded a common escort, but each insists that its own captain should command the fleet."
+    source "Port Royal"
+    destination "Tortuga"
+    reward 641
+    speaker offer "Commodore Anne Voss"
+    speaker visit "Commodore Anne Voss"
+    speaker complete "Commodore Anne Voss"
+    to show
+        expression mission('The Last Broadside') == "done" and time >= 20970 and jobs >= 19 and visits('Port Royal') >= 1
+    on offer
+        conversation
+            `Commodore Anne Voss is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. Several ports have funded a common escort, but each insists that its own captain should command the fleet.`
+            `"I am Commodore Anne Voss. I have spent years dealing with shared convoy command, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `"Several ports have funded a common escort, but each insists that its own captain should command the fleet. The previous convoy failed because orders were issued from three flagships and none had authority to change the route during a squall. I need you to carry a sealed packet from Port Royal to Tortuga, where a second witness can check it before anything is decided."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The largest contributors say command should follow financial responsibility; smaller ports fear that a common fleet will become an instrument of the richest harbour. The previous convoy failed because orders were issued from three flagships and none had authority to change the route during a squall. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Common Keel. Shared convoy command: Several ports have funded a common escort, but each insists that its own captain should command the fleet."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The previous convoy failed because orders were issued from three flagships and none had authority to change the route during a squall. A reply is prepared for Commodore Anne Voss, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Commodore Anne Voss checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed The Common Keel. The convoy appoints a commander for each voyage under a rotating council mandate and a published after-action report."

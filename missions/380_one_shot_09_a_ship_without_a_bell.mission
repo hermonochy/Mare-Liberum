@@ -1,0 +1,50 @@
+mission "A Ship without a Bell"
+    category "side"
+    name "A Ship without a Bell"
+    description "A small coastal vessel has lost its bell and cannot safely signal in fog."
+    source "Port Azure"
+    destination "Port Royal"
+    reward 220
+    speaker offer "Adrian Fenn"
+    speaker visit "Adrian Fenn"
+    speaker complete "Adrian Fenn"
+    to show
+        expression time >= 2380 and jobs >= 2 and visits('Port Azure') >= 1
+    on offer
+        conversation
+            `Adrian Fenn catches you near the harbour office and asks whether you can spare a passage.`
+            `"A small coastal vessel has lost its bell and cannot safely signal in fog. The bell was removed as payment for an old debt, though the debt was already settled."`
+            `"The lender is willing to return it but fears admitting that his clerk kept the money. The matter is small enough for one ship, but it should be handled carefully."`
+            choice
+                `I will take the job.`
+                    accept
+                `What happens if I choose the other course?`
+                    goto alternative
+                `I cannot take this on just now.`
+                    close
+            label alternative
+                `"Recover the bell with a signed receipt, or ask the harbour office to settle the record. I can accept either answer, but I would rather you understood what each one means."`
+                choice
+                    `I will proceed as you first asked.`
+                        accept
+                    `I will take the alternative course.`
+                        action
+                            set_flag "one_shot_a_ship_without_a_bell_alternate" true
+                        accept
+    on accept
+        log "Accepted A Ship without a Bell. A small coastal vessel has lost its bell and cannot safely signal in fog."
+    on visit
+        conversation
+            `The bell was removed as payment for an old debt, though the debt was already settled. The person at Port Royal reads the message and asks you to stay while the matter is checked.`
+            `"The lender is willing to return it but fears admitting that his clerk kept the money. We can settle this without pretending there was never a disagreement."`
+    on complete
+        conversation
+            branch alternative
+                has "one_shot_a_ship_without_a_bell_alternate"
+            `Recover the bell with a signed receipt, or ask the harbour office to settle the record. The alternative arrangement is entered into the harbour book, and the people affected are told exactly what was agreed.`
+            goto finished
+            label alternative
+                `You chose the less direct course. The bell was removed as payment for an old debt, though the debt was already settled. Adrian Fenn confirms that the compromise has been accepted, though it will take another season to see whether it works.`
+            label finished
+            `Adrian Fenn thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            log "Completed A Ship without a Bell. Recover the bell with a signed receipt, or ask the harbour office to settle the record."

@@ -1,0 +1,40 @@
+mission "The Company Pension"
+    category "side"
+    name "The Company Pension"
+    description "Old convoy service and pensions: Retired convoy sailors have received no payments for months, though the Company ledger says their pensions were settled."
+    source "La Compagnie"
+    destination "Port Royal"
+    reward 446
+    speaker offer "Edmund Shaw"
+    speaker visit "Edmund Shaw"
+    speaker complete "Edmund Shaw"
+    to show
+        expression mission('The Governor\'s Ledger') == "done" and time >= 10560 and jobs >= 7 and visits('La Compagnie') >= 1
+    on offer
+        conversation
+            `Edmund Shaw is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. Retired convoy sailors have received no payments for months, though the Company ledger says their pensions were settled.`
+            `"I am Edmund Shaw. I have spent years dealing with old convoy service and pensions, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `"Retired convoy sailors have received no payments for months, though the Company ledger says their pensions were settled. The payments were made to an intermediary who closed his office before distributing the money. I need you to carry a sealed packet from La Compagnie to Port Royal, where a second witness can check it before anything is decided."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The Company clerk says the contract was fulfilled; the sailors say a payment that never reached them is no payment at all. The payments were made to an intermediary who closed his office before distributing the money. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Company Pension. Old convoy service and pensions: Retired convoy sailors have received no payments for months, though the Company ledger says their pensions were settled."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The payments were made to an intermediary who closed his office before distributing the money. A reply is prepared for Edmund Shaw, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Edmund Shaw checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed The Company Pension. A pension register is reconstructed and funded through a monitored escrow, with claims reviewed by former crew representatives."

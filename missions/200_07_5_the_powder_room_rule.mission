@@ -1,0 +1,53 @@
+mission "The Powder Room Rule"
+    category "side"
+    name "The Powder Room Rule"
+    description "Powder safety and accountability: A gunner has been badly burned in a powder room where damp kegs were stored beside the magazine."
+    source "Port Azure"
+    destination "Redoubt"
+    reward 788
+    speaker offer "Silas Rook"
+    speaker visit "Silas Rook"
+    speaker complete "Silas Rook"
+    to show
+        expression mission('A Magazine with Two Keys') == "done" and since_mission('A Magazine with Two Keys') >= 150 and visits('Port Azure') >= 1
+    on offer
+        conversation
+            `Silas Rook has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
+            `"A practical inspection schedule is funded and recorded, with emergency rules that cannot be waived by a single master. Carry the final register to Redoubt. It must be signed there, where the people affected can see what has been agreed."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The shipmaster argues that no one can keep every vessel idle while a full inspection is made, especially when convoys are waiting. The inspection book was signed after the inspection date, and the powder was moved to save space for a profitable cargo. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Powder Room Rule. Powder safety and accountability: A gunner has been badly burned in a powder room where damp kegs were stored beside the magazine."
+    on visit
+        conversation
+            `The register is read aloud. A practical inspection schedule is funded and recorded, with emergency rules that cannot be waived by a single master. It is not a perfect answer, and the people who disagree are not asked to pretend otherwise. The important thing is that the obligations and the means of challenging them are now written in the same book.`
+    on complete
+        conversation
+            branch local
+                has "expansion_powder_room_choice_local"
+            branch shared
+                has "expansion_powder_room_choice_shared"
+            label local
+                `"The local course will be harder to coordinate," Silas Rook says, "but no harbour will be asked to obey a rule it did not help make. We will begin with the ports that have signed."`
+                log "The powder room story concluded with locally administered rules and published accounts."
+                goto closing
+            label shared
+                `"A common compact gives us a better chance of meeting the same standard from island to island," Silas Rook says, "but it will only endure if the smaller ports can challenge it."`
+                log "The powder room story concluded with a shared compact and elected local representation."
+            label closing
+            `Silas Rook closes the register and thanks you for carrying each version without treating the first account as the whole truth. There will be other disputes, but this one now has a record that can be questioned by the people it affects.`
+            action
+                set_flag "expansion_powder_room_concluded" true

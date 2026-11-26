@@ -1,0 +1,53 @@
+mission "The Open Catalogue"
+    category "side"
+    name "The Open Catalogue"
+    description "Books, censorship and shared learning: A travelling library has been seized because several books question the rights of the harbour authorities."
+    source "Tortuga"
+    destination "Port Azure"
+    reward 892
+    speaker offer "Father Anselm"
+    speaker visit "Father Anselm"
+    speaker complete "Father Anselm"
+    to show
+        expression mission('A Reading Room at Sea') == "done" and since_mission('A Reading Room at Sea') >= 150 and visits('Tortuga') >= 1
+    on offer
+        conversation
+            `Father Anselm has cleared the table. Only the original record remains, beside a fresh sheet bearing the names of everyone who took part.`
+            `"We have reached the point where a decision must be written down. You have seen the dispute from more than one quay, and both sides know you carried the papers without changing them."`
+            `"A public reading room is established with open catalogues and a narrow, reviewable rule for material that poses a direct danger. Carry the final register to Port Azure. It must be signed there, where the people affected can see what has been agreed."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The magistrate fears that unreviewed pamphlets will inflame an already divided port; the librarian argues that withholding knowledge makes every mistake harder to correct. The disputed books include navigational treatises and medical notes, not only political arguments. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Open Catalogue. Books, censorship and shared learning: A travelling library has been seized because several books question the rights of the harbour authorities."
+    on visit
+        conversation
+            `The register is read aloud. A public reading room is established with open catalogues and a narrow, reviewable rule for material that poses a direct danger. It is not a perfect answer, and the people who disagree are not asked to pretend otherwise. The important thing is that the obligations and the means of challenging them are now written in the same book.`
+    on complete
+        conversation
+            branch local
+                has "expansion_borrowed_library_choice_local"
+            branch shared
+                has "expansion_borrowed_library_choice_shared"
+            label local
+                `"The local course will be harder to coordinate," Father Anselm says, "but no harbour will be asked to obey a rule it did not help make. We will begin with the ports that have signed."`
+                log "The borrowed library story concluded with locally administered rules and published accounts."
+                goto closing
+            label shared
+                `"A common compact gives us a better chance of meeting the same standard from island to island," Father Anselm says, "but it will only endure if the smaller ports can challenge it."`
+                log "The borrowed library story concluded with a shared compact and elected local representation."
+            label closing
+            `Father Anselm closes the register and thanks you for carrying each version without treating the first account as the whole truth. There will be other disputes, but this one now has a record that can be questioned by the people it affects.`
+            action
+                set_flag "expansion_borrowed_library_concluded" true

@@ -1,0 +1,57 @@
+mission "The Empty Barge"
+    category "side"
+    name "The Empty Barge"
+    description "A barge has drifted into the roadstead with its hatches open and no crew aboard. Its cargo is not valuable, but the tally records six barrels of drinking water missing. Required route calls: Isla Verde."
+    source "Port Royal"
+    destination "Havana"
+    objective route
+    waypoint "Isla Verde" "Deliver the water barrels to the settlement that was promised them."
+    reward 220
+    speaker offer "Lena Ward"
+    speaker visit "Lena Ward"
+    speaker complete "Lena Ward"
+    to show
+        expression time >= 700 and jobs >= 1 and visits('Port Royal') >= 1
+    on waypoint_1
+        conversation
+            `Isla Verde: Deliver the water barrels to the settlement that was promised them. The clerk signs the route book and sends the next instruction ahead.`
+
+    on offer
+        conversation
+            `Lena Ward catches you near the harbour office and asks whether you can spare a passage.`
+            `"A barge has drifted into the roadstead with its hatches open and no crew aboard. Its cargo is not valuable, but the tally records six barrels of drinking water missing. The barge owner wants the hull returned quietly; the water was meant for an outlying settlement that has been rationing for days."`
+            `"A careful search of the bilge reveals a hand pump and a second set of footprints. The matter is small enough for one ship, but it should be handled carefully."`
+            `The route is ordered: Isla Verde before the final call at Havana. Each stop is required; the harbourmaster will not accept a partial circuit.`
+            choice
+                `I will take the job.`
+                    accept
+                `What happens if I choose the other course?`
+                    goto alternative
+                `I cannot take this on just now.`
+                    close
+            label alternative
+                `"Return the vessel and report the missing water, or deliver the remaining barrels first. I can accept either answer, but I would rather you understood what each one means."`
+                choice
+                    `I will proceed as you first asked.`
+                        accept
+                    `I will take the alternative course.`
+                        action
+                            set_flag "one_shot_the_empty_barge_alternate" true
+                        accept
+    on accept
+        log "Accepted The Empty Barge. A barge has drifted into the roadstead with its hatches open and no crew aboard. Its cargo is not valuable, but the tally records six barrels of drinking water missing."
+    on visit
+        conversation
+            `The barge owner wants the hull returned quietly; the water was meant for an outlying settlement that has been rationing for days. The person at Havana reads the message and asks you to stay while the matter is checked.`
+            `"A careful search of the bilge reveals a hand pump and a second set of footprints. We can settle this without pretending there was never a disagreement."`
+    on complete
+        conversation
+            branch alternative
+                has "one_shot_the_empty_barge_alternate"
+            `The route book now carries every required signature from Isla Verde. At Havana, the final clerk checks the entries against the sealed manifest and confirms the full passage was completed. Lena Ward receives the finished record, including the delays and objections noted along the way.`
+            goto finished
+            label alternative
+                `You chose the less direct course. The barge owner wants the hull returned quietly; the water was meant for an outlying settlement that has been rationing for days. Lena Ward confirms that the compromise has been accepted, though it will take another season to see whether it works.`
+            label finished
+            `Lena Ward thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            log "Completed The Empty Barge. Return the vessel and report the missing water, or deliver the remaining barrels first."

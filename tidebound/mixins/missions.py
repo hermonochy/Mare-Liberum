@@ -335,13 +335,18 @@ class MissionMixin:
             return "an extended open-water voyage"
         return "a major ocean crossing"
 
+    def mission_objective_target_name(self, mission):
+        target = str(getattr(mission, "objective_target", ""))
+        wreck = next((item for item in getattr(self, "shipwrecks", []) if item.wreck_id == target or item.name == target), None)
+        return wreck.name if wreck else target.replace("_", " ").title()
+
     def mission_route_brief(self, mission):
         if mission.objective_type == "explore":
             return f"Objective: sail to {mission.objective_target} and make a close survey of the island."
         if mission.objective_type == "salvage":
-            return f"Objective: recover the surface and deep salvage from the wreck {mission.objective_target}."
+            return f"Objective: recover the surface and deep salvage from the wreck {self.mission_objective_target_name(mission)}."
         if mission.objective_type == "discover_wreck":
-            return f"Objective: locate and identify the wreck {mission.objective_target}."
+            return f"Objective: locate and identify the wreck {self.mission_objective_target_name(mission)}."
         distance = self.mission_route_distance(mission)
         description = self.mission_route_description(distance)
         route = f"The full chart distance is about {distance:,.0f} chart units: {description}. Allow extra time to skirt reefs and shoals."
@@ -420,9 +425,9 @@ class MissionMixin:
         if mission.objective_type == "explore":
             return f"EXPLORE {mission.objective_target.upper()}  •  CLOSE THE DISTANCE TO THE ISLAND"
         if mission.objective_type == "salvage":
-            return f"SALVAGE THE WRECK OF {mission.objective_target.upper()}"
+            return f"SALVAGE THE WRECK OF {self.mission_objective_target_name(mission).upper()}"
         if mission.objective_type == "discover_wreck":
-            return f"LOCATE THE WRECK OF {mission.objective_target.upper()}"
+            return f"LOCATE THE WRECK OF {self.mission_objective_target_name(mission).upper()}"
         waypoints = getattr(mission, "waypoints", [])
         waypoint_index = max(0, int(getattr(self, "mission_waypoint_index", 0)))
         if waypoint_index < len(waypoints):

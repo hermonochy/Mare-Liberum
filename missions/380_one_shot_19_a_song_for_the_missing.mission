@@ -1,0 +1,50 @@
+mission "A Song for the Missing"
+    category "side"
+    name "A Song for the Missing"
+    description "A singer is gathering verses for a memorial to sailors lost on the western route."
+    source "Port de Lune"
+    destination "Santa Isabela"
+    reward 294
+    speaker offer "Inés Duarte"
+    speaker visit "Inés Duarte"
+    speaker complete "Inés Duarte"
+    to show
+        expression time >= 4480 and jobs >= 4 and visits('Port de Lune') >= 1
+    on offer
+        conversation
+            `Inés Duarte catches you near the harbour office and asks whether you can spare a passage.`
+            `"A singer is gathering verses for a memorial to sailors lost on the western route. Several families want the names read aloud, while others fear that public mourning will revive old accusations."`
+            `"The singer wants the memorial to honour the lost without deciding who was to blame. The matter is small enough for one ship, but it should be handled carefully."`
+            choice
+                `I will take the job.`
+                    accept
+                `What happens if I choose the other course?`
+                    goto alternative
+                `I cannot take this on just now.`
+                    close
+            label alternative
+                `"Carry the final verses to the gathering, or ask the families to approve the names first. I can accept either answer, but I would rather you understood what each one means."`
+                choice
+                    `I will proceed as you first asked.`
+                        accept
+                    `I will take the alternative course.`
+                        action
+                            set_flag "one_shot_a_song_for_the_missing_alternate" true
+                        accept
+    on accept
+        log "Accepted A Song for the Missing. A singer is gathering verses for a memorial to sailors lost on the western route."
+    on visit
+        conversation
+            `Several families want the names read aloud, while others fear that public mourning will revive old accusations. The person at Santa Isabela reads the message and asks you to stay while the matter is checked.`
+            `"The singer wants the memorial to honour the lost without deciding who was to blame. We can settle this without pretending there was never a disagreement."`
+    on complete
+        conversation
+            branch alternative
+                has "one_shot_a_song_for_the_missing_alternate"
+            `Carry the final verses to the gathering, or ask the families to approve the names first. The alternative arrangement is entered into the harbour book, and the people affected are told exactly what was agreed.`
+            goto finished
+            label alternative
+                `You chose the less direct course. Several families want the names read aloud, while others fear that public mourning will revive old accusations. Inés Duarte confirms that the compromise has been accepted, though it will take another season to see whether it works.`
+            label finished
+            `Inés Duarte thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            log "Completed A Song for the Missing. Carry the final verses to the gathering, or ask the families to approve the names first."

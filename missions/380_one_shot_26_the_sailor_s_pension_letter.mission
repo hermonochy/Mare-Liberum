@@ -1,0 +1,50 @@
+mission "The Sailor’s Pension Letter"
+    category "side"
+    name "The Sailor’s Pension Letter"
+    description "A former convoy sailor asks you to deliver a pension appeal before the next accounts hearing."
+    source "La Compagnie"
+    destination "Tortuga"
+    reward 257
+    speaker offer "Edmund Shaw"
+    speaker visit "Edmund Shaw"
+    speaker complete "Edmund Shaw"
+    to show
+        expression time >= 5950 and jobs >= 6 and visits('La Compagnie') >= 1
+    on offer
+        conversation
+            `Edmund Shaw catches you near the harbour office and asks whether you can spare a passage.`
+            `"A former convoy sailor asks you to deliver a pension appeal before the next accounts hearing. His service record is complete, but his name was entered under a ship that was later struck from the register."`
+            `"The clerk cannot release public money without a matching record; the sailor cannot produce a ship that no longer exists. The matter is small enough for one ship, but it should be handled carefully."`
+            choice
+                `I will take the job.`
+                    accept
+                `What happens if I choose the other course?`
+                    goto alternative
+                `I cannot take this on just now.`
+                    close
+            label alternative
+                `"Carry the evidence to the hearing, or help obtain witness statements from former shipmates. I can accept either answer, but I would rather you understood what each one means."`
+                choice
+                    `I will proceed as you first asked.`
+                        accept
+                    `I will take the alternative course.`
+                        action
+                            set_flag "one_shot_the_sailor_s_pension_letter_alternate" true
+                        accept
+    on accept
+        log "Accepted The Sailor’s Pension Letter. A former convoy sailor asks you to deliver a pension appeal before the next accounts hearing."
+    on visit
+        conversation
+            `His service record is complete, but his name was entered under a ship that was later struck from the register. The person at Tortuga reads the message and asks you to stay while the matter is checked.`
+            `"The clerk cannot release public money without a matching record; the sailor cannot produce a ship that no longer exists. We can settle this without pretending there was never a disagreement."`
+    on complete
+        conversation
+            branch alternative
+                has "one_shot_the_sailor_s_pension_letter_alternate"
+            `Carry the evidence to the hearing, or help obtain witness statements from former shipmates. The alternative arrangement is entered into the harbour book, and the people affected are told exactly what was agreed.`
+            goto finished
+            label alternative
+                `You chose the less direct course. His service record is complete, but his name was entered under a ship that was later struck from the register. Edmund Shaw confirms that the compromise has been accepted, though it will take another season to see whether it works.`
+            label finished
+            `Edmund Shaw thanks you, then makes sure the receipt records what was decided rather than merely that the passage was made.`
+            log "Completed The Sailor’s Pension Letter. Carry the evidence to the hearing, or help obtain witness statements from former shipmates."

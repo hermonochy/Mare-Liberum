@@ -1,0 +1,40 @@
+mission "The Ropewalk Agreement"
+    category "side"
+    name "The Ropewalk Agreement"
+    description "Rope quality and labour: A ropewalk has lost a contract after a new inspector rejected its hemp, leaving dozens of workers without wages."
+    source "Port de Lune"
+    destination "Port Royal"
+    reward 511
+    speaker offer "Jonas Pike"
+    speaker visit "Jonas Pike"
+    speaker complete "Jonas Pike"
+    to show
+        expression mission('The Governor\'s Ledger') == "done" and time >= 11210 and jobs >= 9 and visits('Port de Lune') >= 1
+    on offer
+        conversation
+            `Jonas Pike is waiting beside a working table covered with tide-stained papers. A small model of the harbour has been weighted at the corners with smooth stones. A ropewalk has lost a contract after a new inspector rejected its hemp, leaving dozens of workers without wages.`
+            `"I am Jonas Pike. I have spent years dealing with rope quality and labour, and I have learned not to ask a stranger to settle a matter on the strength of a single tale. I have a modest piece of work that will tell me whether you keep a record as carefully as you keep a course."`
+            `"A ropewalk has lost a contract after a new inspector rejected its hemp, leaving dozens of workers without wages. The rope failed because a foreman shortened the drying period to meet the delivery date, not because the local hemp was poor. I need you to carry a sealed packet from Port de Lune to Port Royal, where a second witness can check it before anything is decided."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The inspector says the rejection prevented a mast failure; the workers say the inspector has allowed the whole workshop to be blamed for one foreman’s shortcut. The rope failed because a foreman shortened the drying period to meet the delivery date, not because the local hemp was poor. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Ropewalk Agreement. Rope quality and labour: A ropewalk has lost a contract after a new inspector rejected its hemp, leaving dozens of workers without wages."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The rope failed because a foreman shortened the drying period to meet the delivery date, not because the local hemp was poor. A reply is prepared for Jonas Pike, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Jonas Pike checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed The Ropewalk Agreement. A witnessed test standard, worker safety committee and staged repayment contract are agreed."

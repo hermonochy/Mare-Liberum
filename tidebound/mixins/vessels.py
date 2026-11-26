@@ -551,12 +551,17 @@ class VesselsMixin:
                 continue
 
             aim = math.atan2(target_y - port.y, target_x - port.x)
-            for spread in (-0.035, 0.0, 0.035):
-                angle = aim + spread
+            gun_count = max(5, min(15, int(getattr(port, "cannon_count", 10))))
+            perpendicular_x = -math.sin(aim)
+            perpendicular_y = math.cos(aim)
+            for gun_index in range(gun_count):
+                centred_index = gun_index - (gun_count - 1) / 2.0
+                angle = aim + centred_index * 0.006 + self.rng.uniform(-0.012, 0.012)
                 vx = math.cos(angle) * projectile_speed
                 vy = math.sin(angle) * projectile_speed
-                muzzle_x = port.x + math.cos(angle) * 17.0
-                muzzle_y = port.y + math.sin(angle) * 17.0
+                lateral_offset = centred_index * 4.5
+                muzzle_x = port.x + math.cos(aim) * 17.0 + perpendicular_x * lateral_offset
+                muzzle_y = port.y + math.sin(aim) * 17.0 + perpendicular_y * lateral_offset
                 self.projectiles.append(Cannonball(muzzle_x, muzzle_y, vx, vy, 1.45, owner))
                 self.spawn_cannon_smoke(muzzle_x, muzzle_y, math.cos(angle), math.sin(angle), amount=1)
             cooldowns[port.name] = reload_seconds
@@ -876,6 +881,10 @@ class VesselsMixin:
             self.update_sinking_visuals(dt)
             self.update_floating_debris(dt)
             return
+        if self.docked_port or self.conversation:
+            self.cannon_held[-1] = False
+            self.cannon_held[1] = False
+            return
         if getattr(self, "menu_mode", None) or getattr(self, "save_dialog_open", False):
             return
         self.world_time += dt
@@ -886,6 +895,10 @@ class VesselsMixin:
             elapsed = self._mission_event_elapsed
             self._mission_event_elapsed = 0.0
             self.update_mission_events(elapsed)
+            if self.conversation:
+                self.cannon_held[-1] = False
+                self.cannon_held[1] = False
+                return
         self.update_sinking_visuals(dt)
         self.update_floating_debris(dt)
         self.update_trade_economy(dt)
@@ -909,6 +922,10 @@ class VesselsMixin:
                 elapsed = self._mission_script_elapsed
                 self._mission_script_elapsed = 0.0
                 self.update_mission_script_conditions(elapsed)
+                if self.conversation:
+                    self.cannon_held[-1] = False
+                    self.cannon_held[1] = False
+                    return
 
         self._npc_fleet_elapsed = getattr(self, "_npc_fleet_elapsed", 0.0) + dt
         if self._npc_fleet_elapsed >= 8.0:
@@ -937,6 +954,10 @@ class VesselsMixin:
         self.update_port_defences(dt)
         self.resolve_ship_collisions(dt)
         self.update_projectiles(dt)
+        if self.conversation:
+            self.cannon_held[-1] = False
+            self.cannon_held[1] = False
+            return
         self.update_cannon_smoke(dt)
 
         # Modal harbour/captain interfaces pause player input and fleet orders,

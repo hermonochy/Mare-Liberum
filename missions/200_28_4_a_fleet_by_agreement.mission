@@ -1,0 +1,49 @@
+mission "A Fleet by Agreement"
+    category "side"
+    name "A Fleet by Agreement"
+    description "Shared convoy command: Several ports have funded a common escort, but each insists that its own captain should command the fleet. Combat objective: Both cutters are stopped and their orders recovered. The documents show that the challenge came from two opposing fears: that one port would dominate the fleet, and that no common order would be obeyed."
+    source "Havana"
+    destination "San Telmo"
+    objective kills 2
+    battlefield "The Blue Line Assembly" 14597 5501
+    enemy "The Iron Rule"
+    enemy "The Due Share"
+    reward 956
+    speaker offer "Commodore Anne Voss"
+    speaker visit "Commodore Anne Voss"
+    speaker complete "Commodore Anne Voss"
+    to show
+        expression mission('The Order in the Squall') == "done" and since_mission('The Order in the Squall') >= 150 and visits('Havana') >= 1
+    on kill
+        conversation
+            `The marked target is down. Two armed cutters have arrived to challenge the new convoy mandate. One claims the richest port has paid for command; the other says no captain should accept an order from a council. The remaining work is to return with your report and the names from the target vessel.`
+
+    on offer
+        conversation
+            `A runner has arrived with news from San Telmo. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
+            `"A shared force needs clear command in danger and accountability when the danger has passed. We need the stores, witnesses and revised instructions at San Telmo before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
+            `Two armed cutters have arrived to challenge the new convoy mandate. One claims the richest port has paid for command; the other says no captain should accept an order from a council. The marked vessel or vessels must be stopped before you return to the destination for your debrief.`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The largest contributors say command should follow financial responsibility; smaller ports fear that a common fleet will become an instrument of the richest harbour. The previous convoy failed because orders were issued from three flagships and none had authority to change the route during a squall. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted A Fleet by Agreement. Shared convoy command: Several ports have funded a common escort, but each insists that its own captain should command the fleet."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The previous convoy failed because orders were issued from three flagships and none had authority to change the route during a squall. A reply is prepared for Commodore Anne Voss, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Both cutters are stopped and their orders recovered. The documents show that the challenge came from two opposing fears: that one port would dominate the fleet, and that no common order would be obeyed.`
+            log "Completed A Fleet by Agreement. The convoy appoints a commander for each voyage under a rotating council mandate and a published after-action report."

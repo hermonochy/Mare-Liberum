@@ -1,0 +1,42 @@
+mission "The Programme in Blue Ink"
+    category "side"
+    name "The Programme in Blue Ink"
+    description "Culture and exchange: A festival of songs and stories has been cancelled after rival guilds argued over whose traditions may be performed in the main square. Field objective: At Gannet Cay you find the old landing stone, its carved verses almost hidden beneath salt and lichen. The survey records the place as a shared gathering ground rather than a possession of any one guild."
+    source "Port de Lune"
+    destination "Tortuga"
+    objective explore "Gannet Cay"
+    reward 499
+    speaker offer "Inés Duarte"
+    speaker visit "Inés Duarte"
+    speaker complete "Inés Duarte"
+    to show
+        expression mission('The Feast of Many Shores') == "done" and since_mission('The Feast of Many Shores') >= 150 and visits('Port de Lune') >= 1
+    on offer
+        conversation
+            `Inés Duarte has laid two versions of the same record across the table. One is neat and official; the other has water damage, corrections and names written in a different hand.`
+            `"You returned from the first errand with the packet intact. That does not make us friends, captain, but it means I can show you the part I kept back."`
+            `"The old programme was written by a clerk who grouped several distinct island communities under one name. A witness at Tortuga can confirm the detail, but I need the original carried there without being copied or amended."`
+            `Survey the old landing where the first festival songs were recorded. The commission is complete once you reach the island and make the close survey.`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The organisers fear the event will become a political demonstration; performers fear their language and history will be reduced to decoration. The old programme was written by a clerk who grouped several distinct island communities under one name. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Programme in Blue Ink. Culture and exchange: A festival of songs and stories has been cancelled after rival guilds argued over whose traditions may be performed in the main square."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The old programme was written by a clerk who grouped several distinct island communities under one name. A reply is prepared for Inés Duarte, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `At Gannet Cay you find the old landing stone, its carved verses almost hidden beneath salt and lichen. The survey records the place as a shared gathering ground rather than a possession of any one guild.`
+            log "Completed The Programme in Blue Ink. The festival is rebuilt around shared hosting, named contributors and performances chosen by the communities themselves."

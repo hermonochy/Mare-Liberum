@@ -1,0 +1,47 @@
+mission "A Wage in Every Sack"
+    category "side"
+    name "A Wage in Every Sack"
+    description "Trade, wages and environment: Workers at the salt pans have stopped loading after a new levy was taken from their wages. Required route calls: Port de Lune."
+    source "Sugarhook"
+    destination "Tortuga"
+    objective route
+    waypoint "Port de Lune" "Have the brine discharge figures witnessed before the final hearing."
+    reward 631
+    speaker offer "Rosa Benítez"
+    speaker visit "Rosa Benítez"
+    speaker complete "Rosa Benítez"
+    to show
+        expression mission('The Factor’s Second Book') == "done" and since_mission('The Factor’s Second Book') >= 150 and visits('Sugarhook') >= 1
+    on waypoint_1
+        conversation
+            `Port de Lune: Have the brine discharge figures witnessed before the final hearing. The clerk signs the route book and sends the next instruction ahead.`
+
+    on offer
+        conversation
+            `A runner has arrived with news from Tortuga. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
+            `"The settlement depends on salt exports, but the workers and fishers are paying costs that never appear on the cargo account. We need the stores, witnesses and revised instructions at Tortuga before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
+            `The route is ordered: Port de Lune before the final call at Tortuga. Each stop is required; the harbourmaster will not accept a partial circuit.`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The factor claims the levy pays for embankments and storm repairs, and warns that closing the pans will end the season’s work. The salt pans have also begun draining brine into a nursery lagoon used by small fishing boats. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted A Wage in Every Sack. Trade, wages and environment: Workers at the salt pans have stopped loading after a new levy was taken from their wages."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The salt pans have also begun draining brine into a nursery lagoon used by small fishing boats. A reply is prepared for Rosa Benítez, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `The route book now carries every required signature from Port de Lune. At Tortuga, the final clerk checks the entries against the sealed manifest and confirms the full passage was completed. Rosa Benítez receives the finished record, including the delays and objections noted along the way.`
+            log "Completed A Wage in Every Sack. A seasonal compact fixes wages, repair contributions and limits on where brine may be discharged."

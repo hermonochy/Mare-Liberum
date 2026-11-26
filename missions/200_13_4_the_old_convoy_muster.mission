@@ -1,0 +1,48 @@
+mission "The Old Convoy Muster"
+    category "side"
+    name "The Old Convoy Muster"
+    description "Old convoy service and pensions: Retired convoy sailors have received no payments for months, though the Company ledger says their pensions were settled. Combat objective: The cutter attempting to seize the pension papers is stopped. Its log identifies the intermediary who received the convoy payments and never distributed them."
+    source "La Compagnie"
+    destination "Saint Brigid"
+    objective kills 1
+    battlefield "The Old Convoy Roadstead" 7350 2050
+    enemy "The Unpaid Share"
+    reward 761
+    speaker offer "Edmund Shaw"
+    speaker visit "Edmund Shaw"
+    speaker complete "Edmund Shaw"
+    to show
+        expression mission('The Clerk’s Copy') == "done" and since_mission('The Clerk’s Copy') >= 150 and visits('La Compagnie') >= 1
+    on kill
+        conversation
+            `The marked target is down. A fast cutter has been circling the former convoy hands. Its captain claims the pension papers are prize property and means to seize them before the muster is signed. The remaining work is to return with your report and the names from the target vessel.`
+
+    on offer
+        conversation
+            `A runner has arrived with news from Saint Brigid. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
+            `"The issue is not only a lost purse but whether service to a public fleet creates an obligation beyond the written contract. We need the stores, witnesses and revised instructions at Saint Brigid before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
+            `A fast cutter has been circling the former convoy hands. Its captain claims the pension papers are prize property and means to seize them before the muster is signed. Stop the cutter, then return to Saint Brigid with its log and the names of those involved.`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The Company clerk says the contract was fulfilled; the sailors say a payment that never reached them is no payment at all. The payments were made to an intermediary who closed his office before distributing the money. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted The Old Convoy Muster. Old convoy service and pensions: Retired convoy sailors have received no payments for months, though the Company ledger says their pensions were settled."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The payments were made to an intermediary who closed his office before distributing the money. A reply is prepared for Edmund Shaw, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `The cutter attempting to seize the pension papers is stopped. Its log identifies the intermediary who received the convoy payments and never distributed them.`
+            log "Completed The Old Convoy Muster. A pension register is reconstructed and funded through a monitored escrow, with claims reviewed by former crew representatives."

@@ -1,0 +1,52 @@
+mission "Three Marks on the Tide"
+    category "side"
+    name "Three Marks on the Tide"
+    description "Navigation and public knowledge: A school for pilots has been closed after two merchant ships ground on a channel that the official chart still marks as deep."
+    source "Port Royal"
+    destination "Tortuga"
+    reward 500
+    speaker offer "Isabel Quill"
+    speaker visit "Isabel Quill"
+    speaker complete "Isabel Quill"
+    to show
+        expression mission('The Sand Beneath the Ink') == "done" and since_mission('The Sand Beneath the Ink') >= 150 and visits('Port Royal') >= 1
+    on offer
+        conversation
+            `Isabel Quill has invited two people to the harbour office. They disagree about the same set of facts, but neither seems eager to be the first to speak.`
+            `"We have enough evidence to stop pretending this is a clerical mistake. We do not yet agree on what should replace the old arrangement."`
+            `"The harbour authority fears that publishing uncertain measurements will send ships into danger and expose the pilots to blame. Fishermen, packet captains and coastal traders all depend on a channel that is changing faster than its chart. I want you to carry our proposed terms to Tortuga and return with an answer that both sides can read."`
+            choice
+                `Keep the arrangement local, with each harbour deciding its own rules.`
+                    action
+                        set_flag "expansion_soundings_school_choice_local" true
+                        set_flag "expansion_soundings_school_choice_shared" false
+                    `"That gives the smaller ports more control, though they will have to fund and administer the work themselves," Isabel Quill says. "I will put the proposal in writing."`
+                    accept
+                `Create a shared compact, with common standards and pooled resources.`
+                    action
+                        set_flag "expansion_soundings_school_choice_shared" true
+                        set_flag "expansion_soundings_school_choice_local" false
+                    `"A common rule can protect everyone, provided every harbour has a voice in it," Isabel Quill replies. "I will insist on that safeguard."`
+                    accept
+                `I need more time before choosing.`
+                    close
+    on accept
+        log "Accepted Three Marks on the Tide. Navigation and public knowledge: A school for pilots has been closed after two merchant ships ground on a channel that the official chart still marks as deep."
+    on visit
+        conversation
+            `At Tortuga, the two delegations read the proposal aloud. One asks who will pay for the work; the other asks who will be allowed to change the rules later. Neither objection is dismissed.`
+            choice
+                `Keep the local arrangement, but publish its accounts.`
+                    action
+                        set_flag "expansion_soundings_school_choice_local" true
+                        set_flag "expansion_soundings_school_choice_shared" false
+                    close
+                `Use a shared compact, with elected port representatives.`
+                    action
+                        set_flag "expansion_soundings_school_choice_shared" true
+                        set_flag "expansion_soundings_school_choice_local" false
+                    close
+    on complete
+        conversation
+            `Isabel Quill checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed Three Marks on the Tide. A public sounding book is created, with named surveyors, dates and warnings instead of a single unquestionable chart."

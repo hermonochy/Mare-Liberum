@@ -1,0 +1,42 @@
+mission "A Line of Floating Marks"
+    category "side"
+    name "A Line of Floating Marks"
+    description "Marine conservation and navigation: Fishers report that the nearshore reef is losing its nursery beds while larger merchant hulls cut across the shallow water. Field objective: You circle Widow’s Key at a cautious distance and mark the reef edge where the colour of the water changes. The proposed passage can now be kept clear without closing the fishing ground."
+    source "Port Royal"
+    destination "Mermaid's Rest"
+    objective explore "Widow's Key"
+    reward 748
+    speaker offer "Marisol Vega"
+    speaker visit "Marisol Vega"
+    speaker complete "Marisol Vega"
+    to show
+        expression mission('The Channel and the Nursery') == "done" and since_mission('The Channel and the Nursery') >= 150 and visits('Port Royal') >= 1
+    on offer
+        conversation
+            `A runner has arrived with news from Mermaid's Rest. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
+            `"A protected reef must not become a hidden hazard for ships, nor can commerce be allowed to erase the fishery on which the port depends. We need the stores, witnesses and revised instructions at Mermaid's Rest before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
+            `Check the reef line and find a position for the new floating markers. The commission is complete once you reach the island and make the close survey.`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The harbour pilot argues that the marked channel is essential for safe passage; fishers argue that its width has grown beyond what is needed. The reef is not dying from one cause: anchors, waste and a shifting channel have all damaged the same patch. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted A Line of Floating Marks. Marine conservation and navigation: Fishers report that the nearshore reef is losing its nursery beds while larger merchant hulls cut across the shallow water."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. The reef is not dying from one cause: anchors, waste and a shifting channel have all damaged the same patch. A reply is prepared for Marisol Vega, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `You circle Widow’s Key at a cautious distance and mark the reef edge where the colour of the water changes. The proposed passage can now be kept clear without closing the fishing ground.`
+            log "Completed A Line of Floating Marks. The ports agree on a mapped reserve, marked anchorage and seasonal passage rules."

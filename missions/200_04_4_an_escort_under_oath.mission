@@ -1,0 +1,40 @@
+mission "An Escort under Oath"
+    category "side"
+    name "An Escort under Oath"
+    description "Privateers returning to lawful work: Former privateers have offered to escort coastal vessels, but merchants refuse to sail with men whose old colours are still feared."
+    source "Blackwater Reach"
+    destination "Saint Brigid"
+    reward 644
+    speaker offer "Captain Tomas Vale"
+    speaker visit "Captain Tomas Vale"
+    speaker complete "Captain Tomas Vale"
+    to show
+        expression mission('The Names in the Prize Book') == "done" and since_mission('The Names in the Prize Book') >= 150 and visits('Blackwater Reach') >= 1
+    on offer
+        conversation
+            `A runner has arrived with news from Saint Brigid. The papers are correct, but events have overtaken the agreement: a shipment, a work crew or a public service is now at risk.`
+            `"The argument has become practical. People are waiting on the decision, and no one can afford another week of letters."`
+            `"A lawful escort service could protect small traders, but a single concealed act of piracy could destroy trust in it. We need the stores, witnesses and revised instructions at Saint Brigid before the next tide. I will not pretend this is safe or convenient; it is simply necessary."`
+            choice
+                `I will carry the papers and see the work through.`
+                    accept
+                `Tell me what could go wrong before I agree.`
+                    goto details
+                `I cannot take this on just now.`
+                    close
+            label details
+                `"The harbour watch says a promise is not the same as proof and that admitting the crews may invite reprisals. Several of the crews have paid restitution and rescued survivors, while one former commander is suspected of keeping a private prize list. We have allowed for that risk in the instructions, but I would rather you knew it before taking the packet."`
+                choice
+                    `Very well. I will go.`
+                        accept
+                    `I will leave it for another captain.`
+                        close
+    on accept
+        log "Accepted An Escort under Oath. Privateers returning to lawful work: Former privateers have offered to escort coastal vessels, but merchants refuse to sail with men whose old colours are still feared."
+    on visit
+        conversation
+            `The receiving clerk checks the seal, compares the dates and asks you to wait while a second copy is made. Several of the crews have paid restitution and rescued survivors, while one former commander is suspected of keeping a private prize list. A reply is prepared for Captain Tomas Vale, with the disputed detail marked for the next meeting.`
+    on complete
+        conversation
+            `Captain Tomas Vale checks the receipt and puts it beside the earlier papers. "We are closer, but I will not call this settled while the people who work the quay have not read the terms. There is another passage to make."`
+            log "Completed An Escort under Oath. The crews are admitted under a public charter, independent witnesses and a route-by-route trial period."
