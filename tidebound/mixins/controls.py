@@ -292,7 +292,11 @@ class ControlsMixin:
             elif event.type == pygame.KEYDOWN:
                 self.handle_keydown(event)
             elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-                self.handle_port_menu_click(event.pos)
+                self.handle_port_menu_click(event.pos, getattr(event, "mod", pygame.key.get_mods()))
+            elif event.type == pygame.MOUSEMOTION and getattr(self, "port_menu_drag_source_record", None) is not None:
+                self.port_menu_handle_drag_motion(event.pos, getattr(event, "buttons", (0, 0, 0)))
+            elif event.type == pygame.MOUSEBUTTONUP and event.button == 1:
+                self.port_menu_finish_drag(event.pos)
             elif event.type == pygame.MOUSEWHEEL:
                 self.handle_port_menu_scroll(-event.y, pygame.mouse.get_pos())
             return

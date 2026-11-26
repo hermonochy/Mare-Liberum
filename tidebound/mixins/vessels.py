@@ -571,40 +571,11 @@ class VesselsMixin:
                 self.port_defence_notice_timer = 4.0
 
     def enemy_fire_if_aligned(self, pirate, bearing, distance):
-        cannon_type = getattr(pirate, "cannon_type", "Standard Culverins")
-        profile = CANNON_TYPES.get(cannon_type, CANNON_TYPES["Standard Culverins"])
-        quality = normalise_ship_quality(getattr(pirate, "quality", None))
-        if distance > min(1080.0, profile["speed"] * profile["life"]):
-            return
-        choices = []
-        for side in (-1, 1):
-            aim = (pirate.heading + side * 90.0) % 360.0
-            choices.append((abs(angle_difference(bearing, aim)), side))
-        alignment, side = min(choices)
-        if alignment > 22:
-            return
-        angle = math.radians(pirate.heading)
-        forward = (math.cos(angle), math.sin(angle))
-        broadside_angle = angle + side * math.pi / 2
-        broadside = (math.cos(broadside_angle), math.sin(broadside_angle))
         shot_count = max(1, int(getattr(pirate, "gun_count", 3)))
-        volley_error = math.radians(self.rng.gauss(0.0, 2.1 / max(0.84, ship_aim_quality(quality))))
-        damage = profile["damage"] * ship_damage_quality(quality)
-        if math.hypot(pirate.x - self.ship_x, pirate.y - self.ship_y) < 1800.0:
-            self.trigger_combat_speed_override()
-        for index in range(shot_count):
-            offset = (index - (shot_count - 1) / 2.0) * 13.0
-            spread = (index - (shot_count - 1) / 2.0) * 0.012
-            x = pirate.x + forward[0] * offset + broadside[0] * CANNON_MUZZLE_OFFSET
-            y = pirate.y + forward[1] * offset + broadside[1] * CANNON_MUZZLE_OFFSET
-            aim_angle = math.atan2(math.sin(broadside_angle + volley_error + spread), math.cos(broadside_angle + volley_error + spread))
-            vx = math.cos(aim_angle) * profile["speed"] + pirate.vx * 0.14
-            vy = math.sin(aim_angle) * profile["speed"] + pirate.vy * 0.14
-            self.projectiles.append(Cannonball(x, y, vx, vy, profile["life"], "enemy", damage=damage))
-            self.spawn_cannon_smoke(x, y, broadside[0], broadside[1], amount=1)
-        self.apply_cannon_recoil(pirate, broadside[0], broadside[1], 8.0)
-        distance_to_player = math.hypot(pirate.x - self.ship_x, pirate.y - self.ship_y)
-        self.audio.play("cannon_fire", volume=max(0.04, 0.27 * (1.0 - distance_to_player / 3000.0)))
+        if not self.fire_npc_broadside(pirate, self, "enemy", shot_count=shot_count):
+            return
+        profile = CANNON_TYPES.get(getattr(pirate, "cannon_type", "Standard Culverins"), CANNON_TYPES["Standard Culverins"])
+        quality = normalise_ship_quality(getattr(pirate, "quality", None))
         pirate.cooldown = max(0.95, float(getattr(pirate, "reload_seconds", 2.8)) * profile["reload"] * ship_reload_quality(quality)) + self.rng.uniform(0.08, 0.28)
 
     def record_ship_damage_mark(self, vessel, hit_x, hit_y, player=False):

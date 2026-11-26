@@ -23,6 +23,12 @@ class PortMenuMixin:
         self.port_menu_selection = 0
         self.port_menu_fleet_scroll = 0
         self.port_menu_ship_selection = -1
+        self.port_menu_selected_ship_keys = {("flagship", -1)}
+        self.port_menu_ship_selection_anchor = 0
+        self.port_menu_drag_source_record = None
+        self.port_menu_drag_start = None
+        self.port_menu_drag_position = None
+        self.port_menu_dragging = False
         self.port_menu_list_scroll = 0
         self.port_menu_faction_selection = 0
         self.port_menu_thumbnail_cache = {}
@@ -55,6 +61,10 @@ class PortMenuMixin:
     def close_port_menu(self):
         self.port_menu_open = False
         self.port_menu_fleet_scroll = 0
+        self.port_menu_drag_source_record = None
+        self.port_menu_drag_start = None
+        self.port_menu_drag_position = None
+        self.port_menu_dragging = False
 
     def port_menu_navigation(self):
         return [(key, label) for _, entries in self.PORT_MENU_PAGES for key, label in entries]
@@ -123,9 +133,9 @@ class PortMenuMixin:
         if page == "jobs":
             return [("toggle_job", "Select / Remove"), ("accept_jobs", "Accept Selected")]
         if page == "shipyard":
-            return [("buy_flagship", "Buy as Flagship"), ("hire_escort", "Add as Escort")]
+            return [("hire_escort", "Buy as Escort")]
         if page == "outfitter":
-            return [("install", "Install Selected Fitting")]
+            return [("install", "Fit Selected Ships"), ("sell_ship", "Sell Focused Vessel")]
         if page == "repairs":
             return [("repair_selected", "Repair Selected"), ("repair_all", "Repair Entire Fleet")]
         if page == "fleet":
@@ -140,13 +150,13 @@ class PortMenuMixin:
         return []
 
     def port_menu_ship_records(self):
-        records = [{"kind": "flagship", "index": -1, "name": self.player_ship_name,
+        records = [{"kind": "flagship", "index": -1, "selection_key": ("flagship", -1), "name": self.player_ship_name,
                     "type": self.current_ship, "hull": self.player_hull,
                     "max_hull": self.player_max_hull, "upgrades": self.upgrades,
                     "customisation": self.ship_customisation, "cannon_loadout": self.cannon_loadout,
                     "quality": normalise_ship_quality(getattr(self, "ship_quality", None))}]
         for index, escort in self.personal_fleet_entries():
-            records.append({"kind": "escort", "index": index, "name": escort.name,
+            records.append({"kind": "escort", "index": index, "selection_key": ("escort", id(escort)), "name": escort.name,
                             "type": escort.ship_type, "hull": escort.hull,
                             "max_hull": escort.max_hull,
                             "upgrades": getattr(escort, "upgrades", {}) or {},
@@ -161,6 +171,27 @@ class PortMenuMixin:
         self.port_menu_ship_selection = selection
         return records[selection + 1]
 
+    def port_menu_sync_ship_selection(self):
+        records = self.port_menu_ship_records()
+        valid = {record["selection_key"] for record in records}
+        selected = set(getattr(self, "port_menu_selected_ship_keys", set())) & valid
+        if not selected:
+            selected = {records[0]["selection_key"]}
+        self.port_menu_selected_ship_keys = selected
+        selected_ship = self.port_menu_selected_ship()
+        if selected_ship["selection_key"] not in selected:
+            first_selected = next(index for index, record in enumerate(records)
+                                  if record["selection_key"] in selected)
+            self.port_menu_ship_selection = first_selected - 1
+
+    def port_menu_selected_ships(self):
+        records = self.port_menu_ship_records()
+        selected_keys = set(getattr(self, "port_menu_selected_ship_keys", set()))
+        selected = [record for record in records if record["selection_key"] in selected_keys]
+        if not selected:
+            selected = [self.port_menu_selected_ship()]
+        return selected
+
     def port_menu_shipyard_items(self):
         items = []
         filtered_types = set(filter_ship_types(SHIP_CLASSES, self.port_menu_shipyard_category))
@@ -168,11 +199,10 @@ class PortMenuMixin:
             if name not in filtered_types:
                 continue
             category = SHIPYARD_CATEGORY_BY_CLASS.get(name, "Other")
-            trade_in = int(SHIP_CLASSES[self.current_ship]["cost"] * 0.48 * (self.player_hull / max(1, self.player_max_hull)))
-            flagship_price = max(0, int(stats["cost"]) - trade_in)
-            items.append({"key": name, "group": category, "label": f"{name}  ·  {flagship_price:,}g as flagship",
-                          "detail": f"{stats['description']} Hull {stats['hull']}; {stats['guns'] * 2} fitted cannons / {stats['max_cannons']} maximum; cargo {stats['cargo']:.0f}.", "flagship_cost": flagship_price,
-                          "escort_cost": max(240, int(stats["cost"] * 0.62))})
+            escort_price = max(240, int(stats["cost"] * 0.62))
+            items.append({"key": name, "group": category, "label": f"{name}  ·  {escort_price:,}g as escort",
+                          "detail": f"{stats['description']} Hull {stats['hull']}; {stats['guns'] * 2} fitted cannons / {stats['max_cannons']} maximum; cargo {stats['cargo']:.0f}.",
+                          "escort_cost": escort_price, "cost": escort_price})
         return items
 
     def port_menu_refit_items(self):
@@ -336,8 +366,18 @@ class PortMenuMixin:
         if page == "diplomacy":
             self.port_menu_faction_selection = max(0, min(len(FACTION_NAMES) - 1, self.port_menu_faction_selection))
 
-    def port_menu_select_ship(self, selection):
-        self.port_menu_ship_selection = max(-1, min(len(self.personal_fleet_entries()) - 1, selection))
+    def port_menu_select_ship(self, selection, shift=False):
+        records = self.port_menu_ship_records()
+        target_index = max(0, min(len(records) - 1, int(selection) + 1))
+        self.port_menu_ship_selection = target_index - 1
+        target_key = records[target_index]["selection_key"]
+        if shift:
+            anchor = max(0, min(len(records) - 1, int(getattr(self, "port_menu_ship_selection_anchor", 0))))
+            low, high = sorted((anchor, target_index))
+            self.port_menu_selected_ship_keys = {records[index]["selection_key"] for index in range(low, high + 1)}
+        else:
+            self.port_menu_selected_ship_keys = {target_key}
+            self.port_menu_ship_selection_anchor = target_index
         self.port_menu_selection = 0
 
     def port_menu_activate_action(self, action):
@@ -381,29 +421,14 @@ class PortMenuMixin:
                 self.accept_selected_day_jobs()
             return
         if page == "shipyard" and selected:
-            if action == "buy_flagship":
-                if selected["key"] == self.current_ship:
-                    self.toast_message("That is already your flagship's ship class.", 2.8)
-                    return
-                self.execute_shipyard_item({"action": "buy_flagship", "key": selected["key"], "cost": selected["flagship_cost"]})
-            elif action == "hire_escort":
+            if action == "hire_escort":
                 self.execute_shipyard_item({"action": "hire", "key": selected["key"], "cost": selected["escort_cost"]})
             return
-        if page == "outfitter" and selected:
-            if action == "install":
-                ship = self.port_menu_selected_ship()
-                if selected.get("kind") == "customisation":
-                    self.install_ship_customisation(ship, selected["category"], selected["option"])
-                elif selected.get("kind") == "cannon_pair":
-                    self.install_cannon_pair(ship, selected["cannon_type"], selected["cost"])
-                else:
-                    key = selected["key"]
-                    if selected["level"] >= ship_upgrade_limit(ship["type"], key):
-                        self.toast_message("That vessel cannot take another level of this fitting.", 2.8)
-                    elif ship["kind"] == "flagship":
-                        self.execute_shipyard_item({"action": "upgrade", "key": key})
-                    else:
-                        self.execute_shipyard_item({"action": "upgrade_escort", "key": f"{ship['index']}:{key}", "cost": selected["cost"]})
+        if page == "outfitter":
+            if action == "install" and selected:
+                self.port_menu_install_selected_fitting(selected)
+            elif action == "sell_ship":
+                self.port_menu_sell_selected_ship()
             return
         if page == "repairs":
             if action == "repair_selected":
@@ -456,6 +481,203 @@ class PortMenuMixin:
                 self.request_safe_conduct(faction)
             return
 
+    def port_menu_install_selected_fitting(self, item):
+        ships = self.port_menu_selected_ships()
+        fitting_kind = item.get("kind")
+        eligible = []
+        skipped = 0
+        for ship in ships:
+            if fitting_kind == "customisation":
+                category = item["category"]
+                option = item["option"]
+                current = (self.ship_customisation if ship["kind"] == "flagship"
+                           else getattr(self.fleet[ship["index"]], "customisation", None))
+                customisation = normalise_ship_customisation(current)
+                if not ship_fitting_available(ship["type"], category, option) or customisation.get(category) == option:
+                    skipped += 1
+                    continue
+                cost = ship_customisation_price(category, option)
+                eligible.append((ship, cost))
+            elif fitting_kind == "cannon_pair":
+                if ship["kind"] == "flagship":
+                    upgrades = self.upgrades
+                    customisation = normalise_ship_customisation(self.ship_customisation)
+                    loadout = normalise_cannon_loadout(self.cannon_loadout, self.current_ship,
+                                                       customisation["cannon_type"], upgrades.get("cannons", 0))
+                else:
+                    escort = self.fleet[ship["index"]]
+                    upgrades = getattr(escort, "upgrades", {}) or {}
+                    customisation = normalise_ship_customisation(getattr(escort, "customisation", None))
+                    loadout = normalise_cannon_loadout(getattr(escort, "cannon_loadout", None), escort.ship_type,
+                                                       customisation["cannon_type"], upgrades.get("cannons", 0))
+                if cannon_replacement_type(loadout, item["cannon_type"]) is None:
+                    skipped += 1
+                    continue
+                eligible.append((ship, max(0, int(item["cost"]))))
+            elif fitting_kind == "upgrade":
+                key = item["key"]
+                if key not in SHIP_CLASSES[ship["type"]]["outfitting"]:
+                    skipped += 1
+                    continue
+                if ship["kind"] == "escort" and key in {"cargo", "rowers"}:
+                    skipped += 1
+                    continue
+                level = int(ship["upgrades"].get(key, 0))
+                if level >= ship_upgrade_limit(ship["type"], key):
+                    skipped += 1
+                    continue
+                cost = (self.upgrade_cost(key) if ship["kind"] == "flagship"
+                        else ESCORT_UPGRADE_BASE_COSTS.get(key, 300) + level * ESCORT_UPGRADE_COST_STEP)
+                eligible.append((ship, cost))
+        if not eligible:
+            self.toast_message("None of the selected vessels can accept that fitting.", 3.2)
+            return
+        total_cost = sum(cost for _, cost in eligible)
+        if self.gold < total_cost:
+            self.toast_message(f"Fitting {len(eligible)} vessels costs {format_gold(total_cost)} gold. You have {format_gold(self.gold)}.", 3.8)
+            return
+        for ship, cost in eligible:
+            if fitting_kind == "customisation":
+                self.install_ship_customisation(ship, item["category"], item["option"])
+            elif fitting_kind == "cannon_pair":
+                self.install_cannon_pair(ship, item["cannon_type"], cost)
+            elif ship["kind"] == "flagship":
+                self.execute_shipyard_item({"action": "upgrade", "key": item["key"]})
+            else:
+                self.execute_shipyard_item({"action": "upgrade_escort",
+                                            "key": f"{ship['index']}:{item['key']}", "cost": cost})
+        self.ship_surface_cache = {}
+        if hasattr(self, "port_menu_thumbnail_cache"):
+            self.port_menu_thumbnail_cache.clear()
+        skipped_text = f" {skipped} selected vessel(s) could not take it." if skipped else ""
+        self.toast_message(f"Fitting installed aboard {len(eligible)} vessel(s) for {format_gold(total_cost)} gold.{skipped_text}", 4.2)
+
+    def port_menu_promote_escort_to_flagship(self, escort_index, demote_old=True):
+        try:
+            promoted = self.fleet[int(escort_index)]
+        except (ValueError, IndexError):
+            self.toast_message("That escort is no longer in the fleet.", 3.0)
+            return False
+        if getattr(promoted, "mission_support_for", "") or promoted.hull <= 0:
+            self.toast_message("Only a surviving ship in your personal fleet can become flagship.", 3.2)
+            return False
+        promoted_customisation = normalise_ship_customisation(getattr(promoted, "customisation", None))
+        promoted_upgrades = getattr(promoted, "upgrades", {}) or {}
+        promoted_capacity = (CARGO_CAPACITY_BY_SHIP.get(promoted.ship_type, 42.0)
+                             * ship_customisation_effects(promoted_customisation)["cargo"]
+                             + max(0, int(promoted_upgrades.get("cargo", 0))) * 12.0)
+        if self.cargo_load() > promoted_capacity + 0.001:
+            self.toast_message(f"Your cargo will not fit aboard {promoted.name}. Reduce the hold before changing flagship.", 4.0)
+            return False
+        personal_indices = [index for index, ship in self.personal_fleet_entries()]
+        if int(escort_index) not in personal_indices:
+            return False
+        old_flagship = None
+        if demote_old:
+            old_flagship = FleetShip(
+                self.player_ship_name, self.current_ship, promoted.x, promoted.y,
+                promoted.heading, max(1, int(self.player_hull)), max(1, int(self.player_max_hull)),
+                vx=promoted.vx, vy=promoted.vy,
+                quality=normalise_ship_quality(getattr(self, "ship_quality", None)),
+            )
+            old_flagship.upgrades = {key: int(value) for key, value in self.upgrades.items()}
+            old_flagship.customisation = normalise_ship_customisation(self.ship_customisation)
+            old_flagship.cannon_loadout = dict(self.cannon_loadout)
+            old_flagship.anchor_x = old_flagship.x
+            old_flagship.anchor_y = old_flagship.y
+        promoted_data = {
+            "name": promoted.name,
+            "type": promoted.ship_type,
+            "quality": normalise_ship_quality(getattr(promoted, "quality", None)),
+            "customisation": normalise_ship_customisation(getattr(promoted, "customisation", None)),
+            "upgrades": {key: int(value) for key, value in (getattr(promoted, "upgrades", {}) or {}).items()},
+            "cannon_loadout": dict(getattr(promoted, "cannon_loadout", {}) or {}),
+            "hull_ratio": max(0.0, min(1.0, promoted.hull / max(1, promoted.max_hull))),
+        }
+        self.current_ship = promoted_data["type"]
+        self.player_ship_name = promoted_data["name"][:24]
+        self.ship_quality = promoted_data["quality"]
+        self.ship_customisation = promoted_data["customisation"]
+        self.upgrades = promoted_data["upgrades"]
+        for key in ("cannons", "hull", "rigging", "rudder", "cargo", "rowers"):
+            self.upgrades.setdefault(key, 0)
+            self.upgrades[key] = min(max(0, self.upgrades[key]), ship_upgrade_limit(self.current_ship, key))
+        self.cannon_loadout = normalise_cannon_loadout(
+            promoted_data["cannon_loadout"], self.current_ship,
+            self.ship_customisation.get("cannon_type", "Standard Culverins"), self.upgrades["cannons"],
+        )
+        self.player_max_hull = self.player_ship_stats()["hull"]
+        self.player_hull = max(1, min(self.player_max_hull, int(round(self.player_max_hull * promoted_data["hull_ratio"]))))
+        self.fleet.pop(int(escort_index))
+        if old_flagship is not None:
+            self.fleet.insert(min(int(escort_index), len(self.fleet)), old_flagship)
+        self.cannon_held = {-1: False, 1: False}
+        self.cannon_first_volley_fired = {-1: False, 1: False}
+        self.cannon_battery_timers = {-1: [], 1: []}
+        self.cannon_battery_rates = {-1: [], 1: []}
+        self.chaser_cooldowns = {"bow": 0.0, "stern": 0.0}
+        self.ship_surface_cache = {}
+        if hasattr(self, "port_menu_thumbnail_cache"):
+            self.port_menu_thumbnail_cache.clear()
+        self.port_menu_ship_selection = -1
+        self.port_menu_selected_ship_keys = {("flagship", -1)}
+        self.port_menu_ship_selection_anchor = 0
+        self.port_menu_fleet_scroll = 0
+        return True
+
+    def port_menu_move_ship_row(self, source_index, target_index):
+        records = self.port_menu_ship_records()
+        if not records:
+            return
+        source_index = max(0, min(len(records) - 1, int(source_index)))
+        target_index = max(0, min(len(records) - 1, int(target_index)))
+        if source_index == target_index:
+            return
+        if source_index == 0:
+            self.port_menu_promote_escort_to_flagship(records[target_index]["index"], demote_old=True)
+            return
+        if target_index == 0:
+            self.port_menu_promote_escort_to_flagship(records[source_index]["index"], demote_old=True)
+            return
+        personal_slots = [index for index, _ in self.personal_fleet_entries()]
+        personal_ships = [self.fleet[index] for index in personal_slots]
+        source_rank = source_index - 1
+        target_rank = target_index - 1
+        if source_rank >= len(personal_ships) or target_rank >= len(personal_ships):
+            return
+        moving = personal_ships.pop(source_rank)
+        personal_ships.insert(target_rank, moving)
+        for slot, ship in zip(personal_slots, personal_ships):
+            self.fleet[slot] = ship
+        self.port_menu_ship_selection = target_index - 1
+        self.port_menu_ship_selection_anchor = target_index
+        self.port_menu_sync_ship_selection()
+
+    def port_menu_handle_drag_motion(self, position, buttons):
+        if self.port_menu_drag_source_record is None or not buttons or not buttons[0]:
+            return
+        self.port_menu_drag_position = tuple(position)
+        if self.port_menu_drag_start is not None:
+            dx = position[0] - self.port_menu_drag_start[0]
+            dy = position[1] - self.port_menu_drag_start[1]
+            if dx * dx + dy * dy >= 64:
+                self.port_menu_dragging = True
+
+    def port_menu_finish_drag(self, position):
+        if self.port_menu_dragging:
+            layout = self.port_menu_layout()
+            records = self.port_menu_ship_records()
+            rows = self.port_menu_ship_row_rects(layout["fleet"])
+            visible = max(1, len(rows))
+            start = max(0, min(self.port_menu_fleet_scroll, max(0, len(records) - visible)))
+            target = next((start + index for index, row in enumerate(rows) if row.collidepoint(position)), None)
+            if target is not None:
+                self.port_menu_move_ship_row(self.port_menu_drag_source_record, target)
+        self.port_menu_drag_source_record = None
+        self.port_menu_drag_start = None
+        self.port_menu_drag_position = None
+        self.port_menu_dragging = False
+
     def port_menu_sell_selected_ship(self):
         selected = self.port_menu_selected_ship()
         if selected["kind"] == "escort":
@@ -465,6 +687,8 @@ class PortMenuMixin:
             self.fleet.remove(escort)
             self.gold += value
             self.port_menu_ship_selection = -1
+            self.port_menu_selected_ship_keys = {("flagship", -1)}
+            self.port_menu_ship_selection_anchor = 0
             self.toast_message(f"Sold {escort.name} for {value:,} gold.", 3.4)
             self.add_journal(f"Sold escort {escort.name} at {self.docked_port} for {value} gold.")
             return
@@ -508,6 +732,8 @@ class PortMenuMixin:
         self.ship_surface_cache = {}
         self.gold += value
         self.port_menu_ship_selection = -1
+        self.port_menu_selected_ship_keys = {("flagship", -1)}
+        self.port_menu_ship_selection_anchor = 0
         self.toast_message(f"Sold {old_name}; {promoted.name} has taken the flagship's place. Received {value:,} gold.", 4.5)
         self.add_journal(f"Sold flagship {old_name} for {value} gold and promoted {promoted.name} to flagship.")
 
@@ -566,7 +792,7 @@ class PortMenuMixin:
         elif key == pygame.K_SPACE and self.port_menu_page == "jobs":
             self.port_menu_activate_action("toggle_job")
         elif key in (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE):
-            defaults = {"overview": "depart", "trade": "buy", "jobs": "accept_jobs", "shipyard": "buy_flagship",
+            defaults = {"overview": "depart", "trade": "buy", "jobs": "accept_jobs", "shipyard": "hire_escort",
                         "outfitter": "install", "repairs": "repair_selected", "fleet": "set_order",
                         "diplomacy": "gift", "harbourmaster": "talk", "captain": "journal"}
             action = defaults.get(self.port_menu_page)
@@ -581,7 +807,7 @@ class PortMenuMixin:
         elif key == pygame.K_q:
             self.port_menu_set_page("harbourmaster")
 
-    def handle_port_menu_click(self, position):
+    def handle_port_menu_click(self, position, modifiers=0):
         if self.conversation:
             return True
         layout = self.port_menu_layout()
@@ -610,7 +836,12 @@ class PortMenuMixin:
         ship_start = max(0, min(self.port_menu_fleet_scroll, max(0, len(records) - visible_ships)))
         for visible_index, row in enumerate(ship_rows):
             if row.collidepoint(position):
-                self.port_menu_select_ship(ship_start + visible_index - 1)
+                record_index = ship_start + visible_index
+                self.port_menu_select_ship(record_index - 1, shift=bool(modifiers & pygame.KMOD_SHIFT))
+                self.port_menu_drag_source_record = record_index
+                self.port_menu_drag_start = tuple(position)
+                self.port_menu_drag_position = tuple(position)
+                self.port_menu_dragging = False
                 return True
         sidebar_actions = self.port_menu_sidebar_action_rects(fleet)
         if sidebar_actions["rename"].collidepoint(position):
@@ -647,11 +878,6 @@ class PortMenuMixin:
             if rect.collidepoint(position):
                 self.port_menu_activate_action(action)
                 return True
-        if self.port_menu_page == "shipyard" and layout["detail"].collidepoint(position):
-            if len(layout["actions"]) >= 2:
-                first_action = next(iter(layout["actions"]))
-                self.port_menu_activate_action(first_action)
-            return True
         return True
 
     def port_menu_ensure_list_visible(self):
@@ -719,6 +945,7 @@ class PortMenuMixin:
     def draw_port_menu(self):
         if not self.port_menu_open or not self.docked_port:
             return
+        self.port_menu_sync_ship_selection()
         width, height = self.screen.get_size()
         overlay = pygame.Surface((width, height), pygame.SRCALPHA)
         overlay.fill((9, 17, 19, 190))
@@ -781,14 +1008,16 @@ class PortMenuMixin:
         self.screen.blit(nav_footer, nav_footer.get_rect(midbottom=(nav.centerx, nav.bottom - 8)))
         fleet_heading = fit_text_surface(self.small_font, "YOUR SHIPS", (83, 52, 32), fleet.width - 12, 25)
         self.screen.blit(fleet_heading, (fleet.x + 5, fleet.y + 11))
-        count = fit_text_surface(self.tiny_font, f"{len(self.port_menu_ship_records())} vessels", (104, 74, 48), fleet.width - 14, 20)
+        count = fit_text_surface(self.tiny_font,
+                                 f"{len(self.port_menu_selected_ships())} selected / {len(self.port_menu_ship_records())}",
+                                 (104, 74, 48), fleet.width - 14, 20)
         self.screen.blit(count, count.get_rect(topright=(fleet.right - 5, fleet.y + 15)))
         pygame.draw.line(self.screen, (177, 143, 96), (fleet.x + 4, fleet.y + 42),
                          (fleet.right - 4, fleet.y + 42), 1)
         self.draw_port_menu_content(layout)
         self.draw_port_menu_fleet(layout)
         footer = fit_text_surface(self.tiny_font,
-            "Select a service or vessel  ·  Arrow keys / mouse wheel: browse  ·  Enter: confirm  ·  Esc: close",
+            "Shift-click: select multiple ships  ·  Drag to reorder (top = flagship)  ·  Enter: confirm",
             (104, 74, 48), panel.width - 52, 22)
         self.screen.blit(footer, footer.get_rect(midbottom=(panel.centerx, panel.bottom - 13)))
         for action, rect in layout["actions"].items():
@@ -950,8 +1179,8 @@ class PortMenuMixin:
         elif page == "shipyard":
             stats = SHIP_CLASSES[selected_item["key"]]
             values = [f"Category: {selected_item.get('group', 'Other')}", f"Hull: {stats['hull']}", f"Broadside guns: {stats['guns']}",
-                      f"Top speed: {stats['speed']:.0f}", f"Escort price: {selected_item['escort_cost']:,} gold",
-                      f"Flagship price after trade-in: {selected_item['flagship_cost']:,} gold"]
+                      f"Top speed: {stats['speed']:.0f}", f"Purchase as escort: {selected_item['escort_cost']:,} gold",
+                      "Drag a ship to the top of Your Ships to make it your flagship."]
             for line in values:
                 if details_y + 25 > detail_bottom:
                     break
@@ -961,6 +1190,9 @@ class PortMenuMixin:
         elif page == "outfitter":
             ship = self.port_menu_selected_ship()
             values = outfitter_detail_lines(selected_item, ship)
+            selected_count = len(self.port_menu_selected_ships())
+            if selected_count > 1:
+                values.append(f"Fitting applies to {selected_count} selected ships where compatible.")
             for line in values:
                 if details_y + 25 > detail_bottom:
                     break
@@ -1005,11 +1237,13 @@ class PortMenuMixin:
         for visible_index, row in enumerate(row_rects):
             record_index = start + visible_index
             ship = records[record_index]
-            selected = record_index - 1 == self.port_menu_ship_selection
+            selected = ship["selection_key"] in self.port_menu_selected_ship_keys
+            focused = record_index - 1 == self.port_menu_ship_selection
             background = (193, 171, 130) if selected else ((225, 210, 177) if record_index % 2 == 0 else (214, 197, 161))
             pygame.draw.rect(self.screen, background, row, border_radius=4)
             if selected:
-                pygame.draw.rect(self.screen, (144, 105, 66), row, 2, border_radius=4)
+                pygame.draw.rect(self.screen, (116, 69, 38) if focused else (155, 111, 68), row,
+                                 3 if focused else 2, border_radius=4)
             tag = "FLAGSHIP" if ship["kind"] == "flagship" else "ESCORT"
             customisation = normalise_ship_customisation(ship.get("customisation"))
             customisation_key = tuple(sorted(customisation.items()))
@@ -1043,8 +1277,11 @@ class PortMenuMixin:
         info_y = rect.bottom - 124
         pygame.draw.line(self.screen, (177, 143, 96), (rect.x + 5, info_y - 9),
                          (rect.right - 5, info_y - 9), 1)
-        selected_label = (f"Rename vessel: {self.ship_name_input or selected['name']}  ·  Enter to confirm" if self.ship_rename_mode
-                          else f"{selected['type']}  ·  {selected['hull']:.0f}/{selected['max_hull']:.0f} hull  ·  {ship_quality_description(selected.get('quality'))}  ·  {selected.get('customisation', {}).get('cannon_type', 'Standard Culverins')}")
+        if self.ship_rename_mode:
+            selected_label = f"Rename vessel: {self.ship_name_input or selected['name']}  ·  Enter to confirm"
+        else:
+            selected_label = (f"{selected['type']}  ·  {selected['hull']:.0f}/{selected['max_hull']:.0f} hull  ·  "
+                              f"{len(self.port_menu_selected_ships())} selected  ·  Shift-click / drag to reorder")
         selected_text = fit_text_surface(self.tiny_font, selected_label,
                                           (104, 74, 48), rect.width - 20, 20)
         self.screen.blit(selected_text, (rect.x + 8, info_y))
@@ -1055,3 +1292,7 @@ class PortMenuMixin:
             pygame.draw.rect(self.screen, (145, 104, 66), action_rect, 2, border_radius=5)
             label_surface = fit_text_surface(self.small_font, label, (248, 221, 172), action_rect.width - 8, 23)
             self.screen.blit(label_surface, label_surface.get_rect(center=action_rect.center))
+        if self.port_menu_dragging:
+            drag_label = fit_text_surface(self.tiny_font, "DROP ON TOP TO MAKE FLAGSHIP",
+                                          (255, 239, 204), rect.width - 20, 20)
+            self.screen.blit(drag_label, drag_label.get_rect(midtop=(rect.centerx, rect.y + 34)))

@@ -546,21 +546,19 @@ class TrafficMixin:
         target_x, target_y = self._battle_target_position(target)
         target_vx = self.ship_vx if target is self else float(getattr(target, "vx", 0.0))
         target_vy = self.ship_vy if target is self else float(getattr(target, "vy", 0.0))
-        dx = target_x - attacker.x
-        dy = target_y - attacker.y
-        distance = math.hypot(dx, dy)
+        distance = math.hypot(target_x - attacker.x, target_y - attacker.y)
         if distance < 105.0 or distance > range_limit:
             return False
         lead_time = min(2.1, distance / max(1.0, projectile_speed))
-        aim_x = target_x + target_vx * lead_time - attacker.x
-        aim_y = target_y + target_vy * lead_time - attacker.y
+        predicted_x = target_x + target_vx * lead_time
+        predicted_y = target_y + target_vy * lead_time
+        aim_x = predicted_x - attacker.x
+        aim_y = predicted_y - attacker.y
         bearing = math.degrees(math.atan2(aim_y, aim_x))
         port_alignment = abs(angle_difference((attacker.heading - 90.0) % 360.0, bearing))
         starboard_alignment = abs(angle_difference((attacker.heading + 90.0) % 360.0, bearing))
-        pirate_gunnery = isinstance(attacker, PirateShip)
-        if min(port_alignment, starboard_alignment) > (34.0 if pirate_gunnery else 38.0):
+        if min(port_alignment, starboard_alignment) > 36.0:
             return False
-
         side = -1.0 if port_alignment <= starboard_alignment else 1.0
         forward = math.radians(attacker.heading)
         broadside = forward + side * math.pi / 2.0
@@ -570,32 +568,33 @@ class TrafficMixin:
         target_speed = math.hypot(target_vx, target_vy)
         range_penalty = clamp(distance / max(1.0, range_limit), 0.0, 1.0) * 3.8
         motion_penalty = clamp(target_speed / 100.0, 0.0, 1.5) * 1.25
-        base_dispersion = (6.0 if pirate_gunnery else 4.0) + range_penalty + motion_penalty + sea_penalty
+        crew_variation = self.rng.uniform(0.72, 1.38)
+        base_dispersion = (3.8 + range_penalty + motion_penalty + sea_penalty) * crew_variation
         base_dispersion /= max(0.78, ship_aim_quality(quality))
-        volley_error = math.radians(self.rng.gauss(0.0, base_dispersion * 0.70))
-        damage = float(profile["damage"]) * ship_damage_quality(quality) * (0.84 if pirate_gunnery else 1.0)
+        volley_error = math.radians(self.rng.gauss(0.0, base_dispersion * 0.48))
+        centre_muzzle_x = attacker.x + math.cos(broadside) * CANNON_MUZZLE_OFFSET
+        centre_muzzle_y = attacker.y + math.sin(broadside) * CANNON_MUZZLE_OFFSET
+        target_angle = math.atan2(predicted_y - centre_muzzle_y, predicted_x - centre_muzzle_x)
+        traverse = clamp(angle_difference(math.degrees(broadside), math.degrees(target_angle)), -18.0, 18.0)
+        firing_angle = broadside + math.radians(traverse)
+        damage = float(profile["damage"]) * ship_damage_quality(quality)
         if target is self:
             self.trigger_combat_speed_override()
         for index in range(shot_count):
             offset = (index - (shot_count - 1) / 2.0) * 12.0
-            spread = (index - (shot_count - 1) / 2.0) * 0.012
             muzzle_x = attacker.x + math.cos(forward) * offset + math.cos(broadside) * CANNON_MUZZLE_OFFSET
             muzzle_y = attacker.y + math.sin(forward) * offset + math.sin(broadside) * CANNON_MUZZLE_OFFSET
-            shot_error = math.radians(self.rng.gauss(0.0, base_dispersion * 0.72))
-            target_angle = math.atan2(aim_y + attacker.y - muzzle_y, aim_x + attacker.x - muzzle_x)
-            traverse_limit = 16.0 if pirate_gunnery else 19.0
-            traverse = clamp(angle_difference(math.degrees(broadside), math.degrees(target_angle)), -traverse_limit, traverse_limit)
-            aim = broadside + math.radians(traverse) + volley_error + shot_error + spread
+            shot_error = math.radians(self.rng.gauss(0.0, base_dispersion * 0.78))
+            pattern_error = math.radians(self.rng.uniform(-0.9, 0.9))
+            aim = firing_angle + volley_error + shot_error + pattern_error
             self.projectiles.append(Cannonball(
                 muzzle_x, muzzle_y,
                 math.cos(aim) * projectile_speed + attacker.vx * 0.12,
                 math.sin(aim) * projectile_speed + attacker.vy * 0.12,
-                projectile_life,
-                owner,
+                projectile_life, owner,
                 getattr(attacker, "commander_name", ""),
                 "pirate" if isinstance(attacker, PirateShip) else getattr(attacker, "role", ""),
-                getattr(attacker, "fleet_id", ""),
-                damage=damage,
+                getattr(attacker, "fleet_id", ""), damage=damage,
             ))
             self.spawn_cannon_smoke(muzzle_x, muzzle_y, math.cos(broadside), math.sin(broadside), amount=1)
         self.apply_cannon_recoil(attacker, math.cos(broadside), math.sin(broadside), 8.5)

@@ -135,12 +135,11 @@ class ShipyardFleetMixin:
         items = []
         if self.shipyard_tab == 0:
             for ship_name, stats in SHIP_CLASSES.items():
-                if ship_name == self.current_ship:
-                    continue
+                cost = max(240, int(stats["cost"] * 0.62))
                 items.append({
-                    "label": f"Commission a {ship_name}  —  {stats['cost']} gold",
+                    "label": f"Buy a {ship_name} escort  —  {cost:,} gold",
                     "detail": f"{stats['description']} Hull {stats['hull']}, {stats['guns'] * 2} fitted cannons / {stats['max_cannons']} maximum, {stats.get('crew', 12)} crew, top way {int(stats['speed'])} kn.",
-                    "action": "buy_flagship", "key": ship_name,
+                    "action": "hire", "key": ship_name, "cost": cost,
                 })
         elif self.shipyard_tab == 1:
             upgrade_info = {
@@ -165,13 +164,6 @@ class ShipyardFleetMixin:
                     action = "upgrade"
                 items.append({"label": label, "detail": f"{detail} Current level: {level}/{limit}.", "action": action, "key": key})
         elif self.shipyard_tab == 2:
-            for ship_name, stats in SHIP_CLASSES.items():
-                cost = max(240, int(stats["cost"] * 0.62))
-                items.append({
-                    "label": f"Hire {ship_name} escort  —  {cost} gold",
-                    "detail": f"Add a {ship_name.lower()} to your personal fleet. {stats['description']} Hull {stats['hull']}; {stats['max_cannons']} maximum cannons.",
-                    "action": "hire", "key": ship_name, "cost": cost,
-                })
             order_info = [
                 ("fight", "Fight (F)", "Hunt nearby pirate ships and attack with your broadsides."),
                 ("hold_fire", "Hold fire (H)", "Keep station in formation, but never fire or pursue enemies."),
@@ -255,38 +247,7 @@ class ShipyardFleetMixin:
     def execute_shipyard_item(self, item):
         action = item["action"]
         key = item.get("key", "")
-        if action == "buy_flagship":
-            stats = SHIP_CLASSES[key]
-            cost = int(item.get("cost", stats["cost"]))
-            if self.gold < cost:
-                self.toast_message(f"The {key} costs {format_gold(cost)} gold. You have {format_gold(self.gold)}.", 3.5)
-                return
-            if self.cargo_load() > self.cargo_capacity_for_ship(key, self.upgrades) + 0.001:
-                self.toast_message(f"Your current cargo will not fit aboard a {key}. Sell some cargo or choose a larger ship first.", 4.0)
-                return
-            old_name = self.player_ship_name
-            self.gold -= cost
-            self.current_ship = key
-            self.ship_quality = roll_ship_quality(self.rng)
-            self.ship_customisation = default_ship_customisation()
-            for upgrade_key in ("cannons", "hull", "rigging", "rudder", "cargo", "rowers"):
-                self.upgrades.setdefault(upgrade_key, 0)
-            for upgrade_key, level in list(self.upgrades.items()):
-                self.upgrades[upgrade_key] = min(max(0, int(level)), ship_upgrade_limit(self.current_ship, upgrade_key))
-            self.player_ship_name = generate_ship_name(self.rng, self.used_ship_names)
-            self.cannon_loadout = default_cannon_loadout(self.current_ship, self.ship_customisation["cannon_type"], self.upgrades["cannons"])
-            for side in (-1, 1):
-                self.cannon_held[side] = False
-                self.cannon_first_volley_fired[side] = False
-                self.cannon_battery_timers[side] = []
-                self.cannon_battery_rates[side] = []
-            self.player_max_hull = self.player_ship_stats()["hull"]
-            self.player_hull = self.player_max_hull
-            self.ship_vx = 0.0
-            self.ship_vy = 0.0
-            self.add_journal(f"Replaced {old_name} with a new {key}, christened {self.player_ship_name}.")
-            self.toast_message(f"A new {key} is yours! Your old ship has been traded in.", 4.0)
-        elif action == "upgrade":
+        if action == "upgrade":
             cost = self.upgrade_cost(key)
             if self.upgrades[key] >= ship_upgrade_limit(self.current_ship, key):
                 self.toast_message("This vessel cannot take another level of that fitting.", 2.5)
@@ -318,7 +279,6 @@ class ShipyardFleetMixin:
                 return
             stats = SHIP_CLASSES[key]
             self.gold -= cost
-            serial = self.fleet_serial
             self.fleet_serial += 1
             name = generate_ship_name(self.rng, self.used_ship_names)
             new_fleet_count = len(self.fleet) + 1
