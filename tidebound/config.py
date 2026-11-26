@@ -348,8 +348,9 @@ STARTING_SAIL_SETTING = 0.72
 STARTING_WIND = (24.0, 1.0)
 STARTING_GOLD = 175
 STARTING_JOURNAL = (
-    "A battered sloop, a short purse, and a long stretch of blue water. Port Royal is your home for now.",
-    "The harbourmaster may know who is hiring. Ask around before putting out to sea.",
+    "You spent years working along the Port Royal waterfront and saving for a ship of your own. The Wayward Gull was sold at harbour auction after her last master never returned from the eastern cays.",
+    "You bought the battered sloop with nearly all your savings and paid for the first repairs. She is yours at last, but only 175 gold remains in your purse.",
+    "Your aim is to make an independent living across the islands, taking work under your own name and choosing your own course. Your first voyage as captain is still ahead of you.",
 )
 PORT_GREETING_TEXT = {
     "Port Royal": "The harbourmaster's office is a low, timber building wedged between a rum store and a sailmaker. A brass bell rings as you step inside. A clerk looks up from a ledger; by the window, an old captain with a silver beard folds his charts and watches the sea.",

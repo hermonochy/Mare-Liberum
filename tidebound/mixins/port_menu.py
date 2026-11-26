@@ -30,6 +30,10 @@ class PortMenuMixin:
         self.port_menu_drag_position = None
         self.port_menu_dragging = False
         self.port_menu_list_scroll = 0
+        self.port_menu_detail_scroll = 0
+        self.port_menu_detail_scroll_max = 0
+        self.port_menu_content_scroll = 0
+        self.port_menu_content_scroll_max = 0
         self.port_menu_faction_selection = 0
         self.port_menu_thumbnail_cache = {}
         self.port_menu_nav_group = 0
@@ -48,6 +52,10 @@ class PortMenuMixin:
         self.port_menu_selection = 0
         self.port_menu_fleet_scroll = 0
         self.port_menu_list_scroll = 0
+        self.port_menu_detail_scroll = 0
+        self.port_menu_detail_scroll_max = 0
+        self.port_menu_content_scroll = 0
+        self.port_menu_content_scroll_max = 0
         self.shipyard_open = False
         self.market_open = False
         self.job_board_open = False
@@ -363,6 +371,10 @@ class PortMenuMixin:
                                          if any(name == page for name, _ in entries)), 0)
         self.port_menu_selection = 0
         self.port_menu_list_scroll = 0
+        self.port_menu_detail_scroll = 0
+        self.port_menu_detail_scroll_max = 0
+        self.port_menu_content_scroll = 0
+        self.port_menu_content_scroll_max = 0
         if page == "diplomacy":
             self.port_menu_faction_selection = max(0, min(len(FACTION_NAMES) - 1, self.port_menu_faction_selection))
 
@@ -777,13 +789,34 @@ class PortMenuMixin:
         if key == pygame.K_ESCAPE:
             self.close_port_menu()
             return
+        if self.port_menu_page in {"jobs", "overview", "harbourmaster", "captain"} and key in (pygame.K_PAGEUP, pygame.K_PAGEDOWN, pygame.K_HOME, pygame.K_END):
+            detail_panel = self.port_menu_page == "jobs"
+            scroll = self.port_menu_detail_scroll if detail_panel else self.port_menu_content_scroll
+            maximum = self.port_menu_detail_scroll_max if detail_panel else self.port_menu_content_scroll_max
+            if key == pygame.K_HOME:
+                scroll = 0
+            elif key == pygame.K_END:
+                scroll = maximum
+            else:
+                direction = -1 if key == pygame.K_PAGEUP else 1
+                scroll += direction * max(100, self.port_menu_detail_scroll_step() * 4)
+            scroll = max(0, min(maximum, scroll))
+            if detail_panel:
+                self.port_menu_detail_scroll = scroll
+            else:
+                self.port_menu_content_scroll = scroll
+            return
         if key in (pygame.K_UP, pygame.K_w):
             items = self.port_menu_current_items()
             self.port_menu_selection = (self.port_menu_selection - 1) % max(1, len(items))
+            self.port_menu_detail_scroll = 0
+            self.port_menu_detail_scroll_max = 0
             self.port_menu_ensure_list_visible()
         elif key in (pygame.K_DOWN, pygame.K_s):
             items = self.port_menu_current_items()
             self.port_menu_selection = (self.port_menu_selection + 1) % max(1, len(items))
+            self.port_menu_detail_scroll = 0
+            self.port_menu_detail_scroll_max = 0
             self.port_menu_ensure_list_visible()
         elif key in (pygame.K_LEFT, pygame.K_a):
             if self.port_menu_page == "trade":
@@ -884,6 +917,8 @@ class PortMenuMixin:
             if row.collidepoint(position):
                 index = list_start + visible_index
                 self.port_menu_selection = index
+                self.port_menu_detail_scroll = 0
+                self.port_menu_detail_scroll_max = 0
                 if self.port_menu_page == "jobs":
                     self.toggle_day_job_selection(index)
                 return True
@@ -906,6 +941,18 @@ class PortMenuMixin:
 
     def handle_port_menu_scroll(self, direction, position=None):
         layout = self.port_menu_layout()
+        if position and self.port_menu_page == "jobs" and layout["detail"].collidepoint(position):
+            self.port_menu_detail_scroll = max(
+                0, min(self.port_menu_detail_scroll_max,
+                       self.port_menu_detail_scroll + direction * self.port_menu_detail_scroll_step())
+            )
+            return
+        if position and self.port_menu_page in {"overview", "harbourmaster", "captain"} and layout["content"].collidepoint(position):
+            self.port_menu_content_scroll = max(
+                0, min(self.port_menu_content_scroll_max,
+                       self.port_menu_content_scroll + direction * self.port_menu_detail_scroll_step())
+            )
+            return
         if position and layout["fleet"].collidepoint(position):
             visible = max(1, len(self.port_menu_ship_row_rects(layout["fleet"])))
             records = self.port_menu_ship_records()
@@ -913,6 +960,8 @@ class PortMenuMixin:
             return
         items = self.port_menu_current_items()
         self.port_menu_selection = max(0, min(max(0, len(items) - 1), self.port_menu_selection + direction))
+        self.port_menu_detail_scroll = 0
+        self.port_menu_detail_scroll_max = 0
         self.port_menu_ensure_list_visible()
 
     def port_menu_item_row_rects(self, rect, count):
@@ -1042,6 +1091,69 @@ class PortMenuMixin:
             label_surface = fit_text_surface(self.small_font, label, (248, 221, 172), rect.width - 8, rect.height - 6)
             self.screen.blit(label_surface, label_surface.get_rect(center=rect.center))
 
+    def port_menu_job_detail_entries(self, job, width):
+        font = self.small_font
+        entries = []
+        step = font.get_linesize() + 4
+        for line in wrap_text(font, job.offer_text, max(80, width)):
+            entries.append((line, (75, 56, 38)))
+        entries.append(("", (75, 56, 38)))
+        entries.append(("CONTRACT DETAILS", (83, 52, 32)))
+        if job.kind == "bounty":
+            metadata = [
+                f"Target: {job.target_name}",
+                f"Bounty: {job.reward:,} gold",
+                "Completion: the contract is fulfilled if the named vessel is sunk by any force.",
+            ]
+        elif job.kind in {"survey", "salvage"}:
+            action = "Take soundings" if job.kind == "survey" else "Recover the sealed dispatch case"
+            metadata = [
+                f"Sea target: {job.target_name}",
+                f"Then deliver to: {job.destination}",
+                f"Reward: {job.reward:,} gold",
+                f"Task: {action}",
+            ]
+        else:
+            metadata = [
+                f"Destination: {job.destination}",
+                f"Reward: {job.reward:,} gold",
+                f"Cargo / passenger: {job.payload}",
+            ]
+            if job.kind == "smuggling":
+                metadata.append(f"Customs inspection risk: {int(job.inspection_chance * 100)}%")
+        for text in metadata:
+            for line in wrap_text(font, text, max(80, width)):
+                entries.append((line, (104, 74, 48)))
+        return entries, step
+
+    def port_menu_draw_scrolled_lines(self, area, entries, scroll, line_height, scrollbar=True, font=None):
+        font = font or self.small_font
+        total_height = len(entries) * line_height
+        maximum = max(0, total_height - area.height)
+        scroll = max(0, min(maximum, int(scroll)))
+        previous_clip = self.screen.get_clip()
+        self.screen.set_clip(area)
+        for index, (line, color) in enumerate(entries):
+            if not line:
+                continue
+            y = area.y + index * line_height - scroll
+            if y + line_height < area.y or y > area.bottom:
+                continue
+            self.screen.blit(font.render(line, True, color), (area.x, y))
+        self.screen.set_clip(previous_clip)
+        if scrollbar and maximum > 0 and area.height > 0:
+            track = pygame.Rect(area.right + 5, area.y, 4, area.height)
+            thumb_height = max(26, int(track.height * area.height / max(area.height, total_height)))
+            thumb_height = min(track.height, thumb_height)
+            travel = max(0, track.height - thumb_height)
+            thumb_y = track.y + (round(travel * scroll / maximum) if maximum else 0)
+            pygame.draw.rect(self.screen, (190, 169, 132), track, border_radius=2)
+            pygame.draw.rect(self.screen, (111, 75, 45), pygame.Rect(track.x, thumb_y, track.width, thumb_height), border_radius=2)
+        return maximum, scroll
+
+    def port_menu_detail_scroll_step(self):
+        return max(32, self.small_font.get_linesize() * 3)
+
     def draw_port_menu_content(self, layout):
         content = layout["content"]
         page = self.port_menu_page
@@ -1058,31 +1170,37 @@ class PortMenuMixin:
                          (content.right - 6, content.y + 45), 1)
         if page == "overview":
             port = self.ports_by_name[self.docked_port]
-            y = content.y + 68
             status = f"{port.region}  ·  {port.faction}  ·  {self.relation_label(self.faction_standing(port.faction))}"
-            status_surf = fit_text_surface(self.small_font, status, (104, 74, 48), content.width - 20, 25)
-            self.screen.blit(status_surf, (content.x + 9, y))
-            y += 35
-            battery = fit_text_surface(self.small_font, f"HARBOUR BATTERY  ·  {port.cannon_count} cannons", (91, 61, 37), content.width - 20, 24)
-            self.screen.blit(battery, (content.x + 9, y))
-            y += 38
-            description_height = max(48, content.bottom - y - 160)
-            y += self.draw_port_menu_text(port.description, (content.x + 10, y), (65, 49, 34), content.width - 20, self.font, description_height) + 16
-            if y + 34 >= content.bottom - 18:
-                return
-            news_heading = fit_text_surface(self.small_font, "HARBOUR NEWS", (83, 52, 32), content.width - 20, 26)
-            self.screen.blit(news_heading, (content.x + 10, y))
-            y += 34
-            pygame.draw.line(self.screen, (177, 143, 96), (content.x + 10, y), (content.right - 10, y), 1)
-            y += 13
+            entries = [(line, (104, 74, 48)) for line in wrap_text(self.small_font, status, content.width - 42)]
+            entries.append((f"HARBOUR BATTERY  ·  {port.cannon_count} cannons", (91, 61, 37)))
+            entries.append(("", (65, 49, 34)))
+            entries.append(("ABOUT THIS HARBOUR", (83, 52, 32)))
+            entries.extend((line, (65, 49, 34)) for line in wrap_text(self.small_font, port.description, content.width - 42))
+            entries.append(("", (65, 49, 34)))
+            entries.append(("HARBOUR NEWS", (83, 52, 32)))
             news = self.news_by_port.get(port.name, "The harbour is full of rumours, though none worth repeating.")
-            self.draw_port_menu_text(news, (content.x + 10, y), (92, 68, 45), content.width - 20, self.small_font, content.bottom - y - 10)
+            entries.extend((line, (92, 68, 45)) for line in wrap_text(self.small_font, news, content.width - 42))
+            area = pygame.Rect(content.x + 10, content.y + 57, content.width - 30, content.height - 68)
+            total_height = len(entries) * (self.small_font.get_linesize() + 4)
+            if total_height > area.height:
+                hint = fit_text_surface(self.tiny_font, "SCROLL FOR HARBOUR DETAILS", (104, 74, 48), content.width - 24, 18)
+                self.screen.blit(hint, (content.x + 10, content.y + 47))
+                area.y += 18
+                area.height = max(1, area.height - 18)
+            self.port_menu_content_scroll_max, self.port_menu_content_scroll = self.port_menu_draw_scrolled_lines(
+                area, entries, self.port_menu_content_scroll, self.small_font.get_linesize() + 4
+            )
             return
         if page == "harbourmaster":
             info = "The harbourmaster handles special commissions and unusual contracts. Ordinary repeatable work is listed on the Job Board."
-            self.draw_port_menu_text(info, (content.x + 10, content.y + 72), (65, 49, 34), content.width - 20, self.font, content.height // 2)
             hint = "Choose the Special Jobs Ledger action below to speak with the harbourmaster."
-            self.draw_port_menu_text(hint, (content.x + 10, content.y + 145), (104, 74, 48), content.width - 20, self.small_font, content.bottom - content.y - 160)
+            entries = [(line, (65, 49, 34)) for line in wrap_text(self.small_font, info, content.width - 42)]
+            entries.append(("", (65, 49, 34)))
+            entries.extend((line, (104, 74, 48)) for line in wrap_text(self.small_font, hint, content.width - 42))
+            area = pygame.Rect(content.x + 10, content.y + 57, content.width - 30, content.height - 68)
+            self.port_menu_content_scroll_max, self.port_menu_content_scroll = self.port_menu_draw_scrolled_lines(
+                area, entries, self.port_menu_content_scroll, self.small_font.get_linesize() + 4
+            )
             return
         if page == "captain":
             active = self.active_mission()
@@ -1093,11 +1211,14 @@ class PortMenuMixin:
                      f"Crew: {self.player_ship_stats().get('crew', 0)}", f"Fleet size: {len(self.personal_fleet_entries())} personal escorts",
                      f"Cargo: {self.cargo_load():.1f}/{self.cargo_capacity():.0f}", f"Current voyage: {active.name if active else 'None'}",
                      f"Objective: {objective}", f"Completed day jobs: {self.completed_day_jobs}"]
-            y = content.y + 67
+            entries = []
             for line in lines:
-                if y + self.small_font.get_linesize() >= content.bottom - 8:
-                    break
-                y += self.draw_port_menu_text(line, (content.x + 10, y), (65, 49, 34), content.width - 20, self.small_font, content.bottom - y - 8) + 7
+                entries.extend((wrapped, (65, 49, 34)) for wrapped in wrap_text(self.small_font, line, content.width - 42))
+                entries.append(("", (65, 49, 34)))
+            area = pygame.Rect(content.x + 10, content.y + 57, content.width - 30, content.height - 68)
+            self.port_menu_content_scroll_max, self.port_menu_content_scroll = self.port_menu_draw_scrolled_lines(
+                area, entries, self.port_menu_content_scroll, self.small_font.get_linesize() + 4
+            )
             return
         items = self.port_menu_current_items()
         list_rect = layout["list"]
@@ -1175,25 +1296,21 @@ class PortMenuMixin:
                 details_y += 29
         elif page == "jobs":
             job = self.day_job_offers.get(self.docked_port, [])[selected_index]
-            metadata_height = 4 * 27 + 12
-            details_y += self.draw_port_menu_text(job.offer_text, (detail_rect.x + 12, details_y),
-                                                   (75, 56, 38), detail_rect.width - 24, self.small_font,
-                                                   max(0, detail_bottom - details_y - metadata_height)) + 8
-            if job.kind == "bounty":
-                metadata = [f"Target: {job.target_name}", f"Bounty: {job.reward:,} gold", "Proof: target must be sunk by you or your escorts"]
-            elif job.kind in {"survey", "salvage"}:
-                action = "Take soundings" if job.kind == "survey" else "Recover the sealed dispatch case"
-                metadata = [f"Sea target: {job.target_name}", f"Then deliver to: {job.destination}", f"Reward: {job.reward:,} gold", f"Task: {action}"]
-            else:
-                metadata = [f"Destination: {job.destination}", f"Reward: {job.reward:,} gold", f"Cargo / passenger: {job.payload}"]
-                if job.kind == "smuggling":
-                    metadata.append(f"Customs inspection risk: {int(job.inspection_chance * 100)}%")
-            for line in metadata:
-                if details_y + self.small_font.get_linesize() > detail_bottom:
-                    break
-                surf = fit_text_surface(self.small_font, line, (104, 74, 48), detail_rect.width - 24, 25)
-                self.screen.blit(surf, (detail_rect.x + 12, details_y))
-                details_y += 27
+            entries, line_height = self.port_menu_job_detail_entries(job, max(40, detail_rect.width - 36))
+            initial_area = pygame.Rect(detail_rect.x + 12, details_y,
+                                       max(40, detail_rect.width - 36), max(1, detail_bottom - details_y))
+            total_height = len(entries) * line_height
+            has_overflow = total_height > initial_area.height
+            if has_overflow:
+                hint = fit_text_surface(self.tiny_font, "SCROLL FOR FULL POSTING", (104, 74, 48),
+                                        detail_rect.width - 24, 18)
+                self.screen.blit(hint, (detail_rect.x + 12, details_y))
+                initial_area.y += 19
+                initial_area.height = max(1, initial_area.height - 19)
+            maximum, self.port_menu_detail_scroll = self.port_menu_draw_scrolled_lines(
+                initial_area, entries, self.port_menu_detail_scroll, line_height
+            )
+            self.port_menu_detail_scroll_max = maximum
         elif page == "shipyard":
             stats = SHIP_CLASSES[selected_item["key"]]
             values = [f"Category: {selected_item.get('group', 'Other')}", f"Hull: {stats['hull']}", f"Broadside guns: {stats['guns']}",

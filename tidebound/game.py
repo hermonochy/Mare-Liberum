@@ -50,7 +50,7 @@ class Game(
         self.autopilot_previous_oars = None
         self.autopilot_course_heading = STARTING_SHIP_HEADING
         self.autopilot_last_port_click = None
-        self.toast = "Port Royal. Set sail with the arrow keys, or use the oars when the wind turns against you."
+        self.toast = "Port Royal. The Wayward Gull is yours at last; find your first passage and make her pay."
         self.toast_time = 6.0
         self.show_help = True
         self.journal_open = False
