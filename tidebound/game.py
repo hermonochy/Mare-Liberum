@@ -486,7 +486,20 @@ class Game(
         frame_dt = max(0.0, float(frame_dt))
         if self.menu_mode == "game_over":
             self.update(frame_dt)
+        elif (
+            not self.menu_mode
+            and not getattr(self, "save_dialog_open", False)
+            and self.docked_port
+            and not self.conversation
+            and not getattr(self, "mission_result_open", False)
+            and not getattr(self, "day_job_result_open", False)
+        ):
+            self._docked_mission_check_elapsed = getattr(self, "_docked_mission_check_elapsed", 0.0) + frame_dt
+            if self._docked_mission_check_elapsed >= 0.20:
+                self._docked_mission_check_elapsed = 0.0
+                self.update_ambient_missions(0.0)
         elif not self.menu_mode and not getattr(self, "save_dialog_open", False) and not self.docked_port and not self.conversation:
+            self._docked_mission_check_elapsed = 0.0
             remaining_real = frame_dt
             while remaining_real > 1e-9:
                 auto_combat_slowdown = bool(getattr(self, "auto_slowdown_under_attack", True))
