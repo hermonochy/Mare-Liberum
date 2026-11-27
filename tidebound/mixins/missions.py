@@ -172,11 +172,18 @@ class MissionMixin:
                 ("The Fortune", "Brig"),
                 ("The Free Wind", "Brigantine"),
             ],
+            "A Convoy in the Shoals": [
+                ("Mariner's Rest Guard", "Brigantine"),
+                ("Open Door", "Brig"),
+                ("Little Gull Patrol", "Schooner"),
+            ],
         }
-        if mission.category != "main" or mission.objective_type != "kills":
+        if mission.objective_type != "kills":
             return []
         if mission.name in rosters:
             return rosters[mission.name]
+        if mission.category != "main":
+            return []
         target_count = max(1, int(mission.objective_count))
         reward = int(mission.reward)
         if reward < 800:
@@ -826,12 +833,17 @@ class MissionMixin:
         self.world_flags[f"mission_completed_at:{mission.mission_id}"] = float(self.world_time)
         self.mission_states[mission.mission_id] = "available" if getattr(mission, "repeatable", False) else "done"
         self.gold += mission.reward
-        self.add_journal(f"Completed {mission.name}. Received {mission.reward} gold.")
+        if mission.reward > 0:
+            self.add_journal(f"Completed {mission.name}. Received {mission.reward} gold.")
+            completion_notice = f"MISSION COMPLETE: {mission.name}  •  +{mission.reward:,} gold"
+        else:
+            self.add_journal(f"Completed {mission.name}. No payment was taken.")
+            completion_notice = f"MISSION COMPLETE: {mission.name}  •  No payment taken"
         self.mission_result_title = mission.name
         self.mission_result_reward = mission.reward
         self.mission_result_timer = 0.0
         self.mission_result_open = True
-        self.toast_message(f"MISSION COMPLETE: {mission.name}  •  +{mission.reward:,} gold", 10.0)
+        self.toast_message(completion_notice, 10.0)
         self.active_mission_id = None
         self.mission_kills = 0
         self.mission_waypoint_index = 0

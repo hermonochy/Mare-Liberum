@@ -1,0 +1,34 @@
+mission "The First Catch"
+    category "side"
+    name "The First Catch"
+    description "Visit San Aurelio for the Varela family's first fishing day in their repaired skiff, Little Gull."
+    source "Port Royal"
+    destination "San Aurelio"
+    reward 0
+    offer_at "port"
+    offer_expression "docked_port == 'Port Royal' and mission('Canvas for a New Life') == 'done' and since_mission('Canvas for a New Life') >= 2400 and visits('Port Royal') >= 4"
+    speaker offer "Lucía Varela"
+    speaker visit "Tomás Varela"
+    speaker complete "Lucía Varela"
+    on offer
+        conversation
+            `A letter from San Aurelio is waiting at the harbour office. It is written in Lucía's hand, with several uneven marks where Inés has apparently tried to help.`
+            `"Little Gull went out for her first proper fishing day yesterday. We brought back enough for the fish shed and enough for our own supper. Tomás says that is a good start. I say it is a miracle, but he tells me not to get carried away."`
+            `"We are cooking tonight, and Jacinta says the table will hold one more. If you can come to San Aurelio, we would like you to be there. There are things we would rather say in person."`
+            choice
+                `"I'll come. Tell them to save me a place."`
+                    accept
+                `"Send them my congratulations. I will visit another time."`
+                    close
+    on accept
+        log "Accepted Lucía and Tomás Varela's invitation to visit San Aurelio for the first catch from their repaired skiff."
+    on visit
+        conversation
+            `Little Gull is tied beside the fish shed with her nets drying along the rail. Tomás is cleaning the catch while Inés sits on an overturned basket, telling the fish what she thinks of them. Lucía comes down the quay and embraces you before you can offer your hand.`
+            `"You came," she says. "I told Tomás you would. He said captains have other things to do. I said you had already shown us what kind of captain you are."`
+    on complete
+        conversation
+            `The supper is simple: fish, bread, beans and a pot of spiced broth. There are more people at the table than chairs, and nobody seems to mind. Tomás tells the story of the crossing from Tortuga, though Lucía corrects every detail and insists he makes himself sound braver than he was.`
+            `After the meal, Inés brings you a drawing. It shows a little boat with three people aboard and a much larger ship beside it. The larger ship has a flag that looks rather like yours. Inés points at it. "That's the captain who brought us here," she says, with the certainty of someone who has heard the story many times.`
+            `Lucía takes your hands. "When we were on the Red Wake, I thought our lives would always belong to somebody else. You gave us the chance to choose what happened next. I love you for that, captain. We both do. You are part of this family, whether you like it or not." Tomás laughs, but his eyes are wet. "There will always be a place for you here."`
+        log "Visited the Varela family in San Aurelio. Little Gull has begun fishing, Inés is growing up safely, and the family considers the captain part of their own."

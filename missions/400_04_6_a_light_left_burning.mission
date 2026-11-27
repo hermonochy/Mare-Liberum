@@ -1,0 +1,18 @@
+mission "A Light Left Burning"
+    category "side"
+    offer_at "port"
+    source "Mariner's Rest"
+    offer_expression "docked_port == "Mariner's Rest" and mission('a_convoy_in_the_shoals') == 'done' and since_mission('a_convoy_in_the_shoals') >= 2400 and visits("Mariner's Rest") >= 4"
+    priority 2
+    speaker offer "Andrés Caldera"
+    on offer
+        conversation
+            `The sailors' refuge is busier than it was on opening day. A woman is mending a coat by the door; two young deckhands are eating at the long table, and someone has left a pair of wet boots beside the stove. Andrés is helping a frightened boy fill in his name on the register.`
+            `When the boy has been shown to a bed, Andrés comes over. "He came in last night with no money and no papers. He had been sleeping beneath a wharf. I told him there was a room and a bowl of stew, and that we could talk about work in the morning."`
+            `He looks around the house. "I used to think the world had made its decision about me. I thought I was a debtor, a thief, a stowaway. You were the first person in a long while who looked at me and saw somebody who could still have a life."`
+            `Andrés gives you a close embrace. His voice is quiet. "I love you, captain. I don't mean that as a debt, or a promise to repay you. I mean that you are one of the people I would want beside me if the whole world went dark. You gave me a future, and I have tried to leave the same door open for others."`
+            `He leads you to a small room at the back of the house. A lamp is burning in the window. "This is yours whenever you need it. No charge. No questions. The light will be left on."`
+            action
+                set_flag "andres_refuge_epilogue_seen" true
+                log "Returned to the sailors' refuge at Mariner's Rest. Andrés Caldera now offers the same safe berth to others that the captain once gave him. He considers the captain family and has kept a room ready for them."
+                close

@@ -1,0 +1,36 @@
+mission "The Harbour Steward's Invitation"
+    category "side"
+    name "The Harbour Steward's Invitation"
+    description "Andrés Caldera has been asked to help establish a sailors' refuge at Mariner's Rest. He has written to invite you to its opening."
+    source "Port Royal"
+    destination "Mariner's Rest"
+    reward 0
+    offer_at "port"
+    offer_expression "docked_port == 'Port Royal' and flag('andres_letter_received') == true and time >= 11000 and visits('Port Royal') >= 5"
+    speaker offer "Andrés Caldera"
+    speaker visit "Andrés Caldera"
+    speaker complete "Andrés Caldera"
+    on offer
+        conversation
+            `A letter bearing the seal of Mariner's Rest has arrived at the Port Royal harbour office. It is from Andrés Caldera. He writes that the town council has offered him a position helping to organise berths, food and temporary work for sailors who arrive without money or a ship.`
+            `"They say I understand what it is like to have nowhere to go. I have been helping men from the smaller vessels find rooms and honest work. Now they want to open a proper house beside the quay. I am to keep the keys and the books."`
+            `He has written one more line beneath his signature: "I cannot open the door without you standing beside me. Please come, captain. I would like the people here to know who gave me my second chance."`
+            choice
+                `"I'll be there."`
+                    accept
+                `"Tell him I am glad for him. I will visit when I can."`
+                    close
+    on accept
+        log "Accepted Andrés Caldera's invitation to the opening of a sailors' refuge at Mariner's Rest."
+    on visit
+        conversation
+            `The new house stands beside the quay, with whitewashed walls and a blue door. There are six beds upstairs, a kitchen on the ground floor and a long table where the harbour clerk is helping two sailors fill out work papers.`
+            `Andrés comes down the steps in a clean coat. He looks older, steadier, and almost embarrassed by the number of people waiting to greet him. When he sees you, he stops speaking and walks straight over.`
+    on complete
+        conversation
+            `The town council gives a short speech about the new refuge, but Andrés asks to say something before the doors are opened. He does not read from the paper he has prepared.`
+            `"Some years ago I was hiding in a food cask aboard a ship. I had eaten almost nothing. I was certain that whoever found me would send me back to the men I had fled. The captain who opened that cask could have done exactly that. Instead, they gave me water, a blanket and a passage to a place where nobody knew my name."`
+            `He looks towards you. "I have spent every day since trying to be worthy of that kindness. I have a home now. I have work. People trust me with their keys. None of it would have happened if you had not stopped and listened when I was too frightened to explain myself."`
+            `He takes your hand and presses it against his chest. "I love you, captain. I know I say it often, but I want you to hear it in front of everyone. You are my family. This house is open because someone once opened a door for me."`
+            `The council turns the key and the blue door swings inward. Andrés asks you to be the first guest, not as an honoured visitor, but as someone who has always had a place there.`
+        log "Attended the opening of the sailors' refuge at Mariner's Rest. Andrés Caldera, once a desperate stowaway, now helps other sailors find safe berths and honest work. He publicly thanked the captain who gave him his second chance."

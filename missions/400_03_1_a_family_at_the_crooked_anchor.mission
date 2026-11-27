@@ -1,0 +1,102 @@
+mission "A Family at the Crooked Anchor"
+    category "side"
+    name "A Family at the Crooked Anchor"
+    description "At a Tortuga tavern, a young family hiding from their pirate captain asks for help escaping the crew that has kept them in debt. Get them safely to Port Royal."
+    source "Tortuga"
+    destination "Port Royal"
+    passengers 3
+    reward 0
+    offer_at "port"
+    offer_expression "docked_port == 'Tortuga' and visits('Tortuga') >= 3 and jobs >= 4 and time >= 3600"
+    speaker offer "Lucía and Tomás Varela"
+    speaker visit "Lucía Varela"
+    speaker complete "Tomás Varela"
+    on offer
+        conversation
+            `Tortuga's taverns are busiest after the last cargo boats have tied up. You have found a place at the end of a bench, away from the dice tables, when a young man stops beside you. He is trying to look casual, but keeps glancing towards the door. A woman follows with a child wrapped in a faded blue shawl.`
+            `"Are you a captain?" he asks. He speaks quietly, and the woman puts one hand on his arm as if to steady him. "A captain with a ship here, I mean. We need to get away from this harbour. Tonight, if we can."`
+            `The woman sits opposite you. The little girl is asleep against her shoulder. "I'm Lucía. This is Tomás, and the little one is Inés. We work aboard the Red Wake. We have done for two years. The captain calls it a crew share, but there is never a share left when he has counted the food, the berth, the repairs and whatever else he says we owe him."`
+            `Tomás looks down at his hands. "We were told we could leave when the account was paid. It grows every month. Last week the captain said Inés could be useful in the cabin when she is older. We are not waiting to find out what he means by that."`
+            choice
+                `"Tell me how you came to be here."`
+                    goto account
+                `"What can you pay for the passage?"`
+                    goto fare
+                `"Who is looking for you?"`
+                    goto searchers
+                `"I can help. Show me a way out of this place."`
+                    goto escape
+                `"I'm sorry. I cannot involve my ship in this."`
+                    decline
+            label account
+                `Lucía takes a breath. "We both signed on because we were hungry and there was work. Tomás can mend nets and sailcloth. I can cook, keep accounts and work a loom. At first the captain paid us. Then he said we owed for a damaged spar. After that it was food, medicine, a knife, a blanket. We have not seen a coin in months."`
+                `"We tried to leave at Port de Lune," Tomás says. "The mate found us before dawn and dragged me back by the collar. Lucía was carrying Inés. He told us the next time he would put us ashore without the child."`
+                choice
+                    `"You can come aboard my ship. I'll get you away from Tortuga."`
+                        goto escape
+                    `"Why not go to the harbour watch?"`
+                        goto watch
+                    `"I need to know how many men are searching for you."`
+                        goto searchers
+                    `"I cannot take this on."`
+                        decline
+            label fare
+                `Tomás looks at Lucía, then shakes his head. "We have nothing. The captain keeps the account book and every coin we earn. I know how that sounds. I would work the whole voyage if you asked. I'll scrub decks, mend your nets, take the night watch. Just don't make us go back."`
+                `Lucía's voice breaks. "Please. Inés has never slept in a bed that did not move. She is only a year old. I want her to wake up somewhere quiet. That's all. I want one morning when nobody is shouting for us."`
+                choice
+                    `"There is no fare. You can come anyway."`
+                        goto escape
+                    `"I cannot carry passengers without payment."`
+                        decline
+            label searchers
+                `Before either can answer, the tavern door opens. A broad man with a red sash comes in, followed by two sailors from the Red Wake. He speaks to the keeper and begins looking from table to table.`
+                `Lucía goes pale. "That's the mate. He knows we came here. Please, captain. The old net store has a passage into the next lane. It comes out behind the cooper's yard. We used it when we unloaded fish."`
+                `Tomás shakes his head. "The mate will have someone watching that yard. We could wait until the dice game turns and leave with the crowd. They won't know which people to follow."`
+                choice
+                    `"We'll use the passage through the net store."`
+                        goto tunnel
+                    `"We'll wait for the crowd and leave separately."`
+                        goto crowd
+                    `"I cannot risk it. I'm sorry."`
+                        decline
+            label watch
+                `Tomás gives a bitter little laugh. "The watch drinks with the Red Wake's captain. He paid for the new roof on their office. They would tell him before we reached the end of the quay."`
+                `Lucía adjusts the shawl around Inés. "We don't need you to fight anyone. We only need to get to your ship. Please."`
+                choice
+                    `"All right. Keep close and do as I say."`
+                        goto escape
+                    `"I will not take the risk."`
+                        decline
+            label escape
+                `You stand and leave a few coins on the table for the keeper. The mate is still talking at the bar. You take Lucía and Tomás through the narrow passage behind the kitchen, where the floor is wet and the air smells of fish scales and tar. At the net store, Tomás finds the old latch beneath a coil of rope.`
+                choice
+                    `"Open it. I'll go first."`
+                        goto tunnel
+                    `"Wait until the men leave the doorway."`
+                        goto crowd
+            label tunnel
+                `The passage is barely wide enough for two people. You go first with a lantern, Tomás follows carrying the small bundle, and Lucía comes last with Inés held against her chest. Somewhere behind you a door slams. Tomás stops breathing for a moment; then you hear boots crossing the yard above.`
+                `At the far end, the passage opens behind a cooper's shed. You wait while a cart rattles past, then cross the lane to the quay. Your ship is only two berths away. The mate's men are still at the tavern.`
+                goto aboard
+            label crowd
+                `You wait until a dice table erupts in cheers and half the room turns to look. Tomás leaves first, carrying an empty basket as if he has been sent for provisions. Lucía follows with the child, and you walk several paces behind them. In the crowded lane you see one of the Red Wake's sailors turn, but a fish cart passes between you before he can be sure.`
+                `You reach the quay without running. Tomás is already at the gangplank, shaking so badly that he fumbles the rail. You help him aboard, then bring Lucía and Inés up behind him.`
+                goto aboard
+            label aboard
+                `As soon as the cabin door closes, Lucía sinks onto the bench and begins to cry. Tomás stands with his back against the bulkhead, listening for footsteps on the quay. Inés wakes and starts to wail. Lucía laughs through her tears and kisses the child's forehead.`
+                `"We are aboard," Tomás whispers. "We are really aboard. Captain, I don't know how to thank you. We have nothing to offer you. But if you get us to Port Royal, I will work every day for the rest of my life and I will still owe you."`
+                `You tell him there is nothing to pay. He looks at you as though he has not understood the words. Lucía takes your hand in both of hers. "You have given our little girl a chance to grow up somewhere safe. I will remember that for as long as I live."`
+                action
+                    set_flag "varela_family_aboard" true
+                accept
+    on accept
+        log "Helped Lucía and Tomás Varela escape Tortuga with their young daughter Inés. They had been kept aboard the pirate brig Red Wake through a growing account of supposed debts. I agreed to take them to Port Royal without a fare."
+    on visit
+        conversation
+            `Port Royal's outer quay is crowded with fish carts and water casks. Lucía keeps Inés close as you lower the gangplank. Tomás looks back at the sea twice before stepping onto the stones.`
+            `A harbour clerk asks whether the family has a berth arranged. Before Tomás can answer, a woman from the sailors' lodging house comes down the quay. She has been told to expect three people and a small child. She leads them to a clean room above the kitchen, where a shutter can be closed and nobody will come aboard demanding a debt.`
+    on complete
+        conversation
+            `Lucía returns to the ship after settling Inés on a narrow bed. She has washed her face, but her eyes are still red. "She fell asleep before I finished taking off her shoes," she says. "I stood there looking at her because the room was quiet. I had forgotten what that sounded like."`
+            `Tomás grips your hand. "I know you said there is no debt. I cannot promise I will ever be able to repay what you have done. But I will never forget it. Neither of us will. If you ever come back here, you will have a place at our table, however small it is."`
+        log "Lucía, Tomás and their daughter Inés reached Port Royal safely. They have a room at the sailors' lodging house and are no longer under the Red Wake's captain. No fare was taken."

@@ -851,7 +851,12 @@ class RenderingMixin:
             pygame.draw.rect(self.screen, (221, 190, 123), result_box, border_radius=6)
             pygame.draw.rect(self.screen, (126, 83, 43), result_box.inflate(-6, -6), 2, border_radius=5)
             heading = fit_text_surface(self.font, "VOYAGE COMPLETE", (255, 230, 173), result_box.width - 28, 32)
-            detail = fit_text_surface(self.small_font, f"{self.mission_result_title}  •  Reward: {self.mission_result_reward} gold", (255, 239, 207), result_box.width - 32, 25)
+            result_detail = (
+                f"{self.mission_result_title}  •  Reward: {self.mission_result_reward:,} gold"
+                if self.mission_result_reward > 0
+                else f"{self.mission_result_title}  •  No payment taken"
+            )
+            detail = fit_text_surface(self.small_font, result_detail, (255, 239, 207), result_box.width - 32, 25)
             self.screen.blit(heading, heading.get_rect(midtop=(result_box.centerx, result_box.y + 7)))
             self.screen.blit(detail, detail.get_rect(midtop=(result_box.centerx, result_box.y + 49)))
         active = self.active_mission()
@@ -1670,9 +1675,16 @@ class RenderingMixin:
         title = fit_text_surface(self.title_font, self.mission_result_title, (83, 57, 34), box.width - 66, 40)
         self.screen.blit(title, title.get_rect(midtop=(box.centerx, box.y + 88)))
         pygame.draw.line(self.screen, (165, 126, 78), (box.x + 34, box.y + 140), (box.right - 34, box.y + 140), 2)
-        reward = fit_text_surface(self.font, f"REWARD RECEIVED: +{self.mission_result_reward:,} GOLD", (91, 105, 58), box.width - 62, 34)
+        if self.mission_result_reward > 0:
+            reward_text = f"REWARD RECEIVED: +{self.mission_result_reward:,} GOLD"
+            reward_colour = (91, 105, 58)
+            message = "The contract has been fulfilled. Your payment has been added to your purse, and the completion has been entered in the Captain's Log."
+        else:
+            reward_text = "NO PAYMENT TAKEN"
+            reward_colour = (135, 72, 49)
+            message = "You asked for nothing in return. The people you helped have a chance to begin again, and the outcome has been entered in the Captain's Log."
+        reward = fit_text_surface(self.font, reward_text, reward_colour, box.width - 62, 34)
         self.screen.blit(reward, reward.get_rect(midtop=(box.centerx, box.y + 158)))
-        message = "The contract has been fulfilled. Your payment has been added to your purse, and the completion has been entered in the Captain's Log."
         line_step = self.small_font.get_linesize() + 4
         lines = wrap_text(self.small_font, message, box.width - 76)
         for index, line in enumerate(lines[:3]):

@@ -1,0 +1,56 @@
+mission "An Address in San Aurelio"
+    category "side"
+    name "An Address in San Aurelio"
+    description "Give Lucía and Tomás Varela a passage from Port Royal to San Aurelio, where they hope to find a family contact and honest work."
+    source "Port Royal"
+    destination "San Aurelio"
+    passengers 3
+    reward 0
+    offer_at "port"
+    offer_expression "docked_port == 'Port Royal' and mission('A Family at the Crooked Anchor') == 'done' and since_mission('A Family at the Crooked Anchor') >= 1200 and visits('Port Royal') >= 2"
+    speaker offer "Lucía Varela"
+    speaker visit "Tomás Varela"
+    speaker complete "Lucía Varela"
+    on offer
+        conversation
+            `You find Lucía and Tomás outside the sailors' lodging house. Inés is sitting on the step with a wooden spoon, tapping it against a tin cup. Tomás has a folded letter in his hand.`
+            `"We have been asking around for work," he says. "The harbour is full of people looking for the same thing. We could wait, but there is a woman in San Aurelio who knew my mother. Her name is Doña Pilar. She wrote that there might be work at the fish sheds, and she said we could stay with her until we found a room."`
+            `Lucía glances down at the letter. "We have no fare for the packet boat. I know we have already asked so much of you. But if you are sailing that way, would you take us? We can sleep on deck if there is no cabin space. Inés is used to the ship now."`
+            choice
+                `"Of course. Get your things together."`
+                    accept
+                `"What sort of work can you both do?"`
+                    goto work
+                `"Have you heard anything more about this woman?"`
+                    goto contact
+                `"I cannot make that passage at present."`
+                    close
+            label work
+                `"Tomás can mend nets, patch sails and work a boat," Lucía says. "I kept stores on the Red Wake. I can cook, sew, keep accounts and do most things that need doing. We are not asking anyone to keep us. We only need a beginning."`
+                `Tomás nods. "If Doña Pilar's place is gone, we'll find something else. We can work."`
+                choice
+                    `"Then let's get you to San Aurelio."`
+                        accept
+                    `"I will have to leave it for another voyage."`
+                        close
+            label contact
+                `Tomás looks at the letter. "It is a few months old. She says her husband has a fish shed and sometimes hires hands when the boats come in. I have written twice, but there has been no answer. It may be nothing. It is still the only address we have."`
+                `Lucía touches his arm. "Please. I would rather try and find out than sit here waiting for the harbour to take pity on us."`
+                choice
+                    `"I'll take you there."`
+                        accept
+                    `"I am sorry, but I cannot."`
+                        close
+    on accept
+        log "Agreed to carry Lucía, Tomás and Inés Varela from Port Royal to San Aurelio. They hope to find Doña Pilar and work at the fish sheds."
+    on visit
+        conversation
+            `The address leads to a fish shed near the eastern quay. The shutters are closed, and a neighbour tells you that Doña Pilar died in the spring. Her husband sold the shed after a fire damaged the roof. Tomás reads the letter again, although there is nothing in it that can have changed.`
+            `Lucía sits on a coil of rope with Inés on her lap. "We thought at least there would be someone here," she says. She tries to smile at the child, but cannot quite manage it.`
+    on complete
+        conversation
+            `You go with Tomás to the fish market and ask whether anyone needs a net-mender. The first foreman says his list is full. The second says he cannot take a family. At the third shed, an older woman named Jacinta recognises the way Tomás handles a torn net and asks where he learned.`
+            `When he tells her, she looks at Lucía. "And you kept stores? I need someone who can count a day's catch without losing half of it between the boat and the ledger. The room above the net loft is small, but it is dry. If you want the work, you can start tomorrow."`
+            `Tomás looks at you. For a moment he cannot speak. Lucía presses her face against Inés's hair and begins to cry again, this time with relief. "We thought we had run out of places to try," she says. "You brought us here, and somehow there is still a door open."`
+            `Tomás takes your hand and holds it tightly. "Captain, when we were in that tavern I thought you were the last chance we had. You have been more than that. We will tell Inés who brought us here. She will know your name."`
+        log "Lucía and Tomás Varela found work at a fish shed and a room above the net loft in San Aurelio. Their original family contact had died, but the voyage gave them another chance."

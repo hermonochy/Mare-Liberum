@@ -1,0 +1,52 @@
+mission "A Second Passage"
+    category "side"
+    name "A Second Passage"
+    description "Andrés Caldera has found a cooper's yard in Mariner's Rest willing to employ him. Give him a passage there so he can begin again."
+    source "Port Royal"
+    destination "Mariner's Rest"
+    passengers 1
+    reward 0
+    offer_at "port"
+    offer_expression "docked_port == 'Port Royal' and mission('The Man in the Meal Cask') == 'done' and since_mission('The Man in the Meal Cask') >= 1500 and visits('Port Royal') >= 4"
+    speaker offer "Andrés Caldera"
+    speaker visit "Andrés Caldera"
+    speaker complete "Andrés Caldera"
+    on offer
+        conversation
+            `Andrés is waiting outside Elias Mott's cooper's yard. He looks healthier than when you found him, though he still turns whenever a heavy boot strikes the stones behind him.`
+            `"I have been working here. Elias has been kind. But he cannot keep me forever, and he has a brother in Mariner's Rest who runs a larger yard. He has written that there is a place for me there. Regular work. A room over the workshop. My own wages, paid to me."`
+            `He holds out a small purse, then closes his hand around it again. "I saved what I could, but it is not enough for the packet boat. I know I have no right to ask you again. I only thought… if you were going that way, perhaps you might take me. I would never ask a second time."`
+            choice
+                `"You don't have to ask twice. Come aboard."`
+                    accept
+                `"What will you do there?"`
+                    goto work
+                `"Are you sure you are ready to leave Port Royal?"`
+                    goto ready
+                `"I cannot take you this voyage."`
+                    close
+            label work
+                `"Cooper's work. Barrels, casks, repairs. I learned it from the men who unloaded the Mercy's Due. I was good with wood before all this happened. I want to be good at something again, and have the work belong to me."`
+                choice
+                    `"Then let's get you to Mariner's Rest."`
+                        accept
+                    `"I will have to leave it for another time."`
+                        close
+            label ready
+                `Andrés looks down at his purse. "No. But I have been afraid for so long that if I wait to stop being afraid, I'll never go anywhere. I want to try while somebody still remembers they offered me a place."`
+                choice
+                    `"I'll take you."`
+                        accept
+                    `"I cannot promise a departure yet."`
+                        close
+    on accept
+        log "Agreed to carry Andrés Caldera from Port Royal to Mariner's Rest, where a cooper's yard has offered him regular work and a room. No fare was taken."
+    on visit
+        conversation
+            `The cooper's yard stands just above the beach. Andrés recognises the master cooper from the letter and hurries over to him. The older man looks at Andrés's hands, asks two questions about barrel hoops, then points to a stack of staves waiting beneath a tarpaulin.`
+            `"Your room is upstairs," he says. "The bed is narrow, but it is yours. Work starts at first light. We pay on Saturday, and we do not charge for the tools." Andrés turns towards you, almost unable to believe the words.`
+    on complete
+        conversation
+            `Andrés walks you back to the quay. "I have a room," he says, as if he needs to hear it aloud. "A bed, a window, a key that only I have. I can close the door and nobody will come in asking for a debt I cannot pay."`
+            `He tries to thank you, but the words break apart. At last he embraces you, holding on for longer than either of you expected. "You gave me a life when I had none. I don't know how to love someone for that without sounding foolish, so I'll just say it: you are the best thing that has happened to me. If I ever become half the person you treated me as, I will have done well."`
+        log "Andrés Caldera began work at the cooper's yard in Mariner's Rest. He has his own room, regular wages and a chance to live without the debt that bound him to the Mercy's Due."

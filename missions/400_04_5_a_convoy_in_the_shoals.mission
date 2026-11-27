@@ -1,0 +1,57 @@
+mission "A Convoy in the Shoals"
+    category "side"
+    name "A Convoy in the Shoals"
+    description "Protect a relief convoy carrying food and tools to the sailors' refuge at Mariner's Rest from the pirate ships gathering near Gallows Key."
+    source "Mariner's Rest"
+    destination "Mariner's Rest"
+    battlefield "Gallows Key" 14500 7350
+    objective kills 2
+    enemy "The Mercy's Due"
+    enemy "The Red Penny"
+    reward 0
+    offer_at "port"
+    offer_expression "docked_port == "Mariner's Rest" and mission('the_harbour_steward_s_invitation') == 'done' and since_mission('the_harbour_steward_s_invitation') >= 1800 and visits("Mariner's Rest") >= 4"
+    speaker offer "Andrés Caldera"
+    speaker visit "Andrés Caldera"
+    speaker complete "Andrés Caldera"
+    on offer
+        conversation
+            `Andrés is waiting at the harbour office with a chart spread across the desk. The blue door of the refuge is visible through the window. A line of carts is being loaded along the quay.`
+            `"A supply convoy is due from Port Azure. Food, canvas, lamp oil, medicine. Half the stores for the refuge are aboard. Two pirate ships have been seen near Gallows Key, and one of them is the Mercy's Due."`
+            `He points to the name on the chart. "Braddock still commands her. He has heard about the refuge and the men we have helped. He says those sailors are his property, and that I am hiding them. He wants the convoy so he can force the town to hand them over."`
+            `Andrés looks up at you. The fear is there for a moment, the same fear you saw when you opened the meal cask. Then it passes. "I know what I am asking. You once took me away from him. Now there are other people here who have nowhere else to go. I cannot let the Mercy's Due take the only stores we have."`
+            choice
+                `"I'll meet the convoy and drive the pirates off."`
+                    accept
+                `"Can the harbour patrol not handle this?"`
+                    goto patrol
+                `"Tell me what you know about the two ships."`
+                    goto ships
+                `"I cannot take another fight just now."`
+                    close
+            label patrol
+                `"They have two small cutters and one old brig. Braddock has two warships and knows the shoals better than our new crews. The patrol will come with you, but they asked for a captain who has faced him before. I told them I knew one."`
+                choice
+                    `"Then I'll sail with them."`
+                        accept
+                    `"I am sorry. Find another captain."`
+                        close
+            label ships
+                `"The Mercy's Due is the brig I fled. The Red Penny is a sloop. I cannot promise they will fight to the death, but Braddock will not leave the convoy alone. The patrol will follow your lead. They know the waters and will keep the merchant ships clear while you deal with the pirates."`
+                choice
+                    `"I'll stop them. Get the patrol ready."`
+                        accept
+                    `"I cannot promise anything."`
+                        close
+    on accept
+        log "Agreed to protect the Mariner's Rest relief convoy from the Mercy's Due and the Red Penny near Gallows Key. Andrés Caldera says Captain Braddock is trying to seize the supplies and reclaim the sailors who found shelter at the refuge."
+    on visit
+        conversation
+            `The convoy comes into Mariner's Rest with its sails torn but its cargo intact. The patrol ships escort the last merchantman into the inner anchorage. Andrés stands at the end of the quay, counting each vessel as it passes.`
+            `When he sees you, he comes down the steps. "They're all here," he says. "Every ship. Every barrel. The refuge will have food, and the people aboard those ships will be able to go home tonight."`
+    on complete
+        conversation
+            `Andrés walks with you along the quay. The people at the refuge have come out to see the convoy unload. One of the sailors you helped free from the Mercy's Due is carrying a sack of flour towards the kitchen. He stops when he recognises you and gives a small, awkward salute.`
+            `Andrés watches them for a while. "When I was in that cask, I thought a safe life meant nobody ever finding me. I know better now. It means being able to stand in the open and not be afraid of the people coming down the road."`
+            `He turns to you. "You saved me, captain. Then you came back and helped save the house I built from that chance. There is no payment I could offer that would mean anything beside it. I love you, and I hope you know there will always be a place for you here."`
+        log "The relief convoy reached Mariner's Rest safely. The sailors' refuge has its supplies, and the Mercy's Due can no longer threaten the people Andrés Caldera helped shelter. No payment was taken."

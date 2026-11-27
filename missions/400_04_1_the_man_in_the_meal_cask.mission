@@ -1,0 +1,88 @@
+mission "The Man in the Meal Cask"
+    category "side"
+    name "The Man in the Meal Cask"
+    description "A stowaway has hidden inside a provisions cask aboard your ship. He is desperate to escape the men searching for him. Decide whether to give him a passage to Port Royal."
+    destination "Port Royal"
+    passengers 1
+    reward 0
+    offer_at "sea"
+    offer_expression "at_sea and speed > 3 and time >= 7600 and jobs >= 6 and visits('Port Royal') >= 3 and visits('Tortuga') >= 3"
+    speaker offer "Andrés Caldera"
+    speaker visit "Andrés Caldera"
+    speaker complete "Andrés Caldera"
+    on offer
+        conversation
+            `A dull thump comes from the forward stores. You hear it again while the boatswain is checking the provisions, followed by a faint scrape from inside one of the large meal casks. The lid has been wedged shut from within.`
+            `When you prise it loose, a man unfolds himself from the cask and nearly falls onto the deck. His face is grey with hunger, his shirt is stiff with old sweat and flour dust, and he raises both hands as soon as he sees you.`
+            `"Please. Please don't call the watch. I know I shouldn't be here. I know I stole food. I had nowhere else. They were going to take me back. They said I could work off the debt, but every week the number got larger. I couldn't get away."`
+            choice
+                `"Easy. What's your name?"`
+                    goto name
+                `"Who is looking for you?"`
+                    goto debt
+                `"Where do you want to go?"`
+                    goto destination
+                `"You cannot hide in my stores. I'll put you ashore at the next port."`
+                    goto next_port
+                `"I will not help a stowaway. Get off my ship."`
+                    decline
+            label name
+                `"Andrés Caldera," he says. His teeth are chattering though the air is warm. "I used to keep the stores on the brig Mercy's Due. I was good at it. I could count a hold in the dark. Then my mother fell ill, and I borrowed money for a doctor. The captain bought the debt. He said I belonged to the ship until it was paid."`
+                `He tries to straighten his back, but his legs give way and he catches the edge of the cask. "I worked for two years. They kept the wages. They charged me for food, for a blanket, for the medicine I had already paid for. I ran when I heard they meant to sell the debt to a wrecker crew."`
+                choice
+                    `"I'll take you to Port Royal. You can start again there."`
+                        goto passage
+                    `"You should have gone to the harbour watch."`
+                        goto watch
+                    `"I cannot carry you."`
+                        decline
+            label debt
+                `"The captain of the Mercy's Due. His name is Braddock. He keeps a book with all the men who owe him. He says I stole from him, but the book has every coin I ever earned written on the wrong side. If he finds me, he will drag me back. I know what happens to men who run."`
+                `Andrés grips your sleeve. "I am not asking for money. I don't have any. Just a port where he won't know me. Please, captain. I will work. I will do anything honest. I only want to be able to sleep without hearing boots outside the door."`
+                choice
+                    `"You'll go to Port Royal. Stay below until we arrive."`
+                        goto passage
+                    `"I cannot get involved with Braddock."`
+                        decline
+            label destination
+                `"Port Royal, if you can. I know nobody there. That is why I thought it might be safe. If not, any place where a man can find work and not be owned by the man who feeds him." He looks down at the meal dust on his hands. "I am sorry about your provisions. I will repay them. I swear I will."`
+                choice
+                    `"Forget the food. I'll take you to Port Royal."`
+                        goto passage
+                    `"I can only leave you at the next port."`
+                        goto next_port
+                    `"I cannot help you."`
+                        decline
+            label next_port
+                `Andrés looks towards the horizon. "The next port might be Port Royal. Please. If it is, let me get off there. I won't ask you for anything more."`
+                choice
+                    `"Very well. Port Royal it is."`
+                        goto passage
+                    `"I will not promise you that."`
+                        close
+            label watch
+                `Andrés shakes his head so quickly that he nearly falls. "Braddock drinks with the watch captain. He lends him boats and guns. I went once, when another man disappeared. They wrote that he had deserted. He had been tied below deck the night before."`
+                `He looks up at you with exhausted, frightened eyes. "I know what I sound like. I know you have no reason to believe me. But I am asking you for one chance."`
+                choice
+                    `"You have it. I'll take you to Port Royal."`
+                        goto passage
+                    `"I am sorry. I cannot."`
+                        decline
+            label passage
+                `You have the boatswain bring water, bread and a blanket. Andrés eats slowly at first, then with the desperate speed of a man who has not had enough food in days. He keeps stopping to thank you, as though he expects you to change your mind.`
+                `"I don't know how to say this," he whispers. "You found me in a cask. I was hiding like something to be thrown away. You spoke to me like I was still a person. I will remember that until I die."`
+                `You tell him to rest. He sits on the deck with the blanket around his shoulders and watches the open sea as if he has never seen it before.`
+                action
+                    set_flag "andres_caldera_rescued" true
+                accept
+    on accept
+        log "Found Andrés Caldera hiding in a meal cask aboard the ship. He had fled a debt arrangement aboard the brig Mercy's Due. Agreed to take him to Port Royal without payment."
+    on visit
+        conversation
+            `Andrés has spent most of the voyage sleeping in short spells. As Port Royal comes into view he comes on deck, washed and wearing a spare shirt borrowed from one of your crew. He looks almost afraid to step onto the quay.`
+            `A cooper named Elias Mott is waiting beside the water casks. He has agreed to let Andrés sleep in the loft behind his workshop until he finds a proper room. When Andrés sees the open door, his face changes. He has been expecting another question about the debt.`
+    on complete
+        conversation
+            `Andrés turns back to you before following the cooper. He is crying openly now, and makes no attempt to hide it. "Captain, I thought I was going to die in that cask. I thought that if anyone found me, they would put me back on the Mercy's Due or throw me overboard. You could have done either. Instead you fed me and brought me here."`
+            `He takes your hand in both of his. "I love you for this. I don't know you well enough to say what you have become to me, but I know you gave me my life back. I will never forget you. If I ever have a house of my own, you will always have a room in it."`
+        log "Andrés Caldera reached Port Royal and found temporary shelter with a cooper. He was not charged for passage or provisions."

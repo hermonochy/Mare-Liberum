@@ -1,0 +1,18 @@
+mission "A Place at Their Table"
+    category "side"
+    offer_at "port"
+    source "San Aurelio"
+    offer_expression "docked_port == 'San Aurelio' and mission('The First Catch') == 'done' and since_mission('The First Catch') >= 2400 and visits('San Aurelio') >= 4"
+    priority 3
+    speaker offer "Lucía Varela"
+    on offer
+        conversation
+            `You are crossing the San Aurelio quay when a familiar voice calls from the fish shed. Lucía is standing in the doorway with a baby on her hip. Tomás comes out behind her, laughing at something Inés has said.`
+            `The little house above the net loft has been repaired and painted. There is washing on the line, a pot on the stove and a small wooden sign by the door: Little Gull Fishers. The family has taken the room next door as well; the second child arrived a few weeks ago.`
+            `Tomás shakes your hand, then pulls you into an embrace before you can say anything. "We have been hoping you would come back. We tell the children about the crossing from Tortuga. Inés thinks you sailed straight through a storm with one hand on the wheel and the other holding her mother's hand."`
+            `Lucía smiles. "I have told her the truth. You brought us away when we were frightened and had nowhere to go. Then you helped us find work, and a boat, and a home. I do not know what words could be enough. We love you, captain. Not as a passing kindness. As family."`
+            `She opens the door and steps aside. "Come in. There is supper, and this time you are not leaving until you have eaten."`
+            action
+                set_flag "varela_family_epilogue_seen" true
+                log "Returned to San Aurelio and visited Lucía, Tomás and their children. The family is settled, the fishing boat is working, and they regard the captain as family."
+                close

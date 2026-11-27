@@ -1,0 +1,42 @@
+mission "Canvas for a New Life"
+    category "side"
+    name "Canvas for a New Life"
+    description "Carry donated sailcloth, oars and netting from Port Royal to San Aurelio so the Varela family can repair a small fishing boat."
+    source "Port Royal"
+    destination "San Aurelio"
+    reward 0
+    offer_at "port"
+    offer_expression "docked_port == 'Port Royal' and mission('An Address in San Aurelio') == 'done' and since_mission('An Address in San Aurelio') >= 1800 and visits('Port Royal') >= 3"
+    speaker offer "Tomás Varela"
+    speaker visit "Lucía Varela"
+    speaker complete "Tomás Varela"
+    on offer
+        conversation
+            `A note from San Aurelio has been left at the harbour office for you. Tomás writes that he and Lucía have found regular work at Jacinta's fish shed. They have also been given the use of an old skiff, but its sail is rotten and the oars are cracked.`
+            `A retired pilot in Port Royal has offered them a length of sound canvas, two oars and a bundle of netting. He will not sell them; he wants the things to be used. The difficulty is getting them across the water. Tomás asks whether you might carry the bundle to San Aurelio on your next passage.`
+            choice
+                `"Put it aboard. I'll take it to them."`
+                    accept
+                `"How did they come by the skiff?"`
+                    goto boat
+                `"I cannot take the materials this voyage."`
+                    close
+            label boat
+                `The skiff belonged to an old fisherman who can no longer work the shoals. Jacinta has promised to keep it in repair if Tomás and Lucía use it for the fish shed. "It's not much of a boat," Tomás writes, "but it is ours to look after. That is more than we ever had on the Red Wake."`
+                choice
+                    `"I'll bring the canvas and oars."`
+                        accept
+                    `"I will have to leave it for another captain."`
+                        close
+    on accept
+        log "Agreed to carry donated canvas, oars and netting to San Aurelio for Lucía and Tomás Varela. The materials will let them repair a small fishing skiff."
+    on visit
+        conversation
+            `The old skiff is drawn up beside the fish shed. Tomás and two dockhands are fitting the new oars while Lucía checks the canvas against the mast. Inés, now steady on her feet, is attempting to carry a coil of rope almost as large as she is.`
+            `Lucía sees you and hurries over. "You brought it. Look at her, captain. A boat with a sail that does not leak and oars that both point in the same direction."`
+    on complete
+        conversation
+            `The skiff is ready by late afternoon. Tomás names her Little Gull, after the ship that carried them away from Tortuga. He asks you to stand beside him while he pushes the boat into the water for the first time.`
+            `Inés claps when the skiff floats. Lucía laughs and wipes her eyes with the back of her hand. "We used to count the days by how much the captain said we owed him. Now we count them by the weather and the fish. It is a different kind of life."`
+            `Tomás looks at you over the gunwale. "You never asked us to pay you back. I still don't know how to answer that. So we'll do what we can: make a good life, and remember who helped us get it."`
+        log "Delivered the materials that allowed Lucía and Tomás Varela to repair the fishing skiff Little Gull. They have begun working for themselves as well as at Jacinta's fish shed."
