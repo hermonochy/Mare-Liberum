@@ -1,0 +1,36 @@
+mission "The Harbour Steward's Oath"
+    category "side"
+    name "The Harbour Steward's Oath"
+    description "Return to Mariner's Rest for the town council's decision on Andrés Caldera's appointment as Harbour Steward."
+    source "Port Royal"
+    destination "Mariner's Rest"
+    reward 0
+    offer_at "port"
+    offer_expression "docked_port == 'Port Royal' and mission('The Account Set Straight') == 'done' and since_mission('The Account Set Straight') >= 900 and visits('Port Royal') >= 8"
+    speaker offer "Andrés Caldera"
+    speaker visit "Andrés Caldera"
+    speaker complete "Andrés Caldera"
+    on offer
+        conversation
+            `A letter from Mariner's Rest has been left at the Port Royal registry. Andrés writes that the town council has called a meeting to appoint a permanent Harbour Steward. The refuge has been running for months, and the council wants someone to oversee the berths, the stores and the work register.`
+            `"They have asked me to take the position. I told them I was a cooper's clerk, not a harbour officer. They said that was exactly why they wanted me: I know what it is like to arrive with no papers, no money and no one willing to listen."`
+            `The letter ends with a short line: "I would like you there when they ask me. I know you have ships to sail and places to be, but I would be glad if you came."`
+            choice
+                `"I'll come. I wouldn't miss it."`
+                    accept
+                `"Tell him I am proud of him. I will visit when I can."`
+                    close
+    on accept
+        log "Accepted Andrés Caldera's invitation to the Mariner's Rest council meeting where he will be considered for Harbour Steward."
+    on visit
+        conversation
+            `The council chamber is full. Sailors, chandlers, fish sellers and the families who use the refuge have crowded onto the benches. Andrés stands near the front in a plain dark coat, holding the old brass key to the refuge.`
+            `When he sees you, his shoulders loosen. "I was beginning to think you might not make it," he says. "I know you have other things to do. It means a great deal that you came."`
+    on complete
+        conversation
+            `The council asks Andrés to speak. He looks down at the key in his hand before he begins. "I came to this harbour with no money, no papers and no place to sleep. I had been hiding in a food cask because I thought the next person to find me would send me back to the men I owed."`
+            `He looks towards you. "A captain found me. They could have put me ashore at the next port and forgotten me. Instead they listened, fed me and took me somewhere I could begin again. I have never forgotten that voyage. I have tried to make this house for the next person who needs the same chance."`
+            `The council votes, and the clerk reads the result. Andrés Caldera is appointed Harbour Steward. The room breaks into applause. Mateo is the first to reach him; Joaquín follows, and soon Andrés is surrounded by people who once arrived at the refuge with nowhere else to go.`
+            `When the room begins to empty, Andrés comes over and takes both your hands. "I used to think I owed you my life, and that I would spend the rest of it trying to pay the debt. I understand now that you never wanted a debt. You wanted me to have a life. I love you, captain. I hope I have done something good with the chance you gave me."`
+            `He presses the refuge key into your palm for a moment, then closes your fingers around it. "You will always be welcome here. Not as a visitor. As one of us."`
+        log "Attended the Mariner's Rest council meeting. Andrés Caldera was appointed Harbour Steward and now oversees the refuge and the harbour's assistance for sailors in need."

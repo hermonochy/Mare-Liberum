@@ -2,7 +2,7 @@ mission "A Light Left Burning"
     category "side"
     offer_at "port"
     source "Mariner's Rest"
-    offer_expression "docked_port == "Mariner's Rest" and mission('a_convoy_in_the_shoals') == 'done' and since_mission('a_convoy_in_the_shoals') >= 2400 and visits("Mariner's Rest") >= 4"
+    offer_expression "docked_port == "Mariner's Rest" and mission("The Harbour Steward's Oath") == 'done' and since_mission("The Harbour Steward's Oath") >= 2400 and visits("Mariner's Rest") >= 4"
     priority 2
     speaker offer "Andrés Caldera"
     on offer

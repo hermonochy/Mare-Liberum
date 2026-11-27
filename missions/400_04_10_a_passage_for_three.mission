@@ -1,0 +1,47 @@
+mission "A Passage for Three"
+    category "side"
+    name "A Passage for Three"
+    description "Carry Mateo Ríos and two former sailors from Tortuga to the refuge at Mariner's Rest, where Andrés Caldera has promised them a safe berth."
+    source "Tortuga"
+    destination "Mariner's Rest"
+    passengers 3
+    reward 0
+    offer_at "port"
+    offer_expression "docked_port == 'Tortuga' and mission('The Door Behind the Sail Loft') == 'done' and flag('andres_three_sailors_waiting') == true and visits('Tortuga') >= 5"
+    speaker offer "Mateo Ríos"
+    speaker visit "Andrés Caldera"
+    speaker complete "Mateo Ríos"
+    on offer
+        conversation
+            `Mateo and the two sailors are waiting beside the sail loft with their sea chest. They have washed and changed into clothes that fit, but the older man still keeps one hand on the chest as if someone might take it away.`
+            `"Andrés wrote that there are beds at Mariner's Rest," Mateo says. "He says there is work if we want it, but nobody will make us sign anything before we have eaten. Is that true?"`
+            `The older sailor, whose name is Joaquín, speaks without looking up. "I don't need a bed of my own. A corner and a door that locks will do. I have slept in too many places where somebody else had the key."`
+            `The third man, Luis, has a bandage around his wrist. "We have no fare. We can work the passage, if you need hands. We can mend sail, clean decks, whatever you ask."`
+            choice
+                `"You can come aboard. Andrés is expecting you."`
+                    accept
+                `"Tell me what happened after you left the Mercy's Due."`
+                    goto story
+                `"I cannot take three passengers this voyage."`
+                    close
+            label story
+                `Mateo says Braddock began moving the men between ships once he heard that the accounts were being examined. The three of them escaped during a provisioning stop, but they had to leave their tools, wages and most of their clothes behind. They have been hiding in Tortuga for nine days.`
+                `"We are not looking for trouble," Mateo says. "We only want to work somewhere that pays us for it."`
+                choice
+                    `"Then let's get you out of here."`
+                        accept
+                    `"I will have to find another captain for you."`
+                        close
+    on accept
+        log "Agreed to carry Mateo Ríos, Joaquín and Luis from Tortuga to the refuge at Mariner's Rest. They have no fare and are hoping to find honest work."
+    on visit
+        conversation
+            `Andrés is waiting at the end of the quay. When he sees Mateo, he stops walking. For a moment neither man says anything. Then Andrés crosses the stones and pulls him into an embrace. Mateo laughs once, then begins to cry.`
+            `"I thought you were gone," Andrés says. "I thought Braddock had taken you somewhere I would never find you." Mateo shakes his head. "Not this time. Not anymore."`
+    on complete
+        conversation
+            `The refuge has only two spare beds at present, so Andrés has made arrangements with the cooper's yard for the third man to sleep in the loft until another room is ready. He has written their names into the register himself.`
+            `Joaquín stands in the doorway, looking at the key Andrés has given him. "It's only a bit of iron," he says, turning it in his hand. "But nobody can take it from me unless I hand it over."`
+            `Mateo takes your hand. "Andrés told us what you did for him. We thought he was exaggerating. He wasn't. We don't have anything to give you, captain, but I hope you know what it means to have somebody come back for you."`
+            `Andrés holds your gaze for a long moment. "You found me when I was alone. Now there are four of us here who have a chance. I love you, captain. I don't think I will ever find words big enough for what you have done."`
+        log "Brought Mateo Ríos, Joaquín and Luis safely to Mariner's Rest. They have been given beds and a chance to find work without being held to Braddock's debts."

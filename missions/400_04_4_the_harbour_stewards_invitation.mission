@@ -1,19 +1,19 @@
 mission "The Harbour Steward's Invitation"
     category "side"
     name "The Harbour Steward's Invitation"
-    description "Andrés Caldera has been asked to help establish a sailors' refuge at Mariner's Rest. He has written to invite you to its opening."
+    description "Andrés Caldera has helped establish a sailors' refuge at Mariner's Rest. He has written to invite you to its opening."
     source "Port Royal"
     destination "Mariner's Rest"
     reward 0
     offer_at "port"
-    offer_expression "docked_port == 'Port Royal' and flag('andres_letter_received') == true and time >= 11000 and visits('Port Royal') >= 5"
+    offer_expression "docked_port == 'Port Royal' and mission('The Refuge Needs a Roof') == 'done' and flag('andres_refuge_ready') == true and since_mission('The Refuge Needs a Roof') >= 1200 and visits('Port Royal') >= 7"
     speaker offer "Andrés Caldera"
     speaker visit "Andrés Caldera"
     speaker complete "Andrés Caldera"
     on offer
         conversation
-            `A letter bearing the seal of Mariner's Rest has arrived at the Port Royal harbour office. It is from Andrés Caldera. He writes that the town council has offered him a position helping to organise berths, food and temporary work for sailors who arrive without money or a ship.`
-            `"They say I understand what it is like to have nowhere to go. I have been helping men from the smaller vessels find rooms and honest work. Now they want to open a proper house beside the quay. I am to keep the keys and the books."`
+            `A letter bearing the seal of Mariner's Rest has arrived at the Port Royal harbour office. It is from Andrés Caldera. The refuge is finished, and the town council has asked him to take charge of its berths, food stores and work register for sailors who arrive without money or a ship.`
+            `"The roof is sound, the beds are made and the kitchen has a stove that draws properly. We have room for eight people now, and the council has promised to help with the stores. They want me to keep the keys and the books. I am not sure I know enough to do it, but the men here seem to think I do."`
             `He has written one more line beneath his signature: "I cannot open the door without you standing beside me. Please come, captain. I would like the people here to know who gave me my second chance."`
             choice
                 `"I'll be there."`
@@ -24,7 +24,7 @@ mission "The Harbour Steward's Invitation"
         log "Accepted Andrés Caldera's invitation to the opening of a sailors' refuge at Mariner's Rest."
     on visit
         conversation
-            `The new house stands beside the quay, with whitewashed walls and a blue door. There are six beds upstairs, a kitchen on the ground floor and a long table where the harbour clerk is helping two sailors fill out work papers.`
+            `The new house stands beside the quay, with whitewashed walls and a blue door. There are eight beds upstairs, a kitchen on the ground floor and a long table where the harbour clerk is helping new arrivals fill out work papers.`
             `Andrés comes down the steps in a clean coat. He looks older, steadier, and almost embarrassed by the number of people waiting to greet him. When he sees you, he stops speaking and walks straight over.`
     on complete
         conversation

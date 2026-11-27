@@ -1,0 +1,55 @@
+mission "The Account Set Straight"
+    category "side"
+    name "The Account Set Straight"
+    description "Take three former sailors from the Mercy's Due to Port Royal so they can give sworn statements about Captain Braddock's false debt accounts."
+    source "Mariner's Rest"
+    destination "Port Royal"
+    passengers 3
+    reward 0
+    offer_at "port"
+    offer_expression "docked_port == "Mariner's Rest" and mission('A Convoy in the Shoals') == 'done' and since_mission('A Convoy in the Shoals') >= 1200 and visits("Mariner's Rest") >= 5"
+    speaker offer "Andrés Caldera"
+    speaker visit "Esteban Armas"
+    speaker complete "Andrés Caldera"
+    on offer
+        conversation
+            `Andrés is waiting outside the refuge with three men from the Mercy's Due. Mateo has a clean shirt now, Joaquín carries a walking stick, and Luis has stopped hiding his injured wrist beneath his coat.`
+            `"The convoy is safe, and Braddock cannot use the refuge as a hostage now. But the men still have those debts hanging over them. Some have families in other ports. They cannot go home while a captain can show a paper and claim they belong to him."`
+            `Andrés holds up a letter from Esteban Armas. The notary is ready to take sworn statements from the men who worked aboard the Mercy's Due. If their testimony matches the copied accounts, he can have the false claims struck from the registry.`
+            `"They want to go," Andrés says. "They are frightened, but they want their names back. Will you take them to Port Royal? I will go with them if you need another hand, but I would rather they travelled with someone they already trust."`
+            choice
+                `"I'll take them to Port Royal. Let's finish this properly."`
+                    accept
+                `"What if Braddock tries to stop them?"`
+                    goto braddock
+                `"Do they understand what giving evidence means?"`
+                    goto evidence
+                `"I cannot make the passage just now."`
+                    close
+            label braddock
+                `"The patrol has taken the names of the ships that attacked the convoy. Braddock's brig is gone, and his friends are not likely to risk a public fight while the registry is watching. I cannot promise there will be no trouble, but I will not let these men be left alone again."`
+                choice
+                    `"Then come aboard. I'll see them there."`
+                        accept
+                    `"I cannot risk another voyage."`
+                        close
+            label evidence
+                `Mateo answers before Andrés can. "We know what he will ask. He'll say we signed the papers. We did. We were hungry, and we were told the account would be settled when the voyage ended. We never agreed to have the same debt written down again every month."`
+                `Joaquín nods. "I want my name back. I want to visit my daughter without wondering whether a man will come to the door and say I belong on a ship."`
+                choice
+                    `"I'll take you all to Armas."`
+                        accept
+                    `"I will have to leave it to another captain."`
+                        close
+    on accept
+        log "Agreed to carry Mateo Ríos, Joaquín and Luis from Mariner's Rest to Port Royal so they can give sworn statements about the Mercy's Due accounts."
+    on visit
+        conversation
+            `Esteban Armas is waiting at the registry with a clerk and a fresh ledger. He asks each man to state his name, the dates he served aboard the Mercy's Due and what he was told about his wages.`
+            `The statements take most of the afternoon. Mateo's voice shakes at first. Joaquín has to stop twice to rest his hand. Luis speaks quickly, as if he is afraid someone will interrupt him. Armas listens without hurrying them.`
+    on complete
+        conversation
+            `Armas closes the ledger and presses the registry seal into the wax. "The accounts do not balance, and the testimony agrees with the copies. I will notify the ports that recognise this registry. These men are not Braddock's property. Their debts are not enforceable claims."`
+            `Mateo looks at the page where his name has been entered. He touches it with one finger. "That's mine," he says. "Just my name. No number beside it. No amount owed."`
+            `Andrés is waiting outside. When you tell him what Armas said, he covers his face with both hands. Then he laughs, and the sound turns into a sob. "I thought I was only getting myself out. We have done it for all of them."`
+        log "Mateo Ríos, Joaquín and Luis gave sworn statements in Port Royal. The registry has ruled that the Mercy's Due debt claims are not enforceable, and the men are free to return to their families or find work."

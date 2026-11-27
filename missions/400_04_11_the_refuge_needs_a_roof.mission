@@ -1,0 +1,54 @@
+mission "The Refuge Needs a Roof"
+    category "side"
+    name "The Refuge Needs a Roof"
+    description "Carry timber, canvas, bedding and tools from Port Royal to Mariner's Rest so Andrés can turn the temporary sailors' refuge into a proper home."
+    source "Port Royal"
+    destination "Mariner's Rest"
+    reward 0
+    offer_at "port"
+    offer_expression "docked_port == 'Port Royal' and mission('A Passage for Three') == 'done' and since_mission('A Passage for Three') >= 1200 and visits('Port Royal') >= 7"
+    speaker offer "Andrés Caldera"
+    speaker visit "Andrés Caldera"
+    speaker complete "Andrés Caldera"
+    on offer
+        conversation
+            `A note from Andrés is waiting at the Port Royal harbour office. It is written on the back of a cooper's invoice, with a list of materials beneath the greeting.`
+            `The refuge at Mariner's Rest is full. The council has offered Andrés an empty chandlery beside the quay, but the roof leaks and the upstairs floor needs new boards. A carpenter in Port Royal has offered sound timber, sailcloth, three bed frames and a chest of tools at cost. Andrés has already paid what he can.`
+            `The note ends: "I can mend a cask and keep a ledger. I cannot carry all this across the sea by myself. If you are able to bring it, we can make room for the next person before they have to sleep under the wharf."`
+            choice
+                `"I'll take the materials to Mariner's Rest."`
+                    accept
+                `"How many people are staying at the refuge now?"`
+                    goto numbers
+                `"Can the council not pay for the repairs?"`
+                    goto council
+                `"I cannot carry building materials this voyage."`
+                    close
+            label numbers
+                `The last count was eleven, though two have found work aboard a merchant brig and one has gone to live with his sister. Andrés says there are always new arrivals. Some come with a name and a letter; others come with nothing but wet clothes and a story they do not want to tell.`
+                choice
+                    `"I'll bring the timber and beds."`
+                        accept
+                    `"I will have to leave it for now."`
+                        close
+            label council
+                `"The council has given the building and promised to pay for the roof next year. They have not refused to help. They simply have other repairs ahead of us, and there are people sleeping in the refuge tonight." Andrés has added a small line beneath the list: "I would rather mend the roof before the next storm than explain to somebody why we waited."`
+                choice
+                    `"I'll bring what the carpenter has ready."`
+                        accept
+                    `"I cannot make that passage now."`
+                        close
+    on accept
+        log "Agreed to carry timber, canvas, bed frames and tools from Port Royal to Mariner's Rest for the sailors' refuge."
+    on visit
+        conversation
+            `The old chandlery has been cleared out. Two carpenters are working on the roof while Andrés and Mateo carry boards upstairs. Joaquín is fitting a new latch to the front door. Luis has already found work at the harbour and is bringing back a sack of nails.`
+            `Andrés sees the ship's cargo and lets out a breath he seems to have been holding for days. "That's it. That's the last of it. We can finish the rooms before the rains come."`
+    on complete
+        conversation
+            `The new roof is finished before dusk. The upstairs rooms smell of fresh-cut wood and tarred canvas. There are eight beds now, a kitchen with a proper stove and a small room where a clerk can help arrivals find work or send word to their families.`
+            `Andrés stands in the doorway with the keys in his hand. "When I came here, I thought the best I could hope for was a corner where nobody would find me. Now there is a place for people who have nowhere to go. I did not build it alone. You helped me bring every board here."`
+            `He embraces you, holding on tightly. "I love you, captain. I know I say it too often, but I would rather say it than leave it unsaid. There will always be a bed for you here, and a light in the window."`
+            action
+                set_flag "andres_refuge_ready" true
+        log "Delivered the materials that allowed Andrés Caldera and the former crewmen to finish the sailors' refuge at Mariner's Rest. The house now has eight beds, a kitchen and a work desk."

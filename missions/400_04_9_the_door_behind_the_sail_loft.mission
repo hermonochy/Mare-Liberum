@@ -1,0 +1,55 @@
+mission "The Door Behind the Sail Loft"
+    category "side"
+    name "The Door Behind the Sail Loft"
+    description "Travel to Tortuga and find three former sailors from the Mercy's Due who have heard that Braddock's debt claims are being investigated."
+    source "Port Royal"
+    destination "Tortuga"
+    reward 0
+    offer_at "port"
+    offer_expression "docked_port == 'Port Royal' and mission('The Names in the Margin') == 'done' and since_mission('The Names in the Margin') >= 900 and visits('Port Royal') >= 6"
+    speaker offer "Andrés Caldera"
+    speaker visit "Mateo Ríos"
+    speaker complete "Mateo Ríos"
+    on offer
+        conversation
+            `Andrés has the certified copy of the accounts spread across the table. He has read it so many times that he knows the altered entries by heart.`
+            `"Armas has done more than I expected. The inquiry will take time, but word has reached Tortuga. Three men from the Mercy's Due have got away from Braddock. They are hiding in a sail loft behind the old chandlery, and they have asked whether the refuge is real."`
+            `Andrés folds the letter. "One of them is Mateo Ríos. He used to sleep in the bunk below mine. He was seventeen when Braddock signed him on. The others are older. They do not know whether to trust a promise from a man they have not seen in years."`
+            choice
+                `"I'll go to Tortuga and speak with them."`
+                    accept
+                `"Why haven't they gone to the harbour watch?"`
+                    goto watch
+                `"Can they make the journey without help?"`
+                    goto journey
+                `"I cannot return to Tortuga just now."`
+                    close
+            label watch
+                `"They have seen what happens when the watch is paid by the captain. One of them tried it. He was back aboard before nightfall. They are not asking for a fight. They want to leave without being seen."`
+                choice
+                    `"I'll find the sail loft."`
+                        accept
+                    `"I cannot take that risk."`
+                        close
+            label journey
+                `"They have a little food and a place to sleep, but not for long. Braddock's men have started asking questions at the taverns. If they are found, the inquiry will not matter much to them." Andrés looks down. "I know what it is to wait for somebody to come back for you. I do not want them to wait alone."`
+                choice
+                    `"I'll go now."`
+                        accept
+                    `"I will have to leave it to someone else."`
+                        close
+    on accept
+        log "Agreed to find Mateo Ríos and two other former sailors from the Mercy's Due, who are hiding in a sail loft in Tortuga."
+    on visit
+        conversation
+            `The sail loft is behind a row of shuttered chandlers, with its door half hidden by coils of old canvas. A man watches you through a crack before opening it. He is thin, with a pale scar along his jaw. He does not step aside until you say Andrés's name.`
+            `Mateo Ríos listens while you explain the registered accounts and the refuge at Mariner's Rest. Behind him, two other men sit on the floor beside a rolled sail. One has a bandage around his wrist; the other keeps glancing at the window.`
+            `"Andrés got out, then?" Mateo asks. He sits down hard on an upturned crate. "We heard Braddock tell the crew he was dead. He said the same about anyone who left. I thought there would be no one left to remember us."`
+    on complete
+        conversation
+            `Mateo looks at the other two. "We can go. I have a sister in Port Azure, but she cannot take all three of us. If this refuge is what Andrés says it is, we will try it."`
+            `The older sailor takes your hand. "I have spent six years thinking I had nowhere to go. Tell Andrés we are coming. Tell him we are sorry we took so long."`
+            `They have only one sea chest between them. Mateo asks you to return after they have gathered the rest of their things. They will be ready to sail when you come back into Tortuga.`
+            action
+                set_flag "andres_three_sailors_waiting" true
+        log "Found Mateo Ríos and two former sailors from the Mercy's Due in Tortuga. They are ready to leave for the refuge at Mariner's Rest."

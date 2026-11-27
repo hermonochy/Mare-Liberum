@@ -1,0 +1,54 @@
+mission "A Page from the Mercy's Due"
+    category "side"
+    name "A Page from the Mercy's Due"
+    description "Carry a letter from Andrés Caldera to a former purser in Port de Lune, who may know how to prove that the Mercy's Due has been trapping sailors in false debts."
+    source "Mariner's Rest"
+    destination "Port de Lune"
+    reward 0
+    offer_at "port"
+    offer_expression "docked_port == "Mariner's Rest" and flag('andres_letter_received') == true and since_mission('A Second Passage') >= 3000 and visits("Mariner's Rest") >= 3"
+    speaker offer "Andrés Caldera"
+    speaker visit "Inés Robles"
+    speaker complete "Inés Robles"
+    on offer
+        conversation
+            `Andrés is sitting at the end of the refuge's long table. There is a letter in front of him, but he has not opened it. He turns it over when you approach. The seal is a smear of red wax pressed with the mark of a ship's anchor.`
+            `"It came from Rafael Cárdenas. He was the cook on the Mercy's Due. Braddock put him ashore in Port de Lune after he took sick, then charged him for the medicine and the berth he had used while he was ill. Rafael says he never went back."`
+            `Andrés breaks the seal. The note is short. Rafael has heard that Inés Robles, the old purser, kept copies of the crew accounts before Braddock took the book away. She lives quietly in Port de Lune now. If anyone can show what happened to the men's wages, it is her.`
+            `Andrés looks up. "I don't want to send another frightened man into that harbour alone. Would you take this letter to her? I have written that you can be trusted. I hope she believes me."`
+            choice
+                `"I'll carry it to Inés."`
+                    accept
+                `"Why did the purser keep copies?"`
+                    goto copies
+                `"What does Rafael want from her?"`
+                    goto rafael
+                `"I cannot make the passage just now."`
+                    close
+            label copies
+                `"She kept a private tally because Braddock changed the figures after every voyage. She thought one day somebody would ask where the money went. She was right, though I wish it had not taken so long."`
+                choice
+                    `"I'll find her and hear what she has."`
+                        accept
+                    `"I will have to leave it for another captain."`
+                        close
+            label rafael
+                `"He wants the men still aboard to have a chance to leave. He is not asking for revenge. He says there are two boys on the ship now who were not even born when I signed on. They are already in debt for their boots." Andrés rubs the edge of the letter. "I know how that sounds. I was one of them once."`
+                choice
+                    `"I'll take the letter."`
+                        accept
+                    `"I cannot get involved with Braddock."`
+                        close
+    on accept
+        log "Agreed to carry Andrés Caldera's letter to Inés Robles in Port de Lune. She may have copies of the Mercy's Due crew accounts that could expose Braddock's false debts."
+    on visit
+        conversation
+            `Inés Robles keeps a narrow room above a sailmaker's shop. She reads Andrés's letter without inviting you to sit. When she reaches the end, she reads it again, then folds it along its old crease.`
+            `"I wondered whether he had got away. Braddock told the crew he had drowned. He told me the same thing when I asked after him. I am glad the captain who found him did not believe that."`
+            `She opens a locked drawer and takes out a cloth packet. Inside are several pages covered in cramped columns: wages, provisions, repairs, advances and deductions. Some entries have been crossed out and rewritten in another hand.`
+            `"These are copies from the old book. They show the wages paid to the men before Braddock began changing the accounts. He cannot explain the difference without admitting what he has done."`
+    on complete
+        conversation
+            `Inés ties the packet with a length of blue thread. "Take these to a notary in Port Royal. There is a man named Esteban Armas who still records crew agreements. He will know what can be done with them. Do not leave the pages with anyone who says he can settle the matter privately."`
+            `She looks at the packet for a moment. "I kept these because I thought the men might need them. I am glad someone has finally come to ask."`
+        log "Received copies of the Mercy's Due crew accounts from former purser Inés Robles. The pages may prove that Captain Braddock falsified the debts owed by his sailors."

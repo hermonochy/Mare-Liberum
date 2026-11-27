@@ -1,0 +1,52 @@
+mission "The Names in the Margin"
+    category "side"
+    name "The Names in the Margin"
+    description "Take the copied crew accounts from Port de Lune to the notary Esteban Armas in Port Royal and establish what became of the sailors' wages."
+    source "Port de Lune"
+    destination "Port Royal"
+    reward 0
+    offer_at "port"
+    offer_expression "docked_port == 'Port de Lune' and mission("A Page from the Mercy's Due") == 'done' and since_mission("A Page from the Mercy's Due") >= 600 and visits('Port de Lune') >= 2"
+    speaker offer "Inés Robles"
+    speaker visit "Esteban Armas"
+    speaker complete "Esteban Armas"
+    on offer
+        conversation
+            `Inés is waiting by the sailmaker's door with the cloth packet tucked beneath her arm. She has added a second page, this one written in her own hand.`
+            `"I have marked the entries that do not agree. Braddock's book says the men were charged for food and equipment that the ship's own stores account says were never bought. Their wages were entered, then crossed out. The debt was made to grow even when the men worked."`
+            `She hands you the packet. "Esteban Armas in Port Royal can register these as a sworn copy. He will need to see the original handwriting and hear that I kept the accounts. I will give a statement if he sends for me, but I will not go back to Tortuga."`
+            choice
+                `"I'll take the papers to Port Royal."`
+                    accept
+                `"Could Braddock simply destroy his own book?"`
+                    goto destroy
+                `"Why not take the pages to the harbour watch?"`
+                    goto watch
+                `"I cannot sail with them today."`
+                    close
+            label destroy
+                `"He could. That is why I made copies. A man can burn a book, but he cannot make every person who remembers it forget. There are men who saw the figures before they were changed."`
+                choice
+                    `"Then I will make sure the copies reach Armas."`
+                        accept
+                    `"I will leave it for now."`
+                        close
+            label watch
+                `Inés gives a small, tired laugh. "The watch in Tortuga drinks at Braddock's table. The watch in Port Royal may be better, but I would rather have a notary make a record before anyone is given the chance to lose the papers."`
+                choice
+                    `"I'll take them to Armas."`
+                        accept
+                    `"I cannot promise to keep them safe."`
+                        close
+    on accept
+        log "Agreed to carry Inés Robles's copied crew accounts to the notary Esteban Armas in Port Royal."
+    on visit
+        conversation
+            `Esteban Armas receives you in a narrow office above the harbour registry. He reads the pages slowly, stopping at each altered entry. He asks where the copy came from, who kept the original books and whether the names are still alive.`
+            `When you explain, he removes his spectacles. "This is not a simple unpaid wage dispute. The accounts have been altered to make a debt appear where there was once a wage. If the men will give statements, these pages are enough to open an inquiry."`
+            `He makes a certified copy and seals it in a separate envelope. "I will send notice to the ports that recognise this registry. It will not stop Braddock overnight, but it means he cannot quietly sell those claims as if they were lawful."`
+    on complete
+        conversation
+            `Armas places the certified copy in the registry and gives you a receipt. "There. It is no longer just a story told by a frightened sailor. It is a record that can be examined."`
+            `He writes a short note to Andrés. "Tell him that if any of the men from the Mercy's Due reach a recognised harbour, they may give their names here. Their debts will not be treated as settled accounts until the original figures have been examined."`
+        log "Esteban Armas registered the copied Mercy's Due accounts and opened a formal inquiry into Braddock's debt claims. Former crew members can now give statements without being treated as escaped debtors."
