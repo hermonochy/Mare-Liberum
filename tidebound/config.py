@@ -37,7 +37,7 @@ REGIONAL_PORT_DATA = [
     ("Lantern Bay", 8100, 700, "Windward Reach", "A lantern tower watches a busy anchorage used by pilots, smugglers, and coastal traders."),
     ("Port Azure", 5200, 3850, "Windward Reach", "A blue-water roadstead with a crowded market and a reputation for excellent shipwrights."),
     ("Pelican's Rest", 7750, 3900, "Windward Reach", "A quiet fishing haven where the tavern keeper knows every vessel that has crossed the reach."),
-    ("Blackwater Reach", 3500, 6750, "Leeward Expanse", "A river-mouth port of tar kilns, shallow bars, and merchants who pay well for dependable captains."),
+    ("Blackwater Reach", 3500, 6750, "Leeward Expanse", "A shallow-water port of tar kilns, shifting bars, and merchants who pay well for dependable captains."),
     ("San Telmo", 5950, 9100, "Leeward Expanse", "A fortified island town with a weather station and a harbour full of hard-working coasters."),
     ("Mariner's Rest", 8350, 6350, "Leeward Expanse", "A generous anchorage for long-haul sailors, with fresh water and a lively chandlery."),
     ("Puerto Cielo", 9600, 8650, "Leeward Expanse", "A hilltop settlement whose white buildings can be seen for miles beyond the reefs."),

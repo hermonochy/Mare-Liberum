@@ -118,6 +118,33 @@ def _town_building_kind(profile, rng, index, target_count):
     return "house"
 
 
+def _distance_to_segment(point, start, end):
+    dx = end[0] - start[0]
+    dy = end[1] - start[1]
+    length_sq = dx * dx + dy * dy
+    if length_sq <= 0.001:
+        return math.hypot(point[0] - start[0], point[1] - start[1])
+    t = max(0.0, min(1.0, ((point[0] - start[0]) * dx + (point[1] - start[1]) * dy) / length_sq))
+    return math.hypot(point[0] - (start[0] + dx * t), point[1] - (start[1] + dy * t))
+
+
+def _road_candidate(roads, rng, polygon, scale=1.0):
+    segments = [(road[index], road[index + 1]) for road in roads for index in range(len(road) - 1)]
+    if not segments:
+        return None
+    start, end = rng.choice(segments)
+    dx, dy = end[0] - start[0], end[1] - start[1]
+    length = max(1.0, math.hypot(dx, dy))
+    t = rng.uniform(0.12, 0.88)
+    side = rng.choice((-1.0, 1.0))
+    offset = rng.uniform(62.0, 150.0) * scale
+    point = (start[0] + dx * t - dy / length * offset * side,
+             start[1] + dy * t + dx / length * offset * side)
+    if not point_in_polygon(point, polygon):
+        return None
+    return point, math.atan2(dy, dx)
+
+
 def build_port_settlements(ports, land_polygons, seed=71931):
     settlements = {}
     if not land_polygons:
@@ -149,58 +176,77 @@ def build_port_settlements(ports, land_polygons, seed=71931):
         extent_y = max(y for _, y in polygon) - min(y for _, y in polygon)
         island_scale = max(1.0, min(extent_x, extent_y) * 0.5)
         sibling_ports = ports_by_island[island_index]
-        island_share = min(1.0, 1.35 / max(1.0, math.sqrt(len(sibling_ports))))
-        variation = rng.uniform(0.93, 1.13)
-        town_scale = max(0.94, min(1.52, profile["scale"] * variation * island_share))
-        span = max(340.0, min(890.0, island_scale * 0.62)) * town_scale
-        town_depth = max(300.0, min(760.0, island_scale * 0.54)) * town_scale
-        inset = min(inward_length * 0.56, max(175.0, town_depth * 0.34))
+        island_share = min(1.0, 1.25 / max(1.0, math.sqrt(len(sibling_ports))))
+        variation = rng.uniform(0.91, 1.09)
+        town_scale = max(1.08, min(1.82, profile["scale"] * variation * island_share * 1.34))
+        span = max(390.0, min(1120.0, island_scale * 0.72)) * town_scale
+        town_depth = max(350.0, min(940.0, island_scale * 0.64)) * town_scale
+        inset = min(inward_length * 0.68, max(250.0, town_depth * 0.46))
         center = (port.shore_x + along[0] * inset, port.shore_y + along[1] * inset)
         if not point_in_polygon(center, polygon):
             center = centroid
-        coastal_setback = max(42.0, min(82.0, island_scale * 0.065))
+        coastal_setback = max(46.0, min(96.0, island_scale * 0.07))
 
-        target_count = rng.randint(*profile["buildings"])
+        road_start = (port.shore_x + along[0] * 14.0, port.shore_y + along[1] * 14.0)
+        main_road = _road_curve(road_start, center, across, rng, polygon, 0.72)
+        roads = [main_road]
+
+        plaza_radius_a = min(68.0, town_depth * 0.11) * town_scale
+        plaza_radius_b = min(54.0, span * 0.095) * town_scale
+        plaza = _ellipse_polygon(center[0], center[1], along, across,
+                                 plaza_radius_a, plaza_radius_b, 9, rng, 0.09)
+        if not _footprint_is_buildable(plaza, polygon, coastal_setback * 0.5):
+            plaza = []
+
+        target_count = max(1, round(rng.randint(*profile["buildings"]) * 1.16))
         buildings = []
         occupied_buildings = occupied_by_island.setdefault(island_index, [])
-        cluster_centers = [(0.0, 0.0)]
-        for cluster_index in range(4):
-            angle = math.tau * cluster_index / 4.0 + rng.uniform(-0.22, 0.22)
-            cluster_centers.append((math.cos(angle) * span * rng.uniform(0.19, 0.27),
-                                    math.sin(angle) * town_depth * rng.uniform(0.18, 0.26)))
-
         attempts = 0
-        maximum_attempts = target_count * 70
+        maximum_attempts = target_count * 150
         while len(buildings) < target_count and attempts < maximum_attempts:
             attempts += 1
-            cluster_a, cluster_b = rng.choice(cluster_centers)
-            a = cluster_a + rng.gauss(0.0, town_depth * 0.105)
-            b = cluster_b + rng.gauss(0.0, span * 0.105)
-            if (a / max(1.0, town_depth * 0.49)) ** 2 + (b / max(1.0, span * 0.49)) ** 2 > 1.0:
+            candidate = _road_candidate(roads, rng, polygon, town_scale)
+            if candidate is None:
                 continue
-            bx = center[0] + along[0] * a + across[0] * b
-            by = center[1] + along[1] * a + across[1] * b
+            (bx, by), road_angle = candidate
+            if nearest_polygon_edge(bx, by, polygon)[1] < coastal_setback:
+                continue
+            delta_x, delta_y = bx - center[0], by - center[1]
+            local_a = delta_x * along[0] + delta_y * along[1]
+            local_b = delta_x * across[0] + delta_y * across[1]
+            if ((local_a / max(1.0, plaza_radius_a + 38.0)) ** 2
+                    + (local_b / max(1.0, plaza_radius_b + 38.0)) ** 2) < 1.0:
+                continue
             kind = _town_building_kind(profile, rng, len(buildings), target_count)
-            size_boost = 1.0
             if kind in {"warehouse", "church", "fort"}:
-                size_boost = 1.45
+                length = rng.uniform(67.0, 98.0) * town_scale
+                width = rng.uniform(43.0, 65.0) * town_scale
             elif kind in {"shop", "tavern", "market"}:
-                size_boost = 1.16
-            length = rng.uniform(38.0, 63.0) * town_scale * size_boost
-            width = rng.uniform(28.0, 47.0) * town_scale * (1.0 if kind == "house" else 1.14)
-            rotation = rng.uniform(-0.55, 0.55)
-            rotation += math.atan2(along[1], along[0])
+                length = rng.uniform(43.0, 66.0) * town_scale
+                width = rng.uniform(31.0, 47.0) * town_scale
+            else:
+                size_roll = rng.random()
+                if size_roll < 0.22:
+                    length = rng.uniform(25.0, 35.0) * town_scale
+                    width = rng.uniform(19.0, 27.0) * town_scale
+                elif size_roll > 0.88:
+                    length = rng.uniform(55.0, 68.0) * town_scale
+                    width = rng.uniform(38.0, 48.0) * town_scale
+                else:
+                    length = rng.uniform(34.0, 48.0) * town_scale
+                    width = rng.uniform(25.0, 35.0) * town_scale
+            rotation = road_angle + rng.uniform(-0.28, 0.28)
             rotated_along = (math.cos(rotation), math.sin(rotation))
             rotated_across = (-rotated_along[1], rotated_along[0])
             footprint = _rotated_rectangle(bx, by, rotated_along, rotated_across, length, width)
             if not _footprint_is_buildable(footprint, polygon, coastal_setback):
                 continue
-            radius = max(length, width) * 0.54
-            if any(math.hypot(bx - item["center"][0], by - item["center"][1]) < (radius + item["radius"]) * 0.95
-                   for item in buildings):
-                continue
-            if any(math.hypot(bx - item[0], by - item[1]) < (radius + item[2]) * 0.95
+            radius = math.hypot(length, width) * 0.55
+            if any(math.hypot(bx - item[0], by - item[1]) < radius + item[2] + 9.0
                    for item in occupied_buildings):
+                continue
+            if any(math.hypot(bx - item["center"][0], by - item["center"][1]) < radius + item["radius"] + 9.0
+                   for item in buildings):
                 continue
             buildings.append({
                 "center": (bx, by),
@@ -210,24 +256,9 @@ def build_port_settlements(ports, land_polygons, seed=71931):
                 "kind": kind,
                 "rotation": rotation,
                 "radius": radius,
+                "size_class": "large" if length > 62.0 else ("small" if length < 38.0 else "medium"),
             })
             occupied_buildings.append((bx, by, radius))
-
-        roads = []
-        road_start = (port.shore_x + along[0] * 14.0, port.shore_y + along[1] * 14.0)
-        roads.append(_road_curve(road_start, center, across, rng, polygon, 1.0))
-        for cluster_a, cluster_b in cluster_centers[1:]:
-            end = (center[0] + along[0] * cluster_a + across[0] * cluster_b,
-                   center[1] + along[1] * cluster_a + across[1] * cluster_b)
-            if point_in_polygon(end, polygon):
-                roads.append(_road_curve(center, end, across, rng, polygon, 0.65))
-
-        plaza_radius_a = min(68.0, town_depth * 0.11) * town_scale
-        plaza_radius_b = min(54.0, span * 0.095) * town_scale
-        plaza = _ellipse_polygon(center[0], center[1], along, across,
-                                 plaza_radius_a, plaza_radius_b, 9, rng, 0.09)
-        if not _footprint_is_buildable(plaza, polygon, coastal_setback * 0.5):
-            plaza = []
 
         town_wall = []
         if profile["walled"]:
@@ -236,6 +267,7 @@ def build_port_settlements(ports, land_polygons, seed=71931):
             if not all(point_in_polygon(point, polygon) for point in town_wall):
                 town_wall = []
 
+        buildings.sort(key=lambda building: building["center"][1])
         settlements[port.name] = {
             "port": port.name,
             "island_index": island_index,

@@ -68,20 +68,26 @@ class RenderingMixin:
         view_right = self.camera_x + width / (2.0 * self.camera_zoom) + margin_x
         view_top = self.camera_y - height / (2.0 * self.camera_zoom) - margin_y
         view_bottom = self.camera_y + height / (2.0 * self.camera_zoom) + margin_y
-        polygons = self.land + [site.polygon for site in visible_sites]
-        for polygon in polygons:
+        for island_index, polygon in enumerate(self.land):
             min_x, min_y, max_x, max_y = polygon_bounds(polygon)
             if max_x < view_left or min_x > view_right or max_y < view_top or min_y > view_bottom:
                 continue
             points = self.polygon_to_screen(polygon)
+            center_x = sum(x for x, _ in polygon) / len(polygon)
+            center_y = sum(y for _, y in polygon) / len(polygon)
             pygame.draw.polygon(self.screen, (199, 178, 122), points)
-            center_x = sum(point[0] for point in polygon) / len(polygon)
-            center_y = sum(point[1] for point in polygon) / len(polygon)
-            inner = [(center_x + (x - center_x) * 0.91, center_y + (y - center_y) * 0.91) for x, y in polygon]
+            inner = [(center_x + (x - center_x) * 0.91,
+                      center_y + (y - center_y) * 0.91) for x, y in polygon]
             pygame.draw.polygon(self.screen, (54, 115, 73), self.polygon_to_screen(inner))
-            inner_deep = [(center_x + (x - center_x) * 0.73, center_y + (y - center_y) * 0.73) for x, y in polygon]
+            inner_deep = [(center_x + (x - center_x) * 0.73,
+                           center_y + (y - center_y) * 0.73) for x, y in polygon]
             pygame.draw.polygon(self.screen, (47, 99, 67), self.polygon_to_screen(inner_deep))
             pygame.draw.lines(self.screen, (222, 202, 148), True, points, max(1, int(2 * self.camera_zoom)))
+            if self.camera_zoom >= 0.55:
+                for site in visible_sites:
+                    if site.island_index == island_index:
+                        sx, sy = self.world_to_screen(site.chest_x, site.chest_y)
+                        pygame.draw.circle(self.screen, (225, 186, 91), (sx, sy), max(2, int(4 * self.camera_zoom)))
         for island in getattr(self, "dynamic_islands", []):
             if not island.get("revealed", True):
                 continue
@@ -94,22 +100,76 @@ class RenderingMixin:
             if -100 <= sx <= self.screen.get_width() + 100 and -40 <= sy <= self.screen.get_height() + 40:
                 self.draw_world_label(island.get("name", "Uncharted Cay"), (sx, sy + 22), self.small_font,
                                       (245, 229, 185), (31, 62, 49), max_width=180)
-        visible_trees = self.tree_positions + [point for site in visible_sites for point in site.trees]
-        for x, y in visible_trees:
-            if x < view_left or x > view_right or y < view_top or y > view_bottom:
+
+    def draw_island_settlements(self):
+        screen_width, screen_height = self.screen.get_size()
+        for settlement in getattr(self, "port_settlements", {}).values():
+            town_sx, town_sy = self.world_to_screen(*settlement["center"])
+            margin = max(settlement["span"], settlement["depth"]) * self.camera_zoom * 0.9 + 170 * self.camera_zoom
+            if town_sx < -margin or town_sx > screen_width + margin or town_sy < -margin or town_sy > screen_height + margin:
                 continue
-            sx, sy = self.world_to_screen(x, y)
-            radius = max(2, int(4 * self.camera_zoom))
-            if -15 <= sx <= self.screen.get_width() + 15 and -15 <= sy <= self.screen.get_height() + 15:
-                pygame.draw.circle(self.screen, (31, 77, 52), (sx + radius, sy + radius), radius + 2)
-                pygame.draw.line(self.screen, (110, 83, 49), (sx, sy + radius), (sx + radius, sy - radius), max(1, int(2 * self.camera_zoom)))
-                for angle in range(0, 360, 90):
-                    end_x = sx + int(math.cos(math.radians(angle)) * radius * 2)
-                    end_y = sy + int(math.sin(math.radians(angle)) * radius * 2)
-                    pygame.draw.line(self.screen, (88, 142, 67), (sx + radius, sy), (end_x, end_y), max(1, int(2 * self.camera_zoom)))
+            roads = settlement["roads"]
+            for road in roads:
+                points = self.polygon_to_screen(road)
+                if len(points) >= 2:
+                    road_scale = settlement.get("town_scale", 1.0)
+                    pygame.draw.lines(self.screen, (65, 57, 45), False, points, max(2, int(20 * road_scale * self.camera_zoom)))
+                    pygame.draw.lines(self.screen, (139, 112, 77), False, points, max(2, int(13 * road_scale * self.camera_zoom)))
+                    pygame.draw.lines(self.screen, (193, 169, 125), False, points, max(1, int(6 * road_scale * self.camera_zoom)))
+            plaza = settlement.get("plaza", [])
+            if plaza:
+                plaza_points = self.polygon_to_screen(plaza)
+                pygame.draw.polygon(self.screen, (190, 171, 128), plaza_points)
+                pygame.draw.lines(self.screen, (117, 94, 66), True, plaza_points, max(1, int(2 * self.camera_zoom)))
+            town_wall = settlement.get("town_wall", [])
+            if town_wall and self.camera_zoom >= 0.48:
+                pygame.draw.lines(self.screen, (105, 94, 76), True, self.polygon_to_screen(town_wall), max(1, int(3 * self.camera_zoom)))
+            for building in settlement["buildings"]:
+                footprint = self.polygon_to_screen(building["footprint"])
+                cx = sum(point[0] for point in footprint) / len(footprint)
+                cy = sum(point[1] for point in footprint) / len(footprint)
+                shadow = [(int(x + max(1, 2 * self.camera_zoom)), int(y + max(1, 2 * self.camera_zoom))) for x, y in footprint]
+                pygame.draw.polygon(self.screen, (49, 54, 45), shadow)
+                pygame.draw.polygon(self.screen, building["facade"], footprint)
+                roof = [(int(cx + (x - cx) * 0.88), int(cy + (y - cy) * 0.88)) for x, y in footprint]
+                pygame.draw.polygon(self.screen, building["roof"], roof)
+                pygame.draw.lines(self.screen, (67, 56, 43), True, footprint, max(1, int(self.camera_zoom)))
+                if self.camera_zoom >= 0.72:
+                    door_x = int((footprint[0][0] + footprint[3][0]) * 0.5)
+                    door_y = int((footprint[0][1] + footprint[3][1]) * 0.5)
+                    pygame.draw.circle(self.screen, (85, 58, 39), (door_x, door_y), max(1, int(2 * self.camera_zoom)))
+                    for edge_a, edge_b in ((footprint[0], footprint[1]), (footprint[2], footprint[3])):
+                        wx = int((edge_a[0] + edge_b[0]) * 0.5)
+                        wy = int((edge_a[1] + edge_b[1]) * 0.5)
+                        pygame.draw.circle(self.screen, (225, 211, 169), (wx, wy), max(1, int(2 * self.camera_zoom)))
+                kind = building["kind"]
+                if kind == "warehouse":
+                    pygame.draw.line(self.screen, (206, 174, 125), roof[0], roof[2], max(1, int(self.camera_zoom)))
+                    pygame.draw.line(self.screen, (75, 61, 46), roof[1], roof[3], max(1, int(self.camera_zoom)))
+                elif kind == "church":
+                    pygame.draw.circle(self.screen, (223, 205, 156), (int(cx), int(cy)), max(2, int(4 * self.camera_zoom)))
+                    pygame.draw.line(self.screen, (84, 60, 45), (int(cx), int(cy - 4 * self.camera_zoom)), (int(cx), int(cy + 4 * self.camera_zoom)), max(1, int(self.camera_zoom)))
+                    pygame.draw.line(self.screen, (84, 60, 45), (int(cx - 4 * self.camera_zoom), int(cy)), (int(cx + 4 * self.camera_zoom), int(cy)), max(1, int(self.camera_zoom)))
+                elif kind == "fort":
+                    pygame.draw.rect(self.screen, (173, 160, 128), (int(cx - 3 * self.camera_zoom), int(cy - 3 * self.camera_zoom), max(3, int(6 * self.camera_zoom)), max(3, int(6 * self.camera_zoom))))
+                elif kind == "tavern":
+                    pygame.draw.circle(self.screen, (224, 183, 94), (int(cx), int(cy)), max(1, int(3 * self.camera_zoom)))
+                elif kind == "shop":
+                    pygame.draw.line(self.screen, (226, 194, 132), (int(cx - 4 * self.camera_zoom), int(cy)),
+                                     (int(cx + 4 * self.camera_zoom), int(cy)), max(1, int(2 * self.camera_zoom)))
+                if self.camera_zoom >= 0.9:
+                    p1 = (int((footprint[0][0] + footprint[1][0]) * 0.5), int((footprint[0][1] + footprint[1][1]) * 0.5))
+                    p2 = (int((footprint[2][0] + footprint[3][0]) * 0.5), int((footprint[2][1] + footprint[3][1]) * 0.5))
+                    pygame.draw.line(self.screen, (220, 204, 164), p1, p2, 1)
+            if self.camera_zoom >= 1.0:
+                cx, cy = self.world_to_screen(*settlement["center"])
+                sign = fit_text_surface(self.tiny_font, settlement["style"].upper(), (49, 42, 33), 120, 18)
+                sign_rect = sign.get_rect(center=(cx, cy - max(28, int(settlement["depth"] * self.camera_zoom * 0.52))))
+                pygame.draw.rect(self.screen, (219, 202, 159), sign_rect.inflate(8, 4), border_radius=2)
+                pygame.draw.rect(self.screen, (104, 82, 57), sign_rect.inflate(8, 4), max(1, int(self.camera_zoom)))
+                self.screen.blit(sign, sign_rect)
 
     def draw_reefs(self):
-        """Draw translucent red shoal zones above the water and below ships/UI."""
         if not getattr(self, "reefs", None):
             return
         overlay_size = self.screen.get_size()
@@ -118,36 +178,40 @@ class RenderingMixin:
             overlay = pygame.Surface(overlay_size, pygame.SRCALPHA)
             self._reef_overlay_surface = overlay
         overlay.fill((0, 0, 0, 0))
-        width, height = self.screen.get_size()
-        margin_x = 24.0 / max(0.1, self.camera_zoom)
-        margin_y = 24.0 / max(0.1, self.camera_zoom)
-        view_left = self.camera_x - width / (2.0 * self.camera_zoom) - margin_x
-        view_right = self.camera_x + width / (2.0 * self.camera_zoom) + margin_x
-        view_top = self.camera_y - height / (2.0 * self.camera_zoom) - margin_y
-        view_bottom = self.camera_y + height / (2.0 * self.camera_zoom) + margin_y
+        width, height = overlay_size
+        zoom = max(0.1, self.camera_zoom)
+        margin_x = 24.0 / zoom
+        margin_y = 24.0 / zoom
+        view_left = self.camera_x - width / (2.0 * zoom) - margin_x
+        view_right = self.camera_x + width / (2.0 * zoom) + margin_x
+        view_top = self.camera_y - height / (2.0 * zoom) - margin_y
+        view_bottom = self.camera_y + height / (2.0 * zoom) + margin_y
+        screen_rect = self.screen.get_rect().inflate(48, 48)
         for reef in self.reefs:
             min_x, min_y, max_x, max_y = reef.bounds
             if max_x < view_left or min_x > view_right or max_y < view_top or min_y > view_bottom:
                 continue
             points = self.polygon_to_screen(reef.polygon)
-            xs = [p[0] for p in points]
-            ys = [p[1] for p in points]
-            if max(xs) < -24 or min(xs) > self.screen.get_width() + 24 or max(ys) < -24 or min(ys) > self.screen.get_height() + 24:
+            if not points:
+                continue
+            xs = [point[0] for point in points]
+            ys = [point[1] for point in points]
+            if max(xs) < screen_rect.left or min(xs) > screen_rect.right or max(ys) < screen_rect.top or min(ys) > screen_rect.bottom:
                 continue
             pygame.draw.polygon(overlay, (197, 43, 48, 66), points)
-            pygame.draw.lines(overlay, (236, 86, 77, 175), True, points, max(1, int(2 * self.camera_zoom)))
-            # A broken inner contour makes the hazard read as a shoal, not land.
+            pygame.draw.lines(overlay, (236, 86, 77, 175), True, points, max(1, int(2 * zoom)))
             center_x = sum(x for x, _ in points) / len(points)
             center_y = sum(y for _, y in points) / len(points)
             inner = [(int(center_x + (x - center_x) * 0.76),
                       int(center_y + (y - center_y) * 0.76)) for x, y in points]
-            pygame.draw.lines(overlay, (255, 137, 113, 100), True, inner, max(1, int(self.camera_zoom)))
+            pygame.draw.lines(overlay, (255, 137, 113, 100), True, inner, max(1, int(zoom)))
         self.screen.blit(overlay, (0, 0))
-        if self.camera_zoom >= 0.78:
+        if zoom >= 0.78:
             for reef in self.reefs:
                 sx, sy = self.world_to_screen(reef.center_x, reef.center_y)
-                if -80 <= sx <= self.screen.get_width() + 80 and -40 <= sy <= self.screen.get_height() + 40:
-                    self.draw_world_label("REEF", (sx, sy), self.tiny_font, (255, 220, 203), (105, 28, 31), max_width=76)
+                if -80 <= sx <= width + 80 and -40 <= sy <= height + 40:
+                    self.draw_world_label("REEF", (sx, sy), self.tiny_font,
+                                          (255, 220, 203), (105, 28, 31), max_width=76)
 
     def draw_treasure_features(self):
         for site in self.treasure_sites:
@@ -183,6 +247,7 @@ class RenderingMixin:
                     pygame.draw.line(self.screen, (92, 57, 36), (chest_pos[0] - 23, chest_pos[1] - 7), (chest_pos[0] + 19, chest_pos[1] + 8), 6)
                     pygame.draw.line(self.screen, (177, 145, 98), (chest_pos[0] - 8, chest_pos[1] - 2), (chest_pos[0] - 3, chest_pos[1] + 1), 3)
 
+
     def draw_shipwrecks(self):
         """Draw discovered wreck silhouettes as debris embedded in the sea."""
         for site in getattr(self, "shipwrecks", []):
@@ -213,63 +278,8 @@ class RenderingMixin:
                 self.draw_world_label(label_text, (sx, sy - max(23, int(31 * self.camera_zoom))), self.tiny_font,
                                       (248, 222, 174), (43, 35, 27), max_width=145)
 
-    def draw_island_settlements(self):
-        screen_width, screen_height = self.screen.get_size()
-        for settlement in getattr(self, "port_settlements", {}).values():
-            town_sx, town_sy = self.world_to_screen(*settlement["center"])
-            margin = max(settlement["span"], settlement["depth"]) * self.camera_zoom * 0.9 + 170 * self.camera_zoom
-            if town_sx < -margin or town_sx > screen_width + margin or town_sy < -margin or town_sy > screen_height + margin:
-                continue
-            roads = settlement["roads"]
-            for road in roads:
-                points = self.polygon_to_screen(road)
-                if len(points) >= 2:
-                    pygame.draw.lines(self.screen, (76, 65, 48), False, points, max(2, int(11 * self.camera_zoom)))
-                    pygame.draw.lines(self.screen, (177, 151, 108), False, points, max(1, int(5 * self.camera_zoom)))
-            plaza = settlement.get("plaza", [])
-            if plaza:
-                plaza_points = self.polygon_to_screen(plaza)
-                pygame.draw.polygon(self.screen, (190, 171, 128), plaza_points)
-                pygame.draw.lines(self.screen, (117, 94, 66), True, plaza_points, max(1, int(2 * self.camera_zoom)))
-            town_wall = settlement.get("town_wall", [])
-            if town_wall and self.camera_zoom >= 0.48:
-                pygame.draw.lines(self.screen, (105, 94, 76), True, self.polygon_to_screen(town_wall), max(1, int(3 * self.camera_zoom)))
-            for building in settlement["buildings"]:
-                footprint = self.polygon_to_screen(building["footprint"])
-                cx = sum(point[0] for point in footprint) / len(footprint)
-                cy = sum(point[1] for point in footprint) / len(footprint)
-                shadow = [(int(x + max(1, 2 * self.camera_zoom)), int(y + max(1, 2 * self.camera_zoom))) for x, y in footprint]
-                pygame.draw.polygon(self.screen, (49, 54, 45), shadow)
-                pygame.draw.polygon(self.screen, building["facade"], footprint)
-                roof = [(int(cx + (x - cx) * 0.86), int(cy + (y - cy) * 0.86)) for x, y in footprint]
-                pygame.draw.polygon(self.screen, building["roof"], roof)
-                pygame.draw.lines(self.screen, (67, 56, 43), True, footprint, max(1, int(self.camera_zoom)))
-                kind = building["kind"]
-                if kind == "warehouse":
-                    pygame.draw.line(self.screen, (206, 174, 125), roof[0], roof[2], max(1, int(self.camera_zoom)))
-                    pygame.draw.line(self.screen, (75, 61, 46), roof[1], roof[3], max(1, int(self.camera_zoom)))
-                elif kind == "church":
-                    pygame.draw.circle(self.screen, (223, 205, 156), (int(cx), int(cy)), max(2, int(4 * self.camera_zoom)))
-                    pygame.draw.line(self.screen, (84, 60, 45), (int(cx), int(cy - 4 * self.camera_zoom)), (int(cx), int(cy + 4 * self.camera_zoom)), max(1, int(self.camera_zoom)))
-                    pygame.draw.line(self.screen, (84, 60, 45), (int(cx - 4 * self.camera_zoom), int(cy)), (int(cx + 4 * self.camera_zoom), int(cy)), max(1, int(self.camera_zoom)))
-                elif kind == "fort":
-                    pygame.draw.rect(self.screen, (173, 160, 128), (int(cx - 3 * self.camera_zoom), int(cy - 3 * self.camera_zoom), max(3, int(6 * self.camera_zoom)), max(3, int(6 * self.camera_zoom))))
-                elif kind == "tavern":
-                    pygame.draw.circle(self.screen, (224, 183, 94), (int(cx), int(cy)), max(1, int(3 * self.camera_zoom)))
-                elif kind == "shop":
-                    pygame.draw.line(self.screen, (226, 194, 132), (int(cx - 4 * self.camera_zoom), int(cy)),
-                                     (int(cx + 4 * self.camera_zoom), int(cy)), max(1, int(2 * self.camera_zoom)))
-                if self.camera_zoom >= 0.9:
-                    p1 = (int((footprint[0][0] + footprint[1][0]) * 0.5), int((footprint[0][1] + footprint[1][1]) * 0.5))
-                    p2 = (int((footprint[2][0] + footprint[3][0]) * 0.5), int((footprint[2][1] + footprint[3][1]) * 0.5))
-                    pygame.draw.line(self.screen, (220, 204, 164), p1, p2, 1)
-            if self.camera_zoom >= 1.0:
-                cx, cy = self.world_to_screen(*settlement["center"])
-                sign = fit_text_surface(self.tiny_font, settlement["style"].upper(), (49, 42, 33), 120, 18)
-                sign_rect = sign.get_rect(center=(cx, cy - max(28, int(settlement["depth"] * self.camera_zoom * 0.52))))
-                pygame.draw.rect(self.screen, (219, 202, 159), sign_rect.inflate(8, 4), border_radius=2)
-                pygame.draw.rect(self.screen, (104, 82, 57), sign_rect.inflate(8, 4), max(1, int(self.camera_zoom)))
-                self.screen.blit(sign, sign_rect)
+
+
 
     def draw_harbour_wall(self, polygon, faction):
         wood = {
@@ -637,6 +647,87 @@ class RenderingMixin:
             trail = self.world_to_screen(ball.x - ball.vx * 0.025, ball.y - ball.vy * 0.025)
             pygame.draw.line(self.screen, (184, 177, 151), trail, pos, max(1, radius // 2))
 
+    def draw_player_wake(self):
+        samples = getattr(self, "player_wake_samples", None)
+        if samples is None:
+            samples = []
+            self.player_wake_samples = samples
+        try:
+            frame_dt = max(0.0, min(0.10, self.clock.get_time() / 1000.0))
+        except (AttributeError, TypeError, ValueError):
+            frame_dt = 1.0 / 60.0
+        lifetime = 1.45
+        if frame_dt > 0.0:
+            samples[:] = [(x, y, heading, age + frame_dt, strength)
+                          for x, y, heading, age, strength in samples
+                          if age + frame_dt < lifetime]
+        can_emit = not self.docked_port and not self.player_sinking_active and not self.player_lost
+        speed = math.hypot(self.ship_vx, self.ship_vy) if can_emit else 0.0
+        if speed > 12.0:
+            direction = math.atan2(self.ship_vy, self.ship_vx)
+            stern_distance = SHIP_CLASSES.get(self.current_ship, SHIP_CLASSES["Sloop"]).get("length", 90.0) * 0.46
+            stern_x = self.ship_x - math.cos(direction) * stern_distance
+            stern_y = self.ship_y - math.sin(direction) * stern_distance
+            previous = getattr(self, "_player_wake_last_stern", None)
+            if previous is not None:
+                dx = stern_x - previous[0]
+                dy = stern_y - previous[1]
+                distance = math.hypot(dx, dy)
+                if distance > 520.0:
+                    samples.clear()
+                elif distance > 0.08:
+                    steps = max(1, min(10, int(math.ceil(distance / 22.0))))
+                    max_speed = max(80.0, SHIP_CLASSES.get(self.current_ship, SHIP_CLASSES["Sloop"]).get("speed", 180.0))
+                    strength = min(1.0, max(0.24, speed / (max_speed * 0.78)))
+                    heading = math.degrees(direction)
+                    for step in range(1, steps + 1):
+                        fraction = step / steps
+                        sample = (previous[0] + dx * fraction, previous[1] + dy * fraction,
+                                  heading, 0.0, strength)
+                        samples.append(sample)
+            self._player_wake_last_stern = (stern_x, stern_y)
+        else:
+            self._player_wake_last_stern = None
+        if len(samples) > 92:
+            del samples[:-92]
+        if len(samples) < 2:
+            return
+        zoom = max(0.1, self.camera_zoom)
+        wake_surface = getattr(self, "_wake_overlay", None)
+        if wake_surface is None or wake_surface.get_size() != self.screen.get_size():
+            self._wake_overlay = pygame.Surface(self.screen.get_size(), pygame.SRCALPHA)
+            wake_surface = self._wake_overlay
+        wake_surface.fill((0, 0, 0, 0))
+        for x, y, heading, age, strength in samples:
+            fade = max(0.0, 1.0 - age / lifetime) * strength
+            if fade < 0.035:
+                continue
+            sx, sy = self.world_to_screen(x, y)
+            angle = math.radians(heading)
+            width_world = (18.0 + age * 38.0) * (0.6 + strength * 0.55)
+            length_world = 28.0 + age * 24.0
+            radius_x = max(2.0, width_world * zoom)
+            radius_y = max(2.0, length_world * zoom * 0.42)
+            if sx + radius_y < 0 or sx - radius_y > wake_surface.get_width() or sy + radius_y < 0 or sy - radius_y > wake_surface.get_height():
+                continue
+            alpha = int(8 + 15 * fade)
+            angle = math.radians(heading)
+            forward_x, forward_y = math.cos(angle), math.sin(angle)
+            side_x, side_y = -forward_y, forward_x
+            shape = []
+            inner_shape = []
+            for point_index in range(14):
+                theta = math.tau * point_index / 14.0
+                along = math.cos(theta) * radius_y
+                across = math.sin(theta) * radius_x
+                shape.append((int(sx + forward_x * along + side_x * across),
+                              int(sy + forward_y * along + side_y * across)))
+                inner_shape.append((int(sx + forward_x * along * 0.76 + side_x * across * 0.70),
+                                    int(sy + forward_y * along * 0.76 + side_y * across * 0.70)))
+            pygame.draw.polygon(wake_surface, (119, 170, 178, alpha), shape)
+            pygame.draw.polygon(wake_surface, (143, 187, 188, max(3, alpha // 2)), inner_shape)
+        self.screen.blit(wake_surface, (0, 0))
+
     def draw_world(self):
         self.update_camera()
         self._world_label_rects = []
@@ -701,6 +792,7 @@ class RenderingMixin:
                     label_color = (255, 191, 113) if pirate.objective_target else (255, 224, 185)
                     self.draw_world_label(pirate.name, label_pos, self.tiny_font, label_color,
                                           (37, 28, 24), max_width=190)
+        self.draw_player_wake()
         if self.player_sinking_active:
             self.draw_ship(self.ship_x, self.ship_y, self.ship_heading, True, self.player_hull, self.player_max_hull,
                            rowing=False, ship_type=self.current_ship,

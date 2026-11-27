@@ -1,7 +1,10 @@
+import threading
+
 from .common import *
 from .audio import AudioEngine
 from .harbour_geometry import harbour_layout, position_port_anchor
 from .settlements import build_port_settlements
+from .island_features import build_island_features
 from .mixins import (
     AutopilotMixin, NavigationMixin, TreasureMixin, MissionMixin, MissionEventsMixin, DayJobsMixin, ShipyardFleetMixin, ControlsMixin,
     VesselsMixin, CameraMixin, RenderingMixin, TrafficMixin, SaveLoadMixin, DiplomacyMixin, ReefsMixin, ShipwreckMixin, TradeMixin, PortMenuMixin, WeatherMixin,
@@ -12,187 +15,266 @@ class Game(
     AutopilotMixin, NavigationMixin, TreasureMixin, MissionMixin, MissionEventsMixin, DayJobsMixin, ShipyardFleetMixin, ControlsMixin,
     VesselsMixin, CameraMixin, RenderingMixin, TrafficMixin, SaveLoadMixin, DiplomacyMixin, ReefsMixin, ShipwreckMixin, TradeMixin, PortMenuMixin, WeatherMixin,
 ):
+    def _draw_loading_screen(self):
+        width, height = self.screen.get_size()
+        self.screen.fill((22, 86, 112))
+        panel_width = min(760, max(300, width - 44))
+        panel_height = min(286, max(220, height - 44))
+        panel = pygame.Rect((width - panel_width) // 2, (height - panel_height) // 2,
+                            panel_width, panel_height)
+        frame = panel.inflate(16, 16)
+        pygame.draw.rect(self.screen, (25, 20, 16), frame, border_radius=10)
+        pygame.draw.rect(self.screen, (76, 49, 29), frame, 3, border_radius=10)
+        pygame.draw.rect(self.screen, (224, 207, 163), panel, border_radius=7)
+        pygame.draw.rect(self.screen, (145, 104, 66), panel, 3, border_radius=7)
+        inset = panel.inflate(-12, -12)
+        pygame.draw.rect(self.screen, (239, 224, 188), inset, 1, border_radius=5)
+        heading = fit_text_surface(self.big_font, "MARE LIBERUM", (75, 43, 27), panel.width - 50, 60)
+        self.screen.blit(heading, heading.get_rect(center=(panel.centerx, panel.y + 62)))
+        motto = fit_text_surface(self.small_font, "A CAPTAIN'S CHRONICLE OF THE CARIBBEAN",
+                                 (111, 77, 47), panel.width - 70, 25)
+        self.screen.blit(motto, motto.get_rect(center=(panel.centerx, panel.y + 99)))
+        pygame.draw.line(self.screen, (154, 116, 74), (panel.x + 34, panel.y + 124),
+                         (panel.right - 34, panel.y + 124), 2)
+        status_text = getattr(self, "_startup_status", "Preparing your voyage...")
+        status = fit_text_surface(self.small_font, status_text, (72, 53, 36), panel.width - 70, 30)
+        self.screen.blit(status, status.get_rect(center=(panel.centerx, panel.y + 157)))
+        bar_width = min(480, panel.width - 86)
+        bar_rect = pygame.Rect(panel.centerx - bar_width // 2, panel.y + 197, bar_width, 12)
+        pygame.draw.rect(self.screen, (190, 171, 134), bar_rect, border_radius=6)
+        pygame.draw.rect(self.screen, (139, 102, 66), bar_rect, 1, border_radius=6)
+        segment_width = max(48, bar_width // 4)
+        travel = bar_width + segment_width
+        offset = (pygame.time.get_ticks() // 9) % travel - segment_width
+        segment = pygame.Rect(bar_rect.x + offset, bar_rect.y + 2,
+                              segment_width, bar_rect.height - 4).clip(bar_rect)
+        if segment.width > 0:
+            pygame.draw.rect(self.screen, (116, 75, 43), segment, border_radius=4)
+        footer = fit_text_surface(self.tiny_font, "THE CHARTS ARE BEING LAID AND THE FLEET MUSTERED",
+                                  (117, 88, 57), panel.width - 70, 20)
+        self.screen.blit(footer, footer.get_rect(center=(panel.centerx, panel.bottom - 27)))
+        pygame.display.flip()
+
     def __init__(self):
-        pygame.init()
-        self.audio = AudioEngine(PROJECT_ROOT / "assets" / "audio")
+        if not pygame.get_init():
+            pygame.init()
+        display_surface = pygame.display.get_surface() if pygame.display.get_init() else None
         pygame.display.set_caption("Mare Liberum")
-        self.screen = pygame.display.set_mode(GAME_WINDOW_SIZE, pygame.RESIZABLE)
-        self.clock = pygame.time.Clock()
+        if display_surface is None:
+            self.screen = pygame.display.set_mode(GAME_WINDOW_SIZE, pygame.RESIZABLE)
+        else:
+            self.screen = display_surface
+        self.clock = getattr(self, "clock", None) or pygame.time.Clock()
+        self.audio = getattr(self, "audio", None)
         self.load_user_settings()
         self.apply_text_scale()
-        self.apply_audio_settings()
         self.running = True
-        self.rng = random.Random(STARTING_RANDOM_SEED)
-        self.initialise_weather()
-        self.world_time = 0.0
-        self.simulation_speed = 1.0
-        self.requested_simulation_speed = 1.0
-        self.combat_speed_override_timer = 0.0
-        self.player_recent_damage_timer = 0.0
-        self.camera_zoom = STARTING_CAMERA_ZOOM
-        self.camera_x = STARTING_SHIP_POSITION[0]
-        self.camera_y = STARTING_SHIP_POSITION[1]
-        self.camera_follow = True
-        self.world_map_open = False
-        self.world_map_zoom = 1.0
-        self.world_map_pan_x = 0.0
-        self.world_map_pan_y = 0.0
-        self.world_map_dragging = False
-        self.world_map_drag_last = (0, 0)
-        self.world_map_sort_mode = "faction"
-        self.world_map_sort_menu_open = False
-        self.world_map_chart_rect = None
-        self.world_map_sort_selector_rect = None
-        self.world_map_sort_option_rects = {}
-        self.camera_dragging = False
-        self.camera_drag_last = (0, 0)
-        self.autopilot_port_name = None
-        self.autopilot_previous_oars = None
-        self.autopilot_course_heading = STARTING_SHIP_HEADING
-        self.autopilot_last_port_click = None
-        self.toast = "Port Royal. The Wayward Gull is ready to sail; now you need a first passage."
-        self.toast_time = 6.0
-        self.show_help = True
-        self.journal_open = False
-        self.treasure_chart_open = False
-        self.treasure_chart_selected_id = None
-        self.treasure_chart_scroll = 0
-        self.treasure_chart_visible_rows = 5
-        self.treasure_chart_row_rects = []
-        self.treasure_chart_plot_rect = None
-        self.treasure_chart_clear_rect = None
-        self.treasure_chart_close_rect = None
-        self.treasure_navigation_id = None
-        self.treasure_navigation_point = None
-        self.relics = []
-        self.unique_items = []
-        self.conversation = None
-        self.dialogue_speaker = "Harbourmaster"
-        self.docked_port = STARTING_PORT_NAME
-        self.player_berth_slot = PORT_BERTH_CENTER_SLOT
-        self.last_docked_port_slot = PORT_BERTH_CENTER_SLOT
-        self.near_port = None
-        self.ship_x, self.ship_y = STARTING_SHIP_POSITION
-        self.ship_heading = STARTING_SHIP_HEADING
-        self.ship_vx = 0.0
-        self.ship_vy = 0.0
-        self.sail_setting = STARTING_SAIL_SETTING
-        self.oars_deployed = False
-        self.wind_angle = STARTING_WIND[0]
-        self.wind_strength = STARTING_WIND[1]
-        self.current_ship = STARTING_SHIP_CLASS
-        self.ship_quality = roll_ship_quality(self.rng)
-        self.player_ship_name = STARTING_SHIP_NAME
-        self.used_ship_names = {STARTING_SHIP_NAME}
-        self.player_livery = STARTING_SHIP_LIVERY
-        self.ship_customisation = default_ship_customisation()
-        self.ship_surface_cache = {}
-        self.upgrades = dict(STARTING_SHIP_UPGRADES)
-        self.cannon_loadout = default_cannon_loadout(self.current_ship, self.ship_customisation["cannon_type"], self.upgrades["cannons"])
-        self.player_max_hull = self.player_ship_stats()["hull"]
-        self.player_hull = self.player_max_hull
-        self.player_hit_flash = 0.0
-        self.player_damage_marks = []
-        self.player_sinking_active = False
-        self.player_sink_elapsed = 0.0
-        self.player_lost = False
-        self.floating_debris = []
-        self.fleet = []
-        self.fleet_serial = 1
-        self.fleet_order = STARTING_FLEET_ORDER
-        self.shipyard_open = False
-        self.shipyard_tab = 0
-        self.shipyard_selection = 0
-        self.ship_rename_mode = False
-        self.ship_name_input = ""
-        self.shipyard_tabs = list(SHIPYARD_TABS)
-        self.gold = STARTING_GOLD
-        self.cannon_held = {-1: False, 1: False}
-        self.cannon_first_volley_fired = {-1: False, 1: False}
-        self.cannon_battery_timers = {-1: [], 1: []}
-        self.cannon_battery_rates = {-1: [], 1: []}
-        self.chaser_cooldowns = {"bow": 0.0, "stern": 0.0}
-        self.projectiles = []
-        self.cannon_smoke = []
-        self.journal = list(STARTING_JOURNAL)
-        self.land = [list(map(tuple, polygon)) for polygon in BASE_LAND_POLYGONS]
-        self.ports = [Port(*data) for data in STARTING_PORT_DATA]
-        self.add_regional_islands_and_ports()
-        self.treasure_sites = [TreasureSite(*data) for data in STARTING_TREASURE_DATA]
-        self.add_scattered_cays()
-        self.add_faction_ports()
-        self.add_reefs()
-        self.expand_world_layout(WORLD_SCALE)
-        for port in self.ports:
-            position_port_anchor(port)
-        self.harbour_layouts = {port.name: harbour_layout(port, PORT_BERTH_COUNT, PORT_BERTH_SPACING, self.land) for port in self.ports}
-        self.harbour_wall_polygons = [polygon for layout in self.harbour_layouts.values() for polygon in layout["collision_polygons"]]
-        self.position_treasure_bottles()
-        self.port_settlements = build_port_settlements(self.ports, self.land)
-        self.shipwrecks = self.create_shipwreck_sites()
-        self.tree_positions = self.make_tree_positions()
-        for site in self.treasure_sites:
-            site.trees = self.make_tree_positions_for_polygon(site.polygon, 7)
-        self.ports_by_name = {port.name: port for port in self.ports}
-        self.port_greetings = dict(PORT_GREETING_TEXT)
-        for port in self.ports:
-            self.port_greetings.setdefault(port.name, f"The harbour office at {port.name} smells of tar, salt, and damp ledgers. A clerk looks up as you enter.")
-            self.port_greetings[port.name] += f" The harbour flies the colours of the {port.faction}."
-        self.news_by_port = dict(PORT_NEWS_TEXT)
-        for port in self.ports:
-            self.news_by_port.setdefault(port.name, f"Word from {port.region}: merchant captains report strange sails, missing cargoes, and unfamiliar agents asking after old charts.")
-        self.missions = load_missions(MISSION_DIR)
-        self.mission_events = load_mission_events(MISSION_DIR)
-        for mission in self.missions:
-            if mission.battlefield_x is not None:
-                mission.battlefield_x *= WORLD_SCALE
-            if mission.battlefield_y is not None:
-                mission.battlefield_y *= WORLD_SCALE
-        self.mission_states = {mission.mission_id: "available" for mission in self.missions}
-        self.active_mission_id = None
-        self.mission_kills = 0
-        self.mission_waypoint_index = 0
-        self.mission_returning = False
-        self.mission_completion_started = False
-        self.mission_fleet_spawned = False
-        self.mission_result_title = ""
-        self.mission_result_reward = 0
-        self.mission_result_timer = 0.0
-        self.mission_result_open = False
-        self.initialise_mission_events()
-        self.initialise_day_jobs()
-        self.pirates = [PirateShip(*args, **kwargs) for args, kwargs in INITIAL_PIRATE_DATA]
-        for pirate in self.pirates:
-            pirate.quality = roll_ship_quality(self.rng)
-            pirate.cannon_type = roll_npc_cannon_type(self.rng, pirate.ship_type, "pirate")
-            pirate.max_hull = max(1, int(round(pirate.max_hull * ship_hull_quality(pirate.quality))))
-            pirate.hull = min(pirate.max_hull, max(1, int(round(pirate.hull * ship_hull_quality(pirate.quality)))))
-        self.reinforcement_number = 1
-        self.reinforcement_timer = self.pirate_reinforcement_interval()
-        self.pirate_collision_notice_timer = 0.0
-        self.ship_collision_notice_timer = 0.0
-        self.port_defence_cooldowns = {port.name: self.rng.uniform(0.0, 0.8) for port in self.ports}
-        self.port_defence_notice_timer = 0.0
-        self.npc_battle_notice_timer = 0.0
-        self.commander_records = {}
-        self.commander_fleets = {}
-        self.commander_ledger_open = False
-        self.commander_ledger_scroll = 0
-        self.initialise_diplomacy()
-        self.traffic_ships = []
-        self.traffic_spawn_timer = INITIAL_TRAFFIC_SPAWN_INTERVAL
-        self.traffic_serial = 1
-        self.initialise_traffic_ships(INITIAL_TRAFFIC_COUNT)
-        self.last_docked_port = self.docked_port or "Port Royal"
-        self.menu_mode = "main"
-        self.menu_selection = 0
-        self.menu_scroll = 0
-        self.load_return_mode = "main"
-        self.save_dialog_open = False
-        self.save_dialog_return_to_pause = False
-        self.save_name_input = ""
-        self.initialise_trade_economy()
-        self.initialise_port_menu()
+        self._startup_status = "Opening the admiralty charts..."
+        self._startup_error = None
+        self._draw_loading_screen()
+        worker = threading.Thread(target=self._initialise_world_state, name="MareLiberumInitialisation", daemon=True)
+        worker.start()
+        while worker.is_alive():
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    self.running = False
+                elif event.type == getattr(pygame, "VIDEORESIZE", -1):
+                    current_surface = pygame.display.get_surface()
+                    if current_surface is not None:
+                        self.screen = current_surface
+            self._draw_loading_screen()
+            self.clock.tick(30)
+        worker.join()
+        if self._startup_error is not None:
+            raise self._startup_error
+        pygame.event.pump()
+
+    def _initialise_world_state(self):
+        try:
+            if self.audio is None:
+                self.audio = AudioEngine(PROJECT_ROOT / "assets" / "audio")
+            self.apply_audio_settings()
+            self._startup_status = "Preparing the winds and fitting out your ship..."
+            self.rng = random.Random(STARTING_RANDOM_SEED)
+            self.initialise_weather()
+            self.world_time = 0.0
+            self.simulation_speed = 1.0
+            self.requested_simulation_speed = 1.0
+            self.combat_speed_override_timer = 0.0
+            self.player_recent_damage_timer = 0.0
+            self.camera_zoom = STARTING_CAMERA_ZOOM
+            self.camera_x = STARTING_SHIP_POSITION[0]
+            self.camera_y = STARTING_SHIP_POSITION[1]
+            self.camera_follow = True
+            self.world_map_open = False
+            self.world_map_zoom = 1.0
+            self.world_map_pan_x = 0.0
+            self.world_map_pan_y = 0.0
+            self.world_map_dragging = False
+            self.world_map_drag_last = (0, 0)
+            self.world_map_sort_mode = "faction"
+            self.world_map_sort_menu_open = False
+            self.world_map_chart_rect = None
+            self.world_map_sort_selector_rect = None
+            self.world_map_sort_option_rects = {}
+            self.camera_dragging = False
+            self.camera_drag_last = (0, 0)
+            self.autopilot_port_name = None
+            self.autopilot_previous_oars = None
+            self.autopilot_course_heading = STARTING_SHIP_HEADING
+            self.autopilot_last_port_click = None
+            self.toast = "Port Royal. The Wayward Gull is ready to sail; now you need a first passage."
+            self.toast_time = 6.0
+            self.show_help = True
+            self.journal_open = False
+            self.treasure_chart_open = False
+            self.treasure_chart_selected_id = None
+            self.treasure_chart_scroll = 0
+            self.treasure_chart_visible_rows = 5
+            self.treasure_chart_row_rects = []
+            self.treasure_chart_plot_rect = None
+            self.treasure_chart_clear_rect = None
+            self.treasure_chart_close_rect = None
+            self.treasure_navigation_id = None
+            self.treasure_navigation_point = None
+            self.relics = []
+            self.unique_items = []
+            self.conversation = None
+            self.dialogue_speaker = "Harbourmaster"
+            self.docked_port = STARTING_PORT_NAME
+            self.player_berth_slot = PORT_BERTH_CENTER_SLOT
+            self.last_docked_port_slot = PORT_BERTH_CENTER_SLOT
+            self.near_port = None
+            self.ship_x, self.ship_y = STARTING_SHIP_POSITION
+            self.ship_heading = STARTING_SHIP_HEADING
+            self.ship_vx = 0.0
+            self.ship_vy = 0.0
+            self.sail_setting = STARTING_SAIL_SETTING
+            self.oars_deployed = False
+            self.wind_angle = STARTING_WIND[0]
+            self.wind_strength = STARTING_WIND[1]
+            self.current_ship = STARTING_SHIP_CLASS
+            self.ship_quality = roll_ship_quality(self.rng)
+            self.player_ship_name = STARTING_SHIP_NAME
+            self.used_ship_names = {STARTING_SHIP_NAME}
+            self.player_livery = STARTING_SHIP_LIVERY
+            self.ship_customisation = default_ship_customisation()
+            self.ship_surface_cache = {}
+            self.upgrades = dict(STARTING_SHIP_UPGRADES)
+            self.cannon_loadout = default_cannon_loadout(self.current_ship, self.ship_customisation["cannon_type"], self.upgrades["cannons"])
+            self.player_max_hull = self.player_ship_stats()["hull"]
+            self.player_hull = self.player_max_hull
+            self.player_hit_flash = 0.0
+            self.player_damage_marks = []
+            self.player_sinking_active = False
+            self.player_sink_elapsed = 0.0
+            self.player_lost = False
+            self.floating_debris = []
+            self.fleet = []
+            self.fleet_serial = 1
+            self.fleet_order = STARTING_FLEET_ORDER
+            self.shipyard_open = False
+            self.shipyard_tab = 0
+            self.shipyard_selection = 0
+            self.ship_rename_mode = False
+            self.ship_name_input = ""
+            self.shipyard_tabs = list(SHIPYARD_TABS)
+            self.gold = STARTING_GOLD
+            self.cannon_held = {-1: False, 1: False}
+            self.cannon_first_volley_fired = {-1: False, 1: False}
+            self.cannon_battery_timers = {-1: [], 1: []}
+            self.cannon_battery_rates = {-1: [], 1: []}
+            self.chaser_cooldowns = {"bow": 0.0, "stern": 0.0}
+            self.projectiles = []
+            self.cannon_smoke = []
+            self.journal = list(STARTING_JOURNAL)
+            self._startup_status = "Charting the Caribbean coastlines..."
+            self.land = [list(map(tuple, polygon)) for polygon in BASE_LAND_POLYGONS]
+            self.ports = [Port(*data) for data in STARTING_PORT_DATA]
+            self.add_regional_islands_and_ports()
+            self.treasure_sites = [TreasureSite(*data) for data in STARTING_TREASURE_DATA]
+            self.add_scattered_cays()
+            self.add_faction_ports()
+            self.add_reefs()
+            self.expand_world_layout(WORLD_SCALE)
+            self._startup_status = "Preparing islands, shoals and anchorages..."
+            self.island_features = build_island_features(self.land)
+            for port in self.ports:
+                position_port_anchor(port)
+            self._startup_status = "Laying out harbours and settlements..."
+            self.harbour_layouts = {port.name: harbour_layout(port, PORT_BERTH_COUNT, PORT_BERTH_SPACING, self.land) for port in self.ports}
+            self.harbour_wall_polygons = [polygon for layout in self.harbour_layouts.values() for polygon in layout["collision_polygons"]]
+            self.position_treasure_bottles()
+            self.port_settlements = build_port_settlements(self.ports, self.land)
+            self.shipwrecks = self.create_shipwreck_sites()
+            for site in self.treasure_sites:
+                site.trees = self.make_tree_positions_for_polygon(site.polygon, 7)
+            self.ports_by_name = {port.name: port for port in self.ports}
+            self.port_greetings = dict(PORT_GREETING_TEXT)
+            for port in self.ports:
+                self.port_greetings.setdefault(port.name, f"The harbour office at {port.name} smells of tar, salt, and damp ledgers. A clerk looks up as you enter.")
+                self.port_greetings[port.name] += f" The harbour flies the colours of the {port.faction}."
+            self.news_by_port = dict(PORT_NEWS_TEXT)
+            for port in self.ports:
+                self.news_by_port.setdefault(port.name, f"Word from {port.region}: merchant captains report strange sails, missing cargoes, and unfamiliar agents asking after old charts.")
+            self._startup_status = "Loading voyages and world events..."
+            self.missions = load_missions(MISSION_DIR)
+            self.mission_events = load_mission_events(MISSION_DIR)
+            for mission in self.missions:
+                if mission.battlefield_x is not None:
+                    mission.battlefield_x *= WORLD_SCALE
+                if mission.battlefield_y is not None:
+                    mission.battlefield_y *= WORLD_SCALE
+            self.mission_states = {mission.mission_id: "available" for mission in self.missions}
+            self.active_mission_id = None
+            self.mission_kills = 0
+            self.mission_waypoint_index = 0
+            self.mission_returning = False
+            self.mission_completion_started = False
+            self.mission_fleet_spawned = False
+            self.mission_result_title = ""
+            self.mission_result_reward = 0
+            self.mission_result_timer = 0.0
+            self.mission_result_open = False
+            self.initialise_mission_events()
+            self.initialise_day_jobs()
+            self._startup_status = "Mustering ships and crews..."
+            self.pirates = [PirateShip(*args, **kwargs) for args, kwargs in INITIAL_PIRATE_DATA]
+            for pirate in self.pirates:
+                pirate.quality = roll_ship_quality(self.rng)
+                pirate.cannon_type = roll_npc_cannon_type(self.rng, pirate.ship_type, "pirate")
+                pirate.max_hull = max(1, int(round(pirate.max_hull * ship_hull_quality(pirate.quality))))
+                pirate.hull = min(pirate.max_hull, max(1, int(round(pirate.hull * ship_hull_quality(pirate.quality)))))
+            self.reinforcement_number = 1
+            self.reinforcement_timer = self.pirate_reinforcement_interval()
+            self.pirate_collision_notice_timer = 0.0
+            self.ship_collision_notice_timer = 0.0
+            self.port_defence_cooldowns = {port.name: self.rng.uniform(0.0, 0.8) for port in self.ports}
+            self.port_defence_notice_timer = 0.0
+            self.npc_battle_notice_timer = 0.0
+            self.commander_records = {}
+            self.commander_fleets = {}
+            self.commander_ledger_open = False
+            self.commander_ledger_scroll = 0
+            self.initialise_diplomacy()
+            self.traffic_ships = []
+            self.traffic_spawn_timer = INITIAL_TRAFFIC_SPAWN_INTERVAL
+            self.traffic_serial = 1
+            self.initialise_traffic_ships(INITIAL_TRAFFIC_COUNT)
+            self.last_docked_port = self.docked_port or "Port Royal"
+            self.menu_mode = "main"
+            self.menu_selection = 0
+            self.menu_scroll = 0
+            self.load_return_mode = "main"
+            self.save_dialog_open = False
+            self.save_dialog_return_to_pause = False
+            self.save_name_input = ""
+            self._startup_status = "Stocking the harbours and preparing the ledgers..."
+            self.initialise_trade_economy()
+            self.initialise_port_menu()
+
+        except BaseException as error:
+            self._startup_error = error
 
     def expand_world_layout(self, factor):
         factor = float(factor)
@@ -246,7 +328,10 @@ class Game(
             broad_coast = 1.0 + 0.17 * math.sin(angle * 2.0 + shape_rng.uniform(-0.35, 0.35))
             small_bays = 1.0 + shape_rng.uniform(-0.15, 0.15)
             spur = 0.07 * math.sin(angle * 5.0 + index * 0.7)
-            variation = max(0.68, broad_coast * small_bays + spur)
+            cove_angle = rotation + math.tau * ((index * 7) % vertex_count) / vertex_count
+            angle_delta = abs((angle - cove_angle + math.pi) % math.tau - math.pi)
+            cove_notch = 0.34 * math.exp(-0.5 * (angle_delta / 0.24) ** 2)
+            variation = max(0.58, broad_coast * small_bays + spur - cove_notch)
             points.append((cx + math.cos(angle) * rx * variation, cy + math.sin(angle) * ry * variation))
         return points
 
@@ -260,7 +345,10 @@ class Game(
             broad_coast = 1.0 + 0.10 * math.sin(angle * 2.0 + index * 0.7)
             bays = 1.0 + shape_rng.uniform(-0.09, 0.09)
             long_inlets = 0.06 * math.sin(angle * 5.0 + index)
-            factor = max(0.78, broad_coast * bays + long_inlets)
+            cove_angle = rotation + math.tau * ((index * 11) % vertex_count) / vertex_count
+            angle_delta = abs((angle - cove_angle + math.pi) % math.tau - math.pi)
+            cove_notch = 0.25 * math.exp(-0.5 * (angle_delta / 0.19) ** 2)
+            factor = max(0.70, broad_coast * bays + long_inlets - cove_notch)
             points.append((cx + math.cos(angle) * rx * factor,
                            cy + math.sin(angle) * ry * factor))
         return points
@@ -392,23 +480,6 @@ class Game(
                 self.land.append(accepted)
                 placed += 1
         self.scattered_cay_count = placed
-
-    def make_tree_positions(self):
-        positions = []
-        for polygon in self.land:
-            min_x = min(point[0] for point in polygon)
-            max_x = max(point[0] for point in polygon)
-            min_y = min(point[1] for point in polygon)
-            max_y = max(point[1] for point in polygon)
-            made = 0
-            attempts = 0
-            while made < 14 and attempts < 180:
-                attempts += 1
-                point = (self.rng.uniform(min_x, max_x), self.rng.uniform(min_y, max_y))
-                if point_in_polygon(point, polygon):
-                    positions.append(point)
-                    made += 1
-        return positions
 
     def make_tree_positions_for_polygon(self, polygon, count):
         positions = []
