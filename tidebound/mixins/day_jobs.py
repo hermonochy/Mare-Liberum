@@ -137,13 +137,13 @@ class DayJobsMixin:
             speaker = "A port magistrate"
             offer_text = (
                 f"The magistrate lays a weather-stained broadside on the table. \"The vessel known as {target_name} "
-                f"has been preying on coastal traffic. Her captain has ignored two warnings and taken three merchant crews. "
+                f"has been preying on coastal traffic. Her captain has ignored all warnings and taken several merchant crews. "
                 f"The ship was last reported in the waters between {source_name} and {destination.name}. Sink her and "
                 f"bring me proof from the wreck. The Crown will honour the posted bounty if she is destroyed, "
                 f"whether by your guns, another captain, a patrol, or the hazards of the sea.\""
             )
             payload = f"the pirate vessel {target_name}"
-            objective = f"Find {target_name} and ensure the vessel is sunk. The contract is completed even if another force destroys the target."
+            objective = f"Find {target_name} and ensure the vessel is sunk."
         elif kind == "survey":
             target_x, target_y = self.find_day_job_rescue_position(source_name, destination.name)
             target_name = self.rng.choice([
@@ -193,7 +193,7 @@ class DayJobsMixin:
             destination_faction = getattr(destination, "faction", "Independent")
             inspection_chance = 0.06 if destination_faction == "Pirate Brotherhood" else 0.30 if destination_faction in {"British Crown", "Spanish Crown", "French Crown"} else 0.18
             offer_text = (
-                f"{speaker} waits until the quay is quiet before speaking. \"I have {contraband} that must reach "
+                f"\"I have {contraband} that must reach "
                 f"{destination.name}. The manifest will call it ordinary stores. Do not open the sealed cases, do not "
                 f"let them be searched, and do not volunteer your business to the harbour watch. The fee is generous "
                 f"because an inspection would be expensive for us both.\""

@@ -20,12 +20,12 @@ mission "The Man in the Meal Cask"
                     goto name
                 `"Who is looking for you?"`
                     goto debt
+                `"Where's my food?"`
+                    goto food
                 `"Where do you want to go?"`
                     goto destination
-                `"You cannot hide in my stores. I'll put you ashore at the next port."`
-                    goto next_port
-                `"I will not help a stowaway. Get off my ship."`
-                    decline
+                `"I know where you're going. The plank."`
+                    goto refuse
             label name
                 `"Andrés Caldera," he says. His teeth are chattering though the air is warm. "I used to keep the stores on the brig Mercy's Due. I was good at it. I could count a hold in the dark. Then my mother fell ill, and I borrowed money for a doctor. The captain bought the debt. He said I belonged to the ship until it was paid."`
                 `He tries to straighten his back, but his legs give way and he catches the edge of the cask. "I worked for two years. They kept the wages. They charged me for food, for a blanket, for the medicine I had already paid for. I ran when I heard they meant to sell the debt to a wrecker crew."`
@@ -34,8 +34,10 @@ mission "The Man in the Meal Cask"
                         goto passage
                     `"You should have gone to the harbour watch."`
                         goto watch
-                    `"I cannot carry you."`
-                        decline
+                    `"You're going overboard."`
+                        goto refuse
+            label food
+                `"Andrés Caldera," he says. His teeth are chattering though the air is warm. "I tossed your food out to make room. I am sorry. I am so sorry. I have no money to pay you back. I just had to leave. They were after me. I owed money. I had nothing. Please. Any other world will do. I just need to get away. I just need to start anew. I'll p-p-pay you back, I swear. I swear. I will. I swear."`
             label debt
                 `"The captain of the Mercy's Due. His name is Braddock. He keeps a book with all the men who owe him. He says I stole from him, but the book has every coin I ever earned written on the wrong side. If he finds me, he will drag me back. I know what happens to men who run."`
                 `Andrés grips your sleeve. "I am not asking for money. I don't have any. Just a port where he won't know me. Please, captain. I will work. I will do anything honest. I only want to be able to sleep without hearing boots outside the door."`
@@ -51,15 +53,8 @@ mission "The Man in the Meal Cask"
                         goto passage
                     `"I can only leave you at the next port."`
                         goto next_port
-                    `"I cannot help you."`
-                        decline
-            label next_port
-                `Andrés looks towards the horizon. "The next port might be Port Royal. Please. If it is, let me get off there. I won't ask you for anything more."`
-                choice
-                    `"Very well. Port Royal it is."`
-                        goto passage
-                    `"I will not promise you that."`
-                        close
+                    `"I will not help a thief and stowaway."`
+                        goto refuse
             label watch
                 `Andrés shakes his head so quickly that he nearly falls. "Braddock drinks with the watch captain. He lends him boats and guns. I went once, when another man disappeared. They wrote that he had deserted. He had been tied below deck the night before."`
                 `He looks up at you with exhausted, frightened eyes. "I know what I sound like. I know you have no reason to believe me. But I am asking you for one chance."`
@@ -68,6 +63,9 @@ mission "The Man in the Meal Cask"
                         goto passage
                     `"I am sorry. I cannot."`
                         decline
+            label refuse
+                `The feeble man screams as you drag him out of the crate and to the deck. He ineptly squirms as you shove him onto the plank. He falls to his knees shuddering, and he scrunches up with terror. You give him a final push, and he falls, screaming, to the sharks below. Several minutes later, all that remains of him is a deep red stain in the ocean.`
+				decline
             label passage
                 `You have the boatswain bring water, bread and a blanket. Andrés eats slowly at first, then with the desperate speed of a man who has not had enough food in days. He keeps stopping to thank you, as though he expects you to change your mind.`
                 `"I don't know how to say this," he whispers. "You found me in a cask. I was hiding like something to be thrown away. You spoke to me like I was still a person. I will remember that until I die."`

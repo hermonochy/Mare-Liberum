@@ -15,7 +15,7 @@ mission "A Second Passage"
         conversation
             `Andrés is waiting outside Elias Mott's cooper's yard. He looks healthier than when you found him, though he still turns whenever a heavy boot strikes the stones behind him.`
             `"I have been working here. Elias has been kind. But he cannot keep me forever, and he has a brother in Mariner's Rest who runs a larger yard. He has written that there is a place for me there. Regular work. A room over the workshop. My own wages, paid to me."`
-            `He holds out a small purse, then closes his hand around it again. "I saved what I could, but it is not enough for the packet boat. I know I have no right to ask you again. I only thought… if you were going that way, perhaps you might take me. I would never ask a second time."`
+            `He holds out a small purse, then closes his hand around it again. "I saved what I could, but it is not enough for the packet boat. I know I have no right to ask you again. I only thought... if you were going that way, perhaps you might take me. I would never ask a second time."`
             choice
                 `"You don't have to ask twice. Come aboard."`
                     accept
@@ -24,7 +24,7 @@ mission "A Second Passage"
                 `"Are you sure you are ready to leave Port Royal?"`
                     goto ready
                 `"I cannot take you this voyage."`
-                    close
+                    decline
             label work
                 `"Cooper's work. Barrels, casks, repairs. I learned it from the men who unloaded the Mercy's Due. I was good with wood before all this happened. I want to be good at something again, and have the work belong to me."`
                 choice

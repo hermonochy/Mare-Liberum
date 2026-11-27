@@ -14,5 +14,5 @@ mission "A Place at Their Table"
             `She opens the door and steps aside. "Come in. There is supper, and this time you are not leaving until you have eaten."`
             action
                 set_flag "varela_family_epilogue_seen" true
-                log "Returned to San Aurelio and visited Lucía, Tomás and their children. The family is settled, the fishing boat is working, and they regard the captain as family."
+                log "Returned to San Aurelio and visited Lucía, Tomás and their children. The family is settled, the fishing boat is working, and they regard you as family."
                 close

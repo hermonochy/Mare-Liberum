@@ -4,16 +4,16 @@ import math
 
 SHIP_CLASSES = {
     "Launch": {
-        "cost": 260, "hull": 70, "speed": 246.0, "turn": 1.34, "guns": 1, "max_cannons": 2,
-        "reload": 1.05, "oar_power": 31.0, "rowers": 8, "rower_capacity": 8, "crew": 8, "cargo": 20.0, "length": 88,
+        "cost": 260, "hull": 70, "speed": 200.0, "turn": 1.34, "guns": 1, "max_cannons": 2,
+        "reload": 1.05, "oar_power": 31.0, "rowers": 8, "rower_capacity": 8, "crew": 8, "cargo": 20.0, "length": 78,
         "beam": 28, "hull_profile": (0.16, 0.34, 0.43, 0.32, 0.11), "collision_radius": 42.0, "rig": "gaff", "masts": (0.66,), "sail_span": 22,
         "outfitting": ("hull", "rigging", "rudder"),
         "upgrade_limits": {"hull": 1, "rigging": 2, "rudder": 3},
         "description": "A tiny harbour launch, quick to turn and useful in confined waters, but poorly suited to a stand-up fight."
     },
     "Cutter": {
-        "cost": 650, "hull": 92, "speed": 238.0, "turn": 1.2, "guns": 2, "max_cannons": 8,
-        "reload": 1.22, "oar_power": 34.0, "rowers": 10, "rower_capacity": 24, "crew": 28, "cargo": 34.0, "length": 108,
+        "cost": 650, "hull": 92, "speed": 250.0, "turn": 1.5, "guns": 2, "max_cannons": 8,
+        "reload": 1.22, "oar_power": 40.0, "rowers": 10, "rower_capacity": 24, "crew": 28, "cargo": 24.0, "length": 108,
         "beam": 32, "hull_profile": (0.17, 0.36, 0.45, 0.34, 0.12), "collision_radius": 50.0, "rig": "cutter", "masts": (0.65,), "sail_span": 25,
         "outfitting": ("hull", "cannons", "rigging", "rudder", "cargo", "rowers"),
         "upgrade_limits": {"hull": 2, "cannons": 2, "rigging": 3, "rudder": 3, "cargo": 1},
@@ -36,8 +36,8 @@ SHIP_CLASSES = {
         "description": "A light two-masted coaster with shallow draught and excellent handling near reefs and small islands."
     },
     "Xebec": {
-        "cost": 1550, "hull": 146, "speed": 230.0, "turn": 1.12, "guns": 4, "max_cannons": 14,
-        "reload": 1.34, "oar_power": 48.0, "rowers": 42, "rower_capacity": 64, "crew": 120, "cargo": 58.0, "length": 151,
+        "cost": 1550, "hull": 146, "speed": 270.0, "turn": 1.12, "guns": 4, "max_cannons": 14,
+        "reload": 1.34, "oar_power": 48.0, "rowers": 42, "rower_capacity": 64, "crew": 120, "cargo": 38.0, "length": 151,
         "beam": 40, "hull_profile": (0.16, 0.36, 0.46, 0.36, 0.11), "collision_radius": 55.0, "rig": "xebec", "masts": (0.31, 0.57, 0.81), "sail_span": 31,
         "outfitting": ("hull", "cannons", "rigging", "rudder", "cargo", "rowers"),
         "upgrade_limits": {"hull": 2, "cannons": 3, "rigging": 3, "rudder": 3, "cargo": 1},
@@ -76,7 +76,7 @@ SHIP_CLASSES = {
         "description": "A large three-masted carrier with square sails forward and efficient fore-and-aft sails aft."
     },
     "Corvette": {
-        "cost": 5200, "hull": 340, "speed": 184.0, "turn": 0.82, "guns": 8, "max_cannons": 20,
+        "cost": 5200, "hull": 340, "speed": 190.0, "turn": 1.0, "guns": 8, "max_cannons": 20,
         "reload": 1.82, "oar_power": 39.0, "rowers": 20, "rower_capacity": 56, "crew": 210, "cargo": 126.0, "length": 198,
         "beam": 57, "hull_profile": (0.19, 0.39, 0.47, 0.38, 0.13), "collision_radius": 68.0, "rig": "corvette", "masts": (0.25, 0.51, 0.78), "sail_span": 43,
         "outfitting": ("hull", "cannons", "rigging", "rudder", "cargo", "rowers"),
@@ -85,7 +85,7 @@ SHIP_CLASSES = {
     },
     "Merchantman": {
         "cost": 5100, "hull": 430, "speed": 148.0, "turn": 0.6, "guns": 5, "max_cannons": 14,
-        "reload": 2.0, "oar_power": 32.0, "rowers": 18, "rower_capacity": 56, "crew": 170, "cargo": 270.0, "length": 211,
+        "reload": 2.0, "oar_power": 32.0, "rowers": 18, "rower_capacity": 56, "crew": 170, "cargo": 300.0, "length": 211,
         "beam": 72, "hull_profile": (0.31, 0.48, 0.50, 0.48, 0.24), "collision_radius": 72.0, "rig": "merchant", "masts": (0.28, 0.57, 0.82), "sail_span": 49,
         "outfitting": ("hull", "cannons", "rigging", "cargo", "rowers"),
         "upgrade_limits": {"hull": 3, "cannons": 2, "rigging": 2, "cargo": 3},
@@ -118,7 +118,7 @@ SHIP_CLASSES = {
     "Frigate": {
         "cost": 6800, "hull": 420, "speed": 176.0, "turn": 0.76, "guns": 12, "max_cannons": 30,
         "reload": 1.95, "oar_power": 41.0, "rowers": 24, "rower_capacity": 64, "crew": 280, "cargo": 155.0, "length": 254,
-        "beam": 66, "hull_profile": (0.18, 0.37, 0.47, 0.37, 0.12), "collision_radius": 82.0, "rig": "frigate", "masts": (0.22, 0.49, 0.77), "sail_span": 52,
+        "beam": 66, "hull_profile": (0.18, 0.37, 0.47, 0.37, 0.12), "collision_radius": 82.0, "rig": "frigate", "masts": (0.22, 0.49, 0.77), "sail_span": 70,
         "outfitting": ("hull", "cannons", "rigging", "rudder", "cargo", "rowers"),
         "upgrade_limits": {"hull": 3, "cannons": 3, "rigging": 3, "rudder": 3, "cargo": 2},
         "description": "A long, fine-lined three-masted warship with a full gun deck and room to carry a fleet commander."
@@ -126,7 +126,7 @@ SHIP_CLASSES = {
     "Ship of the Line": {
         "cost": 18000, "hull": 1120, "speed": 112.0, "turn": 0.36, "guns": 21, "max_cannons": 48,
         "reload": 2.3, "oar_power": 32.0, "rowers": 40, "rower_capacity": 104, "crew": 720, "cargo": 245.0, "length": 286,
-        "beam": 94, "hull_profile": (0.28, 0.47, 0.50, 0.46, 0.21), "collision_radius": 96.0, "rig": "ship_of_line", "masts": (0.20, 0.47, 0.75), "sail_span": 68,
+        "beam": 94, "hull_profile": (0.28, 0.47, 0.50, 0.46, 0.21), "collision_radius": 96.0, "rig": "ship_of_line", "masts": (0.20, 0.47, 0.75), "sail_span": 80,
         "outfitting": ("hull", "cannons", "rigging", "rudder", "cargo", "rowers"),
         "upgrade_limits": {"hull": 3, "cannons": 3, "rigging": 3, "rudder": 2, "cargo": 2},
         "description": "A colossal three-decker, slow to answer the helm but carrying the heaviest broadside on the chart."

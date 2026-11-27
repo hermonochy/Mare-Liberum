@@ -22,7 +22,7 @@ mission "A Map in the Bottle"
                 `"Find another captain. I'm not taking the work."`
                     goto decline_job
             label details
-                `Briggs lowers his voice. "There have been wrecks on that passage. Some blame wreckers, others blame bad charts and careless masters. I will pay for the chart and a truthful account of what you find. Do not put yourself in danger on my account."`
+                `Briggs lowers his voice. "There have been wrecks on that passage. Some blame wreckers, others blame bad charts and careless masters. I will pay for the chart and a truthful account of what you find. But do not put yourself in danger on my account."`
                 choice
                     `"All right. I'll sail for Tortuga."`
                         goto accept_job
