@@ -1,5 +1,7 @@
 import heapq
 import math
+import time
+from collections import deque
 
 from ..common import *
 
@@ -13,7 +15,7 @@ class NavigationMixin:
         key = (
             id(land), len(land),
             tuple(id(polygon) for polygon in sites),
-            tuple(id(reef.polygon) for reef in reefs),
+            id(reefs), len(reefs),
             id(walls), len(walls),
         )
         if getattr(self, "_navigation_obstacle_key", None) == key:
@@ -67,7 +69,7 @@ class NavigationMixin:
             if (x < bounds[0] - clearance or x > bounds[2] + clearance
                     or y < bounds[1] - clearance or y > bounds[3] + clearance):
                 continue
-            if point_in_polygon((x, y), polygon):
+            if point_in_polygon((x, y), polygon, bounds):
                 return False
             _, distance = nearest_polygon_edge(x, y, polygon)
             if distance < clearance:
@@ -85,10 +87,11 @@ class NavigationMixin:
                 return False
         return True
 
-    def _navigation_nearest_clear_cell(self, target, origin_x, origin_y, cell, width, height, clearance, obstacles, max_ring=8):
+    def _navigation_nearest_clear_cell_steps(self, target, origin_x, origin_y, cell, width, height, clearance, obstacles, max_ring=8):
         tx = int(round((target[0] - origin_x) / cell))
         ty = int(round((target[1] - origin_y) / cell))
         candidates = []
+        checked = 0
         for ring in range(max_ring + 1):
             for dx in range(-ring, ring + 1):
                 for dy in range(-ring, ring + 1):
@@ -102,12 +105,15 @@ class NavigationMixin:
                     distance = math.hypot(x - target[0], y - target[1])
                     if distance <= cell * (max_ring + 0.8) and self._navigation_point_clear(x, y, clearance, obstacles):
                         candidates.append((distance, gx, gy))
+                    checked += 1
+                    if checked % 16 == 0:
+                        yield None
             if candidates:
                 _, gx, gy = min(candidates)
                 return gx, gy
         return None
 
-    def _navigation_plan(self, start, target, clearance, horizon=2700.0, expanded=False):
+    def _navigation_plan_steps(self, start, target, clearance, horizon=2700.0, expanded=False):
         obstacles = self.navigation_obstacles()
         dx = target[0] - start[0]
         dy = target[1] - start[1]
@@ -142,6 +148,9 @@ class NavigationMixin:
             if found is not None:
                 local_goal = found
 
+        if self._navigation_segment_clear(start, local_goal, clearance, obstacles):
+            return [local_goal]
+
         margin = 2600.0 if expanded else 1450.0
         cell = min(108.0, max(40.0, clearance * 0.90))
         if distance < 900.0:
@@ -159,7 +168,7 @@ class NavigationMixin:
             width = int(math.ceil((max_x - min_x) / cell)) + 1
             height = int(math.ceil((max_y - min_y) / cell)) + 1
         start_cell = (int(round((start[0] - min_x) / cell)), int(round((start[1] - min_y) / cell)))
-        goal_cell = self._navigation_nearest_clear_cell(
+        goal_cell = yield from self._navigation_nearest_clear_cell_steps(
             local_goal, min_x, min_y, cell, width, height, clearance, obstacles, max_ring=9
         )
         if goal_cell is None:
@@ -183,8 +192,8 @@ class NavigationMixin:
         if not (0 <= sx < width and 0 <= sy < height):
             return None
         if not clear(sx, sy):
-            nearby = self._navigation_nearest_clear_cell(start, min_x, min_y, cell, width, height,
-                                                          clearance, obstacles, max_ring=4)
+            nearby = yield from self._navigation_nearest_clear_cell_steps(start, min_x, min_y, cell, width, height,
+                                                                            clearance, obstacles, max_ring=4)
             if nearby is None:
                 return None
             sx, sy = nearby
@@ -214,6 +223,8 @@ class NavigationMixin:
             if current_cost > cost_so_far.get(current, float("inf")) + 1e-9:
                 continue
             expansions += 1
+            if expansions % 64 == 0:
+                yield None
             cx, cy = current
             for ox, oy, step_cost in directions:
                 nx, ny = cx + ox, cy + oy
@@ -245,17 +256,113 @@ class NavigationMixin:
         index = 0
         while index < len(raw_path):
             best_index = index
+            candidate_checks = 0
             for candidate_index in range(len(raw_path) - 1, index - 1, -1):
                 if self._navigation_segment_clear(anchor, raw_path[candidate_index], clearance, obstacles):
                     best_index = candidate_index
                     break
+                candidate_checks += 1
+                if candidate_checks % 4 == 0:
+                    yield None
             smoothed.append(raw_path[best_index])
             anchor = raw_path[best_index]
             index = best_index + 1
+            if index % 2 == 0:
+                yield None
         if smoothed and math.hypot(smoothed[-1][0] - local_goal[0], smoothed[-1][1] - local_goal[1]) > cell:
             if self._navigation_segment_clear(smoothed[-1], local_goal, clearance, obstacles):
                 smoothed.append(local_goal)
         return smoothed
+
+    def _navigation_plan(self, start, target, clearance, horizon=2700.0, expanded=False):
+        task = self._navigation_plan_steps(start, target, clearance, horizon, expanded)
+        while True:
+            try:
+                next(task)
+            except StopIteration as result:
+                return result.value
+
+    def _navigation_plan_sequence(self, start, target, clearance, horizon, expanded=False):
+        route = yield from self._navigation_plan_steps(start, target, clearance, horizon, expanded)
+        if route is None:
+            expanded_horizon = min(max(horizon + 1700.0, 4800.0), max(1050.0, math.hypot(target[0] - start[0], target[1] - start[1])))
+            route = yield from self._navigation_plan_steps(start, target, clearance, expanded_horizon, True)
+        return route
+
+    def schedule_navigation_plan(self, vessel, start, target, clearance, horizon, expanded=False, repath_interval=1.7):
+        task = self._navigation_plan_sequence(start, target, clearance, horizon, expanded)
+        vessel._navigation_task = task
+        vessel._navigation_task_goal = target
+        vessel._navigation_task_clearance = clearance
+        vessel._navigation_task_start = start
+        vessel._navigation_task_repath_interval = max(0.72, float(repath_interval) * (0.52 if expanded else 1.0))
+        queue = getattr(self, "_navigation_task_queue", None)
+        if queue is None:
+            queue = self._navigation_task_queue = deque()
+        queue.append((vessel, task))
+        return task
+
+    def _complete_navigation_plan(self, vessel, task, route):
+        if getattr(vessel, "_navigation_task", None) is not task:
+            return
+        target = getattr(vessel, "_navigation_task_goal", None)
+        clearance = float(getattr(vessel, "_navigation_task_clearance", 90.0))
+        vessel._navigation_task = None
+        vessel._navigation_task_goal = None
+        vessel._navigation_repath_timer = max(0.72, float(getattr(vessel, "_navigation_task_repath_interval", 1.7)))
+        route_failed = not bool(route)
+        route = list(route or ())
+        if route_failed and target is not None:
+            x = float(vessel.x if vessel is not self else self.ship_x)
+            y = float(vessel.y if vessel is not self else self.ship_y)
+            fallback_clearance = clearance
+            if vessel is self:
+                fallback_clearance = min(clearance, SHIP_COLLISION_RADII.get(self.current_ship, PLAYER_RADIUS) + 8.0)
+            previous_fallback = getattr(vessel, "_navigation_fallback_course", None)
+            fallback_heading = math.degrees(math.atan2(target[1] - y, target[0] - x)) % 360.0
+            fallback_heading = self._navigation_fallback_heading(
+                x, y, fallback_heading, fallback_clearance,
+                lookahead=min(2400.0, max(700.0, math.hypot(target[0] - x, target[1] - y))),
+                target_x=target[0], target_y=target[1], preferred_heading=previous_fallback,
+            )
+            vessel._navigation_fallback_course = fallback_heading
+            vessel._navigation_no_safe_heading = fallback_heading is None
+        else:
+            vessel._navigation_fallback_course = None
+            vessel._navigation_no_safe_heading = False
+        vessel._navigation_route = route
+        vessel._navigation_route_failed = route_failed
+        if target is not None:
+            vessel._navigation_goal = target
+            vessel._navigation_progress_target = route[0] if route else target
+            x = float(vessel.x if vessel is not self else self.ship_x)
+            y = float(vessel.y if vessel is not self else self.ship_y)
+            vessel._navigation_progress_distance = math.hypot(vessel._navigation_progress_target[0] - x, vessel._navigation_progress_target[1] - y)
+            vessel._navigation_progress_timer = 0.0
+
+    def process_navigation_tasks(self, budget_seconds=0.0022):
+        queue = getattr(self, "_navigation_task_queue", None)
+        if not queue:
+            return
+        deadline = time.perf_counter() + max(0.0002, float(budget_seconds))
+        slices = 0
+        processed = 0
+        while queue and slices < 24 and processed < 64 and time.perf_counter() < deadline:
+            vessel, task = queue.popleft()
+            processed += 1
+            if getattr(vessel, "_navigation_task", None) is not task:
+                continue
+            if vessel is not self and (getattr(vessel, "dead", False) or getattr(vessel, "hull", 1) <= 0):
+                vessel._navigation_task = None
+                vessel._navigation_task_goal = None
+                continue
+            slices += 1
+            try:
+                next(task)
+            except StopIteration as result:
+                self._complete_navigation_plan(vessel, task, result.value)
+            else:
+                queue.append((vessel, task))
 
     def _navigation_fallback_heading(self, x, y, desired_heading, clearance, lookahead=1500.0,
                                      target_x=None, target_y=None, preferred_heading=None):
@@ -273,6 +380,23 @@ class NavigationMixin:
         best_distance = 0.0
         sample_step = max(28.0, min(58.0, clearance * 0.42))
         minimum_run = max(96.0, clearance * 2.2)
+        target_alignment = abs(angle_difference(math.degrees(target_angle), desired_heading))
+        if target_alignment <= 0.5:
+            direct_angle = math.radians(desired_heading)
+            direct_previous = (x, y)
+            direct_travelled = 0.0
+            direct_clear = True
+            while direct_travelled + sample_step <= lookahead:
+                next_distance = direct_travelled + sample_step
+                point = (x + math.cos(direct_angle) * next_distance,
+                         y + math.sin(direct_angle) * next_distance)
+                if not self._navigation_segment_clear(direct_previous, point, clearance, obstacles):
+                    direct_clear = False
+                    break
+                direct_previous = point
+                direct_travelled = next_distance
+            if direct_clear and direct_travelled >= minimum_run:
+                return desired_heading
         for offset in offsets:
             heading = (desired_heading + offset) % 360.0
             angle = math.radians(heading)
@@ -306,6 +430,8 @@ class NavigationMixin:
         return best_heading
 
     def invalidate_navigation_route(self, vessel):
+        setattr(vessel, "_navigation_task", None)
+        setattr(vessel, "_navigation_task_goal", None)
         setattr(vessel, "_navigation_route", [])
         setattr(vessel, "_navigation_route_failed", False)
         setattr(vessel, "_navigation_goal", None)
@@ -333,7 +459,7 @@ class NavigationMixin:
         goal_threshold = 520.0 if course_mode else 260.0
         setattr(vessel, "_navigation_course_mode", False)
         goal_changed = (last_goal is None or math.hypot(target_x - last_goal[0], target_y - last_goal[1]) > goal_threshold)
-        route = list(getattr(vessel, "_navigation_route", []))
+        route = getattr(vessel, "_navigation_route", [])
         route_failed = bool(getattr(vessel, "_navigation_route_failed", False))
         clearance = max(38.0, float(clearance))
         last_position = getattr(vessel, "_navigation_last_position", (x, y))
@@ -371,36 +497,46 @@ class NavigationMixin:
             progress_timer += max(0.0, dt)
         stuck = progress_timer >= 7.0 and distance > 240.0
 
-        if goal_changed or timer <= 0.0 or (not route and not route_failed) or stuck:
+        plan_due = goal_changed or timer <= 0.0 or (not route and not route_failed) or stuck
+        active_task = getattr(vessel, "_navigation_task", None)
+        active_goal = getattr(vessel, "_navigation_task_goal", None)
+        task_goal_changed = active_task is not None and (
+            active_goal is None or math.hypot(target_x - active_goal[0], target_y - active_goal[1]) > goal_threshold
+        )
+        if plan_due and (active_task is None or task_goal_changed):
+            if task_goal_changed:
+                setattr(vessel, "_navigation_task", None)
             plan_horizon = min(max(1050.0, horizon + (1900.0 if stuck else 0.0)), max(1050.0, distance))
-            route = self._navigation_plan((x, y), (target_x, target_y), clearance, plan_horizon, expanded=stuck)
-            if route is None:
-                expanded_horizon = min(max(plan_horizon + 1700.0, 4800.0), max(1050.0, distance))
-                route = self._navigation_plan((x, y), (target_x, target_y), clearance, expanded_horizon, expanded=True)
-            route_failed = not route
-            if route is None:
-                route = []
-            if route_failed:
-                previous_fallback = getattr(vessel, "_navigation_fallback_course", None)
-                fallback_heading = math.degrees(math.atan2(target_y - y, target_x - x)) % 360.0
-                fallback_clearance = clearance
-                if vessel is self:
-                    fallback_clearance = min(
-                        clearance, SHIP_COLLISION_RADII.get(self.current_ship, PLAYER_RADIUS) + 8.0
+            if vessel is self:
+                route = self._navigation_plan((x, y), (target_x, target_y), clearance, plan_horizon, expanded=stuck)
+                if route is None:
+                    expanded_horizon = min(max(plan_horizon + 1700.0, 4800.0), max(1050.0, distance))
+                    route = self._navigation_plan((x, y), (target_x, target_y), clearance, expanded_horizon, expanded=True)
+                route_failed = not route
+                route = list(route or ())
+                if route_failed:
+                    fallback_clearance = min(clearance, SHIP_COLLISION_RADII.get(self.current_ship, PLAYER_RADIUS) + 8.0)
+                    fallback_heading = math.degrees(math.atan2(target_y - y, target_x - x)) % 360.0
+                    fallback_heading = self._navigation_fallback_heading(
+                        x, y, fallback_heading, fallback_clearance,
+                        lookahead=min(2400.0, max(700.0, distance)), target_x=target_x, target_y=target_y,
+                        preferred_heading=getattr(vessel, "_navigation_fallback_course", None),
                     )
-                fallback_heading = self._navigation_fallback_heading(
-                    x, y, fallback_heading, fallback_clearance,
-                    lookahead=min(2400.0, max(700.0, distance)),
-                    target_x=target_x, target_y=target_y, preferred_heading=previous_fallback,
-                )
-                setattr(vessel, "_navigation_fallback_course", fallback_heading)
-                setattr(vessel, "_navigation_no_safe_heading", fallback_heading is None)
+                    vessel._navigation_fallback_course = fallback_heading
+                    vessel._navigation_no_safe_heading = fallback_heading is None
+                else:
+                    vessel._navigation_fallback_course = None
+                    vessel._navigation_no_safe_heading = False
+                timer = max(0.72, repath_interval * (0.52 if stuck else 1.0))
             else:
-                setattr(vessel, "_navigation_fallback_course", None)
-                setattr(vessel, "_navigation_no_safe_heading", False)
-            timer = max(0.72, repath_interval * (0.52 if stuck else 1.0))
+                self.schedule_navigation_plan(
+                    vessel, (x, y), (target_x, target_y), clearance, plan_horizon,
+                    expanded=stuck, repath_interval=repath_interval,
+                )
+                timer = max(0.72, repath_interval * (0.52 if stuck else 1.0))
             if stuck:
                 progress_timer = 0.0
+            setattr(vessel, "_navigation_goal", (target_x, target_y))
             progress_target = route[0] if route else (target_x, target_y)
             progress_distance = math.hypot(progress_target[0] - x, progress_target[1] - y)
             target_shift = (previous_progress_target is None or
@@ -469,6 +605,68 @@ class NavigationMixin:
             horizon=horizon, repath_interval=repath_interval,
         )
 
+    def rebuild_npc_spatial_index(self):
+        cell_size = 400.0
+        cells = {}
+        orders = {"traffic": {}, "pirate": {}}
+        for group_name, ships in (("traffic", getattr(self, "traffic_ships", ())), ("pirate", getattr(self, "pirates", ()))):
+            for index, ship in enumerate(ships):
+                if group_name == "traffic":
+                    if ship.hull <= 0:
+                        continue
+                elif ship.dead or ship.hull <= 0:
+                    continue
+                cell = (int(float(ship.x) // cell_size), int(float(ship.y) // cell_size))
+                cells.setdefault(cell, []).append((group_name, ship))
+                orders[group_name][id(ship)] = index
+        self._npc_spatial_index = cells
+        self._npc_spatial_index_orders = orders
+        self._npc_spatial_index_cell_size = cell_size
+
+    def nearby_npc_spatial_entries(self, x, y, radius):
+        cells = getattr(self, "_npc_spatial_index", None)
+        cell_size = getattr(self, "_npc_spatial_index_cell_size", 400.0)
+        if cells is None:
+            return None
+        min_x = int((x - radius) // cell_size)
+        max_x = int((x + radius) // cell_size)
+        min_y = int((y - radius) // cell_size)
+        max_y = int((y + radius) // cell_size)
+
+        def entries():
+            for cell_x in range(min_x, max_x + 1):
+                for cell_y in range(min_y, max_y + 1):
+                    yield from cells.get((cell_x, cell_y), ())
+
+        return entries()
+
+    def nearby_npc_projectile_targets(self, start_x, start_y, end_x, end_y, padding=64.0,
+                                      include_pirates=True, include_traffic=True):
+        mid_x = (start_x + end_x) * 0.5
+        mid_y = (start_y + end_y) * 0.5
+        radius = math.hypot(end_x - start_x, end_y - start_y) * 0.5 + padding
+        entries = self.nearby_npc_spatial_entries(mid_x, mid_y, radius)
+        if entries is None:
+            return (
+                self.pirates if include_pirates else (),
+                self.traffic_ships if include_traffic else (),
+            )
+        pirates = []
+        traffic = []
+        for group_name, vessel in entries:
+            if group_name == "pirate" and include_pirates:
+                pirates.append(vessel)
+            elif group_name == "traffic" and include_traffic:
+                traffic.append(vessel)
+        orders = getattr(self, "_npc_spatial_index_orders", {})
+        if include_pirates:
+            pirate_order = orders.get("pirate", {})
+            pirates.sort(key=lambda vessel: pirate_order.get(id(vessel), 0))
+        if include_traffic:
+            traffic_order = orders.get("traffic", {})
+            traffic.sort(key=lambda vessel: traffic_order.get(id(vessel), 0))
+        return pirates, traffic
+
     def npc_yielding_heading(self, vessel, desired_heading, target_player=False, target_x=None, target_y=None):
         x = float(vessel.x)
         y = float(vessel.y)
@@ -499,33 +697,34 @@ class NavigationMixin:
                 avoid_x -= closest_x / closest_distance * (1.6 + strength * 3.0)
                 avoid_y -= closest_y / closest_distance * (1.6 + strength * 3.0)
 
-        for other in getattr(self, "traffic_ships", []):
-            if other is vessel or other.hull <= 0:
+        nearby_entries = self.nearby_npc_spatial_entries(x, y, 360.0)
+        if nearby_entries is None:
+            nearby_entries = (
+                [("traffic", other) for other in getattr(self, "traffic_ships", ())]
+                + [("pirate", other) for other in getattr(self, "pirates", ())]
+            )
+        for group_name, other in nearby_entries:
+            if other is vessel:
                 continue
             dx = other.x - x
             dy = other.y - y
             distance = math.hypot(dx, dy)
-            if distance > 360.0 or distance < 1.0:
+            if distance < 1.0:
                 continue
-            separation = SHIP_COLLISION_RADII.get(getattr(vessel, "ship_type", "Sloop"), 30.0) + SHIP_COLLISION_RADII.get(other.ship_type, 30.0) + 95.0
+            if group_name == "traffic":
+                if other.hull <= 0 or distance > 360.0:
+                    continue
+                separation = SHIP_COLLISION_RADII.get(getattr(vessel, "ship_type", "Sloop"), 30.0) + SHIP_COLLISION_RADII.get(other.ship_type, 30.0) + 95.0
+                strength_scale = 2.2
+            else:
+                if other.dead or other.hull <= 0 or distance > 310.0:
+                    continue
+                separation = SHIP_COLLISION_RADII.get(getattr(vessel, "ship_type", "Sloop"), 30.0) + SHIP_COLLISION_RADII.get(getattr(other, "ship_type", "Sloop"), 30.0) + 75.0
+                strength_scale = 1.8
             if distance < separation:
                 strength = clamp((separation - distance) / separation, 0.0, 1.0)
-                avoid_x -= dx / distance * strength * 2.2
-                avoid_y -= dy / distance * strength * 2.2
-
-        for other in getattr(self, "pirates", []):
-            if other is vessel or other.dead or other.hull <= 0:
-                continue
-            dx = other.x - x
-            dy = other.y - y
-            distance = math.hypot(dx, dy)
-            if distance > 310.0 or distance < 1.0:
-                continue
-            separation = SHIP_COLLISION_RADII.get(getattr(vessel, "ship_type", "Sloop"), 30.0) + SHIP_COLLISION_RADII.get(getattr(other, "ship_type", "Sloop"), 30.0) + 75.0
-            if distance < separation:
-                strength = clamp((separation - distance) / separation, 0.0, 1.0)
-                avoid_x -= dx / distance * strength * 1.8
-                avoid_y -= dy / distance * strength * 1.8
+                avoid_x -= dx / distance * strength * strength_scale
+                avoid_y -= dy / distance * strength * strength_scale
 
         if abs(avoid_x) + abs(avoid_y) < 0.05:
             return desired_heading % 360.0

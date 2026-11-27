@@ -8,10 +8,30 @@ class MissionMixin:
             self.journal.append(entry)
             self.journal = self.journal[-24:]
 
+    def _mission_lookup_maps(self):
+        missions = self.missions
+        signature = (id(missions), len(missions))
+        if getattr(self, "_mission_lookup_signature", None) != signature:
+            by_id = {}
+            by_label = {}
+            intro = None
+            for mission in missions:
+                by_id[mission.mission_id] = mission
+                by_label.setdefault(mission.title, mission)
+                by_label.setdefault(mission.name, mission)
+                if intro is None and mission.category == "intro":
+                    intro = mission
+            self._mission_lookup_by_id = by_id
+            self._mission_lookup_by_label = by_label
+            self._mission_intro_record = intro
+            self._mission_lookup_signature = signature
+        return self._mission_lookup_by_id, self._mission_lookup_by_label
+
     def active_mission(self):
         if self.active_mission_id is None:
             return None
-        return next((mission for mission in self.missions if mission.mission_id == self.active_mission_id), None)
+        by_id, _ = self._mission_lookup_maps()
+        return by_id.get(self.active_mission_id)
 
     def start_active_mission_hook(self, event_name):
         mission = self.active_mission()
@@ -34,16 +54,18 @@ class MissionMixin:
         return True
 
     def intro_mission_record(self):
-        return next((mission for mission in self.missions if mission.category == "intro"), None)
+        self._mission_lookup_maps()
+        return getattr(self, "_mission_intro_record", None)
 
     def intro_mission_completed(self):
         mission = self.intro_mission_record()
         return mission is None or self.mission_state(mission) in {"done", "declined"}
 
     def requirements_met(self, mission):
+        _, by_label = self._mission_lookup_maps()
         for requirement in mission.requires_done:
             target = requirement.removesuffix(": done").strip()
-            matching = next((item for item in self.missions if item.title == target or item.name == target), None)
+            matching = by_label.get(target)
             if matching is None or self.mission_state(matching) != "done":
                 return False
         expression = getattr(mission, "offer_expression", "")
@@ -76,7 +98,7 @@ class MissionMixin:
         return self.docked_port == location
 
     def mission_is_visible(self, mission):
-        intro = next((item for item in getattr(self, "missions", []) if getattr(item, "category", "main") == "intro"), None)
+        intro = self.intro_mission_record()
         intro_done = intro is None or getattr(self, "mission_states", {}).get(intro.mission_id, "available") in {"done", "declined"}
         if intro is not None and mission.mission_id != intro.mission_id and not intro_done:
             return False
@@ -815,9 +837,15 @@ class MissionMixin:
             return
         if self.conversation is not None or not self.intro_mission_completed():
             return
-        for mission in self.missions:
+        cache_key = (id(self.missions), len(self.missions))
+        if getattr(self, "_mission_start_condition_candidates_key", None) != cache_key:
+            self._mission_start_condition_candidates = tuple(
+                mission for mission in self.missions if getattr(mission, "start_expression", "")
+            )
+            self._mission_start_condition_candidates_key = cache_key
+        for mission in self._mission_start_condition_candidates:
             expression = getattr(mission, "start_expression", "")
-            if not expression or self.mission_state(mission) != "available":
+            if self.mission_state(mission) != "available":
                 continue
             try:
                 if self.evaluate_mission_script_expression(expression):

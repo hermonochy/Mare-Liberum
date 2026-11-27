@@ -29,9 +29,9 @@ def angle_difference(target, current):
     return (target - current + 180.0) % 360.0 - 180.0
 
 
-def point_in_polygon(point, polygon):
+def point_in_polygon(point, polygon, bounds=None):
     x, y = point
-    min_x, min_y, max_x, max_y = polygon_bounds(polygon)
+    min_x, min_y, max_x, max_y = bounds if bounds is not None else polygon_bounds(polygon)
     if x < min_x or x > max_x or y < min_y or y > max_y:
         return False
     inside = False
@@ -130,12 +130,18 @@ def nearest_polygon_edge(x, y, polygon):
 
 def resolve_land_collision(x, y, vx, vy, radius, polygons):
     collided = False
-    for polygon in polygons:
-        min_x, min_y, max_x, max_y = polygon_bounds(polygon)
+    for entry in polygons:
+        if (isinstance(entry, tuple) and len(entry) == 2
+                and isinstance(entry[1], tuple) and len(entry[1]) == 4):
+            polygon, bounds = entry
+        else:
+            polygon = entry
+            bounds = polygon_bounds(polygon)
+        min_x, min_y, max_x, max_y = bounds
         if (x < min_x - radius or x > max_x + radius
                 or y < min_y - radius or y > max_y + radius):
             continue
-        inside = point_in_polygon((x, y), polygon)
+        inside = point_in_polygon((x, y), polygon, bounds)
         nearest, distance = nearest_polygon_edge(x, y, polygon)
         if not inside and distance >= radius:
             continue

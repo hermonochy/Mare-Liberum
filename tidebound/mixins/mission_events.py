@@ -225,11 +225,15 @@ class MissionEventsMixin:
     def update_ambient_missions(self, dt):
         if self.conversation is not None or not self.intro_mission_completed():
             return
-        candidates = sorted(
-            (mission for mission in self.missions
-             if getattr(mission, "ambient", False) or getattr(mission, "offer_at", "port") != "port" or getattr(mission, "offer_expression", "")),
-            key=lambda item: (-int(getattr(item, "priority", 0)), item.name),
-        )
+        cache_key = (id(self.missions), len(self.missions))
+        if getattr(self, "_ambient_mission_candidates_key", None) != cache_key:
+            self._ambient_mission_candidates = tuple(sorted(
+                (mission for mission in self.missions
+                 if getattr(mission, "ambient", False) or getattr(mission, "offer_at", "port") != "port" or getattr(mission, "offer_expression", "")),
+                key=lambda item: (-int(getattr(item, "priority", 0)), item.name),
+            ))
+            self._ambient_mission_candidates_key = cache_key
+        candidates = self._ambient_mission_candidates
         for mission in candidates:
             state = self.ambient_mission_states.setdefault(mission.mission_id, {
                 "status": "waiting", "trigger_count": 0, "cooldown_remaining": 0.0

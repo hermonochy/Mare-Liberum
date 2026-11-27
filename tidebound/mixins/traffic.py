@@ -329,13 +329,38 @@ class TrafficMixin:
     def commander_faction_label(self, faction):
         return {"naval patrol": "Royal Navy", "merchant": "Merchant Fleet", "pirate": "Pirate Brotherhood"}.get(faction, faction.title())
 
+    def rebuild_npc_fleet_index(self, force=False):
+        signature = (
+            id(self.traffic_ships),
+            tuple((id(vessel), getattr(vessel, "fleet_id", "")) for vessel in self.traffic_ships),
+            id(self.pirates),
+            tuple((id(vessel), getattr(vessel, "fleet_id", "")) for vessel in self.pirates),
+        )
+        if not force and getattr(self, "_npc_fleet_index_signature", None) == signature:
+            return
+        fleets = {}
+        for vessel in self.traffic_ships:
+            fleet_id = getattr(vessel, "fleet_id", "")
+            if fleet_id:
+                fleets.setdefault(fleet_id, []).append(vessel)
+        for vessel in self.pirates:
+            fleet_id = getattr(vessel, "fleet_id", "")
+            if fleet_id:
+                fleets.setdefault(fleet_id, []).append(vessel)
+        self._npc_fleet_index = fleets
+        self._npc_fleet_index_signature = signature
+
     def fleet_members(self, ship):
-        if not getattr(ship, "fleet_id", ""):
+        fleet_id = getattr(ship, "fleet_id", "")
+        if not fleet_id:
             return [ship]
-        members = [s for s in self.traffic_ships + self.pirates
-                   if getattr(s, "fleet_id", "") == ship.fleet_id and
-                   (getattr(s, "hull", 0) > 0 if hasattr(s, "hull") else not s.dead)]
-        return members or [ship]
+        index = getattr(self, "_npc_fleet_index", None)
+        if index is None:
+            members = [s for s in (*self.traffic_ships, *self.pirates) if getattr(s, "fleet_id", "") == fleet_id]
+        else:
+            members = index.get(fleet_id, ())
+        living = [s for s in members if (getattr(s, "hull", 0) > 0 if hasattr(s, "hull") else not s.dead)]
+        return living or [ship]
 
     def fleet_formation_point(self, ship):
         members = self.fleet_members(ship)
@@ -413,6 +438,7 @@ class TrafficMixin:
 
         target_load = {}
         fleet_targets = {}
+        player_relation = self.faction_standing("Pirate Brotherhood")
         active_mission_id = getattr(self, "active_mission_id", "")
         active_bounty_ids = {
             getattr(job, "target_event_id", "")
@@ -424,13 +450,18 @@ class TrafficMixin:
             if pirate.retreating:
                 continue
 
-            player_relation = self.faction_standing("Pirate Brotherhood")
             forced_player_engagement = bool(
                 (pirate.player_attitude == "hostile" and not pirate.objective_target) or pirate.player_provoked
                 or player_relation <= -30
             )
             candidates = []
-            for ship in battle_vessels:
+            nearby_entries = self.nearby_npc_spatial_entries(pirate.x, pirate.y, 1450.0)
+            candidate_vessels = battle_vessels if nearby_entries is None else (
+                vessel for group_name, vessel in nearby_entries if group_name == "traffic"
+            )
+            for ship in candidate_vessels:
+                if ship.hull <= 0 or ship.role not in {"merchant", "naval patrol"}:
+                    continue
                 distance = math.hypot(ship.x - pirate.x, ship.y - pirate.y)
                 limit = 1450.0 if ship.role == "naval patrol" else 1120.0
                 if distance <= limit and not forced_player_engagement:
@@ -479,7 +510,13 @@ class TrafficMixin:
             if ship.hull <= 0 or ship.retreating or ship.role not in {"merchant", "naval patrol"}:
                 continue
             candidates = []
-            for pirate in living_pirates:
+            nearby_entries = self.nearby_npc_spatial_entries(ship.x, ship.y, 1650.0)
+            candidate_pirates = living_pirates if nearby_entries is None else (
+                vessel for group_name, vessel in nearby_entries if group_name == "pirate"
+            )
+            for pirate in candidate_pirates:
+                if pirate.dead or pirate.hull <= 0:
+                    continue
                 if pirate.objective_target:
                     mission_target = bool(active_mission_id and pirate.mission_id == active_mission_id)
                     event_id = getattr(pirate, "event_id", "")
@@ -495,13 +532,26 @@ class TrafficMixin:
                 ship.combat_target_name = target.name
                 ship.under_attack = distance <= 500.0
 
+    def rebuild_npc_target_lookup(self, force=False):
+        signature = (
+            id(self.traffic_ships), tuple(id(ship) for ship in self.traffic_ships),
+            id(self.pirates), tuple(id(pirate) for pirate in self.pirates),
+            id(self.fleet), tuple((id(ship), ship.name) for ship in self.fleet),
+        )
+        if not force and getattr(self, "_npc_target_lookup_signature", None) == signature:
+            return
+        self._npc_traffic_target_lookup = {ship.name: ship for ship in self.traffic_ships}
+        self._npc_fleet_target_lookup = {ship.name: ship for ship in self.fleet}
+        self._npc_pirate_target_lookup = {pirate.name: pirate for pirate in self.pirates}
+        self._npc_target_lookup_signature = signature
+
     def _combat_target_for_traffic(self, ship):
         if ship.combat_target_name == "__player__":
             return self
         if not ship.combat_target_name:
             return None
-        return next((pirate for pirate in self.pirates
-                     if not pirate.dead and pirate.name == ship.combat_target_name), None)
+        target = getattr(self, "_npc_pirate_target_lookup", {}).get(ship.combat_target_name)
+        return target if target is not None and not target.dead else None
 
     def _battle_target_position(self, target):
         if target is self:
@@ -522,12 +572,11 @@ class TrafficMixin:
             return self
         if not pirate.npc_target_name:
             return None
-        escort = next((ship for ship in self.fleet
-                       if ship.hull > 0 and ship.name == pirate.npc_target_name), None)
-        if escort is not None:
-            return escort
-        return next((ship for ship in self.traffic_ships
-                     if ship.hull > 0 and ship.name == pirate.npc_target_name), None)
+        target = getattr(self, "_npc_fleet_target_lookup", {}).get(pirate.npc_target_name)
+        if target is not None and getattr(target, "hull", 0) > 0:
+            return target
+        target = getattr(self, "_npc_traffic_target_lookup", {}).get(pirate.npc_target_name)
+        return target if target is not None and getattr(target, "hull", 0) > 0 else None
 
     @staticmethod
     def _broadside_course(bearing, current_heading, distance):
@@ -659,7 +708,6 @@ class TrafficMixin:
             self.spawn_traffic_ship()
             self.traffic_spawn_timer = self.rng.uniform(22.0, 36.0)
 
-        land_polygons = self.collision_land_polygons()
         occupied_berths = {}
         if self.docked_port:
             player_slot = int(getattr(self, "player_berth_slot", PORT_BERTH_CENTER_SLOT))
@@ -798,8 +846,8 @@ class TrafficMixin:
             ship.x += ship.vx * dt
             ship.y += ship.vy * dt
             old_heading = ship.heading
-            ship.x, ship.y, ship.vx, ship.vy, collided = resolve_land_collision(
-                ship.x, ship.y, ship.vx, ship.vy, SHIP_COLLISION_RADII.get(ship.ship_type, 32.0), land_polygons
+            ship.x, ship.y, ship.vx, ship.vy, collided = self.resolve_ship_land_collision(
+                ship.x, ship.y, ship.vx, ship.vy, SHIP_COLLISION_RADII.get(ship.ship_type, 32.0)
             )
             if collided:
                 ship.heading = (old_heading + self.rng.choice([-1, 1]) * self.rng.uniform(48.0, 82.0)) % 360.0
@@ -855,6 +903,7 @@ class TrafficMixin:
             return
         cell_size = 144.0
         player_bumped = False
+        positions_changed = False
         for _ in range(5):
             buckets = {}
             for index, body in enumerate(bodies):
@@ -862,7 +911,6 @@ class TrafficMixin:
                 y = self._body_value(body, "y_key")
                 cell = (math.floor(x / cell_size), math.floor(y / cell_size))
                 buckets.setdefault(cell, []).append(index)
-            checked = set()
             for cell, indexes in buckets.items():
                 for offset_x in (-1, 0, 1):
                     for offset_y in (-1, 0, 1):
@@ -871,10 +919,6 @@ class TrafficMixin:
                             for index_b in buckets.get(neighbour, ()):
                                 if index_a >= index_b:
                                     continue
-                                pair = (index_a, index_b)
-                                if pair in checked:
-                                    continue
-                                checked.add(pair)
                                 a, b = bodies[index_a], bodies[index_b]
                                 ax = self._body_value(a, "x_key")
                                 ay = self._body_value(a, "y_key")
@@ -896,6 +940,7 @@ class TrafficMixin:
                                 inverse_total = inverse_a + inverse_b
                                 if inverse_total <= 0.0:
                                     continue
+                                positions_changed = True
                                 move_a = overlap * inverse_a / inverse_total
                                 move_b = overlap * inverse_b / inverse_total
                                 self._set_body_value(a, "x_key", ax - nx * move_a)
@@ -920,6 +965,10 @@ class TrafficMixin:
                                     self._set_body_value(b, "vy_key", bvy)
                                 if a["player"] or b["player"]:
                                     player_bumped = True
+        if positions_changed:
+            rebuild_spatial = getattr(self, "rebuild_npc_spatial_index", None)
+            if rebuild_spatial is not None:
+                rebuild_spatial()
         if player_bumped and self.ship_collision_notice_timer <= 0.0:
             self.toast_message("Ships collide! The hulls glance apart and both vessels are knocked off course.", 2.4)
             self.ship_collision_notice_timer = 2.5

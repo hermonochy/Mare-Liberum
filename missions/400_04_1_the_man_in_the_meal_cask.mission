@@ -6,7 +6,7 @@ mission "The Man in the Meal Cask"
     passengers 1
     reward 0
     offer_at "sea"
-    offer_expression "at_sea and speed > 3 and time >= 7600 and jobs >= 6 and visits('Port Royal') >= 3 and visits('Tortuga') >= 3"
+    offer_expression "at_sea and time >= 7600 and jobs >= 6 and visits('Port Royal') >= 3 and visits('Tortuga') >= 3"
     speaker offer "Andrés Caldera"
     speaker visit "Andrés Caldera"
     speaker complete "Andrés Caldera"

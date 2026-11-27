@@ -431,7 +431,43 @@ class Game(
         if getattr(self, "_collision_land_cache_key", None) != key:
             self._collision_land_cache_key = key
             self._collision_land_cache = list(self.land) + [site.polygon for site in self.treasure_sites if site.revealed] + list(walls)
+            entries = [(polygon, polygon_bounds(polygon)) for polygon in self._collision_land_cache]
+            cell_size = 1000.0
+            grid = {}
+            for entry in entries:
+                min_x, min_y, max_x, max_y = entry[1]
+                for cell_x in range(math.floor(min_x / cell_size), math.floor(max_x / cell_size) + 1):
+                    for cell_y in range(math.floor(min_y / cell_size), math.floor(max_y / cell_size) + 1):
+                        grid.setdefault((cell_x, cell_y), []).append(entry)
+            self._collision_land_entries = entries
+            self._collision_land_entry_order = {id(entry[0]): index for index, entry in enumerate(entries)}
+            self._collision_land_grid = grid
+            self._collision_land_grid_size = cell_size
         return self._collision_land_cache
+
+    def collision_land_candidates(self, x, y, radius):
+        self.collision_land_polygons()
+        grid = getattr(self, "_collision_land_grid", {})
+        cell_size = getattr(self, "_collision_land_grid_size", 1000.0)
+        min_x = math.floor((x - radius) / cell_size)
+        max_x = math.floor((x + radius) / cell_size)
+        min_y = math.floor((y - radius) / cell_size)
+        max_y = math.floor((y + radius) / cell_size)
+        seen = set()
+        candidates = []
+        for cell_x in range(min_x, max_x + 1):
+            for cell_y in range(min_y, max_y + 1):
+                for entry in grid.get((cell_x, cell_y), ()):
+                    identity = id(entry[0])
+                    if identity not in seen:
+                        seen.add(identity)
+                        candidates.append(entry)
+        order = getattr(self, "_collision_land_entry_order", {})
+        candidates.sort(key=lambda entry: order.get(id(entry[0]), 0))
+        return candidates
+
+    def resolve_ship_land_collision(self, x, y, vx, vy, radius):
+        return resolve_land_collision(x, y, vx, vy, radius, self.collision_land_candidates(x, y, radius))
 
     def update_audio_frame(self, frame_dt):
         if getattr(self, "menu_mode", None) == "game_over":
@@ -477,6 +513,8 @@ class Game(
                 elif not auto_combat_slowdown:
                     self.combat_speed_override_timer = 0.0
                     self.simulation_speed = self.requested_simulation_speed
+        if not self.docked_port and not self.menu_mode and not self.conversation:
+            self.process_navigation_tasks()
         self.update_audio_frame(frame_dt)
 
     def run(self):

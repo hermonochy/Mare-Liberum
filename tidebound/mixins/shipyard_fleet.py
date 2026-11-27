@@ -459,7 +459,6 @@ class ShipyardFleetMixin:
             return
         nearby_pirates = [pirate for pirate in self.pirates if not pirate.dead and pirate.hull > 0 and not pirate.sinking and not pirate.retreating]
         fleet_count = len(self.fleet)
-        land_polygons = self.collision_land_polygons()
         target_load = {}
         for index, escort in enumerate(self.fleet):
             if escort.hull <= 0:
@@ -545,8 +544,8 @@ class ShipyardFleetMixin:
             escort.x += escort.vx * dt
             escort.y += escort.vy * dt
             escort_radius = SHIP_COLLISION_RADII.get(escort.ship_type, 21.0)
-            escort.x, escort.y, escort.vx, escort.vy, collided = resolve_land_collision(
-                escort.x, escort.y, escort.vx, escort.vy, escort_radius, land_polygons
+            escort.x, escort.y, escort.vx, escort.vy, collided = self.resolve_ship_land_collision(
+                escort.x, escort.y, escort.vx, escort.vy, escort_radius
             )
             if collided:
                 self.invalidate_navigation_route(escort)
