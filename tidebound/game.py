@@ -17,7 +17,19 @@ class Game(
 ):
     def _draw_loading_screen(self):
         width, height = self.screen.get_size()
-        self.screen.fill(SEA_COLOUR)
+        size = (width, height)
+        if getattr(self, "_loading_background_source", None) is not None:
+            if getattr(self, "_loading_background_size", None) != size:
+                self._loading_background_scaled = pygame.transform.smoothscale(self._loading_background_source, size)
+                self._loading_background_size = size
+            self.screen.blit(self._loading_background_scaled, (0, 0))
+            if getattr(self, "_loading_overlay_size", None) != size:
+                self._loading_overlay = pygame.Surface(size, pygame.SRCALPHA)
+                self._loading_overlay.fill((5, 20, 27, 112))
+                self._loading_overlay_size = size
+            self.screen.blit(self._loading_overlay, (0, 0))
+        else:
+            self.screen.fill(SEA_COLOUR)
         panel_width = min(760, max(300, width - 44))
         panel_height = min(286, max(220, height - 44))
         panel = pygame.Rect((width - panel_width) // 2, (height - panel_height) // 2,
@@ -66,6 +78,17 @@ class Game(
             self.screen = display_surface
         self.clock = getattr(self, "clock", None) or pygame.time.Clock()
         self.audio = getattr(self, "audio", None)
+        self._loading_background_source = None
+        self._loading_background_scaled = None
+        self._loading_background_size = None
+        self._loading_overlay = None
+        self._loading_overlay_size = None
+        loading_art = PROJECT_ROOT / "assets" / "loading_caribbean.jpg"
+        if loading_art.exists():
+            try:
+                self._loading_background_source = pygame.image.load(str(loading_art)).convert()
+            except pygame.error:
+                self._loading_background_source = None
         self.load_user_settings()
         self.apply_text_scale()
         self.running = True
