@@ -19,7 +19,7 @@ class AudioEngine:
         self.sounds = {}
         self.loop_channels = {}
         self.loop_targets = {}
-        self.loop_base_targets = {}
+        self.loop_base_targets = {"wind_at_sea": 0.19, "rolling_waves": 0.21}
         self.effects_volume = 1.0
         self.ambience_volume = 1.0
         self._sail_timer = random.uniform(*AUDIO_INITIAL_SAIL_INTERVAL)
@@ -37,8 +37,6 @@ class AudioEngine:
                 path = directory / f"{name}.wav"
                 if path.is_file():
                     self.sounds[name] = pygame.mixer.Sound(str(path))
-            self._start_loop("wind_at_sea", 0.19)
-            self._start_loop("rolling_waves", 0.21)
         except Exception:
             # Sound hardware, codecs, and mixer availability vary between systems.
             # The game remains fully playable without an audio device.
@@ -56,22 +54,19 @@ class AudioEngine:
             self.loop_targets[name] = effective
             channel = self.loop_channels.get(name)
             if channel:
-                if effective <= 0.003:
-                    channel.set_volume(0.0)
-                else:
-                    if not channel.get_busy() and name in self.sounds:
-                        channel.play(self.sounds[name], loops=-1, fade_ms=400)
-                    channel.set_volume(effective)
+                channel.set_volume(effective)
+                if effective > 0.003 and not channel.get_busy() and name in self.sounds:
+                    channel.play(self.sounds[name], loops=-1, fade_ms=400)
 
     def _start_loop(self, name, volume):
         if not self.enabled or name not in self.loop_channels or name not in self.sounds:
             return
         channel = self.loop_channels[name]
-        if not channel.get_busy():
-            channel.play(self.sounds[name], loops=-1, fade_ms=700)
         base = max(0.0, min(1.0, volume))
         effective = base * self.ambience_volume
         channel.set_volume(effective)
+        if effective > 0.003 and not channel.get_busy():
+            channel.play(self.sounds[name], loops=-1, fade_ms=700)
         self.loop_base_targets[name] = base
         self.loop_targets[name] = effective
 
@@ -88,9 +83,9 @@ class AudioEngine:
             # envelope cannot silence an ambience that has become audible again.
             if previous <= 0.003 and channel.get_busy():
                 channel.stop()
+            channel.set_volume(volume)
             if not channel.get_busy() and name in self.sounds:
                 channel.play(self.sounds[name], loops=-1, fade_ms=700)
-            channel.set_volume(volume)
         elif previous > 0.003 and channel.get_busy():
             channel.fadeout(900)
         self.loop_targets[name] = volume
