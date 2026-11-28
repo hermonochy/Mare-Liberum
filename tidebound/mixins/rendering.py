@@ -60,7 +60,6 @@ class RenderingMixin:
                 pygame.draw.line(self.screen, color, (sx, sy), (ex, ey), line_width)
 
     def draw_islands(self):
-        visible_sites = [site for site in self.treasure_sites if site.revealed]
         width, height = self.screen.get_size()
         margin_x = 100.0 / max(0.1, self.camera_zoom)
         margin_y = 100.0 / max(0.1, self.camera_zoom)
@@ -68,7 +67,7 @@ class RenderingMixin:
         view_right = self.camera_x + width / (2.0 * self.camera_zoom) + margin_x
         view_top = self.camera_y - height / (2.0 * self.camera_zoom) - margin_y
         view_bottom = self.camera_y + height / (2.0 * self.camera_zoom) + margin_y
-        for island_index, polygon in enumerate(self.land):
+        for polygon in self.land:
             min_x, min_y, max_x, max_y = polygon_bounds(polygon)
             if max_x < view_left or min_x > view_right or max_y < view_top or min_y > view_bottom:
                 continue
@@ -83,11 +82,24 @@ class RenderingMixin:
                            center_y + (y - center_y) * 0.73) for x, y in polygon]
             pygame.draw.polygon(self.screen, (47, 99, 67), self.polygon_to_screen(inner_deep))
             pygame.draw.lines(self.screen, (222, 202, 148), True, points, max(1, int(2 * self.camera_zoom)))
-            if self.camera_zoom >= 0.55:
-                for site in visible_sites:
-                    if site.island_index == island_index:
-                        sx, sy = self.world_to_screen(site.chest_x, site.chest_y)
-                        pygame.draw.circle(self.screen, (225, 186, 91), (sx, sy), max(2, int(4 * self.camera_zoom)))
+        for site in self.treasure_sites:
+            if not site.revealed:
+                continue
+            polygon = site.polygon
+            min_x, min_y, max_x, max_y = polygon_bounds(polygon)
+            if max_x < view_left or min_x > view_right or max_y < view_top or min_y > view_bottom:
+                continue
+            points = self.polygon_to_screen(polygon)
+            center_x = sum(x for x, _ in polygon) / len(polygon)
+            center_y = sum(y for _, y in polygon) / len(polygon)
+            pygame.draw.polygon(self.screen, (199, 178, 122), points)
+            inner = [(center_x + (x - center_x) * 0.91,
+                      center_y + (y - center_y) * 0.91) for x, y in polygon]
+            pygame.draw.polygon(self.screen, (54, 115, 73), self.polygon_to_screen(inner))
+            inner_deep = [(center_x + (x - center_x) * 0.73,
+                           center_y + (y - center_y) * 0.73) for x, y in polygon]
+            pygame.draw.polygon(self.screen, (47, 99, 67), self.polygon_to_screen(inner_deep))
+            pygame.draw.lines(self.screen, (222, 202, 148), True, points, max(1, int(2 * self.camera_zoom)))
         for island in getattr(self, "dynamic_islands", []):
             if not island.get("revealed", True):
                 continue
@@ -134,6 +146,12 @@ class RenderingMixin:
                 roof = [(int(cx + (x - cx) * 0.88), int(cy + (y - cy) * 0.88)) for x, y in footprint]
                 pygame.draw.polygon(self.screen, building["roof"], roof)
                 pygame.draw.lines(self.screen, (67, 56, 43), True, footprint, max(1, int(self.camera_zoom)))
+                for mark in building.get("damage_marks", []):
+                    mx, my = self.world_to_screen(mark["x"], mark["y"])
+                    crack_angle = float(mark.get("angle", 0.0))
+                    dx, dy = math.cos(crack_angle), math.sin(crack_angle)
+                    pygame.draw.line(self.screen, (48, 39, 31), (mx - int(5 * dx), my - int(5 * dy)), (mx + int(6 * dx), my + int(6 * dy)), max(1, int(self.camera_zoom)))
+                    pygame.draw.line(self.screen, (48, 39, 31), (mx, my), (mx + int(4 * dy), my - int(4 * dx)), max(1, int(self.camera_zoom)))
                 if self.camera_zoom >= 0.72:
                     door_x = int((footprint[0][0] + footprint[3][0]) * 0.5)
                     door_y = int((footprint[0][1] + footprint[3][1]) * 0.5)
@@ -662,6 +680,35 @@ class RenderingMixin:
             pygame.draw.circle(cloud, (205, 203, 191, int(alpha * 0.68)), (center[0] - radius // 2, center[1] + radius // 4), max(2, int(radius * 0.48)))
             self.screen.blit(cloud, (sx - center[0], sy - center[1]))
 
+    def draw_cannon_impacts(self):
+        for mark in getattr(self, "ground_damage_marks", []):
+            if not self.world_point_visible(mark["x"], mark["y"], 35.0):
+                continue
+            sx, sy = self.world_to_screen(mark["x"], mark["y"])
+            radius = max(1, int(mark["size"] * self.camera_zoom))
+            pygame.draw.circle(self.screen, (75, 67, 53), (sx, sy), radius, max(1, int(self.camera_zoom)))
+            pygame.draw.circle(self.screen, (154, 133, 101), (sx, sy), max(1, radius // 2), 1)
+        for impact in getattr(self, "cannon_impacts", []):
+            if not self.world_point_visible(impact["x"], impact["y"], 70.0):
+                continue
+            sx, sy = self.world_to_screen(impact["x"], impact["y"])
+            ratio = max(0.0, min(1.0, impact["life"] / max(0.01, impact["max_life"])))
+            radius = max(2, int(impact["radius"] * self.camera_zoom))
+            alpha = int(220 * ratio)
+            if impact["kind"] == "ship":
+                pygame.draw.circle(self.screen, (235, 211, 158), (sx, sy), radius, max(1, int(2 * self.camera_zoom)))
+                for angle in (0.0, 1.25, 2.5, 3.75, 5.0):
+                    ex = sx + int(math.cos(angle) * radius * 1.35)
+                    ey = sy + int(math.sin(angle) * radius * 1.35)
+                    pygame.draw.line(self.screen, (222, 194, 139), (sx, sy), (ex, ey), max(1, int(2 * self.camera_zoom)))
+            else:
+                pygame.draw.circle(self.screen, (104, 91, 69), (sx, sy), radius, max(1, int(2 * self.camera_zoom)))
+                pygame.draw.circle(self.screen, (211, 190, 145), (sx, sy), max(2, int(radius * 0.48)), max(1, int(self.camera_zoom)))
+                for angle in (0.4, 1.8, 3.2, 4.7):
+                    ex = sx + int(math.cos(angle) * radius * 1.5)
+                    ey = sy + int(math.sin(angle) * radius * 1.5)
+                    pygame.draw.line(self.screen, (190, 166, 122), (sx, sy), (ex, ey), max(1, int(self.camera_zoom)))
+
     def draw_cannonballs(self):
         for ball in self.projectiles:
             if not self.world_point_visible(ball.x, ball.y, 40.0):
@@ -872,6 +919,7 @@ class RenderingMixin:
         self.draw_floating_debris()
         self.draw_cannon_smoke()
         self.draw_cannonballs()
+        self.draw_cannon_impacts()
         self.draw_weather_effects()
 
     def draw_navigation_compass(self):
