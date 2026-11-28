@@ -1035,3 +1035,4 @@ class VesselsMixin:
         self.update_fleet(dt)
         if not self.player_sinking_active and not self.player_lost:
             self.update_treasure_discovery()
+            self.update_shipwreck_discovery()

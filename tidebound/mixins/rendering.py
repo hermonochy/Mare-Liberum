@@ -249,33 +249,59 @@ class RenderingMixin:
 
 
     def draw_shipwrecks(self):
-        """Draw discovered wreck silhouettes as debris embedded in the sea."""
         for site in getattr(self, "shipwrecks", []):
-            if not site.discovered or not self.world_point_visible(site.x, site.y, 120.0):
+            if not self.world_point_visible(site.x, site.y, 160.0):
                 continue
             sx, sy = self.world_to_screen(site.x, site.y)
-            if sx < -90 or sx > self.screen.get_width() + 90 or sy < -70 or sy > self.screen.get_height() + 70:
+            if sx < -110 or sx > self.screen.get_width() + 110 or sy < -90 or sy > self.screen.get_height() + 90:
                 continue
+            zoom = self.camera_zoom
             angle = math.radians(site.heading)
             cos_a, sin_a = math.cos(angle), math.sin(angle)
-            hull_local = [(-25, -7), (-17, -13), (20, -10), (14, -2), (22, 7), (-14, 11), (-24, 3)]
-            hull_points = []
-            for lx, ly in hull_local:
-                hull_points.append((int(sx + (lx * cos_a - ly * sin_a) * self.camera_zoom),
-                                    int(sy + (lx * sin_a + ly * cos_a) * self.camera_zoom)))
-            hull_color = (67, 48, 34) if not site.fully_salvaged else (89, 75, 60)
+            hull_local = [(-42, -9), (-31, -17), (23, -15), (40, -5), (31, 10), (-25, 15), (-43, 3)]
+            hull_points = [
+                (int(sx + (lx * cos_a - ly * sin_a) * zoom),
+                 int(sy + (lx * sin_a + ly * cos_a) * zoom))
+                for lx, ly in hull_local
+            ]
+            if site.discovered:
+                hull_color = (57, 43, 31) if not site.fully_salvaged else (91, 78, 62)
+                outline_color = (190, 145, 83)
+                timber_color = (137, 99, 59)
+                foam_color = (182, 204, 190)
+            else:
+                hull_color = (77, 83, 72)
+                outline_color = (163, 166, 143)
+                timber_color = (139, 146, 126)
+                foam_color = (133, 172, 174)
+            pygame.draw.ellipse(self.screen, (foam_color[0], foam_color[1], foam_color[2]),
+                                (int(sx - 45 * zoom), int(sy - 19 * zoom),
+                                 max(2, int(90 * zoom)), max(2, int(38 * zoom))),
+                                max(1, int(2 * zoom)))
             pygame.draw.polygon(self.screen, hull_color, hull_points)
-            pygame.draw.lines(self.screen, (153, 113, 68), True, hull_points, max(1, int(2 * self.camera_zoom)))
-            mast_a = (sx + int(-9 * cos_a * self.camera_zoom), sy + int(-9 * sin_a * self.camera_zoom))
-            mast_b = (sx + int(27 * cos_a * self.camera_zoom), sy + int(27 * sin_a * self.camera_zoom))
-            pygame.draw.line(self.screen, (91, 65, 42), mast_a, mast_b, max(1, int(3 * self.camera_zoom)))
-            for offset in (-15, 4, 17):
-                px = sx + int((offset * cos_a - 13 * sin_a) * self.camera_zoom)
-                py = sy + int((offset * sin_a + 13 * cos_a) * self.camera_zoom)
-                pygame.draw.line(self.screen, (133, 99, 62), (px - 4, py - 3), (px + 5, py + 4), max(1, int(2 * self.camera_zoom)))
-            if self.camera_zoom >= 0.64:
+            pygame.draw.lines(self.screen, outline_color, True, hull_points, max(1, int(2 * zoom)))
+            mast_start = (sx + int(-14 * cos_a * zoom), sy + int(-12 * sin_a * zoom))
+            mast_break = (sx + int(8 * cos_a * zoom - 18 * sin_a * zoom),
+                          sy + int(8 * sin_a * zoom + 18 * cos_a * zoom))
+            mast_end = (sx + int(42 * cos_a * zoom - 6 * sin_a * zoom),
+                        sy + int(42 * sin_a * zoom + 6 * cos_a * zoom))
+            pygame.draw.line(self.screen, timber_color, mast_start, mast_break, max(1, int(4 * zoom)))
+            pygame.draw.line(self.screen, timber_color, mast_break, mast_end, max(1, int(3 * zoom)))
+            for offset, side in ((-28, -1), (-2, 1), (24, -1)):
+                plank_start = (int(sx + (offset * cos_a - side * 18 * sin_a) * zoom),
+                               int(sy + (offset * sin_a + side * 18 * cos_a) * zoom))
+                plank_end = (int(sx + ((offset + 17) * cos_a - side * 13 * sin_a) * zoom),
+                             int(sy + ((offset + 17) * sin_a + side * 13 * cos_a) * zoom))
+                pygame.draw.line(self.screen, timber_color, plank_start, plank_end, max(1, int(3 * zoom)))
+            for wave_offset in (-23, 22):
+                wave_y = int(sy + wave_offset * zoom)
+                pygame.draw.arc(self.screen, foam_color,
+                                (int(sx - 51 * zoom), wave_y - max(2, int(8 * zoom)),
+                                 max(2, int(102 * zoom)), max(2, int(16 * zoom))),
+                                math.pi * 0.08, math.pi * 0.92, max(1, int(2 * zoom)))
+            if site.discovered and zoom >= 0.52:
                 label_text = "SALVAGED WRECK" if site.fully_salvaged else "SHIPWRECK"
-                self.draw_world_label(label_text, (sx, sy - max(23, int(31 * self.camera_zoom))), self.tiny_font,
+                self.draw_world_label(label_text, (sx, sy - max(25, int(39 * zoom))), self.tiny_font,
                                       (248, 222, 174), (43, 35, 27), max_width=145)
 
 

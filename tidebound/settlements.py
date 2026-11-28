@@ -145,6 +145,37 @@ def _road_candidate(roads, rng, polygon, scale=1.0):
     return point, math.atan2(dy, dx)
 
 
+
+
+def _town_center_candidates(center, along, across, polygon, coastal_setback, occupied_towns, radius):
+    offsets = [(0, 0)]
+    step_size = max(180.0, radius * 0.34)
+    for ring in range(1, 9):
+        ring_offsets = []
+        for along_steps in range(-ring, ring + 1):
+            for across_steps in range(-ring, ring + 1):
+                if max(abs(along_steps), abs(across_steps)) != ring:
+                    continue
+                distance_sq = along_steps * along_steps + across_steps * across_steps
+                ring_offsets.append((distance_sq, along_steps, across_steps))
+        ring_offsets.sort()
+        for _, along_steps, across_steps in ring_offsets:
+            offsets.append((along_steps * step_size, across_steps * step_size))
+    for along_offset, across_offset in offsets:
+        candidate = (
+            center[0] + along[0] * along_offset + across[0] * across_offset,
+            center[1] + along[1] * along_offset + across[1] * across_offset,
+        )
+        if not point_in_polygon(candidate, polygon):
+            continue
+        if nearest_polygon_edge(candidate[0], candidate[1], polygon)[1] < coastal_setback:
+            continue
+        if any(math.hypot(candidate[0] - town[0], candidate[1] - town[1]) < radius + town[2] + 48.0
+               for town in occupied_towns):
+            continue
+        return candidate
+    return center
+
 def build_port_settlements(ports, land_polygons, seed=71931):
     settlements = {}
     if not land_polygons:
@@ -161,6 +192,7 @@ def build_port_settlements(ports, land_polygons, seed=71931):
         ports_by_island.setdefault(island_index, []).append(port)
 
     occupied_by_island = {}
+    occupied_towns = []
     for port_index, port in enumerate(ports):
         island_index = port_islands[port.name]
         polygon = land_polygons[island_index]
@@ -186,6 +218,10 @@ def build_port_settlements(ports, land_polygons, seed=71931):
         if not point_in_polygon(center, polygon):
             center = centroid
         coastal_setback = max(46.0, min(96.0, island_scale * 0.07))
+        town_radius = max(span, town_depth) * 0.51
+        center = _town_center_candidates(center, along, across, polygon, coastal_setback,
+                                         occupied_towns, town_radius)
+        occupied_towns.append((center[0], center[1], town_radius))
 
         road_start = (port.shore_x + along[0] * 14.0, port.shore_y + along[1] * 14.0)
         main_road = _road_curve(road_start, center, across, rng, polygon, 0.72)

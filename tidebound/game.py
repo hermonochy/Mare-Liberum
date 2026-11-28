@@ -380,11 +380,30 @@ class Game(
     def port_coast_point(polygon, cx, cy, bearing_degrees):
         angle = math.radians(bearing_degrees)
         dx, dy = math.cos(angle), math.sin(angle)
-        shore_x, shore_y = max(
-            polygon,
-            key=lambda point: (point[0] - cx) * dx + (point[1] - cy) * dy,
-        )
-        return shore_x, shore_y, dx, dy
+        nearest_distance = None
+        shoreline = None
+        for index, (edge_x, edge_y) in enumerate(polygon):
+            next_x, next_y = polygon[(index + 1) % len(polygon)]
+            edge_dx = next_x - edge_x
+            edge_dy = next_y - edge_y
+            denominator = dx * edge_dy - dy * edge_dx
+            if abs(denominator) < 1e-9:
+                continue
+            offset_x = edge_x - cx
+            offset_y = edge_y - cy
+            distance = (offset_x * edge_dy - offset_y * edge_dx) / denominator
+            edge_amount = (offset_x * dy - offset_y * dx) / denominator
+            if distance < 0.0 or edge_amount < -1e-8 or edge_amount > 1.0 + 1e-8:
+                continue
+            if nearest_distance is None or distance < nearest_distance:
+                nearest_distance = distance
+                shoreline = (cx + dx * distance, cy + dy * distance)
+        if shoreline is None:
+            shoreline = max(
+                polygon,
+                key=lambda point: (point[0] - cx) * dx + (point[1] - cy) * dy,
+            )
+        return shoreline[0], shoreline[1], dx, dy
 
     def add_regional_islands_and_ports(self):
         """Create a varied archipelago: giant, medium and substantial single-port islands."""

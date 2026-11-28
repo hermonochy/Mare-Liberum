@@ -49,7 +49,7 @@ class ShipwreckMixin:
             if site.discovered:
                 continue
             distance = math.hypot(self.ship_x - site.x, self.ship_y - site.y)
-            if distance <= 1150.0:
+            if distance <= 1850.0:
                 site.discovered = True
                 self.add_journal(f"The crew spotted {site.name}, {site.age_description[0].lower() + site.age_description[1:]}.")
                 self.toast_message(f"WRECK SIGHTED: {site.name}. Close carefully and press R to investigate.", 5.0)
