@@ -37,7 +37,7 @@ class RenderingMixin:
         return None
 
     def draw_ocean(self):
-        self.screen.fill((22, 86, 112))
+        self.screen.fill(SEA_COLOUR)
         width, height = self.screen.get_size()
         visible_w = width / self.camera_zoom / 2 + 70
         visible_h = height / self.camera_zoom / 2 + 70
@@ -647,85 +647,118 @@ class RenderingMixin:
             trail = self.world_to_screen(ball.x - ball.vx * 0.025, ball.y - ball.vy * 0.025)
             pygame.draw.line(self.screen, (184, 177, 151), trail, pos, max(1, radius // 2))
 
-    def draw_player_wake(self):
-        samples = getattr(self, "player_wake_samples", None)
-        if samples is None:
-            samples = []
-            self.player_wake_samples = samples
+    def draw_vessel_wakes(self):
         try:
-            frame_dt = max(0.0, min(0.10, self.clock.get_time() / 1000.0))
+            real_dt = max(0.0, min(0.10, self.clock.get_time() / 1000.0))
         except (AttributeError, TypeError, ValueError):
-            frame_dt = 1.0 / 60.0
+            real_dt = 1.0 / 60.0
+        simulation_dt = max(0.0, float(getattr(self, "_wake_simulation_dt", 0.0)))
+        self._wake_simulation_dt = 0.0
+        age_dt = simulation_dt if simulation_dt > 0.0 else real_dt
         lifetime = 1.45
-        if frame_dt > 0.0:
-            samples[:] = [(x, y, heading, age + frame_dt, strength)
-                          for x, y, heading, age, strength in samples
-                          if age + frame_dt < lifetime]
-        can_emit = not self.docked_port and not self.player_sinking_active and not self.player_lost
-        speed = math.hypot(self.ship_vx, self.ship_vy) if can_emit else 0.0
-        if speed > 12.0:
-            direction = math.atan2(self.ship_vy, self.ship_vx)
-            stern_distance = SHIP_CLASSES.get(self.current_ship, SHIP_CLASSES["Sloop"]).get("length", 90.0) * 0.46
-            stern_x = self.ship_x - math.cos(direction) * stern_distance
-            stern_y = self.ship_y - math.sin(direction) * stern_distance
-            previous = getattr(self, "_player_wake_last_stern", None)
-            if previous is not None:
-                dx = stern_x - previous[0]
-                dy = stern_y - previous[1]
-                distance = math.hypot(dx, dy)
-                if distance > 520.0:
-                    samples.clear()
-                elif distance > 0.08:
-                    steps = max(1, min(10, int(math.ceil(distance / 22.0))))
-                    max_speed = max(80.0, SHIP_CLASSES.get(self.current_ship, SHIP_CLASSES["Sloop"]).get("speed", 180.0))
-                    strength = min(1.0, max(0.24, speed / (max_speed * 0.78)))
-                    heading = math.degrees(direction)
-                    for step in range(1, steps + 1):
-                        fraction = step / steps
-                        sample = (previous[0] + dx * fraction, previous[1] + dy * fraction,
-                                  heading, 0.0, strength)
-                        samples.append(sample)
-            self._player_wake_last_stern = (stern_x, stern_y)
-        else:
-            self._player_wake_last_stern = None
-        if len(samples) > 92:
-            del samples[:-92]
-        if len(samples) < 2:
-            return
-        zoom = max(0.1, self.camera_zoom)
+        states = getattr(self, "_vessel_wake_states", None)
+        if states is None:
+            states = {}
+            self._vessel_wake_states = states
+        vessels = [("player", self.ship_x, self.ship_y, self.ship_vx, self.ship_vy,
+                    self.current_ship, not self.docked_port and not self.player_sinking_active and not self.player_lost)]
+        for group_name, group in (("fleet", self.fleet), ("traffic", self.traffic_ships), ("pirates", self.pirates)):
+            for vessel in group:
+                sinking = bool(getattr(vessel, "sinking", False))
+                alive = getattr(vessel, "hull", 1) > 0 and not getattr(vessel, "dead", False)
+                can_emit = alive and not sinking
+                if group_name == "traffic":
+                    can_emit = can_emit and not getattr(vessel, "berth_port", "")
+                vessels.append((group_name, vessel.x, vessel.y, vessel.vx, vessel.vy,
+                                vessel.ship_type, can_emit, vessel))
         wake_surface = getattr(self, "_wake_overlay", None)
         if wake_surface is None or wake_surface.get_size() != self.screen.get_size():
             self._wake_overlay = pygame.Surface(self.screen.get_size(), pygame.SRCALPHA)
             wake_surface = self._wake_overlay
         wake_surface.fill((0, 0, 0, 0))
-        for x, y, heading, age, strength in samples:
-            fade = max(0.0, 1.0 - age / lifetime) * strength
-            if fade < 0.035:
+        active_keys = set()
+        for vessel_data in vessels:
+            if len(vessel_data) == 7:
+                group_name, x, y, vx, vy, ship_type, can_emit = vessel_data
+                vessel = None
+            else:
+                group_name, x, y, vx, vy, ship_type, can_emit, vessel = vessel_data
+            key = (group_name, id(vessel) if vessel is not None else 0)
+            active_keys.add(key)
+            state = states.setdefault(key, {"samples": [], "last_stern": None})
+            samples = state["samples"]
+            if age_dt > 0.0:
+                samples[:] = [(sx, sy, heading, age + age_dt, strength)
+                              for sx, sy, heading, age, strength in samples
+                              if age + age_dt < lifetime]
+            if can_emit:
+                speed = math.hypot(vx, vy)
+            else:
+                speed = 0.0
+            visible = self.world_point_visible(x, y, 650.0)
+            if speed > 12.0 and visible:
+                direction = math.atan2(vy, vx)
+                ship_data = SHIP_CLASSES.get(ship_type, SHIP_CLASSES["Sloop"])
+                stern_distance = ship_data.get("length", 90.0) * 0.46
+                stern_x = x - math.cos(direction) * stern_distance
+                stern_y = y - math.sin(direction) * stern_distance
+                previous = state["last_stern"]
+                if previous is not None:
+                    dx = stern_x - previous[0]
+                    dy = stern_y - previous[1]
+                    distance = math.hypot(dx, dy)
+                    if distance > 520.0:
+                        samples.clear()
+                    elif distance > 0.08:
+                        steps = max(1, min(24, int(math.ceil(distance / 22.0))))
+                        max_speed = max(80.0, ship_data.get("speed", 180.0))
+                        strength = min(1.0, max(0.24, speed / (max_speed * 0.78)))
+                        heading = math.degrees(direction)
+                        for step in range(1, steps + 1):
+                            fraction = step / steps
+                            samples.append((previous[0] + dx * fraction,
+                                            previous[1] + dy * fraction,
+                                            heading, age_dt * (1.0 - fraction), strength))
+                state["last_stern"] = (stern_x, stern_y)
+            else:
+                state["last_stern"] = None
+            if len(samples) > 92:
+                del samples[:-92]
+            if not samples:
                 continue
-            sx, sy = self.world_to_screen(x, y)
-            angle = math.radians(heading)
-            width_world = (18.0 + age * 38.0) * (0.6 + strength * 0.55)
-            length_world = 28.0 + age * 24.0
-            radius_x = max(2.0, width_world * zoom)
-            radius_y = max(2.0, length_world * zoom * 0.42)
-            if sx + radius_y < 0 or sx - radius_y > wake_surface.get_width() or sy + radius_y < 0 or sy - radius_y > wake_surface.get_height():
-                continue
-            alpha = int(8 + 15 * fade)
-            angle = math.radians(heading)
-            forward_x, forward_y = math.cos(angle), math.sin(angle)
-            side_x, side_y = -forward_y, forward_x
-            shape = []
-            inner_shape = []
-            for point_index in range(14):
-                theta = math.tau * point_index / 14.0
-                along = math.cos(theta) * radius_y
-                across = math.sin(theta) * radius_x
-                shape.append((int(sx + forward_x * along + side_x * across),
-                              int(sy + forward_y * along + side_y * across)))
-                inner_shape.append((int(sx + forward_x * along * 0.76 + side_x * across * 0.70),
-                                    int(sy + forward_y * along * 0.76 + side_y * across * 0.70)))
-            pygame.draw.polygon(wake_surface, (119, 170, 178, alpha), shape)
-            pygame.draw.polygon(wake_surface, (143, 187, 188, max(3, alpha // 2)), inner_shape)
+            zoom = max(0.1, self.camera_zoom)
+            for sx_world, sy_world, heading, age, strength in samples:
+                fade = max(0.0, 1.0 - age / lifetime) * strength
+                if fade < 0.035:
+                    continue
+                sx, sy = self.world_to_screen(sx_world, sy_world)
+                width_world = (18.0 + age * 38.0) * (0.6 + strength * 0.55)
+                length_world = 28.0 + age * 24.0
+                radius_x = max(2.0, width_world * zoom)
+                radius_y = max(2.0, length_world * zoom * 0.42)
+                reach = radius_x + radius_y
+                if (sx + reach < 0 or sx - reach > wake_surface.get_width()
+                        or sy + reach < 0 or sy - reach > wake_surface.get_height()):
+                    continue
+                alpha = int(8 + 15 * fade)
+                angle = math.radians(heading)
+                forward_x, forward_y = math.cos(angle), math.sin(angle)
+                side_x, side_y = -forward_y, forward_x
+                shape = []
+                inner_shape = []
+                for point_index in range(14):
+                    theta = math.tau * point_index / 14.0
+                    along = math.cos(theta) * radius_y
+                    across = math.sin(theta) * radius_x
+                    shape.append((int(sx + forward_x * along + side_x * across),
+                                  int(sy + forward_y * along + side_y * across)))
+                    inner_shape.append((int(sx + forward_x * along * 0.76 + side_x * across * 0.70),
+                                        int(sy + forward_y * along * 0.76 + side_y * across * 0.70)))
+                pygame.draw.polygon(wake_surface, (119, 170, 178, alpha), shape)
+                pygame.draw.polygon(wake_surface, (143, 187, 188, max(3, alpha // 2)), inner_shape)
+        for stale_key in tuple(states):
+            if stale_key not in active_keys:
+                del states[stale_key]
         self.screen.blit(wake_surface, (0, 0))
 
     def draw_world(self):
@@ -741,6 +774,7 @@ class RenderingMixin:
         for port in self.ports:
             self.draw_port(port)
         self.draw_mission_waypoint()
+        self.draw_vessel_wakes()
         for escort in self.fleet:
             if (escort.hull > 0 or getattr(escort, "sinking", False)) and self.world_point_visible(escort.x, escort.y, 240.0):
                 progress = min(1.0, escort.sink_elapsed / NPC_SINK_DURATION) if getattr(escort, "sinking", False) else 0.0
@@ -792,7 +826,6 @@ class RenderingMixin:
                     label_color = (255, 191, 113) if pirate.objective_target else (255, 224, 185)
                     self.draw_world_label(pirate.name, label_pos, self.tiny_font, label_color,
                                           (37, 28, 24), max_width=190)
-        self.draw_player_wake()
         if self.player_sinking_active:
             self.draw_ship(self.ship_x, self.ship_y, self.ship_heading, True, self.player_hull, self.player_max_hull,
                            rowing=False, ship_type=self.current_ship,

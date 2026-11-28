@@ -17,7 +17,7 @@ class Game(
 ):
     def _draw_loading_screen(self):
         width, height = self.screen.get_size()
-        self.screen.fill((22, 86, 112))
+        self.screen.fill(SEA_COLOUR)
         panel_width = min(760, max(300, width - 44))
         panel_height = min(286, max(220, height - 44))
         panel = pygame.Rect((width - panel_width) // 2, (height - panel_height) // 2,
@@ -555,8 +555,10 @@ class Game(
 
     def advance_simulation(self, frame_dt):
         frame_dt = max(0.0, float(frame_dt))
+        simulation_elapsed = 0.0
         if self.menu_mode == "game_over":
             self.update(frame_dt)
+            simulation_elapsed += frame_dt
         elif (
             not self.menu_mode
             and not getattr(self, "save_dialog_open", False)
@@ -586,6 +588,7 @@ class Game(
                 max_step = GAME_FRAME_TIME_LIMIT * min(4.0, math.sqrt(active_speed))
                 simulation_step = min(remaining_real * active_speed, max_step)
                 self.update(simulation_step)
+                simulation_elapsed += simulation_step
                 consumed_real = simulation_step / active_speed
                 remaining_real = max(0.0, remaining_real - consumed_real)
                 if auto_combat_slowdown and self.player_under_attack():
@@ -597,6 +600,7 @@ class Game(
                 elif not auto_combat_slowdown:
                     self.combat_speed_override_timer = 0.0
                     self.simulation_speed = self.requested_simulation_speed
+        self._wake_simulation_dt = simulation_elapsed
         if not self.docked_port and not self.menu_mode and not self.conversation:
             self.process_navigation_tasks()
         self.update_audio_frame(frame_dt)
