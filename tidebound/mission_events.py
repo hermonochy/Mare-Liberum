@@ -390,7 +390,7 @@ def load_mission_events(directory):
         if complete_flag:
             on_complete.append({"type": "set_flag", "key": complete_flag, "value": True})
             on_repelled.append({"type": "set_flag", "key": complete_flag, "value": True})
-        if mission.reward:
+        if mission.reward and not getattr(mission, "script_reward_mode", False):
             on_complete.append({"type": "give_gold", "amount": mission.reward})
         if data.get("complete_text"):
             on_complete.append({"type": "journal", "text": data["complete_text"]})

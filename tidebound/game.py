@@ -257,6 +257,8 @@ class Game(
             self.mission_fleet_spawned = False
             self.mission_result_title = ""
             self.mission_result_reward = 0
+            self.mission_script_reward_mission_id = None
+            self.mission_script_reward_total = 0
             self.mission_result_timer = 0.0
             self.mission_result_open = False
             self.initialise_mission_events()

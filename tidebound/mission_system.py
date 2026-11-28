@@ -91,6 +91,7 @@ class Mission:
     mission_kind: str = "voyage"
     directives: dict = field(default_factory=dict)
     objective_target: str = ""
+    script_reward_mode: bool = False
 
 
 class MissionParser:
@@ -344,6 +345,7 @@ class MissionParser:
                     self.index += 1
                 sections[event] = self.parse_nodes(body)
         from .mission_expression import MissionExpression
+        script_reward_mode = any(self.nodes_contain_reward(nodes) for nodes in sections.values())
         for condition_expression in (offer_expression, fail_expression, start_expression, complete_expression, show_expression, display_expression, accept_expression):
             if condition_expression:
                 try:
@@ -391,7 +393,20 @@ class MissionParser:
             mission_kind=mission_kind,
             directives=directives,
             objective_target=objective_target,
+            script_reward_mode=script_reward_mode,
         )
+
+    @staticmethod
+    def nodes_contain_reward(nodes):
+        for node in nodes:
+            if isinstance(node, CommandNode) and node.command == "reward":
+                return True
+            if isinstance(node, LabelNode) and MissionParser.nodes_contain_reward(node.children):
+                return True
+            if isinstance(node, ChoiceNode):
+                if any(MissionParser.nodes_contain_reward(option.actions) for option in node.options):
+                    return True
+        return False
 
     @staticmethod
     def parse_event_action(text):
@@ -553,6 +568,15 @@ class MissionParser:
                 nodes.append(CommandNode("mission_offer", self.quoted(text)))
             elif text.startswith("log "):
                 nodes.append(CommandNode("log", self.quoted(text)))
+            elif text.startswith("reward "):
+                payload = text.partition(" ")[2].strip()
+                try:
+                    amount = int(payload)
+                except ValueError as error:
+                    raise ValueError(f"Mission reward must be a whole number: {text}") from error
+                if amount < 0:
+                    raise ValueError(f"Mission reward cannot be negative: {text}")
+                nodes.append(CommandNode("reward", str(amount)))
             elif text.startswith(("purchase_unique ", "inspect_scam ", "learn_secret ")):
                 command, _, payload = text.partition(" ")
                 nodes.append(CommandNode(command, self.quoted(payload)))

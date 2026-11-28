@@ -118,6 +118,10 @@ class Conversation:
             amount = int(float(node.value.strip() or 0))
             self.game.gold = max(0, self.game.gold + amount)
             return False
+        if node.command == "reward":
+            amount = int(node.value.strip() or 0)
+            self.game.award_mission_script_reward(self.mission, amount)
+            return False
         if node.command == "adjust_relation":
             parts = shlex.split(node.value)
             if len(parts) >= 2:

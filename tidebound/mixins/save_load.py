@@ -162,6 +162,8 @@ class SaveLoadMixin:
                 "mission_completion_started": self.mission_completion_started,
                 "mission_result_title": self.mission_result_title,
                 "mission_result_reward": self.mission_result_reward,
+                "mission_script_reward_mission_id": getattr(self, "mission_script_reward_mission_id", None),
+                "mission_script_reward_total": int(getattr(self, "mission_script_reward_total", 0)),
                 "mission_deadline_remaining": float(getattr(self, "mission_deadline_remaining", 0.0)),
                 "mission_event_states": getattr(self, "mission_event_states", {}),
                 "ambient_mission_states": getattr(self, "ambient_mission_states", {}),
@@ -317,6 +319,9 @@ class SaveLoadMixin:
         self.mission_completion_started = bool(story.get("mission_completion_started", False))
         self.mission_result_title = str(story.get("mission_result_title", ""))
         self.mission_result_reward = max(0, int(story.get("mission_result_reward", 0)))
+        saved_reward_mission_id = story.get("mission_script_reward_mission_id")
+        self.mission_script_reward_mission_id = saved_reward_mission_id if saved_reward_mission_id in self.mission_states else None
+        self.mission_script_reward_total = max(0, int(story.get("mission_script_reward_total", 0))) if self.mission_script_reward_mission_id else 0
         self.mission_deadline_remaining = max(0.0, float(story.get("mission_deadline_remaining", 0.0)))
         self.mission_wind_override = world.get("mission_wind_override")
         for port_name, faction in world.get("port_factions", {}).items():

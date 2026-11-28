@@ -466,6 +466,25 @@ class MissionMixin:
             return f"ALL PORT CALLS COMPLETE  •  SAIL TO {mission.destination.upper()} FOR FINAL DELIVERY"
         return f"SAIL TO {mission.destination.upper()}  •  follow the gold route on your chart"
 
+    def mission_reward_label(self, mission):
+        if getattr(mission, "script_reward_mode", False):
+            return "payment depends on your choices"
+        return f"{mission.reward:,} gold"
+
+    def award_mission_script_reward(self, mission, amount):
+        amount = int(amount)
+        if amount <= 0:
+            return 0
+        self.gold = max(0, int(self.gold) + amount)
+        if mission is not None:
+            if getattr(self, "mission_script_reward_mission_id", None) != mission.mission_id:
+                self.mission_script_reward_mission_id = mission.mission_id
+                self.mission_script_reward_total = 0
+            self.mission_script_reward_total = max(0, int(getattr(self, "mission_script_reward_total", 0))) + amount
+        self.add_journal(f"Received {amount:,} gold from {mission.name if mission is not None else 'a conversation' }.")
+        self.toast_message(f"REWARD RECEIVED: +{amount:,} GOLD", 4.5)
+        return amount
+
     def accept_mission(self, mission, start_accept_dialogue=True):
         if mission is None:
             return False
@@ -478,6 +497,9 @@ class MissionMixin:
             return False
         self.mission_states[mission.mission_id] = "active"
         self.active_mission_id = mission.mission_id
+        if getattr(self, "mission_script_reward_mission_id", None) != mission.mission_id:
+            self.mission_script_reward_mission_id = mission.mission_id
+            self.mission_script_reward_total = 0
         self.mission_kills = 0
         self.mission_waypoint_index = 0
         self.mission_returning = False
@@ -564,7 +586,7 @@ class MissionMixin:
         for mission in available:
             route = " → ".join([mission.source] + [stop.port for stop in getattr(mission, "waypoints", [])] + [mission.destination])
             options.append(OptionNode(
-                f"{mission.name} — {route} — {mission.reward} gold. {mission.description}",
+                f"{mission.name} — {route} — {self.mission_reward_label(mission)}. {mission.description}",
                 [CommandNode("mission_offer", mission.mission_id)],
             ))
         if options:
@@ -623,7 +645,7 @@ class MissionMixin:
             return
         options = [
             OptionNode(
-                f"[{('SIDE ADVENTURE' if mission.category == 'side' else 'MAIN STORY')}] {mission.name}  —  {' → '.join([mission.source] + [stop.port for stop in getattr(mission, 'waypoints', [])] + [mission.destination])}  —  {mission.reward} gold  —  {mission.description}",
+                f"[{('SIDE ADVENTURE' if mission.category == 'side' else 'MAIN STORY')}] {mission.name}  —  {' → '.join([mission.source] + [stop.port for stop in getattr(mission, 'waypoints', [])] + [mission.destination])}  —  {self.mission_reward_label(mission)}  —  {mission.description}",
                 [CommandNode("mission_offer", mission.mission_id)],
             )
             for mission in available
@@ -770,6 +792,8 @@ class MissionMixin:
         self.remove_mission_support_fleet(mission.mission_id)
         self.mission_states[mission.mission_id] = "available" if getattr(mission, "category", "main") == "intro" else "failed"
         self.active_mission_id = None
+        self.mission_script_reward_mission_id = None
+        self.mission_script_reward_total = 0
         self.mission_kills = 0
         self.mission_waypoint_index = 0
         self.mission_returning = False
@@ -788,6 +812,8 @@ class MissionMixin:
         self.remove_mission_support_fleet(mission.mission_id)
         self.mission_states[mission.mission_id] = "available" if getattr(mission, "category", "main") == "intro" else "failed"
         self.active_mission_id = None
+        self.mission_script_reward_mission_id = None
+        self.mission_script_reward_total = 0
         self.mission_kills = 0
         self.mission_waypoint_index = 0
         self.mission_returning = False
@@ -860,19 +886,34 @@ class MissionMixin:
         self.reward_mission_diplomacy(mission)
         self.world_flags[f"mission_completed_at:{mission.mission_id}"] = float(self.world_time)
         self.mission_states[mission.mission_id] = "available" if getattr(mission, "repeatable", False) else "done"
-        self.gold += mission.reward
-        if mission.reward > 0:
-            self.add_journal(f"Completed {mission.name}. Received {mission.reward} gold.")
-            completion_notice = f"MISSION COMPLETE: {mission.name}  •  +{mission.reward:,} gold"
+        if getattr(mission, "script_reward_mode", False):
+            reward_total = (
+                int(getattr(self, "mission_script_reward_total", 0))
+                if getattr(self, "mission_script_reward_mission_id", None) == mission.mission_id
+                else 0
+            )
+        else:
+            reward_total = int(mission.reward)
+            self.gold += reward_total
+        if reward_total > 0:
+            self.add_journal(f"Completed {mission.name}. Received {reward_total:,} gold through the mission dialogue.")
+            completion_notice = f"MISSION COMPLETE: {mission.name}  •  +{reward_total:,} gold"
+        elif getattr(mission, "script_reward_mode", False):
+            self.add_journal(f"Completed {mission.name}. No payment was offered or accepted.")
+            completion_notice = f"MISSION COMPLETE: {mission.name}  •  No payment accepted"
         else:
             self.add_journal(f"Completed {mission.name}. No payment was taken.")
             completion_notice = f"MISSION COMPLETE: {mission.name}  •  No payment taken"
         self.mission_result_title = mission.name
-        self.mission_result_reward = mission.reward
+        self.mission_result_reward = reward_total
+        self.mission_script_reward_mission_id = None
+        self.mission_script_reward_total = 0
         self.mission_result_timer = 0.0
         self.mission_result_open = True
         self.toast_message(completion_notice, 10.0)
         self.active_mission_id = None
+        self.mission_script_reward_mission_id = None
+        self.mission_script_reward_total = 0
         self.mission_kills = 0
         self.mission_waypoint_index = 0
         self.mission_returning = False
