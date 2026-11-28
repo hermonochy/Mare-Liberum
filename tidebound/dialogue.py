@@ -207,8 +207,14 @@ class Conversation:
             self.finish()
             return True
         if node.command == "wreck_deep":
-            self.game.salvage_wreck_deep(node.value)
+            wreck_id = node.value
             self.finish()
+            self.game.salvage_wreck_deep(wreck_id)
+            return True
+        if node.command in {"wreck_abandon", "wreck_haul", "wreck_personal_dive"}:
+            wreck_id = node.value
+            self.finish()
+            self.game.resolve_wreck_salvage_choice(node.command, wreck_id)
             return True
         if node.command == "curiosities":
             self.finish()

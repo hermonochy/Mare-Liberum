@@ -344,13 +344,22 @@ class VesselsMixin:
         relic_value = len(self.relics) * 350
         return int(self.gold + flagship_value + escort_value * 0.65 + upgrade_value + relic_value)
 
-    def pirate_reinforcement_interval(self):
+    def pirate_attraction(self):
         wealth = self.estimated_player_wealth()
-        return max(32.0, 112.0 - min(80.0, max(0.0, wealth - 175.0) / 312.5))
+        fleet_power = float(self.player_fleet_power()) if hasattr(self, "player_fleet_power") else 1.0
+        wealth_pressure = max(0.0, wealth - 175.0) / 312.5
+        deterrence = max(0.0, fleet_power - 2.0) * 9.0
+        return max(0.0, wealth_pressure - deterrence)
+
+    def pirate_reinforcement_interval(self):
+        attraction = self.pirate_attraction()
+        return max(32.0, min(210.0, 112.0 - min(80.0, attraction)))
 
     def pirate_reinforcement_group_size(self):
-        wealth = self.estimated_player_wealth()
-        return 1 + int(wealth >= 7000) + int(wealth >= 18000)
+        attraction = self.pirate_attraction()
+        if attraction <= 0.0:
+            return 0
+        return 1 + int(attraction >= 22.0) + int(attraction >= 58.0)
 
     def spawn_pirate_reinforcement(self):
         spawned = 0
@@ -609,6 +618,37 @@ class VesselsMixin:
         quality = normalise_ship_quality(getattr(pirate, "quality", None))
         pirate.cooldown = max(0.95, float(getattr(pirate, "reload_seconds", 2.8)) * profile["reload"] * ship_reload_quality(quality)) + self.rng.uniform(0.08, 0.28)
 
+    def spawn_cannon_impact(self, x, y, kind="ground", building=None):
+        if not hasattr(self, "cannon_impacts"):
+            self.cannon_impacts = []
+        life = 0.72 if kind == "ship" else 1.05
+        self.cannon_impacts.append({
+            "x": float(x), "y": float(y), "kind": kind,
+            "life": life, "max_life": life,
+            "radius": 8.0 if kind == "ship" else 13.0,
+            "building": building is not None,
+        })
+        if building is not None:
+            marks = building.setdefault("damage_marks", [])
+            marks.append({"x": float(x), "y": float(y), "angle": self.rng.uniform(-math.pi, math.pi)})
+            del marks[:-8]
+        elif kind == "ground":
+            marks = getattr(self, "ground_damage_marks", None)
+            if marks is None:
+                marks = []
+                self.ground_damage_marks = marks
+            marks.append({"x": float(x), "y": float(y), "size": self.rng.uniform(5.0, 10.0)})
+            del marks[:-80]
+
+    def update_cannon_impacts(self, dt):
+        remaining = []
+        for impact in getattr(self, "cannon_impacts", []):
+            impact["life"] -= dt
+            impact["radius"] += (24.0 if impact["kind"] == "ground" else 17.0) * dt
+            if impact["life"] > 0.0:
+                remaining.append(impact)
+        self.cannon_impacts = remaining[-100:]
+
     def record_ship_damage_mark(self, vessel, hit_x, hit_y, player=False):
         """Keep a small, persistent splinter/scorch mark at every cannon impact."""
         if player:
@@ -771,6 +811,7 @@ class VesselsMixin:
             self.trigger_combat_speed_override(4.0)
             self.player_hit_flash = 0.38
             self.record_ship_damage_mark(None, ball.x, ball.y, player=True)
+            self.spawn_cannon_impact(ball.x, ball.y, "ship")
             self.toast_message(f"Enemy broadside hit! Hull: {int(100 * self.player_hull / max(1, self.player_max_hull))}%", 1.4)
             if self.player_hull <= 0:
                 self.player_sunk()
@@ -782,6 +823,7 @@ class VesselsMixin:
             escort_hit.hull = max(0.0, escort_hit.hull - damage)
             escort_hit.hit_flash = 0.34
             self.record_ship_damage_mark(escort_hit, ball.x, ball.y)
+            self.spawn_cannon_impact(ball.x, ball.y, "ship")
             if escort_hit.hull == 0:
                 self.start_ship_sinking(escort_hit, "enemy cannon fire")
                 self.toast_message(f"{escort_hit.name} has been struck below the waterline and is sinking!", 3.2)
@@ -811,7 +853,11 @@ class VesselsMixin:
             middle_x = (previous_x + ball.x) * 0.5
             middle_y = (previous_y + ball.y) * 0.5
             land_radius = math.hypot(ball.x - previous_x, ball.y - previous_y) * 0.5 + 24.0
-            land_candidates = self.collision_land_candidates(middle_x, middle_y, land_radius)
+            wall_ids = {id(polygon) for polygon in getattr(self, "harbour_wall_polygons", [])}
+            land_candidates = [
+                entry for entry in self.collision_land_candidates(middle_x, middle_y, land_radius)
+                if id(entry[0]) not in wall_ids
+            ]
             segment_min_x = min(previous_x, ball.x)
             segment_max_x = max(previous_x, ball.x)
             segment_min_y = min(previous_y, ball.y)
@@ -822,6 +868,17 @@ class VesselsMixin:
                         or segment_max_y < bounds[1] or segment_min_y > bounds[3]):
                     continue
                 if segment_intersects_polygon((previous_x, previous_y), (ball.x, ball.y), polygon):
+                    blocked = True
+                    hit_building = None
+                    for settlement in getattr(self, "port_settlements", {}).values():
+                        for building in settlement.get("buildings", []):
+                            footprint = building.get("footprint", [])
+                            if len(footprint) >= 3 and segment_intersects_polygon((previous_x, previous_y), (ball.x, ball.y), footprint):
+                                hit_building = building
+                                break
+                        if hit_building is not None:
+                            break
+                    self.spawn_cannon_impact(ball.x, ball.y, "ground", hit_building)
                     blocked = True
                     break
             if blocked:
@@ -838,6 +895,7 @@ class VesselsMixin:
                         pirate.hull = max(0.0, pirate.hull - max(0.25, float(getattr(ball, "damage", 1.0))))
                         pirate.hit_flash = 0.34
                         self.record_ship_damage_mark(pirate, ball.x, ball.y)
+                        self.spawn_cannon_impact(ball.x, ball.y, "ship")
                         self.audio.play("cannon_impact", volume=0.25)
                         hit = True
                         if pirate.hull <= 0:
@@ -873,6 +931,7 @@ class VesselsMixin:
                         traffic_hit.hull = max(0.0, traffic_hit.hull - max(0.25, float(getattr(ball, "damage", 1.0))))
                         traffic_hit.hit_flash = 0.34
                         self.record_ship_damage_mark(traffic_hit, ball.x, ball.y)
+                        self.spawn_cannon_impact(ball.x, ball.y, "ship")
                         if traffic_hit.hull <= 0:
                             self.record_player_sunk_npc(traffic_hit)
                             self.record_commander_ship_loss(traffic_hit, "the player's guns")
@@ -888,6 +947,7 @@ class VesselsMixin:
                     traffic_hit.hull = max(0.0, traffic_hit.hull - max(0.25, float(getattr(ball, "damage", 1.0))))
                     traffic_hit.hit_flash = 0.34
                     self.record_ship_damage_mark(traffic_hit, ball.x, ball.y)
+                    self.spawn_cannon_impact(ball.x, ball.y, "ship")
                     if traffic_hit.hull <= 0:
                         self.record_commander_ship_loss(traffic_hit, "pirate guns", ball)
                         self.start_ship_sinking(traffic_hit, "pirate guns")
@@ -1019,6 +1079,7 @@ class VesselsMixin:
             self.cannon_held[1] = False
             return
         self.update_cannon_smoke(dt)
+        self.update_cannon_impacts(dt)
 
         # Modal harbour/captain interfaces pause player input and fleet orders,
         # not the living sea outside the quay.
