@@ -41,12 +41,17 @@ mission "A Family at the Crooked Anchor"
                     `"I cannot take this on."`
                         decline
             label fare
-                `Tomás looks at Lucía, then shakes his head. "We have nothing. The captain keeps the account book and every coin we earn. I know how that sounds. I would work the whole voyage if you asked. I'll scrub decks, mend your nets, take the night watch. Just don't make us go back."`
+                `Tomás looks at Lucía, then opens a small cloth purse. Three worn coins lie inside. "It is all we have. I kept them hidden from the captain. It is hardly a fare, but please take it. I cannot bear to ask you to carry us for nothing."`
                 `Lucía's voice breaks. "Please. Inés has never slept in a bed that did not move. She is only a year old. I want her to wake up somewhere quiet. That's all. I want one morning when nobody is shouting for us."`
                 choice
-                    `"There is no fare. You can come anyway."`
+                    `"I'll take the three coins. Every little helps."`
+                        reward 3
+                        set_flag "varela_initial_fare_refused" false
                         goto escape
-                    `"I cannot carry passengers without payment."`
+                    `"Keep it. You'll need it far more than I do."`
+                        set_flag "varela_initial_fare_refused" true
+                        goto escape
+                    `"I cannot carry passengers."`
                         decline
             label searchers
                 `Before either can answer, the tavern door opens. A broad man with a red sash comes in, followed by two sailors from the Red Wake. He speaks to the keeper and begins looking from table to table.`

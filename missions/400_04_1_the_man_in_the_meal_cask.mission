@@ -37,7 +37,15 @@ mission "The Man in the Meal Cask"
                     `"You're going overboard."`
                         goto refuse
             label food
-                `"Andrés Caldera," he says. His teeth are chattering though the air is warm. "I tossed your food out to make room. I am sorry. I am so sorry. I have no money to pay you back. I just had to leave. They were after me. I owed money. I had nothing. Please. Any other world will do. I just need to get away. I just need to start anew. I'll p-p-pay you back, I swear. I swear. I will. I swear."`
+                `"Andrés Caldera," he says. His teeth are chattering though the air is warm. "I tossed your food out to make room. I am sorry. I am so sorry. I have only two coins left. I kept them sewn into my cuff. They were meant for food when I reached shore, but you have already fed me. Please take them for the passage. It is all I can offer."`
+                choice
+                    `"I'll take the two coins."`
+                        reward 2
+                        set_flag "andres_initial_fare_refused" false
+                        goto debt
+                    `"Keep them, Andrés. You'll need a beginning more than I need two coins."`
+                        set_flag "andres_initial_fare_refused" true
+                        goto debt
             label debt
                 `"The captain of the Mercy's Due. His name is Braddock. He keeps a book with all the men who owe him. He says I stole from him, but the book has every coin I ever earned written on the wrong side. If he finds me, he will drag me back. I know what happens to men who run."`
                 `Andrés grips your sleeve. "I am not asking for money. I don't have any. Just a port where he won't know me. Please, captain. I will work. I will do anything honest. I only want to be able to sleep without hearing boots outside the door."`

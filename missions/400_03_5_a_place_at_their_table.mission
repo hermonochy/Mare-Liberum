@@ -12,6 +12,13 @@ mission "A Place at Their Table"
             `Tomás shakes your hand, then pulls you into an embrace before you can say anything. "We have been hoping you would come back. We tell the children about the crossing from Tortuga. Inés thinks you sailed straight through a storm with one hand on the wheel and the other holding her mother's hand."`
             `Lucía smiles. "I have told her the truth. You brought us away when we were frightened and had nowhere to go. Then you helped us find work, and a boat, and a home. I do not know what words could be enough. We love you, captain. Not as a passing kindness. As family."`
             `She opens the door and steps aside. "Come in. There is supper, and this time you are not leaving until you have eaten."`
+            `After supper, Tomás brings out a small strongbox. "We have been putting something aside ever since the fish boat began to do well. It is not a fortune, but it is honestly earned, and we want you to have it. Please let us repay at least a little of what you gave us."`
+            choice
+                `"I'll accept it. You have earned the right to give something back."`
+                    reward 180
+                    set_flag "varela_final_payment_accepted" true
+                `"Keep it for the children. Seeing you safe is enough."`
+                    set_flag "varela_final_payment_accepted" false
             action
                 set_flag "varela_family_epilogue_seen" true
                 log "Returned to San Aurelio and visited Lucía, Tomás and their children. The family is settled, the fishing boat is working, and they regard you as family."

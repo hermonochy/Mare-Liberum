@@ -12,6 +12,13 @@ mission "A Light Left Burning"
             `He looks around the house. "I used to think the world had made its decision about me. I thought I was a debtor, a thief, a stowaway. You were the first person in a long while who looked at me and saw somebody who could still have a life."`
             `Andrés gives you a close embrace. His voice is quiet. "I love you, captain. I don't mean that as a debt, or a promise to repay you. I mean that you are one of the people I would want beside me if the whole world went dark. You gave me a future, and I have tried to leave the same door open for others."`
             `He leads you to a small room at the back of the house. A lamp is burning in the window. "This is yours whenever you need it. No charge. No questions. The light will be left on."`
+            `Before you leave, Andrés presses a carefully tied purse into your hand. "The refuge is doing well, and I have saved from my own wages as well as the steward's share. It is not a grand sum, but I have wanted to repay you since the day you opened that cask. Please accept it. It would mean a great deal to me."`
+            choice
+                `"I'll accept it, Andrés. Thank you."`
+                    reward 160
+                    set_flag "andres_final_payment_accepted" true
+                `"Keep it for the refuge. Let it help someone else."`
+                    set_flag "andres_final_payment_accepted" false
             action
                 set_flag "andres_refuge_epilogue_seen" true
                 log "Returned to the sailors' refuge at Mariner's Rest. Andrés Caldera now offers the same safe berth to others that the captain once gave him. He considers the captain family and has kept a room ready for them."

@@ -47,6 +47,12 @@ mission "An Address in San Aurelio"
         conversation
             `The address leads to a fish shed near the eastern quay. The shutters are closed, and a neighbour tells you that Doña Pilar died in the spring. Her husband sold the shed after a fire damaged the roof. Tomás reads the letter again, although there is nothing in it that can have changed.`
             `Lucía sits on a coil of rope with Inés on her lap. "We thought at least there would be someone here," she says. She tries to smile at the child, but cannot quite manage it.`
+            branch refused_fare
+                has "varela_initial_fare_refused"
+            goto after_refusal
+            label refused_fare
+                `Tomás looks towards you. "You would not even take the last coins we had in Tortuga. I have thought about that more than once. We had so little, and you still treated us as though we were worth helping. I don't think I will ever find words big enough for that."`
+            label after_refusal
     on complete
         conversation
             `You go with Tomás to the fish market and ask whether anyone needs a net-mender. The first foreman says his list is full. The second says he cannot take a family. At the third shed, an older woman named Jacinta recognises the way Tomás handles a torn net and asks where he learned.`

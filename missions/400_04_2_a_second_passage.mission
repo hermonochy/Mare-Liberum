@@ -48,5 +48,11 @@ mission "A Second Passage"
     on complete
         conversation
             `Andrés walks you back to the quay. "I have a room," he says, as if he needs to hear it aloud. "A bed, a window, a key that only I have. I can close the door and nobody will come in asking for a debt I cannot pay."`
+            branch refused_fare
+                has "andres_initial_fare_refused"
+            goto after_refusal
+            label refused_fare
+                `He lowers his eyes. "You would not take the last two coins I had. I had spent so long being told that every kindness had a price. You could have taken them, and nobody would have blamed you. Instead you left me enough to begin again. I think that was when I first believed I might truly be free."`
+            label after_refusal
             `He tries to thank you, but the words break apart. At last he embraces you, holding on for longer than either of you expected. "You gave me a life when I had none. I don't know how to love someone for that without sounding foolish, so I'll just say it: you are the best thing that has happened to me. If I ever become half the person you treated me as, I will have done well."`
         log "Andrés Caldera began work at the cooper's yard in Mariner's Rest. He has his own room, regular wages and a chance to live without the debt that bound him to the Mercy's Due."
