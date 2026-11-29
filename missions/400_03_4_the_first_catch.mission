@@ -30,5 +30,12 @@ mission "The First Catch"
         conversation
             `The supper is simple: fish, bread, beans and a pot of spiced broth. There are more people at the table than chairs, and nobody seems to mind. Tomás tells the story of the crossing from Tortuga, though Lucía corrects every detail and insists he makes himself sound braver than he was.`
             `After the meal, Inés brings you a drawing. It shows a little boat with three people aboard and a much larger ship beside it. The larger ship has a flag that looks rather like yours. Inés points at it. "That's the captain who brought us here," she says, with the certainty of someone who has heard the story many times.`
-            `Lucía takes your hands. "When we were on the Red Wake, I thought our lives would always belong to somebody else. You gave us the chance to choose what happened next. I love you for that, captain. We both do. You are part of this family, whether you like it or not." Tomás laughs, but his eyes are wet. "There will always be a place for you here."`
+            branch red_wake_debt
+                has "red_wake_pursuit_resolved"
+            goto after_red_wake_debt
+            label red_wake_debt
+                `Inés taps the larger ship. "That's the one that came after us. Papa says you made it go away." Tomás crouches beside her. "We have told her you kept us safe, but not that it was easy. We want her to understand that your ship and your people paid a price for us."`
+                `Lucía takes your hands. "When Voss chased us, you could have turned away and saved yourself a fight. Instead you stood between us and the men who meant to take us back. We love you, captain, but we also need you to know that we feel the weight of what you did. We can never treat it as an ordinary kindness."`
+            label after_red_wake_debt
+            `Lucía continues, "When we were on the Red Wake, I thought our lives would always belong to somebody else. You gave us the chance to choose what happened next. You are part of this family, whether you like it or not." Tomás laughs, but his eyes are wet. "There will always be a place for you here."`
         log "Visited the Varela family in San Aurelio. Little Gull has begun fishing, Inés is growing up safely, and the family considers the captain part of their own."

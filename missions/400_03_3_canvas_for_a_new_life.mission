@@ -14,6 +14,12 @@ mission "Canvas for a New Life"
         conversation
             `A note from San Aurelio has been left at the harbour office for you. Tomás writes that he and Lucía have found regular work at Jacinta's fish shed. They have also been given the use of an old skiff, but its sail is rotten and the oars are cracked.`
             `A retired pilot in Port Royal has offered them a length of sound canvas, two oars and a bundle of netting. He will not sell them; he wants the things to be used. The difficulty is getting them across the water. Tomás asks whether you might carry the bundle to San Aurelio on your next passage.`
+            branch red_wake_debt
+                has "red_wake_pursuit_resolved"
+            goto after_red_wake_debt
+            label red_wake_debt
+                `A second note is folded beneath the request. Tomás has written: "We know you spent powder and put your crew in harm's way when Voss chased us. We have no money to replace what was fired, and no words that can repay the danger. Please do not think we have forgotten it. Every time I see a ship's sail on the horizon, I remember what you did for us."`
+            label after_red_wake_debt
             choice
                 `"Put it aboard. I'll take it to them."`
                     accept
@@ -39,4 +45,10 @@ mission "Canvas for a New Life"
             `The skiff is ready by late afternoon. Tomás names her Little Gull, after the ship that carried them away from Tortuga. He asks you to stand beside him while he pushes the boat into the water for the first time.`
             `Inés claps when the skiff floats. Lucía laughs and wipes her eyes with the back of her hand. "We used to count the days by how much the captain said we owed him. Now we count them by the weather and the fish. It is a different kind of life."`
             `Tomás looks at you over the gunwale. "You never asked us to pay you back. I still don't know how to answer that. So we'll do what we can: make a good life, and remember who helped us get it."`
+            branch red_wake_debt_again
+                has "red_wake_pursuit_resolved"
+            goto after_red_wake_debt_again
+            label red_wake_debt_again
+                `He rests one hand on Little Gull's new rail. "This boat is a small thing beside your ship, but we will teach our children what it means. When Voss came for us, you stood and fought. You gave us the chance to live quietly, and you paid for that chance in powder, timber and danger. We owe you more than we can put in a purse."`
+            label after_red_wake_debt_again
         log "Delivered the materials that allowed Lucía and Tomás Varela to repair the fishing skiff Little Gull. They have begun working for themselves as well as at Jacinta's fish shed."

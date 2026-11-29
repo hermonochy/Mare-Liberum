@@ -1,0 +1,19 @@
+mission "The Red Wake's Pursuit"
+    name "The Red Wake's Pursuit"
+    description "The Red Wake has found the Varela family. Destroy the brig or drive off its pursuit before it can take them back."
+    category event
+    event mission('A Family at the Crooked Anchor') == 'active' and flag('varela_family_aboard') == true and at_sea
+    event_delay 7 13
+    event_pause_while_docked true
+    event_faction "Pirate Brotherhood"
+    event_attitude "hostile"
+    event_spawn_fleet "The Red Wake" "Captain Harlan Voss" 2 2 3 0.82 1050
+    event_ship_types "Brig"
+    event_ship_name "Red Wake"
+    event_announcement "SAIL ASTERN! The Red Wake has caught your trail. Its captain is demanding the return of the Varela family!" 10
+    event_journal_entry "The Red Wake has come after Lucía, Tomás and Inés. Its captain intends to take them back by force. The brig must be destroyed or driven off before it can close alongside."
+    event_on_complete set_flag "red_wake_pursuit_resolved" true
+    event_on_complete journal "The Red Wake has been destroyed. Lucía, Tomás and Inés are safe from Captain Harlan Voss, at least for now."
+    event_on_repelled set_flag "red_wake_pursuit_resolved" true
+    event_on_repelled journal "The Red Wake has broken off the pursuit and fled. Its captain has not given up, but the Varela family is still aboard your ship."
+    event_max_triggers 1

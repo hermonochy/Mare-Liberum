@@ -1,20 +1,6 @@
 from ..common import *
 
 
-REEF_TARGET_COUNT = 9
-REEF_SIZE_PROFILES = (
-    (58.0, 92.0, 26.0, 48.0),
-    (205.0, 285.0, 92.0, 142.0),
-    (118.0, 178.0, 52.0, 88.0),
-    (68.0, 105.0, 30.0, 54.0),
-    (220.0, 305.0, 100.0, 155.0),
-    (125.0, 188.0, 56.0, 94.0),
-    (52.0, 84.0, 24.0, 44.0),
-    (195.0, 270.0, 88.0, 132.0),
-    (112.0, 165.0, 48.0, 82.0),
-)
-
-
 def reef_dimensions(index, rng):
     profile = REEF_SIZE_PROFILES[index % len(REEF_SIZE_PROFILES)]
     return rng.uniform(profile[0], profile[1]), rng.uniform(profile[2], profile[3])
@@ -41,13 +27,7 @@ class ReefsMixin:
         rng = random.Random(5272026)
         land = list(self.land) + [site.polygon for site in getattr(self, "treasure_sites", [])]
         port_positions = [(port.x, port.y) for port in self.ports]
-        names = [
-            "The Red Shoals", "Gannet Teeth", "Widowmaker Reef", "The Broken Spit",
-            "Pilots' Peril", "The Glass Banks", "Three Sisters Shoal", "The Drowned Garden",
-            "Saint Elmo's Teeth", "The Pale Horses", "The Blind Passage", "Copperhead Bank",
-            "The Long Coral", "The Wrecker's Table", "The Lantern Shoal", "The Blue Knuckles",
-            "The Shattered Shelf", "The Low Crown", "The Needle Rocks", "The Red Anvil",
-        ]
+        names = REEF_NAMES
         accepted = []
 
         def clear_candidate(poly, cx, cy, rx, ry):

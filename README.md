@@ -217,3 +217,13 @@ on complete
 ```
 
 A mission containing at least one conversation `reward` command uses script-driven payment: its header reward is not paid automatically at completion. Only the `reward` commands actually reached during the selected conversation path pay gold. This prevents a fixed reward from being added on top of a choice-based payment, and allows a mission to finish with no payment. Reward amounts are whole, non-negative gold values; a dialogue path without a `reward` command pays nothing. The existing header reward remains the fixed-payment system for missions that do not use conversation rewards.
+
+## Editable archipelago data
+
+The world layout is now authored in the root-level `world.archipelago` file. It is UTF-8 JSON stored under a dedicated game-data extension, so it can be edited without changing Python source. The file is intentionally indented and grouped into named sections under `objects`.
+
+The file contains the original land polygons, starting ports, regional port catalogue and factions, multi-port island groups, isolated faction harbours, scattered-cay placement anchors, treasure cays, shipwreck records, and reef names, size profiles, and placement anchors. Coordinates are in the original design-coordinate grid; the game applies its normal world scale when constructing the map.
+
+To add or change a port, update the relevant port record and its faction entry. To add a multi-port island, add an island-group record with a centre, radii, and port bearings. To add a shipwreck, add a record to `SHIPWRECK_DATA`; its position is checked against land, reefs, treasure cays, harbours, and other wrecks during world creation. Reef records currently use authored anchors and profiles with deterministic placement and clearance checks, so they remain safely separated from coastlines and harbour approaches.
+
+The `format` and `version` fields identify the data schema. Keep them unchanged unless the loader is updated to support a new schema. The game validates required sections at startup and reports a clear error if the file is missing or malformed.

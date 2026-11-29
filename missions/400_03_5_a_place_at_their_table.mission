@@ -11,8 +11,21 @@ mission "A Place at Their Table"
             `The little house above the net loft has been repaired and painted. There is washing on the line, a pot on the stove and a small wooden sign by the door: Little Gull Fishers. The family has taken the room next door as well; the second child arrived a few weeks ago.`
             `Tomás shakes your hand, then pulls you into an embrace before you can say anything. "We have been hoping you would come back. We tell the children about the crossing from Tortuga. Inés thinks you sailed straight through a storm with one hand on the wheel and the other holding her mother's hand."`
             `Lucía smiles. "I have told her the truth. You brought us away when we were frightened and had nowhere to go. Then you helped us find work, and a boat, and a home. I do not know what words could be enough. We love you, captain. Not as a passing kindness. As family."`
+            branch red_wake_debt
+                has "red_wake_pursuit_resolved"
+            goto after_red_wake_debt
+            label red_wake_debt
+                `Tomás grows serious. "There is another part of the story we never leave out. Voss sent the Red Wake after us. You could have handed us over, or run and left your crew out of it. Instead you fought them. We know what cannon shot costs. We know what a damaged hull, an injured sailor or a lost hour at sea can mean. We brought that danger to your deck, and you took it on for us."`
+                `Lucía's eyes shine. "We spent years trying to escape a debt that was used to own us. We do not want to put another debt around your neck. But we need you to know that we feel indebted all the same, and that we have never forgotten the fight you took on for our family."`
+            label after_red_wake_debt
             `She opens the door and steps aside. "Come in. There is supper, and this time you are not leaving until you have eaten."`
             `After supper, Tomás brings out a small strongbox. "We have been putting something aside ever since the fish boat began to do well. It is not a fortune, but it is honestly earned, and we want you to have it. Please let us repay at least a little of what you gave us."`
+            branch red_wake_payment
+                has "red_wake_pursuit_resolved"
+            goto after_red_wake_payment
+            label red_wake_payment
+                `He opens the box. "This is not payment for saving our lives. Nothing could be. It is a little towards the powder you spent and the risk you took when Voss chased us. We cannot replace what your ship endured, but please let us return some part of it. We have saved it for you, not because you asked, but because we could not bear to let you carry every cost alone."`
+            label after_red_wake_payment
             choice
                 `"I'll accept it. You have earned the right to give something back."`
                     reward 180
