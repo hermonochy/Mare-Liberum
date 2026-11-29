@@ -155,6 +155,8 @@ class SaveLoadMixin:
             "story": {
                 "mission_states": dict(self.mission_states),
                 "active_mission_id": self.active_mission_id,
+                "mission_origin_port": getattr(self, "mission_origin_port", ""),
+                "mission_fleet_action_serial": int(getattr(self, "mission_fleet_action_serial", 0)),
                 "mission_kills": self.mission_kills,
                 "mission_waypoint_index": int(getattr(self, "mission_waypoint_index", 0)),
                 "mission_returning": self.mission_returning,
@@ -310,6 +312,10 @@ class SaveLoadMixin:
         self.active_mission_id = story.get("active_mission_id")
         if self.active_mission_id not in self.mission_states:
             self.active_mission_id = None
+        self.mission_origin_port = str(story.get("mission_origin_port", "") or "")
+        if self.active_mission_id is None:
+            self.mission_origin_port = ""
+        self.mission_fleet_action_serial = max(0, int(story.get("mission_fleet_action_serial", 0)))
         self.mission_kills = max(0, int(story.get("mission_kills", 0)))
         active_record = next((item for item in self.missions if item.mission_id == self.active_mission_id), None)
         maximum_waypoint = len(getattr(active_record, "waypoints", [])) if active_record else 0

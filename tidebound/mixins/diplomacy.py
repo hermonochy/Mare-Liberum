@@ -208,7 +208,8 @@ class DiplomacyMixin:
 
     def reward_mission_diplomacy(self, mission):
         seen = set()
-        for port_name, gain in ((mission.source, 3), (mission.destination, 2)):
+        origin = self.mission_origin(mission) if hasattr(self, "mission_origin") else mission.source
+        for port_name, gain in ((origin, 3), (mission.destination, 2)):
             port = self.ports_by_name.get(port_name)
             if port and port.faction not in seen:
                 seen.add(port.faction)

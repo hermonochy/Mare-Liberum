@@ -1,4 +1,5 @@
 from ..common import *
+from ..mission_system import MissionParser
 from ..mission_expression import MissionExpression, MissionExpressionError
 
 
@@ -177,6 +178,8 @@ class MissionEventsMixin:
         }
         functions = {
             "flag": lambda key: self.world_flags.get(str(key), False),
+            "variable": lambda key: self.world_flags.get(str(key), False),
+            "var": lambda key: self.world_flags.get(str(key), False),
             "visited": lambda name: bool(self.world_flags.get(f"visited_port:{name}", False)),
             "visits": lambda name: int(self.world_flags.get(f"port_visits:{name}", 0)),
             "mission": mission_state_value,
@@ -229,7 +232,9 @@ class MissionEventsMixin:
         if getattr(self, "_ambient_mission_candidates_key", None) != cache_key:
             self._ambient_mission_candidates = tuple(sorted(
                 (mission for mission in self.missions
-                 if getattr(mission, "ambient", False) or getattr(mission, "offer_at", "port") != "port" or getattr(mission, "offer_expression", "")),
+                 if getattr(mission, "ambient", False)
+                 or getattr(mission, "offer_at", "port") not in {"port", "any_port", "any_harbour", "any_harbor"}
+                 or getattr(mission, "offer_expression", "")),
                 key=lambda item: (-int(getattr(item, "priority", 0)), item.name),
             ))
             self._ambient_mission_candidates_key = cache_key
@@ -514,9 +519,14 @@ class MissionEventsMixin:
         return self.vessel_combat_power(ship.max_hull, ship.gun_count)
 
     def spawn_event_fleet(self, action, event_id, trigger_count, action_index, fleet_serial):
-        ship_types = action.get("ship_types", ["Schooner", "Brigantine", "Brig", "Corvette", "Frigate", "Ship of the Line"])
+        ship_types = [
+            str(ship_type) for ship_type in action.get("ship_types", ["Schooner", "Brigantine", "Brig", "Corvette", "Frigate", "Ship of the Line"])
+            if str(ship_type) in SHIP_CLASSES
+        ] or ["Schooner", "Brigantine", "Brig"]
         commander = str(action.get("commander", "")) or self.rng.choice(ADMIRAL_NAMES["pirate"])
         fleet_name = str(action.get("name", "Pirate Squadron"))
+        attitude = str(action.get("attitude") or "hostile").lower()
+        faction = str(action.get("faction") or "pirate")
         minimum_ships = max(1, int(action.get("minimum_ships", action.get("min_ships", 6))))
         maximum_ships = max(minimum_ships, int(action.get("maximum_ships", action.get("max_ships", 48))))
         hard_maximum = max(maximum_ships, int(action.get("hard_maximum_ships", 128)))
@@ -584,14 +594,24 @@ class MissionEventsMixin:
                 fleet_morale=1.0,
                 retreating=False,
                 fleet_size=len(selected_types),
-                player_attitude=str(action.get("attitude", "hostile")).lower(),
-                player_provoked=str(action.get("attitude", "hostile")).lower() == "hostile",
+                player_attitude=attitude,
+                player_provoked=attitude == "hostile",
                 event_id=event_id,
                 gun_count=gun_count,
                 reload_seconds=max(1.2, float(stats["reload"])),
-                cannon_type=roll_npc_cannon_type(self.rng, ship_type, str(action.get("faction", "pirate"))),
+                cannon_type=roll_npc_cannon_type(self.rng, ship_type, faction),
                 quality=quality,
             )
+            pirate.faction = faction
+            pirate.mission_behavior = str(action.get("behavior", "standard")).lower()
+            pirate.mission_target = str(action.get("target", ""))
+            pirate.bounty_reward = max(0, int(float(action.get("bounty", 0))))
+            pirate.temporary_seconds = max(0.0, float(action.get("temporary", 0)))
+            pirate.temporary_owner = str(action.get("temporary_owner", ""))
+            if action.get("aggressive"):
+                pirate.mission_behavior = "aggressive"
+            if action.get("cowardly"):
+                pirate.mission_behavior = "cowardly"
             self.pirates.append(pirate)
             occupied.append(pirate)
             spawned.append(pirate)
@@ -623,8 +643,8 @@ class MissionEventsMixin:
             pirate.fleet_size = len(spawned)
         faction = str(action.get("faction", "pirate"))
         for ship in spawned:
-            ship.player_attitude = str(action.get("attitude", "hostile")).lower()
-            ship.player_provoked = ship.player_attitude == "hostile"
+            ship.player_attitude = attitude
+            ship.player_provoked = attitude == "hostile"
         self.commander_fleet_state(fleet_id, commander, faction, len(spawned))
         self.ensure_commander_record(commander, faction)
         self.mission_event_fleet_strength[fleet_id] = {
@@ -730,6 +750,7 @@ class MissionEventsMixin:
             if self.active_mission_id not in {None, mission.mission_id}:
                 return
             self.active_mission_id = mission.mission_id
+            self.mission_origin_port = self.resolve_mission_start_port(mission) if hasattr(self, "resolve_mission_start_port") else (self.docked_port or mission.source)
             self.mission_kills = 0
             self.mission_waypoint_index = 0
             self.mission_returning = False
@@ -739,7 +760,50 @@ class MissionEventsMixin:
                 self.spawn_mission_fleet(mission)
         elif self.active_mission_id == mission.mission_id:
             self.active_mission_id = None
+            self.mission_origin_port = ""
         self.mission_states[mission.mission_id] = new_state
+
+    def execute_mission_script_action(self, command, payload, mission=None):
+        action = MissionParser.parse_event_action(f"{command} {payload}".strip())
+        if action["type"] == "spawn_fleet":
+            serial = int(getattr(self, "mission_fleet_action_serial", 0)) + 1
+            self.mission_fleet_action_serial = serial
+            if not action.get("faction"):
+                action["faction"] = "Independent"
+            if action.get("attitude") == "friendly" and action.get("temporary", 0) > 0 and action.get("behavior") == "standard":
+                action["behavior"] = "escort"
+            fleet_id = self.spawn_event_fleet(
+                action,
+                f"mission-{mission.mission_id if mission else 'script'}",
+                1,
+                serial,
+                serial,
+            )
+            if fleet_id:
+                for ship in self.pirates:
+                    if ship.fleet_id == fleet_id:
+                        ship.mission_id = mission.mission_id if mission else ""
+                        ship.temporary_owner = (
+                            mission.mission_id
+                            if mission and float(action.get("temporary", 0)) > 0
+                            else ""
+                        )
+                self.toast_message(f"{action.get('name', 'A squadron')} has entered the area.", 5.0)
+            return bool(fleet_id)
+        if action["type"] in {"add_cargo", "remove_cargo"}:
+            amount = int(action.get("amount", 0))
+            signed = abs(amount) if action["type"] == "add_cargo" else -abs(amount)
+            changed = self.modify_event_cargo(action.get("good", ""), signed)
+            if changed:
+                good = TRADE_GOODS_BY_ID[action["good"]]
+                self.toast_message(f"{'Received' if changed > 0 else 'Delivered'} {abs(changed)} units of {good['name']}.", 4.0)
+            return bool(changed)
+        self.execute_mission_event_actions(
+            [action],
+            {"id": f"mission-{mission.mission_id if mission else 'script'}", "name": mission.name if mission else "Mission"},
+            {"trigger_count": 1, "fleet_serial": 0, "active_fleets": [], "spawn_failed": False},
+        )
+        return True
 
     def execute_mission_event_actions(self, actions, event, state):
         for action_index, action in enumerate(actions):
@@ -848,6 +912,28 @@ class MissionEventsMixin:
                         pirate.retreating = True
                         heading = math.degrees(math.atan2(pirate.y - self.ship_y, pirate.x - self.ship_x))
                         pirate.heading = heading % 360.0
+            elif kind == "repair_ship":
+                amount = max(0.0, float(action.get("amount", 0)))
+                repair = min(max(0.0, self.player_max_hull - self.player_hull), amount)
+                self.player_hull += repair
+                if repair:
+                    self.toast_message(f"Flagship repaired by {repair:.0f} hull.", 4.0)
+            elif kind == "grant_item":
+                item = str(action.get("item", "")).strip()
+                if item and item not in getattr(self, "unique_items", []):
+                    self.unique_items.append(item)
+                    if item not in self.relics:
+                        self.relics.append(item)
+                    self.add_journal(f"Received {item}. {action.get('description', '')}".strip())
+            elif kind == "grant_upgrade":
+                key = str(action.get("upgrade", ""))
+                if key in self.upgrades:
+                    self.upgrades[key] = min(5, max(0, int(self.upgrades.get(key, 0)) + int(action.get("amount", 1))))
+                    self.toast_message(f"Ship upgrade improved: {key.replace('_', ' ').title()}.", 4.0)
+            elif kind == "set_bounty":
+                amount = max(0, int(action.get("amount", 0)))
+                self.set_world_flag("player_bounty", amount)
+                self.toast_message(f"Your posted bounty is now {amount:,} gold.", 4.0)
             elif kind == "reveal_island":
                 if not self.reveal_event_island(action.get("name", "")):
                     self.add_journal(f"The chart records no island named {action.get('name', 'unknown')}.")

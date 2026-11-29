@@ -1,3 +1,4 @@
+import math
 import re
 import shlex
 from dataclasses import dataclass, field
@@ -198,19 +199,16 @@ class MissionParser:
             elif text.startswith("event_cooldown "):
                 event_config["cooldown_seconds"] = float(text.split(None, 1)[1])
             elif text.startswith("event_spawn_fleet "):
-                quoted = re.findall(r'"([^"\n]*)"', text)
-                trailing = text.rsplit('"', 1)[-1].split()
+                quoted_matches = list(re.finditer(r'"([^"\n]*)"', text))
+                quoted = [match.group(1) for match in quoted_matches]
+                trailing_text = text[quoted_matches[1].end():].strip() if len(quoted_matches) >= 2 else ""
+                trailing = shlex.split(trailing_text)
                 if len(quoted) < 2 or len(trailing) < 5:
                     raise ValueError(f"event_spawn_fleet requires name, commander, min, max, hard max, strength ratio and spawn distance in {self.path.name}")
-                event_config["spawn_fleet"] = {
-                    "name": quoted[0],
-                    "commander": quoted[1],
-                    "minimum_ships": int(trailing[0]),
-                    "maximum_ships": int(trailing[1]),
-                    "hard_maximum_ships": int(trailing[2]),
-                    "strength_ratio": float(trailing[3]),
-                    "spawn_distance": float(trailing[4]),
-                }
+                parsed_action = self.parse_event_action(
+                    shlex.join(["spawn_fleet", quoted[0], quoted[1], *trailing])
+                )
+                event_config["spawn_fleet"] = parsed_action
             elif text.startswith("event_faction "):
                 event_config["faction"] = self.quoted(text)
             elif text.startswith("event_attitude "):
@@ -234,6 +232,18 @@ class MissionParser:
                 event_config["repelled_text"] = self.quoted(text)
             elif text.startswith("offer_expression "):
                 offer_expression = self.quoted(text)
+            elif text.startswith("fail_expression "):
+                fail_expression = self.quoted(text)
+            elif text.startswith("start_expression "):
+                start_expression = self.quoted(text)
+            elif text.startswith("complete_expression "):
+                complete_expression = self.quoted(text)
+            elif text.startswith("show_expression "):
+                show_expression = self.quoted(text)
+            elif text.startswith("display_expression "):
+                display_expression = self.quoted(text)
+            elif text.startswith("accept_expression "):
+                accept_expression = self.quoted(text)
             elif text.startswith("offer_at "):
                 offer_at = self.quoted(text).lower()
             elif text.startswith("ambient "):
@@ -246,6 +256,12 @@ class MissionParser:
                 cooldown_seconds = max(0.0, float(text.split(None, 1)[1]))
             elif text.startswith("max_triggers "):
                 max_triggers = max(0, int(text.split(None, 1)[1]))
+            elif text.startswith("deadline_days "):
+                deadline_seconds = max(0.0, float(text.split(None, 1)[1]) * 86400.0)
+            elif text.startswith("deadline_hours "):
+                deadline_seconds = max(0.0, float(text.split(None, 1)[1]) * 3600.0)
+            elif text.startswith("deadline_minutes "):
+                deadline_seconds = max(0.0, float(text.split(None, 1)[1]) * 60.0)
             elif text.startswith("deadline "):
                 deadline_seconds = max(0.0, float(text.split(None, 1)[1]))
             elif text.startswith("priority "):
@@ -435,7 +451,15 @@ class MissionParser:
 
         if kind == "spawn_fleet":
             if len(args) < 7:
-                raise ValueError("Event action 'spawn_fleet' requires name, commander, minimum, maximum, hard maximum, strength ratio and spawn distance")
+                raise ValueError("spawn_fleet requires name, commander, minimum, maximum, hard maximum, strength ratio and spawn distance")
+            options = {}
+            ship_types = []
+            for value in args[7:]:
+                if "=" in value:
+                    key, option_value = value.split("=", 1)
+                    options[key.strip().lower()] = option_value.strip()
+                elif value:
+                    ship_types.append(value)
             action = {
                 "type": kind,
                 "name": required(0),
@@ -445,10 +469,26 @@ class MissionParser:
                 "hard_maximum_ships": int(args[4]),
                 "strength_ratio": float(args[5]),
                 "spawn_distance": float(args[6]),
-                "ship_types": [str(value) for value in args[7:] if value],
+                "ship_types": ship_types or ["Schooner", "Brigantine", "Brig"],
             }
-            if len(action["ship_types"]) == 0:
-                action["ship_types"] = ["Schooner", "Brigantine", "Brig"]
+            action["attitude"] = options.get("attitude", "").lower()
+            action["behavior"] = options.get("behavior", options.get("behaviour", "standard")).lower()
+            action["target"] = options.get("target", "")
+            action["bounty"] = float(options.get("bounty", 0))
+            action["temporary"] = float(options.get("temporary", options.get("escort", 0)))
+            action["faction"] = options.get("faction", "")
+            action["aggressive"] = options.get("aggressive", "false").lower() in {"true", "yes", "1"}
+            action["cowardly"] = options.get("cowardly", "false").lower() in {"true", "yes", "1"}
+            numeric_values = (
+                action["minimum_ships"], action["maximum_ships"], action["hard_maximum_ships"],
+                action["strength_ratio"], action["spawn_distance"], action["bounty"], action["temporary"],
+            )
+            if not all(math.isfinite(float(value)) for value in numeric_values):
+                raise ValueError("spawn_fleet values must be finite numbers")
+            if action["attitude"] and action["attitude"] not in {"hostile", "friendly", "neutral"}:
+                raise ValueError("spawn_fleet attitude must be hostile, friendly or neutral")
+            if action["behavior"] not in {"standard", "aggressive", "cowardly", "escort", "bounty"}:
+                raise ValueError("spawn_fleet behavior must be standard, aggressive, cowardly, escort or bounty")
             return action
         if kind in {"toast", "journal"}:
             action = {"type": kind, "text": required(0)}
@@ -471,8 +511,8 @@ class MissionParser:
             return {"type": kind, "key": required(0), "value": parsed}
         if kind == "add_flag":
             return {"type": kind, "key": required(0), "amount": amount(1)}
-        if kind == "remove_flag":
-            return {"type": kind, "key": required(0)}
+        if kind in {"remove_flag", "clear_flag"}:
+            return {"type": "remove_flag", "key": required(0)}
         if kind == "adjust_relation":
             action = {"type": kind, "faction": required(0), "amount": amount(1)}
             if len(args) > 2:
@@ -493,6 +533,17 @@ class MissionParser:
             return {"type": kind, "event": required(0)}
         if kind in {"add_cargo", "remove_cargo"}:
             return {"type": kind, "good": required(0), "amount": amount(1)}
+        if kind == "repair_ship":
+            return {"type": kind, "amount": amount(0)}
+        if kind == "grant_item":
+            return {"type": kind, "item": required(0), "description": " ".join(args[1:])}
+        if kind == "grant_upgrade":
+            upgrade = required(0)
+            if upgrade not in {"cannons", "hull", "rigging", "rudder", "rowers"}:
+                raise ValueError(f"Unknown ship upgrade '{upgrade}'")
+            return {"type": kind, "upgrade": upgrade, "amount": amount(1) if len(args) > 1 else 1}
+        if kind == "set_bounty":
+            return {"type": kind, "amount": amount(0)}
         if kind == "reveal_island":
             return {"type": kind, "name": required(0)}
         if kind == "reveal_wreck":
@@ -594,9 +645,18 @@ class MissionParser:
                     nodes.append(CommandNode("set_flag", payload))
             elif text.startswith("clear "):
                 nodes.append(CommandNode("clear_flag", text.partition(" ")[2].strip()))
-            elif text.startswith(("set_flag ", "clear_flag ", "give_gold ", "adjust_relation ", "schedule_event ", "reveal_island ", "reveal_wreck ", "set_wind ", "set_sea_state ")):
+            elif text.startswith((
+                "set_flag ", "clear_flag ", "give_gold ", "set_gold ", "add_flag ",
+                "remove_flag ", "adjust_relation ", "schedule_event ", "set_mission_state ",
+                "enable_event ", "disable_event ", "retreat_fleet ", "reveal_island ",
+                "reveal_wreck ", "spawn_island ", "set_port_faction ", "set_wind ",
+                "set_sea_state ", "spawn_fleet ", "add_cargo ", "remove_cargo ",
+                "repair_ship ", "grant_item ", "grant_upgrade ", "set_bounty ",
+            )):
                 command, _, payload = text.partition(" ")
-                nodes.append(CommandNode(command, payload.strip()))
+                payload = payload.strip()
+                self.parse_event_action(f"{command} {payload}".strip())
+                nodes.append(CommandNode(command, payload))
         return nodes
 
     def parse_choice(self, choice_indent):

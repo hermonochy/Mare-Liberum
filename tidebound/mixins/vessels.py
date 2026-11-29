@@ -2,10 +2,10 @@ from ..common import *
 
 
 PLAYER_PROJECTILE_OWNERS = frozenset({"player", "fleet"})
-PIRATE_TARGET_PROJECTILE_OWNERS = frozenset({"player", "fleet", "mission_support", "port", "npc_navy", "npc_merchant"})
-TRAFFIC_TARGET_PROJECTILE_OWNERS = frozenset({"player", "fleet", "npc_pirate", "event_pirate"})
+PIRATE_TARGET_PROJECTILE_OWNERS = frozenset({"player", "fleet", "mission_support", "port", "npc_navy", "npc_merchant", "event_friendly"})
+TRAFFIC_TARGET_PROJECTILE_OWNERS = frozenset({"player", "fleet", "npc_pirate", "event_pirate", "event_friendly"})
 ENEMY_PROJECTILE_OWNERS = frozenset({"enemy", "npc_pirate", "event_pirate", "npc_traffic_hostile", "npc_navy", "npc_merchant", "hostile_port"})
-NPC_PIRATE_PROJECTILE_OWNERS = frozenset({"npc_pirate", "event_pirate"})
+NPC_PIRATE_PROJECTILE_OWNERS = frozenset({"npc_pirate", "event_pirate", "event_friendly"})
 
 
 class VesselsMixin:
@@ -440,6 +440,15 @@ class VesselsMixin:
             if pirate.dead:
                 continue
             pirate.cooldown = max(0.0, pirate.cooldown - dt)
+            if getattr(pirate, "temporary_seconds", 0.0) > 0.0:
+                pirate.temporary_seconds = max(0.0, pirate.temporary_seconds - dt)
+                if pirate.temporary_seconds <= 0.0:
+                    pirate.temporary_seconds = -1.0
+                    pirate.retreating = True
+                    pirate.mission_behavior = "retreat"
+            if (getattr(pirate, "mission_behavior", "") == "cowardly"
+                    and pirate.hull > 0 and pirate.hull / max(1, pirate.max_hull) <= 0.48):
+                pirate.retreating = True
             npc_target = self._combat_target_for_pirate(pirate)
             if pirate.retreating:
                 # Fleet-command logic has already pointed this vessel toward
@@ -461,9 +470,14 @@ class VesselsMixin:
                 dx = self.ship_x - pirate.x
                 dy = self.ship_y - pirate.y
                 bearing = math.degrees(math.atan2(dy, dx))
-            if not pirate.retreating and npc_target is None and not pirate.objective_target and getattr(pirate, "player_attitude", "neutral") != "hostile":
-                # Neutral and friendly pirate captains leave the player alone;
-                # a captain personally attacked by the player remembers the insult.
+            if (not pirate.retreating and npc_target is None
+                    and getattr(pirate, "player_attitude", "neutral") == "friendly"
+                    and getattr(pirate, "mission_behavior", "") == "escort"):
+                distance = math.hypot(self.ship_x - pirate.x, self.ship_y - pirate.y)
+                bearing = math.degrees(math.atan2(self.ship_y - pirate.y, self.ship_x - pirate.x))
+                desired = bearing if distance > 650.0 else (bearing + 125.0 * pirate.side_choice)
+                thrust = 38.0 if distance > 900.0 else 15.0
+            elif not pirate.retreating and npc_target is None and not pirate.objective_target and getattr(pirate, "player_attitude", "neutral") != "hostile":
                 pirate.wander += dt * 0.22
                 desired = pirate.heading + math.sin(pirate.wander) * 17.0
                 thrust = 18.0

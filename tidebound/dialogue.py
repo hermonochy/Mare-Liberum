@@ -166,6 +166,15 @@ class Conversation:
                 }
                 self.game.set_world_flag("sea_state", state_name)
             return False
+        if node.command in {
+            "spawn_fleet", "add_cargo", "remove_cargo", "repair_ship",
+            "grant_item", "grant_upgrade", "set_bounty", "set_gold",
+            "add_flag", "remove_flag", "set_mission_state", "enable_event",
+            "disable_event", "retreat_fleet", "spawn_island", "set_port_faction",
+            "reveal_island", "reveal_wreck", "set_wind", "set_sea_state",
+        }:
+            self.game.execute_mission_script_action(node.command, node.value, self.mission)
+            return False
         if node.command == "offers":
             self.finish()
             self.game.open_mission_offer()

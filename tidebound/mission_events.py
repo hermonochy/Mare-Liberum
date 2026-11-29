@@ -70,6 +70,10 @@ ACTION_TYPES = {
     "set_port_faction",
     "set_wind",
     "set_sea_state",
+    "repair_ship",
+    "grant_item",
+    "grant_upgrade",
+    "set_bounty",
 }
 
 COMPARISON_OPERATORS = {"==", "!=", ">", ">=", "<", "<=", "in", "not_in", "contains"}
@@ -134,16 +138,24 @@ def validate_actions(actions, source):
                 "hard_maximum_ships", "strength_ratio", "spawn_distance",
                 "announcement_seconds",
             )
-            for field in numeric_fields:
+            for field in numeric_fields + ("temporary", "bounty"):
                 if field in action and not math.isfinite(float(action[field])):
                     raise ValueError(f"spawn_fleet field '{field}' must be finite in {source}")
+            if str(action.get("attitude", "hostile")) not in {"", "hostile", "friendly", "neutral"}:
+                raise ValueError(f"spawn_fleet attitude is invalid in {source}")
+            if str(action.get("behavior", "standard")) not in {"", "standard", "aggressive", "cowardly", "escort", "bounty"}:
+                raise ValueError(f"spawn_fleet behavior is invalid in {source}")
         if kind in {"add_cargo", "remove_cargo"}:
             good_id = str(action.get("good", ""))
             if good_id not in TRADE_GOODS_BY_ID:
                 raise ValueError(f"Unknown cargo good '{good_id}' in {source}")
-        if kind in {"give_gold", "set_gold", "add_flag", "add_cargo", "remove_cargo"}:
+        if kind in {"give_gold", "set_gold", "add_flag", "add_cargo", "remove_cargo", "repair_ship", "grant_upgrade", "set_bounty"}:
             if not math.isfinite(float(action.get("amount", 0))):
                 raise ValueError(f"Action '{kind}' requires a finite amount in {source}")
+        if kind == "grant_upgrade" and str(action.get("upgrade", "")) not in {"cannons", "hull", "rigging", "rudder", "rowers"}:
+            raise ValueError(f"Unknown ship upgrade in {source}")
+        if kind == "grant_item" and not action.get("item"):
+            raise ValueError(f"grant_item requires an item in {source}")
         if kind in {"schedule_event", "enable_event", "disable_event"} and not action.get("event"):
             raise ValueError(f"Action '{kind}' requires an event id in {source}")
         if kind in {"reveal_island", "spawn_island", "reveal_wreck"} and not action.get("name"):
@@ -204,6 +216,8 @@ EVENT_VARIABLES = {
 EVENT_FUNCTIONS = {
     "standing": ("faction_standing", "faction"),
     "flag": ("flag", "key"),
+    "variable": ("flag", "key"),
+    "var": ("flag", "key"),
     "visited": ("port_visited", "port"),
     "visits": ("port_visit_count", "port"),
     "mission": ("mission_state", "mission"),
@@ -370,15 +384,17 @@ def load_mission_events(directory):
         actions = list(data.get("actions", []))
         for action in actions:
             if action.get("type") == "spawn_fleet":
-                action.setdefault("faction", data.get("faction", "pirate"))
-                action.setdefault("attitude", data.get("attitude", "hostile"))
+                if not action.get("faction"):
+                    action["faction"] = data.get("faction", "pirate")
+                if not action.get("attitude"):
+                    action["attitude"] = data.get("attitude", "hostile")
         if spawn_config:
             fleet_action = dict(spawn_config)
             fleet_action["type"] = "spawn_fleet"
-            fleet_action["ship_types"] = data.get("ship_types") or ["Schooner", "Brigantine", "Brig", "Corvette", "Frigate", "Ship of the Line"]
+            fleet_action["ship_types"] = data.get("ship_types") or fleet_action.get("ship_types") or ["Schooner", "Brigantine", "Brig", "Corvette", "Frigate", "Ship of the Line"]
             fleet_action["ship_names"] = data.get("ship_names", [])
-            fleet_action["faction"] = data.get("faction", "pirate")
-            fleet_action["attitude"] = data.get("attitude", "hostile")
+            fleet_action["faction"] = data.get("faction", "pirate") if not fleet_action.get("faction") else fleet_action["faction"]
+            fleet_action["attitude"] = data.get("attitude", "hostile") if not fleet_action.get("attitude") else fleet_action["attitude"]
             for key in ("announcement", "announcement_seconds", "journal_entry"):
                 if key in data:
                     fleet_action[key] = data[key]

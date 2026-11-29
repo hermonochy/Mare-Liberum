@@ -61,7 +61,7 @@ The main story is a long Caribbean adventure that grows from a missing chart and
 
 The Crown and the Free Captains are both possible allies. The Crown can provide trained crews and protect vital trade routes, but its officers have abused emergency powers and allowed private interests to shape policy. The Free Captains defend local rule and mutual rescue, but their own captains can become little more than independent warlords. After the first campaign act, you choose which side to work with. Each side has a different five-mission chapter at three major points in the story, and the routes return to shared events where your decisions help determine the final settlement.
 
-The Drowned Crown is the name given to a lost navigation and rescue compact, not simply a chest of treasure. Its recovery could reopen a safe passage between the islands while protecting the rights of the ports along it. The campaign contains **119 main-story missions**; a single voyage follows one branch at each of the three faction decisions, so some alternative missions are intentionally not played on that run. The wider project contains **353 missions** in total, including the existing port, personal and ambient stories.
+The Drowned Crown is the name given to a lost navigation and rescue compact, not simply a chest of treasure. Its recovery could reopen a safe passage between the islands while protecting the rights of the ports along it. The campaign contains **119 main-story missions**; a single voyage follows one branch at each of the three faction decisions, so some alternative missions are intentionally not played on that run. The wider project contains **354 missions** in total, including the existing port, personal and ambient stories.
 
 A new voyage is recommended for this campaign. Existing saves may already have completed earlier story missions and do not automatically receive the new faction decisions or their branch history.
 
@@ -171,14 +171,6 @@ A save records your last harbour and the actual berth you occupied. You can save
 
 Save regularly before a dangerous voyage. If your flagship sinks, load the most recent Autosave or another named voyage; unsaved progress since the last docking or manual save is lost. Mission-event timers, completed encounters, world flags and event fleets are saved as part of the voyage.
 
-## Mission events
-
-Story missions and world events use the same `.mission` syntax and the same `missions` directory. An event starts with a line such as `event escorts > 10 and random > 50`. Expressions support comparisons, `and`, `or`, `not`, and parentheses. Available values include escorts, total fleet size and power, gold, world time, hull percentage, completed jobs, relics, region, docked port, at-sea status, cargo and random. Function conditions include `standing("Pirate Brotherhood")`, `flag("black_armada_defeated")`, `visited("Tortuga")`, `visits("Tortuga")`, `mission("A Letter in the Main")`, `upgrade("cannons")`, `cargo("rum")` and `event("the_black_armada")`. A random value is rolled once when the other conditions first become true, so `random > 50` is a genuine 50% chance rather than a repeated roll every frame. `event_cancel_if` supplies a cancellation expression. Repeated `event_action`, `event_on_complete` and `event_on_repelled` lines can display notices, write journal entries, alter gold, relations, cargo or flags, change mission states, or schedule, enable, disable and retreat other events. Additional `event_` keywords configure timing, fleet composition, strength, announcements and outcomes.
-
-Event missions can configure a random delay, docking pauses, one-time or repeatable triggers, cooldowns and completion or retreat outcomes. Their fleet declaration supports selected ship classes, minimum, normal and hard maximum sizes, a strength multiplier against the player's current fleet, a named commander and custom ship names. Fleet power scaling accounts for hull strength and broadside size; if the hard ship limit is reached, individual enemy vessels are strengthened to meet the requested power ratio.
-
-The included `black_armada.mission` triggers when the player has more than ten living escorts and wins the 50% random check. After a random delay of 110–260 in-game seconds, it arrives with at least sixteen warships and is sized to exceed the estimated combat power of the player's fleet. Its ships distribute attacks across individual escorts and the flagship. Enemy broadsides fire more frequently and use the ship's gun count to determine the number of cannonballs in each volley. The event remains active until the armada is destroyed or its surviving ships withdraw. Event state and spawned fleets persist across saves.
-
 ## Settings
 
 Open **Game Settings** from the main menu or pause menu to adjust text size, sound effects, sea ambience and whether combat automatically reduces simulation speed to 1×. The preferences are saved automatically and apply the next time you play. Sound can be disabled or reduced independently for effects and ambience.
@@ -197,33 +189,3 @@ See [docs/mission_scripting.md](docs/mission_scripting.md) for the expanded `.mi
 Ports are built as compact, protected top-down harbours with shore-connected wooden fork breakwaters, an open entrance channel, timber quays and finger piers, mooring posts, cargo sheds, cranes, coastal guns and faction colours. Breakwaters are part of the world collision geometry: vessels that strike them are pushed clear and rebound instead of sailing through the walls.
 
 Every port also has a settlement on its associated island. Town layouts, building density, roof colours and civic structures vary by faction and by individual harbour. British Crown towns favour planned colonial streets and forts; Spanish ports use dense plaza-and-church layouts; French harbours use market quarters; Merchant League ports feature large warehouses; pirate havens use compact irregular timber settlements; and independent ports use mixed organic layouts. Towns are generated deterministically from the world layout, so they remain in the same place across new sessions and do not need separate save data.
-
-### Authoring mission rewards
-
-Mission files still accept a fixed `reward <gold>` value in the mission header for older contracts. For missions where payment depends on the conversation or on the player's choices, put `reward <gold>` inside an `on` conversation section instead. It can appear in the main dialogue flow, inside a `choice` option, or behind a `branch`, so each route can award a different amount or nothing.
-
-For example:
-
-```text
-on complete
-    `The harbourmaster opens the strongbox and waits for your answer.`
-    choice
-        `Accept the agreed payment of 500 gold.`
-            reward 500
-        `Take only 150 gold for expenses.`
-            reward 150
-        `Keep it. The people here need it more than I do.`
-            set refused_payment true
-```
-
-A mission containing at least one conversation `reward` command uses script-driven payment: its header reward is not paid automatically at completion. Only the `reward` commands actually reached during the selected conversation path pay gold. This prevents a fixed reward from being added on top of a choice-based payment, and allows a mission to finish with no payment. Reward amounts are whole, non-negative gold values; a dialogue path without a `reward` command pays nothing. The existing header reward remains the fixed-payment system for missions that do not use conversation rewards.
-
-## Editable archipelago data
-
-The world layout is now authored in `world/world.archipelago` file. It is UTF-8 JSON stored under a dedicated game-data extension, so it can be edited without changing Python source. The file is intentionally indented and grouped into named sections under `objects`.
-
-The file contains the original land polygons, starting ports, regional port catalogue and factions, multi-port island groups, isolated faction harbours, scattered-cay placement anchors, treasure cays, shipwreck records, and reef names, size profiles, and placement anchors. Coordinates are in the original design-coordinate grid; the game applies its normal world scale when constructing the map.
-
-To add or change a port, update the relevant port record and its faction entry. To add a multi-port island, add an island-group record with a centre, radii, and port bearings. To add a shipwreck, add a record to `SHIPWRECK_DATA`; its position is checked against land, reefs, treasure cays, harbours, and other wrecks during world creation. Reef records currently use authored anchors and profiles with deterministic placement and clearance checks, so they remain safely separated from coastlines and harbour approaches.
-
-The `format` and `version` fields identify the data schema. Keep them unchanged unless the loader is updated to support a new schema. The game validates required sections at startup and reports a clear error if the file is missing or malformed.

@@ -250,6 +250,8 @@ class Game(
                     mission.battlefield_y *= WORLD_SCALE
             self.mission_states = {mission.mission_id: "available" for mission in self.missions}
             self.active_mission_id = None
+            self.mission_origin_port = ""
+            self.mission_fleet_action_serial = 0
             self.mission_kills = 0
             self.mission_waypoint_index = 0
             self.mission_returning = False

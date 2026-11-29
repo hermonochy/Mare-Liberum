@@ -450,11 +450,16 @@ class TrafficMixin:
             if pirate.retreating:
                 continue
 
+            friendly_to_player = str(getattr(pirate, "player_attitude", "neutral")).lower() == "friendly"
             forced_player_engagement = bool(
-                (pirate.player_attitude == "hostile" and not pirate.objective_target) or pirate.player_provoked
-                or player_relation <= -30
+                not friendly_to_player and (
+                    (pirate.player_attitude == "hostile" and not pirate.objective_target)
+                    or pirate.player_provoked
+                    or player_relation <= -30
+                )
             )
             candidates = []
+            explicit_target = str(getattr(pirate, "mission_target", "")).strip().lower()
             nearby_entries = self.nearby_npc_spatial_entries(pirate.x, pirate.y, 1450.0)
             candidate_vessels = battle_vessels if nearby_entries is None else (
                 vessel for group_name, vessel in nearby_entries if group_name == "traffic"
@@ -462,13 +467,28 @@ class TrafficMixin:
             for ship in candidate_vessels:
                 if ship.hull <= 0 or ship.role not in {"merchant", "naval patrol"}:
                     continue
+                ship_is_hostile = bool(getattr(ship, "hostile_to_player", False))
+                target_match = explicit_target in {
+                    str(getattr(ship, "name", "")).lower(),
+                    str(getattr(ship, "faction", "")).lower(),
+                    str(getattr(ship, "role", "")).lower(),
+                    str(getattr(ship, "fleet_id", "")).lower(),
+                    "hostile" if ship_is_hostile else "friendly",
+                } or (explicit_target == "enemy" and ship_is_hostile)
+                if friendly_to_player and not (getattr(ship, "hostile_to_player", False) or target_match):
+                    continue
                 distance = math.hypot(ship.x - pirate.x, ship.y - pirate.y)
                 limit = 1450.0 if ship.role == "naval patrol" else 1120.0
                 if distance <= limit and not forced_player_engagement:
                     score = distance * (0.78 if ship.role == "naval patrol" else 1.0)
+                    if target_match:
+                        score -= 220.0
                     candidates.append((score, distance, ship.name))
 
-            can_attack_player = player_relation < 30 or pirate.player_provoked or pirate.objective_target
+            can_attack_player = (
+                (not friendly_to_player or pirate.player_provoked)
+                and (player_relation < 30 or pirate.player_provoked or pirate.objective_target)
+            )
             player_range = 1700.0 if forced_player_engagement or player_relation <= -30 else 1160.0
             if can_attack_player:
                 preferred_fleet_target = fleet_targets.get(pirate.fleet_id) if pirate.fleet_id else None
@@ -491,6 +511,32 @@ class TrafficMixin:
                         score -= 160.0
                     candidates.append((score, distance, target_name))
 
+            if getattr(pirate, "event_id", "") or getattr(pirate, "mission_behavior", "standard") != "standard":
+                for other in living_pirates:
+                    if other is pirate or other.fleet_id == pirate.fleet_id or other.retreating:
+                        continue
+                    other_attitude = str(getattr(other, "player_attitude", "neutral")).lower()
+                    if other_attitude == str(getattr(pirate, "player_attitude", "neutral")).lower():
+                        continue
+                    target_match = explicit_target in {
+                        str(getattr(other, "name", "")).lower(),
+                        str(getattr(other, "faction", "")).lower(),
+                        str(getattr(other, "fleet_id", "")).lower(),
+                        "enemy",
+                        "hostile" if other_attitude == "hostile" else "friendly",
+                    }
+                    opposing_mission_fleet = bool(
+                        getattr(other, "event_id", "")
+                        and getattr(pirate, "event_id", "")
+                        and other_attitude != str(getattr(pirate, "player_attitude", "neutral")).lower()
+                    )
+                    aggressive = getattr(pirate, "mission_behavior", "") in {"aggressive", "escort", "bounty"}
+                    if not (target_match or opposing_mission_fleet or aggressive):
+                        continue
+                    distance = math.hypot(other.x - pirate.x, other.y - pirate.y)
+                    if distance <= 1450.0:
+                        score = distance - (220.0 if target_match else 0.0)
+                        candidates.append((score, distance, other.name))
             if not candidates:
                 continue
             _, _, target_name = min(candidates, key=lambda item: item[0])
@@ -516,6 +562,8 @@ class TrafficMixin:
             )
             for pirate in candidate_pirates:
                 if pirate.dead or pirate.hull <= 0:
+                    continue
+                if getattr(pirate, "player_attitude", "neutral") == "friendly" and not pirate.player_provoked:
                     continue
                 if pirate.objective_target:
                     mission_target = bool(active_mission_id and pirate.mission_id == active_mission_id)
@@ -642,7 +690,7 @@ class TrafficMixin:
                 math.sin(aim) * projectile_speed + attacker.vy * 0.12,
                 projectile_life, owner,
                 getattr(attacker, "commander_name", ""),
-                "pirate" if isinstance(attacker, PirateShip) else getattr(attacker, "role", ""),
+                str(getattr(attacker, "faction", "pirate")) if isinstance(attacker, PirateShip) else getattr(attacker, "role", ""),
                 getattr(attacker, "fleet_id", ""), damage=damage,
             ))
             self.spawn_cannon_smoke(muzzle_x, muzzle_y, math.cos(broadside), math.sin(broadside), amount=1)
@@ -663,7 +711,11 @@ class TrafficMixin:
                 continue
             is_event_ship = bool(getattr(pirate, "event_id", ""))
             pirate_shots = max(2, min(8, int(round(getattr(pirate, "gun_count", 3) * 0.72))))
-            projectile_owner = "event_pirate" if is_event_ship else "npc_pirate"
+            projectile_owner = (
+                "event_friendly"
+                if is_event_ship and getattr(pirate, "player_attitude", "hostile") == "friendly"
+                else "event_pirate" if is_event_ship else "npc_pirate"
+            )
             if pirate.cooldown <= 0.0 and self.fire_npc_broadside(
                     pirate, target, projectile_owner, shot_count=pirate_shots):
                 profile = CANNON_TYPES.get(getattr(pirate, "cannon_type", "Standard Culverins"), CANNON_TYPES["Standard Culverins"])

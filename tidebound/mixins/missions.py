@@ -82,10 +82,13 @@ class MissionMixin:
             return True
         if location == "sea":
             return self.docked_port is None
-        if location == "port":
+        if location in {"port", "any_port", "any_harbour", "any_harbor"}:
             return self.docked_port is not None
-        if location.startswith("near:"):
-            port = self.ports_by_name.get(location.split(":", 1)[1].strip())
+        if location.startswith(("near:", "at:", "port:")):
+            selector, port_name = location.split(":", 1)
+            port = self.ports_by_name.get(port_name.strip())
+            if selector in {"at", "port"}:
+                return bool(port and self.docked_port == port.name)
             return bool(port and math.hypot(port.x - self.ship_x, port.y - self.ship_y) <= 1500.0)
         if location in {"near_ship", "near_vessel"}:
             vessels = [ship for ship in self.traffic_ships if ship.hull > 0]
@@ -117,7 +120,11 @@ class MissionMixin:
             and not mission.event_expression
             and not getattr(mission, "offer_expression", "")
             and self.mission_state(mission) == "available"
-            and (mission.source == self.docked_port or (mission.offer_at in {"anywhere", "port"} and not mission.source))
+            and (
+                mission.source.lower() in {"", "any port", "any harbour", "any harbor", "*"}
+                and mission.offer_at in {"port", "any_port", "any_harbour", "any_harbor"}
+                or mission.source == self.docked_port
+            )
             and self.mission_offer_location_matches(mission)
             and self.mission_is_visible(mission)
             and self.requirements_met(mission)
@@ -333,12 +340,22 @@ class MissionMixin:
             )
             self.add_journal(f"Warning: only {len(spawned)} of {mission.objective_count} mission ships were placed near {mission.battlefield}.")
 
+    def mission_source_label(self, mission):
+        source = str(getattr(mission, "source", "") or "").strip()
+        if source.lower() in {"", "any port", "any harbour", "any harbor", "*"}:
+            return "Any harbour"
+        return source
+
+    def mission_origin(self, mission):
+        if getattr(self, "active_mission_id", None) == mission.mission_id:
+            return getattr(self, "mission_origin_port", "") or mission.source
+        return mission.source
+
     def mission_route_stops(self, mission):
-        """Return the complete ordered list of ports for a multi-call voyage."""
-        return [mission.source] + [stop.port for stop in getattr(mission, "waypoints", [])] + [mission.destination]
+        return [self.mission_origin(mission)] + [stop.port for stop in getattr(mission, "waypoints", [])] + [mission.destination]
 
     def mission_route_distance(self, mission):
-        source = self.ports_by_name.get(mission.source)
+        source = self.ports_by_name.get(self.mission_origin(mission))
         destination = self.ports_by_name.get(mission.destination)
         if source is None or destination is None:
             return 0.0
@@ -449,24 +466,32 @@ class MissionMixin:
         mission = mission or self.active_mission()
         if mission is None:
             return ""
+        def finish(text):
+            remaining = float(getattr(self, "mission_deadline_remaining", 0.0))
+            if getattr(self, "active_mission_id", None) == mission.mission_id and remaining > 0.0:
+                total_minutes = max(1, int(math.ceil(remaining / 60.0)))
+                hours, minutes = divmod(total_minutes, 60)
+                clock = f"{hours}h {minutes:02d}m" if hours else f"{minutes}m"
+                return f"{text}  •  DEADLINE {clock}"
+            return text
         if mission.objective_type == "kills":
             if self.mission_returning:
-                return f"RETURN TO {mission.destination.upper()}  •  berth there for your debrief"
-            return f"SAIL TO {mission.battlefield.upper()}  •  SINK {self.mission_kills}/{mission.objective_count} TARGET SHIPS"
+                return finish(f"RETURN TO {mission.destination.upper()}  •  berth there for your debrief")
+            return finish(f"SAIL TO {mission.battlefield.upper()}  •  SINK {self.mission_kills}/{mission.objective_count} TARGET SHIPS")
         if mission.objective_type == "explore":
-            return f"EXPLORE {mission.objective_target.upper()}  •  CLOSE THE DISTANCE TO THE ISLAND"
+            return finish(f"EXPLORE {mission.objective_target.upper()}  •  CLOSE THE DISTANCE TO THE ISLAND")
         if mission.objective_type == "salvage":
-            return f"SALVAGE THE WRECK OF {self.mission_objective_target_name(mission).upper()}"
+            return finish(f"SALVAGE THE WRECK OF {self.mission_objective_target_name(mission).upper()}")
         if mission.objective_type == "discover_wreck":
-            return f"LOCATE THE WRECK OF {self.mission_objective_target_name(mission).upper()}"
+            return finish(f"LOCATE THE WRECK OF {self.mission_objective_target_name(mission).upper()}")
         waypoints = getattr(mission, "waypoints", [])
         waypoint_index = max(0, int(getattr(self, "mission_waypoint_index", 0)))
         if waypoint_index < len(waypoints):
             stop = waypoints[waypoint_index]
-            return f"SAIL TO {stop.port.upper()}  •  {stop.objective.upper()}  •  PORT CALL {waypoint_index + 1}/{len(waypoints)}"
+            return finish(f"SAIL TO {stop.port.upper()}  •  {stop.objective.upper()}  •  PORT CALL {waypoint_index + 1}/{len(waypoints)}")
         if waypoints:
-            return f"ALL PORT CALLS COMPLETE  •  SAIL TO {mission.destination.upper()} FOR FINAL DELIVERY"
-        return f"SAIL TO {mission.destination.upper()}  •  follow the gold route on your chart"
+            return finish(f"ALL PORT CALLS COMPLETE  •  SAIL TO {mission.destination.upper()} FOR FINAL DELIVERY")
+        return finish(f"SAIL TO {mission.destination.upper()}  •  follow the gold route on your chart")
 
     def mission_reward_label(self, mission):
         if getattr(mission, "script_reward_mode", False):
@@ -487,6 +512,19 @@ class MissionMixin:
         self.toast_message(f"REWARD RECEIVED: +{amount:,} GOLD", 4.5)
         return amount
 
+    def resolve_mission_start_port(self, mission):
+        source = str(getattr(mission, "source", "") or "").strip()
+        if source.lower() not in {"", "any port", "any harbour", "any harbor", "*"}:
+            return source
+        if self.docked_port:
+            return self.docked_port
+        nearest = min(
+            self.ports,
+            key=lambda port: math.hypot(port.x - self.ship_x, port.y - self.ship_y),
+            default=None,
+        )
+        return nearest.name if nearest else ""
+
     def accept_mission(self, mission, start_accept_dialogue=True):
         if mission is None:
             return False
@@ -499,6 +537,7 @@ class MissionMixin:
             return False
         self.mission_states[mission.mission_id] = "active"
         self.active_mission_id = mission.mission_id
+        self.mission_origin_port = self.resolve_mission_start_port(mission)
         if getattr(self, "mission_script_reward_mission_id", None) != mission.mission_id:
             self.mission_script_reward_mission_id = mission.mission_id
             self.mission_script_reward_total = 0
@@ -586,7 +625,7 @@ class MissionMixin:
         available = self.available_missions_at_port()
         options = []
         for mission in available:
-            route = " → ".join([mission.source] + [stop.port for stop in getattr(mission, "waypoints", [])] + [mission.destination])
+            route = " → ".join([self.mission_source_label(mission)] + [stop.port for stop in getattr(mission, "waypoints", [])] + [mission.destination])
             options.append(OptionNode(
                 f"{mission.name} — {route} — {self.mission_reward_label(mission)}. {mission.description}",
                 [CommandNode("mission_offer", mission.mission_id)],
@@ -647,7 +686,7 @@ class MissionMixin:
             return
         options = [
             OptionNode(
-                f"[{('SIDE ADVENTURE' if mission.category == 'side' else 'MAIN STORY')}] {mission.name}  —  {' → '.join([mission.source] + [stop.port for stop in getattr(mission, 'waypoints', [])] + [mission.destination])}  —  {self.mission_reward_label(mission)}  —  {mission.description}",
+                f"[{('SIDE ADVENTURE' if mission.category == 'side' else 'MAIN STORY')}] {mission.name}  —  {' → '.join([self.mission_source_label(mission)] + [stop.port for stop in getattr(mission, 'waypoints', [])] + [mission.destination])}  —  {self.mission_reward_label(mission)}  —  {mission.description}",
                 [CommandNode("mission_offer", mission.mission_id)],
             )
             for mission in available
@@ -785,6 +824,15 @@ class MissionMixin:
             return self.mission_event_states.get(target, {}).get("status") == "completed"
         return False
 
+    def release_temporary_mission_fleets(self, mission_id):
+        for pirate in self.pirates:
+            if getattr(pirate, "temporary_owner", "") != mission_id or pirate.dead:
+                continue
+            pirate.temporary_seconds = -1.0
+            pirate.retreating = True
+            pirate.mission_behavior = "retreat"
+            pirate.heading = math.degrees(math.atan2(pirate.y - self.ship_y, pirate.x - self.ship_x)) % 360.0
+
     def fail_active_mission(self, mission=None, reason="The contract has been marked as failed.", event_name="fail"):
         mission = mission or self.active_mission()
         if mission is None:
@@ -792,8 +840,10 @@ class MissionMixin:
         if self.mission_state(mission) != "active":
             return False
         self.remove_mission_support_fleet(mission.mission_id)
+        self.release_temporary_mission_fleets(mission.mission_id)
         self.mission_states[mission.mission_id] = "available" if getattr(mission, "category", "main") == "intro" else "failed"
         self.active_mission_id = None
+        self.mission_origin_port = ""
         self.mission_script_reward_mission_id = None
         self.mission_script_reward_total = 0
         self.mission_kills = 0
@@ -812,8 +862,10 @@ class MissionMixin:
         if mission is None:
             return None
         self.remove_mission_support_fleet(mission.mission_id)
+        self.release_temporary_mission_fleets(mission.mission_id)
         self.mission_states[mission.mission_id] = "available" if getattr(mission, "category", "main") == "intro" else "failed"
         self.active_mission_id = None
+        self.mission_origin_port = ""
         self.mission_script_reward_mission_id = None
         self.mission_script_reward_total = 0
         self.mission_kills = 0
@@ -875,6 +927,8 @@ class MissionMixin:
             expression = getattr(mission, "start_expression", "")
             if self.mission_state(mission) != "available":
                 continue
+            if not self.requirements_met(mission) or not self.mission_is_visible(mission):
+                continue
             try:
                 if self.evaluate_mission_script_expression(expression):
                     self.accept_mission(mission)
@@ -885,6 +939,7 @@ class MissionMixin:
 
     def complete_mission(self, mission):
         self.remove_mission_support_fleet(mission.mission_id)
+        self.release_temporary_mission_fleets(mission.mission_id)
         self.reward_mission_diplomacy(mission)
         self.world_flags[f"mission_completed_at:{mission.mission_id}"] = float(self.world_time)
         self.mission_states[mission.mission_id] = "available" if getattr(mission, "repeatable", False) else "done"
@@ -914,6 +969,7 @@ class MissionMixin:
         self.mission_result_open = True
         self.toast_message(completion_notice, 10.0)
         self.active_mission_id = None
+        self.mission_origin_port = ""
         self.mission_script_reward_mission_id = None
         self.mission_script_reward_total = 0
         self.mission_kills = 0
@@ -974,6 +1030,12 @@ class MissionMixin:
 
     def register_pirate_sunk(self, pirate, by_player=False):
         if by_player:
+            bounty = max(0, int(getattr(pirate, "bounty_reward", 0)))
+            if bounty:
+                self.gold += bounty
+                self.add_journal(f"Collected a {bounty:,} gold bounty for sinking {pirate.name}.")
+                self.toast_message(f"BOUNTY COLLECTED · +{bounty:,} GOLD", 4.5)
+                pirate.bounty_reward = 0
             self.record_player_sunk_pirate(pirate)
             if not getattr(pirate, "objective_target", False) and not getattr(pirate, "event_id", ""):
                 self.gold += 65

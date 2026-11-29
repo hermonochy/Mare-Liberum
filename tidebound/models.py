@@ -79,6 +79,11 @@ class PirateShip:
     quality: dict = field(default_factory=default_ship_quality)
     faction: str = "Pirate Brotherhood"
     scripted_mission_target: bool = False
+    mission_behavior: str = "standard"
+    mission_target: str = ""
+    bounty_reward: int = 0
+    temporary_seconds: float = 0.0
+    temporary_owner: str = ""
 
 @dataclass
 class FleetShip:
