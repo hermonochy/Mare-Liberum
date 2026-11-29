@@ -1,0 +1,48 @@
+mission "The Crown's Price"
+    category "main"
+    name "The Crown's Price"
+    description "Secure a Crown settlement that keeps the patrols and repair yards running without returning the route to private control."
+    source "Port Azure"
+    destination "Port Royal"
+    reward 1080
+    speaker offer "Commissioner Elara Voss"
+    speaker visit "Commissioner Elara Voss"
+    speaker complete "Commissioner Elara Voss"
+    offer_expression "mission("The Admiralty's Reckoning") == 'done' and flag('campaign_side') == 'crown'"
+    on offer
+        conversation
+`Voss has prepared a transition plan for the Company’s remaining services. The Crown will fund a limited patrol, the ports will maintain the lamps, and the repair yards will operate under public contracts. The Admiralty wants a guarantee that the Crown can intervene during an invasion; the councils want a clear end date and a right to withdraw.`
+`The plan is expensive and not everyone will accept it. Some Company workers fear they will lose their wages, while some Crown officers say local councils cannot be trusted with military stores. Voss asks you to carry the plan to Port Royal and protect the meeting from Rook’s agents.`
+            choice
+                `Guarantee temporary wages for the Company workers during the transition.`
+                    set crown_price_terms mercy
+                    adjust_relation "Independent" 4
+                    accept
+                `Freeze Company accounts until every contract has been audited.`
+                    set crown_price_terms hard
+                    adjust_relation "Merchant League" -4
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The plan is expensive and not everyone will accept it. Some Company workers fear they will lose their wages, while some Crown officers say local councils cannot be trusted with military stores. Voss asks you to carry the plan to Port Royal and protect the meeting from Rook’s agents.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Commissioner Elara Voss with The Crown's Price. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Crown's Price. Secure a Crown settlement that keeps the patrols and repair yards running without returning the route to private control."
+    on visit
+        conversation
+`A crowd has gathered outside the customs hall. A group of workers demands that the repair yards remain open; a group of captains demands that the Crown leave the docks. A Company clerk has been arrested with a list of names and a packet of incendiary fuses.`
+`The clerk says Rook has promised to destroy the yards if the Crown signs the compact. He also says the Company’s workers have been told they will be dismissed if they testify. Voss asks you to offer them temporary public contracts and protection while the hearing continues.`
+    on complete
+        conversation
+`The transition plan is accepted as the Crown’s proposal. The repair yards remain open under public oversight, and the patrol’s authority is limited to declared emergencies and a fixed term. Danforth leaves the meeting without his commission, but the harbour council asks him to lead the first patrol as a civilian adviser.`
+`The Crown path has turned authority into a service with an end date and a public account. The settlement is not perfect, but it is a promise that can be judged. Now the ports must survive Rook’s final attempt to destroy the route.`
+        log "Completed The Crown's Price. Received 1080 gold. Secure a Crown settlement that keeps the patrols and repair yards running without returning the route to private control."

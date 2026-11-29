@@ -1,0 +1,48 @@
+mission "A Council of Captains"
+    category "main"
+    name "A Council of Captains"
+    description "Gather the Free Captains for a final vote and prevent the strongest crews from claiming permanent command."
+    source "Port Royal"
+    destination "Tortuga"
+    reward 960
+    speaker offer "Commodore Anne Bonny"
+    speaker visit "Commodore Anne Bonny"
+    speaker complete "Commodore Anne Bonny"
+    offer_expression "mission('A Sea Worth Keeping') == 'done' and flag('campaign_side') == 'free'"
+    on offer
+        conversation
+`The Free Captains have been called to Tortuga. Their charter gives each port a voice, but the war has made some captains impatient. A group led by Captain Rake wants Bonny named permanent admiral and proposes that every ship entering the Drowned Crown route pay a defence levy. Bonny asks you to bring the harbour delegates and make sure the vote is held before the fleet sails.`
+`Bonny agrees that the islands need a fleet capable of answering an invasion. She does not agree that the fleet should collect its own taxes or command the ports. The captains who oppose her are not all corrupt; some fear that a council will argue while the Company burns their homes. She wants them heard, but not allowed to take power by force.`
+            choice
+                `Support rotating command and make the rescue fleet answer to the ports.`
+                    set captains_council_vote mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Give Bonny emergency command for the final campaign, with a public review afterwards.`
+                    set captains_council_vote hard
+                    adjust_relation "Pirate Brotherhood" 2
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`Bonny agrees that the islands need a fleet capable of answering an invasion. She does not agree that the fleet should collect its own taxes or command the ports. The captains who oppose her are not all corrupt; some fear that a council will argue while the Company burns their homes. She wants them heard, but not allowed to take power by force.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Commodore Anne Bonny with A Council of Captains. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted A Council of Captains. Gather the Free Captains for a final vote and prevent the strongest crews from claiming permanent command."
+    on visit
+        conversation
+`The council meets in the Broken Mast. Two crews arrive late with powder still aboard, and a fight breaks out over the seating of the delegates. A messenger tells Bonny that Captain Rake has moved his ship to the harbour entrance and will not let the meeting end without a vote in his favour.`
+`Rake offers to command the fleet for one season only, promising to return power afterwards. Bonny asks whether he will also accept a public review and a ban on tolls. He refuses the ban, saying the ports will never contribute enough to pay for a proper navy.`
+    on complete
+        conversation
+`The council votes for rotating command and a shared rescue fleet. Rake leaves with several captains, but the majority refuse to follow him. Bonny accepts that the split weakens the fleet and asks you to help retrieve the ships before Rake sells their signal codes to Rook.`
+`The Free Captains have chosen a republic of harbours over a permanent admiral. Their next task is to stop a mutiny at Gallows Key before the new council is tested by its first emergency.`
+        log "Completed A Council of Captains. Received 960 gold. Gather the Free Captains for a final vote and prevent the strongest crews from claiming permanent command."

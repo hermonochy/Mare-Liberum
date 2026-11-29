@@ -1,0 +1,48 @@
+mission "A Fleet Without Masters"
+    category "main"
+    name "A Fleet Without Masters"
+    description "Bring the Free Fleet back under the ports’ charter and prepare the final defence without appointing a permanent admiral."
+    source "Stormhaven"
+    destination "Port Royal"
+    reward 1180
+    speaker offer "Commodore Anne Bonny"
+    speaker visit "Commodore Anne Bonny"
+    speaker complete "Commodore Anne Bonny"
+    offer_expression "mission('The Last Black Flag') == 'done' and flag('campaign_side') == 'free'"
+    on offer
+        conversation
+`The Free Captains have returned from Stormhaven with fewer ships but a stronger council. The harbour delegates have agreed to a rotating command, and Bonny has offered to step down after the crisis. Some captains want her to remain; others fear that the council will lose its strongest leader. Bonny asks you to carry the new orders to Port Royal and keep the fleet together.`
+`A fleet without masters is not a fleet without command. It is a fleet whose commanders can be questioned and replaced. Bonny says the ports will need a common watch, trained signal keepers and a court that can act quickly during an attack. She is willing to serve, but she will not claim the right to rule.`
+            choice
+                `Keep rotating command and allow dissenting crews to return home with their wages.`
+                    set fleet_without_masters mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Give Bonny temporary command until the war is over, under council review.`
+                    set fleet_without_masters hard
+                    adjust_relation "Pirate Brotherhood" 2
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`A fleet without masters is not a fleet without command. It is a fleet whose commanders can be questioned and replaced. Bonny says the ports will need a common watch, trained signal keepers and a court that can act quickly during an attack. She is willing to serve, but she will not claim the right to rule.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Commodore Anne Bonny with A Fleet Without Masters. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted A Fleet Without Masters. Bring the Free Fleet back under the ports’ charter and prepare the final defence without appointing a permanent admiral."
+    on visit
+        conversation
+`The ships arrive in Port Royal under the harbour council’s flags. A group of sailors has refused to sign the new service roll, saying they will not fight under a council that can dismiss their captain. Meanwhile, a messenger brings word that Rook’s flagship has been sighted beyond the western reef.`
+`The council offers the dissenting crew a choice: serve under the agreed charter or return to their home port with their wages. The crew’s captain asks for one exception that would let him command for the whole campaign. Bonny refuses, saying the last battle must not undo the first promise.`
+    on complete
+        conversation
+`The fleet accepts the charter and prepares to sail under rotating command. Bonny remains as a captain, not an admiral. The council gives you the next task: join the final negotiations and make sure the Crown, the ports and the surviving Company workers have a place at the table.`
+`The Free path has chosen a fleet that can be governed rather than a ruler who cannot be challenged. The final compact will test whether that choice can stand beside the Crown’s reformed patrol and the Company’s remaining services.`
+        log "Completed A Fleet Without Masters. Received 1180 gold. Bring the Free Fleet back under the ports’ charter and prepare the final defence without appointing a permanent admiral."

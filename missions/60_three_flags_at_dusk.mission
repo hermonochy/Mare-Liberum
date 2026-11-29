@@ -1,39 +1,48 @@
 mission "Three Flags at Dusk"
+    category "main"
     name "Three Flags at Dusk"
-    description "Attend a secret parley between rival commanders before the expedition's trail becomes a new war."
-    source "Lantern Bay"
-    destination "San Telmo"
-    reward 1265
-    speaker offer "Admiral Vale"
-    speaker visit "Admiral Vale"
-    speaker complete "Admiral Vale"
-    to offer
-        has "The Convoy That Never Arrived: done"
-        expression since_mission('the_convoy_that_never_arrived') >= 120
+    description "Prevent a three-faction parley from becoming a massacre when Rook’s agents replace the signal flags."
+    source "Santa Isabela"
+    destination "Port Azure"
+    reward 960
+    speaker offer "Commissioner Elara Voss"
+    speaker visit "Commissioner Elara Voss"
+    speaker complete "Commissioner Elara Voss"
+    offer_expression "mission('The Convoy That Never Arrived') == 'done'"
     on offer
         conversation
-            `The meeting place is a quiet quay at dusk. Three commanders have agreed to attend under separate flags, and none has brought more than a handful of guards.`
-            `Admiral Vale watches the three sets of colours above the quay. "The expedition's trail has brought old enemies into the same harbour. If they leave believing the others are hiding something, we may have another war before we learn what happened."`
+`Voss has arranged a meeting between a Crown patrol, a Free Captains’ delegation and the island councils. Each side will bring one ship and no loaded guns. Rook’s agents have threatened to attack whichever vessel arrives first, hoping the others will mistake the first broadside for an ambush. Voss asks you to verify the signals and keep the meeting alive.`
+`Voss knows the Company profited from the route, but she also knows that its warehouses, repair yards and credit network keep several islands supplied. She wants the contracts dismantled without destroying the services people rely on. She believes a public transition is possible, though she admits Rook will not allow it willingly.`
             choice
-                `"Fair enough. Give me a heading and I will sail."`
+                `Protect the neutral pier and give each delegation time to verify its signal.`
+                    set three_flags_parley mercy
+                    adjust_relation "Independent" 5
                     accept
-                `"What would happen if we leave it alone?"`
-                    goto details
-                `"I have my own course to keep. Find another ship."`
-                    close
-            label details
-                `Vale sets the sealed papers on the table. "You will be the neutral hand here. Listen, carry the papers, and keep the captains talking long enough to compare what each one knows. No one leaves with a private version of the story."`
-                choice
-                    `"That settles it. Let us be about it."`
-                        accept
-                    `"I cannot take this on. Find another captain."`
-                        close
+                `Seize the false-flag schooner before it can fire on the meeting.`
+                    set three_flags_parley hard
+                    adjust_relation "Merchant League" -4
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`Voss knows the Company profited from the route, but she also knows that its warehouses, repair yards and credit network keep several islands supplied. She wants the contracts dismantled without destroying the services people rely on. She believes a public transition is possible, though she admits Rook will not allow it willingly.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Accepted Three Flags at Dusk. Attend a secret parley between rival commanders before the expedition's trail becomes a new war."
+        conversation
+`You agree to help Commissioner Elara Voss with Three Flags at Dusk. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted Three Flags at Dusk. Prevent a three-faction parley from becoming a massacre when Rook’s agents replace the signal flags."
     on visit
         conversation
-            `At San Telmo, Vale brings the three parties to the table. The evidence points to a place deliberately removed from the charts, not a treasure cache. "We have spent years arguing over flags," Vale says. "Now we must agree on what the papers actually say."`
+`Three vessels approach under different flags. The Crown ship shows the correct white lantern, but a second light appears from behind the reef. A Free Captains’ launch is missing, and the harbour watch has received a forged order to arrest the delegates as pirates.`
+`The false lantern is revealed to be aboard a Company schooner. Its crew has been told that the Crown and Free Captains plan to divide the port between them. The three delegations begin shouting across the water while a gunner turns a cannon towards the neutral pier.`
     on complete
         conversation
-            `The admiral watches the commanders depart. "They have agreed to continue the inquiry without bringing their fleets into it. That is not peace, not yet. But it is a better beginning than another line of broadsides."`
-        log "Completed Three Flags at Dusk. Received 1265 gold. Attend a secret parley between rival commanders before the expedition's trail becomes a new war."
+`The parley survives and the three flags are raised together at the harbour. Voss agrees to publish the Company’s service contracts and let each port decide which operations it will retain. The delegates establish a joint signal code for the next battle.`
+`Rook has lost the power to make every flag look like an enemy. He will now try to win by force, and the three delegations must decide whether to hold the route together or retreat to their separate harbours.`
+        log "Completed Three Flags at Dusk. Received 960 gold. Prevent a three-faction parley from becoming a massacre when Rook’s agents replace the signal flags."

@@ -1,0 +1,53 @@
+mission "A Powder Keg's Price"
+    category "main"
+    name "A Powder Keg's Price"
+    description "Recover the Free Fleet’s stolen powder and prevent a desperate harbour from selling its guns to Rook."
+    source "Black Flag Anchorage"
+    destination "Crown's Fall"
+    reward 1120
+    objective kills 2
+    battlefield "Sugarhook Roads" 15780.9 1448.1
+    enemy_faction "Merchant League"
+    enemy "The Powder Broker"
+    enemy "The Company Launch"
+    speaker offer "Marta, the Tavern Keeper"
+    speaker visit "Marta, the Tavern Keeper"
+    speaker complete "Marta, the Tavern Keeper"
+    offer_expression "mission('A Vote in Saltwater') == 'done' and flag('campaign_side') == 'free'"
+    on offer
+        conversation
+`The common powder stores have been emptied. The missing barrels were sold to a broker at Crown’s Fall, where the harbour council is using the money to repair a storm-damaged quay. The council says it had no choice: the Company refused credit unless the port agreed to a new toll. Bonny asks you to recover the powder without leaving the town defenceless.`
+`The powder belongs to the crews who contributed it, but the harbour needs money to survive. Marta believes the council was manipulated by Rook’s broker, who offered a loan with the port’s guns as collateral. The Free Captains must decide whether to treat the sale as theft or help the town repay the debt.`
+            choice
+                `Leave enough powder to defend Crown’s Fall and help the town challenge the loan.`
+                    set powder_keg_price mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Recover every barrel for the fleet and let the council settle its debt later.`
+                    set powder_keg_price hard
+                    adjust_relation "Pirate Brotherhood" 2
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The powder belongs to the crews who contributed it, but the harbour needs money to survive. Marta believes the council was manipulated by Rook’s broker, who offered a loan with the port’s guns as collateral. The Free Captains must decide whether to treat the sale as theft or help the town repay the debt.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Marta, the Tavern Keeper with A Powder Keg's Price. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted A Powder Keg's Price. Recover the Free Fleet’s stolen powder and prevent a desperate harbour from selling its guns to Rook."
+    on visit
+        conversation
+`The powder is stored in a warehouse beside the quay. A Company launch guards the barrels, and the harbour guns have been moved to cover the road. Workers say the loan contract was signed by a council clerk who disappeared the same night.`
+`The clerk is found aboard the launch. He says he was promised that the money would save the harbour, but the broker intended to seize the guns once the debt came due. A group of sailors demands that the powder be taken by force before it can be loaded.`
+    on complete
+        conversation
+`The powder is recovered and the harbour’s debt is placed under review. The Free Captains leave enough stores for the town to defend itself, while the council agrees to publish every future loan. The missing clerk is taken to a hearing rather than punished by the crew he betrayed.`
+`A free port must be able to borrow, repair and recover without giving its guns to a private creditor. The next mission will decide whether the fleet can make that promise to a harbour whose people do not fly the black flag.`
+        log "Completed A Powder Keg's Price. Received 1120 gold. Recover the Free Fleet’s stolen powder and prevent a desperate harbour from selling its guns to Rook."

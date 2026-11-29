@@ -1,41 +1,48 @@
 mission "The Missing Convoy"
     category "main"
     name "The Missing Convoy"
-    description "Compare the missing convoy's last route with the pilot records at Cormorant Bank."
+    description "Locate a final convoy that vanished after receiving a false signal from Rook’s last patrol ship."
     source "Isla Verde"
-    destination "Cormorant Bank"
-    reward 720
-    speaker offer "Harbourmaster of Isla Verde"
-    speaker visit "Pilot Ana Serrano"
-    speaker complete "Pilot Ana Serrano"
-    to offer
-        has "The Winter Stores: done"
-        expression since_mission('the_winter_stores') >= 180
+    destination "Cormorant Quay"
+    reward 1320
+    speaker offer "Pilot Elias Morant"
+    speaker visit "Pilot Elias Morant"
+    speaker complete "Pilot Elias Morant"
+    offer_expression "mission('The Winter Stores') == 'done'"
     on offer
         conversation
-            `A merchant convoy carrying flour and timber failed to arrive at Cormorant Bank. The Company register calls the vessels overdue; the families on Isla Verde say the ships were taken by force.`
-            `The harbourmaster hands you a copy of the departure orders. "The convoy sailed under a Company escort. If the escort was lost, the records should say so. If it left the route, the pilot at Cormorant Bank may know why. Take the orders to Ana Serrano. She will not be pleased to see a Company seal, but she reads a chart better than any clerk I know."`
+`The western convoy left Isla Verde carrying timber, rope and medicines for the restored stations. It sent a correct signal at dusk, then disappeared. Morant believes it was diverted into the Cormorant Bank by a false lantern. The convoy’s lead ship carries the spare mast for the Meridian Star’s captured escorts, and its loss would delay the patrol fleet.`
+`The convoy includes merchants who once worked for Rook and sailors who now serve the ports. The crew may have surrendered to avoid a fight. Morant wants the ships found and the signal code recovered, but he warns that a wrecked convoy could make the entire route look unsafe again.`
             choice
-                `"I will take the orders to Cormorant Bank."`
+                `Rescue the grounded crews before recovering the cargo records.`
+                    set missing_convoy_final mercy
+                    adjust_relation "Independent" 5
                     accept
-                `"Could the convoy simply be delayed?"`
-                    goto details
-                `"I do not want to be caught between the companies and the islands."`
-                    close
-            label details
-                `"It could," the harbourmaster says. "That is why I want the pilot's account rather than a rumour. If the ships are safe, we will be glad to be wrong."`
-                choice
-                    `"Then I will ask the pilot."`
-                        accept
-                    `"I will not take the voyage."`
-                        close
+                `Secure the lead ship and its signal book before the patrol can tow it away.`
+                    set missing_convoy_final hard
+                    adjust_relation "Merchant League" -4
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The convoy includes merchants who once worked for Rook and sailors who now serve the ports. The crew may have surrendered to avoid a fight. Morant wants the ships found and the signal code recovered, but he warns that a wrecked convoy could make the entire route look unsafe again.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Carrying the missing convoy's departure orders to Pilot Ana Serrano at Cormorant Bank."
+        conversation
+`You agree to help Pilot Elias Morant with The Missing Convoy. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Missing Convoy. Locate a final convoy that vanished after receiving a false signal from Rook’s last patrol ship."
     on visit
         conversation
-            `Ana checks the times against the tide and shakes her head. The convoy did not miss its window. It was ordered through the outer channel while the pilot boats were held at the station.`
-            `"The Company captain thought the main channel could be cleared by a gunboat," she says. "It could not. The convoy struck the shoals in the dark. The escort turned back to save its own crew, and no one sent a warning to the island."`
-            `She looks at the seal. "This was not a plot to sink them. It was a chain of decisions made by people who were not there. That does not bring the sailors home."`
+`A broken mast is spotted near the reef. The convoy’s escort is drifting without sails, while a Company patrol circles a grounded merchant brig. A signal flashes from the shore: three short lights, then one long—the old distress call for trapped crews.`
+`The patrol captain says the convoy has been seized for unpaid Company debts. A merchant master insists the debts were settled, but the records are aboard the lead ship. The escort’s gunner asks you to board before the patrol can tow the ship out to sea.`
     on complete
         conversation
-            `Ana hands you the pilot's statement and the last known positions of the wrecks. "I will testify, but I want the inquiry to include the station keeper who held the boats. He may have been following orders, too."`
+`The convoy is recovered and the cargo reaches Cormorant Quay. The false signal book is added to the public register, and the captured patrol captain is held for a hearing. The ships’ masters agree that no cargo should be seized without a public account of the debt.`
+`Rook’s final patrol has lost its disguise. The remaining ships are gathering under private colours, hoping the ports will mistake them for merchants and let them pass.`
+        log "Completed The Missing Convoy. Received 1320 gold. Locate a final convoy that vanished after receiving a false signal from Rook’s last patrol ship."

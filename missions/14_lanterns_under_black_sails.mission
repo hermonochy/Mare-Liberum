@@ -1,51 +1,53 @@
 mission "Lanterns Under Black Sails"
+    category "main"
     name "Lanterns Under Black Sails"
-    description "Sail to the Lantern Shoals, break the two cutters holding the pilot boats, then return to Lantern Bay."
+    description "Drive off the ships cutting the island’s warning lights and restore the lantern chain before the next convoy arrives."
     source "Saint Brigid"
     destination "Lantern Bay"
-    reward 520
+    reward 980
     objective kills 2
     battlefield "The Lantern Shoals" 5514.0 2308.4
-    enemy "The Lantern Shoals Guard 1"
-    enemy "The Lantern Shoals Guard 2"
-    speaker offer "Harbourmaster"
-    speaker visit "Harbourmaster"
-    speaker complete "Harbourmaster"
-    to offer
-        has "The Salt Tax: done"
-        expression since_mission('the_salt_tax') >= 150
+    enemy_faction "Merchant League"
+    enemy "The Lantern Cutter"
+    enemy "The Oil Warden"
+    speaker offer "Keeper Marta"
+    speaker visit "Keeper Marta"
+    speaker complete "Keeper Marta"
+    offer_expression "mission('The Salt Tax') == 'done'"
     on offer
         conversation
-            `Two Meridian Company cutters have detained the pilot boats that guide ships through the Lantern Shoals. The cutters claim the pilots ignored a newly marked safe channel after several vessels grounded on the old passage. The pilots answer that the new route adds a fee they cannot afford, and that they were guiding fishing boats through familiar water when the cutters seized their boats.`
-            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
-            `The pilots know the local channels; the Company charts mark the safer deep-water route. Neither system is sufficient by itself. The harbourmaster wants the boats released and the disagreement recorded before the next storm makes the passage dangerous again.`
-            `The harbourmaster taps the margin of the ledger. "There are details I would not put on the noticeboard. Ask, and I will explain."`
+`Three lanterns have gone dark along the reef line. A fishing boat struck the shoals last night, and the survivors saw black-sailed cutters taking the oil barrels from the keeper’s landing. Marta believes the raiders are clearing a passage for a larger ship. The lights are used by every flag, and without them the next storm will scatter the coastal traffic across the reefs.`
+`The two ships guarding the lantern station are not ordinary pirates. Their crews carry Company pay tokens and a printed order claiming that the Crown has closed the route for military reasons. The local keeper has not received such an order. Marta wants the raiders driven off before they can remove the lantern lenses.`
             choice
-                `"You have my attention. What needs doing first?"`
-                    goto accept_job
-                `"Who stands to gain if the truth stays buried?"`
-                    goto more_details
-                `"I have no wish to become a pawn in someone else's quarrel."`
-                    goto decline_job
-            label more_details
-                `The harbourmaster leans closer. "The cutters have refused the harbour court's request to release the pilots pending a hearing. Their commander believes he is preventing another wreck. When the pilot boats tried to leave, the cutters fired across their bows. The boats must be freed, but leave the crews a way to stand down; most believe they are doing necessary work."`
-                choice
-                    `"All right. I will follow the evidence."`
-                        goto accept_job
-                    `"My answer has not changed. I will not sail."`
-                        goto decline_job
-            label accept_job
-                `Sister Agnes blesses the voyage. “Do not mistake a small ship for a harmless one. Those cutters know every channel in these waters.”`
-                accept
-            label decline_job
-                `The harbourmaster folds the posting. "Very well. You have your own course to keep, and I have other captains to ask."`
-                close
+                `Secure the powder barrel and take the crews alive.`
+                    set lantern_crews prisoners
+                    adjust_relation "Merchant League" -2
+                    accept
+                `Sink the cutters before they can slip away into the dark.`
+                    set lantern_crews sunk
+                    adjust_relation "Merchant League" -5
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The two ships guarding the lantern station are not ordinary pirates. Their crews carry Company pay tokens and a printed order claiming that the Crown has closed the route for military reasons. The local keeper has not received such an order. Marta wants the raiders driven off before they can remove the lantern lenses.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Accepted Lanterns Under Black Sails. Sail to the Lantern Shoals, sink the two Company cutters, then return to Lantern Bay and report to the harbourmaster."
+        conversation
+`You agree to help Keeper Marta with Lanterns Under Black Sails. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted Lanterns Under Black Sails. Drive off the ships cutting the island’s warning lights and restore the lantern chain before the next convoy arrives."
     on visit
         conversation
-            `The cutters withdraw and the pilot boats limp back toward the bay. Their commander leaves a written protest: he says the old channel has caused fatal groundings and that the pilots refused to register their routes. The harbourmaster records the protest alongside the pilots' account rather than destroying it.`
+`The Lantern Shoals are lit only by the fire from the keeper’s tower. The cutters sit on opposite sides of the channel and use the dark to make each other appear farther away. A small boat is pinned against the landing, its crew trying to save the oil drums. The station keeper refuses to leave until the lamp is lit again.`
+`The lead cutter carries spare lantern glass and a list of the ships due to pass through the channel. The second vessel turns to flee once the first is disabled, but a powder barrel has been lashed beside its mainmast. The crew can be captured if the barrel is made safe; otherwise the ship may explode and scatter burning timber into the reef.`
     on complete
         conversation
-            `The pilots can guide smaller ships through the reach again, while Tomas offers to compare their local soundings with the Company chart. Their combined records reveal a second Company depot near Port Azure.`
-        log "Completed Lanterns Under Black Sails. Received 520 gold. The pilots are free, and both local and Company charts will be compared before the next convoy."
+`The lantern chain is lit again, and the damaged fishing boat is brought into Lantern Bay. The keeper reports that the black-sailed men were told the channel would be empty. Someone had provided them with an accurate convoy schedule and a false order to close the route.`
+`The raiders were hired to create a darkness that could be blamed on pirates. The real purpose was to move a valuable vessel through the reef while the ports believed the channel had been shut. The next name on the keeper’s list is a pilot at Port Azure.`
+        log "Completed Lanterns Under Black Sails. Received 980 gold. Drive off the ships cutting the island’s warning lights and restore the lantern chain before the next convoy arrives."

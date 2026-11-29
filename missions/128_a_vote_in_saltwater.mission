@@ -1,0 +1,48 @@
+mission "A Vote in Saltwater"
+    category "main"
+    name "A Vote in Saltwater"
+    description "Carry the first Free Captains’ vote to the outer harbours and prevent a wealthy captain from buying the result."
+    source "Tortuga"
+    destination "Black Flag Anchorage"
+    reward 940
+    speaker offer "Captain Marisol Vega"
+    speaker visit "Captain Marisol Vega"
+    speaker complete "Captain Marisol Vega"
+    offer_expression "mission("The Free Captains' Assembly") == 'done' and flag('campaign_side') == 'free'"
+    on offer
+        conversation
+`The assembly’s decision must be accepted by the captains who did not attend. Vega asks you to carry the signed vote to Black Flag Anchorage, where three crews have threatened to leave the fleet unless they receive a larger share of the prize money. One captain, Silas Crow, has offered to pay for the missing votes and claims he can keep the ships together if he is given a permanent command.`
+`The crews are not wrong to demand fair shares. They have been fighting without regular wages, and some lost their ships during the Gallows Tide. The question is whether prize money should buy political power. Vega wants the fleet’s accounts opened and the captains paid according to their service, not their influence.`
+            choice
+                `Publish the prize accounts and let every crew review its share.`
+                    set saltwater_vote mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Secure the packet boat and prevent Crow from holding the vote hostage.`
+                    set saltwater_vote hard
+                    adjust_relation "Pirate Brotherhood" -2
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The crews are not wrong to demand fair shares. They have been fighting without regular wages, and some lost their ships during the Gallows Tide. The question is whether prize money should buy political power. Vega wants the fleet’s accounts opened and the captains paid according to their service, not their influence.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Captain Marisol Vega with A Vote in Saltwater. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted A Vote in Saltwater. Carry the first Free Captains’ vote to the outer harbours and prevent a wealthy captain from buying the result."
+    on visit
+        conversation
+`The anchorage is crowded with ships taking on powder. A group of sailors has blocked the council pier, while Crow’s brig sits at the mouth of the bay with its guns trained towards the harbour. A messenger says the missing votes are aboard a packet boat that has been delayed by a false distress signal.`
+`Crow offers to release the packet boat if the council gives him the right to command all prize ships. He says he can keep the fleet together with money and fear. Vega asks you to retrieve the votes and let each crew decide whether it wants to serve under the new code.`
+    on complete
+        conversation
+`The votes are delivered and the captains accept the rotating council. The prize accounts are published, and the crews receive shares based on service and losses. Crow refuses to sign but is not arrested; his ship is allowed to leave the anchorage under watch.`
+`The first vote has held, but Rook is offering money to captains who feel ignored. The next task is to recover powder stolen from the common stores before the fleet is forced to choose between fighting hungry or selling its principles.`
+        log "Completed A Vote in Saltwater. Received 940 gold. Carry the first Free Captains’ vote to the outer harbours and prevent a wealthy captain from buying the result."

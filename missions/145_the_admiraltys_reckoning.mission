@@ -1,0 +1,48 @@
+mission "The Admiralty's Reckoning"
+    category "main"
+    name "The Admiralty's Reckoning"
+    description "Bring the Admiralty’s orders and Harrow’s testimony to a public hearing before the Crown decides whether to withdraw."
+    source "King's Sounding"
+    destination "Port Azure"
+    reward 1120
+    speaker offer "Admiral Danforth"
+    speaker visit "Admiral Danforth"
+    speaker complete "Admiral Danforth"
+    offer_expression "mission("The Fleet at King's Sounding") == 'done' and flag('campaign_side') == 'crown'"
+    on offer
+        conversation
+`Danforth has gathered the secret occupation order, Harrow’s testimony and the old charter. The documents must reach Port Azure before the Admiralty can recall the governor and close the hearing. Several senior officers have offered to resign if the papers are published; others say that doing so will leave the outer islands undefended.`
+`Danforth believes the Crown should keep a small, accountable patrol and provide help during storms or invasions. He will not defend permanent garrisons or private toll contracts. The Free Captains have agreed to attend, but they insist that any patrol be subject to review by the harbour councils.`
+            choice
+                `Protect the document ship and offer the Royal Navy crews a way to stand down.`
+                    set admiralty_reckoning mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Break the boarding action before the papers can be seized.`
+                    set admiralty_reckoning hard
+                    adjust_relation "British Crown" 3
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`Danforth believes the Crown should keep a small, accountable patrol and provide help during storms or invasions. He will not defend permanent garrisons or private toll contracts. The Free Captains have agreed to attend, but they insist that any patrol be subject to review by the harbour councils.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Admiral Danforth with The Admiralty's Reckoning. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Admiralty's Reckoning. Bring the Admiralty’s orders and Harrow’s testimony to a public hearing before the Crown decides whether to withdraw."
+    on visit
+        conversation
+`The ship carrying the papers is followed by two Royal Navy frigates. Their commander claims he has orders to escort the documents to the capital. A launch from Port Azure sends a signal that the hearing hall has been sealed by officers loyal to Harrow.`
+`The frigates try to board the document ship. One captain says he is following lawful orders and does not want bloodshed; the other has loaded his guns. Danforth asks you to stop the boarding without firing on sailors who may still choose to stand down.`
+    on complete
+        conversation
+`The papers reach the hearing and the Admiralty’s claim is formally rejected. Danforth resigns his commission rather than obey an order to occupy the station. The Crown agrees to negotiate a limited patrol compact with the ports and the Free Captains.`
+`The Crown route has secured a place in the settlement, but not ownership of it. The final battle is still ahead, and Rook is using the time to gather the ships that remain loyal to his company.`
+        log "Completed The Admiralty's Reckoning. Received 1120 gold. Bring the Admiralty’s orders and Harrow’s testimony to a public hearing before the Crown decides whether to withdraw."

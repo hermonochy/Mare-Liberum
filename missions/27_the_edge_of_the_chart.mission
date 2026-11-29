@@ -1,46 +1,48 @@
 mission "The Edge of the Chart"
+    category "main"
     name "The Edge of the Chart"
-    description "Carry Calderon's chart to Navigator Ysabel at Mermaid's Rest."
+    description "Carry the recovered chart to the edge of the reef map and find the passage that only appears at the lowest tide."
     source "Santa Isabela"
     destination "Mermaid's Rest"
-    reward 780
-    speaker offer "Commodore Anne Bonny"
-    speaker visit "Commodore Anne Bonny"
-    speaker complete "Commodore Anne Bonny"
-    to offer
-        has "The Meridian Star: done"
-        expression since_mission('the_meridian_star') >= 120
+    reward 690
+    speaker offer "Isabel Crowe"
+    speaker visit "Isabel Crowe"
+    speaker complete "Isabel Crowe"
+    offer_expression "mission('The Meridian Star') == 'done'"
     on offer
         conversation
-            `Captain Calderon has found a fresh chart leading beyond the Spanish Main to the Outer Antilles.`
-            `The chart shows remote islands where the Company has established a repair station for convoy vessels and rescue launches. The station keeps ships from making a dangerous return passage for every repair, but local traders say its docks are reserved for Company vessels.`
-            `Bonny folds her arms beside the chart. "If you mean to take this on, you should know what lies behind the simple version."`
+`Isabel has pieced together the old Drowned Crown route. The last mark is beyond Santa Isabela, where the chart ends at a blank stretch of water. She believes the blank is deliberate: the original pilot used the moon and the colour of the current to identify a channel that appears only at low tide. The chart must be tested before Rook’s survey ships reach it.`
+`The passage is dangerous even in calm weather. A shallow-draft boat can cross, but a loaded frigate cannot. Isabel asks you to take a small launch and two pilots, then bring the soundings back to Mermaid’s Rest. If the route is real, the ports will be able to move relief ships without asking the Company to escort them.`
             choice
-                `"You have my attention. What needs doing first?"`
-                    goto accept_job
-                `"Who stands to gain if the truth stays buried?"`
-                    goto more_details
-                `"I have no wish to become a pawn in someone else's quarrel."`
-                    goto decline_job
-            label more_details
-                `Commodore Anne Bonny leans closer. "A navigator at Mermaid's Rest has crossed the passage before. She can guide you through the shoals and explain what the repair station provides. Ask, too, why the local boats cannot use a dock built in their own waters."`
-                choice
-                    `"All right. I will follow the evidence."`
-                        goto accept_job
-                    `"My answer has not changed. I will not sail."`
-                        goto decline_job
-            label accept_job
-                `Calderon watches your ship prepare to leave. “Beyond these islands, the old charts end. Trust your compass, your crew, and the soundings you can take.”`
-                accept
-            label decline_job
-                `Bonny gathers the papers. "I had hoped you would take it, but I will not ask twice. Keep your powder dry."`
-                close
+                `Chart the passage openly and accept that every port may use it.`
+                    set edge_chart_policy mercy
+                    adjust_relation "Independent" 4
+                    accept
+                `Keep the soundings restricted until the signal stations are ready.`
+                    set edge_chart_policy hard
+                    adjust_relation "British Crown" 2
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The passage is dangerous even in calm weather. A shallow-draft boat can cross, but a loaded frigate cannot. Isabel asks you to take a small launch and two pilots, then bring the soundings back to Mermaid’s Rest. If the route is real, the ports will be able to move relief ships without asking the Company to escort them.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Accepted The Edge of the Chart. Carry Calderon's chart to Navigator Ysabel at Mermaid's Rest."
+        conversation
+`You agree to help Isabel Crowe with The Edge of the Chart. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Edge of the Chart. Carry the recovered chart to the edge of the reef map and find the passage that only appears at the lowest tide."
     on visit
         conversation
-            `Ysabel reveals a safe route through the Outer Antilles. She says the repair station keeps convoy vessels seaworthy through the storm season, but its exclusive contract has forced local fishing boats to travel twice as far for even simple repairs. The issue is not the station's existence, but who may use it and at what price.`
+`The water changes colour as the tide falls. A narrow line of dark blue appears between the coral heads, and a reef marker emerges where no chart shows land. The pilots lower a lead line and find a deep channel, but a wreck lies across its eastern mouth with a mast that has been cut in half.`
+`The wreck carries a Company survey flag and a fresh anchor. Its crew has been waiting for the channel to appear so they can mark it as private property. The captain claims he is surveying for the Crown, but the order carries a merchant seal. A hidden boat is seen moving towards the outer reef with a bundle of maps.`
     on complete
         conversation
-            `Stormhaven is the next harbour on the route.`
-        log "Completed The Edge of the Chart. Received 780 gold. Stormhaven is the next harbour on the route."
+`The new channel is charted and the Company survey party is driven off. Isabel marks the passage for all pilots and adds a note that no single ship should control its use. The wreck’s log mentions a chapel bell at Bellweather Cay and a brass token that may unlock the next stage of the Drowned Crown route.`
+`The edge of the chart was not the edge of the sea. It was the edge of what the Company wanted other people to know. The next clue is hidden in a place where the bells are rung for ships in distress.`
+        log "Completed The Edge of the Chart. Received 690 gold. Carry the recovered chart to the edge of the reef map and find the passage that only appears at the lowest tide."

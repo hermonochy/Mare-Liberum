@@ -1,0 +1,53 @@
+mission "Powder Keg at Crown's Fall"
+    category "main"
+    name "Powder Keg at Crown's Fall"
+    description "Prevent a Company garrison from blowing the harbour powder stores and blaming the disaster on the Free Captains."
+    source "Crown's Fall"
+    destination "Sugarhook"
+    reward 1280
+    objective kills 2
+    battlefield "Sugarhook Roads" 15780.9 1448.1
+    enemy_faction "Merchant League"
+    enemy "The Powder Gunboat"
+    enemy "The Contract Battery"
+    speaker offer "Marta, the Tavern Keeper"
+    speaker visit "Marta, the Tavern Keeper"
+    speaker complete "Marta, the Tavern Keeper"
+    offer_expression "mission("The Captains' Mutiny") == 'done' and flag('campaign_side') == 'free'"
+    on offer
+        conversation
+`The Company commander at Crown’s Fall has sent a message that the Free Fleet is preparing to attack. The harbour council says the message is false, but the commander has moved powder barrels into the market square and placed a gun crew above the storehouse. Marta’s contacts report that the fuse has already been laid.`
+`The Company hired half the garrison from local villages. They have not been paid for three months and believe the Free Captains will burn their homes if the harbour changes hands. Bonny wants the powder made safe and the people protected. She will not allow the fleet to take the port by firing into its own market.`
+            choice
+                `Protect the market families and offer the garrison a safe surrender.`
+                    set crowns_fall_powder mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Board the gunboat before it can ignite the powder stores.`
+                    set crowns_fall_powder hard
+                    adjust_relation "Merchant League" -4
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The Company hired half the garrison from local villages. They have not been paid for three months and believe the Free Captains will burn their homes if the harbour changes hands. Bonny wants the powder made safe and the people protected. She will not allow the fleet to take the port by firing into its own market.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Marta, the Tavern Keeper with Powder Keg at Crown's Fall. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted Powder Keg at Crown's Fall. Prevent a Company garrison from blowing the harbour powder stores and blaming the disaster on the Free Captains."
+    on visit
+        conversation
+`A bell rings as you enter the roadstead. Smoke begins to rise from the powder store, while a group of families runs towards the quay. The commander has placed a gunboat across the channel and a second vessel is preparing to tow the powder lighter out to sea.`
+`The garrison’s sergeant turns his weapon on the commander, but the men behind him hesitate. He says the fuse can be cut only from the storehouse roof. The commander orders the gunboat to fire, hoping to trigger the powder before anyone can reach it.`
+    on complete
+        conversation
+`The powder is made safe and the harbour remains standing. The garrison lays down its arms after being promised food and a hearing, while the commander escapes aboard the gunboat if not captured. The council asks the Free Fleet to leave a watch, not a permanent occupation.`
+`The port is free of the Company garrison, but the Free Captains must prove they can leave a town better than they found it. The next step is to free the people still held under the old passage contracts.`
+        log "Completed Powder Keg at Crown's Fall. Received 1280 gold. Prevent a Company garrison from blowing the harbour powder stores and blaming the disaster on the Free Captains."

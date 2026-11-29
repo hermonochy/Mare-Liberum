@@ -885,7 +885,8 @@ class RenderingMixin:
             if (not pirate.dead or getattr(pirate, "sinking", False)) and self.world_point_visible(pirate.x, pirate.y, 240.0):
                 progress = min(1.0, pirate.sink_elapsed / NPC_SINK_DURATION) if getattr(pirate, "sinking", False) else 0.0
                 self.draw_ship(pirate.x, pirate.y, pirate.heading, False, pirate.hull, pirate.max_hull,
-                               ship_type=pirate.ship_type, hit_flash=getattr(pirate, "hit_flash", 0.0),
+                               ship_type=pirate.ship_type, faction=getattr(pirate, "faction", "Pirate Brotherhood"),
+                               hit_flash=getattr(pirate, "hit_flash", 0.0),
                                sinking_progress=progress, damage_marks=getattr(pirate, "damage_marks", []),
                                sinking_elapsed=getattr(pirate, "sink_elapsed", 0.0),
                                sinking_direction=getattr(pirate, "sink_list_direction", 1.0),

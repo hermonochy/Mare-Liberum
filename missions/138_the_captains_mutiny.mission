@@ -1,0 +1,48 @@
+mission "The Captains' Mutiny"
+    category "main"
+    name "The Captains' Mutiny"
+    description "Stop a mutiny aboard the Free Fleet flagship before its commander sells the fleet’s position to Rook."
+    source "Black Flag Anchorage"
+    destination "Crown's Fall"
+    reward 1080
+    speaker offer "Captain Marisol Vega"
+    speaker visit "Captain Marisol Vega"
+    speaker complete "Captain Marisol Vega"
+    offer_expression "mission('The Free Fleet Musters') == 'done' and flag('campaign_side') == 'free'"
+    on offer
+        conversation
+`Captain Vega has discovered that one of the elected captains, Silas Crow, has been passing signal times to the Company. Crow claims he did it to prevent a massacre, but the fleet has already changed course twice to avoid ambushes. Bonny fears that if Crow is tried by his rivals, the anchorage will split into armed camps.`
+`Vega wants a hearing, not a hanging. Crow’s crew says he was threatened with the arrest of his sister, who works in the Crown’s customs office. The threat is real, but he has also accepted money and given away the fleet’s movements. The mutiny began when his own gunner refused to obey an order to arrest him.`
+            choice
+                `Free Crow’s sister and bring him to a public hearing.`
+                    set captains_mutiny_verdict mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Disarm Crow and protect the fleet before the launch reaches the harbour.`
+                    set captains_mutiny_verdict hard
+                    adjust_relation "Pirate Brotherhood" -4
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`Vega wants a hearing, not a hanging. Crow’s crew says he was threatened with the arrest of his sister, who works in the Crown’s customs office. The threat is real, but he has also accepted money and given away the fleet’s movements. The mutiny began when his own gunner refused to obey an order to arrest him.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Captain Marisol Vega with The Captains' Mutiny. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Captains' Mutiny. Stop a mutiny aboard the Free Fleet flagship before its commander sells the fleet’s position to Rook."
+    on visit
+        conversation
+`The flagship is drifting towards the Crown’s Fall harbour with both broadsides run out. Crow has locked himself in the chart room. His first mate is trying to hold the deck while two captains prepare to board from opposite sides.`
+`A Company launch appears with Crow’s sister aboard. The launch claims it has come to negotiate, but its escort begins laying guns on the harbour mouth. Crow emerges with a pistol and says he will surrender only if his sister is released first.`
+    on complete
+        conversation
+`The mutiny is contained and Crow is brought before a council of crews. His sister is freed, and the signal records are preserved. The council finds Crow guilty of betraying the fleet but accepts that the Company used his family as leverage; his punishment will be decided after the next operation.`
+`The Free Fleet has learned that loyalty cannot be demanded without protection, but fear cannot excuse betrayal either. The next harbour has been taken over by a Company garrison that believes the fleet is coming to burn it.`
+        log "Completed The Captains' Mutiny. Received 1080 gold. Stop a mutiny aboard the Free Fleet flagship before its commander sells the fleet’s position to Rook."

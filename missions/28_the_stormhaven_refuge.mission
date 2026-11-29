@@ -1,46 +1,48 @@
 mission "The Stormhaven Refuge"
+    category "main"
     name "The Stormhaven Refuge"
-    description "Deliver Ysabel's message to Harbourmaster Fen at Stormhaven."
+    description "Defend Stormhaven’s refuge as refugees arrive under a storm warning and a Company patrol demands their surrender."
     source "Mermaid's Rest"
     destination "Stormhaven"
-    reward 720
-    speaker offer "Harbourmaster"
-    speaker visit "Harbourmaster"
-    speaker complete "Harbourmaster"
-    to offer
-        has "The Edge of the Chart: done"
-        expression since_mission('the_edge_of_the_chart') >= 120
+    reward 780
+    speaker offer "Doctor Inez Salvatierra"
+    speaker visit "Doctor Inez Salvatierra"
+    speaker complete "Doctor Inez Salvatierra"
+    offer_expression "mission('The Edge of the Chart') == 'done'"
     on offer
         conversation
-            `Stormhaven has become a refuge for crews displaced by the new patrol rules and by the piracy they were meant to prevent.`
-            `The harbour is full of damaged fishing boats and families living under sailcloth. Some fled after Company patrols enforced the new harbour fees; others lost homes when raiders returned to coves left unguarded during the dispute. The harbourmaster needs spare rigging, medicine, and a message from Ysabel.`
-            `The harbourmaster closes the ledger with one hand. "That is the public account. There is a little more to it, if you care to hear."`
+`Stormhaven has opened its old fort as a refuge for sailors and families displaced by the raids. The harbour is crowded, the cisterns are low, and the storm line is approaching from the west. Doctor Inez asks you to bring medicine and fresh water, but a Company patrol has already anchored outside the harbour and claims the refugees include wanted pirates.`
+`Some of the refugees did serve under Vane. Others are fishermen, dock workers and children who fled the burning village. Inez refuses to let the patrol take everyone without hearings. The fort commander fears that turning the patrol away will invite a siege, while the refugees fear that staying will make them prisoners again.`
             choice
-                `"I will take the job. Mark the place on my chart."`
-                    goto accept_job
-                `"What exactly are you afraid will happen?"`
-                    goto more_details
-                `"Keep me out of it. I have other waters to sail."`
-                    goto decline_job
-            label more_details
-                `The harbourmaster leans closer. "No battle is required. Bring the news that the free captains are coming. The people here do not want another flag over the harbour; they want a hearing, safe passage, and a say in the rules. Some still speak well of the Company rescue crews. They want those services back without the collectors."`
-                choice
-                    `"I will take the next leg. Give me the heading."`
-                        goto accept_job
-                    `"I will keep clear of this matter. Good luck."`
-                        goto decline_job
-            label accept_job
-                `Ysabel gives you a list of safe coves and asks you to tell the refugees that the free captains have not forgotten them.`
-                accept
-            label decline_job
-                `The harbourmaster folds the posting. "Very well. You have your own course to keep, and I have other captains to ask."`
-                close
+                `Rescue the refugee boat and ask the fort to delay its warning shot.`
+                    set stormhaven_refuge mercy
+                    adjust_relation "Independent" 4
+                    accept
+                `Stand with the harbour guns and make the patrol hold outside the reef.`
+                    set stormhaven_refuge hard
+                    adjust_relation "British Crown" 3
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`Some of the refugees did serve under Vane. Others are fishermen, dock workers and children who fled the burning village. Inez refuses to let the patrol take everyone without hearings. The fort commander fears that turning the patrol away will invite a siege, while the refugees fear that staying will make them prisoners again.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Accepted The Stormhaven Refuge. Deliver Ysabel's message to Harbourmaster Fen at Stormhaven."
+        conversation
+`You agree to help Doctor Inez Salvatierra with The Stormhaven Refuge. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Stormhaven Refuge. Defend Stormhaven’s refuge as refugees arrive under a storm warning and a Company patrol demands their surrender."
     on visit
         conversation
-            `Fen says the Company has taken over the old signal fort at Redoubt under the emergency charter. The fort once warned of pirate sails and summoned rescue craft. The refuge council fears that its signal network now reports every independent vessel to Ashcombe's patrol command.`
+`The refuge gates are open and the old signal bell is ringing. Families are unloading boats while the harbour guns are being turned towards the entrance. A wounded sailor recognises the lead patrol ship as the vessel that guarded the Gallows Tide. The Company captain asks for a list of every adult aboard.`
+`A storm gust tears a sail from one of the refugee boats and sends it towards the rocks. The patrol uses the confusion to move closer to the harbour mouth. Inez asks you to rescue the boat before the guns open fire. The fort commander wants a warning shot, but a warning shot may start a fight that the refuge cannot survive.`
     on complete
         conversation
-            `The fort must be returned to local oversight, while keeping its warning bells and rescue signals in service.`
-        log "Completed The Stormhaven Refuge. Received 720 gold. The fort can be retaken if the patrol ships around it are driven off."
+`The refugees are admitted under a temporary safe-conduct, with a local watch recording names and claims separately. The patrol withdraws when the storm reaches the outer reef. Inez says some of the people will need work and some will need a trial, but neither should be decided at cannon range.`
+`Stormhaven has become more than a hiding place. It is a test of whether either side can offer safety without demanding obedience. The refuge will need a permanent agreement, and that agreement cannot be written by a company clerk alone.`
+        log "Completed The Stormhaven Refuge. Received 780 gold. Defend Stormhaven’s refuge as refugees arrive under a storm warning and a Company patrol demands their surrender."

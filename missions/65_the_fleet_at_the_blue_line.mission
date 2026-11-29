@@ -1,44 +1,54 @@
 mission "The Fleet at the Blue Line"
+    category "main"
     name "The Fleet at the Blue Line"
-    description "Protect the survey ships from a squadron that has mistaken their lantern code for a treasure signal."
-    source "Pelican's Rest"
-    destination "Stormhaven"
-    reward 1590
-    speaker offer "Admiral Horatio Vale"
-    speaker visit "Admiral Horatio Vale"
-    speaker complete "Admiral Horatio Vale"
-    to offer
-        has "The Drowned Crown Coordinates: done"
-        expression since_mission('the_drowned_crown_coordinates') >= 120
-    objective kills 2
+    description "Defeat Rook’s advance fleet and keep the Drowned Crown entrance open long enough for the island councils to reach it."
+    source "Port de Lune"
+    destination "Port Royal"
+    reward 2140
+    objective kills 3
     battlefield "The Blue Line" 14597.8 5501.5
-    enemy "Vale's Vanguard"
-    enemy "Vale's Second"
+    enemy_faction "Merchant League"
+    enemy "The Meridian Guard"
+    enemy "The Blue Line"
+    enemy "The Signal Tower Ship"
+    speaker offer "Admiral Danforth"
+    speaker visit "Admiral Danforth"
+    speaker complete "Admiral Danforth"
+    offer_expression "mission('The Drowned Crown Coordinates') == 'done'"
     on offer
         conversation
-            `The survey ships are taking their lantern stations along the blue line. Their code marks safe water, but another squadron has mistaken it for a signal to a treasure fleet.`
-            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
-            `Admiral Horatio Vale watches the approaching sails. "If those ships reach the survey vessels before we explain the code, they will fire first and ask questions after. I need you between them long enough for the captains to understand."`
+`Rook has assembled every ship still under Company contract and placed them across the Blue Line. His flagship carries the private signal tower that coordinates the false beacons. Danforth and Bonny agree to one joint operation, but their captains still disagree over who should lead the attack. The council has asked you to break the line without destroying the route markers.`
+`Rook claims the fleet is protecting the islands from a pirate takeover. Some crews believe him; others have signed on because the Company still owes them wages. A direct battle may break the line, but it may also drive the ships onto the reefs and kill the people who serve aboard them.`
             choice
-                `"All right. Put me on the course."`
+                `Open a corridor for the trapped relief brig before engaging the signal tower.`
+                    set blue_line_priority mercy
+                    adjust_relation "Independent" 5
                     accept
-                `"Why has someone gone to such trouble to hide this?"`
-                    goto details
-                `"My ship has enough trouble without this. I will pass."`
-                    close
-            label details
-                `Vale points to the survey line. "Keep our ships together and drive the attackers off. Do not let a false signal turn this passage into a battle neither side intended."`
-                choice
-                    `"Mark the course. My ship is ready."`
-                        accept
-                    `"Not this voyage. Find another ship."`
-                        close
+                `Strike the signal tower ship before Rook can coordinate another volley.`
+                    set blue_line_priority hard
+                    adjust_relation "Merchant League" -5
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`Rook claims the fleet is protecting the islands from a pirate takeover. Some crews believe him; others have signed on because the Company still owes them wages. A direct battle may break the line, but it may also drive the ships onto the reefs and kill the people who serve aboard them.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Accepted The Fleet at the Blue Line. Protect the survey ships from a squadron that has mistaken their lantern code for a treasure signal."
+        conversation
+`You agree to help Admiral Danforth with The Fleet at the Blue Line. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Fleet at the Blue Line. Defeat Rook’s advance fleet and keep the Drowned Crown entrance open long enough for the island councils to reach it."
     on visit
         conversation
-            `At Stormhaven, Vale reviews the lantern reports. The attackers mistook the survey signal for a treasure marker, and the survey ships are safe. "A few lamps nearly cost us a fleet," he says. "We must be clearer next time."`
+`The Blue Line is crowded with sails. Three armed ships hold the channel while the signal tower ship remains behind them. A relief brig is trapped inside the formation, and its crew is waving a white cloth from the foremast.`
+`Rook broadcasts a message offering you command of the fleet if you abandon the Crown and Free Captains. He says both sides will eventually betray you. The offer is followed by a volley aimed at the relief brig, forcing the allied ships to act.`
     on complete
         conversation
-            `Vale dismisses the signalmen and turns to you. "The survey ships are safe, and the captains have corrected their signal book. You have saved more than timber and canvas today; you have kept a misunderstanding from becoming a war."`
-        log "Completed The Fleet at the Blue Line. Received 1590 gold. Protect the survey ships from a squadron that has mistaken their lantern code for a treasure signal."
+`The advance fleet is scattered and the signal tower is captured. The relief brig reaches port with its crew alive. Rook escapes aboard a fast cutter, but the captured officers reveal the location of his final assembly point at False Beacon Reach.`
+`The Drowned Crown entrance is within reach. The last fight will be against the man who turned a rescue route into a private war—and against the fear that the islands cannot govern it themselves.`
+        log "Completed The Fleet at the Blue Line. Received 2140 gold. Defeat Rook’s advance fleet and keep the Drowned Crown entrance open long enough for the island councils to reach it."

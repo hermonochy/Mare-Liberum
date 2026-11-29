@@ -1,0 +1,55 @@
+mission "The Fleet at King's Sounding"
+    category "main"
+    name "The Fleet at King's Sounding"
+    description "Defeat the Admiralty squadron that refuses to accept the governor’s decision and is preparing to occupy the old station."
+    source "San Telmo"
+    destination "King's Sounding"
+    reward 2140
+    objective kills 4
+    battlefield "Redoubt Soundings" 15181.1 10270.2
+    enemy_faction "British Crown"
+    enemy "The Admiralty Vanguard"
+    enemy "The King's Sounding"
+    enemy "The Royal Warden"
+    enemy "The Garrison Tender"
+    speaker offer "Admiral Danforth"
+    speaker visit "Admiral Danforth"
+    speaker complete "Admiral Danforth"
+    offer_expression "mission("A Governor's Choice") == 'done' and flag('campaign_side') == 'crown'"
+    on offer
+        conversation
+`A Crown squadron under Admiral Harrow has sailed for King’s Sounding. Harrow believes the route is too important to entrust to local councils and has orders to seize the station before the Free Captains arrive. Danforth asks you to intercept him and prevent a battle between two Crown fleets.`
+`Harrow is not a Company hireling. He fought pirates for twenty years and believes a strong navy is the only reason the islands have not fallen into permanent war. He has also received false intelligence claiming the Free Captains plan to burn the station. Danforth wants him persuaded to stand down if possible, but will defend the harbour if he attacks.`
+            choice
+                `Offer Harrow a chance to stand down and submit to a hearing.`
+                    set kings_sounding_battle mercy
+                    adjust_relation "British Crown" 3
+                    accept
+                `Break the occupation line before it can land marines.`
+                    set kings_sounding_battle hard
+                    adjust_relation "Independent" 4
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`Harrow is not a Company hireling. He fought pirates for twenty years and believes a strong navy is the only reason the islands have not fallen into permanent war. He has also received false intelligence claiming the Free Captains plan to burn the station. Danforth wants him persuaded to stand down if possible, but will defend the harbour if he attacks.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Admiral Danforth with The Fleet at King's Sounding. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Fleet at King's Sounding. Defeat the Admiralty squadron that refuses to accept the governor’s decision and is preparing to occupy the old station."
+    on visit
+        conversation
+`Harrow’s ships have formed a line outside the station. The local keeper is still inside the tower, refusing to lower the blue lamp. A smaller Crown cutter approaches with a white flag, but its captain signals that the admiral has ordered it to fire if anyone attempts to pass.`
+`Harrow offers Danforth a commission if he will join the occupation. He says the Crown cannot defend the route with a council of fishermen and privateers. Danforth replies that the Crown can defend it only if the ports agree to its presence. Harrow turns his flagship across the channel and orders a broadside.`
+    on complete
+        conversation
+`The occupation squadron is defeated and the station remains under local guard. Harrow is taken alive if possible and agrees to face a hearing. His testimony reveals that the Admiralty never intended to approve the shared compact unless the Crown could first secure the route by force.`
+`The Crown has won a battle against its own officers. Danforth knows he may lose his commission for it, but he has kept the promise made to the governor. The final act will decide whether the Crown accepts a limited role or returns with a larger fleet.`
+        log "Completed The Fleet at King's Sounding. Received 2140 gold. Defeat the Admiralty squadron that refuses to accept the governor’s decision and is preparing to occupy the old station."

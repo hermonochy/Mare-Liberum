@@ -1,0 +1,48 @@
+mission "The Charter of Three Harbours"
+    category "main"
+    name "The Charter of Three Harbours"
+    description "Sign a three-harbour agreement that gives the Free Captains a fleet without turning them into another private empire."
+    source "Gallows Key"
+    destination "Wreckers' Moon"
+    reward 1160
+    speaker offer "Commodore Anne Bonny"
+    speaker visit "Commodore Anne Bonny"
+    speaker complete "Commodore Anne Bonny"
+    offer_expression "mission("No Captain's Chains") == 'done' and flag('campaign_side') == 'free'"
+    on offer
+        conversation
+`Bonny has asked the councils of Gallows Key, Crown’s Fall and Black Flag Anchorage to meet aboard a neutral sloop. The agreement would give each harbour a vote, require a common rescue signal, and forbid any captain from selling prisoners or claiming a permanent toll. Some captains say the rules will make the fleet too weak to fight the Crown.`
+`The three ports need protection from Company raids, but they also fear Bonny’s growing influence. Bonny is willing to give up command after the crisis if the ports agree to maintain a shared watch. She asks you to carry the charter and witness the vote, not to decide it for them.`
+            choice
+                `Protect the harbour councils’ right to reject any permanent admiral.`
+                    set three_harbours_charter mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Give Bonny emergency command for the next campaign season.`
+                    set three_harbours_charter hard
+                    adjust_relation "Pirate Brotherhood" 2
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The three ports need protection from Company raids, but they also fear Bonny’s growing influence. Bonny is willing to give up command after the crisis if the ports agree to maintain a shared watch. She asks you to carry the charter and witness the vote, not to decide it for them.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Commodore Anne Bonny with The Charter of Three Harbours. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Charter of Three Harbours. Sign a three-harbour agreement that gives the Free Captains a fleet without turning them into another private empire."
+    on visit
+        conversation
+`The meeting is interrupted by a Company ship that claims the charter is an act of piracy. A hired gun crew begins to deploy a boarding boat, while the harbour councils argue over whether to flee or defend the sloop. A signal from Gallows Key warns that the freed prisoners are being hunted.`
+`The charter’s most bitter opponent, Captain Crow, offers to sign if the ports promise to protect his family and allow his crew to choose its own captain. Bonny agrees to the first condition and refuses the second: a crew may elect a captain, but a captain must still answer for what the ship does.`
+    on complete
+        conversation
+`The three harbours sign the agreement. The Free Fleet gains a common rescue signal and a rotating war council, while each port retains control of its own quay and laws. The charter is sent to the wider island councils for debate.`
+`The Free Captains have chosen a code rather than a throne. Rook will answer by trying to make the charter look weak, and the next phase will decide whether a fleet bound by rules can survive a war without becoming the enemy it opposes.`
+        log "Completed The Charter of Three Harbours. Received 1160 gold. Sign a three-harbour agreement that gives the Free Captains a fleet without turning them into another private empire."

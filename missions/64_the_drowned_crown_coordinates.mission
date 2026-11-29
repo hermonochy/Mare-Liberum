@@ -1,39 +1,48 @@
 mission "The Drowned Crown Coordinates"
+    category "main"
     name "The Drowned Crown Coordinates"
-    description "Use the register and tideglass to calculate the position of the drowned settlement."
-    source "Nueva Esperanza"
-    destination "Bellweather Cay"
-    reward 1525
-    speaker offer "Doctor Inez Salvatierra"
-    speaker visit "Doctor Inez Salvatierra"
-    speaker complete "Doctor Inez Salvatierra"
-    to offer
-        has "The King's Unwritten Order: done"
-        expression since_mission('the_king_s_unwritten_order') >= 120
+    description "Combine the station register, the Admiralty orders and the pilot marks to find the true coordinates of the Drowned Crown passage."
+    source "Havana"
+    destination "Port de Lune"
+    reward 1040
+    speaker offer "Professor Celeste Arnaud"
+    speaker visit "Professor Celeste Arnaud"
+    speaker complete "Professor Celeste Arnaud"
+    offer_expression "mission("The King's Unwritten Order") == 'done'"
     on offer
         conversation
-            `Doctor Inez has set the tideglass beside the old register. Its markings shift as the water level changes, and a set of coordinates is beginning to emerge.`
-            `Inez checks the register against the tideglass. "The register gives us the old measurements; the tideglass gives us the correction. With both, we can calculate where the drowned settlement lies."`
+`Arnaud has brought every recovered record to Havana. The coordinates are hidden in the spaces between three versions of the route: the pilot marks, the debt ledger and the original station register. She needs a chartmaker who can compare the bearings at sea. Rook’s ships are heading towards the same waters, so the work must be completed on a moving vessel.`
+`The coordinates lead to a natural channel through the outer reef, where an old stone harbour lies below the tide line. The place was used as a refuge and meeting point, not a royal treasury. Arnaud fears that Rook will destroy the stone markers and claim the route never existed if he reaches it first.`
             choice
-                `"I will lend a hand. Tell me where to begin."`
+                `Keep the coordinates in the councils’ custody and refuse the Company’s offer.`
+                    set drowned_coordinates_custody mercy
+                    adjust_relation "Independent" 5
                     accept
-                `"There is more here than you have told me. What is it?"`
-                    goto details
-                `"I will not put my crew between old enemies."`
-                    close
-            label details
-                `She marks the hour beside the figures. "The margin notes are precise, but only if the tide is read at the right time. Sail to the marked water and take the readings before the current turns."`
-                choice
-                    `"Then you have my word. I will see it through."`
-                        accept
-                    `"Then we part here. Fair winds."`
-                        close
+                `Share a controlled copy to secure a temporary ceasefire.`
+                    set drowned_coordinates_custody hard
+                    adjust_relation "Merchant League" 2
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The coordinates lead to a natural channel through the outer reef, where an old stone harbour lies below the tide line. The place was used as a refuge and meeting point, not a royal treasury. Arnaud fears that Rook will destroy the stone markers and claim the route never existed if he reaches it first.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Accepted The Drowned Crown Coordinates. Use the register and tideglass to calculate the position of the drowned settlement."
+        conversation
+`You agree to help Professor Celeste Arnaud with The Drowned Crown Coordinates. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Drowned Crown Coordinates. Combine the station register, the Admiralty orders and the pilot marks to find the true coordinates of the Drowned Crown passage."
     on visit
         conversation
-            `At Bellweather Cay, Inez works through the figures against the register. The corrected readings place the drowned settlement beyond the western shoals. "There," she says, tapping the chart. "Not a legend after all. A place, with a position."`
+`The chart is laid across the cabin table as your ship leaves Havana. A sudden squall scatters the loose pages, and the pilot compass begins to swing wildly near a magnetic outcrop. A small Company sloop appears astern, keeping just outside cannon range.`
+`The final bearing points through a channel that does not appear on modern charts. The sloop sends a launch with an offer to buy the coordinates. Its captain says Rook intends to restore the route and will pay every island for access; Arnaud asks you to compare the proposal with the old charter before deciding whether to believe it.`
     on complete
         conversation
-            `Inez puts the finished calculations away. "We have coordinates, not permission to claim the place. The people who live around those waters must have a say before anyone calls it a discovery."`
-        log "Completed The Drowned Crown Coordinates. Received 1525 gold. Use the register and tideglass to calculate the position of the drowned settlement."
+`The coordinates are confirmed and copied to the port councils. The old stone harbour lies beyond the reef, exactly where the records say. The Company sloop withdraws, but a signal from the horizon shows that Rook’s main fleet has been called to the Blue Line.`
+`The Drowned Crown is real, but it is a passage and a meeting place, not a pile of royal treasure. Whoever reaches it first will decide whether the old compact is restored or buried for good.`
+        log "Completed The Drowned Crown Coordinates. Received 1040 gold. Combine the station register, the Admiralty orders and the pilot marks to find the true coordinates of the Drowned Crown passage."

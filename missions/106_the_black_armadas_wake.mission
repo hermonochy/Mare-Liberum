@@ -1,0 +1,56 @@
+mission "The Black Armada's Wake"
+    category "main"
+    name "The Black Armada's Wake"
+    description "Defeat the scattered ships forming Rook’s final armada before they can enter the Drowned Crown harbour."
+    source "Gallows Key"
+    destination "Wreckers' Moon"
+    reward 2480
+    objective kills 5
+    battlefield "The Black Tide" 10400 5500
+    enemy_faction "Merchant League"
+    enemy "The Meridian Guard"
+    enemy "The Red Ledger"
+    enemy "The Black Armada"
+    enemy "The Outer Toll"
+    enemy "The Last Contract"
+    speaker offer "Commodore Anne Bonny"
+    speaker visit "Commodore Anne Bonny"
+    speaker complete "Commodore Anne Bonny"
+    offer_expression "mission("A Captain's Two Oaths") == 'done'"
+    on offer
+        conversation
+`Rook has gathered every ship still loyal to him: hired frigates, converted merchants, former privateers and captains who fear losing their wages. The fleet is spread across the outer islands, but the restored signal chain has exposed its movements. Bonny asks you to lead the first strike while the Crown patrol blocks the eastern channel.`
+`The armada is dangerous because it is desperate. Some crews will fight to the end; others are only waiting for a chance to surrender. Bonny and Danforth agree that the allied fleet must offer quarter when a ship strikes its colours, but Rook’s officers may use a false surrender to buy time.`
+            choice
+                `Open a rescue corridor for the burning frigate before engaging the flagship.`
+                    set black_armada_wake mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Break the armada’s formation before it can turn on the allied line.`
+                    set black_armada_wake hard
+                    adjust_relation "Merchant League" -5
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The armada is dangerous because it is desperate. Some crews will fight to the end; others are only waiting for a chance to surrender. Bonny and Danforth agree that the allied fleet must offer quarter when a ship strikes its colours, but Rook’s officers may use a false surrender to buy time.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Commodore Anne Bonny with The Black Armada's Wake. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Black Armada's Wake. Defeat the scattered ships forming Rook’s final armada before they can enter the Drowned Crown harbour."
+    on visit
+        conversation
+`The first ships appear as dark shapes beyond the reef. A merchant frigate is already on fire, and two fast cutters are trying to tow it away. The armada’s flagship is holding back, waiting for the allied ships to commit to the channel.`
+`A signal from the flagship orders the burning frigate to turn against the allied line. Its crew sends a second message begging for rescue. Bonny warns that the signal may be false, but the men aboard the frigate are still alive and the ship is drifting towards the reef.`
+    on complete
+        conversation
+`The armada is broken and the captured ships are disarmed. Several crews accept quarter, while the most loyal officers escape with Rook. The allied fleet preserves a corridor through the reef and begins the final approach to the old harbour.`
+`Rook has lost his outer fleet. He is waiting at the entrance with the Meridian Star and the remaining guns. There will be no easy victory, and the last battle will be decided by how the fleet treats the crews that no longer want to fight.`
+        log "Completed The Black Armada's Wake. Received 2480 gold. Defeat the scattered ships forming Rook’s final armada before they can enter the Drowned Crown harbour."

@@ -1,0 +1,48 @@
+mission "The Fort of Quiet Guns"
+    category "main"
+    name "The Fort of Quiet Guns"
+    description "Persuade an old Crown fort to lower its guns and accept a local review board instead of a permanent garrison."
+    source "Port Azure"
+    destination "Isla Verde"
+    reward 980
+    speaker offer "Governor Isabel de la Cruz"
+    speaker visit "Governor Isabel de la Cruz"
+    speaker complete "Governor Isabel de la Cruz"
+    offer_expression "mission("The Crown's Muster") == 'done' and flag('campaign_side') == 'crown'"
+    on offer
+        conversation
+`The fort at Isla Verde was built to protect the salt stores and the northern channel. Its commander has kept the guns trained on the village since the last riot, and he refuses to recognise the harbour council. De la Cruz asks you to carry Danforth’s revised orders and convince the garrison that the new patrol will protect the island without ruling it.`
+`The commander believes the village will fall to pirates if the fort is weakened. The council believes the fort is already a threat. Both have evidence: last season the garrison repelled a raider, but it also seized fishing boats and held two families overnight. The Crown must acknowledge both facts before asking for trust.`
+            choice
+                `Release the detained families and establish a local review board first.`
+                    set quiet_fort_choice mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Secure the fort’s register before allowing the garrison to leave its post.`
+                    set quiet_fort_choice hard
+                    adjust_relation "British Crown" 3
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The commander believes the village will fall to pirates if the fort is weakened. The council believes the fort is already a threat. Both have evidence: last season the garrison repelled a raider, but it also seized fishing boats and held two families overnight. The Crown must acknowledge both facts before asking for trust.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Governor Isabel de la Cruz with The Fort of Quiet Guns. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Fort of Quiet Guns. Persuade an old Crown fort to lower its guns and accept a local review board instead of a permanent garrison."
+    on visit
+        conversation
+`The fort gate is closed and the guns are run out. A messenger says a group of fishermen has been detained after refusing to pay a new harbour levy. The garrison’s sergeant offers to meet you privately, but the commander has ordered the drawbridge raised.`
+`A patrol sloop arrives carrying a new order from the Admiralty, contradicting Danforth’s public instructions. The commander says he must obey the latest seal. The sergeant reveals that the order was delivered by a Company courier and has no matching entry in the official register.`
+    on complete
+        conversation
+`The guns are lowered and the detained families are released. A local review board is formed to hear complaints against the fort, while a small Crown watch remains outside the village under a fixed term. The sergeant agrees to testify about the forged order.`
+`The Crown has kept the fort without taking the harbour. The next problem is money: the old patrols left debts that the islanders cannot pay, and Rook is offering to buy those debts in exchange for the station keys.`
+        log "Completed The Fort of Quiet Guns. Received 980 gold. Persuade an old Crown fort to lower its guns and accept a local review board instead of a permanent garrison."

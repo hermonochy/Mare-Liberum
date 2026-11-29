@@ -1,44 +1,53 @@
 mission "The Chartless Light"
+    category "main"
     name "The Chartless Light"
-    description "Silence a false lighthouse signal that has been drawing ships onto a reef at night."
-    source "Port Royal"
+    description "Silence the false beacon that marks a safe channel where the old route is deepest and most dangerous."
+    source "Wreckers' Moon"
     destination "Last Light"
     reward 1720
+    objective kills 2
+    battlefield "False Beacon Reach" 16953.9 2537.6
+    enemy_faction "Merchant League"
+    enemy "The False Beacon Tender"
+    enemy "The Blue Lantern"
     speaker offer "Warden Sloane"
     speaker visit "Warden Sloane"
     speaker complete "Warden Sloane"
-    to offer
-        has "A Bargain with Black Jack: done"
-        expression since_mission('a_bargain_with_black_jack') >= 120
-    objective kills 2
-    battlefield "False Beacon Reach" 16953.9 2537.6
-    enemy "Rook's Vanguard"
-    enemy "Rook's Second"
+    offer_expression "mission('A Bargain with Black Jack') == 'done'"
     on offer
         conversation
-            `Warden Sloane has laid several wreck reports beside a chart of the reef. Every ship struck the same stretch of stone, and every master swore they had followed the lighthouse.`
-            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
-            `Sloane taps the lighthouse mark. "The light is false. Someone has been showing ships a safe channel that does not exist, and the reef has been collecting the wreckage. I want the signal stopped before another crew follows it."`
+`Warden Sloane has spotted a light moving between two rocks at False Beacon Reach. It appears only when the tide turns and it is designed to imitate the old blue signal. The light is drawing ships towards a reef where a second Company squadron waits under cover. Sloane asks you to destroy the signal gear before nightfall.`
+`The false beacon is mounted on a floating platform, so it can be moved whenever the patrols approach. Black Jack’s codes reveal that two lantern tenders control it from opposite sides of the channel. If either tender escapes, Rook can restore the signal before the next convoy sails.`
             choice
-                `"I will take the job. Mark the place on my chart."`
+                `Guide the merchant brig clear before pursuing the tenders.`
+                    set false_beacon_priority mercy
+                    adjust_relation "Independent" 4
                     accept
-                `"What exactly are you afraid will happen?"`
-                    goto details
-                `"Keep me out of it. I have other waters to sail."`
-                    close
-            label details
-                `Sloane opens an older chart. "The expedition's route passes close to this coast. If someone is altering lights as well as charts, the false beacon may be part of the same effort. Silence it and bring me the signal record."`
-                choice
-                    `"I will take the next leg. Give me the heading."`
-                        accept
-                    `"I will keep clear of this matter. Good luck."`
-                        close
+                `Capture both tenders before they can move the beacon.`
+                    set false_beacon_priority hard
+                    adjust_relation "Merchant League" -4
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The false beacon is mounted on a floating platform, so it can be moved whenever the patrols approach. Black Jack’s codes reveal that two lantern tenders control it from opposite sides of the channel. If either tender escapes, Rook can restore the signal before the next convoy sails.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Accepted The Chartless Light. Silence a false lighthouse signal that has been drawing ships onto a reef at night."
+        conversation
+`You agree to help Warden Sloane with The Chartless Light. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Chartless Light. Silence the false beacon that marks a safe channel where the old route is deepest and most dangerous."
     on visit
         conversation
-            `At Last Light, Sloane compares the recovered signal with the proper sequence. The false beacon has been drawing ships onto the reef at night. "One more night and there would have been another wreck," Sloane says. "We have stopped it."`
+`The platform is visible beyond the reef, but two tenders are hidden in the haze. A merchant brig is already following the false light and will strike the rocks unless the signal is changed. The harbour watch has sent a small boat to warn the crew, but it cannot cross the current alone.`
+`The first tender begins to flee while the second turns its guns towards the warning boat. Sloane asks you to keep the signal alive long enough to guide the brig clear, even if that gives the Company ships time to escape.`
     on complete
         conversation
-            `Sloane checks the lamp before closing the logbook. "The light is true again, and the signal record is safe. The sea is dangerous enough without someone moving the shore with a lantern. You have done these waters a service."`
-        log "Completed The Chartless Light. Received 1720 gold. Silence a false lighthouse signal that has been drawing ships onto a reef at night."
+`The false beacon is captured and the merchant brig is brought safely through. Sloane recovers the signal lenses and confirms that the Company intended to use the light to funnel Rook’s fleet into the old harbour under cover of a false distress call.`
+`The false light has been extinguished. The next wreck holds the proof of how Rook learned the old route and why he fears the original pilot’s log.`
+        log "Completed The Chartless Light. Received 1720 gold. Silence the false beacon that marks a safe channel where the old route is deepest and most dangerous."

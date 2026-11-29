@@ -1,53 +1,55 @@
 mission "The Meridian Star"
+    category "main"
     name "The Meridian Star"
-    description "Sink the four escorts at the Glasswater Trials, then return to Santa Isabela and report to Captain Calderon."
+    description "Intercept the Meridian Star before it leaves the Glasswater Trials with a concealed battery and a false merchant flag."
     source "Port de Lune"
     destination "Santa Isabela"
-    reward 980
+    reward 1560
     objective kills 4
     battlefield "The Glasswater Trials" 13160.2 4583.0
-    enemy "The Glasswater Trials Guard 1"
-    enemy "The Glasswater Trials Guard 2"
-    enemy "The Glasswater Trials Guard 3"
-    enemy "The Glasswater Trials Guard 4"
-    speaker offer "Harbourmaster"
-    speaker visit "Harbourmaster"
-    speaker complete "Harbourmaster"
-    to offer
-        has "The Shipwrights of Port de Lune: done"
-        expression since_mission('the_shipwrights_of_port_de_lune') >= 120
+    enemy_faction "Merchant League"
+    enemy "The Meridian Star"
+    enemy "The Company Lancer"
+    enemy "The False Merchant"
+    enemy "The Red Jack"
+    speaker offer "Captain Vane"
+    speaker visit "Captain Vane"
+    speaker complete "Captain Vane"
+    offer_expression "mission('The Shipwrights of Port de Lune') == 'done'"
     on offer
         conversation
-            `The Meridian Star is undergoing trials beyond Santa Isabela, protected by four Company escorts. The Company presents the trials as a test of whether one fast flagship can coordinate rescue and convoy patrols across the outer islands.`
-            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
-            `The new flagship is not yet finished, but its escorts carry heavy guns and powder. Its presence could deter a pirate fleet; without a public charter, it could also place too much force under one commander.`
-            `The harbourmaster taps the margin of the ledger. "There are details I would not put on the noticeboard. Ask, and I will explain."`
+`A new frigate has been spotted at the Glasswater Trials. The hull matches Tomas’s plans, but the ship carries the colours of a merchant company and a cargo manifest for sugar. Isabel says the vessel is the Meridian Star, the fast ship Rook ordered built to move through the reef channels. Its hidden gunports make it a warship dressed as a trader.`
+`Vane’s surviving captains have joined the frigate’s escort, but the crews are divided. Some believe the Meridian Star will give them a lawful charter; others know it is meant to break the ports that refuse Rook’s contracts. The goal is to stop the frigate and recover the list of harbours marked for seizure.`
             choice
-                `"All right. Put me on the course."`
-                    goto accept_job
-                `"Why has someone gone to such trouble to hide this?"`
-                    goto more_details
-                `"My ship has enough trouble without this. I will pass."`
-                    goto decline_job
-            label more_details
-                `The harbourmaster leans closer. "The shipwrights' plans show a weakness in the stern gallery. The Company has invited no independent observer to the trial, and its escorts will not allow the free captains close enough to inspect the vessel. We need to know what she can do before any council is asked to accept her patrols. If you approach the exclusion line, expect the escorts to defend the trial."`
-                choice
-                    `"Mark the course. My ship is ready."`
-                        goto accept_job
-                    `"Not this voyage. Find another ship."`
-                        goto decline_job
-            label accept_job
-                `Lenoir marks the trial waters and warns you not to chase the flagship into the shallows. “Make her turn, and you will see the weakness.”`
-                accept
-            label decline_job
-                `The harbourmaster gives a patient nod. "That is your choice. I will keep the notice up for another day."`
-                close
+                `Board the frigate and give the lower-deck crew time to surrender.`
+                    set meridian_star_crew mercy
+                    adjust_relation "Independent" 4
+                    accept
+                `Disable the frigate’s guns before it can reach the outer channel.`
+                    set meridian_star_crew hard
+                    adjust_relation "Merchant League" -4
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`Vane’s surviving captains have joined the frigate’s escort, but the crews are divided. Some believe the Meridian Star will give them a lawful charter; others know it is meant to break the ports that refuse Rook’s contracts. The goal is to stop the frigate and recover the list of harbours marked for seizure.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Accepted The Meridian Star. Sink the four escorts at the Glasswater Trials, then return to Santa Isabela and report to Captain Calderon."
+        conversation
+`You agree to help Captain Vane with The Meridian Star. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Meridian Star. Intercept the Meridian Star before it leaves the Glasswater Trials with a concealed battery and a false merchant flag."
     on visit
         conversation
-            `The escorts withdraw and the Meridian Star sails east into the Outer Antilles. A signal from the trial confirms the flagship is intended to coordinate patrols beyond the established convoy lanes, but the Company has not published which ports approved the expansion.`
+`The Meridian Star sails with four escorts and a shallow draft that lets it cut across the reef line. Its captain keeps the merchant flag flying until the first shot. The escort vessels try to draw you away from the frigate while it heads for the outer channel. The sea is bright and shallow, with coral visible beneath the water.`
+`The frigate’s captain offers to surrender the manifest if you let the ship continue. He says the crew has signed contracts and cannot simply leave, but a sailor at the rail throws a rope overboard and signals that the lower deck is locked. The hidden gun crews are loading another broadside.`
     on complete
         conversation
-            `The free captains prepare to follow. Bonny admits that a common fleet could be useful in those remote waters; she will not accept one whose orders are beyond local review.`
-        log "Completed The Meridian Star. Received 980 gold. The free captains prepare to follow him beyond the usual trade routes."
+`The Meridian Star is disabled and the concealed battery is taken. The prisoners reveal a list of harbours that Rook plans to place under “emergency protection”. Every port that refused to sign the Company contract appears on it. Vane’s captains have been promised a share of the new patrol, but not a say in how it is governed.`
+`The Meridian Star was built to make a private monopoly look like a navy. Its crew is a mixture of willing raiders and men who believed they were taking lawful employment. The next step is to find the original chart that can expose the full route of the planned blockade.`
+        log "Completed The Meridian Star. Received 1560 gold. Intercept the Meridian Star before it leaves the Glasswater Trials with a concealed battery and a false merchant flag."

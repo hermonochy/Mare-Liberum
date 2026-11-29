@@ -1,0 +1,53 @@
+mission "No Captain's Chains"
+    category "main"
+    name "No Captain's Chains"
+    description "Liberate the contract prisoners at Gallows Key and decide whether the former guards should stand trial or be offered a chance to serve the ports."
+    source "Sugarhook"
+    destination "Gallows Key"
+    reward 1420
+    objective kills 2
+    battlefield "Gallows Tide" 1500 830
+    enemy_faction "Merchant League"
+    enemy "The Contract Hulk"
+    enemy "The Guard Sloop"
+    speaker offer "Doctor Inez Salvatierra"
+    speaker visit "Doctor Inez Salvatierra"
+    speaker complete "Doctor Inez Salvatierra"
+    offer_expression "mission("Powder Keg at Crown's Fall") == 'done' and flag('campaign_side') == 'free'"
+    on offer
+        conversation
+`The old prison hulk has been converted into a labour ship. The Company claims the people aboard signed contracts to work off debts, but the contracts have been sold and resold without their consent. Inez has a list of the prisoners, including sailors captured during the last two convoy attacks. She asks you to break the hulk’s escort and open the lower deck.`
+`The guards include men who volunteered and men who were pressed into service. Several prisoners have become wardens in exchange for extra food. Inez refuses to call every person aboard innocent, but says no one should be held indefinitely under a contract they cannot leave. The Free Captains need a court if they want the code to mean anything.`
+            choice
+                `Free the families and offer ordinary guards a public hearing.`
+                    set contract_prisoners mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Secure the powder and officers first, then open the cells.`
+                    set contract_prisoners hard
+                    adjust_relation "Merchant League" -4
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The guards include men who volunteered and men who were pressed into service. Several prisoners have become wardens in exchange for extra food. Inez refuses to call every person aboard innocent, but says no one should be held indefinitely under a contract they cannot leave. The Free Captains need a court if they want the code to mean anything.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Doctor Inez Salvatierra with No Captain's Chains. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted No Captain's Chains. Liberate the contract prisoners at Gallows Key and decide whether the former guards should stand trial or be offered a chance to serve the ports."
+    on visit
+        conversation
+`The hulk is anchored under the old fort guns. A storm has loosened its moorings, and the crew are using the panic to transfer prisoners to a second vessel. Inez spots a child’s blanket tied to a porthole and realises that families have been hidden below deck.`
+`The hulk’s captain offers to unlock the cells if you allow him and his officers to leave. A prisoner warns that the lower deck is rigged with powder, and the captain will blow it if he thinks the guards are trapped. The first mate quietly passes Inez a key and begs her to take the children first.`
+    on complete
+        conversation
+`The prisoners are freed and the hulk is placed under the harbour council’s protection. The former guards are separated from the officers and offered a hearing. Inez begins a record of every contract, with copies for the families and the ports.`
+`The Free Captains now hold the key to a prison they once raided for prizes. Their next decision is whether they will build a court before Rook can use the rescued people as proof that the islands are lawless.`
+        log "Completed No Captain's Chains. Received 1420 gold. Liberate the contract prisoners at Gallows Key and decide whether the former guards should stand trial or be offered a chance to serve the ports."

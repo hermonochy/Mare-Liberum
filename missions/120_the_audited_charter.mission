@@ -1,40 +1,48 @@
 mission "The Audited Charter"
     category "main"
     name "The Audited Charter"
-    description "Carry the draft maritime compact to Port de Lune for an independent audit and final amendments."
+    description "Audit the final charter, remove the hidden Company clauses and ensure the new patrol cannot become another monopoly."
     source "Port Royal"
     destination "Port de Lune"
-    reward 980
+    reward 1240
     speaker offer "Commissioner Elara Voss"
-    speaker visit "Doctor Inez Salvatierra"
-    speaker complete "Doctor Inez Salvatierra"
-    to offer
-        has "A Council Without Colours: done"
-        expression since_mission('a_council_without_colours') >= 180
+    speaker visit "Commissioner Elara Voss"
+    speaker complete "Commissioner Elara Voss"
+    offer_expression "mission('A Council Without Colours') == 'done'"
     on offer
         conversation
-            `Voss has turned the council's terms into a draft charter. It sets a common patrol fund, publishes every levy, gives port councils power to inspect the accounts, and allows fishing villages to appeal charges that would prevent them from earning a living.`
-            `"The Company board will object to the inspection clause," she says. "Some of the free captains will object to the patrol fund. That is why the draft must be audited by someone who owes neither side a favour."`
+`Voss has prepared the final charter, but several old Company clauses remain buried in the repair contracts. They would give a single contractor control over lamp oil, harbour repairs and the signal register. Voss has marked the clauses, but she asks you to carry the document to Port de Lune where the shipwrights and keepers can verify every line.`
+`Voss does not want the Company erased from the islands. Its skilled workers, warehouses and repair yards are useful, and many people depend on them. She wants those services separated from the power to command ships or collect passage fees. The charter must allow private contracts, but no contractor can own the route or set its laws.`
             choice
-                `"I will take it to Doctor Salvatierra."`
+                `Remove the Company clauses and keep public control of the signal stations.`
+                    set audited_charter_terms mercy
+                    adjust_relation "Independent" 5
                     accept
-                `"Can a charter really restrain the people who enforce it?"`
-                    goto details
-                `"This sounds like a compromise no one will keep."`
-                    close
-            label details
-                `Voss answers, "A written rule will not restrain everyone. But a public account gives people a place to object, and a council vote gives them a way to change the rule without taking up arms. That is more than we have now."`
-                choice
-                    `"Then let the audit test it."`
-                        accept
-                    `"I will not carry the draft."`
-                        close
+                `Allow a limited service contract with a strict public review and right of dismissal.`
+                    set audited_charter_terms hard
+                    adjust_relation "Merchant League" 2
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`Voss does not want the Company erased from the islands. Its skilled workers, warehouses and repair yards are useful, and many people depend on them. She wants those services separated from the power to command ships or collect passage fees. The charter must allow private contracts, but no contractor can own the route or set its laws.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Accepted The Audited Charter. Carry the draft compact to Doctor Inez Salvatierra for an independent audit."
+        conversation
+`You agree to help Commissioner Elara Voss with The Audited Charter. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Audited Charter. Audit the final charter, remove the hidden Company clauses and ensure the new patrol cannot become another monopoly."
     on visit
         conversation
-            `Inez checks the tariff formulas and the patrol fund against the records you carried earlier. She finds that the fund can meet its costs if the Company stops charging ports for private warehouse guards.`
-            `"This is a workable arrangement," she says. "It will not make the islands agree on everything. It does mean they can see what they are paying for."`
+`The shipwrights have spread the charter across a long table. A clause hidden in the maintenance schedule would allow a contractor to close any station for unpaid fees. A second clause gives the patrol commander power to requisition private ships without a review. The keepers refuse to sign until both are removed.`
+`A Company director arrives with an offer to fund the first ten years of the service if the clauses remain. He says the ports cannot afford to run the route themselves. Voss admits the money would help, but asks whether the islands are willing to trade away the right to dismiss a contractor.`
     on complete
         conversation
-            `Inez signs the audit and adds one clause: each port must publish the number of rescue calls answered and the ships escorted, not only the money collected. The charter now measures its promises as well as its fees.`
+`The hidden clauses are removed and the charter is signed under public seal. The repair yards remain open to private bids, but the signal stations and patrol orders are controlled by the ports. Voss accepts that the Company will be smaller, but insists it can still earn a place by doing honest work.`
+`The charter is ready. Only Rook remains to answer for the war he built around it, and the Meridian Star is still lying beyond the old harbour gate.`
+        log "Completed The Audited Charter. Received 1240 gold. Audit the final charter, remove the hidden Company clauses and ensure the new patrol cannot become another monopoly."

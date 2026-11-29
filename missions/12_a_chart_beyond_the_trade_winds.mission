@@ -1,47 +1,48 @@
 mission "A Chart Beyond the Trade Winds"
+    category "main"
     name "A Chart Beyond the Trade Winds"
-    description "Carry the chart to Isla Verde and ask former Company pilot Tomas Vale why the Windward Reach was surveyed."
-    source "Havana"
+    description "Take an expedition beyond the usual trade winds and recover the missing half of the Drowned Crown route."
+    source "Port Royal"
     destination "Isla Verde"
-    lead "Anne Bonny draws you aside as the council disperses. “A surveyor in Havana has a chart from one of the Company's old expeditions. Tomas Vale helped map that reach. I would hear what he knows before the next council meets; there is no need to hurry, and I would rather you went with a rested crew.”"
-    reward 360
-    speaker offer "Commodore Anne Bonny"
-    speaker visit "Commodore Anne Bonny"
-    speaker complete "Commodore Anne Bonny"
-    to offer
-        has "A Free Caribbean: done"
-        expression since_mission('a_free_caribbean') >= 150
+    reward 680
+    speaker offer "Isabel Crowe"
+    speaker visit "Isabel Crowe"
+    speaker complete "Isabel Crowe"
+    offer_expression "(mission("The Patrol's Oath") == 'done' and flag('campaign_side') == 'crown') or (mission("A Harbour's Word") == 'done' and flag('campaign_side') == 'free')"
     on offer
         conversation
-            `A stranger arrives with a salt-stained chart bearing the mark of a survey ship that vanished beyond the eastern trade winds.`
-            `Nell recognises the seal as belonging to the Meridian Company. Its survey office charts convoy lanes, rescue stations, and safe anchorages for merchants who pay into the common insurance fund. Some ports welcome the work; others fear that a chart made for safety can become a map of places the Company expects to control. The chart points east to the Windward Reach.`
-            `Bonny rests two fingers on the chart. "There is a reason I have not put all of this in the public notice. Ask, and I will tell you what I can."`
+`Isabel has compared the bottle chart with the old pilot compass. Both point beyond the familiar trade lanes, where the current turns sharply north and the charts become little more than blank water. A Spanish treasure ship called the Drowned Crown vanished there generations ago. Its cargo was valuable, but the route it carried may be more important: it linked the outer islands before any of the present crowns claimed them.`
+`The expedition is not a treasure hunt for gold alone. The Drowned Crown carried a charter naming the harbours that maintained the passage, and a set of soundings that could reopen a route through the reefs. The Company wants the chart because it would control the only safe line between the western and eastern islands. Isabel wants it shared. The Crown and the Free Captains both want your report.`
             choice
-                `"I will lend a hand. Tell me where to begin."`
-                    goto accept_job
-                `"There is more here than you have told me. What is it?"`
-                    goto more_details
-                `"I will not put my crew between old enemies."`
-                    goto decline_job
-            label more_details
-                `Commodore Anne Bonny leans closer. "The chart is not a treasure map. It marks deep-water routes, anchorages, and fresh-water springs. Voss will tell you it is for rescue ships and convoys. She may be right. But a fleet that knows every safe anchorage can also decide who is allowed to use it."`
-                choice
-                    `"Then you have my word. I will see it through."`
-                        goto accept_job
-                    `"Then we part here. Fair winds."`
-                        goto decline_job
-            label accept_job
-                `Nell marks the first new harbour on your chart. “This is beyond the waters Vane usually sailed. Keep your eyes open; the old ports are only the beginning.”`
-                accept
-            label decline_job
-                `Bonny gives a small nod. "Then that is settled. I will find another ship, and you can keep your own counsel."`
-                close
+                `Bring the survivors and the token home together, even if the storm costs time.`
+                    set drowned_crown_survivors mercy
+                    adjust_relation "Independent" 3
+                    accept
+                `Secure the token first; the expedition cannot lose the only clue.`
+                    set drowned_crown_survivors hard
+                    adjust_relation "Merchant League" 2
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The expedition is not a treasure hunt for gold alone. The Drowned Crown carried a charter naming the harbours that maintained the passage, and a set of soundings that could reopen a route through the reefs. The Company wants the chart because it would control the only safe line between the western and eastern islands. Isabel wants it shared. The Crown and the Free Captains both want your report.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Accepted A Chart Beyond the Trade Winds. Carry the chart to Isla Verde and find the pilot named Tomas Vale. He once mapped the Windward Reach for the Company."
+        conversation
+`You agree to help Isabel Crowe with A Chart Beyond the Trade Winds. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted A Chart Beyond the Trade Winds. Take an expedition beyond the usual trade winds and recover the missing half of the Drowned Crown route."
     on visit
         conversation
-            `At Isla Verde, Tomas Vale studies the chart for a long while. He confirms that he surveyed the anchorages for the Company after three merchant ships were lost in poorly sounded water. The same charts were to guide rescue launches and supply convoys. He also says no one told the island councils whether the finished charts would remain public or become Company property.`
+`The weather changes after the last known buoy. A line of floating barrels marks an old current, and a masthead appears on the horizon where no ship should be. The wreck is not visible, but the water carries a faint smell of tar and oranges. A sailor finds a brass token tied to a length of red cord, stamped with the same black compass mark seen in Rook’s ledger.`
+`A squall forces the ship to choose between the deep channel and a narrow passage among the reefs. The crew spots a signal flare from a small boat, then hears a cannon fired once from beyond the rain. The survivors say that a company schooner was searching the water and asking after the Drowned Crown before the storm struck.`
     on complete
         conversation
-            `Tomas agrees to help. He does not call the survey a fraud: the charts have already saved ships. His concern is that the Company may use a service everyone needs to claim authority no island ever granted.`
-        log "Completed A Chart Beyond the Trade Winds. Received 360 gold. Tomas confirms the charts have saved lives, but questions who has the right to control their use."
+`You reach Isla Verde with the brass token and the survivors. Isabel believes it is one of three pieces needed to locate the wreck. The token is old, but the cord was tied recently. Someone has been searching for the same route and is willing to leave sailors in open water to keep it secret.`
+`The Drowned Crown is no longer simply a story of buried treasure. The old charter may explain why the islands once shared a safe passage without surrendering their local laws. Whoever finds it first can use that history to make a claim over the sea.`
+        log "Completed A Chart Beyond the Trade Winds. Received 680 gold. Take an expedition beyond the usual trade winds and recover the missing half of the Drowned Crown route."

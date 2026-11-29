@@ -1,52 +1,54 @@
 mission "The Cormorant Convoy"
+    category "main"
     name "The Cormorant Convoy"
-    description "Sail to Cormorant Bank, sink the three gunboats, then return to Mariner's Rest to meet the freed convoy masters."
+    description "Escort the Cormorant convoy through the shoals and break the Company raider screen before it reaches the merchant ships."
     source "San Telmo"
     destination "Mariner's Rest"
-    reward 680
+    reward 1380
     objective kills 3
-    battlefield "Cormorant Bank" 9800 6600
-    enemy "Cormorant Bank Guard 1"
-    enemy "Cormorant Bank Guard 2"
-    enemy "Cormorant Bank Guard 3"
-    speaker offer "Captain Ines Calderon"
-    speaker visit "Captain Ines Calderon"
-    speaker complete "Captain Ines Calderon"
-    to offer
-        has "The Soundings of San Telmo: done"
-        expression since_mission('the_soundings_of_san_telmo') >= 150
+    battlefield "Cormorant Bank" 9800.0 6600.0
+    enemy_faction "Merchant League"
+    enemy "The Cormorant Jackal"
+    enemy "The Toll Cutter"
+    enemy "The Salt Runner"
+    speaker offer "Commodore Anne Bonny"
+    speaker visit "Commodore Anne Bonny"
+    speaker complete "Commodore Anne Bonny"
+    offer_expression "mission('The Soundings of San Telmo') == 'done'"
     on offer
         conversation
-            `Three Company gunboats are escorting a convoy held at Cormorant Bank while its registration and insurance claims are disputed.`
-            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
-            `The convoy carries grain, medicine, and sailcloth for smaller islands. A private contractor has declared the cargo unregistered and claims it should be held until the owners pay an inspection bond. The Company gunboats say they are preventing the cargo from being stolen; the convoy masters say the hold will ruin the food before the dispute is heard. The commander has refused a neutral harbour court and now trains his guns on the convoy masters who try to leave.`
-            `Calderon glances once toward the door. "Some of this is best spoken quietly. If you want the whole account, ask."`
+`A convoy carrying flour, rope and powder has left San Telmo under neutral colours. Three black-sailed ships are waiting at Cormorant Bank, where the channel narrows and the current pushes a loaded brig towards the reef. Bonny has asked for help because the convoy is too valuable to lose, but not valuable enough to justify a full Crown fleet.`
+`The raiders use signal flags copied from the old Spanish pilot books. One is a former privateer captain, another is a Company gunner, and the third is a pirate who has attacked the convoy twice before. Bonny wants the screen broken, and asks you to keep the merchant vessels moving rather than chase every ship into the shoals.`
             choice
-                `"I will hear the whole story, then take the work."`
-                    goto accept_job
-                `"What have the records left out?"`
-                    goto more_details
-                `"There are limits to what I will take on. This is one."`
-                    goto decline_job
-            label more_details
-                `Captain Ines Calderon leans closer and speaks plainly. "The gunboats are larger than the cutters in the Windward Reach. They sail in a loose line and protect one another with overlapping broadsides."`
-                choice
-                    `"You can rely on me. I will start at once."`
-                        goto accept_job
-                    `"No. Do not wait for me."`
-                        goto decline_job
-            label accept_job
-                `Calderon marks the bank on your chart. “The channel is broad enough to manoeuvre, but do not let them cross your stern together.”`
-                accept
-            label decline_job
-                `Calderon gathers the papers. "Then we are finished. Keep your distance from the gunboats until their commander agrees to put the dispute before a harbour court."`
-                close
+                `Keep the convoy together and take wounded sailors aboard.`
+                    set cormorant_convoy_priority mercy
+                    adjust_relation "Independent" 4
+                    accept
+                `Strike the raiders’ flagship before they can break through the escorts.`
+                    set cormorant_convoy_priority hard
+                    adjust_relation "Merchant League" -4
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The raiders use signal flags copied from the old Spanish pilot books. One is a former privateer captain, another is a Company gunner, and the third is a pirate who has attacked the convoy twice before. Bonny wants the screen broken, and asks you to keep the merchant vessels moving rather than chase every ship into the shoals.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Accepted The Cormorant Convoy. Sail to Cormorant Bank, sink the three gunboats, then return to Mariner's Rest to meet the freed convoy masters."
+        conversation
+`You agree to help Commodore Anne Bonny with The Cormorant Convoy. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Cormorant Convoy. Escort the Cormorant convoy through the shoals and break the Company raider screen before it reaches the merchant ships."
     on visit
         conversation
-            `The convoy masters thank you and offer their cargo records. The manifests show that the inspection bond was demanded by a private contractor, not set by the Company tariff office. The same records show powder and harbour chain being sent to Puerto Cielo for a new anti-piracy barrier.`
+`The convoy is already under fire when you arrive. The lead merchant has lost its steering gear, and a small launch is carrying wounded sailors between ships. The raiders have positioned themselves to cross the convoy’s bow. Your support ships can attack the outer guard while you turn the lead vessel away from the reef.`
+`A Company cutter tries to board the grain ship after its guns fall silent. The merchant captain tells you the cargo is meant for the winter stores at Mariner’s Rest, where a fever has left many families unable to fish. If the cargo sinks, the settlement will have no reserve food until the next season.`
     on complete
         conversation
-            `The records lead to a storehouse above the reefs at Puerto Cielo, where the barrier plans and the original convoy orders are held.`
-        log "Completed The Cormorant Convoy. Received 680 gold. The next target is a fortified storehouse in the high harbour of Puerto Cielo."
+`The convoy reaches Mariner’s Rest with most of its cargo and all three merchant crews. The raiders are defeated, and their signal book is taken. The book shows that the attack was timed to coincide with a Company auction of emergency grain contracts. Someone expected the convoy to be lost and the port to buy replacement food at a much higher price.`
+`The attack was part of a market, not merely a battle. Bonny says a free port must be able to defend its own food ships, but she also admits that the captains will need discipline and shared supplies to do it. The Company’s profit depends on making the sea feel unsafe.`
+        log "Completed The Cormorant Convoy. Received 1380 gold. Escort the Cormorant convoy through the shoals and break the Company raider screen before it reaches the merchant ships."

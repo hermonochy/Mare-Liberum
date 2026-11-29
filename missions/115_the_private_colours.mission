@@ -1,40 +1,48 @@
 mission "The Private Colours"
     category "main"
     name "The Private Colours"
-    description "Carry Pilot Serrano's statement to Port Azure and identify the officer who diverted the convoy patrol."
-    source "Cormorant Bank"
+    description "Identify the merchant ships secretly armed for Rook and prevent them from slipping through the harbour under false colours."
+    source "Cormorant Quay"
     destination "Port Azure"
-    reward 760
-    speaker offer "Pilot Ana Serrano"
+    reward 1140
+    speaker offer "Commissioner Elara Voss"
     speaker visit "Commissioner Elara Voss"
     speaker complete "Commissioner Elara Voss"
-    to offer
-        has "The Missing Convoy: done"
-        expression since_mission('the_missing_convoy') >= 180
+    offer_expression "mission('The Missing Convoy') == 'done'"
     on offer
         conversation
-            `Ana gives you a signed statement and a strip of signal cloth. The colours are used by the Company patrol, but the stitching is not regulation.`
-            `"Someone signalled the escort away from the convoy. The station keeper says the order carried a valid mark. I think the colours were copied from a private launch. Take both pieces to Voss. She knows who had authority to issue patrol orders."`
+`Voss has found that several merchant vessels were fitted with hidden gunports and false registration marks. Their owners claim they were protecting themselves from pirates, but their bills of sale lead back to Rook’s office. The ships are due to leave Port Azure at dawn, carrying the last of the Company’s powder and the wages of the remaining mercenaries.`
+`Some owners are willing to surrender their weapons if their crews are allowed to keep their ships. Others have knowingly supplied Rook and want to escape before the public hearing. Voss asks you to distinguish between the two and keep the harbour from becoming a battlefield.`
             choice
-                `"I will put the statement before the commissioner."`
+                `Allow crews who surrender to keep their ships under inspection.`
+                    set private_colours_verdict mercy
+                    adjust_relation "Independent" 5
                     accept
-                `"Why should Voss be trusted with evidence against her own office?"`
-                    goto details
-                `"I will not carry this accusation."`
-                    close
-            label details
-                `Ana folds the cloth. "She should not be trusted with it alone. That is why there are two copies. Keep one. Give the other to the harbour council, and let the hearing compare them."`
-                choice
-                    `"I will keep a copy and deliver the other."`
-                        accept
-                    `"I would rather not be involved."`
-                        close
+                `Seize every armed merchant ship until the officers have been tried.`
+                    set private_colours_verdict hard
+                    adjust_relation "Merchant League" -3
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`Some owners are willing to surrender their weapons if their crews are allowed to keep their ships. Others have knowingly supplied Rook and want to escape before the public hearing. Voss asks you to distinguish between the two and keep the harbour from becoming a battlefield.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Carrying Pilot Serrano's statement and a copy of the disputed signal cloth to Commissioner Voss."
+        conversation
+`You agree to help Commissioner Elara Voss with The Private Colours. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Private Colours. Identify the merchant ships secretly armed for Rook and prevent them from slipping through the harbour under false colours."
     on visit
         conversation
-            `Voss does not deny that the signal resembles a Company patrol mark. She asks for the copy you kept and places the two pieces beside a sealed register.`
-            `"This mark was issued to a private escort contractor whose commission expired last season. The officer who signed the order had no authority to redirect a public patrol. We will need his testimony before we decide whether this was corruption or a mistake."`
+`The merchant row is crowded with ships preparing to sail. One vessel has already raised a false French flag, while another has taken on powder under the cover of night. A dockworker signals from a warehouse that the gunports are being opened below the waterline.`
+`A merchant captain offers to reveal the whole list if he is allowed to leave with his cargo. Voss recognises the ship as one that carried supplies to the Gallows Tide. The captain says he never knew prisoners were aboard, but his logbook has been altered to hide the extra passage money.`
     on complete
         conversation
-            `Voss gives you a written summons for the officer and a copy of the patrol commission. "I will not ask you to decide his guilt. I will ask you to make certain his account is heard beside Ana's."`
+`The private colours are exposed and the armed merchant ships are disarmed. The owners who surrender voluntarily are allowed to keep their vessels under public inspection; the officers who knowingly carried prisoners or powder are held for trial. Voss places the recovered wages in the public receiver’s account.`
+`Rook’s hidden fleet is almost gone. The next hearing must determine what happens to the people who served it, and whether the ports can judge their enemies without becoming a system of revenge.`
+        log "Completed The Private Colours. Received 1140 gold. Identify the merchant ships secretly armed for Rook and prevent them from slipping through the harbour under false colours."

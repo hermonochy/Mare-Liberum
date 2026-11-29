@@ -1,0 +1,48 @@
+mission "The Mutiny at King's Sounding"
+    category "main"
+    name "The Mutiny at King's Sounding"
+    description "Prevent an allied squadron from breaking apart when unpaid sailors refuse another order to sail."
+    source "Blackwater Reach"
+    destination "Mariner's Rest"
+    reward 980
+    speaker offer "Admiral Danforth"
+    speaker visit "Admiral Danforth"
+    speaker complete "Admiral Danforth"
+    offer_expression "mission('A Reef of Burning Sails') == 'done'"
+    on offer
+        conversation
+`Several ships of the joint patrol have refused to leave King’s Sounding. Their crews have not been paid since Rook’s accounts were frozen, and they believe the new compact will use them as cheap labour while the governors argue. The mutiny is led by a boatswain who served under Danforth for years and knows the fleet’s weaknesses.`
+`Danforth accepts that the sailors have been promised wages and has not received them. The new council has authorised a first payment, but the money is still aboard a merchant ship that has not reached port. He asks you to carry the pay chest and hear the sailors before the situation turns into a battle.`
+            choice
+                `Bring the pay chest alongside and let the sailors count the wages themselves.`
+                    set kings_sound_mutiny mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Secure the harbour entrance first, then negotiate the crew’s return.`
+                    set kings_sound_mutiny hard
+                    adjust_relation "British Crown" 3
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`Danforth accepts that the sailors have been promised wages and has not received them. The new council has authorised a first payment, but the money is still aboard a merchant ship that has not reached port. He asks you to carry the pay chest and hear the sailors before the situation turns into a battle.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Admiral Danforth with The Mutiny at King's Sounding. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Mutiny at King's Sounding. Prevent an allied squadron from breaking apart when unpaid sailors refuse another order to sail."
+    on visit
+        conversation
+`The mutineers have taken control of three ships and closed the harbour entrance. The pay ship is waiting outside the reef, while a loyalist gunboat prepares to fire. The boatswain signals that the crew will surrender if the chest is brought alongside without armed marines.`
+`The gunboat fires a warning shot and a mutineer answers with a broadside that tears through the quay. Danforth orders his men to stand down, but one lieutenant refuses. The boatswain says he will not trust another promise until the wages are counted in front of the crew.`
+    on complete
+        conversation
+`The pay chest is delivered and the mutiny is settled without a fleet battle. The sailors elect representatives to review the patrol accounts, and Danforth accepts that the new service must publish its wages and orders. The boatswain returns command to the regular officers after the crew has voted.`
+`The fleet has survived a mutiny by admitting that authority must answer to those who serve under it. Rook has lost another tool, but the final fleet is still gathering around Gallows Key and Wreckers’ Moon.`
+        log "Completed The Mutiny at King's Sounding. Received 980 gold. Prevent an allied squadron from breaking apart when unpaid sailors refuse another order to sail."

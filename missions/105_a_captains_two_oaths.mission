@@ -1,0 +1,48 @@
+mission "A Captain's Two Oaths"
+    category "main"
+    name "A Captain's Two Oaths"
+    description "Find a captain who swore loyalty to both the Free Fleet and Rook, and decide which oath he is prepared to keep."
+    source "Mariner's Rest"
+    destination "Gallows Key"
+    reward 1120
+    speaker offer "Captain Marisol Vega"
+    speaker visit "Captain Marisol Vega"
+    speaker complete "Captain Marisol Vega"
+    offer_expression "mission("The Mutiny at King's Sounding") == 'done'"
+    on offer
+        conversation
+`Captain Luis Ortega has been seen sailing between the Free Fleet and Rook’s remaining ships. His crew say he once protected the refugees at Stormhaven, but he has also carried ammunition to the Company. Vega believes he may be the only captain who knows how Rook intends to enter the Drowned Crown harbour.`
+`Ortega claims he accepted Rook’s contract to protect the families in his port. He says he never fired on a civilian vessel, but the ammunition he carried was used at the Gallows Tide. Vega wants him to answer for his part without losing the route to a desperate battle.`
+            choice
+                `Protect the families and let Ortega testify under the Free Ports’ code.`
+                    set captains_two_oaths mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Take the signal code immediately and detain the crew until the hearing.`
+                    set captains_two_oaths hard
+                    adjust_relation "Merchant League" -3
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`Ortega claims he accepted Rook’s contract to protect the families in his port. He says he never fired on a civilian vessel, but the ammunition he carried was used at the Gallows Tide. Vega wants him to answer for his part without losing the route to a desperate battle.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Captain Marisol Vega with A Captain's Two Oaths. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted A Captain's Two Oaths. Find a captain who swore loyalty to both the Free Fleet and Rook, and decide which oath he is prepared to keep."
+    on visit
+        conversation
+`Ortega’s ship is anchored in a cove beyond Gallows Key. His crew have hung two flags from the mast: the Free Captains’ black and the Company’s blue compass. A patrol boat approaches from the north while a Company launch waits in the shadow of the cliff.`
+`Ortega offers to give you the route into Rook’s harbour if you let his crew leave with their wages. He will not surrender the signal code unless he knows the refugees he sheltered will not be punished for taking his supplies. Vega says the port can protect the families, but it cannot erase the ammunition shipment.`
+    on complete
+        conversation
+`Ortega gives the signal code and agrees to testify. His crew is disarmed and allowed to return to their home port under a public watch. The records confirm that Rook plans to use the old harbour gate as a trap for any fleet that follows him inside.`
+`The final approach is now known. Rook intends to collapse the outer gate once the allied ships are committed. The fleet must enter in small groups and keep a rescue lane open for any ship that is damaged.`
+        log "Completed A Captain's Two Oaths. Received 1120 gold. Find a captain who swore loyalty to both the Free Fleet and Rook, and decide which oath he is prepared to keep."

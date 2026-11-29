@@ -53,7 +53,8 @@ class DiplomacyMixin:
 
     def faction_for_npc(self, npc):
         if isinstance(npc, PirateShip):
-            return "Pirate Brotherhood"
+            faction = getattr(npc, "faction", "Pirate Brotherhood")
+            return faction if faction in FACTION_NAMES else "Pirate Brotherhood"
         faction = getattr(npc, "faction", "")
         if faction in FACTION_NAMES:
             return faction
@@ -148,6 +149,15 @@ class DiplomacyMixin:
         self.refresh_port_standings()
 
     def record_player_attack_on_pirate(self, pirate, source="your guns"):
+        if getattr(pirate, "scripted_mission_target", False):
+            pirate.player_incident_recorded = True
+            pirate.player_provoked = True
+            pirate.player_attitude = "hostile"
+            pirate.npc_target_name = "__player__"
+            return
+        if self.faction_for_npc(pirate) != "Pirate Brotherhood":
+            self.record_player_attack_on_npc(pirate, source)
+            return
         group = [pirate]
         fleet_id = getattr(pirate, "fleet_id", "")
         if fleet_id:
@@ -176,6 +186,11 @@ class DiplomacyMixin:
             self.adjust_commander_relation(commander, -12, f"You sank one of their vessels.")
 
     def record_player_sunk_pirate(self, pirate):
+        if getattr(pirate, "scripted_mission_target", False):
+            return
+        if self.faction_for_npc(pirate) != "Pirate Brotherhood":
+            self.record_player_sunk_npc(pirate)
+            return
         self.adjust_faction_relation("Pirate Brotherhood", -6, f"You destroyed the pirate vessel {pirate.name}.")
         for faction, gain in (
             ("British Crown", 2), ("Spanish Crown", 2), ("French Crown", 2),

@@ -1,47 +1,48 @@
 mission "A Map in the Bottle"
+    category "main"
     name "A Map in the Bottle"
-    description "Find the missing cartographer and recover a chart to a safe passage through the reefs."
+    description "Find Isabel Crowe, recover the reef chart, and discover why raiders are waiting along the safest passages."
     source "Port Royal"
     destination "Tortuga"
-    reward 220
-    to offer
-        has "An Old Captain's Farewell: done"
-        expression jobs >= 1 and visits('Port Royal') >= 2 and since_mission('an_old_captain_s_farewell') >= 240
+    reward 260
     speaker offer "Harbourmaster Briggs"
-    speaker visit "Keeper Marta"
-    speaker complete "Keeper Marta"
+    speaker visit "Harbourmaster Briggs"
+    speaker complete "Harbourmaster Briggs"
+    offer_expression "mission("An Old Captain's Farewell") == 'done'"
     on offer
         conversation
-            `A broad-shouldered harbourmaster is checking cargo marks beneath the customs awning. His coat is salt-stained, his boots are muddy, and a brass spyglass hangs from his belt. He watches you approach without putting down his ledger.`
-            `"I do not believe we have met. Briggs, harbourmaster. I have a small matter that may suit a captain with time to spare. A cartographer called Isabel Crowe sailed for Tortuga with a chart hidden in a bottle. She is overdue. The chart marks a safe passage through the Devil's Teeth, but I have no proof of what became of her."`
+`Briggs has stopped pretending the missing cartographer is a routine harbour matter. Two merchant brigs have broken up on the Devil’s Teeth in clear weather, and a third was found with its lanterns lit, its crew gone, and a black pennant nailed to the wheel. Isabel Crowe carried a chart that could guide a ship through the reefs without passing the wreckers’ usual stations.`
+`The keeper at Tortuga has heard that Isabel survived the first attack and hid her chart before she was taken. Briggs wants the map, but he also wants the people who know why someone would pay to keep that passage dangerous. He offers a purse and a sealed introduction, then warns that a map is worth less than the lives it can save.`
             choice
-                `"Why would anyone want this chart?"`
-                    goto details
-                `"I'll find Isabel and bring that chart back."`
-                    goto accept_job
-                `"Find another captain. I'm not taking the work."`
-                    goto decline_job
-            label details
-                `Briggs lowers his voice. "There have been wrecks on that passage. Some blame wreckers, others blame bad charts and careless masters. I will pay for the chart and a truthful account of what you find. But do not put yourself in danger on my account."`
-                choice
-                    `"All right. I'll sail for Tortuga."`
-                        goto accept_job
-                    `"Sounds like a fine way to feed the sharks. No."`
-                        goto decline_job
-            label accept_job
-                `Briggs slides a sealed note across the desk. "Show this to the keeper at Tortuga. She knew Isabel better than I did. Bring back whatever you can verify, and I will pay the agreed sum. That is all I ask of you for now."`
-                accept
-            label decline_job
-                `Briggs shrugs and turns back to his ledger. "The sea's full of captains, then. The offer stands until another fool takes it."`
-                close
+                `Get Isabel out first. The chart can wait until she is safe.`
+                    set isabel_rescue_priority mercy
+                    adjust_relation "Independent" 3
+                    accept
+                `Take the bottle and secure the route before the raiders can reach it.`
+                    set isabel_rescue_priority hard
+                    adjust_relation "British Crown" 2
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The keeper at Tortuga has heard that Isabel survived the first attack and hid her chart before she was taken. Briggs wants the map, but he also wants the people who know why someone would pay to keep that passage dangerous. He offers a purse and a sealed introduction, then warns that a map is worth less than the lives it can save.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Agreed to find Isabel Crowe at Tortuga and recover the reef passage chart."
+        conversation
+`You agree to help Harbourmaster Briggs with A Map in the Bottle. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted A Map in the Bottle. Find Isabel Crowe, recover the reef chart, and discover why raiders are waiting along the safest passages."
     on visit
         conversation
-            `The keeper at Tortuga reads Briggs's note twice. Then she reaches beneath the counter and produces a green glass bottle, sealed with red wax. "Isabel made it here," she says. "She hid the chart before the wreckers came. Take it. And tell Briggs she was last seen heading for the cays to the west."`
-            `The keeper gives you a long look. "There is more than wreckers moving out there. Ships with black sails. Keep your powder dry."`
+`The keeper produces the bottle from beneath a loose floorboard. The chart inside is damp but legible. It shows a narrow channel through the reef and three small marks that are not soundings: lantern positions. A fisherman recognises the marks as signals used by ships that do not want to be seen from the harbour.`
+`A frightened deckhand arrives with news that a black-sailed cutter has been asking after the bottle. He says the raiders did not take the chart because they wanted the route; they wanted to make sure nobody else could use it. The keeper has already hidden Isabel in a loft above the chandlery, but the cutter is still outside the harbour mouth.`
     on complete
         conversation
-            `The keeper unrolls Isabel's chart on the tavern table. A narrow blue line winds between the reefs and into the open sea. "This passage will save a dozen merchantmen," she says. "You have done a good turn for these islands, captain."`
-            `She slips a purse across the table. "Keep your powder dry. Captain Vane's black sails have been seen farther east. I expect we'll have need of you again."`
-        log "Recovered Isabel Crowe's reef chart at Tortuga and learned that Captain Vane's raiders are gathering."
+`You return the chart to the keeper’s care and arrange a safe berth for Isabel. She insists that the reef passage must be shared with the ports, not sold to the highest bidder. Briggs agrees, though he admits the Admiralty will want a copy. The first clear name in the chart’s margin is Captain Vane.`
+`The bottle has opened a passage and a quarrel. Isabel will not say who paid for the black pennants, only that the signal marks were copied from a Crown pilot book. Someone is using official knowledge to make ordinary sailors look like pirates. The islands have not yet decided whether to trust you, but they have begun to watch your wake.`
+        log "Completed A Map in the Bottle. Received 260 gold. Find Isabel Crowe, recover the reef chart, and discover why raiders are waiting along the safest passages."

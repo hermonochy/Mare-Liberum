@@ -1,0 +1,53 @@
+mission "The Crown's Share"
+    category "main"
+    name "The Crown's Share"
+    description "Secure the first restored signal station under a public Crown compact rather than a Company contract."
+    source "Port Azure"
+    destination "Wreckers' Moon"
+    reward 1120
+    objective kills 2
+    battlefield "The Blue Line" 14597.8 5501.5
+    enemy_faction "Merchant League"
+    enemy "The Company Gunboat"
+    enemy "The Contract Tender"
+    speaker offer "Commissioner Elara Voss"
+    speaker visit "Commissioner Elara Voss"
+    speaker complete "Commissioner Elara Voss"
+    offer_expression "mission('A War Beneath the Flags') == 'done' and flag('campaign_side') == 'crown'"
+    on offer
+        conversation
+`Voss has found a way to restore the station without using Rook’s contracts. The materials are already aboard a supply ship, but the harbour council will not accept a Crown garrison unless the duties and costs are written down. Danforth asks you to escort the supplies to Wreckers’ Moon and witness the signing.`
+`The agreement gives the Crown responsibility for patrol ships during declared emergencies, while the local keepers control the lamps and the ports set the dues. Voss warns that the arrangement will be expensive and slow. Danforth accepts that difficulty as the price of making authority answerable.`
+            choice
+                `Insist that the station council controls the lamps and the Crown only patrols.`
+                    set crown_share_terms mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Allow a temporary Crown guard while the station is rebuilt.`
+                    set crown_share_terms hard
+                    adjust_relation "British Crown" 4
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The agreement gives the Crown responsibility for patrol ships during declared emergencies, while the local keepers control the lamps and the ports set the dues. Voss warns that the arrangement will be expensive and slow. Danforth accepts that difficulty as the price of making authority answerable.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Commissioner Elara Voss with The Crown's Share. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Crown's Share. Secure the first restored signal station under a public Crown compact rather than a Company contract."
+    on visit
+        conversation
+`A Company gunboat is waiting beyond the station, carrying an order that claims the Crown has already granted it exclusive access. The workers refuse to unload until they see the council seal. A small patrol boat has gone missing in the shoals, and its crew may be caught between the two squadrons.`
+`The Company captain offers to leave if the Crown signs the old contract. Voss says the contract can be honoured only for the unpaid wages of the station workers, not for ownership of the passage. The captain threatens to fire on the supply ship if the papers are not signed.`
+    on complete
+        conversation
+`The station is restored under a public compact. The missing patrol boat is recovered, the workers receive their arrears, and the Company’s exclusive claim is rejected. Danforth signs the document in front of the harbour council rather than carrying it back to the Admiralty.`
+`The Crown has secured a place in the new compact, but it has not been given ownership of the sea. The restored route will now be tested by the other ports and by the Free Captains, who fear that a temporary patrol can become a permanent garrison.`
+        log "Completed The Crown's Share. Received 1120 gold. Secure the first restored signal station under a public Crown compact rather than a Company contract."

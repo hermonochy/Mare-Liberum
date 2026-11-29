@@ -1,0 +1,52 @@
+mission "The King's Last Squadron"
+    category "main"
+    name "The King's Last Squadron"
+    description "Lead the last loyal Crown squadron against Rook’s hired fleet without allowing the Admiralty to seize the restored route."
+    source "Port Royal"
+    destination "Havana"
+    reward 1360
+    objective kills 1
+    battlefield "The Governor's Road" 2900 1850
+    enemy_faction "Merchant League"
+    enemy "The Company Dispatch Cutter"
+    speaker offer "Admiral Danforth"
+    speaker visit "Admiral Danforth"
+    speaker complete "Admiral Danforth"
+    offer_expression "mission('A Sea Worth Keeping') == 'done' and flag('campaign_side') == 'crown'"
+    on offer
+        conversation
+`The Crown has recalled every ship it can spare. Some officers want to take the Drowned Crown stations by force before the Free Captains can claim them, while Danforth insists the patrol must be limited by the charter. He asks you to lead the squadron to Havana and intercept Rook’s advance before it reaches the outer islands.`
+`The crews are tired and the Crown treasury is nearly empty. Danforth has promised fixed wages and public orders, but the Admiralty has sent a second set of instructions demanding permanent control of the station guns. He has not signed them. The squadron will follow him only if it believes the campaign has a purpose beyond replacing Rook.`
+            choice
+                `Publish the Admiralty’s secret order and keep the squadron under Danforth.`
+                    set kings_last_squadron mercy
+                    adjust_relation "Independent" 4
+                    accept
+                `Keep the order sealed until the fleet has secured Havana.`
+                    set kings_last_squadron hard
+                    adjust_relation "British Crown" 4
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The crews are tired and the Crown treasury is nearly empty. Danforth has promised fixed wages and public orders, but the Admiralty has sent a second set of instructions demanding permanent control of the station guns. He has not signed them. The squadron will follow him only if it believes the campaign has a purpose beyond replacing Rook.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Admiral Danforth with The King's Last Squadron. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The King's Last Squadron. Lead the last loyal Crown squadron against Rook’s hired fleet without allowing the Admiralty to seize the restored route."
+    on visit
+        conversation
+`The fleet forms outside Port Royal under the royal ensign. A fast Company cutter tries to slip between the escorts with a sealed packet. One of the Crown frigates refuses to move until its captain receives written confirmation that the old stations will not be occupied after the battle.`
+`The packet contains the Admiralty’s secret order to claim the route once Rook is defeated. Danforth tears the seal in front of his officers and asks them to follow the charter instead. The Company cutter turns back and opens fire, signalling that Rook knows the order has been discovered.`
+    on complete
+        conversation
+`The squadron reaches Havana with the Company cutter captured and the secret order copied for the council. Several officers resign rather than accept Danforth’s command, but the crews who remain agree to patrol under public terms.`
+`The Crown path will succeed only if the Crown can restrain itself. Danforth asks you to bring the governor of Havana into the agreement before the Admiralty sends another commander.`
+        log "Completed The King's Last Squadron. Received 1360 gold. Lead the last loyal Crown squadron against Rook’s hired fleet without allowing the Admiralty to seize the restored route."

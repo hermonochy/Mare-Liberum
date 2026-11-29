@@ -1,40 +1,48 @@
 mission "The Safe Passage Register"
     category "main"
     name "The Safe Passage Register"
-    description "Carry the convoy register to Havana and compare Company patrol costs with merchants' insurance records."
+    description "Create a public register of safe passages, rescue duties and harbour responsibilities before the fleet battle begins."
     source "Port Azure"
     destination "Havana"
-    reward 520
-    speaker offer "Commissioner Elara Voss"
-    speaker visit "Harbourmaster of Havana"
-    speaker complete "Commissioner Elara Voss"
-    to offer
-        has "An Offer in Good Faith: done"
-        expression since_mission('an_offer_in_good_faith') >= 180
+    reward 1020
+    speaker offer "Professor Celeste Arnaud"
+    speaker visit "Professor Celeste Arnaud"
+    speaker complete "Professor Celeste Arnaud"
+    offer_expression "mission('An Offer in Good Faith') == 'done'"
     on offer
         conversation
-            `Voss has prepared two ledgers. One lists Company patrol expenses: wages, timber, powder, lighthouse oil, and rescue boats. The other is a set of insurance claims from independent merchants.`
-            `"The Company says its western patrols reduced losses by keeping channels marked and escorting grain ships. The merchants say the tariffs rose even in years when the routes were quiet. Both accounts may be true. I want the numbers compared by a harbourmaster who does not report to my office."`
+`Arnaud has prepared a register based on the old Drowned Crown charter. Every station will record hazards, repairs, rescue calls and the ships that have passed through. The register must be copied to the ports before Rook can seize the originals. Some governors object that it will expose their private patrols; the Free Captains worry it will become another customs book.`
+`The register is not a tax roll. It records what each station promises to do and what help it may request. A port that cannot maintain its lamp can ask for aid without giving up its vote. Arnaud asks you to carry the first copies to Havana, where the harbour keepers can test the system.`
             choice
-                `"I will take the registers to Havana."`
+                `Publish the first register entries immediately, including weak points that need help.`
+                    set safe_passage_register mercy
+                    adjust_relation "Independent" 4
                     accept
-                `"Who pays when the accounts disagree?"`
-                    goto details
-                `"I have no wish to carry a dispute between merchants and officials."`
-                    close
-            label details
-                `"The public treasury pays at first," Voss says. "Then the cost is passed to the ports through the tariff. That is why the port councils must be able to challenge it. If the patrols did not provide the service, the charge should not stand."`
-                choice
-                    `"Then let us ask the harbourmaster to check the sums."`
-                        accept
-                    `"I will leave the account where it is."`
-                        close
+                `Keep sensitive station details sealed until the patrols are ready.`
+                    set safe_passage_register hard
+                    adjust_relation "British Crown" 3
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The register is not a tax roll. It records what each station promises to do and what help it may request. A port that cannot maintain its lamp can ask for aid without giving up its vote. Arnaud asks you to carry the first copies to Havana, where the harbour keepers can test the system.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Carrying the Company's patrol register and merchant insurance claims to Havana for independent comparison."
+        conversation
+`You agree to help Professor Celeste Arnaud with The Safe Passage Register. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Safe Passage Register. Create a public register of safe passages, rescue duties and harbour responsibilities before the fleet battle begins."
     on visit
         conversation
-            `The Havana harbourmaster checks the records against the list of ships repaired at the public yard. Several entries match. Two charges do not. One is for a rescue launch that never arrived; the other is for a patrol that was reassigned to guard a private warehouse.`
-            `"The Company does pay for useful things," the harbourmaster says. "That does not make every bill proper. Put the unmatched charges in the hearing file."`
+`The first register is being copied in the customs house. A clerk has found that several pages have been replaced with Company claims, and the station keepers are arguing over which copy is genuine. Outside, a patrol boat signals that Rook’s scouts are approaching.`
+`A governor offers to keep the register secret until after the battle, saying public records will reveal which ports are poorly defended. Arnaud replies that secrecy is what allowed Rook to control the routes. The harbour council must decide whether to publish the first entries now or wait until the patrols are in place.`
     on complete
         conversation
-            `Voss reads the harbourmaster's annotations without defending them. "Good. I would rather correct an account than be praised for keeping a false one. There is a second matter: the same tariff is being charged to the fishing boats that use the rescue lights."`
+`The safe passage register is copied and distributed to the restored stations. Each port records its own obligations, and the first rescue calls can be tracked without surrendering local authority. The system is imperfect, but it is visible and can be challenged.`
+`The final compact now has a practical foundation. It still needs food, lamp oil and a fleet able to respond when the signals call.`
+        log "Completed The Safe Passage Register. Received 1020 gold. Create a public register of safe passages, rescue duties and harbour responsibilities before the fleet battle begins."

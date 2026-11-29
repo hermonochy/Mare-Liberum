@@ -1,0 +1,48 @@
+mission "A Harbour's Word"
+    category "main"
+    name "A Harbour's Word"
+    description "Get the neutral harbour councils to recognise the Free Captains’ code and agree to meet the Crown on equal terms."
+    source "Port de Lune"
+    destination "Port Royal"
+    reward 1080
+    speaker offer "Commodore Anne Bonny"
+    speaker visit "Commodore Anne Bonny"
+    speaker complete "Commodore Anne Bonny"
+    offer_expression "mission('No Flag at the Quay') == 'done' and flag('campaign_side') == 'free'"
+    on offer
+        conversation
+`The councils of Port de Lune, Crown’s Fall and Black Flag Anchorage have sent their representatives to Port Royal. They want guarantees that the Free Fleet will not collect tolls or appoint harbour masters. Bonny is ready to sign the code, but the councils also want a promise that the Crown will not send garrisons once the Company has been driven out.`
+`The agreement must protect harbours that choose neither side. Bonny accepts that a free port may refuse the fleet’s help, but says it must also accept responsibility for warning the others when danger approaches. She asks you to bring the delegates through the reef and help draft the first equal harbour pledge.`
+            choice
+                `Guarantee that neutral ports may refuse the fleet and retain their own flags.`
+                    set harbours_word mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Ask neutral ports to contribute ships or supplies in return for protection.`
+                    set harbours_word hard
+                    adjust_relation "Pirate Brotherhood" 2
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The agreement must protect harbours that choose neither side. Bonny accepts that a free port may refuse the fleet’s help, but says it must also accept responsibility for warning the others when danger approaches. She asks you to bring the delegates through the reef and help draft the first equal harbour pledge.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Commodore Anne Bonny with A Harbour's Word. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted A Harbour's Word. Get the neutral harbour councils to recognise the Free Captains’ code and agree to meet the Crown on equal terms."
+    on visit
+        conversation
+`The delegates arrive with their own flags and refuse to sit beneath the black banner. A Crown courier brings a message that Danforth has agreed to review the patrol orders, but the Admiralty has sent another officer to challenge his authority. The meeting may fail before it begins.`
+`A messenger reports that Rook’s agents have offered money to the neutral ports if they refuse to sign. The delegates are divided: some fear losing trade, while others remember the prison hulk and the false beacons. Bonny offers to withdraw the fleet from any port that signs the pledge and later asks it to leave.`
+    on complete
+        conversation
+`The harbour pledge is signed. The neutral ports retain their flags, the Free Fleet accepts limits on its authority, and the delegates agree to meet the Crown as equals. The pledge is carried to Port Royal, where the shared campaign will continue towards the Drowned Crown route.`
+`The Free Captains have chosen to protect the freedom of ports that may never join them. Their route now rejoins the common story, where every side will have to prove that it can keep the lights burning without owning the sea.`
+        log "Completed A Harbour's Word. Received 1080 gold. Get the neutral harbour councils to recognise the Free Captains’ code and agree to meet the Crown on equal terms."

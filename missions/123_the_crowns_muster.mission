@@ -1,0 +1,48 @@
+mission "The Crown's Muster"
+    category "main"
+    name "The Crown's Muster"
+    description "Muster a Crown patrol under public orders while preventing the Admiralty from slipping a private occupation clause into the fleet instructions."
+    source "Havana"
+    destination "Port Azure"
+    reward 940
+    speaker offer "Admiral Danforth"
+    speaker visit "Admiral Danforth"
+    speaker complete "Admiral Danforth"
+    offer_expression "mission("A Governor's Safe Conduct") == 'done' and flag('campaign_side') == 'crown'"
+    on offer
+        conversation
+`Danforth has gathered captains willing to serve under a reformed patrol. Their ships need repair, their crews need wages, and their orders must be published before they sail. A packet from the Admiralty contains a clause allowing the commander to requisition any harbour in an emergency. Danforth asks you to carry the muster roll to Port Azure and have the captains review it.`
+`The Crown can provide ships and trained gunners more quickly than the ports can build a fleet. It can also use that advantage to take control. Danforth says he will not command under an order that has no end date, but several captains fear that refusing the Admiralty will leave them without pay.`
+            choice
+                `Publish the revised orders and let captains sign only after reading them.`
+                    set crown_muster_terms mercy
+                    adjust_relation "Independent" 4
+                    accept
+                `Pay the crews first, then challenge the emergency clause before sailing.`
+                    set crown_muster_terms hard
+                    adjust_relation "British Crown" 4
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The Crown can provide ships and trained gunners more quickly than the ports can build a fleet. It can also use that advantage to take control. Danforth says he will not command under an order that has no end date, but several captains fear that refusing the Admiralty will leave them without pay.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Admiral Danforth with The Crown's Muster. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Crown's Muster. Muster a Crown patrol under public orders while preventing the Admiralty from slipping a private occupation clause into the fleet instructions."
+    on visit
+        conversation
+`The muster is held in the old customs yard. A pay clerk has disappeared with the crew wages, and an officer has begun issuing orders under Danforth’s seal without his permission. The captains are divided between those who want to sail immediately and those who refuse to sign until the orders are read aloud.`
+`A Company launch arrives with the missing pay chest and offers to fund the patrol if the emergency clause remains. The clerk admits he was promised a position in Rook’s new service. Danforth asks you to recover the wages and expose the clause before the first ship leaves harbour.`
+    on complete
+        conversation
+`The muster is completed under a revised order. The Crown patrol will defend the signal stations and assist during declared emergencies, but any landing force requires approval from the affected port. The crews receive their wages from the recovered chest and sign the public roll.`
+`A reformed patrol has been formed, but its first test will be a fort whose guns still point at the harbour. Danforth asks you to carry the revised orders to Isla Verde and persuade its garrison to stand down.`
+        log "Completed The Crown's Muster. Received 940 gold. Muster a Crown patrol under public orders while preventing the Admiralty from slipping a private occupation clause into the fleet instructions."

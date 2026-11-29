@@ -1,46 +1,48 @@
 mission "The Salt Tax"
+    category "main"
     name "The Salt Tax"
-    description "Take the tariff book to Sister Agnes at Saint Brigid and compare its charges with the old harbour rolls."
+    description "Stop a salt-tax dispute from turning into a harbour revolt and expose the Company’s part in the shortage."
     source "Isla Verde"
     destination "Saint Brigid"
-    reward 390
-    speaker offer "Harbourmaster"
-    speaker visit "Harbourmaster"
-    speaker complete "Harbourmaster"
-    to offer
-        has "A Chart Beyond the Trade Winds: done"
-        expression since_mission('a_chart_beyond_the_trade_winds') >= 150
+    reward 620
+    speaker offer "Admiral Danforth"
+    speaker visit "Admiral Danforth"
+    speaker complete "Admiral Danforth"
+    offer_expression "mission('A Chart Beyond the Trade Winds') == 'done'"
     on offer
         conversation
-            `The Meridian Company has introduced a harbour levy along the western route. It pays for beacon oil, licensed pilots, and rescue boats; those services have made the passage safer. The dispute is over the rate: fishing boats and water sellers pay the same flat charge as wealthy merchantmen, and the island councils say they never approved it.`
-            `Tomas has copied the tariff book and the matching expenditure column. Most of the money reaches the beacon stations and rescue crews, but a large share is listed as administration and armed collection costs. Even the chapel that shelters shipwrecked sailors is charged the flat rate.`
-            `The harbourmaster glances toward the quay before speaking again. "The posting tells you where to go. It does not tell you why I am asking."`
+`The salt sheds at Isla Verde are guarded by Crown marines. Fishermen say the tax has doubled, while the governor insists the increase is temporary and pays for patrol boats. A riot begins when a merchant cart is unloaded under armed guard. The salt is needed to preserve fish and meat through the storm season; without it, the poorest settlements will lose their winter food.`
+`Danforth asks you to carry a sealed order to Saint Brigid and prevent a clash. He will not tell you to seize the salt. He says the Crown has a legitimate duty to provision its garrisons, but admits the Company has been buying up stores before each tax announcement. If the warehouses are emptied, the local families will suffer first.`
             choice
-                `"All right. Put me on the course."`
-                    goto accept_job
-                `"Why has someone gone to such trouble to hide this?"`
-                    goto more_details
-                `"My ship has enough trouble without this. I will pass."`
-                    goto decline_job
-            label more_details
-                `The harbourmaster leans closer. "The Company points to a charter signed by three governors and says the levy keeps the route open. The islanders answer that those governors never asked the fishing councils, and that a flat fee takes more from a poor boat than from a merchant fleet. Both claims are in the records. That is why I want the books compared, not burned."`
-                choice
-                    `"Mark the course. My ship is ready."`
-                        goto accept_job
-                    `"Not this voyage. Find another ship."`
-                        goto decline_job
-            label accept_job
-                `Tomas gives you a sealed copy of the tariff. “Ink can be more dangerous than powder when the wrong man reads it.”`
-                accept
-            label decline_job
-                `The harbourmaster shuts the ledger. "I had hoped to settle this before the next tide, but I will ask elsewhere."`
-                close
+                `Release the salt to the families first and ask the Crown to accept a smaller garrison share.`
+                    set salt_tax_choice families
+                    adjust_relation "Independent" 4
+                    accept
+                `Protect the garrison stores but insist on a public price and a fixed ration for villagers.`
+                    set salt_tax_choice garrison
+                    adjust_relation "British Crown" 3
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`Danforth asks you to carry a sealed order to Saint Brigid and prevent a clash. He will not tell you to seize the salt. He says the Crown has a legitimate duty to provision its garrisons, but admits the Company has been buying up stores before each tax announcement. If the warehouses are emptied, the local families will suffer first.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Accepted The Salt Tax. Take the tariff book to Sister Agnes at Saint Brigid. She keeps records of the old fishing rights and can prove the new tax was never agreed."
+        conversation
+`You agree to help Admiral Danforth with The Salt Tax. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Salt Tax. Stop a salt-tax dispute from turning into a harbour revolt and expose the Company’s part in the shortage."
     on visit
         conversation
-            `Sister Agnes compares the tariff with the old harbour rolls. She finds no vote approving the flat rate, but she also finds payments for new lanterns and two rescues that would otherwise never have been funded. "The question is not whether the service is useful," she says. "It is whether those who pay may set the terms, and whether a fisherman can appeal a collector with a musket."`
+`At Saint Brigid, Sister Ana has opened the chapel storehouse and is dividing the last sacks among the fishing families. A company factor arrives with a warrant to collect the same salt for a naval contract. The paper is valid, but the shipment date predates the tax increase by three weeks. The factor insists he is only protecting a supply line.`
+`The crowd sees the marines and begins throwing stones. Danforth’s lieutenant orders a line formed, while the local elders ask you to stand between them. The factor admits that Rook’s brokers bought the salt before the official price rise and have been selling it back to the Crown at the new rate. He says he was told the tax would be announced only after the warehouse was full.`
     on complete
         conversation
-            `The chapel records give the free captains their first complete account of the levy: real services, real costs, and a charge imposed without the consent of the people who carry most of its burden.`
-        log "Completed The Salt Tax. Received 390 gold. The records show that the route services are valuable, but the levy lacks local consent and fair exemptions."
+`The salt is divided under a public tally, with enough reserved for the garrison and the rest released to the families. Danforth suspends the warrant pending review. Sister Ana asks you to remember that food stores are not merely cargo: they are the difference between a village staying through the winter and leaving its home.`
+`The salt tax is not invented from nothing. The Crown does need ships and provisions, but the Company has turned a necessary duty into a private profit. The governor will have to choose whether to challenge Rook or defend the system that keeps his harbour supplied.`
+        log "Completed The Salt Tax. Received 620 gold. Stop a salt-tax dispute from turning into a harbour revolt and expose the Company’s part in the shortage."

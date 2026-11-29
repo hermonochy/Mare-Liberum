@@ -1,45 +1,48 @@
 mission "The Boatman's Account"
     category "main"
     name "The Boatman's Account"
-    description "Carry a damaged pilot's log from Tortuga to Port Royal and return it to the harbour office."
-    source "Tortuga"
-    destination "Port Royal"
-    reward 310
-    speaker offer "Marta Bell"
-    speaker visit "Harbourmaster Briggs"
-    speaker complete "Marta Bell"
-    to offer
-        has "Clear the Cutlass Shoals: done"
-        expression since_mission('clear_the_cutlass_shoals') >= 240 and jobs >= 3
+    description "Find the boatman who carried Rook’s private dispatches and learn where the final fleet is hiding."
+    source "King's Sounding"
+    destination "Tortuga"
+    reward 920
+    speaker offer "Boatman Pierre"
+    speaker visit "Boatman Pierre"
+    speaker complete "Boatman Pierre"
+    offer_expression "mission("The Harbour's Last Lantern") == 'done'"
     on offer
         conversation
-            `Marta is waiting beneath the Broken Mast awning with a small book wrapped in sailcloth. She does not hand it over at once.`
-            `"One of the pilot boats that worked the Cutlass Shoals was damaged in the fighting. Its master, Tomas Bell, kept a record of the channels and the merchant vessels he guided through them. He has gone to Port Royal to recover his daughter from a fever, and he asked me to send the book after him."`
-            `She watches your face. "It is not secret. It is not urgent. But the pages are wet, and I would rather not trust them to a careless deckhand. You have returned from the shoals with your report in order. I am willing to let you carry this much."`
+`Pierre has worked every harbour from Tortuga to Port Royal. He once carried letters for Rook because the Company paid his debts, and he now wants to make amends. His account book records every passenger, every signal and every boat hired during the last six months. Several pages have been torn out, and Pierre believes the missing entries identify Rook’s final anchorage.`
+`Pierre does not ask for pardon. He asks that the people named in the book are not punished simply because they carried a letter or a passenger. He knows the difference between a captain who gave an order and a boatman who needed to feed his children. The book must be checked against the station register before it can be used as evidence.`
             choice
-                `"I will see the book delivered dry and unopened."`
+                `Protect the ferry passengers and take Pierre’s statement in public.`
+                    set boatmans_account mercy
+                    adjust_relation "Independent" 4
                     accept
-                `"Why not send it with the next merchant vessel?"`
-                    goto details
-                `"I have other business to attend to."`
-                    close
-            label details
-                `"Because the next merchant vessel is the one whose pilot fees are still in dispute," Marta says. "Tomas does not want his notes mixed into an argument before he has checked them. Take it to Briggs. He can keep it in the harbour archive until Tomas is ready."`
-                choice
-                    `"Very well. I will carry it."`
-                        accept
-                    `"Then I will leave it with you."`
-                        close
+                `Recover the missing pages before the patrol boat can seize them.`
+                    set boatmans_account hard
+                    adjust_relation "Merchant League" -3
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`Pierre does not ask for pardon. He asks that the people named in the book are not punished simply because they carried a letter or a passenger. He knows the difference between a captain who gave an order and a boatman who needed to feed his children. The book must be checked against the station register before it can be used as evidence.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Marta has entrusted me with Tomas Bell's damaged pilot log for delivery to Harbourmaster Briggs in Port Royal."
+        conversation
+`You agree to help Boatman Pierre with The Boatman's Account. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Boatman's Account. Find the boatman who carried Rook’s private dispatches and learn where the final fleet is hiding."
     on visit
         conversation
-            `Briggs receives the wrapped book and checks the brass clasp. He does not ask you to explain the contents. He signs a receipt and puts it in the dry cabinet behind his desk.`
-            `"You brought it as it was given to you. That is a useful quality in a courier. Tomas will collect it when he is ready."`
+`Pierre is waiting beneath the old quay at King’s Sounding. A patrol boat has searched his house, and a pair of hired men are watching the road. He says the missing pages were hidden in a water barrel aboard a ferry bound for Tortuga.`
+`The ferry is stopped by a Company launch that claims it has a warrant. The boatman admits he carried the dispatches, but says he never knew what they contained. A young passenger recognises one of the hired men as the sailor who took her father from the Gallows Tide.`
     on complete
         conversation
-            `Marta has come over from the quay to hear that the book arrived safely. She nods when you show her Briggs's receipt.`
-            `"A small thing, captain, but a small thing done properly is how a harbour learns someone's name. I will not ask you to take sides on the strength of one delivery. There will be other work, if you wish it."`
-            action
-                set_flag "marta_trust_earned" true
-        log "Delivered Tomas Bell's pilot log to Port Royal. Marta has begun to trust me with small responsibilities."
+`The account book is recovered and Pierre gives a full statement. Its entries reveal that Rook’s fleet is gathering at the Western Boom and that the last signal order will be sent from a ship called the Meridian Star. The people named as carriers are offered protection if they testify honestly.`
+`The final fleet is no longer a rumour. The Western Boom is guarded by hired ships, and the Meridian Star is preparing to lead them through the restored passage. The next step is to deny Rook the harbour guns he needs.`
+        log "Completed The Boatman's Account. Received 920 gold. Find the boatman who carried Rook’s private dispatches and learn where the final fleet is hiding."

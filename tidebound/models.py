@@ -77,6 +77,8 @@ class PirateShip:
     reload_seconds: float = 2.8
     cannon_type: str = "Standard Culverins"
     quality: dict = field(default_factory=default_ship_quality)
+    faction: str = "Pirate Brotherhood"
+    scripted_mission_target: bool = False
 
 @dataclass
 class FleetShip:

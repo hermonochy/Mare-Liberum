@@ -1,50 +1,52 @@
 mission "Clear the Cutlass Shoals"
+    category "main"
     name "Clear the Cutlass Shoals"
-    description "Sail from Havana to the Cutlass Shoals, sink the Red Gull and the Sea Viper, then make for Tortuga to give your debrief."
-    destination "Tortuga"
+    description "Break the raider screen at Cutlass Shoals and open a safe passage for the ships trapped behind it."
     source "Havana"
-    reward 480
+    destination "Port Royal"
+    reward 980
     objective kills 2
-    battlefield "Cutlass Shoals" 1860 760
+    battlefield "Cutlass Shoals" 1860.0 760.0
     enemy "The Red Gull"
     enemy "The Sea Viper"
     speaker offer "Don Rafael, Captain of the Watch"
     speaker visit "Don Rafael, Captain of the Watch"
     speaker complete "Don Rafael, Captain of the Watch"
-    to offer
-        has "Black Sails at Dawn: done"
-        expression jobs >= 2 and since_mission('black_sails_at_dawn') >= 240
+    offer_expression "mission('Black Sails at Dawn') == 'done'"
     on offer
         conversation
-            `A naval officer in a faded blue coat waits beside the harbour guns. He introduces himself as Don Rafael, commander of the watch. A chart on the table shows the Cutlass Shoals, with two fresh black crosses marking recent attacks.`
-            `"Two vessels identified as the Red Gull and the Sea Viper have attacked merchant traffic near the Cutlass Shoals. The reports are credible, but I have not seen the ships myself. I want them stopped and their papers recovered if possible. Bring your report to Tortuga; we will decide what the evidence says before making accusations."`
-            `Rafael gestures to two naval vessels waiting beyond the harbour mouth. "You are new to our watch, and I will not ask you to face two raiders alone. The brigantine HMS Resolute and the schooner HMS Swift will sail as an independent patrol under Lieutenant Álvarez. They will engage the two marked ships and coordinate with you, but they remain under naval orders. Bring them home if you can; their crews have families in this port."`
+`Don Rafael lays two charts across the table. One is the official channel; the other is the route Isabel marked in the bottle. The black-sailed ships have taken station between them, forcing merchantmen into the shallows where their heavier hulls cannot turn. A convoy carrying medicine and powder is waiting outside the shoals, and its escorts have already lost a mast.`
+`The Watch cannot send a full squadron without leaving Havana exposed. Rafael asks you to strike the two vessels that command the screen, the Red Gull and the Sea Viper. He does not pretend this will end the raids. It will give the convoy one tide to pass, and it will tell Vane that the islands are no longer willing to let him choose every channel.`
             choice
-                `"I'll hunt them down. Ready the guns."`
-                    goto accept_job
-                `"What can you tell me about their ships?"`
-                    goto details
-                `"I've done enough fighting for one lifetime."`
-                    goto decline_job
-            label details
-                `Rafael taps the chart. "The Red Gull favours the western shoals. The Sea Viper prowls east of the reefs. They fight with broadsides, so don't give them your flank unless your own guns are loaded. The Resolute can take a great deal of punishment, while the Swift is best used to harry a ship that turns away. Close the range with them, turn your side to the enemy, and let fly."`
-                choice
-                    `"I'll send both to the bottom."`
-                        goto accept_job
-                    `"Not my fight."`
-                        goto decline_job
-            label accept_job
-                `Rafael hands you a small brass token. "Show this to the quartermaster when you return. It identifies you as the civilian captain assigned to the patrol. It is not a naval commission, and it carries no authority beyond this operation."`
-                accept
-            label decline_job
-                `Rafael nods without argument. "Then I'll find another captain. Keep your eyes on the horizon."`
-                close
+                `Offer the Sea Viper’s crew quarter if they strike their colours.`
+                    set cutlass_prisoners_spared spared
+                    adjust_relation "Independent" 4
+                    accept
+                `Finish the attack before the second raider can escape.`
+                    set cutlass_prisoners_spared no_quarter
+                    adjust_relation "Pirate Brotherhood" -2
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The Watch cannot send a full squadron without leaving Havana exposed. Rafael asks you to strike the two vessels that command the screen, the Red Gull and the Sea Viper. He does not pretend this will end the raids. It will give the convoy one tide to pass, and it will tell Vane that the islands are no longer willing to let him choose every channel.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Accepted the hunt for the Red Gull and the Sea Viper. Sink two pirate ships around the Cutlass Shoals."
+        conversation
+`You agree to help Don Rafael, Captain of the Watch with Clear the Cutlass Shoals. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted Clear the Cutlass Shoals. Break the raider screen at Cutlass Shoals and open a safe passage for the ships trapped behind it."
     on visit
         conversation
-            `You come alongside in Tortuga with the smoke of the battle still hanging over the shoals. The Red Gull and the Sea Viper are both gone, and Don Rafael is waiting at the quay to hear your report.`
+`The Cutlass Shoals are a maze of white water and coral heads. The two raiders use the reef as a shield, turning broadside only when a target is already committed to the wrong channel. A small fishing boat is trapped between them, its mast broken. Your support ships signal that the convoy is holding position and waiting for the opening.`
+`The Red Gull’s gunner tries to surrender when her rudder is smashed, but the Sea Viper keeps firing from behind the shoal. One of your escorts calls for the surrendering crew to be taken aboard. Another warns that the surviving raider will use the pause to escape. The decision will determine how the prisoners remember this battle.`
     on complete
         conversation
-            `A harbour gun gives one measured report as the patrol returns. Don Rafael studies the recovered papers before he speaks. "You did what the orders required, and Lieutenant Álvarez has confirmed your report. That is a useful beginning. It does not make us friends, and I will not ask you to take my word for anything. There are ordinary matters still to settle before I ask you to carry anything important."`
-        log "Sank two pirate ships around the Cutlass Shoals and cleared the merchant route."
+`The screen is broken. The convoy makes the passage with its medicine intact, and the fishing boat reaches deeper water under tow. Rafael orders the captured crew treated as prisoners rather than wreckers. One of them tells you Vane’s fleet is assembling farther west, supplied by ships that fly merchant colours by day.`
+`You have won the channel, not the war. The men on the captured raider say they were paid through a company broker and told the convoy carried weapons for a Crown fort. The cargo was food and medicine. Someone wanted the shoals closed, and wanted both sides to believe the other had started it.`
+        log "Completed Clear the Cutlass Shoals. Received 980 gold. Break the raider screen at Cutlass Shoals and open a safe passage for the ships trapped behind it."

@@ -312,8 +312,10 @@ class MissionMixin:
                 ship_type=ship_type,
                 gun_count=min(10, max_broadside_guns(ship_type)),
                 reload_seconds=float(stats["reload"]),
-                cannon_type=roll_npc_cannon_type(self.rng, ship_type, "pirate"),
+                cannon_type=roll_npc_cannon_type(self.rng, ship_type, "pirate" if mission.enemy_faction == "Pirate Brotherhood" else "naval patrol"),
                 quality=quality,
+                faction=mission.enemy_faction,
+                scripted_mission_target=True,
             )
             self.pirates.append(pirate)
             spawned.append(pirate)

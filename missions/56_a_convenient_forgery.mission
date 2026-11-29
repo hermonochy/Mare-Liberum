@@ -1,39 +1,48 @@
 mission "A Convenient Forgery"
+    category "main"
     name "A Convenient Forgery"
-    description "Confront the broker selling false royal instruments and learn who paid him."
+    description "Expose a forged copy of the Drowned Crown charter before it gives Rook a legal claim over the route."
     source "Wreckers' Moon"
     destination "Gallows Key"
-    reward 1005
-    speaker offer "Silas Rook"
-    speaker visit "Silas Rook"
-    speaker complete "Silas Rook"
-    to offer
-        has "The Sound Beneath the Soundings: done"
-        expression since_mission('the_sound_beneath_the_soundings') >= 120
+    reward 980
+    speaker offer "Professor Celeste Arnaud"
+    speaker visit "Professor Celeste Arnaud"
+    speaker complete "Professor Celeste Arnaud"
+    offer_expression "(mission("The Crown's Share") == 'done' and flag('campaign_side') == 'crown') or (mission('The Charter of Three Harbours') == 'done' and flag('campaign_side') == 'free')"
     on offer
         conversation
-            `Silas Rook has spread brass instruments across his counter. Their royal stamps look convincing at a glance, but the graduations do not match from one instrument to the next.`
-            `Rook lifts one of the instruments and turns it in his hand. "A broker is selling these as genuine royal survey tools. They are not. I want to know who paid for the forgery before he slips out of the islands."`
+`A new charter has appeared in three ports, bearing the old Drowned Crown seal and granting exclusive passage rights to a company called Meridian Navigation. Arnaud says the seal is genuine but the wording is not. The original charter forbids exclusive ownership. The forged copy was printed at Gallows Key, where the old prison offices have been reopened as a Company records house.`
+`The forgery is convincing because it uses an authentic pilot’s hand. Arnaud suspects that one of the old keepers copied the seal to save a family from debt. She asks you to find the printer and the person who commissioned the document before the Crown or the Free Captains decide to fight over it.`
             choice
-                `"You can count on my ship. What is the first step?"`
+                `Save the printer and clerk before securing the ledger.`
+                    set charter_forgery_evidence mercy
+                    adjust_relation "Independent" 4
                     accept
-                `"Before I agree, tell me what I might be sailing into."`
-                    goto details
-                `"My crew did not sign on for this kind of trouble."`
-                    close
-            label details
-                `He taps the false stamp with a fingernail. "Men do not counterfeit a crown's seal for pocket money. Someone wants these instruments trusted by captains who do not know any better. Find out who placed the order."`
-                choice
-                    `"I will do what I can. We should get underway."`
-                        accept
-                    `"That risk is not mine to take."`
-                        close
+                `Secure the press and ledger before the copies are destroyed.`
+                    set charter_forgery_evidence hard
+                    adjust_relation "Merchant League" -3
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The forgery is convincing because it uses an authentic pilot’s hand. Arnaud suspects that one of the old keepers copied the seal to save a family from debt. She asks you to find the printer and the person who commissioned the document before the Crown or the Free Captains decide to fight over it.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Accepted A Convenient Forgery. Confront the broker selling false royal instruments and learn who paid him."
+        conversation
+`You agree to help Professor Celeste Arnaud with A Convenient Forgery. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted A Convenient Forgery. Expose a forged copy of the Drowned Crown charter before it gives Rook a legal claim over the route."
     on visit
         conversation
-            `At Gallows Key, Silas examines the broker's marks beside the recovered records. He finds the same private seal on the order. "These instruments were made to give false authority to a false chart," he says. "Someone is paying to make the old expedition's trail look official."`
+`The records house is guarded by hired marines. A printer has escaped through the lower passage, leaving a press running and a stack of wet charters beside the stove. Someone has set a fire in the back room while a clerk tries to carry the original ledger out.`
+`The clerk says he was paid to produce only one copy, but the press has been set to run a hundred. A messenger arrives with an offer to buy the ledger and guarantee the printer’s safety. The messenger wears no Company badge, yet he carries Rook’s compass rose on a ring.`
     on complete
         conversation
-            `Rook wraps one of the instruments in cloth. "That is enough to follow the money. A forgery is useful only while somebody believes it. We have put a crack in that belief—and found the hand behind it."`
-        log "Completed A Convenient Forgery. Received 1005 gold. Confront the broker selling false royal instruments and learn who paid him."
+`The ledger proves the charter was altered after the seal was copied. The printer is placed under the protection of the harbour court, and Arnaud takes the false copies to a public hearing. The genuine document remains with the ports, not the Company.`
+`Rook can no longer claim the route openly, so he is trying to make the ports accuse one another of forging it. Arnaud asks you to find the last pilot who can prove which version is true.`
+        log "Completed A Convenient Forgery. Received 980 gold. Expose a forged copy of the Drowned Crown charter before it gives Rook a legal claim over the route."

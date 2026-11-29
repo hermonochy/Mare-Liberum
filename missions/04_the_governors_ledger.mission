@@ -1,63 +1,48 @@
 mission "The Governor's Ledger"
+    category "main"
     name "The Governor's Ledger"
-    description "Travel to Port Royal and obtain a duplicate account page so the harbour watch can verify payments made to Captain Vane."
-    source "Port Azure"
-    destination "Port Royal"
-    lead "Don Rafael slides a folded note across the table. “A factor in Port Azure knows where these duplicate books were printed. His name is Amaro Velez. He has been asking after anyone who can keep a confidence. No need to rush there tonight; the islands are full of work between here and there.”"
-    reward 420
-    speaker offer "Don Rafael, Captain of the Watch"
-    speaker visit "Nell the Chandlery Keeper"
-    speaker complete "Nell the Chandlery Keeper"
-    to offer
-        has "Clear the Cutlass Shoals: done"
-        has "The Other Side of the Ledger: done"
-        expression since_mission('the_other_side_of_the_ledger') >= 300
+    description "Recover a stolen Company chest from a ship under bombardment and learn why a protection fleet is being paid twice."
+    source "Port Royal"
+    destination "Port Azure"
+    reward 760
+    speaker offer "Commissioner Elara Voss"
+    speaker visit "Commissioner Elara Voss"
+    speaker complete "Commissioner Elara Voss"
+    offer_expression "mission('Clear the Cutlass Shoals') == 'done'"
     on offer
         conversation
-            `Don Rafael waits in a quiet room above the harbour watch. He does not offer you a chair until you have placed the pilot's notes and the convoy accounts on the table. He reads them in silence, comparing dates and cargo marks.`
-            `"You have carried reports, medicine, and records between people who do not much care for one another. You kept the papers sealed and returned with the accounts intact. That is not the same as trust, but it is enough for me to show you something I have not put in the public ledger."`
-            `He opens a narrow book. Several payments to Captain Vane appear beside convoy routes and patrol schedules. "The governor's office says these were payments for intelligence against pirates. The merchants who lost ships say the same routes were passed to Vane. Either could be true in part. We need the duplicate account before we accuse anyone."`
+`A fire has broken out in the lower customs warehouse. While the harbour watch fights the flames, a Company launch slips away with a strongbox and two wounded clerks. Voss catches you at the quay. The chest contains a record of payments to escort captains, but the Company claims it was stolen by pirates. She wants the chest returned before its contents become public.`
+`Voss insists she is not defending every entry in the book. Her office maintains the western buoys, pays the lighthouse keepers, and keeps grain moving when storms close the smaller ports. If those services stop, the first people to suffer will be fishermen and children, not the governors. She asks you to recover the chest without burning the ship that carries it.`
             choice
-                `"I will take the seal to Port Royal and ask Nell what she copied."`
-                    goto accept_job
-                `"Why not arrest the governor now?"`
-                    goto details
-                `"I have no wish to become part of a political dispute."`
-                    goto decline_job
-            label details
-                `Rafael closes the book. "Because a ledger can record a payment without recording what was promised in return. If we act on half a fact, the governor will call the whole inquiry a private revenge. I want the duplicate, the shipmasters' accounts, and a chance for the accused to answer."`
-                choice
-                    `"Then I will bring you the duplicate and let the evidence speak."`
-                        goto accept_job
-                    `"No. This is more than I agreed to carry."`
-                        goto decline_job
-            label accept_job
-                `He gives you a small brass seal, but keeps the original ledger in his own locked drawer. "Nell Pike at Port Royal made a copy before the book was removed from the public office. Show her this. Do not promise her protection you cannot provide."`
-                accept
-            label decline_job
-                `Rafael nods and puts the seal away. "I would rather have a cautious captain than a careless ally. Fair winds."`
-                close
+                `Return the full ledger to Voss and demand that the clerks be protected.`
+                    set ledger_copied_for_ports company_custody
+                    adjust_relation "Merchant League" 2
+                    accept
+                `Make a copy for the ports before allowing Voss to take custody.`
+                    set ledger_copied_for_ports port_copy
+                    adjust_relation "Independent" 4
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`Voss insists she is not defending every entry in the book. Her office maintains the western buoys, pays the lighthouse keepers, and keeps grain moving when storms close the smaller ports. If those services stop, the first people to suffer will be fishermen and children, not the governors. She asks you to recover the chest without burning the ship that carries it.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Don Rafael has asked me to obtain a duplicate ledger page from Nell Pike in Port Royal. The entries suggest payments to Captain Vane, but the purpose of those payments is not yet established."
+        conversation
+`You agree to help Commissioner Elara Voss with The Governor's Ledger. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Governor's Ledger. Recover a stolen Company chest from a ship under bombardment and learn why a protection fleet is being paid twice."
     on visit
         conversation
-            `Nell studies Rafael's seal for a long time before opening the door. She has moved the papers twice since the first copy was made, and the room contains no furniture that could hide a visitor.`
-            `"I copied the page because the public account and the private account do not agree. Some payments could have been for information about pirate movements. Others are dated before attacks on ships whose routes were known only to the governor's office."`
-            `She gives you a sealed duplicate. "I do not know whether the governor ordered those attacks, paid Vane to leave certain ships alone, or believed he could buy information and keep control of it. Take this to Marta. She has the surviving convoy records, and she will know which captains can confirm the dates."`
+`The launch leads you to a battered brig at Port Azure, where the clerks have been locked below deck and the captain is trying to trade the chest for safe conduct. The ledger records payments to Vane’s lieutenants and to an officer who has never served in the navy. Three columns carry the same date: one for the Crown, one for the Company, and one marked only with a black compass rose.`
+`The brig’s captain admits that the chest was taken during a private quarrel, not a pirate raid. He says Voss’s predecessor signed the contracts when the Company was the only power willing to pay for patrols. Since then, the same escort ships have been hired by both the Company and the Crown, and the captains have learned that a dangerous sea is good business.`
     on complete
         conversation
-            `Marta lays Nell's copy beside the names of missing ships. She does not celebrate. She checks the dates, then asks for the original reports from three merchants.`
-            `"There is something here, but a payment is not yet proof of a crime. I will compare this with the records from the shoals. You have brought the paper to us without trying to sell it to the highest bidder. That matters. It is the first reason I have had to believe we can work together."`
-        log "Delivered Nell's duplicate ledger page to Marta. The payments to Vane are suspicious, but the purpose of the payments still needs to be established."
-    on accept
-        log "Don Rafael has sent you to Port Royal to find Nell and obtain a page from the governor's ledger."
-    on visit
-        conversation
-            `The chandlery smells of tar, rope, and hot wax. A woman with a pistol tucked into her apron studies Rafael's seal before she lets you inside.`
-            `"Nell, if you please. That ledger page is real. I copied it before the governor's men burned the book. Vane was paid to leave certain ships alone and sink the rest."`
-            `She folds a water-stained page into oilskin. "Take this to Marta at Tortuga. She knows how to make a secret travel farther than a cannon shot."`
-    on complete
-        conversation
-            `Nell watches you hide the page beneath your coat. "There. Now the governor cannot pretend the ink is a sailor's invention. Marta at Tortuga will know what to do with it."`
-            `She gives you a small purse. "And captain? Do not trust any ship flying clean colours. Some of the dirtiest work is done under a royal flag."`
-        log "Found the ledger evidence in Port Royal. The governor has been secretly supplying Captain Vane."
+`You bring the clerks and the chest into harbour. Voss does not ask you to hide the double payments. She asks for a chance to separate the useful service contracts from the corrupt ones before the ports lose their lights and patrols. The black compass mark is recognised by a clerk as the seal of Sir Malachy Rook, a director who rarely appears in public.`
+`The ledger does not prove that the Company created every attack. It proves that someone profited from allowing the attacks to continue. Voss is angry, not surprised, and admits that her institution has become dependent on the very captains it was meant to restrain. Rook has a name now, and Vane has a financier.`
+        log "Completed The Governor's Ledger. Received 760 gold. Recover a stolen Company chest from a ship under bombardment and learn why a protection fleet is being paid twice."

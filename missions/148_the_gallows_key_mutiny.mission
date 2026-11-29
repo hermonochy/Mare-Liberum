@@ -1,0 +1,52 @@
+mission "The Gallows Key Mutiny"
+    category "main"
+    name "The Gallows Key Mutiny"
+    description "Stop the Free Fleet’s captured crews from seizing Gallows Key and turning the prison hulk into a warship."
+    source "Tortuga"
+    destination "Gallows Key"
+    reward 1360
+    objective kills 2
+    battlefield "Gallows Tide" 1500 830
+    enemy "The Mutiny Hulk"
+    enemy "The Prison Tender"
+    speaker offer "Doctor Inez Salvatierra"
+    speaker visit "Doctor Inez Salvatierra"
+    speaker complete "Doctor Inez Salvatierra"
+    offer_expression "mission('A Council of Captains') == 'done' and flag('campaign_side') == 'free'"
+    on offer
+        conversation
+`The guards freed from the Gallows Tide have not all accepted the new court. A group led by the former prison captain has taken the hulk and locked the harbour council inside the fort. They say the Free Captains have no right to judge them and threaten to sail the prisoners back to the Company if the council refuses to release them.`
+`Inez knows the mutineers include men who were pressed into service and men who profited from the prison. She wants the families kept out of the fighting and the former captain taken alive if possible. Bonny warns that a single mutiny could make every port doubt the Free Fleet’s ability to keep order.`
+            choice
+                `Reach the prisoners and keep them out of the gunfire.`
+                    set gallows_mutiny_response mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Disable the hulk’s magazine before the mutineers can escape.`
+                    set gallows_mutiny_response hard
+                    adjust_relation "Pirate Brotherhood" -4
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`Inez knows the mutineers include men who were pressed into service and men who profited from the prison. She wants the families kept out of the fighting and the former captain taken alive if possible. Bonny warns that a single mutiny could make every port doubt the Free Fleet’s ability to keep order.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Doctor Inez Salvatierra with The Gallows Key Mutiny. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Gallows Key Mutiny. Stop the Free Fleet’s captured crews from seizing Gallows Key and turning the prison hulk into a warship."
+    on visit
+        conversation
+`The hulk is anchored beside the quay with its guns turned towards the town. A small group of prisoners is visible on the upper deck, and a white cloth hangs from the stern. The mutineers have rigged the lower hold with powder and are preparing to cut the moorings.`
+`The former captain offers to release the council if the Free Fleet withdraws and leaves the hulk under his command. A young gunner says the captain plans to sail to Rook and sell the prison records. Inez asks you to reach the lower deck before he can ignite the magazine.`
+    on complete
+        conversation
+`The mutiny is ended and the council is freed. The former captain is taken to trial, while the ordinary guards are offered a chance to testify about the prison contracts. The hulk is stripped of its guns and converted into a rescue vessel.`
+`The Free Captains have begun to build institutions that are stronger than the old prison. Rook’s remaining fleet is now assembling near Saint’s Refuge, where the final black flag has been raised.`
+        log "Completed The Gallows Key Mutiny. Received 1360 gold. Stop the Free Fleet’s captured crews from seizing Gallows Key and turning the prison hulk into a warship."

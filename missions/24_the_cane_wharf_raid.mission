@@ -1,52 +1,54 @@
 mission "The Cane Wharf Raid"
+    category "main"
     name "The Cane Wharf Raid"
-    description "Sink the three Company transports at Sugarhook Roads, then return to Sugarhook and meet the island council."
+    description "Raid the cane wharf, free the workers held below the storehouse, and seize Rook’s hidden powder shipment."
     source "Crown's Fall"
     destination "Sugarhook"
-    reward 820
+    reward 1220
     objective kills 3
     battlefield "Sugarhook Roads" 15780.9 1448.1
-    enemy "Sugarhook Roads Guard 1"
-    enemy "Sugarhook Roads Guard 2"
-    enemy "Sugarhook Roads Guard 3"
-    speaker offer "Harbourmaster"
-    speaker visit "Harbourmaster"
-    speaker complete "Harbourmaster"
-    to offer
-        has "The Notary of Crown's Fall: done"
-        expression since_mission('the_notary_of_crown_s_fall') >= 120
+    enemy_faction "Merchant League"
+    enemy "The Cane Guard"
+    enemy "The Powder Tender"
+    enemy "The Wharf Master"
+    speaker offer "Commodore Anne Bonny"
+    speaker visit "Commodore Anne Bonny"
+    speaker complete "Commodore Anne Bonny"
+    offer_expression "mission("The Notary of Crown's Fall") == 'done'"
     on offer
         conversation
-            `Three transports hired by a Company supply contractor are loading workers held under disputed debt orders at Sugarhook Roads.`
-            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
-            `The governor claims the workers are debtors. The manifests show that many came from fishing villages, but the debt totals do not match the harbour rolls. A contractor has been marking unpaid fees as labour contracts and shipping people to the yards. No evidence yet shows that the Company's central office knew the records were false.`
-            `The harbourmaster closes the ledger with one hand. "That is the public account. There is a little more to it, if you care to hear."`
+`A cane wharf at Sugarhook has become a private loading station. The Company claims the workers are debtors and the powder is a lawful shipment for harbour defence. Bonny has learned that the workers are being held below the warehouse until the ship is loaded, and that the powder will be delivered to Vane’s surviving captains under a merchant flag.`
+`The raid must be precise. The powder store is beside the workers’ quarters, and a careless broadside could kill the people you are trying to free. Bonny wants the guards driven from the quay and the prisoners released. She is willing to leave the warehouse standing if the Company agrees to surrender the records and stop using debt to bind the workers.`
             choice
-                `"Very well. I will take responsibility for the next leg."`
-                    goto accept_job
-                `"Tell me the part you have not put on the table."`
-                    goto more_details
-                `"I will not be drawn into it. Good day."`
-                    goto decline_job
-            label more_details
-                `The harbourmaster leans closer. "The ships are guarded by hired marines working for the contractor. Their master has ordered the transports out despite the council's warrant. Stop the transfer and bring the workers ashore. The Company's local agent has agreed to give evidence if the original manifests are recovered."`
-                choice
-                    `"Then let us stop talking and set sail."`
-                        goto accept_job
-                    `"Not for me. Let another captain take the work."`
-                        goto decline_job
-            label accept_job
-                `Notary Bell sends a copy of the charter with you. “The Company charter does not excuse this. If the records are true, the contractor has broken the law and the people must be freed. Do not confuse the whole service with the men abusing it.”`
-                accept
-            label decline_job
-                `The harbourmaster draws a neat line through the posting. "I will not press you, captain. The offer can stand until another ship takes it."`
-                close
+                `Free the workers before taking the powder, even if the shipment escapes.`
+                    set cane_wharf_priority mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Secure the powder first so it cannot be sold to Vane’s fleet.`
+                    set cane_wharf_priority hard
+                    adjust_relation "Merchant League" -3
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The raid must be precise. The powder store is beside the workers’ quarters, and a careless broadside could kill the people you are trying to free. Bonny wants the guards driven from the quay and the prisoners released. She is willing to leave the warehouse standing if the Company agrees to surrender the records and stop using debt to bind the workers.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Accepted The Cane Wharf Raid. Sink the three Company transports at Sugarhook Roads, then return to Sugarhook and meet the island council."
+        conversation
+`You agree to help Commodore Anne Bonny with The Cane Wharf Raid. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Cane Wharf Raid. Raid the cane wharf, free the workers held below the storehouse, and seize Rook’s hidden powder shipment."
     on visit
         conversation
-            `The transports are stopped and the workers are brought ashore. The contractor's agent surrenders the original manifests, which show that the Company paid for ordinary labour while the contractor billed the villages for debt collection. The island council gives you the names of the shipyard foremen at Port de Lune.`
+`The wharf is busy with carts and winches. A foreman is shouting orders while guards patrol the loading platform. A woman worker signals from a high window, then drops a length of red cloth to show that the lower door is unlocked. The powder is stacked in barrels marked as lamp oil, ready to be moved at dusk.`
+`The guards have placed a keg beside the stairwell and threaten to set it off if anyone approaches. The foreman says he was paid to keep the workers in place, not to hurt them. A young deckhand who has been forced to serve as a guard throws down his pistol and offers to show where the powder is stored.`
     on complete
         conversation
-            `The manifests also show that the Company has commissioned armed convoy escorts from Port de Lune. The contracts are public, but their intended limits are unclear.`
-        log "Completed The Cane Wharf Raid. Received 820 gold. The workers are free, and evidence points to a corrupt contractor exploiting a legitimate Company labour order."
+`The workers are freed and the powder shipment is secured. Bonny orders the stores divided between the port’s defence and the local fishing boats, while the Company foreman is held for a hearing. One freed worker recognises the black compass rose on the powder crates and says the same mark was painted on the prison hulk.`
+`Rook is using the same tools everywhere: debt, private guards and emergency supplies. The Company can claim it is maintaining order, but the people carrying the cost have no voice in the bargain. The freed workers ask whether the Free Captains will be any different once they have power.`
+        log "Completed The Cane Wharf Raid. Received 1220 gold. Raid the cane wharf, free the workers held below the storehouse, and seize Rook’s hidden powder shipment."

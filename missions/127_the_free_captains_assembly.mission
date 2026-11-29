@@ -1,0 +1,48 @@
+mission "The Free Captains' Assembly"
+    category "main"
+    name "The Free Captains' Assembly"
+    description "Bring the Free Captains together and decide whether their new fleet will be governed by a council or by its strongest commander."
+    source "Port Royal"
+    destination "Tortuga"
+    reward 860
+    speaker offer "Commodore Anne Bonny"
+    speaker visit "Commodore Anne Bonny"
+    speaker complete "Commodore Anne Bonny"
+    offer_expression "mission('A Free Caribbean') == 'done' and flag('campaign_side') == 'free'"
+    on offer
+        conversation
+`Bonny has called the captains to Tortuga. Some want a fleet that answers to every harbour; others want one elected admiral with enough authority to act before a governor can block a rescue. The dispute has already delayed a convoy carrying food to the outer islands. Bonny asks you to bring the delegates to the Broken Mast and keep the meeting from turning into a duel.`
+`The Free Captains have defended ports that the Crown neglected, but some still take prizes without asking who owns the cargo. Bonny says a free fleet must be able to protect people who cannot afford a gunboat. She wants a council with rotating command, though she knows that a council can argue while danger approaches.`
+            choice
+                `Support a rotating council with every harbour represented.`
+                    set free_assembly_choice mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Give Bonny temporary command, subject to a vote after the crisis.`
+                    set free_assembly_choice hard
+                    adjust_relation "Pirate Brotherhood" 2
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The Free Captains have defended ports that the Crown neglected, but some still take prizes without asking who owns the cargo. Bonny says a free fleet must be able to protect people who cannot afford a gunboat. She wants a council with rotating command, though she knows that a council can argue while danger approaches.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Commodore Anne Bonny with The Free Captains' Assembly. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Free Captains' Assembly. Bring the Free Captains together and decide whether their new fleet will be governed by a council or by its strongest commander."
+    on visit
+        conversation
+`The tavern is crowded with captains and harbour delegates. A gun is fired into the ceiling when two crews argue over who should sit at the head of the table. Outside, a merchant convoy waits for an escort, and a Company cutter offers to protect it if the captains agree to pay a private toll.`
+`Captain Rake proposes that Bonny command the fleet for one year with the right to overrule any port council. A smaller captain objects that this is exactly how the Crown began. Bonny asks you whether the fleet should be strong enough to act quickly or accountable enough to be trusted.`
+    on complete
+        conversation
+`The assembly votes for a rotating war council and an elected rescue commander. Bonny accepts the first term of command but agrees to stand for a new vote after the campaign. The convoy receives an escort without paying the Company toll.`
+`The Free Captains have chosen to govern themselves, but they will need food, powder and a way to settle disputes between crews. The next mission will test whether a vote can hold when a captain’s own ship is threatened.`
+        log "Completed The Free Captains' Assembly. Received 860 gold. Bring the Free Captains together and decide whether their new fleet will be governed by a council or by its strongest commander."

@@ -411,6 +411,10 @@ class SaveLoadMixin:
             entry["quality"] = normalise_ship_quality(entry.get("quality"))
             if entry.get("cannon_type") not in CANNON_TYPES:
                 entry["cannon_type"] = "Standard Culverins"
+            entry.setdefault(
+                "scripted_mission_target",
+                bool(entry.get("mission_id") and entry.get("objective_target") and not entry.get("event_id")),
+            )
             self.pirates.append(PirateShip(**entry))
         self.traffic_ships = []
         for entry in data["other_ships"]:

@@ -1,0 +1,55 @@
+mission "The Last Black Flag"
+    category "main"
+    name "The Last Black Flag"
+    description "Defeat Captain Rake’s breakaway fleet before it can join Rook and claim the route in the name of the Free Captains."
+    source "Saint's Refuge"
+    destination "Stormhaven"
+    reward 2020
+    objective kills 5
+    battlefield "The Storm Line" 18215.7 8520.2
+    enemy "The Last Black Flag"
+    enemy "The Freebooter"
+    enemy "The Iron Gull"
+    enemy "The Broken Code"
+    enemy "The Rake"
+    speaker offer "Commodore Anne Bonny"
+    speaker visit "Commodore Anne Bonny"
+    speaker complete "Commodore Anne Bonny"
+    offer_expression "mission("The Free Ports' Trial") == 'done' and flag('campaign_side') == 'free'"
+    on offer
+        conversation
+`Captain Rake has taken the last black flag and joined Rook’s fleet. He claims the Free Captains’ council has betrayed the revolution by refusing to collect a toll and maintain a permanent navy. Bonny says he has the right to disagree, but not to sell the route to the Company. The breakaway ships are gathering off Stormhaven.`
+`Rake’s crew includes captains who fought Vane and protected the outer ports. Some joined him because they fear the Crown will return; others believe a strong captain is the only answer to Rook. Bonny wants their ships stopped, but she hopes the crews will surrender and return to the ports.`
+            choice
+                `Offer surrender to the breakaway crews and protect Stormhaven.`
+                    set last_black_flag_method mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Break Rake’s flagship before it can order the harbour guns to fire.`
+                    set last_black_flag_method hard
+                    adjust_relation "Pirate Brotherhood" -5
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`Rake’s crew includes captains who fought Vane and protected the outer ports. Some joined him because they fear the Crown will return; others believe a strong captain is the only answer to Rook. Bonny wants their ships stopped, but she hopes the crews will surrender and return to the ports.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Commodore Anne Bonny with The Last Black Flag. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Last Black Flag. Defeat Captain Rake’s breakaway fleet before it can join Rook and claim the route in the name of the Free Captains."
+    on visit
+        conversation
+`The black flag rises above a line of five ships. Stormhaven’s harbour guns are turned towards the bay, and refugees are sheltering in the old fort. A launch carries Rake’s message: he will spare the port if Bonny recognises him as admiral.`
+`Rake’s flagship begins to turn away from the battle, leaving the smaller ships to hold the line. A signal from the fort warns that the harbour guns are short of powder. Bonny asks you to protect the fort while she tries to reach the crews who still believe Rake can be trusted.`
+    on complete
+        conversation
+`The breakaway fleet is defeated and Rake is captured or driven off. The rescued crews are returned to their home ports, and Bonny refuses to take their ships as prizes. The council orders a review of its own failures so that the next disagreement does not become a mutiny.`
+`The Free Captains have won their last internal battle. They now face Rook’s main fleet without the promise that every captain will agree with the council, but with a code that can survive disagreement.`
+        log "Completed The Last Black Flag. Received 2020 gold. Defeat Captain Rake’s breakaway fleet before it can join Rook and claim the route in the name of the Free Captains."

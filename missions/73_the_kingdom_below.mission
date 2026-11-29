@@ -1,39 +1,48 @@
 mission "The Kingdom Below"
+    category "main"
     name "The Kingdom Below"
-    description "Enter the drowned settlement's outer chamber and retrieve the stone record without disturbing its guardians."
-    source "San Aurelio"
-    destination "San Telmo"
-    reward 2110
-    speaker offer "Keeper Orlan"
-    speaker visit "Keeper Orlan"
-    speaker complete "Keeper Orlan"
-    to offer
-        has "A Door in the Reef: done"
-        expression since_mission('a_door_in_the_reef') >= 120
+    description "Explore the hidden harbour beneath the reef and recover the original Drowned Crown charter before Rook’s men arrive."
+    source "Stormhaven"
+    destination "Saint's Refuge"
+    reward 1380
+    speaker offer "Marda Quill"
+    speaker visit "Marda Quill"
+    speaker complete "Marda Quill"
+    offer_expression "mission('A Door in the Reef') == 'done'"
     on offer
         conversation
-            `The outer chamber of the drowned settlement lies beyond the reef. The stone record is said to be there, but the guardians have been left undisturbed for generations.`
-            `Keeper Orlan lays a cloth beside the chart. "We need the record, not a fight with whatever remains below. Enter the outer chamber, take the stone tablet, and leave the guardians where they are."`
+`The old basin is a natural lagoon reached through the stone gate. It holds the remains of a harbour, a chapel and a signal tower, all built below the line of the reef. Marda believes the charter is sealed in the keeper’s vault, but the lagoon has been flooded and the vault door is blocked by fallen stone.`
+`The place was once called the Kingdom Below by sailors who sheltered there during hurricanes. It had no king. The name came from the lamps shining beneath the waterline at night. The original charter names every station, every keeper and every duty owed to a passing ship.`
             choice
-                `"I will not leave this unanswered. Tell me where to go."`
+                `Treat the wounded survivors and recover the charter together.`
+                    set kingdom_below_priority mercy
+                    adjust_relation "Independent" 5
                     accept
-                `"Is this about the Company, or someone behind it?"`
-                    goto details
-                `"The sea is dangerous enough without old grudges. No."`
-                    close
-            label details
-                `Orlan points to the marked entrance. "The record may explain who built the settlement and why the expedition went looking for it. Touch nothing else. We have waited too long to ruin the site through haste."`
-                choice
-                    `"The trail is mine to follow. I will sail now."`
-                        accept
-                    `"Leave me out of it. I am done here."`
-                        close
+                `Secure the charter case before the lagoon can be set alight.`
+                    set kingdom_below_priority hard
+                    adjust_relation "Merchant League" -3
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The place was once called the Kingdom Below by sailors who sheltered there during hurricanes. It had no king. The name came from the lamps shining beneath the waterline at night. The original charter names every station, every keeper and every duty owed to a passing ship.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Accepted The Kingdom Below. Enter the drowned settlement's outer chamber and retrieve the stone record without disturbing its guardians."
+        conversation
+`You agree to help Marda Quill with The Kingdom Below. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Kingdom Below. Explore the hidden harbour beneath the reef and recover the original Drowned Crown charter before Rook’s men arrive."
     on visit
         conversation
-            `At San Telmo, Orlan inspects the stone record and compares its markings with the expedition's papers. "The kingdom below was real," Orlan says. "And someone knew it long before we did."`
+`A narrow boat enters the lagoon while the tide is falling. The old quay is covered with sand and the chapel roof has collapsed. A group of survivors from Rook’s fleet has reached the far shore, carrying a wounded officer who asks for medical help.`
+`The vault can be opened only by moving a fallen beam. Marda has found the charter case, but the wounded officer recognises the seal and warns that the document will be worthless if the ports do not accept it. He says Rook intends to burn the lagoon rather than let the charter be read aloud.`
     on complete
         conversation
-            `Orlan wraps the record in a protective cloth. "This belongs in careful keeping. Not in a palace vault, not in a merchant's counting house. The people whose waters hold this place must decide what happens next."`
-        log "Completed The Kingdom Below. Received 2110 gold. Enter the drowned settlement's outer chamber and retrieve the stone record without disturbing its guardians."
+`The charter is recovered and the survivors are treated. It confirms that the old route was held in common trust by the island stations, with no permanent owner and no right to charge for rescue. The document also records that every port may withdraw from the compact if the common court fails to protect its people.`
+`The charter gives the islands a foundation, not an answer. The Crown wants a standing patrol, the Free Captains want local votes, and the Company wants its workers and services protected. The final agreement must hold all three truths without allowing any one of them to rule the others.`
+        log "Completed The Kingdom Below. Received 1380 gold. Explore the hidden harbour beneath the reef and recover the original Drowned Crown charter before Rook’s men arrive."

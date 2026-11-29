@@ -1,0 +1,48 @@
+mission "The Free Fleet Musters"
+    category "main"
+    name "The Free Fleet Musters"
+    description "Muster the Free Captains and stop Rook from buying their allegiance one ship at a time."
+    source "Wreckers' Moon"
+    destination "Black Flag Anchorage"
+    reward 940
+    speaker offer "Commodore Anne Bonny"
+    speaker visit "Commodore Anne Bonny"
+    speaker complete "Commodore Anne Bonny"
+    offer_expression "mission('The Sound Beneath the Soundings') == 'done' and flag('campaign_side') == 'free'"
+    on offer
+        conversation
+`Bonny has called the captains to Black Flag Anchorage. Some want to strike the Company immediately; others want to take the Drowned Crown route and charge their own passage fees. The old code is in danger of breaking before it has been written. Bonny asks you to bring the captains together and expose the money being offered to them.`
+`The Free Captains are not a single army. They include smugglers who shelter refugees, privateers who still want prizes, and harbour defenders who have never left their home waters. Bonny says their freedom will mean nothing if the strongest captain can command the rest. She needs a fleet, but she will not crown herself queen of it.`
+            choice
+                `Put the pay chest under public guard and protect the families who depended on it.`
+                    set free_fleet_muster mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Confiscate the chest and dismiss the captain who accepted the Company money.`
+                    set free_fleet_muster hard
+                    adjust_relation "Pirate Brotherhood" -3
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The Free Captains are not a single army. They include smugglers who shelter refugees, privateers who still want prizes, and harbour defenders who have never left their home waters. Bonny says their freedom will mean nothing if the strongest captain can command the rest. She needs a fleet, but she will not crown herself queen of it.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Commodore Anne Bonny with The Free Fleet Musters. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Free Fleet Musters. Muster the Free Captains and stop Rook from buying their allegiance one ship at a time."
+    on visit
+        conversation
+`The anchorage is full of ships with mismatched sails and patched flags. Two captains have already drawn pistols over the order of battle. A Company cutter lies outside the bay, signalling pay offers to individual crews. A powder lighter has broken free from its moorings and is drifting towards the crowded quays.`
+`The captains demand that Bonny name a permanent admiral. Bonny refuses and offers a rotating command with every port represented. One of the loudest objectors is secretly carrying a Company pay chest; his crew says they took the money only to buy food for families ashore.`
+    on complete
+        conversation
+`The fleet agrees to muster under a shared code. The pay chest is placed in the harbour council’s keeping and its contents recorded, rather than being divided among the captains. Bonny appoints you to lead the first squadron that will challenge the Company’s hold on the Drowned Key.`
+`The Free Captains are strong enough to sail together, but they have not solved the question of who commands them. Their next mission will test whether the code applies when a captain’s own ship is in danger.`
+        log "Completed The Free Fleet Musters. Received 940 gold. Muster the Free Captains and stop Rook from buying their allegiance one ship at a time."

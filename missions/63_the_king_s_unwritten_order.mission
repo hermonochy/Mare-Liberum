@@ -1,39 +1,53 @@
 mission "The King's Unwritten Order"
+    category "main"
     name "The King's Unwritten Order"
-    description "Recover the missing page from an old monastery register before the governor's agents arrive."
-    source "Mariner's Rest"
-    destination "San Aurelio"
-    reward 1460
-    speaker offer "Brother Mateo"
-    speaker visit "Brother Mateo"
-    speaker complete "Brother Mateo"
-    to offer
-        has "A Debt in the Admiralty: done"
-        expression since_mission('a_debt_in_the_admiralty') >= 120
+    description "Intercept the sealed royal order before Rook can use it to claim the Drowned Crown route in the monarch’s name."
+    source "Port Royal"
+    destination "Havana"
+    reward 980
+    objective kills 2
+    battlefield "The Governor's Road" 2900 1850
+    enemy_faction "British Crown"
+    enemy "The Royal Courier Guard"
+    enemy "The Ministerial Cutter"
+    speaker offer "Admiral Danforth"
+    speaker visit "Admiral Danforth"
+    speaker complete "Admiral Danforth"
+    offer_expression "mission('A Debt in the Admiralty') == 'done'"
     on offer
         conversation
-            `Brother Mateo has opened the monastery register to a page where the binding has been cut. The missing leaf was removed carefully, not torn out by accident.`
-            `Mateo runs a finger along the cut binding. "The governor's agents are on their way. I need that page before they arrive; it is the one part of the register that records the expedition's order."`
+`A courier has arrived from the capital with a sealed order addressed to Rook. Danforth believes it is a forged grant, but the seal appears genuine. The order is travelling by sea because the road to Havana is watched. He asks you to intercept the courier and bring the document unopened to a joint hearing.`
+`The order may have been issued by a minister who did not understand the original charter. Danforth warns that the Crown’s name has been used to justify bad policy before, but he will not declare the document false without proof. Bonny insists that no royal seal can erase the rights of the island councils.`
             choice
-                `"Very well. I will take responsibility for the next leg."`
+                `Protect the courier and keep the order unopened for a joint hearing.`
+                    set unwritten_order_method mercy
+                    adjust_relation "British Crown" 3
                     accept
-                `"Tell me the part you have not put on the table."`
-                    goto details
-                `"I will not be drawn into it. Good day."`
-                    close
-            label details
-                `He closes the book before anyone can see the gap. "Do not let them know you are looking for it. Find the page and bring it back without giving them a reason to search the rest of the house."`
-                choice
-                    `"Then let us stop talking and set sail."`
-                        accept
-                    `"Not for me. Let another captain take the work."`
-                        close
+                `Capture the messenger boat before it can warn Rook.`
+                    set unwritten_order_method hard
+                    adjust_relation "Merchant League" -3
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The order may have been issued by a minister who did not understand the original charter. Danforth warns that the Crown’s name has been used to justify bad policy before, but he will not declare the document false without proof. Bonny insists that no royal seal can erase the rights of the island councils.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Accepted The King's Unwritten Order. Recover the missing page from an old monastery register before the governor's agents arrive."
+        conversation
+`You agree to help Admiral Danforth with The King's Unwritten Order. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The King's Unwritten Order. Intercept the sealed royal order before Rook can use it to claim the Drowned Crown route in the monarch’s name."
     on visit
         conversation
-            `At San Aurelio, Mateo compares the recovered page with the monastery's surviving entries. "The expedition was given a sealed order," he says. "The register names the authority behind it, but not the destination."`
+`The courier’s ship is anchored behind a reef, guarded by two fast cutters. A messenger boat is already leaving for Rook’s office. The courier asks for safe passage and says the order was written after a report that described the old route as abandoned Crown property.`
+`The cutters open fire when you approach. The courier admits that he was told the order would be read only after the stations were occupied. He can identify the minister who drafted it, but he will not testify unless the document is kept intact.`
     on complete
         conversation
-            `Mateo returns the page to the register and closes the cover. "A record should not be kept in a drawer where a governor's man can take it away. I will keep it with the rest of the history, where it belongs."`
-        log "Completed The King's Unwritten Order. Received 1460 gold. Recover the missing page from an old monastery register before the governor's agents arrive."
+`The order is recovered unopened and placed under joint seal. Arnaud’s comparison shows that the old charter was never formally revoked; the new claim is based on a false description of the route. Danforth accepts that the Crown must withdraw the claim, even if it means returning the station keys.`
+`The Crown and Free Captains now agree on one point: the sea cannot be owned by a single signature. Rook has lost his legal disguise and will have to seize the route by force.`
+        log "Completed The King's Unwritten Order. Received 980 gold. Intercept the sealed royal order before Rook can use it to claim the Drowned Crown route in the monarch’s name."

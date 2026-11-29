@@ -55,6 +55,16 @@ You begin in Port Royal aboard a modest sloop. An introductory encounter with Ca
 
 There is no single way to spend your time. Follow the main story, accept optional adventures, carry passengers between several ports, earn money through trade, salvage wrecks, or simply explore. Many conversations are not job offers: people may share rumours, introduce a useful contact, offer a rare item, or try to sell you something of questionable value.
 
+## The main campaign
+
+The main story is a long Caribbean adventure that grows from a missing chart and a few dangerous passages into a struggle over who has the right to command the sea. Expect convoy ambushes, prison-hulk rescues, raids on fortified anchorages, treasure expeditions, mutinies, betrayals and major fleet battles, with investigations used to uncover the people behind the conflict rather than replace the action.
+
+The Crown and the Free Captains are both possible allies. The Crown can provide trained crews and protect vital trade routes, but its officers have abused emergency powers and allowed private interests to shape policy. The Free Captains defend local rule and mutual rescue, but their own captains can become little more than independent warlords. After the first campaign act, you choose which side to work with. Each side has a different five-mission chapter at three major points in the story, and the routes return to shared events where your decisions help determine the final settlement.
+
+The Drowned Crown is the name given to a lost navigation and rescue compact, not simply a chest of treasure. Its recovery could reopen a safe passage between the islands while protecting the rights of the ports along it. The campaign contains **119 main-story missions**; a single voyage follows one branch at each of the three faction decisions, so some alternative missions are intentionally not played on that run. The wider project contains **353 missions** in total, including the existing port, personal and ambient stories.
+
+A new voyage is recommended for this campaign. Existing saves may already have completed earlier story missions and do not automatically receive the new faction decisions or their branch history.
+
 ## How to play
 
 ### Sailing and navigation

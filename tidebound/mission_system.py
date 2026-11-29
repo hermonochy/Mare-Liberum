@@ -92,6 +92,7 @@ class Mission:
     directives: dict = field(default_factory=dict)
     objective_target: str = ""
     script_reward_mode: bool = False
+    enemy_faction: str = "Pirate Brotherhood"
 
 
 class MissionParser:
@@ -131,6 +132,7 @@ class MissionParser:
         battlefield_x = None
         battlefield_y = None
         enemy_names = []
+        enemy_faction = "Pirate Brotherhood"
         speaker = "Harbourmaster"
         category = "main"
         lead = ""
@@ -299,6 +301,8 @@ class MissionParser:
                 if len(coordinates) >= 2:
                     battlefield_x = float(coordinates[0])
                     battlefield_y = float(coordinates[1])
+            elif text.startswith("enemy_faction "):
+                enemy_faction = self.quoted(text)
             elif text.startswith("enemy "):
                 enemy_names.append(self.quoted(text))
             elif text in {"to offer", "to fail", "to start", "to complete", "to show", "to display", "to accept"}:
@@ -394,6 +398,7 @@ class MissionParser:
             directives=directives,
             objective_target=objective_target,
             script_reward_mode=script_reward_mode,
+            enemy_faction=enemy_faction,
         )
 
     @staticmethod

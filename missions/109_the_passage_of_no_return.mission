@@ -1,0 +1,48 @@
+mission "The Passage of No Return"
+    category "main"
+    name "The Passage of No Return"
+    description "Guide the allied fleet through the final reef passage and keep a rescue lane open while Rook’s ships make their last stand."
+    source "Port de Lune"
+    destination "Tortuga"
+    reward 1460
+    speaker offer "Pilot Elias Morant"
+    speaker visit "Pilot Elias Morant"
+    speaker complete "Pilot Elias Morant"
+    offer_expression "mission('One Flag for the Dead') == 'done'"
+    on offer
+        conversation
+`Morant has plotted a narrow route through the old harbour gate. Once the fleet enters, the tide will close behind it and the ships will have no room to turn. Rook’s remaining ships are waiting inside, with the Meridian Star guarding the central channel. Morant asks you to lead the first group and mark the safe water for the rest.`
+`The passage was designed for small rescue craft, not a battle fleet. A large ship can enter only at the correct tide and must keep its guns trained away from the stone markers. Morant warns that the allied ships may have to leave damaged vessels behind until the tide turns again.`
+            choice
+                `Keep the rescue lane open and tow the damaged patrol ship through.`
+                    set passage_no_return mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Strike the gunboat before it can close the channel.`
+                    set passage_no_return hard
+                    adjust_relation "Merchant League" -4
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The passage was designed for small rescue craft, not a battle fleet. A large ship can enter only at the correct tide and must keep its guns trained away from the stone markers. Morant warns that the allied ships may have to leave damaged vessels behind until the tide turns again.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Pilot Elias Morant with The Passage of No Return. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Passage of No Return. Guide the allied fleet through the final reef passage and keep a rescue lane open while Rook’s ships make their last stand."
+    on visit
+        conversation
+`The first signal lamp turns blue and the gate begins to open. A wounded patrol ship drifts towards the reef, while a Company gunboat attempts to block the channel. The fleet is waiting for your signal, and the current is already changing.`
+`Rook sends a message offering to let the allied fleet pass if it abandons the Free Ports’ charter and recognises his company as keeper of the route. The offer is followed by a volley against the rescue ship. Morant asks you to keep the lane open rather than pursue the messenger.`
+    on complete
+        conversation
+`The fleet passes through the gate and reaches the old harbour. The damaged patrol ship is towed into the inner basin, and the signal markers remain intact. Rook’s flagship is waiting ahead, with the Meridian Star’s guns trained on the central quay.`
+`There is no route back without a second tide. The allied ships must now face the Meridian Star, and the decision about the future of the islands will be made in the harbour itself.`
+        log "Completed The Passage of No Return. Received 1460 gold. Guide the allied fleet through the final reef passage and keep a rescue lane open while Rook’s ships make their last stand."

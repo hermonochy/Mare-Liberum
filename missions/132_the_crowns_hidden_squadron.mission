@@ -1,0 +1,54 @@
+mission "The Crown's Hidden Squadron"
+    category "main"
+    name "The Crown's Hidden Squadron"
+    description "Join Danforth’s hidden squadron and prevent Rook from turning an old Crown patrol route into a private navy."
+    source "Wreckers' Moon"
+    destination "Port Royal"
+    reward 1480
+    objective kills 3
+    battlefield "The Western Boom" 10500 6000
+    enemy_faction "Merchant League"
+    enemy "The Chain Tender"
+    enemy "The Company Battery"
+    enemy "The Charter Escort"
+    speaker offer "Admiral Danforth"
+    speaker visit "Admiral Danforth"
+    speaker complete "Admiral Danforth"
+    offer_expression "mission('The Sound Beneath the Soundings') == 'done' and flag('campaign_side') == 'crown'"
+    on offer
+        conversation
+`Danforth has arrived with a squadron kept off the public muster rolls. He says the Crown cannot allow the Drowned Crown route to become a private fortress, but the Admiralty has given him only a narrow order: protect the old stations, not seize them. He asks you to sail with his ships and intercept a Company convoy carrying guns and chain.`
+`Danforth admits the Crown helped create the weakness Rook exploited. Governors sold patrol rights, customs offices hid payments, and ordinary sailors were made to pay for protection that did not reach them. He believes a Crown service can still protect the islands, but only if its orders are public and its garrisons answer to local councils.`
+            choice
+                `Accept the gun platform crew’s surrender and separate them from the officers.`
+                    set crown_squadron_treatment mercy
+                    adjust_relation "British Crown" 4
+                    accept
+                `Disable the convoy quickly before its chain reaches the channel.`
+                    set crown_squadron_treatment hard
+                    adjust_relation "Merchant League" -4
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`Danforth admits the Crown helped create the weakness Rook exploited. Governors sold patrol rights, customs offices hid payments, and ordinary sailors were made to pay for protection that did not reach them. He believes a Crown service can still protect the islands, but only if its orders are public and its garrisons answer to local councils.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Admiral Danforth with The Crown's Hidden Squadron. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Crown's Hidden Squadron. Join Danforth’s hidden squadron and prevent Rook from turning an old Crown patrol route into a private navy."
+    on visit
+        conversation
+`The squadron gathers beyond Wreckers’ Moon under plain colours. A merchant convoy is approaching with two armed escorts and a floating gun platform. Danforth orders you to disable the platform while his frigates separate the escorts, then board the lead transport before it can dump the chain into the channel.`
+`The platform crew signals that they are contracted labourers, not sailors. The transport’s captain offers to surrender the guns if the Crown guarantees his men will not be tried as pirates. Danforth will accept the surrender, but he refuses to promise immunity for anyone who ordered the chain laid across the passage.`
+    on complete
+        conversation
+`The convoy is captured and its guns are placed under guard at Port Royal. The manifest shows that Rook intended to build a fortified toll station using equipment purchased through Crown accounts. Danforth opens the books to a public clerk rather than sending them to the Admiralty in secret.`
+`The Crown route begins with an uncomfortable truth: the Crown can help restore the passage only by admitting how its authority was abused. Danforth asks you to carry the evidence to the governors before Rook can destroy the records.`
+        log "Completed The Crown's Hidden Squadron. Received 1480 gold. Join Danforth’s hidden squadron and prevent Rook from turning an old Crown patrol route into a private navy."

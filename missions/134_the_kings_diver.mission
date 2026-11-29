@@ -1,0 +1,53 @@
+mission "The King's Diver"
+    category "main"
+    name "The King's Diver"
+    description "Recover the Admiralty dispatch case from a wreck before the Company’s divers reach it."
+    source "Nueva Esperanza"
+    destination "Santa Isabela"
+    reward 1040
+    objective kills 2
+    battlefield "The Outer Roadstead" 11867.1 7066.4
+    enemy_faction "Merchant League"
+    enemy "The Salvage Tender"
+    enemy "The Privateer Escort"
+    speaker offer "Quartermaster Jonah Wren"
+    speaker visit "Quartermaster Jonah Wren"
+    speaker complete "Quartermaster Jonah Wren"
+    offer_expression "mission('The Garrison of the Drowned Key') == 'done' and flag('campaign_side') == 'crown'"
+    on offer
+        conversation
+`A former Crown diver named Jonah Wren says the old station’s dispatch case went down with a pilot cutter near Santa Isabela. The case contains the original orders for the Drowned Crown expedition, and Rook has sent a salvage team to recover it. Wren will guide your divers if you provide a boat and keep the armed salvage ship at bay.`
+`The orders may expose the Admiralty’s role in abandoning the route. Wren does not want them buried. He served under a captain who was ordered to leave three stations unmanned during a fever season, and he has carried that guilt for years. He asks you to recover the case intact, even if its contents embarrass the Crown.`
+            choice
+                `Rescue Wren’s former crew before attempting to retrieve the dispatch case.`
+                    set kings_diver_priority mercy
+                    adjust_relation "Independent" 3
+                    accept
+                `Take the dispatch case first and keep the evidence from being destroyed.`
+                    set kings_diver_priority hard
+                    adjust_relation "British Crown" 3
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The orders may expose the Admiralty’s role in abandoning the route. Wren does not want them buried. He served under a captain who was ordered to leave three stations unmanned during a fever season, and he has carried that guilt for years. He asks you to recover the case intact, even if its contents embarrass the Crown.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Quartermaster Jonah Wren with The King's Diver. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The King's Diver. Recover the Admiralty dispatch case from a wreck before the Company’s divers reach it."
+    on visit
+        conversation
+`The wreck is caught on a ledge below the harbour approach. Company divers are already working the stern while their escort holds station above them. A storm line is moving in, and the case is trapped beneath a fallen cabin beam.`
+`The salvage leader offers to share the dispatches if you let his crew take the case. Wren recognises the leader as the man who sold the first pilot charts to Rook. The diver says he is trying to repay the debt, but his escort has orders to cut the anchor cable if you approach.`
+    on complete
+        conversation
+`The dispatch case is brought ashore. The papers show that the Admiralty abandoned the old route after a governor argued that independent ports could not be trusted with a shared passage. The Crown did not invent Rook’s scheme, but its earlier decision made the islands vulnerable to it.`
+`Danforth accepts the documents and does not ask you to hide them. The next task is harder: the Crown must decide whether it will publish the orders and accept public scrutiny, or quietly use the evidence to strengthen its own claim.`
+        log "Completed The King's Diver. Received 1040 gold. Recover the Admiralty dispatch case from a wreck before the Company’s divers reach it."

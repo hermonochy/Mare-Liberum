@@ -1,0 +1,48 @@
+mission "The Free Ports' Trial"
+    category "main"
+    name "The Free Ports' Trial"
+    description "Hold a public hearing for the captains who broke the Free Fleet’s code and decide what justice should look like."
+    source "Gallows Key"
+    destination "Saint's Refuge"
+    reward 1020
+    speaker offer "Keeper Marta"
+    speaker visit "Keeper Marta"
+    speaker complete "Keeper Marta"
+    offer_expression "mission('The Gallows Key Mutiny') == 'done' and flag('campaign_side') == 'free'"
+    on offer
+        conversation
+`The harbour council has asked the Free Captains to judge three cases: a captain who sold prisoners, a gunner who fired on a surrendering ship, and a harbour master who accepted Company money to close a rescue station. Some delegates want the accused hanged before the final battle; others fear that a public hearing will look weak while Rook’s ships approach.`
+`Marta insists that a code without consequences is only a tavern promise. She also insists that a trial without witnesses is revenge. The families of the prisoners have arrived with statements, and the rescued guards have offered to testify against the officers who gave the orders.`
+            choice
+                `Keep the hearing public and let witnesses speak before the verdict.`
+                    set free_ports_trial mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Secure the accused first and let the council announce its verdict after the battle.`
+                    set free_ports_trial hard
+                    adjust_relation "Pirate Brotherhood" -2
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`Marta insists that a code without consequences is only a tavern promise. She also insists that a trial without witnesses is revenge. The families of the prisoners have arrived with statements, and the rescued guards have offered to testify against the officers who gave the orders.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Keeper Marta with The Free Ports' Trial. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Free Ports' Trial. Hold a public hearing for the captains who broke the Free Fleet’s code and decide what justice should look like."
+    on visit
+        conversation
+`The hearing begins in the old chapel at Saint’s Refuge. A crowd gathers outside, and an armed crew blocks the road. One of the accused has escaped from the holding room and is trying to reach a launch. The harbour watch asks whether it should close the doors or keep the hearing open.`
+`A witness admits that he accepted Company money to protect his village from a coming raid. He says the captain who paid him later ordered the village burned anyway. The room erupts, and one delegate calls for an immediate sentence. Marta asks you to hear the rest before the council decides.`
+    on complete
+        conversation
+`The accused are judged separately. The captain who sold prisoners is condemned; the gunner is offered a reduced sentence for testifying; the harbour master is ordered to repay the village and barred from office. The hearing is public, and the families are given copies of the verdicts.`
+`The Free Ports have shown that their code can judge its own members. Rook can no longer claim that every free harbour is a lawless refuge. The remaining fleet has retreated to Stormhaven, where the last battle will be fought.`
+        log "Completed The Free Ports' Trial. Received 1020 gold. Hold a public hearing for the captains who broke the Free Fleet’s code and decide what justice should look like."

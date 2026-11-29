@@ -1,0 +1,48 @@
+mission "The Patrol's Oath"
+    category "main"
+    name "The Patrol's Oath"
+    description "Test the new Crown patrol in a rescue operation and have its captains swear an oath that limits their authority."
+    source "Saint Brigid"
+    destination "Port Royal"
+    reward 1080
+    speaker offer "Admiral Danforth"
+    speaker visit "Admiral Danforth"
+    speaker complete "Admiral Danforth"
+    offer_expression "mission('A Royal Debt') == 'done' and flag('campaign_side') == 'crown'"
+    on offer
+        conversation
+`A storm has driven three merchant ships onto the outer reef. The old patrol would have demanded a passage fee before sending boats; Danforth has ordered his captains to launch immediately and submit the costs afterwards. The mission will show whether the new orders can work under pressure. He asks you to lead the rescue and bring the patrol back to Port Royal for its first public review.`
+`The patrol oath says that rescue comes before tolls, that harbour guns remain under local control, and that every requisition must be recorded and reviewed. Several captains think such rules are too restrictive for war. Danforth says rules matter most when a commander is frightened or angry.`
+            choice
+                `Rescue the passengers first and leave the cargo to the harbour watch.`
+                    set patrol_oath_rescue mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Attempt to save the powder ship as well, accepting greater risk to the rescue boats.`
+                    set patrol_oath_rescue hard
+                    adjust_relation "British Crown" 3
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The patrol oath says that rescue comes before tolls, that harbour guns remain under local control, and that every requisition must be recorded and reviewed. Several captains think such rules are too restrictive for war. Danforth says rules matter most when a commander is frightened or angry.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Admiral Danforth with The Patrol's Oath. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Patrol's Oath. Test the new Crown patrol in a rescue operation and have its captains swear an oath that limits their authority."
+    on visit
+        conversation
+`The ships are breaking apart on the reef. A family is trapped aboard the smallest vessel, while the largest has a powder fire in its lower hold. A Company cutter offers to tow the cargo away for a fee, but refuses to take the passengers unless they pay first.`
+`The rescue boats are launched, but the powder fire spreads towards the mainmast. One Crown captain wants to abandon the cargo ship; another says the patrol must save the stores to repay the repair yard. Danforth orders the passengers taken first and the cargo left to the harbour watch.`
+    on complete
+        conversation
+`The survivors are brought ashore and the patrol returns to Port Royal. Every captain signs the oath, including those who questioned it. The public review records the cost of the rescue and the cargo left behind, making the patrol accountable for both what it saved and what it could not.`
+`The Crown route has begun with an oath to serve rather than possess. The Free Captains will now have their own chance to show what self-government means, and both sides will meet again when the chart beyond the trade winds is found.`
+        log "Completed The Patrol's Oath. Received 1080 gold. Test the new Crown patrol in a rescue operation and have its captains swear an oath that limits their authority."

@@ -1,46 +1,48 @@
 mission "The Bells of Port Royal"
+    category "main"
     name "The Bells of Port Royal"
-    description "Return to Port Royal and report to the harbourmaster and Commodore Bonny."
+    description "Race back to Port Royal as fire ships attack the harbour and ring the old warning bells before the town is cut off."
     source "Last Light"
     destination "Port Royal"
-    reward 960
-    speaker offer "Commodore Anne Bonny"
-    speaker visit "Commodore Anne Bonny"
-    speaker complete "Commodore Anne Bonny"
-    to offer
-        has "The Meridian Screen: done"
-        expression since_mission('the_meridian_screen') >= 120
+    reward 780
+    speaker offer "Mara Bell"
+    speaker visit "Mara Bell"
+    speaker complete "Mara Bell"
+    offer_expression "mission('The Meridian Screen') == 'done'"
     on offer
         conversation
-            `Port Royal is preparing for the arrival of the Meridian Star and its captain. The harbourmaster has ordered the chain boom checked, but the council has also prepared a signal to offer the crew safe conduct if they stand down.`
-            `The harbourmaster has ordered the old chain boom repaired and the batteries made ready. Bonny wants the final engagement fought outside the harbour, with the town and its rescue stations kept clear of fire.`
-            `Bonny watches your expression. "I have given you the outline. The rest is less comfortable, but you may as well hear it before deciding."`
+`A storm signal has arrived from Port Royal: three bells, then a pause, then three more. Mara says it is the old harbour warning for fire ships. A line of burning vessels is drifting towards the main anchorage, and the harbour guns have only just begun to turn. If the warning bells are not rung, the town’s smaller boats will remain tied at their berths and burn with the docks.`
+`The fire ships are unmanned and carry barrels of lamp oil. Their course is too exact to be accidental. Mara believes Rook’s agents have used the false beacon system to guide them towards the harbour. She asks you to enter through the western channel, ring the old bell tower, and help the harbour watch move the ships before the flames reach the warehouses.`
             choice
-                `"I will lend a hand. Tell me where to begin."`
-                    goto accept_job
-                `"There is more here than you have told me. What is it?"`
-                    goto more_details
-                `"I will not put my crew between old enemies."`
-                    goto decline_job
-            label more_details
-                `Commodore Anne Bonny leans closer. "Carry the shipwright's report to the harbourmaster and prepare the old port. We will defend it if we must, but first we will offer Ashcombe a way to surrender without endangering his crew or the town."`
-                choice
-                    `"Then you have my word. I will see it through."`
-                        goto accept_job
-                    `"Then we part here. Fair winds."`
-                        goto decline_job
-            label accept_job
-                `Last Light rings its warning bell as you leave. The crews line the quay, knowing the next signal may be the sound of battle.`
-                accept
-            label decline_job
-                `Bonny folds the chart and gives you a level look. "Fair enough, captain. I would rather have your ship on the course, but I will not press you."`
-                close
+                `Ring the bells and move the fishing boats and families first.`
+                    set port_royal_fire_response mercy
+                    adjust_relation "Independent" 4
+                    accept
+                `Secure the grain and powder stores before moving the smaller craft.`
+                    set port_royal_fire_response hard
+                    adjust_relation "British Crown" 3
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The fire ships are unmanned and carry barrels of lamp oil. Their course is too exact to be accidental. Mara believes Rook’s agents have used the false beacon system to guide them towards the harbour. She asks you to enter through the western channel, ring the old bell tower, and help the harbour watch move the ships before the flames reach the warehouses.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Accepted The Bells of Port Royal. Return to Port Royal and report to the harbourmaster and Commodore Bonny."
+        conversation
+`You agree to help Mara Bell with The Bells of Port Royal. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Bells of Port Royal. Race back to Port Royal as fire ships attack the harbour and ring the old warning bells before the town is cut off."
     on visit
         conversation
-            `Bonny has assembled every available captain. Ashcombe is expected at dawn. The council has sent terms offering safe passage to any Company ship that withdraws, and the battle will be fought outside the harbour to spare the town.`
+`The harbour is full of smoke. The old bell tower is locked, and its keeper is trying to lift the clapper by hand. A young messenger has been sent to the wrong quay because the signal flags were changed. The fire ships are drifting towards the grain store, where hundreds of people are waiting for food to be unloaded.`
+`The harbourmaster wants to save the Company warehouses first, while Mara insists that the fishing boats and the families on the quay must be moved. The bells have not rung in years; the tower mechanism is jammed with salt and rust. A sailor climbs the outside ladder with a hammer, risking the flames to free the clapper.`
     on complete
         conversation
-            `The old Caribbean is ready to defend itself without becoming the sort of power it opposes.`
-        log "Completed The Bells of Port Royal. Received 960 gold. The old Caribbean is ready to defend itself."
+`The bells ring and the boats are moved before the fire ships reach the quay. The harbour guns sink the burning vessels outside the breakwater. Mara finds a false signal flag hidden beneath the tower stairs, stamped with Rook’s compass rose. The town survives, but it knows the attack was aimed at its food stores and not its warships.`
+`The bells of Port Royal have called the islands to battle before. This time they call them to decide what protection is for. Rook can burn a harbour, but he cannot make the people forget who came to help when the flames arrived.`
+        log "Completed The Bells of Port Royal. Received 780 gold. Race back to Port Royal as fire ships attack the harbour and ring the old warning bells before the town is cut off."

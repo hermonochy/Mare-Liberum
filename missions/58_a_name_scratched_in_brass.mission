@@ -1,39 +1,48 @@
 mission "A Name Scratched in Brass"
+    category "main"
     name "A Name Scratched in Brass"
-    description "Deliver the recovered token to an archivist who recognises the expedition's private seal."
-    source "Gallows Key"
+    description "Match the brass token to the original station names and recover the keeper’s register from a flooded chapel."
+    source "Crown's Fall"
     destination "Nueva Esperanza"
-    reward 1135
-    speaker offer "Archivist Celia Rojas"
-    speaker visit "Archivist Celia Rojas"
-    speaker complete "Archivist Celia Rojas"
-    to offer
-        has "The Last Pilot of the Crown: done"
-        expression since_mission('the_last_pilot_of_the_crown') >= 120
+    reward 1020
+    speaker offer "Marda Quill"
+    speaker visit "Marda Quill"
+    speaker complete "Marda Quill"
+    offer_expression "mission('The Last Pilot of the Crown') == 'done'"
     on offer
         conversation
-            `Archivist Celia Rojas has placed the brass token beneath a magnifying lens. The private seal scratched into its rim is faint, but she recognises the pattern.`
-            `Celia adjusts the lens. "This mark belongs to the lost expedition. It was not used on public manifests; it was a private sign for sealed correspondence. Whoever carried it was not meant to be questioned at a customs desk."`
+`Marda has compared Vale’s station sequence with the marks on the token. One name is missing: a small island the old charts call Saint Oria. The keeper’s register was carried there before the chapel flooded. The register may identify the families who maintained the lamps, and their descendants may still have the right to decide how the route is used.`
+`Rook has already sent a salvage crew to the chapel. Marda believes the register was hidden in a brass reliquary, but the building is unstable and the tide will cover its entrance by sunset. She asks you to take a small boat through the reef rather than bring a warship close to the village.`
             choice
-                `"I will hear the whole story, then take the work."`
+                `Rescue the missing child before attempting to recover the register.`
+                    set brass_register_priority mercy
+                    adjust_relation "Independent" 5
                     accept
-                `"What have the records left out?"`
-                    goto details
-                `"There are limits to what I will take on. This is one."`
-                    close
-            label details
-                `She opens a register and leaves a space beside one entry. "Let me compare the token with the surviving records. If the seal matches, we may find who issued the order and where the ships were sent."`
-                choice
-                    `"You can rely on me. I will start at once."`
-                        accept
-                    `"No. Do not wait for me."`
-                        close
+                `Recover the register first while the chapel remains accessible.`
+                    set brass_register_priority hard
+                    adjust_relation "Merchant League" -2
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`Rook has already sent a salvage crew to the chapel. Marda believes the register was hidden in a brass reliquary, but the building is unstable and the tide will cover its entrance by sunset. She asks you to take a small boat through the reef rather than bring a warship close to the village.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Accepted A Name Scratched in Brass. Deliver the recovered token to an archivist who recognises the expedition's private seal."
+        conversation
+`You agree to help Marda Quill with A Name Scratched in Brass. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted A Name Scratched in Brass. Match the brass token to the original station names and recover the keeper’s register from a flooded chapel."
     on visit
         conversation
-            `At Nueva Esperanza, Celia matches the token's seal to a private entry in the register. "The expedition's name was removed from the public copy," she says. "But someone forgot to remove the mark from the margin."`
+`The chapel roof is visible above the water. A local fisherman offers to guide you, but he warns that the Company divers have placed charges on the outer wall. A child has gone missing near the landing, and the keeper refuses to leave until the search is finished.`
+`The reliquary is found beneath the altar, but a charge has split the floor. The fisherman discovers the missing child trapped in an upper room while the diver signals that the water is rising fast. You can take the register now or risk losing the whole chapel to bring the child out.`
     on complete
         conversation
-            `Celia closes the register and locks it away. "There is a name here, though not yet a face. That is enough to keep the inquiry alive. I will preserve the record where no single crown can quietly claim it."`
-        log "Completed A Name Scratched in Brass. Received 1135 gold. Deliver the recovered token to an archivist who recognises the expedition's private seal."
+`The register is recovered and the child is returned to the village. It lists every family that kept the old lamps, including names from ports now claimed by three different crowns. Arnaud says the descendants must be represented in the final agreement, not treated as historical curiosities.`
+`The old route belongs to people who are still alive. The next convoy will prove whether the passage can carry food and medicine safely before the Company has time to close it again.`
+        log "Completed A Name Scratched in Brass. Received 1020 gold. Match the brass token to the original station names and recover the keeper’s register from a flooded chapel."

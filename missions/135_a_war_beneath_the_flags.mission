@@ -1,0 +1,55 @@
+mission "A War Beneath the Flags"
+    category "main"
+    name "A War Beneath the Flags"
+    description "Defeat the Company’s false-flag squadron before it can provoke a battle between the Crown and the Free Captains."
+    source "Santa Isabela"
+    destination "Port Azure"
+    reward 1720
+    objective kills 4
+    battlefield "The Black Tide" 10400 5500
+    enemy_faction "Merchant League"
+    enemy "The Royal Masquerade"
+    enemy "The Charter Lion"
+    enemy "The False Dispatch"
+    enemy "The Crownless"
+    speaker offer "Admiral Danforth"
+    speaker visit "Admiral Danforth"
+    speaker complete "Admiral Danforth"
+    offer_expression "mission("The King's Diver") == 'done' and flag('campaign_side') == 'crown'"
+    on offer
+        conversation
+`A squadron carrying British colours has fired on a Free Captains’ supply ship. Bonny believes the attackers are hired Company vessels, but several Crown officers insist the attack proves the pirates are preparing for war. Danforth asks you to identify the ships and stop them before either fleet fires on the wrong enemy.`
+`The squadron is a mixture of converted merchantmen and old naval prizes. Their flags are genuine, their papers are forged, and their crews have been promised amnesty if they make the Free Captains strike first. Danforth will not order an attack until the identity of the ships is certain; the Free Captains will not wait forever.`
+            choice
+                `Protect the damaged Free Captains’ sloop while exposing the false colours.`
+                    set false_flag_engagement mercy
+                    adjust_relation "Independent" 4
+                    accept
+                `Strike the enemy commander before he can turn the two patrols against each other.`
+                    set false_flag_engagement hard
+                    adjust_relation "British Crown" 4
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The squadron is a mixture of converted merchantmen and old naval prizes. Their flags are genuine, their papers are forged, and their crews have been promised amnesty if they make the Free Captains strike first. Danforth will not order an attack until the identity of the ships is certain; the Free Captains will not wait forever.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Admiral Danforth with A War Beneath the Flags. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted A War Beneath the Flags. Defeat the Company’s false-flag squadron before it can provoke a battle between the Crown and the Free Captains."
+    on visit
+        conversation
+`The Company squadron has taken station between two reefs. A damaged Free Captains’ sloop drifts near the centre, while a British patrol frigate approaches from the east. The false-flag commander signals that he is escorting a royal envoy and demands that you lower your colours.`
+`A Crown lieutenant orders you to stand aside. He believes the ships are legitimate until he sees a private contract number painted under the stern gallery. The Company commander opens fire on both sides, hoping the confusion will make the battle impossible to explain.`
+    on complete
+        conversation
+`The false-flag squadron is defeated and the surviving crews identify their paymaster. Danforth and Bonny agree not to retaliate against one another. The Crown patrol publishes the forged orders, while the Free Captains release the rescued sailors as witnesses rather than prisoners.`
+`The two sides have avoided a war, but Rook has gained one more lesson: a flag can be used to make an honest sailor fire on a friend. Danforth orders the next convoy protected under mixed command.`
+        log "Completed A War Beneath the Flags. Received 1720 gold. Defeat the Company’s false-flag squadron before it can provoke a battle between the Crown and the Free Captains."

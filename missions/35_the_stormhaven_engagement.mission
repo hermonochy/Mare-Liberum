@@ -1,54 +1,56 @@
 mission "The Stormhaven Engagement"
+    category "main"
     name "The Stormhaven Engagement"
-    description "Sink the five escorts in the Outer Roadstead, then return to Stormhaven and secure the repair yard."
+    description "Fight the five-ship squadron threatening Stormhaven and keep the refuge from becoming a Company garrison."
     source "Mariner's Rest"
     destination "Stormhaven"
-    reward 1320
+    reward 2000
     objective kills 5
     battlefield "The Outer Roadstead" 11867.1 7066.4
-    enemy "The Outer Roadstead Guard 1"
-    enemy "The Outer Roadstead Guard 2"
-    enemy "The Outer Roadstead Guard 3"
-    enemy "The Outer Roadstead Guard 4"
-    enemy "The Outer Roadstead Guard 5"
-    speaker offer "Harbourmaster"
-    speaker visit "Harbourmaster"
-    speaker complete "Harbourmaster"
-    to offer
-        has "The False Beacon: done"
-        expression since_mission('the_false_beacon') >= 120
+    enemy_faction "Merchant League"
+    enemy "The Stormhaven Flagship"
+    enemy "The Landing Guard"
+    enemy "The Company Iron"
+    enemy "The Outer Watch"
+    enemy "The Black Standard"
+    speaker offer "Commodore Anne Bonny"
+    speaker visit "Commodore Anne Bonny"
+    speaker complete "Commodore Anne Bonny"
+    offer_expression "mission('The False Beacon') == 'done'"
     on offer
         conversation
-            `Five Company escorts have taken station in the Outer Roadstead while the Meridian Star is being repaired. Their captains have been told the flagship is needed to protect the convoy and rescue network across the outer islands.`
-            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
-            `The repair crews work day and night. If the escorts hold their line until the flagship is ready, Ashcombe can continue his emergency command without a public review. The yard itself is a vital service station; the council wants it kept intact and returned to shared use.`
-            `The harbourmaster lowers their voice. "I have told you what the work is. The reason for it is a different matter."`
+`The Company has returned to Stormhaven with a heavier squadron. It claims the refuge is harbouring pirates and must be placed under naval supervision. The fort council has rejected the demand, but its guns cannot cover the whole roadstead. Bonny believes the squadron intends to land troops as soon as the first ship is disabled.`
+`Bonny has gathered the free captains, but their ships are not enough to match the enemy broadside. She asks you to hold the centre of the channel while the smaller vessels take the outer flank. The objective is to disable the five ships, not bombard the town. If the refuge is damaged, the people living there will have nowhere to go.`
             choice
-                `"I will not leave this unanswered. Tell me where to go."`
-                    goto accept_job
-                `"Is this about the Company, or someone behind it?"`
-                    goto more_details
-                `"The sea is dangerous enough without old grudges. No."`
-                    goto decline_job
-            label more_details
-                `The harbourmaster leans closer. "The ships are spread across a wide anchorage. Our objective is to take the yard and stop the flagship leaving. The escort captains have refused the council's request to let neutral observers inspect the repairs, and they are holding the channel under fire. Give them room to withdraw if they choose; the shipwrights and rescue crews are not our enemies."`
-                choice
-                    `"The trail is mine to follow. I will sail now."`
-                        goto accept_job
-                    `"Leave me out of it. I am done here."`
-                        goto decline_job
-            label accept_job
-                `Fen sends a pilot boat to guide your fleet. “Do not waste time chasing wreckage. The flagship is the prize, and the clock is running.”`
-                accept
-            label decline_job
-                `The harbourmaster folds the posting. "Very well. You have your own course to keep, and I have other captains to ask."`
-                close
+                `Hold the line around Stormhaven and protect the landing boats.`
+                    set stormhaven_engagement mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Pursue the flagship and take the Company pay chest.`
+                    set stormhaven_engagement hard
+                    adjust_relation "Merchant League" -5
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`Bonny has gathered the free captains, but their ships are not enough to match the enemy broadside. She asks you to hold the centre of the channel while the smaller vessels take the outer flank. The objective is to disable the five ships, not bombard the town. If the refuge is damaged, the people living there will have nowhere to go.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Accepted The Stormhaven Engagement. Sink the five escorts in the Outer Roadstead, then return to Stormhaven and secure the repair yard."
+        conversation
+`You agree to help Commodore Anne Bonny with The Stormhaven Engagement. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Stormhaven Engagement. Fight the five-ship squadron threatening Stormhaven and keep the refuge from becoming a Company garrison."
     on visit
         conversation
-            `The repair yard is secured under a joint harbour watch, and its rescue stores are left untouched. The Meridian Star has already departed; its course points toward Last Light and the edge of the chart.`
+`Five enemy ships are approaching in line abreast. The flagship carries marines and a landing barge, while the outer ships have been refitted with new guns. Stormhaven’s defenders are lighting signal fires on the headland. A boat brings word that the Company commander has promised the refugees food and protection if they surrender the harbour keys.`
+`The landing barge begins to lower before the squadron is defeated. Bonny orders her ships to close around it, but one captain breaks formation to chase a damaged enemy vessel. The gap leaves the refuge exposed. You must choose whether to hold the line or pursue the ship that is escaping with the Company’s pay chest.`
     on complete
         conversation
-            `Ashcombe is running out of places where he can continue the emergency command without answering to the ports.`
-        log "Completed The Stormhaven Engagement. Received 1320 gold. Ashcombe is running out of safe harbours."
+`The squadron is defeated and the landing barge is captured. Stormhaven keeps its own council and guns, but agrees to a shared signal watch with nearby Crown ports. Bonny admits the Free Captains’ fleet nearly broke discipline during the engagement. She asks you to help write rules for how a fleet should behave when the prize is within reach.`
+`The battle has shown that a free fleet can defend a port, but it can also lose itself in the desire for prizes. The Crown’s patrols are not the only thing that needs reform. Rook’s system feeds on the weakness of every institution it touches.`
+        log "Completed The Stormhaven Engagement. Received 2000 gold. Fight the five-ship squadron threatening Stormhaven and keep the refuge from becoming a Company garrison."

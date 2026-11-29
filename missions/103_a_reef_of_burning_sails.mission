@@ -1,0 +1,54 @@
+mission "A Reef of Burning Sails"
+    category "main"
+    name "A Reef of Burning Sails"
+    description "Stop a squadron of fire ships before it reaches the fishing fleet sheltering behind Blackwater Reach."
+    source "Port Azure"
+    destination "Blackwater Reach"
+    reward 1820
+    objective kills 3
+    battlefield "The Western Boom" 10500 6000
+    enemy_faction "Merchant League"
+    enemy "The Fire Ship"
+    enemy "The Tar Crown"
+    enemy "The Burning Pennant"
+    speaker offer "Pilot Elias Morant"
+    speaker visit "Pilot Elias Morant"
+    speaker complete "Pilot Elias Morant"
+    offer_expression "mission('The Other Side of the Ledger') == 'done'"
+    on offer
+        conversation
+`The restored signal chain has detected seven fire ships moving through the outer reef. They are unmanned and loaded with lamp oil, powder and tar. The fishing fleet has taken shelter at Blackwater Reach, where the narrow channel offers no room to turn. Morant asks you to intercept the fire ships and tow the damaged ones clear before the wind changes.`
+`The ships are not all under Rook’s direct command. Some were prepared by Company workers who believed the fleet would be used against the Crown; others were loaded by mercenaries who knew exactly what they were doing. Morant says a fire ship that can be safely boarded should not be destroyed beside a fishing harbour.`
+            choice
+                `Tow the burning ships clear of the fishing harbour before attacking the gunboat.`
+                    set burning_sails_tactic mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Disable the gunboat first so it cannot stop the rescue.`
+                    set burning_sails_tactic hard
+                    adjust_relation "Merchant League" -4
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The ships are not all under Rook’s direct command. Some were prepared by Company workers who believed the fleet would be used against the Crown; others were loaded by mercenaries who knew exactly what they were doing. Morant says a fire ship that can be safely boarded should not be destroyed beside a fishing harbour.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Pilot Elias Morant with A Reef of Burning Sails. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted A Reef of Burning Sails. Stop a squadron of fire ships before it reaches the fishing fleet sheltering behind Blackwater Reach."
+    on visit
+        conversation
+`The first fire ship drifts past the reef with its steering locked. Two smaller vessels follow, their decks glowing from burning pitch. A fishing boat has lost its towline and is heading towards the lead ship. The wind is pushing the whole group towards the crowded anchorage.`
+`A Company gunboat appears behind the fire ships and begins firing at the towing craft. Its captain signals that he has orders to leave no witnesses. Morant asks you to take the gunboat out of the fight while he and the fishermen tow the fire ships into open water.`
+    on complete
+        conversation
+`The fire ships are pulled clear and the gunboat is disabled. The fishing fleet survives, though several boats are damaged. One captured crew member says the fire ships were meant to make the ports blame the Crown patrol for failing to protect them.`
+`Rook is trying to turn every rescue into an accusation. The next danger is inside the allied fleet itself: a mutiny has broken out among crews who have not been paid and fear they are being sent to die for a charter they never signed.`
+        log "Completed A Reef of Burning Sails. Received 1820 gold. Stop a squadron of fire ships before it reaches the fishing fleet sheltering behind Blackwater Reach."

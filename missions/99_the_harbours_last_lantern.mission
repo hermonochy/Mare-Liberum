@@ -1,0 +1,52 @@
+mission "The Harbour's Last Lantern"
+    category "main"
+    name "The Harbour's Last Lantern"
+    description "Restore the last common signal station and bring every surviving faction into the final compact before Rook attacks."
+    source "Port Royal"
+    destination "King's Sounding"
+    reward 1320
+    objective kills 1
+    battlefield "The Last Light Passage" 17037.7 5589.1
+    enemy_faction "Merchant League"
+    enemy "The Lantern Guard"
+    speaker offer "Isabel Crowe"
+    speaker visit "Isabel Crowe"
+    speaker complete "Isabel Crowe"
+    offer_expression "(mission("The Crown's Price") == 'done' and flag('campaign_side') == 'crown') or (mission('A Fleet Without Masters') == 'done' and flag('campaign_side') == 'free')"
+    on offer
+        conversation
+`The Crown and Free Captains have both chosen a path, but the outer stations still need a keeper. Isabel has learned that the last signal lantern at King’s Sounding is the only one capable of linking the Drowned Crown route to the northern islands. If it remains dark, the final battle will be fought without warning signals and the smallest ports will be left exposed.`
+`The station is maintained by a family whose members served under three different flags. They will not relight it until the Crown and Free Captains sign a common rescue pledge. Voss has brought the Company’s remaining repair crews, and Danforth and Bonny have agreed to attend without claiming precedence.`
+            choice
+                `Rescue the keeper’s family and sign the pledge before relighting the tower.`
+                    set last_lantern_response mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Secure the tower against Rook’s men before opening the harbour to the convoy.`
+                    set last_lantern_response hard
+                    adjust_relation "British Crown" 3
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The station is maintained by a family whose members served under three different flags. They will not relight it until the Crown and Free Captains sign a common rescue pledge. Voss has brought the Company’s remaining repair crews, and Danforth and Bonny have agreed to attend without claiming precedence.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Isabel Crowe with The Harbour's Last Lantern. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Harbour's Last Lantern. Restore the last common signal station and bring every surviving faction into the final compact before Rook attacks."
+    on visit
+        conversation
+`The lantern tower is dark and its keeper is missing. A line of fishing boats is waiting for the signal before crossing the reef. A Company tender sits outside the harbour with a cargo of oil, but its captain refuses to unload until the new compact is signed.`
+`A group of armed men enters the station and demands that the lamps be turned over to Rook. They have taken the keeper’s family and planted charges beneath the tower. The rescue pledge is still unsigned, and the harbour council must decide whether to sign while the station is under threat.`
+    on complete
+        conversation
+`The family is rescued and the last lantern is lit. The Crown and Free Captains sign a joint rescue pledge, while Voss commits the remaining Company stores to public contracts. The signal chain reaches every restored station and the ports can warn one another before the final fleet arrives.`
+`The old compact is alive again, but Rook is still at sea. His last advantage is the belief that the islands will fight among themselves once his ships are gone. The final campaign must prove otherwise.`
+        log "Completed The Harbour's Last Lantern. Received 1320 gold. Restore the last common signal station and bring every surviving faction into the final compact before Rook attacks."

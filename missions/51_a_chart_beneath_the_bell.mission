@@ -1,37 +1,48 @@
 mission "A Chart Beneath the Bell"
+    category "main"
     name "A Chart Beneath the Bell"
-    description "A salvager has recovered a bell-shaped brass token from a wreck that should be three hundred years old."
-    source "Wreckers' Moon"
+    description "Recover the brass bell-token from a wreck and follow the first clue to the forgotten Drowned Crown expedition."
+    source "Port Royal"
     destination "Bellweather Cay"
-    reward 680
+    reward 760
     speaker offer "Marda Quill"
     speaker visit "Marda Quill"
     speaker complete "Marda Quill"
-    offer_expression "mission('A Sea Without Masters') == 'done' or mission('The Meridian Accord') == 'done'"
+    offer_expression "mission('A Sea Without Masters') == 'done'"
     on offer
         conversation
-            `A salvager lays a bell-shaped brass token on Marda Quill's table. It is green with age, and the wreck it came from should have been under the sea for three centuries.`
-            `Marda turns the token between two fingers. "The metal is old enough. The question is why an expedition that should have vanished from memory left a mark somebody still recognises."`
+`Marda Quill has bought a bell-shaped token from a salvager who found it wedged beneath a wrecked chapel bell. The wreck lies off Bellweather Cay, where the reef breaks into a deep channel. A Company launch has already asked after the token, and the salvager has disappeared. Marda wants the token recovered before the launch returns.`
+`The token is not a coin or a royal seal. Its edge carries a sequence of tiny cuts, like a sounding scale. Marda believes it belonged to a pilot who helped guide an expedition through waters omitted from every modern chart. The Drowned Crown may be a place, a ship, or the name given to the old agreement that joined the island lights.`
             choice
-                `"I will lend a hand. Tell me where to begin."`
+                `Bring the salvager up first, even if the Company cutter gets closer.`
+                    set bell_wreck_priority mercy
+                    adjust_relation "Independent" 3
                     accept
-                `"There is more here than you have told me. What is it?"`
-                    goto details
-                `"I will not put my crew between old enemies."`
-                    close
-            label details
-                `Marda slides an old chart toward you. "Someone has taken great care to remove this voyage from the books. I want to know what they were so anxious to hide."`
-                choice
-                    `"Then you have my word. I will see it through."`
-                        accept
-                    `"Then we part here. Fair winds."`
-                        close
+                `Secure the token before the cutter can interfere.`
+                    set bell_wreck_priority hard
+                    adjust_relation "Merchant League" -2
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The token is not a coin or a royal seal. Its edge carries a sequence of tiny cuts, like a sounding scale. Marda believes it belonged to a pilot who helped guide an expedition through waters omitted from every modern chart. The Drowned Crown may be a place, a ship, or the name given to the old agreement that joined the island lights.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Accepted A Chart Beneath the Bell. A salvager has recovered a bell-shaped brass token from a wreck that should be three hundred years old."
+        conversation
+`You agree to help Marda Quill with A Chart Beneath the Bell. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted A Chart Beneath the Bell. Recover the brass bell-token from a wreck and follow the first clue to the forgotten Drowned Crown expedition."
     on visit
         conversation
-            `At Bellweather Cay, Marda matches the token against the marks on her chart. "This is no merchant's tally. The expedition was searching for a place someone had taken off every official chart—not simply another pile of gold."`
+`The wreck rests beneath the bell tower of a chapel that slid into the sea. A diver has tied a rope to the nearest spar, but the current is pulling hard through the broken arches. A Company cutter circles outside the reef, signalling that it has found the same wreck.`
+`A second diver appears from the wreck with the token in his hand. He is the salvager, and he says the Company crew promised him passage out if he delivered the brass. The cutter fires a warning shot across the water; the man panics and drops the token into a crevice.`
     on complete
         conversation
-            `Marda wraps the chart in oilcloth. "A good find, captain, but not a comfortable one. Every answer points to another hand that would rather this story stayed buried. No crown, company, or council should be allowed to erase the people who live beside these waters from their own history."`
-        log "Completed A Chart Beneath the Bell. Received 680 gold. A salvager has recovered a bell-shaped brass token from a wreck that should be three hundred years old."
+`The token is recovered and the salvager is brought aboard. He admits that the Company offered him more money than he has ever seen, but he did not know the wreck contained a family grave. Marda recognises the cuts as a pilot notation used before the Crown divided the sea into separate colonial routes.`
+`The token gives no exact position. It gives a method: read the tide against the bell marks, then follow the lanterns that once joined the outer islands. Someone has been searching for the same method and is willing to frighten divers to keep it private.`
+        log "Completed A Chart Beneath the Bell. Received 760 gold. Recover the brass bell-token from a wreck and follow the first clue to the forgotten Drowned Crown expedition."

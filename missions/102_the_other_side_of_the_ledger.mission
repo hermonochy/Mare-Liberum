@@ -1,44 +1,48 @@
 mission "The Other Side of the Ledger"
     category "main"
     name "The Other Side of the Ledger"
-    description "Carry the Havana watch's convoy records to Marta at Tortuga and compare them with the pilot accounts."
+    description "Find the Company workers’ unpaid wages and prevent Rook from using them to recruit another fleet."
     source "Havana"
-    destination "Tortuga"
-    reward 390
-    speaker offer "Don Rafael"
-    speaker visit "Marta Bell"
-    speaker complete "Marta Bell"
-    to offer
-        has "A Harbour Without Guns: done"
-        expression since_mission('a_harbour_without_guns') >= 180
+    destination "Port Azure"
+    reward 1240
+    speaker offer "Commissioner Elara Voss"
+    speaker visit "Commissioner Elara Voss"
+    speaker complete "Commissioner Elara Voss"
+    offer_expression "mission('A Harbour Without Guns') == 'done'"
     on offer
         conversation
-            `Rafael has laid two books on the chart table. One is a public list of merchant losses; the other records the routes and dates of naval patrols.`
-            `"There are payments in the private account that trouble me. But there are also entries for medicine, pilot boats, and patrol crews. If I remove the payments I dislike, I become no better than the clerk who hid them. Marta has the fishermen's records and the missing-ship reports. Take this copy to her. Let the books be compared before we draw a conclusion."`
+`Voss has discovered that the Company ledger has a second account, hidden beneath the repair-yard books. It lists wages owed to shipwrights, lantern keepers, cooks and dockworkers, along with payments to Rook’s officers. Rook has been telling the workers that the Crown and Free Captains intend to confiscate everything and leave them with nothing.`
+`Voss wants the workers paid, but the Company treasury is nearly empty. The ledger contains assets that can be sold, stores that can be distributed and debts that must be challenged. She asks you to reach Port Azure before Rook’s agents burn the account and blame the loss on the workers.`
             choice
-                `"I will carry the copy to Tortuga."`
+                `Save the workers’ payroll and pay the smallest wages first.`
+                    set company_workers_ledger mercy
+                    adjust_relation "Independent" 5
                     accept
-                `"You are asking me to help investigate the governor."`
-                    goto details
-                `"This is not my affair."`
-                    close
-            label details
-                `"It may not be," Rafael says. "But if the records are altered, the merchants will pay for it. If they are honest, the governor should be able to show why the money was spent. I will stand by the result either way."`
-                choice
-                    `"Then I will carry the records and keep an open mind."`
-                        accept
-                    `"I would rather not be involved."`
-                        close
+                `Secure the records and assets before the fire spreads.`
+                    set company_workers_ledger hard
+                    adjust_relation "Merchant League" -4
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`Voss wants the workers paid, but the Company treasury is nearly empty. The ledger contains assets that can be sold, stores that can be distributed and debts that must be challenged. She asks you to reach Port Azure before Rook’s agents burn the account and blame the loss on the workers.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Carrying Don Rafael's copy of the convoy and patrol accounts to Marta at Tortuga for comparison."
+        conversation
+`You agree to help Commissioner Elara Voss with The Other Side of the Ledger. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Other Side of the Ledger. Find the Company workers’ unpaid wages and prevent Rook from using them to recruit another fleet."
     on visit
         conversation
-            `Marta lays the watch accounts beside Tomas Bell's pilot log and three merchant manifests. She checks each date twice.`
-            `"Some entries are ordinary patrol costs. Some payments went to Vane's men, and two were recorded before a merchant vessel was attacked. This does not prove the governor ordered the attacks, but it is enough to ask where the money went."`
+`The repair yard is locked and its workers are gathered outside. A fire has started in the records loft, while a Company guard tries to move the payroll chest to a waiting launch. The workers have found a list of wages but cannot tell which entries are genuine.`
+`The payroll clerk admits that the wages were held back to fund the private fleet. He says he was ordered to keep the workers angry so that Rook could offer them immediate pay in exchange for joining his ships. A shipwright threatens to burn the yard unless the books are opened.`
     on complete
         conversation
-            `Marta gives you a sealed note addressed to Don Rafael. "You have done more than carry a parcel. You brought us two accounts that disagree, and you let us read both. I think we can trust you with a question that is still unanswered."`
-            `"A factor in Port Azure, Amaro Velez, keeps the duplicate books. Nell Pike in Port Royal copied one page before the originals were removed. If you are willing, take Rafael's note to Velez. We will ask for the records, not a confession."`
-            action
-                set_flag "early_story_trust_established" true
-        log "Compared the harbour watch, pilot, and merchant ledgers. Payments to Vane are confirmed, but the governor's purpose remains uncertain."
+`The ledger is recovered and the unpaid wages are confirmed. The remaining Company assets are placed under a public receiver, with workers paid before shareholders. Voss agrees to testify against Rook and asks that the repair yards remain open under the new compact.`
+`Rook has lost the money that held his fleet together. He will try to force the final battle before his crews learn that the Company cannot pay them. The next signal reports a fire ship squadron approaching Blackwater Reach.`
+        log "Completed The Other Side of the Ledger. Received 1240 gold. Find the Company workers’ unpaid wages and prevent Rook from using them to recruit another fleet."

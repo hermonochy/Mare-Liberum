@@ -1,0 +1,53 @@
+mission "A Governor's Safe Conduct"
+    category "main"
+    name "A Governor's Safe Conduct"
+    description "Escort a governor through contested waters and prevent Rook from turning a Crown reform meeting into an execution."
+    source "Port Royal"
+    destination "Havana"
+    reward 860
+    objective kills 2
+    battlefield "The Governor's Road" 2900 1850
+    enemy_faction "Merchant League"
+    enemy "The Governor's Cutter"
+    enemy "The Private Warrant"
+    speaker offer "Admiral Danforth"
+    speaker visit "Admiral Danforth"
+    speaker complete "Admiral Danforth"
+    offer_expression "mission('A Free Caribbean') == 'done' and flag('campaign_side') == 'crown'"
+    on offer
+        conversation
+`Danforth has secured a public hearing in Havana where governors will debate limits on Crown patrols. One governor, Isabel de la Cruz, has received threats after supporting an end to Company tolls. She will travel only if the route is safe and the Crown squadron does not treat her as a prisoner. Danforth asks you to escort her ship and keep the meeting open.`
+`The Crown has a duty to protect its governors, but de la Cruz insists that protection must not become control. She wants the port councils to approve the patrol orders and the right to dismiss officers who abuse them. Danforth agrees with the principle, though he warns that the Admiralty may not accept it.`
+            choice
+                `Keep the governor aboard her own ship and protect her public arrival.`
+                    set governors_safe_conduct mercy
+                    adjust_relation "Independent" 4
+                    accept
+                `Transfer her to the Crown escort before engaging the cutters.`
+                    set governors_safe_conduct hard
+                    adjust_relation "British Crown" 3
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The Crown has a duty to protect its governors, but de la Cruz insists that protection must not become control. She wants the port councils to approve the patrol orders and the right to dismiss officers who abuse them. Danforth agrees with the principle, though he warns that the Admiralty may not accept it.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Admiral Danforth with A Governor's Safe Conduct. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted A Governor's Safe Conduct. Escort a governor through contested waters and prevent Rook from turning a Crown reform meeting into an execution."
+    on visit
+        conversation
+`The governor’s ship leaves Port Royal with a small escort. Three cutters appear beyond the reef, flying private colours and signalling that the governor is under arrest. De la Cruz recognises one captain as a former Crown lieutenant who now works for Rook.`
+`The cutters attempt to board the governor’s ship while a second group blocks the channel. De la Cruz refuses to be moved to a warship; she says the people of Havana must see her arrive under her own flag. Danforth asks you to keep the route clear rather than chase the cutters into the shoals.`
+    on complete
+        conversation
+`The governor reaches Havana and agrees to testify in public. The captured orders show that Rook planned to kidnap her and blame the attack on the Free Captains. Danforth promises that the Crown will not use the rescue as an excuse to occupy the harbour.`
+`The first Crown mission is not to seize a port, but to protect a governor who wants to limit the Crown’s own power. Danforth asks you to help muster ships for a patrol that can answer to the islands rather than to a private office.`
+        log "Completed A Governor's Safe Conduct. Received 860 gold. Escort a governor through contested waters and prevent Rook from turning a Crown reform meeting into an execution."

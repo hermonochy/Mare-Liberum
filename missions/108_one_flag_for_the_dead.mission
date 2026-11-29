@@ -1,0 +1,48 @@
+mission "One Flag for the Dead"
+    category "main"
+    name "One Flag for the Dead"
+    description "Hold a joint memorial for the crews lost in the war and prevent the last prisoners from being used as bargaining pieces."
+    source "San Telmo"
+    destination "Port de Lune"
+    reward 980
+    speaker offer "Doctor Inez Salvatierra"
+    speaker visit "Doctor Inez Salvatierra"
+    speaker complete "Doctor Inez Salvatierra"
+    offer_expression "mission('The Price of the Crown') == 'done'"
+    on offer
+        conversation
+`Inez has gathered the names of sailors killed in the Gallows Tide, the false-beacon wrecks and the battles at Lantern Passage. The list includes Crown marines, Free Captains, Company workers and ordinary merchants. Rook’s remaining officers have offered to exchange their prisoners for safe passage, but the families want the names read before another bargain is made.`
+`The memorial is not a pardon. Inez wants every death recorded, including those caused by the Crown’s orders and the Free Captains’ raids. She says a peace that hides the dead will leave every family ready to fight again. The prisoners should be held under the same law, no matter which flag they served.`
+            choice
+                `Hold the memorial before negotiating the prisoners’ release.`
+                    set one_flag_for_dead mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Secure the prisoners first, then give the families a full hearing.`
+                    set one_flag_for_dead hard
+                    adjust_relation "British Crown" 3
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The memorial is not a pardon. Inez wants every death recorded, including those caused by the Crown’s orders and the Free Captains’ raids. She says a peace that hides the dead will leave every family ready to fight again. The prisoners should be held under the same law, no matter which flag they served.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Doctor Inez Salvatierra with One Flag for the Dead. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted One Flag for the Dead. Hold a joint memorial for the crews lost in the war and prevent the last prisoners from being used as bargaining pieces."
+    on visit
+        conversation
+`The memorial is set in the old chapel at Port de Lune. Families arrive carrying ribbons and pieces of sailcloth. Outside, an armed Company launch waits with prisoners aboard, while a group of sailors demands that the officers be released before the service begins.`
+`A prisoner is identified as the gunner who fired on the Piedad. A survivor asks for him to be handed over to the family, while Inez insists that he must face a hearing. The launch captain threatens to leave with the prisoners if the exchange is delayed.`
+    on complete
+        conversation
+`The names are read and the prisoners are transferred to a public court under a common register. The family is allowed to give its testimony, but no private execution is permitted. The memorial ends with a promise that no flag will erase the people who died beneath it.`
+`The war has a human cost that no charter can repay. The next passage will decide whether the survivors inherit another season of revenge or a system capable of hearing them.`
+        log "Completed One Flag for the Dead. Received 980 gold. Hold a joint memorial for the crews lost in the war and prevent the last prisoners from being used as bargaining pieces."

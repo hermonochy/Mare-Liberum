@@ -55,9 +55,22 @@ def _draw_flag(surface, mast_x, flag_y, faction, flag_design):
         symbol = design["symbol"]
         mark = design["mark"]
     else:
-        field = (24, 22, 20) if faction == "pirate" else (225, 218, 183) if faction == "allied" else (53, 87, 126) if faction == "naval patrol" else (173, 139, 74) if faction == "merchant" else (100, 123, 91) if faction == "fishing" else (158, 62, 49) if faction == "mail packet" else (100, 100, 91)
-        symbol = (235, 226, 196)
-        mark = "none"
+        flags = {
+            "pirate": ((24, 22, 20), (235, 226, 196), "crossbones"),
+            "Pirate Brotherhood": ((24, 22, 20), (235, 226, 196), "crossbones"),
+            "allied": ((225, 218, 183), (55, 82, 71), "anchor"),
+            "naval patrol": ((53, 87, 126), (239, 231, 206), "stripe"),
+            "British Crown": ((45, 74, 120), (238, 226, 197), "cross"),
+            "Spanish Crown": ((176, 48, 39), (241, 202, 94), "stripe"),
+            "French Crown": ((63, 98, 157), (239, 231, 216), "diamond"),
+            "Merchant League": ((156, 119, 49), (244, 222, 150), "anchor"),
+            "Independent": ((57, 119, 91), (231, 224, 191), "star"),
+            "merchant": ((173, 139, 74), (246, 225, 177), "anchor"),
+            "fishing": ((100, 123, 91), (230, 220, 185), "stripe"),
+            "mail packet": ((158, 62, 49), (245, 227, 199), "cross"),
+            "whaler": ((100, 100, 91), (224, 218, 195), "diamond"),
+        }
+        field, symbol, mark = flags.get(faction, ((100, 100, 91), (235, 226, 196), "stripe"))
     if mark == "none":
         return
     _line(surface, (48, 34, 24), (mast_x, flag_y + 4), (mast_x, flag_y - 8), 1)
@@ -130,12 +143,18 @@ def build_ship_surface(player, allied, rowing, ship_type, faction, player_livery
         hull_color, trim_color, sail_color = livery[1], livery[2], livery[3]
     elif allied:
         hull_color, trim_color, sail_color = (42, 80, 69), (179, 190, 135), (191, 220, 202)
-    elif faction == "merchant":
+    elif faction in {"merchant", "Merchant League"}:
         hull_color, trim_color, sail_color = (126, 83, 43), (218, 180, 112), (222, 211, 176)
-    elif faction == "fishing":
+    elif faction in {"fishing", "Independent"}:
         hull_color, trim_color, sail_color = (67, 91, 72), (190, 172, 119), (202, 191, 153)
-    elif faction == "naval patrol":
+    elif faction in {"naval patrol", "British Crown"}:
         hull_color, trim_color, sail_color = (39, 60, 86), (206, 194, 151), (224, 224, 209)
+    elif faction == "Spanish Crown":
+        hull_color, trim_color, sail_color = (111, 42, 37), (215, 174, 87), (231, 217, 182)
+    elif faction == "French Crown":
+        hull_color, trim_color, sail_color = (55, 76, 105), (198, 195, 175), (224, 224, 214)
+    elif faction == "Pirate Brotherhood":
+        hull_color, trim_color, sail_color = (54, 34, 31), (156, 83, 61), (185, 174, 144)
     elif faction == "mail packet":
         hull_color, trim_color, sail_color = (107, 64, 54), (218, 190, 143), (220, 222, 200)
     elif faction == "whaler":
@@ -227,7 +246,7 @@ def build_ship_surface(player, allied, rowing, ship_type, faction, player_livery
     mast_positions = [start_x + int(length * position) for position in stats["masts"]]
     sail_type = selected["sail_type"] if selected else "Standard Canvas"
     flag_mark = FLAG_DESIGNS.get(flag_design, {}).get("mark")
-    pirate_mark = faction == "pirate" or flag_mark in {"skull", "crossbones"} or sail_pattern == "corsair"
+    pirate_mark = faction in {"pirate", "Pirate Brotherhood"} or flag_mark in {"skull", "crossbones"} or sail_pattern == "corsair"
     draw_ship_sails(surface, stats, mast_positions, center_y, half_beam, rig, sail_color, sail_pattern, sail_type, pirate_mark, sail_setting, world_time)
     for mast_x in mast_positions:
         pygame.draw.circle(surface, (48, 33, 24), (mast_x, center_y), max(3, int(beam * 0.075)))

@@ -1,0 +1,48 @@
+mission "A Royal Debt"
+    category "main"
+    name "A Royal Debt"
+    description "Uncover who owns the Crown patrol debts and prevent Rook from using unpaid wages to take over another harbour."
+    source "Isla Verde"
+    destination "Saint Brigid"
+    reward 1020
+    speaker offer "Commissioner Elara Voss"
+    speaker visit "Commissioner Elara Voss"
+    speaker complete "Commissioner Elara Voss"
+    offer_expression "mission('The Fort of Quiet Guns') == 'done' and flag('campaign_side') == 'crown'"
+    on offer
+        conversation
+`The fort’s register lists months of unpaid wages and a debt assigned to a Company broker. Voss says the Crown never borrowed directly from Rook; the debt was transferred through three merchants and now carries a claim on the signal station. She asks you to take the account to Saint Brigid, where the original lender still keeps the receipts.`
+`The men owed wages are not responsible for the contracts signed above them. Voss wants the debts audited and the crews paid, but she will not let a private broker inherit a lighthouse because a governor missed a payment. The Crown must decide whether it will honour the lawful wages while rejecting the unlawful claim to the station.`
+            choice
+                `Pay the sailors’ lawful wages while rejecting the broker’s claim to the station.`
+                    set royal_debt_audit mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Hold the payment until every receipt has been checked by the public court.`
+                    set royal_debt_audit hard
+                    adjust_relation "British Crown" 3
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The men owed wages are not responsible for the contracts signed above them. Voss wants the debts audited and the crews paid, but she will not let a private broker inherit a lighthouse because a governor missed a payment. The Crown must decide whether it will honour the lawful wages while rejecting the unlawful claim to the station.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Commissioner Elara Voss with A Royal Debt. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted A Royal Debt. Uncover who owns the Crown patrol debts and prevent Rook from using unpaid wages to take over another harbour."
+    on visit
+        conversation
+`The lender’s office is guarded by two hired marines. A clerk has hidden the original receipts in the chapel storehouse, where Sister Ana is sheltering the families of sailors who were dismissed. The Company broker arrives with a warrant to seize the station keys before the account can be examined.`
+`The receipts show that Rook purchased the debt after the Crown had already paid part of it. The broker insists the balance is still due and offers to forgive it if the Crown grants his firm a ten-year lease. Voss refuses to sign, but the garrison will not release its keys without payment.`
+    on complete
+        conversation
+`The account is audited and the unpaid wages are paid from the public receiver’s fund. The false balance is struck out, and the station remains under the harbour council. Voss adds the transaction to the public register so that no future governor can hide a debt in a private office.`
+`The Crown can pay what it truly owes without surrendering the route. Danforth now needs the patrol to prove its value during an attack, not by taking a harbour but by helping the people who live there.`
+        log "Completed A Royal Debt. Received 1020 gold. Uncover who owns the Crown patrol debts and prevent Rook from using unpaid wages to take over another harbour."

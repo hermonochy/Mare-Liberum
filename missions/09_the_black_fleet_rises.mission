@@ -1,54 +1,53 @@
 mission "The Black Fleet Rises"
+    category "main"
     name "The Black Fleet Rises"
-    description "Sail to the Windward Cays, sink three of Vane's scouts, then reach Port Azure to report to Commodore Bonny."
-    destination "Port Azure"
-    lead "Nell turns the broken compass in her hand. “Commodore Bonny has gone to Isla Verde to gather the free captains and watch the Windward Cays. She asked me to send you if the compass ever pointed that way. You will find her near the eastern quay.”"
+    description "Break the first full muster of Vane’s fleet in the Windward Cays before its ships can close the trade lanes."
     source "Isla Verde"
-    reward 720
+    destination "Port Azure"
+    reward 1580
     objective kills 3
-    battlefield "The Windward Cays" 7350 2050
+    battlefield "The Windward Cays" 7350.0 2050.0
     enemy "The Ragged Crown"
     enemy "The Salt Widow"
     enemy "The Crimson Gull"
     speaker offer "Commodore Anne Bonny"
     speaker visit "Commodore Anne Bonny"
     speaker complete "Commodore Anne Bonny"
-    to offer
-        has "The Compass of Dead Man's Cay: done"
-        expression since_mission('the_compass_of_dead_man_s_cay') >= 150
+    offer_expression "mission("The Compass of Dead Man's Cay") == 'done'"
     on offer
         conversation
-            `A woman in a weather-beaten red coat stands on the end of the quay. Her crew are loading powder into a pair of armed sloops. She introduces herself as Commodore Anne Bonny, elected commander of the free captains.`
-            `"Nell found the lagoon. Vane's scouts are already carrying word to his fleet. The three raiders are marked on this chart in the Windward Cays. Find them and send them to the bottom, then return to Port Azure. I want your report before we sail for the lagoon."`
-            `Bonny has not left you to make the passage alone. Her corvette Bonny's Resolve, the brig The Fortune, and the brigantine The Sea Flower are detailed to your squadron. They will engage the three scouts while you keep the ships together and prevent any raider escaping to warn Vane.`
+`Lookouts report black sails in every direction beyond the Windward Cays. Vane has gathered raiders, discharged privateers, and a handful of frigates whose guns are too new for ships supposedly stolen from merchants. Bonny believes this is the moment to strike, before Rook can finish supplying the fleet and before the smaller ports are forced to choose between paying tribute and closing their harbours.`
+`The fleet is organised under three captains: the Ragged Crown, the Salt Widow and the Crimson Gull. Some crews joined Vane to escape Crown impressment; others joined because he promised prize money and a share in the islands. Bonny wants the fleet scattered, but asks you to take prisoners where possible. She remembers what happened on the Gallows Tide.`
             choice
-                `"I'll hunt the scouts. They won't reach the lagoon."`
-                    goto accept_job
-                `"What happens when the main fleet sails?"`
-                    goto details
-                `"I did not sign on to fight a war."`
-                    goto decline_job
-            label details
-                `Bonny folds her arms. "Then we meet them together. The Resolve is a hard ship, and the Fortune and Sea Flower can move quickly between the cays. Every captain who joins us will take a station at the entrance to the lagoon. But if Vane's scouts bring him word that we are coming, he will choose the time and place of the battle. I would rather choose it myself."`
-                choice
-                    `"I'll buy us that time. Three ships, no more."`
-                        goto accept_job
-                    `"I will keep my ship out of it."`
-                        goto decline_job
-            label accept_job
-                `Bonny offers her forearm. "Good. Keep your distance until their broadsides are spent, then turn across their bows. Make every shot count."`
-                accept
-            label decline_job
-                `Bonny nods. "No captain should be forced into another's war. But Vane will not ask before he comes for you."`
-                close
+                `Accept the surrender of captains who strike their colours and turn over their contracts.`
+                    set black_fleet_prisoners taken
+                    adjust_relation "Independent" 5
+                    accept
+                `Destroy the fleet’s command ships before the rest can regroup.`
+                    set black_fleet_prisoners destroyed
+                    adjust_relation "Pirate Brotherhood" -3
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The fleet is organised under three captains: the Ragged Crown, the Salt Widow and the Crimson Gull. Some crews joined Vane to escape Crown impressment; others joined because he promised prize money and a share in the islands. Bonny wants the fleet scattered, but asks you to take prisoners where possible. She remembers what happened on the Gallows Tide.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Accepted Commodore Bonny's request. Sink three of Vane's raiders before they can report to the fleet."
+        conversation
+`You agree to help Commodore Anne Bonny with The Black Fleet Rises. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Black Fleet Rises. Break the first full muster of Vane’s fleet in the Windward Cays before its ships can close the trade lanes."
     on visit
         conversation
-            `You reach Port Azure with the scouts scattered. Commodore Bonny is waiting on the quay; she wants your report before the free captains make their final move.`
+`The Windward Cays are full of drifting wreckage and false lights. Vane’s captains have placed lookouts on the outer rocks and use signal rockets to move between channels. The Ragged Crown is trying to draw your squadron into a crossfire while the Salt Widow slips around the western reef with a powder ship in tow.`
+`A captured signalman tells you Vane did not choose the meeting place. The order came from Rook, who promised the captains a legal charter if they took three harbours before the end of the month. The signalman also says Vane intends to meet you himself, because he believes the Crown and the Free Captains will never agree on what to do with him.`
     on complete
         conversation
-            `A succession of smoke columns marks the places where the raiders went down. At Port Azure, Bonny receives the news without smiling.`
-            `"That buys us a little time. Vane has a heavy ship at the centre of his fleet, and every gun in these waters seems to be pointed at it. We need to take away its escorts before we can face it."`
-            `She taps the chart. "When you are ready, we will strike at the lagoon itself."`
-        log "Vane's scouts have been scattered. Commodore Bonny is preparing the final assault on Dead Man's Cay."
+`The first fleet muster is broken and the powder ship is taken before it reaches the convoy anchorage. Bonny orders the captured crews treated as prisoners. One captain claims that Vane was once promised a royal pardon for a dangerous mission and abandoned when the operation went wrong. The claim does not excuse his raids, but it explains why so many crews still follow him.`
+`The Black Fleet has shown its strength, and its weakness: it is a coalition held together by a promise of money and protection. Rook can replace ships, but he cannot make every captain trust him. The next battle will be at Dead Man’s Cay, where Vane has anchored the fleet’s heaviest guns.`
+        log "Completed The Black Fleet Rises. Received 1580 gold. Break the first full muster of Vane’s fleet in the Windward Cays before its ships can close the trade lanes."

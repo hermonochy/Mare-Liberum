@@ -1,0 +1,48 @@
+mission "The Price of the Crown"
+    category "main"
+    name "The Price of the Crown"
+    description "Secure the civilian harbour stores and decide what price the islands are willing to pay for a permanent patrol."
+    source "Wreckers' Moon"
+    destination "San Telmo"
+    reward 1200
+    speaker offer "Governor Isabel de la Cruz"
+    speaker visit "Governor Isabel de la Cruz"
+    speaker complete "Governor Isabel de la Cruz"
+    offer_expression "mission("The Black Armada's Wake") == 'done'"
+    on offer
+        conversation
+`The final fleet needs provisions, powder and repair timber. Rook has left the storehouses at San Telmo untouched, but he has placed a price on them: any port that supplies the allied ships must pay the Company’s old debt. The governor wants the stores released without leaving the villages hungry for the winter.`
+`A permanent patrol costs money and ships. The Crown can provide trained crews, but its treasury cannot cover every repair. The Free Ports can raise dues, but the poorest islands cannot afford another tax. Voss offers to transfer Company stores to the councils in exchange for a limited period of public contracts.`
+            choice
+                `Cancel the false debts and release food to the villages before naval stores.`
+                    set price_of_crown mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Secure the fleet’s essential supplies first, with a public repayment plan.`
+                    set price_of_crown hard
+                    adjust_relation "British Crown" 3
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`A permanent patrol costs money and ships. The Crown can provide trained crews, but its treasury cannot cover every repair. The Free Ports can raise dues, but the poorest islands cannot afford another tax. Voss offers to transfer Company stores to the councils in exchange for a limited period of public contracts.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Governor Isabel de la Cruz with The Price of the Crown. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Price of the Crown. Secure the civilian harbour stores and decide what price the islands are willing to pay for a permanent patrol."
+    on visit
+        conversation
+`The storehouse gates are locked and a crowd has gathered outside. The harbour watch has enough powder for one defence, not a siege. A Company agent arrives with a demand for immediate payment, while a fishing boat brings news that the outer villages have already begun rationing flour.`
+`The governor discovers that the Company debt includes charges for supplies never delivered. Voss offers to cancel those entries if the councils agree to retain some repair contracts. Bonny fears the arrangement will restore the Company by another name; Danforth says the patrol cannot sail on empty stores.`
+    on complete
+        conversation
+`The stores are released under a public tally. The false debts are struck from the account, the workers are paid, and the councils agree to fund only the patrol services they approve. The final compact leaves room for the Crown to contribute ships without granting it ownership of the stores.`
+`The price of protection has been made visible, and the ports have chosen what they can afford. The next meeting will decide how the route is governed when the war is over.`
+        log "Completed The Price of the Crown. Received 1200 gold. Secure the civilian harbour stores and decide what price the islands are willing to pay for a permanent patrol."

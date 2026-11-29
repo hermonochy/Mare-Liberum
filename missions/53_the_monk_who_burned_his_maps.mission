@@ -1,39 +1,54 @@
 mission "The Monk Who Burned His Maps"
+    category "main"
     name "The Monk Who Burned His Maps"
-    description "Find Brother Mateo, who has been hiding a forbidden chart from a royal collector."
-    source "Gallows Key"
-    destination "San Aurelio"
-    reward 810
+    description "Escort the old monk through pirate water and discover why he destroyed the charts of the Drowned Crown."
+    source "San Aurelio"
+    destination "Gallows Key"
+    reward 980
+    objective kills 3
+    battlefield "The Last Light Passage" 17037.7 5589.1
+    enemy_faction "Merchant League"
+    enemy "The Chapel Guard"
+    enemy "The Grey Lantern"
+    enemy "The Monk-Taker"
     speaker offer "Brother Mateo"
     speaker visit "Brother Mateo"
     speaker complete "Brother Mateo"
-    to offer
-        has "The Observatory's Blue Flame: done"
-        expression since_mission('the_observatory_s_blue_flame') >= 120
+    offer_expression "mission("The Observatory's Blue Flame") == 'done'"
     on offer
         conversation
-            `Brother Mateo keeps the door barred. A bundle of map fragments smoulders in the brazier, while one chart remains hidden beneath a stack of monastery papers.`
-            `Brother Mateo glances toward the door. "A royal collector has been asking after this chart. I burned the copies, but I will not destroy the original until I know why the expedition needed it hidden."`
+`Brother Mateo has lived on a rock chapel for thirty years. He agrees to speak only after Isabel shows him the brass token. The maps he burned were copies of the Drowned Crown route, and he did it after a governor tried to claim every harbour it touched. A gang at Gallows Key has learned that Mateo is leaving the chapel and wants him silenced.`
+`Mateo does not defend the governors. He says he burned the charts because the route was being turned into a chain of forts and toll gates. But he also remembers how the same route once carried medicine to islands cut off by storms. He kept one fragment in his prayer book, not as a treasure map but as proof that the old agreement belonged to the ports.`
             choice
-                `"You have my attention. What needs doing first?"`
+                `Accept the first sloop’s surrender and risk the others escaping.`
+                    set mateo_escort_terms mercy
+                    adjust_relation "Independent" 4
                     accept
-                `"Who stands to gain if the truth stays buried?"`
-                    goto details
-                `"I have no wish to become a pawn in someone else's quarrel."`
-                    close
-            label details
-                `He places one finger on the western edge of the surviving map. "This passage does not appear in the Crown's atlases. If the collector takes the chart, it will disappear into a private archive—and so will the only lead we have."`
-                choice
-                    `"All right. I will follow the evidence."`
-                        accept
-                    `"My answer has not changed. I will not sail."`
-                        close
+                `Break the whole screen before it can close around Mateo.`
+                    set mateo_escort_terms hard
+                    adjust_relation "Merchant League" -4
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`Mateo does not defend the governors. He says he burned the charts because the route was being turned into a chain of forts and toll gates. But he also remembers how the same route once carried medicine to islands cut off by storms. He kept one fragment in his prayer book, not as a treasure map but as proof that the old agreement belonged to the ports.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Accepted The Monk Who Burned His Maps. Find Brother Mateo, who has been hiding a forbidden chart from a royal collector."
+        conversation
+`You agree to help Brother Mateo with The Monk Who Burned His Maps. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Monk Who Burned His Maps. Escort the old monk through pirate water and discover why he destroyed the charts of the Drowned Crown."
     on visit
         conversation
-            `At San Aurelio, Mateo unrolls the chart beneath a candle. The old marks lead to a place deliberately removed from official maps. "The expedition did not sail west for treasure alone," he says. "It was sent to find somewhere the authorities wanted forgotten."`
+`The escort leaves at dawn. Three fast sloops appear as the coast falls behind, and a fourth vessel hides inside the island shadow. Mateo recognises their commander as a former chapel guard who now works for the Company. The sloops are trying to herd your ship towards the Gallows Key shoals.`
+`The lead sloop strikes its colours, but the other three keep firing. Mateo asks you to accept the surrender and bring the crew aboard; he knows several of the sailors and believes they were hired under false pretences. The former guard sends a final signal: hand over the monk and the rest will be allowed to pass.`
     on complete
         conversation
-            `Mateo rolls the chart carefully. "I will keep it safe, but it should belong neither to a collector nor to a monastery. The people who live beside that water have the first claim to its story."`
-        log "Completed The Monk Who Burned His Maps. Received 810 gold. Find Brother Mateo, who has been hiding a forbidden chart from a royal collector."
+`Mateo reaches Gallows Key and gives Isabel the surviving fragment. It shows a route through three tidal gates and a warning that the final passage can only be opened from the water. The former guard’s papers reveal that Rook is assembling a private expedition to reach it first.`
+`Mateo says he burned the maps to prevent a new empire, not to hide a secret for its own sake. He will go with you to the next station, where a scholar has been imprisoned for refusing to sell the last pilot marks.`
+        log "Completed The Monk Who Burned His Maps. Received 980 gold. Escort the old monk through pirate water and discover why he destroyed the charts of the Drowned Crown."

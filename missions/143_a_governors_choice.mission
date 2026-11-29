@@ -1,0 +1,48 @@
+mission "A Governor's Choice"
+    category "main"
+    name "A Governor's Choice"
+    description "Protect a governor who must choose between the Crown’s old authority and a new compact with the island councils."
+    source "Havana"
+    destination "San Telmo"
+    reward 980
+    speaker offer "Governor Isabel de la Cruz"
+    speaker visit "Governor Isabel de la Cruz"
+    speaker complete "Governor Isabel de la Cruz"
+    offer_expression "mission("The King's Last Squadron") == 'done' and flag('campaign_side') == 'crown'"
+    on offer
+        conversation
+`Governor de la Cruz has been offered a permanent seat on the Admiralty board if she signs the claim to the Drowned Crown route. The harbour council has asked her to refuse and support the shared compact. Rook’s agents are spreading rumours that the Crown will withdraw all patrols unless she signs, while a Free Captains’ delegation threatens to blockade the harbour if she does.`
+`De la Cruz wants the Crown to remain responsible for external defence, but she does not want local law replaced by military orders. She asks you to escort her to San Telmo, where the council can hear her position before the two fleets decide whether to intervene.`
+            choice
+                `Protect the governor’s right to submit her proposal to a public vote.`
+                    set governors_choice mercy
+                    adjust_relation "Independent" 4
+                    accept
+                `Guarantee the governor’s safety by accepting a temporary Crown guard.`
+                    set governors_choice hard
+                    adjust_relation "British Crown" 4
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`De la Cruz wants the Crown to remain responsible for external defence, but she does not want local law replaced by military orders. She asks you to escort her to San Telmo, where the council can hear her position before the two fleets decide whether to intervene.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Governor Isabel de la Cruz with A Governor's Choice. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted A Governor's Choice. Protect a governor who must choose between the Crown’s old authority and a new compact with the island councils."
+    on visit
+        conversation
+`The governor’s launch is delayed by a crowd at the quay. A Company factor hands her a sealed offer and promises to pay the harbour’s debts if she signs. Across the water, a Free Captains’ sloop lowers its gunports and signals that it will not let her leave without an answer.`
+`The governor asks for a public hearing rather than another private bargain. A gunboat enters the harbour under false Crown colours, intending to force a confrontation. The local watch cannot distinguish it from the governor’s escort until it fires a warning shot.`
+    on complete
+        conversation
+`De la Cruz reaches San Telmo and declares that the Crown may protect the route only under a time-limited agreement approved by the ports. She rejects the Company’s payment and asks both fleets to keep their guns outside the harbour until the vote is complete.`
+`The governor has chosen reform over convenience. The Crown still has a place in the islands’ future, but it must earn that place by keeping its promises. The next battle will determine whether the Admiralty accepts the decision.`
+        log "Completed A Governor's Choice. Received 980 gold. Protect a governor who must choose between the Crown’s old authority and a new compact with the island councils."

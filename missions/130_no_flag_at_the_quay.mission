@@ -1,0 +1,52 @@
+mission "No Flag at the Quay"
+    category "main"
+    name "No Flag at the Quay"
+    description "Protect a neutral harbour from a Free Captains’ crew that has begun acting like the rulers it fought."
+    source "Crown's Fall"
+    destination "Port de Lune"
+    reward 1240
+    objective kills 2
+    battlefield "The Outer Roadstead" 11867.1 7066.4
+    enemy "The Black Pennants"
+    enemy "The Quay Sloop"
+    speaker offer "Doctor Inez Salvatierra"
+    speaker visit "Doctor Inez Salvatierra"
+    speaker complete "Doctor Inez Salvatierra"
+    offer_expression "mission("A Powder Keg's Price") == 'done' and flag('campaign_side') == 'free'"
+    on offer
+        conversation
+`A crew calling itself the Black Pennants has occupied Port de Lune’s quay and is collecting a passage fee from every ship. Its captain claims to act in the Free Captains’ name, but Bonny has denied giving the order. The harbour council has asked for help and refuses to raise either a Crown or Company flag. Inez wants the crew removed without punishing the families living beside the docks.`
+`The Black Pennants include sailors who lost their homes in the Company raids and believe the new council is too weak to protect them. Their captain says a toll is the only way to pay for guns. Inez agrees that the harbour needs defence, but says no free port can charge a ship simply for passing through its water.`
+            choice
+                `Offer the crew a public hearing and keep Port de Lune neutral.`
+                    set neutral_quay_response mercy
+                    adjust_relation "Independent" 5
+                    accept
+                `Remove the toll by force before another ship is seized.`
+                    set neutral_quay_response hard
+                    adjust_relation "Pirate Brotherhood" -4
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`The Black Pennants include sailors who lost their homes in the Company raids and believe the new council is too weak to protect them. Their captain says a toll is the only way to pay for guns. Inez agrees that the harbour needs defence, but says no free port can charge a ship simply for passing through its water.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Doctor Inez Salvatierra with No Flag at the Quay. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted No Flag at the Quay. Protect a neutral harbour from a Free Captains’ crew that has begun acting like the rulers it fought."
+    on visit
+        conversation
+`The quay is blocked by two armed sloops. A merchant brig has been held for three days, and its crew are running out of fresh water. The Black Pennants have placed a cannon at the harbour gate and are preparing to seize the port stores.`
+`The captain offers to surrender if Bonny promises him a command in the new fleet. Bonny refuses to reward the toll, but offers the crew a hearing and a chance to return to their home ports. The captain orders his gunners to fire on the merchant brig.`
+    on complete
+        conversation
+`The toll is ended and the merchant crew is released. The Black Pennants are disarmed, and the captain is brought before the harbour council. The port remains neutral and keeps its own flag, while the Free Captains publish a warning that no crew may collect a private passage fee.`
+`The Free Fleet has had to discipline its own sailors. The next meeting will decide whether the ports can trust a code that applies even when its violators wear the same colours as the people who wrote it.`
+        log "Completed No Flag at the Quay. Received 1240 gold. Protect a neutral harbour from a Free Captains’ crew that has begun acting like the rulers it fought."

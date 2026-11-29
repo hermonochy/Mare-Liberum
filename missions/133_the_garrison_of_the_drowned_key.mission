@@ -1,0 +1,48 @@
+mission "The Garrison of the Drowned Key"
+    category "main"
+    name "The Garrison of the Drowned Key"
+    description "Persuade a Crown garrison to abandon an occupied signal station before the islanders rise against it."
+    source "Port Royal"
+    destination "Nueva Esperanza"
+    reward 900
+    speaker offer "Governor Isabel de la Cruz"
+    speaker visit "Governor Isabel de la Cruz"
+    speaker complete "Governor Isabel de la Cruz"
+    offer_expression "mission("The Crown's Hidden Squadron") == 'done' and flag('campaign_side') == 'crown'"
+    on offer
+        conversation
+`A Crown company has occupied the old signal station at Nueva Esperanza. The governor says the garrison is protecting the lighthouse from Company saboteurs, but the island council says the soldiers have taken the keeper’s house and closed the public road. Danforth wants the station secured without turning the people against the patrol compact.`
+`Governor de la Cruz supports the Crown in principle. She also knows a garrison that confiscates food and locks a harbour gate is not protection. The soldiers were promised back pay by Rook’s broker, and their commander believes the station will be transferred to the Admiralty once the new route is opened.`
+            choice
+                `Offer the soldiers their lawful back pay and a safe withdrawal.`
+                    set drowned_key_garrison mercy
+                    adjust_relation "British Crown" 4
+                    accept
+                `Support the island council and force the commander to surrender the gate.`
+                    set drowned_key_garrison hard
+                    adjust_relation "Independent" 4
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`Governor de la Cruz supports the Crown in principle. She also knows a garrison that confiscates food and locks a harbour gate is not protection. The soldiers were promised back pay by Rook’s broker, and their commander believes the station will be transferred to the Admiralty once the new route is opened.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
+    on accept
+        conversation
+`You agree to help Governor Isabel de la Cruz with The Garrison of the Drowned Key. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted The Garrison of the Drowned Key. Persuade a Crown garrison to abandon an occupied signal station before the islanders rise against it."
+    on visit
+        conversation
+`The garrison has raised a barricade across the road. The island council waits with fishing boats ready to evacuate the families if shooting begins. A sentry recognises your ship and asks for a private meeting; he says the commander has ordered the lamp oil moved to a magazine beside the powder room.`
+`The commander refuses to leave unless he receives written orders. De la Cruz can provide them, but the garrison has already sent a launch to warn the Company patrol. You must choose whether to take the harbour gate by force or persuade the soldiers that the Crown will pay their wages and hear their complaints.`
+    on complete
+        conversation
+`The garrison withdraws and the station is returned to the local keeper. De la Cruz establishes a small Crown watch under a signed agreement with the council, with a fixed term and a public list of duties. The old lamp is lit again without a single shot fired.`
+`Danforth sees the station as proof that the Crown can change. The islanders are not convinced yet; they will judge the patrol by what it does when the next governor asks for more power.`
+        log "Completed The Garrison of the Drowned Key. Received 900 gold. Persuade a Crown garrison to abandon an occupied signal station before the islanders rise against it."

@@ -1,51 +1,53 @@
 mission "A Signal at Pelican Point"
+    category "main"
     name "A Signal at Pelican Point"
-    description "Break the two launches at Pelican Point, then sail to Pelican's Rest and escort the paymaster ashore."
+    description "Drive off the gun crews threatening Pelican Point and keep the harbour signal tower from being captured."
     source "Port Azure"
     destination "Pelican's Rest"
-    reward 620
+    reward 1050
     objective kills 2
-    battlefield "Pelican Point" 7150 2250
-    enemy "Pelican Point Guard 1"
-    enemy "Pelican Point Guard 2"
-    speaker offer "Harbourmaster"
-    speaker visit "Harbourmaster"
-    speaker complete "Harbourmaster"
-    to offer
-        has "The Pilot's Ledger: done"
-        expression since_mission('the_pilot_s_ledger') >= 150
+    battlefield "Pelican Point" 7150.0 2250.0
+    enemy_faction "Merchant League"
+    enemy "The Pelican Cutter"
+    enemy "The Point Warden"
+    speaker offer "Marta, the Tavern Keeper"
+    speaker visit "Marta, the Tavern Keeper"
+    speaker complete "Marta, the Tavern Keeper"
+    offer_expression "mission("The Pilot's Ledger") == 'done'"
     on offer
         conversation
-            `A fishing family has lit a distress beacon at Pelican Point. Company investigators are searching their village for a missing paymaster and a set of contract accounts.`
-            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
-            `The family hid a Company paymaster who left his post after being asked to approve a long extension of emergency patrol powers. He says the Company needs a common fleet, but no single office should be able to keep emergency authority indefinitely.`
-            `The harbourmaster closes the ledger with one hand. "That is the public account. There is a little more to it, if you care to hear."`
+`A message from Pelican’s Rest says the signal tower is under attack. Two armed cutters have taken the outer anchorage and are firing at the beacon platform. The keeper can still raise one lantern, but the tower’s stairs are broken and the powder store is smoking. Without the signal, the western passage will be unsafe for every ship that depends on the reef chart.`
+`Marta knows the tower’s keeper, an old sailor named Hobb, and says he will not abandon the lamp while anyone remains below. The attackers are using naval drill signals, though their pennants belong to no navy. They have been paid to take the tower intact, not destroy it. The harbour council fears they plan to turn it into a private toll station.`
             choice
-                `"If there is a truth to find, I will help find it."`
-                    goto accept_job
-                `"What does this have to do with the old expedition?"`
-                    goto more_details
-                `"I will not chase a secret on promises alone."`
-                    goto decline_job
-            label more_details
-                `The harbourmaster leans closer. "Two armed launches are circling the point. The investigators say the paymaster has taken the original accounts and must return them. The family says he asked for shelter. Get them out safely and do not let a frightened village become a battlefield."`
-                choice
-                    `"Very well. Let us bring this into the open."`
-                        goto accept_job
-                    `"I have heard enough. I must be on my way."`
-                        goto decline_job
-            label accept_job
-                `Elian gives you a copy of the decoded ledger. “The fleet was built to stop another Vane. The paymaster fears that the emergency contracts have become permanent. We need to know whether Ashcombe will accept limits before we decide what must be stopped.”`
-                accept
-            label decline_job
-                `The harbourmaster sets the papers aside. "Then I shall trouble you no further. Good sailing, captain."`
-                close
+                `Save Hobb and the lens before engaging the cutter.`
+                    set pelican_point_priority mercy
+                    adjust_relation "Independent" 4
+                    accept
+                `Disable the towing ship before it can leave with the beacon.`
+                    set pelican_point_priority hard
+                    adjust_relation "Merchant League" -3
+                    accept
+                `Tell me more before I commit.`
+                    goto terms_again
+                `Not this time. I may return.`
+                    defer
+            label terms_again
+`Marta knows the tower’s keeper, an old sailor named Hobb, and says he will not abandon the lamp while anyone remains below. The attackers are using naval drill signals, though their pennants belong to no navy. They have been paid to take the tower intact, not destroy it. The harbour council fears they plan to turn it into a private toll station.`
+            choice
+                `I will take the voyage.`
+                    accept
+                `Not yet. I will return when I am ready.`
+                    defer
     on accept
-        log "Accepted A Signal at Pelican Point. Break the two launches at Pelican Point, then sail to Pelican's Rest and escort the paymaster ashore."
+        conversation
+`You agree to help Marta, the Tavern Keeper with A Signal at Pelican Point. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
+        log "Accepted A Signal at Pelican Point. Drive off the gun crews threatening Pelican Point and keep the harbour signal tower from being captured."
     on visit
         conversation
-            `The family reaches the harbour with the paymaster. He agrees to testify, but asks that the record also acknowledge the convoys the Company protected and the sailors it rescued. He names the supply depot at Blackwater Reach.`
+`Pelican Point is crowded with small boats trying to shelter from the gunfire. The cutters use their broadsides to keep the defenders from reaching the signal platform. Hobb has sent a lantern flash that means the tower’s lower door is blocked and the keeper is trapped above the powder room.`
+`One cutter has grounded on the reef and its crew is climbing into the water. The second is preparing to tow the signal lens away. A local pilot offers to guide you through a hidden gap, but warns that the channel is too narrow for a full broadside. The tower keeper is still alive, and the lantern oil has only a few minutes before it catches fire.`
     on complete
         conversation
-            `The paymaster confirms that Company ships carry sealed orders from a governor far to the south.`
-        log "Completed A Signal at Pelican Point. Received 620 gold. The paymaster offers evidence about emergency contracts and insists the Company's genuine rescue and convoy work be included in the record."
+`The attackers are driven off and Hobb is rescued. The tower remains standing, though its lens is cracked. A recovered order identifies the ships as a private patrol contracted by Rook, with instructions to take the station and charge every ship using the passage.`
+`Pelican’s Rest will need a new signal lens and a guard chosen by the local council. The attack has made one thing plain: Rook intends to own the lights as well as the ships. If he can control both, every captain in the Caribbean will have to ask his permission to sail.`
+        log "Completed A Signal at Pelican Point. Received 1050 gold. Drive off the gun crews threatening Pelican Point and keep the harbour signal tower from being captured."
