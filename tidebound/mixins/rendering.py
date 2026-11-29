@@ -11,6 +11,70 @@ class RenderingMixin:
         return (self.camera_x - half_width <= x <= self.camera_x + half_width
                 and self.camera_y - half_height <= y <= self.camera_y + half_height)
 
+    def draw_dashed_route(self, points, colour, outline, width=2, dash_length=12.0, gap_length=7.0):
+        if len(points) < 2:
+            return
+        drawn = 0
+        for start, end in zip(points, points[1:]):
+            dx = end[0] - start[0]
+            dy = end[1] - start[1]
+            length = math.hypot(dx, dy)
+            if length < 1.0:
+                continue
+            direction_x = dx / length
+            direction_y = dy / length
+            distance = 0.0
+            while distance < length and drawn < 900:
+                dash_end = min(length, distance + dash_length)
+                dash_start_point = (
+                    int(round(start[0] + direction_x * distance)),
+                    int(round(start[1] + direction_y * distance)),
+                )
+                dash_end_point = (
+                    int(round(start[0] + direction_x * dash_end)),
+                    int(round(start[1] + direction_y * dash_end)),
+                )
+                pygame.draw.line(self.screen, outline, dash_start_point, dash_end_point, width + 2)
+                pygame.draw.line(self.screen, colour, dash_start_point, dash_end_point, width)
+                distance += dash_length + gap_length
+                drawn += 1
+
+    def autopilot_route_world_points(self):
+        if not getattr(self, "autopilot_port_name", None):
+            return []
+        route = list(getattr(self, "_navigation_route", ()) or ())
+        if not route:
+            return []
+        points = [(float(self.ship_x), float(self.ship_y))]
+        for point in route:
+            candidate = (float(point[0]), float(point[1]))
+            if math.hypot(candidate[0] - points[-1][0], candidate[1] - points[-1][1]) >= 2.0:
+                points.append(candidate)
+        goal = getattr(self, "_navigation_goal", None)
+        if goal and len(points) > 1:
+            goal_point = (float(goal[0]), float(goal[1]))
+            if (math.hypot(goal_point[0] - points[-1][0], goal_point[1] - points[-1][1]) <= 280.0
+                    and self._navigation_segment_clear(
+                        points[-1], goal_point,
+                        SHIP_COLLISION_RADII.get(self.current_ship, PLAYER_RADIUS) + 16.0,
+                        self.navigation_obstacles(),
+                    )):
+                points.append(goal_point)
+        return points if len(points) > 1 else []
+
+    def day_job_chart_target(self, job):
+        target_position = None
+        if job.kind in {"rescue", "bounty", "survey", "salvage"}:
+            target_stages = {"rescue", "hunt", "survey", "salvage"}
+            if job.stage in target_stages:
+                target_position = self.day_job_target_position(job)
+        if target_position:
+            return target_position
+        destination = self.ports_by_name.get(job.destination)
+        if destination:
+            return destination.x, destination.y
+        return None
+
     def toast_message(self, message, duration=3.0):
         self.toast = message
         self.toast_time = duration
@@ -1231,6 +1295,22 @@ class RenderingMixin:
             rear_left = (player_px + int(math.cos(bearing + 2.5) * 6), player_py + int(math.sin(bearing + 2.5) * 6))
             rear_right = (player_px + int(math.cos(bearing - 2.5) * 6), player_py + int(math.sin(bearing - 2.5) * 6))
             pygame.draw.polygon(self.screen, (255, 250, 222), [tip, rear_left, rear_right])
+        autopilot_route = self.autopilot_route_world_points()
+        if autopilot_route:
+            route_points = [
+                (inner.x + int((x - left) * sx), inner.y + int((y - top) * sy))
+                for x, y in autopilot_route
+            ]
+            self.draw_dashed_route(route_points, (106, 225, 226), (20, 54, 61), 2, 8.0, 5.0)
+            autopilot_port = self.ports_by_name.get(self.autopilot_port_name)
+            if autopilot_port:
+                destination_point = (
+                    inner.x + int((autopilot_port.x - left) * sx),
+                    inner.y + int((autopilot_port.y - top) * sy),
+                )
+                if inner.collidepoint(destination_point):
+                    pygame.draw.circle(self.screen, (20, 54, 61), destination_point, 7, 3)
+                    pygame.draw.circle(self.screen, (106, 225, 226), destination_point, 5, 1)
         navigation = self.navigation_target()
         if navigation:
             target_name, target_x, target_y, target_kind = navigation
@@ -1281,7 +1361,7 @@ class RenderingMixin:
                         job_px = int(player_px + dx * scale)
                         job_py = int(player_py + dy * scale)
                     if inner.collidepoint(player_px, player_py):
-                        pygame.draw.line(self.screen, (222, 188, 121), (player_px, player_py), (job_px, job_py), 1)
+                        pygame.draw.line(self.screen, (255, 211, 126), (player_px, player_py), (job_px, job_py), 2)
                     pygame.draw.circle(self.screen, (255, 218, 146), (job_px, job_py), 3 if outside else 4, 1)
         self.screen.set_clip(previous_clip)
         title = fit_text_surface(self.tiny_font, "LOCAL WATERS  •  M: FULL CHART", (246, 222, 174), rect.width - 16, 18)
@@ -1409,6 +1489,28 @@ class RenderingMixin:
                     pygame.draw.line(self.screen, (247, 219, 165), (wx - 5, wy + 5), (wx + 5, wy - 5), 2)
 
         player_point = map_point(self.ship_x, self.ship_y)
+        day_job_targets = []
+        for day_job in getattr(self, "active_day_jobs", []):
+            job_target = self.day_job_chart_target(day_job)
+            if job_target:
+                distance = math.hypot(job_target[0] - self.ship_x, job_target[1] - self.ship_y)
+                day_job_targets.append((distance, job_target))
+        for _, job_target in sorted(day_job_targets, key=lambda entry: entry[0])[:8]:
+            target_point = map_point(*job_target)
+            pygame.draw.line(self.screen, (255, 211, 126), player_point, target_point, 2)
+            if chart.collidepoint(target_point):
+                pygame.draw.circle(self.screen, (255, 211, 126), target_point, 6, 2)
+
+        autopilot_route = self.autopilot_route_world_points()
+        if autopilot_route:
+            route_points = [map_point(x, y) for x, y in autopilot_route]
+            self.draw_dashed_route(route_points, (106, 225, 226), (20, 54, 61), 3, 13.0, 8.0)
+            autopilot_port = self.ports_by_name.get(self.autopilot_port_name)
+            if autopilot_port:
+                destination_point = map_point(autopilot_port.x, autopilot_port.y)
+                if chart.collidepoint(destination_point):
+                    pygame.draw.circle(self.screen, (20, 54, 61), destination_point, 11, 3)
+                    pygame.draw.circle(self.screen, (106, 225, 226), destination_point, 8, 2)
         if chart.collidepoint(player_point):
             pygame.draw.circle(self.screen, (20, 30, 30), player_point, 10)
             pygame.draw.circle(self.screen, (255, 255, 229), player_point, 7)
