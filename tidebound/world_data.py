@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 
 
-WORLD_DATA_FILE = Path(__file__).resolve().parent.parent / "world.archipelago"
+WORLD_DATA_FILE = Path(__file__).resolve().parent.parent / "world/world.mare"
 EXPECTED_FORMAT = "MARE_ARCHIPELAGO"
 
 
@@ -10,12 +10,12 @@ def load_world_data(path=WORLD_DATA_FILE):
     try:
         document = json.loads(Path(path).read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as error:
-        raise RuntimeError(f"Unable to load archipelago data from {path}: {error}") from error
+        raise RuntimeError(f"Unable to load world data from {path}: {error}") from error
     if document.get("format") != EXPECTED_FORMAT or document.get("version") != 1:
-        raise ValueError(f"Unsupported archipelago data format in {path}.")
+        raise ValueError(f"Unsupported world data format in {path}.")
     objects = document.get("objects")
     if not isinstance(objects, dict):
-        raise ValueError(f"Archipelago data in {path} has no objects section.")
+        raise ValueError(f"World data in {path} has no objects section.")
     required = {
         "REGIONAL_PORT_DATA", "REGIONAL_PORT_FACTIONS", "MULTI_PORT_ISLAND_GROUPS",
         "FACTION_PORT_DATA", "SCATTERED_CAY_ANCHORS", "BASE_LAND_POLYGONS",
@@ -24,7 +24,7 @@ def load_world_data(path=WORLD_DATA_FILE):
     }
     missing = sorted(required.difference(objects))
     if missing:
-        raise ValueError(f"Archipelago data is missing: {', '.join(missing)}")
+        raise ValueError(f"World data is missing: {', '.join(missing)}")
     return objects
 
 

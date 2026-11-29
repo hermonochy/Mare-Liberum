@@ -220,7 +220,7 @@ A mission containing at least one conversation `reward` command uses script-driv
 
 ## Editable archipelago data
 
-The world layout is now authored in the root-level `world.archipelago` file. It is UTF-8 JSON stored under a dedicated game-data extension, so it can be edited without changing Python source. The file is intentionally indented and grouped into named sections under `objects`.
+The world layout is now authored in `world/world.archipelago` file. It is UTF-8 JSON stored under a dedicated game-data extension, so it can be edited without changing Python source. The file is intentionally indented and grouped into named sections under `objects`.
 
 The file contains the original land polygons, starting ports, regional port catalogue and factions, multi-port island groups, isolated faction harbours, scattered-cay placement anchors, treasure cays, shipwreck records, and reef names, size profiles, and placement anchors. Coordinates are in the original design-coordinate grid; the game applies its normal world scale when constructing the map.
 
