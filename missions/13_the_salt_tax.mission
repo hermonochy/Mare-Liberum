@@ -9,7 +9,6 @@ mission "The Salt Tax"
     speaker complete "Harbourmaster"
     to offer
         has "A Chart Beyond the Trade Winds: done"
-        expression since_mission('a_chart_beyond_the_trade_winds') >= 150
     on offer
         conversation
             `The Meridian Company has introduced a harbour levy along the western route. It pays for beacon oil, licensed pilots, and rescue boats; those services have made the passage safer. The dispute is over the rate: fishing boats and water sellers pay the same flat charge as wealthy merchantmen, and the island councils say they never approved it.`

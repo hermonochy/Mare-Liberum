@@ -1,0 +1,15 @@
+mission "The Harbour's Routine"
+    category "intro"
+    description "Press E to open port services, then explore the Job Board and Harbourmaster for ordinary work and special commissions."
+    reward 0
+    speaker accept "Captain Elias Ward"
+    to start
+        expression (docked and flag('ward_aboard') and mission("An Old Captain's Farewell") == 'done')
+    on accept
+        set tutorial_port_basics_done true
+        conversation
+            `Tortuga is a good place to learn how a harbour works. Press E to open the port services. The overview shows where you are and what the harbour offers.`
+            `The Job Board lists everyday cargo, letters and passengers. The Harbourmaster keeps the special commissions: longer voyages and unusual work. Trade lets you buy and sell cargo, while the journal records what you have accepted and learned.`
+            `You needn't take every job. A captain who chooses the right work can make a better living than one who takes every offer.`
+    to complete
+        expression (flag('tutorial_port_basics_done'))

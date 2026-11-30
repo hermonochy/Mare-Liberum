@@ -1,0 +1,16 @@
+mission "The Oars"
+    category "intro"
+    description "At sea, press O to deploy the Wayward Gull's auxiliary oars and O again to ship them."
+    reward 0
+    speaker accept "Captain Elias Ward"
+    to start
+        expression (at_sea and flag('tutorial_port_basics_done') and mission("The Harbour's Routine") == 'done')
+    on accept
+        conversation
+            `A sail is not the only way to make headway. Press O to put the oars out, then press O again to ship them. They are useful in a calm, against an awkward wind, or when you need careful movement near a reef.`
+            `The Gull has enough rowers to make a difference. Try the oars now, then ship them again when you are ready to sail.`
+    to complete
+        expression (flag('tutorial_oars_practised'))
+    on complete
+        conversation
+            `"Good. Oars are slower work and tire a crew, but they give you another choice when the wind will not help."`

@@ -13,7 +13,7 @@ mission "Clear the Cutlass Shoals"
     speaker complete "Don Rafael, Captain of the Watch"
     to offer
         has "Black Sails at Dawn: done"
-        expression jobs >= 2 and since_mission('black_sails_at_dawn') >= 240
+        expression jobs >= 2
     on offer
         conversation
             `A naval officer in a faded blue coat waits beside the harbour guns. He introduces himself as Don Rafael, commander of the watch. A chart on the table shows the Cutlass Shoals, with two fresh black crosses marking recent attacks.`

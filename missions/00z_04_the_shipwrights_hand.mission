@@ -1,0 +1,14 @@
+mission "The Shipwright's Hand"
+    category "intro"
+    description "Learn where to repair and refit your ship, buy vessels, manage escorts and check diplomacy."
+    reward 0
+    speaker accept "Captain Elias Ward"
+    to start
+        expression (docked and flag('tutorial_combat_practised') and mission("A Gunner's Lesson") == 'done')
+    on accept
+        set tutorial_shipwright_done true
+        conversation
+            `A ship needs care as well as courage. The shipyard lets you buy another vessel, while Repairs restores damaged hull. The Outfitter sells guns, fittings and improvements for your ship.`
+            `The Fleet page is where you give orders to your escorts. Diplomacy shows how the different powers regard you; a captain who can still enter a friendly harbour has more choices than one who has made enemies of everyone.`
+    to complete
+        expression (flag('tutorial_shipwright_done'))

@@ -9,7 +9,7 @@ mission "Black Sails at Dawn"
     speaker complete "Havana Harbour Commander"
     to offer
         has "A Map in the Bottle: done"
-        expression jobs >= 2 and since_mission('a_map_in_the_bottle') >= 180
+        expression jobs >= 2
     on offer
         conversation
             `Marta waits at the end of the Broken Mast bar. She checks Briggs's seal before she speaks, then turns the scrap of sailcloth on the table so that the three black crosses face you. She has not yet decided what sort of captain you are.`

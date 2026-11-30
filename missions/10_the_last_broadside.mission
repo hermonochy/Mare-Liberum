@@ -15,7 +15,6 @@ mission "The Last Broadside"
     speaker complete "Commodore Anne Bonny"
     to offer
         has "The Black Fleet Rises: done"
-        expression since_mission('the_black_fleet_rises') >= 150
     on offer
         conversation
             `Port Azure is awake before dawn. Lanterns burn along the quay, and the harbour is full of ships flying every colour except Vane's black. Bonny waits beside a chart covered in chalk marks.`

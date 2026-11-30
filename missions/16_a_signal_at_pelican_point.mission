@@ -13,7 +13,6 @@ mission "A Signal at Pelican Point"
     speaker complete "Harbourmaster"
     to offer
         has "The Pilot's Ledger: done"
-        expression since_mission('the_pilot_s_ledger') >= 150
     on offer
         conversation
             `A fishing family has lit a distress beacon at Pelican Point. Company investigators are searching their village for a missing paymaster and a set of contract accounts.`

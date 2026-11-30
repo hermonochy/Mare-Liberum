@@ -9,7 +9,6 @@ mission "The Price of Silence"
     speaker complete "Marta, the Tavern Keeper"
     to offer
         has "The Governor's Ledger: done"
-        expression since_mission('the_governor_s_ledger') >= 240
     on offer
         conversation
             `Nell waits beneath the chandlery awning with a parcel wrapped in oilskin. She keeps glancing toward the customs house, where two soldiers are pretending not to watch her.`

@@ -10,7 +10,6 @@ mission "A Chart Beyond the Trade Winds"
     speaker complete "Commodore Anne Bonny"
     to offer
         has "A Free Caribbean: done"
-        expression since_mission('a_free_caribbean') >= 150
     on offer
         conversation
             `A stranger arrives with a salt-stained chart bearing the mark of a survey ship that vanished beyond the eastern trade winds.`

@@ -15,7 +15,6 @@ mission "The Black Fleet Rises"
     speaker complete "Commodore Anne Bonny"
     to offer
         has "The Compass of Dead Man's Cay: done"
-        expression since_mission('the_compass_of_dead_man_s_cay') >= 150
     on offer
         conversation
             `A woman in a weather-beaten red coat stands on the end of the quay. Her crew are loading powder into a pair of armed sloops. She introduces herself as Commodore Anne Bonny, elected commander of the free captains.`

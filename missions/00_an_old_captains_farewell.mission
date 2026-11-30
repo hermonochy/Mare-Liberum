@@ -1,13 +1,14 @@
 mission "An Old Captain's Farewell"
     category "intro"
     name "A First Passage"
-    description "Carry a sea chest and letter for Captain Elias Ward from Port Royal to Mara Bell in Tortuga."
+    description "Carry Captain Elias Ward and his sea chest from Port Royal to Mara Bell in Tortuga. Use LEFT and RIGHT to steer the Gull."
     source "Port Royal"
     destination "Tortuga"
     reward 120
     speaker offer "Captain Elias Ward"
+    speaker depart "Captain Elias Ward"
     speaker visit "Mara Bell"
-    speaker complete "Mara Bell"
+    speaker complete "Captain Elias Ward"
     on offer
         conversation
             `Yesterday, after weeks of looking at ships you could not afford, you bought the Wayward Gull at the Port Royal harbour auction. Her last captain never returned from the eastern cays, and the harbourmaster wanted the berth cleared. The Gull is an ageing sloop, but Hobb at the shipyard reckoned her hull was sound. A patched sail and a few repairs later, she is ready to go. You have 175 gold left. `
@@ -22,70 +23,56 @@ mission "An Old Captain's Farewell"
                     goto first_ship
             label first_ship
                 `The man smiles. "I remember that feeling. Spent half my first morning aboard checking the same lines over and over. You can only learn what a ship does once she's moving."`
-                `"Elias Ward," he says, offering his hand. "I captain the brig Nancy. She's in the yard for a new foremast, so I've had more time ashore than I like. Have you found yourself a first run yet?"`
-                choice
-                    `"Not yet. I've only just got her ready."`
-                        goto first_run
-                    `"I've been looking, but I haven't settled on anywhere."`
-                        goto first_run
-                    `"I was hoping someone might have a suggestion."`
-                        goto first_run
-            label first_run
-                `"I might have just the thing. I've a sea chest and a letter for Mara Bell in Tortuga. We sailed together years ago; she keeps a chandlery near the south pier now. I was going to send them by packet boat, but they can take their time, and the next one isn't due for a few days."`
-                `He nods towards the Gull. "If you're heading that way, you could take them for me. It's an easy enough crossing in fair weather, and I'll pay you 120 gold. My own ship is stuck in the yard until the new mast arrives, or I'd take them myself."`
+                `"Elias Ward," he says, offering his hand. "I captain the brig Nancy. She's in the yard for a new foremast, so I've had more time ashore than I like — and more than I know what to do with. As it happens, I've business in Tortuga."`
+                `He nudges the sea chest with his boot. "My own chest, and a letter for Mara Bell. We sailed together years ago; she keeps a chandlery near the south pier now. I'd been meaning to make the trip myself, but with the Nancy laid up, my pay is going nowhere and my patience less."`
+                `He looks over the Gull again. "So here is my thought: take me and my chest along as your first passage. I'll pay 120 gold for the crossing, and between Port Royal and Tortuga I'll teach you what I know — steering, sail, combat. Better than learning alone."`
                 label questions
                 choice
                     `"What's in the chest?"`
                         goto chest
-                    `"Why not wait for the packet boat?"`
-                        goto packet
-                    `"How do I handle the Gull?"`
-                        goto sailing
-                    `"Where can I find other work?"`
-                        goto work
-                    `"Anything I should know about charts or treasure?"`
-                        goto treasure
-                    `"What if I run into pirates?"`
-                        goto fighting
-                    `"All right. I'll take it to Tortuga."`
-                        goto accept_job
-                    `"I'll have a look around the harbour first."`
+                    `"Why not wait and sail your own ship?"`
+                        goto nancy
+                    `"What kind of advice are we talking about?"`
+                        goto advice
+                    `"Come aboard, Captain Ward. Tortuga it is."`
+                        accept
+                    `"Give me a little time to prepare the Gull."`
+                        close
+                    `"Thank you, but I'd rather learn the sea on my own."`
+                        set_mission_state "An Old Captain's Farewell" done
+                        set tutorial_complete true
+                        set ward_aboard false
                         close
             label chest
                 `"A few personal things, some old charts and a brass set of dividers. Nothing worth stealing. The letter is for Mara; it's sealed, so I'd be obliged if you left it that way."`
                 goto questions
-            label packet
-                `"I could wait, but the packet boat charges well for the privilege and won't leave until the end of the week. Mara isn't in a hurry. I thought I'd offer the run to someone who was already looking to sail."`
+            label nancy
+                `"Waiting costs money, and a sailor without a ship grows stale. The mast won't be ready for some weeks, and I'd sooner spend them afloat than drinking through my purse at the portside taverns. Besides, a crossing to Tortuga is easy enough in fair weather — good water for learning on."`
                 goto questions
-            label sailing
-                `"Up raises your canvas; Down takes it in. Left and Right turn your bow. Give her time to answer the helm. O puts out the oars when the wind is against you. L is for making fast at a pier or casting off. Come into harbour slowly; a ship carries her way longer than you might expect."`
+            label advice
+                `"The things you can't get from a book. How to read her helm, how she sits in a following sea. Where the shoals lie east of the cays, and how to tell a squall building before it's on top of you. Small corrections at the wheel — a ship does not turn like a skiff. I'll show you one thing at a time, as we need it."`
                 goto questions
-            label work
-                `"The job board has ordinary cargo and passenger work. Ask at the harbour office about special commissions; those tend to be one-off errands. A shipwright can repair your hull or sell you a better vessel. The atlas is worth studying before you leave. M opens it, and J brings up your journal."`
-                goto questions
-            label treasure
-                `"Keep an eye out for bottles and scraps of chart. T lets you look through the maps you've found; R is for picking up a bottle or searching a marked place when you're close enough. Some clues take a bit of working out."`
-                goto questions
-            label fighting
-                `"A fires the port guns and D the starboard battery. W fires forward and S aft, if you've had chasers fitted. Don't waste a broadside at the edge of its range. And if you take other ships along, F tells them to fight, H holds their fire, G gathers them close and V puts them back in line."`
-                goto questions
-            label accept_job
-                `"Good. The chest is just inside the harbour office. I'll have a porter bring it over. Mara will know what to do with it; just tell her I sent you."`
-                choice
-                    `"I'll see it gets there."`
-                        accept
-                    `"Give me a little while to finish preparing the ship."`
-                        close
+
     on accept
-        log "Accepted a first passage for Captain Elias Ward: take his sea chest and sealed letter to Mara Bell's chandlery in Tortuga. The Wayward Gull was bought at the Port Royal harbour auction and repaired by Hobb the shipwright; 175 gold remains."
+        set ward_aboard true
+        conversation
+            `Half an hour later, Ward arrives with his sea chest and carries it aboard without waiting for an answer. "Passenger for now," he says, stowing it in the spare berth, "though I doubt I'll manage to sit quietly for long. The Nancy's foremast won't be ready for a while. I'll travel with you until then."`
+            `The chest is stowed below and the sealed letter goes into Ward's coat. Mara Bell's chandlery lies near the south pier in Tortuga. The passage is yours to make.`
+            `Press L to launch out onto the sea.`
+        log "Captain Elias Ward came aboard the Wayward Gull as a passenger. Take him and his sea chest from Port Royal to Mara Bell in Tortuga."
+    on depart
+        conversation
+            `As Port Royal slips astern, Ward joins you by the helm. "First thing:  the sails. UP raises more canvas and DOWN reefs it in. More sail gives you speed, but it also makes the ship harder to handle in a blow."`
+            `"LEFT and RIGHT turn the bow. Give the rudder a moment to answer; a ship does not turn like a skiff."`
+            `"Once you have the feel of her, lay a course for Tortuga. We'll take the other lessons as we need them."`
     on visit
         conversation
-            `Mara Bell looks up from a ledger as you carry the sea chest into her chandlery. She glances at the brass clasp and smiles.`
-            `"Elias sent you, did he? I wondered when that chest would turn up. Put it there, by the counter. Careful with the corner; it's older than both of us."`
-            `She checks the seal on the letter, then tucks it into a drawer. "Still sealed. Good. Thank you for bringing it over. The packet boat has been delayed again, so you've saved me a wait."`
+            `Mara Bell looks up from her ledger as you and Ward carry the sea chest into her chandlery. Her face brightens. "Elias! I thought the Nancy had swallowed you whole."`
+            `She checks the seal on the letter, then opens the chest and smiles at the old charts and brass dividers inside. "All here, and the letter still sealed. Thank you for bringing them safely."`
     on complete
         conversation
-            `Mara counts out your 120 gold. "There you are. A fair bit better than the packet boat would have managed, and you got here in one piece. Thank you, captain."`
-            `She glances out towards the harbour. "If you're heading back to Port Royal, you might ask Harbourmaster Briggs whether he's heard from Isabel Crowe. She's a mapmaker who was taking charts west of the cays. He was asking after her when he came by for lamp oil. I don't know the whole story, but he seemed worried."`
-            `Mara returns to her ledger. "And if you need another passage, there is usually cargo or a passenger looking for a berth around here. Ask at the board before you leave."`
-        log "Delivered Elias Ward's sea chest and letter to Mara Bell in Tortuga. She mentioned that Harbourmaster Briggs was asking after a missing cartographer named Isabel Crowe."
+            `Mara counts out your 120 gold. "A fair passage, captain. You've saved me a long wait for the packet boat — and Elias, you look rested. The sea agrees with you even when it isn't your own deck."`
+            `Ward looks towards the harbour. "The Nancy's mast is still some weeks off. If you'll have me, I'll remain aboard for a few more passages. You have a ship to learn, and I have time to spare. I'll show you one thing at a time."`
+        log "Delivered Ward and his sea chest to Mara Bell in Tortuga. Ward will remain aboard as a passenger while the Nancy is repaired."
+    to complete
+        expression (docked and docked_port == 'Tortuga')

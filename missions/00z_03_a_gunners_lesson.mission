@@ -1,0 +1,17 @@
+mission "A Gunner's Lesson"
+    category "intro"
+    description "At sea, press A or D to fire a broadside, or W and S for the bow and stern chasers if fitted."
+    reward 0
+    speaker accept "Captain Elias Ward"
+    to start
+        expression (at_sea and flag('tutorial_oars_practised') and mission("The Oars") == 'done')
+    on accept
+        conversation
+            `The Gull carries guns, though she is no line-of-battle ship. A fires the port broadside and D the starboard. W fires the bow chasers and S the stern chasers, if they are fitted.`
+            `A broadside is most useful when an enemy is close and alongside. Chasers are for a ship ahead or astern. Don't waste powder at the edge of range. Try a practice discharge into open water; there is no need to pick a fight.`
+    to complete
+        expression (flag('tutorial_combat_practised'))
+    on complete
+        conversation
+            `Ward listens to the guns and nods. "Remember the range, and remember that turning to bring a broadside to bear takes time. A fight is often decided before the first shot."`
+            `"Now that you've mastered the basics, let's head back to port."`

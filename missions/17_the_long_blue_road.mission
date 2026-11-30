@@ -9,7 +9,6 @@ mission "The Long Blue Road"
     speaker complete "Commodore Anne Bonny"
     to offer
         has "A Signal at Pelican Point: done"
-        expression since_mission('a_signal_at_pelican_point') >= 150
     on offer
         conversation
             `The deserter will only testify before a magistrate beyond the Company patrols.`

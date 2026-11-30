@@ -11,7 +11,6 @@ mission "The Governor's Ledger"
     to offer
         has "Clear the Cutlass Shoals: done"
         has "The Other Side of the Ledger: done"
-        expression since_mission('the_other_side_of_the_ledger') >= 300
     on offer
         conversation
             `Don Rafael waits in a quiet room above the harbour watch. He does not offer you a chair until you have placed the pilot's notes and the convoy accounts on the table. He reads them in silence, comparing dates and cargo marks.`

@@ -14,7 +14,6 @@ mission "The Gallows Tide"
     speaker complete "Marta, the Tavern Keeper"
     to offer
         has "The Price of Silence: done"
-        expression since_mission('the_price_of_silence') >= 240
     on offer
         conversation
             `The Broken Mast is crowded, but the room falls quiet when Marta climbs onto a bench. She spreads a chart across the table. Three black marks sit along the shoals south of Tortuga.`
@@ -50,5 +49,5 @@ mission "The Gallows Tide"
         conversation
             `A signal rocket rises from the shoals. One by one, small boats pull away from the wrecks and steer for Port Royal. The rescued sailors cheer when they see your black ribbon.`
             `Marta meets you on the quay. "You did it. Some have lost everything, but they are alive. One of them is a shipwright named Tomas. He says Vane is refitting a heavy warship in Havana, and he knows the secret route into the harbour."`
-            `"Find Tomas at the quay. He will tell you what he knows."`
+            `"Find Tomas at Port Azure. He will tell you what he knows."`
         log "Destroyed the prison flotilla and freed its captives. Shipwright Tomas knows a secret route into Havana."

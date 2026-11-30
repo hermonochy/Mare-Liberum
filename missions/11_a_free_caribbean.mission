@@ -9,7 +9,6 @@ mission "A Free Caribbean"
     speaker complete "Commodore Anne Bonny"
     to offer
         has "The Last Broadside: done"
-        expression since_mission('the_last_broadside') >= 150
         expression flag('campaign_side_freedom') == true
     on offer
         conversation

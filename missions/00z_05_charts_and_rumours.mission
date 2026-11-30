@@ -1,0 +1,15 @@
+mission "Charts and Rumours"
+    category "intro"
+    description "Use M for the world chart, J for your journal, T for treasure charts and R to search nearby clues or wrecks."
+    reward 0
+    speaker accept "Captain Elias Ward"
+    to start
+        expression (docked and flag('tutorial_shipwright_done') and mission("The Shipwright's Hand") == 'done')
+    on accept
+        set tutorial_charts_done true
+        conversation
+            `A captain should know what lies beyond the next headland. M opens the world chart, where you can study ports and plot a course. If you set the autopilot, its intended route is shown on the map.`
+            `J opens your journal: accepted work, discoveries and important names are kept there. T opens treasure charts you have found. Bottles and marked places can be searched with R when you are close enough.`
+            `Keep watch for wrecks as well. A wreck may be worth salvaging, but first you must find it and decide how much risk you are willing to take.`
+    to complete
+        expression (flag('tutorial_charts_done'))

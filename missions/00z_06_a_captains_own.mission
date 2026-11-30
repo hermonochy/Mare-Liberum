@@ -1,0 +1,19 @@
+mission "A Captain's Own"
+    category "intro"
+    description "Finish Captain Ward's lessons and begin making your own way through the Caribbean."
+    reward 0
+    speaker accept "Captain Elias Ward"
+    to start
+        expression (docked and flag('tutorial_charts_done') and mission("Charts and Rumours") == 'done')
+    on accept
+        set tutorial_complete true
+        set ward_aboard false
+    to complete
+        expression (flag('tutorial_complete'))
+    on complete
+        conversation
+            `You've now learned the essentials: how to handle the Gull, make use of a harbour, keep her in repair and find your way across the islands. The rest will come from the voyages you choose.`
+            `The Crown, the Free Captains and the merchants all have work to offer, and none of them sees the sea in quite the same way. You need not swear yourself to anyone before you know what they stand for.`
+            `As for me, word has come that the Nancy's new mast is finally stepped. I'll leave you here and rejoin my crew. Before I go, one last piece of advice: Harbourmaster Briggs in Port Royal was asking after a cartographer named Isabel Crowe. If you want a larger commission, that is where I'd start.`
+            `Ward shakes your hand and steps ashore. "The Gull is yours, captain. Make something of her." He disappears into the harbour crowd, leaving the open sea and the whole Caribbean ahead of you.`
+        log "Completed Captain Ward's introduction. The Wayward Gull is ready for independent voyages; Harbourmaster Briggs in Port Royal has a lead concerning Isabel Crowe."

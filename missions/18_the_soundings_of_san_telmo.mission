@@ -10,7 +10,6 @@ mission "The Soundings of San Telmo"
     speaker complete "Captain Ines Calderon"
     to offer
         has "The Long Blue Road: done"
-        expression since_mission('the_long_blue_road') >= 150
     on offer
         conversation
             `The magistrate needs to know whether the new Company convoy route is being marked for safety alone, or whether its rules will exclude independent pilots.`

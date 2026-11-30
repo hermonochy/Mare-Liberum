@@ -13,7 +13,6 @@ mission "Lanterns Under Black Sails"
     speaker complete "Harbourmaster"
     to offer
         has "The Salt Tax: done"
-        expression since_mission('the_salt_tax') >= 150
     on offer
         conversation
             `Two Meridian Company cutters have detained the pilot boats that guide ships through the Lantern Shoals. The cutters claim the pilots ignored a newly marked safe channel after several vessels grounded on the old passage. The pilots answer that the new route adds a fee they cannot afford, and that they were guiding fishing boats through familiar water when the cutters seized their boats.`
