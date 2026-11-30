@@ -6,7 +6,7 @@ mission "A Map in the Bottle"
     reward 220
     to offer
         has "An Old Captain's Farewell: done"
-        expression (jobs >= 1 or flag('ward_intro_jobs_done')) and visits('Port Royal') >= 2 and since_mission('an_old_captains_farewell') >= 240
+        expression (jobs >= 1 or flag('ward_intro_jobs_done')) and visits('Port Royal') >= 2 and since_mission('an_old_captain_s_farewell') >= 240
     speaker offer "Harbourmaster Briggs"
     speaker visit "Keeper Marta"
     speaker complete "Keeper Marta"
