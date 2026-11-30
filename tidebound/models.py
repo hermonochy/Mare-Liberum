@@ -84,6 +84,7 @@ class PirateShip:
     bounty_reward: int = 0
     temporary_seconds: float = 0.0
     temporary_owner: str = ""
+    npc_oars_deployed: bool = False
 
 @dataclass
 class FleetShip:
@@ -157,6 +158,7 @@ class TrafficShip:
     damage_marks: list = field(default_factory=list)
     cannon_type: str = "Standard Culverins"
     quality: dict = field(default_factory=default_ship_quality)
+    npc_oars_deployed: bool = False
 
 @dataclass
 class Cannonball:

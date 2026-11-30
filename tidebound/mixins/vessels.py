@@ -430,6 +430,22 @@ class VesselsMixin:
             )
         return spawned
 
+    def npc_propulsion_thrust(self, vessel, base_thrust):
+        stats = SHIP_CLASSES.get(getattr(vessel, "ship_type", "Sloop"), SHIP_CLASSES["Sloop"])
+        heading = math.radians(float(getattr(vessel, "heading", 0.0)))
+        wind_power = max(0.075, 0.5 + 0.5 * math.cos(heading - math.radians(self.wind_angle)))
+        wind_strength = max(0.0, float(self.wind_strength))
+        sail_thrust = base_thrust * wind_power * wind_strength * self.weather_sailing_factor()
+        rowers = int(stats.get("rowers", 0))
+        oar_power = float(stats.get("oar_power", 0.0))
+        rowing = rowers >= 8 and oar_power > 0.0 and (wind_power < 0.32 or wind_strength < 0.22)
+        oar_thrust = 0.0
+        if rowing:
+            stroke_power = 0.90 + 0.10 * (0.5 + 0.5 * math.sin(self.world_time * 8.0))
+            oar_thrust = min(oar_power * 0.30 * stroke_power, max(4.0, base_thrust * 0.48))
+        vessel.npc_oars_deployed = rowing
+        return sail_thrust + oar_thrust
+
     def update_pirates(self, dt):
         # Pirates remain part of the living world while the flagship is berthed
         # or the captain has a harbour panel open. They continue sailing, but
@@ -525,6 +541,9 @@ class VesselsMixin:
             no_safe_heading = bool(getattr(pirate, "_navigation_no_safe_heading", False))
             if no_safe_heading:
                 thrust = 0.0
+                pirate.npc_oars_deployed = False
+            else:
+                thrust = self.npc_propulsion_thrust(pirate, thrust)
             angle = math.radians(pirate.heading)
             pirate.vx += math.cos(angle) * thrust * dt
             pirate.vy += math.sin(angle) * thrust * dt

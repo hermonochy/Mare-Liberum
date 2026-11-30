@@ -921,12 +921,19 @@ class TrafficMixin:
             turn_rate = 25.0 if ship.role == "whaler" else (38.0 if combat_target is not None else 34.0)
             ship.heading = (ship.heading + clamp(difference, -turn_rate * dt, turn_rate * dt)) % 360.0
             heading = math.radians(ship.heading)
+            forward_x, forward_y = math.cos(heading), math.sin(heading)
+            side_x, side_y = -forward_y, forward_x
             profile = TRAFFIC_ROLES[ship.role]
-            ship.vx += math.cos(heading) * profile["speed"] * 0.62 * dt
-            ship.vy += math.sin(heading) * profile["speed"] * 0.62 * dt
-            drag = math.exp(-0.10 * dt)
-            ship.vx *= drag
-            ship.vy *= drag
+            thrust = self.npc_propulsion_thrust(ship, profile["speed"] * 0.62)
+            ship.vx += forward_x * thrust * dt
+            ship.vy += forward_y * thrust * dt
+            forward_speed = ship.vx * forward_x + ship.vy * forward_y
+            lateral_speed = ship.vx * side_x + ship.vy * side_y
+            sea_drag = self.WEATHER_PROFILES[self.weather_name]["sea"]
+            lateral_speed *= math.exp(-(0.92 + sea_drag * 1.1) * dt)
+            forward_speed *= math.exp(-(0.115 + sea_drag * 0.24) * dt)
+            ship.vx = forward_x * forward_speed + side_x * lateral_speed
+            ship.vy = forward_y * forward_speed + side_y * lateral_speed
             speed = math.hypot(ship.vx, ship.vy)
             maximum = profile["speed"]
             if speed > maximum:
