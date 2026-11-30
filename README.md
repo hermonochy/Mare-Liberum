@@ -65,11 +65,11 @@ The main story is a long Caribbean adventure that grows from a missing chart and
 
 Your ship responds to wind, sail setting, momentum, steering, and changing weather and sea conditions. Weather shifts among clear skies, cloud, rain, squalls, storms and fog; wind and waves affect speed and turning, visibility changes in fog and rain, cannon accuracy worsens in rough weather, and severe storms can damage your hull. Ships can also encounter storm conditions while underway. Use **Up** to make sail and **Down** to reduce sail. Turn with **Left** and **Right**. Use **A / D** for port and starboard broadsides, and **W / S** for bow and stern chasers. On oared craft such as launches, cutters, sloops, yawls and xebecs, deploy the oars with **O** when the wind is unfavourable. Oars provide slower, steady propulsion and can help you manoeuvre in tight approaches. Both banks row together in a synchronized stroke.
 
-The compass points towards your current story objective or, when you have no active story mission, a useful nearby harbour task. Open the world atlas with **M** to inspect the chart. Use the mouse wheel or **+ / -** to zoom, drag inside the chart to pan, and press **Home** to reset the atlas. Port names and region labels use dark ink on parchment-backed markers for clear reading. The bottom selector groups and colours ports by faction or your diplomatic hostility towards them. Your living escorts appear as blue diamond markers. Press **C** outside the atlas to centre the sailing camera on your ship.
+The compass points towards your current story objective or, when you have no active story mission, a useful nearby harbour task. Open the world atlas with **M** to inspect the chart. Use the mouse wheel or **+ / -** to zoom, drag inside the chart to pan, and press **Home** to reset the atlas. The bottom selector groups and colours ports by faction or your diplomatic hostility towards them. Your living escorts appear as blue diamond markers. 
 
 Approach a harbour slowly and press **L** to take the nearest available berth. The nine quay slots are shared with visiting ships; no berth is permanently reserved for the player. If the harbour is full, wait for a vessel to leave and try again. Docking opens the port services screen automatically. Choose **Depart** or press **L** to cast off; press **Esc** to close the screen and **E** to reopen it while still berthed.
 
-Watch for reefs. Shoals of varied sizes are scattered through the navigable channels; their warning areas are marked in translucent red on the chart and in the world. Crossing a reef damages the hull, with greater danger at speed. The first-mate autopilot and NPC navigation plot courses around island shores, reefs, harbour breakwaters, quay walls and piers rather than repeatedly trying to sail through them.
+Watch for reefs. Shoals of varied sizes are scattered through the navigable channels; their warning areas are marked in red on the chart and in the world. Crossing a reef damages the hull, with greater danger at speed. The first-mate autopilot and NPC navigation plot courses around island shores, reefs, harbour breakwaters, quay walls and piers rather than trying to sail through them.
 
 When an enemy targets your flagship or fires on it, the simulation can automatically drop to **1×** so you have time to react. This behaviour can be switched off in **Game Settings**; when disabled, your chosen speed is maintained during combat.
 
@@ -79,7 +79,7 @@ The port services screen brings the harbour's activities into one place. Its nav
 
 Some authored missions have several required port calls. Follow the route in order: collect passengers, documents or other items at each waypoint, then continue to the final destination. The compass and journal show the next required stop. Visiting the final port early will not complete a mission if an intermediate call remains outstanding.
 
-The **Shipyard** and **Outfitter** share a persistent **Your Ships** panel. Select either the flagship or any escort to inspect its class and hull condition, rename it, jump directly to its refits, or sell it from the same panel. The shipyard lets you commission a replacement flagship or add a new escort without leaving the screen. Its catalogue is grouped, so you can browse by the vessel's intended role instead of scanning one long list. Selling the flagship transfers command to a surviving escort when one is available; the promoted vessel remains safely moored at the current berth.
+The **Shipyard** and **Outfitter** have a **Your Ships** panel. Select either the flagship or any escort to inspect its class and hull condition, rename it, jump directly to its refits, or sell it. The shipyard lets you commission a replacement flagship or add a new escort. Its catalogue is grouped, so you can browse by the vessel's intended role instead of scanning one long list. Selling the flagship transfers command to a surviving escort when one is available; the promoted vessel remains safely moored at the current berth.
 
 The Outfitter is organised into **Hull**, **Weapons**, **Sails & Rigging**, **Crew & Oars**, **Cargo & Handling**, **Flags & Colours** and **Deck Appearance**. Each section shows only the fittings relevant to that category for the selected vessel. Cannon types are installed one pair at a time, allowing a ship to mix a range of cannons in the same battery. Installations are charged per ship and persist in the existing voyage save. Repairs can be made to one vessel or to the entire fleet.
 
@@ -164,8 +164,6 @@ Save regularly before a dangerous voyage. If your flagship sinks, load the most 
 ## Settings
 
 Open **Game Settings** from the main menu or pause menu to adjust text size, sound effects, sea ambience and whether combat automatically reduces simulation speed to 1×. The preferences are saved automatically and apply the next time you play. Sound can be disabled or reduced independently for effects and ambience.
-
-The Captain's Guide is available from the main menu and pause menu. It contains a shorter in-game reference for sailing, combat, charts, discoveries and harbour life.
 
 ## Mission scripting
 

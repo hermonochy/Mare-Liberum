@@ -617,6 +617,8 @@ class Game(
             if self._docked_mission_check_elapsed >= 0.20:
                 self._docked_mission_check_elapsed = 0.0
                 self.update_ambient_missions(0.0)
+                if not self.conversation and hasattr(self, "update_mission_script_conditions"):
+                    self.update_mission_script_conditions(0.0)
         elif not self.menu_mode and not getattr(self, "save_dialog_open", False) and not self.docked_port and not self.conversation:
             self._docked_mission_check_elapsed = 0.0
             remaining_real = frame_dt

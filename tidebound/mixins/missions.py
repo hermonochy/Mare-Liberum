@@ -58,8 +58,10 @@ class MissionMixin:
         return getattr(self, "_mission_intro_record", None)
 
     def intro_mission_completed(self):
-        mission = self.intro_mission_record()
-        return mission is None or self.mission_state(mission) in {"done", "declined"}
+        if getattr(self, "world_flags", {}).get("tutorial_complete", False):
+            return True
+        tutorials = [mission for mission in self.missions if mission.category == "intro"]
+        return not tutorials or all(self.mission_state(mission) in {"done", "declined"} for mission in tutorials)
 
     def requirements_met(self, mission):
         _, by_label = self._mission_lookup_maps()
@@ -101,9 +103,7 @@ class MissionMixin:
         return self.docked_port == location
 
     def mission_is_visible(self, mission):
-        intro = self.intro_mission_record()
-        intro_done = intro is None or getattr(self, "mission_states", {}).get(intro.mission_id, "available") in {"done", "declined"}
-        if intro is not None and mission.mission_id != intro.mission_id and not intro_done:
+        if mission.category != "intro" and not self.intro_mission_completed():
             return False
         for expression in (getattr(mission, "show_expression", ""), getattr(mission, "display_expression", "")):
             if expression and not self.evaluate_mission_script_expression(expression):
@@ -389,6 +389,8 @@ class MissionMixin:
         return wreck.name if wreck else target.replace("_", " ").title()
 
     def mission_route_brief(self, mission):
+        if mission.category == "intro" and not mission.destination:
+            return f"LESSON: {mission.description}"
         if mission.objective_type == "explore":
             return f"Objective: sail to {mission.objective_target} and make a close survey of the island."
         if mission.objective_type == "salvage":
@@ -474,6 +476,10 @@ class MissionMixin:
                 clock = f"{hours}h {minutes:02d}m" if hours else f"{minutes}m"
                 return f"{text}  •  DEADLINE {clock}"
             return text
+        if mission.category == "intro":
+            if mission.destination:
+                return finish(f"SAIL TO {mission.destination.upper()}  •  {mission.description}")
+            return finish(f"LESSON: {mission.description}")
         if mission.objective_type == "kills":
             if self.mission_returning:
                 return finish(f"RETURN TO {mission.destination.upper()}  •  berth there for your debrief")
@@ -535,6 +541,8 @@ class MissionMixin:
         if self.active_mission_id is not None:
             self.toast_message("You already have a voyage to finish.")
             return False
+        if mission.category == "intro" and self.docked_port and getattr(self, "port_menu_open", False):
+            self.close_port_menu()
         self.mission_states[mission.mission_id] = "active"
         self.active_mission_id = mission.mission_id
         self.mission_origin_port = self.resolve_mission_start_port(mission)
@@ -640,7 +648,8 @@ class MissionMixin:
     def open_intro_mission_offer(self):
         mission = self.available_intro_mission_at_port()
         if mission is None:
-            self.start_custom_conversation("Harbour office", [TextNode("You have already delivered Elias Ward's chest and letter. The details are in your journal if you need them.")])
+            message = "You have completed Captain Ward's introduction. The next chapter is yours to choose." if self.intro_mission_completed() else "Captain Ward's introduction continues as you travel. The next lesson will begin when you reach the right moment in your voyage."
+            self.start_custom_conversation("Harbour office", [TextNode(message)])
             return
         self.start_conversation(mission, "offer")
 
@@ -915,7 +924,7 @@ class MissionMixin:
                 except MissionExpressionError as error:
                     self.add_journal(f"Mission '{active.title}' has an invalid completion condition: {error}")
             return
-        if self.conversation is not None or not self.intro_mission_completed():
+        if self.conversation is not None:
             return
         cache_key = (id(self.missions), len(self.missions))
         if getattr(self, "_mission_start_condition_candidates_key", None) != cache_key:
@@ -926,6 +935,10 @@ class MissionMixin:
         for mission in self._mission_start_condition_candidates:
             expression = getattr(mission, "start_expression", "")
             if self.mission_state(mission) != "available":
+                continue
+            if mission.category == "intro" and getattr(self, "world_flags", {}).get("tutorial_complete", False):
+                continue
+            if mission.category != "intro" and not self.intro_mission_completed():
                 continue
             if not self.requirements_met(mission) or not self.mission_is_visible(mission):
                 continue
@@ -943,6 +956,9 @@ class MissionMixin:
         self.reward_mission_diplomacy(mission)
         self.world_flags[f"mission_completed_at:{mission.mission_id}"] = float(self.world_time)
         self.mission_states[mission.mission_id] = "available" if getattr(mission, "repeatable", False) else "done"
+        if mission.category == "intro" and self.docked_port:
+            self.set_world_flag("tutorial_last_port", self.docked_port)
+            self.set_world_flag("tutorial_last_port_visit_count", int(self.world_flags.get(f"port_visits:{self.docked_port}", 0)))
         if getattr(mission, "script_reward_mode", False):
             reward_total = (
                 int(getattr(self, "mission_script_reward_total", 0))
@@ -966,8 +982,12 @@ class MissionMixin:
         self.mission_script_reward_mission_id = None
         self.mission_script_reward_total = 0
         self.mission_result_timer = 0.0
-        self.mission_result_open = True
-        self.toast_message(completion_notice, 10.0)
+        self.mission_result_open = mission.category != "intro"
+        if mission.category == "intro":
+            completion_notice = f"LESSON COMPLETE · {mission.name}"
+            if reward_total > 0:
+                completion_notice += f" · +{reward_total:,} gold"
+        self.toast_message(completion_notice, 5.0 if mission.category == "intro" else 10.0)
         self.active_mission_id = None
         self.mission_origin_port = ""
         self.mission_script_reward_mission_id = None

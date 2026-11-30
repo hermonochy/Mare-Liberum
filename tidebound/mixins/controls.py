@@ -186,6 +186,12 @@ class ControlsMixin:
             elif key == pygame.K_c:
                 self.clear_treasure_course()
             return
+        tutorial = self.active_mission()
+        if tutorial is not None and tutorial.category == "intro" and not self.docked_port:
+            if tutorial.title == "The Canvas" and key in (pygame.K_UP, pygame.K_DOWN):
+                self.set_world_flag("tutorial_sails_practised", True)
+            elif tutorial.title == "A Gunner's Lesson" and key in (pygame.K_a, pygame.K_d, pygame.K_w, pygame.K_s):
+                self.set_world_flag("tutorial_combat_practised", True)
         if key in (pygame.K_ESCAPE, pygame.K_F9):
             self.cannon_held[-1] = False
             self.cannon_held[1] = False
@@ -227,6 +233,9 @@ class ControlsMixin:
                 self.toast_message("This vessel is built for sail, not oars.", 3.0)
             else:
                 self.oars_deployed = not self.oars_deployed
+                tutorial = self.active_mission()
+                if tutorial is not None and tutorial.title == "The Oars" and tutorial.category == "intro":
+                    self.set_world_flag("tutorial_oars_practised", True)
                 if self.oars_deployed:
                     rowers = stats["rowers"]
                     self.toast_message(f"OARS OUT! {rowers} oarsmen take their benches. Pull against the wind!", 3.6)

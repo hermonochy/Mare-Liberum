@@ -342,6 +342,27 @@ class SaveLoadMixin:
                 story.get("ambient_mission_states", {}),
                 world.get("dynamic_islands", []),
             )
+        intro = self.intro_mission_record() if hasattr(self, "intro_mission_record") else None
+        if (
+            intro is not None
+            and self.mission_states.get(intro.mission_id) in {"done", "declined", "active"}
+            and not self.world_flags.get("ward_aboard", False)
+            and not self.world_flags.get("tutorial_complete", False)
+        ):
+            if self.active_mission_id == intro.mission_id:
+                self.active_mission_id = None
+                self.mission_states[intro.mission_id] = "done"
+                self.mission_waypoint_index = 0
+                self.mission_returning = False
+                self.mission_completion_started = False
+                self.mission_fleet_spawned = False
+                self.mission_deadline_remaining = 0.0
+                self.mission_origin_port = ""
+            for tutorial_mission in self.missions:
+                if tutorial_mission.category == "intro":
+                    self.mission_states[tutorial_mission.mission_id] = "done"
+            self.world_flags["tutorial_complete"] = True
+            self.add_journal("Captain Ward's introduction was updated after this voyage was begun. The earlier opening passage has been treated as complete so the existing voyage can continue.")
 
         treasure_flags = {entry.get("id"): entry for entry in data["treasure"]}
         for site in self.treasure_sites:
