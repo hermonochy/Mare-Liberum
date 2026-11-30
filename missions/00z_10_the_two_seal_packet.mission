@@ -1,0 +1,40 @@
+mission "The Two-Seal Packet"
+    category "intro"
+    description "Carry a sealed shipping register from Havana to Port de Lune, stopping at Santa Isabela to have the duplicate witnessed."
+    source "Havana"
+    destination "Port de Lune"
+    waypoint "Santa Isabela" "Have the duplicate register witnessed and sealed before the final delivery."
+    reward 160
+    speaker accept "Captain Elias Ward"
+    speaker depart "Captain Elias Ward"
+    speaker waypoint_1 "Harbour Clerk"
+    speaker visit "Port de Lune Factor"
+    speaker complete "Captain Elias Ward"
+    to start
+        expression (docked and docked_port == 'Havana' and flag('ward_aboard') and mission("A Passenger for Havana") == 'done')
+    on accept
+        conversation
+            `A clerk at the Havana shipping office brings out a flat leather packet, bound with cord and closed with a blue wax seal. "These are the final cargo and crew accounts for a merchant brig. The factor at Port de Lune needs the original, but the insurers will not accept it unless the duplicate is witnessed at Santa Isabela on the way."`
+            `Ward studies the route. "Two calls, then. Santa Isabela first; Port de Lune after. The factor will pay a hundred and sixty gold when both seals are in place. We are paid for getting the papers there in order, not for beating the tide."`
+            `He taps the packet. "Keep the cord tied and the seal unbroken. Some people will trust a captain with a ship before they trust him with a sheet of paper. Best not give them a reason."`
+            choice
+                `"We'll take the packet. Santa Isabela first, then Port de Lune."`
+                    accept
+                `"I didn't take command of a ship to carry other people's paperwork."`
+                    decline
+        log "Accepted the two-seal shipping register run from Havana to Port de Lune via Santa Isabela."
+    on depart
+        conversation
+            `Ward lays the chart open beside the helm. "The route is Santa Isabela first, then Port de Lune. The chart will mark the next call. Don't be tempted to sail straight for the final port; the second seal is part of the job, and the factor won't pay for half a delivery."`
+    on waypoint_1
+        conversation
+            `At Santa Isabela, the harbour clerk compares the duplicate register with the original, checks the figures and presses the port seal into the red wax. "There. The copy is witnessed. The factor at Port de Lune can now release the account without disputing where it came from."`
+            `Ward checks that both seals are clear. "Good. One call made, one to go."`
+    on visit
+        conversation
+            `The factor at Port de Lune checks the blue seal, then the red one added at Santa Isabela. He compares the first and last pages and closes the packet. "Both marks are sound. The accounts can be entered, and the crew's wages released. You have done the work properly."`
+    on complete
+        conversation
+            `Ward gives a satisfied nod as the factor sends the payment across the counter. "A hundred and sixty gold, and every page where it belongs. More than one stop, but you kept the route in order. That's how a captain earns a name worth remembering."`
+            `He folds the chart and slips it away. "I have a letter to collect before we leave. It may be the news I've been waiting for."`
+        log "Delivered the witnessed shipping register to Port de Lune after completing the required call at Santa Isabela."

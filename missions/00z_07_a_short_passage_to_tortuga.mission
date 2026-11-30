@@ -1,0 +1,33 @@
+mission "A Short Passage to Tortuga"
+    category "intro"
+    description "Take Captain Ward back to Tortuga, where an old friend has promised to find the Wayward Gull a few paying jobs."
+    source "any port"
+    destination "Tortuga"
+    reward 80
+    speaker accept "Captain Elias Ward"
+    speaker depart "Captain Elias Ward"
+    speaker visit "Captain Elias Ward"
+    speaker complete "Captain Elias Ward"
+    to start
+        expression (docked and flag('ward_aboard') and mission("Charts and Rumours") == 'done' and docked_port != 'Tortuga')
+    on accept
+        conversation
+            `Ward finds you beside the chart table with a folded note in his hand. "I've been thinking. The lessons are done, and the Gull knows her way about the water. There's no reason we should sit idle while the Nancy is being mended."`
+            `"Mara Bell in Tortuga still owes me a favour or two. She knows the chandlers and the smaller traders, and she'll usually hear of a parcel or a passenger needing a passage. Nothing grand, but honest work all the same."`
+            `He lays the note beside the chart. "I'll pay eighty gold to take me back there. After that, we'll see what can be found. A few sound jobs will put more in your purse than waiting for a grand commission."`
+            choice
+                `"Very well. Tortuga it is. Eighty gold is a fair fare."`
+                    accept
+                `"I've no wish to go chasing small jobs. I'll find my own way."`
+                    decline
+        log "Accepted Ward's offer of eighty gold to return him to Tortuga."
+    on depart
+        conversation
+            `As the Gull clears the harbour, Ward checks that his sea chest is secured. "I'll leave the sailing to you. I've had my turn at the helm. Keep a weather eye on the reefs, and don't mistake a fair wind for a reason to hurry."`
+    on visit
+        conversation
+            `Ward looks along the Tortuga quay and gives a satisfied nod. "There she is. Mara's chandlery is just where I left it. I'll go and ask what needs carrying."`
+    on complete
+        conversation
+            `Ward counts out the agreed eighty gold. "There. A fair passage, and we've reached the place where the work begins. Come along; Mara will have heard something by now."`
+        log "Returned Captain Ward to Tortuga, where he arranged a series of paying passages for the Wayward Gull."

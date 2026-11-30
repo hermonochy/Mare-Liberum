@@ -1,0 +1,40 @@
+mission "A Parcel for Port Azure"
+    category "intro"
+    description "Carry a sealed parcel of brass rigging fittings from Tortuga to the shipwrights at Port Azure with Captain Ward aboard."
+    source "Tortuga"
+    destination "Port Azure"
+    reward 95
+    speaker accept "Captain Elias Ward"
+    speaker depart "Captain Elias Ward"
+    speaker visit "Shipwright's Clerk"
+    speaker complete "Captain Elias Ward"
+    to start
+        expression (docked and docked_port == 'Tortuga' and flag('ward_aboard') and (mission("Charts and Rumours") == 'done' or mission("A Short Passage to Tortuga") == 'done'))
+    on accept
+        conversation
+            `Mara Bell has tied a small parcel in oilskin and laid it on the counter. "A yard in Port Azure is waiting for these brass rigging pins and sailmaker's needles. The packet boat has been delayed, and the shipwrights are short of both. If you take it, they'll pay ninety-five gold when they sign for the parcel."`
+            `Ward turns the package over in his hands. "Small parts, steady money. A ship can wait for a new coat of paint; she cannot wait for the pin that holds a stay in place."`
+            choice
+                `"I'll take it. The Gull could use a little honest work."`
+                    accept
+                `"I thought our first proper job might be something grander."`
+                    goto ready
+            label ready
+                `Mara smiles. "Grand jobs are all very well, captain, but these are the ones that keep the yards open."`
+                `Ward tucks the parcel beneath the cover. "Quite right. Keep it dry and bring it to the yard clerk in Port Azure. No need to make a chase of it; we're paid for delivering the parcel, not for arriving with a story."`
+                choice
+                    `Fine. I'll do it.`
+                        accept
+                    `No. It's still too boring for me.`
+                        decline
+        log "Accepted Mara Bell's parcel of brass rigging fittings for delivery to the shipwrights at Port Azure."
+    on depart
+        conversation
+            `Ward checks the oilskin cover once more as the harbour falls behind. "A merchant remembers a captain who brings the goods in the same condition they left. Keep the parcel out of the spray, give the reefs room, and we'll have an easy fare."`
+    on visit
+        conversation
+            `The yard clerk breaks Mara's seal, checks the brass fittings against his list and nods. "All here. The men have been waiting on these since yesterday. I'll have the paymaster settle the ninety-five gold at once."`
+    on complete
+        conversation
+            `Ward watches the clerk close the ledger. "Ninety-five gold for a tidy passage. There'll be no songs written about rigging pins, but the Gull has earned her keep today. That's a good start."`
+        log "Delivered Mara Bell's parcel to the Port Azure shipwrights and earned the agreed passage fee."

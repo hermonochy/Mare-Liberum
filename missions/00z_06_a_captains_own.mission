@@ -1,19 +1,40 @@
 mission "A Captain's Own"
     category "intro"
-    description "Finish Captain Ward's lessons and begin making your own way through the Caribbean."
-    reward 0
+    description "Carry Captain Ward and his sea chest from Port de Lune to Port Royal, where the repaired Nancy is waiting for him."
+    source "Port de Lune"
+    destination "Port Royal"
+    reward 200
     speaker accept "Captain Elias Ward"
+    speaker depart "Captain Elias Ward"
+    speaker visit "Captain Elias Ward"
+    speaker complete "Captain Elias Ward"
     to start
-        expression (docked and flag('tutorial_charts_done') and mission("Charts and Rumours") == 'done')
+        expression (docked and docked_port == 'Port de Lune' and flag('ward_aboard') and mission("The Two-Seal Packet") == 'done')
     on accept
-        set tutorial_complete true
-        set ward_aboard false
-    to complete
-        expression (flag('tutorial_complete'))
+        conversation
+            `Ward is waiting near the gangplank with a letter in his hand. The seal bears the mark of the Port Royal shipyard. He reads it once, then folds it carefully. "The Nancy's foremast is stepped. The riggers have tested the stays, and her first mate says she's ready to put to sea again. My berth is waiting in Port Royal."`
+            `He looks across at the Gull. "I told you I'd only borrow your cabin while my own ship was laid up. You've given me more than a few passages, and you've earned some coin along the way. I'd like to pay you two hundred gold for one last run. My sea chest and I are the cargo. Port Royal is the destination."`
+            `Ward smiles. "I won't pretend I'm sorry to be going home. But I've enjoyed the company, and you've done well with the Gull. Bring me in safely, captain, and we'll call our account square."`
+            choice
+                `"You've been good company, Ward. Let's get you home."`
+                    accept
+                `"I think we've sailed together long enough. Find another passage."`
+                    decline
+    on depart
+        conversation
+            `Ward stows his letter beside the sea chest and steps away from the helm. "This is your deck, and your passage to command. I'll keep watch, but I won't tell you how to sail her. A captain learns when to listen, and when to trust the course they've chosen."`
+            `He looks back towards the harbour. "Port Royal, then. No need to hurry the last mile. The Nancy has waited this long; she'll wait until we make the harbour properly."`
+    on visit
+        conversation
+            `The Nancy lies off the Port Royal yard with her new foremast standing clean and straight above the deck. Two of her hands are waiting at the quay. When Ward steps ashore, one of them takes the sea chest from him and the other offers a broad grin. "Welcome back, captain. She     's ready when you are."`
+            `Ward turns to you. "There. A sound mast, a sound ship, and a crew that's still speaking to me. I could hardly ask for more."`
     on complete
         conversation
-            `You've now learned the essentials: how to handle the Gull, make use of a harbour, keep her in repair and find your way across the islands. The rest will come from the voyages you choose.`
-            `The Crown, the Free Captains and the merchants all have work to offer, and none of them sees the sea in quite the same way. You need not swear yourself to anyone before you know what they stand for.`
-            `As for me, word has come that the Nancy's new mast is finally stepped. I'll leave you here and rejoin my crew. Before I go, one last piece of advice: Harbourmaster Briggs in Port Royal was asking after a cartographer named Isabel Crowe. If you want a larger commission, that is where I'd start.`
-            `Ward shakes your hand and steps ashore. "The Gull is yours, captain. Make something of her." He disappears into the harbour crowd, leaving the open sea and the whole Caribbean ahead of you.`
-        log "Completed Captain Ward's introduction. The Wayward Gull is ready for independent voyages; Harbourmaster Briggs in Port Royal has a lead concerning Isabel Crowe."
+            `Ward settles the agreed two hundred gold into your hand. "As promised. You've carried a parcel, a passenger and a packet, and brought every one of them to the right place. That's honest work, and there's no shame in making a living by it."`
+            `He takes a moment to look over the Wayward Gull. "You're a different captain from the one I met in Port Royal. You know how she answers the helm now. You know what a harbour can offer, and what it will ask of you. The rest you'll learn by choosing your own voyages."`
+            `"One last thing before I go. Harbourmaster Briggs has been asking after a cartographer named Isabel Crowe. I told him I'd bring back a captain worth talking to. If you want a larger commission, ask him. I expect he has more to offer than another parcel of brass fittings."`
+            `Ward offers his hand. "The Gull is yours, captain. Make something of her."`
+        set ward_intro_jobs_done true
+        set tutorial_complete true
+        set ward_aboard false
+        log "Returned Captain Elias Ward and his sea chest to Port Royal. The Nancy is ready, and Ward has directed the captain to Harbourmaster Briggs for a larger commission."

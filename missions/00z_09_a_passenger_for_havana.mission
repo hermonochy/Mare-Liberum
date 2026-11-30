@@ -1,0 +1,36 @@
+mission "A Passenger for Havana"
+    category "intro"
+    description "Give retired cooper Nicolás Ferrer a safe passage from Port Azure to Havana, where his daughter is waiting for him."
+    source "Port Azure"
+    destination "Havana"
+    reward 125
+    speaker accept "Captain Elias Ward"
+    speaker depart "Captain Elias Ward"
+    speaker visit "Nicolás Ferrer"
+    speaker complete "Captain Elias Ward"
+    to start
+        expression (docked and docked_port == 'Port Azure' and flag('ward_aboard') and mission("A Parcel for Port Azure") == 'done')
+    on accept
+        conversation
+            `You find Ward speaking with an older man beside a neatly bound sea chest. The man's hands are broad and scarred from years at a cooper's bench. "This is Nicolás Ferrer," Ward says. "He's worked half the barrels in these islands, and now his daughter has offered him a place in her shop at Havana."`
+            `Ferrer gives you a polite nod. "The packet boat went without me. I can pay a hundred and twenty-five gold for the passage, and the chest is all I need to bring."`
+            `Ward smiles. "I've seen the man put a barrel together in a rolling ship's hold. He'll be no trouble. And a passenger fare is a little different from a parcel: tell him before you change course, and let him know when we're making a rough bit of water."`
+            `Ferrer pats the chest. "I have crossed these waters before, captain. I only ask that you do not leave me wondering which way we're going."`
+            choice
+                `"We'll take you to Havana, Mr Ferrer. Make yourself comfortable."`
+                    accept
+                `"I'm afraid we're not taking passengers today."`
+                    decline
+        log "Agreed to carry retired cooper Nicolás Ferrer from Port Azure to his daughter's home in Havana."
+    on depart
+        conversation
+            `As the Gull gets under way, Ward speaks quietly beside the helm. "A passenger is not cargo. A man can forgive a slow passage; he is less likely to forgive being thrown about without warning. Keep him informed, and give him a hand if the sea turns lively."`
+    on visit
+        conversation
+            `A woman in a work apron hurries down the Havana quay when she sees the Gull make fast. "Father!" She embraces Nicolás, then turns to you. "Thank you for bringing him safely. The shop has been waiting for his hands."`
+            `Ferrer lifts his chest from the deck. "A good crossing, captain. Your ship kept her course, and your word with it."`
+    on complete
+        conversation
+            `Ward watches Ferrer and his daughter make their way up the quay. "One hundred and twenty-five gold, and a man where he wanted to be. That's a better day's work than most."`
+            `He turns back towards the harbour. "There are plenty of people who need a passage and cannot find a ship to take them. Remember that. A captain's name is made as much by the people he carries as by the ships he meets in battle."`
+        log "Delivered Nicolás Ferrer safely to Havana and collected his passage fare."
