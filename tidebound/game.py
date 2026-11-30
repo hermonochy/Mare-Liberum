@@ -7,13 +7,13 @@ from .settlements import build_port_settlements
 from .island_features import build_island_features
 from .mixins import (
     AutopilotMixin, NavigationMixin, TreasureMixin, MissionMixin, MissionEventsMixin, DayJobsMixin, ShipyardFleetMixin, ControlsMixin,
-    VesselsMixin, CameraMixin, RenderingMixin, TrafficMixin, SaveLoadMixin, DiplomacyMixin, ReefsMixin, ShipwreckMixin, TradeMixin, PortMenuMixin, WeatherMixin,
+    VesselsMixin, CameraMixin, RenderingMixin, TrafficRoutesMixin, TrafficMixin, SaveLoadMixin, DiplomacyMixin, ReefsMixin, ShipwreckMixin, TradeMixin, PortMenuMixin, WeatherMixin,
 )
 
 
 class Game(
     AutopilotMixin, NavigationMixin, TreasureMixin, MissionMixin, MissionEventsMixin, DayJobsMixin, ShipyardFleetMixin, ControlsMixin,
-    VesselsMixin, CameraMixin, RenderingMixin, TrafficMixin, SaveLoadMixin, DiplomacyMixin, ReefsMixin, ShipwreckMixin, TradeMixin, PortMenuMixin, WeatherMixin,
+    VesselsMixin, CameraMixin, RenderingMixin, TrafficRoutesMixin, TrafficMixin, SaveLoadMixin, DiplomacyMixin, ReefsMixin, ShipwreckMixin, TradeMixin, PortMenuMixin, WeatherMixin,
 ):
     def _draw_loading_screen(self):
         width, height = self.screen.get_size()

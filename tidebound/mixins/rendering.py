@@ -2199,7 +2199,8 @@ class RenderingMixin:
             kind_labels = {"cargo": "CARGO", "letter": "LETTER", "passenger": "PASSAGE", "rescue": "RESCUE", "bounty": "BOUNTY", "smuggling": "SMUGGLING", "survey": "SURVEY", "salvage": "SALVAGE"}
             title_height = max(11, min(16, row.height // 2))
             detail_height = max(10, min(16, row.height - title_height - 2))
-            job_title = fit_text_surface(self.tiny_font, f"{job.title}  ·  {kind_labels.get(job.kind, 'WORK')}", (68, 43, 28), max(80, row.width - 225), title_height)
+            urgency_label = "  ·  EXPRESS" if getattr(job, "express", False) else ""
+            job_title = fit_text_surface(self.tiny_font, f"{job.title}  ·  {kind_labels.get(job.kind, 'WORK')}{urgency_label}", (68, 43, 28), max(80, row.width - 225), title_height)
             self.screen.blit(job_title, (row.x + 43, row.y + 1))
             reward = fit_text_surface(self.tiny_font, f"{job.reward:,} gold", (76, 105, 64), 140, title_height)
             self.screen.blit(reward, reward.get_rect(topright=(row.right - 12, row.y + 1)))
@@ -2213,6 +2214,10 @@ class RenderingMixin:
                 detail_text = f"Wreck: {job.target_name}  ·  Recover the dispatch case and deliver to {job.destination}."
             else:
                 detail_text = f"To {job.destination}  ·  {job.payload}"
+            preview_limit = self.day_job_clock(self.day_job_time_limit(job))
+            detail_text += f"  ·  {preview_limit} allowed"
+            if getattr(job, "express", False):
+                detail_text += "  ·  direct passage"
             detail = fit_text_surface(self.tiny_font, detail_text, (99, 69, 43), row.width - 60, detail_height)
             self.screen.blit(detail, (row.x + 43, row.y + title_height + 2))
         if not offers:

@@ -14,6 +14,7 @@ from .shipwrecks import ShipwreckMixin
 from .shipyard_fleet import ShipyardFleetMixin
 from .trade import TradeMixin
 from .traffic import TrafficMixin
+from .traffic_routes import TrafficRoutesMixin
 from .treasure import TreasureMixin
 from .vessels import VesselsMixin
 from .weather import WeatherMixin
@@ -35,6 +36,7 @@ __all__ = [
     "ShipyardFleetMixin",
     "TradeMixin",
     "TrafficMixin",
+    "TrafficRoutesMixin",
     "TreasureMixin",
     "VesselsMixin",
     "WeatherMixin",

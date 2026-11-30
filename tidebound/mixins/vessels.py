@@ -1020,6 +1020,7 @@ class VesselsMixin:
         if getattr(self, "menu_mode", None) or getattr(self, "save_dialog_open", False):
             return
         self.world_time += dt
+        self.update_active_day_job_deadlines()
         self.update_day_job_boards(dt)
         self.player_recent_damage_timer = max(0.0, getattr(self, "player_recent_damage_timer", 0.0) - dt)
         self._mission_event_elapsed = getattr(self, "_mission_event_elapsed", 0.0) + dt

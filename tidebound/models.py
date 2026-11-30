@@ -143,6 +143,13 @@ class TrafficShip:
     berth_port: str = ""
     berth_slot: int = -1
     port_dwell: float = 0.0
+    route_kind: str = ""
+    route_plan: list = field(default_factory=list)
+    route_index: int = 0
+    route_wait: float = 0.0
+    port_queue_wait: float = 0.0
+    trade_good: str = ""
+    trade_cargo: int = 0
     sinking: bool = False
     sink_elapsed: float = 0.0
     sink_cause: str = ""
@@ -206,6 +213,8 @@ class DayJob:
     target_name: str = ""
     target_event_id: str = ""
     inspection_chance: float = 0.0
+    express: bool = False
+    deadline_at: float = 0.0
 
 
 @dataclass

@@ -108,60 +108,76 @@ class TrafficMixin:
         ship_faction = self.rng.choices([item[0] for item in faction_choices],
                                         weights=[item[1] for item in faction_choices], k=1)[0]
         attitude = self.relation_label(self.faction_standing(ship_faction))
-        self.traffic_ships.append(
-            TrafficShip(
-                name=name,
-                role=role,
-                ship_type=ship_type,
-                x=x,
-                y=y,
-                heading=heading,
-                destination=destination.name,
-                hull=ship_hull,
-                max_hull=ship_hull,
-                wander=self.rng.random() * math.tau,
-                faction=ship_faction,
-                player_attitude=attitude.lower(),
-                hostile_to_player=(attitude == "HOSTILE"),
-                cannon_type=roll_npc_cannon_type(self.rng, ship_type, role),
-                quality=quality,
-            )
+        ship = TrafficShip(
+            name=name,
+            role=role,
+            ship_type=ship_type,
+            x=x,
+            y=y,
+            heading=heading,
+            destination=destination.name,
+            hull=ship_hull,
+            max_hull=ship_hull,
+            wander=self.rng.random() * math.tau,
+            faction=ship_faction,
+            player_attitude=attitude.lower(),
+            hostile_to_player=(attitude == "HOSTILE"),
+            cannon_type=roll_npc_cannon_type(self.rng, ship_type, role),
+            quality=quality,
         )
+        if role == "merchant":
+            ship.route_kind = "merchant"
+            self.build_merchant_route(ship, destination)
+        elif role == "naval patrol":
+            ship.route_kind = "naval patrol"
+            self.build_naval_patrol_route(ship, destination)
+        self.traffic_ships.append(ship)
         self.traffic_serial += 1
         return True
 
 
     def organise_npc_fleets(self):
         """Occasionally bind nearby ships into named, persistent NPC squadrons."""
-        # A few ships sail alone; others form small named squadrons.
         for role in ("merchant", "naval patrol"):
             unassigned = [s for s in self.traffic_ships if s.hull > 0 and s.role == role and not s.fleet_id]
             while len(unassigned) >= 2:
                 leader = unassigned.pop(0)
                 same_flag = [ship for ship in unassigned if getattr(ship, "faction", "") == getattr(leader, "faction", "")]
-                if self.rng.random() > (0.82 if role == "naval patrol" else 0.68):
+                if self.rng.random() > (0.76 if role == "naval patrol" else 0.58):
                     continue
                 nearby = sorted(same_flag, key=lambda s: math.hypot(s.x-leader.x, s.y-leader.y))
-                if not nearby or math.hypot(nearby[0].x-leader.x, nearby[0].y-leader.y) > 980:
+                if not nearby or math.hypot(nearby[0].x-leader.x, nearby[0].y-leader.y) > 1180:
                     continue
                 wing = [nearby[0]]
                 unassigned.remove(nearby[0])
-                if self.rng.random() < 0.38:
+                maximum_wing = 3 if role == "naval patrol" else 2
+                while len(wing) < maximum_wing and self.rng.random() < 0.46:
                     remaining_same_flag = [ship for ship in unassigned if getattr(ship, "faction", "") == getattr(leader, "faction", "")]
-                    if remaining_same_flag:
-                        extra = min(remaining_same_flag, key=lambda s: math.hypot(s.x-leader.x, s.y-leader.y))
-                        if math.hypot(extra.x-leader.x, extra.y-leader.y) < 1250:
-                            wing.append(extra); unassigned.remove(extra)
+                    if not remaining_same_flag:
+                        break
+                    extra = min(remaining_same_flag, key=lambda s: math.hypot(s.x-leader.x, s.y-leader.y))
+                    if math.hypot(extra.x-leader.x, extra.y-leader.y) > 1480:
+                        break
+                    wing.append(extra)
+                    unassigned.remove(extra)
                 fid = f"{role.replace(' ','-')}-{leader.name.replace(' ','-')}"
                 commander = self.rng.choice(ADMIRAL_NAMES[role])
                 members = [leader] + wing
-                self.commander_fleet_state(fid, commander, role, len(members))
+                state = self.commander_fleet_state(fid, commander, role, len(members))
                 self.ensure_commander_record(commander, role)
                 for slot, member in enumerate(members):
                     member.fleet_id, member.commander_name = fid, commander
                     member.formation_slot = slot
                     member.fleet_size = len(members)
                     member.fleet_morale = 1.0
+                    member.route_kind = leader.route_kind
+                    member.route_plan = [dict(stop) for stop in leader.route_plan]
+                    member.route_index = leader.route_index
+                    member.destination = leader.destination
+                if state is not None and leader.route_plan:
+                    state["route_origin"] = str(leader.route_plan[0].get("port", ""))
+                    state["route_kind"] = leader.route_kind
+                    state["route_plan"] = [dict(stop) for stop in leader.route_plan]
         # Pirate bands form around a nearby uncommitted captain.
         free = [p for p in self.pirates if not p.dead and not p.objective_target and not p.fleet_id]
         while len(free) >= 2:
@@ -775,73 +791,96 @@ class TrafficMixin:
         for ship in self.traffic_ships:
             if ship.hull <= 0:
                 continue
-            destination = self.ports_by_name.get(ship.destination)
-            if destination is None:
-                destination = self.choose_traffic_destination()
-                if destination is None:
-                    continue
-                ship.destination = destination.name
+            self.ensure_traffic_route(ship)
+            combat_target = None if ship.retreating else self._combat_target_for_traffic(ship)
 
-            if getattr(ship, "port_dwell", 0.0) > 0.0 and getattr(ship, "berth_port", "") and not self.docked_port:
+            if ship.port_queue_wait > 0.0 and combat_target is None and not ship.retreating:
+                target_x, target_y, target_port = self.traffic_route_stop(ship)
+                if target_port is not None:
+                    ship.x, ship.y = self.harbour_holding_position(target_port, ship)
+                    ship.vx = ship.vy = 0.0
+                    ship.heading = target_port.exit_heading
+                ship.port_queue_wait = max(0.0, ship.port_queue_wait - dt)
+                if ship.port_queue_wait > 0.0:
+                    continue
+
+            if ship.route_wait > 0.0 and combat_target is None and not ship.retreating:
+                ship.route_wait = max(0.0, ship.route_wait - dt)
+                ship.vx *= math.exp(-1.1 * dt)
+                ship.vy *= math.exp(-1.1 * dt)
+                if ship.route_wait > 0.0:
+                    continue
+                self.advance_traffic_route(ship)
+
+            if ship.port_dwell > 0.0 and ship.berth_port and combat_target is None and not ship.retreating:
                 player_distance = math.hypot(ship.x - self.ship_x, ship.y - self.ship_y)
-                if player_distance < 360.0:
+                if player_distance < 360.0 and not self.docked_port:
                     ship.port_dwell = 0.0
+                else:
+                    berth = self.ports_by_name.get(ship.berth_port)
+                    if berth is not None:
+                        ship.port_dwell = max(0.0, ship.port_dwell - dt)
+                        ship.x, ship.y = self.harbour_berth_position(berth, ship.berth_slot)
+                        ship.vx = ship.vy = 0.0
+                        ship.heading = berth.exit_heading
+                        if ship.port_dwell > 0.0:
+                            continue
+                    current_port = self.ports_by_name.get(ship.berth_port)
                     ship.berth_port = ""
                     ship.berth_slot = -1
-                    destination = self.choose_traffic_destination(ship.destination)
-                    if destination is not None:
-                        ship.destination = destination.name
-
-            combat_target = None if ship.retreating else self._combat_target_for_traffic(ship)
-            # Merchantmen and patrols can spend a little time alongside. This
-            # creates a visible multi-ship anchorage rather than passing through
-            # every port without stopping. Combat immediately breaks the berth.
-            if getattr(ship, "port_dwell", 0.0) > 0.0 and getattr(ship, "berth_port", "") and combat_target is None and not ship.retreating:
-                berth = self.ports_by_name.get(ship.berth_port)
-                if berth is not None:
-                    ship.port_dwell = max(0.0, ship.port_dwell - dt)
-                    ship.x, ship.y = self.harbour_berth_position(berth, ship.berth_slot)
-                    ship.vx = ship.vy = 0.0
-                    ship.heading = berth.exit_heading
-                    if ship.port_dwell > 0.0:
-                        continue
-                ship.berth_port = ""
-                ship.berth_slot = -1
-                destination = self.choose_traffic_destination(ship.destination)
-                if destination is not None:
-                    ship.destination = destination.name
-            elif getattr(ship, "berth_port", "") and (combat_target is not None or ship.retreating):
-                occupied_berths.get(ship.berth_port, set()).discard(getattr(ship, "berth_slot", -1))
+                    if current_port is not None:
+                        self.advance_traffic_route(ship, current_port)
+            elif ship.berth_port and (combat_target is not None or ship.retreating):
+                occupied_berths.get(ship.berth_port, set()).discard(ship.berth_slot)
                 ship.berth_port = ""
                 ship.berth_slot = -1
                 ship.port_dwell = 0.0
+                ship.port_queue_wait = 0.0
 
-            dx = destination.x - ship.x
-            dy = destination.y - ship.y
+            target_x, target_y, target_port = self.traffic_route_stop(ship)
+            if target_port is None and not ship.route_plan:
+                destination = self.ports_by_name.get(ship.destination)
+                if destination is None:
+                    destination = self.choose_traffic_destination()
+                    if destination is None:
+                        continue
+                    ship.destination = destination.name
+                target_x, target_y, target_port = destination.x, destination.y, destination
+
+            dx = target_x - ship.x
+            dy = target_y - ship.y
             distance = math.hypot(dx, dy)
-            if combat_target is None and not ship.retreating and distance < 205.0:
-                used = occupied_berths.setdefault(destination.name, set())
+
+            if combat_target is None and not ship.retreating and target_port is not None and distance < 205.0:
+                used = occupied_berths.setdefault(target_port.name, set())
                 available = [slot for slot in range(PORT_BERTH_COUNT) if slot not in used]
                 if available:
                     slot = min(available, key=lambda value: abs(value - PORT_BERTH_CENTER_SLOT) + self.rng.random() * 0.2)
                     used.add(slot)
-                    ship.berth_port = destination.name
+                    ship.berth_port = target_port.name
                     ship.berth_slot = slot
-                    ship.port_dwell = self.rng.uniform(17.0, 36.0)
-                    ship.x, ship.y = self.harbour_berth_position(destination, slot)
+                    ship.port_dwell = self.traffic_port_dwell(ship)
+                    if ship.fleet_id:
+                        ship.port_dwell += min(12.0, max(0, ship.fleet_size - 1) * 3.0)
+                    self.traffic_port_call_started(ship, target_port)
+                    ship.x, ship.y = self.harbour_berth_position(target_port, slot)
                     ship.vx = ship.vy = 0.0
-                    ship.heading = destination.exit_heading
+                    ship.heading = target_port.exit_heading
                     continue
-                # All berths are occupied: choose another harbour rather than
-                # crowding vessels into the same water.
-                destination = self.choose_traffic_destination(ship.destination)
-                if destination is not None:
-                    ship.destination = destination.name
-                    dx = destination.x - ship.x
-                    dy = destination.y - ship.y
-                    distance = max(1.0, math.hypot(dx, dy))
+                ship.x, ship.y = self.harbour_holding_position(target_port, ship)
+                ship.vx = ship.vy = 0.0
+                ship.heading = target_port.exit_heading
+                ship.port_queue_wait = self.rng.uniform(4.0, 7.5)
+                continue
 
-            navigation_target = (destination.x, destination.y)
+            if (combat_target is None and not ship.retreating and target_port is None
+                    and ship.route_kind == "naval patrol" and distance < 145.0):
+                ship.x, ship.y = target_x, target_y
+                ship.vx = ship.vy = 0.0
+                ship.route_wait = self.rng.uniform(7.0, 13.0)
+                continue
+
+            navigation_target = (target_x, target_y)
             if ship.retreating:
                 desired = ship.heading
             elif combat_target is not None:
@@ -852,18 +891,16 @@ class TrafficMixin:
                 battle_bearing = math.degrees(math.atan2(battle_dy, battle_dx))
                 desired = self._broadside_course(battle_bearing, ship.heading, battle_distance)
             else:
-                if distance < 165.0:
-                    destination = self.choose_traffic_destination(ship.destination)
-                    if destination is not None:
-                        ship.destination = destination.name
-                        dx = destination.x - ship.x
-                        dy = destination.y - ship.y
-                        distance = max(1.0, math.hypot(dx, dy))
                 desired = math.degrees(math.atan2(dy, dx))
                 point = self.fleet_formation_point(ship)
                 if point and not ship.retreating:
-                    navigation_target = point
-                    desired = math.degrees(math.atan2(point[1]-ship.y, point[0]-ship.x))
+                    members = self.fleet_members(ship)
+                    leader = min(members, key=lambda member: getattr(member, "formation_slot", 0))
+                    leader_at_port = bool(getattr(leader, "berth_port", "") and getattr(leader, "port_dwell", 0.0) > 0.0)
+                    if not leader_at_port:
+                        navigation_target = point
+                        desired = math.degrees(math.atan2(point[1] - ship.y, point[0] - ship.x))
+
             ship_clearance_radius = SHIP_COLLISION_RADII.get(ship.ship_type, 32.0)
             if combat_target is None and not ship.retreating:
                 route_distance = math.hypot(navigation_target[0] - ship.x, navigation_target[1] - ship.y)

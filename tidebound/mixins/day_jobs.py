@@ -28,6 +28,45 @@ class DayJobsMixin:
     def day_job_expiry(self):
         return self.world_time + self.rng.uniform(180.0, 360.0)
 
+    def day_job_route_distance(self, job):
+        source = self.ports_by_name.get(job.source)
+        destination = self.ports_by_name.get(job.destination)
+        if source is None or destination is None:
+            return 0.0
+        if job.target_x is not None and job.target_y is not None:
+            return math.hypot(job.target_x - source.x, job.target_y - source.y) + math.hypot(destination.x - job.target_x, destination.y - job.target_y)
+        return math.hypot(destination.x - source.x, destination.y - source.y)
+
+    def day_job_time_limit(self, job):
+        distance = self.day_job_route_distance(job)
+        stats = self.player_ship_stats()
+        top_speed = max(70.0, float(stats.get("speed", 190.0)))
+        expected_speed = max(55.0, top_speed * 0.43)
+        sailing_time = distance / expected_speed
+        if getattr(job, "express", False) and job.kind in {"cargo", "letter", "passenger", "smuggling"}:
+            return max(45.0, sailing_time * 1.28 + 12.0)
+        return max(75.0, sailing_time * 2.05 + 35.0)
+
+    def day_job_clock(self, seconds):
+        seconds = max(0, int(math.ceil(seconds)))
+        minutes = seconds // 60
+        hours, minutes = divmod(minutes, 60)
+        if hours:
+            return f"{hours}h {minutes:02d}m"
+        return f"{max(1, minutes)}m"
+
+    def update_active_day_job_deadlines(self):
+        expired = [job for job in self.active_day_jobs if float(getattr(job, "deadline_at", 0.0) or 0.0) > 0.0 and self.world_time >= job.deadline_at]
+        if not expired:
+            return
+        expired_ids = {job.job_id for job in expired}
+        self.active_day_jobs = [job for job in self.active_day_jobs if job.job_id not in expired_ids]
+        for job in expired:
+            if job.target_event_id:
+                self.pirates = [pirate for pirate in self.pirates if getattr(pirate, "event_id", "") != job.target_event_id]
+            self.add_journal(f"Failed day work: {job.title}. The agreed delivery time was missed.")
+            self.toast_message(f"CONTRACT EXPIRED: {job.title}. No payment was made.", 6.0)
+
     def make_day_job(self, source_name, kind=None, exclude_destinations=None):
         excluded = set(exclude_destinations or ())
         destinations = [
@@ -201,6 +240,12 @@ class DayJobsMixin:
             payload = contraband
             objective = f"Carry the sealed {contraband} to {destination.name} without allowing the harbour watch to discover it."
 
+        express = kind in {"cargo", "letter", "passenger", "smuggling"} and self.rng.random() < 0.34
+        distance_factor = 0.84 + min(1.0, distance / 9000.0) * 0.52
+        reward = round(reward * distance_factor * (1.32 if express else 1.0))
+        if express:
+            offer_text += " The client stresses that this is an express passage; the higher fee is for a direct voyage without unnecessary calls."
+
         job = DayJob(
             job_id=f"day_job_{serial}",
             kind=kind,
@@ -218,6 +263,7 @@ class DayJobsMixin:
             target_name=target_name,
             target_event_id=target_event_id,
             inspection_chance=inspection_chance,
+            express=express,
         )
         return job
 
@@ -457,8 +503,11 @@ class DayJobsMixin:
                 job.stage = job.kind
             else:
                 job.stage = "deliver"
+            job.deadline_at = self.world_time + self.day_job_time_limit(job)
             self.active_day_jobs.append(job)
-            self.add_journal(f"Accepted day work: {job.title}. {job.objective}")
+            deadline_label = self.day_job_clock(job.deadline_at - self.world_time)
+            urgency = " Express deadline" if job.express else " Deadline"
+            self.add_journal(f"Accepted day work: {job.title}. {job.objective}{urgency}: {deadline_label}.")
         selected_ids = {job.job_id for job in selected}
         self.day_job_offers[self.docked_port] = [job for job in offers if job.job_id not in selected_ids]
         titles = ", ".join(job.title for job in selected[:3])
@@ -627,21 +676,27 @@ class DayJobsMixin:
     def day_job_hud_texts(self):
         lines = []
         for job in self.active_day_jobs[:3]:
+            remaining = max(0.0, float(getattr(job, "deadline_at", 0.0) or 0.0) - self.world_time)
+            deadline = self.day_job_clock(remaining) if job.deadline_at > 0.0 else ""
             if job.kind == "rescue" and job.stage == "rescue":
-                lines.append(f"RESCUE: FIND SURVIVORS → {job.destination.upper()}")
+                label = f"RESCUE: FIND SURVIVORS → {job.destination.upper()}"
             elif job.kind == "bounty" and job.stage == "hunt":
-                lines.append(f"BOUNTY: {job.target_name.upper()}  |  {job.reward}g")
+                label = f"BOUNTY: {job.target_name.upper()}  |  {job.reward}g"
             elif job.kind == "survey" and job.stage == "survey":
-                lines.append(f"SURVEY: {job.target_name.upper()}  |  PRESS R NEARBY")
+                label = f"SURVEY: {job.target_name.upper()}  |  PRESS R NEARBY"
             elif job.kind == "salvage" and job.stage == "salvage":
-                lines.append(f"SALVAGE: {job.target_name.upper()}  |  PRESS R NEARBY")
+                label = f"SALVAGE: {job.target_name.upper()}  |  PRESS R NEARBY"
             else:
                 kind = {
                     "cargo": "CARGO", "letter": "LETTER", "passenger": "PASSENGER",
                     "rescue": "RESCUED CREW", "smuggling": "SMUGGLING",
                     "survey": "SURVEY CHART", "salvage": "SALVAGE CASE",
                 }.get(job.kind, "DELIVERY")
-                lines.append(f"{kind} → {job.destination.upper()}  |  {job.reward}g")
+                label = f"{kind} → {job.destination.upper()}  |  {job.reward}g"
+            if deadline:
+                urgency = "EXPRESS · " if job.express else ""
+                label += f"  |  {urgency}{deadline} LEFT"
+            lines.append(label)
         if len(self.active_day_jobs) > 3:
             lines.append(f"...and {len(self.active_day_jobs) - 3} more active jobs")
         return lines
