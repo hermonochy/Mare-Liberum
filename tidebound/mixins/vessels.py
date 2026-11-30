@@ -344,11 +344,15 @@ class VesselsMixin:
         relic_value = len(self.relics) * 350
         return int(self.gold + flagship_value + escort_value * 0.65 + upgrade_value + relic_value)
 
+    def player_combat_rating(self):
+        recorded_kills = max(0, int(getattr(self, "combat_kills", 0)))
+        fleet_power = float(self.player_fleet_power()) if hasattr(self, "player_fleet_power") else 1.0
+        return round(recorded_kills * 2.5 + fleet_power * 7.5, 1)
+
     def pirate_attraction(self):
         wealth = self.estimated_player_wealth()
-        fleet_power = float(self.player_fleet_power()) if hasattr(self, "player_fleet_power") else 1.0
         wealth_pressure = max(0.0, wealth - 175.0) / 312.5
-        deterrence = max(0.0, fleet_power - 2.0) * 9.0
+        deterrence = self.player_combat_rating() * 0.55
         return max(0.0, wealth_pressure - deterrence)
 
     def pirate_reinforcement_interval(self):
@@ -419,8 +423,9 @@ class VesselsMixin:
             spawned += 1
         if spawned:
             wealth = self.estimated_player_wealth()
+            rating = self.player_combat_rating()
             self.toast_message(
-                f"{spawned} pirate sail{'s' if spawned != 1 else ''} spotted. Your growing fortune ({wealth:,} gold in assets) is attracting attention!",
+                f"{spawned} pirate sail{'s' if spawned != 1 else ''} spotted. Your fortune ({wealth:,} gold in assets) has drawn their attention despite a combat rating of {rating:.0f}.",
                 3.8,
             )
         return spawned
@@ -947,6 +952,7 @@ class VesselsMixin:
                         self.record_ship_damage_mark(traffic_hit, ball.x, ball.y)
                         self.spawn_cannon_impact(ball.x, ball.y, "ship")
                         if traffic_hit.hull <= 0:
+                            self.combat_kills = max(0, int(getattr(self, "combat_kills", 0))) + 1
                             self.record_player_sunk_npc(traffic_hit)
                             self.record_commander_ship_loss(traffic_hit, "the player's guns")
                             self.start_ship_sinking(traffic_hit, "the player's guns")

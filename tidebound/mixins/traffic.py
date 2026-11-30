@@ -56,7 +56,7 @@ class TrafficMixin:
 
 
     def spawn_traffic_ship(self):
-        if len(self.traffic_ships) >= 18:
+        if len(self.traffic_ships) >= 44:
             return False
         roles = list(TRAFFIC_ROLES)
         weights = self.trade_traffic_role_weights() if hasattr(self, "trade_traffic_role_weights") else [42, 23, 14, 15, 6]
@@ -139,7 +139,7 @@ class TrafficMixin:
             while len(unassigned) >= 2:
                 leader = unassigned.pop(0)
                 same_flag = [ship for ship in unassigned if getattr(ship, "faction", "") == getattr(leader, "faction", "")]
-                if self.rng.random() > (0.68 if role == "naval patrol" else 0.48):
+                if self.rng.random() > (0.82 if role == "naval patrol" else 0.68):
                     continue
                 nearby = sorted(same_flag, key=lambda s: math.hypot(s.x-leader.x, s.y-leader.y))
                 if not nearby or math.hypot(nearby[0].x-leader.x, nearby[0].y-leader.y) > 980:
@@ -758,7 +758,7 @@ class TrafficMixin:
         self.traffic_spawn_timer -= dt
         if self.traffic_spawn_timer <= 0.0:
             self.spawn_traffic_ship()
-            self.traffic_spawn_timer = self.rng.uniform(22.0, 36.0)
+            self.traffic_spawn_timer = self.rng.uniform(10.0, 17.0)
 
         occupied_berths = {}
         if self.docked_port:

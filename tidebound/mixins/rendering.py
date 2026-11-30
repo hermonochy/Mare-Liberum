@@ -1078,6 +1078,9 @@ class RenderingMixin:
             speed_label_color = (255, 221, 166)
         speed_label = fit_text_surface(self.tiny_font, speed_label_text, speed_label_color, panel.width - 32, 18)
         self.screen.blit(speed_label, (panel.x + 16, panel.y + 218))
+        combat_rating = self.player_combat_rating()
+        combat_label = fit_text_surface(self.tiny_font, f"COMBAT RATING: {combat_rating:.0f}  ·  Vessels sunk: {int(getattr(self, 'combat_kills', 0))}", (245, 207, 145), panel.width - 32, 18)
+        self.screen.blit(combat_label, (panel.x + 16, panel.y + 241))
         for button_index, (multiplier, button) in enumerate(self.simulation_speed_buttons(), start=1):
             selected = multiplier == self.simulation_speed
             pygame.draw.rect(self.screen, (150, 99, 49) if selected else (68, 48, 33), button, border_radius=4)

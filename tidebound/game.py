@@ -203,6 +203,7 @@ class Game(
             self.ship_name_input = ""
             self.shipyard_tabs = list(SHIPYARD_TABS)
             self.gold = STARTING_GOLD
+            self.combat_kills = 0
             self.cannon_held = {-1: False, 1: False}
             self.cannon_first_volley_fired = {-1: False, 1: False}
             self.cannon_battery_timers = {-1: [], 1: []}

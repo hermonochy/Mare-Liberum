@@ -122,6 +122,7 @@ class SaveLoadMixin:
             "saved_at": timestamp,
             "captain": {
                 "gold": self.gold,
+                "combat_kills": int(getattr(self, "combat_kills", 0)),
                 "journal": list(self.journal),
                 "relics": list(self.relics),
                 "unique_items": list(getattr(self, "unique_items", [])),
@@ -272,6 +273,7 @@ class SaveLoadMixin:
         self.ship_heading = float(port.exit_heading)
         self.ship_vx = self.ship_vy = 0.0
         self.gold = max(0, int(captain.get("gold", 0)))
+        self.combat_kills = max(0, int(captain.get("combat_kills", 0)))
         self.journal = list(captain.get("journal", []))[-24:]
         self.relics = list(captain.get("relics", []))
         self.unique_items = list(captain.get("unique_items", []))

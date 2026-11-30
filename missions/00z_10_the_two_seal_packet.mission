@@ -23,9 +23,6 @@ mission "The Two-Seal Packet"
                 `"I didn't take command of a ship to carry other people's paperwork."`
                     decline
         log "Accepted the two-seal shipping register run from Havana to Port de Lune via Santa Isabela."
-    on depart
-        conversation
-            `Ward lays the chart open beside the helm. "The route is Santa Isabela first, then Port de Lune. The chart will mark the next call. Don't be tempted to sail straight for the final port; the second seal is part of the job, and the factor won't pay for half a delivery."`
     on waypoint_1
         conversation
             `At Santa Isabela, the harbour clerk compares the duplicate register with the original, checks the figures and presses the port seal into the red wax. "There. The copy is witnessed. The factor at Port de Lune can now release the account without disputing where it came from."`

@@ -31,7 +31,7 @@ mission "A Captain's Own"
     on complete
         conversation
             `Ward settles the agreed two hundred gold into your hand. "As promised. You've carried a parcel, a passenger and a packet, and brought every one of them to the right place. That's honest work, and there's no shame in making a living by it."`
-            `He takes a moment to look over the Wayward Gull. "You're a different captain from the one I met in Port Royal. You know how she answers the helm now. You know what a harbour can offer, and what it will ask of you. The rest you'll learn by choosing your own voyages."`
+            `He takes a moment to look over the Wayward Gull. "You're a different captain from the one I met here a few weeks ago. You know how she answers the helm now. You know what a harbour can offer, and what it will ask of you. The rest you'll learn by choosing your own voyages."`
             `"One last thing before I go. Harbourmaster Briggs has been asking after a cartographer named Isabel Crowe. I told him I'd bring back a captain worth talking to. If you want a larger commission, ask him. I expect he has more to offer than another parcel of brass fittings."`
             `Ward offers his hand. "The Gull is yours, captain. Make something of her."`
         set ward_intro_jobs_done true
