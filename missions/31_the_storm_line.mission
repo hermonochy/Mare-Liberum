@@ -1,56 +1,54 @@
 mission "The Storm Line"
-    category "main"
     name "The Storm Line"
-    description "Defeat the five ships holding the storm line and get the last relief convoy through before the weather breaks."
+    description "Break the five warships at the Storm Line, then return to Last Light to meet the free captains."
     source "Saint's Refuge"
     destination "Last Light"
-    reward 1980
+    reward 1250
     objective kills 5
     battlefield "The Storm Line" 18215.7 8520.2
-    enemy_faction "Merchant League"
-    enemy "The Storm Line"
-    enemy "The Gale Warden"
-    enemy "The Company Gale"
-    enemy "The Outer Toll"
-    enemy "The Black Rain"
-    speaker offer "Commodore Anne Bonny"
-    speaker visit "Commodore Anne Bonny"
-    speaker complete "Commodore Anne Bonny"
-    offer_expression "mission('A Harbour for the Hunted') == 'done'"
+    enemy "The Storm Line Guard 1"
+    enemy "The Storm Line Guard 2"
+    enemy "The Storm Line Guard 3"
+    enemy "The Storm Line Guard 4"
+    enemy "The Storm Line Guard 5"
+    speaker offer "Harbourmaster"
+    speaker visit "Harbourmaster"
+    speaker complete "Harbourmaster"
+    to offer
+        has "A Harbour for the Hunted: done"
+        expression since_mission('a_harbour_for_the_hunted') >= 120
     on offer
         conversation
-`A fleet of hired ships is stationed along the Storm Line, blocking the only deep passage to Last Light. The convoy behind you carries oil, rope and medicine for the outer harbours. The storm is already building, and if the ships are forced to anchor in the open water they will be scattered across the reefs. Bonny has gathered every available free captain for one attempt to break the line.`
-`The enemy ships have no national colours, but their gun crews wear Company badges. Their commander claims he is protecting the convoy from pirates. The fleet is actually charging each vessel a passage fee and refusing entry to any harbour that does not sign Rook’s contract. Bonny wants the line broken before the wind shifts.`
+            `Five Company warships patrol the storm line, screening the Meridian Star. Their captains have been told that breaking the screen will leave the outer islands open to pirates.`
+            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
+            `The deserters have given you the patrol schedule. If the screen is broken, Ashcombe must choose between retreating and defending his repair base. The crews are not all committed to his politics; most believe they are preventing the return of Vane and the wreckers.`
+            `The harbourmaster lowers their voice. "I have told you what the work is. The reason for it is a different matter."`
             choice
-                `Accept surrender from any ship that turns its guns away from the convoy.`
-                    set storm_line_prisoners surrender
-                    adjust_relation "Independent" 5
-                    accept
-                `Destroy the centre ship before it can order the line to close.`
-                    set storm_line_prisoners destroy
-                    adjust_relation "Merchant League" -5
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`The enemy ships have no national colours, but their gun crews wear Company badges. Their commander claims he is protecting the convoy from pirates. The fleet is actually charging each vessel a passage fee and refusing entry to any harbour that does not sign Rook’s contract. Bonny wants the line broken before the wind shifts.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"Let us see where this trail leads. I am in."`
+                    goto accept_job
+                `"You are choosing your words carefully. Why?"`
+                    goto more_details
+                `"I cannot spare the risk or the men."`
+                    goto decline_job
+            label more_details
+                `The harbourmaster leans closer. "This is the largest fleet you have faced. Use your escorts and keep the wind on your quarter. The Company captains have been ordered to hold the line, but if they withdraw, let them. Our quarrel is with Ashcombe's authority, not with every sailor wearing his colours."`
+                choice
+                    `"Then I will see it done. No more delays."`
+                        goto accept_job
+                    `"I will not be persuaded. Farewell."`
+                        goto decline_job
+            label accept_job
+                `The deserters mark the route in chalk. “They believe the storm will hide them. Let the weather hide us instead.”`
+                accept
+            label decline_job
+                `The harbourmaster draws a neat line through the posting. "I will not press you, captain. The offer can stand until another ship takes it."`
+                close
     on accept
-        conversation
-`You agree to help Commodore Anne Bonny with The Storm Line. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The Storm Line. Defeat the five ships holding the storm line and get the last relief convoy through before the weather breaks."
+        log "Accepted The Storm Line. Break the five warships at the Storm Line, then return to Last Light to meet the free captains."
     on visit
         conversation
-`Five enemy vessels hold a staggered formation across the channel. The lead ship carries a heavy bow chaser; the two flankers are fast enough to turn in the storm. Bonny’s squadron will draw the outer ships away while you strike the centre. A convoy master signals that one of his cargo ships has lost its steering and is drifting towards the reef.`
-`The wind rises and the rain closes the horizon. One of the hired captains begins to withdraw, but the flagship fires on it to keep the line intact. The crew has been ordered to fight even if the convoy is lost. A captured signalman says the men were promised a share of the passage fees, not told that they would be made responsible for the wrecks.`
+            `The patrol line breaks and several Company ships withdraw under flag of truce. Ashcombe abandons his repair base and flees west with the Meridian Star, while the remaining crews ask for terms.`
     on complete
         conversation
-`The Storm Line breaks. The convoy reaches Last Light, and the five hired ships are disabled or captured. Bonny orders the captured crews to be given water and shelter. She says a free fleet that treats every defeated sailor as an enemy will never be trusted by the ports it claims to defend.`
-`The storm has exposed the weakness of Rook’s fleet: it can hold a line only while every captain believes there is money on the other side. The next battle will be larger, but the question remains the same: what will happen to the crews after the guns fall silent?`
-        log "Completed The Storm Line. Received 1980 gold. Defeat the five ships holding the storm line and get the last relief convoy through before the weather breaks."
+            `The free captains have one last chance to stop him before he reaches the old Caribbean, where the councils fear he will try to force a settlement before the charter can be reviewed.`
+        log "Completed The Storm Line. Received 1250 gold. The free captains have one last chance to stop him before he reaches the old Caribbean."

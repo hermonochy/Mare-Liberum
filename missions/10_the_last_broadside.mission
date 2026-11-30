@@ -1,65 +1,54 @@
 mission "The Last Broadside"
-    category "main"
     name "The Last Broadside"
-    description "Fight Vane’s flagship at Dead Man’s Cay and decide what should become of the captain whose war has put the islands at risk."
-    source "Port Azure"
+    description "Sail to Dead Man's Cay, sink the four ships guarding Vane's flagship, then return to Tortuga to join the free captains."
     destination "Tortuga"
-    reward 2200
+    source "Port Azure"
+    reward 1100
     objective kills 4
     battlefield "Dead Man's Cay" 2035.1 2786.5
     enemy "The King's Ruin Guard"
     enemy "The Iron Duchess"
     enemy "The Gallows Jack"
     enemy "The Vulture"
-    speaker offer "Captain Vane"
-    speaker visit "Captain Vane"
-    speaker complete "Captain Vane"
-    offer_expression "mission('The Black Fleet Rises') == 'done'"
+    speaker offer "Commodore Anne Bonny"
+    speaker visit "Commodore Anne Bonny"
+    speaker complete "Commodore Anne Bonny"
+    to offer
+        has "The Black Fleet Rises: done"
+        expression since_mission('the_black_fleet_rises') >= 150
     on offer
         conversation
-`Vane has sent a challenge to every harbour that opposed him. His flagship waits at Dead Man’s Cay beneath a torn black standard, with three escorts and the half-built frigate plans nailed to the quarterdeck. He says he will surrender the trade lanes only to the captain who can defeat him in open water. Bonny calls it theatre; Danforth calls it a chance to end the raids before Rook can turn them into a war.`
-`The flagship is heavily armed and has a false merchant stern. Vane’s crew includes pressed sailors, convicted wreckers, and men who joined because there was no other work. If you take the ship, you will have to keep its crew alive long enough to separate those who followed orders from those who made them. Vane asks for no quarter, but does not threaten to sink the harbour if he loses.`
+            `Port Azure is awake before dawn. Lanterns burn along the quay, and the harbour is full of ships flying every colour except Vane's black. Bonny waits beside a chart covered in chalk marks.`
+            `"The fleet is at Dead Man's Cay. Vane's flagship is called the King's Ruin. Four named escorts guard the mouth of the lagoon; their positions are marked on this chart. Sink them, then return to Tortuga. The free captains will be waiting there."`
+            `Bonny points out the ships assigned to your line: her corvette Bonny's Resolve, the frigate The Resolute, the brig The Fortune, and the brigantine The Free Wind. They will fight beside you and concentrate on the four marked escorts. Your task is to keep the formation moving and make sure no enemy ship slips past to reach the flagship's guns.`
             choice
-                `Take Vane alive. A trial should hear why he fought and who paid him.`
-                    set vane_spared true
-                    adjust_relation "Independent" 5
-                    accept
-                `Let the sea take him; the islands cannot risk another return.`
-                    set vane_spared false
-                    adjust_relation "Pirate Brotherhood" -4
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`The flagship is heavily armed and has a false merchant stern. Vane’s crew includes pressed sailors, convicted wreckers, and men who joined because there was no other work. If you take the ship, you will have to keep its crew alive long enough to separate those who followed orders from those who made them. Vane asks for no quarter, but does not threaten to sink the harbour if he loses.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"I'll take the outer line and break the escorts."`
+                    goto accept_job
+                `"What do we know about the King's Ruin?"`
+                    goto details
+                `"I will not sail into a trap."`
+                    goto decline_job
+            label details
+                `Bonny points to a sketch of a tall, dark-hulled ship. "Three decks of guns, a reinforced bow, and more sail than sense. You will not face its screen alone: the Resolute can take the heavier fire, while the Fortune and Free Wind can turn on a ship that tries to break away. We need its escorts scattered first. Keep your ship moving, use the wind, and bring your broadsides to bear only when you have a clean shot."`
+                choice
+                    `"Then I'll clear the escorts. For the free captains!"`
+                        goto accept_job
+                    `"I will leave this to the fleet."`
+                        goto decline_job
+            label accept_job
+                `Bonny raises her pistol toward the sunrise. "Make sail, captain. Today we take the sea back."`
+                accept
+            label decline_job
+                `Bonny lowers her pistol. "Then stay clear of the lagoon. There may not be room for a neutral ship once the guns begin."`
+                close
     on accept
-        conversation
-`You agree to help Captain Vane with The Last Broadside. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The Last Broadside. Fight Vane’s flagship at Dead Man’s Cay and decide what should become of the captain whose war has put the islands at risk."
+        log "The final assault has begun. Sink four pirate ships guarding the King's Ruin at Dead Man's Cay."
     on visit
         conversation
-`The battle begins when Vane fires across the channel, aiming at the waterline of your support ships. His escorts try to hold you in the shoals while the flagship turns for a raking broadside. The sea is scattered with broken spars from earlier fights. Bonny’s squadron and Danforth’s patrol have both arrived, but neither commander wants the other to dictate the surrender terms.`
-`When the flagship’s mainmast falls, Vane orders his remaining gunners to fire into the water rather than strike their colours. A young lieutenant refuses and throws the powder keys overboard. Vane is wounded and taken alive if you choose to board; otherwise his ship founders in the channel and he disappears below the waves. Rook’s name is found on the commission that paid for the vessel.`
+            `You return to Tortuga as the free captains gather along the quay. The lagoon is open, Vane's escort is scattered, and Commodore Bonny is waiting to discuss what comes next.`
     on complete
         conversation
-`The flagship is defeated. The convoy lanes open again, but the question of who will govern them has only become harder. Bonny wants the ports to write their own code; Danforth wants a shared patrol compact under naval command. Both ask you to carry their proposal to the next harbour, and both admit that neither can protect the islands alone.`
-`Vane’s defeat does not end the conflict. His men have been paid by a private company, and the Crown’s patrols were cut back while the Company grew richer. A captain can win a broadside, but cannot command a peaceful sea by force. The next decision belongs to you.`
-            choice
-                `Vane will stand trial and answer for his crews.`
-                    set vane_spared true
-                    set vane_fate trial
-                    adjust_relation "Independent" 3
-                    close
-                `Vane will not be given another chance to gather a fleet.`
-                    set vane_spared false
-                    set vane_fate lost
-                    adjust_relation "Pirate Brotherhood" -3
-                    close
-        log "Completed The Last Broadside. Received 2200 gold. Fight Vane’s flagship at Dead Man’s Cay and decide what should become of the captain whose war has put the islands at risk."
+            `The last escort breaks apart in a cloud of smoke and splintered timbers. Across the water, the free captains close around the lagoon. A deep boom rolls over the sea as Vane's flagship fires its first broadside, then turns away into the haze.`
+            `Bonny watches the black sails disappear beyond the reef. "He has lost his screen and his safe anchorage. He will run for open water now, and every port will be watching for him."`
+            `She gives you a hard, proud smile. "The captains are gathering at Tortuga. Come there when the guns are silent. We will decide what kind of freedom we have won."`
+        log "Destroyed the escort guarding the King's Ruin. Vane's flagship has fled, and the free captains are gathering at Tortuga."

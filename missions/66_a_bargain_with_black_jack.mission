@@ -1,52 +1,39 @@
 mission "A Bargain with Black Jack"
-    category "main"
     name "A Bargain with Black Jack"
-    description "Negotiate with a pirate captain who knows Rook’s final plan, then decide what his testimony is worth."
-    source "Port Royal"
-    destination "Wreckers' Moon"
-    reward 1180
-    objective kills 1
-    battlefield "False Beacon Reach" 16953.9 2537.6
-    enemy_faction "Merchant League"
-    enemy "The False White Flag"
-    speaker offer "Black Jack Kearney"
-    speaker visit "Black Jack Kearney"
-    speaker complete "Black Jack Kearney"
-    offer_expression "mission('The Fleet at the Blue Line') == 'done'"
+    description "Negotiate with a notorious pirate captain who claims to know a safe channel into the western shoals."
+    source "Port Azure"
+    destination "Gallows Key"
+    reward 1655
+    speaker offer "Black Jack Rourke"
+    speaker visit "Black Jack Rourke"
+    speaker complete "Black Jack Rourke"
+    to offer
+        has "The Fleet at the Blue Line: done"
+        expression since_mission('the_fleet_at_the_blue_line') >= 120
     on offer
         conversation
-`Black Jack Kearney has sent word that he will trade the location of Rook’s assembly point for a pardon. He once worked for Vane and later took contracts from Rook, but he says he never attacked a civilian convoy. Bonny wants him tried; Danforth wants his information; Voss says the Company still owes him a great deal of money.`
-`Black Jack is a pirate, a liar and a useful witness. He claims Rook plans to rig the old signal stations and make the Drowned Crown entrance collapse during the final battle. He will provide the fuse codes if you guarantee his crew will be treated as prisoners rather than hanged as wreckers.`
+            `Black Jack Rourke is waiting in a room above the tavern. The shutters are closed, and the captain has placed a chart between two untouched glasses of rum.`
+            `Rourke taps the chart with one finger. "I know a safe channel through the western shoals. I also know what it is worth. Do not look at me like that, captain; a man can be a pirate and still understand arithmetic."`
             choice
-                `Guarantee a public hearing and take Black Jack’s crew as prisoners.`
-                    set black_jack_bargain mercy
-                    adjust_relation "Independent" 4
+                `"You have my attention. What needs doing first?"`
                     accept
-                `Take the fuse codes but refuse any promise of pardon.`
-                    set black_jack_bargain hard
-                    adjust_relation "Pirate Brotherhood" -3
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`Black Jack is a pirate, a liar and a useful witness. He claims Rook plans to rig the old signal stations and make the Drowned Crown entrance collapse during the final battle. He will provide the fuse codes if you guarantee his crew will be treated as prisoners rather than hanged as wreckers.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"Who stands to gain if the truth stays buried?"`
+                    goto details
+                `"I have no wish to become a pawn in someone else's quarrel."`
+                    close
+            label details
+                `He turns the chart so you can see the soundings. "You want the passage, I want a price, and neither of us needs to pretend this is friendship. Hear my terms before you decide whether the chart is worth the gold."`
+                choice
+                    `"All right. I will follow the evidence."`
+                        accept
+                    `"My answer has not changed. I will not sail."`
+                        close
     on accept
-        conversation
-`You agree to help Black Jack Kearney with A Bargain with Black Jack. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted A Bargain with Black Jack. Negotiate with a pirate captain who knows Rook’s final plan, then decide what his testimony is worth."
+        log "Accepted A Bargain with Black Jack. Negotiate with a notorious pirate captain who claims to know a safe channel into the western shoals."
     on visit
         conversation
-`Black Jack waits aboard a battered brig at Wreckers’ Moon. His crew have laid guns along the rail and an escape boat is already in the water. A second vessel arrives flying a false white flag, its guns hidden behind canvas.`
-`The false-flag ship opens fire. Black Jack has a clean shot at its captain but asks you to hold your fire until his crew can cut the escape boat loose. He says he has one chance to prove that he can keep his word, and he will not waste it by abandoning his own men.`
+            `At Gallows Key, Rourke shows you the marked channel and checks the depths against his own notes. "There. Safe enough for a careful ship, provided the tide is with you. I make no promises to fools who sail at low water."`
     on complete
         conversation
-`Black Jack gives the fuse codes and the location of Rook’s assembly point. His crew is disarmed and placed under guard, with a public hearing promised. The codes show that the final signal chain can be disabled only from two stations at once.`
-`The bargain has bought time, not forgiveness. Rook’s men are preparing to destroy the route if they cannot own it. You must reach the first station before the false beacon is lit again.`
-        log "Completed A Bargain with Black Jack. Received 1180 gold. Negotiate with a pirate captain who knows Rook’s final plan, then decide what his testimony is worth."
+            `Rourke pockets his share with a grin. "A bargain is a bargain. You have the channel, I have my money, and we can both go back to distrusting one another in peace."`
+        log "Completed A Bargain with Black Jack. Received 1655 gold. Negotiate with a notorious pirate captain who claims to know a safe channel into the western shoals."

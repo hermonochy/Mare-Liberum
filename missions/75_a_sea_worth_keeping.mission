@@ -1,48 +1,39 @@
 mission "A Sea Worth Keeping"
-    category "main"
     name "A Sea Worth Keeping"
-    description "Prepare the ports for Rook’s final assault and decide what should happen to the Drowned Crown charter after the war."
-    source "Port Royal"
+    description "Return to Port Royal with the council's compact and choose how the secret of the drowned kingdom will be shared."
+    source "San Telmo"
     destination "Port Royal"
-    reward 1420
-    speaker offer "Marta, the Tavern Keeper"
-    speaker visit "Marta, the Tavern Keeper"
-    speaker complete "Marta, the Tavern Keeper"
-    offer_expression "mission("The Crown's True Owner") == 'done'"
+    reward 2240
+    speaker offer "Commodore Anne Bonny"
+    speaker visit "Commodore Anne Bonny"
+    speaker complete "Commodore Anne Bonny"
+    to offer
+        has "The Crown's True Owner: done"
+        expression since_mission('the_crown_s_true_owner') >= 120
     on offer
         conversation
-`Marta has gathered the people who helped restore the route. The harbour councils are ready to sign a permanent compact, but Rook’s last ships are moving towards Port Royal. The charter can be kept in the old harbour vault, copied for every station, or placed under a public court. Marta asks you to carry the decision to the final council after the battle.`
-`The choice is not simply who wins. If the charter is held by one side, the other will spend the next generation trying to take it back. If it is copied too widely, Rook’s surviving agents may use the pilot marks to sabotage the route. The ports must decide how to protect the knowledge without turning it into another secret.`
+            `The council's compact is ready to be carried home. The secret of the drowned kingdom is no longer held by one archive or one captain, but the islands must still agree how much to share.`
+            `Commodore Bonny reads the compact once more. "We can publish the whole chart, seal it away, or share only what navigators need to avoid danger. None of those choices is without a cost. I would rather the islands decide together than have a governor decide for them."`
             choice
-                `Place the original charter in the care of a public court and copy its rules to every station.`
-                    set sea_worth_keeping mercy
-                    adjust_relation "Independent" 5
+                `"Very well. I will take responsibility for the next leg."`
                     accept
-                `Keep the original hidden until a permanent council is established.`
-                    set sea_worth_keeping hard
-                    adjust_relation "British Crown" 3
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`The choice is not simply who wins. If the charter is held by one side, the other will spend the next generation trying to take it back. If it is copied too widely, Rook’s surviving agents may use the pilot marks to sabotage the route. The ports must decide how to protect the knowledge without turning it into another secret.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"Tell me the part you have not put on the table."`
+                    goto details
+                `"I will not be drawn into it. Good day."`
+                    close
+            label details
+                `She folds the compact and gives it to you. "Take this to Port Royal and put it before the captains and councils. The secret must be handled carefully; it should not become another excuse for conquest."`
+                choice
+                    `"Then let us stop talking and set sail."`
+                        accept
+                    `"Not for me. Let another captain take the work."`
+                        close
     on accept
-        conversation
-`You agree to help Marta, the Tavern Keeper with A Sea Worth Keeping. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted A Sea Worth Keeping. Prepare the ports for Rook’s final assault and decide what should happen to the Drowned Crown charter after the war."
+        log "Accepted A Sea Worth Keeping. Return to Port Royal with the council's compact and choose how the secret of the drowned kingdom will be shared."
     on visit
         conversation
-`A line of ships appears beyond the harbour mouth. The guns are loaded, the rescue boats are ready, and the old bells are ringing from station to station. Marta hands you the sealed charter and asks that it be brought back only when the harbour is safe.`
-`The council’s delegates argue over the final form. Danforth wants the Crown to guarantee the outer patrol; Bonny wants the ports to elect its commanders; Voss wants a transition fund so repair yards and storehouses do not collapse. Each proposal has a price, and each carries the risk that the strongest side will eventually take more than it was promised.`
+            `At Port Royal, the councils and free captains review the compact and agree how the secret will be shared. Bonny watches the last signatures dry. "We have chosen to keep the knowledge in common, and to put the safety of the islands before any claim to glory."`
     on complete
         conversation
-`The ports agree to defend the charter together while leaving the final structure to the postwar vote. The charter is copied into sealed station registers, and the original is placed in the care of a court with representatives from every harbour. The people are ready for the last battle.`
-`Rook has been denied the route, the Crown has been denied a private claim, and the Free Captains have been denied a permanent throne. Whether that settlement can survive depends on the battle that is coming.`
-        log "Completed A Sea Worth Keeping. Received 1420 gold. Prepare the ports for Rook’s final assault and decide what should happen to the Drowned Crown charter after the war."
+            `Bonny looks out toward the harbour. "The chart will travel, but no one will own the sea. There will still be storms, privateers, and foolish governors. At least now there is a charter to remind them that these waters are lived in, not merely crossed."`
+        log "Completed A Sea Worth Keeping. Received 2240 gold. Return to Port Royal with the council's compact and choose how the secret of the drowned kingdom will be shared."

@@ -1,48 +1,47 @@
 mission "The Shipwrights of Port de Lune"
-    category "main"
     name "The Shipwrights of Port de Lune"
-    description "Convince the shipwrights to repair a damaged relief frigate and stop Rook from buying the entire yard."
-    source "Sugarhook"
+    description "Sail to Port de Lune and ask Master Shipwright Lenoir about the new Company escort design."
+    source "Crown's Fall"
     destination "Port de Lune"
-    reward 760
-    speaker offer "Tomas, the Shipwright"
-    speaker visit "Tomas, the Shipwright"
-    speaker complete "Tomas, the Shipwright"
-    offer_expression "mission('The Cane Wharf Raid') == 'done'"
+    lead "The harbourmaster passes you a note found among the cargo papers. “A broker in Crown’s Fall has been buying old ship plans and paying cash. Ask for Luc Vautrin. The shipwrights at Port de Lune are uneasy about the new Company escort contract. They say the design is heavier than a convoy needs. Find out what has actually been ordered before anyone assumes the worst.”"
+    reward 690
+    speaker offer "Harbourmaster"
+    speaker visit "Harbourmaster"
+    speaker complete "Harbourmaster"
+    to offer
+        has "The Cane Wharf Raid: done"
+        expression since_mission('the_cane_wharf_raid') >= 120
     on offer
         conversation
-`Port de Lune’s shipwrights have refused to take new orders from the Company. Rook offered to buy the yard outright, then sent an agent to threaten the workers when they declined. A relief frigate is waiting on the careening beach with a cracked keel and a storm approaching. Its cargo is meant for three ports that have taken in refugees from the raids.`
-`The master shipwright says he can repair the keel, but the yard has no timber or pitch left. The Company has bought the remaining stores and will sell them only to captains who sign a long-term patrol contract. Tomas recognises the design of the relief frigate and asks you to make sure the repair does not turn it into another armed privateer.`
+            `A broker named Luc Vautrin has sent word from Port de Lune. The shipwrights have a contract to fit gun decks to the Meridian Company's new convoy escorts. The work is paid and lawful, but the yard foreman worries that the design is being enlarged beyond the contract.`
+            `They hid the plans for Ashcombe's flagship inside a sailmaker's pattern book. The foreman will hand over a copy if you guarantee safe passage for the workers who fear retaliation from private marines employed by the yard.`
+            `The harbourmaster glances toward the quay before speaking again. "The posting tells you where to go. It does not tell you why I am asking."`
             choice
-                `Back the workers’ cooperative and accept a slower repair schedule.`
-                    set port_de_lune_yard mercy
-                    adjust_relation "Independent" 4
-                    accept
-                `Take the Company’s timber offer but demand that the yard remains locally owned.`
-                    set port_de_lune_yard hard
-                    adjust_relation "Merchant League" 2
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`The master shipwright says he can repair the keel, but the yard has no timber or pitch left. The Company has bought the remaining stores and will sell them only to captains who sign a long-term patrol contract. Tomas recognises the design of the relief frigate and asks you to make sure the repair does not turn it into another armed privateer.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"I will lend a hand. Tell me where to begin."`
+                    goto accept_job
+                `"There is more here than you have told me. What is it?"`
+                    goto more_details
+                `"I will not put my crew between old enemies."`
+                    goto decline_job
+            label more_details
+                `The harbourmaster leans closer. "The broadside is heavy, but the Company says it is meant to deter another Vane and protect the convoy lanes. The foreman is not certain who will command the vessel or whether the island councils will have any say in where it sails."`
+                choice
+                    `"Then you have my word. I will see it through."`
+                        goto accept_job
+                    `"Then we part here. Fair winds."`
+                        goto decline_job
+            label accept_job
+                `The island council pays for the workers' passage. Lenoir asks that the design be judged fairly: “A strong escort can keep grain afloat and pirates cautious. But the people who live beneath its guns deserve to know who may give the order to fire.”`
+                accept
+            label decline_job
+                `The harbourmaster replaces the papers in the ledger. "No matter. I will find a vessel with room in its schedule."`
+                close
     on accept
-        conversation
-`You agree to help Tomas, the Shipwright with The Shipwrights of Port de Lune. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The Shipwrights of Port de Lune. Convince the shipwrights to repair a damaged relief frigate and stop Rook from buying the entire yard."
+        log "Accepted The Shipwrights of Port de Lune. Sail to Port de Lune and collect the plans from Master Shipwright Lenoir."
     on visit
         conversation
-`The yard is full of unfinished hulls, and several workers have been sleeping beside the saw pits to keep the Company guards from moving the timber. A young apprentice shows you a false keel hidden beneath a stack of planks. It is meant for the Meridian Star, the vessel Tomas refused to finish.`
-`The shipwrights are willing to work if the town council can guarantee that no single company will own the yard. The Company agent offers a lower price and promises steady wages, but the contract gives Rook control of every vessel built there. The workers ask you to help them choose between secure pay and the right to refuse an order.`
+            `Lenoir gives you the plans and points to Santa Isabela, where Ashcombe is testing the new flagship. He asks you to record the ship's capabilities accurately, not to call every armed escort a war of conquest.`
     on complete
         conversation
-`The relief frigate is repaired and leaves with its cargo. The shipwrights form a cooperative under a public contract, with the port and the workers sharing ownership of the yard. Tomas warns that Rook still has a fleet of unfinished ships and will try to buy them by force if the ports do not act soon.`
-`Port de Lune has proved that a useful service can survive without becoming a private monopoly. It will still need protection, wages and timber. Freedom is not the absence of rules; it is the ability to agree on them without a gun at the door.`
-        log "Completed The Shipwrights of Port de Lune. Received 760 gold. Convince the shipwrights to repair a damaged relief frigate and stop Rook from buying the entire yard."
+            `The flagship is called the Meridian Star, a vessel designed to make the Company's convoy promise credible across the full trade route.`
+        log "Completed The Shipwrights of Port de Lune. Received 690 gold. The flagship is called the Meridian Star."

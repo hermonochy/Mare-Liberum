@@ -1,53 +1,44 @@
-mission "The Lantern Trap"
-    category "main"
-    name "The Lantern Trap"
-    description "Break a trap in which Rook’s men use a false distress lantern to lure the allied fleet into a crossfire."
-    source "Last Light"
-    destination "Port Royal"
-    reward 1840
-    objective kills 2
-    battlefield "False Beacon Reach" 16953.9 2537.6
-    enemy_faction "Merchant League"
-    enemy "The Lantern Trap"
-    enemy "The Signal Schooner"
+mission "The False Beacon"
+    name "The False Beacon"
+    description "Silence a false lighthouse signal that has been drawing ships onto a reef at night."
+    source "Port Royal"
+    destination "Last Light"
+    reward 1720
     speaker offer "Warden Sloane"
     speaker visit "Warden Sloane"
     speaker complete "Warden Sloane"
-    offer_expression "mission('The Chartless Light') == 'done'"
+    to offer
+        has "A Bargain with Black Jack: done"
+        expression since_mission('a_bargain_with_black_jack') >= 120
+    objective kills 2
+    battlefield "False Beacon Reach" 16600 2600
+    enemy "Rook's Vanguard"
+    enemy "Rook's Second"
     on offer
         conversation
-`Sloane has received a distress signal from a lighthouse that was abandoned years ago. The signal is correct in every detail except its timing: it is being sent from the wrong side of the reef. Rook’s remaining ships are waiting beyond the dark channel, hoping to draw the Crown and Free Captains into the same killing ground.`
-`The signal keeper may be alive. Sloane asks you to approach without firing until the lantern is identified. The old station has a narrow service stair and a hidden boat landing; if the keeper has been captured, the enemy will use his lamp to send a false order to the fleet.`
+            `Warden Sloane has laid several wreck reports beside a chart of the reef. Every ship struck the same stretch of stone, and every master swore they had followed the lighthouse.`
+            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
+            `Sloane taps the lighthouse mark. "The light is false. Someone has been showing ships a safe channel that does not exist, and the reef has been collecting the wreckage. I want the signal stopped before another crew follows it."`
             choice
-                `Rescue the keeper and transmit the correct signal before attacking.`
-                    set lantern_trap_method mercy
-                    adjust_relation "Independent" 4
+                `"If there is a truth to find, I will help find it."`
                     accept
-                `Destroy the schooner before it can send another false order.`
-                    set lantern_trap_method hard
-                    adjust_relation "Merchant League" -4
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`The signal keeper may be alive. Sloane asks you to approach without firing until the lantern is identified. The old station has a narrow service stair and a hidden boat landing; if the keeper has been captured, the enemy will use his lamp to send a false order to the fleet.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"What does this have to do with the old expedition?"`
+                    goto details
+                `"I will not chase a secret on promises alone."`
+                    close
+            label details
+                `Sloane opens an older chart. "The expedition's route passes close to this coast. If someone is altering lights as well as charts, the false beacon may be part of the same effort. Silence it and bring me the signal record."`
+                choice
+                    `"Very well. Let us bring this into the open."`
+                        accept
+                    `"I have heard enough. I must be on my way."`
+                        close
     on accept
-        conversation
-`You agree to help Warden Sloane with The Lantern Trap. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The Lantern Trap. Break a trap in which Rook’s men use a false distress lantern to lure the allied fleet into a crossfire."
+        log "Accepted The False Beacon. Silence a false lighthouse signal that has been drawing ships onto a reef at night."
     on visit
         conversation
-`A small boat drifts beneath the lighthouse, its lantern burning blue. Two ships lie beyond the reef with their guns covered. The signal changes as you approach, and the harbour watch receives an order to turn the allied squadron towards the channel.`
-`The keeper is found bound inside the lantern room. He says the signal was copied from an old Crown book and the fleet has less than a minute before the false order is obeyed. A Company schooner opens fire on the lighthouse to destroy the evidence.`
+            `At Last Light, Sloane compares the recovered signal with the proper sequence. The false beacon has been drawing ships onto the reef at night. "One more night and there would have been another wreck," Sloane says. "We have stopped it."`
     on complete
         conversation
-`The trap is broken and the keeper is rescued. The false order is intercepted before the allied ships turn into the channel. Sloane recovers a signal key that identifies the last of Rook’s private stations.`
-`Rook can no longer hide behind the light. His remaining ships are retreating towards Port Royal, where the final council will have to decide whether the war is over or merely changing flags.`
-        log "Completed The Lantern Trap. Received 1840 gold. Break a trap in which Rook’s men use a false distress lantern to lure the allied fleet into a crossfire."
+            `Sloane checks the lamp before closing the logbook. "The light is true again, and the signal record is safe. The sea is dangerous enough without someone moving the shore with a lantern. You have done these waters a service."`
+        log "Completed The False Beacon. Received 1720 gold. Silence a false lighthouse signal that has been drawing ships onto a reef at night."

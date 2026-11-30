@@ -1,48 +1,39 @@
 mission "The Captain's Other Journal"
-    category "main"
     name "The Captain's Other Journal"
-    description "Find Vane’s private journal and decide whether his testimony can help end the war without absolving him of his crimes."
-    source "Wreckers' Moon"
-    destination "San Telmo"
-    reward 1040
-    speaker offer "Captain Vane"
-    speaker visit "Captain Vane"
-    speaker complete "Captain Vane"
-    offer_expression "mission('The Wreck of the Saint Oria') == 'done'"
+    description "Bring the logbook to a shipwright who can identify the strange timber and copper fastenings."
+    source "Puerto Cielo"
+    destination "Port Azure"
+    reward 1850
+    speaker offer "Master Shipwright Edda"
+    speaker visit "Master Shipwright Edda"
+    speaker complete "Master Shipwright Edda"
+    to offer
+        has "The Wreck of the Saint Oria: done"
+        expression since_mission('the_wreck_of_the_saint_oria') >= 120
     on offer
         conversation
-`A water-damaged journal from the Saint Oria points to a second log kept by Captain Vane. He wrote it during his years as a Crown privateer, before he turned to raiding. If Vane is alive, he can lead you to it; if he was lost at the Last Broadside, his former lieutenant knows where it was hidden. The journal may prove how Rook recruited him.`
-`Vane was abandoned by the Crown after a privateering expedition went wrong, but he later chose to attack food ships and sell prisoners. He is responsible for those acts. The journal may show whether Rook used the Crown’s betrayal to build a fleet or whether Vane was already planning to take the sea for himself.`
+            `Master Shipwright Edda has cleared a bench for the Saint Oria's logbook. Beside it lie samples of unfamiliar timber and copper fastenings recovered from the wreck.`
+            `Edda turns one of the copper fittings over in a calloused hand. "I can tell you what wood a ship is built from by the smell when you cut it. This timber is not from any yard I know, and those fastenings follow a pattern I have never seen."`
             choice
-                `Protect the names of pressed sailors while preserving the officers’ evidence.`
-                    set vane_journal_publication mercy
-                    adjust_relation "Independent" 4
+                `"Let us see where this trail leads. I am in."`
                     accept
-                `Publish the full journal so no one can rewrite Vane’s history.`
-                    set vane_journal_publication hard
-                    adjust_relation "British Crown" 3
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`Vane was abandoned by the Crown after a privateering expedition went wrong, but he later chose to attack food ships and sell prisoners. He is responsible for those acts. The journal may show whether Rook used the Crown’s betrayal to build a fleet or whether Vane was already planning to take the sea for himself.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"You are choosing your words carefully. Why?"`
+                    goto details
+                `"I cannot spare the risk or the men."`
+                    close
+            label details
+                `Edda clears a space beside the logbook. "Bring the book and the samples together. The repairs and materials may tell us where the ship was built—or what it carried."`
+                choice
+                    `"Then I will see it done. No more delays."`
+                        accept
+                    `"I will not be persuaded. Farewell."`
+                        close
     on accept
-        conversation
-`You agree to help Captain Vane with The Captain's Other Journal. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The Captain's Other Journal. Find Vane’s private journal and decide whether his testimony can help end the war without absolving him of his crimes."
+        log "Accepted The Captain's Other Journal. Bring the logbook to a shipwright who can identify the strange timber and copper fastenings."
     on visit
         conversation
-`The journal is hidden in a sea cave beneath San Telmo. A group of wreckers has entered the cave and begun moving the papers to a boat. The tide is rising; a second entrance may be open for only a few minutes.`
-`Vane’s lieutenant asks you not to expose the names of the privateer crew who were forced into service. He says they were promised a trial but never received one. The journal names the officers who signed the order and the merchants who paid for the fleet’s conversion.`
+            `At Port Azure, Edda compares the logbook with the timber and fittings. The construction details point to a place absent from official charts. "This was no ordinary expedition ship," Edda says. "Someone built it for a journey they did not intend to record."`
     on complete
         conversation
-`The journal is recovered and its testimony is copied for both the Crown and Free Captains. It shows that Rook offered Vane revenge and a share of the Company, but Vane accepted knowing what the fleet would do to civilian crews. The record strengthens the case against Rook and Vane alike.`
-`The final battle will not be a clean story of good against evil. The Crown must answer for its abandoned sailors; the Free Captains must answer for the violence done under their flag; and Vane must answer for the choices he made after he was given another path.`
-        log "Completed The Captain's Other Journal. Received 1040 gold. Find Vane’s private journal and decide whether his testimony can help end the war without absolving him of his crimes."
+            `Edda wraps the samples in canvas. "I can identify the work, if not the yard. Keep these with the logbook. Together they may tell the next shipwright where the Saint Oria was meant to go."`
+        log "Completed The Captain's Other Journal. Received 1850 gold. Bring the logbook to a shipwright who can identify the strange timber and copper fastenings."

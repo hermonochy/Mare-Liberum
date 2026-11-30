@@ -1,56 +1,44 @@
 mission "The Battle of Lantern Passage"
-    category "main"
     name "The Battle of Lantern Passage"
-    description "Break Rook’s main defensive line at Lantern Passage and protect the old signal stations from a final bombardment."
-    source "Port de Lune"
-    destination "Mermaid's Rest"
-    reward 2460
-    objective kills 5
+    description "Defeat the syndicate's hired escort squadron before it can seize the scholar's charts."
+    source "Saint Brigid"
+    destination "Port de Lune"
+    reward 1980
+    speaker offer "Commodore Wycliffe"
+    speaker visit "Commodore Wycliffe"
+    speaker complete "Commodore Wycliffe"
+    to offer
+        has "The Company Beneath the Sand: done"
+        expression since_mission('the_company_beneath_the_sand') >= 120
+    objective kills 2
     battlefield "Lantern Passage" 9000 3200
-    enemy_faction "Merchant League"
-    enemy "The Meridian Star"
-    enemy "The Lantern Wall"
-    enemy "The Fire Crown"
-    enemy "The Reef Breaker"
-    enemy "The Company Flagship"
-    speaker offer "Admiral Danforth"
-    speaker visit "Admiral Danforth"
-    speaker complete "Admiral Danforth"
-    offer_expression "mission('The Company Beneath the Sand') == 'done'"
+    enemy "Wycliffe's Vanguard"
+    enemy "Wycliffe's Second"
     on offer
         conversation
-`Rook has gathered his surviving ships at Lantern Passage. The route narrows between the reef and the stone harbour, and the old lantern tower stands directly behind his flagship. Danforth and Bonny have agreed to command together, but the operation will require the Crown patrol, the Free Fleet and the local harbour guns to keep their fire coordinated.`
-`Rook’s crews include loyalists, mercenaries, pressed sailors and men who believe he is the only one who can keep the islands supplied. The allied fleet has enough strength to win, but a broadside aimed at the wrong ship could destroy the signal tower and trap the route under the reef.`
+            `The scholar's charts are being moved under guard at Lantern Passage. A hired squadron has taken station across the channel, close enough to seize the papers before the survey ships can clear the harbour.`
+            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
+            `Commodore Wycliffe watches the squadron through a spyglass. "The syndicate has hired warships to take the charts. They do not need the islands if they can own the only route into them. I need that squadron broken before the papers change hands."`
             choice
-                `Save the fire ships’ crews and preserve the signal tower.`
-                    set lantern_passage_tactic mercy
-                    adjust_relation "Independent" 5
+                `"I will help you get to the bottom of it."`
                     accept
-                `Concentrate fire on Rook’s flagship before it can escape.`
-                    set lantern_passage_tactic hard
-                    adjust_relation "Merchant League" -5
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`Rook’s crews include loyalists, mercenaries, pressed sailors and men who believe he is the only one who can keep the islands supplied. The allied fleet has enough strength to win, but a broadside aimed at the wrong ship could destroy the signal tower and trap the route under the reef.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"Who else knows about this?"`
+                    goto details
+                `"I will leave this to a captain with fewer reservations."`
+                    close
+            label details
+                `Wycliffe points to the chart boats. "Keep the channel open for the scholars. Scatter the escorts before they can close around the boats; the papers matter more than a chase after every fleeing ship."`
+                choice
+                    `"I will take the risk. Put the destination on my chart."`
+                        accept
+                    `"I have other waters to cross. Good day."`
+                        close
     on accept
-        conversation
-`You agree to help Admiral Danforth with The Battle of Lantern Passage. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The Battle of Lantern Passage. Break Rook’s main defensive line at Lantern Passage and protect the old signal stations from a final bombardment."
+        log "Accepted The Battle of Lantern Passage. Defeat the syndicate's hired escort squadron before it can seize the scholar's charts."
     on visit
         conversation
-`The enemy line is already firing as the allied ships enter the passage. A small harbour boat carries the station keeper and two children away from the tower. The flagship holds position behind a wall of armed brigs, while fire ships wait near the outer rocks.`
-`The fire ships break loose and begin drifting towards the tower. Bonny orders the Free Fleet to tow them clear; Danforth wants the flagship disabled before it can direct the line. Rook sends a signal offering surrender if the allied ships withdraw and leave the stations in his hands.`
+            `At Port de Lune, Wycliffe counts the returned charts and confirms that the hired squadron has been driven off. "They came for the papers, not the harbour," he says. "That tells us who is truly afraid of what the scholars have found."`
     on complete
         conversation
-`The line is broken and the station tower survives. Rook’s flagship is damaged and retreats towards the old stone harbour. The allied commanders keep their crews together long enough to rescue the sailors from the fire ships, proving that the fleet can fight without turning every defeated crew into a casualty.`
-`Rook is retreating to the Drowned Crown entrance itself. The next passage is narrow enough for a small ship, but the old gate may still be opened if the station lights are restored in the right order.`
-        log "Completed The Battle of Lantern Passage. Received 2460 gold. Break Rook’s main defensive line at Lantern Passage and protect the old signal stations from a final bombardment."
+            `Wycliffe secures the charts in a dispatch case. "The papers are safe, and the syndicate has lost its hired screen. A ship can be replaced. A record, once burned, is gone. You understood which was worth defending."`
+        log "Completed The Battle of Lantern Passage. Received 1980 gold. Defeat the syndicate's hired escort squadron before it can seize the scholar's charts."

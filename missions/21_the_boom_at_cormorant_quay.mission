@@ -1,55 +1,53 @@
 mission "The Boom at Cormorant Quay"
-    category "main"
     name "The Boom at Cormorant Quay"
-    description "Break the boom blockade at Cormorant Quay and prevent a private patrol from starving the harbour into submission."
+    description "Break the four gunboats at the Western Boom and return to Cormorant Quay for the shipwright's report."
     source "Puerto Cielo"
     destination "Cormorant Quay"
-    reward 1500
+    reward 760
     objective kills 4
-    battlefield "The Western Boom" 10500.0 6000.0
-    enemy_faction "Merchant League"
-    enemy "The Boom Cutter"
-    enemy "The Quay Warden"
-    enemy "The Toll Brig"
-    enemy "The Chain Guard"
-    speaker offer "Don Rafael, Captain of the Watch"
-    speaker visit "Don Rafael, Captain of the Watch"
-    speaker complete "Don Rafael, Captain of the Watch"
-    offer_expression "mission('A House Above the Reefs') == 'done'"
+    battlefield "The Western Boom" 10500 6000
+    enemy "The Western Boom Guard 1"
+    enemy "The Western Boom Guard 2"
+    enemy "The Western Boom Guard 3"
+    enemy "The Western Boom Guard 4"
+    speaker offer "Captain Ines Calderon"
+    speaker visit "Captain Ines Calderon"
+    speaker complete "Captain Ines Calderon"
+    to offer
+        has "A House Above the Reefs: done"
+        expression since_mission('a_house_above_the_reefs') >= 120
     on offer
         conversation
-`Cormorant Quay has been closed by a chain boom and four armed cutters. The harbour master says the blockade is a customs measure, but no court has issued a warrant and the ships fly no recognised colours. A grain barge is trapped inside with its cargo already spoiling. Don Rafael asks you to clear the blockade before the town’s food stores run out.`
-`The boom is anchored to two stone towers and can be opened only from a small control launch. The private patrol claims the harbour has failed to pay for protection, though the town has already paid its dues to the Crown and the Company. Rafael warns that attacking a neutral port’s guns would make you an enemy to every flag; the target is the blockade squadron, not the quay.`
+            `The Company has stretched a chain boom across the western channel and stationed four gunboats to guard it. The barrier was built after pirate gunrunners twice reached the river ports, but its inspection rules now cover every independent vessel.`
+            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
+            `If the boom remains under its present orders, a single office can decide which vessels reach the river ports. If it is removed without a replacement, the gunrunners may return. The free captains want the channel opened under published rules and a local harbour court.`
+            `Calderon studies the chart. "I would rather tell you the uncomfortable part now than have you discover it at sea."`
             choice
-                `Accept the lead captain’s surrender and open the boom while the crews stand down.`
-                    set cormorant_blockade mercy
-                    adjust_relation "Independent" 4
-                    accept
-                `Destroy the blockade line before the grain barge is hit again.`
-                    set cormorant_blockade hard
-                    adjust_relation "Merchant League" -5
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`The boom is anchored to two stone towers and can be opened only from a small control launch. The private patrol claims the harbour has failed to pay for protection, though the town has already paid its dues to the Crown and the Company. Rafael warns that attacking a neutral port’s guns would make you an enemy to every flag; the target is the blockade squadron, not the quay.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"Fair enough. Give me a heading and I will sail."`
+                    goto accept_job
+                `"What would happen if we leave it alone?"`
+                    goto more_details
+                `"I have my own course to keep. Find another ship."`
+                    goto decline_job
+            label more_details
+                `Captain Ines Calderon leans closer. "The gunboats are reinforced with swivel guns. Their crews believe they are defending the river. Our squadron will cover you; the patrol commander has opened fire on the harbour work crews, so break the screen and the chain can be raised before the quay becomes a battlefield."`
+                choice
+                    `"That settles it. Let us be about it."`
+                        goto accept_job
+                    `"I cannot take this on. Find another captain."`
+                        goto decline_job
+            label accept_job
+                `Mateo gives you the tide table. “The chain is heaviest at the centre. Once the guards withdraw, the harbour crews will open a passage and put the toll schedule before the council.”`
+                accept
+            label decline_job
+                `Calderon tucks the chart beneath her arm. "I would rather you refused here than turned back when the guns came out. Good day."`
+                close
     on accept
-        conversation
-`You agree to help Don Rafael, Captain of the Watch with The Boom at Cormorant Quay. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The Boom at Cormorant Quay. Break the boom blockade at Cormorant Quay and prevent a private patrol from starving the harbour into submission."
+        log "Accepted The Boom at Cormorant Quay. Break the four gunboats at the Western Boom and return to Cormorant Quay for the shipwright's report."
     on visit
         conversation
-`The four cutters hold a tight line outside the boom. Their commander signals that he will allow one ship through if the harbour master signs a new contract. The barge crew are trying to pump spoiled water from their hold. A child on the quay rings the alarm bell as the first cannonball strikes the breakwater.`
-`The lead cutter’s captain offers to lower the boom if you promise not to seize his crew. He says he was told that Cormorant Quay had become a pirate refuge and that the blockade was authorised by the Crown. The signal order is signed by a clerk who died last winter. The remaining ships are still firing.`
+            `The boom is lifted and the council posts interim rules: no vessel may be turned away without a recorded reason or a right of appeal. A captured signal officer says Ashcombe has moved his headquarters to Nueva Esperanza, where he intends to defend the emergency charter.`
     on complete
         conversation
-`The blockade is broken, the boom is lowered, and the grain barge reaches the quay. Rafael takes the forged order as evidence, but the harbour master insists the town needs its own guns and a local watch. A shipwright offers to reinforce the harbour entrance if someone can bring him a reliable design.`
-`Rook has found a way to make private extortion look like public policy. If the towns are forced to pay a second time, their only remaining choice will be to surrender their harbours or arm themselves against the very patrols meant to protect them.`
-        log "Completed The Boom at Cormorant Quay. Received 1500 gold. Break the boom blockade at Cormorant Quay and prevent a private patrol from starving the harbour into submission."
+            `The free captains can now reach the Spanish Main, and the Company can no longer close the river with one signal.`
+        log "Completed The Boom at Cormorant Quay. Received 760 gold. The free captains now have a route into the Company's richest waters."

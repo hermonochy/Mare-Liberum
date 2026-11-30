@@ -1,61 +1,45 @@
 mission "The Meridian Accord"
     category "main"
     name "The Meridian Accord"
-    description "Bring the last fleet into the old harbour, defeat the Meridian Star and choose the final terms of the Caribbean settlement."
+    description "Carry the audited charter to Wreckers' Moon and attend the signing between the Meridian Company and the island ports."
     source "Port de Lune"
     destination "Wreckers' Moon"
-    reward 3200
-    objective kills 1
-    battlefield "The Last Passage" 9800 6600
-    enemy_faction "Merchant League"
-    enemy "The Meridian Star"
-    speaker offer "Admiral Danforth"
-    speaker visit "Admiral Danforth"
-    speaker complete "Admiral Danforth"
-    offer_expression "mission('The Audited Charter') == 'done'"
+    reward 2200
+    speaker offer "Doctor Inez Salvatierra"
+    speaker visit "Commissioner Elara Voss"
+    speaker complete "Commissioner Elara Voss"
+    to offer
+        has "The Audited Charter: done"
+        expression since_mission('the_audited_charter') >= 240
     on offer
         conversation
-`The Meridian Star has moved into the old harbour, where its guns cover the Drowned Crown vault. Rook has refused to surrender and says he will destroy the signal chain rather than let the ports use it without him. The Crown patrol, Free Fleet and harbour defenders are assembled outside the gate. Danforth asks you to lead the final approach and keep a rescue lane open for the crews who abandon the flagship.`
-`Rook’s flagship is heavily armed but short of crew. Some sailors have been forced aboard; others still believe he is defending the islands from a return to Crown rule. The allies can destroy the ship, board it, or offer one last chance to surrender. The charter is ready, but it will mean nothing if the final battle turns into a massacre.`
+            `Doctor Salvatierra has sealed the audited charter in a case with three keys. One is held by the Company, one by the port councils, and one by the independent auditors.`
+            `"The charter is not a surrender by either side," she says. "It recognises that a convoy system needs shared resources, but it also recognises that people cannot be governed by a ledger they are forbidden to inspect. Carry it to Wreckers' Moon. The representatives have agreed to sign there, away from any governor's office."`
             choice
-                `Board the flagship, rescue the prisoners and offer the crew a chance to surrender.`
-                    set meridian_accord_final mercy
-                    adjust_relation "Independent" 6
+                `"I will carry the charter to the signing."`
                     accept
-                `Break the flagship’s guns before the tide closes the gate.`
-                    set meridian_accord_final hard
-                    adjust_relation "Merchant League" -6
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`Rook’s flagship is heavily armed but short of crew. Some sailors have been forced aboard; others still believe he is defending the islands from a return to Crown rule. The allies can destroy the ship, board it, or offer one last chance to surrender. The charter is ready, but it will mean nothing if the final battle turns into a massacre.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"What happens if one side refuses?"`
+                    goto details
+                `"I have no wish to attend a political ceremony."`
+                    close
+            label details
+                `"Then the charter will not take effect," Inez says. "The ports can keep their own rules, and the Company can keep its own patrols. But the next dispute will be settled by ships rather than accounts. The risk is real, and so is the choice."`
+                choice
+                    `"I will see that both sides have the chance to sign."`
+                        accept
+                    `"I will leave the decision to the delegates."`
+                        close
     on accept
-        conversation
-`You agree to help Admiral Danforth with The Meridian Accord. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The Meridian Accord. Bring the last fleet into the old harbour, defeat the Meridian Star and choose the final terms of the Caribbean settlement."
+        log "Carrying the audited Meridian Accord to Wreckers' Moon for signing by the Company and the island ports."
     on visit
         conversation
-`The gate opens and the Meridian Star fires across the harbour. A signal from the lower deck shows that prisoners are being held near the powder magazine. The allied fleet begins to form a line, while the old station lamps send a warning that the tide will close the passage in minutes.`
-`Rook appears on the quarterdeck and offers to surrender the ship if the charter is given to him. He insists that only he can keep the route funded. The crew begins to lower its guns, but the powder magazine is still armed and a fire has started below the mainmast.`
+            `The signing hall is a former sail loft above the old harbour. Bonny arrives with two elected port delegates. Voss arrives with the Company's paymaster and the patrol captain. No one brings an armed guard inside.`
+            `The clauses are read aloud: published tariffs, local representation, independent audit, shared patrols, fishing exemptions, and a public record of every seizure or rescue. The Company will retain the ability to organise convoys, but no officer may collect fees or divert a patrol under an unrecorded private order.`
     on complete
         conversation
-`The Meridian Star is taken or destroyed and the surviving crew are brought ashore. Rook is held for a public hearing if captured; if he escapes, the recovered accounts and witness statements still expose his role. The Drowned Crown compact is signed by the ports, the Crown and the Free Captains under the audited charter.`
-`The sea remains dangerous and no agreement can make every captain honest. But the route is open, the lamps are public, the patrols are limited, and the people who live beside the water have a voice in its future. The Caribbean has not found a perfect master. It has made a promise that no master will be beyond question.`
-            choice
-                `The Crown will serve under a limited, audited patrol compact.`
-                    set campaign_ending crown_accord
-                    set patrol_charter_signed true
-                    close
-                `The Free Ports will govern the route through an elected compact.`
-                    set campaign_ending free_compact
-                    set free_ports_charter_signed true
-                    close
-        log "Completed The Meridian Accord. Received 3200 gold. Bring the last fleet into the old harbour, defeat the Meridian Star and choose the final terms of the Caribbean settlement."
+            `The delegates sign. No one pretends the old grievances have vanished. Bonny says the ports will watch the patrols closely; Voss says the Company will have to earn back the confidence it spent too quickly.`
+            `The accord leaves the Company in place, but no longer above the ports it serves. The islands keep their councils, and the common routes keep their pilots, lights, and rescue boats. It is not perfect independence, nor is it rule from a distant office. It is an agreement that both sides can question and amend.`
+            action
+                set_flag "meridian_accord_complete" true
+                set_flag "campaign_compact_complete" true
+        log "The Meridian Accord was signed at Wreckers' Moon. The Company will continue to organise shared services under published rules and local oversight."

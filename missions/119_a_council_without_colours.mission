@@ -1,48 +1,42 @@
 mission "A Council Without Colours"
     category "main"
     name "A Council Without Colours"
-    description "Bring the harbour councils together for a final settlement and decide how the new compact will be governed."
+    description "Carry the testimony to Port Royal and help convene a council between Company officers and the island ports."
     source "Mermaid's Rest"
     destination "Port Royal"
-    reward 1140
-    speaker offer "Marta, the Tavern Keeper"
-    speaker visit "Marta, the Tavern Keeper"
-    speaker complete "Marta, the Tavern Keeper"
-    offer_expression "mission('The Cost of the Line') == 'done'"
+    reward 910
+    speaker offer "Doctor Maren Vale"
+    speaker visit "Marta Bell"
+    speaker complete "Commissioner Elara Voss"
+    to offer
+        has "The Cost of the Line: done"
+        expression since_mission('the_cost_of_the_line') >= 180
     on offer
         conversation
-`The fighting has ended around the Outer Patrol, but Rook’s flagship is still inside the old harbour. The councils have gathered at Port Royal to settle the future of the Drowned Crown route. No one is allowed to wear a uniform or display a flag inside the chamber. Danforth, Bonny and Voss will each present a plan, and the local keepers will vote after hearing them.`
-`Danforth proposes a limited Crown patrol under a public review board. Bonny proposes a fleet elected by the ports with rotating command. Voss proposes an independent service fund to keep repair yards, lamps and storehouses operating. None of the plans is complete alone. Marta asks you to argue for the people who will live with the decision after the admirals have sailed away.`
+            `Doctor Vale has asked the injured sailors to sign their own statements. The papers include a Company gunner, a fisherman, and one of the contractors' deckhands. None has been asked to write what the council wants to hear.`
+            `"Marta Bell has agreed to convene a meeting in Port Royal. Voss will attend, and so will the harbourmasters. Take the statements there, and keep them together. We have heard enough speeches about the sea. It is time to hear from the people who work on it."`
             choice
-                `Support equal port votes with contributions scaled to each harbour’s means.`
-                    set council_without_colours mercy
-                    adjust_relation "Independent" 5
+                `"I will take the statements to Port Royal."`
                     accept
-                `Support a limited Crown patrol subject to a public review board.`
-                    set council_without_colours hard
-                    adjust_relation "British Crown" 4
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`Danforth proposes a limited Crown patrol under a public review board. Bonny proposes a fleet elected by the ports with rotating command. Voss proposes an independent service fund to keep repair yards, lamps and storehouses operating. None of the plans is complete alone. Marta asks you to argue for the people who will live with the decision after the admirals have sailed away.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"What will the meeting be asked to decide?"`
+                    goto details
+                `"I have no place in a council."`
+                    close
+            label details
+                `"Who pays for lights, pilots, and patrols; who can set the fees; who may order an armed ship to stop a merchant; and how a village can appeal," Vale says. "No flag should answer those questions alone."`
+                choice
+                    `"Then let us put the questions to the council."`
+                        accept
+                    `"I will leave it to those who live there."`
+                        close
     on accept
-        conversation
-`You agree to help Marta, the Tavern Keeper with A Council Without Colours. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted A Council Without Colours. Bring the harbour councils together for a final settlement and decide how the new compact will be governed."
+        log "Carrying signed testimony from the patrol battle to the Port Royal council."
     on visit
         conversation
-`The council hall is crowded, and the harbour bells are silent for the first time in weeks. A messenger arrives with word that Rook’s flagship is moving towards the old gate. The delegates must decide whether to finish the vote or send the fleet back to sea.`
-`A heated argument breaks out over who should command the rescue boats. A keeper from a small island says the largest ports always decide the rules; a merchant says the smallest islands cannot afford to maintain their lamps. Voss offers a sliding contribution, while Bonny insists every port must keep an equal vote.`
+            `Marta reads the statements aloud. Bonny listens from the far side of the room, while Voss writes down each objection without interrupting.`
+            `Bonny says, "A common patrol can be useful. A common patrol with no common law is a danger."`
+            `Voss replies, "And a harbour code that cannot maintain a light or pay a pilot is only ink. We need both the service and the consent."`
     on complete
         conversation
-`The council agrees on the principles of the compact: shared rescue duties, public accounts, local control of the lamps, fixed limits on any patrol and a common court for crimes committed at sea. The precise balance between Crown ships and elected captains will be set in the audited charter.`
-`The islands have chosen rules before choosing rulers. Rook’s last ship is still afloat, and the final hearing must decide whether he can be held to account under those rules.`
-        log "Completed A Council Without Colours. Received 1140 gold. Bring the harbour councils together for a final settlement and decide how the new compact will be governed."
+            `The council agrees to draft a compact: port representatives will approve the service budget; the Company may organise patrols and insurance only under published rules; fishing boats will have a reduced levy; and any armed order can be reviewed by the port councils.`
+            `No one calls it a victory. Voss says it is a beginning, and Bonny says a beginning must be watched as carefully as a fleet.`

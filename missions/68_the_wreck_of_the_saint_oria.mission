@@ -1,48 +1,39 @@
 mission "The Wreck of the Saint Oria"
-    category "main"
     name "The Wreck of the Saint Oria"
-    description "Recover the Saint Oria’s captain’s log from a wreck guarded by the last of Rook’s salvage crews."
-    source "Port Royal"
+    description "Recover a logbook from the expedition's flagship, wrecked beyond the outer reef."
+    source "Port de Lune"
     destination "Wreckers' Moon"
-    reward 1240
+    reward 1785
     speaker offer "Marda Quill"
     speaker visit "Marda Quill"
     speaker complete "Marda Quill"
-    offer_expression "mission('The Lantern Trap') == 'done'"
+    to offer
+        has "The Chartless Light: done"
+        expression since_mission('the_chartless_light') >= 120
     on offer
         conversation
-`Marda has found a reference to the Saint Oria, the pilot vessel that carried the original Drowned Crown chart. It sank during a storm after the Admiralty ordered the stations abandoned. Its captain’s log may explain how Rook obtained the old signal codes. The wreck lies beside a reef where salvage divers have been working at night.`
-`The log is more than a record of a voyage. It contains the names of keepers who refused to turn the route into a toll passage, including the family that hid the original charter. Marda wants the log brought back intact, but the salvage crew may be trapped inside the wreck after a recent collapse.`
+            `The outer reef has given up a section of hull from the Saint Oria. The ship's name is still visible beneath the weed, and the wreck lies beyond the usual salvage grounds.`
+            `Marda Quill studies the name on the timber. "The Saint Oria was the expedition's flagship. If her logbook survived, it may tell us why she was sent west and why no official chart admits she was ever there."`
             choice
-                `Rescue both divers before entering the lower deck for the log.`
-                    set saint_oria_rescue mercy
-                    adjust_relation "Independent" 5
+                `"You can count on my ship. What is the first step?"`
                     accept
-                `Recover the captain’s log before the wreck collapses further.`
-                    set saint_oria_rescue hard
-                    adjust_relation "Merchant League" -3
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`The log is more than a record of a voyage. It contains the names of keepers who refused to turn the route into a toll passage, including the family that hid the original charter. Marda wants the log brought back intact, but the salvage crew may be trapped inside the wreck after a recent collapse.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"Before I agree, tell me what I might be sailing into."`
+                    goto details
+                `"My crew did not sign on for this kind of trouble."`
+                    close
+            label details
+                `Marda marks the reef on your chart. "The wreck lies beyond the outer reef. The water is not forgiving, so take only what you can recover safely. I want the logbook, not another ship added to the wreck list."`
+                choice
+                    `"I will do what I can. We should get underway."`
+                        accept
+                    `"That risk is not mine to take."`
+                        close
     on accept
-        conversation
-`You agree to help Marda Quill with The Wreck of the Saint Oria. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The Wreck of the Saint Oria. Recover the Saint Oria’s captain’s log from a wreck guarded by the last of Rook’s salvage crews."
+        log "Accepted The Wreck of the Saint Oria. Recover a logbook from the expedition's flagship, wrecked beyond the outer reef."
     on visit
         conversation
-`The wreck’s stern is broken open, and a line of air bubbles rises from the lower deck. The salvage ship has left one guard boat above the site. A diver surfaces with a bleeding arm and says two men are still below, trapped behind a jammed hatch.`
-`The guard boat begins to move in. Marda insists the trapped divers must be rescued before the log is removed. One of the men below is a former Company clerk who can identify Rook’s orders, but he has refused to come up until his partner is safe.`
+            `At Wreckers' Moon, Marda examines the logbook's water-stained pages. The entries point to a place deliberately removed from every official chart. "They were sent farther west than the public orders admit," she says. "The log may finally tell us why."`
     on complete
         conversation
-`Both divers are rescued and the captain’s log is recovered. It reveals that Rook’s father once served as a station keeper and believed the ports should control the route. Rook inherited the records but rejected the compact after the Crown refused to recognise his family’s claim to the old harbour.`
-`Rook’s motive is not simply greed. He believes the islands took his family’s work and the Crown took their name; he has chosen to make every port dependent on the company he built. His grievance does not excuse the lives he has ruined, but it explains why he will not surrender easily.`
-        log "Completed The Wreck of the Saint Oria. Received 1240 gold. Recover the Saint Oria’s captain’s log from a wreck guarded by the last of Rook’s salvage crews."
+            `Marda closes the logbook with both hands. "This is the first account from someone aboard the Saint Oria. It deserves to be read, not locked away. We will copy it and let the island councils judge what it means."`
+        log "Completed The Wreck of the Saint Oria. Received 1785 gold. Recover a logbook from the expedition's flagship, wrecked beyond the outer reef."

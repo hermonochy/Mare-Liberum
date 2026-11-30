@@ -1,48 +1,46 @@
 mission "The Long Blue Road"
-    category "main"
     name "The Long Blue Road"
-    description "Carry a relief cargo across the open route and prove that the old passage can remain safe without Company patrols."
+    description "Carry the deserter and his statement to Magistrate Ortez at Blackwater Reach."
     source "Pelican's Rest"
     destination "Blackwater Reach"
-    reward 720
-    speaker offer "Pilot Elias Morant"
-    speaker visit "Pilot Elias Morant"
-    speaker complete "Pilot Elias Morant"
-    offer_expression "mission('A Signal at Pelican Point') == 'done'"
+    reward 470
+    speaker offer "Commodore Anne Bonny"
+    speaker visit "Commodore Anne Bonny"
+    speaker complete "Commodore Anne Bonny"
+    to offer
+        has "A Signal at Pelican Point: done"
+        expression since_mission('a_signal_at_pelican_point') >= 150
     on offer
         conversation
-`Morant has drawn a new line across the sea, following the currents that once carried the Drowned Crown. He wants a test voyage with a mixed cargo of grain, lamp oil and medicine, so the islands can see whether shared pilot knowledge is enough to protect a convoy. The Company offers to provide armed escorts, but Morant suspects those ships would report every movement back to Rook.`
-`The voyage is long and exposed. A storm may push you south, and the black-sailed raiders have learned to wait beyond the edge of the old charts. Morant asks you to sail by the lantern marks, keep the cargo sealed, and make no signal to unknown ships. If the test succeeds, the ports will have a route that does not depend on a single contractor.`
+            `The deserter will only testify before a magistrate beyond the Company patrols.`
+            `Tomas recommends Blackwater Reach, a busy river port in the Leeward Expanse. Its magistrate once prosecuted illegal prize-taking and may still be trusted.`
+            `Bonny turns the paper so the light catches its marks. "The route is only part of it. I would rather you knew the risk before you take the work."`
             choice
-                `Take the families aboard and share the relief stores.`
-                    set blue_road_families mercy
-                    adjust_relation "Independent" 4
-                    accept
-                `Keep the cargo sealed for the settlement and send the families on with a fishing boat.`
-                    set blue_road_families hard
-                    adjust_relation "Merchant League" 2
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`The voyage is long and exposed. A storm may push you south, and the black-sailed raiders have learned to wait beyond the edge of the old charts. Morant asks you to sail by the lantern marks, keep the cargo sealed, and make no signal to unknown ships. If the test succeeds, the ports will have a route that does not depend on a single contractor.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"You can count on my ship. What is the first step?"`
+                    goto accept_job
+                `"Before I agree, tell me what I might be sailing into."`
+                    goto more_details
+                `"My crew did not sign on for this kind of trouble."`
+                    goto decline_job
+            label more_details
+                `Commodore Anne Bonny leans closer and speaks plainly. "The voyage is long and crosses open water. There are no friendly islands between the Windward Reach and the Leeward Expanse; watch the weather and use the oars when the wind falls."`
+                choice
+                    `"I will do what I can. We should get underway."`
+                        goto accept_job
+                    `"That risk is not mine to take."`
+                        goto decline_job
+            label accept_job
+                `The paymaster boards with a sea chest and two witnesses. “I sold powder to men who called themselves merchants. I would rather face a court than see another village burned.”`
+                accept
+            label decline_job
+                `Bonny folds the chart and gives you a level look. "Fair enough, captain. I would rather have your ship on the course, but I will not press you."`
+                close
     on accept
-        conversation
-`You agree to help Pilot Elias Morant with The Long Blue Road. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The Long Blue Road. Carry a relief cargo across the open route and prove that the old passage can remain safe without Company patrols."
+        log "Accepted The Long Blue Road. Carry the deserter and his statement to Magistrate Ortez at Blackwater Reach."
     on visit
         conversation
-`A line of blue water appears between two banks of cloud. Morant calls it the road, but the crew sees only open sea and a sky darkening in the east. A fishing vessel comes alongside to report a damaged mast ahead. Its captain says a company tender passed earlier and warned them to turn back, claiming that the channel was mined.`
-`The damaged vessel is carrying families from a small settlement. They have little food and cannot turn back without losing the tide. Morant urges you to bring them alongside and share the relief cargo. The boatswain warns that taking them aboard will leave less space for the medicine stores and may delay the whole convoy.`
+            `Magistrate Ortez takes the statement under seal. He confirms that several forts were purchased by the Company under contracts signed by local governors. Some councils approved the sales to fund repairs; others say the governors exceeded their authority. The forts now command the western convoy routes, and no common register shows who may order their guns.`
     on complete
         conversation
-`The relief cargo reaches Blackwater Reach with the families aboard and the medicine intact. Morant marks the route as safe for ordinary ships and gives a copy of the new soundings to the harbour council. The Company tender was not laying mines; it was spreading a story that would keep the channel empty until Rook could claim it.`
-`The Blue Road works. It is not a secret passage guarded by a single captain, but a route kept safe by pilots, keepers and ports willing to share what they know. The next soundings are in San Telmo, where an old Spanish crew has been living with the consequences of a false chart for years.`
-        log "Completed The Long Blue Road. Received 720 gold. Carry a relief cargo across the open route and prove that the old passage can remain safe without Company patrols."
+            `Ortez asks you to meet his harbour pilot at San Telmo. "A fort can protect a convoy or command a harbour. The difference is not the stonework; it is who gives the orders."`
+        log "Completed The Long Blue Road. Received 470 gold. Ortez asks you to meet his harbour pilot at San Telmo."

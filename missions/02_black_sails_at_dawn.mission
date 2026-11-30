@@ -1,48 +1,46 @@
 mission "Black Sails at Dawn"
-    category "main"
     name "Black Sails at Dawn"
-    description "Escort a burning merchant brig’s survivors to Havana and learn why Vane’s crews are attacking ships that carry no valuable cargo."
+    description "Carry Tortuga's warning to Havana before a pirate squadron reaches the harbour."
     source "Tortuga"
     destination "Havana"
-    reward 430
+    reward 350
     speaker offer "Marta, the Tavern Keeper"
-    speaker visit "Marta, the Tavern Keeper"
-    speaker complete "Marta, the Tavern Keeper"
-    offer_expression "mission('A Map in the Bottle') == 'done'"
+    speaker visit "Havana Harbour Commander"
+    speaker complete "Havana Harbour Commander"
+    to offer
+        has "A Map in the Bottle: done"
+        expression jobs >= 2 and since_mission('a_map_in_the_bottle') >= 180
     on offer
         conversation
-`Before sunrise a lookout sees smoke beyond the eastern point. A merchant brig is drifting without its foremast, with black sails circling it like gulls. Marta recognises the ship as the Piedad, a food carrier that left Tortuga with flour and dried peas for a poor settlement. The raiders have taken no cargo. They have cut the boats loose and left the crew on the burning deck.`
-`The Piedad’s master, if he survives, may know who marked her route. Marta is less interested in the cargo than in the families waiting for it. She asks you to take the survivors to Havana, but warns that the black-sailed ships are not one band of hungry rogues. They move in pairs, signal with blue lanterns, and seem to know every patrol’s position before it sails.`
+            `Marta waits at the end of the Broken Mast bar. She checks Briggs's seal before she speaks, then turns the scrap of sailcloth on the table so that the three black crosses face you. She has not yet decided what sort of captain you are.`
+            `"Those are the colours used by Captain Vane. A lookout saw two of his vessels taking soundings near the cays. We do not know whether they mean to attack Havana or simply frighten the merchant traffic. The harbour commander should hear of it before anyone makes a foolish move."`
             choice
-                `Take the wounded and the food survivors aboard before chasing anyone.`
-                    set piedad_survivors_first mercy
-                    adjust_relation "Independent" 3
-                    accept
-                `Pursue the black sails while their damage is fresh.`
-                    set piedad_survivors_first hard
-                    adjust_relation "British Crown" 2
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`The Piedad’s master, if he survives, may know who marked her route. Marta is less interested in the cargo than in the families waiting for it. She asks you to take the survivors to Havana, but warns that the black-sailed ships are not one band of hungry rogues. They move in pairs, signal with blue lanterns, and seem to know every patrol’s position before it sails.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"I'll take the warning to Havana."`
+                    goto accept_job
+                `"How many ships has Vane gathered?"`
+                    goto details
+                `"I'm no messenger. Count me out."`
+                    goto decline_job
+            label details
+                `"Three, if the lookout counted correctly," Marta says. "A brig, a sloop, and a gunboat. There are rumours about the silver fleet, but rumours grow teeth in a tavern. Carry the warning, let the commander judge it, and do not go looking for a fight."`
+                choice
+                    `"Then I'll make all sail for Havana."`
+                        goto accept_job
+                    `"I won't risk my ship for the governor."`
+                        goto decline_job
+            label accept_job
+                `Marta presses a wax-sealed letter into your hand. "Give this to the harbour commander. It is a warning, not a commission to fight. I will remember whether you deliver it as promised."`
+                accept
+            label decline_job
+                `Marta folds the marked sailcloth and slips it beneath the counter. "Then may the wind be kinder to Havana than Vane will be."`
+                close
     on accept
-        conversation
-`You agree to help Marta, the Tavern Keeper with Black Sails at Dawn. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted Black Sails at Dawn. Escort a burning merchant brig’s survivors to Havana and learn why Vane’s crews are attacking ships that carry no valuable cargo."
+        log "Accepted Marta's warning run. Deliver her sealed letter to Havana."
     on visit
         conversation
-`The Piedad’s survivors are pulled from the water with burned hands and splinter wounds. One sailor carries a sealed order from a customs officer, telling the brig to sail the longer route and avoid the charted passage. The order bears a Crown stamp, but the captain swears he never received it until the night before the attack.`
-`A wounded gunner recognises the lead cutter as the Red Gull, a vessel Vane once commanded under a privateering commission. He says the raiders fired warning shots before opening fire, as if they expected the crew to strike. When the Piedad refused to surrender a cargo of food, the black sails attacked anyway.`
+            `The harbour commander breaks Marta's seal. His expression hardens. "All hands to the guns! Raise the harbour chain and clear the channel!"`
+            `Bells begin clanging along the seawall. Far beyond the reefs, black sails appear against the red morning sky, but the harbour is ready. Vane's squadron veers away under a hail of warning shot.`
     on complete
         conversation
-`Havana’s harbour officer gives the survivors shelter and records their testimony without promising that the governor will believe it. The captain places the false sailing order in your hands. The seal is genuine; the signature is not. A man called Rook appears in the margin beside a payment for “route security”.`
-`The attack was not a simple robbery. Someone has made a poor ship carry the blame for a route that should have been safe. The crew speak of Vane with fear, but one survivor remembers him cutting a prisoner loose during the first exchange. The captain may be cruel, desperate, or both. You have not yet seen the man himself.`
-        log "Completed Black Sails at Dawn. Received 430 gold. Escort a burning merchant brig’s survivors to Havana and learn why Vane’s crews are attacking ships that carry no valuable cargo."
+            `The commander reads the letter twice before giving orders to the harbour watch. When the warning has been distributed, he pays you from the harbour fund. "You delivered what you were given, and that is enough for today. We have not met before, captain, so I will not pretend we are old friends. If I need another service, I will send for you."`
+        log "Havana was warned before Vane's squadron arrived. The harbour is safe for now."

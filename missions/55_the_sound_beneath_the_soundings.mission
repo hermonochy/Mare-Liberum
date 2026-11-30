@@ -1,48 +1,39 @@
 mission "The Sound Beneath the Soundings"
-    category "main"
     name "The Sound Beneath the Soundings"
-    description "Dive beneath the old soundings, cross a drowned passage, and locate the hidden entrance to the Drowned Crown route."
-    source "Port de Lune"
-    destination "Wreckers' Moon"
-    reward 1160
-    speaker offer "Pilot Elias Morant"
-    speaker visit "Pilot Elias Morant"
-    speaker complete "Pilot Elias Morant"
-    offer_expression "mission('A Scholar Without a Flag') == 'done'"
+    description "Test the observatory's theory at a stretch of water where the lead line rings like a struck glass."
+    source "Port Azure"
+    destination "Bellweather Cay"
+    reward 940
+    speaker offer "Keeper Orlan"
+    speaker visit "Keeper Orlan"
+    speaker complete "Keeper Orlan"
+    to offer
+        has "A Scholar Without a Flag: done"
+        expression since_mission('a_scholar_without_a_flag') >= 120
     on offer
         conversation
-`Morant has read Arnaud’s pilot marks and found a gap where the soundings have been deliberately left blank. The route begins beneath a collapsed sea gate near Wreckers’ Moon. The water is too shallow for a large ship at low tide, and a Company salvage crew has already dropped chains into the channel. Morant asks you to protect the divers while they inspect the gate.`
-`The entrance is not a sunken palace or a hoard of gold. It is a natural channel reinforced with old stone, with sockets for signal lamps and a chamber where pilots could wait out the tide. The charter describes it as common passage. Morant warns that the first crew to seize it could turn a rescue route into a toll road.`
+            `Keeper Orlan's lead line has been brought back from the test waters. The glass bead at its end is scored, and the sounding notes show an impossible change in depth.`
+            `Orlan holds the lead line out for you to inspect. "At one stretch it rings like struck glass. That is no ordinary reef or shoal. The observatory's theory is that something beneath the seabed is changing the sound."`
             choice
-                `Save the trapped diver and abandon the copper tube if necessary.`
-                    set drowned_gate_dive mercy
-                    adjust_relation "Independent" 4
+                `"If there is a truth to find, I will help find it."`
                     accept
-                `Recover the tube and gate marks before the Company salvage ship arrives.`
-                    set drowned_gate_dive hard
-                    adjust_relation "Merchant League" -4
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`The entrance is not a sunken palace or a hoard of gold. It is a natural channel reinforced with old stone, with sockets for signal lamps and a chamber where pilots could wait out the tide. The charter describes it as common passage. Morant warns that the first crew to seize it could turn a rescue route into a toll road.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"What does this have to do with the old expedition?"`
+                    goto details
+                `"I will not chase a secret on promises alone."`
+                    close
+            label details
+                `Orlan marks a narrow patch of water on the chart. "Take the sounding carefully. If the old expedition used this passage, the bottom may explain why its charts were altered."`
+                choice
+                    `"Very well. Let us bring this into the open."`
+                        accept
+                    `"I have heard enough. I must be on my way."`
+                        close
     on accept
-        conversation
-`You agree to help Pilot Elias Morant with The Sound Beneath the Soundings. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The Sound Beneath the Soundings. Dive beneath the old soundings, cross a drowned passage, and locate the hidden entrance to the Drowned Crown route."
+        log "Accepted The Sound Beneath the Soundings. Test the observatory's theory at a stretch of water where the lead line rings like a struck glass."
     on visit
         conversation
-`The divers descend beside a broken marker stone. A low rumble comes from beneath the reef as the tide begins to turn. One diver signals that a chain has been dragged across the channel; another has found a sealed copper tube fixed inside the stonework. The Company salvage ship is moving into position above them.`
-`The chain begins to tighten and pulls a section of the old gate down. Morant can guide the divers through the opening, but the copper tube will be lost unless someone risks going back for it. A signal from the salvage ship shows that its crew intend to seal the entrance once they have recovered whatever lies inside.`
+            `At Bellweather Cay, Orlan compares your soundings with the observatory's old measurements. The notes fit the hidden route. "The expedition was not hunting gold alone," Orlan says. "It was looking for a place the official charts have been made to forget."`
     on complete
         conversation
-`The divers surface with the copper tube and a rubbing of the gate marks. Inside is a list of the old stations and their keepers, along with the first record of the Drowned Crown compact. The channel can be opened safely, but only if all the signal stations are restored together.`
-`Rook has the means to reach the entrance now. The question is who will arrive first, and whether the ports can agree on who is allowed to keep the route open. Your chosen side has already begun to make plans.`
-        log "Completed The Sound Beneath the Soundings. Received 1160 gold. Dive beneath the old soundings, cross a drowned passage, and locate the hidden entrance to the Drowned Crown route."
+            `Orlan coils the lead line and sets it beside the chart. "We have a place to search, not a final answer. Still, the sea has given up one secret. We should be careful who gets to write the next chart."`
+        log "Completed The Sound Beneath the Soundings. Received 940 gold. Test the observatory's theory at a stretch of water where the lead line rings like a struck glass."

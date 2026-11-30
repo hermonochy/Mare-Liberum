@@ -1,48 +1,39 @@
 mission "A Scholar Without a Flag"
-    category "main"
     name "A Scholar Without a Flag"
-    description "Rescue a captured scholar from a besieged counting house and recover the pilot marks before the building is set alight."
-    source "Gallows Key"
+    description "Meet Doctor Inez Salvatierra and learn why she is buying every chart of the western shoals."
+    source "Bellweather Cay"
     destination "Port de Lune"
-    reward 920
-    speaker offer "Professor Celeste Arnaud"
-    speaker visit "Professor Celeste Arnaud"
-    speaker complete "Professor Celeste Arnaud"
-    offer_expression "mission('The Monk Who Burned His Maps') == 'done'"
+    reward 875
+    speaker offer "Doctor Inez Salvatierra"
+    speaker visit "Doctor Inez Salvatierra"
+    speaker complete "Doctor Inez Salvatierra"
+    to offer
+        has "The Monk Who Burned His Maps: done"
+        expression since_mission('the_monk_who_burned_his_maps') >= 120
     on offer
         conversation
-`Professor Arnaud has spent years studying the old harbour compacts. She was arrested after refusing to certify a Company copy of the Drowned Crown chart. Her students say she is held in the counting house at Gallows Key, which is surrounded by armed men who claim to be protecting Crown property. Brother Mateo knows the building’s old sea entrance.`
-`Arnaud is not a partisan. She believes the Crown brought order to some routes and ruined others, while the free captains kept ports independent but often failed to protect them from one another. She has found proof that the original Drowned Crown charter gave each station a vote and forbade permanent ownership of the passage.`
+            `Doctor Inez Salvatierra has filled one end of the room with charts of the western shoals. Several bear fresh annotations; others have been bought from captains who would rather not say where they found them.`
+            `Inez sets two charts side by side. "I am buying every copy I can find because they disagree in exactly the wrong places. The missing passages are not mistakes. It looks as though someone has been correcting the sea on paper."`
             choice
-                `Get the apprentices out before taking the chart case.`
-                    set scholar_rescue_method mercy
-                    adjust_relation "Independent" 4
+                `"I will take the job. Mark the place on my chart."`
                     accept
-                `Recover the original marks before the fire reaches the map room.`
-                    set scholar_rescue_method hard
-                    adjust_relation "Merchant League" -3
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`Arnaud is not a partisan. She believes the Crown brought order to some routes and ruined others, while the free captains kept ports independent but often failed to protect them from one another. She has found proof that the original Drowned Crown charter gave each station a vote and forbade permanent ownership of the passage.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"What exactly are you afraid will happen?"`
+                    goto details
+                `"Keep me out of it. I have other waters to sail."`
+                    close
+            label details
+                `She turns one of the charts toward you. "I need another pair of eyes, captain. A scholar can compare marks until the ink runs, but someone who has sailed these shoals can tell a false channel from a dangerous one."`
+                choice
+                    `"I will take the next leg. Give me the heading."`
+                        accept
+                    `"I will keep clear of this matter. Good luck."`
+                        close
     on accept
-        conversation
-`You agree to help Professor Celeste Arnaud with A Scholar Without a Flag. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted A Scholar Without a Flag. Rescue a captured scholar from a besieged counting house and recover the pilot marks before the building is set alight."
+        log "Accepted A Scholar Without a Flag. Meet Doctor Inez Salvatierra and learn why she is buying every chart of the western shoals."
     on visit
         conversation
-`Smoke rises from the upper storey as you reach the quay. Arnaud has barricaded herself in the map room with two apprentices. A group of dockworkers is trying to pull a powder cart away from the building, but the guards have blocked the street and raised a gun on the roof.`
-`The guard captain offers to release Arnaud if you surrender the brass token. He says Rook has paid for a safe transfer and will rebuild the counting house afterwards. Arnaud refuses to leave without the original pilot marks, which are hidden behind a map case that has begun to burn.`
+            `At Port de Lune, Inez lays your chart beside the others. The old expedition's route begins to emerge, but its destination has been cut from every official copy. "They were not searching for gold alone," she says. "Someone has spent a long time making sure we never learn what they found."`
     on complete
         conversation
-`Arnaud and the apprentices escape through the sea entrance. She recovers the original pilot marks and confirms that the charter was a shared navigation compact, not a royal grant. The scholar asks that the apprentices be taken to Port de Lune, where a shipwright can make copies of the marks without exposing the originals.`
-`The Drowned Crown was not a crown at all. It was the name of a promise: each harbour would keep its light, share its warnings, and never charge a ship for the mere right to survive the passage. Rook wants the route because the old promise could make his contracts worthless.`
-        log "Completed A Scholar Without a Flag. Received 920 gold. Rescue a captured scholar from a besieged counting house and recover the pilot marks before the building is set alight."
+            `Inez gathers the charts into a leather case. "I owe you more than a fee. Each copy was only a fragment; together they are beginning to tell the same story. I would rather the truth reached the islands before another flag lays claim to it."`
+        log "Completed A Scholar Without a Flag. Received 875 gold. Meet Doctor Inez Salvatierra and learn why she is buying every chart of the western shoals."

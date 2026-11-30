@@ -1,48 +1,46 @@
 mission "The Notary of Crown's Fall"
-    category "main"
     name "The Notary of Crown's Fall"
-    description "Protect a Spanish notary carrying a royal pardon and expose the private warrant that has kept Vane’s old crew in chains."
+    description "Sail to Crown's Fall and collect the original charter from Notary Bell."
     source "Nueva Esperanza"
     destination "Crown's Fall"
-    reward 700
-    speaker offer "Don Rafael, Captain of the Watch"
-    speaker visit "Don Rafael, Captain of the Watch"
-    speaker complete "Don Rafael, Captain of the Watch"
-    offer_expression "mission('A Letter in the Main') == 'done'"
+    reward 710
+    speaker offer "Harbourmaster"
+    speaker visit "Harbourmaster"
+    speaker complete "Harbourmaster"
+    to offer
+        has "A Letter in the Main: done"
+        expression since_mission('a_letter_in_the_main') >= 120
     on offer
         conversation
-`A notary at Nueva Esperanza has received a sealed pardon for sailors who served under Vane’s first privateering commission. The Crown once promised them their wages and a legal hearing; instead, many were sold into the Gallows Tide system. The notary intends to carry the pardon to Crown’s Fall, where the crew’s families are waiting. Rook has sent men to seize the paper before it can be read aloud.`
-`The notary insists that not every sailor who joined Vane should be pardoned. Men who burned fishing villages and sold prisoners must answer for their actions. But the Crown cannot pretend that a crew was free to choose after its wages were withheld and its captain threatened to sell its families. Rafael asks you to protect the hearing, not decide the verdict in advance.`
+            `The former notary at Crown's Fall holds the original charter that gave the Meridian Company emergency authority to coordinate patrols and convoy protection.`
+            `He hid the document in a church archive after discovering that the public copy omits a review clause requiring the governors to renew the emergency powers after the first year. The seal is genuine; the disagreement concerns what was later added, removed, or left out of the register.`
+            `The harbourmaster lowers their voice. "I have told you what the work is. The reason for it is a different matter."`
             choice
-                `Protect the notary and let the families speak before the former crewmen.`
-                    set crown_fall_hearing mercy
-                    adjust_relation "Independent" 4
-                    accept
-                `Put armed guards between the crowd and the notary until the hearing can begin.`
-                    set crown_fall_hearing hard
-                    adjust_relation "British Crown" 3
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`The notary insists that not every sailor who joined Vane should be pardoned. Men who burned fishing villages and sold prisoners must answer for their actions. But the Crown cannot pretend that a crew was free to choose after its wages were withheld and its captain threatened to sell its families. Rafael asks you to protect the hearing, not decide the verdict in advance.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"I will put my ship to it. Let us get underway."`
+                    goto accept_job
+                `"Why ask a captain instead of going to the authorities?"`
+                    goto more_details
+                `"I would rather not have my name in these papers."`
+                    goto decline_job
+            label more_details
+                `The harbourmaster leans closer. "The Company wants the original returned to its registry. The notary wants the ports to see it first. He fears both sides will select only the clauses that suit them, so he has asked for a neutral ship to carry the document to court."`
+                choice
+                    `"Agreed. Let us make certain the truth reaches daylight."`
+                        goto accept_job
+                    `"I have decided. I will not be sailing."`
+                        goto decline_job
+            label accept_job
+                `Judge Valera supplies a plain merchant pennant. “Let them think you are carrying salt. The truth will make enough noise when it is read aloud.”`
+                accept
+            label decline_job
+                `The harbourmaster sets the papers aside. "Then I shall trouble you no further. Good sailing, captain."`
+                close
     on accept
-        conversation
-`You agree to help Don Rafael, Captain of the Watch with The Notary of Crown's Fall. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The Notary of Crown's Fall. Protect a Spanish notary carrying a royal pardon and expose the private warrant that has kept Vane’s old crew in chains."
+        log "Accepted The Notary of Crown's Fall. Sail to Crown's Fall and collect the original charter from Notary Bell."
     on visit
         conversation
-`The notary’s carriage is stopped at the edge of the harbour by three hired sailors. They claim the pardon is forged and demand that the paper be surrendered. A group of former Vane crewmen are waiting near the chapel; some want to embrace the notary, while others carry knives and speak of revenge.`
-`A wounded guard admits that the warrant to seize the pardon was issued through a Company office, not the Crown court. The notary refuses to run, even when shots are fired from the rooftops. He says that if the pardon is hidden again, the men will be left with no law except the one their former captains make.`
+            `Bell produces the charter and a list of payments to local officials. Most are ordinary port stipends, but a separate column records a contractor at Sugarhook who has been falsifying debt records and sending villagers to work under armed guard. Bell cannot tell whether the Company office knew the true nature of the contracts.`
     on complete
         conversation
-`The notary reaches Crown’s Fall and reads the pardon in the town square. The former crewmen are given the right to a hearing and the families are allowed to make claims for unpaid wages. Rafael says the Crown has taken a first step towards admitting its own failures, but warns that Rook will not let the matter rest.`
-`A pardon is not an erasure of guilt. It is a promise that the law will distinguish between a man who chose cruelty and a man who was sold into it. That distinction is central to the conflict now spreading through the islands.`
-        log "Completed The Notary of Crown's Fall. Received 700 gold. Protect a Spanish notary carrying a royal pardon and expose the private warrant that has kept Vane’s old crew in chains."
+            `The next lead points to the plantations and cane wharves at Sugarhook.`
+        log "Completed The Notary of Crown's Fall. Received 710 gold. The next lead points to the plantations and cane wharves at Sugarhook."

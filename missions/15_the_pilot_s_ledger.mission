@@ -1,48 +1,46 @@
 mission "The Pilot's Ledger"
-    category "main"
     name "The Pilot's Ledger"
-    description "Rescue the pilot who knows the reef passages and bring him through a storm before Rook’s men can seize his charts."
+    description "Carry the ledger to Elian Rusk at Port Azure. Keep it below deck and out of the inspectors' sight."
     source "Lantern Bay"
     destination "Port Azure"
-    reward 610
-    speaker offer "Pilot Elias Morant"
-    speaker visit "Pilot Elias Morant"
-    speaker complete "Pilot Elias Morant"
-    offer_expression "mission('Lanterns Under Black Sails') == 'done'"
+    reward 430
+    speaker offer "Harbourmaster"
+    speaker visit "Harbourmaster"
+    speaker complete "Harbourmaster"
+    to offer
+        has "Lanterns Under Black Sails: done"
+        expression since_mission('lanterns_under_black_sails') >= 150
     on offer
         conversation
-`Elias Morant has refused to sail for the Company since the lantern attack. He knows the old currents and the way the tide pulls beneath the western shoals. Rook’s broker offered him a fortune to alter the pilot marks; when he refused, his boat was set adrift and his apprentice was taken. Morant will only leave Lantern Bay if the apprentice comes too.`
-`The pilot has kept a small ledger of safe soundings, but the entries are not a record of payments. They are the names of ships he has rescued and the harbours that took their crews in. He believes the old Drowned Crown route can be restored if the islands agree to maintain the lights together.`
+            `A rescued pilot has a ledger listing Company patrol ships, convoy expenses, and rendezvous with privately contracted vessels.`
+            `The ledger is written in shorthand. It records legitimate patrol expenses alongside payments to armed contractors. Only a retired clerk at Port Azure can tell which contracts were approved by the port councils and which were authorised under the Company's emergency powers.`
+            `The harbourmaster lowers their voice. "I have told you what the work is. The reason for it is a different matter."`
             choice
-                `Take the sheltered route and protect the apprentice, even if it delays the pursuit.`
-                    set morant_rescue_method shelter
-                    adjust_relation "Independent" 3
-                    accept
-                `Approach the tender immediately before its anchor is weighed.`
-                    set morant_rescue_method pursuit
-                    adjust_relation "Merchant League" -2
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`The pilot has kept a small ledger of safe soundings, but the entries are not a record of payments. They are the names of ships he has rescued and the harbours that took their crews in. He believes the old Drowned Crown route can be restored if the islands agree to maintain the lights together.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"I will take the job. Mark the place on my chart."`
+                    goto accept_job
+                `"What exactly are you afraid will happen?"`
+                    goto more_details
+                `"Keep me out of it. I have other waters to sail."`
+                    goto decline_job
+            label more_details
+                `The harbourmaster leans closer. "Some of these are respectable convoy firms. Some are gun crews hired after Vane's raids. Ashcombe says a common fleet must be strong enough that another pirate prince cannot close the sea. The question is who inspected these contracts, and who can dismiss the men paid by them."`
+                choice
+                    `"I will take the next leg. Give me the heading."`
+                        goto accept_job
+                    `"I will keep clear of this matter. Good luck."`
+                        goto decline_job
+            label accept_job
+                `The harbourmaster presses the ledger into your hands. “A quiet delivery, captain. The fewer people who know what you carry, the better.”`
+                accept
+            label decline_job
+                `The harbourmaster glances at the harbour. "No offence taken. There are always ships coming in with time to spare."`
+                close
     on accept
-        conversation
-`You agree to help Pilot Elias Morant with The Pilot's Ledger. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The Pilot's Ledger. Rescue the pilot who knows the reef passages and bring him through a storm before Rook’s men can seize his charts."
+        log "Accepted The Pilot's Ledger. Carry the ledger to Elian Rusk at Port Azure. Keep it below deck and out of the inspectors' sight."
     on visit
         conversation
-`The apprentice is being held aboard a Company tender outside Port Azure. Morant spots the vessel before the harbour bell sounds. The weather is worsening, and the tender has already begun to raise its anchor. A narrow line of reefs forces you to choose whether to approach from the windward side or risk the sheltered channel.`
-`The apprentice reports that the tender’s captain planned to burn Morant’s ledger and blame the fire on the storm. He has seen a second set of charts marked with the black compass rose. The same marks appear on the Drowned Crown token. Morant asks you to keep the ledger dry, even if you have to cut the tender loose.`
+            `Elian deciphers the entries. Commodore Silas Ashcombe appears beside lawful patrol accounts and several emergency contracts. The payments are not proof of theft: most match real convoy losses and rescue operations. But the ledger does not show which councils approved the contracts, what limits were placed on the armed crews, or when the emergency authority was meant to expire.`
     on complete
         conversation
-`Morant and his apprentice reach Port Azure. The pilot’s ledger is copied for the island keepers, and the Company tender is impounded pending a hearing. Morant says the old route will require a chain of signal stations, but the plan can only work if each port owns its own lamp and no one company controls the oil.`
-`Rook is not merely buying ships. He is buying the knowledge that tells ships where to sail. The pilot’s ledger gives the islands a way to share that knowledge without handing it to a single power.`
-        log "Completed The Pilot's Ledger. Received 610 gold. Rescue the pilot who knows the reef passages and bring him through a storm before Rook’s men can seize his charts."
+            `Elian closes the book. "A common fleet might be the only way to protect a hundred small harbours. But a fleet that answers only to one commodore is not a common fleet. It is a power that the ports cannot question."`
+        log "Completed The Pilot's Ledger. Received 430 gold. The ledger shows a genuine security programme operating under emergency contracts with too little public oversight."

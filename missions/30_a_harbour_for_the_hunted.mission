@@ -1,48 +1,46 @@
 mission "A Harbour for the Hunted"
-    category "main"
     name "A Harbour for the Hunted"
-    description "Escort the families and deserters fleeing the siege to Saint’s Refuge before Rook’s patrol can catch them."
+    description "Take the pledge to Saint's Refuge and speak with the refuge council."
     source "Redoubt"
     destination "Saint's Refuge"
-    reward 680
-    speaker offer "Keeper Marta"
-    speaker visit "Keeper Marta"
-    speaker complete "Keeper Marta"
-    offer_expression "mission('The Guns of Redoubt') == 'done'"
+    reward 740
+    speaker offer "Harbourmaster"
+    speaker visit "Harbourmaster"
+    speaker complete "Harbourmaster"
+    to offer
+        has "The Guns of Redoubt: done"
+        expression since_mission('the_guns_of_redoubt') >= 120
     on offer
         conversation
-`The blockade has driven dozens of people out of Redoubt. Some were workers who refused to sign the Company contract; others are sailors who deserted rather than fire on the town. Marta has found them boats, but the old channel to Saint’s Refuge is narrow and exposed. She asks you to carry the families and leave the armed deserters to make their own way.`
-`The deserters are not all innocent. One was a gunner on the Gallows Tide and another served with Vane. Marta says the refuge can give everyone shelter for a few nights, but it cannot promise immunity. The people who fled the blockade need to arrive alive before a court can decide who should answer for what.`
+            `The people of Saint's Refuge have sheltered Company sailors who refuse to serve under Ashcombe's extended emergency orders. They need a guarantee that the sailors will receive a hearing rather than be treated as pirates.`
+            `Several sailors are skilled gunners who know the Meridian Star. They still believe in the Company's original purpose, but will not serve a command that has no review or expiry. They will share what they know if the refuge council protects their families and records their testimony fairly.`
+            `The harbourmaster taps the margin of the ledger. "There are details I would not put on the noticeboard. Ask, and I will explain."`
             choice
-                `Take every family aboard, then return for the deserters if the channel allows.`
-                    set refuge_passengers mercy
-                    adjust_relation "Independent" 3
-                    accept
-                `Bring the missing deserter and his brother aboard together.`
-                    set refuge_passengers hard
-                    adjust_relation "Independent" 4
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`The deserters are not all innocent. One was a gunner on the Gallows Tide and another served with Vane. Marta says the refuge can give everyone shelter for a few nights, but it cannot promise immunity. The people who fled the blockade need to arrive alive before a court can decide who should answer for what.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"You can count on my ship. What is the first step?"`
+                    goto accept_job
+                `"Before I agree, tell me what I might be sailing into."`
+                    goto more_details
+                `"My crew did not sign on for this kind of trouble."`
+                    goto decline_job
+            label more_details
+                `The harbourmaster leans closer and speaks plainly. "The council asks you to carry a written pledge from Redoubt and meet the deserters before Company patrols return."`
+                choice
+                    `"I will do what I can. We should get underway."`
+                        goto accept_job
+                    `"That risk is not mine to take."`
+                        goto decline_job
+            label accept_job
+                `The militia at Redoubt signs the pledge. “A sailor who lays down his arms should have a fair hearing. The Company built many of the lights that saved this coast; we will not pretend every man in its colours is our enemy.”`
+                accept
+            label decline_job
+                `The harbourmaster sets the papers aside. "Then I shall trouble you no further. Good sailing, captain."`
+                close
     on accept
-        conversation
-`You agree to help Keeper Marta with A Harbour for the Hunted. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted A Harbour for the Hunted. Escort the families and deserters fleeing the siege to Saint’s Refuge before Rook’s patrol can catch them."
+        log "Accepted A Harbour for the Hunted. Take the pledge to Saint's Refuge and speak with the refuge council."
     on visit
         conversation
-`The boats are waiting in the lee of the harbour wall. A mother has wrapped a lantern in a blanket so its light will not reveal the group. One of the deserters is missing, and his brother refuses to board without him. Beyond the harbour mouth, a Company patrol is changing course towards the channel.`
-`The missing man is found aboard a captured launch, trying to steer it away from the blockade. He says he stole the boat to keep the patrol from taking the families. The launch is damaged and taking water. The only way to bring it in is to tow it through the channel while the tide is falling.`
+            `The sailors share the flagship's watch schedule. They explain that Ashcombe believes a single command is the only way to prevent the pirate fleets from returning. They disagree with him about the limits of that command, not about the need to protect the islands.`
     on complete
         conversation
-`The families reach Saint’s Refuge and are given shelter. The deserters are held separately until the council can hear their stories. Marta thanks you for making sure the harbour remained a refuge rather than a prison. She asks you to remember that people can change sides for reasons that have nothing to do with money.`
-`Rook’s patrol is losing the ports, so it is trying to make the refugees appear dangerous. If fear can divide the harbour councils, the Company will not need to win another battle. It will only need to wait for the islands to close their doors to one another.`
-        log "Completed A Harbour for the Hunted. Received 680 gold. Escort the families and deserters fleeing the siege to Saint’s Refuge before Rook’s patrol can catch them."
+            `Their information points to a battle east of Last Light.`
+        log "Completed A Harbour for the Hunted. Received 740 gold. Their information points to a battle east of Last Light."

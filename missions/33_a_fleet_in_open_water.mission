@@ -1,55 +1,54 @@
 mission "A Fleet in Open Water"
-    category "main"
     name "A Fleet in Open Water"
-    description "Destroy the open-water squadron that is hunting relief ships and seize the signal flags used to coordinate the private patrols."
-    source "Port Royal"
+    description "Sink the four blockade ships in the Blue Expanse, then sail to Blackwater Reach for the next signal."
+    source "Port Azure"
     destination "Blackwater Reach"
-    reward 1660
+    lead "Anne Bonny folds the report and marks Port Azure on your chart. “I am sailing there to meet a convoy master who has seen an unusual concentration of armed ships beyond the trade lanes. Meet me at the harbour when you reach that quarter; we will compare what he has seen with our own reports.”"
+    reward 1150
     objective kills 4
     battlefield "The Blue Expanse" 5751.9 4840.0
-    enemy_faction "Merchant League"
-    enemy "The Open Water"
-    enemy "The Private Warrant"
-    enemy "The Signal Mast"
-    enemy "The Company Sloop"
-    speaker offer "Admiral Danforth"
-    speaker visit "Admiral Danforth"
-    speaker complete "Admiral Danforth"
-    offer_expression "mission('The Western Return') == 'done'"
+    enemy "The Blue Expanse Guard 1"
+    enemy "The Blue Expanse Guard 2"
+    enemy "The Blue Expanse Guard 3"
+    enemy "The Blue Expanse Guard 4"
+    speaker offer "Commodore Anne Bonny"
+    speaker visit "Commodore Anne Bonny"
+    speaker complete "Commodore Anne Bonny"
+    to offer
+        has "The Western Return: done"
+        expression since_mission('the_western_return') >= 120
     on offer
         conversation
-`Danforth’s patrol has located four hired ships beyond the Blue Expanse. They are not guarding a harbour; they are hunting vessels that travel without a Company escort. One fishing fleet has already disappeared. Danforth can send only a small force because most of the navy is protecting the capital. He asks you to strike the squadron before the ships reach the open trade lane.`
-`The privateers are led by a former Crown lieutenant who insists he is still acting under a lawful commission. His orders were renewed by a Company clerk, not the Admiralty. Danforth wants the ships stopped, but he asks you to recover their signal books and take the lieutenant alive if possible. The Crown must learn where its own authority has been forged.`
+            `At Port Azure, Commodore Bonny has received the convoy master’s report: four Company-contracted ships have formed a blockade in the Blue Expanse between the old Caribbean and the Leeward Reach. Their signal claims they are enforcing a safety inspection after several armed vessels used false registries.`
+            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
+            `The blockade may be intended to keep unregistered gunships away from the convoy lanes, but its orders give the contractors power to stop any independent vessel. The narrow approach also gives the Meridian Star a tactical advantage if the free fleet resists.`
+            `Bonny turns the paper so the light catches its marks. "The route is only part of it. I would rather you knew the risk before you take the work."`
             choice
-                `Take the lieutenant alive and preserve the signal books.`
-                    set blue_expanse_lieutenant mercy
-                    adjust_relation "British Crown" 4
-                    accept
-                `Strike the signal mast and stop the squadron before it can escape.`
-                    set blue_expanse_lieutenant hard
-                    adjust_relation "Merchant League" -4
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`The privateers are led by a former Crown lieutenant who insists he is still acting under a lawful commission. His orders were renewed by a Company clerk, not the Admiralty. Danforth wants the ships stopped, but he asks you to recover their signal books and take the lieutenant alive if possible. The Crown must learn where its own authority has been forged.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"I will help you get to the bottom of it."`
+                    goto accept_job
+                `"Who else knows about this?"`
+                    goto more_details
+                `"I will leave this to a captain with fewer reservations."`
+                    goto decline_job
+            label more_details
+                `Commodore Anne Bonny leans closer and speaks plainly. "The battle is in open ocean, with no nearby island to shelter behind. Keep your escorts together and use the room to manoeuvre."`
+                choice
+                    `"I will take the risk. Put the destination on my chart."`
+                        goto accept_job
+                    `"I have other waters to cross. Good day."`
+                        goto decline_job
+            label accept_job
+                `Bonny points to a broad empty patch of sea. “No reefs, no coves, no safe anchorage. Make the open water work for you.”`
+                accept
+            label decline_job
+                `Bonny gives a small nod. "Then that is settled. I will find another ship, and you can keep your own counsel."`
+                close
     on accept
-        conversation
-`You agree to help Admiral Danforth with A Fleet in Open Water. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted A Fleet in Open Water. Destroy the open-water squadron that is hunting relief ships and seize the signal flags used to coordinate the private patrols."
+        log "Accepted A Fleet in Open Water. Sink the four blockade ships in the Blue Expanse, then sail to Blackwater Reach for the next signal."
     on visit
         conversation
-`The squadron sails in a broad formation with merchant colours displayed. The outer ships carry hidden guns and the centre vessel has a signal mast taller than its mainmast. A fishing boat is moving away from the fight with a damaged sail, and the privateers have turned to pursue it rather than meet your squadron.`
-`The lieutenant signals that he will stand down if Danforth confirms his commission. Danforth refuses to do so until the orders are examined. The privateers fire a warning shot across the fishing boat’s bow, then turn their guns towards your ship. The signal mast is the key to their formation; if it falls, the other ships will lose their coordination.`
+            `The blockade is broken and the contractors scatter. A captured signal book reveals that Ashcombe sent a false message toward Mariner's Rest to draw the free fleet away. Several entries describe genuine anti-piracy inspections; the false dispatch is signed by Ashcombe's private staff, not the Company tariff office.`
     on complete
         conversation
-`The squadron is defeated and the signal books are recovered. The lieutenant is taken alive and insists he believed the commission was genuine. Danforth agrees that the officer will receive a hearing, but says the navy must stop using private contractors as a substitute for public patrols.`
-`The Crown’s authority has been copied and sold like any other cargo. Danforth is not asking you to excuse the lieutenant; he is asking you to help rebuild a system in which orders can be checked by the people expected to obey them.`
-        log "Completed A Fleet in Open Water. Received 1660 gold. Destroy the open-water squadron that is hunting relief ships and seize the signal flags used to coordinate the private patrols."
+            `The signal book gives you the real heading of the Meridian Star and separates the Company's regular patrol orders from Ashcombe's private instructions.`
+        log "Completed A Fleet in Open Water. Received 1150 gold. The signal book gives you the real heading of the Meridian Star."

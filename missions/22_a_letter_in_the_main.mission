@@ -1,48 +1,46 @@
 mission "A Letter in the Main"
-    category "main"
     name "A Letter in the Main"
-    description "Deliver a message hidden in a ship’s mainmast and rescue the messenger before the Company can intercept the letter."
+    description "Deliver Ortez's letter to Judge Valera at Nueva Esperanza."
     source "Cormorant Quay"
     destination "Nueva Esperanza"
-    reward 660
-    speaker offer "Isabel Crowe"
-    speaker visit "Isabel Crowe"
-    speaker complete "Isabel Crowe"
-    offer_expression "mission('The Boom at Cormorant Quay') == 'done'"
+    reward 640
+    speaker offer "Commodore Anne Bonny"
+    speaker visit "Commodore Anne Bonny"
+    speaker complete "Commodore Anne Bonny"
+    to offer
+        has "The Boom at Cormorant Quay: done"
+        expression since_mission('the_boom_at_cormorant_quay') >= 120
     on offer
         conversation
-`A shipwright at Cormorant Quay has found a waxed letter inside the hollow of a damaged mainmast. It was placed there before the ship left Port Royal and sealed with a private mark used by the pilots of the Drowned Crown. Isabel believes it is a message from a member of the old expedition, but the paper is addressed to no harbour and contains a tide time instead of a name.`
-`The letter must reach Nueva Esperanza, where a retired Spanish navigator can read the tide notation. The messenger who carried it was taken by a company launch after he asked too many questions at the quay. Isabel asks you to find him as well as deliver the message; the letter is useless if the only person who can explain it is kept below deck.`
+            `A sealed letter from Magistrate Ortez must reach an honest judge in Nueva Esperanza.`
+            `The letter asks Judge Valera to examine the charter under which Ashcombe's emergency command was extended. It names the governors who signed it and asks that witnesses from both the Company and the island councils be protected while the terms are reviewed.`
+            `Bonny watches your expression. "I have given you the outline. The rest is less comfortable, but you may as well hear it before deciding."`
             choice
-                `Free the messenger first, even if the letter is briefly out of your hands.`
-                    set letter_messenger_choice mercy
-                    adjust_relation "Independent" 3
-                    accept
-                `Secure the letter and navigator before confronting the company agent.`
-                    set letter_messenger_choice hard
-                    adjust_relation "Spanish Crown" 2
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`The letter must reach Nueva Esperanza, where a retired Spanish navigator can read the tide notation. The messenger who carried it was taken by a company launch after he asked too many questions at the quay. Isabel asks you to find him as well as deliver the message; the letter is useless if the only person who can explain it is kept below deck.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"I will not leave this unanswered. Tell me where to go."`
+                    goto accept_job
+                `"Is this about the Company, or someone behind it?"`
+                    goto more_details
+                `"The sea is dangerous enough without old grudges. No."`
+                    goto decline_job
+            label more_details
+                `Commodore Anne Bonny leans closer and speaks plainly. "The Spanish Main is more heavily patrolled than the outer islands. Keep the letter hidden and avoid unnecessary fights."`
+                choice
+                    `"The trail is mine to follow. I will sail now."`
+                        goto accept_job
+                    `"Leave me out of it. I am done here."`
+                        goto decline_job
+            label accept_job
+                `Ortez gives you a brass seal to prove the letter is genuine. “The judge is cautious, but he still believes a law should mean something.”`
+                accept
+            label decline_job
+                `Bonny tucks the chart away. "I will respect your answer. Should you change your mind, you know where to find me."`
+                close
     on accept
-        conversation
-`You agree to help Isabel Crowe with A Letter in the Main. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted A Letter in the Main. Deliver a message hidden in a ship’s mainmast and rescue the messenger before the Company can intercept the letter."
+        log "Accepted A Letter in the Main. Deliver Ortez's letter to Judge Valera at Nueva Esperanza."
     on visit
         conversation
-`The navigator recognises the marks as a distress signal used by ships trapped behind a reef. He says the letter was written by a woman called Ana de la Cruz, pilot of the Drowned Crown, and that she did not die with the rest of the crew. The messenger is held aboard a small vessel that has been tied to the customs pier.`
-`The company agent says the messenger stole a valuable map and must be returned for trial. The messenger claims he was hired to deliver the letter and knows nothing of the chart. A crowd begins gathering around the pier. The navigator warns that the letter’s tide time refers to a hidden entrance that will be exposed for only a few minutes at the next spring tide.`
+            `Judge Valera finds that the charter was validly issued during a piracy emergency, but its surviving copies disagree about the duration and limits of the emergency powers. A later amendment was never entered in the public register. He asks you to find the notary who holds the original, rather than declare the whole charter false.`
     on complete
         conversation
-`The messenger is freed, and the letter is read by the retired navigator. Ana de la Cruz survived the sinking and left a second set of soundings in a monastery near San Aurelio. The letter also carries a warning: the Drowned Crown’s crew were betrayed by men who wore the same colours as their rescuers.`
-`The story has changed. The ship was not simply lost in a storm, and its pilot did not vanish with the treasure. The Drowned Crown may have been deliberately hidden after its crew discovered that someone wanted to own the route it carried.`
-        log "Completed A Letter in the Main. Received 660 gold. Deliver a message hidden in a ship’s mainmast and rescue the messenger before the Company can intercept the letter."
+            `Valera asks you to meet a former royal notary at Crown's Fall.`
+        log "Completed A Letter in the Main. Received 640 gold. Valera asks you to meet a former royal notary at Crown's Fall."

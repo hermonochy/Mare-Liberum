@@ -1,48 +1,58 @@
 mission "The Price of Silence"
-    category "main"
     name "The Price of Silence"
-    description "Get a frightened Company bookkeeper out of a guarded tavern before Rook’s hired men silence him."
-    source "Port Azure"
+    description "Deliver Nell's ledger page to Marta at Tortuga and decide how the evidence should be used."
+    source "Port Royal"
     destination "Tortuga"
-    reward 640
-    speaker offer "Nell Pike"
-    speaker visit "Nell Pike"
-    speaker complete "Nell Pike"
-    offer_expression "mission("The Governor's Ledger") == 'done'"
+    reward 460
+    speaker offer "Nell the Chandlery Keeper"
+    speaker visit "Marta, the Tavern Keeper"
+    speaker complete "Marta, the Tavern Keeper"
+    to offer
+        has "The Governor's Ledger: done"
+        expression since_mission('the_governor_s_ledger') >= 240
     on offer
         conversation
-`Nell has received a note folded inside a shipwright’s invoice. A bookkeeper named Mateo has offered to speak about the escort payments, but he is being watched by two men who wear no uniform and carry naval pistols. He is not a brave witness. He has helped make the payments and now fears that Rook will make him disappear before the story reaches the harbour council.`
-`Nell says the man is not innocent, but he is useful and has already given her the names of three captains who were paid to attack food ships. She wants him brought to Tortuga alive. The Crown agent wants him transferred to Port Royal. Mateo himself asks only that his wife and young son be moved before anyone starts asking questions.`
+            `Nell waits beneath the chandlery awning with a parcel wrapped in oilskin. She keeps glancing toward the customs house, where two soldiers are pretending not to watch her.`
+            `"The page proves the governor paid Vane, but a page can be lost, stolen, or called a forgery. Marta at Tortuga knows captains who will swear to the missing convoys. Get it to her before the governor's men find me."`
             choice
-                `Move Mateo’s family first, even if it gives the guards time to close the quay.`
-                    set mateo_family_first mercy
-                    adjust_relation "Independent" 3
-                    accept
-                `Take the letters immediately and use the confusion to get Mateo out.`
-                    set mateo_family_first hard
-                    adjust_relation "Merchant League" -2
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`Nell says the man is not innocent, but he is useful and has already given her the names of three captains who were paid to attack food ships. She wants him brought to Tortuga alive. The Crown agent wants him transferred to Port Royal. Mateo himself asks only that his wife and young son be moved before anyone starts asking questions.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"I'll take it straight to Marta."`
+                    goto accept_job
+                `"Should I show it to the Spanish commander?"`
+                    goto question
+                `"I won't carry treason papers."`
+                    goto decline_job
+            label question
+                `Nell gives a bitter laugh. "The commander answers to the governor. If he is honest, he is outnumbered. If he is not, you will be handing the evidence to the man who paid for the attacks."`
+                choice
+                    `"Then Tortuga it is. I'll protect the page."`
+                        goto accept_job
+                    `"No. Find another courier."`
+                        goto decline_job
+            label accept_job
+                `Nell ties the parcel beneath your coat. "Marta will be at the Broken Mast. Tell her the tide has turned."`
+                accept
+            label decline_job
+                `Nell steps back into the shadows. "I hope the governor never asks what you heard here, captain."`
+                close
     on accept
-        conversation
-`You agree to help Nell Pike with The Price of Silence. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The Price of Silence. Get a frightened Company bookkeeper out of a guarded tavern before Rook’s hired men silence him."
+        log "Carrying the ledger page to Marta at Tortuga. Nell's warning suggests the governor's own men cannot be trusted."
     on visit
         conversation
-`The tavern is loud enough to hide a hurried departure, but the watchman at the back door has been paid to keep the bookkeeper inside. Mateo has a small packet of letters sewn into his coat. He will not hand them over until he sees his family safe. Across the street, a pair of armed sailors begin walking towards the tavern.`
-`A waiter brings a tray to the table and quietly warns that the front door is watched too. Mateo knows the men by name: they were once deckhands on a Crown patrol ship, then hired by the Company after the patrol was cut. He offers to go out in disguise if you can get his family to the quay first.`
+            `Marta reads the page by candlelight. The names and sums make her jaw tighten. She sets a bottle on the table but does not drink.`
+            `"Vane did not build his fleet with plunder alone. Someone in Havana has been feeding him ships, powder, and safe harbour. This page is the first proof we can put in front of the free captains."`
     on complete
         conversation
-`Mateo and his family reach Tortuga, and the letters are placed in a locked chest for a council that includes both Crown and Free Port representatives. Nell refuses to call the bookkeeper a hero. She does say that giving a frightened man a chance to tell the truth is different from pretending he never helped the wrong people.`
-`The letters describe a second payment system hidden in the wages of hired crews. Rook was paying captains to create shortages, then using the shortages to justify emergency contracts. A few of the men he hired were pirates by choice; others were discharged sailors who had no work after the Navy reduced its patrols.`
-        log "Completed The Price of Silence. Received 640 gold. Get a frightened Company bookkeeper out of a guarded tavern before Rook’s hired men silence him."
+            `Marta locks the ledger page in an iron box. "We will copy it, but not send it to every tavern. A false accusation could ruin a clerk and give Vane time to vanish. Let us compare the shipmasters' records first."`
+            `She leans closer. "Three crews have failed to return from the shoals. One sailor escaped and says they are held aboard a prison hulk called the Gallows Tide. If the account is true, we cannot leave them there. I have two captains willing to help, but we need a proper report before we act."`
+            choice
+                `"I'll put a stop to the Gallows Tide."`
+                    goto promise
+                `"We should gather more allies first."`
+                    goto allies
+            label promise
+                `Marta nods once. "Then make ready. The sea will remember this night."`
+                close
+            label allies
+                `"There is no more time to wait," Marta says. "The prisoners will be moved at dawn."`
+                close
+        log "Delivered the governor's ledger evidence to Marta. The next task is to break Vane's prison flotilla."

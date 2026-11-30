@@ -1,48 +1,39 @@
 mission "The Convoy That Never Arrived"
-    category "main"
     name "The Convoy That Never Arrived"
-    description "Find the missing relief convoy and rescue its crews from a false channel marked by Rook’s signalmen."
-    source "Nueva Esperanza"
+    description "Investigate a merchant convoy whose ships vanished without a battle or wreckage."
+    source "Isla Verde"
     destination "Santa Isabela"
-    reward 1120
-    speaker offer "Doctor Inez Salvatierra"
-    speaker visit "Doctor Inez Salvatierra"
-    speaker complete "Doctor Inez Salvatierra"
-    offer_expression "mission('A Name Scratched in Brass') == 'done'"
+    reward 1200
+    speaker offer "Harbourmaster Rojas"
+    speaker visit "Harbourmaster Rojas"
+    speaker complete "Harbourmaster Rojas"
+    to offer
+        has "A Name Scratched in Brass: done"
+        expression since_mission('a_name_scratched_in_brass') >= 120
     on offer
         conversation
-`A convoy carrying flour, lamp oil and fever medicine left Nueva Esperanza three days ago and never reached Santa Isabela. Its last signal placed it near the old route, but the lighthouse recorded a different bearing. Inez has patients waiting for the medicine and asks you to follow the convoy’s wake before the storm closes the passage.`
-`The convoy was diverted by a false beacon. One ship is grounded on a reef, another is drifting without a rudder, and a third has been seized by men posing as a rescue crew. Inez says the cargo matters, but the people aboard matter more; a medicine chest in the wrong hands is just another ransom.`
+            `Three merchant captains have filed reports about a convoy that never reached port. There was no distress signal, no wreckage, and no survivors to say which way the ships turned.`
+            `Harbourmaster Rojas spreads the reports across the desk. "Ships do not simply vanish from a clear sea. Either someone took them, or someone made certain no one looked in the right place. I want the last known course checked against the expedition's records."`
             choice
-                `Rescue the people on the grounded ship before securing the medicine.`
-                    set missing_convoy_rescue mercy
-                    adjust_relation "Independent" 5
+                `"I will help you get to the bottom of it."`
                     accept
-                `Secure the medicine and signal log before the tender can escape.`
-                    set missing_convoy_rescue hard
-                    adjust_relation "Merchant League" -3
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`The convoy was diverted by a false beacon. One ship is grounded on a reef, another is drifting without a rudder, and a third has been seized by men posing as a rescue crew. Inez says the cargo matters, but the people aboard matter more; a medicine chest in the wrong hands is just another ransom.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"Who else knows about this?"`
+                    goto details
+                `"I will leave this to a captain with fewer reservations."`
+                    close
+            label details
+                `Rojas points to two entries in the harbour book. "The convoy's departure was entered, but its arrival was never written down. Find the discrepancy. If the same hand altered both records, we may finally have a name."`
+                choice
+                    `"I will take the risk. Put the destination on my chart."`
+                        accept
+                    `"I have other waters to cross. Good day."`
+                        close
     on accept
-        conversation
-`You agree to help Doctor Inez Salvatierra with The Convoy That Never Arrived. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The Convoy That Never Arrived. Find the missing relief convoy and rescue its crews from a false channel marked by Rook’s signalmen."
+        log "Accepted The Convoy That Never Arrived. Investigate a merchant convoy whose ships vanished without a battle or wreckage."
     on visit
         conversation
-`The first wreck is visible between the breakers. Survivors are clinging to the mainmast while a Company tender circles the vessel and claims salvage rights. A second signal rises from behind the reef: the convoy’s escort is still afloat, but it is being chased towards the shoal.`
-`The tender’s captain offers to tow the medicine away if you pay the salvage fee. Inez recognises the crew as the men who sold fever supplies at a false price last season. A wounded sailor says the convoy master is trapped below and will not abandon the cargo while any patient remains aboard.`
+            `At Santa Isabela, Rojas lays the convoy reports beside the older expedition papers. "No battle, no wreck, no account of the cargo," Rojas says. "That is not a lost convoy. That is a convoy someone wanted erased."`
     on complete
         conversation
-`The convoy crews are rescued and the medicine reaches Santa Isabela. The false signal log identifies a chain of lantern tenders working for Rook. Inez distributes the medicine under a public list, refusing to let the Company decide which village receives it first.`
-`The convoy has shown that the old route can still work, but the false beacons are now mobile. The next operation must stop the signal ships before they can lead a larger fleet into the channel.`
-        log "Completed The Convoy That Never Arrived. Received 1120 gold. Find the missing relief convoy and rescue its crews from a false channel marked by Rook’s signalmen."
+            `Rojas gathers the reports and ties them with cord. "I will keep copies in the harbour archive. If a governor asks for them, he can ask in front of the whole council. We are done letting one seal make a truth disappear."`
+        log "Completed The Convoy That Never Arrived. Received 1200 gold. Investigate a merchant convoy whose ships vanished without a battle or wreckage."

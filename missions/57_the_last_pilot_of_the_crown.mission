@@ -1,48 +1,39 @@
 mission "The Last Pilot of the Crown"
-    category "main"
     name "The Last Pilot of the Crown"
-    description "Find the retired Crown pilot who remembers the original route and persuade him to testify in public."
-    source "Gallows Key"
+    description "Find retired pilot Tomas Vale, whose family once guided the lost expedition."
+    source "Havana"
     destination "Crown's Fall"
-    reward 920
-    speaker offer "Pilot Elias Morant"
-    speaker visit "Pilot Elias Morant"
-    speaker complete "Pilot Elias Morant"
-    offer_expression "mission('A Convenient Forgery') == 'done'"
+    reward 1070
+    speaker offer "Tomas Vale"
+    speaker visit "Tomas Vale"
+    speaker complete "Tomas Vale"
+    to offer
+        has "A Convenient Forgery: done"
+        expression since_mission('a_convenient_forgery') >= 120
     on offer
         conversation
-`The pilot’s name is Tomas Vale. He served the old Drowned Crown expedition and was later ordered to deny that the shared passage had ever existed. He lives under another name near Crown’s Fall, where a group of armed men has been watching his house. Morant asks you to bring Vale and his daughter to safety.`
-`Vale is not eager to help either side. He says the Crown abandoned the stations, but the Free Captains later sold parts of the route to smugglers. He will testify only if the port councils promise to keep the passage open to ordinary ships, not just to war fleets and merchants with money.`
+            `Tomas Vale has retired from piloting, but his old charts still hang in the back room. Several carry the same western marks found on the expedition's surviving papers.`
+            `Vale studies the marks for a long while. "My family guided that expedition. We were told it was a routine survey; then the orders were sealed and the ships never came home. I have no wish to see the same lie passed down another generation."`
             choice
-                `Promise public release of the Admiralty order and protect Vale’s daughter.`
-                    set last_pilot_promise mercy
-                    adjust_relation "Independent" 4
+                `"Let us see where this trail leads. I am in."`
                     accept
-                `Get Vale aboard immediately and let the hearing decide what to publish.`
-                    set last_pilot_promise hard
-                    adjust_relation "British Crown" 3
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`Vale is not eager to help either side. He says the Crown abandoned the stations, but the Free Captains later sold parts of the route to smugglers. He will testify only if the port councils promise to keep the passage open to ordinary ships, not just to war fleets and merchants with money.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"You are choosing your words carefully. Why?"`
+                    goto details
+                `"I cannot spare the risk or the men."`
+                    close
+            label details
+                `He takes a rolled chart from the wall. "I kept the course notes, not the orders. Bring me the old marks and I can tell you which passages my family was told to steer clear of."`
+                choice
+                    `"Then I will see it done. No more delays."`
+                        accept
+                    `"I will not be persuaded. Farewell."`
+                        close
     on accept
-        conversation
-`You agree to help Pilot Elias Morant with The Last Pilot of the Crown. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The Last Pilot of the Crown. Find the retired Crown pilot who remembers the original route and persuade him to testify in public."
+        log "Accepted The Last Pilot of the Crown. Find retired pilot Tomas Vale, whose family once guided the lost expedition."
     on visit
         conversation
-`Vale’s cottage is empty, but a trail of blood leads towards an old sugar mill. His daughter is hiding in the loft while two hired men search the ground floor. Beyond the mill, a fast cutter has its sails raised and is waiting for a signal.`
-`Vale emerges with a pistol and says the men were sent by a Crown officer who fears his testimony. He will not go aboard until you agree to publish the Admiralty order that abandoned the route. Morant warns that the order may damage the Crown’s standing, but hiding it will make the testimony worthless.`
+            `At Crown's Fall, Tomas lays the family charts beside the expedition's notes. The marks point toward a place removed from official maps. "We were told to keep our heading and ask no questions," he says. "Now I know why the questions mattered."`
     on complete
         conversation
-`Vale and his daughter reach Crown’s Fall. He agrees to testify before a joint hearing and gives Arnaud the original station sequence. The route is now complete on paper; it still needs to be proven at sea.`
-`Rook has lost control of the story, but he can still destroy the stations. The next task is to escort a convoy along the old passage before his hired fleet can close it again.`
-        log "Completed The Last Pilot of the Crown. Received 920 gold. Find the retired Crown pilot who remembers the original route and persuade him to testify in public."
+            `Tomas closes the chart case. "I cannot change what my family did not know. But I can tell you what they saw. Take the truth to the people who live along that coast; they have waited long enough."`
+        log "Completed The Last Pilot of the Crown. Received 1070 gold. Find retired pilot Tomas Vale, whose family once guided the lost expedition."

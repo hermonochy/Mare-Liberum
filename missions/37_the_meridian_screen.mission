@@ -1,56 +1,54 @@
 mission "The Meridian Screen"
-    category "main"
     name "The Meridian Screen"
-    description "Break the final Meridian screen and capture the signal ship before Rook can hide the fleet’s orders."
+    description "Sink the five screen ships in the Last Light Passage, then return to Last Light for the final pursuit orders."
     source "Mermaid's Rest"
     destination "Last Light"
-    reward 2180
+    reward 1480
     objective kills 5
     battlefield "The Last Light Passage" 17037.7 5589.1
-    enemy_faction "Merchant League"
-    enemy "The Meridian Screen"
-    enemy "The Signal Ship"
-    enemy "The Contract Cutter"
-    enemy "The Outer Guard"
-    enemy "The False Warrant"
-    speaker offer "Admiral Danforth"
-    speaker visit "Admiral Danforth"
-    speaker complete "Admiral Danforth"
-    offer_expression "mission('The Last Repair') == 'done'"
+    enemy "The Last Light Passage Guard 1"
+    enemy "The Last Light Passage Guard 2"
+    enemy "The Last Light Passage Guard 3"
+    enemy "The Last Light Passage Guard 4"
+    enemy "The Last Light Passage Guard 5"
+    speaker offer "Harbourmaster"
+    speaker visit "Harbourmaster"
+    speaker complete "Harbourmaster"
+    to offer
+        has "The Last Repair: done"
+        expression since_mission('the_last_repair') >= 120
     on offer
         conversation
-`Danforth has traced the Company patrols to a five-ship screen beyond Last Light. The fleet is carrying sealed orders for every harbour that refused Rook’s contract. If those orders reach the private captains, they will be able to seize the signal towers and cut the islands into isolated pockets. Danforth asks you to strike before the screen breaks apart.`
-`The signal ship must be taken intact. It carries the codes that coordinate the private patrols and the names of the people who issue their commissions. The other ships are instructed to protect it at any cost. Danforth warns that the signal ship may carry a royal flag, but the orders inside it are not Crown orders.`
+            `Five remaining Company warships protect the Meridian Star in the Last Light Passage. Their captains have refused to abandon the flagship while Ashcombe remains aboard, though several have signalled that they will accept terms if he orders a retreat.`
+            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
+            `Ashcombe has no repair yard left and cannot afford another delay. His crews fear that if the flagship is captured, the convoy and rescue network will collapse; the free captains have promised that its stores and civilian functions will be preserved.`
+            `The harbourmaster glances toward the quay before speaking again. "The posting tells you where to go. It does not tell you why I am asking."`
             choice
-                `Take the signal ship intact and protect the fishing boat caught in the line.`
-                    set meridian_screen_method mercy
-                    adjust_relation "Independent" 4
-                    accept
-                `Break the formation quickly before the code ship can escape.`
-                    set meridian_screen_method hard
-                    adjust_relation "Merchant League" -5
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`The signal ship must be taken intact. It carries the codes that coordinate the private patrols and the names of the people who issue their commissions. The other ships are instructed to protect it at any cost. Danforth warns that the signal ship may carry a royal flag, but the orders inside it are not Crown orders.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"Very well. I will take responsibility for the next leg."`
+                    goto accept_job
+                `"Tell me the part you have not put on the table."`
+                    goto more_details
+                `"I will not be drawn into it. Good day."`
+                    goto decline_job
+            label more_details
+                `The harbourmaster leans closer. "The battle will decide whether the Meridian Star reaches the open ocean. The free captains are closing in from three directions. Signal the screen to stand down before you open fire; any ship that withdraws will be given safe passage. The crews have families in these ports too."`
+                choice
+                    `"Then let us stop talking and set sail."`
+                        goto accept_job
+                    `"Not for me. Let another captain take the work."`
+                        goto decline_job
+            label accept_job
+                `The shipwright gives you the weak point on the chart. “One clean quartering pass. Do not let him turn his stern away.”`
+                accept
+            label decline_job
+                `The harbourmaster sets the papers aside. "Then I shall trouble you no further. Good sailing, captain."`
+                close
     on accept
-        conversation
-`You agree to help Admiral Danforth with The Meridian Screen. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The Meridian Screen. Break the final Meridian screen and capture the signal ship before Rook can hide the fleet’s orders."
+        log "Accepted The Meridian Screen. Sink the five screen ships in the Last Light Passage, then return to Last Light for the final pursuit orders."
     on visit
         conversation
-`The five vessels are moving through Last Light Passage with lanterns hooded. The signal ship flashes short bursts towards the outer reef, and each escort changes course in response. A small fishing boat is caught between the screen and the reef, unable to turn without crossing the enemy line.`
-`A captured lieutenant says the screen has been ordered to ram the signal ship if it is in danger of capture. He will not give you the signal code unless you promise that the crew will be taken alive. The escort commander refuses to surrender and begins turning the fleet towards the fishing boat.`
+            `The screen withdraws after two captains accept the terms. A signal from Bonny reports that the Meridian Star has turned back toward Port Royal, where Ashcombe hopes the old harbour guns will make the council negotiate under threat.`
     on complete
         conversation
-`The screen is broken and the signal ship is captured. Its codes lead back to a private office in Port Azure, where Sir Malachy Rook signed the orders under a royal authority he did not possess. Danforth accepts that the Crown must answer for allowing its name to be used this way.`
-`Rook has been exposed as the organiser of the private patrols, but he is still protected by money, contracts and men who believe he is the only person capable of keeping the islands supplied. The next meeting will decide whether the Crown and the Free Captains can act together or whether the conflict will start again.`
-        log "Completed The Meridian Screen. Received 2180 gold. Break the final Meridian screen and capture the signal ship before Rook can hide the fleet’s orders."
+            `The chase has come full circle, and the question is no longer whether the Company can protect the islands, but who will hold its commanders to their promises.`
+        log "Completed The Meridian Screen. Received 1480 gold. The chase has come full circle."

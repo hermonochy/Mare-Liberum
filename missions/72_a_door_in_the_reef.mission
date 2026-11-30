@@ -1,48 +1,39 @@
 mission "A Door in the Reef"
-    category "main"
     name "A Door in the Reef"
-    description "Open the old stone gate and guide a rescue flotilla through the reef before Rook can collapse the passage."
-    source "Mermaid's Rest"
-    destination "Stormhaven"
-    reward 1240
-    speaker offer "Pilot Elias Morant"
-    speaker visit "Pilot Elias Morant"
-    speaker complete "Pilot Elias Morant"
-    offer_expression "mission('The Battle of Lantern Passage') == 'done'"
+    description "Carry the tideglass to the reef entrance and wait for the moon-pulled current."
+    source "Saint's Refuge"
+    destination "Mermaid's Rest"
+    reward 2045
+    speaker offer "Doctor Inez Salvatierra"
+    speaker visit "Doctor Inez Salvatierra"
+    speaker complete "Doctor Inez Salvatierra"
+    to offer
+        has "The Battle of Lantern Passage: done"
+        expression since_mission('the_battle_of_lantern_passage') >= 120
     on offer
         conversation
-`Morant has decoded the gate marks. The entrance opens only at the turn of the tide, when three lamps are lit in sequence from opposite sides of the reef. The old harbour is beyond the gate, but the current will pull any ship that enters too early against the stone. Rook’s divers are already placing charges on the lower wall.`
-`The gate was built to let small boats pass during storms and to shelter crews whose ships had been damaged. It cannot admit a fleet at once. Morant wants the rescue flotilla to enter first, carrying the wounded from Lantern Passage and the families who have been waiting in the outer anchorage.`
+            `Doctor Inez places the tideglass in a padded case. It catches the light whenever the moon shifts above the reef, and the old notes say the current opens a passage only briefly.`
+            `Inez checks the tideglass against the moon's position. "Carry this to the reef entrance and wait for the moon-pulled current. It will show us whether the drowned settlement can be reached without breaking a ship against the coral."`
             choice
-                `Save the drifting rescue boat before completing the lamp sequence.`
-                    set reef_gate_opening mercy
-                    adjust_relation "Independent" 5
+                `"Fair enough. Give me a heading and I will sail."`
                     accept
-                `Secure the underwater lever before the charges can be armed.`
-                    set reef_gate_opening hard
-                    adjust_relation "Merchant League" -4
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`The gate was built to let small boats pass during storms and to shelter crews whose ships had been damaged. It cannot admit a fleet at once. Morant wants the rescue flotilla to enter first, carrying the wounded from Lantern Passage and the families who have been waiting in the outer anchorage.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"What would happen if we leave it alone?"`
+                    goto details
+                `"I have my own course to keep. Find another ship."`
+                    close
+            label details
+                `She closes the case and hands it to you. "Do not force the passage. Watch the glass and wait for the water to turn; the channel is brief, and a captain who mistakes impatience for courage will lose a vessel."`
+                choice
+                    `"That settles it. Let us be about it."`
+                        accept
+                    `"I cannot take this on. Find another captain."`
+                        close
     on accept
-        conversation
-`You agree to help Pilot Elias Morant with A Door in the Reef. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted A Door in the Reef. Open the old stone gate and guide a rescue flotilla through the reef before Rook can collapse the passage."
+        log "Accepted A Door in the Reef. Carry the tideglass to the reef entrance and wait for the moon-pulled current."
     on visit
         conversation
-`The first lamp is lit from a narrow ledge. The second station is underwater and its chain has jammed. A rescue boat drifts towards the reef with a wounded gunner aboard, while a Company diver surfaces and signals that the charges are ready.`
-`The gate begins to move, but the third lamp remains dark. Rook’s diver offers to show you the release lever if you promise to let his crew escape. Morant warns that the tide will not wait for a second attempt, and the rescue flotilla is already caught in the current.`
+            `At Mermaid's Rest, Inez checks the tideglass against the current. The moon-pulled flow opens the reef entrance, revealing a route toward the drowned settlement. "It is real," she says. "And it is only open while the sea allows it."`
     on complete
         conversation
-`The gate opens and the rescue flotilla passes safely into the old harbour. The charges are removed, and the Company diver is taken into custody. The stone marks reveal a hidden basin beyond the reef, where the original charter was kept during the old expedition.`
-`The Drowned Crown is no longer a rumour or a chart mark. It is a place built to shelter ships and keep the route open. The final question is who will be allowed to use it once Rook is gone.`
-        log "Completed A Door in the Reef. Received 1240 gold. Open the old stone gate and guide a rescue flotilla through the reef before Rook can collapse the passage."
+            `Inez puts the tideglass away. "You have shown us the way in, not the right to take what lies there. That distinction matters. We will bring the councils into this before anyone goes below."`
+        log "Completed A Door in the Reef. Received 2045 gold. Carry the tideglass to the reef entrance and wait for the moon-pulled current."

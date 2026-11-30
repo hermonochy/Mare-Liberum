@@ -1,64 +1,56 @@
 mission "Ashcombe's Last Wager"
-    category "main"
     name "Ashcombe's Last Wager"
-    description "Defeat Ashcombe’s six-ship prize squadron and prevent him from selling captured islanders to Rook."
-    source "Port Royal"
+    description "Defeat or drive off the six warships with Ashcombe at the Governor's Road, then return to Havana."
+    source "Port Azure"
     destination "Havana"
-    reward 1940
+    lead "Anne Bonny passes you a folded note from Port Azure. “A former Company purser has come ashore there and asked for protection. He says he knows where Ashcombe keeps his last reserve. I will meet you at the harbour and hear him out. No need to run blind into danger; speak with him when you reach the harbour.”"
+    reward 1650
     objective kills 6
-    battlefield "The Governor's Road" 2900.0 1850.0
-    enemy_faction "Merchant League"
-    enemy "Ashcombe’s Wager"
-    enemy "The Red Ledger"
-    enemy "The Dice Cutter"
-    enemy "The Company Bride"
-    enemy "The Salt Crown"
-    enemy "The Last Stake"
+    battlefield "The Governor's Road" 2900 1850
+    enemy "The Governor's Road Guard 1"
+    enemy "The Governor's Road Guard 2"
+    enemy "The Governor's Road Guard 3"
+    enemy "The Governor's Road Guard 4"
+    enemy "The Governor's Road Guard 5"
+    enemy "The Governor's Road Guard 6"
     speaker offer "Commodore Anne Bonny"
     speaker visit "Commodore Anne Bonny"
     speaker complete "Commodore Anne Bonny"
-    offer_expression "mission('The Bells of Port Royal') == 'done'"
+    to offer
+        has "The Bells of Port Royal: done"
+        expression since_mission('the_bells_of_port_royal') >= 120
     on offer
         conversation
-`Ashcombe was once a respectable privateer. He now runs a prize squadron that captures small ships and sells the crews’ contracts to the Company. His latest wager is that the ports will not dare attack a fleet carrying a Crown commission. Bonny has learned that six vessels are sailing the Governor’s Road with prisoners in the holds and a Company pay chest on the flagship.`
-`Ashcombe is a gambler, not a loyal servant. He has made fortunes by changing flags at the right moment and insists that every attack was legal under the contract he was given. Bonny wants the squadron stopped, but asks you to make sure the prisoners survive. If Ashcombe can be taken alive, his testimony may lead to Rook’s private office.`
+            `At Port Azure, the former Company purser gives Bonny the last of Ashcombe’s sailing orders. They show that six ships are preparing to enter Havana and demand recognition of Ashcombe's emergency command before the charter review. The purser believes Ashcombe thinks he is preventing a return to piracy, but says the ultimatum leaves the governor no real choice.`
+            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
+            `The Meridian Star is among them. Ashcombe believes its presence will force the governor to accept a single maritime command before the convoy routes fall apart. The Company council has not authorised this ultimatum.`
+            `Bonny folds her arms beside the chart. "If you mean to take this on, you should know what lies behind the simple version."`
             choice
-                `Take Ashcombe alive so the captives can hear him answer for the contracts.`
-                    set ashcombe_fate trial
-                    adjust_relation "Independent" 5
-                    accept
-                `Sink the flagship before it can reach the harbour with its prisoners.`
-                    set ashcombe_fate lost
-                    adjust_relation "Merchant League" -5
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`Ashcombe is a gambler, not a loyal servant. He has made fortunes by changing flags at the right moment and insists that every attack was legal under the contract he was given. Bonny wants the squadron stopped, but asks you to make sure the prisoners survive. If Ashcombe can be taken alive, his testimony may lead to Rook’s private office.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"All right. Put me on the course."`
+                    goto accept_job
+                `"Why has someone gone to such trouble to hide this?"`
+                    goto more_details
+                `"My ship has enough trouble without this. I will pass."`
+                    goto decline_job
+            label more_details
+                `Commodore Anne Bonny leans closer. "The fleet is larger than any you have faced. The free captains will engage the escorts while you seek an opening against the named ships. We have sent terms to the crews: stand down and they will be protected. Ashcombe must not be allowed to dictate a charter at cannon point."`
+                choice
+                    `"Mark the course. My ship is ready."`
+                        goto accept_job
+                    `"Not this voyage. Find another ship."`
+                        goto decline_job
+            label accept_job
+                `Bonny gives you command of the outer line. “Keep the harbour safe, captain. If Ashcombe will not accept the council's terms, we must stop his ships. But let the crews live wherever they give us the chance.”`
+                accept
+            label decline_job
+                `Bonny rolls the chart closed. "I will not mistake a reluctant captain for a useful ally. Fair winds to you."`
+                close
     on accept
-        conversation
-`You agree to help Commodore Anne Bonny with Ashcombe's Last Wager. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted Ashcombe's Last Wager. Defeat Ashcombe’s six-ship prize squadron and prevent him from selling captured islanders to Rook."
+        log "Accepted Ashcombe's Last Wager. Defeat the six Company warships at the Governor's Road, then return to Havana to learn whether Ashcombe escaped."
     on visit
         conversation
-`The six ships appear one by one through the haze. The flagship carries a white pennant of surrender, but its gunports are open. A prisoner waves a strip of sailcloth from below the stern gallery. The squadron is moving towards a narrow cut where the larger ships can turn broadside and trap an approaching vessel.`
-`Ashcombe sends a launch with an offer: one third of the pay chest in return for safe passage. He says the prisoners are debtors and that the Company will put them to work, not sell them. A captive sailor shouts that the contract has already been sold twice. The flagship turns to fire while the launch is still alongside.`
+            `The fleet breaks formation and the Meridian Star is badly damaged. Several Company captains surrender under the terms offered. Ashcombe abandons ship and escapes into the harbour among the smoke.`
     on complete
         conversation
-`The squadron is defeated and the prisoners are released. The pay chest contains receipts for the sale of contracts and a list of ports where the captives were to be delivered. Ashcombe is taken alive if you choose to spare him; he claims Rook paid him to keep the Crown and Free Captains fighting over the convoy lanes.`
-`Ashcombe’s wager was that the islands would value a legal stamp more than a living sailor. The ships have proved him wrong, but the next hearing will decide whether the captives are freed or merely passed from one authority to another.`
-            choice
-                `Ashcombe will answer in a public hearing.`
-                    set ashcombe_fate trial
-                    close
-                `Ashcombe’s ship will not sail again.`
-                    set ashcombe_fate lost
-                    close
-        log "Completed Ashcombe's Last Wager. Received 1940 gold. Defeat Ashcombe’s six-ship prize squadron and prevent him from selling captured islanders to Rook."
+            `Havana has been spared a forced settlement. Ashcombe must answer for extending emergency authority without the ports' consent, while the Company's ordinary crews and service offices await a public review.`
+        log "Completed Ashcombe's Last Wager. Received 1650 gold. Havana is safe; the Company's emergency command will face a public hearing, and surrendered crews will be protected."

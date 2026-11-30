@@ -1,48 +1,39 @@
 mission "The Crown's True Owner"
-    category "main"
     name "The Crown's True Owner"
-    description "Bring the original charter to a public hearing and decide who has the right to keep the Drowned Crown passage."
-    source "Saint's Refuge"
-    destination "Port Royal"
-    reward 1160
-    speaker offer "Professor Celeste Arnaud"
-    speaker visit "Professor Celeste Arnaud"
-    speaker complete "Professor Celeste Arnaud"
-    offer_expression "mission('The Kingdom Below') == 'done'"
+    description "Present the stone record to the island councils and decide who may claim the discovery."
+    source "Santa Isabela"
+    destination "Crown's Fall"
+    reward 2175
+    speaker offer "Commodore Anne Bonny"
+    speaker visit "Commodore Anne Bonny"
+    speaker complete "Commodore Anne Bonny"
+    to offer
+        has "The Kingdom Below: done"
+        expression since_mission('the_kingdom_below') >= 120
     on offer
         conversation
-`Arnaud has prepared a hearing with representatives from the Crown, the Free Captains, the harbour councils and the Company’s remaining workers. The charter will be read in full, including the clause that allows a port to withdraw if the compact becomes oppressive. Rook’s supporters have threatened to disrupt the hearing and claim the document is a forgery.`
-`The question is not whether the route should be guarded. Every side agrees it must be. The disagreement is whether a Crown patrol, an elected fleet or a common council should command it, and how the people who maintain the lights will be paid. Arnaud asks you to speak for the crews who risked their lives to recover the charter.`
+            `The stone record has been placed before the island councils. Each wants the discovery protected; each also knows that the first claimant may try to turn it into a crown's possession.`
+            `Commodore Bonny waits until the room has quieted. "We have a choice now. We can let one flag claim the drowned kingdom, or make certain the discovery is held in common. I want the councils to hear the record before anyone writes a new charter around it."`
             choice
-                `Support a shared compact with local councils and a public rescue service.`
-                    set drowned_crown_custody mercy
-                    adjust_relation "Independent" 5
+                `"I will put my ship to it. Let us get underway."`
                     accept
-                `Support a Crown-led patrol with fixed limits and an elected review board.`
-                    set drowned_crown_custody hard
-                    adjust_relation "British Crown" 4
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`The question is not whether the route should be guarded. Every side agrees it must be. The disagreement is whether a Crown patrol, an elected fleet or a common council should command it, and how the people who maintain the lights will be paid. Arnaud asks you to speak for the crews who risked their lives to recover the charter.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"Why ask a captain instead of going to the authorities?"`
+                    goto details
+                `"I would rather not have my name in these papers."`
+                    close
+            label details
+                `Bonny leaves the record in the centre of the table. "There will be arguments. Some will ask who has the right to speak for a place under the sea; others will ask who is paying to keep it secret. Keep the record in view and let the councils decide together."`
+                choice
+                    `"Agreed. Let us make certain the truth reaches daylight."`
+                        accept
+                    `"I have decided. I will not be sailing."`
+                        close
     on accept
-        conversation
-`You agree to help Professor Celeste Arnaud with The Crown's True Owner. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The Crown's True Owner. Bring the original charter to a public hearing and decide who has the right to keep the Drowned Crown passage."
+        log "Accepted The Crown's True Owner. Present the stone record to the island councils and decide who may claim the discovery."
     on visit
         conversation
-`The hearing begins in the old customs hall. Voss presents the Company accounts, Danforth lays down the Admiralty order, and Bonny brings the three-harbour charter. A messenger interrupts with word that Rook’s remaining ships have been sighted outside the harbour.`
-`A Company advocate argues that the route will collapse without private capital. A Free Captain replies that the islands can maintain it themselves. Danforth offers a public patrol with fixed terms, while Voss warns that the workers will lose their wages if the Company is dismantled overnight.`
+            `At Crown's Fall, Bonny presents the stone record to the island councils. They agree that no single crown or company may claim the discovery. "It belongs to the sea and the people around it," she says. "We must decide its future together."`
     on complete
         conversation
-`The charter is accepted as genuine. The hearing recognises the ports as its keepers and orders the route maintained under a temporary shared compact. The final decision is delayed until Rook’s fleet is defeated and the ports can choose without a cannon pointed at the quay.`
-`The Drowned Crown has found its owners: not a monarch, a company or a fleet, but the communities that keep its lights burning. What remains is to survive the last attempt to take it by force.`
-        log "Completed The Crown's True Owner. Received 1160 gold. Bring the original charter to a public hearing and decide who has the right to keep the Drowned Crown passage."
+            `Bonny rests a hand on the closed record. "You have helped prevent a new war over an old secret. A discovery is not a prize simply because someone reaches it first. Let the councils keep the record, and let the people decide what it means."`
+        log "Completed The Crown's True Owner. Received 2175 gold. Present the stone record to the island councils and decide who may claim the discovery."

@@ -1,48 +1,45 @@
 mission "A Harbour Without Guns"
     category "main"
     name "A Harbour Without Guns"
-    description "Disarm a harbour without leaving it helpless when Rook’s hired fleet arrives."
-    source "Tortuga"
+    description "Carry the medicine chest and a list of rescued sailors from Port Royal to the infirmary at Havana."
+    source "Port Royal"
     destination "Havana"
-    reward 1080
-    speaker offer "Commodore Anne Bonny"
-    speaker visit "Commodore Anne Bonny"
-    speaker complete "Commodore Anne Bonny"
-    offer_expression "mission("The Boatman's Account") == 'done'"
+    reward 360
+    speaker offer "Harbourmaster Briggs"
+    speaker visit "Havana Harbour Commander"
+    speaker complete "Don Rafael"
+    to offer
+        has "The Boatman's Account: done"
+        expression since_mission('the_boatman_s_account') >= 180
     on offer
         conversation
-`The harbour council at Havana has asked for help removing the Company guns installed along the quay. The guns were meant to protect the port, but Rook has wired their magazines to a remote signal and can use them to fire on the town. Bonny proposes that the guns be moved to the outer fort and placed under the council’s control.`
-`The harbour has no wish to become defenceless. The Crown patrol can guard the approaches, but it cannot be everywhere at once. Bonny asks you to coordinate the removal while the local gunners keep a watch on the channel. The operation will fail if either side treats the other as an occupying force.`
+            `Briggs has opened the dry cabinet and placed a small medicine chest beside the pilot log. A list of names is pinned beneath its handle.`
+            `"The fighting at the shoals left more than broken ships. These men were picked up by fishing boats, and the infirmary at Havana has agreed to take them. The medicine is paid for by the merchants whose cargoes they once guarded. No one has asked what flag they served under."`
+            `Briggs checks the manifest. "The names are on the list. The medicine is sealed. I will pay you for a safe passage, not for asking questions. There is no military order attached to this."`
             choice
-                `Protect the workers and let the signalman disable the magazine charges.`
-                    set harbour_guns_choice mercy
-                    adjust_relation "Independent" 5
+                `"I will take the chest and list to Havana."`
                     accept
-                `Secure the gun keys first, then move the families away from the quay.`
-                    set harbour_guns_choice hard
-                    adjust_relation "British Crown" 3
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`The harbour has no wish to become defenceless. The Crown patrol can guard the approaches, but it cannot be everywhere at once. Bonny asks you to coordinate the removal while the local gunners keep a watch on the channel. The operation will fail if either side treats the other as an occupying force.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"Are any of the sailors still missing?"`
+                    goto details
+                `"I cannot spare the room or the time."`
+                    close
+            label details
+                `"Two are still unaccounted for," Briggs says. "One was last seen aboard a fishing launch near the southern reefs. The harbour watch is searching, but the list is all we can send today. If you hear anything, tell Rafael. He keeps the infirmary supplied even when the council is arguing."`
+                choice
+                    `"Then I will make the delivery and pass on the word."`
+                        accept
+                    `"I cannot take this voyage."`
+                        close
     on accept
-        conversation
-`You agree to help Commodore Anne Bonny with A Harbour Without Guns. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted A Harbour Without Guns. Disarm a harbour without leaving it helpless when Rook’s hired fleet arrives."
+        log "Accepted a humanitarian delivery: medicine and the names of rescued sailors for the Havana infirmary."
     on visit
         conversation
-`The first gun is already loaded and pointed towards the market square. A team of dockworkers has begun to pull it onto a wagon, but the winch has jammed. A Company signalman is seen climbing the old tower with a lantern and a bundle of wires.`
-`The signalman offers to disable the guns if he is allowed to leave with his family. He says Rook has fitted the magazines with charges and will trigger them once the harbour watch changes shift. The gunners want to arrest him; the workers insist he is their only chance to stop the explosion.`
+            `The harbour commander brings the medicine directly to the infirmary. The first sailor on the list is a Crown gunner; the second served aboard a private merchant brig. They share a room and have been arguing about cards rather than the battle.`
+            `Rafael checks the list, then looks at you. "The sea does not ask which flag a wounded man served beneath. Thank you for bringing them what they need."`
     on complete
         conversation
-`The guns are removed from the quay and placed in the outer fort under a joint watch. The signalman’s family is taken to safety, and the harbour council gains control of the firing keys. Havana remains defended without allowing Rook to use the guns against its own people.`
-`A harbour without guns is not a harbour without defence. The ports can choose where their weapons point and who holds the keys. Rook’s final fleet is gathering near the Western Boom, where his remaining hired ships are waiting for an order.`
-        log "Completed A Harbour Without Guns. Received 1080 gold. Disarm a harbour without leaving it helpless when Rook’s hired fleet arrives."
+            `Don Rafael meets you outside the infirmary. He gives you the signed receipt and the names of the two men still missing.`
+            `"You have now seen the part of this coast that does not fit on a battle chart. I am not asking you to choose a side. I am asking you to keep the names, and to remember that there are people behind every cargo mark."`
+            action
+                set_flag "rafael_trust_earned" true
+        log "Delivered medicine and the rescued sailors' list to Havana. Don Rafael has begun to trust my judgement."

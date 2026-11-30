@@ -1,56 +1,45 @@
 mission "The Outer Patrol"
     category "main"
     name "The Outer Patrol"
-    description "Defeat the last Rook squadron before it can reach the restored signal stations and destroy the rescue network."
+    description "Defeat the two armed contractors refusing the new patrol rules, then report to Stormhaven."
     source "Havana"
     destination "Stormhaven"
-    reward 2680
-    objective kills 5
-    battlefield "The Outer Roadstead" 11867.1 7066.4
-    enemy_faction "Merchant League"
-    enemy "The Meridian Star"
-    enemy "The Company Gale"
-    enemy "The Contract Wall"
-    enemy "The Powder Ship"
-    enemy "The Last Toll"
+    reward 1180
+    objective kills 2
+    battlefield "The Western Approaches" 11800 7100
+    enemy "The Private Warrant"
+    enemy "The Unmarked Cutter"
     speaker offer "Admiral Danforth"
     speaker visit "Admiral Danforth"
-    speaker complete "Admiral Danforth"
-    offer_expression "mission('A Hearing for the Living') == 'done'"
+    speaker complete "Commissioner Elara Voss"
+    to offer
+        has "A Hearing for the Living: done"
+        expression since_mission('a_hearing_for_the_living') >= 300
     on offer
         conversation
-`The Outer Patrol has sighted the Meridian Star with four escorts. It is steering towards the restored stations, where a single broadside could silence the entire signal chain. Danforth and Bonny have brought every ship that can still sail, while the harbour councils have sent smaller boats to carry messages between the reefs.`
-`The fleet can win only if it remains together. Rook’s ships are faster and know the shallows, but the allied fleet has the signal network and the support of the ports. Danforth asks you to keep the outer patrol from being drawn into the rocks while Bonny’s squadron attacks the flagship.`
+            `Two former escort contractors have refused to surrender their private commissions. They have stopped a relief convoy outside the Western Approaches and are demanding payment for protection that the port councils have already cancelled.`
+            `Danforth lays a chart on the table. "The Company cannot ask the islands to obey a new charter while allowing armed contractors to ignore it. These ships are not the whole patrol service. They are two captains who have decided their old warrants still give them a right to collect fees."`
+            `A Company frigate and two harbour brigs have volunteered to support the operation. Their orders are to protect the relief convoy, give the contractors a chance to stand down, and prevent them from reaching the harbour.`
             choice
-                `Intercept the powder ship and preserve the signal stations.`
-                    set outer_patrol_tactic mercy
-                    adjust_relation "Independent" 5
+                `"I will help bring the contractors in and protect the convoy."`
                     accept
-                `Concentrate on the Meridian Star before it can escape.`
-                    set outer_patrol_tactic hard
-                    adjust_relation "Merchant League" -5
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`The fleet can win only if it remains together. Rook’s ships are faster and know the shallows, but the allied fleet has the signal network and the support of the ports. Danforth asks you to keep the outer patrol from being drawn into the rocks while Bonny’s squadron attacks the flagship.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"Why not let the harbour batteries handle them?"`
+                    goto details
+                `"I will not take part in a battle."`
+                    close
+            label details
+                `Danforth answers, "The convoy is beyond the batteries, and the contractors have already fired across its bow. We will call on them to surrender. If they refuse and keep shooting, the patrol must stop them. Do not mistake this for a campaign against every Company sailor."`
+                choice
+                    `"Then I will sail with the patrol."`
+                        accept
+                    `"I will leave the operation to you."`
+                        close
     on accept
-        conversation
-`You agree to help Admiral Danforth with The Outer Patrol. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The Outer Patrol. Defeat the last Rook squadron before it can reach the restored signal stations and destroy the rescue network."
+        log "Accepted The Outer Patrol. Protect the relief convoy and stop two armed contractors who refuse the new charter."
     on visit
         conversation
-`The enemy line appears in the morning haze. A signal from the lighthouse orders the patrol to hold, but a second signal shows a fishing boat trapped near the channel. The Meridian Star begins to turn, aiming to draw the allied ships between two reefs.`
-`Rook sends a final message that he will burn the stations if the allied fleet advances. A powder ship is seen leaving the formation, heading for the nearest tower. Bonny asks you to intercept it while Danforth keeps the main line from breaking.`
+            `The relief convoy is safe. The two contractors' signal books show that both had been collecting fees after their commissions expired. Their crews say they were promised that the old warrants would be honoured.`
+            `Danforth orders the crews treated as prisoners, not pirates. "The men at the guns were paid to obey a paper. We will find the people who wrote it."`
     on complete
         conversation
-`The outer patrol is defeated and the powder ship is captured. The Meridian Star retreats into the inner harbour, damaged and alone. The restored stations remain lit, and the allied fleet follows at a distance to avoid the gate traps.`
-`Rook’s last defence has failed. The final choice is no longer about who owns the route, but whether the allies can bring the war to an end without destroying the ships and people trapped inside the harbour.`
-        log "Completed The Outer Patrol. Received 2680 gold. Defeat the last Rook squadron before it can reach the restored signal stations and destroy the rescue network."
+            `Voss receives the signal books and the testimony of the crews. "This is the first time the Company has had to enforce its own new limits against its own contractors," she says. "I will make certain the hearing is public."`

@@ -1,53 +1,54 @@
 mission "The Gallows Tide"
-    category "main"
     name "The Gallows Tide"
-    description "Attack the prison hulk Gallows Tide, break the press-ganged crews out, and capture the officer selling their contracts."
-    source "Tortuga"
+    description "Find Vane's prison flotilla south of Tortuga, sink its three guard ships, then sail to Port Royal so the freed crews can find safe harbour."
     destination "Port Royal"
-    reward 1450
+    source "Tortuga"
+    reward 620
     objective kills 3
-    battlefield "The Gallows Tide" 1500.0 830.0
+    battlefield "The Gallows Tide" 1500 830
     enemy "The Gallows Tide"
     enemy "The Chainbreaker"
     enemy "The Black Shackle"
-    speaker offer "Commodore Anne Bonny"
-    speaker visit "Commodore Anne Bonny"
-    speaker complete "Commodore Anne Bonny"
-    offer_expression "mission('The Price of Silence') == 'done'"
+    speaker offer "Marta, the Tavern Keeper"
+    speaker visit "Marta, the Tavern Keeper"
+    speaker complete "Marta, the Tavern Keeper"
+    to offer
+        has "The Price of Silence: done"
+        expression since_mission('the_price_of_silence') >= 240
     on offer
         conversation
-`A prison hulk has been anchored beyond Tortuga’s outer reef. Its captain calls it a floating workhouse, but the men brought ashore from it have iron rings around their wrists and salt sores on their backs. Anne Bonny has counted more than a hundred prisoners. Some were captured raiders; most were sailors who could not pay debts that Rook’s agents bought from their former employers.`
-`Bonny wants the hulk taken before the next tide carries it to a naval anchorage. The ship is guarded by the Gallows Tide, the Chainbreaker and the Black Shackle. Their commander claims he is enforcing lawful contracts. Bonny does not deny that a few prisoners are dangerous. She asks you to separate those who were sold from those who chose to fight.`
+            `The Broken Mast is crowded, but the room falls quiet when Marta climbs onto a bench. She spreads a chart across the table. Three black marks sit along the shoals south of Tortuga.`
+            `"Vane's men have taken sailors from six ships. They keep them aboard the prison flotilla and force them to work the pumps and guns. The Gallows Tide is its name, though there are other vessels guarding it."`
+            `"The flotilla is marked on this chart, south of Tortuga. Sink its three guard ships and the surviving prisoners can take the boats. Then sail to Port Royal. Its free captains have offered the prisoners a safe harbour."`
+            `Marta has already spoken to three captains who owe her favours. The brigantine Marta's Mercy, the brig The Free Wind, and the schooner Peregrine will sail with you. Their crews know the coast and will cover your approach while you break the guard line.`
             choice
-                `Take every prisoner aboard and let the harbour sort their guilt afterwards.`
-                    set gallows_prisoners_policy all_freed
-                    adjust_relation "Independent" 5
-                    accept
-                `Prioritise the sick and the families; hold armed prisoners until a proper escort arrives.`
-                    set gallows_prisoners_policy screened
-                    adjust_relation "British Crown" 3
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`Bonny wants the hulk taken before the next tide carries it to a naval anchorage. The ship is guarded by the Gallows Tide, the Chainbreaker and the Black Shackle. Their commander claims he is enforcing lawful contracts. Bonny does not deny that a few prisoners are dangerous. She asks you to separate those who were sold from those who chose to fight.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"I'll break his prison fleet."`
+                    goto accept_job
+                `"What if the prisoners are aboard the ships I sink?"`
+                    goto details
+                `"I'm not risking my crew for strangers."`
+                    goto decline_job
+            label details
+                `Marta points to the chart. "The prison ship keeps its boats trailing astern. The guards are the ones who fight. Give them a chance to strike their colours, but do not let them regroup. The Mercy can hold the centre, while the Free Wind and Peregrine watch the flanks. The prisoners know how to swim, and we will have boats waiting."`
+                choice
+                    `"Then I'll give them their chance. Ready the boats."`
+                        goto accept_job
+                    `"It's too dangerous. I refuse."`
+                        goto decline_job
+            label accept_job
+                `Marta places a black ribbon on the chart. "Fly this from your mast. Any prisoner who sees it will know help has come."`
+                accept
+            label decline_job
+                `Marta folds the chart. "I will find another captain. I only hope there is still time."`
+                close
     on accept
-        conversation
-`You agree to help Commodore Anne Bonny with The Gallows Tide. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The Gallows Tide. Attack the prison hulk Gallows Tide, break the press-ganged crews out, and capture the officer selling their contracts."
+        log "Hunting Vane's prison flotilla. Sink three pirate ships; their prisoners will try to escape in the confusion."
     on visit
         conversation
-`The prison hulk is chained to two escort vessels. Prisoners are passing hand signals through the gunports, and a cook has hidden a key inside a loaf of bread. The hulk’s officers have rigged the lower deck to flood if the prisoners break through. Your first approach must be fast enough to prevent the scuttling charge being fired.`
-`A boatswain on the Chainbreaker throws down his sword when he sees the first prisoners coming over the rail. He says he was promised a wage and a pardon if he guarded the hulk for one season. The captain orders the gun crews to fire on anyone who leaves the ship. There are families watching from the shore, waiting to see whether the prisoners come home.`
+            `You bring your ship into Port Royal. The freed sailors are already coming ashore in small boats, and Marta has travelled to Port Royal and is waiting beside the quay to hear how the prison flotilla was broken.`
     on complete
         conversation
-`The three guard ships are defeated and the hulk is secured. The prisoners are brought ashore in groups, with the sick taken first to the infirmary. Bonny refuses to sell the captured officers, though she makes no promise that they will escape a trial. Among the freed men is a former pilot who knows the route to a hidden Company anchorage.`
-`The Gallows Tide was not a pirate prison. It was a business with a legal seal and a profitable market for human labour. Some of the freed men want revenge; others only want a berth where nobody can claim their wages. Bonny’s code will have to answer for both, or it will become another promise made at a tavern table.`
-        log "Completed The Gallows Tide. Received 1450 gold. Attack the prison hulk Gallows Tide, break the press-ganged crews out, and capture the officer selling their contracts."
+            `A signal rocket rises from the shoals. One by one, small boats pull away from the wrecks and steer for Port Royal. The rescued sailors cheer when they see your black ribbon.`
+            `Marta meets you on the quay. "You did it. Some have lost everything, but they are alive. One of them is a shipwright named Tomas. He says Vane is refitting a heavy warship in Havana, and he knows the secret route into the harbour."`
+            `"Find Tomas at the quay. He will tell you what he knows."`
+        log "Destroyed the prison flotilla and freed its captives. Shipwright Tomas knows a secret route into Havana."

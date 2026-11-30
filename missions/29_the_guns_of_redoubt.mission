@@ -1,55 +1,53 @@
 mission "The Guns of Redoubt"
-    category "main"
     name "The Guns of Redoubt"
-    description "Break the siege squadron at Redoubt and prevent its commander from turning the harbour into a Company toll station."
+    description "Sink the four patrol ships at Redoubt Soundings, then return to Redoubt and help the militia restore the signal fort."
     source "Stormhaven"
     destination "Redoubt"
-    reward 1640
+    reward 1050
     objective kills 4
     battlefield "Redoubt Soundings" 15181.1 10270.2
-    enemy_faction "Merchant League"
-    enemy "The Redoubt Blockade"
-    enemy "The Toll Frigate"
-    enemy "The Company Gunboat"
-    enemy "The Powder Lighter"
-    speaker offer "Don Rafael, Captain of the Watch"
-    speaker visit "Don Rafael, Captain of the Watch"
-    speaker complete "Don Rafael, Captain of the Watch"
-    offer_expression "mission('The Stormhaven Refuge') == 'done'"
+    enemy "Redoubt Soundings Guard 1"
+    enemy "Redoubt Soundings Guard 2"
+    enemy "Redoubt Soundings Guard 3"
+    enemy "Redoubt Soundings Guard 4"
+    speaker offer "Harbourmaster"
+    speaker visit "Harbourmaster"
+    speaker complete "Harbourmaster"
+    to offer
+        has "The Stormhaven Refuge: done"
+        expression since_mission('the_stormhaven_refuge') >= 120
     on offer
         conversation
-`Redoubt has been blockaded by four armed ships. The commander says he is enforcing a temporary emergency order, but the harbour has already paid its dues and has refused to sign Rook’s new patrol contract. The town’s guns are old and the powder is damp. Don Rafael asks you to open the harbour mouth before the Company squadron can land marines.`
-`Rafael knows that a naval attack on a port can turn the Crown into an occupying force. He insists the targets are the four hired ships, not the town battery or its defenders. The Redoubt council will support the battle only if the harbour remains under local command afterwards.`
+            `Four Company patrol ships guard the channel below Redoubt and relay signals from the fort. Their crews believe the station is essential to spotting raiders before they reach the scattered islands.`
+            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
+            `The fort controls the safest passage through the Outer Antilles. The signal station should protect every refuge, but its present orders report to Ashcombe alone rather than to the local harbour councils.`
+            `The harbourmaster glances toward the quay before speaking again. "The posting tells you where to go. It does not tell you why I am asking."`
             choice
-                `Guarantee that Redoubt keeps its own guns and council after the battle.`
-                    set redoubt_defence_terms mercy
-                    adjust_relation "Independent" 4
-                    accept
-                `Accept a temporary Crown garrison in exchange for immediate protection.`
-                    set redoubt_defence_terms hard
-                    adjust_relation "British Crown" 4
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`Rafael knows that a naval attack on a port can turn the Crown into an occupying force. He insists the targets are the four hired ships, not the town battery or its defenders. The Redoubt council will support the battle only if the harbour remains under local command afterwards.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"If there is a truth to find, I will help find it."`
+                    goto accept_job
+                `"What does this have to do with the old expedition?"`
+                    goto more_details
+                `"I will not chase a secret on promises alone."`
+                    goto decline_job
+            label more_details
+                `The harbourmaster leans closer. "The patrol ships sail in pairs. Their captain says he is protecting the signal station, not occupying the island. The council has demanded the fort be placed under joint oversight, and he has refused while keeping the guns trained on the harbour. Give the crew a chance to withdraw once the screen is broken; the council wants the fort, not their lives."`
+                choice
+                    `"Very well. Let us bring this into the open."`
+                        goto accept_job
+                    `"I have heard enough. I must be on my way."`
+                        goto decline_job
+            label accept_job
+                `Fen gives you a storm lantern. “When the lantern shines from the old tower again, every ship will know the Company has lost its eyes.”`
+                accept
+            label decline_job
+                `The harbourmaster glances at the harbour. "No offence taken. There are always ships coming in with time to spare."`
+                close
     on accept
-        conversation
-`You agree to help Don Rafael, Captain of the Watch with The Guns of Redoubt. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The Guns of Redoubt. Break the siege squadron at Redoubt and prevent its commander from turning the harbour into a Company toll station."
+        log "Accepted The Guns of Redoubt. Sink the four patrol ships at Redoubt Soundings, then return to Redoubt and help the militia restore the signal fort."
     on visit
         conversation
-`The Redoubt Soundings are crowded with ships trying to pass between the blockade and the reef. The enemy squadron has set one vessel across the harbour entrance and another behind the outer rocks. A powder lighter is being towed towards the quay. The town’s gun captain asks you to destroy the lighter before it reaches the stores.`
-`The Company commander sends a launch offering to surrender if you promise that the Crown will take over the harbour. Rafael refuses to make that promise. The launch returns with a signal that the squadron will fire on the fort unless the council signs the contract. The four ships begin to turn together for a broadside.`
+            `The signal fort is placed under a joint watch of island keepers and trained Company signalmen who volunteer to remain. A captured officer says Ashcombe is assembling the Meridian Star and a fleet at Saint's Refuge.`
     on complete
         conversation
-`The siege squadron is defeated and the powder lighter is captured. Redoubt’s council keeps control of its harbour guns, while Rafael offers a small Crown patrol under a written local agreement. The commander’s papers show that Rook expected the town to surrender after two days without food.`
-`The Crown has helped break a siege without claiming the harbour. That distinction matters, but it will be tested again when Danforth asks for a wider patrol compact. Redoubt’s people want protection that can be withdrawn if it becomes another form of rule.`
-        log "Completed The Guns of Redoubt. Received 1640 gold. Break the siege squadron at Redoubt and prevent its commander from turning the harbour into a Company toll station."
+            `The final Company anchorage lies near Last Light.`
+        log "Completed The Guns of Redoubt. Received 1050 gold. The final Company anchorage lies near Last Light."

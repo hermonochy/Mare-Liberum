@@ -1,48 +1,40 @@
 mission "The Cost of the Line"
     category "main"
     name "The Cost of the Line"
-    description "Triage the wounded after the outer battle and decide who receives the limited medicine before the final assault."
+    description "Carry medical stores and the contractors' testimony to Mermaid's Rest, where the injured crews are being treated."
     source "Stormhaven"
     destination "Mermaid's Rest"
-    reward 940
-    speaker offer "Doctor Inez Salvatierra"
-    speaker visit "Doctor Inez Salvatierra"
-    speaker complete "Doctor Inez Salvatierra"
-    offer_expression "mission('The Outer Patrol') == 'done'"
+    reward 870
+    speaker offer "Harbourmaster Fen"
+    speaker visit "Doctor Maren Vale"
+    speaker complete "Doctor Maren Vale"
+    to offer
+        has "The Outer Patrol: done"
+        expression since_mission('the_outer_patrol') >= 180
     on offer
         conversation
-`The fleet has returned with more wounded than the harbour infirmaries can hold. Inez has medicine for only half the injured. Crown sailors, Free Captains, Company workers and civilians are lying in the same rooms, and their commanders are demanding priority for their own crews. Inez asks you to help establish a triage order before anger turns the hospital into another battlefield.`
-`Inez will treat the most urgent injuries first, but the harbour council must decide how to allocate the remaining medicine. Some wounded men may recover without it; others will die. The choice will be recorded and remembered, and no side can claim that the cost of the war was paid only by its enemies.`
+            `Stormhaven's infirmary is full. The patrol brought in wounded convoy sailors and two men from the contractor ships. The Company has sent a medical chest, but the surgeon at Mermaid's Rest needs more bandages and clean water.`
+            `Fen hands you a list of names. "The new rules are worth little if they apply only to the men who lost. Take the stores and these statements to Doctor Vale. She is treating both crews. Let the people who were hurt tell the council what happened."`
             choice
-                `Keep treatment based on urgency and share the medicine across all crews.`
-                    set cost_of_line_triage mercy
-                    adjust_relation "Independent" 5
+                `"I will carry the stores and statements."`
                     accept
-                `Accept the Crown frigate’s offer to move its wounded and free space for civilians.`
-                    set cost_of_line_triage hard
-                    adjust_relation "British Crown" 3
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`Inez will treat the most urgent injuries first, but the harbour council must decide how to allocate the remaining medicine. Some wounded men may recover without it; others will die. The choice will be recorded and remembered, and no side can claim that the cost of the war was paid only by its enemies.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"Are the contractors being held under guard?"`
+                    goto details
+                `"I cannot take this voyage."`
+                    close
+            label details
+                `"They are under a watch, but not in chains," Fen says. "They have been promised a hearing. Their crews are not to be punished for the captain's decision. That order came from Danforth himself."`
+                choice
+                    `"Then I will make the delivery."`
+                        accept
+                    `"I must decline."`
+                        close
     on accept
-        conversation
-`You agree to help Doctor Inez Salvatierra with The Cost of the Line. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The Cost of the Line. Triage the wounded after the outer battle and decide who receives the limited medicine before the final assault."
+        log "Carrying medical stores and crew testimony to the infirmary at Mermaid's Rest."
     on visit
         conversation
-`The infirmary is full and a supply boat has arrived with a single chest of medicine. A young Company gunner is bleeding beside a Crown marine; a Free Captains’ sailor is asking for water while a civilian child is struggling to breathe. The doctors cannot treat everyone at once.`
-`The hospital steward says the Crown has offered to take its sailors aboard a frigate, freeing space for the civilians. Bonny argues that the wounded should not be separated by flag. Inez asks you to decide whether to accept the offer or keep everyone under one roof.`
+            `Doctor Vale checks the medicine and places the testimony beside the patient register. One contractor's gunner is a boy of seventeen. The convoy's carpenter is older than the harbourmaster and has lost two fingers.`
+            `"They will not agree about the battle," Vale says. "But both were hurt by an arrangement in which no one knew whose orders were lawful. That is something the council can change."`
     on complete
         conversation
-`The wounded are treated according to urgency and the available supplies are divided under a public list. The Crown sailors remain at the infirmary, while a second supply chest is sent from the port stores. Inez records every patient, including the men who fought against the allies.`
-`The final assault will begin with a fleet of ships that have seen the cost of the war. The next council must decide whether those costs will become a reason for peace or another reason for revenge.`
-        log "Completed The Cost of the Line. Received 940 gold. Triage the wounded after the outer battle and decide who receives the limited medicine before the final assault."
+            `Vale signs the receipt and gives you a letter for the Port Royal council. "Ask them to keep the medical account open. A charter should count the cost of keeping people alive, not only the cost of keeping a ship afloat."`

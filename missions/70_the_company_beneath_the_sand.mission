@@ -1,53 +1,39 @@
 mission "The Company Beneath the Sand"
-    category "main"
     name "The Company Beneath the Sand"
-    description "Raid the buried Company arsenal and prevent Rook from using its powder to destroy the Drowned Crown stations."
-    source "San Telmo"
-    destination "Port de Lune"
-    reward 1320
-    objective kills 2
-    battlefield "The Outer Roadstead" 11867.1 7066.4
-    enemy_faction "Merchant League"
-    enemy "The Arsenal Guard"
-    enemy "The Powder Lighter"
-    speaker offer "Commissioner Elara Voss"
-    speaker visit "Commissioner Elara Voss"
-    speaker complete "Commissioner Elara Voss"
-    offer_expression "mission("The Captain's Other Journal") == 'done'"
+    description "Uncover the modern syndicate financing the search and free its imprisoned mapmaker."
+    source "Redoubt"
+    destination "Sugarhook"
+    reward 1915
+    speaker offer "Mapmaker Jules Ardent"
+    speaker visit "Mapmaker Jules Ardent"
+    speaker complete "Mapmaker Jules Ardent"
+    to offer
+        has "The Captain's Other Journal: done"
+        expression since_mission('the_captain_s_other_journal') >= 120
     on offer
         conversation
-`Voss has located an old warehouse below the sand hills outside Port de Lune. The Company built it as a supply depot, but it now contains naval powder, signal rockets and spare gun mounts. Rook is moving the arsenal to his fleet, and Voss fears that he will blow the old stations rather than let them fall into public hands.`
-`Voss does not ask you to destroy everything. The warehouses also contain tools, medicine and replacement lantern glass needed by the ports. She wants the powder separated from the civilian stores and the ledger recovered so that the Company’s remaining workers can be paid without financing Rook’s war.`
+            `The mapmaker's name has been struck from the syndicate's papers. Jules Ardent is being held at Sugarhook, while the men financing the search keep their own names out of the ledgers.`
+            `Ardent's last message reached the council through a dockworker. "They hired me to copy the old charts, then locked me away when I started asking why the same islands were missing from every version. I can tell you who paid for the work, but first I need to get out."`
             choice
-                `Evacuate the warehouse workers and save the medical stores.`
-                    set buried_arsenal_choice mercy
-                    adjust_relation "Independent" 4
+                `"I will hear the whole story, then take the work."`
                     accept
-                `Secure the powder magazine before the lieutenant can destroy it.`
-                    set buried_arsenal_choice hard
-                    adjust_relation "Merchant League" -4
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`Voss does not ask you to destroy everything. The warehouses also contain tools, medicine and replacement lantern glass needed by the ports. She wants the powder separated from the civilian stores and the ledger recovered so that the Company’s remaining workers can be paid without financing Rook’s war.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"What have the records left out?"`
+                    goto details
+                `"There are limits to what I will take on. This is one."`
+                    close
+            label details
+                `The note is brief, but the warning is plain. "The syndicate is buying the search quietly. Free me and we can follow the payments back to the people who want the drowned settlement found—and owned."`
+                choice
+                    `"You can rely on me. I will start at once."`
+                        accept
+                    `"No. Do not wait for me."`
+                        close
     on accept
-        conversation
-`You agree to help Commissioner Elara Voss with The Company Beneath the Sand. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The Company Beneath the Sand. Raid the buried Company arsenal and prevent Rook from using its powder to destroy the Drowned Crown stations."
+        log "Accepted The Company Beneath the Sand. Uncover the modern syndicate financing the search and free its imprisoned mapmaker."
     on visit
         conversation
-`The entrance is hidden beneath a collapsed sugar mill. A Company guard has chained the doors and placed a gun on the ridge. Inside, the powder magazine is already being packed onto a lighter, while workers are trying to save the water casks and medical supplies.`
-`A foreman offers to help if the workers are guaranteed safe passage. He says the magazine is connected to the roof supports and a single fire will bring the whole storehouse down. Rook’s lieutenant arrives with orders to destroy the depot if the fleet cannot carry it away.`
+            `At Sugarhook, Jules is free and has recovered the account book. The entries identify the syndicate that financed the search. "They were not paying for scholarship," Ardent says. "They wanted the map before anyone else could see it."`
     on complete
         conversation
-`The arsenal is secured and the powder is removed under guard. The civilian stores are distributed through the port councils, and the ledger is copied for Voss. She promises to keep the repair yards working under public contracts rather than let the Company collapse overnight.`
-`Rook has lost the powder he needed for the final assault. He is moving his remaining ships to Lantern Passage, where the old route narrows between the reef and the stone harbour.`
-        log "Completed The Company Beneath the Sand. Received 1320 gold. Raid the buried Company arsenal and prevent Rook from using its powder to destroy the Drowned Crown stations."
+            `Ardent holds the account book against his chest. "I will testify about the money and the charts. The men who paid for this thought a mapmaker could be bought and buried. They were wrong about both."`
+        log "Completed The Company Beneath the Sand. Received 1915 gold. Uncover the modern syndicate financing the search and free its imprisoned mapmaker."

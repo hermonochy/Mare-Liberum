@@ -1,48 +1,46 @@
 mission "The False Beacon"
-    category "main"
     name "The False Beacon"
-    description "Find the merchant ship lured onto the false beacon and rescue its crew before the next tide breaks the hull."
+    description "Deliver the signal book to Mariner's Rest and speak with Captain Calderon."
     source "Blackwater Reach"
     destination "Mariner's Rest"
-    reward 740
-    speaker offer "Pilot Elias Morant"
-    speaker visit "Pilot Elias Morant"
-    speaker complete "Pilot Elias Morant"
-    offer_expression "mission('A Fleet in Open Water') == 'done'"
+    reward 820
+    speaker offer "Captain Ines Calderon"
+    speaker visit "Captain Ines Calderon"
+    speaker complete "Captain Ines Calderon"
+    to offer
+        has "A Fleet in Open Water: done"
+        expression since_mission('a_fleet_in_open_water') >= 120
     on offer
         conversation
-`A beacon has been lit on a reef where no harbour light should stand. A merchant ship has already run aground, and a second vessel is turning towards the same false signal. Morant says the pattern is an old pilot code, but the light is being shown from the wrong side of the channel. He asks you to rescue the stranded crew and discover who is operating the lamp.`
-`The beacon keeper may be a paid accomplice or a prisoner. Morant has seen both. He asks you not to shoot at the tower until the crew is found; the light can be extinguished once the ship is safe. The stranded merchant carries a cargo of grain and a chest of Company papers, but its crew have no idea why they were sent towards the reef.`
+            `A false beacon has been lit on the coast, drawing merchant ships toward a dangerous reef.`
+            `The altered signal makes the wrecks look like ordinary accidents. The pilot at Mariner's Rest knows the true beacon code. The false sequence appears to have been issued by a private contractor, though the Company patrols have been using it without checking the local chart.`
+            `Calderon rests a hand on the table. "There is more to this than the order itself. Ask what concerns you."`
             choice
-                `Rescue the keeper’s daughter and the stranded crew before pursuing the cargo thieves.`
-                    set false_beacon_choice mercy
-                    adjust_relation "Independent" 4
-                    accept
-                `Secure the Company papers while the ship is still reachable.`
-                    set false_beacon_choice hard
-                    adjust_relation "Merchant League" -3
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`The beacon keeper may be a paid accomplice or a prisoner. Morant has seen both. He asks you not to shoot at the tower until the crew is found; the light can be extinguished once the ship is safe. The stranded merchant carries a cargo of grain and a chest of Company papers, but its crew have no idea why they were sent towards the reef.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"Fair enough. Give me a heading and I will sail."`
+                    goto accept_job
+                `"What would happen if we leave it alone?"`
+                    goto more_details
+                `"I have my own course to keep. Find another ship."`
+                    goto decline_job
+            label more_details
+                `Captain Ines Calderon leans closer and speaks plainly. "Carry the recovered signal book to the pilot and help restore the proper channel lights."`
+                choice
+                    `"That settles it. Let us be about it."`
+                        goto accept_job
+                    `"I cannot take this on. Find another captain."`
+                        goto decline_job
+            label accept_job
+                `Ortez sends a fresh copy of the signal book. “A false light is a quiet weapon. Put the true one back where every sailor can see it.”`
+                accept
+            label decline_job
+                `Calderon gathers the papers. "Then we are finished. Keep your distance from the patrols until the harbour court can establish who changed the signals. Some of those crews may not know the beacons are wrong."`
+                close
     on accept
-        conversation
-`You agree to help Pilot Elias Morant with The False Beacon. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The False Beacon. Find the merchant ship lured onto the false beacon and rescue its crew before the next tide breaks the hull."
+        log "Accepted The False Beacon. Deliver the signal book to Mariner's Rest and speak with Captain Calderon."
     on visit
         conversation
-`The ship’s bow is wedged between two coral heads and the tide is falling. The crew has lowered one boat, but the false beacon continues to burn on the rock above them. A child is trapped in the lower cabin with a broken leg. The tower door is barred from within and someone is signalling from its upper window.`
-`The keeper says he was forced to light the false signal after Rook’s men took his daughter. He has kept the lamp running because he was promised that the ship would only be delayed, not wrecked. A second launch appears behind the reef, heading for the stranded cargo. The keeper begs you to save his daughter before you chase the thieves.`
+            `Calderon restores the beacon sequence. The true signals show Ashcombe moving toward Stormhaven to repair his flagship. The pilot also identifies the false sequence as the work of a private contractor whose contract was signed by Ashcombe's office.`
     on complete
         conversation
-`The crew and the child are rescued, and the false beacon is extinguished. The keeper’s daughter is recovered from a nearby boat. The Company papers show that the stranded ship’s cargo was insured through Rook’s office, while the false light was listed as a “navigation hazard” maintained by a subcontractor.`
-`The false beacon was not an isolated trick. It was part of a scheme that made the sea appear more dangerous on paper than it was in reality. Rook could then sell escorts, insurance and emergency repairs to the same ships he had helped put on the reef.`
-        log "Completed The False Beacon. Received 740 gold. Find the merchant ship lured onto the false beacon and rescue its crew before the next tide breaks the hull."
+            `The free fleet must reach Stormhaven before the Meridian Star can be made ready.`
+        log "Completed The False Beacon. Received 820 gold. The free fleet must reach Stormhaven before the Meridian Star can be made ready."

@@ -1,55 +1,44 @@
 mission "The Black Tide Ambush"
-    category "main"
     name "The Black Tide Ambush"
-    description "Break the Black Tide ambush and keep the Crown and Free Captains from being trapped in the same killing ground."
-    source "Port Azure"
-    destination "Havana"
-    reward 1940
-    objective kills 4
+    description "Break a pirate screen that is preventing the scholar's launch from reaching the shoals."
+    source "Last Light"
+    destination "Mariner's Rest"
+    reward 1330
+    speaker offer "Captain Sabine Voss"
+    speaker visit "Captain Sabine Voss"
+    speaker complete "Captain Sabine Voss"
+    to offer
+        has "Three Flags at Dusk: done"
+        expression since_mission('three_flags_at_dusk') >= 120
+    objective kills 2
     battlefield "The Black Tide" 10400 5500
-    enemy_faction "Merchant League"
-    enemy "The Black Tide"
-    enemy "The Split Flag"
-    enemy "The Company Gale"
-    enemy "The Reef Knife"
-    speaker offer "Commodore Anne Bonny"
-    speaker visit "Commodore Anne Bonny"
-    speaker complete "Commodore Anne Bonny"
-    offer_expression "mission('Three Flags at Dusk') == 'done'"
+    enemy "Voss's Vanguard"
+    enemy "Voss's Second"
     on offer
         conversation
-`Rook has assembled a mixed squadron of hired gunboats, old pirate prizes and a fast flagship. It is waiting inside the Black Tide, where the current runs between two lines of coral. The Crown patrol and Free Fleet are sailing together for the first time, but neither trusts the other to hold its station. Bonny asks you to take the lead through the channel.`
-`The ambush is designed to make the Crown believe the Free Captains fired first. Bonny will not let her ships open fire on a vessel that has not shown hostile intent, but she knows Rook’s gunners will use that restraint. Danforth has agreed to follow your signal, provided you keep the convoy clear of the reef.`
+            `A scholar's launch lies outside the harbour, unable to reach the shoals. Pirate ships have formed a loose screen across the approach.`
+            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
+            `Captain Sabine Voss points toward the waiting launch. "It carries the instruments we need. Those pirates are not merely robbing passers-by; they are keeping the scholar from reaching the water where the old expedition's trail leads."`
             choice
-                `Expose the signal ship and preserve the allied formation.`
-                    set black_tide_tactic mercy
-                    adjust_relation "Independent" 5
+                `"I will not leave this unanswered. Tell me where to go."`
                     accept
-                `Break the enemy line before its flagship can fire again.`
-                    set black_tide_tactic hard
-                    adjust_relation "Merchant League" -5
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`The ambush is designed to make the Crown believe the Free Captains fired first. Bonny will not let her ships open fire on a vessel that has not shown hostile intent, but she knows Rook’s gunners will use that restraint. Danforth has agreed to follow your signal, provided you keep the convoy clear of the reef.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"Is this about the Company, or someone behind it?"`
+                    goto details
+                `"The sea is dangerous enough without old grudges. No."`
+                    close
+            label details
+                `Voss marks the channel on your chart. "Break the screen, but do not chase every sail over the horizon. We need the channel open long enough for the launch to get through."`
+                choice
+                    `"The trail is mine to follow. I will sail now."`
+                        accept
+                    `"Leave me out of it. I am done here."`
+                        close
     on accept
-        conversation
-`You agree to help Commodore Anne Bonny with The Black Tide Ambush. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The Black Tide Ambush. Break the Black Tide ambush and keep the Crown and Free Captains from being trapped in the same killing ground."
+        log "Accepted The Black Tide Ambush. Break a pirate screen that is preventing the scholar's launch from reaching the shoals."
     on visit
         conversation
-`A merchant ship bursts into flame at the mouth of the channel. Two gunboats emerge on either side, while the Company flagship holds its fire behind the coral. A false signal orders the Crown patrol to turn across the Free Fleet’s line, placing the ships on a collision course.`
-`The flagship begins a broadside as the two allied formations cross. One of Danforth’s lieutenants wants to return fire immediately; Bonny orders her captains to hold until the flagship’s colours are confirmed. You can expose the signal ship or break the enemy line before it can reload.`
+            `At Mariner's Rest, Voss studies the cleared approach. The scholar's launch can now reach the shoals and continue the survey. "They were paid to keep us away," Voss says. "That tells me we are getting close."`
     on complete
         conversation
-`The ambush is broken and both allied groups reach Havana. The captured signalman admits the Company paid the gunners to use old Crown flags and Free Captains’ lantern codes. The patrols agree that no order will be obeyed without confirmation from both sides.`
-`The Black Tide has cost ships and lives, but it has also given the two fleets a working rule. Rook is retreating towards the Admiralty debt office, where his war is financed by a debt nobody has yet dared to audit.`
-        log "Completed The Black Tide Ambush. Received 1940 gold. Break the Black Tide ambush and keep the Crown and Free Captains from being trapped in the same killing ground."
+            `Voss gives you a brief nod. "The launch is through, and the scholar has the water they need. I would rather have done it without firing a shot, but pirates rarely leave a channel open out of courtesy."`
+        log "Completed The Black Tide Ambush. Received 1330 gold. Break a pirate screen that is preventing the scholar's launch from reaching the shoals."

@@ -1,48 +1,40 @@
 mission "A Tax Paid in Lantern Oil"
     category "main"
     name "A Tax Paid in Lantern Oil"
-    description "Secure the lamp oil needed for the restored signal chain without imposing another crushing tax on the poorest ports."
+    description "Take a revised pilotage proposal to Saint Brigid and hear how the harbour levy affects the fishing families."
     source "Havana"
     destination "Saint Brigid"
-    reward 920
-    speaker offer "Keeper Marta"
-    speaker visit "Keeper Marta"
-    speaker complete "Keeper Marta"
-    offer_expression "mission('The Safe Passage Register') == 'done'"
+    reward 550
+    speaker offer "Commissioner Elara Voss"
+    speaker visit "Sister Agnes"
+    speaker complete "Sister Agnes"
+    to offer
+        has "The Safe Passage Register: done"
+        expression since_mission('the_safe_passage_register') >= 180
     on offer
         conversation
-`The lantern keepers have calculated that the route needs three hundred barrels of oil each season. The old Company tax charged every ship the same fee, even when a port’s lamp was already dark. Marta proposes that the richer harbours contribute more and that each station publish its oil use. The plan has angered merchants who fear a new levy under a different name.`
-`Marta is not opposed to paying for public services. She is opposed to collecting money without showing what it buys. The Crown can provide an initial reserve, the Free Captains can escort the oil ships, and the remaining Company stores can supply the first season. The ports must decide how to fund the second.`
+            `Voss has drawn a new tariff beside the old one. Large merchant vessels would pay more; fishing boats and rescue launches would pay less. The difference is meant to cover the cost of maintaining the outer lights.`
+            `"A light that is not kept burning is no comfort to a widow," she says. "But a fee that takes a fisherman's earnings before he has sold his catch is not a fair price for that light. Take the proposal to Sister Agnes. She knows which boats use the shoals and which families cannot afford a fixed charge."`
             choice
-                `Use a contribution based on each port’s means and exempt the poorest settlements.`
-                    set lantern_oil_tax mercy
-                    adjust_relation "Independent" 5
+                `"I will carry it and listen before I advise."`
                     accept
-                `Set a small equal fee so every harbour contributes to the lamps.`
-                    set lantern_oil_tax hard
-                    adjust_relation "Merchant League" 2
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`Marta is not opposed to paying for public services. She is opposed to collecting money without showing what it buys. The Crown can provide an initial reserve, the Free Captains can escort the oil ships, and the remaining Company stores can supply the first season. The ports must decide how to fund the second.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"Why not abolish the tariff altogether?"`
+                    goto details
+                `"I will not ask a village to approve a Company tax."`
+                    close
+            label details
+                `Voss looks out toward the harbour. "Because someone must buy the oil, pay the keeper, and replace the lens when a storm breaks it. The question is who pays, how much, and who has a vote. If we leave the route without maintenance, the smallest boats will be the first to suffer."`
+                choice
+                    `"Then the village must have a say in the price."`
+                        accept
+                    `"I will not carry the proposal."`
+                        close
     on accept
-        conversation
-`You agree to help Keeper Marta with A Tax Paid in Lantern Oil. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted A Tax Paid in Lantern Oil. Secure the lamp oil needed for the restored signal chain without imposing another crushing tax on the poorest ports."
+        log "Carrying a revised pilotage tariff to Saint Brigid for review by the local fishing community."
     on visit
         conversation
-`The oil convoy is waiting at Saint Brigid, but the storehouse is locked by a group of merchants. A keeper has been threatened for publishing the oil accounts. The harbour council is split between an equal fee and a contribution based on the wealth of each port.`
-`A merchant offers to supply the full oil reserve if he receives an exclusive contract for the signal chain. Marta refuses, but the council fears the lamps will go dark without the barrels. A small fishing port sends word that it cannot pay even a modest fee after the last storm.`
+            `Sister Agnes agrees that the outer light saved two fishing boats last winter. She also shows you the account of a family that sold its net to pay the old levy.`
+            `"The service is real," she says. "So is the hardship. We would pay for a light we can inspect and a rescue boat that answers a call. We will not pay a distant office without a vote or a clear account."`
     on complete
         conversation
-`The first oil reserve is distributed under a public account. Wealthier ports contribute more, and the poorer settlements receive their lamp oil without charge. The merchants may bid for future contracts, but none can own a station or demand a toll from passing ships.`
-`The lights can now be maintained without recreating the Company’s monopoly. The final convoy must carry the remaining supplies through Rook’s patrol line before the storm season begins.`
-        log "Completed A Tax Paid in Lantern Oil. Received 920 gold. Secure the lamp oil needed for the restored signal chain without imposing another crushing tax on the poorest ports."
+            `Sister Agnes writes three conditions in the margin: local oversight of the lighthouse fund, a reduced levy for small boats, and a public annual account. She signs the proposal only after Voss's clerk adds all three.`

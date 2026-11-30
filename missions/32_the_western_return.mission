@@ -1,48 +1,47 @@
 mission "The Western Return"
-    category "main"
     name "The Western Return"
-    description "Carry Danforth and Bonny to a secret parley while a damaged fleet tries to reach port ahead of the storm."
-    source "Last Light"
+    description "Sail back to Port Royal and deliver the Outer Antilles reports to Commodore Bonny."
+    source "Stormhaven"
     destination "Port Royal"
-    reward 760
-    speaker offer "Admiral Danforth"
-    speaker visit "Admiral Danforth"
-    speaker complete "Admiral Danforth"
-    offer_expression "mission('The Storm Line') == 'done'"
+    lead "The harbourmaster points to a fresh dispatch nailed beside the tide table. “Stormhaven has asked for you by name. Commodore Bonny is there with a damaged packet and news from the eastern routes. You have earned time ashore; go when you are ready.”"
+    reward 890
+    speaker offer "Commodore Anne Bonny"
+    speaker visit "Commodore Anne Bonny"
+    speaker complete "Commodore Anne Bonny"
+    to offer
+        has "The Storm Line: done"
+        expression since_mission('the_storm_line') >= 120
     on offer
         conversation
-`Danforth has agreed to meet Bonny without uniforms, flags or public announcements. He wants a temporary truce so the relief routes can remain open while the Crown and the Free Captains debate how to share patrol duties. Bonny agrees, but only if the meeting is held at a harbour that cannot be claimed by either side. Port Royal is the nearest safe place and the most politically dangerous.`
-`The two leaders will travel aboard your ship with a small escort. Danforth says the Crown cannot abandon its responsibility to protect its subjects and trade. Bonny replies that the Crown cannot demand obedience from communities it has left to fend for themselves. They agree on one thing: Rook must not be allowed to profit from another season of war.`
+            `The free captains have called a council at Port Royal to plan the pursuit of Ashcombe and decide what terms to offer the Company crews who stand down.`
+            `The Meridian Star sails west across open water. Its stores are low, but it remains faster and better armed than most ships in the islands. Its convoy stores have also supplied several remote rescue stations, which the councils do not want to lose in the coming settlement.`
+            `Bonny rests two fingers on the chart. "There is a reason I have not put all of this in the public notice. Ask, and I will tell you what I can."`
             choice
-                `Keep the secret course and protect the meeting from public pressure.`
-                    set western_parley_route mercy
-                    adjust_relation "Independent" 3
-                    accept
-                `Take the Crown roadstead and place the meeting under naval guard.`
-                    set western_parley_route hard
-                    adjust_relation "British Crown" 3
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`The two leaders will travel aboard your ship with a small escort. Danforth says the Crown cannot abandon its responsibility to protect its subjects and trade. Bonny replies that the Crown cannot demand obedience from communities it has left to fend for themselves. They agree on one thing: Rook must not be allowed to profit from another season of war.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"I will hear the whole story, then take the work."`
+                    goto accept_job
+                `"What have the records left out?"`
+                    goto more_details
+                `"There are limits to what I will take on. This is one."`
+                    goto decline_job
+            label more_details
+                `Commodore Anne Bonny leans closer. "Bring the patrol schedule and the deserters' testimony to the council. We must stop Ashcombe from imposing a settlement by force, but we must also decide how to keep the lights, pilots, and rescue boats running when the shooting ends."`
+                choice
+                    `"You can rely on me. I will start at once."`
+                        goto accept_job
+                    `"No. Do not wait for me."`
+                        goto decline_job
+            label accept_job
+                `Last Light's harbourmaster watches your ship leave. “You have sailed beyond every chart I own, captain. Bring that knowledge home.”`
+                accept
+            label decline_job
+                `Bonny rolls the chart closed. "I will not mistake a reluctant captain for a useful ally. Fair winds to you."`
+                close
     on accept
-        conversation
-`You agree to help Admiral Danforth with The Western Return. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The Western Return. Carry Danforth and Bonny to a secret parley while a damaged fleet tries to reach port ahead of the storm."
+        log "Accepted The Western Return. Sail back to Port Royal and deliver the Outer Antilles reports to Commodore Bonny."
     on visit
         conversation
-`The journey begins quietly, but the escort has been damaged by the storm and one of the boats is taking water. Danforth helps the sailors bale rather than stand apart as an admiral. Bonny takes the helm when the pilot is injured. Their crews watch each other closely, waiting for one of the leaders to give the order that will end the truce.`
-`A signal flare appears behind the fleet. It is not a distress call, but a private code used by Rook’s captains. The escort warns that an ambush may be waiting beyond the western point. Danforth wants to change course and bring the ships into the Crown roadstead; Bonny insists that the secret meeting must not be exposed.`
+            `Bonny gathers the captains. Ashcombe is heading toward the Leeward Expanse to meet a fleet of hired ships. The council agrees that any who surrender will be offered safe conduct and a hearing, provided they lay down their arms.`
     on complete
         conversation
-`You reach Port Royal with both leaders alive and the escort intact. Danforth agrees to publish the Crown’s patrol accounts, while Bonny agrees that the Free Captains must answer for raiders who attack fishing villages. The first draft of a shared code is written over a chart, not a ledger.`
-`The Western Return is not a peace. It is a chance to prevent the next battle from becoming a war between every harbour in the Caribbean. Rook has learned that his opponents can talk to one another, and he will try to make them distrust the meeting before it bears fruit.`
-        log "Completed The Western Return. Received 760 gold. Carry Danforth and Bonny to a secret parley while a damaged fleet tries to reach port ahead of the storm."
+            `The pursuit will cross the open sea, away from the safety of the old ports.`
+        log "Completed The Western Return. Received 890 gold. The pursuit will cross the open sea, away from the safety of the old ports."

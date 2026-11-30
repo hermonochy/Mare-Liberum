@@ -1,48 +1,39 @@
 mission "A Debt in the Admiralty"
-    category "main"
     name "A Debt in the Admiralty"
-    description "Recover the Admiralty debt books and discover which officials were paid to keep the old route closed."
-    source "Havana"
-    destination "Port Royal"
-    reward 880
-    speaker offer "Admiral Danforth"
-    speaker visit "Admiral Danforth"
-    speaker complete "Admiral Danforth"
-    offer_expression "mission('The Black Tide Ambush') == 'done'"
+    description "Carry proof of the lost expedition's secret orders to a naval officer who can authenticate them."
+    source "Mermaid's Rest"
+    destination "Havana"
+    reward 1395
+    speaker offer "Commodore Wycliffe"
+    speaker visit "Commodore Wycliffe"
+    speaker complete "Commodore Wycliffe"
+    to offer
+        has "The Black Tide Ambush: done"
+        expression since_mission('the_black_tide_ambush') >= 120
     on offer
         conversation
-`Danforth has traced the Company’s payments to a debt account held in Port Royal. The account was used to cover repairs, wages and provisions for several Crown patrols, which means innocent crews may have depended on the money. He asks you to retrieve the ledger and bring it to a hearing before the Admiralty can move it.`
-`Danforth does not want a purge of every clerk who signed the accounts. Some were trying to keep ships afloat after the Crown withdrew its subsidy; others took bribes. The book must show who approved the payments, who knew their source, and who used the emergency to buy private authority.`
+            `A bundle of sealed orders lies on Wycliffe's desk. The wax is old, but the signatures appear to have survived the years.`
+            `Commodore Wycliffe turns one of the papers toward the light. "We need a naval officer to authenticate these orders. I can tell you the seals look genuine, but I cannot ask a court to accept my word alone."`
             choice
-                `Protect the families named in the debt books while preserving the officers’ names for trial.`
-                    set admiralty_debt_publication mercy
-                    adjust_relation "Independent" 4
+                `"I will put my ship to it. Let us get underway."`
                     accept
-                `Publish the full account immediately, whatever the political cost.`
-                    set admiralty_debt_publication hard
-                    adjust_relation "British Crown" 4
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`Danforth does not want a purge of every clerk who signed the accounts. Some were trying to keep ships afloat after the Crown withdrew its subsidy; others took bribes. The book must show who approved the payments, who knew their source, and who used the emergency to buy private authority.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"Why ask a captain instead of going to the authorities?"`
+                    goto details
+                `"I would rather not have my name in these papers."`
+                    close
+            label details
+                `He places the documents in a leather case. "Take the proof to someone who can compare the signatures with the admiralty register. If they match, we will know who sent the expedition west—and who knew about it."`
+                choice
+                    `"Agreed. Let us make certain the truth reaches daylight."`
+                        accept
+                    `"I have decided. I will not be sailing."`
+                        close
     on accept
-        conversation
-`You agree to help Admiral Danforth with A Debt in the Admiralty. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted A Debt in the Admiralty. Recover the Admiralty debt books and discover which officials were paid to keep the old route closed."
+        log "Accepted A Debt in the Admiralty. Carry proof of the lost expedition's secret orders to a naval officer who can authenticate them."
     on visit
         conversation
-`The debt office is locked, but a clerk has left a lantern burning in the upper window. A group of marines waits outside with orders to seal the room. Inside, the ledger has been split between two strongboxes, and one contains letters from the families of sailors who died guarding the route.`
-`A senior officer arrives with a signed warrant demanding the books. He says publication would ruin the families of men whose wages were paid from the account. Danforth offers to protect the families but refuses to let the names of the officers disappear.`
+            `At Havana, Wycliffe places the documents before the naval officer. The seals and signatures match the old register. "That makes the orders real," he says. "It does not make them lawful, but it gives us a name to question."`
     on complete
         conversation
-`The debt books are recovered and copied under a public seal. The accounts show that Rook paid for the patrols, then used the unpaid wages as leverage to gain control of the ships. Danforth asks the hearing to distinguish the sailors who served from the officers who sold their authority.`
-`The route’s old enemy is not merely a pirate fleet. It is a system of debts, favours and emergency orders. Rook has one last weapon: a royal warrant that he claims gives him control of every station.`
-        log "Completed A Debt in the Admiralty. Received 880 gold. Recover the Admiralty debt books and discover which officials were paid to keep the old route closed."
+            `Wycliffe secures the papers again. "The admiralty cannot dismiss these as tavern gossip now. Keep the original safe. A document like this can start a trial—or a war—depending on whose hands it reaches."`
+        log "Completed A Debt in the Admiralty. Received 1395 gold. Carry proof of the lost expedition's secret orders to a naval officer who can authenticate them."

@@ -1,48 +1,47 @@
 mission "The Soundings of San Telmo"
-    category "main"
     name "The Soundings of San Telmo"
-    description "Recover the Spanish pilots from a stranded frigate and obtain the soundings that lead towards the lost convoy."
-    source "Blackwater Reach"
+    description "Sail to San Telmo and collect the pilot's new chart from Captain Ines Calderon."
+    source "Cormorant Quay"
     destination "San Telmo"
-    reward 690
-    speaker offer "Don Rafael, Captain of the Watch"
-    speaker visit "Don Rafael, Captain of the Watch"
-    speaker complete "Don Rafael, Captain of the Watch"
-    offer_expression "mission('The Long Blue Road') == 'done'"
+    lead "Anne studies the new soundings, then marks a port on your chart. “Captain Ines Calderon is waiting at Cormorant Quay. She has been checking the Company buoys against her own soundings. I would hear her opinion before trusting any Company chart.”"
+    reward 500
+    speaker offer "Captain Ines Calderon"
+    speaker visit "Captain Ines Calderon"
+    speaker complete "Captain Ines Calderon"
+    to offer
+        has "The Long Blue Road: done"
+        expression since_mission('the_long_blue_road') >= 150
     on offer
         conversation
-`A Spanish frigate has been stranded outside San Telmo after following a chart that placed a deep channel where there is only coral. Its captain and pilot are trapped aboard, and the tide will leave the hull on the reef by nightfall. Don Rafael asks you to help because the Spanish Crown has closed its own rescue boats while it argues over who authorised the chart.`
-`The frigate carried a set of soundings made by the Drowned Crown’s original pilot. Rafael believes the chart was altered to direct the ship into the shoals. He does not ask you to take the papers as a prize. He wants the crew rescued, and the soundings copied so that no more ships are lost to a false depth mark.`
+            `The magistrate needs to know whether the new Company convoy route is being marked for safety alone, or whether its rules will exclude independent pilots.`
+            `A pilot at San Telmo has found new buoys across the old passage. The Company says they mark the deep-water channel used by its rescue launches and insured convoys. Several buoys have been moved, however, and ships following them would be driven toward shoals. No one yet knows whether it is a survey error or deliberate tampering.`
+            `Calderon rests a hand on the table. "There is more to this than the order itself. Ask what concerns you."`
             choice
-                `Rescue the whole crew first, even if the frigate is lost.`
-                    set san_telmo_rescue mercy
-                    adjust_relation "Spanish Crown" 3
-                    accept
-                `Try to save the frigate’s chart room as well as the crew.`
-                    set san_telmo_rescue hard
-                    adjust_relation "Merchant League" -2
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`The frigate carried a set of soundings made by the Drowned Crown’s original pilot. Rafael believes the chart was altered to direct the ship into the shoals. He does not ask you to take the papers as a prize. He wants the crew rescued, and the soundings copied so that no more ships are lost to a false depth mark.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"Let us see where this trail leads. I am in."`
+                    goto accept_job
+                `"You are choosing your words carefully. Why?"`
+                    goto more_details
+                `"I cannot spare the risk or the men."`
+                    goto decline_job
+            label more_details
+                `Captain Ines Calderon leans closer. "Carry the magistrate's warrant and compare the pilot's soundings with the official chart. The Company has spent good money on these markers; if they are wrong, we must know whether the mistake is in the survey or in whoever moved them."`
+                choice
+                    `"Then I will see it done. No more delays."`
+                        goto accept_job
+                    `"I will not be persuaded. Farewell."`
+                        goto decline_job
+            label accept_job
+                `Ortez seals the warrant with red wax. “A misplaced buoy can sink a fishing boat or a convoy alike. Find the truth before the next ships trust it.”`
+                accept
+            label decline_job
+                `Calderon turns back to the table. "Very well. I will not put your crew in danger against your judgment."`
+                close
     on accept
-        conversation
-`You agree to help Don Rafael, Captain of the Watch with The Soundings of San Telmo. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The Soundings of San Telmo. Recover the Spanish pilots from a stranded frigate and obtain the soundings that lead towards the lost convoy."
+        log "Accepted The Soundings of San Telmo. Sail to San Telmo and collect the pilot's new chart from Captain Ines Calderon."
     on visit
         conversation
-`The frigate is lying on its side with water entering the lower gun deck. The captain has lashed a red flag to the foremast to show that the crew is still aboard. A group of Company boats is circling at a distance, claiming they are there to help, but their men refuse to come close enough to take passengers.`
-`The old pilot reveals that the chart was changed after a private meeting with Rook’s broker. He agreed to a small fee because the frigate’s crew had not been paid in months. He now knows his mistake could have killed them all. The Company boats turn away when they see you taking the survivors aboard.`
+            `Captain Calderon shows you the displaced markers. Company gunboats are stationed behind the reefs to protect the survey crew and the new channel, but Calderon cannot tell whether they have been ordered to enforce a closed passage or simply to guard the work.`
     on complete
         conversation
-`The crew is landed at San Telmo and the soundings are copied for the pilots of all three flags. The Spanish captain offers you a family silver cup, but Rafael tells him to keep it for the men who lost their ship. The old pilot agrees to guide the next convoy through the channel himself.`
-`The altered soundings were not a mistake. A real pilot was paid to lie, then left to face the wreck when the lie was discovered. Rook’s network reaches further than the Company’s harbours, but the people who know the sea can still undo it.`
-        log "Completed The Soundings of San Telmo. Received 690 gold. Recover the Spanish pilots from a stranded frigate and obtain the soundings that lead towards the lost convoy."
+            `The soundings reveal a hidden anchorage near Mariner's Rest.`
+        log "Completed The Soundings of San Telmo. Received 500 gold. The soundings reveal a hidden anchorage near Mariner's Rest."

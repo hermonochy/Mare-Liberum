@@ -1,48 +1,46 @@
 mission "A Sea Without Masters"
-    category "main"
     name "A Sea Without Masters"
-    description "Bring the Crown and Free Captains to a first settlement, then decide how much power should be shared before Rook’s next move."
+    description "Take the articles to Port Royal and attend the final council."
     source "Havana"
     destination "Port Royal"
-    reward 850
-    speaker offer "Admiral Danforth"
-    speaker visit "Admiral Danforth"
-    speaker complete "Admiral Danforth"
-    offer_expression "mission("Ashcombe's Last Wager") == 'done'"
+    reward 2200
+    speaker offer "Commodore Anne Bonny"
+    speaker visit "Commodore Anne Bonny"
+    speaker complete "Commodore Anne Bonny"
+    to offer
+        has "Ashcombe's Last Wager: done"
+        expression since_mission('ashcombe_s_last_wager') >= 120
     on offer
         conversation
-`Havana has agreed to host a council after the victories at Stormhaven and Last Light. Danforth arrives with a proposal for a public patrol paid by fixed port dues. Bonny arrives with a code that gives each harbour its own vote and makes captains accountable to a common court. Voss has been sent by the Company to warn that the lights, warehouses and repair yards will fail if all contracts are cancelled at once.`
-`The three proposals are not as far apart as the speakers claim. Danforth accepts that the Company should not own the patrols; Bonny accepts that some shared command is necessary in a storm or a rescue. Voss wants a transition period to keep supplies moving. The danger is that Rook will use the debate to buy another fleet while the ports argue over wording.`
+            `With Ashcombe defeated, the free captains and island councils must decide what becomes of the Company ports, its crews, and the services on which the islands have come to rely.`
+            `Some island councils want the Company dissolved. Others want its warehouses, pilots, and rescue stations kept in service under local contracts. Even Bonny accepts that no single island can fund every light and patrol alone. She insists that shared services must answer to the people who pay for them, and that no new governor should inherit Ashcombe's unchecked powers.`
+            `The final journey is not a battle. Carry the harbour articles to Port Royal, where the captains and island councils will establish a voluntary league: shared convoy funds and rescue routes, published accounts, local control of harbour rules, and a right to leave the agreement.`
             choice
-                `Support a public rescue compact first, leaving the final constitution for a later council.`
-                    set first_caribbean_compact rescue_first
-                    adjust_relation "British Crown" 3
-                    accept
-                `Demand that the ports vote on the whole settlement before any patrol begins.`
-                    set first_caribbean_compact full_vote
-                    adjust_relation "Independent" 4
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`The three proposals are not as far apart as the speakers claim. Danforth accepts that the Company should not own the patrols; Bonny accepts that some shared command is necessary in a storm or a rescue. Voss wants a transition period to keep supplies moving. The danger is that Rook will use the debate to buy another fleet while the ports argue over wording.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"You have my attention. What needs doing first?"`
+                    goto accept_job
+                `"Who stands to gain if the truth stays buried?"`
+                    goto more_details
+                `"I have no wish to become a pawn in someone else's quarrel."`
+                    goto decline_job
+            label more_details
+                `Commodore Anne Bonny leans closer. "We will not tear down every Company light or send every pilot home. Those things saved lives. We will end the monopoly and place the services under a league the ports can inspect, amend, and leave. Carry the articles to Port Royal. Let the people who live with the rules sign them."`
+                choice
+                    `"All right. I will follow the evidence."`
+                        goto accept_job
+                    `"My answer has not changed. I will not sail."`
+                        goto decline_job
+            label accept_job
+                `The Havana harbourmaster gives you the signed articles. “You have brought us a quieter sort of victory, captain. Let it last longer than the last one.”`
+                accept
+            label decline_job
+                `Bonny folds the chart and gives you a level look. "Fair enough, captain. I would rather have your ship on the course, but I will not press a captain who has already made up their mind."`
+                close
     on accept
-        conversation
-`You agree to help Admiral Danforth with A Sea Without Masters. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted A Sea Without Masters. Bring the Crown and Free Captains to a first settlement, then decide how much power should be shared before Rook’s next move."
+        log "Accepted A Sea Without Masters. Take the articles to Port Royal and attend the final council."
     on visit
         conversation
-`The council meets aboard a neutral merchant ship at anchor. A messenger arrives with word that one of Rook’s private squadrons has been sighted beyond the outer reef. The council is divided over whether to continue the meeting or send the fleets out. Danforth argues that one battle will not solve the constitutional question; Bonny says a charter is meaningless if the harbour is burning.`
-`Vane’s old lieutenant brings a note from the captain himself. If Vane was spared, he asks to testify and identify the Rook contracts. If he was lost, the lieutenant carries the same confession in a damaged logbook. Either way, the note reveals that the Company intends to seize the Drowned Crown route and use it as the basis for a permanent trade monopoly.`
+            `The free captains and island councils sign the new articles. Ashcombe's emergency command is dissolved and the Company loses its monopoly over the ports. Its pilots, repair yards, convoy crews, and rescue stations may continue under voluntary contracts, published tariffs, local oversight, and independent audits. Company sailors are offered fair terms to remain, or safe passage home.`
     on complete
         conversation
-`The council agrees to keep the route open while a longer settlement is prepared. Danforth and Bonny both sign a temporary rescue compact, and Voss promises to release the public records of the Company’s patrols. The council gives you the next task: follow the old signals beyond Bellweather Cay, where the last chart of the Drowned Crown may still be hidden.`
-`The sea is not without masters; it is full of competing claims. The question is whether any of them can be made answerable to the people who sail, fish and live along its shores. Rook has lost the easy use of fear, so he will try to own the thing fear cannot replace: the route itself.`
-        log "Completed A Sea Without Masters. Received 850 gold. Bring the Crown and Free Captains to a first settlement, then decide how much power should be shared before Rook’s next move."
+            `The sea remains wide and dangerous. The islands have not chosen isolation: they have chosen to share what they need without surrendering the right to question it. Your chart now shows thirty-three harbours across six island regions open to exploration.`
+        log "Completed A Sea Without Masters. Received 2200 gold. Ashcombe's emergency command has ended; the islands retain shared convoy and rescue services under voluntary contracts, public accounts, and local oversight."

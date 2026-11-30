@@ -1,48 +1,40 @@
 mission "The Winter Stores"
     category "main"
     name "The Winter Stores"
-    description "Move food and medicine to the outer islands before Rook’s fleet can blockade the winter supply routes."
+    description "Deliver winter grain, medicine, and lamp oil to Isla Verde under the revised harbour relief agreement."
     source "Saint Brigid"
     destination "Isla Verde"
-    reward 1080
-    speaker offer "Doctor Inez Salvatierra"
-    speaker visit "Doctor Inez Salvatierra"
-    speaker complete "Doctor Inez Salvatierra"
-    offer_expression "mission('A Tax Paid in Lantern Oil') == 'done'"
+    reward 640
+    speaker offer "Sister Agnes"
+    speaker visit "Harbourmaster of Isla Verde"
+    speaker complete "Commissioner Elara Voss"
+    to offer
+        has "A Tax Paid in Lantern Oil: done"
+        expression since_mission('a_tax_paid_in_lantern_oil') >= 180
     on offer
         conversation
-`The outer islands have only a few weeks of food left. A storm has damaged two storehouses, and Rook’s remaining ships are threatening the convoy lanes. Inez has gathered medicine, flour and salt, but the cargo is too valuable to send without escort. She asks you to deliver the supplies to Isla Verde and keep the distribution under local control.`
-`The Crown wants the garrisons supplied first; the Free Captains want the fishing families supplied first. Inez says both groups will suffer if the stores are lost. The convoy can be divided into three smaller groups, but that makes each easier to attack and harder to track.`
+            `Sister Agnes has arranged a relief cargo for Isla Verde. The stores include grain, medicine, and lamp oil for the outer light. The Company has offered to pay the freight, but the local council will record the delivery and distribute the goods.`
+            `"This is the part the arguments often leave out," she says. "When a route fails, the people on the smallest island do not have another market to visit. Take the stores to the harbourmaster and make sure the council records every crate."`
             choice
-                `Unload food for the families first and keep a public tally for the garrison.`
-                    set winter_stores_distribution mercy
-                    adjust_relation "Independent" 5
+                `"I will take the relief cargo to Isla Verde."`
                     accept
-                `Secure the garrison’s medicine and let the council supervise the remaining stores.`
-                    set winter_stores_distribution hard
-                    adjust_relation "British Crown" 3
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`The Crown wants the garrisons supplied first; the Free Captains want the fishing families supplied first. Inez says both groups will suffer if the stores are lost. The convoy can be divided into three smaller groups, but that makes each easier to attack and harder to track.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"Who decides how the stores are divided?"`
+                    goto details
+                `"I cannot carry the cargo this voyage."`
+                    close
+            label details
+                `"The council will decide, not the Company agent," she says. "There are families on the east quay who lost their boats, and there are crews who keep the lighthouse and rescue launch working. Both need supplies. The list is on the top of the chest."`
+                choice
+                    `"I will deliver the stores and the list."`
+                        accept
+                    `"I will leave this to another ship."`
+                        close
     on accept
-        conversation
-`You agree to help Doctor Inez Salvatierra with The Winter Stores. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The Winter Stores. Move food and medicine to the outer islands before Rook’s fleet can blockade the winter supply routes."
+        log "Accepted a humanitarian freight mission carrying grain, medicine, and lamp oil to Isla Verde."
     on visit
         conversation
-`The convoy leaves under a grey sky. A fishing boat reports that the northern channel is blocked by a wreck, and a second vessel has lost its steering. A messenger from the garrison asks for the medicine chest before it is unloaded at the village quay.`
-`The governor orders the grain reserved for the garrison, while the village council says the soldiers have enough for a month and the families do not. Inez proposes a public count and equal treatment for the wounded, whatever flag they served under. The convoy’s escort spots enemy sails beyond the reef.`
+            `The harbourmaster checks the list in front of two council members. The goods are divided between the fishing families and the lighthouse crew. A Company agent objects to the amount of oil set aside for the rescue launch, but the council shows him the damaged lantern records.`
+            `The agent signs the receipt. He looks embarrassed, rather than angry. "The boats did answer the call," he says. "I will put the figures in the next report."`
     on complete
         conversation
-`The winter stores reach Isla Verde and are divided by a public tally. The garrison receives its ration, the families receive their share, and medicine is held for anyone who needs it. The convoy masters agree to use the register for future deliveries.`
-`The supply line has survived one more attempt to close it. The missing convoy from the western islands has not yet arrived, and the final patrol must find it before the weather turns.`
-        log "Completed The Winter Stores. Received 1080 gold. Move food and medicine to the outer islands before Rook’s fleet can blockade the winter supply routes."
+            `Voss reads the council's receipt and makes no attempt to shorten the list. "This is what the Compact should be for: a service paid for in common, with the people who depend on it deciding whether it is being delivered."`

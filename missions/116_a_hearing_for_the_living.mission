@@ -1,48 +1,42 @@
 mission "A Hearing for the Living"
     category "main"
     name "A Hearing for the Living"
-    description "Hold a joint hearing for the surviving officers, workers and sailors before the final battle begins."
+    description "Carry the summons and convoy records to Havana so the patrol officer can answer the charges."
     source "Port Azure"
     destination "Havana"
-    reward 1080
-    speaker offer "Professor Celeste Arnaud"
-    speaker visit "Professor Celeste Arnaud"
-    speaker complete "Professor Celeste Arnaud"
-    offer_expression "mission('The Private Colours') == 'done'"
+    reward 830
+    speaker offer "Commissioner Elara Voss"
+    speaker visit "Admiral Danforth"
+    speaker complete "Commissioner Elara Voss"
+    to offer
+        has "The Private Colours: done"
+        expression since_mission('the_private_colours') >= 180
     on offer
         conversation
-`The port councils have received the first list of prisoners and witnesses. Some served Rook willingly; others were pressed, deceived or trapped by debt. Arnaud has prepared a hearing where the victims may speak and the accused may answer. The Crown wants military officers tried by naval law, while the Free Captains insist that every case be heard by the same court.`
-`A common court is one of the hardest parts of the compact. It must not excuse violence because a man wore a Crown uniform, nor condemn a sailor because he served on a Company ship. Arnaud asks you to escort the witnesses and protect the hearing from those who would rather see the records burned.`
+            `The patrol officer has agreed to answer questions in Havana. He insists that the signal was valid and that he redirected his ships because a pirate flotilla had been sighted beyond the shoals.`
+            `Voss gives you the officer's summons and the convoy's missing-ship reports. "A fair hearing will not restore the lost ships, but it may prevent the next officer from repeating the same mistake. Take the records to Admiral Danforth. He has agreed to sit as an independent witness."`
             choice
-                `Keep the hearing open and allow the victims’ families to speak.`
-                    set hearing_for_living mercy
-                    adjust_relation "Independent" 5
+                `"I will carry the records to Havana."`
                     accept
-                `Protect the accused and witnesses first, then finish the hearing under guard.`
-                    set hearing_for_living hard
-                    adjust_relation "British Crown" 3
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`A common court is one of the hardest parts of the compact. It must not excuse violence because a man wore a Crown uniform, nor condemn a sailor because he served on a Company ship. Arnaud asks you to escort the witnesses and protect the hearing from those who would rather see the records burned.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"Why would the admiral involve himself?"`
+                    goto details
+                `"I do not want to stand between a sailor and his commission."`
+                    close
+            label details
+                `"Danforth served in the Navy before he joined the Company's advisory board," Voss says. "He believes a patrol must answer to the people it protects. He also believes an officer should be judged by the orders he received, not by a rumour about what he intended."`
+                choice
+                    `"Then let the evidence be heard."`
+                        accept
+                    `"I will not take the case."`
+                        close
     on accept
-        conversation
-`You agree to help Professor Celeste Arnaud with A Hearing for the Living. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted A Hearing for the Living. Hold a joint hearing for the surviving officers, workers and sailors before the final battle begins."
+        log "Carrying the summons and convoy records to the independent hearing in Havana."
     on visit
         conversation
-`The hearing hall is crowded. A former prison guard has arrived with his hands bound, while a rescued sailor identifies him as the man who helped open the lower deck. Outside, a group of angry families has gathered with clubs and knives. The guards are asking whether they should close the doors.`
-`A witness admits that he signed the false orders which sent the Piedad into the shoals. He claims he believed the cargo carried weapons for a rebel fort. The captain’s family asks for a death sentence; the court has not yet heard the testimony of the clerk who paid him.`
+            `Admiral Danforth reads both statements before he looks at you. He does not call the patrol officer a villain. He asks whether the officer knew that the private contractor's commission had expired.`
+            `The officer says he did not. The station keeper confirms that the signal looked genuine. Ana Serrano says the convoy's pilots were held because the harbour fees were overdue. Each person acted on a different part of the same order.`
+            `Danforth closes the register. "This is why authority must be clear, and why an order that affects a harbour should be recorded where the harbour can inspect it."`
     on complete
         conversation
-`The hearing is completed and the verdicts are entered into the common register. The officers who ordered attacks on civilians are held for trial; pressed sailors are offered a chance to testify and return home; the victims’ families receive a public record of what happened. No one is declared innocent simply because of a flag.`
-`The new court is not perfect and cannot restore the dead. It has, however, made the islands answerable to their own people. Rook’s final ships are now gathering at the Outer Patrol line.`
-        log "Completed A Hearing for the Living. Received 1080 gold. Hold a joint hearing for the surviving officers, workers and sailors before the final battle begins."
+            `The hearing suspends the officer's command pending review, but records his testimony and does not dismiss the station keeper. The port council agrees that future patrol orders must carry a public counter-signature.`
+            `Voss tells you, "We have not cleared the Company. We have shown where its system failed. Now we must decide whether it can be made to work without asking the islands to surrender their voice."`

@@ -1,48 +1,46 @@
 mission "A House Above the Reefs"
-    category "main"
     name "A House Above the Reefs"
-    description "Find shelter for the refugees fleeing a burned fishing village and protect the settlement from a second raid."
+    description "Carry the convoy manifests to Clerk Mateo at Puerto Cielo and help him secure the archive."
     source "Mariner's Rest"
     destination "Puerto Cielo"
-    reward 700
-    speaker offer "Doctor Inez Salvatierra"
-    speaker visit "Doctor Inez Salvatierra"
-    speaker complete "Doctor Inez Salvatierra"
-    offer_expression "mission('The Cormorant Convoy') == 'done'"
+    reward 570
+    speaker offer "Captain Ines Calderon"
+    speaker visit "Captain Ines Calderon"
+    speaker complete "Captain Ines Calderon"
+    to offer
+        has "The Cormorant Convoy: done"
+        expression since_mission('the_cormorant_convoy') >= 120
     on offer
         conversation
-`A fishing village above the eastern reef has been burned. Its people have taken shelter in a house built on stilts above the water, but the well has been fouled and the boats are gone. Doctor Salvatierra is trying to move the families to Puerto Cielo before the next rain. She asks for a ship, not a battle, but warns that the raiders may return to finish what they started.`
-`The village belongs to no crown and pays no Company dues. Its people have been caught between a patrol demanding a tax and a pirate captain demanding food. Inez believes the fire was set to make the families abandon the reef so that a private dock can be built there. She wants the survivors taken somewhere safe before anyone argues over ownership.`
+            `The convoy manifests identify a Company storehouse above the reefs at Puerto Cielo.`
+            `The harbour clerk has been ordered to transfer the old shipping records to a central registry. He fears that once the originals leave Puerto Cielo, the island councils will have no way to check the contracts or challenge disputed charges.`
+            `Calderon turns the chart toward you. "The route is the easy part. Before you agree, you should know what has made this so urgent."`
             choice
-                `Carry the families to safety before attempting to save the fishing boats.`
-                    set reef_refugees mercy
-                    adjust_relation "Independent" 5
-                    accept
-                `Protect the landing first so the families can leave with their own boats.`
-                    set reef_refugees hard
-                    adjust_relation "Merchant League" -2
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`The village belongs to no crown and pays no Company dues. Its people have been caught between a patrol demanding a tax and a pirate captain demanding food. Inez believes the fire was set to make the families abandon the reef so that a private dock can be built there. She wants the survivors taken somewhere safe before anyone argues over ownership.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"I will help you get to the bottom of it."`
+                    goto accept_job
+                `"Who else knows about this?"`
+                    goto more_details
+                `"I will leave this to a captain with fewer reservations."`
+                    goto decline_job
+            label more_details
+                `Captain Ines Calderon leans closer and speaks plainly. "The storehouse is guarded, but the original orders are hidden in the customs archive rather than the warehouse."`
+                choice
+                    `"I will take the risk. Put the destination on my chart."`
+                        goto accept_job
+                    `"I have other waters to cross. Good day."`
+                        goto decline_job
+            label accept_job
+                `The freed captains hand over their manifests. One asks you to remember that the cargo was ordinary food and medicine, not a king's treasure.`
+                accept
+            label decline_job
+                `Calderon rolls the chart closed. "Then I will find another ship. Keep clear of the Company patrols, captain; they are not in a forgiving mood."`
+                close
     on accept
-        conversation
-`You agree to help Doctor Inez Salvatierra with A House Above the Reefs. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted A House Above the Reefs. Find shelter for the refugees fleeing a burned fishing village and protect the settlement from a second raid."
+        log "Accepted A House Above the Reefs. Carry the convoy manifests to Clerk Mateo at Puerto Cielo and help him secure the archive."
     on visit
         conversation
-`The house above the reefs is crowded with families, nets and wet blankets. A boy is trying to keep a small boat afloat with a broken oar. The village elder has hidden the last water cask under the floorboards, afraid that a passing patrol will seize it as unpaid tax. The sea is calm now, but smoke is visible beyond the point.`
-`A scout reports two armed vessels turning towards the reef. The elder wants to stay and defend the house; Inez says there are too many children to risk another night. You can bring the families aboard in the boats or send the fishing crews first to draw the raiders away from the landing.`
+            `Mateo finds orders for a chain boom across Cormorant Quay and a gun battery at the river mouth. The stated purpose is to stop pirate gunrunners entering the river. The orders also require independent ships to pay a high inspection fee and give Company patrols authority to turn them away without a local hearing.`
     on complete
         conversation
-`The refugees reach Puerto Cielo and are given rooms above the fish market. Inez records their names and the names of the vessels seen at the village. The house above the reefs is still standing, but its owner has decided not to return until the people can choose whether to rebuild it as a village or a harbour.`
-`The fire was intended to clear the reef for a Company dock. A quiet house and a handful of fishing boats stood in the way of a valuable claim. Inez says the people may forgive the loss of their nets, but they will not forget who tried to make them disappear.`
-        log "Completed A House Above the Reefs. Received 700 gold. Find shelter for the refugees fleeing a burned fishing village and protect the settlement from a second raid."
+            `A local shipwright says the boom could protect the river from raiders if its tolls and inspection rules were agreed locally. As written, it gives one office too much control over the only supply channel.`
+        log "Completed A House Above the Reefs. Received 570 gold. The boom has a sound defensive purpose, but its fees and powers lack local review."

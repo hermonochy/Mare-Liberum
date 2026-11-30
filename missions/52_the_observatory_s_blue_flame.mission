@@ -1,53 +1,39 @@
 mission "The Observatory's Blue Flame"
-    category "main"
     name "The Observatory's Blue Flame"
-    description "Defend the hilltop observatory, relight its blue signal flame, and turn the old token into a working sea route."
-    source "Bellweather Cay"
-    destination "San Aurelio"
-    reward 840
-    objective kills 2
-    battlefield "The Blue Expanse" 5751.9 4840.0
-    enemy_faction "Merchant League"
-    enemy "The Lantern Tender"
-    enemy "The Company Watch"
-    speaker offer "Isabel Crowe"
-    speaker visit "Isabel Crowe"
-    speaker complete "Isabel Crowe"
-    offer_expression "mission('A Chart Beneath the Bell') == 'done'"
+    description "Carry the brass token to the island observatory; its old instruments may explain the blue lights."
+    source "San Aurelio"
+    destination "Bellweather Cay"
+    reward 745
+    speaker offer "Keeper Orlan"
+    speaker visit "Keeper Orlan"
+    speaker complete "Keeper Orlan"
+    to offer
+        has "A Chart Beneath the Bell: done"
+        expression since_mission('a_chart_beneath_the_bell') >= 120
     on offer
         conversation
-`Isabel has matched the token’s cuts to a star table kept at the San Aurelio observatory. The keeper has not answered two messages. The observatory stands above a harbour used by fishing boats and coastal traders, and its blue flame once marked a safe passage through the outer reefs. Isabel asks you to reach it before the next moonless tide.`
-`The old signal was not a beacon for one empire. It was a common warning maintained by several ports, each responsible for one stretch of water. Isabel says the flame can be relit, but the keeper will not leave the records behind. Rook’s agents have already paid the harbour militia to close the road.`
+            `The observatory's brass instruments are laid out beneath a shuttered window. The blue lights have been seen again, and Keeper Orlan has set the recovered token beside the old sighting records.`
+            `Keeper Orlan turns the token toward the lamplight. "This may belong to the expedition that vanished west. The observatory keeps instruments older than the Company, and they may tell us whether those blue lights were signal, warning, or something else."`
             choice
-                `Save the keeper and apprentices before relighting the tower.`
-                    set observatory_rescue_order mercy
-                    adjust_relation "Independent" 4
+                `"All right. Put me on the course."`
                     accept
-                `Secure the signal records and tower first.`
-                    set observatory_rescue_order hard
-                    adjust_relation "Merchant League" -3
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`The old signal was not a beacon for one empire. It was a common warning maintained by several ports, each responsible for one stretch of water. Isabel says the flame can be relit, but the keeper will not leave the records behind. Rook’s agents have already paid the harbour militia to close the road.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"Why has someone gone to such trouble to hide this?"`
+                    goto details
+                `"My ship has enough trouble without this. I will pass."`
+                    close
+            label details
+                `Orlan taps the old sighting book. "I have tried to make these instruments agree with the modern charts. They do not. Bring the token here, and we may learn why the expedition's route was left blank."`
+                choice
+                    `"Mark the course. My ship is ready."`
+                        accept
+                    `"Not this voyage. Find another ship."`
+                        close
     on accept
-        conversation
-`You agree to help Isabel Crowe with The Observatory's Blue Flame. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The Observatory's Blue Flame. Defend the hilltop observatory, relight its blue signal flame, and turn the old token into a working sea route."
+        log "Accepted The Observatory's Blue Flame. Carry the brass token to the island observatory; its old instruments may explain the blue lights."
     on visit
         conversation
-`The observatory gate is barricaded. The keeper and two apprentices are trapped inside while armed men drag oil casks towards the signal tower. From the roof, the keeper flashes a mirror code: the flame must be lit before nightfall or a convoy will run straight into the reef.`
-`A Company lieutenant claims the observatory is Crown property and orders you to stand down. The keeper produces an older deed signed by the harbour council, not the Admiralty. The lieutenant admits that Rook promised to rebuild the tower if the records were handed over, but his men have orders to burn them if the keeper refuses.`
+            `At Bellweather Cay, Orlan fits the token against a worn brass mount. The old instruments point toward a place missing from modern charts. "They were not looking for gold alone," Orlan says. "Someone removed the destination from every official record."`
     on complete
         conversation
-`The blue flame rises over San Aurelio. Isabel copies the star table, while the keeper keeps the original under local lock. The recovered pages show the next station was guarded by a monk who burned his own maps rather than let a governor seize them.`
-`The old route is becoming visible one lamp at a time. It was built to make dangerous water safer for everyone, but the men who profit from dangerous water will not let the lights return without a fight.`
-        log "Completed The Observatory's Blue Flame. Received 840 gold. Defend the hilltop observatory, relight its blue signal flame, and turn the old token into a working sea route."
+            `Orlan closes the shutters over the instruments. "The blue flame has given us a direction, not an answer. Still, a direction is more than we had yesterday. Let us keep the finding in the hands of those who live here."`
+        log "Completed The Observatory's Blue Flame. Received 745 gold. Carry the brass token to the island observatory; its old instruments may explain the blue lights."

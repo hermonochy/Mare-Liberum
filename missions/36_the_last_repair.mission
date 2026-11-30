@@ -1,48 +1,46 @@
 mission "The Last Repair"
-    category "main"
     name "The Last Repair"
-    description "Repair the damaged flagship and save a trapped shipwright crew before the next Company attack."
+    description "Find the shipwright at Mermaid's Rest and bring his repair ledger to the fleet."
     source "Stormhaven"
     destination "Mermaid's Rest"
-    reward 780
-    speaker offer "Tomas, the Shipwright"
-    speaker visit "Tomas, the Shipwright"
-    speaker complete "Tomas, the Shipwright"
-    offer_expression "mission('The Stormhaven Engagement') == 'done'"
+    reward 930
+    speaker offer "Harbourmaster"
+    speaker visit "Harbourmaster"
+    speaker complete "Harbourmaster"
+    to offer
+        has "The Stormhaven Engagement: done"
+        expression since_mission('the_stormhaven_engagement') >= 120
     on offer
         conversation
-`The Stormhaven battle has left your ship and two escorts badly damaged. Tomas offers a temporary repair berth at Mermaid’s Rest, where the shipwrights have hidden a stock of timber from Rook’s agents. A second vessel is still stranded outside Stormhaven with its engine room flooded and a crew trapped below. The repairs can wait; the people cannot.`
-`Tomas says the shipwrights can restore the hull if they are given time and protection. The Company has already sent a clerk to claim the timber as seized property. He wants the workers to decide whether to risk using the stores to repair the rescue ship first, or make the flagship seaworthy enough to defend the harbour.`
+            `The free captains need the Meridian Star's repair records to learn how much damage the flagship can survive, and which parts of its design are essential to its convoy role.`
+            `A shipwright who left the yard is staying at Mermaid's Rest. He has a copy of the damage ledger and knows which timbers were replaced in haste. He says the vessel is well built for long patrols, but the final alterations were rushed under Ashcombe's deadline.`
+            `The harbourmaster closes the ledger with one hand. "That is the public account. There is a little more to it, if you care to hear."`
             choice
-                `Use the first timber to save the stranded crew, even if your flagship waits.`
-                    set last_repair_priority mercy
-                    adjust_relation "Independent" 4
-                    accept
-                `Make the flagship seaworthy first so it can protect the harbour afterwards.`
-                    set last_repair_priority hard
-                    adjust_relation "British Crown" 3
-                    accept
-                `Tell me more before I commit.`
-                    goto terms_again
-                `Not this time. I may return.`
-                    defer
-            label terms_again
-`Tomas says the shipwrights can restore the hull if they are given time and protection. The Company has already sent a clerk to claim the timber as seized property. He wants the workers to decide whether to risk using the stores to repair the rescue ship first, or make the flagship seaworthy enough to defend the harbour.`
-            choice
-                `I will take the voyage.`
-                    accept
-                `Not yet. I will return when I am ready.`
-                    defer
+                `"I will put my ship to it. Let us get underway."`
+                    goto accept_job
+                `"Why ask a captain instead of going to the authorities?"`
+                    goto more_details
+                `"I would rather not have my name in these papers."`
+                    goto decline_job
+            label more_details
+                `The harbourmaster leans closer. "The records will tell us where the flagship is vulnerable. We should know that before the next battle, but remember that the ship carries rescue gear and stores as well as guns. We mean to stop its command, not destroy what the islands may still need."`
+                choice
+                    `"Agreed. Let us make certain the truth reaches daylight."`
+                        goto accept_job
+                    `"I have decided. I will not be sailing."`
+                        goto decline_job
+            label accept_job
+                `Fen gives you the shipwright's description. “He is no fighter, captain. Bring him back alive and let him do his talking ashore.”`
+                accept
+            label decline_job
+                `The harbourmaster glances at the harbour. "No offence taken. There are always ships coming in with time to spare."`
+                close
     on accept
-        conversation
-`You agree to help Tomas, the Shipwright with The Last Repair. The terms are clear, though the sea rarely keeps to the plans made in a harbour.`
-        log "Accepted The Last Repair. Repair the damaged flagship and save a trapped shipwright crew before the next Company attack."
+        log "Accepted The Last Repair. Find the shipwright at Mermaid's Rest and bring his repair ledger to the fleet."
     on visit
         conversation
-`The stranded vessel is listing in the outer roadstead. A hatch is jammed by broken spar and the lower deck is filling with water. Tomas finds a way to brace the hull with spare beams, but needs the ship held steady while the crew is brought out. The Company clerk arrives with a warrant demanding that the timber be handed over.`
-`A shipwright apprentice says the clerk has been promised a share of the yard if he can prevent the rescue. Tomas offers to sign his own name to the repair contract, but will not let the Company take the stores. The crew on the stranded ship begins striking the hull from below, a signal that they are still alive.`
+            `The shipwright reveals that the Meridian Star's stern gallery was patched with green timber. It will split under repeated fire from the quarter. He asks that the repair plans be preserved: the same hull could serve as a shared rescue and convoy vessel under a different charter.`
     on complete
         conversation
-`The crew is rescued and the damaged ships are repaired. The yard keeps its timber under a public agreement, and Tomas records every plank used in the work. He says the next fight must be for the signal network, because a ship that cannot find the harbour cannot make use of any repair.`
-`The Last Repair is more than a shipyard job. It is the point at which the islands decide whether their tools and skills belong to the people who use them or to the company that can afford to buy them in a crisis.`
-        log "Completed The Last Repair. Received 780 gold. Repair the damaged flagship and save a trapped shipwright crew before the next Company attack."
+            `Bonny asks you to lead the final pursuit toward Last Light.`
+        log "Completed The Last Repair. Received 930 gold. Bonny asks you to lead the final pursuit toward Last Light."
