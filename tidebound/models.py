@@ -1,5 +1,6 @@
 from .ship_fittings import default_ship_customisation
 from .ship_quality import default_ship_quality
+from .port_services import default_local_prosperity, default_service_profile, normalise_services, normalise_ship_stock
 
 from dataclasses import dataclass, field
 import hashlib
@@ -17,6 +18,15 @@ class Port:
     region: str = "Old Caribbean"
     faction: str = "Independent"
     cannon_count: int = 0
+    services: dict | list | tuple | set | None = None
+    local_prosperity: float = -1.0
+    ship_stock: list | tuple | set | None = None
+    outfitter_categories: list | tuple | set | None = None
+    service_profile_faction: str = field(default="", init=False, repr=False)
+    services_authored: bool = field(default=False, init=False, repr=False)
+    prosperity_authored: bool = field(default=False, init=False, repr=False)
+    ship_stock_authored: bool = field(default=False, init=False, repr=False)
+    outfitter_categories_authored: bool = field(default=False, init=False, repr=False)
 
     def __post_init__(self):
         try:
@@ -28,6 +38,42 @@ class Port:
             self.cannon_count = 5 + stable_value % 11
         else:
             self.cannon_count = count
+        self.services_authored = self.services is not None
+        try:
+            prosperity = float(self.local_prosperity)
+            self.prosperity_authored = prosperity >= 0.0
+        except (TypeError, ValueError):
+            prosperity = -1.0
+            self.prosperity_authored = False
+        self.ship_stock_authored = self.ship_stock is not None
+        self.outfitter_categories_authored = self.outfitter_categories is not None
+        if self.prosperity_authored:
+            self.local_prosperity = max(0.0, min(100.0, prosperity))
+        else:
+            self.local_prosperity = default_local_prosperity(self.name, self.faction)
+        if self.services_authored:
+            self.services = normalise_services(self.services)
+        else:
+            self.services = default_service_profile(self.name, self.faction, self.local_prosperity)
+        if self.ship_stock_authored:
+            self.ship_stock = normalise_ship_stock(self.ship_stock, self.faction)
+        if self.outfitter_categories_authored:
+            values = [self.outfitter_categories] if isinstance(self.outfitter_categories, str) else self.outfitter_categories
+            self.outfitter_categories = list(dict.fromkeys(str(value) for value in values))
+        self.service_profile_faction = self.faction
+
+    def refresh_service_profile(self):
+        if self.faction == self.service_profile_faction:
+            return
+        if not self.prosperity_authored:
+            self.local_prosperity = default_local_prosperity(self.name, self.faction)
+        if not self.services_authored:
+            self.services = default_service_profile(self.name, self.faction, self.local_prosperity)
+        if not self.ship_stock_authored:
+            self.ship_stock = None
+        else:
+            self.ship_stock = normalise_ship_stock(self.ship_stock, self.faction)
+        self.service_profile_faction = self.faction
 
 @dataclass
 class Reef:
@@ -151,6 +197,7 @@ class TrafficShip:
     port_queue_wait: float = 0.0
     trade_good: str = ""
     trade_cargo: int = 0
+    npc_oars_deployed: bool = False
     sinking: bool = False
     sink_elapsed: float = 0.0
     sink_cause: str = ""
@@ -158,7 +205,6 @@ class TrafficShip:
     damage_marks: list = field(default_factory=list)
     cannon_type: str = "Standard Culverins"
     quality: dict = field(default_factory=default_ship_quality)
-    npc_oars_deployed: bool = False
 
 @dataclass
 class Cannonball:

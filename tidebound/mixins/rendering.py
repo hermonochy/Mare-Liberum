@@ -1,5 +1,6 @@
 from ..common import *
 from ..ship_rendering import build_ship_surface
+from ..voyage_calendar import format_voyage_datetime
 
 
 class RenderingMixin:
@@ -1090,7 +1091,7 @@ class RenderingMixin:
             button_text = fit_text_surface(self.tiny_font, f"{multiplier}×", (255, 243, 216), button.width - 6, button.height - 4)
             self.screen.blit(button_text, button_text.get_rect(center=button.center))
         right_x = width - 285
-        info = pygame.Rect(right_x, 16, 267, 160)
+        info = pygame.Rect(right_x, 16, 267, 192)
         pygame.draw.rect(self.screen, (38, 25, 19), info.inflate(6, 6), border_radius=7)
         pygame.draw.rect(self.screen, (120, 77, 43), info, border_radius=6)
         pygame.draw.rect(self.screen, (221, 185, 122), info.inflate(-6, -6), 2, border_radius=5)
@@ -1102,9 +1103,15 @@ class RenderingMixin:
         self.screen.blit(sails_text, (info.x + 14, info.y + 45))
         self.screen.blit(zoom_text, (info.x + 14, info.y + 78))
         self.screen.blit(oars_text, (info.x + 14, info.y + 109))
+        date_label = format_voyage_datetime(self.world_time)
+        date_text = fit_text_surface(self.tiny_font, date_label, (255, 236, 193), info.width - 30, 18)
+        date_box = pygame.Rect(info.x + 12, info.y + 136, info.width - 24, 22)
+        pygame.draw.rect(self.screen, (31, 22, 17), date_box, border_radius=3)
+        pygame.draw.rect(self.screen, (120, 87, 54), date_box, 1, border_radius=3)
+        self.screen.blit(date_text, date_text.get_rect(center=date_box.center))
         if getattr(self, "autopilot_port_name", None):
             helm_text = fit_text_surface(self.tiny_font, f"FIRST MATE AT HELM: {self.autopilot_port_name}  ·  Arrow key to override", (255, 218, 145), info.width - 24, 19)
-            self.screen.blit(helm_text, (info.x + 12, info.y + 139))
+            self.screen.blit(helm_text, (info.x + 12, info.y + 163))
         arrow_center = (info.x + 226, info.y + 64)
         pygame.draw.circle(self.screen, (225, 200, 153), arrow_center, 20, 2)
         direction = math.radians(self.wind_angle)

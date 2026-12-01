@@ -19,7 +19,8 @@ class DayJobsMixin:
         self.day_job_refresh_timer = self.rng.uniform(30.0, 48.0)
         self.day_job_pending_changes = {port.name: 0 for port in self.ports}
         for port in self.ports:
-            self.ensure_day_job_board(port.name)
+            if self.port_service_available("job_board", port):
+                self.ensure_day_job_board(port.name)
 
     @property
     def active_day_job(self):
@@ -66,6 +67,7 @@ class DayJobsMixin:
                 self.pirates = [pirate for pirate in self.pirates if getattr(pirate, "event_id", "") != job.target_event_id]
             self.add_journal(f"Failed day work: {job.title}. The agreed delivery time was missed.")
             self.toast_message(f"CONTRACT EXPIRED: {job.title}. No payment was made.", 6.0)
+
 
     def make_day_job(self, source_name, kind=None, exclude_destinations=None):
         excluded = set(exclude_destinations or ())
@@ -268,6 +270,9 @@ class DayJobsMixin:
         return job
 
     def ensure_day_job_board(self, source_name):
+        port = self.ports_by_name.get(source_name)
+        if port is None or not self.port_service_available("job_board", port):
+            return []
         first_visit = source_name not in self.day_job_offers
         offers = self.day_job_offers.setdefault(source_name, [])
         if first_visit:
@@ -303,6 +308,8 @@ class DayJobsMixin:
         while self.day_job_refresh_timer <= 0.0:
             self.day_job_refresh_timer += self.rng.uniform(35.0, 55.0)
             for port in self.ports:
+                if not self.port_service_available("job_board", port):
+                    continue
                 port_name = port.name
                 offers = self.day_job_offers.get(port_name, [])
                 pending = int(self.day_job_pending_changes.get(port_name, 0))
@@ -316,6 +323,9 @@ class DayJobsMixin:
                 self.day_job_pending_changes[port_name] = pending
 
     def refresh_day_job_board_on_docking(self, source_name):
+        port = self.ports_by_name.get(source_name)
+        if port is None or not self.port_service_available("job_board", port):
+            return []
         offers = self.ensure_day_job_board(source_name)
         self.expire_day_job_offers(source_name)
         current_count = len(offers)
@@ -386,6 +396,9 @@ class DayJobsMixin:
             return
         if not self.docked_port:
             self.toast_message("The harbour job board is ashore. Make fast at a port first.", 3.0)
+            return
+        if not self.port_service_available("job_board"):
+            self.toast_message(f"There is no job board at {self.docked_port}.", 3.2)
             return
         offers = self.ensure_day_job_board(self.docked_port)
         if hasattr(self, "open_port_menu"):
@@ -487,7 +500,7 @@ class DayJobsMixin:
         self.toast_message(f"BOUNTY TARGET SIGHTED ON THE CHART: {job.target_name} is somewhere at sea.", 5.0)
 
     def accept_selected_day_jobs(self):
-        if not self.docked_port:
+        if not self.docked_port or not self.port_service_available("job_board"):
             self.close_day_job_board()
             return
         offers = self.day_job_offers.get(self.docked_port, [])
@@ -676,8 +689,9 @@ class DayJobsMixin:
     def day_job_hud_texts(self):
         lines = []
         for job in self.active_day_jobs[:3]:
-            remaining = max(0.0, float(getattr(job, "deadline_at", 0.0) or 0.0) - self.world_time)
-            deadline = self.day_job_clock(remaining) if job.deadline_at > 0.0 else ""
+            deadline_at = float(getattr(job, "deadline_at", 0.0) or 0.0)
+            remaining = max(0.0, deadline_at - self.world_time) if deadline_at > 0.0 else 0.0
+            deadline = self.day_job_clock(remaining) if deadline_at > 0.0 else ""
             if job.kind == "rescue" and job.stage == "rescue":
                 label = f"RESCUE: FIND SURVIVORS → {job.destination.upper()}"
             elif job.kind == "bounty" and job.stage == "hunt":
@@ -694,7 +708,7 @@ class DayJobsMixin:
                 }.get(job.kind, "DELIVERY")
                 label = f"{kind} → {job.destination.upper()}  |  {job.reward}g"
             if deadline:
-                urgency = "EXPRESS · " if job.express else ""
+                urgency = "EXPRESS · " if getattr(job, "express", False) else ""
                 label += f"  |  {urgency}{deadline} LEFT"
             lines.append(label)
         if len(self.active_day_jobs) > 3:

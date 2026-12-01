@@ -8,6 +8,10 @@ from ..port_catalogue import (
     filter_outfitter_items,
     filter_ship_types,
 )
+from ..port_services import (
+    PORT_SERVICE_LABELS, PORT_SERVICE_PROSPERITY_MINIMUMS, shipyard_stock_for,
+    outfitter_categories_for, filter_outfitter_categories,
+)
 
 
 class PortMenuMixin:
@@ -46,7 +50,11 @@ class PortMenuMixin:
         if page == "jobs" and not self.intro_mission_completed():
             self.toast_message("Complete Captain Ward's introduction before taking other harbour work.", 4.5)
             return False
-        page_names = {name for _, entries in self.PORT_MENU_PAGES for name, _ in entries}
+        service = self.port_page_service(page)
+        if service and not self.port_service_available(service):
+            self.toast_message(f"There is no {PORT_SERVICE_LABELS[service].lower()} at {self.docked_port}.", 3.5)
+            return False
+        page_names = {name for _, entries in self.port_menu_groups() for name, _ in entries}
         self.port_menu_page = page if page in page_names else "overview"
         self.port_menu_open = True
         self.port_menu_selection = 0
@@ -62,6 +70,8 @@ class PortMenuMixin:
         self.diplomacy_open = False
         if self.port_menu_page == "jobs":
             self.ensure_day_job_board(self.docked_port)
+        if self.port_menu_page in {"shipyard", "outfitter"}:
+            self.port_menu_reset_invalid_category()
         self.cannon_held[-1] = False
         self.cannon_held[1] = False
         return True
@@ -74,8 +84,71 @@ class PortMenuMixin:
         self.port_menu_drag_position = None
         self.port_menu_dragging = False
 
+    def port_local_prosperity(self, port=None):
+        port = port or self.ports_by_name.get(self.docked_port)
+        if port is None:
+            return 0.0
+        if hasattr(port, "refresh_service_profile"):
+            port.refresh_service_profile()
+        local = max(0.0, min(100.0, float(getattr(port, "local_prosperity", 50.0))))
+        economies = getattr(self, "faction_economies", {})
+        economy = economies.get(port.faction, {}) if isinstance(economies, dict) else {}
+        faction_prosperity = max(0.0, min(100.0, float(economy.get("prosperity", 50.0))))
+        return max(0.0, min(100.0, local * 0.78 + faction_prosperity * 0.22))
+
+    def port_service_available(self, service, port=None):
+        port = port or self.ports_by_name.get(self.docked_port)
+        if port is None or service not in PORT_SERVICE_LABELS:
+            return False
+        if hasattr(port, "refresh_service_profile"):
+            port.refresh_service_profile()
+        services = getattr(port, "services", {}) or {}
+        if not bool(services.get(service, False)):
+            return False
+        return self.port_local_prosperity(port) >= PORT_SERVICE_PROSPERITY_MINIMUMS[service]
+
+    def port_page_service(self, page):
+        return {
+            "trade": "trade",
+            "jobs": "job_board",
+            "harbourmaster": "special_jobs",
+            "shipyard": "shipyard",
+            "outfitter": "outfitter",
+            "repairs": "repairs",
+        }.get(page, "")
+
+    def port_menu_groups(self):
+        groups = []
+        for group, entries in self.PORT_MENU_PAGES:
+            available = [(page, label) for page, label in entries
+                         if not self.port_page_service(page) or self.port_service_available(self.port_page_service(page))]
+            if available:
+                groups.append((group, available))
+        return groups
+
     def port_menu_navigation(self):
-        return [(key, label) for _, entries in self.PORT_MENU_PAGES for key, label in entries]
+        return [(key, label) for _, entries in self.port_menu_groups() for key, label in entries]
+
+    def port_shipyard_stock(self, port=None):
+        port = port or self.ports_by_name.get(self.docked_port)
+        if port is None or not self.port_service_available("shipyard", port):
+            return []
+        prosperity = self.port_local_prosperity(port)
+        authored_stock = getattr(port, "ship_stock", None)
+        if authored_stock is None:
+            return shipyard_stock_for(port.name, port.faction, prosperity)
+        return [ship_type for ship_type in authored_stock
+                if ship_type in SHIP_CLASSES and ship_type in shipyard_stock_for(port.name, port.faction, prosperity)]
+
+    def port_outfitter_categories(self, port=None):
+        port = port or self.ports_by_name.get(self.docked_port)
+        if port is None or not self.port_service_available("outfitter", port):
+            return []
+        prosperity = self.port_local_prosperity(port)
+        authored_categories = getattr(port, "outfitter_categories", None)
+        available = (outfitter_categories_for(port.name, port.faction, prosperity)
+                     if authored_categories is None else list(authored_categories))
+        return filter_outfitter_categories(available, port.faction, prosperity)
 
     def port_menu_layout(self):
         width, height = self.screen.get_size()
@@ -203,6 +276,7 @@ class PortMenuMixin:
     def port_menu_shipyard_items(self):
         items = []
         filtered_types = set(filter_ship_types(SHIP_CLASSES, self.port_menu_shipyard_category))
+        filtered_types.intersection_update(self.port_shipyard_stock())
         for name, stats in SHIP_CLASSES.items():
             if name not in filtered_types:
                 continue
@@ -282,13 +356,20 @@ class PortMenuMixin:
                               "group": OUTFITTER_CATEGORY_BY_FITTING.get(category, "Other"), "option": option,
                               "label": label, "detail": detail, "cost": price,
                               "installed": installed, "action": "none" if installed else "customise"})
+        allowed_categories = set(self.port_outfitter_categories())
+        items = [item for item in items if item.get("group") in allowed_categories]
         return filter_outfitter_items(items, self.port_menu_outfitter_category)
 
     def port_menu_category_definitions(self):
         if self.port_menu_page == "shipyard":
-            return SHIPYARD_CATEGORIES
+            available_ships = set(self.port_shipyard_stock())
+            definitions = [(label, ship_types) for label, ship_types in SHIPYARD_CATEGORIES
+                           if ship_types is None or any(ship_type in available_ships for ship_type in ship_types)]
+            return tuple(definitions)
         if self.port_menu_page == "outfitter":
-            return OUTFITTER_CATEGORIES
+            available = set(self.port_outfitter_categories())
+            return tuple((label, fitting_keys) for label, fitting_keys in OUTFITTER_CATEGORIES
+                         if label == "All Fittings" or label in available)
         return ()
 
     def port_menu_category_rects(self, layout):
@@ -312,19 +393,20 @@ class PortMenuMixin:
         return rects
 
     def port_menu_set_category(self, category):
-        if self.port_menu_page == "shipyard":
-            valid = {label for label, _ in SHIPYARD_CATEGORIES}
-            if category in valid:
+        if self.port_menu_page in {"shipyard", "outfitter"}:
+            valid = {label for label, _ in self.port_menu_category_definitions()}
+            if category in valid and self.port_menu_page == "shipyard":
                 self.port_menu_shipyard_category = category
-        elif self.port_menu_page == "outfitter":
-            valid = {label for label, _ in OUTFITTER_CATEGORIES}
-            if category in valid:
+            elif category in valid and self.port_menu_page == "outfitter":
                 self.port_menu_outfitter_category = category
         self.port_menu_selection = 0
         self.port_menu_list_scroll = 0
 
     def port_menu_current_items(self):
         page = self.port_menu_page
+        service = self.port_page_service(page)
+        if service and not self.port_service_available(service):
+            return []
         if page == "trade":
             return [{"key": good["id"], "label": good["name"], "detail": good["description"]} for good in TRADE_GOODS]
         if page == "jobs":
@@ -357,7 +439,21 @@ class PortMenuMixin:
                     for faction in FACTION_NAMES]
         return []
 
+    def port_menu_reset_invalid_category(self):
+        if self.port_menu_page == "shipyard":
+            valid = {label for label, _ in self.port_menu_category_definitions()}
+            if self.port_menu_shipyard_category not in valid:
+                self.port_menu_shipyard_category = "All Ships"
+        elif self.port_menu_page == "outfitter":
+            valid = {label for label, _ in self.port_menu_category_definitions()}
+            if self.port_menu_outfitter_category not in valid:
+                self.port_menu_outfitter_category = "All Fittings"
+
     def port_menu_set_page(self, page):
+        service = self.port_page_service(page)
+        if service and not self.port_service_available(service):
+            self.toast_message(f"There is no {PORT_SERVICE_LABELS[service].lower()} at {self.docked_port}.", 3.5)
+            return
         if page == "jobs" and not self.intro_mission_completed():
             self.toast_message("Complete Captain Ward's introduction before taking other harbour work.", 4.5)
             return
@@ -367,7 +463,7 @@ class PortMenuMixin:
         if page == "jobs":
             self.ensure_day_job_board(self.docked_port)
         self.port_menu_page = page
-        self.port_menu_nav_group = next((index for index, (_, entries) in enumerate(self.PORT_MENU_PAGES)
+        self.port_menu_nav_group = next((index for index, (_, entries) in enumerate(self.port_menu_groups())
                                          if any(name == page for name, _ in entries)), 0)
         self.port_menu_selection = 0
         self.port_menu_list_scroll = 0
@@ -375,6 +471,8 @@ class PortMenuMixin:
         self.port_menu_detail_scroll_max = 0
         self.port_menu_content_scroll = 0
         self.port_menu_content_scroll_max = 0
+        if page in {"shipyard", "outfitter"}:
+            self.port_menu_reset_invalid_category()
         if page == "diplomacy":
             self.port_menu_faction_selection = max(0, min(len(FACTION_NAMES) - 1, self.port_menu_faction_selection))
 
@@ -394,6 +492,10 @@ class PortMenuMixin:
 
     def port_menu_activate_action(self, action):
         page = self.port_menu_page
+        service = self.port_page_service(page)
+        if service and not self.port_service_available(service):
+            self.toast_message(f"There is no {PORT_SERVICE_LABELS[service].lower()} at {self.docked_port}.", 3.5)
+            return
         items = self.port_menu_current_items()
         selected = items[self.port_menu_selection] if items and self.port_menu_selection < len(items) else None
         if action == "depart":
@@ -494,6 +596,9 @@ class PortMenuMixin:
             return
 
     def port_menu_install_selected_fitting(self, item):
+        if not self.port_service_available("outfitter"):
+            self.toast_message(f"There is no outfitter at {self.docked_port}.", 3.2)
+            return
         ships = self.port_menu_selected_ships()
         fitting_kind = item.get("kind")
         eligible = []
@@ -858,7 +963,7 @@ class PortMenuMixin:
         if layout["header"].collidepoint(position):
             return True
         nav_y = nav.y + 55
-        for group_index, (group, entries) in enumerate(self.PORT_MENU_PAGES):
+        for group_index, (group, entries) in enumerate(self.port_menu_groups()):
             group_row = pygame.Rect(nav.x + 3, nav_y, nav.width - 10, 31)
             if group_row.collidepoint(position):
                 self.port_menu_nav_group = group_index
@@ -1047,7 +1152,7 @@ class PortMenuMixin:
         pygame.draw.line(self.screen, (177, 143, 96), (nav.x + 4, nav.y + 42),
                          (nav.right - 4, nav.y + 42), 1)
         nav_y = nav.y + 55
-        for group_index, (group, entries) in enumerate(self.PORT_MENU_PAGES):
+        for group_index, (group, entries) in enumerate(self.port_menu_groups()):
             group_row = pygame.Rect(nav.x + 3, nav_y, nav.width - 10, 31)
             expanded = group_index == self.port_menu_nav_group
             group_label = fit_text_surface(self.font, f"{'▾' if expanded else '▸'}  {group.title()}",
@@ -1173,6 +1278,14 @@ class PortMenuMixin:
             status = f"{port.region}  ·  {port.faction}  ·  {self.relation_label(self.faction_standing(port.faction))}"
             entries = [(line, (104, 74, 48)) for line in wrap_text(self.small_font, status, content.width - 42)]
             entries.append((f"HARBOUR BATTERY  ·  {port.cannon_count} cannons", (91, 61, 37)))
+            entries.append((f"LOCAL PROSPERITY  ·  {self.port_local_prosperity(port):.0f}/100", (91, 61, 37)))
+            facilities = [label for service, label in PORT_SERVICE_LABELS.items() if self.port_service_available(service, port)]
+            entries.append(("", (65, 49, 34)))
+            entries.append(("AVAILABLE FACILITIES", (83, 52, 32)))
+            if facilities:
+                entries.extend((line, (65, 49, 34)) for line in wrap_text(self.small_font, " · ".join(facilities), content.width - 42))
+            else:
+                entries.extend((line, (104, 74, 48)) for line in wrap_text(self.small_font, "No harbour facilities are maintained here. Vessels may put in only to shelter or anchor.", content.width - 42))
             entries.append(("", (65, 49, 34)))
             entries.append(("ABOUT THIS HARBOUR", (83, 52, 32)))
             entries.extend((line, (65, 49, 34)) for line in wrap_text(self.small_font, port.description, content.width - 42))

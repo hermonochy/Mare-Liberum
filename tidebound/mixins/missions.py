@@ -630,6 +630,9 @@ class MissionMixin:
             self.conversation = conversation
 
     def open_port_talk(self):
+        if self.docked_port and hasattr(self, "port_service_available") and not self.port_service_available("special_jobs"):
+            self.start_custom_conversation("Harbour office", [TextNode(f"There is no special commissions office at {self.docked_port}. The harbour has no ledger for unusual contracts.")])
+            return
         available = self.available_missions_at_port()
         options = []
         for mission in available:

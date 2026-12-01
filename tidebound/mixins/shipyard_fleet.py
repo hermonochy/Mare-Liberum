@@ -134,7 +134,10 @@ class ShipyardFleetMixin:
     def shipyard_items(self):
         items = []
         if self.shipyard_tab == 0:
+            available = set(self.port_shipyard_stock()) if self.docked_port and hasattr(self, "port_shipyard_stock") else set(SHIP_CLASSES)
             for ship_name, stats in SHIP_CLASSES.items():
+                if ship_name not in available:
+                    continue
                 cost = max(240, int(stats["cost"] * 0.62))
                 items.append({
                     "label": f"Buy a {ship_name} escort  —  {cost:,} gold",
@@ -247,6 +250,21 @@ class ShipyardFleetMixin:
     def execute_shipyard_item(self, item):
         action = item["action"]
         key = item.get("key", "")
+        if action == "hire":
+            if not self.docked_port or not self.port_service_available("shipyard"):
+                self.toast_message("This harbour has no operating shipyard.", 3.2)
+                return
+            if key not in self.port_shipyard_stock():
+                self.toast_message(f"The shipwrights at {self.docked_port} do not stock a {key}.", 3.2)
+                return
+        elif action in {"repair_flagship", "repair_fleet"}:
+            if not self.docked_port or not self.port_service_available("repairs"):
+                self.toast_message("This harbour has no repair yard.", 3.2)
+                return
+        elif action in {"upgrade", "upgrade_escort"}:
+            if not self.docked_port or not self.port_service_available("outfitter"):
+                self.toast_message("This harbour has no outfitter.", 3.2)
+                return
         if action == "upgrade":
             cost = self.upgrade_cost(key)
             if self.upgrades[key] >= ship_upgrade_limit(self.current_ship, key):

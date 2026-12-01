@@ -143,6 +143,9 @@ class TradeMixin:
         if not self.docked_port:
             self.toast_message("Trade is conducted at a harbour market. Make fast alongside a port first.", 3.2)
             return False
+        if hasattr(self, "port_service_available") and not self.port_service_available("trade"):
+            self.toast_message(f"There is no functioning trade market at {self.docked_port}.", 3.2)
+            return False
         if self.port_attitude(self.ports_by_name[self.docked_port]) == "HOSTILE":
             self.toast_message("The harbour's factors refuse to trade with a hostile captain.", 3.2)
             return False
@@ -196,6 +199,9 @@ class TradeMixin:
     def buy_trade_cargo(self, good_id, quantity=None):
         if not self.docked_port or good_id not in TRADE_GOODS_BY_ID:
             return 0
+        if hasattr(self, "port_service_available") and not self.port_service_available("trade"):
+            self.toast_message(f"There is no functioning trade market at {self.docked_port}.", 3.2)
+            return 0
         port_name = self.docked_port
         good = TRADE_GOODS_BY_ID[good_id]
         requested = self.selected_trade_quantity() if quantity is None else quantity
@@ -241,6 +247,9 @@ class TradeMixin:
 
     def sell_trade_cargo(self, good_id, quantity=None):
         if not self.docked_port or good_id not in TRADE_GOODS_BY_ID:
+            return 0
+        if hasattr(self, "port_service_available") and not self.port_service_available("trade"):
+            self.toast_message(f"There is no functioning trade market at {self.docked_port}.", 3.2)
             return 0
         good = TRADE_GOODS_BY_ID[good_id]
         requested = self.selected_trade_quantity() if quantity is None else quantity
