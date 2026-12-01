@@ -1,0 +1,52 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Ship of the Line",
+  "stats": {
+    "cost": 18000,
+    "hull": 1120,
+    "speed": 112.0,
+    "turn": 0.36,
+    "guns": 21,
+    "max_cannons": 48,
+    "reload": 2.3,
+    "oar_power": 32.0,
+    "rowers": 40,
+    "rower_capacity": 104,
+    "crew": 720,
+    "cargo": 245.0,
+    "length": 286,
+    "beam": 94,
+    "hull_profile": [
+      0.28,
+      0.47,
+      0.5,
+      0.46,
+      0.21
+    ],
+    "collision_radius": 96.0,
+    "rig": "ship_of_line",
+    "masts": [
+      0.2,
+      0.47,
+      0.75
+    ],
+    "sail_span": 80,
+    "outfitting": [
+      "hull",
+      "cannons",
+      "rigging",
+      "rudder",
+      "cargo",
+      "rowers"
+    ],
+    "upgrade_limits": {
+      "hull": 3,
+      "cannons": 3,
+      "rigging": 3,
+      "rudder": 2,
+      "cargo": 2
+    },
+    "description": "A colossal three-decker, slow to answer the helm but carrying the heaviest broadside on the chart."
+  }
+}

@@ -81,7 +81,7 @@ class TrafficRoutesMixin:
                 score += 12.0
             if good["id"] in FACTION_WANTS.get(destination.faction, set()):
                 score += 15.0
-            if good["id"] == "contraband" and destination.faction != "Pirate Brotherhood":
+            if good["id"] == "contraband" and destination.faction != FACTION_SETTINGS["PIRATE_FACTION"]:
                 score -= 8.0
             candidates.append((score, good["id"], record))
         if not candidates:

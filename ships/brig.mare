@@ -1,0 +1,51 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Brig",
+  "stats": {
+    "cost": 2950,
+    "hull": 235,
+    "speed": 188.0,
+    "turn": 0.84,
+    "guns": 6,
+    "max_cannons": 18,
+    "reload": 1.76,
+    "oar_power": 35.0,
+    "rowers": 20,
+    "rower_capacity": 56,
+    "crew": 145,
+    "cargo": 118.0,
+    "length": 188,
+    "beam": 54,
+    "hull_profile": [
+      0.24,
+      0.43,
+      0.5,
+      0.43,
+      0.17
+    ],
+    "collision_radius": 64.0,
+    "rig": "brig",
+    "masts": [
+      0.33,
+      0.73
+    ],
+    "sail_span": 41,
+    "outfitting": [
+      "hull",
+      "cannons",
+      "rigging",
+      "rudder",
+      "cargo",
+      "rowers"
+    ],
+    "upgrade_limits": {
+      "hull": 3,
+      "cannons": 3,
+      "rigging": 3,
+      "rudder": 3,
+      "cargo": 2
+    },
+    "description": "A square-rigged two-masted warship with more gun deck and carrying power than a brigantine."
+  }
+}

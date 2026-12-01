@@ -4,6 +4,8 @@ import shlex
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .world_data import MISSION_SUPPORT_CONFIG, SHIP_CLASS_ORDER, FACTION_SETTINGS
+
 
 @dataclass
 class TextNode:
@@ -93,7 +95,7 @@ class Mission:
     directives: dict = field(default_factory=dict)
     objective_target: str = ""
     script_reward_mode: bool = False
-    enemy_faction: str = "Pirate Brotherhood"
+    enemy_faction: str = FACTION_SETTINGS["PIRATE_FACTION"]
 
 
 class MissionParser:
@@ -133,7 +135,7 @@ class MissionParser:
         battlefield_x = None
         battlefield_y = None
         enemy_names = []
-        enemy_faction = "Pirate Brotherhood"
+        enemy_faction = FACTION_SETTINGS["PIRATE_FACTION"]
         speaker = "Harbourmaster"
         category = "main"
         lead = ""
@@ -295,6 +297,13 @@ class MissionParser:
                 directives[text.replace("-", "_")] = True
             elif text.startswith("passengers "):
                 directives["passengers"] = max(0, int(text.split(None, 1)[1]))
+            elif text.startswith("support_ship "):
+                values = re.findall(r'"([^"\n]*)"', text)
+                if len(values) < 2:
+                    raise ValueError(f"support_ship requires a ship name and class in {self.path.name}")
+                if values[1] not in SHIP_CLASS_ORDER:
+                    raise ValueError(f"support_ship contains unknown ship class {values[1]!r} in {self.path.name}")
+                directives.setdefault("support_roster", []).append((values[0], values[1]))
             elif text.startswith("speaker "):
                 parts = text.split(None, 2)
                 if len(parts) == 3 and (parts[1] in {"offer", "accept", "visit", "complete", "fail"} or parts[1].startswith("waypoint_")):
@@ -469,7 +478,7 @@ class MissionParser:
                 "hard_maximum_ships": int(args[4]),
                 "strength_ratio": float(args[5]),
                 "spawn_distance": float(args[6]),
-                "ship_types": ship_types or ["Schooner", "Brigantine", "Brig"],
+                "ship_types": ship_types or list(MISSION_SUPPORT_CONFIG["event_default_ship_types"]),
             }
             action["attitude"] = options.get("attitude", "").lower()
             action["behavior"] = options.get("behavior", options.get("behaviour", "standard")).lower()

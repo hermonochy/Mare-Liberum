@@ -1,22 +1,13 @@
-SHIPYARD_CATEGORIES = (
-    ("All Ships", None),
-    ("Couriers & Scouts", ("Launch", "Cutter", "Yawl")),
-    ("Light Warships", ("Sloop", "Xebec")),
-    ("Medium Warships", ("Brigantine", "Brig", "Corvette")),
-    ("Large Warships", ("Frigate", "Galleon")),
-    ("Battleships", ("Ship of the Line",)),
-    ("Merchantmen", ("Schooner", "Barque", "Merchantman", "Carrack", "East Indiaman")),
-)
+from .world_data import PORT_CATALOGUE_DATA
 
-OUTFITTER_CATEGORIES = (
-    ("All Fittings", None),
-    ("Hull", ("hull", "hull_form", "hull_finish")),
-    ("Weapons", ("cannons", "cannon_type", "cannon_mount")),
-    ("Sails", ("rigging", "sail_design", "sail_type")),
-    ("Crew & Oars", ("rowers",)),
-    ("Cargo & Handling", ("cargo", "rudder")),
-    ("Flags & Colours", ("flag_design",)),
-    ("Deck Appearance", ("visual_upgrade",)),
+
+SHIPYARD_CATEGORIES = tuple(
+    (name, tuple(ship_types) if ship_types is not None else None)
+    for name, ship_types in PORT_CATALOGUE_DATA["SHIPYARD_CATEGORIES"]
+)
+OUTFITTER_CATEGORIES = tuple(
+    (name, tuple(fitting_keys) if fitting_keys is not None else None)
+    for name, fitting_keys in PORT_CATALOGUE_DATA["OUTFITTER_CATEGORIES"]
 )
 
 SHIPYARD_CATEGORY_BY_CLASS = {

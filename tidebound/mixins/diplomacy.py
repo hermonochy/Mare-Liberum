@@ -7,14 +7,7 @@ class DiplomacyMixin:
 
     def initialise_diplomacy(self):
         # Small starting biases give the captain a past without locking any doors.
-        self.faction_relations = {
-            "British Crown": 5,
-            "Spanish Crown": 0,
-            "French Crown": 0,
-            "Merchant League": 8,
-            "Pirate Brotherhood": -5,
-            "Independent": 12,
-        }
+        self.faction_relations = dict(FACTION_SETTINGS["INITIAL_RELATIONS"])
         self.port_standings = {}
         self.commander_relations = {}
         self.diplomacy_open = False
@@ -53,19 +46,13 @@ class DiplomacyMixin:
 
     def faction_for_npc(self, npc):
         if isinstance(npc, PirateShip):
-            faction = getattr(npc, "faction", "Pirate Brotherhood")
-            return faction if faction in FACTION_NAMES else "Pirate Brotherhood"
+            faction = getattr(npc, "faction", FACTION_SETTINGS["PIRATE_FACTION"])
+            return faction if faction in FACTION_NAMES else FACTION_SETTINGS["PIRATE_FACTION"]
         faction = getattr(npc, "faction", "")
         if faction in FACTION_NAMES:
             return faction
         role = getattr(npc, "role", "")
-        return {
-            "naval patrol": "British Crown",
-            "merchant": "Merchant League",
-            "fishing": "Independent",
-            "mail packet": "Independent",
-            "whaler": "Merchant League",
-        }.get(role, "Independent")
+        return FACTION_SETTINGS["NPC_ROLE_FACTIONS"].get(role, FACTION_SETTINGS["DEFAULT_FACTION"])
 
     def npc_relation_score(self, npc):
         faction_score = self.faction_standing(self.faction_for_npc(npc))
@@ -155,7 +142,7 @@ class DiplomacyMixin:
             pirate.player_attitude = "hostile"
             pirate.npc_target_name = "__player__"
             return
-        if self.faction_for_npc(pirate) != "Pirate Brotherhood":
+        if self.faction_for_npc(pirate) != FACTION_SETTINGS["PIRATE_FACTION"]:
             self.record_player_attack_on_npc(pirate, source)
             return
         group = [pirate]
@@ -164,7 +151,7 @@ class DiplomacyMixin:
             group = [member for member in self.pirates
                      if member.hull > 0 and not member.dead and member.fleet_id == fleet_id]
         if not getattr(pirate, "player_incident_recorded", False):
-            self.adjust_faction_relation("Pirate Brotherhood", -10,
+            self.adjust_faction_relation(FACTION_SETTINGS["PIRATE_FACTION"], -10,
                 f"Your forces fired on {pirate.name}.")
             commander = getattr(pirate, "commander_name", "")
             if commander:
@@ -188,21 +175,18 @@ class DiplomacyMixin:
     def record_player_sunk_pirate(self, pirate):
         if getattr(pirate, "scripted_mission_target", False):
             return
-        if self.faction_for_npc(pirate) != "Pirate Brotherhood":
+        if self.faction_for_npc(pirate) != FACTION_SETTINGS["PIRATE_FACTION"]:
             self.record_player_sunk_npc(pirate)
             return
-        self.adjust_faction_relation("Pirate Brotherhood", -6, f"You destroyed the pirate vessel {pirate.name}.")
-        for faction, gain in (
-            ("British Crown", 2), ("Spanish Crown", 2), ("French Crown", 2),
-            ("Merchant League", 3), ("Independent", 1),
-        ):
+        self.adjust_faction_relation(FACTION_SETTINGS["PIRATE_FACTION"], -6, f"You destroyed the pirate vessel {pirate.name}.")
+        for faction, gain in FACTION_SETTINGS["PIRATE_SINK_RELATION_GAINS"]:
             self.adjust_faction_relation(faction, gain, f"Your actions helped reduce pirate attacks.", announce=False)
         commander = getattr(pirate, "commander_name", "")
         if commander:
             self.adjust_commander_relation(commander, -10, "You sank a ship in their pirate band.")
         for npc in getattr(self, "traffic_ships", []):
             if npc.hull > 0 and npc.commander_name and math.hypot(npc.x - pirate.x, npc.y - pirate.y) <= 1500:
-                if self.faction_for_npc(npc) in {"British Crown", "Spanish Crown", "French Crown", "Merchant League", "Independent"}:
+                if self.faction_for_npc(npc) in FACTION_NAMES:
                     self.adjust_commander_relation(npc.commander_name, 2, "You helped clear nearby pirate sails.")
         self.refresh_port_standings()
 

@@ -1,0 +1,50 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Merchantman",
+  "stats": {
+    "cost": 5100,
+    "hull": 430,
+    "speed": 148.0,
+    "turn": 0.6,
+    "guns": 5,
+    "max_cannons": 14,
+    "reload": 2.0,
+    "oar_power": 32.0,
+    "rowers": 18,
+    "rower_capacity": 56,
+    "crew": 170,
+    "cargo": 300.0,
+    "length": 211,
+    "beam": 72,
+    "hull_profile": [
+      0.31,
+      0.48,
+      0.5,
+      0.48,
+      0.24
+    ],
+    "collision_radius": 72.0,
+    "rig": "merchant",
+    "masts": [
+      0.28,
+      0.57,
+      0.82
+    ],
+    "sail_span": 49,
+    "outfitting": [
+      "hull",
+      "cannons",
+      "rigging",
+      "cargo",
+      "rowers"
+    ],
+    "upgrade_limits": {
+      "hull": 3,
+      "cannons": 2,
+      "rigging": 2,
+      "cargo": 3
+    },
+    "description": "A capacious merchant vessel with a bluff hull, modest armament and room for a valuable cargo."
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "East Indiaman",
+  "stats": {
+    "cost": 10800,
+    "hull": 760,
+    "speed": 139.0,
+    "turn": 0.52,
+    "guns": 10,
+    "max_cannons": 26,
+    "reload": 2.06,
+    "oar_power": 31.0,
+    "rowers": 32,
+    "rower_capacity": 88,
+    "crew": 430,
+    "cargo": 410.0,
+    "length": 248,
+    "beam": 86,
+    "hull_profile": [
+      0.32,
+      0.49,
+      0.5,
+      0.49,
+      0.25
+    ],
+    "collision_radius": 86.0,
+    "rig": "indiaman",
+    "masts": [
+      0.23,
+      0.49,
+      0.77
+    ],
+    "sail_span": 60,
+    "outfitting": [
+      "hull",
+      "cannons",
+      "rigging",
+      "rudder",
+      "cargo",
+      "rowers"
+    ],
+    "upgrade_limits": {
+      "hull": 3,
+      "cannons": 3,
+      "rigging": 3,
+      "rudder": 2,
+      "cargo": 3
+    },
+    "description": "A very large armed merchant ship, broad in the beam and built to carry expensive cargo across oceans."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Brigantine",
+  "stats": {
+    "cost": 2200,
+    "hull": 188,
+    "speed": 194.0,
+    "turn": 0.9,
+    "guns": 5,
+    "max_cannons": 16,
+    "reload": 1.7,
+    "oar_power": 35.0,
+    "rowers": 16,
+    "rower_capacity": 48,
+    "crew": 120,
+    "cargo": 104.0,
+    "length": 177,
+    "beam": 50,
+    "hull_profile": [
+      0.24,
+      0.43,
+      0.5,
+      0.43,
+      0.17
+    ],
+    "collision_radius": 61.0,
+    "rig": "brigantine",
+    "masts": [
+      0.34,
+      0.73
+    ],
+    "sail_span": 38,
+    "outfitting": [
+      "hull",
+      "cannons",
+      "rigging",
+      "rudder",
+      "cargo",
+      "rowers"
+    ],
+    "upgrade_limits": {
+      "hull": 3,
+      "cannons": 3,
+      "rigging": 3,
+      "rudder": 3,
+      "cargo": 2
+    },
+    "description": "A broad, two-masted fighting vessel with a square-rigged foremast and a powerful fore-and-aft aft rig."
+  }
+}

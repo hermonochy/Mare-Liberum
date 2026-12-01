@@ -1,0 +1,49 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Yawl",
+  "stats": {
+    "cost": 780,
+    "hull": 84,
+    "speed": 224.0,
+    "turn": 1.28,
+    "guns": 2,
+    "max_cannons": 4,
+    "reload": 1.18,
+    "oar_power": 33.0,
+    "rowers": 10,
+    "rower_capacity": 24,
+    "crew": 18,
+    "cargo": 30.0,
+    "length": 102,
+    "beam": 31,
+    "hull_profile": [
+      0.18,
+      0.35,
+      0.44,
+      0.34,
+      0.12
+    ],
+    "collision_radius": 47.0,
+    "rig": "yawl",
+    "masts": [
+      0.39,
+      0.79
+    ],
+    "sail_span": 23,
+    "outfitting": [
+      "hull",
+      "rigging",
+      "rudder",
+      "cargo",
+      "rowers"
+    ],
+    "upgrade_limits": {
+      "hull": 2,
+      "rigging": 3,
+      "rudder": 3,
+      "cargo": 1
+    },
+    "description": "A light two-masted coaster with shallow draught and excellent handling near reefs and small islands."
+  }
+}

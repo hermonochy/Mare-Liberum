@@ -1,94 +1,28 @@
-DEFAULT_SHIP_CUSTOMISATION = {
-    "hull_form": "Balanced Keel",
-    "hull_finish": "Use Ship Livery",
-    "sail_design": "Natural Canvas",
-    "sail_type": "Standard Canvas",
-    "flag_design": "Captain's Pennant",
-    "cannon_type": "Standard Culverins",
-    "cannon_mount": "Broadside Batteries",
-    "visual_upgrade": "Plain Finish",
-}
+from .world_data import SHIP_FITTING_DATA
 
-HULL_FORMS = {
-    "Balanced Keel": {"price": 0, "hull": 1.0, "speed": 1.0, "turn": 1.0, "cargo": 1.0, "profile": "balanced", "length": 1.0, "beam": 1.0, "detail": "A dependable all-round hull with no penalty to handling or carrying capacity."},
-    "Racing Keel": {"price": 1650, "hull": 0.94, "speed": 1.08, "turn": 1.08, "cargo": 0.94, "profile": "fine", "length": 1.04, "beam": 0.91, "detail": "Fine underwater lines improve speed and turning, at the cost of some strength and hold volume."},
-    "Armoured Keel": {"price": 2350, "hull": 1.18, "speed": 0.93, "turn": 0.92, "cargo": 0.97, "profile": "armoured", "length": 0.99, "beam": 1.06, "detail": "Extra framing and heavier planking improve durability but add weight."},
-    "Merchant's Hull": {"price": 1850, "hull": 1.08, "speed": 0.94, "turn": 0.89, "cargo": 1.17, "profile": "broad", "length": 0.98, "beam": 1.15, "detail": "A fuller belly carries more cargo and stores, but responds more slowly."},
-    "Shallow-draught Hull": {"price": 1450, "hull": 0.96, "speed": 1.03, "turn": 1.12, "cargo": 0.94, "profile": "shallow", "length": 1.02, "beam": 0.90, "detail": "A lighter, shallower hull is nimble in coastal waters but less forgiving in a fight."},
-}
 
+DEFAULT_SHIP_CUSTOMISATION = dict(SHIP_FITTING_DATA["DEFAULT_SHIP_CUSTOMISATION"])
+HULL_FORMS = dict(SHIP_FITTING_DATA["HULL_FORMS"])
 HULL_FINISHES = {
-    "Use Ship Livery": {"price": 0, "hull": None, "trim": None},
-    "Weathered Oak": {"price": 350, "hull": (105, 66, 41), "trim": (204, 155, 89)},
-    "Tarred Black": {"price": 650, "hull": (38, 35, 33), "trim": (176, 145, 104)},
-    "Royal Blue": {"price": 850, "hull": (39, 67, 96), "trim": (211, 183, 125)},
-    "Spanish Red": {"price": 850, "hull": (116, 42, 36), "trim": (218, 177, 112)},
-    "Emerald Green": {"price": 850, "hull": (40, 82, 61), "trim": (204, 174, 104)},
-    "Ivory and Gold": {"price": 1250, "hull": (188, 171, 132), "trim": (234, 204, 137)},
-    "Copper Sheathing": {"price": 1500, "hull": (91, 99, 78), "trim": (184, 133, 83)},
+    name: {**item, "hull": tuple(item["hull"]) if item["hull"] is not None else None,
+           "trim": tuple(item["trim"]) if item["trim"] is not None else None}
+    for name, item in SHIP_FITTING_DATA["HULL_FINISHES"].items()
 }
-
 SAIL_DESIGNS = {
-    "Natural Canvas": {"price": 0, "primary": (224, 214, 181), "secondary": (181, 166, 129), "pattern": "plain"},
-    "Red Racing Stripes": {"price": 700, "primary": (230, 216, 188), "secondary": (164, 55, 43), "pattern": "stripes"},
-    "Royal Blue Stripes": {"price": 850, "primary": (224, 224, 206), "secondary": (52, 88, 132), "pattern": "stripes"},
-    "Black Panelled": {"price": 950, "primary": (186, 181, 162), "secondary": (39, 39, 39), "pattern": "panels"},
-    "Golden Sunburst": {"price": 1250, "primary": (235, 224, 193), "secondary": (181, 127, 49), "pattern": "sunburst"},
-    "Corsair Mark": {"price": 1450, "primary": (219, 213, 188), "secondary": (37, 34, 31), "pattern": "corsair"},
-    "Black Jolly Roger Canvas": {"price": 1850, "primary": (39, 37, 35), "secondary": (229, 220, 190), "pattern": "corsair"},
-    "Emerald Checks": {"price": 1050, "primary": (224, 218, 187), "secondary": (66, 112, 78), "pattern": "checks"},
+    name: {**item, "primary": tuple(item["primary"]), "secondary": tuple(item["secondary"])}
+    for name, item in SHIP_FITTING_DATA["SAIL_DESIGNS"].items()
 }
-
-SAIL_TYPES = {
-    "Standard Canvas": {"price": 0, "speed": 1.0, "force": 1.0, "turn": 1.0, "detail": "Reliable everyday canvas with balanced speed and handling."},
-    "Fine-weave Canvas": {"price": 1850, "speed": 1.055, "force": 1.10, "turn": 1.0, "detail": "Lighter, closely woven cloth catches the wind well and improves acceleration."},
-    "Heavy Weather Canvas": {"price": 1450, "speed": 0.965, "force": 0.97, "turn": 0.99, "detail": "Heavy canvas is dependable in rough weather, though it adds weight aloft."},
-    "Racing Cut": {"price": 2450, "speed": 1.10, "force": 1.12, "turn": 1.035, "detail": "A lighter racing cut improves top speed and response, but is expensive to maintain."},
-    "Lateen Cut": {"price": 2050, "speed": 1.035, "force": 1.04, "turn": 1.10, "detail": "A more responsive cut favours manoeuvrability and ships that work close to the wind."},
-}
-
+SAIL_TYPES = dict(SHIP_FITTING_DATA["SAIL_TYPES"])
 FLAG_DESIGNS = {
-    "Captain's Pennant": {"price": 0, "field": (34, 31, 29), "symbol": (224, 215, 185), "mark": "skull"},
-    "Black Jolly Roger": {"price": 700, "field": (27, 27, 27), "symbol": (235, 226, 196), "mark": "crossbones"},
-    "Red Privateer": {"price": 650, "field": (145, 42, 34), "symbol": (238, 218, 178), "mark": "star"},
-    "Royal Ensign": {"price": 950, "field": (48, 78, 127), "symbol": (234, 223, 186), "mark": "cross"},
-    "Merchant Pennant": {"price": 700, "field": (180, 143, 65), "symbol": (55, 48, 34), "mark": "stripe"},
-    "Emerald Pennant": {"price": 750, "field": (44, 101, 69), "symbol": (235, 217, 167), "mark": "diamond"},
-    "Ivory Pennant": {"price": 1050, "field": (221, 211, 183), "symbol": (91, 59, 37), "mark": "anchor"},
-    "No Flag": {"price": 150, "field": (0, 0, 0), "symbol": (0, 0, 0), "mark": "none"},
+    name: {**item, "field": tuple(item["field"]), "symbol": tuple(item["symbol"])}
+    for name, item in SHIP_FITTING_DATA["FLAG_DESIGNS"].items()
 }
-
-CANNON_TYPES = {
-    "Standard Culverins": {"price": 0, "damage": 1, "speed": 480.0, "life": 1.45, "reload": 1.0, "detail": "Balanced range, impact and reload time."},
-    "Long Nines": {"price": 2350, "damage": 1, "speed": 610.0, "life": 1.82, "reload": 1.13, "detail": "Long-barrelled guns carry farther and strike at range, but reload more slowly."},
-    "Demi-cannons": {"price": 2850, "damage": 2, "speed": 440.0, "life": 1.42, "reload": 1.24, "detail": "Heavy guns inflict greater damage at the cost of slower firing and shorter reach."},
-    "Carronades": {"price": 2550, "damage": 2, "speed": 390.0, "life": 0.95, "reload": 0.90, "detail": "Short-barrelled carronades devastate targets at close range and reload quickly."},
-    "Swivel Guns": {"price": 1650, "damage": 1, "speed": 520.0, "life": 0.88, "reload": 0.58, "detail": "Light swivel guns fire rapidly at close range but have little reach."},
-}
-
-CANNON_MOUNTS = {
-    "Broadside Batteries": {"price": 0, "mode": "broadside", "detail": "Traditional port and starboard batteries. Hold A and D to fire."},
-    "Bow & Stern Chasers": {"price": 1950, "mode": "chasers", "detail": "One gun is reassigned to each end of the ship. Fire forward with W and aft with S."},
-}
-
-VISUAL_UPGRADES = {
-    "Plain Finish": {"price": 0, "style": "plain", "detail": "A clean, practical finish without extra ornament."},
-    "Carved Figurehead": {"price": 1250, "style": "figurehead", "detail": "A carved bow figurehead with gilded highlights."},
-    "Gilded Rails": {"price": 1850, "style": "gilded", "detail": "Decorative gilded rails and deck fittings."},
-    "Stern Gallery": {"price": 1650, "style": "gallery", "detail": "A raised stern gallery with bright windows and trim."},
-    "Lanterns and Brass": {"price": 1100, "style": "lanterns", "detail": "Brass lanterns and polished fittings along the deck."},
-    "Armoured Bulwarks": {"price": 2150, "style": "bulwarks", "detail": "Raised reinforced bulwarks, adding a little durability but some weight."},
-}
-
-CUSTOMISATION_CATEGORIES = (
-    ("hull_form", "Hull Form", HULL_FORMS),
-    ("hull_finish", "Hull Finish", HULL_FINISHES),
-    ("sail_design", "Sail Design", SAIL_DESIGNS),
-    ("sail_type", "Sail Type", SAIL_TYPES),
-    ("flag_design", "Flag Design", FLAG_DESIGNS),
-    ("cannon_type", "Cannon Type", CANNON_TYPES),
-    ("cannon_mount", "Cannon Mounting", CANNON_MOUNTS),
-    ("visual_upgrade", "Visual Upgrade", VISUAL_UPGRADES),
+CANNON_TYPES = dict(SHIP_FITTING_DATA["CANNON_TYPES"])
+CANNON_MOUNTS = dict(SHIP_FITTING_DATA["CANNON_MOUNTS"])
+VISUAL_UPGRADES = dict(SHIP_FITTING_DATA["VISUAL_UPGRADES"])
+CUSTOMISATION_CATEGORIES = tuple(
+    (key, label, globals()[catalogue_name])
+    for key, label, catalogue_name in SHIP_FITTING_DATA["CUSTOMISATION_CATEGORIES"]
 )
 
 

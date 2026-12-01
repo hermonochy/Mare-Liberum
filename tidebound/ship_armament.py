@@ -1,9 +1,9 @@
 from .ship_fittings import CANNON_TYPES
-from .ships import SHIP_CLASSES, max_broadside_guns
+from .ships import DEFAULT_SHIP_CLASS, SHIP_CLASSES, max_broadside_guns
 
 
 def cannon_pair_capacity(ship_type, cannon_upgrade=0):
-    stats = SHIP_CLASSES.get(ship_type, SHIP_CLASSES["Sloop"])
+    stats = SHIP_CLASSES.get(ship_type, SHIP_CLASSES[DEFAULT_SHIP_CLASS])
     fitted = int(stats.get("guns", 1)) + max(0, int(cannon_upgrade))
     return min(max_broadside_guns(ship_type), max(1, fitted))
 

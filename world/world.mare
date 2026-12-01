@@ -1395,6 +1395,4538 @@
       "The Low Crown",
       "The Needle Rocks",
       "The Red Anvil"
-    ]
+    ],
+    "SHIP_CLASS_ORDER": [
+      "Launch",
+      "Cutter",
+      "Sloop",
+      "Yawl",
+      "Xebec",
+      "Schooner",
+      "Brigantine",
+      "Brig",
+      "Barque",
+      "Corvette",
+      "Merchantman",
+      "Carrack",
+      "Galleon",
+      "East Indiaman",
+      "Frigate",
+      "Ship of the Line"
+    ],
+    "SHIP_NAME_PREFIXES": [
+      "Amber",
+      "Ashen",
+      "Azure",
+      "Battered",
+      "Black",
+      "Blue",
+      "Bold",
+      "Brave",
+      "Bright",
+      "Broken",
+      "Burning",
+      "Calm",
+      "Carmine",
+      "Clever",
+      "Copper",
+      "Coral",
+      "Crimson",
+      "Crooked",
+      "Dancing",
+      "Daring",
+      "Dawn",
+      "Deep",
+      "Distant",
+      "Drifting",
+      "Dusky",
+      "Emerald",
+      "Endless",
+      "Faithful",
+      "Fallen",
+      "Faraway",
+      "Fearless",
+      "Fierce",
+      "Firelit",
+      "First",
+      "Flying",
+      "Forgotten",
+      "Fortunate",
+      "Free",
+      "Golden",
+      "Graceful",
+      "Grave",
+      "Grey",
+      "Hidden",
+      "Hollow",
+      "Indigo",
+      "Ivory",
+      "Jade",
+      "Jolly",
+      "Last",
+      "Laughing",
+      "Lucky",
+      "Merry",
+      "Midnight",
+      "Misty",
+      "Noble",
+      "Northern",
+      "Old",
+      "Patient",
+      "Pale",
+      "Proud",
+      "Quiet",
+      "Ragged",
+      "Raven",
+      "Red",
+      "Restless",
+      "Rising",
+      "Royal",
+      "Ruby",
+      "Sacred",
+      "Sable",
+      "Salty",
+      "Scarlet",
+      "Secret",
+      "Shining",
+      "Silent",
+      "Silver",
+      "Solitary",
+      "Southern",
+      "Sovereign",
+      "Starlit",
+      "Steady",
+      "Stormy",
+      "Swift",
+      "Tall",
+      "Tattered",
+      "Tempest",
+      "Thrifty",
+      "Wandering",
+      "Warm",
+      "Wayward",
+      "Western",
+      "White",
+      "Wild",
+      "Windward",
+      "Worthy",
+      "Yellow",
+      "Zealous",
+      "Starless",
+      "Moonlit",
+      "Sea-worn"
+    ],
+    "SHIP_NAME_SUFFIXES": [
+      "Arrow",
+      "Asp",
+      "Badger",
+      "Banshee",
+      "Bastion",
+      "Beacon",
+      "Belle",
+      "Bess",
+      "Blade",
+      "Blessing",
+      "Blossom",
+      "Bonny",
+      "Bounty",
+      "Breeze",
+      "Caper",
+      "Caravel",
+      "Carib",
+      "Charm",
+      "Chaser",
+      "Corsair",
+      "Crescent",
+      "Crown",
+      "Dancer",
+      "Dart",
+      "Dawn",
+      "Defiant",
+      "Dolphin",
+      "Dove",
+      "Dragon",
+      "Dream",
+      "Eagle",
+      "Eclipse",
+      "Endeavour",
+      "Falcon",
+      "Felicity",
+      "Fidelity",
+      "Firefly",
+      "Fortune",
+      "Fox",
+      "Freedom",
+      "Gannet",
+      "Gale",
+      "Galleon",
+      "Gambit",
+      "Glory",
+      "Goddess",
+      "Goliath",
+      "Grace",
+      "Gull",
+      "Hawk",
+      "Herald",
+      "Hope",
+      "Horizon",
+      "Hound",
+      "Ibis",
+      "Indigo",
+      "Jasmine",
+      "Jester",
+      "Kestrel",
+      "Kingfisher",
+      "Kite",
+      "Liberty",
+      "Lily",
+      "Lion",
+      "Lively",
+      "Loyalty",
+      "Maid",
+      "Mariner",
+      "Marlin",
+      "Mermaid",
+      "Meridian",
+      "Minstrel",
+      "Mockingbird",
+      "Mongoose",
+      "Morrow",
+      "Nightingale",
+      "Nomad",
+      "Osprey",
+      "Owl",
+      "Pelican",
+      "Petrel",
+      "Phoenix",
+      "Pioneer",
+      "Plover",
+      "Privateer",
+      "Providence",
+      "Ranger",
+      "Raven",
+      "Reckoning",
+      "Revenge",
+      "Riddle",
+      "Rover",
+      "Sable",
+      "Sailor",
+      "Sally",
+      "Salvation",
+      "Seahorse",
+      "Seeker",
+      "Sentinel",
+      "Serpent",
+      "Shamrock",
+      "Shepherd",
+      "Skylark",
+      "Solace",
+      "Sparrow",
+      "Spectre",
+      "Spirit",
+      "Star",
+      "Stingray",
+      "Swallow",
+      "Tempest",
+      "Thistle",
+      "Thunder",
+      "Trident",
+      "Triumph",
+      "Turtle",
+      "Vagabond",
+      "Valour",
+      "Venture",
+      "Vigilant",
+      "Viper",
+      "Vixen",
+      "Wanderer",
+      "Warrior",
+      "Wave",
+      "Wren",
+      "Zephyr",
+      "Widow",
+      "Whisper"
+    ],
+    "SHIP_LIVERIES": [
+      [
+        "Weathered Pirate",
+        [
+          98,
+          47,
+          31
+        ],
+        [
+          205,
+          155,
+          89
+        ],
+        [
+          227,
+          215,
+          177
+        ]
+      ],
+      [
+        "Royal Blue",
+        [
+          38,
+          66,
+          91
+        ],
+        [
+          190,
+          163,
+          104
+        ],
+        [
+          222,
+          225,
+          211
+        ]
+      ],
+      [
+        "Emerald Corsair",
+        [
+          39,
+          83,
+          59
+        ],
+        [
+          197,
+          157,
+          81
+        ],
+        [
+          227,
+          219,
+          180
+        ]
+      ],
+      [
+        "Blood Red",
+        [
+          104,
+          35,
+          34
+        ],
+        [
+          204,
+          155,
+          90
+        ],
+        [
+          231,
+          210,
+          184
+        ]
+      ],
+      [
+        "Ivory & Gold",
+        [
+          130,
+          105,
+          69
+        ],
+        [
+          221,
+          190,
+          116
+        ],
+        [
+          246,
+          235,
+          207
+        ]
+      ]
+    ],
+    "FACTION_COLOURS": {
+      "British Crown": [
+        62,
+        104,
+        160
+      ],
+      "Spanish Crown": [
+        183,
+        61,
+        48
+      ],
+      "French Crown": [
+        72,
+        118,
+        177
+      ],
+      "Merchant League": [
+        205,
+        169,
+        77
+      ],
+      "Pirate Brotherhood": [
+        37,
+        35,
+        34
+      ],
+      "Independent": [
+        65,
+        139,
+        111
+      ]
+    },
+    "STARTING_SHIP_POSITION": [
+      540.0,
+      825.0
+    ],
+    "STARTING_SHIP_HEADING": 90.0,
+    "STARTING_PORT_NAME": "Port Royal",
+    "STARTING_SHIP_CLASS": "Sloop",
+    "STARTING_SHIP_NAME": "The Wayward Gull",
+    "STARTING_SHIP_LIVERY": 0,
+    "STARTING_SHIP_UPGRADES": {
+      "cannons": 0,
+      "hull": 0,
+      "rigging": 0,
+      "rudder": 0,
+      "cargo": 0,
+      "rowers": 0
+    },
+    "STARTING_FLEET_ORDER": "follow",
+    "STARTING_RANDOM_SEED": 41,
+    "INITIAL_TRAFFIC_COUNT": 17,
+    "INITIAL_TRAFFIC_SPAWN_INTERVAL": 13.0,
+    "STARTING_CAMERA_ZOOM": 1.0,
+    "STARTING_SAIL_SETTING": 0.72,
+    "STARTING_WIND": [
+      24.0,
+      1.0
+    ],
+    "STARTING_GOLD": 175,
+    "STARTING_JOURNAL": [
+      "Bought the Wayward Gull at the Port Royal harbour auction. Her last captain never returned from the eastern cays.",
+      "Hobb the shipwright found the hull sound, but patched a sail and repaired the worst of the rigging before she could leave harbour. The repairs left 175 gold in your purse.",
+      "The Gull is ready for her first passage under your command. You are still looking for somewhere to go."
+    ],
+    "PORT_GREETING_TEXT": {
+      "Port Royal": "The harbourmaster's office is a low, timber building wedged between a rum store and a sailmaker. A brass bell rings as you step inside. A clerk looks up from a ledger while two shipmasters wait beside a chart of the harbour.",
+      "Tortuga": "A tavern keeper wipes a pewter mug and watches you over its rim. Outside, men argue over dice while a schooner is careened on the beach.",
+      "Havana": "A uniformed harbour officer waits beneath a portrait of the governor. Beyond the open shutters, bells ring over the crowded anchorage."
+    },
+    "PORT_NEWS_TEXT": {
+      "Port Royal": "A fisherman says black-sailed vessels have been seen beyond the eastern reefs. The customs men claim it is none of their concern.",
+      "Tortuga": "The taverns whisper of Captain Vane, a ruthless privateer who has taken to flying the black flag. His ships are gathering in the cays.",
+      "Havana": "The merchants complain that no convoy dares leave harbour. The governor promises safety, but the harbour guns have been loaded for days."
+    },
+    "FACTION_NAMES": [
+      "British Crown",
+      "Spanish Crown",
+      "French Crown",
+      "Merchant League",
+      "Pirate Brotherhood",
+      "Independent"
+    ],
+    "TRADE_GOODS": [
+      {
+        "id": "sugar",
+        "name": "Raw Sugar",
+        "base": 11,
+        "space": 1.0,
+        "description": "Cane sugar for refineries, taverns and the kitchens of the islands."
+      },
+      {
+        "id": "rum",
+        "name": "Rum",
+        "base": 24,
+        "space": 1.0,
+        "description": "Casks of island rum. Popular with sailors, taverns and privateers."
+      },
+      {
+        "id": "tobacco",
+        "name": "Tobacco",
+        "base": 19,
+        "space": 1.0,
+        "description": "Bales of cured leaf, prized by merchants and colonial factors."
+      },
+      {
+        "id": "coffee",
+        "name": "Coffee",
+        "base": 31,
+        "space": 1.0,
+        "description": "Green coffee beans from the warmer upland plantations."
+      },
+      {
+        "id": "cocoa",
+        "name": "Cocoa",
+        "base": 28,
+        "space": 1.0,
+        "description": "Cocoa beans and cakes for the growing chocolate trade."
+      },
+      {
+        "id": "spices",
+        "name": "Spices",
+        "base": 43,
+        "space": 0.7,
+        "description": "Pepper, nutmeg and other costly aromatics in sealed bales."
+      },
+      {
+        "id": "fish",
+        "name": "Salt Fish",
+        "base": 9,
+        "space": 1.0,
+        "description": "Preserved fish, a staple for ships and settlements far from fresh water."
+      },
+      {
+        "id": "salt",
+        "name": "Salt",
+        "base": 10,
+        "space": 1.0,
+        "description": "Salt for curing food, preserving hides and provisioning fleets."
+      },
+      {
+        "id": "timber",
+        "name": "Ship Timber",
+        "base": 18,
+        "space": 1.5,
+        "description": "Hardwood beams and planking for yards, wharves and repairs."
+      },
+      {
+        "id": "rope",
+        "name": "Rope & Hemp",
+        "base": 21,
+        "space": 1.0,
+        "description": "Cordage for rigging, anchors, blocks and dockside work."
+      },
+      {
+        "id": "canvas",
+        "name": "Sailcloth",
+        "base": 32,
+        "space": 1.0,
+        "description": "Heavy canvas and sailcloth for merchantmen and warships."
+      },
+      {
+        "id": "tools",
+        "name": "Iron Tools",
+        "base": 45,
+        "space": 0.9,
+        "description": "Tools and fittings needed by shipwrights, smiths and builders."
+      },
+      {
+        "id": "gunpowder",
+        "name": "Gunpowder",
+        "base": 58,
+        "space": 0.8,
+        "description": "Sealed powder kegs. Valuable, regulated and dangerous cargo."
+      },
+      {
+        "id": "silver",
+        "name": "Silver Ingots",
+        "base": 138,
+        "space": 0.35,
+        "description": "Small, heavy ingots from the Spanish silver routes."
+      },
+      {
+        "id": "contraband",
+        "name": "Contraband",
+        "base": 82,
+        "space": 0.65,
+        "description": "Unregistered luxury goods. Profitable, but not welcome in every customs house."
+      }
+    ],
+    "FACTION_PRODUCES": {
+      "British Crown": [
+        "canvas",
+        "gunpowder",
+        "rum",
+        "tools"
+      ],
+      "Spanish Crown": [
+        "cocoa",
+        "silver",
+        "sugar",
+        "tobacco"
+      ],
+      "French Crown": [
+        "canvas",
+        "coffee",
+        "rum",
+        "spices"
+      ],
+      "Merchant League": [
+        "fish",
+        "rope",
+        "salt",
+        "sugar",
+        "timber"
+      ],
+      "Pirate Brotherhood": [
+        "contraband",
+        "gunpowder",
+        "rum",
+        "tobacco"
+      ],
+      "Independent": [
+        "fish",
+        "rope",
+        "salt",
+        "timber"
+      ]
+    },
+    "FACTION_WANTS": {
+      "British Crown": [
+        "cocoa",
+        "coffee",
+        "fish",
+        "spices",
+        "sugar"
+      ],
+      "Spanish Crown": [
+        "canvas",
+        "coffee",
+        "gunpowder",
+        "rope",
+        "tools"
+      ],
+      "French Crown": [
+        "fish",
+        "silver",
+        "sugar",
+        "tobacco",
+        "tools"
+      ],
+      "Merchant League": [
+        "canvas",
+        "cocoa",
+        "coffee",
+        "gunpowder",
+        "silver",
+        "spices"
+      ],
+      "Pirate Brotherhood": [
+        "canvas",
+        "fish",
+        "gunpowder",
+        "rum",
+        "silver",
+        "tools"
+      ],
+      "Independent": [
+        "canvas",
+        "cocoa",
+        "rum",
+        "salt",
+        "tools"
+      ]
+    },
+    "TRAFFIC_ROLES": {
+      "merchant": {
+        "types": [
+          "Schooner",
+          "Brigantine",
+          "Brig",
+          "Barque",
+          "Corvette",
+          "Merchantman",
+          "Frigate",
+          "East Indiaman"
+        ],
+        "hull": 7,
+        "speed": 58.0
+      },
+      "fishing": {
+        "types": [
+          "Launch",
+          "Cutter",
+          "Sloop",
+          "Yawl"
+        ],
+        "hull": 4,
+        "speed": 66.0
+      },
+      "naval patrol": {
+        "types": [
+          "Brig",
+          "Corvette",
+          "Frigate",
+          "Ship of the Line"
+        ],
+        "hull": 9,
+        "speed": 61.0
+      },
+      "mail packet": {
+        "types": [
+          "Cutter",
+          "Sloop",
+          "Schooner",
+          "Xebec"
+        ],
+        "hull": 5,
+        "speed": 78.0
+      },
+      "whaler": {
+        "types": [
+          "Brigantine",
+          "Brig",
+          "Barque",
+          "Merchantman",
+          "Carrack"
+        ],
+        "hull": 8,
+        "speed": 48.0
+      }
+    },
+    "ADMIRAL_NAMES": {
+      "naval patrol": [
+        "Admiral Horatio Vale",
+        "Commodore Anne Wycliffe",
+        "Captain-General Mateo Ruiz"
+      ],
+      "merchant": [
+        "Commodore Elias Harcourt",
+        "Master Mariner Beatrice Shaw",
+        "Captain Tomas Bell"
+      ],
+      "pirate": [
+        "Black Jack Rourke",
+        "Madame Sabine Voss",
+        "Calico Ned Mercer",
+        "Red Tom Kersey"
+      ]
+    },
+    "INITIAL_PIRATE_DATA": [
+      [
+        [
+          "The Drowned Crown",
+          8832.0,
+          4832.0,
+          -130
+        ],
+        {
+          "side_choice": 1,
+          "wander": 4.1
+        }
+      ]
+    ],
+    "WORLD_SETTINGS": {
+      "MAP_DESIGN_WIDTH": 19000,
+      "MAP_DESIGN_HEIGHT": 11000,
+      "WORLD_SCALE": 3.2,
+      "SEA_COLOUR": [
+        22,
+        86,
+        112
+      ]
+    },
+    "PORT_TEXT_TEMPLATES": {
+      "GREETING": "The harbour office at {port} smells of tar, salt, and damp ledgers. A clerk looks up as you enter.",
+      "NEWS": "Word from {region}: merchant captains report strange sails, missing cargoes, and unfamiliar agents asking after old charts.",
+      "FACTION_SUFFIX": " The harbour flies the colours of the {faction}.",
+      "MISSION_EVENT_GREETING": "The harbour office at {port} flies the colours of the {faction}."
+    },
+    "STARTING_TOAST": "Port Royal. The Wayward Gull is ready to sail; now you need a first passage.",
+    "DEFAULT_STARTING_PORT": "Port Royal",
+    "DEFAULT_PLAYER_SHIP_NAME": "The Wayward Gull",
+    "PORT_SERVICE_CONFIG": {
+      "PORT_SERVICE_KEYS": [
+        "trade",
+        "job_board",
+        "special_jobs",
+        "shipyard",
+        "outfitter",
+        "repairs"
+      ],
+      "PORT_SERVICE_LABELS": {
+        "trade": "Trade market",
+        "job_board": "Job board",
+        "special_jobs": "Special commissions",
+        "shipyard": "Shipyard",
+        "outfitter": "Outfitter",
+        "repairs": "Repairs"
+      },
+      "PORT_SERVICE_PROSPERITY_MINIMUMS": {
+        "trade": 10.0,
+        "job_board": 18.0,
+        "special_jobs": 32.0,
+        "shipyard": 12.0,
+        "outfitter": 18.0,
+        "repairs": 12.0
+      },
+      "FACTION_SERVICE_RATES": {
+        "British Crown": {
+          "trade": 0.93,
+          "job_board": 0.96,
+          "special_jobs": 0.64,
+          "shipyard": 0.76,
+          "outfitter": 0.79,
+          "repairs": 0.92
+        },
+        "Spanish Crown": {
+          "trade": 0.91,
+          "job_board": 0.95,
+          "special_jobs": 0.6,
+          "shipyard": 0.73,
+          "outfitter": 0.75,
+          "repairs": 0.9
+        },
+        "French Crown": {
+          "trade": 0.92,
+          "job_board": 0.95,
+          "special_jobs": 0.62,
+          "shipyard": 0.72,
+          "outfitter": 0.77,
+          "repairs": 0.89
+        },
+        "Merchant League": {
+          "trade": 0.98,
+          "job_board": 0.97,
+          "special_jobs": 0.48,
+          "shipyard": 0.58,
+          "outfitter": 0.71,
+          "repairs": 0.83
+        },
+        "Pirate Brotherhood": {
+          "trade": 0.82,
+          "job_board": 0.89,
+          "special_jobs": 0.73,
+          "shipyard": 0.61,
+          "outfitter": 0.72,
+          "repairs": 0.67
+        },
+        "Independent": {
+          "trade": 0.84,
+          "job_board": 0.91,
+          "special_jobs": 0.4,
+          "shipyard": 0.43,
+          "outfitter": 0.5,
+          "repairs": 0.62
+        }
+      },
+      "SHIPYARD_STOCK_TIERS": [
+        [
+          0,
+          [
+            "Launch"
+          ]
+        ],
+        [
+          1,
+          [
+            "Cutter",
+            "Yawl",
+            "Sloop"
+          ]
+        ],
+        [
+          2,
+          [
+            "Schooner",
+            "Xebec",
+            "Brigantine"
+          ]
+        ],
+        [
+          3,
+          [
+            "Brig",
+            "Corvette",
+            "Barque",
+            "Merchantman"
+          ]
+        ],
+        [
+          4,
+          [
+            "Carrack",
+            "Galleon",
+            "East Indiaman",
+            "Frigate"
+          ]
+        ],
+        [
+          5,
+          [
+            "Ship of the Line"
+          ]
+        ]
+      ],
+      "SHIPYARD_TIER_PROSPERITY": [
+        0.0,
+        20.0,
+        38.0,
+        52.0,
+        68.0,
+        82.0
+      ],
+      "SHIPYARD_TIER_CHANCES": [
+        1.0,
+        0.98,
+        0.8,
+        0.66,
+        0.43,
+        0.38
+      ],
+      "SHIPYARD_FACTION_RESTRICTIONS": {
+        "Merchant League": [
+          "Frigate",
+          "Ship of the Line"
+        ],
+        "Pirate Brotherhood": [
+          "Ship of the Line"
+        ],
+        "Independent": [
+          "Frigate",
+          "Ship of the Line"
+        ]
+      },
+      "OUTFITTER_CATEGORY_PROSPERITY": {
+        "Hull": 0.0,
+        "Sails": 0.0,
+        "Cargo & Handling": 0.0,
+        "Weapons": 34.0,
+        "Crew & Oars": 42.0,
+        "Flags & Colours": 58.0,
+        "Deck Appearance": 66.0
+      },
+      "DEFAULT_PROSPERITY_RANGES": {
+        "British Crown": [
+          42.0,
+          88.0
+        ],
+        "Spanish Crown": [
+          36.0,
+          84.0
+        ],
+        "French Crown": [
+          38.0,
+          84.0
+        ],
+        "Merchant League": [
+          48.0,
+          94.0
+        ],
+        "Pirate Brotherhood": [
+          24.0,
+          78.0
+        ],
+        "Independent": [
+          16.0,
+          80.0
+        ]
+      },
+      "PORT_ROYAL_NAME": "Port Royal",
+      "DERELICT_NAME_TOKENS": [
+        "abandoned",
+        "derelict",
+        "ruined",
+        "forsaken"
+      ],
+      "SHIPYARD_TIER_5_FACTIONS": [
+        "British Crown",
+        "Spanish Crown",
+        "French Crown"
+      ],
+      "OUTFITTER_OPPORTUNITIES": {
+        "Weapons": {
+          "default": 0.58,
+          "favoured": [
+            "British Crown",
+            "Spanish Crown",
+            "French Crown",
+            "Pirate Brotherhood"
+          ],
+          "favoured_chance": 0.92
+        },
+        "Crew & Oars": {
+          "default": 0.78
+        },
+        "Flags & Colours": {
+          "default": 0.3,
+          "favoured": [
+            "British Crown",
+            "Spanish Crown",
+            "French Crown",
+            "Merchant League"
+          ],
+          "favoured_chance": 0.82
+        },
+        "Deck Appearance": {
+          "default": 0.7
+        }
+      },
+      "OUTFITTER_FLAGS_FACTIONS": [
+        "Pirate Brotherhood",
+        "British Crown",
+        "Spanish Crown",
+        "French Crown",
+        "Merchant League"
+      ]
+    },
+    "PORT_SERVICE_DATA": {
+      "Port Royal": {
+        "faction": "Independent",
+        "prosperity": 100.0,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": true,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop",
+          "Schooner",
+          "Xebec",
+          "Brigantine"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Weapons",
+          "Sails",
+          "Crew & Oars",
+          "Cargo & Handling",
+          "Flags & Colours",
+          "Deck Appearance"
+        ]
+      },
+      "Tortuga": {
+        "faction": "Independent",
+        "prosperity": 65.1,
+        "services": {
+          "trade": true,
+          "job_board": false,
+          "special_jobs": false,
+          "shipyard": false,
+          "outfitter": false,
+          "repairs": false
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Weapons",
+          "Crew & Oars"
+        ]
+      },
+      "Havana": {
+        "faction": "Spanish Crown",
+        "prosperity": 74.0,
+        "services": {
+          "trade": false,
+          "job_board": true,
+          "special_jobs": false,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop",
+          "Schooner",
+          "Xebec",
+          "Brigantine",
+          "Brig",
+          "Corvette",
+          "Barque",
+          "Merchantman"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Weapons",
+          "Crew & Oars",
+          "Deck Appearance"
+        ]
+      },
+      "Isla Verde": {
+        "faction": "British Crown",
+        "prosperity": 58.8,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": true,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": false
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop",
+          "Schooner",
+          "Xebec",
+          "Brigantine"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Weapons",
+          "Crew & Oars"
+        ]
+      },
+      "Saint Brigid": {
+        "faction": "Independent",
+        "prosperity": 47.0,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": true,
+          "shipyard": false,
+          "outfitter": true,
+          "repairs": true
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop",
+          "Schooner",
+          "Xebec",
+          "Brigantine"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling"
+        ]
+      },
+      "Lantern Bay": {
+        "faction": "British Crown",
+        "prosperity": 69.8,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": true,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Weapons",
+          "Deck Appearance"
+        ]
+      },
+      "Port Azure": {
+        "faction": "Merchant League",
+        "prosperity": 83.0,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": false,
+          "shipyard": true,
+          "outfitter": false,
+          "repairs": true
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Crew & Oars",
+          "Deck Appearance"
+        ]
+      },
+      "Pelican's Rest": {
+        "faction": "Independent",
+        "prosperity": 54.5,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": true,
+          "shipyard": false,
+          "outfitter": false,
+          "repairs": true
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Crew & Oars"
+        ]
+      },
+      "Blackwater Reach": {
+        "faction": "Merchant League",
+        "prosperity": 91.6,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": false,
+          "shipyard": false,
+          "outfitter": true,
+          "repairs": true
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop",
+          "Schooner",
+          "Xebec",
+          "Brigantine",
+          "Brig",
+          "Corvette",
+          "Barque",
+          "Merchantman"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Crew & Oars",
+          "Flags & Colours",
+          "Deck Appearance"
+        ]
+      },
+      "San Telmo": {
+        "faction": "Spanish Crown",
+        "prosperity": 59.3,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": true,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": false
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Crew & Oars",
+          "Flags & Colours"
+        ]
+      },
+      "Mariner's Rest": {
+        "faction": "Merchant League",
+        "prosperity": 79.1,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": false,
+          "shipyard": false,
+          "outfitter": true,
+          "repairs": true
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop",
+          "Schooner",
+          "Xebec",
+          "Brigantine",
+          "Brig",
+          "Corvette",
+          "Barque",
+          "Merchantman",
+          "Carrack",
+          "Galleon",
+          "East Indiaman"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Weapons"
+        ]
+      },
+      "Puerto Cielo": {
+        "faction": "Spanish Crown",
+        "prosperity": 82.3,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": true,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop",
+          "Schooner",
+          "Xebec",
+          "Brigantine",
+          "Brig",
+          "Corvette",
+          "Barque",
+          "Merchantman"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Weapons",
+          "Crew & Oars",
+          "Deck Appearance"
+        ]
+      },
+      "Cormorant Quay": {
+        "faction": "British Crown",
+        "prosperity": 85.7,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": false,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop",
+          "Schooner",
+          "Xebec",
+          "Brigantine",
+          "Brig",
+          "Corvette",
+          "Barque",
+          "Merchantman",
+          "Carrack",
+          "Galleon",
+          "East Indiaman",
+          "Frigate"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Weapons",
+          "Crew & Oars",
+          "Deck Appearance"
+        ]
+      },
+      "Nueva Esperanza": {
+        "faction": "Spanish Crown",
+        "prosperity": 37.0,
+        "services": {
+          "trade": false,
+          "job_board": true,
+          "special_jobs": false,
+          "shipyard": true,
+          "outfitter": false,
+          "repairs": true
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Weapons"
+        ]
+      },
+      "Crown's Fall": {
+        "faction": "British Crown",
+        "prosperity": 70.1,
+        "services": {
+          "trade": false,
+          "job_board": true,
+          "special_jobs": true,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop",
+          "Schooner",
+          "Xebec",
+          "Brigantine",
+          "Brig",
+          "Corvette",
+          "Barque",
+          "Merchantman",
+          "Carrack",
+          "Galleon",
+          "East Indiaman",
+          "Frigate"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Weapons",
+          "Crew & Oars",
+          "Flags & Colours",
+          "Deck Appearance"
+        ]
+      },
+      "Sugarhook": {
+        "faction": "Merchant League",
+        "prosperity": 53.2,
+        "services": {
+          "trade": true,
+          "job_board": false,
+          "special_jobs": false,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling"
+        ]
+      },
+      "Port de Lune": {
+        "faction": "French Crown",
+        "prosperity": 54.1,
+        "services": {
+          "trade": false,
+          "job_board": false,
+          "special_jobs": false,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop",
+          "Schooner",
+          "Xebec",
+          "Brigantine",
+          "Brig",
+          "Corvette",
+          "Barque",
+          "Merchantman"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Weapons",
+          "Crew & Oars"
+        ]
+      },
+      "Santa Isabela": {
+        "faction": "Spanish Crown",
+        "prosperity": 76.8,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": false,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop",
+          "Schooner",
+          "Xebec",
+          "Brigantine",
+          "Brig",
+          "Corvette",
+          "Barque",
+          "Merchantman",
+          "Carrack",
+          "Galleon",
+          "East Indiaman",
+          "Frigate"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Weapons",
+          "Flags & Colours"
+        ]
+      },
+      "Mermaid's Rest": {
+        "faction": "Merchant League",
+        "prosperity": 69.2,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": true,
+          "shipyard": true,
+          "outfitter": false,
+          "repairs": true
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Crew & Oars",
+          "Flags & Colours",
+          "Deck Appearance"
+        ]
+      },
+      "Stormhaven": {
+        "faction": "British Crown",
+        "prosperity": 44.2,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": false,
+          "shipyard": true,
+          "outfitter": false,
+          "repairs": true
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop",
+          "Schooner",
+          "Xebec",
+          "Brigantine"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Weapons",
+          "Crew & Oars"
+        ]
+      },
+      "Redoubt": {
+        "faction": "British Crown",
+        "prosperity": 59.8,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": true,
+          "shipyard": true,
+          "outfitter": false,
+          "repairs": true
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Weapons",
+          "Crew & Oars",
+          "Flags & Colours"
+        ]
+      },
+      "Saint's Refuge": {
+        "faction": "Independent",
+        "prosperity": 77.9,
+        "services": {
+          "trade": false,
+          "job_board": true,
+          "special_jobs": false,
+          "shipyard": true,
+          "outfitter": false,
+          "repairs": true
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop",
+          "Schooner",
+          "Xebec",
+          "Brigantine"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Weapons",
+          "Crew & Oars",
+          "Flags & Colours"
+        ]
+      },
+      "Last Light": {
+        "faction": "British Crown",
+        "prosperity": 58.7,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": false,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop",
+          "Schooner",
+          "Xebec",
+          "Brigantine",
+          "Brig",
+          "Corvette",
+          "Barque",
+          "Merchantman"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Weapons",
+          "Crew & Oars",
+          "Flags & Colours"
+        ]
+      },
+      "Wreckers' Moon": {
+        "faction": "Independent",
+        "prosperity": 42.7,
+        "services": {
+          "trade": false,
+          "job_board": true,
+          "special_jobs": false,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop",
+          "Schooner",
+          "Xebec",
+          "Brigantine"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Weapons"
+        ]
+      },
+      "Bellweather Cay": {
+        "faction": "Independent",
+        "prosperity": 54.4,
+        "services": {
+          "trade": false,
+          "job_board": true,
+          "special_jobs": false,
+          "shipyard": false,
+          "outfitter": true,
+          "repairs": true
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Crew & Oars"
+        ]
+      },
+      "San Aurelio": {
+        "faction": "Spanish Crown",
+        "prosperity": 54.9,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": true,
+          "shipyard": true,
+          "outfitter": false,
+          "repairs": true
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Weapons",
+          "Crew & Oars"
+        ]
+      },
+      "Gallows Key": {
+        "faction": "Independent",
+        "prosperity": 68.7,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": false,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": false
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Crew & Oars",
+          "Flags & Colours"
+        ]
+      },
+      "Black Flag Anchorage": {
+        "faction": "Pirate Brotherhood",
+        "prosperity": 67.3,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": true,
+          "shipyard": false,
+          "outfitter": false,
+          "repairs": true
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop",
+          "Schooner",
+          "Xebec",
+          "Brigantine"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Weapons",
+          "Deck Appearance"
+        ]
+      },
+      "King's Sounding": {
+        "faction": "British Crown",
+        "prosperity": 74.7,
+        "services": {
+          "trade": false,
+          "job_board": true,
+          "special_jobs": false,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop",
+          "Schooner",
+          "Xebec",
+          "Brigantine",
+          "Brig",
+          "Corvette",
+          "Barque",
+          "Merchantman"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Weapons",
+          "Crew & Oars",
+          "Flags & Colours",
+          "Deck Appearance"
+        ]
+      },
+      "Puerto Escondido": {
+        "faction": "Spanish Crown",
+        "prosperity": 51.1,
+        "services": {
+          "trade": false,
+          "job_board": true,
+          "special_jobs": false,
+          "shipyard": true,
+          "outfitter": false,
+          "repairs": false
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Weapons"
+        ]
+      },
+      "La Compagnie": {
+        "faction": "French Crown",
+        "prosperity": 74.5,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": true,
+          "shipyard": false,
+          "outfitter": true,
+          "repairs": true
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop",
+          "Schooner",
+          "Xebec",
+          "Brigantine",
+          "Brig",
+          "Corvette",
+          "Barque",
+          "Merchantman"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Weapons",
+          "Crew & Oars",
+          "Flags & Colours",
+          "Deck Appearance"
+        ]
+      },
+      "St Anne's Exchange": {
+        "faction": "Merchant League",
+        "prosperity": 59.0,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": true,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop",
+          "Schooner",
+          "Xebec",
+          "Brigantine"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Weapons",
+          "Crew & Oars",
+          "Flags & Colours"
+        ]
+      },
+      "Free Sailors' Haven": {
+        "faction": "Independent",
+        "prosperity": 60.4,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": true,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true
+        },
+        "ship_stock": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop",
+          "Schooner",
+          "Xebec",
+          "Brigantine"
+        ],
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Flags & Colours"
+        ]
+      }
+    },
+    "SETTLEMENT_PROFILES": {
+      "British Crown": {
+        "style": "Crown Colonial",
+        "scale": 1.16,
+        "buildings": [
+          31,
+          39
+        ],
+        "layout": "terraced",
+        "facades": [
+          [
+            193,
+            181,
+            151
+          ],
+          [
+            177,
+            165,
+            139
+          ],
+          [
+            211,
+            197,
+            164
+          ]
+        ],
+        "roofs": [
+          [
+            126,
+            57,
+            43
+          ],
+          [
+            91,
+            75,
+            65
+          ],
+          [
+            147,
+            68,
+            48
+          ]
+        ],
+        "special": "fort",
+        "walled": true
+      },
+      "Spanish Crown": {
+        "style": "Spanish Colonial",
+        "scale": 1.22,
+        "buildings": [
+          35,
+          45
+        ],
+        "layout": "plaza",
+        "facades": [
+          [
+            211,
+            187,
+            143
+          ],
+          [
+            196,
+            166,
+            119
+          ],
+          [
+            229,
+            211,
+            171
+          ]
+        ],
+        "roofs": [
+          [
+            157,
+            66,
+            43
+          ],
+          [
+            181,
+            81,
+            48
+          ],
+          [
+            121,
+            57,
+            44
+          ]
+        ],
+        "special": "church",
+        "walled": true
+      },
+      "French Crown": {
+        "style": "French Colonial",
+        "scale": 1.1,
+        "buildings": [
+          28,
+          37
+        ],
+        "layout": "quarter",
+        "facades": [
+          [
+            202,
+            192,
+            171
+          ],
+          [
+            185,
+            180,
+            163
+          ],
+          [
+            218,
+            208,
+            185
+          ]
+        ],
+        "roofs": [
+          [
+            72,
+            91,
+            116
+          ],
+          [
+            82,
+            95,
+            112
+          ],
+          [
+            125,
+            92,
+            73
+          ]
+        ],
+        "special": "market",
+        "walled": false
+      },
+      "Merchant League": {
+        "style": "Merchant Quarter",
+        "scale": 1.28,
+        "buildings": [
+          40,
+          51
+        ],
+        "layout": "warehouse",
+        "facades": [
+          [
+            153,
+            119,
+            80
+          ],
+          [
+            174,
+            139,
+            91
+          ],
+          [
+            185,
+            157,
+            111
+          ]
+        ],
+        "roofs": [
+          [
+            91,
+            65,
+            47
+          ],
+          [
+            113,
+            78,
+            47
+          ],
+          [
+            134,
+            91,
+            53
+          ]
+        ],
+        "special": "warehouse",
+        "walled": false
+      },
+      "Pirate Brotherhood": {
+        "style": "Corsair Haven",
+        "scale": 1.02,
+        "buildings": [
+          24,
+          33
+        ],
+        "layout": "cove",
+        "facades": [
+          [
+            115,
+            91,
+            68
+          ],
+          [
+            91,
+            72,
+            58
+          ],
+          [
+            143,
+            111,
+            77
+          ]
+        ],
+        "roofs": [
+          [
+            55,
+            52,
+            46
+          ],
+          [
+            91,
+            55,
+            41
+          ],
+          [
+            73,
+            45,
+            38
+          ]
+        ],
+        "special": "tavern",
+        "walled": true
+      },
+      "Independent": {
+        "style": "Island Freehold",
+        "scale": 1.08,
+        "buildings": [
+          25,
+          35
+        ],
+        "layout": "organic",
+        "facades": [
+          [
+            203,
+            195,
+            163
+          ],
+          [
+            174,
+            180,
+            145
+          ],
+          [
+            218,
+            205,
+            170
+          ]
+        ],
+        "roofs": [
+          [
+            77,
+            111,
+            105
+          ],
+          [
+            91,
+            104,
+            121
+          ],
+          [
+            137,
+            83,
+            58
+          ]
+        ],
+        "special": "market",
+        "walled": false
+      }
+    },
+    "SHIP_FITTING_DATA": {
+      "DEFAULT_SHIP_CUSTOMISATION": {
+        "hull_form": "Balanced Keel",
+        "hull_finish": "Use Ship Livery",
+        "sail_design": "Natural Canvas",
+        "sail_type": "Standard Canvas",
+        "flag_design": "Captain's Pennant",
+        "cannon_type": "Standard Culverins",
+        "cannon_mount": "Broadside Batteries",
+        "visual_upgrade": "Plain Finish"
+      },
+      "HULL_FORMS": {
+        "Balanced Keel": {
+          "price": 0,
+          "hull": 1.0,
+          "speed": 1.0,
+          "turn": 1.0,
+          "cargo": 1.0,
+          "profile": "balanced",
+          "length": 1.0,
+          "beam": 1.0,
+          "detail": "A dependable all-round hull with no penalty to handling or carrying capacity."
+        },
+        "Racing Keel": {
+          "price": 1650,
+          "hull": 0.94,
+          "speed": 1.08,
+          "turn": 1.08,
+          "cargo": 0.94,
+          "profile": "fine",
+          "length": 1.04,
+          "beam": 0.91,
+          "detail": "Fine underwater lines improve speed and turning, at the cost of some strength and hold volume."
+        },
+        "Armoured Keel": {
+          "price": 2350,
+          "hull": 1.18,
+          "speed": 0.93,
+          "turn": 0.92,
+          "cargo": 0.97,
+          "profile": "armoured",
+          "length": 0.99,
+          "beam": 1.06,
+          "detail": "Extra framing and heavier planking improve durability but add weight."
+        },
+        "Merchant's Hull": {
+          "price": 1850,
+          "hull": 1.08,
+          "speed": 0.94,
+          "turn": 0.89,
+          "cargo": 1.17,
+          "profile": "broad",
+          "length": 0.98,
+          "beam": 1.15,
+          "detail": "A fuller belly carries more cargo and stores, but responds more slowly."
+        },
+        "Shallow-draught Hull": {
+          "price": 1450,
+          "hull": 0.96,
+          "speed": 1.03,
+          "turn": 1.12,
+          "cargo": 0.94,
+          "profile": "shallow",
+          "length": 1.02,
+          "beam": 0.9,
+          "detail": "A lighter, shallower hull is nimble in coastal waters but less forgiving in a fight."
+        }
+      },
+      "HULL_FINISHES": {
+        "Use Ship Livery": {
+          "price": 0,
+          "hull": null,
+          "trim": null
+        },
+        "Weathered Oak": {
+          "price": 350,
+          "hull": [
+            105,
+            66,
+            41
+          ],
+          "trim": [
+            204,
+            155,
+            89
+          ]
+        },
+        "Tarred Black": {
+          "price": 650,
+          "hull": [
+            38,
+            35,
+            33
+          ],
+          "trim": [
+            176,
+            145,
+            104
+          ]
+        },
+        "Royal Blue": {
+          "price": 850,
+          "hull": [
+            39,
+            67,
+            96
+          ],
+          "trim": [
+            211,
+            183,
+            125
+          ]
+        },
+        "Spanish Red": {
+          "price": 850,
+          "hull": [
+            116,
+            42,
+            36
+          ],
+          "trim": [
+            218,
+            177,
+            112
+          ]
+        },
+        "Emerald Green": {
+          "price": 850,
+          "hull": [
+            40,
+            82,
+            61
+          ],
+          "trim": [
+            204,
+            174,
+            104
+          ]
+        },
+        "Ivory and Gold": {
+          "price": 1250,
+          "hull": [
+            188,
+            171,
+            132
+          ],
+          "trim": [
+            234,
+            204,
+            137
+          ]
+        },
+        "Copper Sheathing": {
+          "price": 1500,
+          "hull": [
+            91,
+            99,
+            78
+          ],
+          "trim": [
+            184,
+            133,
+            83
+          ]
+        }
+      },
+      "SAIL_DESIGNS": {
+        "Natural Canvas": {
+          "price": 0,
+          "primary": [
+            224,
+            214,
+            181
+          ],
+          "secondary": [
+            181,
+            166,
+            129
+          ],
+          "pattern": "plain"
+        },
+        "Red Racing Stripes": {
+          "price": 700,
+          "primary": [
+            230,
+            216,
+            188
+          ],
+          "secondary": [
+            164,
+            55,
+            43
+          ],
+          "pattern": "stripes"
+        },
+        "Royal Blue Stripes": {
+          "price": 850,
+          "primary": [
+            224,
+            224,
+            206
+          ],
+          "secondary": [
+            52,
+            88,
+            132
+          ],
+          "pattern": "stripes"
+        },
+        "Black Panelled": {
+          "price": 950,
+          "primary": [
+            186,
+            181,
+            162
+          ],
+          "secondary": [
+            39,
+            39,
+            39
+          ],
+          "pattern": "panels"
+        },
+        "Golden Sunburst": {
+          "price": 1250,
+          "primary": [
+            235,
+            224,
+            193
+          ],
+          "secondary": [
+            181,
+            127,
+            49
+          ],
+          "pattern": "sunburst"
+        },
+        "Corsair Mark": {
+          "price": 1450,
+          "primary": [
+            219,
+            213,
+            188
+          ],
+          "secondary": [
+            37,
+            34,
+            31
+          ],
+          "pattern": "corsair"
+        },
+        "Black Jolly Roger Canvas": {
+          "price": 1850,
+          "primary": [
+            39,
+            37,
+            35
+          ],
+          "secondary": [
+            229,
+            220,
+            190
+          ],
+          "pattern": "corsair"
+        },
+        "Emerald Checks": {
+          "price": 1050,
+          "primary": [
+            224,
+            218,
+            187
+          ],
+          "secondary": [
+            66,
+            112,
+            78
+          ],
+          "pattern": "checks"
+        }
+      },
+      "SAIL_TYPES": {
+        "Standard Canvas": {
+          "price": 0,
+          "speed": 1.0,
+          "force": 1.0,
+          "turn": 1.0,
+          "detail": "Reliable everyday canvas with balanced speed and handling."
+        },
+        "Fine-weave Canvas": {
+          "price": 1850,
+          "speed": 1.055,
+          "force": 1.1,
+          "turn": 1.0,
+          "detail": "Lighter, closely woven cloth catches the wind well and improves acceleration."
+        },
+        "Heavy Weather Canvas": {
+          "price": 1450,
+          "speed": 0.965,
+          "force": 0.97,
+          "turn": 0.99,
+          "detail": "Heavy canvas is dependable in rough weather, though it adds weight aloft."
+        },
+        "Racing Cut": {
+          "price": 2450,
+          "speed": 1.1,
+          "force": 1.12,
+          "turn": 1.035,
+          "detail": "A lighter racing cut improves top speed and response, but is expensive to maintain."
+        },
+        "Lateen Cut": {
+          "price": 2050,
+          "speed": 1.035,
+          "force": 1.04,
+          "turn": 1.1,
+          "detail": "A more responsive cut favours manoeuvrability and ships that work close to the wind."
+        }
+      },
+      "FLAG_DESIGNS": {
+        "Captain's Pennant": {
+          "price": 0,
+          "field": [
+            34,
+            31,
+            29
+          ],
+          "symbol": [
+            224,
+            215,
+            185
+          ],
+          "mark": "skull"
+        },
+        "Black Jolly Roger": {
+          "price": 700,
+          "field": [
+            27,
+            27,
+            27
+          ],
+          "symbol": [
+            235,
+            226,
+            196
+          ],
+          "mark": "crossbones"
+        },
+        "Red Privateer": {
+          "price": 650,
+          "field": [
+            145,
+            42,
+            34
+          ],
+          "symbol": [
+            238,
+            218,
+            178
+          ],
+          "mark": "star"
+        },
+        "Royal Ensign": {
+          "price": 950,
+          "field": [
+            48,
+            78,
+            127
+          ],
+          "symbol": [
+            234,
+            223,
+            186
+          ],
+          "mark": "cross"
+        },
+        "Merchant Pennant": {
+          "price": 700,
+          "field": [
+            180,
+            143,
+            65
+          ],
+          "symbol": [
+            55,
+            48,
+            34
+          ],
+          "mark": "stripe"
+        },
+        "Emerald Pennant": {
+          "price": 750,
+          "field": [
+            44,
+            101,
+            69
+          ],
+          "symbol": [
+            235,
+            217,
+            167
+          ],
+          "mark": "diamond"
+        },
+        "Ivory Pennant": {
+          "price": 1050,
+          "field": [
+            221,
+            211,
+            183
+          ],
+          "symbol": [
+            91,
+            59,
+            37
+          ],
+          "mark": "anchor"
+        },
+        "No Flag": {
+          "price": 150,
+          "field": [
+            0,
+            0,
+            0
+          ],
+          "symbol": [
+            0,
+            0,
+            0
+          ],
+          "mark": "none"
+        }
+      },
+      "CANNON_TYPES": {
+        "Standard Culverins": {
+          "price": 0,
+          "damage": 1,
+          "speed": 480.0,
+          "life": 1.45,
+          "reload": 1.0,
+          "detail": "Balanced range, impact and reload time."
+        },
+        "Long Nines": {
+          "price": 2350,
+          "damage": 1,
+          "speed": 610.0,
+          "life": 1.82,
+          "reload": 1.13,
+          "detail": "Long-barrelled guns carry farther and strike at range, but reload more slowly."
+        },
+        "Demi-cannons": {
+          "price": 2850,
+          "damage": 2,
+          "speed": 440.0,
+          "life": 1.42,
+          "reload": 1.24,
+          "detail": "Heavy guns inflict greater damage at the cost of slower firing and shorter reach."
+        },
+        "Carronades": {
+          "price": 2550,
+          "damage": 2,
+          "speed": 390.0,
+          "life": 0.95,
+          "reload": 0.9,
+          "detail": "Short-barrelled carronades devastate targets at close range and reload quickly."
+        },
+        "Swivel Guns": {
+          "price": 1650,
+          "damage": 1,
+          "speed": 520.0,
+          "life": 0.88,
+          "reload": 0.58,
+          "detail": "Light swivel guns fire rapidly at close range but have little reach."
+        }
+      },
+      "CANNON_MOUNTS": {
+        "Broadside Batteries": {
+          "price": 0,
+          "mode": "broadside",
+          "detail": "Traditional port and starboard batteries. Hold A and D to fire."
+        },
+        "Bow & Stern Chasers": {
+          "price": 1950,
+          "mode": "chasers",
+          "detail": "One gun is reassigned to each end of the ship. Fire forward with W and aft with S."
+        }
+      },
+      "VISUAL_UPGRADES": {
+        "Plain Finish": {
+          "price": 0,
+          "style": "plain",
+          "detail": "A clean, practical finish without extra ornament."
+        },
+        "Carved Figurehead": {
+          "price": 1250,
+          "style": "figurehead",
+          "detail": "A carved bow figurehead with gilded highlights."
+        },
+        "Gilded Rails": {
+          "price": 1850,
+          "style": "gilded",
+          "detail": "Decorative gilded rails and deck fittings."
+        },
+        "Stern Gallery": {
+          "price": 1650,
+          "style": "gallery",
+          "detail": "A raised stern gallery with bright windows and trim."
+        },
+        "Lanterns and Brass": {
+          "price": 1100,
+          "style": "lanterns",
+          "detail": "Brass lanterns and polished fittings along the deck."
+        },
+        "Armoured Bulwarks": {
+          "price": 2150,
+          "style": "bulwarks",
+          "detail": "Raised reinforced bulwarks, adding a little durability but some weight."
+        }
+      },
+      "CUSTOMISATION_CATEGORIES": [
+        [
+          "hull_form",
+          "Hull Form",
+          "HULL_FORMS"
+        ],
+        [
+          "hull_finish",
+          "Hull Finish",
+          "HULL_FINISHES"
+        ],
+        [
+          "sail_design",
+          "Sail Design",
+          "SAIL_DESIGNS"
+        ],
+        [
+          "sail_type",
+          "Sail Type",
+          "SAIL_TYPES"
+        ],
+        [
+          "flag_design",
+          "Flag Design",
+          "FLAG_DESIGNS"
+        ],
+        [
+          "cannon_type",
+          "Cannon Type",
+          "CANNON_TYPES"
+        ],
+        [
+          "cannon_mount",
+          "Cannon Mounting",
+          "CANNON_MOUNTS"
+        ],
+        [
+          "visual_upgrade",
+          "Visual Upgrade",
+          "VISUAL_UPGRADES"
+        ]
+      ]
+    },
+    "PORT_CATALOGUE_DATA": {
+      "SHIPYARD_CATEGORIES": [
+        [
+          "All Ships",
+          null
+        ],
+        [
+          "Couriers & Scouts",
+          [
+            "Launch",
+            "Cutter",
+            "Yawl"
+          ]
+        ],
+        [
+          "Light Warships",
+          [
+            "Sloop",
+            "Xebec"
+          ]
+        ],
+        [
+          "Medium Warships",
+          [
+            "Brigantine",
+            "Brig",
+            "Corvette"
+          ]
+        ],
+        [
+          "Large Warships",
+          [
+            "Frigate",
+            "Galleon"
+          ]
+        ],
+        [
+          "Battleships",
+          [
+            "Ship of the Line"
+          ]
+        ],
+        [
+          "Merchantmen",
+          [
+            "Schooner",
+            "Barque",
+            "Merchantman",
+            "Carrack",
+            "East Indiaman"
+          ]
+        ]
+      ],
+      "OUTFITTER_CATEGORIES": [
+        [
+          "All Fittings",
+          null
+        ],
+        [
+          "Hull",
+          [
+            "hull",
+            "hull_form",
+            "hull_finish"
+          ]
+        ],
+        [
+          "Weapons",
+          [
+            "cannons",
+            "cannon_type",
+            "cannon_mount"
+          ]
+        ],
+        [
+          "Sails",
+          [
+            "rigging",
+            "sail_design",
+            "sail_type"
+          ]
+        ],
+        [
+          "Crew & Oars",
+          [
+            "rowers"
+          ]
+        ],
+        [
+          "Cargo & Handling",
+          [
+            "cargo",
+            "rudder"
+          ]
+        ],
+        [
+          "Flags & Colours",
+          [
+            "flag_design"
+          ]
+        ],
+        [
+          "Deck Appearance",
+          [
+            "visual_upgrade"
+          ]
+        ]
+      ]
+    },
+    "VOYAGE_CALENDAR": {
+      "EPOCH": [
+        1715,
+        1,
+        1,
+        6,
+        0
+      ],
+      "SIMULATION_SECONDS_PER_GAME_DAY": 60.0,
+      "MONTH_ABBREVIATIONS": [
+        "JAN",
+        "FEB",
+        "MAR",
+        "APR",
+        "MAY",
+        "JUN",
+        "JUL",
+        "AUG",
+        "SEP",
+        "OCT",
+        "NOV",
+        "DEC"
+      ]
+    },
+    "HARBOUR_GEOMETRY": {
+      "HARBOUR_BERTH_ANCHOR_DISTANCE": 245.0,
+      "HARBOUR_WATER_LENGTH": 360.0,
+      "HARBOUR_START_INLAND": -22.0,
+      "HARBOUR_BREAKWATER_WIDTH": 14.0,
+      "HARBOUR_SIDE_CLEARANCE": 78.0,
+      "HARBOUR_ENTRANCE_HALF_WIDTH": 140.0,
+      "HARBOUR_FINGER_PIER_WIDTH": 9.0,
+      "HARBOUR_FINGER_PIER_END": 174.0,
+      "PORT_BERTH_COUNT": 9,
+      "PORT_BERTH_SPACING": 78.0
+    },
+    "WORLD_GENERATION": {
+      "regional_island": {
+        "seed": 7319,
+        "seed_stride": 977,
+        "vertex_count": [
+          11,
+          17
+        ],
+        "rotation": [
+          0.0,
+          6.283185307179586
+        ],
+        "size_classes": [
+          [
+            360.0,
+            480.0,
+            245.0,
+            340.0
+          ],
+          [
+            520.0,
+            690.0,
+            330.0,
+            470.0
+          ],
+          [
+            720.0,
+            940.0,
+            440.0,
+            620.0
+          ],
+          [
+            430.0,
+            570.0,
+            285.0,
+            395.0
+          ],
+          [
+            820.0,
+            1050.0,
+            520.0,
+            720.0
+          ],
+          [
+            315.0,
+            410.0,
+            215.0,
+            295.0
+          ],
+          [
+            600.0,
+            780.0,
+            380.0,
+            535.0
+          ]
+        ],
+        "broad_coast_amplitude": 0.17,
+        "broad_coast_frequency": 2,
+        "small_bays_range": [
+          -0.15,
+          0.15
+        ],
+        "spur_amplitude": 0.07,
+        "spur_frequency": 5,
+        "cove_notch_amplitude": 0.34,
+        "cove_notch_width": 0.24,
+        "minimum_variation": 0.58,
+        "rotation_jitter": [
+          -0.35,
+          0.35
+        ],
+        "spur_index_phase": 0.7,
+        "cove_index_stride": 7
+      },
+      "megaisland": {
+        "seed": 8419,
+        "seed_stride": 187,
+        "vertex_count": [
+          22,
+          30
+        ],
+        "rotation": [
+          -0.12,
+          0.12
+        ],
+        "broad_coast_amplitude": 0.1,
+        "broad_coast_frequency": 2,
+        "bays_range": [
+          -0.09,
+          0.09
+        ],
+        "long_inlets_amplitude": 0.06,
+        "inlet_frequency": 5,
+        "cove_notch_amplitude": 0.25,
+        "cove_notch_width": 0.19,
+        "minimum_factor": 0.7,
+        "broad_coast_index_phase": 0.7,
+        "cove_index_stride": 11
+      },
+      "faction_ports": {
+        "seed": 9900,
+        "seed_stride": 137,
+        "attempts": 900,
+        "x_offset": [
+          -650.0,
+          650.0
+        ],
+        "y_offset": [
+          -500.0,
+          500.0
+        ],
+        "world_margin": 350.0,
+        "land_clearance": 520.0,
+        "port_clearance": 900.0,
+        "treasure_clearance": 420.0,
+        "harbour_length": 180.0,
+        "skip_grouped_ports": [
+          "Puerto Escondido"
+        ],
+        "island_index_offset": 100
+      },
+      "scattered_cays": {
+        "seed": 86420,
+        "attempts": 80,
+        "x_offset": [
+          -340.0,
+          340.0
+        ],
+        "y_offset": [
+          -300.0,
+          300.0
+        ],
+        "land_clearance": 360.0,
+        "port_clearance": 720.0,
+        "treasure_clearance": 340.0,
+        "shape_seed": 42137,
+        "shape_seed_stride": 613,
+        "vertex_count": [
+          7,
+          11
+        ],
+        "rotation": [
+          0.0,
+          6.283185307179586
+        ],
+        "radius_x": [
+          62.0,
+          118.0
+        ],
+        "radius_y": [
+          48.0,
+          91.0
+        ],
+        "variation": [
+          0.76,
+          1.22
+        ],
+        "variation_sine_amplitude": 0.08,
+        "variation_sine_frequency": 3
+      },
+      "regional_port_harbour_length": 190.0,
+      "treasure_tree_count": 7,
+      "regional_port_shore_inset": 6.0
+    },
+    "ISLAND_FEATURE_GENERATION": {
+      "seed": 47291,
+      "seed_stride": 1877,
+      "styles": [
+        "forest",
+        "grassland",
+        "sand",
+        "dirt",
+        "highlands",
+        "rock",
+        "cove",
+        "mixed"
+      ],
+      "style_index_multiplier": 5,
+      "small_island_threshold": 420.0,
+      "small_style_replacements": [
+        "sand",
+        "rock",
+        "grassland",
+        "forest"
+      ],
+      "small_style_restricted": [
+        "cove",
+        "highlands"
+      ],
+      "small_rock_base": "rock",
+      "mixed_base_options": [
+        "grassland",
+        "dirt",
+        "sand"
+      ],
+      "cove_base_options": [
+        "grassland",
+        "sand"
+      ],
+      "patch_types": {
+        "forest": [
+          "forest",
+          "grassland",
+          "dirt"
+        ],
+        "grassland": [
+          "grassland",
+          "forest",
+          "dirt"
+        ],
+        "sand": [
+          "sand",
+          "grassland",
+          "dirt"
+        ],
+        "dirt": [
+          "dirt",
+          "grassland",
+          "rock"
+        ],
+        "rock": [
+          "rock",
+          "dirt",
+          "grassland"
+        ],
+        "highlands": [
+          "dirt",
+          "rock",
+          "grassland",
+          "sand"
+        ],
+        "cove": [
+          "grassland",
+          "forest",
+          "sand"
+        ],
+        "mixed": [
+          "forest",
+          "grassland",
+          "sand",
+          "dirt",
+          "rock"
+        ]
+      },
+      "forest_styles": [
+        "forest",
+        "mixed",
+        "cove"
+      ],
+      "ridge_styles": [
+        "highlands",
+        "mixed",
+        "rock"
+      ],
+      "forest_center_scale": [
+        0.38,
+        0.34
+      ],
+      "forest_center_angle": [
+        -0.6,
+        0.6
+      ],
+      "small_patch_count": 4,
+      "large_patch_count": [
+        7,
+        13
+      ],
+      "small_patch_radius": [
+        55.0,
+        115.0
+      ],
+      "large_patch_radius": [
+        100.0,
+        250.0
+      ],
+      "patch_y_radius_ratio": [
+        0.48,
+        0.9
+      ],
+      "patch_rotation": [
+        -0.8,
+        0.8
+      ],
+      "inside_setback": 28.0,
+      "inside_attempts": 240,
+      "small_forest_tree_count": [
+        9,
+        18
+      ],
+      "large_forest_tree_count": [
+        16,
+        32
+      ],
+      "tree_scale": [
+        0.75,
+        1.3
+      ],
+      "small_ridge_count": 2,
+      "large_ridge_count": [
+        3,
+        6
+      ],
+      "ridge_min_length": 100.0,
+      "ridge_bend": [
+        -0.17,
+        0.17
+      ],
+      "ridge_steps": 9,
+      "ridge_scale": [
+        0.75,
+        1.25
+      ],
+      "small_cliff_count": 2,
+      "large_cliff_count": [
+        3,
+        6
+      ],
+      "cliff_height": [
+        24.0,
+        58.0
+      ],
+      "cave_chance": 0.55,
+      "small_beach_count": 2,
+      "large_beach_count": [
+        3,
+        7
+      ],
+      "beach_width": [
+        28.0,
+        76.0
+      ],
+      "boundary_fraction": [
+        0.08,
+        0.92
+      ],
+      "base_patch_weight": 4,
+      "other_patch_weight": 2,
+      "style_non_small_rock_replacement": "highlands",
+      "highlands_base": "dirt",
+      "other_base_rule": "style",
+      "forest_style_defaults": [
+        "forest",
+        "mixed",
+        "cove"
+      ],
+      "default_inside_point_average": true,
+      "small_patch_type_weights": true,
+      "inside_default_setback": 38.0,
+      "patch_inside_setback": 28.0
+    },
+    "REGION_MAP_LABELS": {
+      "OLD CARIBBEAN": "Old Caribbean",
+      "Windward Reach": "Windward Reach",
+      "Leeward Expanse": "Leeward Expanse",
+      "Spanish Main": "Spanish Main",
+      "Outer Antilles": "Outer Antilles",
+      "The Far Shoals": "The Far Shoals"
+    },
+    "DEFAULT_WORLD_REGION": "Old Caribbean",
+    "REGION_MAP_LABEL_DATA": [
+      {
+        "label": "OLD CARIBBEAN",
+        "region": "Old Caribbean",
+        "fallback": [
+          1450,
+          1850
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      },
+      {
+        "label": "WINDWARD REACH",
+        "region": "Windward Reach",
+        "fallback": null,
+        "offset": [
+          0,
+          -360
+        ]
+      },
+      {
+        "label": "LEEWARD EXPANSE",
+        "region": "Leeward Expanse",
+        "fallback": null,
+        "offset": [
+          250,
+          150
+        ]
+      },
+      {
+        "label": "SPANISH MAIN",
+        "region": "Spanish Main",
+        "fallback": null,
+        "offset": [
+          0,
+          -300
+        ]
+      },
+      {
+        "label": "OUTER ANTILLES",
+        "region": "Outer Antilles",
+        "fallback": null,
+        "offset": [
+          180,
+          170
+        ]
+      },
+      {
+        "label": "THE FAR SHOALS",
+        "region": "The Far Shoals",
+        "fallback": null,
+        "offset": [
+          0,
+          0
+        ]
+      }
+    ],
+    "STARTING_TUTORIAL_JOURNAL": "Your first voyage begins at Port Royal. Captain Elias Ward has stopped for a word and may have a small passage for you; talk with him using Q while docked.",
+    "ECONOMY_SETTINGS": {
+      "DAY_JOB_BOARD_MIN_SIZE": 2,
+      "DAY_JOB_BOARD_MAX_SIZE": 9,
+      "TRADE_QUANTITY_OPTIONS": [
+        1,
+        5,
+        "MAX"
+      ],
+      "MARKET_TICK_SECONDS": 75.0
+    },
+    "DEFAULT_SHIP_CLASS": "Sloop",
+    "SHIP_NAME_FALLBACK_PREFIX": "Horizon",
+    "SHIP_CLASS_GROUPS": {
+      "small_hulls": [
+        "Launch",
+        "Cutter",
+        "Sloop",
+        "Yawl",
+        "Xebec",
+        "Schooner",
+        "Brigantine"
+      ]
+    },
+    "SHIP_SPAWN_POOLS": {
+      "pirate_patrol": [
+        "Cutter",
+        "Sloop",
+        "Xebec",
+        "Schooner",
+        "Brigantine",
+        "Brig",
+        "Corvette"
+      ],
+      "day_job_bounty": [
+        "Cutter",
+        "Sloop",
+        "Schooner",
+        "Brigantine"
+      ],
+      "mission_enemy": [
+        "Cutter",
+        "Sloop",
+        "Xebec",
+        "Schooner",
+        "Brigantine",
+        "Brig",
+        "Corvette",
+        "Frigate"
+      ]
+    },
+    "MISSION_SUPPORT_CONFIG": {
+      "event_default_ship_types": [
+        "Schooner",
+        "Brigantine",
+        "Brig",
+        "Corvette",
+        "Frigate",
+        "Ship of the Line"
+      ],
+      "event_fallback_ship_types": [
+        "Schooner",
+        "Brigantine",
+        "Brig"
+      ],
+      "main_campaign_reward_tiers": [
+        {
+          "reward_below": 800,
+          "minimum_count": 2,
+          "maximum_count": 3,
+          "target_count_bonus": 0,
+          "ship_types": [
+            "Brigantine",
+            "Schooner",
+            "Brig"
+          ]
+        },
+        {
+          "reward_below": 1200,
+          "minimum_count": 3,
+          "maximum_count": 4,
+          "target_count_bonus": 0,
+          "ship_types": [
+            "Brig",
+            "Brigantine",
+            "Corvette",
+            "Schooner"
+          ]
+        },
+        {
+          "reward_below": 1600,
+          "minimum_count": 3,
+          "maximum_count": 5,
+          "target_count_bonus": 0,
+          "ship_types": [
+            "Corvette",
+            "Brig",
+            "Frigate",
+            "Brigantine",
+            "Schooner"
+          ]
+        },
+        {
+          "reward_below": null,
+          "minimum_count": 3,
+          "maximum_count": 6,
+          "target_count_bonus": 1,
+          "ship_types": [
+            "Frigate",
+            "Corvette",
+            "Brig",
+            "Brigantine",
+            "Schooner",
+            "Corvette"
+          ]
+        }
+      ]
+    },
+    "FACTION_SETTINGS": {
+      "DEFAULT_FACTION": "Independent",
+      "PIRATE_FACTION": "Pirate Brotherhood",
+      "NAVAL_FACTIONS": [
+        "British Crown",
+        "Spanish Crown",
+        "French Crown"
+      ],
+      "TRADE_FACTIONS": [
+        "British Crown",
+        "Spanish Crown",
+        "French Crown",
+        "Merchant League"
+      ],
+      "CIVILIAN_FACTIONS": [
+        "Merchant League",
+        "Independent"
+      ],
+      "CONTRABAND_RESTRICTED_FACTIONS": [
+        "British Crown",
+        "Spanish Crown",
+        "French Crown"
+      ],
+      "INITIAL_RELATIONS": {
+        "British Crown": 5,
+        "Spanish Crown": 0,
+        "French Crown": 0,
+        "Merchant League": 8,
+        "Pirate Brotherhood": -5,
+        "Independent": 12
+      },
+      "NPC_ROLE_FACTIONS": {
+        "naval patrol": "British Crown",
+        "merchant": "Merchant League",
+        "fishing": "Independent",
+        "mail packet": "Independent",
+        "whaler": "Merchant League"
+      },
+      "NPC_ROLE_DISPLAY_NAMES": {
+        "naval patrol": "Royal Navy",
+        "merchant": "Merchant Fleet",
+        "pirate": "Pirate Brotherhood"
+      },
+      "PIRATE_SINK_RELATION_GAINS": [
+        [
+          "British Crown",
+          2
+        ],
+        [
+          "Spanish Crown",
+          2
+        ],
+        [
+          "French Crown",
+          2
+        ],
+        [
+          "Merchant League",
+          3
+        ],
+        [
+          "Independent",
+          1
+        ]
+      ],
+      "SMUGGLING_INSPECTION_CHANCES": {
+        "pirate": 0.06,
+        "naval": 0.3,
+        "default": 0.18
+      }
+    },
+    "TRAFFIC_FACTION_WEIGHTS": {
+      "naval patrol": [
+        [
+          "British Crown",
+          48
+        ],
+        [
+          "Spanish Crown",
+          32
+        ],
+        [
+          "French Crown",
+          20
+        ]
+      ],
+      "merchant": [
+        [
+          "Merchant League",
+          58
+        ],
+        [
+          "Independent",
+          20
+        ],
+        [
+          "British Crown",
+          8
+        ],
+        [
+          "Spanish Crown",
+          8
+        ],
+        [
+          "French Crown",
+          6
+        ]
+      ],
+      "fishing": [
+        [
+          "Independent",
+          85
+        ],
+        [
+          "Merchant League",
+          15
+        ]
+      ],
+      "mail packet": [
+        [
+          "British Crown",
+          30
+        ],
+        [
+          "Spanish Crown",
+          20
+        ],
+        [
+          "French Crown",
+          20
+        ],
+        [
+          "Merchant League",
+          20
+        ],
+        [
+          "Independent",
+          10
+        ]
+      ],
+      "whaler": [
+        [
+          "Merchant League",
+          50
+        ],
+        [
+          "Independent",
+          50
+        ]
+      ]
+    },
+    "FACTION_VISUALS": {
+      "HARBOUR_WOOD": {
+        "British Crown": [
+          [
+            48,
+            32,
+            21
+          ],
+          [
+            111,
+            69,
+            38
+          ],
+          [
+            176,
+            128,
+            74
+          ]
+        ],
+        "Spanish Crown": [
+          [
+            50,
+            32,
+            19
+          ],
+          [
+            121,
+            73,
+            38
+          ],
+          [
+            190,
+            137,
+            75
+          ]
+        ],
+        "French Crown": [
+          [
+            48,
+            34,
+            24
+          ],
+          [
+            116,
+            78,
+            48
+          ],
+          [
+            179,
+            135,
+            83
+          ]
+        ],
+        "Merchant League": [
+          [
+            47,
+            30,
+            19
+          ],
+          [
+            126,
+            79,
+            40
+          ],
+          [
+            196,
+            143,
+            77
+          ]
+        ],
+        "Pirate Brotherhood": [
+          [
+            36,
+            26,
+            19
+          ],
+          [
+            91,
+            56,
+            34
+          ],
+          [
+            150,
+            101,
+            57
+          ]
+        ],
+        "Independent": [
+          [
+            46,
+            32,
+            22
+          ],
+          [
+            112,
+            72,
+            42
+          ],
+          [
+            173,
+            125,
+            72
+          ]
+        ]
+      },
+      "FLAG_PALETTES": {
+        "pirate": [
+          [
+            24,
+            22,
+            20
+          ],
+          [
+            235,
+            226,
+            196
+          ],
+          "crossbones"
+        ],
+        "Pirate Brotherhood": [
+          [
+            24,
+            22,
+            20
+          ],
+          [
+            235,
+            226,
+            196
+          ],
+          "crossbones"
+        ],
+        "allied": [
+          [
+            225,
+            218,
+            183
+          ],
+          [
+            55,
+            82,
+            71
+          ],
+          "anchor"
+        ],
+        "naval patrol": [
+          [
+            53,
+            87,
+            126
+          ],
+          [
+            239,
+            231,
+            206
+          ],
+          "stripe"
+        ],
+        "British Crown": [
+          [
+            45,
+            74,
+            120
+          ],
+          [
+            238,
+            226,
+            197
+          ],
+          "cross"
+        ],
+        "Spanish Crown": [
+          [
+            176,
+            48,
+            39
+          ],
+          [
+            241,
+            202,
+            94
+          ],
+          "stripe"
+        ],
+        "French Crown": [
+          [
+            63,
+            98,
+            157
+          ],
+          [
+            239,
+            231,
+            216
+          ],
+          "diamond"
+        ],
+        "Merchant League": [
+          [
+            156,
+            119,
+            49
+          ],
+          [
+            244,
+            222,
+            150
+          ],
+          "anchor"
+        ],
+        "Independent": [
+          [
+            57,
+            119,
+            91
+          ],
+          [
+            231,
+            224,
+            191
+          ],
+          "star"
+        ],
+        "merchant": [
+          [
+            173,
+            139,
+            74
+          ],
+          [
+            246,
+            225,
+            177
+          ],
+          "anchor"
+        ],
+        "fishing": [
+          [
+            100,
+            123,
+            91
+          ],
+          [
+            230,
+            220,
+            185
+          ],
+          "stripe"
+        ],
+        "mail packet": [
+          [
+            158,
+            62,
+            49
+          ],
+          [
+            245,
+            227,
+            199
+          ],
+          "cross"
+        ],
+        "whaler": [
+          [
+            100,
+            100,
+            91
+          ],
+          [
+            224,
+            218,
+            195
+          ],
+          "diamond"
+        ],
+        "default": [
+          [
+            100,
+            100,
+            91
+          ],
+          [
+            235,
+            226,
+            196
+          ],
+          "stripe"
+        ]
+      },
+      "SHIP_PALETTES": {
+        "merchant": [
+          [
+            126,
+            83,
+            43
+          ],
+          [
+            218,
+            180,
+            112
+          ],
+          [
+            222,
+            211,
+            176
+          ]
+        ],
+        "Merchant League": [
+          [
+            126,
+            83,
+            43
+          ],
+          [
+            218,
+            180,
+            112
+          ],
+          [
+            222,
+            211,
+            176
+          ]
+        ],
+        "fishing": [
+          [
+            67,
+            91,
+            72
+          ],
+          [
+            190,
+            172,
+            119
+          ],
+          [
+            202,
+            191,
+            153
+          ]
+        ],
+        "Independent": [
+          [
+            67,
+            91,
+            72
+          ],
+          [
+            190,
+            172,
+            119
+          ],
+          [
+            202,
+            191,
+            153
+          ]
+        ],
+        "naval patrol": [
+          [
+            39,
+            60,
+            86
+          ],
+          [
+            206,
+            194,
+            151
+          ],
+          [
+            224,
+            224,
+            209
+          ]
+        ],
+        "British Crown": [
+          [
+            39,
+            60,
+            86
+          ],
+          [
+            206,
+            194,
+            151
+          ],
+          [
+            224,
+            224,
+            209
+          ]
+        ],
+        "Spanish Crown": [
+          [
+            111,
+            42,
+            37
+          ],
+          [
+            215,
+            174,
+            87
+          ],
+          [
+            231,
+            217,
+            182
+          ]
+        ],
+        "French Crown": [
+          [
+            55,
+            76,
+            105
+          ],
+          [
+            198,
+            195,
+            175
+          ],
+          [
+            224,
+            224,
+            214
+          ]
+        ],
+        "Pirate Brotherhood": [
+          [
+            54,
+            34,
+            31
+          ],
+          [
+            156,
+            83,
+            61
+          ],
+          [
+            185,
+            174,
+            144
+          ]
+        ],
+        "mail packet": [
+          [
+            107,
+            64,
+            54
+          ],
+          [
+            218,
+            190,
+            143
+          ],
+          [
+            220,
+            222,
+            200
+          ]
+        ],
+        "whaler": [
+          [
+            73,
+            73,
+            61
+          ],
+          [
+            180,
+            161,
+            123
+          ],
+          [
+            170,
+            181,
+            169
+          ]
+        ],
+        "default": [
+          [
+            69,
+            39,
+            34
+          ],
+          [
+            165,
+            92,
+            65
+          ],
+          [
+            201,
+            188,
+            158
+          ]
+        ],
+        "allied": [
+          [
+            42,
+            80,
+            69
+          ],
+          [
+            179,
+            190,
+            135
+          ],
+          [
+            191,
+            220,
+            202
+          ]
+        ]
+      }
+    },
+    "SHIP_QUALITY_CONFIG": {
+      "NPC_TO_PLAYER_DAMAGE_SCALE": 11.0,
+      "QUALITY_LIMITS": {
+        "weapons": [
+          0.88,
+          1.14
+        ],
+        "powder": [
+          0.9,
+          1.12
+        ],
+        "crew": [
+          0.88,
+          1.14
+        ],
+        "aim": [
+          0.86,
+          1.14
+        ],
+        "hull": [
+          0.92,
+          1.1
+        ],
+        "maintenance": [
+          0.89,
+          1.12
+        ]
+      },
+      "QUALITY_SPREADS": {
+        "weapons": 0.055,
+        "powder": 0.035,
+        "crew": 0.055,
+        "aim": 0.065,
+        "hull": 0.035,
+        "maintenance": 0.05
+      },
+      "QUALITY_CANNON_LOADOUTS": {
+        "naval": [
+          [
+            "Standard Culverins",
+            25
+          ],
+          [
+            "Long Nines",
+            30
+          ],
+          [
+            "Demi-cannons",
+            25
+          ],
+          [
+            "Carronades",
+            16
+          ],
+          [
+            "Swivel Guns",
+            4
+          ]
+        ],
+        "merchant": [
+          [
+            "Standard Culverins",
+            45
+          ],
+          [
+            "Long Nines",
+            12
+          ],
+          [
+            "Demi-cannons",
+            8
+          ],
+          [
+            "Carronades",
+            15
+          ],
+          [
+            "Swivel Guns",
+            20
+          ]
+        ],
+        "small_hull": [
+          [
+            "Standard Culverins",
+            30
+          ],
+          [
+            "Long Nines",
+            8
+          ],
+          [
+            "Demi-cannons",
+            8
+          ],
+          [
+            "Carronades",
+            32
+          ],
+          [
+            "Swivel Guns",
+            22
+          ]
+        ],
+        "large_hull": [
+          [
+            "Standard Culverins",
+            30
+          ],
+          [
+            "Long Nines",
+            22
+          ],
+          [
+            "Demi-cannons",
+            22
+          ],
+          [
+            "Carronades",
+            20
+          ],
+          [
+            "Swivel Guns",
+            6
+          ]
+        ]
+      },
+      "QUALITY_FACTION_GROUPS": {
+        "naval": [
+          "naval patrol",
+          "navy",
+          "British Crown",
+          "Spanish Crown",
+          "French Crown"
+        ],
+        "merchant": [
+          "merchant",
+          "Merchant League",
+          "Independent",
+          "mail packet",
+          "whaler",
+          "fishing"
+        ]
+      },
+      "DAMAGE_QUALITY_MULTIPLIER_LIMITS": [
+        0.82,
+        1.2
+      ],
+      "RELOAD_QUALITY_MULTIPLIER_LIMITS": [
+        0.8,
+        1.24
+      ],
+      "AIM_QUALITY_MULTIPLIER_LIMITS": [
+        0.84,
+        1.16
+      ]
+    },
+    "TRADE_GOODS_RULES": {
+      "port_name_region_production": [
+        {
+          "tokens": [
+            "sugar",
+            "cane",
+            "hook"
+          ],
+          "regions": [
+            "windward"
+          ],
+          "goods": [
+            "sugar",
+            "rum"
+          ]
+        },
+        {
+          "tokens": [
+            "havana",
+            "esperanza",
+            "isabela",
+            "aurelio",
+            "escondido"
+          ],
+          "regions": [
+            "spanish"
+          ],
+          "goods": [
+            "silver",
+            "cocoa",
+            "tobacco"
+          ]
+        },
+        {
+          "tokens": [
+            "pelican",
+            "fisher",
+            "rest",
+            "brigid",
+            "lark"
+          ],
+          "goods": [
+            "fish"
+          ]
+        },
+        {
+          "tokens": [
+            "lune",
+            "azure",
+            "compagnie"
+          ],
+          "goods": [
+            "canvas",
+            "coffee",
+            "spices"
+          ]
+        },
+        {
+          "tokens": [
+            "wrecker",
+            "gallows",
+            "black flag",
+            "tortuga"
+          ],
+          "goods": [
+            "contraband",
+            "gunpowder"
+          ]
+        },
+        {
+          "tokens": [
+            "timber",
+            "reach",
+            "haven",
+            "sound"
+          ],
+          "goods": [
+            "timber",
+            "rope"
+          ]
+        }
+      ]
+    },
+    "TRAFFIC_ROLE_SELECTION": {
+      "default_weights": [
+        42,
+        23,
+        14,
+        15,
+        6
+      ],
+      "maximum_ships": 44,
+      "fixed_role_weights": [
+        23,
+        14,
+        15,
+        6
+      ],
+      "merchant_weight_minimum": 16,
+      "merchant_weight_maximum": 58,
+      "merchant_weight_base": 37,
+      "merchant_prosperity_factor": 0.34,
+      "merchant_shortage_factor": 0.12
+    },
+    "SETTLEMENT_GENERATION": {
+      "polygon_area_epsilon": 0.001,
+      "ellipse": {
+        "default_irregularity": 0.12,
+        "wave_frequency": 3.0,
+        "random_jitter_scale": 0.35
+      },
+      "road_curve": {
+        "bend_cap": 52.0,
+        "bend_distance_ratio": 0.12,
+        "reductions": [
+          1.0,
+          0.65,
+          0.35,
+          0.0
+        ],
+        "control_points": [
+          0.31,
+          0.69
+        ],
+        "random_bend_scale": 0.65
+      },
+      "building_kind_chances": {
+        "warehouse_layout_warehouse": 0.31,
+        "shop": 0.12,
+        "tavern": 0.19
+      },
+      "road_candidate": {
+        "along_range": [
+          0.12,
+          0.88
+        ],
+        "offset_range": [
+          62.0,
+          150.0
+        ],
+        "side_options": [
+          -1.0,
+          1.0
+        ]
+      },
+      "town_center_search": {
+        "minimum_step": 180.0,
+        "radius_step": 0.34,
+        "maximum_rings": 8,
+        "spacing_margin": 48.0
+      },
+      "ports": {
+        "default_seed": 71931,
+        "port_seed_stride": 7919,
+        "island_seed_stride": 131,
+        "island_share_base": 1.25,
+        "variation_range": [
+          0.91,
+          1.09
+        ],
+        "town_scale_limits": [
+          1.08,
+          1.82
+        ],
+        "town_scale_factor": 1.34,
+        "span_limits": [
+          390.0,
+          1120.0
+        ],
+        "span_scale": 0.72,
+        "depth_limits": [
+          350.0,
+          940.0
+        ],
+        "depth_scale": 0.64,
+        "inset_max_fraction": 0.68,
+        "inset_minimum": 250.0,
+        "inset_depth_fraction": 0.46,
+        "coastal_setback_limits": [
+          46.0,
+          96.0
+        ],
+        "coastal_setback_scale": 0.07,
+        "town_radius_scale": 0.51,
+        "road_shore_offset": 14.0,
+        "road_width_factor": 0.72,
+        "plaza_radius_limits": [
+          68.0,
+          54.0
+        ],
+        "plaza_scale_factors": [
+          0.11,
+          0.095
+        ],
+        "plaza_vertex_count": 9,
+        "plaza_irregularity": 0.09,
+        "building_count_multiplier": 1.16,
+        "attempts_per_building": 150,
+        "plaza_exclusion_margin": 38.0,
+        "large_building_kinds": [
+          "warehouse",
+          "church",
+          "fort"
+        ],
+        "large_building_length": [
+          67.0,
+          98.0
+        ],
+        "large_building_width": [
+          43.0,
+          65.0
+        ],
+        "public_building_kinds": [
+          "shop",
+          "tavern",
+          "market"
+        ],
+        "public_building_length": [
+          43.0,
+          66.0
+        ],
+        "public_building_width": [
+          31.0,
+          47.0
+        ],
+        "small_building_chance": 0.22,
+        "small_building_length": [
+          25.0,
+          35.0
+        ],
+        "small_building_width": [
+          19.0,
+          27.0
+        ],
+        "very_large_building_chance": 0.88,
+        "very_large_building_length": [
+          55.0,
+          68.0
+        ],
+        "very_large_building_width": [
+          38.0,
+          48.0
+        ],
+        "medium_building_length": [
+          34.0,
+          48.0
+        ],
+        "medium_building_width": [
+          25.0,
+          35.0
+        ],
+        "building_rotation_variance": 0.28,
+        "building_separation_margin": 9.0,
+        "large_size_class_threshold": 62.0,
+        "small_size_class_threshold": 38.0,
+        "town_wall_radius_scale": 0.51,
+        "town_wall_vertex_count": 13,
+        "town_wall_irregularity": 0.16
+      }
+    },
+    "REEF_GENERATION": {
+      "polygon_vertex_count": 14,
+      "polygon_base_irregularity": 0.1,
+      "polygon_wave_frequency": 3.0,
+      "polygon_seed_phase_scale": 0.017,
+      "polygon_random_irregularity": 0.055,
+      "random_seed": 5272026,
+      "coast_clearance_margin": 58.0,
+      "port_clearance_margin": 330.0,
+      "reef_separation_margin": 100.0,
+      "anchor_attempt_limit": 260,
+      "anchor_spread_base": 90.0,
+      "anchor_spread_attempt_scale": 4.0,
+      "anchor_y_spread_scale": 0.72,
+      "anchor_world_edge_margin": 260.0,
+      "anchor_rotation_range": 0.42,
+      "anchor_polygon_seed_base": 1800,
+      "anchor_polygon_seed_stride": 91,
+      "shoreline_outline_clearance": 36.0,
+      "anchor_port_outline_clearance": 260.0,
+      "filler_attempt_limit": 2400,
+      "filler_world_edge_margin": 700.0,
+      "filler_rotation_range": 0.5,
+      "filler_polygon_seed_base": 90000,
+      "filler_port_clearance_margin": 330.0
+    }
   }
 }

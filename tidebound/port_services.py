@@ -1,87 +1,25 @@
 import hashlib
 
+from .world_data import PORT_SERVICE_CONFIG, PORT_SERVICE_DATA, FACTION_SETTINGS
 
-PORT_SERVICE_KEYS = (
-    "trade",
-    "job_board",
-    "special_jobs",
-    "shipyard",
-    "outfitter",
-    "repairs",
-)
 
-PORT_SERVICE_LABELS = {
-    "trade": "Trade market",
-    "job_board": "Job board",
-    "special_jobs": "Special commissions",
-    "shipyard": "Shipyard",
-    "outfitter": "Outfitter",
-    "repairs": "Repairs",
-}
-
-PORT_SERVICE_PROSPERITY_MINIMUMS = {
-    "trade": 10.0,
-    "job_board": 18.0,
-    "special_jobs": 32.0,
-    "shipyard": 12.0,
-    "outfitter": 18.0,
-    "repairs": 12.0,
-}
-
-FACTION_SERVICE_RATES = {
-    "British Crown": {
-        "trade": 0.93, "job_board": 0.96, "special_jobs": 0.64,
-        "shipyard": 0.76, "outfitter": 0.79, "repairs": 0.92,
-    },
-    "Spanish Crown": {
-        "trade": 0.91, "job_board": 0.95, "special_jobs": 0.60,
-        "shipyard": 0.73, "outfitter": 0.75, "repairs": 0.90,
-    },
-    "French Crown": {
-        "trade": 0.92, "job_board": 0.95, "special_jobs": 0.62,
-        "shipyard": 0.72, "outfitter": 0.77, "repairs": 0.89,
-    },
-    "Merchant League": {
-        "trade": 0.98, "job_board": 0.97, "special_jobs": 0.48,
-        "shipyard": 0.58, "outfitter": 0.71, "repairs": 0.83,
-    },
-    "Pirate Brotherhood": {
-        "trade": 0.82, "job_board": 0.89, "special_jobs": 0.73,
-        "shipyard": 0.61, "outfitter": 0.72, "repairs": 0.67,
-    },
-    "Independent": {
-        "trade": 0.84, "job_board": 0.91, "special_jobs": 0.40,
-        "shipyard": 0.43, "outfitter": 0.50, "repairs": 0.62,
-    },
-}
-
-SHIPYARD_STOCK_TIERS = (
-    (0, ("Launch",)),
-    (1, ("Cutter", "Yawl", "Sloop")),
-    (2, ("Schooner", "Xebec", "Brigantine")),
-    (3, ("Brig", "Corvette", "Barque", "Merchantman")),
-    (4, ("Carrack", "Galleon", "East Indiaman", "Frigate")),
-    (5, ("Ship of the Line",)),
-)
-
-SHIPYARD_TIER_PROSPERITY = (0.0, 20.0, 38.0, 52.0, 68.0, 82.0)
-SHIPYARD_TIER_CHANCES = (1.0, 0.98, 0.80, 0.66, 0.43, 0.38)
-
+PORT_SERVICE_KEYS = tuple(PORT_SERVICE_CONFIG["PORT_SERVICE_KEYS"])
+PORT_SERVICE_LABELS = dict(PORT_SERVICE_CONFIG["PORT_SERVICE_LABELS"])
+PORT_SERVICE_PROSPERITY_MINIMUMS = dict(PORT_SERVICE_CONFIG["PORT_SERVICE_PROSPERITY_MINIMUMS"])
+FACTION_SERVICE_RATES = PORT_SERVICE_CONFIG["FACTION_SERVICE_RATES"]
+SHIPYARD_STOCK_TIERS = tuple((int(tier), tuple(ships)) for tier, ships in PORT_SERVICE_CONFIG["SHIPYARD_STOCK_TIERS"])
+SHIPYARD_TIER_PROSPERITY = tuple(PORT_SERVICE_CONFIG["SHIPYARD_TIER_PROSPERITY"])
+SHIPYARD_TIER_CHANCES = tuple(PORT_SERVICE_CONFIG["SHIPYARD_TIER_CHANCES"])
 SHIPYARD_FACTION_RESTRICTIONS = {
-    "Merchant League": {"Frigate", "Ship of the Line"},
-    "Pirate Brotherhood": {"Ship of the Line"},
-    "Independent": {"Frigate", "Ship of the Line"},
+    faction: set(ships) for faction, ships in PORT_SERVICE_CONFIG["SHIPYARD_FACTION_RESTRICTIONS"].items()
 }
-
-OUTFITTER_CATEGORY_PROSPERITY = {
-    "Hull": 0.0,
-    "Sails": 0.0,
-    "Cargo & Handling": 0.0,
-    "Weapons": 34.0,
-    "Crew & Oars": 42.0,
-    "Flags & Colours": 58.0,
-    "Deck Appearance": 66.0,
-}
+OUTFITTER_CATEGORY_PROSPERITY = dict(PORT_SERVICE_CONFIG["OUTFITTER_CATEGORY_PROSPERITY"])
+DEFAULT_PROSPERITY_RANGES = PORT_SERVICE_CONFIG["DEFAULT_PROSPERITY_RANGES"]
+PORT_ROYAL_NAME = PORT_SERVICE_CONFIG["PORT_ROYAL_NAME"]
+DERELICT_NAME_TOKENS = tuple(PORT_SERVICE_CONFIG["DERELICT_NAME_TOKENS"])
+SHIPYARD_TIER_5_FACTIONS = set(PORT_SERVICE_CONFIG["SHIPYARD_TIER_5_FACTIONS"])
+OUTFITTER_OPPORTUNITIES = PORT_SERVICE_CONFIG["OUTFITTER_OPPORTUNITIES"]
+OUTFITTER_FLAGS_FACTIONS = set(PORT_SERVICE_CONFIG["OUTFITTER_FLAGS_FACTIONS"])
 
 
 def stable_roll(*parts):
@@ -90,31 +28,36 @@ def stable_roll(*parts):
     return int.from_bytes(digest, "big") / 4294967295.0
 
 
+def _port_profile(port_name, faction):
+    profile = PORT_SERVICE_DATA.get(port_name)
+    if isinstance(profile, dict) and profile.get("faction") == faction:
+        return profile
+    return None
+
+
 def default_local_prosperity(port_name, faction):
+    profile = _port_profile(port_name, faction)
+    if profile is not None:
+        return float(profile["prosperity"])
     lowered = port_name.lower()
-    if any(token in lowered for token in ("abandoned", "derelict", "ruined", "forsaken")):
+    if any(token in lowered for token in DERELICT_NAME_TOKENS):
         return 0.0
-    ranges = {
-        "British Crown": (42.0, 88.0),
-        "Spanish Crown": (36.0, 84.0),
-        "French Crown": (38.0, 84.0),
-        "Merchant League": (48.0, 94.0),
-        "Pirate Brotherhood": (24.0, 78.0),
-        "Independent": (16.0, 80.0),
-    }
-    if port_name == "Port Royal":
+    if port_name == PORT_ROYAL_NAME:
         return 100.0
-    low, high = ranges.get(faction, ranges["Independent"])
+    low, high = DEFAULT_PROSPERITY_RANGES.get(faction, DEFAULT_PROSPERITY_RANGES[FACTION_SETTINGS["DEFAULT_FACTION"]])
     return round(low + stable_roll(port_name, faction, "prosperity") * (high - low), 1)
 
 
 def default_service_profile(port_name, faction, prosperity):
-    if port_name == "Port Royal":
+    profile = _port_profile(port_name, faction)
+    if profile is not None:
+        return normalise_services(profile["services"])
+    if port_name == PORT_ROYAL_NAME:
         return {service: True for service in PORT_SERVICE_KEYS}
     lowered = port_name.lower()
-    if any(token in lowered for token in ("abandoned", "derelict", "ruined", "forsaken")):
+    if any(token in lowered for token in DERELICT_NAME_TOKENS):
         return {service: False for service in PORT_SERVICE_KEYS}
-    rates = FACTION_SERVICE_RATES.get(faction, FACTION_SERVICE_RATES["Independent"])
+    rates = FACTION_SERVICE_RATES.get(faction, FACTION_SERVICE_RATES[FACTION_SETTINGS["DEFAULT_FACTION"]])
     prosperity_factor = 0.84 + max(0.0, min(100.0, float(prosperity))) * 0.0016
     result = {}
     for service in PORT_SERVICE_KEYS:
@@ -154,7 +97,7 @@ def normalise_ship_stock(values, faction):
         if any(ship in requested for ship in ships[1]):
             highest_tier = max(highest_tier, tier)
     if highest_tier < 0:
-        return ["Launch"]
+        return [SHIPYARD_STOCK_TIERS[0][1][0]]
     result = []
     for tier, (_, ships) in enumerate(SHIPYARD_STOCK_TIERS):
         if tier > highest_tier:
@@ -165,12 +108,15 @@ def normalise_ship_stock(values, faction):
 
 def shipyard_stock_for(port_name, faction, prosperity):
     prosperity = max(0.0, min(100.0, float(prosperity)))
+    profile = _port_profile(port_name, faction)
+    if profile is not None and abs(float(profile["prosperity"]) - prosperity) < 0.05:
+        return list(profile["ship_stock"])
     highest_tier = 0
     for tier in range(1, len(SHIPYARD_STOCK_TIERS)):
         if prosperity < SHIPYARD_TIER_PROSPERITY[tier]:
             break
         chance = SHIPYARD_TIER_CHANCES[tier]
-        if tier == 5 and faction not in {"British Crown", "Spanish Crown", "French Crown"}:
+        if tier == 5 and faction not in SHIPYARD_TIER_5_FACTIONS:
             break
         if stable_roll(port_name, faction, f"shipyard-tier-{tier}") < chance:
             highest_tier = tier
@@ -182,23 +128,21 @@ def shipyard_stock_for(port_name, faction, prosperity):
         if tier > highest_tier:
             break
         result.extend(ship for ship in ships if ship not in restrictions)
-    return result or ["Launch"]
+    return result or [SHIPYARD_STOCK_TIERS[0][1][0]]
 
 
 def outfitter_categories_for(port_name, faction, prosperity):
     prosperity = max(0.0, min(100.0, float(prosperity)))
-    if port_name == "Port Royal":
+    profile = _port_profile(port_name, faction)
+    if profile is not None and abs(float(profile["prosperity"]) - prosperity) < 0.05:
+        return list(profile["outfitter_categories"])
+    if port_name == PORT_ROYAL_NAME:
         return ["Hull", "Weapons", "Sails", "Crew & Oars", "Cargo & Handling", "Flags & Colours", "Deck Appearance"]
     categories = ["Hull", "Sails", "Cargo & Handling"]
-    opportunities = {
-        "Weapons": 0.92 if faction in {"British Crown", "Spanish Crown", "French Crown", "Pirate Brotherhood"} else 0.58,
-        "Crew & Oars": 0.78,
-        "Flags & Colours": 0.82 if faction in {"British Crown", "Spanish Crown", "French Crown", "Merchant League"} else 0.30,
-        "Deck Appearance": 0.70,
-    }
-    for category, chance in opportunities.items():
+    for category, opportunity in OUTFITTER_OPPORTUNITIES.items():
         if prosperity < OUTFITTER_CATEGORY_PROSPERITY[category]:
             continue
+        chance = opportunity["favoured_chance"] if faction in opportunity.get("favoured", ()) else opportunity["default"]
         if stable_roll(port_name, faction, f"outfitter-{category}") < chance:
             categories.append(category)
     return categories
@@ -206,14 +150,13 @@ def outfitter_categories_for(port_name, faction, prosperity):
 
 def filter_outfitter_categories(categories, faction, prosperity):
     prosperity = max(0.0, min(100.0, float(prosperity)))
-    restricted_factions = {"Pirate Brotherhood", "British Crown", "Spanish Crown", "French Crown", "Merchant League"}
     result = []
     for category in categories:
         if category not in OUTFITTER_CATEGORY_PROSPERITY:
             continue
         if prosperity < OUTFITTER_CATEGORY_PROSPERITY[category]:
             continue
-        if category == "Flags & Colours" and faction not in restricted_factions:
+        if category == "Flags & Colours" and faction not in OUTFITTER_FLAGS_FACTIONS:
             continue
         result.append(category)
     return result

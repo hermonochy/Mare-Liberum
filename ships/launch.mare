@@ -1,0 +1,45 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Launch",
+  "stats": {
+    "cost": 260,
+    "hull": 70,
+    "speed": 200.0,
+    "turn": 1.34,
+    "guns": 1,
+    "max_cannons": 2,
+    "reload": 1.05,
+    "oar_power": 31.0,
+    "rowers": 8,
+    "rower_capacity": 8,
+    "crew": 8,
+    "cargo": 20.0,
+    "length": 78,
+    "beam": 28,
+    "hull_profile": [
+      0.16,
+      0.34,
+      0.43,
+      0.32,
+      0.11
+    ],
+    "collision_radius": 42.0,
+    "rig": "gaff",
+    "masts": [
+      0.66
+    ],
+    "sail_span": 22,
+    "outfitting": [
+      "hull",
+      "rigging",
+      "rudder"
+    ],
+    "upgrade_limits": {
+      "hull": 1,
+      "rigging": 2,
+      "rudder": 3
+    },
+    "description": "A tiny harbour launch, quick to turn and useful in confined waters, but poorly suited to a stand-up fight."
+  }
+}

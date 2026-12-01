@@ -1,0 +1,52 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Barque",
+  "stats": {
+    "cost": 4200,
+    "hull": 310,
+    "speed": 171.0,
+    "turn": 0.72,
+    "guns": 7,
+    "max_cannons": 20,
+    "reload": 1.88,
+    "oar_power": 33.0,
+    "rowers": 24,
+    "rower_capacity": 64,
+    "crew": 190,
+    "cargo": 170.0,
+    "length": 206,
+    "beam": 61,
+    "hull_profile": [
+      0.28,
+      0.45,
+      0.5,
+      0.46,
+      0.21
+    ],
+    "collision_radius": 69.0,
+    "rig": "barque",
+    "masts": [
+      0.25,
+      0.51,
+      0.79
+    ],
+    "sail_span": 45,
+    "outfitting": [
+      "hull",
+      "cannons",
+      "rigging",
+      "rudder",
+      "cargo",
+      "rowers"
+    ],
+    "upgrade_limits": {
+      "hull": 3,
+      "cannons": 3,
+      "rigging": 3,
+      "rudder": 2,
+      "cargo": 3
+    },
+    "description": "A large three-masted carrier with square sails forward and efficient fore-and-aft sails aft."
+  }
+}

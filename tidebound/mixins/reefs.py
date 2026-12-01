@@ -1,6 +1,9 @@
 from ..common import *
 
 
+REEF_CONFIG = REEF_GENERATION
+
+
 def reef_dimensions(index, rng):
     profile = REEF_SIZE_PROFILES[index % len(REEF_SIZE_PROFILES)]
     return rng.uniform(profile[0], profile[1]), rng.uniform(profile[2], profile[3])
@@ -13,10 +16,10 @@ class ReefsMixin:
     def make_reef_polygon(self, cx, cy, rx, ry, rotation, seed):
         rng = random.Random(seed)
         points = []
-        count = 14
+        count = REEF_CONFIG["polygon_vertex_count"]
         for index in range(count):
             angle = rotation + math.tau * index / count
-            irregularity = 1.0 + 0.10 * math.sin(angle * 3.0 + seed * 0.017) + rng.uniform(-0.055, 0.055)
+            irregularity = 1.0 + REEF_CONFIG["polygon_base_irregularity"] * math.sin(angle * REEF_CONFIG["polygon_wave_frequency"] + seed * REEF_CONFIG["polygon_seed_phase_scale"]) + rng.uniform(-REEF_CONFIG["polygon_random_irregularity"], REEF_CONFIG["polygon_random_irregularity"])
             points.append((cx + math.cos(angle) * rx * irregularity,
                            cy + math.sin(angle) * ry * irregularity))
         return points
@@ -24,7 +27,7 @@ class ReefsMixin:
     def add_reefs(self):
         """Place reef patches in navigable channels, safely clear of land and harbours."""
         self.reefs = []
-        rng = random.Random(5272026)
+        rng = random.Random(REEF_CONFIG["random_seed"])
         land = list(self.land) + [site.polygon for site in getattr(self, "treasure_sites", [])]
         port_positions = [(port.x, port.y) for port in self.ports]
         names = REEF_NAMES
@@ -36,15 +39,15 @@ class ReefsMixin:
                 if point_in_polygon((cx, cy), polygon):
                     return False
                 _, center_gap = nearest_polygon_edge(cx, cy, polygon)
-                if center_gap < max(rx, ry) + 58.0:
+                if center_gap < max(rx, ry) + REEF_CONFIG["coast_clearance_margin"]:
                     return False
             # Keep a generous navigable throat around every harbour entrance.
             for px, py in port_positions:
-                if math.hypot(cx - px, cy - py) < max(rx, ry) + 330.0:
+                if math.hypot(cx - px, cy - py) < max(rx, ry) + REEF_CONFIG["port_clearance_margin"]:
                     return False
             # Don't let adjacent reef patches merge into one enormous hazard.
             for other in accepted:
-                if math.hypot(cx - other.center_x, cy - other.center_y) < rx + other.radius_x + 100.0:
+                if math.hypot(cx - other.center_x, cy - other.center_y) < rx + other.radius_x + REEF_CONFIG["reef_separation_margin"]:
                     return False
             return True
 
@@ -54,20 +57,20 @@ class ReefsMixin:
             chosen = None
             # Try the authored shoal location first, then move within its local
             # passage if the current island/port geometry leaves too little room.
-            for attempt in range(260):
+            for attempt in range(REEF_CONFIG["anchor_attempt_limit"]):
                 if attempt == 0:
                     cx, cy = float(anchor_x), float(anchor_y)
                 else:
                     angle = rng.uniform(0.0, math.tau)
-                    spread = 90.0 + 4.0 * attempt
+                    spread = REEF_CONFIG["anchor_spread_base"] + REEF_CONFIG["anchor_spread_attempt_scale"] * attempt
                     cx = anchor_x + math.cos(angle) * rng.uniform(0.0, spread)
-                    cy = anchor_y + math.sin(angle) * rng.uniform(0.0, spread * 0.72)
-                if not (260.0 < cx < WORLD_WIDTH / WORLD_SCALE - 260.0 and
-                        260.0 < cy < WORLD_HEIGHT / WORLD_SCALE - 260.0):
+                    cy = anchor_y + math.sin(angle) * rng.uniform(0.0, spread * REEF_CONFIG["anchor_y_spread_scale"])
+                if not (REEF_CONFIG["anchor_world_edge_margin"] < cx < WORLD_WIDTH / WORLD_SCALE - REEF_CONFIG["anchor_world_edge_margin"] and
+                        REEF_CONFIG["anchor_world_edge_margin"] < cy < WORLD_HEIGHT / WORLD_SCALE - REEF_CONFIG["anchor_world_edge_margin"]):
                     continue
                 rx, ry = reef_dimensions(len(accepted), rng)
-                rotation = rng.uniform(-0.42, 0.42)
-                polygon = self.make_reef_polygon(cx, cy, rx, ry, rotation, 1800 + index * 91 + attempt)
+                rotation = rng.uniform(-REEF_CONFIG["anchor_rotation_range"], REEF_CONFIG["anchor_rotation_range"])
+                polygon = self.make_reef_polygon(cx, cy, rx, ry, rotation, REEF_CONFIG["anchor_polygon_seed_base"] + index * REEF_CONFIG["anchor_polygon_seed_stride"] + attempt)
                 if not clear_candidate(polygon, cx, cy, rx, ry):
                     continue
                 # Sample the full outline so no sharp reef point clips a coast.
@@ -76,14 +79,14 @@ class ReefsMixin:
                     next_point = polygon[(edge_index + 1) % len(polygon)]
                     samples = (point, ((point[0] + next_point[0]) * 0.5, (point[1] + next_point[1]) * 0.5))
                     for sample in samples:
-                        if any(point_in_polygon(sample, shore) or nearest_polygon_edge(sample[0], sample[1], shore)[1] < 36.0 for shore in land):
+                        if any(point_in_polygon(sample, shore) or nearest_polygon_edge(sample[0], sample[1], shore)[1] < REEF_CONFIG["shoreline_outline_clearance"] for shore in land):
                             outline_clear = False
                             break
                     if not outline_clear:
                         break
                 if not outline_clear:
                     continue
-                if any(point_in_polygon((px, py), polygon) or nearest_polygon_edge(px, py, polygon)[1] < 260.0
+                if any(point_in_polygon((px, py), polygon) or nearest_polygon_edge(px, py, polygon)[1] < REEF_CONFIG["anchor_port_outline_clearance"]
                        for px, py in port_positions):
                     continue
                 bounds = (min(x for x, _ in polygon), min(y for _, y in polygon),
@@ -96,18 +99,18 @@ class ReefsMixin:
         # A second deterministic pass fills gaps if an authored point was too
         # close to a port. It still applies exactly the same coast/port checks.
         filler_attempt = 0
-        while len(accepted) < REEF_TARGET_COUNT and filler_attempt < 2400:
+        while len(accepted) < REEF_TARGET_COUNT and filler_attempt < REEF_CONFIG["filler_attempt_limit"]:
             filler_attempt += 1
-            cx = rng.uniform(700.0, WORLD_WIDTH / WORLD_SCALE - 700.0)
-            cy = rng.uniform(700.0, WORLD_HEIGHT / WORLD_SCALE - 700.0)
+            cx = rng.uniform(REEF_CONFIG["filler_world_edge_margin"], WORLD_WIDTH / WORLD_SCALE - REEF_CONFIG["filler_world_edge_margin"])
+            cy = rng.uniform(REEF_CONFIG["filler_world_edge_margin"], WORLD_HEIGHT / WORLD_SCALE - REEF_CONFIG["filler_world_edge_margin"])
             rx, ry = reef_dimensions(len(accepted), rng)
-            polygon = self.make_reef_polygon(cx, cy, rx, ry, rng.uniform(-0.5, 0.5), 90000 + filler_attempt)
+            polygon = self.make_reef_polygon(cx, cy, rx, ry, rng.uniform(-REEF_CONFIG["filler_rotation_range"], REEF_CONFIG["filler_rotation_range"]), REEF_CONFIG["filler_polygon_seed_base"] + filler_attempt)
             if not clear_candidate(polygon, cx, cy, rx, ry):
                 continue
-            if any(point_in_polygon(point, shore) or nearest_polygon_edge(point[0], point[1], shore)[1] < 36.0
+            if any(point_in_polygon(point, shore) or nearest_polygon_edge(point[0], point[1], shore)[1] < REEF_CONFIG["shoreline_outline_clearance"]
                    for shore in land for point in polygon):
                 continue
-            if any(math.hypot(px - cx, py - cy) < max(rx, ry) + 330.0 for px, py in port_positions):
+            if any(math.hypot(px - cx, py - cy) < max(rx, ry) + REEF_CONFIG["filler_port_clearance_margin"] for px, py in port_positions):
                 continue
             bounds = (min(x for x, _ in polygon), min(y for _, y in polygon),
                       max(x for x, _ in polygon), max(y for _, y in polygon))

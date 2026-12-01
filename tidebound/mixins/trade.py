@@ -38,18 +38,11 @@ class TradeMixin:
             wants = set(FACTION_WANTS.get(port.faction, set()))
             name_lower = port.name.lower()
             region_lower = port.region.lower()
-            if any(token in name_lower for token in ("sugar", "cane", "hook")) or "windward" in region_lower:
-                produces.update({"sugar", "rum"})
-            if any(token in name_lower for token in ("havana", "esperanza", "isabela", "aurelio", "escondido")) or "spanish" in region_lower:
-                produces.update({"silver", "cocoa", "tobacco"})
-            if any(token in name_lower for token in ("pelican", "fisher", "rest", "brigid", "lark")):
-                produces.add("fish")
-            if any(token in name_lower for token in ("lune", "azure", "compagnie")):
-                produces.update({"canvas", "coffee", "spices"})
-            if any(token in name_lower for token in ("wrecker", "gallows", "black flag", "tortuga")):
-                produces.update({"contraband", "gunpowder"})
-            if any(token in name_lower for token in ("timber", "reach", "haven", "sound")):
-                produces.update({"timber", "rope"})
+            for rule in TRADE_GOODS_RULES["port_name_region_production"]:
+                name_match = any(token in name_lower for token in rule.get("tokens", ()))
+                region_match = any(token in region_lower for token in rule.get("regions", ()))
+                if name_match or region_match:
+                    produces.update(rule["goods"])
 
             records = {}
             for good in TRADE_GOODS:
@@ -60,7 +53,7 @@ class TradeMixin:
                     demand += market_rng.randint(17, 28)
                 if good_id in produces:
                     demand -= market_rng.randint(8, 16)
-                if good_id == "contraband" and port.faction != "Pirate Brotherhood":
+                if good_id == "contraband" and port.faction != FACTION_SETTINGS["PIRATE_FACTION"]:
                     demand += market_rng.randint(4, 14)
                 demand = max(12, min(96, demand))
                 production = 0.12 + (market_rng.uniform(1.25, 2.45) if good_id in produces else 0.0)
@@ -79,7 +72,7 @@ class TradeMixin:
         self.refresh_faction_shortages()
 
     def cargo_capacity_for_ship(self, ship_name=None, upgrades=None):
-        ship_name = ship_name or getattr(self, "current_ship", "Sloop")
+        ship_name = ship_name or getattr(self, "current_ship", DEFAULT_SHIP_CLASS)
         upgrade_values = upgrades if upgrades is not None else getattr(self, "upgrades", {})
         base = CARGO_CAPACITY_BY_SHIP.get(ship_name, 42.0)
         if ship_name == getattr(self, "current_ship", None):
@@ -289,7 +282,7 @@ class TradeMixin:
         self.trade_ledger["trade_volume"] += revenue
         self._market_last_action = f"Sold {quantity} {good['name']} at {port_name}."
         self.add_journal(f"Sold {quantity} units of {good['name']} at {port_name} for {revenue} gold ({unit_price} each); realised cargo profit {realised:+d} gold.")
-        if good_id == "contraband" and faction in {"British Crown", "Spanish Crown", "French Crown"} and quantity >= 4:
+        if good_id == "contraband" and faction in FACTION_SETTINGS["CONTRABAND_RESTRICTED_FACTIONS"] and quantity >= 4:
             self.adjust_faction_relation(faction, -1, f"Customs officers discovered undeclared contraband at {port_name}.", announce=False)
             self.toast_message(f"Sold {quantity} contraband for {revenue} gold. Customs officers have taken an interest in your manifest.", 4.0)
         elif demand_before >= 78 and quantity >= 5:
@@ -352,11 +345,15 @@ class TradeMixin:
 
     def trade_traffic_role_weights(self):
         economies = getattr(self, "faction_economies", {})
-        trading = [economies.get(name, {}) for name in ("British Crown", "Spanish Crown", "French Crown", "Merchant League")]
+        trading = [economies.get(name, {}) for name in tuple(FACTION_SETTINGS["TRADE_FACTIONS"])]
         prosperity = sum(float(entry.get("prosperity", 50.0)) for entry in trading) / max(1, len(trading))
         shortages = sum(float(entry.get("shortage_pressure", 0.0)) for entry in trading) / max(1, len(trading))
-        merchant_weight = max(16, min(58, int(round(37 + (prosperity - 50.0) * 0.34 - shortages * 0.12))))
-        return [merchant_weight, 23, 14, 15, 6]
+        settings = TRAFFIC_ROLE_SELECTION
+        merchant_weight = max(settings["merchant_weight_minimum"], min(
+            settings["merchant_weight_maximum"],
+            int(round(settings["merchant_weight_base"] + (prosperity - 50.0) * settings["merchant_prosperity_factor"] - shortages * settings["merchant_shortage_factor"])),
+        ))
+        return [merchant_weight, *settings["fixed_role_weights"]]
 
     def best_trade_routes(self, origin_port_name, limit=4):
         origin = self.ports_by_name.get(origin_port_name)

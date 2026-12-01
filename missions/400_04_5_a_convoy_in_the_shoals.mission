@@ -6,6 +6,9 @@ mission "A Convoy in the Shoals"
     destination "Mariner's Rest"
     battlefield "Gallows Key" 14500 7350
     objective kills 2
+    support_ship "Mariner's Rest Guard" "Brigantine"
+    support_ship "Open Door" "Brig"
+    support_ship "Little Gull Patrol" "Schooner"
     enemy "The Mercy's Due"
     enemy "The Red Penny"
     reward 0

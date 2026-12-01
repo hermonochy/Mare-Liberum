@@ -4,7 +4,8 @@ from ..common import *
 class TrafficMixin:
 
 
-    def initialise_traffic_ships(self, count=6):
+    def initialise_traffic_ships(self, count=None):
+        count = INITIAL_TRAFFIC_COUNT if count is None else count
         self.traffic_ships = []
         for _ in range(count):
             self.spawn_traffic_ship()
@@ -56,10 +57,10 @@ class TrafficMixin:
 
 
     def spawn_traffic_ship(self):
-        if len(self.traffic_ships) >= 44:
+        if len(self.traffic_ships) >= int(TRAFFIC_ROLE_SELECTION["maximum_ships"]):
             return False
         roles = list(TRAFFIC_ROLES)
-        weights = self.trade_traffic_role_weights() if hasattr(self, "trade_traffic_role_weights") else [42, 23, 14, 15, 6]
+        weights = self.trade_traffic_role_weights() if hasattr(self, "trade_traffic_role_weights") else TRAFFIC_ROLE_SELECTION["default_weights"]
         role = self.rng.choices(roles, weights=weights, k=1)[0]
         profile = TRAFFIC_ROLES[role]
         destination = self.choose_traffic_destination()
@@ -97,14 +98,7 @@ class TrafficMixin:
         ship_stats = SHIP_CLASSES[ship_type]
         quality = roll_ship_quality(self.rng)
         ship_hull = max(1, int(round(max(int(profile["hull"]), int(round(ship_stats["hull"] / 35.0))) * ship_hull_quality(quality))))
-        faction_weights = {
-            "naval patrol": [("British Crown", 48), ("Spanish Crown", 32), ("French Crown", 20)],
-            "merchant": [("Merchant League", 58), ("Independent", 20), ("British Crown", 8), ("Spanish Crown", 8), ("French Crown", 6)],
-            "fishing": [("Independent", 85), ("Merchant League", 15)],
-            "mail packet": [("British Crown", 30), ("Spanish Crown", 20), ("French Crown", 20), ("Merchant League", 20), ("Independent", 10)],
-            "whaler": [("Merchant League", 50), ("Independent", 50)],
-        }
-        faction_choices = faction_weights.get(role, [("Independent", 1)])
+        faction_choices = TRAFFIC_FACTION_WEIGHTS.get(role, [(FACTION_SETTINGS["DEFAULT_FACTION"], 1)])
         ship_faction = self.rng.choices([item[0] for item in faction_choices],
                                         weights=[item[1] for item in faction_choices], k=1)[0]
         attitude = self.relation_label(self.faction_standing(ship_faction))
@@ -343,7 +337,7 @@ class TrafficMixin:
                 self.add_journal(f"{attacker_name} wins renown after {victim.name} is sunk in an independent battle.")
 
     def commander_faction_label(self, faction):
-        return {"naval patrol": "Royal Navy", "merchant": "Merchant Fleet", "pirate": "Pirate Brotherhood"}.get(faction, faction.title())
+        return FACTION_SETTINGS["NPC_ROLE_DISPLAY_NAMES"].get(faction, faction.title())
 
     def rebuild_npc_fleet_index(self, force=False):
         signature = (
@@ -454,7 +448,7 @@ class TrafficMixin:
 
         target_load = {}
         fleet_targets = {}
-        player_relation = self.faction_standing("Pirate Brotherhood")
+        player_relation = self.faction_standing(FACTION_SETTINGS["PIRATE_FACTION"])
         active_mission_id = getattr(self, "active_mission_id", "")
         active_bounty_ids = {
             getattr(job, "target_event_id", "")
@@ -758,12 +752,12 @@ class TrafficMixin:
             ship.combat_cooldown = max(0.0, ship.combat_cooldown - dt)
             shot_limit = 820.0 if ship.role == "naval patrol" else 730.0
             if distance <= shot_limit and ship.combat_cooldown <= 0.0:
-                base_guns = SHIP_CLASSES.get(ship.ship_type, SHIP_CLASSES["Sloop"])["guns"]
+                base_guns = SHIP_CLASSES.get(ship.ship_type, SHIP_CLASSES[DEFAULT_SHIP_CLASS])["guns"]
                 shots = min(max_broadside_guns(ship.ship_type), max(2, int(base_guns * (0.78 if ship.role == "naval patrol" else 0.48))))
                 owner = "npc_traffic_hostile" if target is self else ("npc_navy" if ship.role == "naval patrol" else "npc_merchant")
                 if self.fire_npc_broadside(ship, target, owner, shot_count=shots):
                     profile = CANNON_TYPES.get(getattr(ship, "cannon_type", "Standard Culverins"), CANNON_TYPES["Standard Culverins"])
-                    base_reload = SHIP_CLASSES.get(ship.ship_type, SHIP_CLASSES["Sloop"])["reload"]
+                    base_reload = SHIP_CLASSES.get(ship.ship_type, SHIP_CLASSES[DEFAULT_SHIP_CLASS])["reload"]
                     ship.combat_cooldown = max(1.0, base_reload * profile["reload"] * ship_reload_quality(getattr(ship, "quality", None))) + self.rng.uniform(0.08, 0.30)
                     if math.hypot(ship.x - self.ship_x, ship.y - self.ship_y) < 1500.0 and self.npc_battle_notice_timer <= 0.0:
                         target_name = "your flagship" if target is self else target.name

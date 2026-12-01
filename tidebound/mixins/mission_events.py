@@ -466,7 +466,7 @@ class MissionEventsMixin:
         return (hull_rating * 0.58 + gun_rating * 0.42) * condition
 
     def player_fleet_power(self):
-        flagship_stats = SHIP_CLASSES.get(self.current_ship, SHIP_CLASSES["Sloop"])
+        flagship_stats = SHIP_CLASSES.get(self.current_ship, SHIP_CLASSES[DEFAULT_SHIP_CLASS])
         flagship_guns = min(max_broadside_guns(self.current_ship), flagship_stats["guns"] + max(0, self.upgrades.get("cannons", 0)))
         total = self.vessel_combat_power(
             self.player_max_hull,
@@ -478,7 +478,7 @@ class MissionEventsMixin:
                 continue
             if escort.hull <= 0 or escort.sinking:
                 continue
-            stats = SHIP_CLASSES.get(escort.ship_type, SHIP_CLASSES["Sloop"])
+            stats = SHIP_CLASSES.get(escort.ship_type, SHIP_CLASSES[DEFAULT_SHIP_CLASS])
             upgrades = getattr(escort, "upgrades", {}) or {}
             guns = min(max_broadside_guns(escort.ship_type), max(2, (stats["guns"] + max(0, upgrades.get("cannons", 0)) * 2) // 2))
             total += self.vessel_combat_power(
@@ -520,9 +520,9 @@ class MissionEventsMixin:
 
     def spawn_event_fleet(self, action, event_id, trigger_count, action_index, fleet_serial):
         ship_types = [
-            str(ship_type) for ship_type in action.get("ship_types", ["Schooner", "Brigantine", "Brig", "Corvette", "Frigate", "Ship of the Line"])
+            str(ship_type) for ship_type in action.get("ship_types", MISSION_SUPPORT_CONFIG["event_default_ship_types"])
             if str(ship_type) in SHIP_CLASSES
-        ] or ["Schooner", "Brigantine", "Brig"]
+        ] or list(MISSION_SUPPORT_CONFIG["event_fallback_ship_types"])
         commander = str(action.get("commander", "")) or self.rng.choice(ADMIRAL_NAMES["pirate"])
         fleet_name = str(action.get("name", "Pirate Squadron"))
         attitude = str(action.get("attitude") or "hostile").lower()
@@ -769,7 +769,7 @@ class MissionEventsMixin:
             serial = int(getattr(self, "mission_fleet_action_serial", 0)) + 1
             self.mission_fleet_action_serial = serial
             if not action.get("faction"):
-                action["faction"] = "Independent"
+                action["faction"] = FACTION_SETTINGS["DEFAULT_FACTION"]
             if action.get("attitude") == "friendly" and action.get("temporary", 0) > 0 and action.get("behavior") == "standard":
                 action["behavior"] = "escort"
             fleet_id = self.spawn_event_fleet(
@@ -861,7 +861,7 @@ class MissionEventsMixin:
                 self.world_flags.pop(str(action.get("key", "")), None)
             elif kind == "adjust_relation":
                 self.adjust_faction_relation(
-                    str(action.get("faction", "Independent")),
+                    str(action.get("faction", FACTION_SETTINGS["DEFAULT_FACTION"])),
                     int(action.get("amount", 0)),
                     str(action.get("reason", event["name"])),
                 )
@@ -950,8 +950,8 @@ class MissionEventsMixin:
             elif kind == "set_port_faction":
                 port = self.ports_by_name.get(str(action.get("port", "")))
                 if port:
-                    port.faction = str(action.get("faction", "Independent"))
-                    self.port_greetings[port.name] = f"The harbour office at {port.name} flies the colours of the {port.faction}."
+                    port.faction = str(action.get("faction", FACTION_SETTINGS["DEFAULT_FACTION"]))
+                    self.port_greetings[port.name] = PORT_TEXT_TEMPLATES["MISSION_EVENT_GREETING"].format(port=port.name, faction=port.faction)
                     self.add_journal(f"Control of {port.name} has changed. The port now flies the colours of the {port.faction}.")
             elif kind == "set_wind":
                 self.mission_wind_override = {

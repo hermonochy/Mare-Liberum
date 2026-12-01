@@ -1,0 +1,52 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Corvette",
+  "stats": {
+    "cost": 5200,
+    "hull": 340,
+    "speed": 190.0,
+    "turn": 1.0,
+    "guns": 8,
+    "max_cannons": 20,
+    "reload": 1.82,
+    "oar_power": 39.0,
+    "rowers": 20,
+    "rower_capacity": 56,
+    "crew": 210,
+    "cargo": 126.0,
+    "length": 198,
+    "beam": 57,
+    "hull_profile": [
+      0.19,
+      0.39,
+      0.47,
+      0.38,
+      0.13
+    ],
+    "collision_radius": 68.0,
+    "rig": "corvette",
+    "masts": [
+      0.25,
+      0.51,
+      0.78
+    ],
+    "sail_span": 43,
+    "outfitting": [
+      "hull",
+      "cannons",
+      "rigging",
+      "rudder",
+      "cargo",
+      "rowers"
+    ],
+    "upgrade_limits": {
+      "hull": 3,
+      "cannons": 2,
+      "rigging": 3,
+      "rudder": 3,
+      "cargo": 2
+    },
+    "description": "A compact three-masted naval cruiser that trades some endurance for speed and manoeuvrability."
+  }
+}

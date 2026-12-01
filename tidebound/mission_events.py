@@ -3,7 +3,7 @@ import math
 import re
 from pathlib import Path
 
-from .config import SHIP_CLASSES, TRADE_GOODS_BY_ID
+from .config import MISSION_SUPPORT_CONFIG, SHIP_CLASSES, TRADE_GOODS_BY_ID
 from .mission_system import MissionParser
 
 
@@ -124,7 +124,7 @@ def validate_actions(actions, source):
         if kind not in ACTION_TYPES:
             raise ValueError(f"Unknown action type '{kind}' in {source}")
         if kind == "spawn_fleet":
-            ship_types = action.setdefault("ship_types", ["Schooner", "Brigantine", "Brig", "Corvette", "Frigate", "Ship of the Line"])
+            ship_types = action.setdefault("ship_types", list(MISSION_SUPPORT_CONFIG["event_default_ship_types"]))
             if not isinstance(ship_types, list) or not ship_types:
                 raise ValueError(f"spawn_fleet requires a non-empty ship_types list in {source}")
             action["ship_types"] = [str(value) for value in ship_types]
@@ -391,7 +391,7 @@ def load_mission_events(directory):
         if spawn_config:
             fleet_action = dict(spawn_config)
             fleet_action["type"] = "spawn_fleet"
-            fleet_action["ship_types"] = data.get("ship_types") or fleet_action.get("ship_types") or ["Schooner", "Brigantine", "Brig", "Corvette", "Frigate", "Ship of the Line"]
+            fleet_action["ship_types"] = data.get("ship_types") or fleet_action.get("ship_types") or list(MISSION_SUPPORT_CONFIG["event_default_ship_types"])
             fleet_action["ship_names"] = data.get("ship_names", [])
             fleet_action["faction"] = data.get("faction", "pirate") if not fleet_action.get("faction") else fleet_action["faction"]
             fleet_action["attitude"] = data.get("attitude", "hostile") if not fleet_action.get("attitude") else fleet_action["attitude"]

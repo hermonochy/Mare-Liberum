@@ -1,0 +1,50 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Carrack",
+  "stats": {
+    "cost": 6400,
+    "hull": 560,
+    "speed": 132.0,
+    "turn": 0.5,
+    "guns": 7,
+    "max_cannons": 18,
+    "reload": 2.08,
+    "oar_power": 31.0,
+    "rowers": 24,
+    "rower_capacity": 72,
+    "crew": 260,
+    "cargo": 300.0,
+    "length": 221,
+    "beam": 77,
+    "hull_profile": [
+      0.32,
+      0.49,
+      0.5,
+      0.49,
+      0.25
+    ],
+    "collision_radius": 76.0,
+    "rig": "carrack",
+    "masts": [
+      0.27,
+      0.54,
+      0.81
+    ],
+    "sail_span": 53,
+    "outfitting": [
+      "hull",
+      "cannons",
+      "rigging",
+      "cargo",
+      "rowers"
+    ],
+    "upgrade_limits": {
+      "hull": 3,
+      "cannons": 2,
+      "rigging": 2,
+      "cargo": 3
+    },
+    "description": "An old-fashioned high-sided ocean carrier, slow to turn but exceptionally sturdy and spacious."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Cutter",
+  "stats": {
+    "cost": 650,
+    "hull": 92,
+    "speed": 250.0,
+    "turn": 1.5,
+    "guns": 2,
+    "max_cannons": 8,
+    "reload": 1.22,
+    "oar_power": 40.0,
+    "rowers": 10,
+    "rower_capacity": 24,
+    "crew": 28,
+    "cargo": 24.0,
+    "length": 108,
+    "beam": 32,
+    "hull_profile": [
+      0.17,
+      0.36,
+      0.45,
+      0.34,
+      0.12
+    ],
+    "collision_radius": 50.0,
+    "rig": "cutter",
+    "masts": [
+      0.65
+    ],
+    "sail_span": 25,
+    "outfitting": [
+      "hull",
+      "cannons",
+      "rigging",
+      "rudder",
+      "cargo",
+      "rowers"
+    ],
+    "upgrade_limits": {
+      "hull": 2,
+      "cannons": 2,
+      "rigging": 3,
+      "rudder": 3,
+      "cargo": 1
+    },
+    "description": "A narrow, single-masted dispatch vessel built for speed, pursuit and swift coastal work."
+  }
+}

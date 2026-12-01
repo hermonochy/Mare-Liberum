@@ -1,0 +1,52 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Xebec",
+  "stats": {
+    "cost": 1550,
+    "hull": 146,
+    "speed": 270.0,
+    "turn": 1.12,
+    "guns": 4,
+    "max_cannons": 14,
+    "reload": 1.34,
+    "oar_power": 48.0,
+    "rowers": 42,
+    "rower_capacity": 64,
+    "crew": 120,
+    "cargo": 38.0,
+    "length": 151,
+    "beam": 40,
+    "hull_profile": [
+      0.16,
+      0.36,
+      0.46,
+      0.36,
+      0.11
+    ],
+    "collision_radius": 55.0,
+    "rig": "xebec",
+    "masts": [
+      0.31,
+      0.57,
+      0.81
+    ],
+    "sail_span": 31,
+    "outfitting": [
+      "hull",
+      "cannons",
+      "rigging",
+      "rudder",
+      "cargo",
+      "rowers"
+    ],
+    "upgrade_limits": {
+      "hull": 2,
+      "cannons": 3,
+      "rigging": 3,
+      "rudder": 3,
+      "cargo": 1
+    },
+    "description": "A long, lean Mediterranean-style vessel with lateen sails, auxiliary oars and exceptional speed."
+  }
+}

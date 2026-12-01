@@ -1,0 +1,52 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Frigate",
+  "stats": {
+    "cost": 6800,
+    "hull": 420,
+    "speed": 176.0,
+    "turn": 0.76,
+    "guns": 12,
+    "max_cannons": 30,
+    "reload": 1.95,
+    "oar_power": 41.0,
+    "rowers": 24,
+    "rower_capacity": 64,
+    "crew": 280,
+    "cargo": 155.0,
+    "length": 254,
+    "beam": 66,
+    "hull_profile": [
+      0.18,
+      0.37,
+      0.47,
+      0.37,
+      0.12
+    ],
+    "collision_radius": 82.0,
+    "rig": "frigate",
+    "masts": [
+      0.22,
+      0.49,
+      0.77
+    ],
+    "sail_span": 70,
+    "outfitting": [
+      "hull",
+      "cannons",
+      "rigging",
+      "rudder",
+      "cargo",
+      "rowers"
+    ],
+    "upgrade_limits": {
+      "hull": 3,
+      "cannons": 3,
+      "rigging": 3,
+      "rudder": 3,
+      "cargo": 2
+    },
+    "description": "A long, fine-lined three-masted warship with a full gun deck and room to carry a fleet commander."
+  }
+}

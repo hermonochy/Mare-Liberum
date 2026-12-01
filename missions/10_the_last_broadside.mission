@@ -5,6 +5,10 @@ mission "The Last Broadside"
     source "Port Azure"
     reward 1100
     objective kills 4
+    support_ship "Bonny's Resolve" "Corvette"
+    support_ship "The Resolute" "Frigate"
+    support_ship "The Fortune" "Brig"
+    support_ship "The Free Wind" "Brigantine"
     battlefield "Dead Man's Cay" 2035.1 2786.5
     enemy "The King's Ruin Guard"
     enemy "The Iron Duchess"

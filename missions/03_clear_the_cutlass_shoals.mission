@@ -5,6 +5,8 @@ mission "Clear the Cutlass Shoals"
     source "Havana"
     reward 480
     objective kills 2
+    support_ship "HMS Resolute" "Brigantine"
+    support_ship "HMS Swift" "Schooner"
     battlefield "Cutlass Shoals" 1860 760
     enemy "The Red Gull"
     enemy "The Sea Viper"

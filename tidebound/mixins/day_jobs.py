@@ -231,8 +231,9 @@ class DayJobsMixin:
             reward = 92 + round(distance * 0.006) + self.rng.randint(12, 34)
             title = self.rng.choice(["A Cargo Best Left Uncounted", "The Quiet Manifest", "No Questions at the Quay", "A Favour in the Dark"])
             speaker = self.rng.choice(["A discreet warehouse factor", "A tavern broker", "A well-dressed stranger"])
-            destination_faction = getattr(destination, "faction", "Independent")
-            inspection_chance = 0.06 if destination_faction == "Pirate Brotherhood" else 0.30 if destination_faction in {"British Crown", "Spanish Crown", "French Crown"} else 0.18
+            destination_faction = getattr(destination, "faction", FACTION_SETTINGS["DEFAULT_FACTION"])
+            inspection = FACTION_SETTINGS["SMUGGLING_INSPECTION_CHANCES"]
+            inspection_chance = inspection["pirate"] if destination_faction == FACTION_SETTINGS["PIRATE_FACTION"] else inspection["naval"] if destination_faction in FACTION_SETTINGS["NAVAL_FACTIONS"] else inspection["default"]
             offer_text = (
                 f"\"I have {contraband} that must reach "
                 f"{destination.name}. The manifest will call it ordinary stores. Do not open the sealed cases, do not "
@@ -469,7 +470,7 @@ class DayJobsMixin:
         dx = self.ship_x - x
         dy = self.ship_y - y
         heading = math.degrees(math.atan2(dy, dx))
-        ship_type = self.rng.choice(["Cutter", "Sloop", "Schooner", "Brigantine"])
+        ship_type = self.rng.choice(SHIP_SPAWN_POOLS["day_job_bounty"])
         stats = SHIP_CLASSES[ship_type]
         quality = roll_ship_quality(self.rng)
         hull = max(6, int(round(stats["hull"] / 20.0 * ship_hull_quality(quality))))
@@ -670,7 +671,7 @@ class DayJobsMixin:
                     detail = f"Customs discovered {job.payload} at {port.name}. The cargo was confiscated and no payment was made."
                     self.add_journal(f"Smuggling contract failed at {port.name}: customs confiscated {job.payload}.")
                     if hasattr(self, "adjust_faction_relation"):
-                        self.adjust_faction_relation(getattr(port, "faction", "Independent"), -2, "A smuggling attempt was discovered in the harbour.", announce=False)
+                        self.adjust_faction_relation(getattr(port, "faction", FACTION_SETTINGS["DEFAULT_FACTION"]), -2, "A smuggling attempt was discovered in the harbour.", announce=False)
                 else:
                     detail = f"The sealed cargo was delivered unnoticed at {port.name}."
                     self.add_journal(f"Completed smuggling contract: delivered {job.payload} to {port.name}. Earned {reward} gold.")

@@ -6,6 +6,9 @@ mission "The Black Fleet Rises"
     source "Isla Verde"
     reward 720
     objective kills 3
+    support_ship "Bonny's Resolve" "Corvette"
+    support_ship "The Fortune" "Brig"
+    support_ship "The Sea Flower" "Brigantine"
     battlefield "The Windward Cays" 7350 2050
     enemy "The Ragged Crown"
     enemy "The Salt Widow"

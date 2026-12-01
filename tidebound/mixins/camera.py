@@ -132,7 +132,7 @@ class CameraMixin:
                 "FRIENDLY": (83, 166, 119),
             }
             return colours.get(self.port_attitude(port), (211, 171, 82))
-        return FACTION_COLOURS.get(getattr(port, "faction", "Independent"), (255, 222, 152))
+        return FACTION_COLOURS.get(getattr(port, "faction", FACTION_SETTINGS["DEFAULT_FACTION"]), (255, 222, 152))
 
     def world_map_port_groups(self):
         if getattr(self, "world_map_sort_mode", "faction") == "hostility":
@@ -144,7 +144,7 @@ class CameraMixin:
             ]
         return [
             (faction, [(index, port) for index, port in enumerate(self.ports, start=1)
-                       if getattr(port, "faction", "Independent") == faction])
+                       if getattr(port, "faction", FACTION_SETTINGS["DEFAULT_FACTION"]) == faction])
             for faction in FACTION_COLOURS
         ]
 

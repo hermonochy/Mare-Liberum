@@ -280,12 +280,12 @@ class SaveLoadMixin:
         self.world_time = max(0.0, float(captain.get("world_time", 0.0)))
         self.completed_day_jobs = max(0, int(captain.get("completed_day_jobs", 0)))
 
-        self.player_ship_name = str(ship.get("name", "The Wayward Gull"))[:24]
-        self.current_ship = ship.get("class", "Sloop")
+        self.player_ship_name = str(ship.get("name", DEFAULT_PLAYER_SHIP_NAME))[:24]
+        self.current_ship = ship.get("class", DEFAULT_SHIP_CLASS)
         self.used_ship_names = set(str(name) for name in ship.get("used_names", []) if name)
         self.used_ship_names.add(self.player_ship_name)
         if self.current_ship not in SHIP_CLASSES:
-            self.current_ship = "Sloop"
+            self.current_ship = DEFAULT_SHIP_CLASS
         self.player_livery = max(0, min(len(SHIP_LIVERIES) - 1, int(ship.get("livery", 0))))
         self.ship_customisation = normalise_ship_customisation(ship.get("customisation"))
         self.ship_quality = normalise_ship_quality(ship.get("quality"))
@@ -419,7 +419,7 @@ class SaveLoadMixin:
             entry["customisation"] = normalise_ship_customisation(entry.get("customisation"))
             entry["quality"] = normalise_ship_quality(entry.get("quality"))
             entry["cannon_loadout"] = normalise_cannon_loadout(
-                entry.get("cannon_loadout"), entry.get("ship_type", "Sloop"),
+                entry.get("cannon_loadout"), entry.get("ship_type", DEFAULT_SHIP_CLASS),
                 entry["customisation"].get("cannon_type", "Standard Culverins"),
                 (entry.get("upgrades") or {}).get("cannons", 0),
             )
@@ -899,7 +899,7 @@ class SaveLoadMixin:
     def guide_pages(self):
         return [
             ("GETTING UNDER WAY", [
-                "Your first voyage begins at Port Royal. Captain Elias Ward has stopped for a word and may have a small passage for you; talk with him using Q while docked.",
+                STARTING_TUTORIAL_JOURNAL,
                 "Up sets more sail; Down reefs it. Left and Right steer. O deploys oars when the wind is unhelpful. Momentum matters, so slow down before entering a harbour.",
                 "L takes the nearest available harbour berth or casts off. When close to a pier, the prompt tells you when docking is possible. E reopens port services while berthed.",
                 "Use the mouse wheel to zoom around the pointer, drag the chart to look around, and press C to centre the view on your ship.",

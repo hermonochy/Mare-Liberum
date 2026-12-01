@@ -1,0 +1,50 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Sloop",
+  "stats": {
+    "cost": 0,
+    "hull": 100,
+    "speed": 205.0,
+    "turn": 1.0,
+    "guns": 3,
+    "max_cannons": 10,
+    "reload": 1.45,
+    "oar_power": 36.0,
+    "rowers": 12,
+    "rower_capacity": 32,
+    "crew": 48,
+    "cargo": 42.0,
+    "length": 122,
+    "beam": 38,
+    "hull_profile": [
+      0.2,
+      0.38,
+      0.48,
+      0.38,
+      0.13
+    ],
+    "collision_radius": 52.0,
+    "rig": "sloop",
+    "masts": [
+      0.61
+    ],
+    "sail_span": 29,
+    "outfitting": [
+      "hull",
+      "cannons",
+      "rigging",
+      "rudder",
+      "cargo",
+      "rowers"
+    ],
+    "upgrade_limits": {
+      "hull": 3,
+      "cannons": 2,
+      "rigging": 3,
+      "rudder": 3,
+      "cargo": 2
+    },
+    "description": "A nimble, single-masted raider with a useful broadside and enough hold for a modest prize."
+  }
+}

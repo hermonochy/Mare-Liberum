@@ -1,13 +1,12 @@
 from datetime import datetime, timedelta
 import math
 
+from .world_data import VOYAGE_CALENDAR
 
-VOYAGE_EPOCH = datetime(1715, 1, 1, 6, 0)
-SIMULATION_SECONDS_PER_GAME_DAY = 60.0
-MONTH_ABBREVIATIONS = (
-    "JAN", "FEB", "MAR", "APR", "MAY", "JUN",
-    "JUL", "AUG", "SEP", "OCT", "NOV", "DEC",
-)
+
+VOYAGE_EPOCH = datetime(*VOYAGE_CALENDAR["EPOCH"])
+SIMULATION_SECONDS_PER_GAME_DAY = float(VOYAGE_CALENDAR["SIMULATION_SECONDS_PER_GAME_DAY"])
+MONTH_ABBREVIATIONS = tuple(VOYAGE_CALENDAR["MONTH_ABBREVIATIONS"])
 
 
 def voyage_datetime(world_time):

@@ -688,7 +688,7 @@ class NavigationMixin:
             closest_x = rel_x + rel_vx * closest_time
             closest_y = rel_y + rel_vy * closest_time
             closest_distance = math.hypot(closest_x, closest_y)
-            separation = SHIP_COLLISION_RADII.get(getattr(vessel, "ship_type", "Sloop"), 30.0) + player_radius + (205.0 if target_player else 235.0)
+            separation = SHIP_COLLISION_RADII.get(getattr(vessel, "ship_type", DEFAULT_SHIP_CLASS), 30.0) + player_radius + (205.0 if target_player else 235.0)
             if closest_distance < separation:
                 strength = clamp((separation - closest_distance) / separation, 0.0, 1.0)
                 if closest_distance < 1.0:
@@ -714,12 +714,12 @@ class NavigationMixin:
             if group_name == "traffic":
                 if other.hull <= 0 or distance > 360.0:
                     continue
-                separation = SHIP_COLLISION_RADII.get(getattr(vessel, "ship_type", "Sloop"), 30.0) + SHIP_COLLISION_RADII.get(other.ship_type, 30.0) + 95.0
+                separation = SHIP_COLLISION_RADII.get(getattr(vessel, "ship_type", DEFAULT_SHIP_CLASS), 30.0) + SHIP_COLLISION_RADII.get(other.ship_type, 30.0) + 95.0
                 strength_scale = 2.2
             else:
                 if other.dead or other.hull <= 0 or distance > 310.0:
                     continue
-                separation = SHIP_COLLISION_RADII.get(getattr(vessel, "ship_type", "Sloop"), 30.0) + SHIP_COLLISION_RADII.get(getattr(other, "ship_type", "Sloop"), 30.0) + 75.0
+                separation = SHIP_COLLISION_RADII.get(getattr(vessel, "ship_type", DEFAULT_SHIP_CLASS), 30.0) + SHIP_COLLISION_RADII.get(getattr(other, "ship_type", DEFAULT_SHIP_CLASS), 30.0) + 75.0
                 strength_scale = 1.8
             if distance < separation:
                 strength = clamp((separation - distance) / separation, 0.0, 1.0)
@@ -739,7 +739,7 @@ class NavigationMixin:
                 combined_x += bearing_x / bearing_length * 0.55
                 combined_y += bearing_y / bearing_length * 0.55
         yielded_heading = math.degrees(math.atan2(combined_y, combined_x)) % 360.0
-        clearance = SHIP_COLLISION_RADII.get(getattr(vessel, "ship_type", "Sloop"), 30.0) + 52.0
+        clearance = SHIP_COLLISION_RADII.get(getattr(vessel, "ship_type", DEFAULT_SHIP_CLASS), 30.0) + 52.0
         safe_heading = self._navigation_fallback_heading(x, y, yielded_heading, clearance, lookahead=950.0)
         if safe_heading is None:
             return float(getattr(vessel, "heading", desired_heading)) % 360.0

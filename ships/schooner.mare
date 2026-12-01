@@ -1,0 +1,51 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Schooner",
+  "stats": {
+    "cost": 1250,
+    "hull": 138,
+    "speed": 218.0,
+    "turn": 1.05,
+    "guns": 4,
+    "max_cannons": 14,
+    "reload": 1.48,
+    "oar_power": 35.0,
+    "rowers": 12,
+    "rower_capacity": 36,
+    "crew": 70,
+    "cargo": 68.0,
+    "length": 158,
+    "beam": 43,
+    "hull_profile": [
+      0.2,
+      0.39,
+      0.47,
+      0.39,
+      0.13
+    ],
+    "collision_radius": 57.0,
+    "rig": "schooner",
+    "masts": [
+      0.35,
+      0.72
+    ],
+    "sail_span": 32,
+    "outfitting": [
+      "hull",
+      "cannons",
+      "rigging",
+      "rudder",
+      "cargo",
+      "rowers"
+    ],
+    "upgrade_limits": {
+      "hull": 3,
+      "cannons": 3,
+      "rigging": 3,
+      "rudder": 3,
+      "cargo": 2
+    },
+    "description": "A long, quick two-masted trader with fore-and-aft sails and a flexible mix of speed and cargo space."
+  }
+}
