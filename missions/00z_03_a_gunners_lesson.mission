@@ -2,6 +2,7 @@ mission "A Gunner's Lesson"
     category "intro"
     description "At sea, press A or D to fire a broadside, or W and S for the bow and stern chasers if fitted."
     reward 0
+    destination "Havana"
     speaker accept "Captain Elias Ward"
     to start
         expression (at_sea and flag('tutorial_oars_practised') and mission("The Oars") == 'done')
@@ -14,4 +15,4 @@ mission "A Gunner's Lesson"
     on complete
         conversation
             `Ward listens to the guns and nods. "Remember the range, and remember that turning to bring a broadside to bear takes time. A fight is often decided before the first shot."`
-            `"Now that you've mastered the basics, let's head back to port."`
+            `"Now that you've mastered the basics, let's head back to port. Havana should do it."`

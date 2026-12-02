@@ -9,7 +9,7 @@ mission "A Parcel for Port Azure"
     speaker visit "Shipwright's Clerk"
     speaker complete "Captain Elias Ward"
     to start
-        expression (docked and docked_port == 'Tortuga' and flag('ward_aboard') and (mission("Charts and Rumours") == 'done' or mission("A Short Passage to Tortuga") == 'done'))
+        expression (docked and docked_port == 'Tortuga' and flag('ward_aboard') and mission("A Short Passage to Tortuga") == 'done')
     on accept
         conversation
             `Mara Bell has tied a small parcel in oilskin and laid it on the counter. "A yard in Port Azure is waiting for these brass rigging pins and sailmaker's needles. The packet boat has been delayed, and the shipwrights are short of both. If you take it, they'll pay ninety-five gold when they sign for the parcel."`

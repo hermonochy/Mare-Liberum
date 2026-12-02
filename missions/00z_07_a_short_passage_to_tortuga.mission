@@ -9,7 +9,7 @@ mission "A Short Passage to Tortuga"
     speaker visit "Captain Elias Ward"
     speaker complete "Captain Elias Ward"
     to start
-        expression (docked and flag('ward_aboard') and mission("Charts and Rumours") == 'done' and docked_port != 'Tortuga')
+        expression (docked and flag('ward_aboard') and mission("Charts and Rumours") == 'done')
     on accept
         conversation
             `Ward finds you beside the chart table with a folded note in his hand. "I've been thinking. The lessons are done, and the Gull knows her way about the water. There's no reason we should sit idle while the Nancy is being mended."`
