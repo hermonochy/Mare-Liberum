@@ -9,6 +9,39 @@ NPC_PIRATE_PROJECTILE_OWNERS = frozenset({"npc_pirate", "event_pirate", "event_f
 
 
 class VesselsMixin:
+    def cannon_volley_error_radians(self, dispersion):
+        return math.radians(self.rng.gauss(0.0, float(dispersion) * 0.48))
+
+    def cannon_shot_error_radians(self, dispersion):
+        return math.radians(self.rng.gauss(0.0, float(dispersion) * 0.78)
+                            + self.rng.uniform(-0.9, 0.9))
+
+    def cannon_dispersion_degrees(self, attacker, target, profile, quality=None):
+        projectile_speed = float(profile["speed"])
+        projectile_life = float(profile["life"])
+        range_limit = min(1080.0, max(300.0, projectile_speed * projectile_life))
+        if target is None:
+            distance = range_limit * 0.58
+            target_speed = 0.0
+        else:
+            target_x, target_y = self._battle_target_position(target)
+            attacker_x = self.ship_x if attacker is self else float(attacker.x)
+            attacker_y = self.ship_y if attacker is self else float(attacker.y)
+            distance = math.hypot(target_x - attacker_x, target_y - attacker_y)
+            target_vx = self.ship_vx if target is self else float(getattr(target, "vx", 0.0))
+            target_vy = self.ship_vy if target is self else float(getattr(target, "vy", 0.0))
+            target_speed = math.hypot(target_vx, target_vy)
+        attacker_vx = self.ship_vx if attacker is self else float(getattr(attacker, "vx", 0.0))
+        attacker_vy = self.ship_vy if attacker is self else float(getattr(attacker, "vy", 0.0))
+        attacker_speed = math.hypot(attacker_vx, attacker_vy)
+        sea_penalty = float(self.WEATHER_PROFILES.get(getattr(self, "weather_name", "Clear"), {}).get("sea", 0.12)) * 1.7
+        range_penalty = clamp(distance / max(1.0, range_limit), 0.0, 1.0) * 3.8
+        motion_penalty = clamp((target_speed + attacker_speed * 0.35) / 100.0, 0.0, 1.5) * 1.25
+        crew_variation = self.rng.uniform(0.72, 1.38)
+        return (3.8 + range_penalty + motion_penalty + sea_penalty) * crew_variation / max(
+            0.78, ship_aim_quality(quality)
+        )
+
     def trigger_combat_speed_override(self, seconds=3.0):
         if not getattr(self, "auto_slowdown_under_attack", True):
             self.combat_speed_override_timer = 0.0
@@ -175,12 +208,14 @@ class VesselsMixin:
         offset = (gun_index - (gun_count - 1) / 2) * spacing
         x = self.ship_x + forward[0] * offset + firing_direction[0] * CANNON_MUZZLE_OFFSET
         y = self.ship_y + forward[1] * offset + firing_direction[1] * CANNON_MUZZLE_OFFSET
-        spread = self.rng.uniform(-0.018, 0.018) * self.weather_cannon_factor()
+        quality = normalise_ship_quality(getattr(self, "ship_quality", None))
+        dispersion = self.cannon_dispersion_degrees(self, None, cannon_profile, quality)
+        spread = self.cannon_shot_error_radians(dispersion)
         shot_angle = firing_angle + spread
         wind_drift = self.wind_strength * (self.weather_cannon_factor() - 0.85) * 18.0
         vx = math.cos(shot_angle) * cannon_profile["speed"] + self.ship_vx * 0.18 + math.sin(shot_angle) * wind_drift
         vy = math.sin(shot_angle) * cannon_profile["speed"] + self.ship_vy * 0.18 - math.cos(shot_angle) * wind_drift
-        damage = cannon_profile["damage"] * ship_damage_quality(getattr(self, "ship_quality", None))
+        damage = cannon_profile["damage"] * ship_damage_quality(quality)
         self.projectiles.append(Cannonball(x, y, vx, vy, cannon_profile["life"], "player", damage=damage))
         self.apply_cannon_recoil(self, firing_direction[0], firing_direction[1], 12.0 / max(1, gun_count))
         self.spawn_cannon_smoke(x, y, firing_direction[0], firing_direction[1], amount=1)
@@ -211,9 +246,13 @@ class VesselsMixin:
         offset = max(CANNON_MUZZLE_OFFSET + 8.0, hull_length * 0.45)
         x = self.ship_x + direction[0] * offset
         y = self.ship_y + direction[1] * offset
-        vx = direction[0] * cannon_profile["speed"] + self.ship_vx * 0.18
-        vy = direction[1] * cannon_profile["speed"] + self.ship_vy * 0.18
-        damage = cannon_profile["damage"] * ship_damage_quality(getattr(self, "ship_quality", None))
+        quality = normalise_ship_quality(getattr(self, "ship_quality", None))
+        dispersion = self.cannon_dispersion_degrees(self, None, cannon_profile, quality)
+        shot_angle = angle + self.cannon_shot_error_radians(dispersion)
+        shot_direction = (math.cos(shot_angle), math.sin(shot_angle))
+        vx = shot_direction[0] * cannon_profile["speed"] + self.ship_vx * 0.18
+        vy = shot_direction[1] * cannon_profile["speed"] + self.ship_vy * 0.18
+        damage = cannon_profile["damage"] * ship_damage_quality(quality)
         self.projectiles.append(Cannonball(x, y, vx, vy, cannon_profile["life"], "player", damage=damage))
         self.apply_cannon_recoil(self, direction[0], direction[1], 8.0)
         self.spawn_cannon_smoke(x, y, direction[0], direction[1], amount=1)
@@ -249,7 +288,7 @@ class VesselsMixin:
     def update_player_sailing(self, dt):
         if self.docked_port or self.player_sinking_active or self.player_lost:
             return
-        autopilot_controls = self.autopilot_control_inputs(dt) if getattr(self, "autopilot_port_name", None) else None
+        autopilot_controls = self.autopilot_control_inputs(dt) if self.autopilot_active() else None
         if self.docked_port:
             return
         keys = pygame.key.get_pressed() if autopilot_controls is None else None
@@ -312,7 +351,7 @@ class VesselsMixin:
         self.ship_x, self.ship_y, self.ship_vx, self.ship_vy, collided = self.resolve_ship_land_collision(
             self.ship_x, self.ship_y, self.ship_vx, self.ship_vy, ship_radius
         )
-        if collided and getattr(self, "autopilot_port_name", None):
+        if collided and self.autopilot_active():
             self.invalidate_navigation_route(self)
             self.autopilot_collision_brake_timer = max(
                 float(getattr(self, "autopilot_collision_brake_timer", 0.0)), 2.2

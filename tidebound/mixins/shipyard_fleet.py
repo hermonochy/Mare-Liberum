@@ -596,7 +596,12 @@ class ShipyardFleetMixin:
         angle = math.radians(escort.heading)
         forward = (math.cos(angle), math.sin(angle))
         fired_profiles = []
-        volley_error = math.radians(self.rng.gauss(0.0, 1.7 / max(0.84, ship_aim_quality(quality))))
+        average_profile = {
+            "speed": sum(CANNON_TYPES[name]["speed"] for name in sequence) / max(1, len(sequence)),
+            "life": sum(CANNON_TYPES[name]["life"] for name in sequence) / max(1, len(sequence)),
+        }
+        dispersion = self.cannon_dispersion_degrees(escort, target, average_profile, quality)
+        volley_error = self.cannon_volley_error_radians(dispersion)
         if mount_mode == "chasers":
             difference = abs(angle_difference(bearing, escort.heading))
             if difference > 30.0:
@@ -605,7 +610,11 @@ class ShipyardFleetMixin:
             fired_profiles.append(profile)
             x = escort.x + forward[0] * CANNON_MUZZLE_OFFSET
             y = escort.y + forward[1] * CANNON_MUZZLE_OFFSET
-            projectile_angle = math.atan2(predicted_y - y, predicted_x - x) + volley_error
+            chaser_correction = clamp(angle_difference(bearing, escort.heading), -18.0, 18.0)
+            firing_angle = angle + math.radians(chaser_correction)
+            shot_dispersion = self.cannon_dispersion_degrees(escort, target, profile, quality)
+            shot_error = self.cannon_shot_error_radians(shot_dispersion)
+            projectile_angle = firing_angle + volley_error + shot_error
             firing_direction = (math.cos(projectile_angle), math.sin(projectile_angle))
             vx = firing_direction[0] * profile["speed"] + escort.vx * 0.14
             vy = firing_direction[1] * profile["speed"] + escort.vy * 0.14
@@ -627,6 +636,9 @@ class ShipyardFleetMixin:
                 return
             broadside_angle = angle + side * math.pi / 2
             broadside = (math.cos(broadside_angle), math.sin(broadside_angle))
+            target_angle = math.atan2(predicted_y - escort.y, predicted_x - escort.x)
+            traverse = clamp(angle_difference(math.degrees(broadside_angle), math.degrees(target_angle)), -18.0, 18.0)
+            firing_angle = broadside_angle + math.radians(traverse)
             gun_count = cannon_pair_capacity(escort.ship_type, escort_upgrades.get("cannons", 0))
             for index in range(gun_count):
                 profile = CANNON_TYPES[sequence[min(index, len(sequence) - 1)]]
@@ -634,7 +646,9 @@ class ShipyardFleetMixin:
                 offset = (index - (gun_count - 1) / 2) * 14
                 x = escort.x + forward[0] * offset + broadside[0] * CANNON_MUZZLE_OFFSET
                 y = escort.y + forward[1] * offset + broadside[1] * CANNON_MUZZLE_OFFSET
-                projectile_angle = math.atan2(predicted_y - y, predicted_x - x) + volley_error + (index - (gun_count - 1) / 2) * 0.010
+                shot_dispersion = self.cannon_dispersion_degrees(escort, target, profile, quality)
+                shot_error = self.cannon_shot_error_radians(shot_dispersion)
+                projectile_angle = firing_angle + volley_error + shot_error
                 vx = math.cos(projectile_angle) * profile["speed"] + escort.vx * 0.14
                 vy = math.sin(projectile_angle) * profile["speed"] + escort.vy * 0.14
                 damage = profile["damage"] * ship_damage_quality(quality)

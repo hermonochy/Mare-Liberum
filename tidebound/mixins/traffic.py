@@ -679,15 +679,8 @@ class TrafficMixin:
         forward = math.radians(attacker.heading)
         broadside = forward + side * math.pi / 2.0
         shot_count = max(1, int(shot_count))
-        weather = getattr(self, "weather_name", "Clear")
-        sea_penalty = float(self.WEATHER_PROFILES.get(weather, {}).get("sea", 0.12)) * 1.7
-        target_speed = math.hypot(target_vx, target_vy)
-        range_penalty = clamp(distance / max(1.0, range_limit), 0.0, 1.0) * 3.8
-        motion_penalty = clamp(target_speed / 100.0, 0.0, 1.5) * 1.25
-        crew_variation = self.rng.uniform(0.72, 1.38)
-        base_dispersion = (3.8 + range_penalty + motion_penalty + sea_penalty) * crew_variation
-        base_dispersion /= max(0.78, ship_aim_quality(quality))
-        volley_error = math.radians(self.rng.gauss(0.0, base_dispersion * 0.48))
+        base_dispersion = self.cannon_dispersion_degrees(attacker, target, profile, quality)
+        volley_error = self.cannon_volley_error_radians(base_dispersion)
         centre_muzzle_x = attacker.x + math.cos(broadside) * CANNON_MUZZLE_OFFSET
         centre_muzzle_y = attacker.y + math.sin(broadside) * CANNON_MUZZLE_OFFSET
         target_angle = math.atan2(predicted_y - centre_muzzle_y, predicted_x - centre_muzzle_x)
@@ -700,9 +693,8 @@ class TrafficMixin:
             offset = (index - (shot_count - 1) / 2.0) * 12.0
             muzzle_x = attacker.x + math.cos(forward) * offset + math.cos(broadside) * CANNON_MUZZLE_OFFSET
             muzzle_y = attacker.y + math.sin(forward) * offset + math.sin(broadside) * CANNON_MUZZLE_OFFSET
-            shot_error = math.radians(self.rng.gauss(0.0, base_dispersion * 0.78))
-            pattern_error = math.radians(self.rng.uniform(-0.9, 0.9))
-            aim = firing_angle + volley_error + shot_error + pattern_error
+            shot_error = self.cannon_shot_error_radians(base_dispersion)
+            aim = firing_angle + volley_error + shot_error
             self.projectiles.append(Cannonball(
                 muzzle_x, muzzle_y,
                 math.cos(aim) * projectile_speed + attacker.vx * 0.12,

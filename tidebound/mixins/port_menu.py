@@ -220,16 +220,21 @@ class PortMenuMixin:
         if page == "repairs":
             return [("repair_selected", "Repair Selected"), ("repair_all", "Repair Entire Fleet")]
         if page == "fleet":
-            selected = self.port_menu_selected_ship()
-            actions = [("set_order", "Apply Fleet Order"), ("sell_ship", "Sell Selected Ship"),
+            selected_escorts = [record for record in self.port_menu_selected_ships()
+                                if record["kind"] == "escort"]
+            actions = [("set_order", "Apply Fleet Order"), ("sell_ship", "Sell Focused Ship"),
                        ("change_livery", "Change Flagship Colours")]
-            if selected["kind"] == "escort":
-                escort = self.fleet[selected["index"]]
-                if getattr(escort, "parked_port", ""):
-                    if escort.parked_port == self.docked_port:
-                        actions.insert(0, ("unpark_escort", "Unpark Selected Escort"))
-                else:
-                    actions.insert(0, ("park_escort", "Park Selected Escort"))
+            parkable = [record for record in selected_escorts
+                        if not record.get("parked_port")
+                        and record["hull"] > 0]
+            recommissionable = [record for record in selected_escorts
+                                if record.get("parked_port") == self.docked_port]
+            if parkable:
+                label = "Park Selected Escorts" if len(parkable) > 1 else "Park Selected Escort"
+                actions.insert(0, ("park_selected_escorts", label))
+            if recommissionable:
+                label = "Unpark Selected Escorts" if len(recommissionable) > 1 else "Unpark Selected Escort"
+                actions.insert(0, ("unpark_selected_escorts", label))
             return actions
         if page == "diplomacy":
             return [("safe_conduct", "Request Safe Conduct"), ("gift", "Present Gift")]
@@ -588,10 +593,10 @@ class PortMenuMixin:
                     self.toast_message(f"The entire fleet has been repaired for {total_cost:,} gold.", 3.5)
                 return
         if page == "fleet" and selected:
-            if action == "park_escort":
-                self.park_selected_escort()
-            elif action == "unpark_escort":
-                self.unpark_selected_escort()
+            if action in {"park_selected_escorts", "park_escort"}:
+                self.park_selected_escorts()
+            elif action in {"unpark_selected_escorts", "unpark_escort"}:
+                self.unpark_selected_escorts()
             elif action == "set_order":
                 self.set_fleet_order(selected["key"])
             elif action == "sell_ship":
@@ -822,56 +827,81 @@ class PortMenuMixin:
         self.port_menu_drag_position = None
         self.port_menu_dragging = False
 
-    def park_selected_escort(self):
-        selected = self.port_menu_selected_ship()
-        if selected["kind"] != "escort":
-            self.toast_message("Only an escort can be laid up in harbour.", 3.0)
+    def park_selected_escorts(self):
+        selected_escorts = [record for record in self.port_menu_selected_ships()
+                            if record["kind"] == "escort"]
+        if not selected_escorts:
+            self.toast_message("Select one or more escorts to lay up in harbour.", 3.0)
             return
-        escort = self.fleet[selected["index"]]
-        if getattr(escort, "mission_support_for", ""):
-            self.toast_message("A vessel assigned to a current commission cannot be laid up.", 3.2)
-            return
-        if escort.hull <= 0 or getattr(escort, "sinking", False):
-            self.toast_message("A disabled vessel must be recovered before it can be laid up.", 3.2)
-            return
-        if getattr(escort, "parked_port", ""):
-            self.toast_message(f"{escort.name} is already laid up at {escort.parked_port}.", 3.0)
-            return
-        escort.parked_port = self.docked_port
-        parked = self.ports_by_name.get(self.docked_port)
-        if parked is not None:
-            escort.x, escort.y = self.harbour_berth_position(parked, PORT_BERTH_CENTER_SLOT)
-        escort.vx = escort.vy = 0.0
-        escort.cooldown = 0.0
-        escort.anchor_x, escort.anchor_y = escort.x, escort.y
-        self.add_journal(f"Laid up {escort.name} at {self.docked_port}; she will remain there until recommissioned.")
-        self.toast_message(f"{escort.name} is laid up at {self.docked_port}.", 3.4)
+        parked_count = 0
+        skipped_count = 0
+        parked_port = self.ports_by_name.get(self.docked_port)
+        for record in selected_escorts:
+            escort = self.fleet[record["index"]]
+            if getattr(escort, "mission_support_for", "") or escort.hull <= 0 or getattr(escort, "sinking", False):
+                skipped_count += 1
+                continue
+            if getattr(escort, "parked_port", ""):
+                skipped_count += 1
+                continue
+            escort.parked_port = self.docked_port
+            if parked_port is not None:
+                escort.x, escort.y = self.harbour_berth_position(parked_port, PORT_BERTH_CENTER_SLOT)
+            escort.vx = escort.vy = 0.0
+            escort.cooldown = 0.0
+            escort.anchor_x, escort.anchor_y = escort.x, escort.y
+            self.add_journal(f"Laid up {escort.name} at {self.docked_port}; she will remain there until recommissioned.")
+            parked_count += 1
         self.port_menu_sync_ship_selection()
+        if parked_count:
+            self.toast_message(f"Laid up {parked_count} selected escort{'s' if parked_count != 1 else ''} at {self.docked_port}."
+                               + (f" {skipped_count} could not be parked." if skipped_count else ""), 4.0)
+        else:
+            self.toast_message("None of the selected escorts could be laid up here.", 3.4)
+
+    def unpark_selected_escorts(self):
+        selected_escorts = [record for record in self.port_menu_selected_ships()
+                            if record["kind"] == "escort"]
+        if not selected_escorts:
+            self.toast_message("Select one or more laid-up escorts first.", 3.0)
+            return
+        recommissioned = []
+        elsewhere = 0
+        for record in selected_escorts:
+            escort = self.fleet[record["index"]]
+            parked_port = str(getattr(escort, "parked_port", "") or "")
+            if not parked_port:
+                continue
+            if parked_port != self.docked_port:
+                elsewhere += 1
+                continue
+            escort.parked_port = ""
+            escort.heading = self.ship_heading
+            escort.vx = escort.vy = 0.0
+            escort.cooldown = 0.0
+            recommissioned.append(escort)
+            self.add_journal(f"Recommissioned {escort.name} at {self.docked_port}; she has rejoined the fleet.")
+        active = self.active_fleet_entries()
+        for formation_index, (_, escort) in enumerate(active):
+            if escort in recommissioned:
+                escort.x, escort.y = self.fleet_formation_target(formation_index, max(1, len(active)), "follow")
+                escort.anchor_x, escort.anchor_y = escort.x, escort.y
+        self.port_menu_sync_ship_selection()
+        if recommissioned:
+            message = f"Recommissioned {len(recommissioned)} selected escort{'s' if len(recommissioned) != 1 else ''} at {self.docked_port}."
+            if elsewhere:
+                message += f" {elsewhere} remain laid up at other ports."
+            self.toast_message(message, 4.0)
+        elif elsewhere:
+            self.toast_message(f"Visit the port where those escorts are laid up to recommission them. ({elsewhere} elsewhere.)", 4.2)
+        else:
+            self.toast_message("None of the selected escorts are laid up at this port.", 3.2)
+
+    def park_selected_escort(self):
+        self.park_selected_escorts()
 
     def unpark_selected_escort(self):
-        selected = self.port_menu_selected_ship()
-        if selected["kind"] != "escort":
-            self.toast_message("Select one of your escorts first.", 3.0)
-            return
-        escort = self.fleet[selected["index"]]
-        parked_port = str(getattr(escort, "parked_port", "") or "")
-        if not parked_port:
-            self.toast_message(f"{escort.name} is already in commission.", 2.8)
-            return
-        if parked_port != self.docked_port:
-            self.toast_message(f"{escort.name} is laid up at {parked_port}. Visit that harbour to recommission her.", 4.0)
-            return
-        escort.parked_port = ""
-        active = self.active_fleet_entries()
-        active_index = next((i for i, (_, ship) in enumerate(active) if ship is escort), 0)
-        escort.x, escort.y = self.fleet_formation_target(active_index, max(1, len(active)), "follow")
-        escort.heading = self.ship_heading
-        escort.vx = escort.vy = 0.0
-        escort.cooldown = 0.0
-        escort.anchor_x, escort.anchor_y = escort.x, escort.y
-        self.add_journal(f"Recommissioned {escort.name} at {self.docked_port}; she has rejoined the fleet.")
-        self.toast_message(f"{escort.name} has rejoined your fleet.", 3.4)
-        self.port_menu_sync_ship_selection()
+        self.unpark_selected_escorts()
 
     def port_menu_sell_selected_ship(self):
         selected = self.port_menu_selected_ship()
@@ -1542,7 +1572,8 @@ class PortMenuMixin:
             values = [f"Current order: {self.fleet_order.replace('_', ' ').title()}",
                       f"Flagship colours: {SHIP_LIVERIES[self.player_livery][0]}",
                       selected_status,
-                      "Select any vessel in Your Ships to sell it. Selling the flagship promotes a surviving escort."]
+                      "Hold Shift and click another vessel to select a range. Parking and recommissioning apply to all selected escorts.",
+                      "Select a vessel in Your Ships to sell it. Selling the flagship promotes a surviving escort."]
             for line in values:
                 if details_y >= detail_bottom:
                     break

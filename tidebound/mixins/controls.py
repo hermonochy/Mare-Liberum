@@ -57,7 +57,7 @@ class ControlsMixin:
         return False
     def handle_keydown(self, event):
         key = event.key
-        if getattr(self, "autopilot_port_name", None) and key in (pygame.K_UP, pygame.K_DOWN, pygame.K_LEFT, pygame.K_RIGHT):
+        if self.autopilot_active() and key in (pygame.K_UP, pygame.K_DOWN, pygame.K_LEFT, pygame.K_RIGHT):
             self.cancel_port_autopilot()
         if getattr(self, "mission_result_open", False):
             if key in (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE, pygame.K_ESCAPE):
@@ -363,12 +363,12 @@ class ControlsMixin:
             if not self.menu_mode and not self.save_dialog_open and not self.conversation and not self.journal_open and not self.treasure_chart_open and not self.shipyard_open and not self.job_board_open and not self.world_map_open and not self.market_open:
                 if event.button == 1:
                     port = self.simulation_port_at_screen(event.pos)
-                    if port is not None:
-                        if self.register_port_double_click(port, event.pos, "sailing"):
+                    if self.register_autopilot_double_click(event.pos, "sailing"):
+                        if port is not None:
                             self.start_port_autopilot(port)
-                            return
-                    else:
-                        self.autopilot_last_port_click = None
+                        else:
+                            self.start_point_autopilot(*self.screen_to_world(*event.pos))
+                        return
                 self.camera_dragging = True
                 self.camera_drag_last = event.pos
         elif event.type == pygame.MOUSEBUTTONUP and event.button in (1, 2, 3):

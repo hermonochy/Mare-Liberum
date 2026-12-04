@@ -82,6 +82,17 @@ class CameraMixin:
         y = chart.centery + (world_y * sy - chart.height / 2) * zoom + pan_y
         return int(x), int(y)
 
+    def world_map_screen_to_world(self, screen_x, screen_y):
+        chart = getattr(self, "world_map_chart_rect", None)
+        if chart is None or chart.width <= 0 or chart.height <= 0:
+            return None
+        zoom = max(0.01, float(getattr(self, "world_map_zoom", 1.0)))
+        pan_x = float(getattr(self, "world_map_pan_x", 0.0))
+        pan_y = float(getattr(self, "world_map_pan_y", 0.0))
+        map_x = (float(screen_x) - chart.centerx - pan_x) / zoom + chart.width / 2.0
+        map_y = (float(screen_y) - chart.centery - pan_y) / zoom + chart.height / 2.0
+        return map_x * WORLD_WIDTH / chart.width, map_y * WORLD_HEIGHT / chart.height
+
     def world_map_port_marker_positions(self):
         points = [self.world_map_point(port.x, port.y) for port in getattr(self, "ports", [])]
         if float(getattr(self, "world_map_zoom", 1.0)) < 2.2:
@@ -132,7 +143,7 @@ class CameraMixin:
                 "FRIENDLY": (83, 166, 119),
             }
             return colours.get(self.port_attitude(port), (211, 171, 82))
-        return FACTION_COLOURS.get(getattr(port, "faction", FACTION_SETTINGS["DEFAULT_FACTION"]), (255, 222, 152))
+        return FACTION_COLOURS.get(getattr(port, "faction", "Independent"), (255, 222, 152))
 
     def world_map_port_groups(self):
         if getattr(self, "world_map_sort_mode", "faction") == "hostility":
@@ -144,7 +155,7 @@ class CameraMixin:
             ]
         return [
             (faction, [(index, port) for index, port in enumerate(self.ports, start=1)
-                       if getattr(port, "faction", FACTION_SETTINGS["DEFAULT_FACTION"]) == faction])
+                       if getattr(port, "faction", "Independent") == faction])
             for faction in FACTION_COLOURS
         ]
 
@@ -168,14 +179,16 @@ class CameraMixin:
         if chart and chart.collidepoint(position):
             if button != 1 and hasattr(self, "autopilot_last_port_click"):
                 self.autopilot_last_port_click = None
-            if button == 1 and hasattr(self, "world_map_port_at_screen"):
+            if button == 1 and hasattr(self, "register_autopilot_double_click"):
                 port = self.world_map_port_at_screen(position)
-                if port is not None:
-                    if self.register_port_double_click(port, position, "atlas"):
+                if self.register_autopilot_double_click(position, "atlas"):
+                    if port is not None:
                         self.start_port_autopilot(port)
-                        return
-                elif hasattr(self, "autopilot_last_port_click"):
-                    self.autopilot_last_port_click = None
+                    else:
+                        target = self.world_map_screen_to_world(*position)
+                        if target is not None:
+                            self.start_point_autopilot(*target)
+                    return
             self.world_map_dragging = True
             self.world_map_drag_last = position
         elif hasattr(self, "autopilot_last_port_click"):

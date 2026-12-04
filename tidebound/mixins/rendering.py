@@ -41,7 +41,7 @@ class RenderingMixin:
                 drawn += 1
 
     def autopilot_route_world_points(self):
-        if not getattr(self, "autopilot_port_name", None):
+        if not self.autopilot_active():
             return []
         route = list(getattr(self, "_navigation_route", ()) or ())
         if not route:
@@ -1113,8 +1113,9 @@ class RenderingMixin:
         pygame.draw.rect(self.screen, (31, 22, 17), date_box, border_radius=3)
         pygame.draw.rect(self.screen, (120, 87, 54), date_box, 1, border_radius=3)
         self.screen.blit(date_text, date_text.get_rect(center=date_box.center))
-        if getattr(self, "autopilot_port_name", None):
-            helm_text = fit_text_surface(self.tiny_font, f"FIRST MATE AT HELM: {self.autopilot_port_name}  ·  Arrow key to override", (255, 218, 145), info.width - 24, 19)
+        if self.autopilot_active():
+            destination = getattr(self, "autopilot_port_name", None) or "charted position"
+            helm_text = fit_text_surface(self.tiny_font, f"FIRST MATE AT HELM: {destination}  ·  Arrow key to override", (255, 218, 145), info.width - 24, 19)
             self.screen.blit(helm_text, (info.x + 12, info.y + 163))
         arrow_center = (info.x + 226, info.y + 64)
         pygame.draw.circle(self.screen, (225, 200, 153), arrow_center, 20, 2)
@@ -1319,10 +1320,11 @@ class RenderingMixin:
             ]
             self.draw_dashed_route(route_points, (106, 225, 226), (20, 54, 61), 2, 8.0, 5.0)
             autopilot_port = self.ports_by_name.get(self.autopilot_port_name)
-            if autopilot_port:
+            destination = (autopilot_port.x, autopilot_port.y) if autopilot_port else getattr(self, "autopilot_target_point", None)
+            if destination:
                 destination_point = (
-                    inner.x + int((autopilot_port.x - left) * sx),
-                    inner.y + int((autopilot_port.y - top) * sy),
+                    inner.x + int((destination[0] - left) * sx),
+                    inner.y + int((destination[1] - top) * sy),
                 )
                 if inner.collidepoint(destination_point):
                     pygame.draw.circle(self.screen, (20, 54, 61), destination_point, 7, 3)
@@ -1522,8 +1524,9 @@ class RenderingMixin:
             route_points = [map_point(x, y) for x, y in autopilot_route]
             self.draw_dashed_route(route_points, (106, 225, 226), (20, 54, 61), 3, 13.0, 8.0)
             autopilot_port = self.ports_by_name.get(self.autopilot_port_name)
-            if autopilot_port:
-                destination_point = map_point(autopilot_port.x, autopilot_port.y)
+            destination = (autopilot_port.x, autopilot_port.y) if autopilot_port else getattr(self, "autopilot_target_point", None)
+            if destination:
+                destination_point = map_point(*destination)
                 if chart.collidepoint(destination_point):
                     pygame.draw.circle(self.screen, (20, 54, 61), destination_point, 11, 3)
                     pygame.draw.circle(self.screen, (106, 225, 226), destination_point, 8, 2)

@@ -44,19 +44,62 @@ class AutopilotMixin:
         if math.hypot(position[0] - old_position[0], position[1] - old_position[1]) > 9.0:
             self.autopilot_last_port_click = None
 
-    def register_port_double_click(self, port, position, source):
+    def register_autopilot_double_click(self, position, source):
         now = time.monotonic()
         previous = getattr(self, "autopilot_last_port_click", None)
         if previous:
-            previous_name, previous_source, previous_position, previous_time = previous
-            same_target = previous_name == port.name and previous_source == source
-            close_enough = math.hypot(position[0] - previous_position[0], position[1] - previous_position[1]) <= 16.0
+            _, previous_source, previous_position, previous_time = previous
+            same_source = previous_source == source
+            close_enough = math.hypot(position[0] - previous_position[0], position[1] - previous_position[1]) <= 18.0
             timely = 0.0 <= now - previous_time <= 0.48
-            if same_target and close_enough and timely:
+            if same_source and close_enough and timely:
                 self.autopilot_last_port_click = None
                 return True
-        self.autopilot_last_port_click = (port.name, source, tuple(position), now)
+        self.autopilot_last_port_click = ("", source, tuple(position), now)
         return False
+
+    def register_port_double_click(self, port, position, source):
+        return self.register_autopilot_double_click(position, source)
+
+    def autopilot_active(self):
+        return bool(getattr(self, "autopilot_port_name", None) or getattr(self, "autopilot_target_point", None))
+
+    def autopilot_point_is_navigable(self, x, y):
+        if not (0.0 <= x <= WORLD_WIDTH and 0.0 <= y <= WORLD_HEIGHT):
+            return False
+        clearance = SHIP_COLLISION_RADII.get(self.current_ship, PLAYER_RADIUS) + 12.0
+        return self._navigation_point_clear(float(x), float(y), clearance, self.navigation_obstacles())
+
+    def start_point_autopilot(self, x, y):
+        if getattr(self, "player_sinking_active", False) or getattr(self, "player_lost", False):
+            return False
+        x, y = float(x), float(y)
+        if not self.autopilot_point_is_navigable(x, y):
+            self.toast_message("The first mate cannot plot a course there. That position lies upon land, reef, or beyond the chart.", 4.2)
+            return False
+        if math.hypot(x - self.ship_x, y - self.ship_y) < 95.0:
+            self.toast_message("That position is already close aboard.", 2.6)
+            return False
+        if self.autopilot_active():
+            self.cancel_port_autopilot(show_message=False)
+        if getattr(self, "port_menu_open", False) and hasattr(self, "close_port_menu"):
+            self.close_port_menu()
+        if self.docked_port:
+            self.undock()
+        self.world_map_open = False
+        self.world_map_dragging = False
+        self.world_map_sort_menu_open = False
+        self.camera_dragging = False
+        self.camera_follow = True
+        self.autopilot_port_name = None
+        self.autopilot_target_point = (x, y)
+        self.autopilot_previous_oars = bool(self.oars_deployed)
+        self.autopilot_course_heading = self.ship_heading
+        self._autopilot_navigation_hold_notified = False
+        self.autopilot_collision_brake_timer = 0.0
+        self.invalidate_navigation_route(self)
+        self.toast_message("First mate has the helm. Making for the marked position. Press any arrow key to take command.", 4.8)
+        return True
 
     def start_port_autopilot(self, port):
         if port is None or getattr(self, "player_sinking_active", False) or getattr(self, "player_lost", False):
@@ -70,7 +113,7 @@ class AutopilotMixin:
         if self.nearest_available_harbour_slot(port, self.ship_x, self.ship_y) is None:
             self.toast_message(f"Every berth at {port.name} is occupied. Choose another harbour for now.", 3.8)
             return False
-        if getattr(self, "autopilot_port_name", None):
+        if self.autopilot_active():
             self.cancel_port_autopilot(show_message=False)
         if getattr(self, "port_menu_open", False) and hasattr(self, "close_port_menu"):
             self.close_port_menu()
@@ -82,6 +125,7 @@ class AutopilotMixin:
         self.camera_dragging = False
         self.camera_follow = True
         self.autopilot_port_name = port.name
+        self.autopilot_target_point = None
         self.autopilot_previous_oars = bool(self.oars_deployed)
         self.autopilot_course_heading = self.ship_heading
         self.autopilot_harbour_stage = "approach"
@@ -92,11 +136,11 @@ class AutopilotMixin:
         return True
 
     def cancel_port_autopilot(self, show_message=True, restore_oars=True):
-        destination = getattr(self, "autopilot_port_name", None)
-        if not destination:
+        if not self.autopilot_active():
             return False
         previous_oars = getattr(self, "autopilot_previous_oars", None)
         self.autopilot_port_name = None
+        self.autopilot_target_point = None
         self.autopilot_harbour_stage = None
         self.invalidate_navigation_route(self)
         if restore_oars and previous_oars is not None and not self.docked_port:
@@ -174,7 +218,73 @@ class AutopilotMixin:
             (self.ship_x, self.ship_y), end, radius, self.navigation_obstacles()
         )
 
+    def autopilot_point_control_inputs(self, dt):
+        target = getattr(self, "autopilot_target_point", None)
+        if not target:
+            return None
+        target_x, target_y = float(target[0]), float(target[1])
+        if self.player_sinking_active or self.player_lost or self.docked_port:
+            self.cancel_port_autopilot(show_message=False)
+            return None
+        if not self.autopilot_point_is_navigable(target_x, target_y):
+            self.cancel_port_autopilot(show_message=False)
+            self.toast_message("The marked water is no longer navigable. The first mate gives up the course.", 3.8)
+            return None
+        distance = math.hypot(target_x - self.ship_x, target_y - self.ship_y)
+        speed = math.hypot(self.ship_vx, self.ship_vy)
+        if distance <= 82.0 and speed <= 26.0:
+            self.cancel_port_autopilot(show_message=False, restore_oars=False)
+            self.toast_message("The ship has reached the marked position. The first mate leaves the helm to you.", 3.8)
+            return {"docked": True}
+
+        radius = SHIP_COLLISION_RADII.get(self.current_ship, PLAYER_RADIUS)
+        self.autopilot_course_heading = self.navigation_heading_for_vessel(
+            self, target_x, target_y, dt, clearance=radius + 18.0,
+            horizon=4200.0, repath_interval=0.72,
+        )
+        course_error = angle_difference(self.autopilot_course_heading, self.ship_heading)
+        stats = self.player_ship_stats()
+        turn_rate = (7.0 + min(speed, 170.0) * 0.19) * stats["turn"] * (1.0 + self.upgrades["rudder"] * 0.12)
+        rudder = clamp(course_error / max(8.0, turn_rate * 1.35), -1.0, 1.0)
+        target_speed = clamp(distance * 0.105, 18.0, 116.0)
+        if distance < 470.0:
+            target_speed = clamp(distance * 0.135, 12.0, 54.0)
+        if distance < 190.0:
+            target_speed = clamp(distance * 0.16, 8.0, 27.0)
+        sail_target = 1.0 if distance > 1150.0 else 0.78 if distance > 520.0 else 0.34 if distance > 190.0 else 0.12
+        extra_drag = 0.74 if distance > 520.0 else 1.25 if distance > 190.0 else 2.0
+        wind_power = max(0.075, 0.5 + 0.5 * math.cos(
+            math.radians(self.autopilot_course_heading - self.wind_angle)
+        ))
+        can_row = stats.get("rowers", 0) >= 8 and stats.get("oar_power", 0.0) > 0.0
+        self.oars_deployed = bool(can_row and distance > 220.0 and wind_power < 0.30 and speed < target_speed * 0.82)
+
+        if getattr(self, "_navigation_no_safe_heading", False):
+            sail_target = 0.0
+            self.oars_deployed = False
+            target_speed = 0.0
+            extra_drag = max(extra_drag, 3.0)
+            if not getattr(self, "_autopilot_navigation_hold_notified", False):
+                self.toast_message("The first mate is holding position while a safe passage is plotted.", 4.0)
+                self._autopilot_navigation_hold_notified = True
+        elif not self.autopilot_current_track_clear():
+            self._autopilot_navigation_hold_notified = False
+            sail_target = 0.0
+            self.oars_deployed = False
+            target_speed = min(target_speed, max(12.0, speed * 0.48))
+            extra_drag = max(extra_drag, 2.8)
+        else:
+            self._autopilot_navigation_hold_notified = False
+
+        sail_rate = 0.90 if sail_target < self.sail_setting else 0.48
+        if abs(sail_target - self.sail_setting) > 0.01:
+            self.sail_setting += clamp(sail_target - self.sail_setting, -sail_rate * dt, sail_rate * dt)
+        return {"rudder": rudder, "target_speed": target_speed, "extra_drag": extra_drag}
+
     def autopilot_control_inputs(self, dt):
+        target_point = getattr(self, "autopilot_target_point", None)
+        if target_point:
+            return self.autopilot_point_control_inputs(dt)
         destination_name = getattr(self, "autopilot_port_name", None)
         if not destination_name:
             return None

@@ -15,6 +15,8 @@
 
 Approach a harbour at low speed and press **L** to take an available berth. When docked, press **L** again to cast off. The port-services screen opens automatically on docking; after closing it with **Esc**, press **E** to reopen it.
 
+Double-click any open-water position in the sailing view or world atlas to send the first mate there. The route avoids islands and reefs; a destination on land or reef is refused. Double-clicking a port still plots a harbour approach and docks the ship. Press any arrow key to cancel the course and take the helm.
+
 ## Pause and voyage management
 
 | Action | Control |
@@ -33,6 +35,7 @@ Pressing **P** opens the pause menu. Press **P** again, **Esc**, or **F9** to re
 | Fire port / starboard broadsides | Hold A / D |
 | Fire bow / stern chasers, when fitted | W / S |
 | Escort order: fight / hold fire / gather / follow | F / H / G / V |
+| Park / recommission selected escorts | Port menu → Fleet Orders |
 | Change simulation speed | + / - |
 
 ## Charts, jobs and records
@@ -48,3 +51,5 @@ Pressing **P** opens the pause menu. Press **P** again, **Esc**, or **F9** to re
 | Open trade market while docked | Y |
 | Open shipyard while docked | B |
 | Speak with harbourmaster | Q |
+
+In Fleet Orders, hold **Shift** while clicking another ship in the Your Ships list to select a continuous range. Park Selected Escorts lays up every selected escort at the current port and removes them from active fleet simulation. Unpark Selected Escorts recommissions selected ships laid up at the current port. Ships parked elsewhere must be recommissioned at their own port.
