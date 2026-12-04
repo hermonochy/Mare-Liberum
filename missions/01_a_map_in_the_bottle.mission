@@ -2,14 +2,16 @@ mission "A Map in the Bottle"
     name "A Map in the Bottle"
     description "Find the missing cartographer and recover a chart to a safe passage through the reefs."
     source "Port Royal"
-    destination "Tortuga"
+    waypoint "Tortuga" "Collect a bottle from the keeper in Tortuga"
+    destination "Port Royal"
     reward 220
     to offer
         has "An Old Captain's Farewell: done"
-        expression (jobs >= 1 or flag('ward_intro_jobs_done')) and visits('Port Royal') >= 2 and since_mission('an_old_captain_s_farewell') >= 240
+        expression (flag('ward_intro_jobs_done')) and visits('Port Royal') >= 2 and since_mission('an_old_captain_s_farewell') >= 2000
     speaker offer "Harbourmaster Briggs"
-    speaker visit "Keeper Marta"
-    speaker complete "Keeper Marta"
+    speaker waypoint_1 "Keeper Marta"
+    speaker visit "Harbourmaster Briggs"
+    speaker complete "Harbourmaster Briggs"
     on offer
         conversation
             `A broad-shouldered harbourmaster is checking cargo marks beneath the customs awning. His coat is salt-stained, his boots are muddy, and a brass spyglass hangs from his belt. He watches you approach without putting down his ledger.`
@@ -36,12 +38,12 @@ mission "A Map in the Bottle"
                 close
     on accept
         log "Agreed to find Isabel Crowe at Tortuga and recover the reef passage chart."
-    on visit
+    on waypoint_1
         conversation
             `The keeper at Tortuga reads Briggs's note twice. Then she reaches beneath the counter and produces a green glass bottle, sealed with red wax. "Isabel made it here," she says. "She hid the chart before the wreckers came. Take it. And tell Briggs she was last seen heading for the cays to the west."`
             `The keeper gives you a long look. "There is more than wreckers moving out there. Ships with black sails. Keep your powder dry."`
     on complete
         conversation
-            `The keeper unrolls Isabel's chart on the tavern table. A narrow blue line winds between the reefs and into the open sea. "This passage will save a dozen merchantmen," she says. "You have done a good turn for these islands, captain."`
-            `She slips a purse across the table. "Keep your powder dry. Captain Vane's black sails have been seen farther east. I expect we'll have need of you again."`
+            `Briggs unrolls Isabel's chart on the tavern table. A narrow blue line winds between the reefs and into the open sea. "This passage will save a dozen merchantmen," he says. "You have done a good turn for these islands, captain."`
+            `He slips a purse across the table. "Keep your powder dry. Captain Vane's black sails have been seen farther east. I expect we'll have need of you again."`
         log "Recovered Isabel Crowe's reef chart at Tortuga and learned that Captain Vane's raiders are gathering."

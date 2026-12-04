@@ -1,6 +1,6 @@
 mission "A Door in the Reef"
     name "A Door in the Reef"
-    description "Carry the tideglass to the reef entrance and wait for the moon-pulled current."
+    description "Carry the tideglass through the reef passage and enter the sea beyond the sea."
     source "Saint's Refuge"
     destination "Mermaid's Rest"
     reward 2045
@@ -12,28 +12,33 @@ mission "A Door in the Reef"
         expression since_mission('the_battle_of_lantern_passage') >= 120
     on offer
         conversation
-            `Doctor Inez places the tideglass in a padded case. It catches the light whenever the moon shifts above the reef, and the old notes say the current opens a passage only briefly.`
-            `Inez checks the tideglass against the moon's position. "Carry this to the reef entrance and wait for the moon-pulled current. It will show us whether the drowned settlement can be reached without breaking a ship against the coral."`
+            `Doctor Inez places the tideglass in a padded case. Its blue light has grown brighter since the blockade was broken. The old notes say the passage opens only when the moon and the current draw in opposite directions.`
+            `"We have proof of another sea," Inez says. "We have proof that people live there. What we do not have is any assurance that they will welcome us. We go as guests, or we do not go at all."`
             choice
-                `"Fair enough. Give me a heading and I will sail."`
+                `"I will take the tideglass. We shall go carefully."`
                     accept
-                `"What would happen if we leave it alone?"`
+                `"You have spent months studying this. Are you ready to see it?"`
                     goto details
-                `"I have my own course to keep. Find another ship."`
+                `"I will not take my crew into an unknown sea."`
                     close
             label details
-                `She closes the case and hands it to you. "Do not force the passage. Watch the glass and wait for the water to turn; the channel is brief, and a captain who mistakes impatience for courage will lose a vessel."`
+                `Inez looks toward the harbour. "No. But I am more afraid of what we have done than of what we may find. The Aruun have been calling for their stolen bell. We have mistaken their call for a threat. Let us hear them before another gun is fired."`
                 choice
-                    `"That settles it. Let us be about it."`
+                    `"Then let us go and listen."`
                         accept
-                    `"I cannot take this on. Find another captain."`
+                    `"I cannot promise that."`
                         close
     on accept
-        log "Accepted A Door in the Reef. Carry the tideglass to the reef entrance and wait for the moon-pulled current."
+        log "Accepted A Door in the Reef. Carry the tideglass through the reef passage and enter the sea beyond the sea."
     on visit
         conversation
-            `At Mermaid's Rest, Inez checks the tideglass against the current. The moon-pulled flow opens the reef entrance, revealing a route toward the drowned settlement. "It is real," she says. "And it is only open while the sea allows it."`
+            `At Mermaid's Rest, the reef opens like two great doors drawn apart by invisible hands. Your ship passes through a curtain of blue water. For a moment the sea is above you as well as below, and the stars shine in a vast roof far overhead.`
+            `Beyond lies an ocean under the earth, wider than any charted Caribbean basin. Islands rise beneath a vault of blue mineral lights, and waterfalls pour upward from the sea into the darkness above. Forests of glassy kelp sway on the shore. Pale vessels move without sails, their hulls flexing like the shells of living creatures.`
+            `Along the shore stand figures unlike any people you have known: tall and narrow, with pearl-grey skin, webbed hands and three shining breathing slits beneath their jaws. They have no outer ears. Their throats glow faintly as they listen through the water and the stone.`
+            `One steps forward. Its throat glows, and the sound it makes is three bells struck at once. The tideglass answers. The figure touches two fingers to its chest, then to the water. The gesture is repeated by every person on the shore: a greeting, or perhaps a warning. No one raises a weapon.`
     on complete
         conversation
-            `Inez puts the tideglass away. "You have shown us the way in, not the right to take what lies there. That distinction matters. We will bring the councils into this before anyone goes below."`
-        log "Completed A Door in the Reef. Received 2045 gold. Carry the tideglass to the reef entrance and wait for the moon-pulled current."
+            `Inez grips the rail. "There is a second sea. There is a people here. And we have been sailing above their roof for three hundred years, calling them ghosts."`
+            `A small boat leaves the shore. Its crew carry no weapons. At its bow stands a human sailor in a coat cut to a fashion long out of date. He raises one hand and calls a name from the Saint Oria's log: "Vale! Is there a Vale among you?"`
+        action
+            set_flag "blue_reach_open" true

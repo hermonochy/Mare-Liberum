@@ -398,7 +398,7 @@ class VesselsMixin:
             x, y = position
             heading = math.degrees(math.atan2(self.ship_y - y, self.ship_x - x))
             name = generate_ship_name(self.rng, self.used_ship_names)
-            ship_type = self.rng.choice(SHIP_SPAWN_POOLS["pirate_patrol"])
+            ship_type = self.rng.choice(["Cutter", "Sloop", "Xebec", "Schooner", "Brigantine", "Brig", "Corvette"])
             stats = SHIP_CLASSES[ship_type]
             quality = roll_ship_quality(self.rng)
             hull = max(5, int(round(stats["hull"] / 20.0 * ship_hull_quality(quality))))
@@ -431,7 +431,7 @@ class VesselsMixin:
         return spawned
 
     def npc_propulsion_thrust(self, vessel, base_thrust):
-        stats = SHIP_CLASSES.get(getattr(vessel, "ship_type", DEFAULT_SHIP_CLASS), SHIP_CLASSES[DEFAULT_SHIP_CLASS])
+        stats = SHIP_CLASSES.get(getattr(vessel, "ship_type", "Sloop"), SHIP_CLASSES["Sloop"])
         heading = math.radians(float(getattr(vessel, "heading", 0.0)))
         wind_power = max(0.075, 0.5 + 0.5 * math.cos(heading - math.radians(self.wind_angle)))
         wind_strength = max(0.0, float(self.wind_strength))
@@ -533,7 +533,7 @@ class VesselsMixin:
             desired = self.npc_yielding_heading(pirate, desired, target_player=(npc_target is self or hostile_to_player))
             desired = self.navigation_heading_for_course(
                 pirate, desired, dt,
-                clearance=SHIP_COLLISION_RADII.get(getattr(pirate, "ship_type", DEFAULT_SHIP_CLASS), 21.0) + 120.0,
+                clearance=SHIP_COLLISION_RADII.get(getattr(pirate, "ship_type", "Sloop"), 21.0) + 120.0,
                 horizon=1900.0, repath_interval=1.55,
             )
             difference = angle_difference(desired, pirate.heading)
@@ -556,14 +556,14 @@ class VesselsMixin:
                 pirate.vy *= 135 / speed
             pirate.x += pirate.vx * dt
             pirate.y += pirate.vy * dt
-            pirate_radius = SHIP_COLLISION_RADII.get(getattr(pirate, "ship_type", DEFAULT_SHIP_CLASS), 21.0)
+            pirate_radius = SHIP_COLLISION_RADII.get(getattr(pirate, "ship_type", "Sloop"), 21.0)
             pirate.x, pirate.y, pirate.vx, pirate.vy, collided = self.resolve_ship_land_collision(
                 pirate.x, pirate.y, pirate.vx, pirate.vy, pirate_radius
             )
             if collided:
                 self.invalidate_navigation_route(pirate)
                 setattr(pirate, "_navigation_course_heading", None)
-            self.apply_reef_damage(pirate, dt, kind="npc", ship_radius=SHIP_COLLISION_RADII.get(getattr(pirate, "ship_type", DEFAULT_SHIP_CLASS), 21.0))
+            self.apply_reef_damage(pirate, dt, kind="npc", ship_radius=SHIP_COLLISION_RADII.get(getattr(pirate, "ship_type", "Sloop"), 21.0))
             if pirate.dead:
                 continue
             if (npc_target is None and not pirate.retreating and not self.docked_port
@@ -593,7 +593,7 @@ class VesselsMixin:
             target = None
             target_x = target_y = None
             owner = "port"
-            if port.faction != FACTION_SETTINGS["PIRATE_FACTION"]:
+            if port.faction != "Pirate Brotherhood":
                 nearby = spatial_query(port.x, port.y, gun_range) if spatial_query is not None else None
                 order_map = (getattr(self, "_npc_spatial_index_orders", {}).get("pirate", {})
                              if nearby is not None else {})
@@ -703,9 +703,9 @@ class VesselsMixin:
         dx, dy = float(hit_x) - float(ship_x), float(hit_y) - float(ship_y)
         local_x = clamp(dx * math.cos(angle) + dy * math.sin(angle), -48.0, 48.0)
         local_y = clamp(-dx * math.sin(angle) + dy * math.cos(angle), -27.0, 27.0)
-        ship_type = self.current_ship if player else getattr(vessel, "ship_type", DEFAULT_SHIP_CLASS)
-        length_limit = SHIP_CLASSES.get(ship_type, SHIP_CLASSES[DEFAULT_SHIP_CLASS])["length"] * 0.48
-        beam_limit = SHIP_CLASSES.get(ship_type, SHIP_CLASSES[DEFAULT_SHIP_CLASS])["beam"] * 0.44
+        ship_type = self.current_ship if player else getattr(vessel, "ship_type", "Sloop")
+        length_limit = SHIP_CLASSES.get(ship_type, SHIP_CLASSES["Sloop"])["length"] * 0.48
+        beam_limit = SHIP_CLASSES.get(ship_type, SHIP_CLASSES["Sloop"])["beam"] * 0.44
         local_x = clamp(local_x, -length_limit, length_limit)
         local_y = clamp(local_y, -beam_limit, beam_limit)
         marks.append({
@@ -736,11 +736,11 @@ class VesselsMixin:
             vessel.dead = True
         return True
 
-    def spawn_floating_debris(self, x, y, heading=0.0, vx=0.0, vy=0.0, ship_type=DEFAULT_SHIP_CLASS):
+    def spawn_floating_debris(self, x, y, heading=0.0, vx=0.0, vy=0.0, ship_type="Sloop"):
         if not hasattr(self, "floating_debris"):
             self.floating_debris = []
         count = self.rng.randint(13, 18)
-        ship_length = SHIP_CLASSES.get(ship_type, SHIP_CLASSES[DEFAULT_SHIP_CLASS]).get("length", 90.0) * WORLD_SHIP_RENDER_SCALE
+        ship_length = SHIP_CLASSES.get(ship_type, SHIP_CLASSES["Sloop"]).get("length", 90.0) * WORLD_SHIP_RENDER_SCALE
         for index in range(count):
             angle = self.rng.uniform(0.0, math.tau)
             speed = self.rng.uniform(7.0, 25.0)
@@ -805,7 +805,7 @@ class VesselsMixin:
                         vessel.x, vessel.y, vessel.heading,
                         getattr(vessel, "sink_drift_x", getattr(vessel, "vx", 0.0)),
                         getattr(vessel, "sink_drift_y", getattr(vessel, "vy", 0.0)),
-                        getattr(vessel, "ship_type", DEFAULT_SHIP_CLASS),
+                        getattr(vessel, "ship_type", "Sloop"),
                     )
                     vessel.sink_debris_spawned = True
                 if vessel.sink_elapsed >= NPC_SINK_DURATION:
@@ -854,7 +854,9 @@ class VesselsMixin:
             if self.player_hull <= 0:
                 self.player_sunk()
             return True
-        escort_hit = next((escort for escort in self.fleet if escort.hull > 0 and not escort.sinking and segment_point_distance_squared(previous_x, previous_y, ball.x, ball.y, escort.x, escort.y) < 23 * 23), None)
+        escort_hit = next((escort for escort in self.fleet if escort.hull > 0 and not escort.sinking
+                           and not getattr(escort, "parked_port", "")
+                           and segment_point_distance_squared(previous_x, previous_y, ball.x, ball.y, escort.x, escort.y) < 23 * 23), None)
         if escort_hit:
             self.audio.play("cannon_impact", volume=0.28)
             damage = max(0.25, float(getattr(ball, "damage", 1.0))) * NPC_TO_PLAYER_DAMAGE_SCALE

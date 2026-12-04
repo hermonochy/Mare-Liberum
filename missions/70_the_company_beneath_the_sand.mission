@@ -1,6 +1,6 @@
 mission "The Company Beneath the Sand"
     name "The Company Beneath the Sand"
-    description "Uncover the modern syndicate financing the search and free its imprisoned mapmaker."
+    description "Free the mapmaker and uncover who has been financing the Crown's hidden war."
     source "Redoubt"
     destination "Sugarhook"
     reward 1915
@@ -12,28 +12,31 @@ mission "The Company Beneath the Sand"
         expression since_mission('the_captain_s_other_journal') >= 120
     on offer
         conversation
-            `The mapmaker's name has been struck from the syndicate's papers. Jules Ardent is being held at Sugarhook, while the men financing the search keep their own names out of the ledgers.`
-            `Ardent's last message reached the council through a dockworker. "They hired me to copy the old charts, then locked me away when I started asking why the same islands were missing from every version. I can tell you who paid for the work, but first I need to get out."`
+            `Jules Ardent's name has been struck from the syndicate's papers. He is held at Sugarhook, where the men financing the western survey have kept him from speaking to the councils.`
+            `His message reached the harbour through a dockworker: "They hired me to copy the old charts. When I found a second coastline beneath the first, they stopped paying and started asking whether I had a family."`
             choice
-                `"I will hear the whole story, then take the work."`
+                `"I will get you out. Keep the account book safe."`
                     accept
-                `"What have the records left out?"`
+                `"Who are these men?"`
                     goto details
-                `"There are limits to what I will take on. This is one."`
+                `"I will not make enemies of every counting house in the islands."`
                     close
             label details
-                `The note is brief, but the warning is plain. "The syndicate is buying the search quietly. Free me and we can follow the payments back to the people who want the drowned settlement found—and owned."`
+                `Ardent's reply is written in a cramped hand. "The money comes through a respectable Company, but the orders bear the Admiralty's private seal. They are not searching for a kingdom. They are trying to destroy the evidence that the Crown fired first."`
                 choice
-                    `"You can rely on me. I will start at once."`
+                    `"Then we shall have the evidence in daylight."`
                         accept
-                    `"No. Do not wait for me."`
+                    `"I cannot take this on."`
                         close
     on accept
-        log "Accepted The Company Beneath the Sand. Uncover the modern syndicate financing the search and free its imprisoned mapmaker."
+        log "Accepted The Company Beneath the Sand. Free the mapmaker and uncover who has been financing the Crown's hidden war."
     on visit
         conversation
-            `At Sugarhook, Jules is free and has recovered the account book. The entries identify the syndicate that financed the search. "They were not paying for scholarship," Ardent says. "They wanted the map before anyone else could see it."`
+            `At Sugarhook, Ardent is free and has recovered the account book. It records payments to false pilots, wreckers, hired warships and the men who burned the old signal stations.`
+            `He turns to the final page. "The Company did not begin this. It inherited the work from the Crown. Three hundred years ago, the Admiralty sent a fleet to seize a living bell from the Aruun. The marines fired on their envoys. The first dead were theirs."`
     on complete
         conversation
-            `Ardent holds the account book against his chest. "I will testify about the money and the charts. The men who paid for this thought a mapmaker could be bought and buried. They were wrong about both."`
-        log "Completed The Company Beneath the Sand. Received 1915 gold. Uncover the modern syndicate financing the search and free its imprisoned mapmaker."
+            `Ardent places the account book in your hands. "The Company kept the passage closed because it feared the Aruun would return for what was stolen. But the Crown made the theft, the Crown fired the first shot, and the Crown called the answering ships monsters. Every generation since has been made to pay for that lie."`
+            `A final payment is dated only six months ago. Its recipient is Admiral Vale. The order beside it reads: prevent the opening of the passage, by force if required.`
+        action
+            set_flag "crown_first_shot_exposed" true

@@ -1,39 +1,59 @@
 mission "The Wreck of the Saint Oria"
     name "The Wreck of the Saint Oria"
-    description "Recover a logbook from the expedition's flagship, wrecked beyond the outer reef."
+    description "Salvage the Saint Oria and recover the log that records the first meeting beyond the reef."
     source "Port de Lune"
     destination "Wreckers' Moon"
+    objective salvage "blue_lantern"
     reward 1785
     speaker offer "Marda Quill"
-    speaker visit "Marda Quill"
-    speaker complete "Marda Quill"
+    speaker complete "Marda Quill, aboard the salvage launch"
     to offer
         has "The Chartless Light: done"
         expression since_mission('the_chartless_light') >= 120
     on offer
         conversation
-            `The outer reef has given up a section of hull from the Saint Oria. The ship's name is still visible beneath the weed, and the wreck lies beyond the usual salvage grounds.`
-            `Marda Quill studies the name on the timber. "The Saint Oria was the expedition's flagship. If her logbook survived, it may tell us why she was sent west and why no official chart admits she was ever there."`
+            `The Saint Oria lies beyond the outer reef. Marda has found her name beneath a mat of weed, and the timber around the stern bears the same pale, ribbed grain as the strange fitting recovered from the first wreck.`
+            `"I have brought up cannon, anchors, church bells and once a whole dining table," Marda says. "Never a ship that seemed to have grown its own hull. I want the captain's log. Leave the rest where it is."`
+            branch frame_resolved
+                expression flag("tomas_bell_frame_resolved") == true
+            `Tomas's bell-frame was preserved as evidence. Marda has copied its maker's marks and brought them aboard. The pattern matches the Saint Oria's copper fastenings. `
+            goto frame_considered
+            label frame_resolved
+            branch frame_dismantled
+                expression flag("tomas_bell_frame_dismantled") == true
+            `Tomas's bell-frame was kept intact. Marda has copied its maker's marks and brought them aboard. The pattern matches the Saint Oria's copper fastenings.`
+            goto frame_considered
+            label frame_dismantled
+            `Tomas's bell-frame was dismantled. The surviving plans are the only record of its construction, and Marda has brought them aboard in an oilskin case.`
+            label frame_considered
+            branch keeper_log
+                expression flag("keeper_finchs_log_recovered") == true
+            goto after_keeper
+            label keeper_log
+            `Abel Finch's log is already in Marda's case. Its account of a rescued crew agrees with the Saint Oria's own record. The two accounts were written three centuries apart, but describe the same pale vessels.`
+            label after_keeper
             choice
-                `"You can count on my ship. What is the first step?"`
+                `"I will bring up the log. Nothing more."`
                     accept
-                `"Before I agree, tell me what I might be sailing into."`
+                `"You have seen something in that wreck you have not told me."`
                     goto details
-                `"My crew did not sign on for this kind of trouble."`
+                `"I have no wish to dive on a ship that looks alive."`
                     close
             label details
-                `Marda marks the reef on your chart. "The wreck lies beyond the outer reef. The water is not forgiving, so take only what you can recover safely. I want the logbook, not another ship added to the wreck list."`
+                `Marda rubs a thumb along the pale timber. "The wood is warm. Not sun-warm. Warm like a sleeping animal. If the sea has kept this ship, I would rather not wake it. But that log may tell us what happened to the crews who never came home."`
                 choice
-                    `"I will do what I can. We should get underway."`
+                    `"Then we will be quick and careful."`
                         accept
-                    `"That risk is not mine to take."`
+                    `"I will not disturb it."`
                         close
     on accept
-        log "Accepted The Wreck of the Saint Oria. Recover a logbook from the expedition's flagship, wrecked beyond the outer reef."
-    on visit
-        conversation
-            `At Wreckers' Moon, Marda examines the logbook's water-stained pages. The entries point to a place deliberately removed from every official chart. "They were sent farther west than the public orders admit," she says. "The log may finally tell us why."`
+        reveal_wreck "blue_lantern"
+        log "Accepted The Wreck of the Saint Oria. Salvage the Saint Oria and recover the log that records the first meeting beyond the reef."
     on complete
         conversation
-            `Marda closes the logbook with both hands. "This is the first account from someone aboard the Saint Oria. It deserves to be read, not locked away. We will copy it and let the island councils judge what it means."`
-        log "Completed The Wreck of the Saint Oria. Received 1785 gold. Recover a logbook from the expedition's flagship, wrecked beyond the outer reef."
+            `The logbook is found beneath the captain's bunk, wrapped in oilskin and bound with a strip of pale material that flexes when Marda touches it. The last entry is dated three hundred years ago, though the ink is still wet.`
+            `The captain writes that the ship passed through a wall of blue water and emerged beneath a sky full of stars. He describes tall figures waiting on the shore, their throats shining with blue light. They raised no weapons. The Crown's marines fired first.`
+            `Marda closes the book. "There is your answer, captain. Not to where the ship went. To what we did when we found it."`
+        action
+            set_flag "saint_oria_logbook_recovered" true
+            set_flag "first_shot_evidence_found" true

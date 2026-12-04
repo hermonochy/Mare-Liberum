@@ -1,6 +1,6 @@
 mission "The False Beacon"
-    name "The False Beacon"
-    description "Silence a false lighthouse signal that has been drawing ships onto a reef at night."
+    name "The Keeper's Warning"
+    description "Protect the signal keeper after the blue-light records reveal a name the Crown wants erased."
     source "Port Royal"
     destination "Last Light"
     reward 1720
@@ -8,37 +8,41 @@ mission "The False Beacon"
     speaker visit "Warden Sloane"
     speaker complete "Warden Sloane"
     to offer
-        has "A Bargain with Black Jack: done"
-        expression since_mission('a_bargain_with_black_jack') >= 120
+        has "The Chartless Light: done"
+        expression since_mission('the_chartless_light') >= 120
     objective kills 2
     battlefield "False Beacon Reach" 16600 2600
     enemy "Rook's Vanguard"
     enemy "Rook's Second"
     on offer
         conversation
-            `Warden Sloane has laid several wreck reports beside a chart of the reef. Every ship struck the same stretch of stone, and every master swore they had followed the lighthouse.`
-            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
-            `Sloane taps the lighthouse mark. "The light is false. Someone has been showing ships a safe channel that does not exist, and the reef has been collecting the wreckage. I want the signal stopped before another crew follows it."`
+            `Warden Sloane has found the signal keeper's house ransacked. The man escaped with his log, but a Crown patrol is searching the western coast for him. The keeper has sent one message: he knows what the word Aruun means.`
+            `The harbour has secured a supporting squadron for this operation. Sloane wants the keeper brought safely to Last Light before the patrol finds him.`
+            `"The man has spent thirty years tending a light that nobody believed in," Sloane says. "Now the Crown has decided his little book is worth killing for. I would like to hear his account before they make certain he cannot give it."`
             choice
-                `"If there is a truth to find, I will help find it."`
+                `"I will find the keeper and learn what the light means."`
                     accept
-                `"What does this have to do with the old expedition?"`
+                `"Why would anyone hide a safe passage?"`
                     goto details
-                `"I will not chase a secret on promises alone."`
+                `"If the light keeps ships off the reef, leave it be."`
                     close
             label details
-                `Sloane opens an older chart. "The expedition's route passes close to this coast. If someone is altering lights as well as charts, the false beacon may be part of the same effort. Silence it and bring me the signal record."`
+                `Sloane taps the message. "The patrol is carrying fire and a warrant with no seal. They mean to burn the log and call the keeper a madman. Find him first. If he is lying, we shall know soon enough."`
                 choice
-                    `"Very well. Let us bring this into the open."`
+                    `"Then I will bring back the records."`
                         accept
-                    `"I have heard enough. I must be on my way."`
+                    `"I will not enter a quarrel with the Crown."`
                         close
     on accept
-        log "Accepted The False Beacon. Silence a false lighthouse signal that has been drawing ships onto a reef at night."
+        log "Accepted The Keeper's Warning. Protect the signal keeper and preserve his account of the blue passage."
     on visit
         conversation
-            `At Last Light, Sloane compares the recovered signal with the proper sequence. The false beacon has been drawing ships onto the reef at night. "One more night and there would have been another wreck," Sloane says. "We have stopped it."`
+            `At Last Light, the keeper is hiding in the chapel loft. His name is Abel Finch. He has kept the signal records for thirty years and has never once been paid by the Crown. The patrol has fled, leaving its firepots on the quay.`
+            `Finch shows you a drawing of a pale vessel beneath the water and a word written in a hand unlike his own: Aruun. He says the word was given to him by a sailor who came through the passage and returned older by only a few days.`
     on complete
         conversation
-            `Sloane checks the lamp before closing the logbook. "The light is true again, and the signal record is safe. The sea is dangerous enough without someone moving the shore with a lantern. You have done these waters a service."`
-        log "Completed The False Beacon. Received 1720 gold. Silence a false lighthouse signal that has been drawing ships onto a reef at night."
+            `Sloane hears Finch's account without interrupting. At the end she removes her hat. "Thirty years keeping watch, and we called you a liar. I shall see that the council hears your name."`
+            `Finch gives you the first copy of his log. It records a ship that emerged from the blue passage, took on water, and was carried back beneath the waves by pale figures. They did not seize the crew. They rescued them.`
+        action
+            set_flag "keeper_finchs_log_recovered" true
+        log "Completed The Keeper's Warning. Received 1720 gold. Protect the signal keeper and preserve his account of the blue passage."

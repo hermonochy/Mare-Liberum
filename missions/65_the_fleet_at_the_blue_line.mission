@@ -1,7 +1,7 @@
 mission "The Fleet at the Blue Line"
     name "The Fleet at the Blue Line"
-    description "Protect the survey ships from a squadron that has mistaken their lantern code for a treasure signal."
-    source "Pelican's Rest"
+    description "Protect the survey fleet while an impossible signal answers from beneath the water."
+    source "Stormhaven"
     destination "Stormhaven"
     reward 1590
     speaker offer "Admiral Horatio Vale"
@@ -11,34 +11,36 @@ mission "The Fleet at the Blue Line"
         has "The Drowned Crown Coordinates: done"
         expression since_mission('the_drowned_crown_coordinates') >= 120
     objective kills 2
-    battlefield "The Blue Line" 14597.8 5501.5
-    enemy "Vale's Vanguard"
-    enemy "Vale's Second"
+    battlefield "The Blue Line" 9000 3200
+    enemy "The Crown's Vanguard"
+    enemy "The Crown's Second"
     on offer
         conversation
-            `The survey ships are taking their lantern stations along the blue line. Their code marks safe water, but another squadron has mistaken it for a signal to a treasure fleet.`
-            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
-            `Admiral Horatio Vale watches the approaching sails. "If those ships reach the survey vessels before we explain the code, they will fire first and ask questions after. I need you between them long enough for the captains to understand."`
+            `The survey ships have taken their lantern stations along the blue line. Their signal book is correct, their lamps are trimmed, and every captain has been ordered not to answer any light that appears beneath the water.`
+            `A supporting squadron has been assigned to your command. The Crown's ships are closing on the survey line, and Admiral Vale wants the launch kept afloat long enough to complete its observations.`
+            `Vale lowers his glass. "Those are royal colours. They have no business here. They are not trying to seize the survey ships; they are trying to prevent them from taking a reading. Break their line, but do not fire on a vessel that strikes its colours."`
             choice
-                `"All right. Put me on the course."`
+                `"I will hold the line. Give the signal."`
                     accept
-                `"Why has someone gone to such trouble to hide this?"`
+                `"Why would the Crown risk a battle over a sounding?"`
                     goto details
-                `"My ship has enough trouble without this. I will pass."`
+                `"I will not fight a royal squadron without knowing why."`
                     close
             label details
-                `Vale points to the survey line. "Keep our ships together and drive the attackers off. Do not let a false signal turn this passage into a battle neither side intended."`
+                `Vale looks toward the water. Three blue lights move beneath the fleet, keeping pace with the ships above. "Because someone in the Admiralty knows what answers when we call. I do not know whether they fear it or fear what it will say. Either way, the survey must finish."`
                 choice
-                    `"Mark the course. My ship is ready."`
+                    `"Then we finish it. I am ready."`
                         accept
-                    `"Not this voyage. Find another ship."`
+                    `"I will not take part in this."`
                         close
     on accept
-        log "Accepted The Fleet at the Blue Line. Protect the survey ships from a squadron that has mistaken their lantern code for a treasure signal."
+        log "Accepted The Fleet at the Blue Line. Protect the survey fleet while an impossible signal answers from beneath the water."
     on visit
         conversation
-            `At Stormhaven, Vale reviews the lantern reports. The attackers mistook the survey signal for a treasure marker, and the survey ships are safe. "A few lamps nearly cost us a fleet," he says. "We must be clearer next time."`
+            `At Stormhaven, Vale receives the survey report. The blue lights followed the fleet in formation, then rose beneath the Crown's flagship. Its crew abandoned the guns and cut their own signal halyards rather than answer.`
+            `"I have seen men desert a ship," Vale says. "I have never seen a ship desert its orders."`
     on complete
         conversation
-            `Vale dismisses the signalmen and turns to you. "The survey ships are safe, and the captains have corrected their signal book. You have saved more than timber and canvas today; you have kept a misunderstanding from becoming a war."`
-        log "Completed The Fleet at the Blue Line. Received 1590 gold. Protect the survey ships from a squadron that has mistaken their lantern code for a treasure signal."
+            `The survey launch returns with a recording of the signal: three notes, a pause, then five. The old bell-frame answers without being touched. Somewhere beneath the harbour, something answers it in a lower voice.`
+            `Vale gives you the royal dispatch recovered from the water. Its final instruction is plain: if the blue lights answer, destroy the instruments and leave no witness who can describe the second horizon.`
+        log "Completed The Fleet at the Blue Line. Received 1590 gold. Protect the survey fleet while an impossible signal answers from beneath the water."

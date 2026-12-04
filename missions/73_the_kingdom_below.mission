@@ -1,6 +1,6 @@
 mission "The Kingdom Below"
     name "The Kingdom Below"
-    description "Enter the drowned settlement's outer chamber and retrieve the stone record without disturbing its guardians."
+    description "Meet the Aruun and learn what became of the crews taken through the blue passage."
     source "San Aurelio"
     destination "San Telmo"
     reward 2110
@@ -12,28 +12,35 @@ mission "The Kingdom Below"
         expression since_mission('a_door_in_the_reef') >= 120
     on offer
         conversation
-            `The outer chamber of the drowned settlement lies beyond the reef. The stone record is said to be there, but the guardians have been left undisturbed for generations.`
-            `Keeper Orlan lays a cloth beside the chart. "We need the record, not a fight with whatever remains below. Enter the outer chamber, take the stone tablet, and leave the guardians where they are."`
+            `Keeper Orlan has received a message from the people beyond the reef. It was carried in a shell that sang when held beneath water. The message contains no words, only a sequence of notes and a name: Esteban Vale.`
+            `Orlan lays the shell beside the Saint Oria's log. "The man who called for a Vale may be the captain of that ship. If so, he has lived three hundred years in a country where scarcely thirty have passed. We must meet him before the passage closes."`
             choice
-                `"I will not leave this unanswered. Tell me where to go."`
+                `"I will go. I owe the man an answer."`
                     accept
-                `"Is this about the Company, or someone behind it?"`
+                `"And the people who live there?"`
                     goto details
-                `"The sea is dangerous enough without old grudges. No."`
+                `"I have seen enough wonders for one lifetime."`
                     close
             label details
-                `Orlan points to the marked entrance. "The record may explain who built the settlement and why the expedition went looking for it. Touch nothing else. We have waited too long to ruin the site through haste."`
+                `Orlan's expression is grave. "They call themselves the Aruun. Their bodies are not human, their speech is not ours, and they have a history older than any island kingdom. They have asked for a hearing, not a surrender. We must remember the difference."`
                 choice
-                    `"The trail is mine to follow. I will sail now."`
+                    `"Then I will meet them as guests."`
                         accept
-                    `"Leave me out of it. I am done here."`
+                    `"I will not be their envoy."`
                         close
     on accept
-        log "Accepted The Kingdom Below. Enter the drowned settlement's outer chamber and retrieve the stone record without disturbing its guardians."
+        log "Accepted The Kingdom Below. Meet the Aruun and learn what became of the crews taken through the blue passage."
     on visit
         conversation
-            `At San Telmo, Orlan inspects the stone record and compares its markings with the expedition's papers. "The kingdom below was real," Orlan says. "And someone knew it long before we did."`
+            `At San Telmo, Captain Esteban Vale comes aboard. His face is weathered, but not old. He has spent twenty-seven years in the Blue Reach. He remembers the Saint Oria, the Crown's marines, and the first Aruun who approached his ship with empty hands.`
+            `"They saved us," Vale says. "We had fired upon them. They carried our wounded ashore, gave us water, and kept us from the passage when it began to tear itself apart. We called them devils because we could not bear to call ourselves the aggressors."`
+            `The Aruun envoy enters. Its name is Sael, though the sound is more chord than word. It speaks through the shell, each phrase accompanied by a low vibration in the deck. "We are not your dead. We are your neighbours. You have been knocking upon our door with a stolen voice."`
+            `Sael studies the ship's bell. Its throat-light dims. "You make many bells. You are a loud people. We have had three hundred years to learn your noise." The human sailors look at one another. It may be a joke. Sael's eyes crease, and the shell gives a sound very like laughter.`
     on complete
         conversation
-            `Orlan wraps the record in a protective cloth. "This belongs in careful keeping. Not in a palace vault, not in a merchant's counting house. The people whose waters hold this place must decide what happens next."`
-        log "Completed The Kingdom Below. Received 2110 gold. Enter the drowned settlement's outer chamber and retrieve the stone record without disturbing its guardians."
+            `Sael sets a living shell upon the table. Within it, a blue light moves like a slow heartbeat. The shell carries the memory of the first Aruun envoy, Talar, who was killed by the Crown's marines. It also carries the sound of the first cannon shot.`
+            `The Aruun do not want revenge. They want the stolen First Voice returned. It is not merely a record of Talar's death; its living harmonics hold the passage in balance. The Crown tried to use it as a compass, forcing the door open for warships. Each forced opening tore the boundary wider. Now the two seas are pulling against one another, and ships on both sides are being dragged into the wrong tide.`
+            `Esteban Vale asks you to carry the memory-shell to the councils. "Do not let them call this a haunting. It is a people asking for what was taken from them."`
+        action
+            set_flag "aruun_contact_established" true
+            set_flag "first_shot_evidence_found" true

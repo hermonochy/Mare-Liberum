@@ -36,4 +36,5 @@ mission "The Convoy That Never Arrived"
     on complete
         conversation
             `Rojas gathers the reports and ties them with cord. "I will keep copies in the harbour archive. If a governor asks for them, he can ask in front of the whole council. We are done letting one seal make a truth disappear."`
+            `The convoy's signal flags are found folded and dry inside a wreck that has been underwater for decades. One log records the same date as tomorrow. Its final entry says the crew saw a pale fleet below them, sailing upside down beneath a sky of blue stars.`
         log "Completed The Convoy That Never Arrived. Received 1200 gold. Investigate a merchant convoy whose ships vanished without a battle or wreckage."

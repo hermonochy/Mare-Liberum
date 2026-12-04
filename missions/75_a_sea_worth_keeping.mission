@@ -1,6 +1,6 @@
 mission "A Sea Worth Keeping"
     name "A Sea Worth Keeping"
-    description "Return to Port Royal with the council's compact and choose how the secret of the drowned kingdom will be shared."
+    description "Return to Port Royal with the councils' decision and determine how the two seas will meet."
     source "San Telmo"
     destination "Port Royal"
     reward 2240
@@ -12,28 +12,97 @@ mission "A Sea Worth Keeping"
         expression since_mission('the_crown_s_true_owner') >= 120
     on offer
         conversation
-            `The council's compact is ready to be carried home. The secret of the drowned kingdom is no longer held by one archive or one captain, but the islands must still agree how much to share.`
-            `Commodore Bonny reads the compact once more. "We can publish the whole chart, seal it away, or share only what navigators need to avoid danger. None of those choices is without a cost. I would rather the islands decide together than have a governor decide for them."`
+            `The councils have agreed to return the First Voice, but the passage is failing. The Aruun say the stolen memory-shell must be carried to the place where the first shot was fired. If it is not returned before the next great tide, the two seas may tear against one another.`
+            `Bonny looks exhausted. "We have spent months learning what happened. Now we must decide what to do with what remains. The Aruun have offered us peace, but they will not offer us their home. Nor should they have to."`
+            branch names_shared
+                expression flag("missing_names_shared") == true
+            `Marta has not yet delivered every name to the families. She asks that the final compact include the missing, not merely the officers whose names appear in the old books.`
+            goto after_names
+            label names_shared
+            `Marta's book has reached the families. She asks that the final compact preserve the names of every sailor carried into the Blue Reach, whether they returned or not.`
+            label after_names
+            branch song_recovered
+                expression flag("ysabel_song_recovered") == true
+            `Calderon has not recovered the final verse of Ysabel's song. She recommends that pilots keep the known warning: never answer a bell from an unseen ship.`
+            goto after_song
+            label song_recovered
+            `Ysabel's final verse is copied into the pilot books. Sael recognises the melody as an old Aruun farewell, not a summons.`
+            label after_song
+            branch reef_garden
+                expression flag("expansion_reef_garden_concluded") == true
+            `The reef-garden compact has not yet been concluded. Inez says the passage must be protected by the same local agreements that protect the living reefs.`
+            goto after_reef
+            label reef_garden
+            `The reef-garden compact gives the councils a precedent: the passage is a living boundary, not a resource to be claimed.`
+            label after_reef
+            branch family_refuge
+                expression flag("andres_refuge_epilogue_seen") == true
+            `The refuge settlement has offered shelter to any surface sailors who return from the Blue Reach. Marta insists the promise be written into the compact.`
+            goto after_refuge
+            label family_refuge
+            `Marta asks the councils to establish a refuge for any sailor who returns after years—or centuries—away. The refuge settlement has offered its first beds.`
+            label after_refuge
             choice
-                `"Very well. I will take responsibility for the next leg."`
+                `"I will carry the First Voice and help make the compact."`
                     accept
-                `"Tell me the part you have not put on the table."`
+                `"What if the Aruun refuse to forgive us?"`
                     goto details
-                `"I will not be drawn into it. Good day."`
+                `"I have done enough. Let another captain carry it."`
                     close
             label details
-                `She folds the compact and gives it to you. "Take this to Port Royal and put it before the captains and councils. The secret must be handled carefully; it should not become another excuse for conquest."`
+                `Bonny places a hand on the case. "Forgiveness is theirs to give or withhold. Our duty is to return what we stole and stop calling their survival an attack. If they choose to close the passage afterward, we shall have to accept it."`
                 choice
-                    `"Then let us stop talking and set sail."`
+                    `"Then let us make the attempt."`
                         accept
-                    `"Not for me. Let another captain take the work."`
+                    `"I cannot make that promise."`
                         close
     on accept
-        log "Accepted A Sea Worth Keeping. Return to Port Royal with the council's compact and choose how the secret of the drowned kingdom will be shared."
+        log "Accepted A Sea Worth Keeping. Return to Port Royal with the councils' decision and determine how the two seas will meet."
     on visit
         conversation
-            `At Port Royal, the councils and free captains review the compact and agree how the secret will be shared. Bonny watches the last signatures dry. "We have chosen to keep the knowledge in common, and to put the safety of the islands before any claim to glory."`
+            `At Port Royal, the First Voice is carried to the harbour mouth. The water turns upward, revealing the blue country beneath it. Sael receives the shell and sings a note that makes every bell in the harbour answer.`
+            `The memory-shell opens. The stolen voice returns to the Aruun, and the passage steadies. For the first time, ships from both seas can see one another without being dragged across the boundary. A fleet of pale vessels appears beneath the surface, carrying the names of the human crews they rescued.`
+            `Captain Esteban Vale remains on the upper shore. He has chosen to return to the islands, though the world he knew is gone. He asks only that someone take him to the grave of his sister, who died three hundred years ago.`
+            choice
+                `Publish the truth and invite the Aruun to send an envoy to the councils.`
+                    action
+                        set_flag "aruun_truth_public" true
+                        set_flag "aruun_passage_sealed" false
+                        set_flag "aruun_safe_route_shared" false
+                    close
+                `Keep the passage private until the Aruun themselves choose to open it.`
+                    action
+                        set_flag "aruun_truth_public" false
+                        set_flag "aruun_passage_sealed" true
+                        set_flag "aruun_safe_route_shared" false
+                    close
+                `Share the safe route and the truth of the first attack, but not the inner charts.`
+                    action
+                        set_flag "aruun_truth_public" false
+                        set_flag "aruun_passage_sealed" false
+                        set_flag "aruun_safe_route_shared" true
+                    close
     on complete
         conversation
-            `Bonny looks out toward the harbour. "The chart will travel, but no one will own the sea. There will still be storms, privateers, and foolish governors. At least now there is a charter to remind them that these waters are lived in, not merely crossed."`
-        log "Completed A Sea Worth Keeping. Received 2240 gold. Return to Port Royal with the council's compact and choose how the secret of the drowned kingdom will be shared."
+            branch public_truth
+                expression flag("aruun_truth_public") == true
+            `The whole account is published. The Aruun send an envoy to the councils, and the first names in the new register are those of the dead from both seas. The truth will bring anger, questions and perhaps danger, but it will no longer belong to the Admiralty alone.`
+            goto compact_concluded
+            label public_truth
+            branch passage_sealed
+                expression flag("aruun_passage_sealed") == true
+            `The passage is kept from public charts. Only the Aruun and the pilots chosen by the councils know the safe approach. Some families call this another silence; others are grateful that no treasure fleet will follow the lights.`
+            goto compact_concluded
+            label passage_sealed
+            branch safe_route
+                expression flag("aruun_safe_route_shared") == true
+            `The safe approach is given to trusted pilots, and the first attack is entered into the public record. The inner charts remain with the Aruun. Merchants complain that the councils have hidden a new trade route; the families of the missing call it a beginning.`
+            goto compact_concluded
+            label safe_route
+            `The councils have not yet agreed how much of the discovery should be shared. Bonny refuses to let any single governor make the decision.`
+            label compact_concluded
+            `Bonny watches the last ship pass beneath the blue line. "We thought the sea was empty because we could not hear its people. I hope we have learned to listen before we fire."`
+            `That evening, a bell sounds once from beyond the reef. It is answered by another, far below. No cannon follows.`
+        action
+            set_flag "aruun_compact_complete" true
+            set_flag "drowned_passage_compact_complete" true

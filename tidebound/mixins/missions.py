@@ -180,29 +180,60 @@ class MissionMixin:
         return None
 
     def mission_support_roster(self, mission):
+        rosters = {
+            "Clear the Cutlass Shoals": [
+                ("HMS Resolute", "Brigantine"),
+                ("HMS Swift", "Schooner"),
+            ],
+            "The Gallows Tide": [
+                ("Marta's Mercy", "Brigantine"),
+                ("The Free Wind", "Brig"),
+                ("Peregrine", "Schooner"),
+            ],
+            "The Black Fleet Rises": [
+                ("Bonny's Resolve", "Corvette"),
+                ("The Fortune", "Brig"),
+                ("The Sea Flower", "Brigantine"),
+            ],
+            "The Last Broadside": [
+                ("Bonny's Resolve", "Corvette"),
+                ("The Resolute", "Frigate"),
+                ("The Fortune", "Brig"),
+                ("The Free Wind", "Brigantine"),
+            ],
+            "A Convoy in the Shoals": [
+                ("Mariner's Rest Guard", "Brigantine"),
+                ("Open Door", "Brig"),
+                ("Little Gull Patrol", "Schooner"),
+            ],
+        }
         if mission.objective_type != "kills":
             return []
-        authored_roster = mission.directives.get("support_roster", [])
-        if authored_roster:
-            return [(str(name), str(ship_type)) for name, ship_type in authored_roster]
+        if mission.name in rosters:
+            return rosters[mission.name]
         if mission.category != "main":
             return []
         target_count = max(1, int(mission.objective_count))
         reward = int(mission.reward)
-        tiers = MISSION_SUPPORT_CONFIG["main_campaign_reward_tiers"]
-        tier = next((entry for entry in tiers if entry["reward_below"] is None or reward < entry["reward_below"]), tiers[-1])
-        support_count = min(
-            int(tier["maximum_count"]),
-            max(int(tier["minimum_count"]), target_count + int(tier["target_count_bonus"])),
-        )
-        ship_types = tier["ship_types"]
-        return [("", ship_types[index % len(ship_types)]) for index in range(support_count)]
+        if reward < 800:
+            support_count = min(3, max(2, target_count))
+            ship_types = ["Brigantine", "Schooner", "Brig"]
+        elif reward < 1200:
+            support_count = min(4, max(3, target_count))
+            ship_types = ["Brig", "Brigantine", "Corvette", "Schooner"]
+        elif reward < 1600:
+            support_count = min(5, max(3, target_count))
+            ship_types = ["Corvette", "Brig", "Frigate", "Brigantine", "Schooner"]
+        else:
+            support_count = min(6, max(3, target_count + 1))
+            ship_types = ["Frigate", "Corvette", "Brig", "Brigantine", "Schooner", "Corvette"]
+        return [("", ship_types[index]) for index in range(support_count)]
 
     def spawn_mission_support_fleet(self, mission):
         roster = self.mission_support_roster(mission)
         if not roster or any(getattr(ship, "mission_support_for", "") == mission.mission_id for ship in self.fleet):
             return []
-        original_count = len(self.fleet)
+        original_count = len(self.active_fleet_entries())
         total_count = original_count + len(roster)
         spawned = []
         for offset, (name, ship_type) in enumerate(roster):
@@ -270,7 +301,7 @@ class MissionMixin:
                 continue
             x, y = position
             heading = math.degrees(math.atan2(self.ship_y - y, self.ship_x - x)) % 360.0
-            ship_type = self.rng.choice(SHIP_SPAWN_POOLS["mission_enemy"])
+            ship_type = self.rng.choice(["Cutter", "Sloop", "Xebec", "Schooner", "Brigantine", "Brig", "Corvette", "Frigate"])
             stats = SHIP_CLASSES[ship_type]
             quality = roll_ship_quality(self.rng)
             hull = max(6, int(round(stats["hull"] / 17.0 * ship_hull_quality(quality))))
@@ -288,7 +319,7 @@ class MissionMixin:
                 ship_type=ship_type,
                 gun_count=min(10, max_broadside_guns(ship_type)),
                 reload_seconds=float(stats["reload"]),
-                cannon_type=roll_npc_cannon_type(self.rng, ship_type, "pirate" if mission.enemy_faction == FACTION_SETTINGS["PIRATE_FACTION"] else "naval patrol"),
+                cannon_type=roll_npc_cannon_type(self.rng, ship_type, "pirate" if mission.enemy_faction == "Pirate Brotherhood" else "naval patrol"),
                 quality=quality,
                 faction=mission.enemy_faction,
                 scripted_mission_target=True,

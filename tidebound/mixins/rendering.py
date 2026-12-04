@@ -391,8 +391,15 @@ class RenderingMixin:
 
 
     def draw_harbour_wall(self, polygon, faction):
-        wood = FACTION_VISUALS["HARBOUR_WOOD"]
-        base, deck, highlight = [tuple(colour) for colour in wood.get(faction, wood[FACTION_SETTINGS["DEFAULT_FACTION"]])]
+        wood = {
+            "British Crown": ((48, 32, 21), (111, 69, 38), (176, 128, 74)),
+            "Spanish Crown": ((50, 32, 19), (121, 73, 38), (190, 137, 75)),
+            "French Crown": ((48, 34, 24), (116, 78, 48), (179, 135, 83)),
+            "Merchant League": ((47, 30, 19), (126, 79, 40), (196, 143, 77)),
+            "Pirate Brotherhood": ((36, 26, 19), (91, 56, 34), (150, 101, 57)),
+            "Independent": ((46, 32, 22), (112, 72, 42), (173, 125, 72)),
+        }
+        base, deck, highlight = wood.get(faction, wood["Independent"])
         points = self.polygon_to_screen(polygon)
         if len(points) != 4:
             pygame.draw.polygon(self.screen, deck, points)
@@ -475,7 +482,7 @@ class RenderingMixin:
                     pygame.draw.circle(self.screen, (40, 28, 19), post, max(2, int(4 * self.camera_zoom)))
                     pygame.draw.circle(self.screen, (154, 99, 53), (post[0] - 1, post[1] - 1), max(1, int(2 * self.camera_zoom)))
 
-        faction_color = FACTION_COLOURS.get(getattr(port, "faction", FACTION_SETTINGS["DEFAULT_FACTION"]), (35, 30, 28))
+        faction_color = FACTION_COLOURS.get(getattr(port, "faction", "Independent"), (35, 30, 28))
         flag_x = sx + int(22 * self.camera_zoom)
         flag_y = sy - int(25 * self.camera_zoom)
         pygame.draw.line(self.screen, (45, 31, 21), (flag_x, flag_y), (flag_x, flag_y - int(27 * self.camera_zoom)), max(1, int(2 * self.camera_zoom)))
@@ -506,7 +513,7 @@ class RenderingMixin:
         if label_box:
             pygame.draw.circle(self.screen, faction_color, (label_box.left - 3, label_box.centery), max(3, int(4 * self.camera_zoom)))
 
-    def create_ship_surface(self, player=True, allied=False, rowing=False, ship_type=DEFAULT_SHIP_CLASS, faction="", customisation=None, sail_setting=1.0, rower_count=None, cannon_loadout=None, cannon_upgrade=0):
+    def create_ship_surface(self, player=True, allied=False, rowing=False, ship_type="Sloop", faction="", customisation=None, sail_setting=1.0, rower_count=None, cannon_loadout=None, cannon_upgrade=0):
         cache = getattr(self, "ship_surface_cache", None)
         if cache is None:
             cache = {}
@@ -531,11 +538,11 @@ class RenderingMixin:
             cache.pop(next(iter(cache)))
         return surface
 
-    def draw_sinking_water_effect(self, x, y, elapsed, progress, ship_type=DEFAULT_SHIP_CLASS):
+    def draw_sinking_water_effect(self, x, y, elapsed, progress, ship_type="Sloop"):
         if progress <= 0.015:
             return
         sx, sy = self.world_to_screen(x, y)
-        length = SHIP_CLASSES.get(ship_type, SHIP_CLASSES[DEFAULT_SHIP_CLASS]).get("length", 90.0)
+        length = SHIP_CLASSES.get(ship_type, SHIP_CLASSES["Sloop"]).get("length", 90.0)
         scale = self.camera_zoom * WORLD_SHIP_RENDER_SCALE
         base_radius = max(9.0, length * scale * 0.22)
         spread = 1.0 + progress * 1.7
@@ -565,7 +572,7 @@ class RenderingMixin:
             bubble_radius = max(1, int((1.4 + 2.2 * progress) * self.camera_zoom))
             pygame.draw.circle(self.screen, (191, 219, 213), (bubble_x, bubble_y), bubble_radius, 1)
 
-    def draw_ship(self, x, y, heading, player=True, hull=None, max_hull=None, allied=False, rowing=False, ship_type=DEFAULT_SHIP_CLASS, faction="", hit_flash=0.0, sinking_progress=0.0, damage_marks=None, customisation=None, sail_setting=1.0, rower_count=None, cannon_loadout=None, cannon_upgrade=0, sinking_elapsed=None, sinking_direction=1.0, sinking_spin=0.0, sinking_drift=(0.0, 0.0)):
+    def draw_ship(self, x, y, heading, player=True, hull=None, max_hull=None, allied=False, rowing=False, ship_type="Sloop", faction="", hit_flash=0.0, sinking_progress=0.0, damage_marks=None, customisation=None, sail_setting=1.0, rower_count=None, cannon_loadout=None, cannon_upgrade=0, sinking_elapsed=None, sinking_direction=1.0, sinking_spin=0.0, sinking_drift=(0.0, 0.0)):
         progress = max(0.0, min(1.0, float(sinking_progress)))
         elapsed = float(sinking_elapsed if sinking_elapsed is not None else progress * NPC_SINK_DURATION)
         base = self.create_ship_surface(player, allied, rowing, ship_type, faction, customisation,
@@ -795,6 +802,8 @@ class RenderingMixin:
                     self.current_ship, not self.docked_port and not self.player_sinking_active and not self.player_lost)]
         for group_name, group in (("fleet", self.fleet), ("traffic", self.traffic_ships), ("pirates", self.pirates)):
             for vessel in group:
+                if group_name == "fleet" and getattr(vessel, "parked_port", ""):
+                    continue
                 sinking = bool(getattr(vessel, "sinking", False))
                 alive = getattr(vessel, "hull", 1) > 0 and not getattr(vessel, "dead", False)
                 can_emit = alive and not sinking
@@ -829,7 +838,7 @@ class RenderingMixin:
             visible = self.world_point_visible(x, y, 650.0)
             if speed > 12.0 and visible:
                 direction = math.atan2(vy, vx)
-                ship_data = SHIP_CLASSES.get(ship_type, SHIP_CLASSES[DEFAULT_SHIP_CLASS])
+                ship_data = SHIP_CLASSES.get(ship_type, SHIP_CLASSES["Sloop"])
                 stern_distance = ship_data.get("length", 90.0) * 0.46
                 stern_x = x - math.cos(direction) * stern_distance
                 stern_y = y - math.sin(direction) * stern_distance
@@ -907,6 +916,8 @@ class RenderingMixin:
         self.draw_mission_waypoint()
         self.draw_vessel_wakes()
         for escort in self.fleet:
+            if getattr(escort, "parked_port", ""):
+                continue
             if (escort.hull > 0 or getattr(escort, "sinking", False)) and self.world_point_visible(escort.x, escort.y, 240.0):
                 progress = min(1.0, escort.sink_elapsed / NPC_SINK_DURATION) if getattr(escort, "sinking", False) else 0.0
                 self.draw_ship(escort.x, escort.y, escort.heading, False, escort.hull, escort.max_hull,
@@ -945,7 +956,7 @@ class RenderingMixin:
                 progress = min(1.0, pirate.sink_elapsed / NPC_SINK_DURATION) if getattr(pirate, "sinking", False) else 0.0
                 self.draw_ship(pirate.x, pirate.y, pirate.heading, False, pirate.hull, pirate.max_hull,
                                rowing=bool(getattr(pirate, "npc_oars_deployed", False)),
-                               ship_type=pirate.ship_type, faction=getattr(pirate, "faction", FACTION_SETTINGS["PIRATE_FACTION"]),
+                               ship_type=pirate.ship_type, faction=getattr(pirate, "faction", "Pirate Brotherhood"),
                                hit_flash=getattr(pirate, "hit_flash", 0.0),
                                sinking_progress=progress, damage_marks=getattr(pirate, "damage_marks", []),
                                sinking_elapsed=getattr(pirate, "sink_elapsed", 0.0),
@@ -1158,14 +1169,14 @@ class RenderingMixin:
                 fitted_line = fit_text_surface(self.tiny_font, line, (240, 239, 212), day_box.width - 28, 20)
                 self.screen.blit(fitted_line, (day_box.x + 14, day_box.y + 35 + line_index * 24))
         if self.near_port and not self.docked_port:
-            faction_name = getattr(self.near_port, "faction", FACTION_SETTINGS["DEFAULT_FACTION"])
+            faction_name = getattr(self.near_port, "faction", "Independent")
             prompt = fit_text_surface(self.small_font, f"L  Take nearest open berth at {self.near_port.name} · {faction_name}", (255, 239, 198), width - 54, 34)
             box = prompt.get_rect(center=(width // 2, height - 35)).inflate(25, 13)
             pygame.draw.rect(self.screen, (36, 29, 21), box, border_radius=5)
             self.screen.blit(prompt, prompt.get_rect(center=box.center))
         elif self.docked_port:
             port_record = self.ports_by_name.get(self.docked_port)
-            faction_name = getattr(port_record, "faction", FACTION_SETTINGS["DEFAULT_FACTION"])
+            faction_name = getattr(port_record, "faction", "Independent")
             standing = self.faction_attitude(faction_name)
             prompt_text = f"{self.docked_port} · {faction_name} ({standing})  |  L: depart  ·  E: port services"
             prompt = fit_text_surface(self.small_font, prompt_text, (255, 239, 198), width - 54, 34)
@@ -1244,7 +1255,7 @@ class RenderingMixin:
             px = inner.x + int((port.x - left) * sx)
             py = inner.y + int((port.y - top) * sy)
             if inner.collidepoint(px, py):
-                pygame.draw.circle(self.screen, FACTION_COLOURS.get(getattr(port, "faction", FACTION_SETTINGS["DEFAULT_FACTION"]), (243, 210, 139)), (px, py), 3)
+                pygame.draw.circle(self.screen, FACTION_COLOURS.get(getattr(port, "faction", "Independent"), (243, 210, 139)), (px, py), 3)
         for wreck in getattr(self, "shipwrecks", []):
             if wreck.discovered:
                 wx = inner.x + int((wreck.x - left) * sx)
@@ -1438,19 +1449,29 @@ class RenderingMixin:
                 pygame.draw.lines(reef_overlay, (255, 133, 117, 195), True, points, 1)
         self.screen.blit(reef_overlay, chart.topleft)
 
-        for region_data in REGION_MAP_LABEL_DATA:
-            label_text = region_data["label"]
-            region_name = region_data["region"]
-            fallback = region_data["fallback"]
-            if fallback is not None:
-                fallback = (fallback[0] * WORLD_SCALE, fallback[1] * WORLD_SCALE)
+        regions = [
+            ("OLD CARIBBEAN", "Old Caribbean", (1450 * WORLD_SCALE, 1850 * WORLD_SCALE)),
+            ("WINDWARD REACH", "Windward Reach", None),
+            ("LEEWARD EXPANSE", "Leeward Expanse", None),
+            ("SPANISH MAIN", "Spanish Main", None),
+            ("OUTER ANTILLES", "Outer Antilles", None),
+            ("THE FAR SHOALS", "The Far Shoals", None),
+        ]
+        label_offsets = {
+            "Old Caribbean": (0, 0),
+            "Windward Reach": (0, -360),
+            "Leeward Expanse": (250, 150),
+            "Spanish Main": (0, -300),
+            "Outer Antilles": (180, 170),
+        }
+        for label_text, region_name, fallback in regions:
             regional_ports = [port for port in self.ports if port.region == region_name]
-            if regional_ports and region_name != DEFAULT_WORLD_REGION:
+            if regional_ports and region_name != "Old Caribbean":
                 world_x = sum(port.x for port in regional_ports) / len(regional_ports)
                 world_y = sum(port.y for port in regional_ports) / len(regional_ports)
             else:
                 world_x, world_y = fallback
-            offset_x, offset_y = region_data["offset"]
+            offset_x, offset_y = label_offsets.get(region_name, (0, 0))
             pos = map_point(world_x + offset_x, world_y + offset_y)
             label = fit_text_surface(self.map_heading_font, label_text, (43, 51, 43), 180, 26)
             draw_chart_label(label, label.get_rect(center=pos), fill=(231, 221, 188), border=(128, 105, 72), padding=(8, 4))

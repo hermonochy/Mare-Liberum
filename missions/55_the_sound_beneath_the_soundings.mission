@@ -36,4 +36,5 @@ mission "The Sound Beneath the Soundings"
     on complete
         conversation
             `Orlan coils the lead line and sets it beside the chart. "We have a place to search, not a final answer. Still, the sea has given up one secret. We should be careful who gets to write the next chart."`
+            `The lead line returns warm, though it has been in the water only a minute. A low note travels up the rope and through the deck. For an instant every sailor aboard hears a voice they each remember from childhood. Calderon refuses to touch it again. Inez writes the measurement down and leaves the space for the depth blank.`
         log "Completed The Sound Beneath the Soundings. Received 940 gold. Test the observatory's theory at a stretch of water where the lead line rings like a struck glass."

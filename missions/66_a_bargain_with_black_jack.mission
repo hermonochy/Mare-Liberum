@@ -33,7 +33,10 @@ mission "A Bargain with Black Jack"
     on visit
         conversation
             `At Gallows Key, Rourke shows you the marked channel and checks the depths against his own notes. "There. Safe enough for a careful ship, provided the tide is with you. I make no promises to fools who sail at low water."`
+            `He taps a second mark, drawn in blue ink. "I was once carried through a passage like this. Came out beneath a sky that had no sun, with pale folk waiting on the beach. They patched my hull, fed my men, and sent us home. The Crown called it an attack. I call it a debt. I will not have another ship firing on the first vessel that comes through."`
     on complete
         conversation
             `Rourke pockets his share with a grin. "A bargain is a bargain. You have the channel, I have my money, and we can both go back to distrusting one another in peace."`
+            `Rourke pockets his share, but keeps the blue-inked chart. "I was a younger fool when they brought me through. The Aruun had every reason to leave me on a reef, and did not. I have been paying the debt in small ways ever since. Do not tell anyone I have a conscience; it would ruin my prices."`
+            `He asks you to promise that no one will fire on the first ship to emerge from the passage. For once, his usual grin does not return.`
         log "Completed A Bargain with Black Jack. Received 1655 gold. Negotiate with a notorious pirate captain who claims to know a safe channel into the western shoals."

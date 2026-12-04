@@ -1,6 +1,6 @@
 mission "The Crown's True Owner"
     name "The Crown's True Owner"
-    description "Present the stone record to the island councils and decide who may claim the discovery."
+    description "Present the Aruun memory-shell and the evidence of the Crown's first attack to the island councils."
     source "Santa Isabela"
     destination "Crown's Fall"
     reward 2175
@@ -12,28 +12,33 @@ mission "The Crown's True Owner"
         expression since_mission('the_kingdom_below') >= 120
     on offer
         conversation
-            `The stone record has been placed before the island councils. Each wants the discovery protected; each also knows that the first claimant may try to turn it into a crown's possession.`
-            `Commodore Bonny waits until the room has quieted. "We have a choice now. We can let one flag claim the drowned kingdom, or make certain the discovery is held in common. I want the councils to hear the record before anyone writes a new charter around it."`
+            `The memory-shell has been placed in a locked case. It sings softly through the wood. The island councils have gathered at Crown's Fall, and every faction has sent a representative.`
+            `Commodore Bonny waits beside the door. "The Crown's account says the Aruun attacked first. The shell says otherwise. We have a living witness in Esteban Vale, a record of the first shot, and a people who have asked for the return of what was stolen. This will not be a comfortable hearing."`
             choice
-                `"I will put my ship to it. Let us get underway."`
+                `"Let the councils hear all of it."`
                     accept
-                `"Why ask a captain instead of going to the authorities?"`
+                `"What if the truth starts another war?"`
                     goto details
-                `"I would rather not have my name in these papers."`
+                `"I will not carry a people's history into a council chamber."`
                     close
             label details
-                `Bonny leaves the record in the centre of the table. "There will be arguments. Some will ask who has the right to speak for a place under the sea; others will ask who is paying to keep it secret. Keep the record in view and let the councils decide together."`
+                `Bonny's voice is quiet. "Then let the truth be heard before another admiral decides what is best for us. I have seen what happens when men are allowed to call fear a reason for command."`
                 choice
-                    `"Agreed. Let us make certain the truth reaches daylight."`
+                    `"Very well. I will present the evidence."`
                         accept
-                    `"I have decided. I will not be sailing."`
+                    `"I will not be part of this hearing."`
                         close
     on accept
-        log "Accepted The Crown's True Owner. Present the stone record to the island councils and decide who may claim the discovery."
+        log "Accepted The Crown's True Owner. Present the Aruun memory-shell and the evidence of the Crown's first attack to the island councils."
     on visit
         conversation
-            `At Crown's Fall, Bonny presents the stone record to the island councils. They agree that no single crown or company may claim the discovery. "It belongs to the sea and the people around it," she says. "We must decide its future together."`
+            `The memory-shell is opened before the councils. Its song fills the chamber. Every listener hears the first meeting: the Aruun envoy approaching with empty hands, the Crown officer demanding the living bell, the refusal, and the cannon fired into the envoy's vessel.`
+            `Then comes a second memory. The Aruun carry wounded sailors from the Saint Oria to safety. They sing the names of the dead so they will not be forgotten. Among those names are the boatswain Bonny lost years ago and the father of Calderon's pilot.`
+            `No one speaks when the song ends. A governor asks whether the Aruun can be made to answer for the ships lost since. Sael replies: "We have answered every night. You have called our answer a threat."`
     on complete
         conversation
-            `Bonny rests a hand on the closed record. "You have helped prevent a new war over an old secret. A discovery is not a prize simply because someone reaches it first. Let the councils keep the record, and let the people decide what it means."`
-        log "Completed The Crown's True Owner. Received 2175 gold. Present the stone record to the island councils and decide who may claim the discovery."
+            `Bonny refuses the Crown's old charter. Wycliffe gives his testimony and surrenders his commission. The councils agree that the First Voice must be returned and that no fleet may enter the Blue Reach without the Aruun's consent.`
+            `The hearing does not settle every grievance. Some captains demand compensation; others fear what the Crown will do when it learns the passage is open. But the old account is broken at last: the first attack was ours.`
+        action
+            set_flag "crown_first_shot_exposed" true
+            set_flag "aruun_hearing_complete" true

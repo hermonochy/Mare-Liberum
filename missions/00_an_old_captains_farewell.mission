@@ -36,10 +36,9 @@ mission "An Old Captain's Farewell"
                         goto advice
                     `"Come aboard, Captain Ward. Tortuga it is."`
                         accept
-                    `"Give me a little time to prepare the Gull."`
-                        close
                     `"Thank you, but I'd rather learn the sea on my own."`
                         set_mission_state "An Old Captain's Farewell" done
+                        set ward_intro_jobs_done true
                         set tutorial_complete true
                         set ward_aboard false
                         close

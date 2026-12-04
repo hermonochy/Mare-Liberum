@@ -1,6 +1,6 @@
 mission "The Chartless Light"
     name "The Chartless Light"
-    description "Silence a false lighthouse signal that has been drawing ships onto a reef at night."
+    description "Defend the old signal station and learn what the blue light has been warning sailors away from."
     source "Port Royal"
     destination "Last Light"
     reward 1720
@@ -16,29 +16,31 @@ mission "The Chartless Light"
     enemy "Rook's Second"
     on offer
         conversation
-            `Warden Sloane has laid several wreck reports beside a chart of the reef. Every ship struck the same stretch of stone, and every master swore they had followed the lighthouse.`
-            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
-            `Sloane taps the lighthouse mark. "The light is false. Someone has been showing ships a safe channel that does not exist, and the reef has been collecting the wreckage. I want the signal stopped before another crew follows it."`
+            `Warden Sloane has laid several wreck reports beside a chart of Last Light. The signal has been seen on nights when the western passage should be closed. It does not draw ships onto the reef. It turns them away from a stretch of water where the sea appears to shine from beneath.`
+            `The harbour has secured a supporting squadron for this operation. Sloane wants the signal station protected and its keeper brought home. A hired force has been seen circling the point.`
+            `"I used to think the keeper was frightening honest sailors for sport," Sloane says. "Then I saw the light myself. It moved beneath the water, keeping pace with the lantern. I want to know who has been tending it, and why someone is willing to kill to stop us asking."`
             choice
-                `"I will take the job. Mark the place on my chart."`
+                `"I will hold the station. Mark the place."`
                     accept
-                `"What exactly are you afraid will happen?"`
+                `"What if the keeper is warning us for good reason?"`
                     goto details
-                `"Keep me out of it. I have other waters to sail."`
+                `"I will not risk a ship over a lighthouse."`
                     close
             label details
-                `Sloane opens an older chart. "The expedition's route passes close to this coast. If someone is altering lights as well as charts, the false beacon may be part of the same effort. Silence it and bring me the signal record."`
+                `Sloane gives you a folded note. "Then we shall not force the passage. We shall find the keeper and ask. The men circling the point are not asking questions; they are carrying oil and torches. Get there before they burn the records."`
                 choice
-                    `"I will take the next leg. Give me the heading."`
+                    `"I will see the records kept safe."`
                         accept
-                    `"I will keep clear of this matter. Good luck."`
+                    `"No. This is not my quarrel."`
                         close
     on accept
-        log "Accepted The Chartless Light. Silence a false lighthouse signal that has been drawing ships onto a reef at night."
+        log "Accepted The Chartless Light. Defend the old signal station and learn what the blue light has been warning sailors away from."
     on visit
         conversation
-            `At Last Light, Sloane compares the recovered signal with the proper sequence. The false beacon has been drawing ships onto the reef at night. "One more night and there would have been another wreck," Sloane says. "We have stopped it."`
+            `At Last Light, the keeper is gone, but the station has not been burned. The signal lamp is cold. Beneath it lies a shell-shaped instrument that gives a faint note when the tide turns.`
+            `The keeper's log records the same word beside every blue-light sighting: Aruun. The final page says: "They are not calling us out. They are warning us away."`
     on complete
         conversation
-            `Sloane checks the lamp before closing the logbook. "The light is true again, and the signal record is safe. The sea is dangerous enough without someone moving the shore with a lantern. You have done these waters a service."`
-        log "Completed The Chartless Light. Received 1720 gold. Silence a false lighthouse signal that has been drawing ships onto a reef at night."
+            `Sloane studies the log and then looks toward the western horizon. "A warning, then. Not a lure. We have spent years hunting the man who lit it, when we ought to have asked what he was afraid of."`
+            `The shell instrument answers the tideglass with three notes. Calderon recognises the rhythm from her father's pilot book. It is not a distress call. It is a greeting, repeated patiently to a people who have never answered.`
+        log "Completed The Chartless Light. Received 1720 gold. Defend the old signal station and learn what the blue light has been warning sailors away from."

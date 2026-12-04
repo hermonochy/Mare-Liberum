@@ -220,8 +220,17 @@ class PortMenuMixin:
         if page == "repairs":
             return [("repair_selected", "Repair Selected"), ("repair_all", "Repair Entire Fleet")]
         if page == "fleet":
-            return [("set_order", "Apply Fleet Order"), ("sell_ship", "Sell Selected Ship"),
-                    ("change_livery", "Change Flagship Colours")]
+            selected = self.port_menu_selected_ship()
+            actions = [("set_order", "Apply Fleet Order"), ("sell_ship", "Sell Selected Ship"),
+                       ("change_livery", "Change Flagship Colours")]
+            if selected["kind"] == "escort":
+                escort = self.fleet[selected["index"]]
+                if getattr(escort, "parked_port", ""):
+                    if escort.parked_port == self.docked_port:
+                        actions.insert(0, ("unpark_escort", "Unpark Selected Escort"))
+                else:
+                    actions.insert(0, ("park_escort", "Park Selected Escort"))
+            return actions
         if page == "diplomacy":
             return [("safe_conduct", "Request Safe Conduct"), ("gift", "Present Gift")]
         if page == "harbourmaster":
@@ -243,7 +252,8 @@ class PortMenuMixin:
                             "upgrades": getattr(escort, "upgrades", {}) or {},
                             "customisation": normalise_ship_customisation(getattr(escort, "customisation", None)),
                             "cannon_loadout": getattr(escort, "cannon_loadout", {}) or {},
-                            "quality": normalise_ship_quality(getattr(escort, "quality", None))})
+                            "quality": normalise_ship_quality(getattr(escort, "quality", None)),
+                            "parked_port": getattr(escort, "parked_port", "")})
         return records
 
     def port_menu_selected_ship(self):
@@ -578,7 +588,11 @@ class PortMenuMixin:
                     self.toast_message(f"The entire fleet has been repaired for {total_cost:,} gold.", 3.5)
                 return
         if page == "fleet" and selected:
-            if action == "set_order":
+            if action == "park_escort":
+                self.park_selected_escort()
+            elif action == "unpark_escort":
+                self.unpark_selected_escort()
+            elif action == "set_order":
                 self.set_fleet_order(selected["key"])
             elif action == "sell_ship":
                 self.port_menu_sell_selected_ship()
@@ -674,6 +688,9 @@ class PortMenuMixin:
             promoted = self.fleet[int(escort_index)]
         except (ValueError, IndexError):
             self.toast_message("That escort is no longer in the fleet.", 3.0)
+            return False
+        if getattr(promoted, "parked_port", ""):
+            self.toast_message(f"{promoted.name} is laid up at {promoted.parked_port}. Recommission her before taking command.", 3.8)
             return False
         if getattr(promoted, "mission_support_for", "") or promoted.hull <= 0:
             self.toast_message("Only a surviving ship in your personal fleet can become flagship.", 3.2)
@@ -805,6 +822,57 @@ class PortMenuMixin:
         self.port_menu_drag_position = None
         self.port_menu_dragging = False
 
+    def park_selected_escort(self):
+        selected = self.port_menu_selected_ship()
+        if selected["kind"] != "escort":
+            self.toast_message("Only an escort can be laid up in harbour.", 3.0)
+            return
+        escort = self.fleet[selected["index"]]
+        if getattr(escort, "mission_support_for", ""):
+            self.toast_message("A vessel assigned to a current commission cannot be laid up.", 3.2)
+            return
+        if escort.hull <= 0 or getattr(escort, "sinking", False):
+            self.toast_message("A disabled vessel must be recovered before it can be laid up.", 3.2)
+            return
+        if getattr(escort, "parked_port", ""):
+            self.toast_message(f"{escort.name} is already laid up at {escort.parked_port}.", 3.0)
+            return
+        escort.parked_port = self.docked_port
+        parked = self.ports_by_name.get(self.docked_port)
+        if parked is not None:
+            escort.x, escort.y = self.harbour_berth_position(parked, PORT_BERTH_CENTER_SLOT)
+        escort.vx = escort.vy = 0.0
+        escort.cooldown = 0.0
+        escort.anchor_x, escort.anchor_y = escort.x, escort.y
+        self.add_journal(f"Laid up {escort.name} at {self.docked_port}; she will remain there until recommissioned.")
+        self.toast_message(f"{escort.name} is laid up at {self.docked_port}.", 3.4)
+        self.port_menu_sync_ship_selection()
+
+    def unpark_selected_escort(self):
+        selected = self.port_menu_selected_ship()
+        if selected["kind"] != "escort":
+            self.toast_message("Select one of your escorts first.", 3.0)
+            return
+        escort = self.fleet[selected["index"]]
+        parked_port = str(getattr(escort, "parked_port", "") or "")
+        if not parked_port:
+            self.toast_message(f"{escort.name} is already in commission.", 2.8)
+            return
+        if parked_port != self.docked_port:
+            self.toast_message(f"{escort.name} is laid up at {parked_port}. Visit that harbour to recommission her.", 4.0)
+            return
+        escort.parked_port = ""
+        active = self.active_fleet_entries()
+        active_index = next((i for i, (_, ship) in enumerate(active) if ship is escort), 0)
+        escort.x, escort.y = self.fleet_formation_target(active_index, max(1, len(active)), "follow")
+        escort.heading = self.ship_heading
+        escort.vx = escort.vy = 0.0
+        escort.cooldown = 0.0
+        escort.anchor_x, escort.anchor_y = escort.x, escort.y
+        self.add_journal(f"Recommissioned {escort.name} at {self.docked_port}; she has rejoined the fleet.")
+        self.toast_message(f"{escort.name} has rejoined your fleet.", 3.4)
+        self.port_menu_sync_ship_selection()
+
     def port_menu_sell_selected_ship(self):
         selected = self.port_menu_selected_ship()
         if selected["kind"] == "escort":
@@ -823,7 +891,8 @@ class PortMenuMixin:
         if not personal_fleet:
             self.toast_message("You cannot sell your only ship. Commission a replacement or add an escort first.", 3.5)
             return
-        promoted_entry = next(((index, escort) for index, escort in personal_fleet if escort.hull > 0), None)
+        promoted_entry = next(((index, escort) for index, escort in personal_fleet
+                               if escort.hull > 0 and not getattr(escort, "parked_port", "")), None)
         if promoted_entry is None:
             self.toast_message("No surviving escort can take the flagship's place.", 3.3)
             return
@@ -1135,7 +1204,7 @@ class PortMenuMixin:
         balance = fit_text_surface(self.font, f"{format_gold(self.gold)} gold", (73, 47, 31), 230, 30)
         self.screen.blit(balance, balance.get_rect(topright=(header.right - 9, header.y + 10)))
         cargo_line = fit_text_surface(self.small_font,
-            f"Cargo {self.cargo_load():.1f}/{self.cargo_capacity():.0f}  ·  Escorts {sum(1 for _, ship in self.personal_fleet_entries() if ship.hull > 0)}  ·  Hull {self.player_hull:.0f}/{self.player_max_hull}",
+            f"Cargo {self.cargo_load():.1f}/{self.cargo_capacity():.0f}  ·  Escorts {sum(1 for _, ship in self.personal_fleet_entries() if ship.hull > 0 and not getattr(ship, 'parked_port', ''))} active / {sum(1 for _, ship in self.personal_fleet_entries() if ship.hull > 0 and getattr(ship, 'parked_port', ''))} laid up  ·  Hull {self.player_hull:.0f}/{self.player_max_hull}",
             (104, 74, 48), header.width * 0.43, 24)
         self.screen.blit(cargo_line, cargo_line.get_rect(topright=(header.right - 9, header.y + 47)))
         pygame.draw.line(self.screen, (160, 125, 80), (panel.x + 25, header.bottom + 5),
@@ -1465,8 +1534,14 @@ class PortMenuMixin:
                 self.screen.blit(surf, (detail_rect.x + 12, details_y))
                 details_y += 29
         elif page == "fleet":
+            selected = self.port_menu_selected_ship()
+            selected_status = (f"Laid up at {selected.get('parked_port')} — visit that harbour to recommission this escort."
+                               if selected["kind"] == "escort" and selected.get("parked_port")
+                               else "In commission and sailing with your fleet." if selected["kind"] == "escort"
+                               else "Your flagship.")
             values = [f"Current order: {self.fleet_order.replace('_', ' ').title()}",
                       f"Flagship colours: {SHIP_LIVERIES[self.player_livery][0]}",
+                      selected_status,
                       "Select any vessel in Your Ships to sell it. Selling the flagship promotes a surviving escort."]
             for line in values:
                 if details_y >= detail_bottom:
@@ -1493,6 +1568,8 @@ class PortMenuMixin:
                 pygame.draw.rect(self.screen, (116, 69, 38) if focused else (155, 111, 68), row,
                                  3 if focused else 2, border_radius=4)
             tag = "FLAGSHIP" if ship["kind"] == "flagship" else "ESCORT"
+            if ship["kind"] == "escort" and ship.get("parked_port"):
+                tag = f"LAID UP · {ship['parked_port']}"
             customisation = normalise_ship_customisation(ship.get("customisation"))
             customisation_key = tuple(sorted(customisation.items()))
             cannon_loadout = normalise_cannon_loadout(

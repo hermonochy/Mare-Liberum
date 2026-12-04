@@ -41,4 +41,5 @@ mission "The Black Tide Ambush"
     on complete
         conversation
             `Voss gives you a brief nod. "The launch is through, and the scholar has the water they need. I would rather have done it without firing a shot, but pirates rarely leave a channel open out of courtesy."`
+            `The enemy ships break off when the black water rises between the fleets. Their commander signals surrender before a shot is fired. He says the sea has begun to return what it took. One of his sailors insists that hands reached up from beneath the hull, not to seize it, but to push the ship away from the rocks.`
         log "Completed The Black Tide Ambush. Received 1330 gold. Break a pirate screen that is preventing the scholar's launch from reaching the shoals."

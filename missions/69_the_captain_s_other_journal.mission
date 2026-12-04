@@ -1,6 +1,6 @@
 mission "The Captain's Other Journal"
     name "The Captain's Other Journal"
-    description "Bring the logbook to a shipwright who can identify the strange timber and copper fastenings."
+    description "Ask Master Shipwright Edda to identify the living material used in the Saint Oria's repairs."
     source "Puerto Cielo"
     destination "Port Azure"
     reward 1850
@@ -12,28 +12,29 @@ mission "The Captain's Other Journal"
         expression since_mission('the_wreck_of_the_saint_oria') >= 120
     on offer
         conversation
-            `Master Shipwright Edda has cleared a bench for the Saint Oria's logbook. Beside it lie samples of unfamiliar timber and copper fastenings recovered from the wreck.`
-            `Edda turns one of the copper fittings over in a calloused hand. "I can tell you what wood a ship is built from by the smell when you cut it. This timber is not from any yard I know, and those fastenings follow a pattern I have never seen."`
+            `Master Shipwright Edda has cleared her bench for the Saint Oria's logbook. Beside it lie the pale timber, copper fastenings and a strip of material that seems to tighten when the room grows cold.`
+            `Edda takes up her small saw, then thinks better of it. "I have built ships from oak, cedar, pine and things that should never have been put in a keel. This is none of them. It is not timber. It is grown."`
             choice
-                `"Let us see where this trail leads. I am in."`
+                `"Find out what the ship was made for."`
                     accept
-                `"You are choosing your words carefully. Why?"`
+                `"Can it truly be alive?"`
                     goto details
-                `"I cannot spare the risk or the men."`
+                `"I will leave the thing on your bench and be gone."`
                     close
             label details
-                `Edda clears a space beside the logbook. "Bring the book and the samples together. The repairs and materials may tell us where the ship was built—or what it carried."`
+                `She puts the saw away. "The grain closes where I cut it. It has a pulse, though I cannot say whose. I need the log and the fittings together. If this is the work of a people, I would know how they build before we sail into their home."`
                 choice
-                    `"Then I will see it done. No more delays."`
+                    `"Take your time. I will bring you the evidence."`
                         accept
-                    `"I will not be persuaded. Farewell."`
+                    `"No. I will not help cut into a living thing."`
                         close
     on accept
-        log "Accepted The Captain's Other Journal. Bring the logbook to a shipwright who can identify the strange timber and copper fastenings."
+        log "Accepted The Captain's Other Journal. Ask Master Shipwright Edda to identify the living material used in the Saint Oria's repairs."
     on visit
         conversation
-            `At Port Azure, Edda compares the logbook with the timber and fittings. The construction details point to a place absent from official charts. "This was no ordinary expedition ship," Edda says. "Someone built it for a journey they did not intend to record."`
+            `At Port Azure, Edda lays the fittings in a shallow basin. The pale material opens along its seams and releases a low note. Every loose tool on the bench trembles in answer.`
+            `"It is a shell," she says. "Not the shell of any beast I know. The metal is grown through it, like a bone through flesh. Whoever made this ship did not fell trees or forge nails. They persuaded a living thing to carry them."`
     on complete
         conversation
-            `Edda wraps the samples in canvas. "I can identify the work, if not the yard. Keep these with the logbook. Together they may tell the next shipwright where the Saint Oria was meant to go."`
-        log "Completed The Captain's Other Journal. Received 1850 gold. Bring the logbook to a shipwright who can identify the strange timber and copper fastenings."
+            `Edda refuses to keep the sample. She wraps it in wet linen and returns it to the case. "I will not have a piece of somebody's house hanging above my bench. If we meet its makers, tell them a shipwright would like to know how they do it—provided they are willing to speak."`
+            `The second journal records the captain's name: Esteban Vale. He writes that the people beyond the passage call themselves the Aruun. They have offered the crew shelter, but have warned that the Crown's stolen bell is killing the passage between their seas.`

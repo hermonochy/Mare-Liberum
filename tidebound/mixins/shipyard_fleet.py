@@ -6,6 +6,10 @@ class ShipyardFleetMixin:
         return [(index, ship) for index, ship in enumerate(self.fleet)
                 if not getattr(ship, "mission_support_for", "")]
 
+    def active_fleet_entries(self):
+        return [(index, ship) for index, ship in enumerate(self.fleet)
+                if not getattr(ship, "parked_port", "")]
+
     def player_ship_stats(self):
         stats = dict(SHIP_CLASSES[self.current_ship])
         fitting_effects = ship_customisation_effects(getattr(self, "ship_customisation", None))
@@ -299,8 +303,9 @@ class ShipyardFleetMixin:
             self.gold -= cost
             self.fleet_serial += 1
             name = generate_ship_name(self.rng, self.used_ship_names)
-            new_fleet_count = len(self.fleet) + 1
-            for index, existing in enumerate(self.fleet):
+            active_entries = self.active_fleet_entries()
+            new_fleet_count = len(active_entries) + 1
+            for index, (_, existing) in enumerate(active_entries):
                 existing_x, existing_y = self.fleet_formation_target(index, new_fleet_count, "follow")
                 existing.x = existing_x
                 existing.y = existing_y
@@ -476,9 +481,10 @@ class ShipyardFleetMixin:
         if self.docked_port or self.conversation or self.shipyard_open:
             return
         nearby_pirates = [pirate for pirate in self.pirates if not pirate.dead and pirate.hull > 0 and not pirate.sinking and not pirate.retreating]
-        fleet_count = len(self.fleet)
+        active_entries = self.active_fleet_entries()
+        fleet_count = len(active_entries)
         target_load = {}
-        for index, escort in enumerate(self.fleet):
+        for formation_index, (index, escort) in enumerate(active_entries):
             if escort.hull <= 0:
                 continue
             escort.cooldown = max(0.0, escort.cooldown - dt)
@@ -538,7 +544,7 @@ class ShipyardFleetMixin:
                     self.aim_and_fire_fleet_broadside(escort, target_pirate, dt)
             else:
                 formation_order = "gather" if self.fleet_order == "gather" else "follow"
-                target_x, target_y = self.fleet_formation_target(index, fleet_count, formation_order)
+                target_x, target_y = self.fleet_formation_target(formation_index, fleet_count, formation_order)
                 self.steer_escort_toward(
                     escort, target_x, target_y, dt,
                     58.0 * (1.0 + escort_rudder * ESCORT_RUDDER_TURN_PER_LEVEL), 64.0,

@@ -1,7 +1,7 @@
 mission "The Drowned Crown Coordinates"
     name "The Drowned Crown Coordinates"
-    description "Use the register and tideglass to calculate the position of the drowned settlement."
-    source "Nueva Esperanza"
+    description "Use the old register and tideglass to find the place where two seas meet."
+    source "Bellweather Cay"
     destination "Bellweather Cay"
     reward 1525
     speaker offer "Doctor Inez Salvatierra"
@@ -12,28 +12,30 @@ mission "The Drowned Crown Coordinates"
         expression since_mission('the_king_s_unwritten_order') >= 120
     on offer
         conversation
-            `Doctor Inez has set the tideglass beside the old register. Its markings shift as the water level changes, and a set of coordinates is beginning to emerge.`
-            `Inez checks the register against the tideglass. "The register gives us the old measurements; the tideglass gives us the correction. With both, we can calculate where the drowned settlement lies."`
+            `Doctor Inez has laid the tideglass over the missing page from the monastery register. The figures shift as the glass cools, and the western soundings refuse to settle into a single position.`
+            `"I thought we were correcting an old chart," she says. "We are not. The same marks describe two places, both at once. One is the sea we know. The other lies beneath it—or beyond it. I have no respectable word for the distinction."`
             choice
-                `"I will lend a hand. Tell me where to begin."`
+                `"Then let us find the place the chart is trying to show us."`
                     accept
-                `"There is more here than you have told me. What is it?"`
+                `"You sound frightened, Doctor."`
                     goto details
-                `"I will not put my crew between old enemies."`
+                `"A chart that moves is no chart I care to follow."`
                     close
             label details
-                `She marks the hour beside the figures. "The margin notes are precise, but only if the tide is read at the right time. Sail to the marked water and take the readings before the current turns."`
+                `Inez turns the tideglass. A second coastline appears beneath the first, with islands where the ordinary chart shows open water. "I am frightened because the figures are consistent. If they were nonsense, I could dismiss them. Take the glass to the old sounding ground and read it at the appointed tide."`
                 choice
-                    `"Then you have my word. I will see it through."`
+                    `"Very well. I will take the reading."`
                         accept
-                    `"Then we part here. Fair winds."`
+                    `"No. I will not risk my crew on a drawing."`
                         close
     on accept
-        log "Accepted The Drowned Crown Coordinates. Use the register and tideglass to calculate the position of the drowned settlement."
+        log "Accepted The Drowned Crown Coordinates. Use the old register and tideglass to find the place where two seas meet."
     on visit
         conversation
-            `At Bellweather Cay, Inez works through the figures against the register. The corrected readings place the drowned settlement beyond the western shoals. "There," she says, tapping the chart. "Not a legend after all. A place, with a position."`
+            `At Bellweather Cay, the tideglass clears. The needle points straight down, then swings west, though no compass could make sense of the movement. A second horizon appears in its dark surface: stars below the waterline, and a coast beneath the sea.`
+            `Inez does not speak for several moments. At last she says, "It is not a drowned town. It is a whole country. And the passage is not a hole in the reef. It is a meeting-place between two waters."`
     on complete
         conversation
-            `Inez puts the finished calculations away. "We have coordinates, not permission to claim the place. The people who live around those waters must have a say before anyone calls it a discovery."`
-        log "Completed The Drowned Crown Coordinates. Received 1525 gold. Use the register and tideglass to calculate the position of the drowned settlement."
+            `Inez copies the figures by hand, then breaks the lead from her pencil. "I have spent my life believing that a good observation must fit the known world. It seems the known world was the smaller thing."`
+            `The tideglass gives one last pulse of blue light. Far below the hull, three lights answer in a measured sequence. They are too far apart to be lanterns, and too deliberate to be stars.`
+        log "Completed The Drowned Crown Coordinates. Received 1525 gold. Use the old register and tideglass to find the place where two seas meet."

@@ -5,8 +5,6 @@ from .port_services import default_local_prosperity, default_service_profile, no
 from dataclasses import dataclass, field
 import hashlib
 
-from .world_data import DEFAULT_SHIP_CLASS, DEFAULT_WORLD_REGION, FACTION_SETTINGS
-
 
 @dataclass
 class Port:
@@ -17,8 +15,8 @@ class Port:
     shore_y: float
     exit_heading: float
     description: str
-    region: str = DEFAULT_WORLD_REGION
-    faction: str = FACTION_SETTINGS["DEFAULT_FACTION"]
+    region: str = "Old Caribbean"
+    faction: str = "Independent"
     cannon_count: int = 0
     services: dict | list | tuple | set | None = None
     local_prosperity: float = -1.0
@@ -104,7 +102,7 @@ class PirateShip:
     wander: float = 0.0
     mission_id: str = ""
     objective_target: bool = False
-    ship_type: str = DEFAULT_SHIP_CLASS
+    ship_type: str = "Sloop"
     npc_target_name: str = ""
     fleet_id: str = ""
     commander_name: str = ""
@@ -125,7 +123,7 @@ class PirateShip:
     reload_seconds: float = 2.8
     cannon_type: str = "Standard Culverins"
     quality: dict = field(default_factory=default_ship_quality)
-    faction: str = FACTION_SETTINGS["PIRATE_FACTION"]
+    faction: str = "Pirate Brotherhood"
     scripted_mission_target: bool = False
     mission_behavior: str = "standard"
     mission_target: str = ""
@@ -158,6 +156,7 @@ class FleetShip:
     cannon_loadout: dict = field(default_factory=dict)
     quality: dict = field(default_factory=default_ship_quality)
     mission_support_for: str = ""
+    parked_port: str = ""
 
 
 @dataclass

@@ -1,6 +1,6 @@
 mission "The Battle of Lantern Passage"
     name "The Battle of Lantern Passage"
-    description "Defeat the syndicate's hired escort squadron before it can seize the scholar's charts."
+    description "Break the Crown's blockade before it can destroy the survey fleet and the evidence."
     source "Saint Brigid"
     destination "Port de Lune"
     reward 1980
@@ -12,33 +12,33 @@ mission "The Battle of Lantern Passage"
         expression since_mission('the_company_beneath_the_sand') >= 120
     objective kills 2
     battlefield "Lantern Passage" 9000 3200
-    enemy "Wycliffe's Vanguard"
-    enemy "Wycliffe's Second"
+    enemy "The Admiralty Vanguard"
+    enemy "The Admiralty Second"
     on offer
         conversation
-            `The scholar's charts are being moved under guard at Lantern Passage. A hired squadron has taken station across the channel, close enough to seize the papers before the survey ships can clear the harbour.`
-            `The harbour has secured a supporting squadron for this operation. Its captains have the enemy positions and will engage the marked ships alongside you, covering your approach so you do not have to face the whole screen alone.`
-            `Commodore Wycliffe watches the squadron through a spyglass. "The syndicate has hired warships to take the charts. They do not need the islands if they can own the only route into them. I need that squadron broken before the papers change hands."`
+            `The survey ships are moving through Lantern Passage with the recovered records aboard. A royal squadron has taken station across the channel. Its guns are trained not on the harbour, but on the scholars' launch and the cases holding the old papers.`
+            `A supporting squadron has been secured for the operation. Wycliffe has the enemy positions and intends to keep the channel open long enough for the survey ships to escape.`
+            `Commodore Wycliffe looks older than he did yesterday. "I have served the Crown since I was sixteen. I will not pretend I can throw that away lightly. But these are not lawful orders. They are an attempt to bury a crime by committing another."`
             choice
-                `"I will help you get to the bottom of it."`
+                `"I will stand with you. Give the order."`
                     accept
-                `"Who else knows about this?"`
+                `"What if the Admiralty is right to fear what lies beyond?"`
                     goto details
-                `"I will leave this to a captain with fewer reservations."`
+                `"I will not fire on royal ships."`
                     close
             label details
-                `Wycliffe points to the chart boats. "Keep the channel open for the scholars. Scatter the escorts before they can close around the boats; the papers matter more than a chase after every fleeing ship."`
+                `Wycliffe hands you a sealed copy of the first-shot evidence. "Then read it before you decide. The Aruun did not cross into our waters with guns. We went to them, took what was theirs, and fired when they asked us to leave. Whatever waits beyond that reef, it has a better claim to fear us than we have to fear it."`
                 choice
-                    `"I will take the risk. Put the destination on my chart."`
+                    `"I have read enough. Let us open the passage."`
                         accept
-                    `"I have other waters to cross. Good day."`
+                    `"I cannot take this command."`
                         close
     on accept
-        log "Accepted The Battle of Lantern Passage. Defeat the syndicate's hired escort squadron before it can seize the scholar's charts."
+        log "Accepted The Battle of Lantern Passage. Break the Crown's blockade before it can destroy the survey fleet and the evidence."
     on visit
         conversation
-            `At Port de Lune, Wycliffe counts the returned charts and confirms that the hired squadron has been driven off. "They came for the papers, not the harbour," he says. "That tells us who is truly afraid of what the scholars have found."`
+            `At Port de Lune, Wycliffe lays his commission on the table. He has resigned his command. The royal squadron's surviving captain has sent a message asking for the names of the dead from the first expedition; he says his own grandfather served aboard it.`
     on complete
         conversation
-            `Wycliffe secures the charts in a dispatch case. "The papers are safe, and the syndicate has lost its hired screen. A ship can be replaced. A record, once burned, is gone. You understood which was worth defending."`
-        log "Completed The Battle of Lantern Passage. Received 1980 gold. Defeat the syndicate's hired escort squadron before it can seize the scholar's charts."
+            `Wycliffe gives the royal commission to Inez. "I will answer for the ships I brought here. I will not answer for the men who wrote those orders and hid behind the flag."`
+            `The blockade is broken. Beyond it, the blue lights rise in a long curve, like a harbour's lamps seen from a hill. The water ahead opens, and a wind blows out of it carrying the smell of rain on warm stone.`

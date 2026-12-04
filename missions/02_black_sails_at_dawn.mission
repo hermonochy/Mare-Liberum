@@ -12,7 +12,7 @@ mission "Black Sails at Dawn"
         expression jobs >= 2
     on offer
         conversation
-            `Marta waits at the end of the Broken Mast bar. She checks Briggs's seal before she speaks, then turns the scrap of sailcloth on the table so that the three black crosses face you. She has not yet decided what sort of captain you are.`
+            `You see Marta sitting at the end of the Broken Mast bar. She checks Briggs's seal before she speaks, then turns the scrap of sailcloth on the table so that the three black crosses face you. `
             `"Those are the colours used by Captain Vane. A lookout saw two of his vessels taking soundings near the cays. We do not know whether they mean to attack Havana or simply frighten the merchant traffic. The harbour commander should hear of it before anyone makes a foolish move."`
             choice
                 `"I'll take the warning to Havana."`
