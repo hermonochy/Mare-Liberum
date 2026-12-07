@@ -790,44 +790,44 @@
         "Gannet Cay",
         [
           [
-            915,
-            1450
+            5380,
+            605
           ],
           [
-            955,
-            1385
+            5420,
+            540
           ],
           [
-            1025,
-            1370
+            5490,
+            525
           ],
           [
-            1090,
-            1400
+            5555,
+            555
           ],
           [
-            1120,
-            1465
+            5585,
+            620
           ],
           [
-            1090,
-            1530
+            5555,
+            685
           ],
           [
-            1020,
-            1550
+            5485,
+            705
           ],
           [
-            950,
-            1520
+            5415,
+            675
           ]
         ],
-        1035,
-        1495,
-        875,
-        1350,
+        5500,
+        650,
+        5340,
+        505,
         "The Crooked Palm Chart",
-        "Sail east from Port Royal until a low green cay rises beyond the reef. Its crooked palm leans toward the sunrise. The chart marks the pale beach beneath it.",
+        "Sail northeast from Isla Verde into the lonely waters north of the Windward Grand Isle. A low green cay lies far from the settled shores. Its crooked palm leans toward the sunrise. The chart marks the pale beach beneath it.",
         "Three roots drink from one stone. From the crooked palm, take seven paces toward the rising sun. Which place hides the chest?",
         [
           "The pale sand beside the split log",
@@ -843,44 +843,44 @@
         "Widow's Key",
         [
           [
-            2824,
-            950
+            12394,
+            5905
           ],
           [
-            2870,
-            900
+            12440,
+            5855
           ],
           [
-            2940,
-            908
+            12510,
+            5863
           ],
           [
-            3004,
-            956
+            12574,
+            5911
           ],
           [
-            3022,
-            1027
+            12592,
+            5982
           ],
           [
-            2974,
-            1094
+            12544,
+            6049
           ],
           [
-            2900,
-            1112
+            12470,
+            6067
           ],
           [
-            2842,
-            1068
+            12412,
+            6023
           ]
         ],
-        2930,
-        1045,
-        2500,
-        840,
+        12500,
+        6000,
+        12070,
+        5795,
         "The Widow's Last Key",
-        "Run east of the great green island, where the open sea meets a small key watched by two pale rocks. At sunset the western beach turns the colour of old gold.",
+        "Seek the lonely waters south of the Spanish Main and north of Stormhaven, where a small key is watched by two pale rocks. At sunset the western beach turns the colour of old gold.",
         "The widow keeps her fortune where two white sentries face the western tide. Do not dig beneath the taller one; seek the sand between them. What marks the right place?",
         [
           "The black rock at the island's point",
@@ -1096,7 +1096,7 @@
         "hms_tyrant",
         "HMS Tyrant",
         12704.9,
-        5796.5,
+        5096.5,
         42,
         "Royal Navy frigate",
         "A Royal Navy frigate lost during an undeclared engagement",
