@@ -1,0 +1,51 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Windrunner",
+  "stats": {
+    "cost": 2400,
+    "hull": 75,
+    "speed": 295.0,
+    "turn": 1.65,
+    "guns": 2,
+    "max_cannons": 4,
+    "reload": 1.4,
+    "oar_power": 28.0,
+    "rowers": 8,
+    "rower_capacity": 16,
+    "crew": 28,
+    "cargo": 18.0,
+    "length": 166,
+    "beam": 32,
+    "hull_profile": [
+      0.12,
+      0.29,
+      0.39,
+      0.29,
+      0.08
+    ],
+    "collision_radius": 55.0,
+    "rig": "schooner",
+    "masts": [
+      0.32,
+      0.7
+    ],
+    "sail_span": 52,
+    "outfitting": [
+      "hull",
+      "cannons",
+      "rigging",
+      "rudder",
+      "cargo",
+      "rowers"
+    ],
+    "upgrade_limits": {
+      "hull": 1,
+      "cannons": 1,
+      "rigging": 5,
+      "rudder": 4,
+      "cargo": 1
+    },
+    "description": "The windrunner is a schooner stripped of almost everything its designers considered unnecessary, including much of its armour, cargo space and, according to some sailors, common sense. Its enormous sails propel it across the Caribbean at extraordinary speeds. It is an excellent vessel for captains who wish to arrive somewhere quickly, provided they have no intention of fighting anyone upon arrival."
+  }
+}

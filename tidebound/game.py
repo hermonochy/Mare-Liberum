@@ -106,7 +106,7 @@ class Game(
                     if current_surface is not None:
                         self.screen = current_surface
             self._draw_loading_screen()
-            self.clock.tick(30)
+            self.clock.tick(GAME_TARGET_FPS)
         worker.join()
         if self._startup_error is not None:
             raise self._startup_error

@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Sloop",
   "stats": {
-    "cost": 0,
+    "cost": 360,
     "hull": 100,
     "speed": 205.0,
     "turn": 1.0,
@@ -45,6 +45,6 @@
       "rudder": 3,
       "cargo": 2
     },
-    "description": "A nimble, single-masted raider with a useful broadside and enough hold for a modest prize."
+    "description": "The humble sloop is the starting point of many a captain's fortune, and occasionally the resting place of their ambitions. Affordable, reasonably swift and armed with a respectable little broadside, it is equally suited to modest trading ventures and opportunistic piracy. It may lack the grandeur of larger vessels, but in capable hands, a sloop can earn its captain the gold to purchase something considerably more impressive."
   }
 }

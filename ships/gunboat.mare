@@ -1,0 +1,50 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Gunboat",
+  "stats": {
+    "cost": 420,
+    "hull": 120,
+    "speed": 200.0,
+    "turn": 1.0,
+    "guns": 8,
+    "max_cannons": 20,
+    "reload": 1.45,
+    "oar_power": 30.0,
+    "rowers": 10,
+    "rower_capacity": 20,
+    "crew": 50,
+    "cargo": 20.0,
+    "length": 122,
+    "beam": 38,
+    "hull_profile": [
+      0.2,
+      0.38,
+      0.48,
+      0.38,
+      0.13
+    ],
+    "collision_radius": 52.0,
+    "rig": "gunboat",
+    "masts": [
+      0.61
+    ],
+    "sail_span": 30,
+    "outfitting": [
+      "hull",
+      "cannons",
+      "rigging",
+      "rudder",
+      "cargo",
+      "rowers"
+    ],
+    "upgrade_limits": {
+      "hull": 3,
+      "cannons": 5,
+      "rigging": 3,
+      "rudder": 3,
+      "cargo": 1
+    },
+    "description": "The gunboat is what happens when a shipwright takes an ordinary sloop and decides that there is no such thing as too many cannons. Sacrificing cargo space and crew comfort for an absurd amount of firepower, this small but formidable vessel can threaten ships well above its class. Though hardly suited to merchants or peaceful explorers, the gunboat is a favourite among captains who prefer to settle disagreements with a broadside rather than a conversation."
+  }
+}

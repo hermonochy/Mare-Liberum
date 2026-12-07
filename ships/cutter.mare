@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Cutter",
   "stats": {
-    "cost": 650,
+    "cost": 950,
     "hull": 92,
     "speed": 250.0,
     "turn": 1.5,
@@ -45,6 +45,6 @@
       "rudder": 3,
       "cargo": 1
     },
-    "description": "A narrow, single-masted dispatch vessel built for speed, pursuit and swift coastal work."
+    "description": "Built for speed rather than splendour, the cutter is a narrow, single-masted vessel favoured by couriers, smugglers and captains with particularly urgent reasons to leave port. Its exceptional manoeuvrability allows it to outwit heavier vessels, though its modest armament and fragile hull make prolonged engagements inadvisable. A cutter's greatest defence is often the considerable distance it can place between itself and trouble."
   }
 }

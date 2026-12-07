@@ -1,0 +1,52 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Razee",
+  "stats": {
+    "cost": 13500,
+    "hull": 780,
+    "speed": 163.0,
+    "turn": 0.63,
+    "guns": 18,
+    "max_cannons": 38,
+    "reload": 2.05,
+    "oar_power": 38.0,
+    "rowers": 32,
+    "rower_capacity": 80,
+    "crew": 460,
+    "cargo": 180.0,
+    "length": 278,
+    "beam": 86,
+    "hull_profile": [
+      0.24,
+      0.43,
+      0.49,
+      0.42,
+      0.18
+    ],
+    "collision_radius": 92.0,
+    "rig": "frigate",
+    "masts": [
+      0.21,
+      0.48,
+      0.76
+    ],
+    "sail_span": 78,
+    "outfitting": [
+      "hull",
+      "cannons",
+      "rigging",
+      "rudder",
+      "cargo",
+      "rowers"
+    ],
+    "upgrade_limits": {
+      "hull": 4,
+      "cannons": 3,
+      "rigging": 3,
+      "rudder": 3,
+      "cargo": 2
+    },
+    "description": "Created by removing the upper gun deck of a ship of the line, the razee is the result of a rare moment in naval history when someone decided that fewer cannons might actually improve a warship. Retaining much of its original strength while gaining considerably greater speed and manoeuvrability, it is a formidable opponent for conventional frigates. Unfortunately, purchasing one remains almost as financially painful as purchasing the vessel from which it was made."
+  }
+}

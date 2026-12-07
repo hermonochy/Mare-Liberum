@@ -1,0 +1,52 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Arsenal Ship",
+  "stats": {
+    "cost": 9200,
+    "hull": 390,
+    "speed": 138.0,
+    "turn": 0.52,
+    "guns": 24,
+    "max_cannons": 54,
+    "reload": 1.85,
+    "oar_power": 32.0,
+    "rowers": 24,
+    "rower_capacity": 64,
+    "crew": 420,
+    "cargo": 35.0,
+    "length": 258,
+    "beam": 76,
+    "hull_profile": [
+      0.24,
+      0.42,
+      0.49,
+      0.42,
+      0.16
+    ],
+    "collision_radius": 86.0,
+    "rig": "frigate",
+    "masts": [
+      0.22,
+      0.49,
+      0.77
+    ],
+    "sail_span": 65,
+    "outfitting": [
+      "hull",
+      "cannons",
+      "rigging",
+      "rudder",
+      "cargo",
+      "rowers"
+    ],
+    "upgrade_limits": {
+      "hull": 3,
+      "cannons": 5,
+      "rigging": 2,
+      "rudder": 2,
+      "cargo": 1
+    },
+    "description": "If the gunboat represents a shipwright's enthusiasm for cannons, the arsenal ship represents his complete descent into madness. Built upon the hull of a frigate, nearly every available space has been occupied by guns, ammunition or the unfortunate sailors required to operate them. Its sailing performance is dreadful, its cargo capacity laughable, and its broadside sufficient to make even experienced admirals reconsider their career choices."
+  }
+}

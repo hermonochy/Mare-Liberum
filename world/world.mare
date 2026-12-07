@@ -1400,19 +1400,25 @@
       "Launch",
       "Cutter",
       "Sloop",
+      "Gunboat",
       "Yawl",
       "Xebec",
       "Schooner",
+      "Windrunner",
       "Brigantine",
       "Brig",
       "Barque",
       "Corvette",
       "Merchantman",
+      "Fluyt",
       "Carrack",
       "Galleon",
       "East Indiaman",
       "Frigate",
-      "Ship of the Line"
+      "Arsenal Ship",
+      "Razee",
+      "Ship of the Line",
+      "Leviathan"
     ],
     "SHIP_NAME_PREFIXES": [
       "Amber",
@@ -2024,7 +2030,8 @@
           "Corvette",
           "Merchantman",
           "Frigate",
-          "East Indiaman"
+          "East Indiaman",
+          "Fluyt"
         ],
         "hull": 7,
         "speed": 58.0
@@ -2044,7 +2051,9 @@
           "Brig",
           "Corvette",
           "Frigate",
-          "Ship of the Line"
+          "Ship of the Line",
+          "Gunboat",
+          "Razee"
         ],
         "hull": 9,
         "speed": 61.0
@@ -2054,7 +2063,8 @@
           "Cutter",
           "Sloop",
           "Schooner",
-          "Xebec"
+          "Xebec",
+          "Windrunner"
         ],
         "hull": 5,
         "speed": 78.0
@@ -2065,7 +2075,8 @@
           "Brig",
           "Barque",
           "Merchantman",
-          "Carrack"
+          "Carrack",
+          "Fluyt"
         ],
         "hull": 8,
         "speed": 48.0
@@ -2209,7 +2220,8 @@
           [
             "Cutter",
             "Yawl",
-            "Sloop"
+            "Sloop",
+            "Gunboat"
           ]
         ],
         [
@@ -2217,7 +2229,8 @@
           [
             "Schooner",
             "Xebec",
-            "Brigantine"
+            "Brigantine",
+            "Windrunner"
           ]
         ],
         [
@@ -2226,7 +2239,8 @@
             "Brig",
             "Corvette",
             "Barque",
-            "Merchantman"
+            "Merchantman",
+            "Fluyt"
           ]
         ],
         [
@@ -2235,13 +2249,16 @@
             "Carrack",
             "Galleon",
             "East Indiaman",
-            "Frigate"
+            "Frigate",
+            "Arsenal Ship",
+            "Razee"
           ]
         ],
         [
           5,
           [
-            "Ship of the Line"
+            "Ship of the Line",
+            "Leviathan"
           ]
         ]
       ],
@@ -2264,14 +2281,21 @@
       "SHIPYARD_FACTION_RESTRICTIONS": {
         "Merchant League": [
           "Frigate",
-          "Ship of the Line"
+          "Ship of the Line",
+          "Arsenal Ship",
+          "Razee",
+          "Leviathan"
         ],
         "Pirate Brotherhood": [
-          "Ship of the Line"
+          "Ship of the Line",
+          "Leviathan"
         ],
         "Independent": [
           "Frigate",
-          "Ship of the Line"
+          "Ship of the Line",
+          "Arsenal Ship",
+          "Razee",
+          "Leviathan"
         ]
       },
       "OUTFITTER_CATEGORY_PROSPERITY": {
@@ -2376,7 +2400,9 @@
           "Sloop",
           "Schooner",
           "Xebec",
-          "Brigantine"
+          "Brigantine",
+          "Gunboat",
+          "Windrunner"
         ],
         "outfitter_categories": [
           "Hull",
@@ -2435,7 +2461,10 @@
           "Brig",
           "Corvette",
           "Barque",
-          "Merchantman"
+          "Merchantman",
+          "Gunboat",
+          "Windrunner",
+          "Fluyt"
         ],
         "outfitter_categories": [
           "Hull",
@@ -2464,7 +2493,8 @@
           "Sloop",
           "Schooner",
           "Xebec",
-          "Brigantine"
+          "Brigantine",
+          "Gunboat"
         ],
         "outfitter_categories": [
           "Hull",
@@ -2515,7 +2545,8 @@
           "Launch",
           "Cutter",
           "Yawl",
-          "Sloop"
+          "Sloop",
+          "Windrunner"
         ],
         "outfitter_categories": [
           "Hull",
@@ -2540,7 +2571,9 @@
           "Launch",
           "Cutter",
           "Yawl",
-          "Sloop"
+          "Sloop",
+          "Windrunner",
+          "Fluyt"
         ],
         "outfitter_categories": [
           "Hull",
@@ -2688,7 +2721,9 @@
           "Brig",
           "Corvette",
           "Barque",
-          "Merchantman"
+          "Merchantman",
+          "Fluyt",
+          "Razee"
         ],
         "outfitter_categories": [
           "Hull",
@@ -2725,7 +2760,10 @@
           "Carrack",
           "Galleon",
           "East Indiaman",
-          "Frigate"
+          "Frigate",
+          "Arsenal Ship",
+          "Razee",
+          "Leviathan"
         ],
         "outfitter_categories": [
           "Hull",
@@ -2786,7 +2824,9 @@
           "Carrack",
           "Galleon",
           "East Indiaman",
-          "Frigate"
+          "Frigate",
+          "Arsenal Ship",
+          "Razee"
         ],
         "outfitter_categories": [
           "Hull",
@@ -2843,7 +2883,9 @@
           "Brig",
           "Corvette",
           "Barque",
-          "Merchantman"
+          "Merchantman",
+          "Gunboat",
+          "Fluyt"
         ],
         "outfitter_categories": [
           "Hull",
@@ -2879,7 +2921,9 @@
           "Carrack",
           "Galleon",
           "East Indiaman",
-          "Frigate"
+          "Frigate",
+          "Arsenal Ship",
+          "Razee"
         ],
         "outfitter_categories": [
           "Hull",
@@ -2904,7 +2948,8 @@
           "Launch",
           "Cutter",
           "Yawl",
-          "Sloop"
+          "Sloop",
+          "Fluyt"
         ],
         "outfitter_categories": [
           "Hull",
@@ -2987,7 +3032,8 @@
           "Sloop",
           "Schooner",
           "Xebec",
-          "Brigantine"
+          "Brigantine",
+          "Windrunner"
         ],
         "outfitter_categories": [
           "Hull",
@@ -3182,7 +3228,8 @@
           "Brig",
           "Corvette",
           "Barque",
-          "Merchantman"
+          "Merchantman",
+          "Gunboat"
         ],
         "outfitter_categories": [
           "Hull",
@@ -3270,7 +3317,9 @@
           "Sloop",
           "Schooner",
           "Xebec",
-          "Brigantine"
+          "Brigantine",
+          "Windrunner",
+          "Fluyt"
         ],
         "outfitter_categories": [
           "Hull",
@@ -3299,7 +3348,8 @@
           "Sloop",
           "Schooner",
           "Xebec",
-          "Brigantine"
+          "Brigantine",
+          "Gunboat"
         ],
         "outfitter_categories": [
           "Hull",
@@ -4152,14 +4202,16 @@
           [
             "Launch",
             "Cutter",
-            "Yawl"
+            "Yawl",
+            "Windrunner"
           ]
         ],
         [
           "Light Warships",
           [
             "Sloop",
-            "Xebec"
+            "Xebec",
+            "Gunboat"
           ]
         ],
         [
@@ -4174,13 +4226,16 @@
           "Large Warships",
           [
             "Frigate",
-            "Galleon"
+            "Galleon",
+            "Arsenal Ship",
+            "Razee"
           ]
         ],
         [
           "Battleships",
           [
-            "Ship of the Line"
+            "Ship of the Line",
+            "Leviathan"
           ]
         ],
         [
@@ -4190,7 +4245,8 @@
             "Barque",
             "Merchantman",
             "Carrack",
-            "East Indiaman"
+            "East Indiaman",
+            "Fluyt"
           ]
         ]
       ],
@@ -4725,7 +4781,9 @@
         "Yawl",
         "Xebec",
         "Schooner",
-        "Brigantine"
+        "Brigantine",
+        "Gunboat",
+        "Windrunner"
       ]
     },
     "SHIP_SPAWN_POOLS": {
@@ -4736,13 +4794,15 @@
         "Schooner",
         "Brigantine",
         "Brig",
-        "Corvette"
+        "Corvette",
+        "Gunboat"
       ],
       "day_job_bounty": [
         "Cutter",
         "Sloop",
         "Schooner",
-        "Brigantine"
+        "Brigantine",
+        "Gunboat"
       ],
       "mission_enemy": [
         "Cutter",
@@ -4752,7 +4812,8 @@
         "Brigantine",
         "Brig",
         "Corvette",
-        "Frigate"
+        "Frigate",
+        "Gunboat"
       ]
     },
     "MISSION_SUPPORT_CONFIG": {
@@ -4817,7 +4878,9 @@
             "Brig",
             "Brigantine",
             "Schooner",
-            "Corvette"
+            "Corvette",
+            "Razee",
+            "Arsenal Ship"
           ]
         }
       ]

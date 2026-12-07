@@ -1,0 +1,50 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Fluyt",
+  "stats": {
+    "cost": 3800,
+    "hull": 285,
+    "speed": 152.0,
+    "turn": 0.62,
+    "guns": 2,
+    "max_cannons": 6,
+    "reload": 2.1,
+    "oar_power": 25.0,
+    "rowers": 10,
+    "rower_capacity": 24,
+    "crew": 65,
+    "cargo": 340.0,
+    "length": 224,
+    "beam": 76,
+    "hull_profile": [
+      0.26,
+      0.47,
+      0.5,
+      0.46,
+      0.19
+    ],
+    "collision_radius": 76.0,
+    "rig": "merchant",
+    "masts": [
+      0.24,
+      0.53,
+      0.79
+    ],
+    "sail_span": 54,
+    "outfitting": [
+      "hull",
+      "cannons",
+      "rigging",
+      "cargo",
+      "rowers"
+    ],
+    "upgrade_limits": {
+      "hull": 2,
+      "cannons": 1,
+      "rigging": 2,
+      "cargo": 5
+    },
+    "description": "A Dutch invention born from the rather sensible belief that a merchant ship ought to be carrying merchandise rather than cannons. The fluyt possesses an exceptionally spacious hold and requires remarkably few sailors for a vessel of its size. Unfortunately, its designers devoted considerably more thought to profit margins than naval warfare, a decision its captain may come to regret upon encountering pirates."
+  }
+}
