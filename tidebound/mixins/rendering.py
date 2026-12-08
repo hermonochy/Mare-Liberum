@@ -171,12 +171,6 @@ class RenderingMixin:
             polygon = island.get("polygon", [])
             if not polygon:
                 continue
-            center_x = sum(point[0] for point in polygon) / len(polygon)
-            center_y = sum(point[1] for point in polygon) / len(polygon)
-            sx, sy = self.world_to_screen(center_x, center_y)
-            if -100 <= sx <= self.screen.get_width() + 100 and -40 <= sy <= self.screen.get_height() + 40:
-                self.draw_world_label(island.get("name", "Uncharted Cay"), (sx, sy + 22), self.small_font,
-                                      (245, 229, 185), (31, 62, 49), max_width=180)
 
     def draw_island_settlements(self):
         screen_width, screen_height = self.screen.get_size()
@@ -309,9 +303,6 @@ class RenderingMixin:
                         self.draw_world_label("BOTTLE", (sx, sy - 25), self.tiny_font, (246, 231, 186), (31, 45, 39), max_width=76)
             if not site.revealed:
                 continue
-            label_pos = self.world_to_screen(sum(p[0] for p in site.polygon) / len(site.polygon), min(p[1] for p in site.polygon) - 22)
-            self.draw_world_label(site.island_name.upper(), label_pos, self.small_font,
-                                  (255, 236, 190), (28, 45, 42), max_width=220)
             chest_pos = self.world_to_screen(site.chest_x, site.chest_y)
             if site.dug:
                 pygame.draw.rect(self.screen, (98, 52, 25), (chest_pos[0] - 11, chest_pos[1] - 6, 22, 13), border_radius=3)
@@ -1062,7 +1053,7 @@ class RenderingMixin:
         pygame.draw.rect(self.screen, (159, 55, 42), fill)
         pygame.draw.rect(self.screen, (232, 202, 155), bar, 1)
         speed = math.hypot(self.ship_vx, self.ship_vy)
-        way_text = fit_text_surface(self.small_font, f"Way: {int(speed)} kn", (255, 236, 193), 220, 31)
+        way_text = fit_text_surface(self.small_font, f"Spd: {int(speed)} kn", (255, 236, 193), 220, 31)
         self.screen.blit(way_text, (panel.x + 231, panel.y + 112))
         ship_line = fit_text_surface(self.tiny_font, f"Flagship: {self.player_ship_name}", (255, 236, 193), panel.width - 32, 23)
         order_display = {"fight": "Fight", "hold_fire": "Hold fire", "gather": "Gather", "follow": "Follow"}.get(self.fleet_order, self.fleet_order.title())
@@ -1107,16 +1098,16 @@ class RenderingMixin:
         self.screen.blit(sails_text, (info.x + 14, info.y + 45))
         self.screen.blit(zoom_text, (info.x + 14, info.y + 78))
         self.screen.blit(oars_text, (info.x + 14, info.y + 109))
-        date_label = format_voyage_datetime(self.world_time)
-        date_text = fit_text_surface(self.tiny_font, date_label, (255, 236, 193), info.width - 30, 18)
-        date_box = pygame.Rect(info.x + 12, info.y + 136, info.width - 24, 22)
-        pygame.draw.rect(self.screen, (31, 22, 17), date_box, border_radius=3)
-        pygame.draw.rect(self.screen, (120, 87, 54), date_box, 1, border_radius=3)
-        self.screen.blit(date_text, date_text.get_rect(center=date_box.center))
         if self.autopilot_active():
             destination = getattr(self, "autopilot_port_name", None) or "charted position"
             helm_text = fit_text_surface(self.tiny_font, f"FIRST MATE AT HELM: {destination}  ·  Arrow key to override", (255, 218, 145), info.width - 24, 19)
-            self.screen.blit(helm_text, (info.x + 12, info.y + 163))
+            self.screen.blit(helm_text, (info.x + 12, info.y + 151))
+        date_label = format_voyage_datetime(self.world_time)
+        date_text = fit_text_surface(self.tiny_font, date_label, (255, 236, 193), 220, 18)
+        date_box = pygame.Rect(18, height - 31, 230, 23)
+        pygame.draw.rect(self.screen, (31, 22, 17), date_box, border_radius=3)
+        pygame.draw.rect(self.screen, (120, 87, 54), date_box, 1, border_radius=3)
+        self.screen.blit(date_text, date_text.get_rect(center=date_box.center))
         arrow_center = (info.x + 226, info.y + 64)
         pygame.draw.circle(self.screen, (225, 200, 153), arrow_center, 20, 2)
         direction = math.radians(self.wind_angle)
@@ -1228,7 +1219,7 @@ class RenderingMixin:
 
     def draw_mini_map(self):
         width, height = self.screen.get_size()
-        rect = pygame.Rect(width - 230, 184, 210, 145)
+        rect = pygame.Rect(width - 230, 218, 210, 145)
         pygame.draw.rect(self.screen, (29, 39, 36), rect.inflate(6, 6), border_radius=5)
         pygame.draw.rect(self.screen, (154, 119, 76), rect, border_radius=4)
         inner = rect.inflate(-7, -7)

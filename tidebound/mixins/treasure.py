@@ -196,9 +196,9 @@ class TreasureMixin:
         for site in self.treasure_sites:
             if site.revealed:
                 continue
-            distance = math.hypot(self.ship_x - (sum(p[0] for p in site.polygon) / len(site.polygon)), self.ship_y - (sum(p[1] for p in site.polygon) / len(site.polygon)))
-            reveal_distance = 610.0 if site.map_found else 235.0
-            if distance <= reveal_distance:
+            _, edge_distance = nearest_polygon_edge(self.ship_x, self.ship_y, site.polygon)
+            reveal_distance = 1450.0 if site.map_found else 1250.0
+            if edge_distance <= reveal_distance:
                 site.revealed = True
                 if site.map_found:
                     self.toast_message(f"The chart is true! {site.island_name} lies ahead. Search its beach for the mark.", 5.0)

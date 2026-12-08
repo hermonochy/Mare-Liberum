@@ -320,17 +320,17 @@ class AutopilotMixin:
                 + (self.ship_y - port.shore_y) * layout["perpendicular"][1]
             )
             course_error = abs(angle_difference(inbound_heading, self.ship_heading))
-            if alignment_distance <= 150.0 and lateral <= 58.0 and course_error <= 30.0:
+            if alignment_distance <= 285.0 and lateral <= 112.0 and course_error <= 58.0:
                 stage = "enter"
                 self.autopilot_harbour_stage = stage
                 self.invalidate_navigation_route(self)
                 self.toast_message(f"The approach is clear. The first mate is bringing her through the harbour entrance at {port.name}.", 4.0)
 
-        if distance <= 78.0 and speed <= 34.0 and self.autopilot_in_harbour_approach_corridor(port):
-            self.cancel_port_autopilot(show_message=False, restore_oars=False)
-            if not self.dock(port):
-                self.toast_message(f"Could not secure a berth at {port.name}. The helm is yours again.", 4.0)
-            return {"docked": True}
+        if distance <= 240.0 and speed <= 112.0 and self.autopilot_in_harbour_approach_corridor(port):
+            if self.nearest_available_harbour_slot(port, self.ship_x, self.ship_y) is not None:
+                if self.dock(port):
+                    self.cancel_port_autopilot(show_message=False, restore_oars=False)
+                    return {"docked": True}
 
         if stage == "approach":
             route_target = approach_point
@@ -339,12 +339,12 @@ class AutopilotMixin:
             extra_drag = 0.62
         elif stage == "align":
             route_target = alignment_point
-            target_speed = clamp(34.0 + max(0.0, alignment_distance - 100.0) * 0.045, 34.0, 64.0)
+            target_speed = clamp(48.0 + max(0.0, alignment_distance - 100.0) * 0.055, 42.0, 88.0)
             sail_target = 0.22
             extra_drag = 1.45
         else:
             route_target = (port.x, port.y)
-            target_speed = clamp(distance * 0.14, 16.0, 34.0)
+            target_speed = clamp(distance * 0.22, 28.0, 68.0)
             sail_target = 0.24
             extra_drag = 1.05
 

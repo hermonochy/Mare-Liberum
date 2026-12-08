@@ -277,20 +277,21 @@ class MissionEventsMixin:
             state["status"] = "active"
 
             def finish_scene(record=mission, current=state):
-                current["trigger_count"] += 1
                 deferred = bool(self.world_flags.pop(f"mission_deferred:{record.mission_id}", False))
                 if deferred:
                     current["status"] = "waiting"
-                    current["cooldown_remaining"] = max(30.0, float(record.cooldown_seconds))
-                elif self.mission_state(record) == "declined":
-                    current["status"] = "completed"
-                elif self.mission_state(record) in {"active", "done"}:
-                    current["status"] = "completed"
-                elif record.repeatable and (not record.max_triggers or current["trigger_count"] < record.max_triggers):
-                    current["status"] = "waiting"
-                    current["cooldown_remaining"] = max(0.0, float(record.cooldown_seconds))
+                    current["cooldown_remaining"] = max(12.0, min(30.0, float(record.cooldown_seconds)))
                 else:
-                    current["status"] = "completed"
+                    current["trigger_count"] += 1
+                    if self.mission_state(record) == "declined":
+                        current["status"] = "completed"
+                    elif self.mission_state(record) in {"active", "done"}:
+                        current["status"] = "completed"
+                    elif record.repeatable and (not record.max_triggers or current["trigger_count"] < record.max_triggers):
+                        current["status"] = "waiting"
+                        current["cooldown_remaining"] = max(0.0, float(record.cooldown_seconds))
+                    else:
+                        current["status"] = "completed"
 
             self.start_conversation(mission, "offer", finish_scene)
             if self.conversation is not None:

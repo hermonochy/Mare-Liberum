@@ -824,6 +824,10 @@ class TrafficMixin:
                     ship.berth_port = ""
                     ship.berth_slot = -1
                     if current_port is not None:
+                        ship.x, ship.y = self.harbour_holding_position(current_port, ship)
+                        ship.vx = ship.vy = 0.0
+                        ship.heading = current_port.exit_heading
+                        self.invalidate_navigation_route(ship)
                         self.advance_traffic_route(ship, current_port)
             elif ship.berth_port and (combat_target is not None or ship.retreating):
                 occupied_berths.get(ship.berth_port, set()).discard(ship.berth_slot)
