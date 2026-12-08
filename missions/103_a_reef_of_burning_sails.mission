@@ -6,7 +6,7 @@ mission "A Reef of Burning Sails"
     destination "Blackwater Reach"
     reward 1820
     objective kills 3
-    battlefield "The Western Boom" 10500 6000
+    battlefield "The Western Boom" 153 865
     enemy_faction "Merchant League"
     enemy "The Fire Ship"
     enemy "The Tar Crown"

@@ -226,6 +226,8 @@ class Game(
             self.island_features = build_island_features(self.land)
             for port in self.ports:
                 position_port_anchor(port)
+                if any(point_in_polygon((port.x, port.y), polygon) for polygon in self.land):
+                    raise ValueError(f"Port {port.name} was placed on land.")
             self._startup_status = "Laying out harbours and settlements..."
             self.harbour_layouts = {port.name: harbour_layout(port, PORT_BERTH_COUNT, PORT_BERTH_SPACING, self.land) for port in self.ports}
             self.harbour_wall_polygons = [polygon for layout in self.harbour_layouts.values() for polygon in layout["collision_polygons"]]
@@ -335,32 +337,30 @@ class Game(
             self.ship_x, self.ship_y = self.harbour_berth_position(self.ports[0], self.player_berth_slot)
             self.camera_x, self.camera_y = self.ship_x, self.ship_y
 
-    def make_regional_island_polygon(self, cx, cy, index):
-        shape_rng = random.Random(7319 + index * 977)
-        vertex_count = shape_rng.randint(11, 17)
-        rotation = shape_rng.uniform(0.0, math.tau)
-        size_classes = (
-            (360.0, 480.0, 245.0, 340.0),
-            (520.0, 690.0, 330.0, 470.0),
-            (720.0, 940.0, 440.0, 620.0),
-            (430.0, 570.0, 285.0, 395.0),
-            (820.0, 1050.0, 520.0, 720.0),
-            (315.0, 410.0, 215.0, 295.0),
-            (600.0, 780.0, 380.0, 535.0),
-        )
-        size_class = size_classes[index % len(size_classes)]
-        rx = shape_rng.uniform(size_class[0], size_class[1])
-        ry = shape_rng.uniform(size_class[2], size_class[3])
+    def make_regional_island_polygon(self, cx, cy, index, size_profile=None, size_scale=1.0):
+        settings = WORLD_GENERATION["regional_island"]
+        shape_rng = random.Random(int(settings["seed"]) + index * int(settings["seed_stride"]))
+        vertex_count = shape_rng.randint(*settings["vertex_count"])
+        rotation = shape_rng.uniform(*settings["rotation"])
+        profile = size_profile or settings["size_classes"][index % len(settings["size_classes"])]
+        rx = shape_rng.uniform(profile[0], profile[1]) * float(size_scale)
+        ry = shape_rng.uniform(profile[2], profile[3]) * float(size_scale)
         points = []
         for point_index in range(vertex_count):
             angle = rotation + math.tau * point_index / vertex_count
-            broad_coast = 1.0 + 0.17 * math.sin(angle * 2.0 + shape_rng.uniform(-0.35, 0.35))
-            small_bays = 1.0 + shape_rng.uniform(-0.15, 0.15)
-            spur = 0.07 * math.sin(angle * 5.0 + index * 0.7)
-            cove_angle = rotation + math.tau * ((index * 7) % vertex_count) / vertex_count
+            broad_coast = 1.0 + settings["broad_coast_amplitude"] * math.sin(
+                angle * settings["broad_coast_frequency"] + shape_rng.uniform(*settings["rotation_jitter"])
+            )
+            small_bays = 1.0 + shape_rng.uniform(*settings["small_bays_range"])
+            spur = settings["spur_amplitude"] * math.sin(
+                angle * settings["spur_frequency"] + index * settings["spur_index_phase"]
+            )
+            cove_angle = rotation + math.tau * ((index * settings["cove_index_stride"]) % vertex_count) / vertex_count
             angle_delta = abs((angle - cove_angle + math.pi) % math.tau - math.pi)
-            cove_notch = 0.34 * math.exp(-0.5 * (angle_delta / 0.24) ** 2)
-            variation = max(0.58, broad_coast * small_bays + spur - cove_notch)
+            cove_notch = settings["cove_notch_amplitude"] * math.exp(
+                -0.5 * (angle_delta / settings["cove_notch_width"]) ** 2
+            )
+            variation = max(settings["minimum_variation"], broad_coast * small_bays + spur - cove_notch)
             points.append((cx + math.cos(angle) * rx * variation, cy + math.sin(angle) * ry * variation))
         return points
 
@@ -431,7 +431,7 @@ class Game(
                 else:
                     continue
                 shore_x, shore_y, dx, dy = self.port_coast_point(polygon, cx, cy, bearing)
-                harbour_length = 190.0
+                harbour_length = float(WORLD_GENERATION["regional_port_harbour_length"])
                 berth_x = shore_x + dx * harbour_length
                 berth_y = shore_y + dy * harbour_length
                 self.ports.append(Port(
@@ -443,15 +443,20 @@ class Game(
         for index, (name, cx, cy, region, description) in enumerate(REGIONAL_PORT_DATA):
             if name in grouped_names:
                 continue
-            polygon = self.make_regional_island_polygon(cx, cy, index)
+            layout = SINGLE_PORT_LAYOUT.get(name, {})
+            size_profile = WORLD_GENERATION["abandoned_islands"]["size_profile"] if layout.get("abandoned") else None
+            polygon = self.make_regional_island_polygon(
+                cx, cy, index, size_profile=size_profile, size_scale=layout.get("size_scale", 1.0)
+            )
             self.land.append(polygon)
-            westmost = min(polygon, key=lambda point: point[0])
-            shore_x = westmost[0] + 6.0
-            shore_y = westmost[1]
-            berth_x = westmost[0] - 190.0
+            bearing = float(layout.get("bearing", (index * 137.508) % 360.0))
+            shore_x, shore_y, dx, dy = self.port_coast_point(polygon, cx, cy, bearing)
+            harbour_length = float(WORLD_GENERATION["regional_port_harbour_length"])
+            berth_x = shore_x + dx * harbour_length
+            berth_y = shore_y + dy * harbour_length
             faction = REGIONAL_PORT_FACTIONS.get(name, "Independent")
             self.ports.append(
-                Port(name, berth_x, shore_y, shore_x, shore_y, 180.0, description, region, faction)
+                Port(name, berth_x, berth_y, shore_x, shore_y, bearing % 360.0, description, region, faction)
             )
 
     def make_scattered_cay_polygon(self, cx, cy, index):
@@ -489,15 +494,19 @@ class Game(
                     continue
                 if any(point_in_polygon((cx, cy), site.polygon) or nearest_polygon_edge(cx, cy, site.polygon)[1] < 420.0 for site in self.treasure_sites):
                     continue
-                accepted = polygon
+                accepted = (polygon, cx, cy)
                 break
             if accepted is None:
                 continue
-            self.land.append(accepted)
-            westmost = min(accepted, key=lambda point: point[0])
-            shore_x, shore_y = westmost[0] + 6.0, westmost[1]
-            berth_x = westmost[0] - 180.0
-            self.ports.append(Port(name, berth_x, shore_y, shore_x, shore_y, 180.0, description, region, faction))
+            polygon, cx, cy = accepted
+            self.land.append(polygon)
+            layout = SINGLE_PORT_LAYOUT.get(name, {})
+            bearing = float(layout.get("bearing", ((100 + index) * 137.508) % 360.0))
+            shore_x, shore_y, dx, dy = self.port_coast_point(polygon, cx, cy, bearing)
+            harbour_length = float(WORLD_GENERATION["faction_ports"]["harbour_length"])
+            berth_x = shore_x + dx * harbour_length
+            berth_y = shore_y + dy * harbour_length
+            self.ports.append(Port(name, berth_x, berth_y, shore_x, shore_y, bearing % 360.0, description, region, faction))
 
     def add_scattered_cays(self):
         cay_rng = random.Random(86420)

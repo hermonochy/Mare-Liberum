@@ -11,7 +11,7 @@ mission "The False Beacon"
         has "The Chartless Light: done"
         expression since_mission('the_chartless_light') >= 120
     objective kills 2
-    battlefield "False Beacon Reach" 16600 2600
+    battlefield "False Beacon Reach" 2323 423
     enemy "Rook's Vanguard"
     enemy "Rook's Second"
     on offer

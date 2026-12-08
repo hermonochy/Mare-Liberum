@@ -6,7 +6,7 @@ mission "The Fleet at King's Sounding"
     destination "King's Sounding"
     reward 2140
     objective kills 4
-    battlefield "Redoubt Soundings" 15181.1 10270.2
+    battlefield "Redoubt Soundings" 21385.4 14201.3
     enemy_faction "British Crown"
     enemy "The Admiralty Vanguard"
     enemy "The King's Sounding"

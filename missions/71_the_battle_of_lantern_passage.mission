@@ -11,7 +11,7 @@ mission "The Battle of Lantern Passage"
         has "The Company Beneath the Sand: done"
         expression since_mission('the_company_beneath_the_sand') >= 120
     objective kills 2
-    battlefield "Lantern Passage" 9000 3200
+    battlefield "Lantern Passage" 1335 501
     enemy "The Admiralty Vanguard"
     enemy "The Admiralty Second"
     on offer

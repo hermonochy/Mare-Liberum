@@ -5,7 +5,7 @@ mission "The Old Convoy Muster"
     source "La Compagnie"
     destination "Saint Brigid"
     objective kills 1
-    battlefield "The Old Convoy Roadstead" 7350 2050
+    battlefield "The Old Convoy Roadstead" 11205 3515
     enemy "The Unpaid Share"
     reward 761
     speaker offer "Edmund Shaw"

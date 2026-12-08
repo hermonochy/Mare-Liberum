@@ -770,9 +770,9 @@ class RenderingMixin:
             if not self.world_point_visible(ball.x, ball.y, 40.0):
                 continue
             pos = self.world_to_screen(ball.x, ball.y)
-            radius = max(2, int(4.5 * self.camera_zoom))
+            radius = max(1, int(2.4 * self.camera_zoom))
             pygame.draw.circle(self.screen, (23, 22, 21), pos, radius)
-            pygame.draw.circle(self.screen, (129, 113, 87), (pos[0] - 1, pos[1] - 1), max(1, radius // 2))
+            pygame.draw.circle(self.screen, (92, 86, 76), (pos[0] - 1, pos[1] - 1), max(1, radius // 2))
             trail = self.world_to_screen(ball.x - ball.vx * 0.025, ball.y - ball.vy * 0.025)
             pygame.draw.line(self.screen, (184, 177, 151), trail, pos, max(1, radius // 2))
 
@@ -1459,7 +1459,7 @@ class RenderingMixin:
         }
         for label_text, region_name, fallback in regions:
             regional_ports = [port for port in self.ports if port.region == region_name]
-            if regional_ports and region_name != "Old Caribbean":
+            if regional_ports:
                 world_x = sum(port.x for port in regional_ports) / len(regional_ports)
                 world_y = sum(port.y for port in regional_ports) / len(regional_ports)
             else:

@@ -5,7 +5,7 @@ mission "A Berth after Fever"
     source "Saint Brigid"
     destination "Mermaid's Rest"
     objective kills 1
-    battlefield "The Outer Anchorage" 12850 8900
+    battlefield "The Outer Anchorage" 18355 1242
     enemy "The Black Quill"
     reward 943
     speaker offer "Doctor Imani Bell"

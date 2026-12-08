@@ -204,8 +204,13 @@ class VesselsMixin:
         cannon_profile = CANNON_TYPES[cannon_type]
         firing_angle = heading + side * math.pi / 2
         firing_direction = (math.cos(firing_angle), math.sin(firing_angle))
-        spacing = 13.0
-        offset = (gun_index - (gun_count - 1) / 2) * spacing
+        hull_length = SHIP_CLASSES[self.current_ship]["length"] * ship_customisation_effects(self.ship_customisation)["length"] * WORLD_SHIP_RENDER_SCALE
+        deck_count = 2 if gun_count > 7 else 1
+        deck_index = gun_index % deck_count
+        deck_gun_count = (gun_count + deck_count - 1 - deck_index) // deck_count
+        deck_spacing = min(8.0, hull_length * 0.68 / max(1, deck_gun_count - 1))
+        deck_offset = (deck_index - (deck_count - 1) / 2) * min(3.0, hull_length * 0.035)
+        offset = (gun_index // deck_count - (deck_gun_count - 1) / 2) * deck_spacing + deck_offset
         x = self.ship_x + forward[0] * offset + firing_direction[0] * CANNON_MUZZLE_OFFSET
         y = self.ship_y + forward[1] * offset + firing_direction[1] * CANNON_MUZZLE_OFFSET
         quality = normalise_ship_quality(getattr(self, "ship_quality", None))

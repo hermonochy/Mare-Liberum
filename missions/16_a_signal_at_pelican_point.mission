@@ -5,7 +5,7 @@ mission "A Signal at Pelican Point"
     destination "Pelican's Rest"
     reward 620
     objective kills 2
-    battlefield "Pelican Point" 7150 2250
+    battlefield "Pelican Point" 10945 3775
     enemy "Pelican Point Guard 1"
     enemy "Pelican Point Guard 2"
     speaker offer "Harbourmaster"

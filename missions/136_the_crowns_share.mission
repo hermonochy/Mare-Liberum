@@ -6,7 +6,7 @@ mission "The Crown's Share"
     destination "Wreckers' Moon"
     reward 1120
     objective kills 2
-    battlefield "The Blue Line" 14597.8 5501.5
+    battlefield "The Blue Line" 20627.1 8001.9
     enemy_faction "Merchant League"
     enemy "The Company Gunboat"
     enemy "The Contract Tender"

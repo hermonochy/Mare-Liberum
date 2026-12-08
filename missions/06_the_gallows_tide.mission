@@ -8,7 +8,7 @@ mission "The Gallows Tide"
     support_ship "Marta's Mercy" "Brigantine"
     support_ship "The Free Wind" "Brig"
     support_ship "Peregrine" "Schooner"
-    battlefield "The Gallows Tide" 1500 830
+    battlefield "The Gallows Tide" 36 1929
     enemy "The Gallows Tide"
     enemy "The Chainbreaker"
     enemy "The Black Shackle"

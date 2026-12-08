@@ -6,7 +6,7 @@ mission "The Gallows Key Mutiny"
     destination "Gallows Key"
     reward 1360
     objective kills 2
-    battlefield "Gallows Tide" 1500 830
+    battlefield "Gallows Tide" 36 1929
     enemy "The Mutiny Hulk"
     enemy "The Prison Tender"
     speaker offer "Doctor Inez Salvatierra"

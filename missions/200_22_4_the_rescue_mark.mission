@@ -5,7 +5,7 @@ mission "The Rescue Mark"
     source "Port Royal"
     destination "Free Sailors' Haven"
     objective kills 1
-    battlefield "The Lantern Refuge" 16600 2600
+    battlefield "The Lantern Refuge" 2323 423
     enemy "The Pursuer"
     reward 878
     speaker offer "Elena Marr"

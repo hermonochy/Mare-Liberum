@@ -6,7 +6,7 @@ mission "The Crown's Hidden Squadron"
     destination "Port Royal"
     reward 1480
     objective kills 3
-    battlefield "The Western Boom" 10500 6000
+    battlefield "The Western Boom" 153 865
     enemy_faction "Merchant League"
     enemy "The Chain Tender"
     enemy "The Company Battery"

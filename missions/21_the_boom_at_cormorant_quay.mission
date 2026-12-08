@@ -5,7 +5,7 @@ mission "The Boom at Cormorant Quay"
     destination "Cormorant Quay"
     reward 760
     objective kills 4
-    battlefield "The Western Boom" 10500 6000
+    battlefield "The Western Boom" 153 865
     enemy "The Western Boom Guard 1"
     enemy "The Western Boom Guard 2"
     enemy "The Western Boom Guard 3"

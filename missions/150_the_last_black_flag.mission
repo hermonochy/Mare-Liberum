@@ -6,7 +6,7 @@ mission "The Last Black Flag"
     destination "Stormhaven"
     reward 2020
     objective kills 5
-    battlefield "The Storm Line" 18215.7 8520.2
+    battlefield "The Storm Line" 25330.4 11926.3
     enemy "The Last Black Flag"
     enemy "The Freebooter"
     enemy "The Iron Gull"

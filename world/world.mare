@@ -6,171 +6,255 @@
     "REGIONAL_PORT_DATA": [
       [
         "Isla Verde",
-        3900,
-        1000,
+        6720.0,
+        2150.0,
         "Windward Reach",
         "A green volcanic island whose sheltered harbour trades in fruit, rope, and quiet gossip."
       ],
       [
         "Saint Brigid",
-        6300,
-        2600,
+        9840.0,
+        4230.0,
         "Windward Reach",
         "A small chapel town where fishermen mend their nets and old sailors leave offerings for safe passage."
       ],
       [
         "Lantern Bay",
-        8100,
-        700,
+        12180.0,
+        1760.0,
         "Windward Reach",
         "A lantern tower watches a busy anchorage used by pilots, smugglers, and coastal traders."
       ],
       [
         "Port Azure",
-        5200,
-        3850,
+        8410.0,
+        5855.0,
         "Windward Reach",
         "A blue-water roadstead with a crowded market and a reputation for excellent shipwrights."
       ],
       [
         "Pelican's Rest",
-        7750,
-        3900,
+        11725.0,
+        5920.0,
         "Windward Reach",
         "A quiet fishing haven where the tavern keeper knows every vessel that has crossed the reach."
       ],
       [
         "Blackwater Reach",
-        3500,
-        6750,
+        6200.0,
+        9625.0,
         "Leeward Expanse",
         "A shallow-water port of tar kilns, shifting bars, and merchants who pay well for dependable captains."
       ],
       [
         "San Telmo",
-        5950,
-        9100,
+        9385.0,
+        12680.0,
         "Leeward Expanse",
         "A fortified island town with a weather station and a harbour full of hard-working coasters."
       ],
       [
         "Mariner's Rest",
-        8350,
-        6350,
+        12505.0,
+        9105.0,
         "Leeward Expanse",
         "A generous anchorage for long-haul sailors, with fresh water and a lively chandlery."
       ],
       [
         "Puerto Cielo",
-        9600,
-        8650,
+        14130.0,
+        12095.0,
         "Leeward Expanse",
         "A hilltop settlement whose white buildings can be seen for miles beyond the reefs."
       ],
       [
         "Cormorant Quay",
-        6300,
-        5050,
+        9840.0,
+        7415.0,
         "Leeward Expanse",
         "A weather-beaten port on a busy sea lane, famed for its pilots and stubborn harbourmaster."
       ],
       [
         "Nueva Esperanza",
-        10400,
-        1400,
+        15170.0,
+        2670.0,
         "Spanish Main",
         "A prosperous colonial harbour where silver buyers, customs men, and private agents cross paths."
       ],
       [
         "Crown's Fall",
-        13600,
-        3500,
+        19330.0,
+        5400.0,
         "Spanish Main",
         "A former royal outpost whose old fort now overlooks a growing community of independent traders."
       ],
       [
         "Sugarhook",
-        16200,
-        800,
+        22710.0,
+        1890.0,
         "Spanish Main",
         "A sugar island with broad plantations, cane wharves, and a labourers quarter that resents the governor."
       ],
       [
         "Port de Lune",
-        11200,
-        4850,
+        16210.0,
+        7155.0,
         "Spanish Main",
         "A French-speaking port of chandlers, map sellers, and ship brokers who ask few questions."
       ],
       [
         "Santa Isabela",
-        16300,
-        5150,
+        22840.0,
+        7545.0,
         "Spanish Main",
         "A grand stone harbour guarding the old silver road and the approaches to the mainland."
       ],
       [
         "Mermaid's Rest",
-        17000,
-        6800,
+        23750.0,
+        9690.0,
         "Outer Antilles",
         "A remote island anchorage where deep water, warm springs, and old sea tales draw passing crews."
       ],
       [
         "Stormhaven",
-        13200,
-        8900,
+        18810.0,
+        12420.0,
         "Outer Antilles",
         "A sturdy port built behind a natural breakwater, often crowded when the trade winds turn rough."
       ],
       [
         "Redoubt",
-        17800,
-        4500,
+        24790.0,
+        6700.0,
         "Outer Antilles",
         "A cliffside settlement with an old signal fort and a watchful militia of local sailors."
       ],
       [
         "Saint's Refuge",
-        14800,
-        9700,
+        20890.0,
+        13460.0,
         "Outer Antilles",
         "A haven for shipwreck survivors, retired corsairs, and anyone who has earned a second chance."
       ],
       [
         "Last Light",
-        18000,
-        9300,
+        25050.0,
+        12940.0,
         "Outer Antilles",
         "The farthest charted harbour in the chain, where the western horizon seems to swallow the sun."
       ],
       [
         "Wreckers' Moon",
-        2450,
-        2350,
+        4835.0,
+        3905.0,
         "The Far Shoals",
         "A crescent island of wreckers, salvagers, and pilots who can read a reef by the colour of its foam."
       ],
       [
         "Bellweather Cay",
-        9000,
-        9650,
+        13350.0,
+        13395.0,
         "The Far Shoals",
         "A steep green island whose observatory keeps records of storms, tides, and strange lights offshore."
       ],
       [
         "San Aurelio",
-        11900,
-        2450,
+        17120.0,
+        4035.0,
         "The Far Shoals",
         "A quiet Spanish mission port built around a ruined monastery and an archive of forbidden charts."
       ],
       [
         "Gallows Key",
-        14500,
-        7350,
+        20500.0,
+        10405.0,
         "The Far Shoals",
         "A remote anchorage where former privateers trade secrets and no flag is trusted for long."
+      ],
+      [
+        "Saint Edmund's Rest",
+        9320.0,
+        5530.0,
+        "Windward Reach",
+        "Once a prosperous settlement renowned for its hospitality, Saint Edmund's Rest now offers little beyond empty houses and an uncomfortable silence. Its inhabitants fled a devastating fever, leaving possessions, livelihoods and loved ones behind. The church remains remarkably intact, its bell still hanging above a congregation that will never return. Passing sailors occasionally leave flowers upon its doorstep."
+      ],
+      [
+        "Port Folly",
+        20500.0,
+        13460.0,
+        "Outer Antilles",
+        "Founded by an extraordinarily wealthy merchant on an island with no fresh water, poor soil and a dangerously shallow harbour, Port Folly survived less than three years. Its magnificent governor's residence remains a monument to the remarkable things wealth can accomplish when accompanied by an absence of common sense."
+      ],
+      [
+        "Blackwater Haven",
+        7110.0,
+        11120.0,
+        "Leeward Expanse",
+        "Once a notorious refuge for pirates, smugglers and fugitives, Blackwater Haven was abandoned after a brutal naval bombardment. Shattered defensive batteries still overlook the harbour, their rusting cannons pointing towards an empty horizon. Rumours persist that pirates concealed their wealth before the attack, though countless treasure hunters have departed poorer than they arrived."
+      ],
+      [
+        "Mercy's End",
+        13350.0,
+        4100.0,
+        "The Far Shoals",
+        "Mercy's End was founded by settlers fleeing religious persecution. For decades they welcomed passing sailors regardless of nationality, faith or fortune. Their generosity proved their undoing when a fleet they had sheltered returned to plunder the settlement. Little remains beyond ruined houses and a weathered stone bearing the inscription: “Let no stranger depart unloved.”"
+      ],
+      [
+        "Hollow Harbour",
+        14780.0,
+        8520.0,
+        "Leeward Expanse",
+        "The inhabitants of Hollow Harbour vanished under circumstances still debated by sailors. A merchant vessel arrived to find the settlement deserted, meals abandoned upon tables and fishing boats secured to their moorings. There were no signs of battle, disease or hurried evacuation. Whatever persuaded several hundred people to leave apparently gave them no time to pack."
+      ],
+      [
+        "Fort Resolute",
+        25050.0,
+        5790.0,
+        "Outer Antilles",
+        "Built at enormous expense to defend a strategically important passage, Fort Resolute was considered practically impregnable. The passage proved far less important than anticipated, and its garrison spent most of its existence defending itself against boredom. Eventually abandoned by the Crown, its imposing walls remain a testament to military engineering, imperial ambition and the occasional absurdity of both."
+      ],
+      [
+        "Widow's Harbour",
+        3080.0,
+        12810.0,
+        "The Far Shoals",
+        "For generations, the inhabitants of Widow's Harbour lived from the surrounding waters. Their livelihood ended when an exceptionally violent hurricane destroyed nearly every vessel, taking much of the settlement's population with it. Those who survived eventually departed, unable to rebuild or bear the memories. A row of small stone memorials still faces the sea."
+      ],
+      [
+        "Golden Promise",
+        25570.0,
+        2410.0,
+        "Spanish Main",
+        "Golden Promise rose swiftly after reports of enormous gold deposits attracted prospectors, merchants and opportunists from across the Caribbean. Taverns, warehouses and extravagant residences appeared almost overnight. The gold, unfortunately, did not. Within a few years the settlement was deserted, leaving empty mines and an impressive collection of unpaid debts."
+      ],
+      [
+        "Ashen Bay",
+        24660.0,
+        13980.0,
+        "Outer Antilles",
+        "The blackened ruins of Ashen Bay recall a war whose participants have long forgotten why it began. The settlement changed hands repeatedly before a retreating garrison burned its warehouses rather than leave supplies to the enemy. The flames consumed nearly the entire town. Neither side rebuilt it, and the inhabitants were left to find new homes."
+      ],
+      [
+        "Last Lantern",
+        25960.0,
+        8130.0,
+        "Outer Antilles",
+        "At the edge of the known Caribbean, Last Lantern was maintained by a handful of families who operated its lighthouse and sheltered passing explorers. As shipping routes changed, vessels stopped calling and supplies dwindled. The lighthouse keeper remained long after the others departed, insisting that some sailor might still depend upon his light. Nobody knows when the lantern finally went dark."
+      ],
+      [
+        "The Drowned Crown",
+        13740.0,
+        14240.0,
+        "The Far Shoals",
+        "Intended as the capital of an ambitious colonial territory, the Drowned Crown was built upon land reclaimed from the sea. Its founders celebrated mankind's triumph over nature. Nature reclaimed much of the settlement during a violent storm. The upper floors of several grand buildings still protrude above the shallows, a permanent rebuttal to those speeches."
+      ],
+      [
+        "Forgotten Grace",
+        4380.0,
+        7610.0,
+        "The Far Shoals",
+        "Forgotten Grace was home to a religious community devoted to caring for injured sailors, escaped prisoners and those with nowhere else to turn. When a fleet threatened the island, the inhabitants surrendered their provisions to secure safe passage for their patients. They departed aboard overcrowded vessels and never returned. Above the old infirmary are carved the words: “The worth of a soul is not measured in gold.”"
       ]
     ],
     "REGIONAL_PORT_FACTIONS": {
@@ -197,14 +281,26 @@
       "Wreckers' Moon": "Independent",
       "Bellweather Cay": "Independent",
       "San Aurelio": "Spanish Crown",
-      "Gallows Key": "Independent"
+      "Gallows Key": "Independent",
+      "Saint Edmund's Rest": "Independent",
+      "Port Folly": "Independent",
+      "Blackwater Haven": "Independent",
+      "Mercy's End": "Independent",
+      "Hollow Harbour": "Independent",
+      "Fort Resolute": "Independent",
+      "Widow's Harbour": "Independent",
+      "Golden Promise": "Independent",
+      "Ashen Bay": "Independent",
+      "Last Lantern": "Independent",
+      "The Drowned Crown": "Independent",
+      "Forgotten Grace": "Independent"
     },
     "MULTI_PORT_ISLAND_GROUPS": [
       {
         "name": "The Windward Grand Isle",
         "center": [
-          6500,
-          3700
+          10100.0,
+          5660.0
         ],
         "radius": [
           1200,
@@ -226,14 +322,18 @@
           [
             "Cormorant Quay",
             92
+          ],
+          [
+            "Saint Edmund's Rest",
+            125
           ]
         ]
       },
       {
         "name": "The Leeward Continent",
         "center": [
-          7000,
-          7700
+          10750.0,
+          10860.0
         ],
         "radius": [
           1000,
@@ -265,8 +365,8 @@
       {
         "name": "The Spanish Main",
         "center": [
-          13300,
-          2800
+          18940.0,
+          4490.0
         ],
         "radius": [
           2000,
@@ -302,8 +402,8 @@
       {
         "name": "The Outer Antilles",
         "center": [
-          15700,
-          7750
+          22060.0,
+          10925.0
         ],
         "radius": [
           1500,
@@ -344,48 +444,48 @@
     "FACTION_PORT_DATA": [
       [
         "Black Flag Anchorage",
-        18300,
-        1450,
+        25440.0,
+        2735.0,
         "Outer Antilles",
         "A hard-bitten pirate harbour tucked among outer reefs. Captains gather here to bargain, refit, and disappear.",
         "Pirate Brotherhood"
       ],
       [
         "King's Sounding",
-        1050,
-        8100,
+        3015.0,
+        11380.0,
         "Leeward Expanse",
         "A remote Royal Navy station with a signal tower, a powder store, and officers who take the Crown's business seriously.",
         "British Crown"
       ],
       [
         "Puerto Escondido",
-        18400,
-        10600,
+        25570.0,
+        14630.0,
         "Spanish Main",
         "A Spanish Crown harbour on the far southern route, watched by customs cutters and guarded by an old stone battery.",
         "Spanish Crown"
       ],
       [
         "La Compagnie",
-        1550,
-        4500,
+        3665.0,
+        6700.0,
         "The Far Shoals",
         "A French charter-company port where brokers trade in sugar, maps, private contracts, and information from every flag.",
         "French Crown"
       ],
       [
         "St Anne's Exchange",
-        11200,
-        550,
+        16210.0,
+        1565.0,
         "Windward Reach",
         "A prosperous merchant harbour run by a league of shipowners. Its warehouses are full, its ledgers exact, and its guards well paid.",
         "Merchant League"
       ],
       [
         "Free Sailors' Haven",
-        10800,
-        7600,
+        15690.0,
+        10730.0,
         "Leeward Expanse",
         "A self-governing harbour where independent captains, shipwrights, and refugees vote on local rules beneath a weathered blue flag.",
         "Independent"
@@ -393,369 +493,369 @@
     ],
     "SCATTERED_CAY_ANCHORS": [
       [
-        1450,
-        5650
+        3535.0,
+        8195.0
       ],
       [
-        3000,
-        8700
+        5550.0,
+        12160.0
       ],
       [
-        4650,
-        5150
+        7695.0,
+        7545.0
       ],
       [
-        9250,
-        1750
+        13675.0,
+        3125.0
       ],
       [
-        9400,
-        5550
+        13870.0,
+        8065.0
       ],
       [
-        10300,
-        7600
+        15040.0,
+        10730.0
       ],
       [
-        17900,
-        1850
+        24920.0,
+        3255.0
       ],
       [
-        11500,
-        10300
+        16600.0,
+        14240.0
       ],
       [
-        18400,
-        7200
+        25570.0,
+        10210.0
       ],
       [
-        6600,
-        10400
+        10230.0,
+        14370.0
       ],
       [
-        8700,
-        4200
+        12960.0,
+        6310.0
       ],
       [
-        1100,
-        9400
+        3080.0,
+        13070.0
       ],
       [
-        15100,
-        5550
+        21280.0,
+        8065.0
       ],
       [
-        4300,
-        9600
+        7240.0,
+        13330.0
       ],
       [
-        9900,
-        9700
+        14520.0,
+        13460.0
       ],
       [
-        16600,
-        10200
+        23230.0,
+        14110.0
       ],
       [
-        2300,
-        1450
+        4640.0,
+        2735.0
       ],
       [
-        4200,
-        2650
+        7110.0,
+        4295.0
       ],
       [
-        7200,
-        1800
+        11010.0,
+        3190.0
       ],
       [
-        8700,
-        8200
+        12960.0,
+        11510.0
       ],
       [
-        11200,
-        6500
+        16210.0,
+        9300.0
       ],
       [
-        12800,
-        10400
+        18290.0,
+        14370.0
       ],
       [
-        15400,
-        2500
+        21670.0,
+        4100.0
       ],
       [
-        18100,
-        5600
+        25180.0,
+        8130.0
       ]
     ],
     "BASE_LAND_POLYGONS": [
       [
         [
-          145,
-          258
+          1838.5,
+          1185.4
         ],
         [
-          290,
-          170
+          2027.0,
+          1071.0
         ],
         [
-          520,
-          174
+          2326.0,
+          1076.2
         ],
         [
-          735,
-          286
+          2605.5,
+          1221.8
         ],
         [
-          820,
-          465
+          2716.0,
+          1454.5
         ],
         [
-          744,
-          590
+          2617.2,
+          1617.0
         ],
         [
-          570,
-          690
+          2391.0,
+          1747.0
         ],
         [
-          355,
-          700
+          2111.5,
+          1760.0
         ],
         [
-          186,
-          590
+          1891.8,
+          1617.0
         ],
         [
-          105,
-          430
+          1786.5,
+          1409.0
         ]
       ],
       [
         [
-          1328,
-          260
+          3376.4,
+          1188.0
         ],
         [
-          1458,
-          146
+          3545.4,
+          1039.8
         ],
         [
-          1662,
-          105
+          3810.6,
+          986.5
         ],
         [
-          1853,
-          204
+          4058.9,
+          1115.2
         ],
         [
-          1930,
-          362
+          4159.0,
+          1320.6
         ],
         [
-          1812,
-          497
+          4005.6,
+          1496.1
         ],
         [
-          1590,
-          520
+          3717.0,
+          1526.0
         ],
         [
-          1400,
-          421
+          3470.0,
+          1397.3
         ],
         [
-          1306,
-          340
+          3347.8,
+          1292.0
         ]
       ],
       [
         [
-          1850,
-          1170
+          4055.0,
+          2371.0
         ],
         [
-          1910,
-          1040
+          4133.0,
+          2202.0
         ],
         [
-          2040,
-          960
+          4302.0,
+          2098.0
         ],
         [
-          2180,
-          925
+          4484.0,
+          2052.5
         ],
         [
-          2350,
-          950
+          4705.0,
+          2085.0
         ],
         [
-          2490,
-          1030
+          4887.0,
+          2189.0
         ],
         [
-          2585,
-          1160
+          5010.5,
+          2358.0
         ],
         [
-          2550,
-          1300
+          4965.0,
+          2540.0
         ],
         [
-          2420,
-          1415
+          4796.0,
+          2689.5
         ],
         [
-          2240,
-          1460
+          4562.0,
+          2748.0
         ],
         [
-          2050,
-          1410
+          4315.0,
+          2683.0
         ],
         [
-          1900,
-          1300
+          4120.0,
+          2540.0
         ]
       ],
       [
         [
-          2720,
-          438
+          5186.0,
+          1419.4
         ],
         [
-          2846,
-          342
+          5349.8,
+          1294.6
         ],
         [
-          2990,
-          420
+          5537.0,
+          1396.0
         ],
         [
-          3060,
-          588
+          5628.0,
+          1614.4
         ],
         [
-          2942,
-          760
+          5474.6,
+          1838.0
         ],
         [
-          2770,
-          730
+          5251.0,
+          1799.0
         ],
         [
-          2655,
-          585
+          5101.5,
+          1610.5
         ]
       ],
       [
         [
-          520,
-          3600
+          2326.0,
+          5530.0
         ],
         [
-          666,
-          3485
+          2515.8,
+          5380.5
         ],
         [
-          890,
-          3520
+          2807.0,
+          5426.0
         ],
         [
-          1060,
-          3660
+          3028.0,
+          5608.0
         ],
         [
-          1038,
-          3822
+          2999.4,
+          5818.6
         ],
         [
-          855,
-          3930
+          2761.5,
+          5959.0
         ],
         [
-          630,
-          3890
+          2469.0,
+          5907.0
         ],
         [
-          494,
-          3755
+          2292.2,
+          5731.5
         ]
       ],
       [
         [
-          1710,
-          3170
+          3873.0,
+          4971.0
         ],
         [
-          1790,
-          3110
+          3977.0,
+          4893.0
         ],
         [
-          1900,
-          3140
+          4120.0,
+          4932.0
         ],
         [
-          1970,
-          3230
+          4211.0,
+          5049.0
         ],
         [
-          1930,
-          3345
+          4159.0,
+          5198.5
         ],
         [
-          1820,
-          3410
+          4016.0,
+          5283.0
         ],
         [
-          1725,
-          3350
+          3892.5,
+          5205.0
         ],
         [
-          1670,
-          3255
+          3821.0,
+          5081.5
         ]
       ],
       [
         [
-          3250,
-          3500
+          5875.0,
+          5400.0
         ],
         [
-          3380,
-          3415
+          6044.0,
+          5289.5
         ],
         [
-          3540,
-          3460
+          6252.0,
+          5348.0
         ],
         [
-          3640,
-          3600
+          6382.0,
+          5530.0
         ],
         [
-          3570,
-          3760
+          6291.0,
+          5738.0
         ],
         [
-          3410,
-          3810
+          6083.0,
+          5803.0
         ],
         [
-          3270,
-          3710
+          5901.0,
+          5673.0
         ]
       ]
     ],
     "STARTING_PORT_DATA": [
       [
         "Port Royal",
-        540,
-        825,
-        540,
-        682,
+        2352.0,
+        1922.5,
+        2352.0,
+        1736.6,
         90.0,
         "A noisy free port of privateers, rum runners, fishwives, and crooked customs men.",
         "Old Caribbean",
@@ -763,10 +863,10 @@
       ],
       [
         "Tortuga",
-        1610,
-        605,
-        1600,
-        487,
+        3743.0,
+        1636.5,
+        3730.0,
+        1483.1,
         90.0,
         "A lawless harbour tucked beneath green hills. Every tavern has a different account of the truth.",
         "Old Caribbean",
@@ -774,10 +874,10 @@
       ],
       [
         "Havana",
-        2245,
-        810,
-        2245,
-        938,
+        4568.5,
+        1903.0,
+        4568.5,
+        2069.4,
         -90.0,
         "A fortified Spanish harbour with high stone walls, merchant galleons, and watchful soldiers.",
         "Old Caribbean",
@@ -790,42 +890,42 @@
         "Gannet Cay",
         [
           [
-            5380,
-            605
+            8644.0,
+            1636.5
           ],
           [
-            5420,
-            540
+            8696.0,
+            1552.0
           ],
           [
-            5490,
-            525
+            8787.0,
+            1532.5
           ],
           [
-            5555,
-            555
+            8871.5,
+            1571.5
           ],
           [
-            5585,
-            620
+            8910.5,
+            1656.0
           ],
           [
-            5555,
-            685
+            8871.5,
+            1740.5
           ],
           [
-            5485,
-            705
+            8780.5,
+            1766.5
           ],
           [
-            5415,
-            675
+            8689.5,
+            1727.5
           ]
         ],
-        5500,
-        650,
-        5340,
-        505,
+        8800.0,
+        1695.0,
+        8592.0,
+        1506.5,
         "The Crooked Palm Chart",
         "Sail northeast from Isla Verde into the lonely waters north of the Windward Grand Isle. A low green cay lies far from the settled shores. Its crooked palm leans toward the sunrise. The chart marks the pale beach beneath it.",
         "Three roots drink from one stone. From the crooked palm, take seven paces toward the rising sun. Which place hides the chest?",
@@ -843,42 +943,42 @@
         "Widow's Key",
         [
           [
-            12394,
-            5905
+            17762.2,
+            8526.5
           ],
           [
-            12440,
-            5855
+            17822.0,
+            8461.5
           ],
           [
-            12510,
-            5863
+            17913.0,
+            8471.9
           ],
           [
-            12574,
-            5911
+            17996.2,
+            8534.3
           ],
           [
-            12592,
-            5982
+            18019.6,
+            8626.6
           ],
           [
-            12544,
-            6049
+            17957.2,
+            8713.7
           ],
           [
-            12470,
-            6067
+            17861.0,
+            8737.1
           ],
           [
-            12412,
-            6023
+            17785.6,
+            8679.9
           ]
         ],
-        12500,
-        6000,
-        12070,
-        5795,
+        17900.0,
+        8650.0,
+        17341.0,
+        8383.5,
         "The Widow's Last Key",
         "Seek the lonely waters south of the Spanish Main and north of Stormhaven, where a small key is watched by two pale rocks. At sunset the western beach turns the colour of old gold.",
         "The widow keeps her fortune where two white sentries face the western tide. Do not dig beneath the taller one; seek the sand between them. What marks the right place?",
@@ -896,42 +996,42 @@
         "Dead Man's Cay",
         [
           [
-            1660,
-            2350
+            3808.0,
+            3905.0
           ],
           [
-            1715,
-            2285
+            3879.5,
+            3820.5
           ],
           [
-            1790,
-            2290
+            3977.0,
+            3827.0
           ],
           [
-            1855,
-            2350
+            4061.5,
+            3905.0
           ],
           [
-            1850,
-            2425
+            4055.0,
+            4002.5
           ],
           [
-            1785,
-            2490
+            3970.5,
+            4087.0
           ],
           [
-            1705,
-            2480
+            3866.5,
+            4074.0
           ],
           [
-            1650,
-            2410
+            3795.0,
+            3983.0
           ]
         ],
-        1750,
-        2390,
-        1960,
-        2180,
+        3925.0,
+        3957.0,
+        4198.0,
+        3684.0,
         "The Broken Mast Chart",
         "Sail southwest from Havana, past the southern shadow of the great island. A tiny cay hides there, with a broken mast lying across its red-sand beach.",
         "A dead mast points no more to sea. When the sun sinks, its shadow touches the only red patch of sand. Where does the old captain sleep?",
@@ -947,92 +1047,92 @@
     ],
     "REEF_ANCHORS": [
       [
-        9150,
-        3450
+        13545.0,
+        5335.0
       ],
       [
-        9450,
-        5150
+        13935.0,
+        7545.0
       ],
       [
-        10850,
-        5650
+        15755.0,
+        8195.0
       ],
       [
-        11650,
-        7050
+        16795.0,
+        10015.0
       ],
       [
-        11650,
-        8750
+        16795.0,
+        12225.0
       ],
       [
-        12350,
-        10150
+        17705.0,
+        14045.0
       ],
       [
-        2900,
-        5200
+        5420.0,
+        7610.0
       ],
       [
-        3150,
-        8950
+        5745.0,
+        12485.0
       ],
       [
-        7100,
-        1450
+        10880.0,
+        2735.0
       ],
       [
-        10100,
-        1750
+        14780.0,
+        3125.0
       ],
       [
-        17250,
-        1150
+        24075.0,
+        2345.0
       ],
       [
-        18800,
-        5350
+        26090.0,
+        7805.0
       ],
       [
-        19000,
-        8650
+        26350.0,
+        12095.0
       ],
       [
-        14500,
-        10800
+        20500.0,
+        14890.0
       ],
       [
-        5200,
-        10450
+        8410.0,
+        14435.0
       ],
       [
-        1750,
-        5650
+        3925.0,
+        8195.0
       ],
       [
-        8500,
-        10400
+        12700.0,
+        14370.0
       ],
       [
-        11900,
-        4450
+        17120.0,
+        6635.0
       ],
       [
-        1950,
-        1850
+        4185.0,
+        3255.0
       ],
       [
-        18300,
-        10800
+        25440.0,
+        14890.0
       ]
     ],
     "SHIPWRECK_DATA": [
       [
         "black_gull",
         "The Black Gull",
-        3604.8,
-        1631.9,
+        6336.24,
+        2971.47,
         18,
         "merchant brig",
         "A merchant brig lost in a winter squall",
@@ -1047,8 +1147,8 @@
       [
         "widows_promise",
         "The Widow's Promise",
-        1158.8,
-        5834.1,
+        3156.44,
+        8434.33,
         214,
         "coastal schooner",
         "A coastal schooner abandoned decades ago",
@@ -1063,8 +1163,8 @@
       [
         "saint_elmos_prize",
         "Saint Elmo's Prize",
-        846.9,
-        9963.3,
+        2750.97,
+        13802.29,
         306,
         "Spanish treasure barque",
         "A Spanish barque that vanished with a colonial payroll",
@@ -1079,8 +1179,8 @@
       [
         "cormorant",
         "The Cormorant",
-        10297.7,
-        4801.5,
+        15037.01,
+        7091.95,
         128,
         "merchant galleon",
         "A deep-draught galleon lost on a calm night",
@@ -1095,8 +1195,8 @@
       [
         "hms_tyrant",
         "HMS Tyrant",
-        12704.9,
-        5096.5,
+        18166.37,
+        7475.45,
         42,
         "Royal Navy frigate",
         "A Royal Navy frigate lost during an undeclared engagement",
@@ -1111,8 +1211,8 @@
       [
         "red_wake",
         "The Red Wake",
-        17288.8,
-        5086.0,
+        24125.44,
+        7461.8,
         252,
         "pirate brig",
         "A feared pirate brig whose crew vanished overnight",
@@ -1127,8 +1227,8 @@
       [
         "la_belladonna",
         "La Belladonna",
-        9943.2,
-        6387.7,
+        14520.0,
+        9820.0,
         76,
         "French merchantman",
         "A French merchantman carrying rare dyes and fine instruments",
@@ -1143,8 +1243,8 @@
       [
         "old_hope",
         "The Old Hope",
-        586.5,
-        5500.1,
+        2412.45,
+        8000.13,
         330,
         "fishing ketch",
         "A fishing ketch caught in a sudden squall",
@@ -1159,8 +1259,8 @@
       [
         "santa_isidora",
         "Santa Isidora",
-        8286.4,
-        3074.5,
+        12422.32,
+        4846.85,
         166,
         "Spanish treasure galleon",
         "A heavily laden galleon lost during a storm",
@@ -1175,8 +1275,8 @@
       [
         "mercy_of_lune",
         "Mercy of Lune",
-        1024.5,
-        10404.9,
+        2981.85,
+        14376.37,
         112,
         "hospital ship",
         "A small hospital ship wrecked while carrying supplies between islands",
@@ -1191,8 +1291,8 @@
       [
         "iron_duke",
         "The Iron Duke",
-        4274.6,
-        3063.6,
+        7206.98,
+        4832.68,
         290,
         "armed merchant brig",
         "An armed merchant brig that fought off raiders before sinking",
@@ -1207,8 +1307,8 @@
       [
         "serpent_dor",
         "Le Serpent d'Or",
-        8944.3,
-        2431.0,
+        14650.0,
+        4035.0,
         12,
         "French privateer",
         "A French privateer whose last prize was never recorded",
@@ -1223,8 +1323,8 @@
       [
         "morning_star",
         "The Morning Star",
-        15955.4,
-        596.2,
+        22392.02,
+        1625.06,
         196,
         "mail packet",
         "A mail packet lost while carrying dispatches between governors",
@@ -1239,8 +1339,8 @@
       [
         "black_mermaid",
         "The Black Mermaid",
-        4009.3,
-        5394.9,
+        6862.09,
+        7863.37,
         48,
         "pirate schooner",
         "A pirate schooner sunk after a mutiny",
@@ -1255,8 +1355,8 @@
       [
         "san_jorge",
         "San Jorge",
-        13535.5,
-        5126.8,
+        19246.15,
+        7514.84,
         226,
         "Spanish naval transport",
         "A naval transport lost while carrying fortification supplies",
@@ -1271,8 +1371,8 @@
       [
         "blue_lantern",
         "The Blue Lantern",
-        9254.5,
-        563.4,
+        13680.85,
+        1582.42,
         84,
         "merchant schooner",
         "A merchant schooner whose lantern was seen long after the ship disappeared",
@@ -1287,8 +1387,8 @@
       [
         "la_reina",
         "La Reina de Sal",
-        14426.1,
-        292.7,
+        20403.93,
+        1230.51,
         310,
         "Spanish treasure ship",
         "A treasure ship said to have carried the governor's private collection",
@@ -1303,8 +1403,8 @@
       [
         "northwind",
         "The Northwind",
-        11941.8,
-        10598.2,
+        17174.34,
+        14627.66,
         154,
         "whaling brig",
         "A whaling brig that never returned from the outer waters",
@@ -1778,8 +1878,8 @@
       ]
     },
     "STARTING_SHIP_POSITION": [
-      540.0,
-      825.0
+      2352.0,
+      1922.5
     ],
     "STARTING_SHIP_HEADING": 90.0,
     "STARTING_PORT_NAME": "Port Royal",
@@ -2104,8 +2204,8 @@
       [
         [
           "The Drowned Crown",
-          8832.0,
-          4832.0,
+          13131.6,
+          7131.6,
           -130
         ],
         {
@@ -2115,8 +2215,8 @@
       ]
     ],
     "WORLD_SETTINGS": {
-      "MAP_DESIGN_WIDTH": 19000,
-      "MAP_DESIGN_HEIGHT": 11000,
+      "MAP_DESIGN_WIDTH": 28000,
+      "MAP_DESIGN_HEIGHT": 16000,
       "WORLD_SCALE": 3.2,
       "SEA_COLOUR": [
         22,
@@ -4504,7 +4604,15 @@
       },
       "regional_port_harbour_length": 190.0,
       "treasure_tree_count": 7,
-      "regional_port_shore_inset": 6.0
+      "regional_port_shore_inset": 6.0,
+      "abandoned_islands": {
+        "size_profile": [
+          445.0,
+          620.0,
+          300.0,
+          430.0
+        ]
+      }
     },
     "ISLAND_FEATURE_GENERATION": {
       "seed": 47291,
@@ -4706,8 +4814,8 @@
         "label": "OLD CARIBBEAN",
         "region": "Old Caribbean",
         "fallback": [
-          1450,
-          1850
+          3535.0,
+          3255.0
         ],
         "offset": [
           0,
@@ -5990,6 +6098,94 @@
       "filler_rotation_range": 0.5,
       "filler_polygon_seed_base": 90000,
       "filler_port_clearance_margin": 330.0
+    },
+    "WORLD_LAYOUT_TRANSFORM": {
+      "version": 2,
+      "previous_design_width": 19000,
+      "previous_design_height": 11000,
+      "spread_factor_x": 1.3,
+      "spread_factor_y": 1.3
+    },
+    "SINGLE_PORT_LAYOUT": {
+      "Isla Verde": {
+        "bearing": 50.0
+      },
+      "Lantern Bay": {
+        "bearing": 305.0
+      },
+      "Wreckers' Moon": {
+        "bearing": 30.0
+      },
+      "Port Folly": {
+        "bearing": 215.0,
+        "abandoned": true,
+        "size_scale": 0.94
+      },
+      "Blackwater Haven": {
+        "bearing": 145.0,
+        "abandoned": true,
+        "size_scale": 1.08
+      },
+      "Mercy's End": {
+        "bearing": 280.0,
+        "abandoned": true,
+        "size_scale": 0.96
+      },
+      "Hollow Harbour": {
+        "bearing": 45.0,
+        "abandoned": true,
+        "size_scale": 0.9
+      },
+      "Fort Resolute": {
+        "bearing": 240.0,
+        "abandoned": true,
+        "size_scale": 1.1
+      },
+      "Widow's Harbour": {
+        "bearing": 325.0,
+        "abandoned": true,
+        "size_scale": 0.88
+      },
+      "Golden Promise": {
+        "bearing": 155.0,
+        "abandoned": true,
+        "size_scale": 1.08
+      },
+      "Ashen Bay": {
+        "bearing": 25.0,
+        "abandoned": true,
+        "size_scale": 0.98
+      },
+      "Last Lantern": {
+        "bearing": 270.0,
+        "abandoned": true,
+        "size_scale": 1.04
+      },
+      "The Drowned Crown": {
+        "bearing": 115.0,
+        "abandoned": true,
+        "size_scale": 1.1
+      },
+      "Forgotten Grace": {
+        "bearing": 205.0,
+        "abandoned": true,
+        "size_scale": 0.94
+      },
+      "Black Flag Anchorage": {
+        "bearing": 125.0
+      },
+      "King's Sounding": {
+        "bearing": 300.0
+      },
+      "La Compagnie": {
+        "bearing": 75.0
+      },
+      "St Anne's Exchange": {
+        "bearing": 225.0
+      },
+      "Free Sailors' Haven": {
+        "bearing": 350.0
+      }
     }
   }
 }

@@ -4,7 +4,7 @@ mission "A Convoy in the Shoals"
     description "Protect a relief convoy carrying food and tools to the sailors' refuge at Mariner's Rest from the pirate ships gathering near Gallows Key."
     source "Mariner's Rest"
     destination "Mariner's Rest"
-    battlefield "Gallows Key" 14500 7350
+    battlefield "Gallows Key" 205 10405
     objective kills 2
     support_ship "Mariner's Rest Guard" "Brigantine"
     support_ship "Open Door" "Brig"

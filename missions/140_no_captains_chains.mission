@@ -6,7 +6,7 @@ mission "No Captain's Chains"
     destination "Gallows Key"
     reward 1420
     objective kills 2
-    battlefield "Gallows Tide" 1500 830
+    battlefield "Gallows Tide" 36 1929
     enemy_faction "Merchant League"
     enemy "The Contract Hulk"
     enemy "The Guard Sloop"

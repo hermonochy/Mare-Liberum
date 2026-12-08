@@ -11,7 +11,7 @@ mission "The Fleet at the Blue Line"
         has "The Drowned Crown Coordinates: done"
         expression since_mission('the_drowned_crown_coordinates') >= 120
     objective kills 2
-    battlefield "The Blue Line" 9000 3200
+    battlefield "The Blue Line" 1335 501
     enemy "The Crown's Vanguard"
     enemy "The Crown's Second"
     on offer
