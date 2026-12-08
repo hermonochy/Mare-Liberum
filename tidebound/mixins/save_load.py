@@ -163,6 +163,8 @@ class SaveLoadMixin:
                 "mission_returning": self.mission_returning,
                 "mission_fleet_spawned": self.mission_fleet_spawned,
                 "mission_completion_started": self.mission_completion_started,
+                "conversation": self.conversation.to_save_data() if getattr(self, "conversation", None) else None,
+                "dialogue_speaker": str(getattr(self, "dialogue_speaker", "Harbourmaster")),
                 "mission_result_title": self.mission_result_title,
                 "mission_result_reward": self.mission_result_reward,
                 "mission_script_reward_mission_id": getattr(self, "mission_script_reward_mission_id", None),
@@ -586,6 +588,32 @@ class SaveLoadMixin:
         self.diplomacy_open = False
         if hasattr(self, "open_port_menu"):
             self.open_port_menu("overview")
+        saved_conversation = story.get("conversation")
+        self.dialogue_speaker = str(story.get("dialogue_speaker", "Harbourmaster"))
+        if isinstance(saved_conversation, dict):
+            saved_mission_id = saved_conversation.get("mission_id")
+            saved_mission = next((item for item in self.missions if item.mission_id == saved_mission_id), None)
+            try:
+                self.conversation = Conversation.from_save_data(self, saved_mission, saved_conversation)
+            except (TypeError, ValueError, KeyError):
+                self.conversation = None
+        if self.conversation is None:
+            active = self.active_mission()
+            if active is not None and self.mission_completion_started:
+                continuation = {"action": "start_completion", "mission_id": active.mission_id}
+                if self.docked_port == active.destination and active.sections.get("visit"):
+                    self.start_conversation(active, "visit", continuation=continuation)
+                else:
+                    self.start_completion_conversation(
+                        active,
+                        continuation={"action": "complete_mission", "mission_id": active.mission_id},
+                    )
+            elif active is not None and self.mission_objective_met(active):
+                self.mission_completion_started = True
+                self.start_completion_conversation(
+                    active,
+                    continuation={"action": "complete_mission", "mission_id": active.mission_id},
+                )
         self.journal_open = False
         self.treasure_chart_open = False
         self.treasure_chart_selected_id = None

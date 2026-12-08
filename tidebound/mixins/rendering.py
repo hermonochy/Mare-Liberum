@@ -1037,7 +1037,7 @@ class RenderingMixin:
 
     def draw_hud(self):
         width, height = self.screen.get_size()
-        panel = pygame.Rect(18, 16, 480, 271)
+        panel = pygame.Rect(18, 16, 480, 300)
         pygame.draw.rect(self.screen, (38, 25, 19), panel.inflate(6, 6), border_radius=7)
         pygame.draw.rect(self.screen, (120, 77, 43), panel, border_radius=6)
         pygame.draw.rect(self.screen, (221, 185, 122), panel.inflate(-6, -6), 2, border_radius=5)
@@ -1045,16 +1045,16 @@ class RenderingMixin:
         self.screen.blit(title, (panel.x + 14, panel.y + 7))
         gold_text = fit_text_surface(self.small_font, f"Pieces of eight: {format_gold(self.gold)} g", (255, 236, 193), panel.width - 32, 31)
         self.screen.blit(gold_text, (panel.x + 16, panel.y + 63))
-        hull_text = fit_text_surface(self.small_font, f"Hull {int(100 * self.player_hull / max(1, self.player_max_hull))}%", (245, 224, 185), 205, 31)
+        hull_text = fit_text_surface(self.small_font, f"Hull {int(100 * self.player_hull / max(1, self.player_max_hull))}%", (245, 224, 185), 98, 31)
         self.screen.blit(hull_text, (panel.x + 16, panel.y + 112))
-        bar = pygame.Rect(panel.x + 69, panel.y + 119, 150, 13)
+        bar = pygame.Rect(panel.x + 121, panel.y + 119, 112, 13)
         pygame.draw.rect(self.screen, (37, 31, 25), bar)
         fill = pygame.Rect(bar.x, bar.y, int(bar.width * self.player_hull / max(1, self.player_max_hull)), bar.height)
         pygame.draw.rect(self.screen, (159, 55, 42), fill)
         pygame.draw.rect(self.screen, (232, 202, 155), bar, 1)
         speed = math.hypot(self.ship_vx, self.ship_vy)
         way_text = fit_text_surface(self.small_font, f"Spd: {int(speed)} kn", (255, 236, 193), 220, 31)
-        self.screen.blit(way_text, (panel.x + 231, panel.y + 112))
+        self.screen.blit(way_text, (panel.x + 260, panel.y + 112))
         ship_line = fit_text_surface(self.tiny_font, f"Flagship: {self.player_ship_name}", (255, 236, 193), panel.width - 32, 23)
         order_display = {"fight": "Fight", "hold_fire": "Hold fire", "gather": "Gather", "follow": "Follow"}.get(self.fleet_order, self.fleet_order.title())
         personal_escort_count = len(self.personal_fleet_entries())
@@ -1075,10 +1075,10 @@ class RenderingMixin:
             speed_label_text = f"ATTACK SLOW-DOWN: {'ON' if self.auto_slowdown_under_attack else 'OFF'}  ·  +/- KEYS"
             speed_label_color = (255, 221, 166)
         speed_label = fit_text_surface(self.tiny_font, speed_label_text, speed_label_color, panel.width - 32, 18)
-        self.screen.blit(speed_label, (panel.x + 16, panel.y + 218))
+        self.screen.blit(speed_label, (panel.x + 16, panel.y + 210))
         combat_rating = self.player_combat_rating()
         combat_label = fit_text_surface(self.tiny_font, f"COMBAT RATING: {combat_rating:.0f}  ·  Vessels sunk: {int(getattr(self, 'combat_kills', 0))}", (245, 207, 145), panel.width - 32, 18)
-        self.screen.blit(combat_label, (panel.x + 16, panel.y + 241))
+        self.screen.blit(combat_label, (panel.x + 16, panel.y + 234))
         for button_index, (multiplier, button) in enumerate(self.simulation_speed_buttons(), start=1):
             selected = multiplier == self.simulation_speed
             pygame.draw.rect(self.screen, (150, 99, 49) if selected else (68, 48, 33), button, border_radius=4)
@@ -1385,7 +1385,7 @@ class RenderingMixin:
         pygame.draw.rect(self.screen, (42, 31, 22), box.inflate(12, 12), border_radius=8)
         pygame.draw.rect(self.screen, (222, 190, 135), box, border_radius=6)
         pygame.draw.rect(self.screen, (116, 79, 48), box.inflate(-8, -8), 2, border_radius=5)
-        title = fit_text_surface(self.big_font, "THE CARIBBEAN & OUTER SEAS", (248, 224, 180), box.width - 60, 54)
+        title = fit_text_surface(self.big_font, "THE CARIBBEAN & OUTER SEAS", (0, 0, 0), box.width - 60, 54)
         self.screen.blit(title, title.get_rect(midtop=(box.centerx, box.y + 10)))
 
         content_top = box.y + 76
@@ -1639,7 +1639,7 @@ class RenderingMixin:
                 option_text = fit_text_surface(self.map_font, option_label, (250, 232, 196), option_rect.width - 12, 21)
                 self.screen.blit(option_text, option_text.get_rect(center=option_rect.center))
 
-        hint = fit_text_surface(self.tiny_font, f"Wheel: zoom  •  Drag: pan  •  Home: reset  •  M / Esc: close  •  {len(self.ports)} ports  •  Gold crosses: discovered wrecks  •  Blue diamonds: escorts", (248, 226, 188), box.width - 40, 19)
+        hint = fit_text_surface(self.tiny_font, f"Wheel: zoom  •  Drag: pan  •  Home: reset  •  M / Esc: close  •  {len(self.ports)} ports  •  Gold crosses: discovered wrecks  •  Blue diamonds: escorts", (0, 0, 0), box.width - 40, 19)
         self.screen.blit(hint, hint.get_rect(midbottom=(box.centerx, box.bottom - 12)))
 
     def draw_help(self):
@@ -1728,6 +1728,34 @@ class RenderingMixin:
         hint = fit_text_surface(self.small_font, hint_text, (104, 74, 48), box.width - 50, 25)
         self.screen.blit(hint, hint.get_rect(bottomright=(box.right - 24, box.bottom - 15)))
 
+    def draw_conversation_text(self, box, current):
+        line_step = max(22, self.font.get_linesize() + 4)
+        content = pygame.Rect(box.x + 30, box.y + 78, box.width - 82, max(40, box.height - 142))
+        lines = wrap_text(self.font, current.text, content.width)
+        visible_count = max(1, content.height // line_step)
+        maximum_offset = max(0, len(lines) - visible_count)
+        conversation = self.conversation
+        conversation.scroll_offset = max(0, min(maximum_offset, int(conversation.scroll_offset)))
+        visible_lines = lines[conversation.scroll_offset:conversation.scroll_offset + visible_count]
+        previous_clip = self.screen.get_clip()
+        self.screen.set_clip(content)
+        for index, line in enumerate(visible_lines):
+            rendered = fit_text_surface(self.font, line, (56, 43, 31), content.width, line_step - 2)
+            self.screen.blit(rendered, (content.x, content.y + index * line_step))
+        self.screen.set_clip(previous_clip)
+        if maximum_offset:
+            track = pygame.Rect(box.right - 31, content.y, 7, content.height)
+            pygame.draw.rect(self.screen, (188, 164, 126), track, border_radius=3)
+            thumb_height = max(22, int(track.height * visible_count / max(1, len(lines))))
+            travel = max(0, track.height - thumb_height)
+            thumb_y = track.y + int(travel * conversation.scroll_offset / max(1, maximum_offset))
+            pygame.draw.rect(self.screen, (91, 65, 43), pygame.Rect(track.x, thumb_y, track.width, thumb_height), border_radius=3)
+            hint_text = "↑ / ↓ Scroll  ·  PgUp / PgDn Page  ·  Wheel Scroll  ·  Enter Continue"
+        else:
+            hint_text = "Enter / Space: continue"
+        prompt = fit_text_surface(self.small_font, hint_text, (54, 42, 30), box.width - 60, 26)
+        self.screen.blit(prompt, prompt.get_rect(bottomright=(box.right - 28, box.bottom - 15)))
+
     def draw_port_menu_conversation(self):
         width, height = self.screen.get_size()
         box_height = min(390, height - 36)
@@ -1742,15 +1770,7 @@ class RenderingMixin:
         pygame.draw.line(self.screen, (156, 119, 77), (box.x + 22, box.y + 61), (box.right - 22, box.y + 61), 2)
         current = self.conversation.current
         if isinstance(current, TextNode):
-            line_step = max(22, self.font.get_linesize() + 4)
-            lines = wrap_text(self.font, current.text, box.width - 64)
-            content_height = max(40, box.height - 142)
-            max_lines = max(1, content_height // line_step)
-            for index, line in enumerate(lines[:max_lines]):
-                rendered = fit_text_surface(self.font, line, (56, 43, 31), box.width - 64, line_step - 2)
-                self.screen.blit(rendered, (box.x + 30, box.y + 78 + index * line_step))
-            prompt = fit_text_surface(self.small_font, "Enter / Space: continue", (104, 74, 48), box.width - 60, 26)
-            self.screen.blit(prompt, prompt.get_rect(bottomright=(box.right - 28, box.bottom - 15)))
+            self.draw_conversation_text(box, current)
         elif isinstance(current, ChoiceNode):
             self.draw_conversation_choice_options(box, current, "Available special commissions")
         self.screen.set_clip(previous_clip)
@@ -1775,15 +1795,7 @@ class RenderingMixin:
         pygame.draw.line(self.screen, (156, 119, 77), (box.x + 22, box.y + 61), (box.right - 22, box.y + 61), 2)
         current = self.conversation.current
         if isinstance(current, TextNode):
-            line_step = max(22, self.font.get_linesize() + 4)
-            lines = wrap_text(self.font, current.text, box.width - 64)
-            content_height = max(40, box.height - 142)
-            max_lines = max(1, content_height // line_step)
-            for index, line in enumerate(lines[:max_lines]):
-                rendered = fit_text_surface(self.font, line, (56, 43, 31), box.width - 64, line_step - 2)
-                self.screen.blit(rendered, (box.x + 30, box.y + 78 + index * line_step))
-            prompt = fit_text_surface(self.small_font, "Enter / Space: continue", (104, 74, 48), box.width - 60, 26)
-            self.screen.blit(prompt, prompt.get_rect(bottomright=(box.right - 28, box.bottom - 15)))
+            self.draw_conversation_text(box, current)
         elif isinstance(current, ChoiceNode):
             self.draw_conversation_choice_options(box, current, "What do you say?")
         self.screen.set_clip(previous_clip)

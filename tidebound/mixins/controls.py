@@ -3,11 +3,11 @@ from ..common import *
 
 class ControlsMixin:
     def simulation_speed_buttons(self):
-        panel = pygame.Rect(18, 16, 480, 271)
+        panel = pygame.Rect(18, 16, 480, 300)
         multipliers = (1, 2, 4, 8, 16)
         button_width = 57
         button_gap = 8
-        top = panel.y + 239
+        top = panel.y + 267
         return [
             (multiplier, pygame.Rect(panel.x + 16 + index * (button_width + button_gap), top, button_width, 25))
             for index, multiplier in enumerate(multipliers)
@@ -314,7 +314,10 @@ class ControlsMixin:
             elif event.type == pygame.MOUSEBUTTONUP and event.button == 1:
                 self.port_menu_finish_drag(event.pos)
             elif event.type == pygame.MOUSEWHEEL:
-                self.handle_port_menu_scroll(-event.y, pygame.mouse.get_pos())
+                if self.conversation:
+                    self.conversation.scroll_by(-event.y * 3)
+                else:
+                    self.handle_port_menu_scroll(-event.y, pygame.mouse.get_pos())
             return
         if self.world_map_open:
             if event.type == pygame.KEYDOWN:
@@ -339,6 +342,9 @@ class ControlsMixin:
                 if chart is not None and not chart.collidepoint(anchor):
                     anchor = chart.center
                 self.zoom_world_map(1.16 ** event.y, anchor)
+            return
+        if event.type == pygame.MOUSEWHEEL and self.conversation:
+            self.conversation.scroll_by(-event.y * 3)
             return
         if event.type == pygame.TEXTINPUT and self.save_dialog_open:
             allowed = "".join(character for character in event.text if character.isprintable() and character not in "/\\:")

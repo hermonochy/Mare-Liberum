@@ -41,10 +41,16 @@ mission "The Tide Pool Census"
         conversation
             branch alternative
                 has "one_shot_the_tide_pool_census_alternate"
-            `Deliver the notes to the naturalist, or insist that the fishing crews receive the same report. The alternative arrangement is entered into the harbour book, and the people affected are told exactly what was agreed.`
+            `Marisol receives the complete census first. She promises to publish the figures with the landing beaches clearly distinguished from the nursery pools, so the science cannot quietly become a boundary order.`
+            grant_item "Marisol's Field Notebook" "A water-stained field notebook recording the tide-pool census and the naturalist's observations."
+            set_flag "tide_pool_census_published" true
+            adjust_relation "Merchant League" 2
             goto finished
             label alternative
-                `You chose the less direct course. The census will help distinguish a natural seasonal decline from damage caused by anchors and waste. Marisol Vega confirms that the compromise has been accepted, though it will take another season to see whether it works.`
+                `The fishing crews receive the full figures before the report is filed. They agree to mark the nursery pools and keep anchors clear of the shallows during the spring tides.`
+                grant_item "The Fishers' Tide Chart" "A chart marked by the local fishing crews with nursery pools, safe landing places and the shallows that must be left undisturbed."
+                set_flag "tide_pool_fishers_informed" true
+                adjust_relation "Independent" 3
             label finished
             `Marisol Vega presses a small keepsake into your hand. "No coin, I am afraid. But this one will not complain about the weather or ask for a berth."`
             log "Completed The Tide Pool Census. Deliver the notes to the naturalist, or insist that the fishing crews receive the same report."

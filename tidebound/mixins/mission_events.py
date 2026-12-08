@@ -276,26 +276,33 @@ class MissionEventsMixin:
                 continue
             state["status"] = "active"
 
-            def finish_scene(record=mission, current=state):
-                deferred = bool(self.world_flags.pop(f"mission_deferred:{record.mission_id}", False))
-                if deferred:
-                    current["status"] = "waiting"
-                    current["cooldown_remaining"] = max(12.0, min(30.0, float(record.cooldown_seconds)))
-                else:
-                    current["trigger_count"] += 1
-                    if self.mission_state(record) == "declined":
-                        current["status"] = "completed"
-                    elif self.mission_state(record) in {"active", "done"}:
-                        current["status"] = "completed"
-                    elif record.repeatable and (not record.max_triggers or current["trigger_count"] < record.max_triggers):
-                        current["status"] = "waiting"
-                        current["cooldown_remaining"] = max(0.0, float(record.cooldown_seconds))
-                    else:
-                        current["status"] = "completed"
-
-            self.start_conversation(mission, "offer", finish_scene)
+            self.start_conversation(
+                mission, "offer",
+                continuation={"action": "finish_ambient_scene", "mission_id": mission.mission_id},
+            )
             if self.conversation is not None:
                 return
+
+    def finish_ambient_scene(self, mission_id):
+        mission = next((item for item in self.missions if item.mission_id == mission_id), None)
+        if mission is None:
+            return
+        current = self.ambient_mission_states.setdefault(mission_id, {
+            "status": "active", "trigger_count": 0, "cooldown_remaining": 0.0,
+        })
+        deferred = bool(self.world_flags.pop(f"mission_deferred:{mission.mission_id}", False))
+        if deferred:
+            current["status"] = "waiting"
+            current["cooldown_remaining"] = max(12.0, min(30.0, float(mission.cooldown_seconds)))
+        else:
+            current["trigger_count"] += 1
+            if self.mission_state(mission) in {"declined", "active", "done"}:
+                current["status"] = "completed"
+            elif mission.repeatable and (not mission.max_triggers or current["trigger_count"] < mission.max_triggers):
+                current["status"] = "waiting"
+                current["cooldown_remaining"] = max(0.0, float(mission.cooldown_seconds))
+            else:
+                current["status"] = "completed"
 
     @staticmethod
     def compare_event_value(current, expected, operator):

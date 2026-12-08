@@ -1,0 +1,10 @@
+mission "The Crosswind"
+    category "event"
+    event at_sea and time >= 1600 and speed > 15 and wind_strength > 0.35 and flag('crosswind_warning_seen') == false
+    event_delay 12 24
+    event_action set_wind 242 0.84 210
+    event_action set_flag "crosswind_warning_seen" true
+    event_announcement "The wind veers hard across the bow. The rigging snaps taut and the sea begins to stand up in a quartering swell. Give the canvas a moment's attention." 8
+    event_journal_entry "A sudden crosswind caught the ship broadside. The crew eased the canvas and held the course until the gust passed."
+    event_max_triggers 1
+    event_pause_while_docked true

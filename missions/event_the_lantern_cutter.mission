@@ -1,0 +1,11 @@
+mission "The Lantern Cutter"
+    category "event"
+    event at_sea and time >= 3600 and hull_percent < 72 and speed > 8 and flag('lantern_cutter_aid_seen') == false
+    event_delay 8 18
+    event_action spawn_fleet "The Lantern Cutter" "Captain Elian Marsh" 1 1 1 0.25 880 Cutter attitude=friendly faction=Independent behavior=escort temporary=420
+    event_action repair_ship 10
+    event_action set_flag "lantern_cutter_aid_seen" true
+    event_announcement "A lantern swings beneath a patched sail. A coastal cutter comes alongside, sends a carpenter and a roll of canvas aboard, then offers to keep station until your worst damage is secured." 8
+    event_journal_entry "The Lantern Cutter came to our aid after the last engagement. Her carpenter shored up the damaged hull while her crew kept watch nearby."
+    event_max_triggers 1
+    event_pause_while_docked true

@@ -1,0 +1,10 @@
+mission "Casks in the Wake"
+    category "event"
+    event at_sea and time >= 2800 and speed > 7 and cargo_free_space >= 3 and flag('casks_in_wake_found') == false
+    event_delay 10 22
+    event_action add_cargo "rum" 3
+    event_action set_flag "casks_in_wake_found" true
+    event_announcement "Three tar-sealed casks rise and fall in the wake of a broken spar. The crew hooks them before the swell can carry them away." 7
+    event_journal_entry "Three sound casks of rum were recovered from wreckage drifting across the route. No name or flag could be found on the broken spar."
+    event_max_triggers 1
+    event_pause_while_docked true

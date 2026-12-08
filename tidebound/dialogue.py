@@ -1,11 +1,11 @@
 import pygame
 import shlex
 
-from .mission_system import BranchNode, ChoiceNode, CommandNode, GotoNode, LabelNode, TextNode
+from .mission_system import BranchNode, ChoiceNode, CommandNode, GotoNode, LabelNode, OptionNode, TextNode
 
 
 class Conversation:
-    def __init__(self, game, mission, nodes, on_end=None, section_name=""):
+    def __init__(self, game, mission, nodes, on_end=None, section_name="", continuation=None):
         self.game = game
         self.mission = mission
         self.nodes = []
@@ -15,6 +15,8 @@ class Conversation:
         self.selected = 0
         self.on_end = on_end
         self.section_name = section_name
+        self.continuation = dict(continuation) if isinstance(continuation, dict) else None
+        self.scroll_offset = 0
         self.ended = False
         self.flatten(nodes)
         self.advance()
@@ -33,8 +35,11 @@ class Conversation:
         self.ended = True
         self.current = None
         callback = self.on_end
+        continuation = self.continuation
         self.game.conversation = None
-        if callback:
+        if continuation and hasattr(self.game, "resume_conversation_continuation"):
+            self.game.resume_conversation_continuation(continuation)
+        elif callback:
             callback()
 
     def jump(self, label):
@@ -64,10 +69,10 @@ class Conversation:
                 else:
                     self.game.toast_message(f"Declined: {mission.name}. This offer will not return.", 4.0)
             if node.command == "defer" and is_offer:
-                if self.on_end is not None:
+                if self.on_end is not None or self.continuation is not None:
                     self.game.set_world_flag(f"mission_deferred:{mission.mission_id}", True)
                 self.game.toast_message(f"Deferred: {mission.name}. The offer may return later.", 4.0)
-            if node.command == "close" and is_offer and self.on_end is not None:
+            if node.command == "close" and is_offer and (self.on_end is not None or self.continuation is not None):
                 self.game.set_world_flag(f"mission_deferred:{mission.mission_id}", True)
             self.finish()
             if is_offer and node.command in {"decline", "defer"} and mission.sections.get(node.command):
@@ -254,10 +259,12 @@ class Conversation:
             if isinstance(node, TextNode):
                 self.current = node
                 self.selected = 0
+                self.scroll_offset = 0
                 return
             if isinstance(node, ChoiceNode):
                 self.current = node
                 self.selected = 0
+                self.scroll_offset = 0
                 return
             if isinstance(node, GotoNode):
                 self.jump(node.label)
@@ -272,6 +279,92 @@ class Conversation:
             if isinstance(node, CommandNode) and self.run_command(node):
                 return
         self.finish()
+
+    @staticmethod
+    def node_to_data(node):
+        if isinstance(node, TextNode):
+            return {"type": "text", "text": node.text}
+        if isinstance(node, GotoNode):
+            return {"type": "goto", "label": node.label}
+        if isinstance(node, BranchNode):
+            return {"type": "branch", "label": node.label, "expression": node.expression}
+        if isinstance(node, CommandNode):
+            return {"type": "command", "command": node.command, "value": node.value}
+        if isinstance(node, LabelNode):
+            return {"type": "label", "name": node.name, "children": [Conversation.node_to_data(child) for child in node.children]}
+        if isinstance(node, OptionNode):
+            return {"type": "option", "text": node.text, "actions": [Conversation.node_to_data(child) for child in node.actions]}
+        if isinstance(node, ChoiceNode):
+            return {"type": "choice", "options": [Conversation.node_to_data(option) for option in node.options]}
+        raise TypeError(f"Unsupported conversation node: {type(node).__name__}")
+
+    @staticmethod
+    def node_from_data(data):
+        if not isinstance(data, dict):
+            raise ValueError("Invalid saved conversation node")
+        kind = data.get("type")
+        if kind == "text":
+            return TextNode(str(data.get("text", "")))
+        if kind == "goto":
+            return GotoNode(str(data.get("label", "")))
+        if kind == "branch":
+            return BranchNode(str(data.get("label", "")), str(data.get("expression", "")))
+        if kind == "command":
+            return CommandNode(str(data.get("command", "")), str(data.get("value", "")))
+        if kind == "label":
+            children = [Conversation.node_from_data(child) for child in data.get("children", [])]
+            return LabelNode(str(data.get("name", "")), children)
+        if kind == "option":
+            actions = [Conversation.node_from_data(action) for action in data.get("actions", [])]
+            return OptionNode(str(data.get("text", "")), actions)
+        if kind == "choice":
+            options = [Conversation.node_from_data(option) for option in data.get("options", [])]
+            return ChoiceNode(options)
+        raise ValueError(f"Unknown saved conversation node type: {kind}")
+
+    def to_save_data(self):
+        current_index = next((index for index, node in enumerate(self.nodes) if node is self.current), None)
+        return {
+            "mission_id": self.mission.mission_id if self.mission is not None else None,
+            "section_name": self.section_name,
+            "nodes": [self.node_to_data(node) for node in self.nodes],
+            "labels": {str(label): int(index) for label, index in self.labels.items()},
+            "index": int(self.index),
+            "current_index": current_index,
+            "selected": int(self.selected),
+            "scroll_offset": int(self.scroll_offset),
+            "continuation": dict(self.continuation) if self.continuation else None,
+        }
+
+    @classmethod
+    def from_save_data(cls, game, mission, data):
+        if not isinstance(data, dict):
+            raise ValueError("Invalid saved conversation")
+        conversation = cls.__new__(cls)
+        conversation.game = game
+        conversation.mission = mission
+        conversation.nodes = [cls.node_from_data(node) for node in data.get("nodes", [])]
+        conversation.labels = {
+            str(label): max(0, min(len(conversation.nodes), int(index)))
+            for label, index in data.get("labels", {}).items()
+        }
+        conversation.index = max(0, min(len(conversation.nodes), int(data.get("index", 0))))
+        current_index = data.get("current_index")
+        if current_index is None:
+            conversation.current = None
+        else:
+            current_index = int(current_index)
+            conversation.current = conversation.nodes[current_index] if 0 <= current_index < len(conversation.nodes) else None
+        conversation.selected = max(0, int(data.get("selected", 0)))
+        if isinstance(conversation.current, ChoiceNode) and conversation.current.options:
+            conversation.selected = min(conversation.selected, len(conversation.current.options) - 1)
+        conversation.on_end = None
+        conversation.section_name = str(data.get("section_name", ""))
+        continuation = data.get("continuation")
+        conversation.continuation = dict(continuation) if isinstance(continuation, dict) else None
+        conversation.scroll_offset = max(0, int(data.get("scroll_offset", 0)))
+        conversation.ended = False
+        return conversation
 
     def choose(self):
         if not isinstance(self.current, ChoiceNode) or not self.current.options:
@@ -292,8 +385,23 @@ class Conversation:
         self.nodes[self.index:self.index] = actions
         self.advance()
 
+    def scroll_by(self, amount):
+        if isinstance(self.current, TextNode):
+            self.scroll_offset = max(0, int(self.scroll_offset) + int(amount))
+
     def handle_key(self, key):
-        if isinstance(self.current, ChoiceNode):
+        if isinstance(self.current, TextNode):
+            if key in (pygame.K_UP, pygame.K_w):
+                self.scroll_by(-1)
+            elif key in (pygame.K_DOWN, pygame.K_s):
+                self.scroll_by(1)
+            elif key == pygame.K_PAGEUP:
+                self.scroll_by(-6)
+            elif key == pygame.K_PAGEDOWN:
+                self.scroll_by(6)
+            elif key in (pygame.K_RETURN, pygame.K_SPACE, pygame.K_e, pygame.K_KP_ENTER):
+                self.advance()
+        elif isinstance(self.current, ChoiceNode):
             if key in (pygame.K_UP, pygame.K_w):
                 self.selected = (self.selected - 1) % len(self.current.options)
             elif key in (pygame.K_DOWN, pygame.K_s):

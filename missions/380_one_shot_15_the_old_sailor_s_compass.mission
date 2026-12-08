@@ -44,10 +44,14 @@ mission "The Old Sailor’s Compass"
             `The compass case and surviving log from the Widow’s Promise are recovered. The old sailor’s account is compared with the training ship’s register before the compass is returned or loaned.`
             branch alternative
                 has "one_shot_the_old_sailor_s_compass_alternate"
-            `Return it to the ship, or arrange a loan that allows the old sailor to keep it until his death. The alternative arrangement is entered into the harbour book, and the people affected are told exactly what was agreed.`
+            `The original compass is returned to the training ship and placed in its public collection. Edmund asks the young crew to keep the log beside it, so the next generation can see the whole story rather than only the brass and glass.`
+            grant_item "Edmund Shaw's Compass Token" "A small brass token made from the old sailor's original compass fitting, kept as a reminder of the Widow's Promise."
+            adjust_relation "Merchant League" 2
             goto finished
             label alternative
-                `You chose the less direct course. The vessel is now a training ship, and its current captain believes the compass belongs in a public collection. Edmund Shaw confirms that the compromise has been accepted, though it will take another season to see whether it works.`
+                `The training captain agrees to a loan. Edmund will keep the compass until his last voyage, and the young sailors will use a faithful copy in their lessons.`
+                grant_item "The Widow's Promise Replica" "A carefully made replica of the compass once carried aboard the Widow's Promise, presented by its training crew."
+                adjust_relation "Independent" 2
             label finished
             `Edmund Shaw grips your forearm. "You have done right by them. That is enough payment for one voyage."`
             log "Completed The Old Sailor’s Compass. Return it to the ship, or arrange a loan that allows the old sailor to keep it until his death."

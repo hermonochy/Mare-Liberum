@@ -12,10 +12,16 @@ mission "A Passing Sailor's Warning"
         conversation
             `A small merchant vessel draws close enough for its captain to hail you. He keeps one hand on the tiller and the other raised to shade his eyes.`
             `"Well met! Keep a little west of the next headland. There's a line of broken water hiding just below the surface. I lost a boat there last season, and I'd sooner not see another captain pay the same price."`
+            `He produces a narrow slate covered in careful pencil marks. "I have the shoal written down as my pilot taught me. You may copy it, provided you don't sell the warning to the first wrecker who asks."`
             choice
-                `"Thank you. I'll mark the warning on my chart."`
+                `I'll copy the marks and pass the warning to honest pilots.`
+                    grant_item "The Passing Pilot's Slate" "A small slate bearing a careful warning about a dangerous line of broken water west of the headland."
+                    set_flag "passing_sailor_warned" true
+                    set_flag "pilot_slate_shared" true
+                    close
+                `Thank you. I'll mark the warning on my own chart.`
                     set_flag "passing_sailor_warned" true
                     close
-                `"I know these waters. Fair winds."`
+                `I know these waters. Fair winds.`
                     set_flag "passing_sailor_warned" true
                     close

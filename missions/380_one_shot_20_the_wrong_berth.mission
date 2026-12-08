@@ -41,10 +41,16 @@ mission "The Wrong Berth"
         conversation
             branch alternative
                 has "one_shot_the_wrong_berth_alternate"
-            `Persuade him to exchange places, or find a temporary mooring for the hospital vessel. The alternative arrangement is entered into the harbour book, and the people affected are told exactly what was agreed.`
+            `The merchant agrees to exchange berths. His cargo is moved without spoiling, and the hospital vessel takes the protected quay. Bastien records the agreement in the harbour ledger so neither captain can be charged twice.`
+            grant_item "Bastien Morel's Tide Ledger" "A pocket ledger showing the harbour tides and the corrected berth assignments for Port Azure."
+            set_flag "wrong_berth_exchange" true
+            adjust_relation "Merchant League" 2
             goto finished
             label alternative
-                `You chose the less direct course. The harbour clerk copied the arrival time incorrectly, and the hospital ship carries fever patients who cannot safely wait offshore. Bastien Morel confirms that the compromise has been accepted, though it will take another season to see whether it works.`
+                `You arrange a temporary mooring outside the main quay. The hospital vessel can land its patients by launch while the merchant keeps the tide window for his perishable cargo.`
+                grant_item "The Harbour Pilot's Brass Whistle" "A polished brass signal whistle presented by the harbour pilot after the emergency mooring was arranged."
+                set_flag "wrong_berth_hospital_mooring" true
+                adjust_relation "Independent" 3
             label finished
             `Bastien Morel nods once. "Good. Now they can get on with their lives, and I can get on with mine."`
             log "Completed The Wrong Berth. Persuade him to exchange places, or find a temporary mooring for the hospital vessel."

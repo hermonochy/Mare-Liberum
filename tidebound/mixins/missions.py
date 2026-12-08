@@ -569,17 +569,40 @@ class MissionMixin:
             self.start_conversation(mission, "accept")
         return True
 
-    def start_conversation(self, mission, event, on_end=None):
+    def start_conversation(self, mission, event, on_end=None, continuation=None):
         nodes = mission.sections.get(event, []) if mission else []
         if not nodes:
-            if on_end:
+            if continuation:
+                self.resume_conversation_continuation(continuation)
+            elif on_end:
                 on_end()
             return
         self.dialogue_speaker = mission.section_speakers.get(event, mission.speaker) if mission else "Harbourmaster"
         self.conversation = None
-        conversation = Conversation(self, mission, nodes, on_end, event)
+        conversation = Conversation(self, mission, nodes, on_end, event, continuation)
         if not conversation.ended:
             self.conversation = conversation
+
+    def resume_conversation_continuation(self, continuation):
+        if not isinstance(continuation, dict):
+            return
+        action = str(continuation.get("action", ""))
+        mission_id = str(continuation.get("mission_id", ""))
+        mission = next((item for item in self.missions if item.mission_id == mission_id), None)
+        if action == "trigger_port_visit":
+            port = self.ports_by_name.get(str(continuation.get("port_name", "")))
+            if port is not None:
+                self.trigger_port_visit(port)
+        elif action == "start_completion" and mission is not None:
+            self.start_completion_conversation(
+                mission,
+                continuation={"action": "complete_mission", "mission_id": mission.mission_id},
+            )
+        elif action == "complete_mission" and mission is not None:
+            if self.active_mission_id == mission.mission_id and self.mission_completion_started:
+                self.complete_mission(mission)
+        elif action == "finish_ambient_scene" and hasattr(self, "finish_ambient_scene"):
+            self.finish_ambient_scene(mission_id)
 
     def story_lead_after(self, completed_mission):
         if completed_mission.category != "main":
@@ -610,7 +633,7 @@ class MissionMixin:
             )
         return ""
 
-    def start_completion_conversation(self, mission, on_end):
+    def start_completion_conversation(self, mission, on_end=None, continuation=None):
         nodes = list(mission.sections.get("complete", []))
         lead = self.story_lead_after(mission)
         if lead:
@@ -618,7 +641,7 @@ class MissionMixin:
             self.add_journal(f"A new lead: {lead}")
         self.dialogue_speaker = mission.section_speakers.get("complete", mission.speaker)
         self.conversation = None
-        conversation = Conversation(self, mission, nodes, on_end, "complete")
+        conversation = Conversation(self, mission, nodes, on_end, "complete", continuation)
         if not conversation.ended:
             self.conversation = conversation
 
@@ -902,7 +925,7 @@ class MissionMixin:
             if active.objective_type in {"explore", "salvage", "discover_wreck", "visit_port", "event"} and self.mission_objective_met(active):
                 if not self.mission_completion_started:
                     self.mission_completion_started = True
-                    self.start_conversation(active, "complete", lambda: self.complete_mission(active))
+                    self.start_conversation(active, "complete", continuation={"action": "complete_mission", "mission_id": active.mission_id})
                 return
             if self.mission_deadline_remaining > 0.0:
                 self.mission_deadline_remaining = max(0.0, self.mission_deadline_remaining - dt)
@@ -922,7 +945,7 @@ class MissionMixin:
                 try:
                     if self.evaluate_mission_script_expression(expression):
                         self.mission_completion_started = True
-                        self.start_conversation(active, "complete", lambda: self.complete_mission(active))
+                        self.start_conversation(active, "complete", continuation={"action": "complete_mission", "mission_id": active.mission_id})
                         return
                 except MissionExpressionError as error:
                     self.add_journal(f"Mission '{active.title}' has an invalid completion condition: {error}")
@@ -1046,10 +1069,10 @@ class MissionMixin:
             return
         self.mission_completion_started = True
 
-        def complete_after_visit():
-            self.start_completion_conversation(mission, lambda: self.complete_mission(mission))
-
-        self.start_conversation(mission, "visit", complete_after_visit)
+        self.start_conversation(
+            mission, "visit",
+            continuation={"action": "start_completion", "mission_id": mission.mission_id},
+        )
 
     def register_pirate_sunk(self, pirate, by_player=False):
         if by_player:
@@ -1119,7 +1142,10 @@ class MissionMixin:
         self.toast_message(f"Made fast at {port.name}, berth {slot + 1}. Q: speak to the harbourmaster.", 4.0)
         active = self.active_mission()
         if active and active.sections.get("enter"):
-            self.start_conversation(active, "enter", lambda: self.trigger_port_visit(port))
+            self.start_conversation(
+                active, "enter",
+                continuation={"action": "trigger_port_visit", "port_name": port.name},
+            )
         else:
             self.trigger_port_visit(port)
         self.complete_day_job_at_port(port)

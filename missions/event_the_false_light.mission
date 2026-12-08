@@ -1,0 +1,14 @@
+mission "The False Light"
+    category "event"
+    event at_sea and time >= 5400 and speed > 12 and flag('false_light_ambush_seen') == false
+    event_delay 14 28
+    event_faction "Pirate Brotherhood"
+    event_attitude "hostile"
+    event_action spawn_fleet "The False Light" "Captain Silas Crowe" 2 3 4 0.42 820 "Schooner" "Sloop" "Xebec" attitude=hostile faction="Pirate Brotherhood" behavior=aggressive bounty=35 aggressive=true
+    event_action set_flag "false_light_ambush_seen" true
+    event_announcement "A lantern flashes twice from a low black hull. The signal is answered from both sides of your wake. The lights are false; the guns are not." 8
+    event_journal_entry "The False Light used a pair of signal lamps to draw ships into a crossfire. Its captain was Silas Crowe."
+    event_on_complete journal "The false-lantern raiders were driven from the passage. The next ship that sees their signal may not be so fortunate."
+    event_on_repelled journal "Silas Crowe's ships withdrew behind their false lights. The trick is known now, but the raiders remain at sea."
+    event_max_triggers 1
+    event_pause_while_docked true
