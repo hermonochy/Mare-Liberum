@@ -1,0 +1,41 @@
+mission "A Familiar Face"
+    category "side"
+    name "A Familiar Face"
+    description "You encounter a survivor who recognises the harbourmaster's journal. She explains that the church bells were rung to signal the beginning of the evacuation. The abandoned meals and possessions were left deliberately: the inhabitants departed as quickly as possible to escape approaching ships."
+    source "Puerto Cielo"
+    destination "Port Azure"
+    reward 0
+    speaker "Survivor Mara"
+    speaker visit "Survivor Mara"
+    speaker complete "Survivor Mara"
+    to start
+        expression (docked and docked_port == 'Puerto Cielo' and mission('The Empty Fleet') == 'done')
+    on accept
+        conversation
+            `You encounter a survivor who recognises the harbourmaster's journal.`
+            `She explains that the church bells were rung to signal the beginning of the evacuation.`
+            `The abandoned meals and possessions were left deliberately: the inhabitants departed as quickly as possible to escape approaching ships.`
+            `A town does not leave supper on the table without a reason. Find the reason before you let anyone call it a ghost story.`
+            choice
+                `Follow the evidence and protect those who are willing to speak.`
+                    set_flag "hollow_harbour_step_12_kind" true
+                    add_flag "hollow_harbour_compassion" 1
+                `Keep the findings close until you know who is listening at the keyhole.`
+                    set_flag "hollow_harbour_step_12_kind" false
+                    add_flag "hollow_harbour_practical" 1
+    on visit
+        conversation
+            `At Port Azure, the matter is placed before Survivor Mara. The pieces fit more closely now, but the truth is dangerous to the people who survived it. Move carefully and do not mistake silence for consent.`
+            branch chosen
+                expression flag('hollow_harbour_step_12_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Port Azure. The name to ask for is connected with The Island Without a Name; keep the papers dry and the testimony together.`
+            set_flag "hollow_harbour_step_12_complete" true
+            reward 45
+            log "Hollow Harbour: A Familiar Face. The captain's account has been entered in the journal."

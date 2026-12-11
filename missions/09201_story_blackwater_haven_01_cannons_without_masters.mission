@@ -1,0 +1,41 @@
+mission "Cannons Without Masters"
+    category "side"
+    name "Cannons Without Masters"
+    description "Among the ruined batteries of Blackwater Haven, you discover a damaged ledger belonging to the infamous pirate Captain Silas Vane. Several pages refer to a fortune concealed shortly before the settlement's destruction. The ledger contains no complete location, only references to three trusted officers."
+    source "Blackwater Haven"
+    destination "Port de Lune"
+    reward 0
+    speaker "Ship's Log"
+    speaker visit "Elias Rook"
+    speaker complete "Ship's Log"
+    to start
+        expression (docked and docked_port == 'Blackwater Haven')
+    on accept
+        conversation
+            `Among the ruined batteries of Blackwater Haven, you discover a damaged ledger belonging to the infamous pirate Captain Silas Vane.`
+            `Several pages refer to a fortune concealed shortly before the settlement's destruction.`
+            `The ledger contains no complete location, only references to three trusted officers.`
+            `Every pirate swears his treasure was earned honestly. The dead cannot dispute the account, so hear the living before you trust the gold.`
+            choice
+                `Offer the old hands a fair hearing and a fair share.`
+                    set_flag "blackwater_haven_step_1_kind" true
+                    add_flag "blackwater_haven_compassion" 1
+                `Keep the advantage close; a captain who trusts every smile soon loses his purse.`
+                    set_flag "blackwater_haven_step_1_kind" false
+                    add_flag "blackwater_haven_practical" 1
+    on visit
+        conversation
+            `At Port de Lune, the matter is placed before Elias Rook. A rumour becomes a clue only when somebody risks putting a name, a date and a ship beside it.`
+            branch chosen
+                expression flag('blackwater_haven_step_1_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Port de Lune. The name to ask for is connected with The Man Without a Flag; keep the papers dry and the testimony together.`
+            set_flag "blackwater_haven_step_1_complete" true
+            reward 60
+            log "Blackwater Haven: Cannons Without Masters. The captain's account has been entered in the journal."

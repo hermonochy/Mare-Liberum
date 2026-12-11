@@ -1,0 +1,41 @@
+mission "The Last Pursuit"
+    category "side"
+    name "The Last Pursuit"
+    description "The company launches a final naval expedition against the hidden settlement. You must defend its inhabitants, potentially assisted by allies gathered throughout the storyline."
+    source "San Telmo"
+    destination "Puerto Cielo"
+    reward 0
+    speaker "Clara Vale"
+    speaker visit "Harbourmaster's Journal"
+    speaker complete "Clara Vale"
+    to start
+        expression (docked and docked_port == 'San Telmo' and mission('Witnesses Across the Caribbean') == 'done' and (flag('hollow_company_refused') == true))
+    on accept
+        conversation
+            `The company launches a final naval expedition against the hidden settlement.`
+            `You must defend its inhabitants, potentially assisted by allies gathered throughout the storyline.`
+            `A town does not leave supper on the table without a reason. Find the reason before you let anyone call it a ghost story.`
+            spawn_fleet "Company Pursuit Squadron" "Captain Sloane" 2 4 5 0.88 1250 Brigantine Brig Sloop attitude=hostile faction=Merchant League behavior=aggressive temporary=1800
+            choice
+                `Follow the evidence and protect those who are willing to speak.`
+                    set_flag "hollow_harbour_step_18_kind" true
+                    add_flag "hollow_harbour_compassion" 1
+                `Keep the findings close until you know who is listening at the keyhole.`
+                    set_flag "hollow_harbour_step_18_kind" false
+                    add_flag "hollow_harbour_practical" 1
+    on visit
+        conversation
+            `At Puerto Cielo, the matter is placed before Harbourmaster's Journal. The pieces fit more closely now, but the truth is dangerous to the people who survived it. Move carefully and do not mistake silence for consent.`
+            branch chosen
+                expression flag('hollow_harbour_step_18_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Puerto Cielo. The name to ask for is connected with The Truth of Hollow Harbour; keep the papers dry and the testimony together.`
+            set_flag "hollow_harbour_step_18_complete" true
+            reward 75
+            log "Hollow Harbour: The Last Pursuit. The captain's account has been entered in the journal."

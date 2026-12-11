@@ -1,0 +1,45 @@
+mission "The Woman Who Remembered"
+    category "side"
+    name "The Woman Who Remembered"
+    description "In a distant inhabited port, you encounter Eleanor Whitmore, an elderly woman who recognises the book immediately. She was seventeen when Saint Edmund's Rest was evacuated. Her younger brother died during the outbreak, and her father remained behind to care for those too ill to travel. She has spent decades wondering what became of him. Eleanor asks you to recover a small wooden box from her childhood home. She offers almost all her savings as payment. You can accept her payment or promise to undertake the voyage without charge."
+    source "Port Royal"
+    destination "Saint Edmund's Rest"
+    reward 0
+    speaker "Eleanor Whitmore"
+    speaker visit "Ship's Log"
+    speaker complete "Eleanor Whitmore"
+    to start
+        expression (docked and docked_port == 'Port Royal' and mission('A Silent Congregation') == 'done')
+    on accept
+        conversation
+            `In a distant inhabited port, you encounter Eleanor Whitmore, an elderly woman who recognises the book immediately.`
+            `She was seventeen when Saint Edmund's Rest was evacuated. Her younger brother died during the outbreak, and her father remained behind to care for those too ill to travel.`
+            `She has spent decades wondering what became of him.`
+            `Eleanor asks you to recover a small wooden box from her childhood home. She offers almost all her savings as payment.`
+            `You can accept her payment or promise to undertake the voyage without charge.`
+            `A name in a book is not a life, but it is a way to keep a life from being lost twice.`
+            choice
+                `Accept Eleanor's savings. Her offer is freely made, and she can afford the loss.`
+                    set_flag "saint_edmund_s_rest_step_2_kind" true
+                    set_flag "saint_edmund_payment_accepted" true
+                    add_flag "saint_edmund_practical" 1
+                `Promise to search without charge. Her father's story matters more than the fee.`
+                    set_flag "saint_edmund_s_rest_step_2_kind" false
+                    set_flag "saint_edmund_unpaid" true
+                    add_flag "saint_edmund_compassion" 1
+    on visit
+        conversation
+            `At Saint Edmund's Rest, the matter is placed before Ship's Log. The people who remain have carried this account longer than you have known of it. They ask that the dead be spoken of as neighbours, not numbers.`
+            branch chosen
+                expression flag('saint_edmund_s_rest_step_2_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Saint Edmund's Rest. The name to ask for is connected with Beneath the Floorboards; keep the papers dry and the testimony together.`
+            set_flag "saint_edmund_s_rest_step_2_complete" true
+            reward 75
+            log "Saint Edmund's Rest: The Woman Who Remembered. The captain's account has been entered in the journal."

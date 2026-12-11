@@ -5,7 +5,7 @@ mission "The Cormorant Convoy"
     destination "Mariner's Rest"
     reward 680
     objective kills 3
-    battlefield "Cormorant Bank" 1439 943
+    battlefield "Cormorant Bank" 9800 6600
     enemy "Cormorant Bank Guard 1"
     enemy "Cormorant Bank Guard 2"
     enemy "Cormorant Bank Guard 3"

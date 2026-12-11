@@ -1,0 +1,41 @@
+mission "Those Who Stand Together"
+    category "side"
+    name "Those Who Stand Together"
+    description "Former patients, merchants, physicians and sailors gather to assist Miriam. The strength of this support depends upon your earlier actions. People whom you helped without payment may now provide ships, supplies or political protection."
+    source "Puerto Cielo"
+    destination "Redoubt"
+    reward 0
+    speaker "Samuel"
+    speaker visit "Samuel"
+    speaker complete "Samuel"
+    to start
+        expression (docked and docked_port == 'Puerto Cielo' and mission('The Return of an Old Enemy') == 'done')
+    on accept
+        conversation
+            `Former patients, merchants, physicians and sailors gather to assist Miriam.`
+            `The strength of this support depends upon your earlier actions.`
+            `People whom you helped without payment may now provide ships, supplies or political protection.`
+            `No life should wait upon a ledger, a flag or a merchant's permission. The old infirmary's work deserves more than a stone inscription.`
+            choice
+                `Put the sick and displaced first, even when the voyage pays nothing.`
+                    set_flag "forgotten_grace_step_20_kind" true
+                    add_flag "forgotten_grace_compassion" 1
+                `Keep the refuge supplied and independent; good intentions cannot replace a sound plan.`
+                    set_flag "forgotten_grace_step_20_kind" false
+                    add_flag "forgotten_grace_practical" 1
+    on visit
+        conversation
+            `At Redoubt, the matter is placed before Samuel. The people saved by Forgotten Grace have carried its work into other ports. They have not forgotten the place, or the hands that helped them.`
+            branch chosen
+                expression flag('forgotten_grace_step_20_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Redoubt. The name to ask for is connected with The Fleet of Mercy; keep the papers dry and the testimony together.`
+            set_flag "forgotten_grace_step_20_complete" true
+            reward 45
+            log "Forgotten Grace: Those Who Stand Together. The captain's account has been entered in the journal."

@@ -1,0 +1,41 @@
+mission "A Debt of Honour"
+    category "side"
+    name "A Debt of Honour"
+    description "The quartermaster agrees to cooperate if you help his family escape creditors. You may help willingly, demand payment or threaten him. His testimony reveals that the prisoners were distributed among several colonial estates and military settlements."
+    source "Port de Lune"
+    destination "St Anne's Exchange"
+    reward 0
+    speaker "Former Quartermaster"
+    speaker visit "Governor's Clerk"
+    speaker complete "Former Quartermaster"
+    to start
+        expression (docked and docked_port == 'Port de Lune' and mission('Names Without Graves') == 'done')
+    on accept
+        conversation
+            `The quartermaster agrees to cooperate if you help his family escape creditors.`
+            `You may help willingly, demand payment or threaten him.`
+            `His testimony reveals that the prisoners were distributed among several colonial estates and military settlements.`
+            `Kindness is not weakness, and justice is not the same thing as revenge. The people who suffered here deserve both truth and a choice.`
+            choice
+                `Stand beside the wronged, even if the powerful take offence.`
+                    set_flag "mercy_s_end_step_4_kind" true
+                    add_flag "mercy_s_end_compassion" 1
+                `Seek a safe settlement first; the living cannot be helped from the bottom of the sea.`
+                    set_flag "mercy_s_end_step_4_kind" false
+                    add_flag "mercy_s_end_practical" 1
+    on visit
+        conversation
+            `At St Anne's Exchange, the matter is placed before Governor's Clerk. The survivors do not ask you to hate in their name. They ask that their names, and what was done to them, not be buried again.`
+            branch chosen
+                expression flag('mercy_s_end_step_4_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward St Anne's Exchange. The name to ask for is connected with The Governor's Secret; keep the papers dry and the testimony together.`
+            set_flag "mercy_s_end_step_4_complete" true
+            reward 45
+            log "Mercy's End: A Debt of Honour. The captain's account has been entered in the journal."

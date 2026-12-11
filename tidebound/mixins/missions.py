@@ -826,7 +826,11 @@ class MissionMixin:
         self.toast_message("You have learned something worth keeping. Check your journal.", 4.0)
 
     def show_port_news(self):
-        message = self.news_by_port.get(self.docked_port, "The harbour is full of rumours, though none worth repeating.")
+        port = self.ports_by_name.get(self.docked_port)
+        if port is None or not self.port_service_available("harbour_news", port):
+            self.toast_message("No harbour news is available here.", 3.0)
+            return
+        message = self.news_by_port.get(self.docked_port, "No fresh reports have reached this harbour.")
         self.start_custom_conversation("A sailor at the quay", [TextNode(message)])
 
     def mission_objective_coordinates(self, mission):

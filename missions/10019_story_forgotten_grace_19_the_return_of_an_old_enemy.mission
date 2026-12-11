@@ -1,0 +1,42 @@
+mission "The Return of an Old Enemy"
+    category "side"
+    name "The Return of an Old Enemy"
+    description "The merchant company responsible for the destruction of Forgotten Grace discovers that surviving witnesses are gathering. Its leaders attempt to suppress the evidence and threaten Miriam's new community. You must decide whether to confront them or evacuate the inhabitants."
+    source "Port Royal"
+    destination "Puerto Cielo"
+    reward 0
+    speaker "Company Agent"
+    speaker visit "Samuel"
+    speaker complete "Company Agent"
+    to start
+        expression (docked and docked_port == 'Port Royal' and mission('A Life Worth Living') == 'done')
+    on accept
+        conversation
+            `The merchant company responsible for the destruction of Forgotten Grace discovers that surviving witnesses are gathering.`
+            `Its leaders attempt to suppress the evidence and threaten Miriam's new community.`
+            `You must decide whether to confront them or evacuate the inhabitants.`
+            `No life should wait upon a ledger, a flag or a merchant's permission. The old infirmary's work deserves more than a stone inscription.`
+            choice
+                `Confront the company and keep Miriam's community together.`
+                    set_flag "forgotten_grace_step_19_kind" true
+                    set_flag "forgotten_grace_confronted_company" true
+                    add_flag "forgotten_grace_compassion" 1
+                `Evacuate the inhabitants first, then pursue the company from safety.`
+                    set_flag "forgotten_grace_step_19_kind" false
+                    set_flag "forgotten_grace_evacuated" true
+    on visit
+        conversation
+            `At Puerto Cielo, the matter is placed before Samuel. The people saved by Forgotten Grace have carried its work into other ports. They have not forgotten the place, or the hands that helped them.`
+            branch chosen
+                expression flag('forgotten_grace_step_19_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Puerto Cielo. The name to ask for is connected with Those Who Stand Together; keep the papers dry and the testimony together.`
+            set_flag "forgotten_grace_step_19_complete" true
+            reward 90
+            log "Forgotten Grace: The Return of an Old Enemy. The captain's account has been entered in the journal."

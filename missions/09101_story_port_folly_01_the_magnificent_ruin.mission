@@ -1,0 +1,46 @@
+mission "The Magnificent Ruin"
+    category "side"
+    name "The Magnificent Ruin"
+    description "You discover an extravagant governor's residence overlooking a harbour barely deep enough to accommodate a fishing boat. Inside lies a collection of documents belonging to Sir Reginald Pemberton, the settlement's founder. His correspondence reveals an extraordinary determination to ignore every warning issued by his engineers, surveyors and investors. One engineer wrote: ‘Sir, the island possesses neither fresh water nor fertile soil.’ Pemberton replied: ‘Then import both. I fail to see the difficulty.’ The documents suggest that a considerable quantity of imported luxury goods was never recovered."
+    source "Port Folly"
+    destination "St Anne's Exchange"
+    reward 0
+    speaker "Ship's Log"
+    speaker visit "Augustus Bell"
+    speaker complete "Ship's Log"
+    to start
+        expression (docked and docked_port == 'Port Folly')
+    on accept
+        conversation
+            `You discover an extravagant governor's residence overlooking a harbour barely deep enough to accommodate a fishing boat.`
+            `Inside lies a collection of documents belonging to Sir Reginald Pemberton, the settlement's founder.`
+            `His correspondence reveals an extraordinary determination to ignore every warning issued by his engineers, surveyors and investors.`
+            `One engineer wrote:`
+            `‘Sir, the island possesses neither fresh water nor fertile soil.’`
+            `Pemberton replied:`
+            `‘Then import both. I fail to see the difficulty.’`
+            `The documents suggest that a considerable quantity of imported luxury goods was never recovered.`
+            `Sir Reginald could afford anything except sound advice. I should like to see what his money has left behind.`
+            choice
+                `Insist that every claim be checked against the ledger before spending a coin.`
+                    set_flag "port_folly_step_1_kind" true
+                    add_flag "port_folly_compassion" 1
+                `Take the risk; a fool's fortune may yet make a sensible captain rich.`
+                    set_flag "port_folly_step_1_kind" false
+                    add_flag "port_folly_practical" 1
+    on visit
+        conversation
+            `At St Anne's Exchange, the matter is placed before Augustus Bell. The figures are now plain enough to read, though not one of them improves the late Sir Reginald's reputation.`
+            branch chosen
+                expression flag('port_folly_step_1_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward St Anne's Exchange. The name to ask for is connected with The Last Investor; keep the papers dry and the testimony together.`
+            set_flag "port_folly_step_1_complete" true
+            reward 60
+            log "Port Folly: The Magnificent Ruin. The captain's account has been entered in the journal."

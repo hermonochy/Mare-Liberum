@@ -1,0 +1,42 @@
+mission "The Keeper's Daughter"
+    category "side"
+    name "The Keeper's Daughter"
+    description "You discover that Nathaniel's daughter, Elizabeth, lives in another port. She repeatedly begged her father to abandon the lighthouse. He refused, believing that passing sailors still depended upon him. She has never forgiven herself for leaving him there."
+    source "Mermaid's Rest"
+    destination "Last Lantern"
+    reward 0
+    speaker "Elizabeth Reed"
+    speaker visit "Ship's Log"
+    speaker complete "Elizabeth Reed"
+    to start
+        expression (docked and docked_port == "Mermaid's Rest" and mission('The Dark Lighthouse') == 'done')
+    on accept
+        conversation
+            `You discover that Nathaniel's daughter, Elizabeth, lives in another port.`
+            `She repeatedly begged her father to abandon the lighthouse.`
+            `He refused, believing that passing sailors still depended upon him.`
+            `She has never forgiven herself for leaving him there.`
+            `A lamp is a promise made to a sailor you may never meet. The keeper kept that promise long after the world stopped remembering his name.`
+            choice
+                `Spend the time and materials to keep the light burning again.`
+                    set_flag "last_lantern_step_2_kind" true
+                    add_flag "last_lantern_compassion" 1
+                `Find a sustainable arrangement; devotion alone cannot supply oil, glass or hands.`
+                    set_flag "last_lantern_step_2_kind" false
+                    add_flag "last_lantern_practical" 1
+    on visit
+        conversation
+            `At Last Lantern, the matter is placed before Ship's Log. The coast is still dangerous, but a light can turn a fatal approach into a safe harbour. Somebody once kept that light for you.`
+            branch chosen
+                expression flag('last_lantern_step_2_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Last Lantern. The name to ask for is connected with The Final Winter; keep the papers dry and the testimony together.`
+            set_flag "last_lantern_step_2_complete" true
+            reward 75
+            log "Last Lantern: The Keeper's Daughter. The captain's account has been entered in the journal."

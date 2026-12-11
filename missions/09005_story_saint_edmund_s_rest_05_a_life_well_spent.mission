@@ -1,0 +1,41 @@
+mission "A Life Well Spent"
+    category "side"
+    name "A Life Well Spent"
+    description "You discover the physician's grave beside a small coastal chapel. Local inhabitants explain that he spent his remaining years treating the sick without demanding payment. He died peacefully, surrounded by people whose lives he had saved. Among his possessions was a collection of letters addressed to Eleanor, none of which ever reached her."
+    source "San Telmo"
+    destination "San Aurelio"
+    reward 0
+    speaker "Chapel Keeper Anne Bell"
+    speaker visit "Eleanor Whitmore"
+    speaker complete "Chapel Keeper Anne Bell"
+    to start
+        expression (docked and docked_port == 'San Telmo' and mission("The Physician's Voyage") == 'done')
+    on accept
+        conversation
+            `You discover the physician's grave beside a small coastal chapel.`
+            `Local inhabitants explain that he spent his remaining years treating the sick without demanding payment. He died peacefully, surrounded by people whose lives he had saved.`
+            `Among his possessions was a collection of letters addressed to Eleanor, none of which ever reached her.`
+            `A name in a book is not a life, but it is a way to keep a life from being lost twice.`
+            choice
+                `Give the bereaved the full truth, even where it brings sorrow.`
+                    set_flag "saint_edmund_s_rest_step_5_kind" true
+                    add_flag "saint_edmund_s_rest_compassion" 1
+                `Keep the account measured; hope should not be built on promises you cannot prove.`
+                    set_flag "saint_edmund_s_rest_step_5_kind" false
+                    add_flag "saint_edmund_s_rest_practical" 1
+    on visit
+        conversation
+            `At San Aurelio, the matter is placed before Eleanor Whitmore. The people who remain have carried this account longer than you have known of it. They ask that the dead be spoken of as neighbours, not numbers.`
+            branch chosen
+                expression flag('saint_edmund_s_rest_step_5_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward San Aurelio. The name to ask for is connected with Letters Across the Sea; keep the papers dry and the testimony together.`
+            set_flag "saint_edmund_s_rest_step_5_complete" true
+            reward 60
+            log "Saint Edmund's Rest: A Life Well Spent. The captain's account has been entered in the journal."

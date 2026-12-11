@@ -5,7 +5,7 @@ mission "The Foreman’s Deadline"
     source "Port de Lune"
     destination "San Telmo"
     objective kills 1
-    battlefield "The Hemp Roadstead" 153 865
+    battlefield "The Hemp Roadstead" 10500 6000
     enemy "The Yard Dog"
     reward 826
     speaker offer "Jonas Pike"

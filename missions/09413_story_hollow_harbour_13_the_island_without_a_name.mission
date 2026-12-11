@@ -1,0 +1,41 @@
+mission "The Island Without a Name"
+    category "side"
+    name "The Island Without a Name"
+    description "You follow clues to a hidden settlement established by survivors. They initially distrust outsiders, fearing that the company will discover them. You must earn their confidence."
+    source "Port Azure"
+    destination "King's Sounding"
+    reward 0
+    speaker "Survivor Mara"
+    speaker visit "Clara Vale"
+    speaker complete "Survivor Mara"
+    to start
+        expression (docked and docked_port == 'Port Azure' and mission('A Familiar Face') == 'done')
+    on accept
+        conversation
+            `You follow clues to a hidden settlement established by survivors.`
+            `They initially distrust outsiders, fearing that the company will discover them.`
+            `You must earn their confidence.`
+            `A town does not leave supper on the table without a reason. Find the reason before you let anyone call it a ghost story.`
+            choice
+                `Follow the evidence and protect those who are willing to speak.`
+                    set_flag "hollow_harbour_step_13_kind" true
+                    add_flag "hollow_harbour_compassion" 1
+                `Keep the findings close until you know who is listening at the keyhole.`
+                    set_flag "hollow_harbour_step_13_kind" false
+                    add_flag "hollow_harbour_practical" 1
+    on visit
+        conversation
+            `At King's Sounding, the matter is placed before Clara Vale. The pieces fit more closely now, but the truth is dangerous to the people who survived it. Move carefully and do not mistake silence for consent.`
+            branch chosen
+                expression flag('hollow_harbour_step_13_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward King's Sounding. The name to ask for is connected with Clara's Father; keep the papers dry and the testimony together.`
+            set_flag "hollow_harbour_step_13_complete" true
+            reward 60
+            log "Hollow Harbour: The Island Without a Name. The captain's account has been entered in the journal."

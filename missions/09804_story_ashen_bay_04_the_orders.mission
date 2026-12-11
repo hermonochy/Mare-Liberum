@@ -1,0 +1,40 @@
+mission "The Orders"
+    category "side"
+    name "The Orders"
+    description "You discover evidence that the retreating commander ordered the destruction of military supplies. His superiors subsequently altered the official records to conceal the consequences."
+    source "Port Royal"
+    destination "Puerto Cielo"
+    reward 0
+    speaker "Quartermaster"
+    speaker visit "Lieutenant Arnaud"
+    speaker complete "Quartermaster"
+    to start
+        expression (docked and docked_port == 'Port Royal' and mission("The Survivor's Testimony") == 'done')
+    on accept
+        conversation
+            `You discover evidence that the retreating commander ordered the destruction of military supplies.`
+            `His superiors subsequently altered the official records to conceal the consequences.`
+            `Two flags have spent years arguing over whose fault this was. The people who lost their homes are still waiting for somebody to tell the truth.`
+            choice
+                `Record both sides faithfully, however awkward the evidence becomes.`
+                    set_flag "ashen_bay_step_4_kind" true
+                    add_flag "ashen_bay_compassion" 1
+                `Publish only what can be proved beyond dispute, and keep the rest sealed.`
+                    set_flag "ashen_bay_step_4_kind" false
+                    add_flag "ashen_bay_practical" 1
+    on visit
+        conversation
+            `At Puerto Cielo, the matter is placed before Lieutenant Arnaud. The testimony is beginning to agree where the official histories disagree. That is precisely why certain officers would rather it remained private.`
+            branch chosen
+                expression flag('ashen_bay_step_4_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Puerto Cielo. The name to ask for is connected with The Enemy's Letter; keep the papers dry and the testimony together.`
+            set_flag "ashen_bay_step_4_complete" true
+            reward 45
+            log "Ashen Bay: The Orders. The captain's account has been entered in the journal."

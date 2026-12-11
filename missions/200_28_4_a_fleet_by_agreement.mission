@@ -5,7 +5,7 @@ mission "A Fleet by Agreement"
     source "Havana"
     destination "San Telmo"
     objective kills 2
-    battlefield "The Blue Line Assembly" 20626 8001
+    battlefield "The Blue Line Assembly" 14597 5501
     enemy "The Iron Rule"
     enemy "The Due Share"
     reward 956

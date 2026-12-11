@@ -9,7 +9,7 @@ mission "The Last Broadside"
     support_ship "The Resolute" "Frigate"
     support_ship "The Fortune" "Brig"
     support_ship "The Free Wind" "Brigantine"
-    battlefield "Dead Man's Cay" 4295.6 4472.4
+    battlefield "Dead Man's Cay" 2035.1 2786.5
     enemy "The King's Ruin Guard"
     enemy "The Iron Duchess"
     enemy "The Gallows Jack"

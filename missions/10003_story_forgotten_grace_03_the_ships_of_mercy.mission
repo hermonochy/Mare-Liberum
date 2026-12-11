@@ -1,0 +1,41 @@
+mission "The Ships of Mercy"
+    category "side"
+    name "The Ships of Mercy"
+    description "You investigate the vessels used during the evacuation. Several were overcrowded and poorly equipped. Their destinations were never recorded."
+    source "St Anne's Exchange"
+    destination "Port Royal"
+    reward 0
+    speaker "Harbourmaster"
+    speaker visit "Merchant Elias Thorn"
+    speaker complete "Harbourmaster"
+    to start
+        expression (docked and docked_port == "St Anne's Exchange" and mission("The Physician's Apprentice") == 'done')
+    on accept
+        conversation
+            `You investigate the vessels used during the evacuation.`
+            `Several were overcrowded and poorly equipped.`
+            `Their destinations were never recorded.`
+            `No life should wait upon a ledger, a flag or a merchant's permission. The old infirmary's work deserves more than a stone inscription.`
+            choice
+                `Put the sick and displaced first, even when the voyage pays nothing.`
+                    set_flag "forgotten_grace_step_3_kind" true
+                    add_flag "forgotten_grace_compassion" 1
+                `Keep the refuge supplied and independent; good intentions cannot replace a sound plan.`
+                    set_flag "forgotten_grace_step_3_kind" false
+                    add_flag "forgotten_grace_practical" 1
+    on visit
+        conversation
+            `At Port Royal, the matter is placed before Merchant Elias Thorn. The people saved by Forgotten Grace have carried its work into other ports. They have not forgotten the place, or the hands that helped them.`
+            branch chosen
+                expression flag('forgotten_grace_step_3_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Port Royal. The name to ask for is connected with A Debt Repaid; keep the papers dry and the testimony together.`
+            set_flag "forgotten_grace_step_3_complete" true
+            reward 90
+            log "Forgotten Grace: The Ships of Mercy. The captain's account has been entered in the journal."

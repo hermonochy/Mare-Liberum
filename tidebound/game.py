@@ -241,9 +241,13 @@ class Game(
             for port in self.ports:
                 self.port_greetings.setdefault(port.name, f"The harbour office at {port.name} smells of tar, salt, and damp ledgers. A clerk looks up as you enter.")
                 self.port_greetings[port.name] += f" The harbour flies the colours of the {port.faction}."
-            self.news_by_port = dict(PORT_NEWS_TEXT)
+            self.news_by_port = {}
             for port in self.ports:
-                self.news_by_port.setdefault(port.name, f"Word from {port.region}: merchant captains report strange sails, missing cargoes, and unfamiliar agents asking after old charts.")
+                if bool((getattr(port, "services", {}) or {}).get("harbour_news", False)):
+                    self.news_by_port[port.name] = PORT_NEWS_TEXT.get(
+                        port.name,
+                        f"Word from {port.region}: merchant captains report strange sails, missing cargoes, and unfamiliar agents asking after old charts.",
+                    )
             self._startup_status = "Loading voyages and world events..."
             self.missions = load_missions(MISSION_DIR)
             self.mission_events = load_mission_events(MISSION_DIR)
@@ -474,10 +478,14 @@ class Game(
         return points
 
     def add_faction_ports(self):
-        """Place extra faction strongholds on isolated islands without crowding existing harbours."""
+        """Place extra faction strongholds without obstructing existing port approaches."""
+        anchor_offset = float(HARBOUR_GEOMETRY["HARBOUR_BERTH_ANCHOR_DISTANCE"]) / WORLD_SCALE
+        anchor_clearance = 35.0
         for index, (name, anchor_x, anchor_y, region, description, faction) in enumerate(FACTION_PORT_DATA):
             if name == "Puerto Escondido":
                 continue
+            layout = SINGLE_PORT_LAYOUT.get(name, {})
+            bearing = float(layout.get("bearing", ((100 + index) * 137.508) % 360.0))
             placement_rng = random.Random(9900 + index * 137)
             accepted = None
             for attempt in range(900):
@@ -494,15 +502,38 @@ class Game(
                     continue
                 if any(point_in_polygon((cx, cy), site.polygon) or nearest_polygon_edge(cx, cy, site.polygon)[1] < 420.0 for site in self.treasure_sites):
                     continue
-                accepted = (polygon, cx, cy)
+                obstructs_existing_port = False
+                for port in self.ports:
+                    dx = float(port.x) - float(port.shore_x)
+                    dy = float(port.y) - float(port.shore_y)
+                    length = max(1.0, math.hypot(dx, dy))
+                    anchor = (
+                        float(port.shore_x) + dx / length * anchor_offset,
+                        float(port.shore_y) + dy / length * anchor_offset,
+                    )
+                    if (point_in_polygon(anchor, polygon)
+                            or nearest_polygon_edge(anchor[0], anchor[1], polygon)[1] < anchor_clearance):
+                        obstructs_existing_port = True
+                        break
+                if obstructs_existing_port:
+                    continue
+                shore_x, shore_y, dx, dy = self.port_coast_point(polygon, cx, cy, bearing)
+                new_anchor = (shore_x + dx * anchor_offset, shore_y + dy * anchor_offset)
+                if any(
+                    point_in_polygon(new_anchor, existing)
+                    or nearest_polygon_edge(new_anchor[0], new_anchor[1], existing)[1] < anchor_clearance
+                    for existing in self.land
+                ):
+                    continue
+                if (point_in_polygon(new_anchor, polygon)
+                        or nearest_polygon_edge(new_anchor[0], new_anchor[1], polygon)[1] < anchor_clearance):
+                    continue
+                accepted = (polygon, cx, cy, shore_x, shore_y, dx, dy)
                 break
             if accepted is None:
                 continue
-            polygon, cx, cy = accepted
+            polygon, cx, cy, shore_x, shore_y, dx, dy = accepted
             self.land.append(polygon)
-            layout = SINGLE_PORT_LAYOUT.get(name, {})
-            bearing = float(layout.get("bearing", ((100 + index) * 137.508) % 360.0))
-            shore_x, shore_y, dx, dy = self.port_coast_point(polygon, cx, cy, bearing)
             harbour_length = float(WORLD_GENERATION["faction_ports"]["harbour_length"])
             berth_x = shore_x + dx * harbour_length
             berth_y = shore_y + dy * harbour_length

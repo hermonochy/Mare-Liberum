@@ -6,7 +6,7 @@ mission "The Harbour's Last Lantern"
     destination "King's Sounding"
     reward 1320
     objective kills 1
-    battlefield "The Last Light Passage" 23799 8115.8
+    battlefield "The Last Light Passage" 17037.7 5589.1
     enemy_faction "Merchant League"
     enemy "The Lantern Guard"
     speaker offer "Isabel Crowe"

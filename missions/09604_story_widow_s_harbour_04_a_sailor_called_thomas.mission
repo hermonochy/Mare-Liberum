@@ -1,0 +1,40 @@
+mission "A Sailor Called Thomas"
+    category "side"
+    name "A Sailor Called Thomas"
+    description "Shipping records reveal that a young man matching his description joined a merchant ship before the hurricane struck. You investigate his subsequent voyages."
+    source "Port Royal"
+    destination "Tortuga"
+    reward 0
+    speaker "Sailmaker's Clerk"
+    speaker visit "Thomas Hale"
+    speaker complete "Sailmaker's Clerk"
+    to start
+        expression (docked and docked_port == 'Port Royal' and mission('The Letter in the Chest') == 'done')
+    on accept
+        conversation
+            `Shipping records reveal that a young man matching his description joined a merchant ship before the hurricane struck.`
+            `You investigate his subsequent voyages.`
+            `The sea takes without asking. When it gives something back, a family deserves time to decide what to do with the gift.`
+            choice
+                `Let the family learn the truth in their own time.`
+                    set_flag "widow_s_harbour_step_4_kind" true
+                    add_flag "widow_s_harbour_compassion" 1
+                `Tell them plainly; a hard truth is kinder than another year of uncertainty.`
+                    set_flag "widow_s_harbour_step_4_kind" false
+                    add_flag "widow_s_harbour_practical" 1
+    on visit
+        conversation
+            `At Tortuga, the matter is placed before Thomas Hale. There are griefs that cannot be repaired, but there may still be a place at the table for someone who has come home.`
+            branch chosen
+                expression flag('widow_s_harbour_step_4_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Tortuga. The name to ask for is connected with A Son Returns; keep the papers dry and the testimony together.`
+            set_flag "widow_s_harbour_step_4_complete" true
+            reward 45
+            log "Widow's Harbour: A Sailor Called Thomas. The captain's account has been entered in the journal."

@@ -1,0 +1,44 @@
+mission "The Storm Returns"
+    category "side"
+    name "The Storm Returns"
+    description "During restoration, a severe storm approaches. A merchant vessel becomes endangered near the coast. You must assist the vessel while Elizabeth and the workers struggle to restore the lantern. At the crucial moment, the lighthouse shines again."
+    source "Last Lantern"
+    destination "Mermaid's Rest"
+    reward 0
+    speaker "Elizabeth Reed"
+    speaker visit "Elizabeth Reed"
+    speaker complete "Elizabeth Reed"
+    to start
+        expression (docked and docked_port == 'Last Lantern' and mission('Timber, Oil and Glass') == 'done')
+    on accept
+        conversation
+            `During restoration, a severe storm approaches.`
+            `A merchant vessel becomes endangered near the coast.`
+            `You must assist the vessel while Elizabeth and the workers struggle to restore the lantern.`
+            `At the crucial moment, the lighthouse shines again.`
+            `A lamp is a promise made to a sailor you may never meet. The keeper kept that promise long after the world stopped remembering his name.`
+            set_sea_state storm 720
+            spawn_fleet "The Stricken Merchantman" "Captain Abel March" 1 1 1 0.2 950 Schooner attitude=neutral faction=Independent behavior=standard temporary=900
+            choice
+                `Spend the time and materials to keep the light burning again.`
+                    set_flag "last_lantern_step_7_kind" true
+                    add_flag "last_lantern_compassion" 1
+                `Find a sustainable arrangement; devotion alone cannot supply oil, glass or hands.`
+                    set_flag "last_lantern_step_7_kind" false
+                    add_flag "last_lantern_practical" 1
+    on visit
+        conversation
+            `At Mermaid's Rest, the matter is placed before Elizabeth Reed. The coast is still dangerous, but a light can turn a fatal approach into a safe harbour. Somebody once kept that light for you.`
+            branch chosen
+                expression flag('last_lantern_step_7_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Mermaid's Rest. The name to ask for is connected with A Light That Never Died; keep the papers dry and the testimony together.`
+            set_flag "last_lantern_step_7_complete" true
+            reward 90
+            log "Last Lantern: The Storm Returns. The captain's account has been entered in the journal."

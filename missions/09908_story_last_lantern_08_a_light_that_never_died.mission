@@ -1,0 +1,57 @@
+mission "A Light That Never Died"
+    category "side"
+    name "A Light That Never Died"
+    description "The restored lighthouse becomes a permanent navigational landmark. Elizabeth decides to maintain it with assistance from local sailors. She places a plaque beside the entrance: ‘For those who sail through darkness, and those who keep the light.’ She thanks you. ‘I used to think my father chose strangers over his family. Perhaps he simply believed that every stranger was somebody's family.’"
+    source "Mermaid's Rest"
+    destination "Last Lantern"
+    reward 0
+    speaker "Elizabeth Reed"
+    speaker visit "Elizabeth Reed"
+    speaker complete "Elizabeth Reed"
+    to start
+        expression (docked and docked_port == "Mermaid's Rest" and mission('The Storm Returns') == 'done')
+    on accept
+        conversation
+            `The restored lighthouse becomes a permanent navigational landmark.`
+            `Elizabeth decides to maintain it with assistance from local sailors.`
+            `She places a plaque beside the entrance:`
+            `‘For those who sail through darkness, and those who keep the light.’`
+            `She thanks you.`
+            `‘I used to think my father chose strangers over his family. Perhaps he simply believed that every stranger was somebody's family.’`
+            `A lamp is a promise made to a sailor you may never meet. The keeper kept that promise long after the world stopped remembering his name.`
+            choice
+                `Spend the time and materials to keep the light burning again.`
+                    set_flag "last_lantern_step_8_kind" true
+                    add_flag "last_lantern_compassion" 1
+                `Find a sustainable arrangement; devotion alone cannot supply oil, glass or hands.`
+                    set_flag "last_lantern_step_8_kind" false
+                    add_flag "last_lantern_practical" 1
+    on visit
+        conversation
+            `At Last Lantern, the matter is placed before Elizabeth Reed. The coast is still dangerous, but a light can turn a fatal approach into a safe harbour. Somebody once kept that light for you.`
+            branch chosen
+                expression flag('last_lantern_step_8_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The account of Last Lantern is brought to its proper conclusion. Those who remain can now decide what should be remembered, and what should be built from the ruins.`
+            set_flag "last_lantern_step_8_complete" true
+            branch funded
+                expression flag('last_lantern_restoration_funded') == true
+            label shared
+                `The lantern is restored by the hands of local sailors. They take turns tending it, and Elizabeth says that the keeper would have liked the arrangement.`
+                reward 140
+            goto finale_end
+            label funded
+                `The lantern is fitted with sound glass, a new oil store and a maintenance fund. Elizabeth promises that the light will not depend on one keeper's stubbornness again.`
+                reward 260
+            goto finale_end
+            label finale_end
+            set_flag "last_lantern_restored" true
+            grant_item "Nathaniel Reed's Keeper Lens" "A small lens from the old lighthouse, polished by Nathaniel Reed during his final years."
+            adjust_relation "Independent" 3
+            log "Last Lantern: A Light That Never Died. The captain's account has been entered in the journal."

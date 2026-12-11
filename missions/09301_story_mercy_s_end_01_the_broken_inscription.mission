@@ -1,0 +1,44 @@
+mission "The Broken Inscription"
+    category "side"
+    name "The Broken Inscription"
+    description "You discover the ruined settlement and its weathered inscription: ‘Let no stranger depart unloved.’ Inside a damaged house lies a journal belonging to a young woman named Abigail. Its final entries describe the arrival of a foreign fleet whose sailors were starving and exhausted. The inhabitants offered them shelter. Several weeks later, the fleet returned with reinforcements."
+    source "Mercy's End"
+    destination "Port Royal"
+    reward 0
+    speaker "Ship's Log"
+    speaker visit "Abigail"
+    speaker complete "Ship's Log"
+    to start
+        expression (docked and docked_port == "Mercy's End")
+    on accept
+        conversation
+            `You discover the ruined settlement and its weathered inscription:`
+            `‘Let no stranger depart unloved.’`
+            `Inside a damaged house lies a journal belonging to a young woman named Abigail.`
+            `Its final entries describe the arrival of a foreign fleet whose sailors were starving and exhausted.`
+            `The inhabitants offered them shelter.`
+            `Several weeks later, the fleet returned with reinforcements.`
+            `Kindness is not weakness, and justice is not the same thing as revenge. The people who suffered here deserve both truth and a choice.`
+            choice
+                `Stand beside the wronged, even if the powerful take offence.`
+                    set_flag "mercy_s_end_step_1_kind" true
+                    add_flag "mercy_s_end_compassion" 1
+                `Seek a safe settlement first; the living cannot be helped from the bottom of the sea.`
+                    set_flag "mercy_s_end_step_1_kind" false
+                    add_flag "mercy_s_end_practical" 1
+    on visit
+        conversation
+            `At Port Royal, the matter is placed before Abigail. The survivors do not ask you to hate in their name. They ask that their names, and what was done to them, not be buried again.`
+            branch chosen
+                expression flag('mercy_s_end_step_1_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Port Royal. The name to ask for is connected with The Child Who Escaped; keep the papers dry and the testimony together.`
+            set_flag "mercy_s_end_step_1_complete" true
+            reward 60
+            log "Mercy's End: The Broken Inscription. The captain's account has been entered in the journal."

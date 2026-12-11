@@ -1,0 +1,41 @@
+mission "The Prisoner's Name"
+    category "side"
+    name "The Prisoner's Name"
+    description "Records reveal that Miriam was imprisoned under a false identity. You investigate the prison and discovers that she was transferred years earlier. Samuel begins to fear that she may no longer be alive."
+    source "San Aurelio"
+    destination "King's Sounding"
+    reward 0
+    speaker "Prison Clerk"
+    speaker visit "Former Prisoner"
+    speaker complete "Prison Clerk"
+    to start
+        expression (docked and docked_port == 'San Aurelio' and mission("The Governor's Physician") == 'done')
+    on accept
+        conversation
+            `Records reveal that Miriam was imprisoned under a false identity.`
+            `You investigate the prison and discovers that she was transferred years earlier.`
+            `Samuel begins to fear that she may no longer be alive.`
+            `No life should wait upon a ledger, a flag or a merchant's permission. The old infirmary's work deserves more than a stone inscription.`
+            choice
+                `Put the sick and displaced first, even when the voyage pays nothing.`
+                    set_flag "forgotten_grace_step_15_kind" true
+                    add_flag "forgotten_grace_compassion" 1
+                `Keep the refuge supplied and independent; good intentions cannot replace a sound plan.`
+                    set_flag "forgotten_grace_step_15_kind" false
+                    add_flag "forgotten_grace_practical" 1
+    on visit
+        conversation
+            `At King's Sounding, the matter is placed before Former Prisoner. The people saved by Forgotten Grace have carried its work into other ports. They have not forgotten the place, or the hands that helped them.`
+            branch chosen
+                expression flag('forgotten_grace_step_15_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward King's Sounding. The name to ask for is connected with The Last Patient; keep the papers dry and the testimony together.`
+            set_flag "forgotten_grace_step_15_complete" true
+            reward 90
+            log "Forgotten Grace: The Prisoner's Name. The captain's account has been entered in the journal."

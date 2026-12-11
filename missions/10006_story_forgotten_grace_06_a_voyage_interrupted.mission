@@ -1,0 +1,41 @@
+mission "A Voyage Interrupted"
+    category "side"
+    name "A Voyage Interrupted"
+    description "You follow records of a ship damaged during the evacuation. Its passengers were rescued by a passing merchant fleet. Several were transported to a distant colonial settlement."
+    source "Puerto Cielo"
+    destination "San Aurelio"
+    reward 0
+    speaker "Ship's Log"
+    speaker visit "Former Patient"
+    speaker complete "Ship's Log"
+    to start
+        expression (docked and docked_port == 'Puerto Cielo' and mission('The First Survivor') == 'done')
+    on accept
+        conversation
+            `You follow records of a ship damaged during the evacuation.`
+            `Its passengers were rescued by a passing merchant fleet.`
+            `Several were transported to a distant colonial settlement.`
+            `No life should wait upon a ledger, a flag or a merchant's permission. The old infirmary's work deserves more than a stone inscription.`
+            choice
+                `Put the sick and displaced first, even when the voyage pays nothing.`
+                    set_flag "forgotten_grace_step_6_kind" true
+                    add_flag "forgotten_grace_compassion" 1
+                `Keep the refuge supplied and independent; good intentions cannot replace a sound plan.`
+                    set_flag "forgotten_grace_step_6_kind" false
+                    add_flag "forgotten_grace_practical" 1
+    on visit
+        conversation
+            `At San Aurelio, the matter is placed before Former Patient. The people saved by Forgotten Grace have carried its work into other ports. They have not forgotten the place, or the hands that helped them.`
+            branch chosen
+                expression flag('forgotten_grace_step_6_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward San Aurelio. The name to ask for is connected with The Children of Grace; keep the papers dry and the testimony together.`
+            set_flag "forgotten_grace_step_6_complete" true
+            reward 75
+            log "Forgotten Grace: A Voyage Interrupted. The captain's account has been entered in the journal."

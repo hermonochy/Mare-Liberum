@@ -5,7 +5,7 @@ mission "A Passage in Broken Seas"
     source "Nueva Esperanza"
     destination "Stormhaven"
     objective kills 1
-    battlefield "The Winter Roadstead" 17077 10036
+    battlefield "The Winter Roadstead" 11867 7066
     enemy "The Ice-Hound"
     reward 917
     speaker offer "Miriam Cole"

@@ -204,13 +204,8 @@ class VesselsMixin:
         cannon_profile = CANNON_TYPES[cannon_type]
         firing_angle = heading + side * math.pi / 2
         firing_direction = (math.cos(firing_angle), math.sin(firing_angle))
-        hull_length = SHIP_CLASSES[self.current_ship]["length"] * ship_customisation_effects(self.ship_customisation)["length"] * WORLD_SHIP_RENDER_SCALE
-        deck_count = 2 if gun_count > 7 else 1
-        deck_index = gun_index % deck_count
-        deck_gun_count = (gun_count + deck_count - 1 - deck_index) // deck_count
-        deck_spacing = min(8.0, hull_length * 0.68 / max(1, deck_gun_count - 1))
-        deck_offset = (deck_index - (deck_count - 1) / 2) * min(3.0, hull_length * 0.035)
-        offset = (gun_index // deck_count - (deck_gun_count - 1) / 2) * deck_spacing + deck_offset
+        spacing = 13.0
+        offset = (gun_index - (gun_count - 1) / 2) * spacing
         x = self.ship_x + forward[0] * offset + firing_direction[0] * CANNON_MUZZLE_OFFSET
         y = self.ship_y + forward[1] * offset + firing_direction[1] * CANNON_MUZZLE_OFFSET
         quality = normalise_ship_quality(getattr(self, "ship_quality", None))
@@ -627,6 +622,8 @@ class VesselsMixin:
         spatial_query = getattr(self, "nearby_npc_spatial_entries", None)
 
         for port in self.ports:
+            if int(getattr(port, "cannon_count", 0)) <= 0:
+                continue
             cooldown = max(0.0, cooldowns.get(port.name, 0.0) - dt)
             cooldowns[port.name] = cooldown
             if cooldown > 0.0:
@@ -668,7 +665,7 @@ class VesselsMixin:
                 continue
 
             aim = math.atan2(target_y - port.y, target_x - port.x)
-            gun_count = max(5, min(15, int(getattr(port, "cannon_count", 10))))
+            gun_count = max(0, min(15, int(getattr(port, "cannon_count", 0))))
             perpendicular_x = -math.sin(aim)
             perpendicular_y = math.cos(aim)
             for gun_index in range(gun_count):

@@ -1,0 +1,54 @@
+mission "The Governor's Offer"
+    category "side"
+    name "The Governor's Offer"
+    description "The governor learns of the investigation and offers you an enormous reward in exchange for surrendering the evidence. Accepting the offer ends the pursuit of justice but provides considerable wealth and political favour. Refusing makes the governor a dangerous enemy."
+    source "Mercy's End"
+    destination "Port de Lune"
+    reward 0
+    speaker "Governor's Secretary"
+    speaker visit "Abigail"
+    speaker complete "Governor's Secretary"
+    to start
+        expression (docked and docked_port == "Mercy's End" and mission('The Harbour of Refuge') == 'done')
+    on accept
+        conversation
+            `The governor learns of the investigation and offers you an enormous reward in exchange for surrendering the evidence.`
+            `Accepting the offer ends the pursuit of justice but provides considerable wealth and political favour.`
+            `Refusing makes the governor a dangerous enemy.`
+            `Kindness is not weakness, and justice is not the same thing as revenge. The people who suffered here deserve both truth and a choice.`
+            choice
+                `Accept the governor's fortune. The survivors will be left alone, but justice will not be pursued.`
+                    set_flag "mercy_s_end_step_11_kind" true
+                    set_flag "mercy_governor_accepted" true
+                    adjust_relation "British Crown" 4
+                `Refuse. The evidence and the witnesses will not be sold.`
+                    set_flag "mercy_s_end_step_11_kind" false
+                    set_flag "mercy_governor_refused" true
+                    adjust_relation "British Crown" -4
+                    add_flag "mercy_compassion" 1
+    on visit
+        conversation
+            `At Port de Lune, the matter is placed before Abigail. The survivors do not ask you to hate in their name. They ask that their names, and what was done to them, not be buried again.`
+            branch chosen
+                expression flag('mercy_s_end_step_11_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Port de Lune. The name to ask for is connected with The Witnesses; keep the papers dry and the testimony together.`
+            set_flag "mercy_s_end_step_11_complete" true
+            branch refused
+                expression flag('mercy_governor_refused') == true
+            label accepted
+                `The governor's money is delivered under seal. The pursuit ends here; the survivors will be left alone, though the official record will remain a lie.`
+                reward 900
+            goto finale_end
+            label refused
+                `The governor's messenger departs empty-handed. Abigail understands the danger, but she will not trade the names of the missing for a purse of gold.`
+                reward 90
+            goto finale_end
+            label finale_end
+            log "Mercy's End: The Governor's Offer. The captain's account has been entered in the journal."

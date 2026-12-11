@@ -1,0 +1,47 @@
+mission "The Widow's Bargain"
+    category "side"
+    name "The Widow's Bargain"
+    description "The second officer died years earlier, leaving his possessions to his widow. She refuses to surrender his papers to another pirate, believing the treasure responsible for her husband's death. You can threaten her, purchase the documents or help resolve a debt threatening her home."
+    source "Tortuga"
+    destination "Port Royal"
+    reward 0
+    speaker "Mrs. Voss"
+    speaker visit "Captain Lucien Graves"
+    speaker complete "Mrs. Voss"
+    to start
+        expression (docked and docked_port == 'Tortuga' and mission('The Man Without a Flag') == 'done')
+    on accept
+        conversation
+            `The second officer died years earlier, leaving his possessions to his widow.`
+            `She refuses to surrender his papers to another pirate, believing the treasure responsible for her husband's death.`
+            `You can threaten her, purchase the documents or help resolve a debt threatening her home.`
+            `Every pirate swears his treasure was earned honestly. The dead cannot dispute the account, so hear the living before you trust the gold.`
+            choice
+                `Help settle the debt threatening her home.`
+                    set_flag "blackwater_haven_step_3_kind" true
+                    set_flag "blackwater_widow_helped" true
+                    add_flag "blackwater_compassion" 1
+                `Purchase the papers at a fair price.`
+                    set_flag "blackwater_haven_step_3_kind" false
+                    set_flag "blackwater_widow_paid" true
+                    add_flag "blackwater_practical" 1
+                `Threaten her until she gives them up.`
+                    set_flag "blackwater_haven_step_3_kind" false
+                    set_flag "blackwater_widow_threatened" true
+                    adjust_relation "Independent" -2
+    on visit
+        conversation
+            `At Port Royal, the matter is placed before Captain Lucien Graves. A rumour becomes a clue only when somebody risks putting a name, a date and a ship beside it.`
+            branch chosen
+                expression flag('blackwater_haven_step_3_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Port Royal. The name to ask for is connected with A Rival Expedition; keep the papers dry and the testimony together.`
+            set_flag "blackwater_haven_step_3_complete" true
+            reward 90
+            log "Blackwater Haven: The Widow's Bargain. The captain's account has been entered in the journal."

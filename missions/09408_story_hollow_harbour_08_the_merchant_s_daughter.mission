@@ -1,0 +1,41 @@
+mission "The Merchant's Daughter"
+    category "side"
+    name "The Merchant's Daughter"
+    description "A young woman named Clara approaches you. Her father was involved in the company, but she believes he attempted to expose its activities before disappearing. She possesses part of his correspondence."
+    source "St Anne's Exchange"
+    destination "San Aurelio"
+    reward 0
+    speaker "Clara Vale"
+    speaker visit "Dr. Ward"
+    speaker complete "Clara Vale"
+    to start
+        expression (docked and docked_port == "St Anne's Exchange" and mission('The Warning') == 'done')
+    on accept
+        conversation
+            `A young woman named Clara approaches you.`
+            `Her father was involved in the company, but she believes he attempted to expose its activities before disappearing.`
+            `She possesses part of his correspondence.`
+            `A town does not leave supper on the table without a reason. Find the reason before you let anyone call it a ghost story.`
+            choice
+                `Follow the evidence and protect those who are willing to speak.`
+                    set_flag "hollow_harbour_step_8_kind" true
+                    add_flag "hollow_harbour_compassion" 1
+                `Keep the findings close until you know who is listening at the keyhole.`
+                    set_flag "hollow_harbour_step_8_kind" false
+                    add_flag "hollow_harbour_practical" 1
+    on visit
+        conversation
+            `At San Aurelio, the matter is placed before Dr. Ward. The pieces fit more closely now, but the truth is dangerous to the people who survived it. Move carefully and do not mistake silence for consent.`
+            branch chosen
+                expression flag('hollow_harbour_step_8_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward San Aurelio. The name to ask for is connected with The Missing Physician; keep the papers dry and the testimony together.`
+            set_flag "hollow_harbour_step_8_complete" true
+            reward 45
+            log "Hollow Harbour: The Merchant's Daughter. The captain's account has been entered in the journal."

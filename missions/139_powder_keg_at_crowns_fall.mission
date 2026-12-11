@@ -6,7 +6,7 @@ mission "Powder Keg at Crown's Fall"
     destination "Sugarhook"
     reward 1280
     objective kills 2
-    battlefield "Sugarhook Roads" 22165.2 2732.5
+    battlefield "Sugarhook Roads" 15780.9 1448.1
     enemy_faction "Merchant League"
     enemy "The Powder Gunboat"
     enemy "The Contract Battery"

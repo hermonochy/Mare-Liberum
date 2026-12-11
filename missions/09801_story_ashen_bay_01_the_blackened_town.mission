@@ -1,0 +1,40 @@
+mission "The Blackened Town"
+    category "side"
+    name "The Blackened Town"
+    description "You discover the burned settlement and the remains of military positions belonging to two opposing nations. Both sides erected memorials blaming the other for the destruction."
+    source "Ashen Bay"
+    destination "Redoubt"
+    reward 0
+    speaker "Ship's Log"
+    speaker visit "French Clerk"
+    speaker complete "Ship's Log"
+    to start
+        expression (docked and docked_port == 'Ashen Bay')
+    on accept
+        conversation
+            `You discover the burned settlement and the remains of military positions belonging to two opposing nations.`
+            `Both sides erected memorials blaming the other for the destruction.`
+            `Two flags have spent years arguing over whose fault this was. The people who lost their homes are still waiting for somebody to tell the truth.`
+            choice
+                `Record both sides faithfully, however awkward the evidence becomes.`
+                    set_flag "ashen_bay_step_1_kind" true
+                    add_flag "ashen_bay_compassion" 1
+                `Publish only what can be proved beyond dispute, and keep the rest sealed.`
+                    set_flag "ashen_bay_step_1_kind" false
+                    add_flag "ashen_bay_practical" 1
+    on visit
+        conversation
+            `At Redoubt, the matter is placed before French Clerk. The testimony is beginning to agree where the official histories disagree. That is precisely why certain officers would rather it remained private.`
+            branch chosen
+                expression flag('ashen_bay_step_1_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Redoubt. The name to ask for is connected with Two Versions of History; keep the papers dry and the testimony together.`
+            set_flag "ashen_bay_step_1_complete" true
+            reward 60
+            log "Ashen Bay: The Blackened Town. The captain's account has been entered in the journal."

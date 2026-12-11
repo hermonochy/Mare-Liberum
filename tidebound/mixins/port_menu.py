@@ -9,7 +9,7 @@ from ..port_catalogue import (
     filter_ship_types,
 )
 from ..port_services import (
-    PORT_SERVICE_LABELS, PORT_SERVICE_PROSPERITY_MINIMUMS, shipyard_stock_for,
+    PORT_SERVICE_LABELS, PORT_SERVICE_PROSPERITY_MINIMUMS, PORT_FACILITY_KEYS, shipyard_stock_for,
     outfitter_categories_for, filter_outfitter_categories,
 )
 
@@ -90,11 +90,7 @@ class PortMenuMixin:
             return 0.0
         if hasattr(port, "refresh_service_profile"):
             port.refresh_service_profile()
-        local = max(0.0, min(100.0, float(getattr(port, "local_prosperity", 50.0))))
-        economies = getattr(self, "faction_economies", {})
-        economy = economies.get(port.faction, {}) if isinstance(economies, dict) else {}
-        faction_prosperity = max(0.0, min(100.0, float(economy.get("prosperity", 50.0))))
-        return max(0.0, min(100.0, local * 0.78 + faction_prosperity * 0.22))
+        return max(0.0, min(100.0, float(getattr(port, "local_prosperity", 0.0))))
 
     def port_service_available(self, service, port=None):
         port = port or self.ports_by_name.get(self.docked_port)
@@ -115,9 +111,12 @@ class PortMenuMixin:
             "shipyard": "shipyard",
             "outfitter": "outfitter",
             "repairs": "repairs",
+            "fleet": "fleet",
+            "diplomacy": "diplomacy",
         }.get(page, "")
 
     def port_menu_groups(self):
+        port = self.ports_by_name.get(self.docked_port)
         groups = []
         for group, entries in self.PORT_MENU_PAGES:
             available = [(page, label) for page, label in entries
@@ -1376,9 +1375,10 @@ class PortMenuMixin:
             port = self.ports_by_name[self.docked_port]
             status = f"{port.region}  ·  {port.faction}  ·  {self.relation_label(self.faction_standing(port.faction))}"
             entries = [(line, (104, 74, 48)) for line in wrap_text(self.small_font, status, content.width - 42)]
-            entries.append((f"HARBOUR BATTERY  ·  {port.cannon_count} cannons", (91, 61, 37)))
+            if port.cannon_count > 0:
+                entries.append((f"HARBOUR BATTERY  ·  {port.cannon_count} cannons", (91, 61, 37)))
             entries.append((f"LOCAL PROSPERITY  ·  {self.port_local_prosperity(port):.0f}/100", (91, 61, 37)))
-            facilities = [label for service, label in PORT_SERVICE_LABELS.items() if self.port_service_available(service, port)]
+            facilities = [PORT_SERVICE_LABELS[service] for service in PORT_FACILITY_KEYS if self.port_service_available(service, port)]
             entries.append(("", (65, 49, 34)))
             entries.append(("AVAILABLE FACILITIES", (83, 52, 32)))
             if facilities:
@@ -1388,10 +1388,11 @@ class PortMenuMixin:
             entries.append(("", (65, 49, 34)))
             entries.append(("ABOUT THIS HARBOUR", (83, 52, 32)))
             entries.extend((line, (65, 49, 34)) for line in wrap_text(self.small_font, port.description, content.width - 42))
-            entries.append(("", (65, 49, 34)))
-            entries.append(("HARBOUR NEWS", (83, 52, 32)))
-            news = self.news_by_port.get(port.name, "The harbour is full of rumours, though none worth repeating.")
-            entries.extend((line, (92, 68, 45)) for line in wrap_text(self.small_font, news, content.width - 42))
+            if self.port_service_available("harbour_news", port):
+                entries.append(("", (65, 49, 34)))
+                entries.append(("HARBOUR NEWS", (83, 52, 32)))
+                news = self.news_by_port.get(port.name, "No fresh reports have reached this harbour.")
+                entries.extend((line, (92, 68, 45)) for line in wrap_text(self.small_font, news, content.width - 42))
             area = pygame.Rect(content.x + 10, content.y + 57, content.width - 30, content.height - 68)
             total_height = len(entries) * (self.small_font.get_linesize() + 4)
             if total_height > area.height:

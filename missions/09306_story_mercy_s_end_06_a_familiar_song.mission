@@ -1,0 +1,41 @@
+mission "A Familiar Song"
+    category "side"
+    name "A Familiar Song"
+    description "In a crowded port, Abigail hears a woman singing a hymn once sung at Mercy's End. The woman remembers the settlement and identifies several surviving inhabitants. Among them may be Hannah."
+    source "Port Royal"
+    destination "Tortuga"
+    reward 0
+    speaker "Abigail"
+    speaker visit "Overseer"
+    speaker complete "Abigail"
+    to start
+        expression (docked and docked_port == 'Port Royal' and mission("The Governor's Secret") == 'done')
+    on accept
+        conversation
+            `In a crowded port, Abigail hears a woman singing a hymn once sung at Mercy's End.`
+            `The woman remembers the settlement and identifies several surviving inhabitants.`
+            `Among them may be Hannah.`
+            `Kindness is not weakness, and justice is not the same thing as revenge. The people who suffered here deserve both truth and a choice.`
+            choice
+                `Stand beside the wronged, even if the powerful take offence.`
+                    set_flag "mercy_s_end_step_6_kind" true
+                    add_flag "mercy_s_end_compassion" 1
+                `Seek a safe settlement first; the living cannot be helped from the bottom of the sea.`
+                    set_flag "mercy_s_end_step_6_kind" false
+                    add_flag "mercy_s_end_practical" 1
+    on visit
+        conversation
+            `At Tortuga, the matter is placed before Overseer. The survivors do not ask you to hate in their name. They ask that their names, and what was done to them, not be buried again.`
+            branch chosen
+                expression flag('mercy_s_end_step_6_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Tortuga. The name to ask for is connected with The Price of Freedom; keep the papers dry and the testimony together.`
+            set_flag "mercy_s_end_step_6_complete" true
+            reward 75
+            log "Mercy's End: A Familiar Song. The captain's account has been entered in the journal."

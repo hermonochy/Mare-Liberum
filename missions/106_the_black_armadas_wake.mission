@@ -6,7 +6,7 @@ mission "The Black Armada's Wake"
     destination "Wreckers' Moon"
     reward 2480
     objective kills 5
-    battlefield "The Black Tide" 1517 8
+    battlefield "The Black Tide" 10400 5500
     enemy_faction "Merchant League"
     enemy "The Meridian Guard"
     enemy "The Red Ledger"

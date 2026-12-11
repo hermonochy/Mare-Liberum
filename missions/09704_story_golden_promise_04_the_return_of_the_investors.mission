@@ -1,0 +1,46 @@
+mission "The Return of the Investors"
+    category "side"
+    name "The Return of the Investors"
+    description "News of the discovery attracts descendants of the original investors, who insist that they possess ownership rights. Several competing claimants arrive with contradictory documents. You must negotiate, purchase their claims or recover the original ownership records."
+    source "Port de Lune"
+    destination "St Anne's Exchange"
+    reward 0
+    speaker "Claimant Beatrice Wetherby"
+    speaker visit "Elias Finch"
+    speaker complete "Claimant Beatrice Wetherby"
+    to start
+        expression (docked and docked_port == 'Port de Lune' and mission('The Worthless Cave') == 'done')
+    on accept
+        conversation
+            `News of the discovery attracts descendants of the original investors, who insist that they possess ownership rights.`
+            `Several competing claimants arrive with contradictory documents.`
+            `You must negotiate, purchase their claims or recover the original ownership records.`
+            `They promised a mountain of gold and left a mountain of invoices. There may be a fortune here yet, though I would not wager the ship on the advertisements.`
+            choice
+                `Purchase the claims and secure the cave for the surveyor.`
+                    set_flag "golden_promise_step_4_kind" true
+                    set_flag "golden_claims_purchased" true
+                    give_gold -120
+                `Negotiate a partnership in which the surveyor receives a proper share.`
+                    set_flag "golden_promise_step_4_kind" false
+                    set_flag "golden_claims_partnered" true
+                    add_flag "golden_promise_compassion" 1
+                `Recover the original records and let the claims be judged on evidence.`
+                    set_flag "golden_promise_step_4_kind" false
+                    set_flag "golden_claims_records" true
+    on visit
+        conversation
+            `At St Anne's Exchange, the matter is placed before Elias Finch. The island has at last yielded something worth the journey, though it has still not yielded a single ounce of the gold advertised.`
+            branch chosen
+                expression flag('golden_promise_step_4_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward St Anne's Exchange. The name to ask for is connected with A Rather Different Fortune; keep the papers dry and the testimony together.`
+            set_flag "golden_promise_step_4_complete" true
+            reward 45
+            log "Golden Promise: The Return of the Investors. The captain's account has been entered in the journal."

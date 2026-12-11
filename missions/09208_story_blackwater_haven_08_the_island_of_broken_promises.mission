@@ -1,0 +1,42 @@
+mission "The Island of Broken Promises"
+    category "side"
+    name "The Island of Broken Promises"
+    description "You discover the remains of the Revenant near an isolated island. Its cargo hold is empty. A surviving journal reveals that Vane's crew mutinied after discovering that their captain intended to abandon them. The mutineers carried the treasure ashore."
+    source "Gallows Key"
+    destination "Puerto Cielo"
+    reward 0
+    speaker "Jonah Creed"
+    speaker visit "Ship's Log"
+    speaker complete "Jonah Creed"
+    to start
+        expression (docked and docked_port == 'Gallows Key' and mission('The Last Voyage of the Revenant') == 'done')
+    on accept
+        conversation
+            `You discover the remains of the Revenant near an isolated island.`
+            `Its cargo hold is empty.`
+            `A surviving journal reveals that Vane's crew mutinied after discovering that their captain intended to abandon them.`
+            `The mutineers carried the treasure ashore.`
+            `Every pirate swears his treasure was earned honestly. The dead cannot dispute the account, so hear the living before you trust the gold.`
+            choice
+                `Offer the old hands a fair hearing and a fair share.`
+                    set_flag "blackwater_haven_step_8_kind" true
+                    add_flag "blackwater_haven_compassion" 1
+                `Keep the advantage close; a captain who trusts every smile soon loses his purse.`
+                    set_flag "blackwater_haven_step_8_kind" false
+                    add_flag "blackwater_haven_practical" 1
+    on visit
+        conversation
+            `At Puerto Cielo, the matter is placed before Ship's Log. A rumour becomes a clue only when somebody risks putting a name, a date and a ship beside it.`
+            branch chosen
+                expression flag('blackwater_haven_step_8_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Puerto Cielo. The name to ask for is connected with The Captain's Grave; keep the papers dry and the testimony together.`
+            set_flag "blackwater_haven_step_8_complete" true
+            reward 45
+            log "Blackwater Haven: The Island of Broken Promises. The captain's account has been entered in the journal."

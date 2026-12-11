@@ -1,0 +1,40 @@
+mission "Beneath the Warehouse"
+    category "side"
+    name "Beneath the Warehouse"
+    description "Hidden beneath the warehouse is a collection of documents recording illegal imprisonment, forced labour and the transportation of people under false identities. Several prominent merchants appear to have been involved."
+    source "San Telmo"
+    destination "Port de Lune"
+    reward 0
+    speaker "Dr. Elias Ward"
+    speaker visit "Ship's Log"
+    speaker complete "Dr. Elias Ward"
+    to start
+        expression (docked and docked_port == 'San Telmo' and mission('A Cargo Without a Name') == 'done')
+    on accept
+        conversation
+            `Hidden beneath the warehouse is a collection of documents recording illegal imprisonment, forced labour and the transportation of people under false identities.`
+            `Several prominent merchants appear to have been involved.`
+            `A town does not leave supper on the table without a reason. Find the reason before you let anyone call it a ghost story.`
+            choice
+                `Follow the evidence and protect those who are willing to speak.`
+                    set_flag "hollow_harbour_step_6_kind" true
+                    add_flag "hollow_harbour_compassion" 1
+                `Keep the findings close until you know who is listening at the keyhole.`
+                    set_flag "hollow_harbour_step_6_kind" false
+                    add_flag "hollow_harbour_practical" 1
+    on visit
+        conversation
+            `At Port de Lune, the matter is placed before Ship's Log. The pieces fit more closely now, but the truth is dangerous to the people who survived it. Move carefully and do not mistake silence for consent.`
+            branch chosen
+                expression flag('hollow_harbour_step_6_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Port de Lune. The name to ask for is connected with The Warning; keep the papers dry and the testimony together.`
+            set_flag "hollow_harbour_step_6_complete" true
+            reward 75
+            log "Hollow Harbour: Beneath the Warehouse. The captain's account has been entered in the journal."

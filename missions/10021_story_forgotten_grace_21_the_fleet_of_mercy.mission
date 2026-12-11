@@ -1,0 +1,44 @@
+mission "The Fleet of Mercy"
+    category "side"
+    name "The Fleet of Mercy"
+    description "You escort a fleet carrying civilians and medical supplies. Hostile vessels attempt to intercept it. The objective is not merely to defeat the enemy, but to ensure the vulnerable passengers reach safety."
+    source "Redoubt"
+    destination "Free Sailors' Haven"
+    reward 0
+    speaker "Samuel"
+    speaker visit "Company Factor"
+    speaker complete "Samuel"
+    to start
+        expression (docked and docked_port == 'Redoubt' and mission('Those Who Stand Together') == 'done')
+    on accept
+        conversation
+            `You escort a fleet carrying civilians and medical supplies.`
+            `Hostile vessels attempt to intercept it.`
+            `The objective is not merely to defeat the enemy, but to ensure the vulnerable passengers reach safety.`
+            `No life should wait upon a ledger, a flag or a merchant's permission. The old infirmary's work deserves more than a stone inscription.`
+            spawn_fleet "Fleet of Mercy" "Samuel" 2 3 4 0.65 950 Brig Schooner Sloop attitude=friendly faction=Independent behavior=escort temporary=2400
+            spawn_fleet "Company Interceptors" "Captain Sloane" 2 3 4 0.85 1300 Brigantine Brig Schooner attitude=hostile faction=Merchant League behavior=aggressive temporary=1800
+            choice
+                `Keep the convoy together and protect every civilian vessel, even if the enemy escapes.`
+                    set_flag "forgotten_grace_step_21_kind" true
+                    set_flag "forgotten_grace_convoy_protected" true
+                    add_flag "forgotten_grace_compassion" 2
+                `Break the interceptors quickly so the convoy can make the passage at speed.`
+                    set_flag "forgotten_grace_step_21_kind" false
+                    set_flag "forgotten_grace_interceptors_broken" true
+    on visit
+        conversation
+            `At Free Sailors' Haven, the matter is placed before Company Factor. The people saved by Forgotten Grace have carried its work into other ports. They have not forgotten the place, or the hands that helped them.`
+            branch chosen
+                expression flag('forgotten_grace_step_21_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Free Sailors' Haven. The name to ask for is connected with The Price of Justice; keep the papers dry and the testimony together.`
+            set_flag "forgotten_grace_step_21_complete" true
+            reward 60
+            log "Forgotten Grace: The Fleet of Mercy. The captain's account has been entered in the journal."

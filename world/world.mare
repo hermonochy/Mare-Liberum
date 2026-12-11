@@ -243,16 +243,9 @@
         "At the edge of the known Caribbean, Last Lantern was maintained by a handful of families who operated its lighthouse and sheltered passing explorers. As shipping routes changed, vessels stopped calling and supplies dwindled. The lighthouse keeper remained long after the others departed, insisting that some sailor might still depend upon his light. Nobody knows when the lantern finally went dark."
       ],
       [
-        "The Drowned Crown",
+        "Forgotten Grace",
         13740.0,
         14240.0,
-        "The Far Shoals",
-        "Intended as the capital of an ambitious colonial territory, the Drowned Crown was built upon land reclaimed from the sea. Its founders celebrated mankind's triumph over nature. Nature reclaimed much of the settlement during a violent storm. The upper floors of several grand buildings still protrude above the shallows, a permanent rebuttal to those speeches."
-      ],
-      [
-        "Forgotten Grace",
-        4380.0,
-        7610.0,
         "The Far Shoals",
         "Forgotten Grace was home to a religious community devoted to caring for injured sailors, escaped prisoners and those with nowhere else to turn. When a fleet threatened the island, the inhabitants surrendered their provisions to secure safe passage for their patients. They departed aboard overcrowded vessels and never returned. Above the old infirmary are carved the words: “The worth of a soul is not measured in gold.”"
       ]
@@ -282,18 +275,17 @@
       "Bellweather Cay": "Independent",
       "San Aurelio": "Spanish Crown",
       "Gallows Key": "Independent",
-      "Saint Edmund's Rest": "Independent",
-      "Port Folly": "Independent",
-      "Blackwater Haven": "Independent",
-      "Mercy's End": "Independent",
-      "Hollow Harbour": "Independent",
-      "Fort Resolute": "Independent",
-      "Widow's Harbour": "Independent",
-      "Golden Promise": "Independent",
-      "Ashen Bay": "Independent",
-      "Last Lantern": "Independent",
-      "The Drowned Crown": "Independent",
-      "Forgotten Grace": "Independent"
+      "Saint Edmund's Rest": "Derelict",
+      "Port Folly": "Derelict",
+      "Blackwater Haven": "Derelict",
+      "Mercy's End": "Derelict",
+      "Hollow Harbour": "Derelict",
+      "Fort Resolute": "Derelict",
+      "Widow's Harbour": "Derelict",
+      "Golden Promise": "Derelict",
+      "Ashen Bay": "Derelict",
+      "Last Lantern": "Derelict",
+      "Forgotten Grace": "Derelict"
     },
     "MULTI_PORT_ISLAND_GROUPS": [
       {
@@ -444,8 +436,8 @@
     "FACTION_PORT_DATA": [
       [
         "Black Flag Anchorage",
-        25440.0,
-        2735.0,
+        26100.0,
+        11400.0,
         "Outer Antilles",
         "A hard-bitten pirate harbour tucked among outer reefs. Captains gather here to bargain, refit, and disappear.",
         "Pirate Brotherhood"
@@ -493,8 +485,8 @@
     ],
     "SCATTERED_CAY_ANCHORS": [
       [
-        3535.0,
-        8195.0
+        2100.0,
+        9300.0
       ],
       [
         5550.0,
@@ -1875,6 +1867,11 @@
         65,
         139,
         111
+      ],
+      "Derelict": [
+        104,
+        105,
+        101
       ]
     },
     "STARTING_SHIP_POSITION": [
@@ -1926,7 +1923,8 @@
       "French Crown",
       "Merchant League",
       "Pirate Brotherhood",
-      "Independent"
+      "Independent",
+      "Derelict"
     ],
     "TRADE_GOODS": [
       {
@@ -2072,7 +2070,8 @@
         "rope",
         "salt",
         "timber"
-      ]
+      ],
+      "Derelict": []
     },
     "FACTION_WANTS": {
       "British Crown": [
@@ -2118,7 +2117,8 @@
         "rum",
         "salt",
         "tools"
-      ]
+      ],
+      "Derelict": []
     },
     "TRAFFIC_ROLES": {
       "merchant": {
@@ -2200,20 +2200,7 @@
         "Red Tom Kersey"
       ]
     },
-    "INITIAL_PIRATE_DATA": [
-      [
-        [
-          "The Drowned Crown",
-          13131.6,
-          7131.6,
-          -130
-        ],
-        {
-          "side_choice": 1,
-          "wander": 4.1
-        }
-      ]
-    ],
+    "INITIAL_PIRATE_DATA": [],
     "WORLD_SETTINGS": {
       "MAP_DESIGN_WIDTH": 28000,
       "MAP_DESIGN_HEIGHT": 16000,
@@ -2240,7 +2227,10 @@
         "special_jobs",
         "shipyard",
         "outfitter",
-        "repairs"
+        "repairs",
+        "harbour_news",
+        "fleet",
+        "diplomacy"
       ],
       "PORT_SERVICE_LABELS": {
         "trade": "Trade market",
@@ -2248,65 +2238,21 @@
         "special_jobs": "Special commissions",
         "shipyard": "Shipyard",
         "outfitter": "Outfitter",
-        "repairs": "Repairs"
+        "repairs": "Repairs",
+        "harbour_news": "Harbour news",
+        "fleet": "Fleet orders",
+        "diplomacy": "Diplomacy"
       },
       "PORT_SERVICE_PROSPERITY_MINIMUMS": {
         "trade": 10.0,
-        "job_board": 18.0,
+        "job_board": 0.0,
         "special_jobs": 32.0,
         "shipyard": 12.0,
         "outfitter": 18.0,
-        "repairs": 12.0
-      },
-      "FACTION_SERVICE_RATES": {
-        "British Crown": {
-          "trade": 0.93,
-          "job_board": 0.96,
-          "special_jobs": 0.64,
-          "shipyard": 0.76,
-          "outfitter": 0.79,
-          "repairs": 0.92
-        },
-        "Spanish Crown": {
-          "trade": 0.91,
-          "job_board": 0.95,
-          "special_jobs": 0.6,
-          "shipyard": 0.73,
-          "outfitter": 0.75,
-          "repairs": 0.9
-        },
-        "French Crown": {
-          "trade": 0.92,
-          "job_board": 0.95,
-          "special_jobs": 0.62,
-          "shipyard": 0.72,
-          "outfitter": 0.77,
-          "repairs": 0.89
-        },
-        "Merchant League": {
-          "trade": 0.98,
-          "job_board": 0.97,
-          "special_jobs": 0.48,
-          "shipyard": 0.58,
-          "outfitter": 0.71,
-          "repairs": 0.83
-        },
-        "Pirate Brotherhood": {
-          "trade": 0.82,
-          "job_board": 0.89,
-          "special_jobs": 0.73,
-          "shipyard": 0.61,
-          "outfitter": 0.72,
-          "repairs": 0.67
-        },
-        "Independent": {
-          "trade": 0.84,
-          "job_board": 0.91,
-          "special_jobs": 0.4,
-          "shipyard": 0.43,
-          "outfitter": 0.5,
-          "repairs": 0.62
-        }
+        "repairs": 0.0,
+        "harbour_news": 0.0,
+        "fleet": 0.0,
+        "diplomacy": 0.0
       },
       "SHIPYARD_STOCK_TIERS": [
         [
@@ -2407,39 +2353,6 @@
         "Flags & Colours": 58.0,
         "Deck Appearance": 66.0
       },
-      "DEFAULT_PROSPERITY_RANGES": {
-        "British Crown": [
-          42.0,
-          88.0
-        ],
-        "Spanish Crown": [
-          36.0,
-          84.0
-        ],
-        "French Crown": [
-          38.0,
-          84.0
-        ],
-        "Merchant League": [
-          48.0,
-          94.0
-        ],
-        "Pirate Brotherhood": [
-          24.0,
-          78.0
-        ],
-        "Independent": [
-          16.0,
-          80.0
-        ]
-      },
-      "PORT_ROYAL_NAME": "Port Royal",
-      "DERELICT_NAME_TOKENS": [
-        "abandoned",
-        "derelict",
-        "ruined",
-        "forsaken"
-      ],
       "SHIPYARD_TIER_5_FACTIONS": [
         "British Crown",
         "Spanish Crown",
@@ -2479,19 +2392,31 @@
         "Spanish Crown",
         "French Crown",
         "Merchant League"
+      ],
+      "PORT_FACILITY_KEYS": [
+        "trade",
+        "job_board",
+        "special_jobs",
+        "shipyard",
+        "outfitter",
+        "repairs"
       ]
     },
     "PORT_SERVICE_DATA": {
       "Port Royal": {
         "faction": "Independent",
         "prosperity": 100.0,
+        "cannon_count": 12,
         "services": {
           "trade": true,
           "job_board": true,
           "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
-          "repairs": true
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -2517,13 +2442,17 @@
       "Tortuga": {
         "faction": "Independent",
         "prosperity": 65.1,
+        "cannon_count": 15,
         "services": {
           "trade": true,
-          "job_board": false,
-          "special_jobs": false,
-          "shipyard": false,
-          "outfitter": false,
-          "repairs": false
+          "job_board": true,
+          "special_jobs": true,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -2542,13 +2471,17 @@
       "Havana": {
         "faction": "Spanish Crown",
         "prosperity": 74.0,
+        "cannon_count": 15,
         "services": {
           "trade": true,
           "job_board": true,
           "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
-          "repairs": true
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -2578,13 +2511,17 @@
       "Isla Verde": {
         "faction": "British Crown",
         "prosperity": 58.8,
+        "cannon_count": 10,
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
+          "special_jobs": false,
           "shipyard": true,
           "outfitter": true,
-          "repairs": false
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -2607,13 +2544,17 @@
       "Saint Brigid": {
         "faction": "Independent",
         "prosperity": 47.0,
+        "cannon_count": 8,
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
+          "special_jobs": false,
           "shipyard": false,
-          "outfitter": true,
-          "repairs": true
+          "outfitter": false,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -2633,13 +2574,17 @@
       "Lantern Bay": {
         "faction": "British Crown",
         "prosperity": 69.8,
+        "cannon_count": 13,
         "services": {
           "trade": true,
           "job_board": true,
           "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
-          "repairs": true
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -2659,13 +2604,17 @@
       "Port Azure": {
         "faction": "Merchant League",
         "prosperity": 83.0,
+        "cannon_count": 15,
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
+          "special_jobs": true,
           "shipyard": true,
-          "outfitter": false,
-          "repairs": true
+          "outfitter": true,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -2686,13 +2635,17 @@
       "Pelican's Rest": {
         "faction": "Independent",
         "prosperity": 54.5,
+        "cannon_count": 10,
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
-          "shipyard": false,
-          "outfitter": false,
-          "repairs": true
+          "special_jobs": false,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -2710,13 +2663,17 @@
       "Blackwater Reach": {
         "faction": "Merchant League",
         "prosperity": 91.6,
+        "cannon_count": 12,
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
-          "shipyard": false,
+          "special_jobs": true,
+          "shipyard": true,
           "outfitter": true,
-          "repairs": true
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -2743,13 +2700,17 @@
       "San Telmo": {
         "faction": "Spanish Crown",
         "prosperity": 59.3,
+        "cannon_count": 9,
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
+          "special_jobs": false,
           "shipyard": true,
           "outfitter": true,
-          "repairs": false
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -2768,13 +2729,17 @@
       "Mariner's Rest": {
         "faction": "Merchant League",
         "prosperity": 79.1,
+        "cannon_count": 13,
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
-          "shipyard": false,
+          "special_jobs": true,
+          "shipyard": true,
           "outfitter": true,
-          "repairs": true
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -2802,13 +2767,17 @@
       "Puerto Cielo": {
         "faction": "Spanish Crown",
         "prosperity": 82.3,
+        "cannon_count": 15,
         "services": {
           "trade": true,
           "job_board": true,
           "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
-          "repairs": true
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -2837,13 +2806,17 @@
       "Cormorant Quay": {
         "faction": "British Crown",
         "prosperity": 85.7,
+        "cannon_count": 14,
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
+          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
-          "repairs": true
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -2877,13 +2850,17 @@
       "Nueva Esperanza": {
         "faction": "Spanish Crown",
         "prosperity": 37.0,
+        "cannon_count": 6,
         "services": {
-          "trade": false,
+          "trade": true,
           "job_board": true,
           "special_jobs": false,
-          "shipyard": true,
+          "shipyard": false,
           "outfitter": false,
-          "repairs": true
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -2901,13 +2878,17 @@
       "Crown's Fall": {
         "faction": "British Crown",
         "prosperity": 70.1,
+        "cannon_count": 15,
         "services": {
-          "trade": false,
+          "trade": true,
           "job_board": true,
           "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
-          "repairs": true
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -2941,13 +2922,17 @@
       "Sugarhook": {
         "faction": "Merchant League",
         "prosperity": 53.2,
+        "cannon_count": 10,
         "services": {
           "trade": true,
-          "job_board": false,
+          "job_board": true,
           "special_jobs": false,
           "shipyard": true,
           "outfitter": true,
-          "repairs": true
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -2964,13 +2949,17 @@
       "Port de Lune": {
         "faction": "French Crown",
         "prosperity": 54.1,
+        "cannon_count": 11,
         "services": {
-          "trade": false,
-          "job_board": false,
+          "trade": true,
+          "job_board": true,
           "special_jobs": false,
           "shipyard": true,
           "outfitter": true,
-          "repairs": true
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -2998,13 +2987,17 @@
       "Santa Isabela": {
         "faction": "Spanish Crown",
         "prosperity": 76.8,
+        "cannon_count": 13,
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
+          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
-          "repairs": true
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -3036,13 +3029,17 @@
       "Mermaid's Rest": {
         "faction": "Merchant League",
         "prosperity": 69.2,
+        "cannon_count": 12,
         "services": {
           "trade": true,
           "job_board": true,
           "special_jobs": true,
           "shipyard": true,
-          "outfitter": false,
-          "repairs": true
+          "outfitter": true,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -3063,13 +3060,17 @@
       "Stormhaven": {
         "faction": "British Crown",
         "prosperity": 44.2,
+        "cannon_count": 11,
         "services": {
           "trade": true,
           "job_board": true,
           "special_jobs": false,
-          "shipyard": true,
+          "shipyard": false,
           "outfitter": false,
-          "repairs": true
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -3091,13 +3092,17 @@
       "Redoubt": {
         "faction": "British Crown",
         "prosperity": 59.8,
+        "cannon_count": 9,
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
+          "special_jobs": false,
           "shipyard": true,
-          "outfitter": false,
-          "repairs": true
+          "outfitter": true,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -3117,13 +3122,17 @@
       "Saint's Refuge": {
         "faction": "Independent",
         "prosperity": 77.9,
+        "cannon_count": 12,
         "services": {
-          "trade": false,
+          "trade": true,
           "job_board": true,
-          "special_jobs": false,
+          "special_jobs": true,
           "shipyard": true,
-          "outfitter": false,
-          "repairs": true
+          "outfitter": true,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -3147,13 +3156,17 @@
       "Last Light": {
         "faction": "British Crown",
         "prosperity": 58.7,
+        "cannon_count": 10,
         "services": {
           "trade": true,
           "job_board": true,
           "special_jobs": false,
           "shipyard": true,
           "outfitter": true,
-          "repairs": true
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -3180,13 +3193,17 @@
       "Wreckers' Moon": {
         "faction": "Independent",
         "prosperity": 42.7,
+        "cannon_count": 9,
         "services": {
-          "trade": false,
+          "trade": true,
           "job_board": true,
           "special_jobs": false,
-          "shipyard": true,
-          "outfitter": true,
-          "repairs": true
+          "shipyard": false,
+          "outfitter": false,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -3207,13 +3224,17 @@
       "Bellweather Cay": {
         "faction": "Independent",
         "prosperity": 54.4,
+        "cannon_count": 11,
         "services": {
-          "trade": false,
+          "trade": true,
           "job_board": true,
           "special_jobs": false,
-          "shipyard": false,
+          "shipyard": true,
           "outfitter": true,
-          "repairs": true
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -3231,13 +3252,17 @@
       "San Aurelio": {
         "faction": "Spanish Crown",
         "prosperity": 54.9,
+        "cannon_count": 10,
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
+          "special_jobs": false,
           "shipyard": true,
-          "outfitter": false,
-          "repairs": true
+          "outfitter": true,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -3256,13 +3281,17 @@
       "Gallows Key": {
         "faction": "Independent",
         "prosperity": 68.7,
+        "cannon_count": 14,
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
+          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
-          "repairs": false
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -3278,16 +3307,218 @@
           "Flags & Colours"
         ]
       },
+      "Saint Edmund's Rest": {
+        "faction": "Derelict",
+        "prosperity": 0.0,
+        "cannon_count": 0,
+        "services": {
+          "trade": false,
+          "job_board": false,
+          "special_jobs": false,
+          "shipyard": false,
+          "outfitter": false,
+          "repairs": false,
+          "harbour_news": false,
+          "fleet": false,
+          "diplomacy": false
+        },
+        "ship_stock": [],
+        "outfitter_categories": []
+      },
+      "Port Folly": {
+        "faction": "Derelict",
+        "prosperity": 0.0,
+        "cannon_count": 0,
+        "services": {
+          "trade": false,
+          "job_board": false,
+          "special_jobs": false,
+          "shipyard": false,
+          "outfitter": false,
+          "repairs": false,
+          "harbour_news": false,
+          "fleet": false,
+          "diplomacy": false
+        },
+        "ship_stock": [],
+        "outfitter_categories": []
+      },
+      "Blackwater Haven": {
+        "faction": "Derelict",
+        "prosperity": 0.0,
+        "cannon_count": 0,
+        "services": {
+          "trade": false,
+          "job_board": false,
+          "special_jobs": false,
+          "shipyard": false,
+          "outfitter": false,
+          "repairs": false,
+          "harbour_news": false,
+          "fleet": false,
+          "diplomacy": false
+        },
+        "ship_stock": [],
+        "outfitter_categories": []
+      },
+      "Mercy's End": {
+        "faction": "Derelict",
+        "prosperity": 0.0,
+        "cannon_count": 0,
+        "services": {
+          "trade": false,
+          "job_board": false,
+          "special_jobs": false,
+          "shipyard": false,
+          "outfitter": false,
+          "repairs": false,
+          "harbour_news": false,
+          "fleet": false,
+          "diplomacy": false
+        },
+        "ship_stock": [],
+        "outfitter_categories": []
+      },
+      "Hollow Harbour": {
+        "faction": "Derelict",
+        "prosperity": 0.0,
+        "cannon_count": 0,
+        "services": {
+          "trade": false,
+          "job_board": false,
+          "special_jobs": false,
+          "shipyard": false,
+          "outfitter": false,
+          "repairs": false,
+          "harbour_news": false,
+          "fleet": false,
+          "diplomacy": false
+        },
+        "ship_stock": [],
+        "outfitter_categories": []
+      },
+      "Fort Resolute": {
+        "faction": "Derelict",
+        "prosperity": 0.0,
+        "cannon_count": 0,
+        "services": {
+          "trade": false,
+          "job_board": false,
+          "special_jobs": false,
+          "shipyard": false,
+          "outfitter": false,
+          "repairs": false,
+          "harbour_news": false,
+          "fleet": false,
+          "diplomacy": false
+        },
+        "ship_stock": [],
+        "outfitter_categories": []
+      },
+      "Widow's Harbour": {
+        "faction": "Derelict",
+        "prosperity": 0.0,
+        "cannon_count": 0,
+        "services": {
+          "trade": false,
+          "job_board": false,
+          "special_jobs": false,
+          "shipyard": false,
+          "outfitter": false,
+          "repairs": false,
+          "harbour_news": false,
+          "fleet": false,
+          "diplomacy": false
+        },
+        "ship_stock": [],
+        "outfitter_categories": []
+      },
+      "Golden Promise": {
+        "faction": "Derelict",
+        "prosperity": 0.0,
+        "cannon_count": 0,
+        "services": {
+          "trade": false,
+          "job_board": false,
+          "special_jobs": false,
+          "shipyard": false,
+          "outfitter": false,
+          "repairs": false,
+          "harbour_news": false,
+          "fleet": false,
+          "diplomacy": false
+        },
+        "ship_stock": [],
+        "outfitter_categories": []
+      },
+      "Ashen Bay": {
+        "faction": "Derelict",
+        "prosperity": 0.0,
+        "cannon_count": 0,
+        "services": {
+          "trade": false,
+          "job_board": false,
+          "special_jobs": false,
+          "shipyard": false,
+          "outfitter": false,
+          "repairs": false,
+          "harbour_news": false,
+          "fleet": false,
+          "diplomacy": false
+        },
+        "ship_stock": [],
+        "outfitter_categories": []
+      },
+      "Last Lantern": {
+        "faction": "Derelict",
+        "prosperity": 0.0,
+        "cannon_count": 0,
+        "services": {
+          "trade": false,
+          "job_board": false,
+          "special_jobs": false,
+          "shipyard": false,
+          "outfitter": false,
+          "repairs": false,
+          "harbour_news": false,
+          "fleet": false,
+          "diplomacy": false
+        },
+        "ship_stock": [],
+        "outfitter_categories": []
+      },
+      "Forgotten Grace": {
+        "faction": "Derelict",
+        "prosperity": 0.0,
+        "cannon_count": 0,
+        "services": {
+          "trade": false,
+          "job_board": false,
+          "special_jobs": false,
+          "shipyard": false,
+          "outfitter": false,
+          "repairs": false,
+          "harbour_news": false,
+          "fleet": false,
+          "diplomacy": false
+        },
+        "ship_stock": [],
+        "outfitter_categories": []
+      },
       "Black Flag Anchorage": {
         "faction": "Pirate Brotherhood",
         "prosperity": 67.3,
+        "cannon_count": 13,
         "services": {
           "trade": true,
           "job_board": true,
           "special_jobs": true,
-          "shipyard": false,
-          "outfitter": false,
-          "repairs": true
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -3309,13 +3540,17 @@
       "King's Sounding": {
         "faction": "British Crown",
         "prosperity": 74.7,
+        "cannon_count": 15,
         "services": {
-          "trade": false,
+          "trade": true,
           "job_board": true,
-          "special_jobs": false,
+          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
-          "repairs": true
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -3344,13 +3579,17 @@
       "Puerto Escondido": {
         "faction": "Spanish Crown",
         "prosperity": 51.1,
+        "cannon_count": 10,
         "services": {
-          "trade": false,
+          "trade": true,
           "job_board": true,
           "special_jobs": false,
-          "shipyard": true,
-          "outfitter": false,
-          "repairs": false
+          "shipyard": false,
+          "outfitter": true,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -3368,13 +3607,17 @@
       "La Compagnie": {
         "faction": "French Crown",
         "prosperity": 74.5,
+        "cannon_count": 12,
         "services": {
           "trade": true,
           "job_board": true,
           "special_jobs": true,
-          "shipyard": false,
+          "shipyard": true,
           "outfitter": true,
-          "repairs": true
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -3402,13 +3645,17 @@
       "St Anne's Exchange": {
         "faction": "Merchant League",
         "prosperity": 59.0,
+        "cannon_count": 8,
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
+          "special_jobs": false,
           "shipyard": true,
           "outfitter": true,
-          "repairs": true
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -3433,13 +3680,17 @@
       "Free Sailors' Haven": {
         "faction": "Independent",
         "prosperity": 60.4,
+        "cannon_count": 9,
         "services": {
           "trade": true,
           "job_board": true,
           "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
-          "repairs": true
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
         },
         "ship_stock": [
           "Launch",
@@ -3686,6 +3937,51 @@
         "walled": true
       },
       "Independent": {
+        "style": "Island Freehold",
+        "scale": 1.08,
+        "buildings": [
+          25,
+          35
+        ],
+        "layout": "organic",
+        "facades": [
+          [
+            203,
+            195,
+            163
+          ],
+          [
+            174,
+            180,
+            145
+          ],
+          [
+            218,
+            205,
+            170
+          ]
+        ],
+        "roofs": [
+          [
+            77,
+            111,
+            105
+          ],
+          [
+            91,
+            104,
+            121
+          ],
+          [
+            137,
+            83,
+            58
+          ]
+        ],
+        "special": "market",
+        "walled": false
+      },
+      "Derelict": {
         "style": "Island Freehold",
         "scale": 1.08,
         "buildings": [
@@ -4456,10 +4752,10 @@
         ],
         "size_classes": [
           [
-            360.0,
-            480.0,
-            245.0,
-            340.0
+            105.0,
+            155.0,
+            72.0,
+            112.0
           ],
           [
             520.0,
@@ -4474,16 +4770,16 @@
             620.0
           ],
           [
-            430.0,
-            570.0,
-            285.0,
-            395.0
+            145.0,
+            215.0,
+            92.0,
+            148.0
           ],
           [
-            820.0,
-            1050.0,
-            520.0,
-            720.0
+            1120.0,
+            1480.0,
+            680.0,
+            980.0
           ],
           [
             315.0,
@@ -4496,6 +4792,36 @@
             780.0,
             380.0,
             535.0
+          ],
+          [
+            1250.0,
+            1680.0,
+            820.0,
+            1160.0
+          ],
+          [
+            220.0,
+            320.0,
+            135.0,
+            215.0
+          ],
+          [
+            850.0,
+            1120.0,
+            540.0,
+            760.0
+          ],
+          [
+            90.0,
+            135.0,
+            62.0,
+            98.0
+          ],
+          [
+            430.0,
+            570.0,
+            285.0,
+            395.0
           ]
         ],
         "broad_coast_amplitude": 0.17,
@@ -4606,11 +4932,79 @@
       "treasure_tree_count": 7,
       "regional_port_shore_inset": 6.0,
       "abandoned_islands": {
+        "size_classes": [
+          [
+            95.0,
+            145.0,
+            62.0,
+            102.0
+          ],
+          [
+            165.0,
+            230.0,
+            100.0,
+            160.0
+          ],
+          [
+            230.0,
+            310.0,
+            140.0,
+            210.0
+          ],
+          [
+            280.0,
+            380.0,
+            180.0,
+            260.0
+          ],
+          [
+            125.0,
+            190.0,
+            80.0,
+            135.0
+          ],
+          [
+            350.0,
+            470.0,
+            220.0,
+            320.0
+          ],
+          [
+            190.0,
+            270.0,
+            110.0,
+            180.0
+          ],
+          [
+            410.0,
+            560.0,
+            250.0,
+            390.0
+          ],
+          [
+            150.0,
+            215.0,
+            90.0,
+            150.0
+          ],
+          [
+            300.0,
+            420.0,
+            190.0,
+            290.0
+          ],
+          [
+            80.0,
+            125.0,
+            55.0,
+            90.0
+          ]
+        ],
         "size_profile": [
-          445.0,
-          620.0,
-          300.0,
-          430.0
+          130.0,
+          240.0,
+          80.0,
+          150.0
         ]
       }
     },
@@ -5022,7 +5416,8 @@
         "French Crown": 0,
         "Merchant League": 8,
         "Pirate Brotherhood": -5,
-        "Independent": 12
+        "Independent": 12,
+        "Derelict": 0
       },
       "NPC_ROLE_FACTIONS": {
         "naval patrol": "British Crown",
@@ -5062,7 +5457,8 @@
         "pirate": 0.06,
         "naval": 0.3,
         "default": 0.18
-      }
+      },
+      "DERELICT_FACTION": "Derelict"
     },
     "TRAFFIC_FACTION_WEIGHTS": {
       "naval patrol": [
@@ -5247,6 +5643,23 @@
             125,
             72
           ]
+        ],
+        "Derelict": [
+          [
+            36,
+            34,
+            30
+          ],
+          [
+            83,
+            79,
+            70
+          ],
+          [
+            127,
+            120,
+            103
+          ]
         ]
       },
       "FLAG_PALETTES": {
@@ -5429,6 +5842,19 @@
             235,
             226,
             196
+          ],
+          "stripe"
+        ],
+        "Derelict": [
+          [
+            74,
+            76,
+            72
+          ],
+          [
+            190,
+            185,
+            165
           ],
           "stripe"
         ]
@@ -5653,6 +6079,23 @@
             191,
             220,
             202
+          ]
+        ],
+        "Derelict": [
+          [
+            63,
+            62,
+            56
+          ],
+          [
+            117,
+            111,
+            96
+          ],
+          [
+            154,
+            146,
+            126
           ]
         ]
       }
@@ -6119,57 +6562,52 @@
       "Port Folly": {
         "bearing": 215.0,
         "abandoned": true,
-        "size_scale": 0.94
+        "size_scale": 0.72
       },
       "Blackwater Haven": {
         "bearing": 145.0,
         "abandoned": true,
-        "size_scale": 1.08
+        "size_scale": 1.55
       },
       "Mercy's End": {
         "bearing": 280.0,
         "abandoned": true,
-        "size_scale": 0.96
+        "size_scale": 0.85
       },
       "Hollow Harbour": {
         "bearing": 45.0,
         "abandoned": true,
-        "size_scale": 0.9
+        "size_scale": 1.25
       },
       "Fort Resolute": {
         "bearing": 240.0,
         "abandoned": true,
-        "size_scale": 1.1
+        "size_scale": 1.8
       },
       "Widow's Harbour": {
         "bearing": 325.0,
         "abandoned": true,
-        "size_scale": 0.88
+        "size_scale": 0.65
       },
       "Golden Promise": {
         "bearing": 155.0,
         "abandoned": true,
-        "size_scale": 1.08
+        "size_scale": 1.45
       },
       "Ashen Bay": {
         "bearing": 25.0,
         "abandoned": true,
-        "size_scale": 0.98
+        "size_scale": 0.95
       },
       "Last Lantern": {
         "bearing": 270.0,
         "abandoned": true,
-        "size_scale": 1.04
-      },
-      "The Drowned Crown": {
-        "bearing": 115.0,
-        "abandoned": true,
-        "size_scale": 1.1
+        "size_scale": 0.58
       },
       "Forgotten Grace": {
-        "bearing": 205.0,
+        "bearing": 115.0,
         "abandoned": true,
-        "size_scale": 0.94
+        "size_scale": 1.15
       },
       "Black Flag Anchorage": {
         "bearing": 125.0

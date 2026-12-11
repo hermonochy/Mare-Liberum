@@ -1,0 +1,40 @@
+mission "The Worthless Cave"
+    category "side"
+    name "The Worthless Cave"
+    description "You investigate the cave and discovers rare gemstones and valuable mineral deposits. The surveyor had been correct about the absence of gold, but the island was far from worthless."
+    source "Golden Promise"
+    destination "Port de Lune"
+    reward 0
+    speaker "Ship's Log"
+    speaker visit "Claimant Beatrice Wetherby"
+    speaker complete "Ship's Log"
+    to start
+        expression (docked and docked_port == 'Golden Promise' and mission('The Unfortunate Geologist') == 'done')
+    on accept
+        conversation
+            `You investigate the cave and discovers rare gemstones and valuable mineral deposits.`
+            `The surveyor had been correct about the absence of gold, but the island was far from worthless.`
+            `They promised a mountain of gold and left a mountain of invoices. There may be a fortune here yet, though I would not wager the ship on the advertisements.`
+            choice
+                `Test the ground and honour the surveyor's evidence.`
+                    set_flag "golden_promise_step_3_kind" true
+                    add_flag "golden_promise_compassion" 1
+                `Keep an open mind; a disappointed crowd may have overlooked something valuable.`
+                    set_flag "golden_promise_step_3_kind" false
+                    add_flag "golden_promise_practical" 1
+    on visit
+        conversation
+            `At Port de Lune, the matter is placed before Claimant Beatrice Wetherby. The island has at last yielded something worth the journey, though it has still not yielded a single ounce of the gold advertised.`
+            branch chosen
+                expression flag('golden_promise_step_3_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Port de Lune. The name to ask for is connected with The Return of the Investors; keep the papers dry and the testimony together.`
+            set_flag "golden_promise_step_3_complete" true
+            reward 90
+            log "Golden Promise: The Worthless Cave. The captain's account has been entered in the journal."

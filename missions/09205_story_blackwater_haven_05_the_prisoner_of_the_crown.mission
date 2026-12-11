@@ -1,0 +1,41 @@
+mission "The Prisoner of the Crown"
+    category "side"
+    name "The Prisoner of the Crown"
+    description "The third officer is imprisoned in a fortified naval settlement. You must secure his release through payment, negotiation, deception or a dangerous rescue operation. He reveals that Vane expected his officers to betray one another and deliberately ensured that none could locate the treasure independently."
+    source "San Aurelio"
+    destination "King's Sounding"
+    reward 0
+    speaker "Prison Clerk"
+    speaker visit "Elias Rook"
+    speaker complete "Prison Clerk"
+    to start
+        expression (docked and docked_port == 'San Aurelio' and mission('A Rival Expedition') == 'done')
+    on accept
+        conversation
+            `The third officer is imprisoned in a fortified naval settlement.`
+            `You must secure his release through payment, negotiation, deception or a dangerous rescue operation.`
+            `He reveals that Vane expected his officers to betray one another and deliberately ensured that none could locate the treasure independently.`
+            `Every pirate swears his treasure was earned honestly. The dead cannot dispute the account, so hear the living before you trust the gold.`
+            choice
+                `Offer the old hands a fair hearing and a fair share.`
+                    set_flag "blackwater_haven_step_5_kind" true
+                    add_flag "blackwater_haven_compassion" 1
+                `Keep the advantage close; a captain who trusts every smile soon loses his purse.`
+                    set_flag "blackwater_haven_step_5_kind" false
+                    add_flag "blackwater_haven_practical" 1
+    on visit
+        conversation
+            `At King's Sounding, the matter is placed before Elias Rook. A rumour becomes a clue only when somebody risks putting a name, a date and a ship beside it.`
+            branch chosen
+                expression flag('blackwater_haven_step_5_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward King's Sounding. The name to ask for is connected with Three Pieces of a Lie; keep the papers dry and the testimony together.`
+            set_flag "blackwater_haven_step_5_complete" true
+            reward 60
+            log "Blackwater Haven: The Prisoner of the Crown. The captain's account has been entered in the journal."

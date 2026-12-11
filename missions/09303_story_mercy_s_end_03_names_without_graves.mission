@@ -1,0 +1,41 @@
+mission "Names Without Graves"
+    category "side"
+    name "Names Without Graves"
+    description "You investigate old shipping manifests and military records. Many documents have been deliberately destroyed. A former quartermaster admits that civilians were transported away from Mercy's End but refuses to identify their destination."
+    source "San Telmo"
+    destination "Port de Lune"
+    reward 0
+    speaker "Port Registrar"
+    speaker visit "Former Quartermaster"
+    speaker complete "Port Registrar"
+    to start
+        expression (docked and docked_port == 'San Telmo' and mission('The Child Who Escaped') == 'done')
+    on accept
+        conversation
+            `You investigate old shipping manifests and military records.`
+            `Many documents have been deliberately destroyed.`
+            `A former quartermaster admits that civilians were transported away from Mercy's End but refuses to identify their destination.`
+            `Kindness is not weakness, and justice is not the same thing as revenge. The people who suffered here deserve both truth and a choice.`
+            choice
+                `Stand beside the wronged, even if the powerful take offence.`
+                    set_flag "mercy_s_end_step_3_kind" true
+                    add_flag "mercy_s_end_compassion" 1
+                `Seek a safe settlement first; the living cannot be helped from the bottom of the sea.`
+                    set_flag "mercy_s_end_step_3_kind" false
+                    add_flag "mercy_s_end_practical" 1
+    on visit
+        conversation
+            `At Port de Lune, the matter is placed before Former Quartermaster. The survivors do not ask you to hate in their name. They ask that their names, and what was done to them, not be buried again.`
+            branch chosen
+                expression flag('mercy_s_end_step_3_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Port de Lune. The name to ask for is connected with A Debt of Honour; keep the papers dry and the testimony together.`
+            set_flag "mercy_s_end_step_3_complete" true
+            reward 90
+            log "Mercy's End: Names Without Graves. The captain's account has been entered in the journal."

@@ -11,7 +11,7 @@ mission "The Chartless Light"
         has "A Bargain with Black Jack: done"
         expression since_mission('a_bargain_with_black_jack') >= 120
     objective kills 2
-    battlefield "False Beacon Reach" 23690.1 4148.9
+    battlefield "False Beacon Reach" 16953.9 2537.6
     enemy "Rook's Vanguard"
     enemy "Rook's Second"
     on offer

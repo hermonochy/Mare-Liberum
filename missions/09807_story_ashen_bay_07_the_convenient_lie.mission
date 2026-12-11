@@ -1,0 +1,41 @@
+mission "The Convenient Lie"
+    category "side"
+    name "The Convenient Lie"
+    description "Political officials offer you rewards for surrendering or selectively publishing the evidence. You can support one faction's version of history or expose the failures of both."
+    source "St Anne's Exchange"
+    destination "Port de Lune"
+    reward 0
+    speaker "Political Agent"
+    speaker visit "Survivor Mrs. Delaunay"
+    speaker complete "Political Agent"
+    to start
+        expression (docked and docked_port == "St Anne's Exchange" and mission('Brothers in the Ruins') == 'done')
+    on accept
+        conversation
+            `Political officials offer you rewards for surrendering or selectively publishing the evidence.`
+            `You can support one faction's version of history or expose the failures of both.`
+            `Two flags have spent years arguing over whose fault this was. The people who lost their homes are still waiting for somebody to tell the truth.`
+            choice
+                `Publish the full evidence against both commands.`
+                    set_flag "ashen_bay_step_7_kind" true
+                    set_flag "ashen_truth_both" true
+                    add_flag "ashen_bay_integrity" 2
+                `Support the faction willing to acknowledge its own mistakes.`
+                    set_flag "ashen_bay_step_7_kind" false
+                    set_flag "ashen_truth_selective" true
+    on visit
+        conversation
+            `At Port de Lune, the matter is placed before Survivor Mrs. Delaunay. The testimony is beginning to agree where the official histories disagree. That is precisely why certain officers would rather it remained private.`
+            branch chosen
+                expression flag('ashen_bay_step_7_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Port de Lune. The name to ask for is connected with The Unwanted Witnesses; keep the papers dry and the testimony together.`
+            set_flag "ashen_bay_step_7_complete" true
+            reward 90
+            log "Ashen Bay: The Convenient Lie. The captain's account has been entered in the journal."

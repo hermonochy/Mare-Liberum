@@ -1,0 +1,42 @@
+mission "The Officer Who Stayed"
+    category "side"
+    name "The Officer Who Stayed"
+    description "You encounter an elderly naval officer who participated in the destruction of Mercy's End. He is ashamed of his actions and has spent years secretly assisting survivors. He offers information about Hannah's whereabouts and provides documents proving the governor's involvement. Abigail must decide whether she can bear to accept help from someone who helped destroy her home."
+    source "Port de Lune"
+    destination "Puerto Cielo"
+    reward 0
+    speaker "Lieutenant Tomas Vale"
+    speaker visit "Hannah"
+    speaker complete "Lieutenant Tomas Vale"
+    to start
+        expression (docked and docked_port == 'Port de Lune' and mission("A Sister's Keepsake") == 'done')
+    on accept
+        conversation
+            `You encounter an elderly naval officer who participated in the destruction of Mercy's End.`
+            `He is ashamed of his actions and has spent years secretly assisting survivors.`
+            `He offers information about Hannah's whereabouts and provides documents proving the governor's involvement.`
+            `Abigail must decide whether she can bear to accept help from someone who helped destroy her home.`
+            `Kindness is not weakness, and justice is not the same thing as revenge. The people who suffered here deserve both truth and a choice.`
+            choice
+                `Stand beside the wronged, even if the powerful take offence.`
+                    set_flag "mercy_s_end_step_9_kind" true
+                    add_flag "mercy_s_end_compassion" 1
+                `Seek a safe settlement first; the living cannot be helped from the bottom of the sea.`
+                    set_flag "mercy_s_end_step_9_kind" false
+                    add_flag "mercy_s_end_practical" 1
+    on visit
+        conversation
+            `At Puerto Cielo, the matter is placed before Hannah. The survivors do not ask you to hate in their name. They ask that their names, and what was done to them, not be buried again.`
+            branch chosen
+                expression flag('mercy_s_end_step_9_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Puerto Cielo. The name to ask for is connected with The Harbour of Refuge; keep the papers dry and the testimony together.`
+            set_flag "mercy_s_end_step_9_complete" true
+            reward 60
+            log "Mercy's End: The Officer Who Stayed. The captain's account has been entered in the journal."

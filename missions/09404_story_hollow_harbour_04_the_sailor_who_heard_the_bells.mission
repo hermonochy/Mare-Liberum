@@ -1,0 +1,41 @@
+mission "The Sailor Who Heard the Bells"
+    category "side"
+    name "The Sailor Who Heard the Bells"
+    description "A fisherman remembers passing Hollow Harbour on the night its inhabitants disappeared. He heard the church bells ringing continuously, though there was no storm or visible fire. He saw several vessels departing without lanterns."
+    source "Bellweather Cay"
+    destination "Port Azure"
+    reward 0
+    speaker "Fisherman Abel"
+    speaker visit "Warehouse Porter"
+    speaker complete "Fisherman Abel"
+    to start
+        expression (docked and docked_port == 'Bellweather Cay' and mission('The Official Explanation') == 'done')
+    on accept
+        conversation
+            `A fisherman remembers passing Hollow Harbour on the night its inhabitants disappeared.`
+            `He heard the church bells ringing continuously, though there was no storm or visible fire.`
+            `He saw several vessels departing without lanterns.`
+            `A town does not leave supper on the table without a reason. Find the reason before you let anyone call it a ghost story.`
+            choice
+                `Follow the evidence and protect those who are willing to speak.`
+                    set_flag "hollow_harbour_step_4_kind" true
+                    add_flag "hollow_harbour_compassion" 1
+                `Keep the findings close until you know who is listening at the keyhole.`
+                    set_flag "hollow_harbour_step_4_kind" false
+                    add_flag "hollow_harbour_practical" 1
+    on visit
+        conversation
+            `At Port Azure, the matter is placed before Warehouse Porter. The pieces fit more closely now, but the truth is dangerous to the people who survived it. Move carefully and do not mistake silence for consent.`
+            branch chosen
+                expression flag('hollow_harbour_step_4_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Port Azure. The name to ask for is connected with A Cargo Without a Name; keep the papers dry and the testimony together.`
+            set_flag "hollow_harbour_step_4_complete" true
+            reward 45
+            log "Hollow Harbour: The Sailor Who Heard the Bells. The captain's account has been entered in the journal."

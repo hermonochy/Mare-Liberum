@@ -1,0 +1,41 @@
+mission "The Sunken Reach Coordinates"
+    name "The Sunken Reach Coordinates"
+    description "Use the old register and tideglass to find the place where two seas meet."
+    source "Bellweather Cay"
+    destination "Bellweather Cay"
+    reward 1525
+    speaker offer "Doctor Inez Salvatierra"
+    speaker visit "Doctor Inez Salvatierra"
+    speaker complete "Doctor Inez Salvatierra"
+    to offer
+        has "The King's Unwritten Order: done"
+        expression since_mission('the_king_s_unwritten_order') >= 120
+    on offer
+        conversation
+            `Doctor Inez has laid the tideglass over the missing page from the monastery register. The figures shift as the glass cools, and the western soundings refuse to settle into a single position.`
+            `"I thought we were correcting an old chart," she says. "We are not. The same marks describe two places, both at once. One is the sea we know. The other lies beneath it—or beyond it. I have no respectable word for the distinction."`
+            choice
+                `"Then let us find the place the chart is trying to show us."`
+                    accept
+                `"You sound frightened, Doctor."`
+                    goto details
+                `"A chart that moves is no chart I care to follow."`
+                    close
+            label details
+                `Inez turns the tideglass. A second coastline appears beneath the first, with islands where the ordinary chart shows open water. "I am frightened because the figures are consistent. If they were nonsense, I could dismiss them. Take the glass to the old sounding ground and read it at the appointed tide."`
+                choice
+                    `"Very well. I will take the reading."`
+                        accept
+                    `"No. I will not risk my crew on a drawing."`
+                        close
+    on accept
+        log "Accepted The Sunken Reach Coordinates. Use the old register and tideglass to find the place where two seas meet."
+    on visit
+        conversation
+            `At Bellweather Cay, the tideglass clears. The needle points straight down, then swings west, though no compass could make sense of the movement. A second horizon appears in its dark surface: stars below the waterline, and a coast beneath the sea.`
+            `Inez does not speak for several moments. At last she says, "It is not a drowned town. It is a whole country. And the passage is not a hole in the reef. It is a meeting-place between two waters."`
+    on complete
+        conversation
+            `Inez copies the figures by hand, then breaks the lead from her pencil. "I have spent my life believing that a good observation must fit the known world. It seems the known world was the smaller thing."`
+            `The tideglass gives one last pulse of blue light. Far below the hull, three lights answer in a measured sequence. They are too far apart to be lanterns, and too deliberate to be stars.`
+        log "Completed The Sunken Reach Coordinates. Received 1525 gold. Use the old register and tideglass to find the place where two seas meet."

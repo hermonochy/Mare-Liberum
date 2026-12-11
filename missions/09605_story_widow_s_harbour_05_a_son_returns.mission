@@ -1,0 +1,41 @@
+mission "A Son Returns"
+    category "side"
+    name "A Son Returns"
+    description "You eventually discovers Thomas, alive but convinced that his entire family died in the storm. He has spent years avoiding his former home. Upon learning that his mother survived, he immediately requests passage."
+    source "Tortuga"
+    destination "San Telmo"
+    reward 0
+    speaker "Thomas Hale"
+    speaker visit "Margaret Hale"
+    speaker complete "Thomas Hale"
+    to start
+        expression (docked and docked_port == 'Tortuga' and mission('A Sailor Called Thomas') == 'done')
+    on accept
+        conversation
+            `You eventually discovers Thomas, alive but convinced that his entire family died in the storm.`
+            `He has spent years avoiding his former home.`
+            `Upon learning that his mother survived, he immediately requests passage.`
+            `The sea takes without asking. When it gives something back, a family deserves time to decide what to do with the gift.`
+            choice
+                `Let the family learn the truth in their own time.`
+                    set_flag "widow_s_harbour_step_5_kind" true
+                    add_flag "widow_s_harbour_compassion" 1
+                `Tell them plainly; a hard truth is kinder than another year of uncertainty.`
+                    set_flag "widow_s_harbour_step_5_kind" false
+                    add_flag "widow_s_harbour_practical" 1
+    on visit
+        conversation
+            `At San Telmo, the matter is placed before Margaret Hale. There are griefs that cannot be repaired, but there may still be a place at the table for someone who has come home.`
+            branch chosen
+                expression flag('widow_s_harbour_step_5_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward San Telmo. The name to ask for is connected with The Harbour of Memory; keep the papers dry and the testimony together.`
+            set_flag "widow_s_harbour_step_5_complete" true
+            reward 60
+            log "Widow's Harbour: A Son Returns. The captain's account has been entered in the journal."

@@ -1,9 +1,8 @@
 from .ship_fittings import default_ship_customisation
 from .ship_quality import default_ship_quality
-from .port_services import default_local_prosperity, default_service_profile, normalise_services, normalise_ship_stock
+from .port_services import default_local_prosperity, default_service_profile, port_profile_for, normalise_services, normalise_ship_stock
 
 from dataclasses import dataclass, field
-import hashlib
 
 
 @dataclass
@@ -17,7 +16,7 @@ class Port:
     description: str
     region: str = "Old Caribbean"
     faction: str = "Independent"
-    cannon_count: int = 0
+    cannon_count: int = -1
     services: dict | list | tuple | set | None = None
     local_prosperity: float = -1.0
     ship_stock: list | tuple | set | None = None
@@ -29,15 +28,14 @@ class Port:
     outfitter_categories_authored: bool = field(default=False, init=False, repr=False)
 
     def __post_init__(self):
+        profile = port_profile_for(self.name)
         try:
             count = int(self.cannon_count)
         except (TypeError, ValueError):
-            count = 0
-        if not 5 <= count <= 15:
-            stable_value = int.from_bytes(hashlib.blake2s(self.name.encode("utf-8"), digest_size=4).digest(), "big")
-            self.cannon_count = 5 + stable_value % 11
-        else:
-            self.cannon_count = count
+            count = -1
+        if count < 0:
+            count = int(profile.get("cannon_count", 0)) if profile else 0
+        self.cannon_count = max(0, min(15, count))
         self.services_authored = self.services is not None
         try:
             prosperity = float(self.local_prosperity)
@@ -69,9 +67,7 @@ class Port:
             self.local_prosperity = default_local_prosperity(self.name, self.faction)
         if not self.services_authored:
             self.services = default_service_profile(self.name, self.faction, self.local_prosperity)
-        if not self.ship_stock_authored:
-            self.ship_stock = None
-        else:
+        if self.ship_stock_authored:
             self.ship_stock = normalise_ship_stock(self.ship_stock, self.faction)
         self.service_profile_faction = self.faction
 
@@ -91,7 +87,7 @@ class PirateShip:
     name: str
     x: float
     y: float
-    heading: float
+    heading: float = 0.0
     hull: int = 6
     max_hull: int = 6
     vx: float = 0.0

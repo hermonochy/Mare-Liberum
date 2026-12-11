@@ -1,0 +1,57 @@
+mission "A Table Set Again"
+    category "side"
+    name "A Table Set Again"
+    description "Clara and several survivors return to Hollow Harbour. They enter the house where you first discovered the abandoned supper. For the first time in years, they prepare a meal there. You are invited to join them. ‘You came here looking for ghosts, Captain. I am rather glad you found us instead.’"
+    source "Free Sailors' Haven"
+    destination "Hollow Harbour"
+    reward 0
+    speaker "Clara Vale"
+    speaker visit "Clara Vale"
+    speaker complete "Clara Vale"
+    to start
+        expression (docked and docked_port == "Free Sailors' Haven" and mission('The Truth of Hollow Harbour') == 'done' and (flag('hollow_company_refused') == true))
+    on accept
+        conversation
+            `Clara and several survivors return to Hollow Harbour.`
+            `They enter the house where you first discovered the abandoned supper.`
+            `For the first time in years, they prepare a meal there.`
+            `You are invited to join them.`
+            `‘You came here looking for ghosts, Captain. I am rather glad you found us instead.’`
+            `A town does not leave supper on the table without a reason. Find the reason before you let anyone call it a ghost story.`
+            choice
+                `Follow the evidence and protect those who are willing to speak.`
+                    set_flag "hollow_harbour_step_20_kind" true
+                    add_flag "hollow_harbour_compassion" 1
+                `Keep the findings close until you know who is listening at the keyhole.`
+                    set_flag "hollow_harbour_step_20_kind" false
+                    add_flag "hollow_harbour_practical" 1
+    on visit
+        conversation
+            `At Hollow Harbour, the matter is placed before Clara Vale. The pieces fit more closely now, but the truth is dangerous to the people who survived it. Move carefully and do not mistake silence for consent.`
+            branch chosen
+                expression flag('hollow_harbour_step_20_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The account of Hollow Harbour is brought to its proper conclusion. Those who remain can now decide what should be remembered, and what should be built from the ruins.`
+            set_flag "hollow_harbour_step_20_complete" true
+            branch safe
+                expression flag('hollow_company_refused') == true
+            label survivors
+                `Clara and the survivors return to the house where the supper was left. They set the table again, this time with the doors open and the lamps lit. 'You came looking for ghosts, Captain. I am glad you found us instead.'`
+                reward 320
+            goto finale_end
+            label safe
+                `The meal is shared with the people who escaped and those who helped them. Nobody speaks of ghosts. For once, the table is full.`
+                reward 480
+                adjust_relation "Independent" 4
+            goto finale_end
+            label finale_end
+            set_flag "hollow_harbour_survivors_known" true
+            grant_item "Harbourmaster's Evacuation Ledger" "The names and routes of the people who escaped Hollow Harbour."
+            adjust_relation "Independent" 4
+            log "Hollow Harbour: A Table Set Again. The captain's account has been entered in the journal."

@@ -1,0 +1,42 @@
+mission "The Empty Infirmary"
+    category "side"
+    name "The Empty Infirmary"
+    description "You discover the abandoned infirmary and its inscription: ‘The worth of a soul is not measured in gold.’ Inside are patient records describing sailors, escaped prisoners and injured people from opposing nations. All received treatment without discrimination."
+    source "Forgotten Grace"
+    destination "Free Sailors' Haven"
+    reward 0
+    speaker "Ship's Log"
+    speaker visit "Samuel"
+    speaker complete "Ship's Log"
+    to start
+        expression (docked and docked_port == 'Forgotten Grace')
+    on accept
+        conversation
+            `You discover the abandoned infirmary and its inscription:`
+            `‘The worth of a soul is not measured in gold.’`
+            `Inside are patient records describing sailors, escaped prisoners and injured people from opposing nations.`
+            `All received treatment without discrimination.`
+            `No life should wait upon a ledger, a flag or a merchant's permission. The old infirmary's work deserves more than a stone inscription.`
+            choice
+                `Put the sick and displaced first, even when the voyage pays nothing.`
+                    set_flag "forgotten_grace_step_1_kind" true
+                    add_flag "forgotten_grace_compassion" 1
+                `Keep the refuge supplied and independent; good intentions cannot replace a sound plan.`
+                    set_flag "forgotten_grace_step_1_kind" false
+                    add_flag "forgotten_grace_practical" 1
+    on visit
+        conversation
+            `At Free Sailors' Haven, the matter is placed before Samuel. The people saved by Forgotten Grace have carried its work into other ports. They have not forgotten the place, or the hands that helped them.`
+            branch chosen
+                expression flag('forgotten_grace_step_1_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Free Sailors' Haven. The name to ask for is connected with The Physician's Apprentice; keep the papers dry and the testimony together.`
+            set_flag "forgotten_grace_step_1_complete" true
+            reward 60
+            log "Forgotten Grace: The Empty Infirmary. The captain's account has been entered in the journal."

@@ -4,9 +4,9 @@ from .world_data import PORT_SERVICE_CONFIG, PORT_SERVICE_DATA, FACTION_SETTINGS
 
 
 PORT_SERVICE_KEYS = tuple(PORT_SERVICE_CONFIG["PORT_SERVICE_KEYS"])
+PORT_FACILITY_KEYS = tuple(PORT_SERVICE_CONFIG["PORT_FACILITY_KEYS"])
 PORT_SERVICE_LABELS = dict(PORT_SERVICE_CONFIG["PORT_SERVICE_LABELS"])
 PORT_SERVICE_PROSPERITY_MINIMUMS = dict(PORT_SERVICE_CONFIG["PORT_SERVICE_PROSPERITY_MINIMUMS"])
-FACTION_SERVICE_RATES = PORT_SERVICE_CONFIG["FACTION_SERVICE_RATES"]
 SHIPYARD_STOCK_TIERS = tuple((int(tier), tuple(ships)) for tier, ships in PORT_SERVICE_CONFIG["SHIPYARD_STOCK_TIERS"])
 SHIPYARD_TIER_PROSPERITY = tuple(PORT_SERVICE_CONFIG["SHIPYARD_TIER_PROSPERITY"])
 SHIPYARD_TIER_CHANCES = tuple(PORT_SERVICE_CONFIG["SHIPYARD_TIER_CHANCES"])
@@ -14,9 +14,17 @@ SHIPYARD_FACTION_RESTRICTIONS = {
     faction: set(ships) for faction, ships in PORT_SERVICE_CONFIG["SHIPYARD_FACTION_RESTRICTIONS"].items()
 }
 OUTFITTER_CATEGORY_PROSPERITY = dict(PORT_SERVICE_CONFIG["OUTFITTER_CATEGORY_PROSPERITY"])
-DEFAULT_PROSPERITY_RANGES = PORT_SERVICE_CONFIG["DEFAULT_PROSPERITY_RANGES"]
-PORT_ROYAL_NAME = PORT_SERVICE_CONFIG["PORT_ROYAL_NAME"]
-DERELICT_NAME_TOKENS = tuple(PORT_SERVICE_CONFIG["DERELICT_NAME_TOKENS"])
+DERELICT_FACTION = FACTION_SETTINGS.get("DERELICT_FACTION", "Derelict")
+DERELICT_PORT_NAMES = {
+    str(name).casefold()
+    for name, profile in PORT_SERVICE_DATA.items()
+    if isinstance(profile, dict) and profile.get("faction") == DERELICT_FACTION
+}
+
+
+def is_derelict_name(name):
+    return str(name or "").casefold() in DERELICT_PORT_NAMES
+
 SHIPYARD_TIER_5_FACTIONS = set(PORT_SERVICE_CONFIG["SHIPYARD_TIER_5_FACTIONS"])
 OUTFITTER_OPPORTUNITIES = PORT_SERVICE_CONFIG["OUTFITTER_OPPORTUNITIES"]
 OUTFITTER_FLAGS_FACTIONS = set(PORT_SERVICE_CONFIG["OUTFITTER_FLAGS_FACTIONS"])
@@ -28,42 +36,27 @@ def stable_roll(*parts):
     return int.from_bytes(digest, "big") / 4294967295.0
 
 
+def port_profile_for(port_name):
+    profile = PORT_SERVICE_DATA.get(str(port_name))
+    return profile if isinstance(profile, dict) else None
+
+
 def _port_profile(port_name, faction):
-    profile = PORT_SERVICE_DATA.get(port_name)
-    if isinstance(profile, dict) and profile.get("faction") == faction:
-        return profile
-    return None
+    return port_profile_for(port_name)
 
 
 def default_local_prosperity(port_name, faction):
     profile = _port_profile(port_name, faction)
     if profile is not None:
-        return float(profile["prosperity"])
-    lowered = port_name.lower()
-    if any(token in lowered for token in DERELICT_NAME_TOKENS):
-        return 0.0
-    if port_name == PORT_ROYAL_NAME:
-        return 100.0
-    low, high = DEFAULT_PROSPERITY_RANGES.get(faction, DEFAULT_PROSPERITY_RANGES[FACTION_SETTINGS["DEFAULT_FACTION"]])
-    return round(low + stable_roll(port_name, faction, "prosperity") * (high - low), 1)
+        return max(0.0, min(100.0, float(profile.get("prosperity", 0.0))))
+    return 0.0
 
 
 def default_service_profile(port_name, faction, prosperity):
     profile = _port_profile(port_name, faction)
     if profile is not None:
-        return normalise_services(profile["services"])
-    if port_name == PORT_ROYAL_NAME:
-        return {service: True for service in PORT_SERVICE_KEYS}
-    lowered = port_name.lower()
-    if any(token in lowered for token in DERELICT_NAME_TOKENS):
-        return {service: False for service in PORT_SERVICE_KEYS}
-    rates = FACTION_SERVICE_RATES.get(faction, FACTION_SERVICE_RATES[FACTION_SETTINGS["DEFAULT_FACTION"]])
-    prosperity_factor = 0.84 + max(0.0, min(100.0, float(prosperity))) * 0.0016
-    result = {}
-    for service in PORT_SERVICE_KEYS:
-        chance = min(0.99, rates[service] * prosperity_factor)
-        result[service] = stable_roll(port_name, faction, service) < chance
-    return result
+        return normalise_services(profile.get("services", {}))
+    return {service: False for service in PORT_SERVICE_KEYS}
 
 
 def normalise_services(value):
@@ -109,7 +102,7 @@ def normalise_ship_stock(values, faction):
 def shipyard_stock_for(port_name, faction, prosperity):
     prosperity = max(0.0, min(100.0, float(prosperity)))
     profile = _port_profile(port_name, faction)
-    if profile is not None and abs(float(profile["prosperity"]) - prosperity) < 0.05:
+    if profile is not None and "ship_stock" in profile and abs(float(profile["prosperity"]) - prosperity) < 0.05:
         return list(profile["ship_stock"])
     highest_tier = 0
     for tier in range(1, len(SHIPYARD_STOCK_TIERS)):
@@ -134,10 +127,8 @@ def shipyard_stock_for(port_name, faction, prosperity):
 def outfitter_categories_for(port_name, faction, prosperity):
     prosperity = max(0.0, min(100.0, float(prosperity)))
     profile = _port_profile(port_name, faction)
-    if profile is not None and abs(float(profile["prosperity"]) - prosperity) < 0.05:
+    if profile is not None and "outfitter_categories" in profile and abs(float(profile["prosperity"]) - prosperity) < 0.05:
         return list(profile["outfitter_categories"])
-    if port_name == PORT_ROYAL_NAME:
-        return ["Hull", "Weapons", "Sails", "Crew & Oars", "Cargo & Handling", "Flags & Colours", "Deck Appearance"]
     categories = ["Hull", "Sails", "Cargo & Handling"]
     for category, opportunity in OUTFITTER_OPPORTUNITIES.items():
         if prosperity < OUTFITTER_CATEGORY_PROSPERITY[category]:

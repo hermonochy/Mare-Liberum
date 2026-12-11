@@ -1,0 +1,42 @@
+mission "The Dark Lighthouse"
+    category "side"
+    name "The Dark Lighthouse"
+    description "You discover an abandoned lighthouse overlooking a dangerous coastline. Inside lies the journal of its final keeper, Nathaniel Reed. His entries describe dwindling supplies and increasingly infrequent visitors. Despite this, he continued lighting the lantern every night."
+    source "Last Lantern"
+    destination "Mermaid's Rest"
+    reward 0
+    speaker "Ship's Log"
+    speaker visit "Elizabeth Reed"
+    speaker complete "Ship's Log"
+    to start
+        expression (docked and docked_port == 'Last Lantern')
+    on accept
+        conversation
+            `You discover an abandoned lighthouse overlooking a dangerous coastline.`
+            `Inside lies the journal of its final keeper, Nathaniel Reed.`
+            `His entries describe dwindling supplies and increasingly infrequent visitors.`
+            `Despite this, he continued lighting the lantern every night.`
+            `A lamp is a promise made to a sailor you may never meet. The keeper kept that promise long after the world stopped remembering his name.`
+            choice
+                `Spend the time and materials to keep the light burning again.`
+                    set_flag "last_lantern_step_1_kind" true
+                    add_flag "last_lantern_compassion" 1
+                `Find a sustainable arrangement; devotion alone cannot supply oil, glass or hands.`
+                    set_flag "last_lantern_step_1_kind" false
+                    add_flag "last_lantern_practical" 1
+    on visit
+        conversation
+            `At Mermaid's Rest, the matter is placed before Elizabeth Reed. The coast is still dangerous, but a light can turn a fatal approach into a safe harbour. Somebody once kept that light for you.`
+            branch chosen
+                expression flag('last_lantern_step_1_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Mermaid's Rest. The name to ask for is connected with The Keeper's Daughter; keep the papers dry and the testimony together.`
+            set_flag "last_lantern_step_1_complete" true
+            reward 60
+            log "Last Lantern: The Dark Lighthouse. The captain's account has been entered in the journal."

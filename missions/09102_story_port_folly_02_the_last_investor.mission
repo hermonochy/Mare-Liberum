@@ -1,0 +1,42 @@
+mission "The Last Investor"
+    category "side"
+    name "The Last Investor"
+    description "You track down Pemberton's surviving business partner, Augustus Bell. Bell is now an impoverished accountant who becomes visibly irritated whenever Port Folly is mentioned. He explains that the settlement's warehouses were sealed shortly before its collapse. Their contents might still be valuable. He offers to divide the proceeds with you."
+    source "St Anne's Exchange"
+    destination "Port Folly"
+    reward 0
+    speaker "Augustus Bell"
+    speaker visit "Salvage Master Tom Pike"
+    speaker complete "Augustus Bell"
+    to start
+        expression (docked and docked_port == "St Anne's Exchange" and mission('The Magnificent Ruin') == 'done')
+    on accept
+        conversation
+            `You track down Pemberton's surviving business partner, Augustus Bell.`
+            `Bell is now an impoverished accountant who becomes visibly irritated whenever Port Folly is mentioned.`
+            `He explains that the settlement's warehouses were sealed shortly before its collapse. Their contents might still be valuable.`
+            `He offers to divide the proceeds with you.`
+            `Sir Reginald could afford anything except sound advice. I should like to see what his money has left behind.`
+            choice
+                `Insist that every claim be checked against the ledger before spending a coin.`
+                    set_flag "port_folly_step_2_kind" true
+                    add_flag "port_folly_compassion" 1
+                `Take the risk; a fool's fortune may yet make a sensible captain rich.`
+                    set_flag "port_folly_step_2_kind" false
+                    add_flag "port_folly_practical" 1
+    on visit
+        conversation
+            `At Port Folly, the matter is placed before Salvage Master Tom Pike. The figures are now plain enough to read, though not one of them improves the late Sir Reginald's reputation.`
+            branch chosen
+                expression flag('port_folly_step_2_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Port Folly. The name to ask for is connected with A Fortune in Porcelain; keep the papers dry and the testimony together.`
+            set_flag "port_folly_step_2_complete" true
+            reward 75
+            log "Port Folly: The Last Investor. The captain's account has been entered in the journal."

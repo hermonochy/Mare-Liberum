@@ -1,0 +1,44 @@
+mission "What Remains of Blackwater"
+    category "side"
+    name "What Remains of Blackwater"
+    description "You return to Blackwater Haven and discovers that the old pirate refuge has become a place of remembrance for surviving sailors. If you acted generously, several former pirates establish a small memorial to those who died there. If you retained everything, rumours spread of a new pirate whose greed rivals that of Silas Vane himself."
+    source "Port Royal"
+    destination "Blackwater Haven"
+    reward 0
+    speaker "Blackwater Survivor"
+    speaker visit "Blackwater Survivor"
+    speaker complete "Blackwater Survivor"
+    to start
+        expression (docked and docked_port == 'Port Royal' and mission("A Pirate's Choice") == 'done')
+    on accept
+        conversation
+            `You return to Blackwater Haven and discovers that the old pirate refuge has become a place of remembrance for surviving sailors.`
+            `If you acted generously, several former pirates establish a small memorial to those who died there.`
+            `If you retained everything, rumours spread of a new pirate whose greed rivals that of Silas Vane himself.`
+            `Every pirate swears his treasure was earned honestly. The dead cannot dispute the account, so hear the living before you trust the gold.`
+            choice
+                `Offer the old hands a fair hearing and a fair share.`
+                    set_flag "blackwater_haven_step_12_kind" true
+                    add_flag "blackwater_haven_compassion" 1
+                `Keep the advantage close; a captain who trusts every smile soon loses his purse.`
+                    set_flag "blackwater_haven_step_12_kind" false
+                    add_flag "blackwater_haven_practical" 1
+    on visit
+        conversation
+            `At Blackwater Haven, the matter is placed before Blackwater Survivor. A rumour becomes a clue only when somebody risks putting a name, a date and a ship beside it.`
+            branch chosen
+                expression flag('blackwater_haven_step_12_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The account of Blackwater Haven is brought to its proper conclusion. Those who remain can now decide what should be remembered, and what should be built from the ruins.`
+            set_flag "blackwater_haven_step_12_complete" true
+            reward 165
+            set_flag "blackwater_vane_ledger_resolved" true
+            grant_item "Silas Vane's Signal Book" "A weathered signal book containing the last orders of the Revenant."
+            adjust_relation "Pirate Brotherhood" 3
+            log "Blackwater Haven: What Remains of Blackwater. The captain's account has been entered in the journal."

@@ -1,0 +1,48 @@
+mission "The Fortune Beneath the Stone"
+    category "side"
+    name "The Fortune Beneath the Stone"
+    description "You finally discovers the treasure: gold, jewels, stolen religious artefacts and valuable personal possessions. Graves arrives with his fleet and demands the fortune. Depending on earlier decisions, former officers and other allies may arrive to assist you."
+    source "Blackwater Haven"
+    destination "Redoubt"
+    reward 0
+    speaker "Captain Lucien Graves"
+    speaker visit "Elias Rook"
+    speaker complete "Captain Lucien Graves"
+    to start
+        expression (docked and docked_port == 'Blackwater Haven' and mission("The Captain's Grave") == 'done')
+    on accept
+        conversation
+            `You finally discovers the treasure: gold, jewels, stolen religious artefacts and valuable personal possessions.`
+            `Graves arrives with his fleet and demands the fortune.`
+            `Depending on earlier decisions, former officers and other allies may arrive to assist you.`
+            `Every pirate swears his treasure was earned honestly. The dead cannot dispute the account, so hear the living before you trust the gold.`
+            spawn_fleet "Graves' Expedition" "Captain Lucien Graves" 2 3 4 0.82 1200 Brigantine Brig Schooner attitude=hostile faction=Pirate Brotherhood behavior=aggressive temporary=1800
+            choice
+                `Take the treasure and defend it as your own prize.`
+                    set_flag "blackwater_haven_step_10_kind" true
+                    set_flag "blackwater_treasure_claimed" true
+                    add_flag "blackwater_practical" 1
+                `Share the fortune with the former officers who helped you.`
+                    set_flag "blackwater_haven_step_10_kind" false
+                    set_flag "blackwater_treasure_shared" true
+                    add_flag "blackwater_compassion" 1
+                `Keep only what is needed and reserve a share for the families Vane wronged.`
+                    set_flag "blackwater_haven_step_10_kind" false
+                    set_flag "blackwater_treasure_restitution" true
+                    add_flag "blackwater_compassion" 2
+    on visit
+        conversation
+            `At Redoubt, the matter is placed before Elias Rook. A rumour becomes a clue only when somebody risks putting a name, a date and a ship beside it.`
+            branch chosen
+                expression flag('blackwater_haven_step_10_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Redoubt. The name to ask for is connected with A Pirate's Choice; keep the papers dry and the testimony together.`
+            set_flag "blackwater_haven_step_10_complete" true
+            reward 75
+            log "Blackwater Haven: The Fortune Beneath the Stone. The captain's account has been entered in the journal."

@@ -1,0 +1,56 @@
+mission "The Final Inspection"
+    category "side"
+    name "The Final Inspection"
+    description "The retired officer accompanies you to the fortress. He discovers that its final commander submitted a report declaring the fort a complete success because no enemy ever attacked it. ‘An entire career spent defending a rock that nobody wanted. Magnificent.’ You can return the equipment to the Crown or sell it independently."
+    source "Fort Resolute"
+    destination "Port Royal"
+    reward 0
+    speaker "Major Barnaby Pike"
+    speaker visit "Major Barnaby Pike"
+    speaker complete "Major Barnaby Pike"
+    to start
+        expression (docked and docked_port == 'Fort Resolute' and mission('The Forgotten Inventory') == 'done')
+    on accept
+        conversation
+            `The retired officer accompanies you to the fortress.`
+            `He discovers that its final commander submitted a report declaring the fort a complete success because no enemy ever attacked it.`
+            `‘An entire career spent defending a rock that nobody wanted. Magnificent.’`
+            `You can return the equipment to the Crown or sell it independently.`
+            `The Crown spent a fortune preparing for an enemy who never came. I hope the inventory is better guarded than the passage was useful.`
+            choice
+                `Return the equipment to the Crown and request a proper receipt.`
+                    set_flag "fort_resolute_step_3_kind" true
+                    set_flag "fort_resolute_equipment_returned" true
+                    adjust_relation "British Crown" 2
+                `Sell the unused stores. The Crown abandoned the fort and its inventory.`
+                    set_flag "fort_resolute_step_3_kind" false
+                    set_flag "fort_resolute_equipment_sold" true
+                    add_flag "fort_resolute_practical" 1
+    on visit
+        conversation
+            `At Port Royal, the matter is placed before Major Barnaby Pike. The fort is still formidable. Its paperwork may be the only thing here that has ever successfully besieged a man.`
+            branch chosen
+                expression flag('fort_resolute_step_3_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The account of Fort Resolute is brought to its proper conclusion. Those who remain can now decide what should be remembered, and what should be built from the ruins.`
+            set_flag "fort_resolute_step_3_complete" true
+            branch returned
+                expression flag('fort_resolute_equipment_returned') == true
+            label sold
+                `The stores are sold. The Crown abandoned the fort and its inventory; the retired officer signs the sale document with a flourish and asks that the goat be remembered as the fort's only serious enemy.`
+                reward 500
+            goto finale_end
+            label returned
+                `The equipment is returned to the Crown with an itemised receipt. Major Pike frames the document. 'The first useful action this fort has seen in twenty years,' he says.`
+                reward 180
+                adjust_relation "British Crown" 2
+            goto finale_end
+            label finale_end
+            grant_item "Fort Resolute Commendation" "A military commendation praising a fortress that never had to fire a shot in anger."
+            log "Fort Resolute: The Final Inspection. The captain's account has been entered in the journal."

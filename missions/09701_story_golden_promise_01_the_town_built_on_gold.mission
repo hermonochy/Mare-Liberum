@@ -1,0 +1,40 @@
+mission "The Town Built on Gold"
+    category "side"
+    name "The Town Built on Gold"
+    description "You discover abandoned mines, extravagant taverns and countless advertisements promising unimaginable wealth. A prospector's journal claims that the original surveyors misunderstood the island's geology."
+    source "Golden Promise"
+    destination "San Aurelio"
+    reward 0
+    speaker "Ship's Log"
+    speaker visit "Surveyor Elias Finch"
+    speaker complete "Ship's Log"
+    to start
+        expression (docked and docked_port == 'Golden Promise')
+    on accept
+        conversation
+            `You discover abandoned mines, extravagant taverns and countless advertisements promising unimaginable wealth.`
+            `A prospector's journal claims that the original surveyors misunderstood the island's geology.`
+            `They promised a mountain of gold and left a mountain of invoices. There may be a fortune here yet, though I would not wager the ship on the advertisements.`
+            choice
+                `Test the ground and honour the surveyor's evidence.`
+                    set_flag "golden_promise_step_1_kind" true
+                    add_flag "golden_promise_compassion" 1
+                `Keep an open mind; a disappointed crowd may have overlooked something valuable.`
+                    set_flag "golden_promise_step_1_kind" false
+                    add_flag "golden_promise_practical" 1
+    on visit
+        conversation
+            `At San Aurelio, the matter is placed before Surveyor Elias Finch. The island has at last yielded something worth the journey, though it has still not yielded a single ounce of the gold advertised.`
+            branch chosen
+                expression flag('golden_promise_step_1_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward San Aurelio. The name to ask for is connected with The Unfortunate Geologist; keep the papers dry and the testimony together.`
+            set_flag "golden_promise_step_1_complete" true
+            reward 60
+            log "Golden Promise: The Town Built on Gold. The captain's account has been entered in the journal."

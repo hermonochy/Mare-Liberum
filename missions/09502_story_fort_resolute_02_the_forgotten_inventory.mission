@@ -1,0 +1,41 @@
+mission "The Forgotten Inventory"
+    category "side"
+    name "The Forgotten Inventory"
+    description "A retired military officer informs you that the Crown officially lost track of several shipments of equipment sent to Fort Resolute. He offers payment for their recovery. You return to search the abandoned storerooms, discovering unused uniforms, artillery equipment and several hundred increasingly desperate requests for reassignment."
+    source "Redoubt"
+    destination "Fort Resolute"
+    reward 0
+    speaker "Major Barnaby Pike"
+    speaker visit "Major Barnaby Pike"
+    speaker complete "Major Barnaby Pike"
+    to start
+        expression (docked and docked_port == 'Redoubt' and mission('An Impregnable Position') == 'done')
+    on accept
+        conversation
+            `A retired military officer informs you that the Crown officially lost track of several shipments of equipment sent to Fort Resolute.`
+            `He offers payment for their recovery.`
+            `You return to search the abandoned storerooms, discovering unused uniforms, artillery equipment and several hundred increasingly desperate requests for reassignment.`
+            `The Crown spent a fortune preparing for an enemy who never came. I hope the inventory is better guarded than the passage was useful.`
+            choice
+                `Read every order and inventory before returning Crown property.`
+                    set_flag "fort_resolute_step_2_kind" true
+                    add_flag "fort_resolute_compassion" 1
+                `Let the retired officer settle his own paperwork; you have a ship to provision.`
+                    set_flag "fort_resolute_step_2_kind" false
+                    add_flag "fort_resolute_practical" 1
+    on visit
+        conversation
+            `At Fort Resolute, the matter is placed before Major Barnaby Pike. The fort is still formidable. Its paperwork may be the only thing here that has ever successfully besieged a man.`
+            branch chosen
+                expression flag('fort_resolute_step_2_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Fort Resolute. The name to ask for is connected with The Final Inspection; keep the papers dry and the testimony together.`
+            set_flag "fort_resolute_step_2_complete" true
+            reward 75
+            log "Fort Resolute: The Forgotten Inventory. The captain's account has been entered in the journal."

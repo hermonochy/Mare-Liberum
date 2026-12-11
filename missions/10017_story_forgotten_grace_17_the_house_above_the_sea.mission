@@ -1,0 +1,44 @@
+mission "The House Above the Sea"
+    category "side"
+    name "The House Above the Sea"
+    description "You discover a small house overlooking an isolated bay. Inside lives an elderly woman caring for several abandoned children. It is Miriam. Samuel struggles to speak upon seeing her. She recognises him immediately. ‘Samuel? My goodness. Look how tall you have grown.’"
+    source "Free Sailors' Haven"
+    destination "St Anne's Exchange"
+    reward 0
+    speaker "Sister Miriam"
+    speaker visit "Sister Miriam"
+    speaker complete "Sister Miriam"
+    to start
+        expression (docked and docked_port == "Free Sailors' Haven" and mission('The Last Patient') == 'done')
+    on accept
+        conversation
+            `You discover a small house overlooking an isolated bay.`
+            `Inside lives an elderly woman caring for several abandoned children.`
+            `It is Miriam.`
+            `Samuel struggles to speak upon seeing her.`
+            `She recognises him immediately.`
+            `‘Samuel? My goodness. Look how tall you have grown.’`
+            `No life should wait upon a ledger, a flag or a merchant's permission. The old infirmary's work deserves more than a stone inscription.`
+            choice
+                `Put the sick and displaced first, even when the voyage pays nothing.`
+                    set_flag "forgotten_grace_step_17_kind" true
+                    add_flag "forgotten_grace_compassion" 1
+                `Keep the refuge supplied and independent; good intentions cannot replace a sound plan.`
+                    set_flag "forgotten_grace_step_17_kind" false
+                    add_flag "forgotten_grace_practical" 1
+    on visit
+        conversation
+            `At St Anne's Exchange, the matter is placed before Sister Miriam. The people saved by Forgotten Grace have carried its work into other ports. They have not forgotten the place, or the hands that helped them.`
+            branch chosen
+                expression flag('forgotten_grace_step_17_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward St Anne's Exchange. The name to ask for is connected with A Life Worth Living; keep the papers dry and the testimony together.`
+            set_flag "forgotten_grace_step_17_complete" true
+            reward 60
+            log "Forgotten Grace: The House Above the Sea. The captain's account has been entered in the journal."

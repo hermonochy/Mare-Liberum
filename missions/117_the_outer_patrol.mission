@@ -6,7 +6,7 @@ mission "The Outer Patrol"
     destination "Stormhaven"
     reward 1180
     objective kills 2
-    battlefield "The Western Approaches" 1699 1008
+    battlefield "The Western Approaches" 11800 7100
     enemy "The Private Warrant"
     enemy "The Unmarked Cutter"
     speaker offer "Admiral Danforth"

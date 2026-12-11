@@ -1,0 +1,51 @@
+mission "The Truth of Hollow Harbour"
+    category "side"
+    name "The Truth of Hollow Harbour"
+    description "With the company's activities exposed, surviving inhabitants are finally able to reveal their story. The mystery was never supernatural. An entire town chose to abandon everything it owned rather than surrender innocent people to those pursuing them."
+    source "Puerto Cielo"
+    destination "Free Sailors' Haven"
+    reward 0
+    speaker "Harbourmaster's Journal"
+    speaker visit "Clara Vale"
+    speaker complete "Harbourmaster's Journal"
+    to start
+        expression (docked and docked_port == 'Puerto Cielo' and mission('The Last Pursuit') == 'done' and (flag('hollow_company_refused') == true))
+    on accept
+        conversation
+            `With the company's activities exposed, surviving inhabitants are finally able to reveal their story.`
+            `The mystery was never supernatural.`
+            `An entire town chose to abandon everything it owned rather than surrender innocent people to those pursuing them.`
+            `A town does not leave supper on the table without a reason. Find the reason before you let anyone call it a ghost story.`
+            choice
+                `Follow the evidence and protect those who are willing to speak.`
+                    set_flag "hollow_harbour_step_19_kind" true
+                    add_flag "hollow_harbour_compassion" 1
+                `Keep the findings close until you know who is listening at the keyhole.`
+                    set_flag "hollow_harbour_step_19_kind" false
+                    add_flag "hollow_harbour_practical" 1
+    on visit
+        conversation
+            `At Free Sailors' Haven, the matter is placed before Clara Vale. The pieces fit more closely now, but the truth is dangerous to the people who survived it. Move carefully and do not mistake silence for consent.`
+            branch chosen
+                expression flag('hollow_harbour_step_19_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Free Sailors' Haven. The name to ask for is connected with A Table Set Again; keep the papers dry and the testimony together.`
+            set_flag "hollow_harbour_step_19_complete" true
+            branch safe
+                expression flag('hollow_company_refused') == true
+            label bought
+                `The company has bought the official account. The survivors remain hidden, but the record of Hollow Harbour is still incomplete.`
+                reward 750
+            goto finale_end
+            label safe
+                `The truth is made public: the town chose to flee rather than surrender the people it sheltered. The empty supper was not a warning from the dead, but a message from the living.`
+                reward 480
+            goto finale_end
+            label finale_end
+            log "Hollow Harbour: The Truth of Hollow Harbour. The captain's account has been entered in the journal."

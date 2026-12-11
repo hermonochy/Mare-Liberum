@@ -6,7 +6,7 @@ mission "A Governor's Safe Conduct"
     destination "Havana"
     reward 860
     objective kills 2
-    battlefield "The Governor's Road" 542 3255
+    battlefield "The Governor's Road" 2900 1850
     enemy_faction "Merchant League"
     enemy "The Governor's Cutter"
     enemy "The Private Warrant"

@@ -6,7 +6,7 @@ mission "The King's Last Squadron"
     destination "Havana"
     reward 1360
     objective kills 1
-    battlefield "The Governor's Road" 542 3255
+    battlefield "The Governor's Road" 2900 1850
     enemy_faction "Merchant League"
     enemy "The Company Dispatch Cutter"
     speaker offer "Admiral Danforth"

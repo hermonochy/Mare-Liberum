@@ -1,0 +1,41 @@
+mission "The Child Who Escaped"
+    category "side"
+    name "The Child Who Escaped"
+    description "Following records of refugees, you encounter Abigail, now an adult living in poverty. She remembers the destruction of Mercy's End and believes her younger sister, Hannah, died during the attack. However, your discoveries suggest that several inhabitants were taken aboard the attacking vessels."
+    source "Port Royal"
+    destination "San Telmo"
+    reward 0
+    speaker "Abigail"
+    speaker visit "Port Registrar"
+    speaker complete "Abigail"
+    to start
+        expression (docked and docked_port == 'Port Royal' and mission('The Broken Inscription') == 'done')
+    on accept
+        conversation
+            `Following records of refugees, you encounter Abigail, now an adult living in poverty.`
+            `She remembers the destruction of Mercy's End and believes her younger sister, Hannah, died during the attack.`
+            `However, your discoveries suggest that several inhabitants were taken aboard the attacking vessels.`
+            `Kindness is not weakness, and justice is not the same thing as revenge. The people who suffered here deserve both truth and a choice.`
+            choice
+                `Stand beside the wronged, even if the powerful take offence.`
+                    set_flag "mercy_s_end_step_2_kind" true
+                    add_flag "mercy_s_end_compassion" 1
+                `Seek a safe settlement first; the living cannot be helped from the bottom of the sea.`
+                    set_flag "mercy_s_end_step_2_kind" false
+                    add_flag "mercy_s_end_practical" 1
+    on visit
+        conversation
+            `At San Telmo, the matter is placed before Port Registrar. The survivors do not ask you to hate in their name. They ask that their names, and what was done to them, not be buried again.`
+            branch chosen
+                expression flag('mercy_s_end_step_2_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward San Telmo. The name to ask for is connected with Names Without Graves; keep the papers dry and the testimony together.`
+            set_flag "mercy_s_end_step_2_complete" true
+            reward 75
+            log "Mercy's End: The Child Who Escaped. The captain's account has been entered in the journal."

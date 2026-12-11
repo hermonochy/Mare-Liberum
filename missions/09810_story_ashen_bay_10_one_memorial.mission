@@ -1,0 +1,57 @@
+mission "One Memorial"
+    category "side"
+    name "One Memorial"
+    description "If you pursued the truth, survivors erect a new memorial at Ashen Bay. It bears no flags. Only the names of those who died. One former soldier remarks: ‘We spent our youth learning to hate one another. I suppose we might spend what remains of our lives doing something more useful.’"
+    source "Port Royal"
+    destination "Ashen Bay"
+    reward 0
+    speaker "Former Soldier"
+    speaker visit "Former Soldier"
+    speaker complete "Former Soldier"
+    to start
+        expression (docked and docked_port == 'Port Royal' and mission('A History Worth Remembering') == 'done')
+    on accept
+        conversation
+            `If you pursued the truth, survivors erect a new memorial at Ashen Bay.`
+            `It bears no flags.`
+            `Only the names of those who died.`
+            `One former soldier remarks:`
+            `‘We spent our youth learning to hate one another. I suppose we might spend what remains of our lives doing something more useful.’`
+            `Two flags have spent years arguing over whose fault this was. The people who lost their homes are still waiting for somebody to tell the truth.`
+            choice
+                `Record both sides faithfully, however awkward the evidence becomes.`
+                    set_flag "ashen_bay_step_10_kind" true
+                    add_flag "ashen_bay_compassion" 1
+                `Publish only what can be proved beyond dispute, and keep the rest sealed.`
+                    set_flag "ashen_bay_step_10_kind" false
+                    add_flag "ashen_bay_practical" 1
+    on visit
+        conversation
+            `At Ashen Bay, the matter is placed before Former Soldier. The testimony is beginning to agree where the official histories disagree. That is precisely why certain officers would rather it remained private.`
+            branch chosen
+                expression flag('ashen_bay_step_10_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The account of Ashen Bay is brought to its proper conclusion. Those who remain can now decide what should be remembered, and what should be built from the ruins.`
+            set_flag "ashen_bay_step_10_complete" true
+            branch fulltruth
+                expression flag('ashen_truth_both') == true
+            label partial
+                `The new memorial records the names that could be proved. Some political offices remain silent, but the families have a place to stand without choosing a flag.`
+                reward 180
+            goto finale_end
+            label fulltruth
+                `The memorial bears no flags, only the names of those who died. The two former soldiers stand together while the last name is cut into the stone.`
+                reward 420
+                set_flag "ashen_bay_memorial_raised" true
+            goto finale_end
+            label finale_end
+            set_flag "ashen_bay_memorial_raised" true
+            grant_item "The Unbannered Roll" "A memorial roll bearing the names of Ashen Bay's dead without regard to nationality."
+            adjust_relation "Independent" 4
+            log "Ashen Bay: One Memorial. The captain's account has been entered in the journal."

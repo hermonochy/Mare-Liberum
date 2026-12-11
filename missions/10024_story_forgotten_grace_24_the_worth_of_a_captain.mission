@@ -1,0 +1,59 @@
+mission "The Worth of a Captain"
+    category "side"
+    name "The Worth of a Captain"
+    description "The restored infirmary opens its doors. People from across the Caribbean gather to celebrate. Among them are individuals you encountered throughout the storyline, including former prisoners, rescued children and sailors from opposing nations. Miriam approaches you. ‘I have met admirals who commanded a hundred ships, merchants who possessed more gold than they could spend, and governors who believed themselves the masters of entire islands. Yet I have seldom met anyone whose arrival brought so much hope.’ If you repeatedly chose kindness over personal gain, she presents you with a simple wooden pendant. ‘It is worth almost nothing, Captain. I suspect that is precisely why you will understand its value.’ You depart as the infirmary's doors open to another group of travellers. Above the entrance, the original inscription has been restored."
+    source "Saint Brigid"
+    destination "Forgotten Grace"
+    reward 0
+    speaker "Sister Miriam"
+    speaker visit "Sister Miriam"
+    speaker complete "Sister Miriam"
+    to start
+        expression (docked and docked_port == 'Saint Brigid' and mission('Forgotten No Longer') == 'done' and (flag('forgotten_grace_company_refused') == true))
+    on accept
+        conversation
+            `The restored infirmary opens its doors.`
+            `People from across the Caribbean gather to celebrate.`
+            `Among them are individuals you encountered throughout the storyline, including former prisoners, rescued children and sailors from opposing nations.`
+            `Miriam approaches you.`
+            `‘I have met admirals who commanded a hundred ships, merchants who possessed more gold than they could spend, and governors who believed themselves the masters of entire islands. Yet I have seldom met anyone whose arrival brought so much hope.’`
+            `No life should wait upon a ledger, a flag or a merchant's permission. The old infirmary's work deserves more than a stone inscription.`
+            choice
+                `Put the sick and displaced first, even when the voyage pays nothing.`
+                    set_flag "forgotten_grace_step_24_kind" true
+                    add_flag "forgotten_grace_compassion" 1
+                `Keep the refuge supplied and independent; good intentions cannot replace a sound plan.`
+                    set_flag "forgotten_grace_step_24_kind" false
+                    add_flag "forgotten_grace_practical" 1
+    on visit
+        conversation
+            `If you repeatedly chose kindness over personal gain, she presents you with a simple wooden pendant.`
+            `‘It is worth almost nothing, Captain. I suspect that is precisely why you will understand its value.’`
+            `You depart as the infirmary's doors open to another group of travellers.`
+            `Above the entrance, the original inscription has been restored.`
+            `At Forgotten Grace, the matter is placed before Sister Miriam. The people saved by Forgotten Grace have carried its work into other ports. They have not forgotten the place, or the hands that helped them.`
+            branch chosen
+                expression flag('forgotten_grace_step_24_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The account of Forgotten Grace is brought to its proper conclusion. Those who remain can now decide what should be remembered, and what should be built from the ruins.`
+            set_flag "forgotten_grace_step_24_complete" true
+            branch generous
+                expression flag('forgotten_grace_compassion') >= 5
+            label practical
+                `Miriam thanks you for making the infirmary possible. She does not weigh your choices aloud; she simply asks that you remember the doors must remain open after the celebration ends.`
+            goto finale_end
+            label generous
+                `Miriam places a plain wooden pendant in your palm. 'It is worth almost nothing, Captain. I suspect that is precisely why you will understand its value.'`
+                grant_item "Miriam's Wooden Pendant" "A plain wooden pendant Sister Miriam gives to captains who value lives above their price."
+            goto finale_end
+            label finale_end
+            set_flag "forgotten_grace_infirmary_open" true
+            set_port_faction "Forgotten Grace" "Independent"
+            adjust_relation "Independent" 5
+            log "Forgotten Grace: The Worth of a Captain. The captain's account has been entered in the journal."

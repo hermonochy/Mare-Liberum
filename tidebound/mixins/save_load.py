@@ -5,6 +5,7 @@ from datetime import datetime
 from pathlib import Path
 
 from ..common import *
+from ..port_services import DERELICT_FACTION, is_derelict_name
 
 
 class SaveLoadMixin:
@@ -118,7 +119,6 @@ class SaveLoadMixin:
         timestamp = datetime.now().astimezone().isoformat(timespec="seconds")
         data = {
             "format": SAVE_FORMAT_IDENTIFIER,
-            "world_layout_version": int(WORLD_LAYOUT_TRANSFORM["version"]),
             "description": "Human-readable Mare Liberum voyage record.",
             "saved_at": timestamp,
             "captain": {
@@ -240,72 +240,11 @@ class SaveLoadMixin:
             self.toast_message(f"Voyage saved as '{safe_name}' at {port.name}.", 4.5)
         return path
 
-    def migrate_saved_world_layout(self, data):
-        current_version = int(WORLD_LAYOUT_TRANSFORM["version"])
-        saved_version = int(data.get("world_layout_version", 1))
-        if saved_version >= current_version:
-            return
-        old_width = float(WORLD_LAYOUT_TRANSFORM["previous_design_width"]) * WORLD_SCALE
-        old_height = float(WORLD_LAYOUT_TRANSFORM["previous_design_height"]) * WORLD_SCALE
-        new_width = float(MAP_DESIGN_WIDTH) * WORLD_SCALE
-        new_height = float(MAP_DESIGN_HEIGHT) * WORLD_SCALE
-        factor_x = float(WORLD_LAYOUT_TRANSFORM["spread_factor_x"])
-        factor_y = float(WORLD_LAYOUT_TRANSFORM["spread_factor_y"])
-
-        def shift_point(entry, x_key="x", y_key="y"):
-            if not isinstance(entry, dict):
-                return
-            try:
-                x = float(entry[x_key])
-                y = float(entry[y_key])
-            except (KeyError, TypeError, ValueError):
-                return
-            entry[x_key] = new_width * 0.5 + (x - old_width * 0.5) * factor_x
-            entry[y_key] = new_height * 0.5 + (y - old_height * 0.5) * factor_y
-
-        def shift_velocity(entry):
-            if not isinstance(entry, dict):
-                return
-            for key, factor in (("vx", factor_x), ("vy", factor_y)):
-                try:
-                    entry[key] = float(entry.get(key, 0.0)) * factor
-                except (TypeError, ValueError):
-                    pass
-
-        for collection_name in ("pirate_ships", "other_ships", "fleet"):
-            for entry in data.get(collection_name, []):
-                shift_point(entry)
-                shift_velocity(entry)
-                if "anchor_x" in entry and "anchor_y" in entry:
-                    shift_point(entry, "anchor_x", "anchor_y")
-                for waypoint in entry.get("route_plan", []):
-                    shift_point(waypoint)
-
-        world = data.get("world", {})
-        for piece in world.get("floating_debris", []):
-            shift_point(piece)
-            shift_velocity(piece)
-        for island in world.get("dynamic_islands", []):
-            polygon = island.get("polygon", []) if isinstance(island, dict) else []
-            for point in polygon:
-                if isinstance(point, list) and len(point) >= 2:
-                    point[0] = new_width * 0.5 + (float(point[0]) - old_width * 0.5) * factor_x
-                    point[1] = new_height * 0.5 + (float(point[1]) - old_height * 0.5) * factor_y
-
-        day_work = data.get("day_work", {})
-        for job in day_work.get("active_jobs", []):
-            shift_point(job, "target_x", "target_y")
-        for jobs in day_work.get("port_boards", {}).values():
-            for job in jobs:
-                shift_point(job, "target_x", "target_y")
-        data["world_layout_version"] = current_version
-
     def load_game_file(self, path):
         path = Path(path)
         data = json.loads(path.read_text(encoding="utf-8"))
         if not isinstance(data, dict) or data.get("format") != SAVE_FORMAT_IDENTIFIER:
             raise ValueError("This file is not a Mare Liberum voyage save.")
-        self.migrate_saved_world_layout(data)
         required_sections = (
             "captain", "ship", "last_berth", "story", "treasure", "shipwrecks",
             "fleet", "pirate_ships", "other_ships", "trade", "day_work", "world",
@@ -398,7 +337,9 @@ class SaveLoadMixin:
         self.mission_wind_override = world.get("mission_wind_override")
         for port_name, faction in world.get("port_factions", {}).items():
             if port_name in self.ports_by_name:
-                self.ports_by_name[port_name].faction = str(faction)
+                port = self.ports_by_name[port_name]
+                port.faction = DERELICT_FACTION if is_derelict_name(port.name) else str(faction)
+                port.refresh_service_profile()
         self.mission_result_timer = 0.0
         self.mission_result_open = False
         if hasattr(self, "restore_mission_event_state"):
@@ -584,7 +525,9 @@ class SaveLoadMixin:
         self.commander_fleets = dict(world["commander_fleets"])
         saved_diplomacy = world["diplomacy"]
         self.faction_relations = {
-            faction: self.clamp_relation(saved_diplomacy["faction_relations"][faction])
+            faction: self.clamp_relation(saved_diplomacy.get("faction_relations", {}).get(
+                faction, FACTION_SETTINGS["INITIAL_RELATIONS"].get(faction, 0)
+            ))
             for faction in FACTION_NAMES
         }
         self.commander_relations = {

@@ -6,7 +6,7 @@ mission "No Flag at the Quay"
     destination "Port de Lune"
     reward 1240
     objective kills 2
-    battlefield "The Outer Roadstead" 17077.2 10036.3
+    battlefield "The Outer Roadstead" 11867.1 7066.4
     enemy "The Black Pennants"
     enemy "The Quay Sloop"
     speaker offer "Doctor Inez Salvatierra"

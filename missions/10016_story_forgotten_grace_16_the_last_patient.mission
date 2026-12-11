@@ -1,0 +1,41 @@
+mission "The Last Patient"
+    category "side"
+    name "The Last Patient"
+    description "An elderly former prisoner remembers Miriam treating inmates despite being imprisoned herself. He reveals that she was eventually released after saving the life of an officer's child. Her final known destination was a remote island."
+    source "King's Sounding"
+    destination "Free Sailors' Haven"
+    reward 0
+    speaker "Former Prisoner"
+    speaker visit "Sister Miriam"
+    speaker complete "Former Prisoner"
+    to start
+        expression (docked and docked_port == "King's Sounding" and mission("The Prisoner's Name") == 'done')
+    on accept
+        conversation
+            `An elderly former prisoner remembers Miriam treating inmates despite being imprisoned herself.`
+            `He reveals that she was eventually released after saving the life of an officer's child.`
+            `Her final known destination was a remote island.`
+            `No life should wait upon a ledger, a flag or a merchant's permission. The old infirmary's work deserves more than a stone inscription.`
+            choice
+                `Put the sick and displaced first, even when the voyage pays nothing.`
+                    set_flag "forgotten_grace_step_16_kind" true
+                    add_flag "forgotten_grace_compassion" 1
+                `Keep the refuge supplied and independent; good intentions cannot replace a sound plan.`
+                    set_flag "forgotten_grace_step_16_kind" false
+                    add_flag "forgotten_grace_practical" 1
+    on visit
+        conversation
+            `At Free Sailors' Haven, the matter is placed before Sister Miriam. The people saved by Forgotten Grace have carried its work into other ports. They have not forgotten the place, or the hands that helped them.`
+            branch chosen
+                expression flag('forgotten_grace_step_16_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Free Sailors' Haven. The name to ask for is connected with The House Above the Sea; keep the papers dry and the testimony together.`
+            set_flag "forgotten_grace_step_16_complete" true
+            reward 45
+            log "Forgotten Grace: The Last Patient. The captain's account has been entered in the journal."

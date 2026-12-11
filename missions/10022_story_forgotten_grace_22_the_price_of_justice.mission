@@ -1,0 +1,54 @@
+mission "The Price of Justice"
+    category "side"
+    name "The Price of Justice"
+    description "The company's leadership offers you an extraordinary fortune to abandon the investigation. Accepting brings wealth but leaves the responsible individuals largely unpunished. Refusing allows the surviving witnesses to present their evidence. Miriam asks that innocent employees and their families not be harmed in the pursuit of justice."
+    source "Free Sailors' Haven"
+    destination "Port de Lune"
+    reward 0
+    speaker "Company Factor"
+    speaker visit "Samuel"
+    speaker complete "Company Factor"
+    to start
+        expression (docked and docked_port == "Free Sailors' Haven" and mission('The Fleet of Mercy') == 'done')
+    on accept
+        conversation
+            `The company's leadership offers you an extraordinary fortune to abandon the investigation.`
+            `Accepting brings wealth but leaves the responsible individuals largely unpunished.`
+            `Refusing allows the surviving witnesses to present their evidence.`
+            `Miriam asks that innocent employees and their families not be harmed in the pursuit of justice.`
+            `No life should wait upon a ledger, a flag or a merchant's permission. The old infirmary's work deserves more than a stone inscription.`
+            choice
+                `Refuse the fortune and let the witnesses speak.`
+                    set_flag "forgotten_grace_step_22_kind" true
+                    set_flag "forgotten_grace_company_refused" true
+                    adjust_relation "Merchant League" -4
+                `Accept the money. Miriam's community will be safe, but the guilty will escape judgement.`
+                    set_flag "forgotten_grace_step_22_kind" false
+                    set_flag "forgotten_grace_company_accepted" true
+                    adjust_relation "Merchant League" 4
+    on visit
+        conversation
+            `At Port de Lune, the matter is placed before Samuel. The people saved by Forgotten Grace have carried its work into other ports. They have not forgotten the place, or the hands that helped them.`
+            branch chosen
+                expression flag('forgotten_grace_step_22_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Port de Lune. The name to ask for is connected with Forgotten No Longer; keep the papers dry and the testimony together.`
+            set_flag "forgotten_grace_step_22_complete" true
+            branch refused
+                expression flag('forgotten_grace_company_refused') == true
+            label accepted
+                `The company's fortune is paid. Miriam's community is protected for the present, but the leaders who arranged the attack remain beyond the reach of judgement.`
+                reward 1400
+            goto finale_end
+            label refused
+                `The witnesses keep their papers and their voices. The company has offered more gold than most captains will see in a lifetime, but Miriam asks only that the innocent not be made to pay for the guilty.`
+                reward 160
+            goto finale_end
+            label finale_end
+            log "Forgotten Grace: The Price of Justice. The captain's account has been entered in the journal."

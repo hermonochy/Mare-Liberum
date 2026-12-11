@@ -9,7 +9,7 @@ mission "The Black Fleet Rises"
     support_ship "Bonny's Resolve" "Corvette"
     support_ship "The Fortune" "Brig"
     support_ship "The Sea Flower" "Brigantine"
-    battlefield "The Windward Cays" 11205 3515
+    battlefield "The Windward Cays" 7350 2050
     enemy "The Ragged Crown"
     enemy "The Salt Widow"
     enemy "The Crimson Gull"

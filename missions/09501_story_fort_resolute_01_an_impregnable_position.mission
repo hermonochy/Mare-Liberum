@@ -1,0 +1,41 @@
+mission "An Impregnable Position"
+    category "side"
+    name "An Impregnable Position"
+    description "You discover an enormous fortress overlooking an almost entirely unused stretch of ocean. Its records describe decades of military preparations against an invasion that never occurred. The garrison's greatest recorded emergency involved a goat entering the ammunition store."
+    source "Fort Resolute"
+    destination "Redoubt"
+    reward 0
+    speaker "Ship's Log"
+    speaker visit "Major Barnaby Pike"
+    speaker complete "Ship's Log"
+    to start
+        expression (docked and docked_port == 'Fort Resolute')
+    on accept
+        conversation
+            `You discover an enormous fortress overlooking an almost entirely unused stretch of ocean.`
+            `Its records describe decades of military preparations against an invasion that never occurred.`
+            `The garrison's greatest recorded emergency involved a goat entering the ammunition store.`
+            `The Crown spent a fortune preparing for an enemy who never came. I hope the inventory is better guarded than the passage was useful.`
+            choice
+                `Read every order and inventory before returning Crown property.`
+                    set_flag "fort_resolute_step_1_kind" true
+                    add_flag "fort_resolute_compassion" 1
+                `Let the retired officer settle his own paperwork; you have a ship to provision.`
+                    set_flag "fort_resolute_step_1_kind" false
+                    add_flag "fort_resolute_practical" 1
+    on visit
+        conversation
+            `At Redoubt, the matter is placed before Major Barnaby Pike. The fort is still formidable. Its paperwork may be the only thing here that has ever successfully besieged a man.`
+            branch chosen
+                expression flag('fort_resolute_step_1_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Redoubt. The name to ask for is connected with The Forgotten Inventory; keep the papers dry and the testimony together.`
+            set_flag "fort_resolute_step_1_complete" true
+            reward 60
+            log "Fort Resolute: An Impregnable Position. The captain's account has been entered in the journal."

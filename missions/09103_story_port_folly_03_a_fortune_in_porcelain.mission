@@ -1,0 +1,47 @@
+mission "A Fortune in Porcelain"
+    category "side"
+    name "A Fortune in Porcelain"
+    description "Returning to Port Folly, you discover that the supposedly valuable cargo consists largely of extravagant porcelain, marble statues and several hundred ornamental chamber pots bearing Pemberton's family crest. A competing salvage crew arrives, convinced that the warehouses contain gold. You may fight them, negotiate a division of the cargo or allow them to discover the disappointing truth themselves."
+    source "Port Folly"
+    destination "Port de Lune"
+    reward 0
+    speaker "Salvage Master Tom Pike"
+    speaker visit "Augustus Bell"
+    speaker complete "Salvage Master Tom Pike"
+    to start
+        expression (docked and docked_port == 'Port Folly' and mission('The Last Investor') == 'done')
+    on accept
+        conversation
+            `Returning to Port Folly, you discover that the supposedly valuable cargo consists largely of extravagant porcelain, marble statues and several hundred ornamental chamber pots bearing Pemberton's family crest.`
+            `A competing salvage crew arrives, convinced that the warehouses contain gold.`
+            `You may fight them, negotiate a division of the cargo or allow them to discover the disappointing truth themselves.`
+            `Sir Reginald could afford anything except sound advice. I should like to see what his money has left behind.`
+            spawn_fleet "Pemberton Salvage Crew" "Captain Huxley" 1 2 3 0.48 850 Schooner Brig attitude=hostile faction=Independent behavior=standard temporary=900
+            choice
+                `Drive the rival crew off and secure the whole cargo.`
+                    set_flag "port_folly_step_3_kind" true
+                    set_flag "port_folly_cargo_fought" true
+                    add_flag "port_folly_practical" 1
+                `Negotiate a division before anyone breaks a crate.`
+                    set_flag "port_folly_step_3_kind" false
+                    set_flag "port_folly_cargo_shared" true
+                    add_flag "port_folly_compassion" 1
+                `Stand aside and let them discover what is actually in the warehouses.`
+                    set_flag "port_folly_step_3_kind" false
+                    set_flag "port_folly_cargo_truth" true
+    on visit
+        conversation
+            `At Port de Lune, the matter is placed before Augustus Bell. The figures are now plain enough to read, though not one of them improves the late Sir Reginald's reputation.`
+            branch chosen
+                expression flag('port_folly_step_3_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Port de Lune. The name to ask for is connected with The Finest Chamber Pots in the Caribbean; keep the papers dry and the testimony together.`
+            set_flag "port_folly_step_3_complete" true
+            reward 90
+            log "Port Folly: A Fortune in Porcelain. The captain's account has been entered in the journal."

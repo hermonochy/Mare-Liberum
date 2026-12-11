@@ -1,0 +1,41 @@
+mission "The Unfortunate Geologist"
+    category "side"
+    name "The Unfortunate Geologist"
+    description "You track down an elderly surveyor who repeatedly warned investors that the supposed gold deposits were worthless. Nobody listened. However, he recalls discovering an unusual cave that the prospectors ignored because it contained no gold."
+    source "San Aurelio"
+    destination "Golden Promise"
+    reward 0
+    speaker "Surveyor Elias Finch"
+    speaker visit "Ship's Log"
+    speaker complete "Surveyor Elias Finch"
+    to start
+        expression (docked and docked_port == 'San Aurelio' and mission('The Town Built on Gold') == 'done')
+    on accept
+        conversation
+            `You track down an elderly surveyor who repeatedly warned investors that the supposed gold deposits were worthless.`
+            `Nobody listened.`
+            `However, he recalls discovering an unusual cave that the prospectors ignored because it contained no gold.`
+            `They promised a mountain of gold and left a mountain of invoices. There may be a fortune here yet, though I would not wager the ship on the advertisements.`
+            choice
+                `Test the ground and honour the surveyor's evidence.`
+                    set_flag "golden_promise_step_2_kind" true
+                    add_flag "golden_promise_compassion" 1
+                `Keep an open mind; a disappointed crowd may have overlooked something valuable.`
+                    set_flag "golden_promise_step_2_kind" false
+                    add_flag "golden_promise_practical" 1
+    on visit
+        conversation
+            `At Golden Promise, the matter is placed before Ship's Log. The island has at last yielded something worth the journey, though it has still not yielded a single ounce of the gold advertised.`
+            branch chosen
+                expression flag('golden_promise_step_2_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Golden Promise. The name to ask for is connected with The Worthless Cave; keep the papers dry and the testimony together.`
+            set_flag "golden_promise_step_2_complete" true
+            reward 75
+            log "Golden Promise: The Unfortunate Geologist. The captain's account has been entered in the journal."

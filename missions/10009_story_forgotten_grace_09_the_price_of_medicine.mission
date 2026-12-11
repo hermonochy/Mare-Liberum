@@ -1,0 +1,42 @@
+mission "The Price of Medicine"
+    category "side"
+    name "The Price of Medicine"
+    description "You discover a merchant company exploiting shortages of medical supplies. Its leaders offer profitable contracts in exchange for cooperation. You may accept, refuse or begin transporting supplies independently."
+    source "Redoubt"
+    destination "St Anne's Exchange"
+    reward 0
+    speaker "Company Factor"
+    speaker visit "Samuel"
+    speaker complete "Company Factor"
+    to start
+        expression (docked and docked_port == 'Redoubt' and mission('A Physician Without a Licence') == 'done')
+    on accept
+        conversation
+            `You discover a merchant company exploiting shortages of medical supplies.`
+            `Its leaders offer profitable contracts in exchange for cooperation.`
+            `You may accept, refuse or begin transporting supplies independently.`
+            `No life should wait upon a ledger, a flag or a merchant's permission. The old infirmary's work deserves more than a stone inscription.`
+            choice
+                `Refuse the company's terms and transport medicine independently.`
+                    set_flag "forgotten_grace_step_9_kind" true
+                    set_flag "forgotten_grace_independent_supply" true
+                    add_flag "forgotten_grace_compassion" 1
+                `Accept a limited contract, but insist that the sick receive supplies first.`
+                    set_flag "forgotten_grace_step_9_kind" false
+                    set_flag "forgotten_grace_limited_contract" true
+    on visit
+        conversation
+            `At St Anne's Exchange, the matter is placed before Samuel. The people saved by Forgotten Grace have carried its work into other ports. They have not forgotten the place, or the hands that helped them.`
+            branch chosen
+                expression flag('forgotten_grace_step_9_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward St Anne's Exchange. The name to ask for is connected with The Harbour of the Sick; keep the papers dry and the testimony together.`
+            set_flag "forgotten_grace_step_9_complete" true
+            reward 60
+            log "Forgotten Grace: The Price of Medicine. The captain's account has been entered in the journal."

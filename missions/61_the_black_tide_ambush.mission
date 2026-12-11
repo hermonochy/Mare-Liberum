@@ -11,7 +11,7 @@ mission "The Black Tide Ambush"
         has "Three Flags at Dusk: done"
         expression since_mission('three_flags_at_dusk') >= 120
     objective kills 2
-    battlefield "The Black Tide" 1517 8
+    battlefield "The Black Tide" 10400 5500
     enemy "Voss's Vanguard"
     enemy "Voss's Second"
     on offer

@@ -6,7 +6,7 @@ mission "A Powder Keg's Price"
     destination "Crown's Fall"
     reward 1120
     objective kills 2
-    battlefield "Sugarhook Roads" 22165.2 2732.5
+    battlefield "Sugarhook Roads" 15780.9 1448.1
     enemy_faction "Merchant League"
     enemy "The Powder Broker"
     enemy "The Company Launch"

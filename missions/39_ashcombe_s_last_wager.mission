@@ -6,7 +6,7 @@ mission "Ashcombe's Last Wager"
     lead "Anne Bonny passes you a folded note from Port Azure. “A former Company purser has come ashore there and asked for protection. He says he knows where Ashcombe keeps his last reserve. I will meet you at the harbour and hear him out. No need to run blind into danger; speak with him when you reach the harbour.”"
     reward 1650
     objective kills 6
-    battlefield "The Governor's Road" 542 3255
+    battlefield "The Governor's Road" 2900 1850
     enemy "The Governor's Road Guard 1"
     enemy "The Governor's Road Guard 2"
     enemy "The Governor's Road Guard 3"

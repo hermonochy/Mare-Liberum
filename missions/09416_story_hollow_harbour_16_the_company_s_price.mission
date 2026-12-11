@@ -1,0 +1,58 @@
+mission "The Company's Price"
+    category "side"
+    name "The Company's Price"
+    description "The company's leadership offers you a fortune to surrender the recovered documents. They also threaten to reveal the location of the hidden survivor settlement. You can accept, refuse or attempt to deceive them."
+    source "Port Royal"
+    destination "St Anne's Exchange"
+    reward 0
+    speaker "Company Factor"
+    speaker visit "Clara Vale"
+    speaker complete "Company Factor"
+    to start
+        expression (docked and docked_port == 'Port Royal' and mission('The Prison Ship') == 'done')
+    on accept
+        conversation
+            `The company's leadership offers you a fortune to surrender the recovered documents.`
+            `They also threaten to reveal the location of the hidden survivor settlement.`
+            `You can accept, refuse or attempt to deceive them.`
+            `A town does not leave supper on the table without a reason. Find the reason before you let anyone call it a ghost story.`
+            choice
+                `Accept the company's fortune and abandon the investigation.`
+                    set_flag "hollow_harbour_step_16_kind" true
+                    set_flag "hollow_company_accepted" true
+                    adjust_relation "Merchant League" 4
+                `Refuse and keep the evidence. The hidden settlement must be protected.`
+                    set_flag "hollow_harbour_step_16_kind" false
+                    set_flag "hollow_company_refused" true
+                    adjust_relation "Merchant League" -4
+                    add_flag "hollow_compassion" 1
+                `Pretend to accept while arranging for the documents to be sent elsewhere.`
+                    set_flag "hollow_harbour_step_16_kind" false
+                    set_flag "hollow_company_deceived" true
+                    set_flag "hollow_company_refused" true
+    on visit
+        conversation
+            `At St Anne's Exchange, the matter is placed before Clara Vale. The pieces fit more closely now, but the truth is dangerous to the people who survived it. Move carefully and do not mistake silence for consent.`
+            branch chosen
+                expression flag('hollow_harbour_step_16_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward St Anne's Exchange. The name to ask for is connected with Witnesses Across the Caribbean; keep the papers dry and the testimony together.`
+            set_flag "hollow_harbour_step_16_complete" true
+            branch refused
+                expression flag('hollow_company_refused') == true
+            label accepted
+                `The company's money is paid. Clara's father is free, and the hidden settlement remains undiscovered, but the men who built the system have escaped public judgement.`
+                reward 1100
+            goto finale_end
+            label refused
+                `The company has failed to purchase your silence. Its threats remain real, but the documents have been copied and the hidden families are no longer alone.`
+                reward 120
+            goto finale_end
+            label finale_end
+            log "Hollow Harbour: The Company's Price. The captain's account has been entered in the journal."

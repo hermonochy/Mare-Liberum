@@ -1,0 +1,62 @@
+mission "The Finest Chamber Pots in the Caribbean"
+    category "side"
+    name "The Finest Chamber Pots in the Caribbean"
+    description "You must find a buyer for the recovered goods. A wealthy collector becomes interested in the porcelain, while several tavern owners offer to purchase the statues for considerably less than their original cost. You can maximise their own profit or honour the agreement with Bell. If treated generously, Bell is finally able to retire. ‘Thirty years of financial ruin, and what saves me? Chamber pots. I suppose there is a certain poetry to it.’"
+    source "Port de Lune"
+    destination "St Anne's Exchange"
+    reward 0
+    speaker "Augustus Bell"
+    speaker visit "Augustus Bell"
+    speaker complete "Augustus Bell"
+    to start
+        expression (docked and docked_port == 'Port de Lune' and mission('A Fortune in Porcelain') == 'done')
+    on accept
+        conversation
+            `You must find a buyer for the recovered goods.`
+            `A wealthy collector becomes interested in the porcelain, while several tavern owners offer to purchase the statues for considerably less than their original cost.`
+            `You can maximise their own profit or honour the agreement with Bell.`
+            `If treated generously, Bell is finally able to retire.`
+            `‘Thirty years of financial ruin, and what saves me? Chamber pots. I suppose there is a certain poetry to it.’`
+            `Sir Reginald could afford anything except sound advice. I should like to see what his money has left behind.`
+            choice
+                `Insist that every claim be checked against the ledger before spending a coin.`
+                    set_flag "port_folly_step_4_kind" true
+                    add_flag "port_folly_compassion" 1
+                `Take the risk; a fool's fortune may yet make a sensible captain rich.`
+                    set_flag "port_folly_step_4_kind" false
+                    add_flag "port_folly_practical" 1
+    on visit
+        conversation
+            `At St Anne's Exchange, the matter is placed before Augustus Bell. The figures are now plain enough to read, though not one of them improves the late Sir Reginald's reputation.`
+            branch chosen
+                expression flag('port_folly_step_4_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The account of Port Folly is brought to its proper conclusion. Those who remain can now decide what should be remembered, and what should be built from the ruins.`
+            set_flag "port_folly_step_4_complete" true
+            branch honour
+                expression flag('port_folly_cargo_shared') == true
+            branch truth
+                expression flag('port_folly_cargo_truth') == true
+            label kept
+                `The sale brings a handsome return, though Bell's name is absent from the account. You have made a tidy profit from an untidy man's legacy.`
+                reward 430
+            goto finale_end
+            label honour
+                `Bell receives his share at last. He studies the receipt for a long while, then laughs until the shopkeeper asks whether he is quite well.`
+                reward 260
+                adjust_relation "Merchant League" 2
+            goto finale_end
+            label truth
+                `The rival crew discovers the chamber pots before you have to lift a finger. Bell laughs so hard that he must sit down, and the collector still buys the porcelain at a fair price.`
+                reward 310
+            goto finale_end
+            label finale_end
+            grant_item "Pemberton Family Crest" "A gilt crest recovered from the governor's residence, mounted on a piece of cracked porcelain."
+            adjust_relation "Merchant League" 2
+            log "Port Folly: The Finest Chamber Pots in the Caribbean. The captain's account has been entered in the journal."

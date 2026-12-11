@@ -1,0 +1,56 @@
+mission "The Open Door"
+    category "side"
+    name "The Open Door"
+    description "If you supported rebuilding, Mercy's End gains a small inhabited refuge. Its residents offer free shelter to passing sailors, regardless of nationality. Abigail restores the original inscription. ‘They destroyed our houses, Captain. They took our families. But they could not take from us the kind of people we chose to be.’"
+    source "San Telmo"
+    destination "Mercy's End"
+    reward 0
+    speaker "Abigail"
+    speaker visit "Abigail"
+    speaker complete "Abigail"
+    to start
+        expression (docked and docked_port == 'San Telmo' and mission('A Place to Call Home') == 'done' and (flag('mercy_governor_refused') == true))
+    on accept
+        conversation
+            `If you supported rebuilding, Mercy's End gains a small inhabited refuge.`
+            `Its residents offer free shelter to passing sailors, regardless of nationality.`
+            `Abigail restores the original inscription.`
+            `‘They destroyed our houses, Captain. They took our families. But they could not take from us the kind of people we chose to be.’`
+            `Kindness is not weakness, and justice is not the same thing as revenge. The people who suffered here deserve both truth and a choice.`
+            choice
+                `Stand beside the wronged, even if the powerful take offence.`
+                    set_flag "mercy_s_end_step_16_kind" true
+                    add_flag "mercy_s_end_compassion" 1
+                `Seek a safe settlement first; the living cannot be helped from the bottom of the sea.`
+                    set_flag "mercy_s_end_step_16_kind" false
+                    add_flag "mercy_s_end_practical" 1
+    on visit
+        conversation
+            `At Mercy's End, the matter is placed before Abigail. The survivors do not ask you to hate in their name. They ask that their names, and what was done to them, not be buried again.`
+            branch chosen
+                expression flag('mercy_s_end_step_16_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The account of Mercy's End is brought to its proper conclusion. Those who remain can now decide what should be remembered, and what should be built from the ruins.`
+            set_flag "mercy_s_end_step_16_complete" true
+            branch rebuild
+                expression flag('mercy_rebuild_chosen') == true
+            label resettle
+                `The survivors choose homes elsewhere, carrying the inscription with them. Mercy's End remains a memorial, but the people who lived there are no longer bound to its ruins.`
+                reward 240
+            goto finale_end
+            label rebuild
+                `The first new roof is raised beside the old inscription. Mercy's End will not become the town it was, but its harbour is open again to anyone driven from home.`
+                set_port_faction "Mercy's End" "Independent"
+                set_flag "mercy_end_refuge_open" true
+                reward 300
+            goto finale_end
+            label finale_end
+            set_flag "mercy_end_story_resolved" true
+            adjust_relation "Independent" 4
+            log "Mercy's End: The Open Door. The captain's account has been entered in the journal."

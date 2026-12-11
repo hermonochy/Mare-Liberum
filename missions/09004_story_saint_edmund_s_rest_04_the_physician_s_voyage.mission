@@ -1,0 +1,42 @@
+mission "The Physician's Voyage"
+    category "side"
+    name "The Physician's Voyage"
+    description "The letter reveals that Eleanor's father departed aboard a medical vessel carrying the remaining survivors. You follow shipping records between several ports, eventually discovering that the vessel encountered a storm and sought refuge upon a remote island. A retired sailor remembers the physician aboard the ship. According to him, the physician remained behind to care for injured passengers while the vessel continued its journey."
+    source "Port Azure"
+    destination "San Telmo"
+    reward 0
+    speaker "Old Sailor Gideon Marsh"
+    speaker visit "Chapel Keeper Anne Bell"
+    speaker complete "Old Sailor Gideon Marsh"
+    to start
+        expression (docked and docked_port == 'Port Azure' and mission('Beneath the Floorboards') == 'done')
+    on accept
+        conversation
+            `The letter reveals that Eleanor's father departed aboard a medical vessel carrying the remaining survivors.`
+            `You follow shipping records between several ports, eventually discovering that the vessel encountered a storm and sought refuge upon a remote island.`
+            `A retired sailor remembers the physician aboard the ship.`
+            `According to him, the physician remained behind to care for injured passengers while the vessel continued its journey.`
+            `A name in a book is not a life, but it is a way to keep a life from being lost twice.`
+            choice
+                `Give the bereaved the full truth, even where it brings sorrow.`
+                    set_flag "saint_edmund_s_rest_step_4_kind" true
+                    add_flag "saint_edmund_s_rest_compassion" 1
+                `Keep the account measured; hope should not be built on promises you cannot prove.`
+                    set_flag "saint_edmund_s_rest_step_4_kind" false
+                    add_flag "saint_edmund_s_rest_practical" 1
+    on visit
+        conversation
+            `At San Telmo, the matter is placed before Chapel Keeper Anne Bell. The people who remain have carried this account longer than you have known of it. They ask that the dead be spoken of as neighbours, not numbers.`
+            branch chosen
+                expression flag('saint_edmund_s_rest_step_4_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward San Telmo. The name to ask for is connected with A Life Well Spent; keep the papers dry and the testimony together.`
+            set_flag "saint_edmund_s_rest_step_4_complete" true
+            reward 45
+            log "Saint Edmund's Rest: The Physician's Voyage. The captain's account has been entered in the journal."

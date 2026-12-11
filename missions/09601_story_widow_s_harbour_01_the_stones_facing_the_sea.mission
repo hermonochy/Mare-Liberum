@@ -1,0 +1,41 @@
+mission "The Stones Facing the Sea"
+    category "side"
+    name "The Stones Facing the Sea"
+    description "You discover memorial stones overlooking the ruined fishing harbour. One bears the names of a father and his two sons. A small wooden fishing boat lies stranded far inland, carried there by the hurricane."
+    source "Widow's Harbour"
+    destination "Port Royal"
+    reward 0
+    speaker "Ship's Log"
+    speaker visit "Margaret Hale"
+    speaker complete "Ship's Log"
+    to start
+        expression (docked and docked_port == "Widow's Harbour")
+    on accept
+        conversation
+            `You discover memorial stones overlooking the ruined fishing harbour.`
+            `One bears the names of a father and his two sons.`
+            `A small wooden fishing boat lies stranded far inland, carried there by the hurricane.`
+            `The sea takes without asking. When it gives something back, a family deserves time to decide what to do with the gift.`
+            choice
+                `Let the family learn the truth in their own time.`
+                    set_flag "widow_s_harbour_step_1_kind" true
+                    add_flag "widow_s_harbour_compassion" 1
+                `Tell them plainly; a hard truth is kinder than another year of uncertainty.`
+                    set_flag "widow_s_harbour_step_1_kind" false
+                    add_flag "widow_s_harbour_practical" 1
+    on visit
+        conversation
+            `At Port Royal, the matter is placed before Margaret Hale. There are griefs that cannot be repaired, but there may still be a place at the table for someone who has come home.`
+            branch chosen
+                expression flag('widow_s_harbour_step_1_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Port Royal. The name to ask for is connected with The Last Fisherman's Wife; keep the papers dry and the testimony together.`
+            set_flag "widow_s_harbour_step_1_complete" true
+            reward 60
+            log "Widow's Harbour: The Stones Facing the Sea. The captain's account has been entered in the journal."

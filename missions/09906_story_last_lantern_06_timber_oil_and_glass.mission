@@ -1,0 +1,42 @@
+mission "Timber, Oil and Glass"
+    category "side"
+    name "Timber, Oil and Glass"
+    description "You gather materials to restore the lighthouse. Elizabeth initially opposes the project, believing that her father's devotion to it cost him his life. After meeting the people he saved, she changes her mind."
+    source "St Anne's Exchange"
+    destination "Last Lantern"
+    reward 0
+    speaker "Elizabeth Reed"
+    speaker visit "Elizabeth Reed"
+    speaker complete "Elizabeth Reed"
+    to start
+        expression (docked and docked_port == "St Anne's Exchange" and mission('The People He Saved') == 'done')
+    on accept
+        conversation
+            `You gather materials to restore the lighthouse.`
+            `Elizabeth initially opposes the project, believing that her father's devotion to it cost him his life.`
+            `After meeting the people he saved, she changes her mind.`
+            `A lamp is a promise made to a sailor you may never meet. The keeper kept that promise long after the world stopped remembering his name.`
+            choice
+                `Supply the best materials and help restore the lantern properly.`
+                    set_flag "last_lantern_step_6_kind" true
+                    set_flag "last_lantern_restoration_funded" true
+                    add_flag "last_lantern_care" 1
+                `Find the cheapest safe materials and put local sailors in charge.`
+                    set_flag "last_lantern_step_6_kind" false
+                    set_flag "last_lantern_restoration_shared" true
+    on visit
+        conversation
+            `At Last Lantern, the matter is placed before Elizabeth Reed. The coast is still dangerous, but a light can turn a fatal approach into a safe harbour. Somebody once kept that light for you.`
+            branch chosen
+                expression flag('last_lantern_step_6_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Last Lantern. The name to ask for is connected with The Storm Returns; keep the papers dry and the testimony together.`
+            set_flag "last_lantern_step_6_complete" true
+            reward 75
+            log "Last Lantern: Timber, Oil and Glass. The captain's account has been entered in the journal."

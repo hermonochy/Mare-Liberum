@@ -1,0 +1,48 @@
+mission "Forgotten No Longer"
+    category "side"
+    name "Forgotten No Longer"
+    description "You are offered an opportunity to help restore Forgotten Grace. Former patients contribute money, labour and supplies. Samuel establishes a new infirmary. You can contribute a substantial portion of their wealth, provide supplies or simply offer transport."
+    source "Port de Lune"
+    destination "Saint Brigid"
+    reward 0
+    speaker "Samuel"
+    speaker visit "Sister Miriam"
+    speaker complete "Samuel"
+    to start
+        expression (docked and docked_port == 'Port de Lune' and mission('The Price of Justice') == 'done' and (flag('forgotten_grace_company_refused') == true))
+    on accept
+        conversation
+            `You are offered an opportunity to help restore Forgotten Grace.`
+            `Former patients contribute money, labour and supplies.`
+            `Samuel establishes a new infirmary.`
+            `You can contribute a substantial portion of their wealth, provide supplies or simply offer transport.`
+            `No life should wait upon a ledger, a flag or a merchant's permission. The old infirmary's work deserves more than a stone inscription.`
+            choice
+                `Contribute a substantial sum to rebuild the infirmary.`
+                    set_flag "forgotten_grace_step_23_kind" true
+                    set_flag "forgotten_grace_funded" true
+                    add_flag "forgotten_grace_compassion" 2
+                    give_gold -500
+                `Provide timber, medicine and passage for the workers instead.`
+                    set_flag "forgotten_grace_step_23_kind" false
+                    set_flag "forgotten_grace_supplied" true
+                    add_flag "forgotten_grace_compassion" 1
+                `Offer transport and let former patients finance the work themselves.`
+                    set_flag "forgotten_grace_step_23_kind" false
+                    set_flag "forgotten_grace_transport_only" true
+    on visit
+        conversation
+            `At Saint Brigid, the matter is placed before Sister Miriam. The people saved by Forgotten Grace have carried its work into other ports. They have not forgotten the place, or the hands that helped them.`
+            branch chosen
+                expression flag('forgotten_grace_step_23_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Saint Brigid. The name to ask for is connected with The Worth of a Captain; keep the papers dry and the testimony together.`
+            set_flag "forgotten_grace_step_23_complete" true
+            reward 90
+            log "Forgotten Grace: Forgotten No Longer. The captain's account has been entered in the journal."

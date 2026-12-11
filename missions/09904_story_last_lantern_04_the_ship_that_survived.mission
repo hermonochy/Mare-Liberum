@@ -1,0 +1,41 @@
+mission "The Ship That Survived"
+    category "side"
+    name "The Ship That Survived"
+    description "You follow maritime records to identify the vessel. Its surviving captain confirms that the lighthouse saved his ship and everyone aboard. He never learned the keeper's name."
+    source "Redoubt"
+    destination "Port Royal"
+    reward 0
+    speaker "Captain of the Ardent"
+    speaker visit "Saved Passenger"
+    speaker complete "Captain of the Ardent"
+    to start
+        expression (docked and docked_port == 'Redoubt' and mission('The Final Winter') == 'done')
+    on accept
+        conversation
+            `You follow maritime records to identify the vessel.`
+            `Its surviving captain confirms that the lighthouse saved his ship and everyone aboard.`
+            `He never learned the keeper's name.`
+            `A lamp is a promise made to a sailor you may never meet. The keeper kept that promise long after the world stopped remembering his name.`
+            choice
+                `Spend the time and materials to keep the light burning again.`
+                    set_flag "last_lantern_step_4_kind" true
+                    add_flag "last_lantern_compassion" 1
+                `Find a sustainable arrangement; devotion alone cannot supply oil, glass or hands.`
+                    set_flag "last_lantern_step_4_kind" false
+                    add_flag "last_lantern_practical" 1
+    on visit
+        conversation
+            `At Port Royal, the matter is placed before Saved Passenger. The coast is still dangerous, but a light can turn a fatal approach into a safe harbour. Somebody once kept that light for you.`
+            branch chosen
+                expression flag('last_lantern_step_4_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Port Royal. The name to ask for is connected with The People He Saved; keep the papers dry and the testimony together.`
+            set_flag "last_lantern_step_4_complete" true
+            reward 45
+            log "Last Lantern: The Ship That Survived. The captain's account has been entered in the journal."

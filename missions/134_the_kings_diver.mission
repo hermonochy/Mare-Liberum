@@ -6,7 +6,7 @@ mission "The King's Diver"
     destination "Santa Isabela"
     reward 1040
     objective kills 2
-    battlefield "The Outer Roadstead" 17077.2 10036.3
+    battlefield "The Outer Roadstead" 11867.1 7066.4
     enemy_faction "Merchant League"
     enemy "The Salvage Tender"
     enemy "The Privateer Escort"

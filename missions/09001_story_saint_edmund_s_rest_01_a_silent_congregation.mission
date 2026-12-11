@@ -1,0 +1,43 @@
+mission "A Silent Congregation"
+    category "side"
+    name "A Silent Congregation"
+    description "Upon landing at Saint Edmund's Rest, you discover an unsettlingly well-preserved settlement. Children's toys lie beneath windows, abandoned fishing nets hang from wooden posts, and the church doors stand open. Inside the church rests a book containing the names of those who died during the fever. Beside several names are small handwritten messages from surviving relatives. The final entry reads: ‘Should anyone find this book, please remember that we were people once. We were more than the fever that took us.’ You take the book, hoping to find someone who remembers the settlement."
+    source "Saint Edmund's Rest"
+    destination "Port Royal"
+    reward 0
+    speaker "Ship's Log"
+    speaker visit "Eleanor Whitmore"
+    speaker complete "Ship's Log"
+    to start
+        expression (docked and docked_port == "Saint Edmund's Rest")
+    on accept
+        conversation
+            `Upon landing at Saint Edmund's Rest, you discover an unsettlingly well-preserved settlement. Children's toys lie beneath windows, abandoned fishing nets hang from wooden posts, and the church doors stand open.`
+            `Inside the church rests a book containing the names of those who died during the fever. Beside several names are small handwritten messages from surviving relatives.`
+            `The final entry reads:`
+            `‘Should anyone find this book, please remember that we were people once. We were more than the fever that took us.’`
+            `You take the book, hoping to find someone who remembers the settlement.`
+            `A name in a book is not a life, but it is a way to keep a life from being lost twice.`
+            choice
+                `Give the bereaved the full truth, even where it brings sorrow.`
+                    set_flag "saint_edmund_s_rest_step_1_kind" true
+                    add_flag "saint_edmund_s_rest_compassion" 1
+                `Keep the account measured; hope should not be built on promises you cannot prove.`
+                    set_flag "saint_edmund_s_rest_step_1_kind" false
+                    add_flag "saint_edmund_s_rest_practical" 1
+    on visit
+        conversation
+            `At Port Royal, the matter is placed before Eleanor Whitmore. The people who remain have carried this account longer than you have known of it. They ask that the dead be spoken of as neighbours, not numbers.`
+            branch chosen
+                expression flag('saint_edmund_s_rest_step_1_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Port Royal. The name to ask for is connected with The Woman Who Remembered; keep the papers dry and the testimony together.`
+            set_flag "saint_edmund_s_rest_step_1_complete" true
+            reward 60
+            log "Saint Edmund's Rest: A Silent Congregation. The captain's account has been entered in the journal."

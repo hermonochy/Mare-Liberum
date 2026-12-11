@@ -6,7 +6,7 @@ mission "A War Beneath the Flags"
     destination "Port Azure"
     reward 1720
     objective kills 4
-    battlefield "The Black Tide" 1517 8
+    battlefield "The Black Tide" 10400 5500
     enemy_faction "Merchant League"
     enemy "The Royal Masquerade"
     enemy "The Charter Lion"

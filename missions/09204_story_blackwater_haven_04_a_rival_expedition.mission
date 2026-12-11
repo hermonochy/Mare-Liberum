@@ -1,0 +1,43 @@
+mission "A Rival Expedition"
+    category "side"
+    name "A Rival Expedition"
+    description "News of your investigation spreads. A rival treasure hunter, Captain Lucien Graves, begins pursuing the same clues. Graves is charming, intelligent and entirely untroubled by the suffering of others. He offers a partnership, though his promises are suspiciously generous."
+    source "Port Royal"
+    destination "San Aurelio"
+    reward 0
+    speaker "Captain Lucien Graves"
+    speaker visit "Prison Clerk"
+    speaker complete "Captain Lucien Graves"
+    to start
+        expression (docked and docked_port == 'Port Royal' and mission("The Widow's Bargain") == 'done')
+    on accept
+        conversation
+            `News of your investigation spreads.`
+            `A rival treasure hunter, Captain Lucien Graves, begins pursuing the same clues.`
+            `Graves is charming, intelligent and entirely untroubled by the suffering of others.`
+            `He offers a partnership, though his promises are suspiciously generous.`
+            `Every pirate swears his treasure was earned honestly. The dead cannot dispute the account, so hear the living before you trust the gold.`
+            choice
+                `Hear Graves out, but agree to no terms without witnesses.`
+                    set_flag "blackwater_haven_step_4_kind" true
+                    set_flag "blackwater_graves_cautious" true
+                `Refuse the partnership and keep the clues to yourself.`
+                    set_flag "blackwater_haven_step_4_kind" false
+                    set_flag "blackwater_graves_refused" true
+                    add_flag "blackwater_practical" 1
+    on visit
+        conversation
+            `At San Aurelio, the matter is placed before Prison Clerk. A rumour becomes a clue only when somebody risks putting a name, a date and a ship beside it.`
+            branch chosen
+                expression flag('blackwater_haven_step_4_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward San Aurelio. The name to ask for is connected with The Prisoner of the Crown; keep the papers dry and the testimony together.`
+            set_flag "blackwater_haven_step_4_complete" true
+            reward 45
+            log "Blackwater Haven: A Rival Expedition. The captain's account has been entered in the journal."

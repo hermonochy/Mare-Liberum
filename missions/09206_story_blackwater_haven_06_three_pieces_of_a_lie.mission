@@ -1,0 +1,41 @@
+mission "Three Pieces of a Lie"
+    category "side"
+    name "Three Pieces of a Lie"
+    description "Combining the clues reveals that the treasure is not buried at Blackwater Haven. Instead, the settlement contains a hidden record identifying the vessel upon which the fortune was transported. You return to search the ruined governor's residence."
+    source "King's Sounding"
+    destination "Blackwater Haven"
+    reward 0
+    speaker "Elias Rook"
+    speaker visit "Harbourmaster"
+    speaker complete "Elias Rook"
+    to start
+        expression (docked and docked_port == "King's Sounding" and mission('The Prisoner of the Crown') == 'done')
+    on accept
+        conversation
+            `Combining the clues reveals that the treasure is not buried at Blackwater Haven.`
+            `Instead, the settlement contains a hidden record identifying the vessel upon which the fortune was transported.`
+            `You return to search the ruined governor's residence.`
+            `Every pirate swears his treasure was earned honestly. The dead cannot dispute the account, so hear the living before you trust the gold.`
+            choice
+                `Offer the old hands a fair hearing and a fair share.`
+                    set_flag "blackwater_haven_step_6_kind" true
+                    add_flag "blackwater_haven_compassion" 1
+                `Keep the advantage close; a captain who trusts every smile soon loses his purse.`
+                    set_flag "blackwater_haven_step_6_kind" false
+                    add_flag "blackwater_haven_practical" 1
+    on visit
+        conversation
+            `At Blackwater Haven, the matter is placed before Harbourmaster. A rumour becomes a clue only when somebody risks putting a name, a date and a ship beside it.`
+            branch chosen
+                expression flag('blackwater_haven_step_6_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Blackwater Haven. The name to ask for is connected with The Last Voyage of the Revenant; keep the papers dry and the testimony together.`
+            set_flag "blackwater_haven_step_6_complete" true
+            reward 75
+            log "Blackwater Haven: Three Pieces of a Lie. The captain's account has been entered in the journal."

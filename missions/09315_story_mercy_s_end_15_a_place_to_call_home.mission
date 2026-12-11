@@ -1,0 +1,42 @@
+mission "A Place to Call Home"
+    category "side"
+    name "A Place to Call Home"
+    description "The survivors consider returning to Mercy's End. You can contribute timber, food, money and other supplies to help establish a small new settlement. Alternatively, the survivors may choose to remain in their adopted homes."
+    source "King's Sounding"
+    destination "San Telmo"
+    reward 0
+    speaker "Abigail"
+    speaker visit "Abigail"
+    speaker complete "Abigail"
+    to start
+        expression (docked and docked_port == "King's Sounding" and mission('Justice and Mercy') == 'done' and (flag('mercy_governor_refused') == true))
+    on accept
+        conversation
+            `The survivors consider returning to Mercy's End.`
+            `You can contribute timber, food, money and other supplies to help establish a small new settlement.`
+            `Alternatively, the survivors may choose to remain in their adopted homes.`
+            `Kindness is not weakness, and justice is not the same thing as revenge. The people who suffered here deserve both truth and a choice.`
+            choice
+                `Contribute timber, food and money to rebuild Mercy's End as a refuge.`
+                    set_flag "mercy_s_end_step_15_kind" true
+                    set_flag "mercy_rebuild_chosen" true
+                    add_flag "mercy_compassion" 2
+                `Help the survivors settle elsewhere, where they can choose their own homes.`
+                    set_flag "mercy_s_end_step_15_kind" false
+                    set_flag "mercy_resettle_chosen" true
+    on visit
+        conversation
+            `At San Telmo, the matter is placed before Abigail. The survivors do not ask you to hate in their name. They ask that their names, and what was done to them, not be buried again.`
+            branch chosen
+                expression flag('mercy_s_end_step_15_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward San Telmo. The name to ask for is connected with The Open Door; keep the papers dry and the testimony together.`
+            set_flag "mercy_s_end_step_15_complete" true
+            reward 90
+            log "Mercy's End: A Place to Call Home. The captain's account has been entered in the journal."

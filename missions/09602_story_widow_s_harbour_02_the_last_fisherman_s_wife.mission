@@ -1,0 +1,41 @@
+mission "The Last Fisherman's Wife"
+    category "side"
+    name "The Last Fisherman's Wife"
+    description "In another port, you encounter Margaret Hale, whose husband and sons disappeared during the storm. She has never returned to Widow's Harbour. She asks you to recover a family keepsake from their former home."
+    source "Port Royal"
+    destination "Widow's Harbour"
+    reward 0
+    speaker "Margaret Hale"
+    speaker visit "Ship's Log"
+    speaker complete "Margaret Hale"
+    to start
+        expression (docked and docked_port == 'Port Royal' and mission('The Stones Facing the Sea') == 'done')
+    on accept
+        conversation
+            `In another port, you encounter Margaret Hale, whose husband and sons disappeared during the storm.`
+            `She has never returned to Widow's Harbour.`
+            `She asks you to recover a family keepsake from their former home.`
+            `The sea takes without asking. When it gives something back, a family deserves time to decide what to do with the gift.`
+            choice
+                `Let the family learn the truth in their own time.`
+                    set_flag "widow_s_harbour_step_2_kind" true
+                    add_flag "widow_s_harbour_compassion" 1
+                `Tell them plainly; a hard truth is kinder than another year of uncertainty.`
+                    set_flag "widow_s_harbour_step_2_kind" false
+                    add_flag "widow_s_harbour_practical" 1
+    on visit
+        conversation
+            `At Widow's Harbour, the matter is placed before Ship's Log. There are griefs that cannot be repaired, but there may still be a place at the table for someone who has come home.`
+            branch chosen
+                expression flag('widow_s_harbour_step_2_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Widow's Harbour. The name to ask for is connected with The Letter in the Chest; keep the papers dry and the testimony together.`
+            set_flag "widow_s_harbour_step_2_complete" true
+            reward 75
+            log "Widow's Harbour: The Last Fisherman's Wife. The captain's account has been entered in the journal."

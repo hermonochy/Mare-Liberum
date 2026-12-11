@@ -1,0 +1,45 @@
+mission "The Bells of Saint Edmund"
+    category "side"
+    name "The Bells of Saint Edmund"
+    description "Eleanor asks to visit her childhood home one final time. You escort her to Saint Edmund's Rest, where she places flowers inside the church and reads aloud the names of those who died. Before departing, she rings the church bell. For the first time in decades, its sound travels across the harbour. The settlement remains abandoned, but its silence no longer feels quite so complete."
+    source "Port Royal"
+    destination "Saint Edmund's Rest"
+    reward 0
+    speaker "Eleanor Whitmore"
+    speaker visit "Eleanor Whitmore"
+    speaker complete "Eleanor Whitmore"
+    to start
+        expression (docked and docked_port == 'Port Royal' and mission('Letters Across the Sea') == 'done')
+    on accept
+        conversation
+            `Eleanor asks to visit her childhood home one final time.`
+            `You escort her to Saint Edmund's Rest, where she places flowers inside the church and reads aloud the names of those who died.`
+            `Before departing, she rings the church bell.`
+            `For the first time in decades, its sound travels across the harbour.`
+            `The settlement remains abandoned, but its silence no longer feels quite so complete.`
+            `A name in a book is not a life, but it is a way to keep a life from being lost twice.`
+            choice
+                `Give the bereaved the full truth, even where it brings sorrow.`
+                    set_flag "saint_edmund_s_rest_step_7_kind" true
+                    add_flag "saint_edmund_s_rest_compassion" 1
+                `Keep the account measured; hope should not be built on promises you cannot prove.`
+                    set_flag "saint_edmund_s_rest_step_7_kind" false
+                    add_flag "saint_edmund_s_rest_practical" 1
+    on visit
+        conversation
+            `At Saint Edmund's Rest, the matter is placed before Eleanor Whitmore. The people who remain have carried this account longer than you have known of it. They ask that the dead be spoken of as neighbours, not numbers.`
+            branch chosen
+                expression flag('saint_edmund_s_rest_step_7_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The account of Saint Edmund's Rest is brought to its proper conclusion. Those who remain can now decide what should be remembered, and what should be built from the ruins.`
+            set_flag "saint_edmund_s_rest_step_7_complete" true
+            reward 210
+            set_flag "saint_edmund_bell_rung" true
+            adjust_relation "Independent" 3
+            log "Saint Edmund's Rest: The Bells of Saint Edmund. The captain's account has been entered in the journal."

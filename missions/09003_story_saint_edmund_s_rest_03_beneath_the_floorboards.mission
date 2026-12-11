@@ -1,0 +1,42 @@
+mission "Beneath the Floorboards"
+    category "side"
+    name "Beneath the Floorboards"
+    description "Returning to the settlement, you discover Eleanor's childhood home. Much of its roof has collapsed, but beneath the floorboards lies the wooden box. Inside are letters, a child's drawing of a sailing ship and a silver pendant. More importantly, you discover a letter written by Eleanor's father after the evacuation. He survived the initial outbreak."
+    source "Saint Edmund's Rest"
+    destination "Port Azure"
+    reward 0
+    speaker "Ship's Log"
+    speaker visit "Old Sailor Gideon Marsh"
+    speaker complete "Ship's Log"
+    to start
+        expression (docked and docked_port == "Saint Edmund's Rest" and mission('The Woman Who Remembered') == 'done')
+    on accept
+        conversation
+            `Returning to the settlement, you discover Eleanor's childhood home. Much of its roof has collapsed, but beneath the floorboards lies the wooden box.`
+            `Inside are letters, a child's drawing of a sailing ship and a silver pendant.`
+            `More importantly, you discover a letter written by Eleanor's father after the evacuation.`
+            `He survived the initial outbreak.`
+            `A name in a book is not a life, but it is a way to keep a life from being lost twice.`
+            choice
+                `Give the bereaved the full truth, even where it brings sorrow.`
+                    set_flag "saint_edmund_s_rest_step_3_kind" true
+                    add_flag "saint_edmund_s_rest_compassion" 1
+                `Keep the account measured; hope should not be built on promises you cannot prove.`
+                    set_flag "saint_edmund_s_rest_step_3_kind" false
+                    add_flag "saint_edmund_s_rest_practical" 1
+    on visit
+        conversation
+            `At Port Azure, the matter is placed before Old Sailor Gideon Marsh. The people who remain have carried this account longer than you have known of it. They ask that the dead be spoken of as neighbours, not numbers.`
+            branch chosen
+                expression flag('saint_edmund_s_rest_step_3_kind') == true
+            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
+            goto settled
+            label other
+                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
+            label settled
+    on complete
+        conversation
+            `The next part of the account points toward Port Azure. The name to ask for is connected with The Physician's Voyage; keep the papers dry and the testimony together.`
+            set_flag "saint_edmund_s_rest_step_3_complete" true
+            reward 90
+            log "Saint Edmund's Rest: Beneath the Floorboards. The captain's account has been entered in the journal."
