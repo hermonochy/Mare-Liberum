@@ -14,6 +14,8 @@ mission "Black Sails at Dawn"
         conversation
             `You see Marta sitting at the end of the Broken Mast bar. She checks Briggs's seal before she speaks, then turns the scrap of sailcloth on the table so that the three black crosses face you. `
             `"Those are the colours used by Captain Vane. A lookout saw two of his vessels taking soundings near the cays. We do not know whether they mean to attack Havana or simply frighten the merchant traffic. The harbour commander should hear of it before anyone makes a foolish move."`
+            `Marta rubs a thumb over one of the crosses. "Silas Vane flew a mark like this before Blackwater fell in 1705. We thought him dead. Now another man calls himself Silas, and nobody can tell me whether we buried the wrong man or somebody has borrowed his name."`
+            `"My brother sailed out of Blackwater. He never came home. I would rather not have to learn that name twice."`
             choice
                 `"I'll take the warning to Havana."`
                     goto accept_job

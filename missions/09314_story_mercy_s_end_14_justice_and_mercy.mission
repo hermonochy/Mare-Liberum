@@ -1,41 +1,19 @@
 mission "Justice and Mercy"
     category "side"
     name "Justice and Mercy"
-    description "If captured, the governor faces judgement. Abigail asks you not to seek vengeance against his innocent family. You must decide whether justice requires punishment, restitution or forgiveness."
+    description "Continue the investigation at Port Royal."
     source "Port Royal"
     destination "King's Sounding"
     reward 0
-    speaker "Abigail"
-    speaker visit "Abigail"
-    speaker complete "Abigail"
-    to start
-        expression (docked and docked_port == 'Port Royal' and mission('A Reckoning') == 'done' and (flag('mercy_governor_refused') == true))
+    speaker "Narrator"
+    to offer
+        expression (docked and docked_port == 'Port Royal' and mission('A Reckoning') == "done" and flag('mercy_governor_refused') == true)
     on accept
         conversation
-            `If captured, the governor faces judgement.`
-            `Abigail asks you not to seek vengeance against his innocent family.`
-            `You must decide whether justice requires punishment, restitution or forgiveness.`
-            `Kindness is not weakness, and justice is not the same thing as revenge. The people who suffered here deserve both truth and a choice.`
-            choice
-                `Stand beside the wronged, even if the powerful take offence.`
-                    set_flag "mercy_s_end_step_14_kind" true
-                    add_flag "mercy_s_end_compassion" 1
-                `Seek a safe settlement first; the living cannot be helped from the bottom of the sea.`
-                    set_flag "mercy_s_end_step_14_kind" false
-                    add_flag "mercy_s_end_practical" 1
-    on visit
-        conversation
-            `At King's Sounding, the matter is placed before Abigail. The survivors do not ask you to hate in their name. They ask that their names, and what was done to them, not be buried again.`
-            branch chosen
-                expression flag('mercy_s_end_step_14_kind') == true
-            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
-            goto settled
-            label other
-                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
-            label settled
+            `The ruling is read aloud in a crowded office. It does not restore the years lost by the survivors, nor can it return the people who died. It does, however, recognise their claims and remove the authority under which the harbour was seized. Abigail listens carefully to the provisions concerning restitution. When someone suggests pursuing the governor's relatives as well, she shakes her head.`
+            `"I know what it is to be punished for something somebody else has done." Hannah asks whether the families will be permitted to decide for themselves what happens to their old settlement.`
+            `The ruling orders restitution and removes the governor's authority over the disputed harbour. Abigail asks that his family not be punished for his conduct.`
+            `A council at King's Sounding offers assistance to the displaced families. The sisters wish to hear what can be done with their former home.`
     on complete
         conversation
-            `The next part of the account points toward King's Sounding. The name to ask for is connected with A Place to Call Home; keep the papers dry and the testimony together.`
             set_flag "mercy_s_end_step_14_complete" true
-            reward 75
-            log "Mercy's End: Justice and Mercy. The captain's account has been entered in the journal."

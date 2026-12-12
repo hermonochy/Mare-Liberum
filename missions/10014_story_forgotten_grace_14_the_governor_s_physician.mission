@@ -1,41 +1,19 @@
 mission "The Governor's Physician"
     category "side"
     name "The Governor's Physician"
-    description "A prominent physician admits that he once worked alongside Miriam. He abandoned her when the authorities threatened his career. He offers to provide testimony if you can protect his family."
+    description "Continue the investigation at Port de Lune."
     source "Port de Lune"
     destination "San Aurelio"
     reward 0
-    speaker "Governor's Physician"
-    speaker visit "Prison Clerk"
-    speaker complete "Governor's Physician"
-    to start
-        expression (docked and docked_port == 'Port de Lune' and mission('An Uncomfortable Truth') == 'done')
+    speaker "Narrator"
+    to offer
+        expression (docked and docked_port == 'Port de Lune' and mission('An Uncomfortable Truth') == "done")
     on accept
         conversation
-            `A prominent physician admits that he once worked alongside Miriam.`
-            `He abandoned her when the authorities threatened his career.`
-            `He offers to provide testimony if you can protect his family.`
-            `No life should wait upon a ledger, a flag or a merchant's permission. The old infirmary's work deserves more than a stone inscription.`
-            choice
-                `Put the sick and displaced first, even when the voyage pays nothing.`
-                    set_flag "forgotten_grace_step_14_kind" true
-                    add_flag "forgotten_grace_compassion" 1
-                `Keep the refuge supplied and independent; good intentions cannot replace a sound plan.`
-                    set_flag "forgotten_grace_step_14_kind" false
-                    add_flag "forgotten_grace_practical" 1
-    on visit
-        conversation
-            `At San Aurelio, the matter is placed before Prison Clerk. The people saved by Forgotten Grace have carried its work into other ports. They have not forgotten the place, or the hands that helped them.`
-            branch chosen
-                expression flag('forgotten_grace_step_14_kind') == true
-            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
-            goto settled
-            label other
-                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
-            label settled
+            `The physician's house is comfortable, and his surgery contains equipment Samuel could scarcely afford. He admits that his licence was threatened when he objected to the charges against Miriam. He had a family to support and persuaded himself that remaining in practice would allow him to do more good. He has kept a copy of the transfer order ever since, though he has never found the courage to use it.`
+            `Samuel does not offer him absolution. He asks for the document and listens when the man explains why he fears retaliation against his family.`
+            `The physician admits he abandoned Miriam when his licence was threatened. "I told myself I could help more people if I kept my position."`
+            `He gives you a copy of the transfer order to San Aurelio and asks that his family not be exposed to retaliation.`
     on complete
         conversation
-            `The next part of the account points toward San Aurelio. The name to ask for is connected with The Prisoner's Name; keep the papers dry and the testimony together.`
             set_flag "forgotten_grace_step_14_complete" true
-            reward 75
-            log "Forgotten Grace: The Governor's Physician. The captain's account has been entered in the journal."

@@ -1,47 +1,24 @@
 mission "A Fortune in Porcelain"
     category "side"
     name "A Fortune in Porcelain"
-    description "Returning to Port Folly, you discover that the supposedly valuable cargo consists largely of extravagant porcelain, marble statues and several hundred ornamental chamber pots bearing Pemberton's family crest. A competing salvage crew arrives, convinced that the warehouses contain gold. You may fight them, negotiate a division of the cargo or allow them to discover the disappointing truth themselves."
+    description "Continue the investigation at Port Folly."
     source "Port Folly"
     destination "Port de Lune"
     reward 0
-    speaker "Salvage Master Tom Pike"
-    speaker visit "Augustus Bell"
-    speaker complete "Salvage Master Tom Pike"
-    to start
-        expression (docked and docked_port == 'Port Folly' and mission('The Last Investor') == 'done')
+    speaker "Narrator"
+    to offer
+        expression (docked and docked_port == 'Port Folly' and mission('The Last Investor') == "done")
     on accept
         conversation
-            `Returning to Port Folly, you discover that the supposedly valuable cargo consists largely of extravagant porcelain, marble statues and several hundred ornamental chamber pots bearing Pemberton's family crest.`
-            `A competing salvage crew arrives, convinced that the warehouses contain gold.`
-            `You may fight them, negotiate a division of the cargo or allow them to discover the disappointing truth themselves.`
-            `Sir Reginald could afford anything except sound advice. I should like to see what his money has left behind.`
-            spawn_fleet "Pemberton Salvage Crew" "Captain Huxley" 1 2 3 0.48 850 Schooner Brig attitude=hostile faction=Independent behavior=standard temporary=900
+            `It takes two sailors and a crowbar to persuade the swollen doors to move. The smell inside is of wet straw and old packing timber. You pry open a crate, expecting silverware, and find a beautifully painted porcelain vessel with a rather unmistakable purpose. There are dozens more beneath it. The rival captain takes off his hat, scratches his head and asks whether the next crate might contain something less intimate.`
+            `His men begin laughing; even his own expression eventually gives way. A maker's mark on the underside is familiar to your purser, who remembers seeing similar pieces in a collector's window.`
+            `The warehouse doors open upon ranks of porcelain chamber pots, each decorated with Pemberton's crest. A rival salvager peers over your shoulder. "Where's the silver?"`
+            `His mate lifts a pot by its handle. "Well, sir, it is certainly fit for a king." A collector at Port de Lune deals in unusual porcelain; perhaps the expedition need not be a complete disaster.`
             choice
-                `Drive the rival crew off and secure the whole cargo.`
-                    set_flag "port_folly_step_3_kind" true
-                    set_flag "port_folly_cargo_fought" true
-                    add_flag "port_folly_practical" 1
-                `Negotiate a division before anyone breaks a crate.`
-                    set_flag "port_folly_step_3_kind" false
-                    set_flag "port_folly_cargo_shared" true
-                    add_flag "port_folly_compassion" 1
-                `Stand aside and let them discover what is actually in the warehouses.`
-                    set_flag "port_folly_step_3_kind" false
-                    set_flag "port_folly_cargo_truth" true
-    on visit
-        conversation
-            `At Port de Lune, the matter is placed before Augustus Bell. The figures are now plain enough to read, though not one of them improves the late Sir Reginald's reputation.`
-            branch chosen
-                expression flag('port_folly_step_3_kind') == true
-            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
-            goto settled
-            label other
-                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
-            label settled
+                `"Let us divide the salvage peacefully."`
+                    set_flag "folly_share" true
+                `"The warrant is mine. I shall take the cargo."`
+                    set_flag "folly_share" false
     on complete
         conversation
-            `The next part of the account points toward Port de Lune. The name to ask for is connected with The Finest Chamber Pots in the Caribbean; keep the papers dry and the testimony together.`
             set_flag "port_folly_step_3_complete" true
-            reward 90
-            log "Port Folly: A Fortune in Porcelain. The captain's account has been entered in the journal."

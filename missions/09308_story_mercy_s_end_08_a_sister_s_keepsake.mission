@@ -1,41 +1,19 @@
 mission "A Sister's Keepsake"
     category "side"
     name "A Sister's Keepsake"
-    description "One survivor possesses a necklace that belonged to Hannah. She explains that Hannah was separated from the group years earlier after attempting to protect a younger prisoner. You follow her trail to another island."
+    description "Continue the investigation at San Aurelio."
     source "San Aurelio"
     destination "Port de Lune"
     reward 0
-    speaker "Hannah's Companion"
-    speaker visit "Lieutenant Tomas Vale"
-    speaker complete "Hannah's Companion"
-    to start
-        expression (docked and docked_port == 'San Aurelio' and mission('The Price of Freedom') == 'done')
+    speaker "Narrator"
+    to offer
+        expression (docked and docked_port == 'San Aurelio' and mission('The Price of Freedom') == "done")
     on accept
         conversation
-            `One survivor possesses a necklace that belonged to Hannah.`
-            `She explains that Hannah was separated from the group years earlier after attempting to protect a younger prisoner.`
-            `You follow her trail to another island.`
-            `Kindness is not weakness, and justice is not the same thing as revenge. The people who suffered here deserve both truth and a choice.`
-            choice
-                `Stand beside the wronged, even if the powerful take offence.`
-                    set_flag "mercy_s_end_step_8_kind" true
-                    add_flag "mercy_s_end_compassion" 1
-                `Seek a safe settlement first; the living cannot be helped from the bottom of the sea.`
-                    set_flag "mercy_s_end_step_8_kind" false
-                    add_flag "mercy_s_end_practical" 1
-    on visit
-        conversation
-            `At Port de Lune, the matter is placed before Lieutenant Tomas Vale. The survivors do not ask you to hate in their name. They ask that their names, and what was done to them, not be buried again.`
-            branch chosen
-                expression flag('mercy_s_end_step_8_kind') == true
-            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
-            goto settled
-            label other
-                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
-            label settled
+            `The woman waits until the others have finished speaking before approaching Abigail. She opens a small cloth purse and tips a necklace into her palm. The blue bead is chipped on one side. Abigail recognises it immediately; she remembers helping Hannah thread it onto a piece of string. She asks the woman to repeat everything she remembers, even the details that seem unimportant.`
+            `The woman recalls a child refusing to let go of a smaller boy's hand when the prisoners were separated. It is the first account Abigail has heard in years that sounds unmistakably like her sister.`
+            `A freed woman gives Abigail a necklace with a cracked blue bead. "Hannah gave me this when they separated us. She was protecting a little boy."`
+            `She remembers an officer at Port de Lune who arranged passage for several prisoners. Abigail holds the necklace throughout the voyage.`
     on complete
         conversation
-            `The next part of the account points toward Port de Lune. The name to ask for is connected with The Officer Who Stayed; keep the papers dry and the testimony together.`
             set_flag "mercy_s_end_step_8_complete" true
-            reward 45
-            log "Mercy's End: A Sister's Keepsake. The captain's account has been entered in the journal."

@@ -1,43 +1,19 @@
 mission "The Harbour of Refuge"
     category "side"
     name "The Harbour of Refuge"
-    description "You discover a small community of escaped prisoners and displaced settlers. Hannah lives among them, caring for orphaned children. She initially refuses to believe that Abigail survived. Their reunion should be one of the most emotional scenes in the storyline. ‘I used to speak to you at night, Abigail. Even when I knew you could not hear me.’"
+    description "Continue the investigation at Puerto Cielo."
     source "Puerto Cielo"
     destination "Mercy's End"
     reward 0
-    speaker "Hannah"
-    speaker visit "Governor's Secretary"
-    speaker complete "Hannah"
-    to start
-        expression (docked and docked_port == 'Puerto Cielo' and mission('The Officer Who Stayed') == 'done')
+    speaker "Narrator"
+    to offer
+        expression (docked and docked_port == 'Puerto Cielo' and mission('The Officer Who Stayed') == "done")
     on accept
         conversation
-            `You discover a small community of escaped prisoners and displaced settlers.`
-            `Hannah lives among them, caring for orphaned children.`
-            `She initially refuses to believe that Abigail survived.`
-            `Their reunion should be one of the most emotional scenes in the storyline.`
-            `‘I used to speak to you at night, Abigail. Even when I knew you could not hear me.’`
-            `Kindness is not weakness, and justice is not the same thing as revenge. The people who suffered here deserve both truth and a choice.`
-            choice
-                `Stand beside the wronged, even if the powerful take offence.`
-                    set_flag "mercy_s_end_step_10_kind" true
-                    add_flag "mercy_s_end_compassion" 1
-                `Seek a safe settlement first; the living cannot be helped from the bottom of the sea.`
-                    set_flag "mercy_s_end_step_10_kind" false
-                    add_flag "mercy_s_end_practical" 1
-    on visit
-        conversation
-            `At Mercy's End, the matter is placed before Governor's Secretary. The survivors do not ask you to hate in their name. They ask that their names, and what was done to them, not be buried again.`
-            branch chosen
-                expression flag('mercy_s_end_step_10_kind') == true
-            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
-            goto settled
-            label other
-                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
-            label settled
+            `The refuge is a collection of modest houses around a vegetable garden. Children run between the buildings carrying a bucket that is much too heavy for them. A woman on a bench calls after them to mind the steps. Abigail stops at the gate. She has rehearsed what she might say throughout the voyage, but none of it survives the sight of her sister.`
+            `Hannah looks older than the girl in the journal; there is a scar on her wrist and a streak of grey in her hair. Yet when she smiles at one of the children, Abigail recognises her before anyone speaks.`
+            `At the refuge a woman is mending a child's shirt. Abigail says her sister's name once. The needle falls. Hannah stares, then reaches for the blue bead.`
+            `The sisters ask to visit Mercy's End together. Hannah has not seen the old house since the attack.`
     on complete
         conversation
-            `The next part of the account points toward Mercy's End. The name to ask for is connected with The Governor's Offer; keep the papers dry and the testimony together.`
             set_flag "mercy_s_end_step_10_complete" true
-            reward 75
-            log "Mercy's End: The Harbour of Refuge. The captain's account has been entered in the journal."

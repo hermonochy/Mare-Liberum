@@ -1,41 +1,19 @@
 mission "The Price of Freedom"
     category "side"
     name "The Price of Freedom"
-    description "You discover a group of survivors being held under oppressive labour contracts. Their overseer demands a substantial payment for their release. You may pay, negotiate with officials or organise their escape."
+    description "Continue the investigation at Tortuga."
     source "Tortuga"
     destination "San Aurelio"
     reward 0
-    speaker "Overseer"
-    speaker visit "Hannah's Companion"
-    speaker complete "Overseer"
-    to start
-        expression (docked and docked_port == 'Tortuga' and mission('A Familiar Song') == 'done')
+    speaker "Narrator"
+    to offer
+        expression (docked and docked_port == 'Tortuga' and mission('A Familiar Song') == "done")
     on accept
         conversation
-            `You discover a group of survivors being held under oppressive labour contracts.`
-            `Their overseer demands a substantial payment for their release.`
-            `You may pay, negotiate with officials or organise their escape.`
-            `Kindness is not weakness, and justice is not the same thing as revenge. The people who suffered here deserve both truth and a choice.`
-            choice
-                `Stand beside the wronged, even if the powerful take offence.`
-                    set_flag "mercy_s_end_step_7_kind" true
-                    add_flag "mercy_s_end_compassion" 1
-                `Seek a safe settlement first; the living cannot be helped from the bottom of the sea.`
-                    set_flag "mercy_s_end_step_7_kind" false
-                    add_flag "mercy_s_end_practical" 1
-    on visit
-        conversation
-            `At San Aurelio, the matter is placed before Hannah's Companion. The survivors do not ask you to hate in their name. They ask that their names, and what was done to them, not be buried again.`
-            branch chosen
-                expression flag('mercy_s_end_step_7_kind') == true
-            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
-            goto settled
-            label other
-                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
-            label settled
+            `The estate agent receives you beneath a framed declaration of his respectability. His books show charges for every meal, every blanket and every night spent beneath his employer's roof. The wages entered on the opposite page are scarcely sufficient to cover the interest. One of the survivors quietly explains that she has been told she will owe money even if she works until old age.`
+            `The agent calls this an unfortunate contractual circumstance. You ask for copies of the agreements. He objects until you mention that a magistrate has expressed interest in examining them.`
+            `The agent produces contracts for several survivors. "They owe for passage, food and lodging." The sums have grown for years despite their labour.`
+            `A local magistrate at San Aurelio has agreed to examine the contracts. The survivors give you their names and ask that you take their testimony there.`
     on complete
         conversation
-            `The next part of the account points toward San Aurelio. The name to ask for is connected with A Sister's Keepsake; keep the papers dry and the testimony together.`
             set_flag "mercy_s_end_step_7_complete" true
-            reward 90
-            log "Mercy's End: The Price of Freedom. The captain's account has been entered in the journal."

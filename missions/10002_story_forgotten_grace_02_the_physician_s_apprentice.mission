@@ -1,41 +1,19 @@
 mission "The Physician's Apprentice"
     category "side"
     name "The Physician's Apprentice"
-    description "You encounter Samuel, a young physician who was raised at Forgotten Grace. He explains that the community disappeared while evacuating its patients. He has spent years searching for the woman who raised him, Sister Miriam."
+    description "Continue the investigation at Free Sailors' Haven."
     source "Free Sailors' Haven"
     destination "St Anne's Exchange"
     reward 0
-    speaker "Samuel"
-    speaker visit "Harbourmaster"
-    speaker complete "Samuel"
-    to start
-        expression (docked and docked_port == "Free Sailors' Haven" and mission('The Empty Infirmary') == 'done')
+    speaker "Narrator"
+    to offer
+        expression (docked and docked_port == "Free Sailors' Haven" and mission('The Empty Infirmary') == "done")
     on accept
         conversation
-            `You encounter Samuel, a young physician who was raised at Forgotten Grace.`
-            `He explains that the community disappeared while evacuating its patients.`
-            `He has spent years searching for the woman who raised him, Sister Miriam.`
-            `No life should wait upon a ledger, a flag or a merchant's permission. The old infirmary's work deserves more than a stone inscription.`
-            choice
-                `Put the sick and displaced first, even when the voyage pays nothing.`
-                    set_flag "forgotten_grace_step_2_kind" true
-                    add_flag "forgotten_grace_compassion" 1
-                `Keep the refuge supplied and independent; good intentions cannot replace a sound plan.`
-                    set_flag "forgotten_grace_step_2_kind" false
-                    add_flag "forgotten_grace_practical" 1
-    on visit
-        conversation
-            `At St Anne's Exchange, the matter is placed before Harbourmaster. The people saved by Forgotten Grace have carried its work into other ports. They have not forgotten the place, or the hands that helped them.`
-            branch chosen
-                expression flag('forgotten_grace_step_2_kind') == true
-            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
-            goto settled
-            label other
-                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
-            label settled
+            `Samuel is grinding something in a mortar when you arrive. He washes his hands before touching the slate, then laughs at a spelling mistake he remembers making as a child. Sister Miriam corrected it without erasing his work, he says, because she wanted him to remember how to write the patient's name. He has searched for her through the shipping offices whenever his work permitted, but his records are incomplete.`
+            `He spreads the surviving list of vessels on his desk and asks whether you would help him find the broker who arranged their passage.`
+            `Samuel recognises the slate. "She taught me to write on that. I used to complain that she made me spell every patient's name correctly."`
+            `He has a partial list of evacuation vessels. A broker at St Anne's Exchange arranged their passage and may have the missing names.`
     on complete
         conversation
-            `The next part of the account points toward St Anne's Exchange. The name to ask for is connected with The Ships of Mercy; keep the papers dry and the testimony together.`
             set_flag "forgotten_grace_step_2_complete" true
-            reward 75
-            log "Forgotten Grace: The Physician's Apprentice. The captain's account has been entered in the journal."

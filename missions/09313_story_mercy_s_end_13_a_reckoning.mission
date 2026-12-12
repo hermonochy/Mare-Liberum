@@ -1,42 +1,19 @@
 mission "A Reckoning"
     category "side"
     name "A Reckoning"
-    description "The evidence becomes public. The governor attempts to flee aboard a heavily armed vessel. You can pursue him, capture him for trial or allow him to escape in exchange for the safety of the survivors."
+    description "Continue the investigation at San Aurelio."
     source "San Aurelio"
     destination "Port Royal"
     reward 0
-    speaker "Abigail"
-    speaker visit "Abigail"
-    speaker complete "Abigail"
-    to start
-        expression (docked and docked_port == 'San Aurelio' and mission('The Witnesses') == 'done' and (flag('mercy_governor_refused') == true))
+    speaker "Narrator"
+    to offer
+        expression (docked and docked_port == 'San Aurelio' and mission('The Witnesses') == "done" and flag('mercy_governor_refused') == true)
     on accept
         conversation
-            `The evidence becomes public.`
-            `The governor attempts to flee aboard a heavily armed vessel.`
-            `You can pursue him, capture him for trial or allow him to escape in exchange for the safety of the survivors.`
-            `Kindness is not weakness, and justice is not the same thing as revenge. The people who suffered here deserve both truth and a choice.`
-            spawn_fleet "The Governor's Flight" "Commodore Rusk" 2 3 4 0.9 1150 Frigate Brigantine Brig attitude=hostile faction=British Crown behavior=aggressive temporary=1500
-            choice
-                `Stand beside the wronged, even if the powerful take offence.`
-                    set_flag "mercy_s_end_step_13_kind" true
-                    add_flag "mercy_s_end_compassion" 1
-                `Seek a safe settlement first; the living cannot be helped from the bottom of the sea.`
-                    set_flag "mercy_s_end_step_13_kind" false
-                    add_flag "mercy_s_end_practical" 1
-    on visit
-        conversation
-            `At Port Royal, the matter is placed before Abigail. The survivors do not ask you to hate in their name. They ask that their names, and what was done to them, not be buried again.`
-            branch chosen
-                expression flag('mercy_s_end_step_13_kind') == true
-            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
-            goto settled
-            label other
-                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
-            label settled
+            `The hearing is held in a room overlooking the harbour. The governor's representative speaks first, confidently describing an operation against smugglers. Then the clerk reads the dates from the original contracts. A witness describes the food offered to the visiting sailors, and another identifies the transport upon which her family was taken.`
+            `The representative begins objecting to details that he had previously called irrelevant. By the end of the afternoon the magistrate has requested copies of every document. Outside, the witnesses wait in silence for news, uncertain whether being believed will be enough.`
+            `At San Aurelio the hearing establishes that the harbour seizure was planned before the accusation of smuggling. The governor's representative leaves before the testimony ends.`
+            `The magistrate sends the findings to Port Royal for a formal ruling. The witnesses ask you to accompany their papers.`
     on complete
         conversation
-            `The next part of the account points toward Port Royal. The name to ask for is connected with Justice and Mercy; keep the papers dry and the testimony together.`
             set_flag "mercy_s_end_step_13_complete" true
-            reward 60
-            log "Mercy's End: A Reckoning. The captain's account has been entered in the journal."

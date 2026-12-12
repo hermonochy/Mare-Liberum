@@ -1,63 +1,20 @@
 mission "A Rather Different Fortune"
     category "side"
     name "A Rather Different Fortune"
-    description "You decide whether to sell the discovery, establish a commercial partnership or conceal the location. The elderly surveyor receives an opportunity to profit from a discovery that nobody believed decades earlier. ‘I told them there was no gold. Apparently, that was the only part of my report they ever read.’"
+    description "Continue the investigation at St Anne's Exchange."
     source "St Anne's Exchange"
     destination "San Aurelio"
     reward 0
-    speaker "Elias Finch"
-    speaker visit "Elias Finch"
-    speaker complete "Elias Finch"
-    to start
-        expression (docked and docked_port == "St Anne's Exchange" and mission('The Return of the Investors') == 'done')
+    speaker "Narrator"
+    to offer
+        expression (docked and docked_port == "St Anne's Exchange" and mission('The Return of the Investors') == "done")
     on accept
         conversation
-            `You decide whether to sell the discovery, establish a commercial partnership or conceal the location.`
-            `The elderly surveyor receives an opportunity to profit from a discovery that nobody believed decades earlier.`
-            `‘I told them there was no gold. Apparently, that was the only part of my report they ever read.’`
-            `They promised a mountain of gold and left a mountain of invoices. There may be a fortune here yet, though I would not wager the ship on the advertisements.`
-            choice
-                `Sell the gemstones through a reputable merchant house.`
-                    set_flag "golden_promise_step_5_kind" true
-                    set_flag "golden_fortune_sold" true
-                `Establish a careful partnership with the surveyor and local workers.`
-                    set_flag "golden_promise_step_5_kind" false
-                    set_flag "golden_fortune_partnered" true
-                    add_flag "golden_promise_compassion" 1
-                `Keep the cave's location quiet and leave the island undisturbed.`
-                    set_flag "golden_promise_step_5_kind" false
-                    set_flag "golden_fortune_concealed" true
-    on visit
-        conversation
-            `At San Aurelio, the matter is placed before Elias Finch. The island has at last yielded something worth the journey, though it has still not yielded a single ounce of the gold advertised.`
-            branch chosen
-                expression flag('golden_promise_step_5_kind') == true
-            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
-            goto settled
-            label other
-                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
-            label settled
+            `The registry clerk takes considerable pleasure in reading the expired concession aloud. Its provisions are precise, and the cave lies outside the area originally leased. The surveyor's report, which the investors ignored, is attached to the file. You realise that the man who was dismissed for telling the truth may have been the only person who understood the island's value.`
+            `The samples are yours to dispose of, but the discovery would not have been possible without his work. You consider what account to give him when you return.`
+            `The deeds show that the mining concession expired years ago. The surveyor's discoveries were excluded from it in any case.`
+            `You can sell the samples or share the proceeds with the man who found them. He awaits your news at San Aurelio.`
     on complete
         conversation
-            `The account of Golden Promise is brought to its proper conclusion. Those who remain can now decide what should be remembered, and what should be built from the ruins.`
+            `The surveyor turns a gemstone in his fingers. "All those years they called me a fool. I shall have this mounted beside the report they never read."`
             set_flag "golden_promise_step_5_complete" true
-            branch partner
-                expression flag('golden_fortune_partnered') == true
-            branch sold
-                expression flag('golden_fortune_sold') == true
-            label concealed
-                `You leave the cave unadvertised. The island keeps its secret, Finch keeps his dignity, and your charts gain a mark known only to you.`
-                reward 180
-            goto finale_end
-            label partner
-                `Finch is given a proper share, and the workers are paid before the merchant house takes its cut. For once, a discovery makes more than one person rich.`
-                reward 520
-            goto finale_end
-            label sold
-                `The gemstones are sold through the merchant house. You make a fine return, and Finch receives a payment large enough to silence every investor who once laughed at him.`
-                reward 760
-            goto finale_end
-            label finale_end
-            grant_item "Finch Geological Specimens" "A velvet-lined case of rare gemstones and mineral samples from the cave beneath Golden Promise."
-            adjust_relation "Merchant League" 2
-            log "Golden Promise: A Rather Different Fortune. The captain's account has been entered in the journal."

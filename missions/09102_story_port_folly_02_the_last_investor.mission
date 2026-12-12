@@ -1,42 +1,19 @@
 mission "The Last Investor"
     category "side"
     name "The Last Investor"
-    description "You track down Pemberton's surviving business partner, Augustus Bell. Bell is now an impoverished accountant who becomes visibly irritated whenever Port Folly is mentioned. He explains that the settlement's warehouses were sealed shortly before its collapse. Their contents might still be valuable. He offers to divide the proceeds with you."
+    description "Continue the investigation at St Anne's Exchange."
     source "St Anne's Exchange"
     destination "Port Folly"
     reward 0
-    speaker "Augustus Bell"
-    speaker visit "Salvage Master Tom Pike"
-    speaker complete "Augustus Bell"
-    to start
-        expression (docked and docked_port == "St Anne's Exchange" and mission('The Magnificent Ruin') == 'done')
+    speaker "Narrator"
+    to offer
+        expression (docked and docked_port == "St Anne's Exchange" and mission('The Magnificent Ruin') == "done")
     on accept
         conversation
-            `You track down Pemberton's surviving business partner, Augustus Bell.`
-            `Bell is now an impoverished accountant who becomes visibly irritated whenever Port Folly is mentioned.`
-            `He explains that the settlement's warehouses were sealed shortly before its collapse. Their contents might still be valuable.`
-            `He offers to divide the proceeds with you.`
-            `Sir Reginald could afford anything except sound advice. I should like to see what his money has left behind.`
-            choice
-                `Insist that every claim be checked against the ledger before spending a coin.`
-                    set_flag "port_folly_step_2_kind" true
-                    add_flag "port_folly_compassion" 1
-                `Take the risk; a fool's fortune may yet make a sensible captain rich.`
-                    set_flag "port_folly_step_2_kind" false
-                    add_flag "port_folly_practical" 1
-    on visit
-        conversation
-            `At Port Folly, the matter is placed before Salvage Master Tom Pike. The figures are now plain enough to read, though not one of them improves the late Sir Reginald's reputation.`
-            branch chosen
-                expression flag('port_folly_step_2_kind') == true
-            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
-            goto settled
-            label other
-                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
-            label settled
+            `You find Bell in a narrow office above a sailmaker's shop, eating an apple over a column of figures. At first he mistakes you for a creditor and begins explaining that the money will be forthcoming on Thursday. When you lay the inventory before him, he stops chewing. He turns the sheet over, examines the seal and fetches a second document from a locked drawer. "That is my signature.`
+            `I was twenty-eight and thought myself quite the businessman. My wife told me not to sign it. She has been dead six years and I can still hear her saying so." He draws up a salvage warrant in duplicate, taking particular care to specify the division of proceeds.`
+            `Bell puts down his spectacles. "Port Folly? Good heavens. I had almost managed to forget the place." He produces a key from a drawer full of unpaid accounts.`
+            `"Pemberton assured me the island would attract the finest society. It attracted mosquitoes. Bring back whatever is in those warehouses and we shall divide the proceeds."`
     on complete
         conversation
-            `The next part of the account points toward Port Folly. The name to ask for is connected with A Fortune in Porcelain; keep the papers dry and the testimony together.`
             set_flag "port_folly_step_2_complete" true
-            reward 75
-            log "Port Folly: The Last Investor. The captain's account has been entered in the journal."

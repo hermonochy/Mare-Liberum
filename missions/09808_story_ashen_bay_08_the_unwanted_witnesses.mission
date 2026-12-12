@@ -1,40 +1,19 @@
 mission "The Unwanted Witnesses"
     category "side"
     name "The Unwanted Witnesses"
-    description "Agents attempt to intimidate the surviving witnesses. You must escort them to a neutral settlement."
+    description "Continue the investigation at Port de Lune."
     source "Port de Lune"
     destination "San Telmo"
     reward 0
-    speaker "Survivor Mrs. Delaunay"
-    speaker visit "Witnesses"
-    speaker complete "Survivor Mrs. Delaunay"
-    to start
-        expression (docked and docked_port == 'Port de Lune' and mission('The Convenient Lie') == 'done')
+    speaker "Narrator"
+    to offer
+        expression (docked and docked_port == 'Port de Lune' and mission('The Convenient Lie') == "done" and flag('ashen_truth') == true)
     on accept
         conversation
-            `Agents attempt to intimidate the surviving witnesses.`
-            `You must escort them to a neutral settlement.`
-            `Two flags have spent years arguing over whose fault this was. The people who lost their homes are still waiting for somebody to tell the truth.`
-            choice
-                `Record both sides faithfully, however awkward the evidence becomes.`
-                    set_flag "ashen_bay_step_8_kind" true
-                    add_flag "ashen_bay_compassion" 1
-                `Publish only what can be proved beyond dispute, and keep the rest sealed.`
-                    set_flag "ashen_bay_step_8_kind" false
-                    add_flag "ashen_bay_practical" 1
-    on visit
-        conversation
-            `At San Telmo, the matter is placed before Witnesses. The testimony is beginning to agree where the official histories disagree. That is precisely why certain officers would rather it remained private.`
-            branch chosen
-                expression flag('ashen_bay_step_8_kind') == true
-            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
-            goto settled
-            label other
-                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
-            label settled
+            `The printer has received a notice questioning the legality of his business. He shows it to you beside the proofs of the veterans' statements. The threats are indirect but unmistakable. The men agree to travel to a neutral harbour where their testimony can be recorded without the immediate interference of either army. As they prepare to leave, one complains that the other has packed too little clothing.`
+            `A spare coat is produced, accompanied by a gruff remark about the foolishness of catching a chill at their age.`
+            `The printer reports that officials have threatened his licence. The witnesses can give their statements at San Telmo, beyond the immediate dispute.`
+            `The veterans ask for passage together. One has brought a spare coat for the other, who complains about the cold.`
     on complete
         conversation
-            `The next part of the account points toward San Telmo. The name to ask for is connected with A History Worth Remembering; keep the papers dry and the testimony together.`
             set_flag "ashen_bay_step_8_complete" true
-            reward 45
-            log "Ashen Bay: The Unwanted Witnesses. The captain's account has been entered in the journal."

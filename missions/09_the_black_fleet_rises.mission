@@ -22,6 +22,7 @@ mission "The Black Fleet Rises"
         conversation
             `A woman in a weather-beaten red coat stands on the end of the quay. Her crew are loading powder into a pair of armed sloops. She introduces herself as Commodore Anne Bonny, elected commander of the free captains.`
             `"Nell found the lagoon. Vane's scouts are already carrying word to his fleet. The three raiders are marked on this chart in the Windward Cays. Find them and send them to the bottom, then return to Port Azure. I want your report before we sail for the lagoon."`
+            `Bonny glances at the old anchorage marks. "A man who sailed with the Blackwater Vane swears our admiral is his old captain. Another swears he is too young. I have heard both men tell lies over a bottle of rum. Until we know better, we fight the fleet, not the legend."`
             `Bonny has not left you to make the passage alone. Her corvette Bonny's Resolve, the brig The Fortune, and the brigantine The Sea Flower are detailed to your squadron. They will engage the three scouts while you keep the ships together and prevent any raider escaping to warn Vane.`
             choice
                 `"I'll hunt the scouts. They won't reach the lagoon."`

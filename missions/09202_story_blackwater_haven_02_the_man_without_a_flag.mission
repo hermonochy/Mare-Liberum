@@ -1,41 +1,19 @@
 mission "The Man Without a Flag"
     category "side"
     name "The Man Without a Flag"
-    description "You find one of Vane's former officers living under an assumed name. He refuses to discuss Blackwater Haven until you help him escape a group of bounty hunters. Once rescued, he reveals that Vane divided the location of his treasure among three people."
+    description "Continue the investigation at Port de Lune."
     source "Port de Lune"
     destination "Tortuga"
     reward 0
-    speaker "Elias Rook"
-    speaker visit "Mrs. Voss"
-    speaker complete "Elias Rook"
-    to start
-        expression (docked and docked_port == 'Port de Lune' and mission('Cannons Without Masters') == 'done')
+    speaker "Narrator"
+    to offer
+        expression (docked and docked_port == 'Port de Lune' and mission('Cannons Without Masters') == "done")
     on accept
         conversation
-            `You find one of Vane's former officers living under an assumed name.`
-            `He refuses to discuss Blackwater Haven until you help him escape a group of bounty hunters.`
-            `Once rescued, he reveals that Vane divided the location of his treasure among three people.`
-            `Every pirate swears his treasure was earned honestly. The dead cannot dispute the account, so hear the living before you trust the gold.`
-            choice
-                `Offer the old hands a fair hearing and a fair share.`
-                    set_flag "blackwater_haven_step_2_kind" true
-                    add_flag "blackwater_haven_compassion" 1
-                `Keep the advantage close; a captain who trusts every smile soon loses his purse.`
-                    set_flag "blackwater_haven_step_2_kind" false
-                    add_flag "blackwater_haven_practical" 1
-    on visit
-        conversation
-            `At Tortuga, the matter is placed before Mrs. Voss. A rumour becomes a clue only when somebody risks putting a name, a date and a ship beside it.`
-            branch chosen
-                expression flag('blackwater_haven_step_2_kind') == true
-            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
-            goto settled
-            label other
-                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
-            label settled
+            `The cooper's yard rings with the sound of hoops being hammered onto barrels. When you mention the ledger, the hammering stops. Pike is older than you expected, with fingers permanently bent from an injury he declines to explain. He asks to see the handwriting, not the signature. "A man can buy a seal.`
+            `Writing is harder to borrow." He studies the figures for a long while, then admits that the old captain kept his officers ignorant of one another's arrangements. He has no desire to sail under that name again, but the widow of a dead companion deserves to know what became of her husband's share.`
+            `The cooper turns pale at Pike's name. A man in his workshop quietly shuts the door. "I was Vane's quartermaster. The Vane of Blackwater, mind you. The admiral calls himself Silas too. I cannot swear they are the same man."`
+            `Pike gives you a strip of chart and names the widow of his fellow officer in Tortuga. "Silas trusted three of us. That was three too many."`
     on complete
         conversation
-            `The next part of the account points toward Tortuga. The name to ask for is connected with The Widow's Bargain; keep the papers dry and the testimony together.`
             set_flag "blackwater_haven_step_2_complete" true
-            reward 75
-            log "Blackwater Haven: The Man Without a Flag. The captain's account has been entered in the journal."

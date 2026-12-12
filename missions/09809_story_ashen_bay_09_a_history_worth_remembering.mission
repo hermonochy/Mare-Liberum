@@ -1,52 +1,19 @@
 mission "A History Worth Remembering"
     category "side"
     name "A History Worth Remembering"
-    description "The evidence is presented publicly. Depending on you's choices, both nations acknowledge their responsibility, one faction successfully manipulates the account, or the entire matter is suppressed."
+    description "Continue the investigation at San Telmo."
     source "San Telmo"
     destination "Port Royal"
     reward 0
-    speaker "Witnesses"
-    speaker visit "Former Soldier"
-    speaker complete "Witnesses"
-    to start
-        expression (docked and docked_port == 'San Telmo' and mission('The Unwanted Witnesses') == 'done')
+    speaker "Narrator"
+    to offer
+        expression (docked and docked_port == 'San Telmo' and mission('The Unwanted Witnesses') == "done" and flag('ashen_truth') == true)
     on accept
         conversation
-            `The evidence is presented publicly.`
-            `Depending on you's choices, both nations acknowledge their responsibility, one faction successfully manipulates the account, or the entire matter is suppressed.`
-            `Two flags have spent years arguing over whose fault this was. The people who lost their homes are still waiting for somebody to tell the truth.`
-            choice
-                `Record both sides faithfully, however awkward the evidence becomes.`
-                    set_flag "ashen_bay_step_9_kind" true
-                    add_flag "ashen_bay_compassion" 1
-                `Publish only what can be proved beyond dispute, and keep the rest sealed.`
-                    set_flag "ashen_bay_step_9_kind" false
-                    add_flag "ashen_bay_practical" 1
-    on visit
-        conversation
-            `At Port Royal, the matter is placed before Former Soldier. The testimony is beginning to agree where the official histories disagree. That is precisely why certain officers would rather it remained private.`
-            branch chosen
-                expression flag('ashen_bay_step_9_kind') == true
-            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
-            goto settled
-            label other
-                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
-            label settled
+            `The statements are compared with the original orders, the dispatches and the surviving accounts of the inhabitants. No single document explains everything, but together they establish a history considerably less flattering to either army than its official memorial. The families who attend the reading ask for something simpler than a new monument to victory.`
+            `They want the names of the people who died, including those whose allegiance was never recorded. A stonecutter offers to prepare the inscription without charging for the additional names.`
+            `The statements are recorded and the documents authenticated. The surviving families request a copy for their own memorial rather than another official monument.`
+            `A stonecutter at Port Royal has offered to prepare a plaque. The veterans ask that it bear no national emblems.`
     on complete
         conversation
-            `The next part of the account points toward Port Royal. The name to ask for is connected with One Memorial; keep the papers dry and the testimony together.`
             set_flag "ashen_bay_step_9_complete" true
-            branch fulltruth
-                expression flag('ashen_truth_both') == true
-            label partial
-                `One faction publishes the evidence that favours its own account. The truth survives, though the whole record does not.`
-                reward 240
-            goto finale_end
-            label fulltruth
-                `Both governments are forced to acknowledge the altered orders and the rejected evacuation. Neither flag is allowed to stand above the new account.`
-                adjust_relation "British Crown" 2
-                adjust_relation "French Crown" 2
-                reward 420
-            goto finale_end
-            label finale_end
-            log "Ashen Bay: A History Worth Remembering. The captain's account has been entered in the journal."

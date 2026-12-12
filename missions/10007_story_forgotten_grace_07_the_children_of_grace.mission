@@ -1,42 +1,19 @@
 mission "The Children of Grace"
     category "side"
     name "The Children of Grace"
-    description "You discover a group of former child patients, now adults. Some remember Miriam clearly. Others possess only fragments of memories. They provide new clues to the community's fate."
+    description "Continue the investigation at San Aurelio."
     source "San Aurelio"
     destination "Port Royal"
     reward 0
-    speaker "Former Patient"
-    speaker visit "Samuel"
-    speaker complete "Former Patient"
-    to start
-        expression (docked and docked_port == 'San Aurelio' and mission('A Voyage Interrupted') == 'done')
+    speaker "Narrator"
+    to offer
+        expression (docked and docked_port == 'San Aurelio' and mission('A Voyage Interrupted') == "done")
     on accept
         conversation
-            `You discover a group of former child patients, now adults.`
-            `Some remember Miriam clearly.`
-            `Others possess only fragments of memories.`
-            `They provide new clues to the community's fate.`
-            `No life should wait upon a ledger, a flag or a merchant's permission. The old infirmary's work deserves more than a stone inscription.`
-            choice
-                `Put the sick and displaced first, even when the voyage pays nothing.`
-                    set_flag "forgotten_grace_step_7_kind" true
-                    add_flag "forgotten_grace_compassion" 1
-                `Keep the refuge supplied and independent; good intentions cannot replace a sound plan.`
-                    set_flag "forgotten_grace_step_7_kind" false
-                    add_flag "forgotten_grace_practical" 1
-    on visit
-        conversation
-            `At Port Royal, the matter is placed before Samuel. The people saved by Forgotten Grace have carried its work into other ports. They have not forgotten the place, or the hands that helped them.`
-            branch chosen
-                expression flag('forgotten_grace_step_7_kind') == true
-            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
-            goto settled
-            label other
-                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
-            label settled
+            `The former patients have grown into people with very different lives. One works at the harbour, another keeps a small shop, and a third has children of her own. They remember Miriam's grey cloak and the songs she sang when the younger passengers were frightened. One woman has preserved a letter entrusted to her family during the voyage. While you examine it, Samuel notices a sick child nearby and stops to speak to the mother.`
+            `He is reluctant to leave until somebody has attended to the child, despite warnings about the local rules governing medical practice.`
+            `Several former child patients remember a woman in grey who sang to them during the crossing. One has kept a letter addressed to a physician at Port Royal.`
+            `Samuel asks to consult the physician. He offers to treat a sick child before leaving, despite the local restrictions on medical practice.`
     on complete
         conversation
-            `The next part of the account points toward Port Royal. The name to ask for is connected with A Physician Without a Licence; keep the papers dry and the testimony together.`
             set_flag "forgotten_grace_step_7_complete" true
-            reward 90
-            log "Forgotten Grace: The Children of Grace. The captain's account has been entered in the journal."

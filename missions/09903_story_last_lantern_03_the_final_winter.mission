@@ -1,41 +1,19 @@
 mission "The Final Winter"
     category "side"
     name "The Final Winter"
-    description "Returning to Last Lantern, you discover the keeper's final journal. Nathaniel became ill during his final months but continued maintaining the light. His final entries describe a damaged ship approaching during a violent storm."
+    description "Continue the investigation at Last Lantern."
     source "Last Lantern"
     destination "Redoubt"
     reward 0
-    speaker "Ship's Log"
-    speaker visit "Captain of the Ardent"
-    speaker complete "Ship's Log"
-    to start
-        expression (docked and docked_port == 'Last Lantern' and mission("The Keeper's Daughter") == 'done')
+    speaker "Narrator"
+    to offer
+        expression (docked and docked_port == 'Last Lantern' and mission("The Keeper's Daughter") == "done")
     on accept
         conversation
-            `Returning to Last Lantern, you discover the keeper's final journal.`
-            `Nathaniel became ill during his final months but continued maintaining the light.`
-            `His final entries describe a damaged ship approaching during a violent storm.`
-            `A lamp is a promise made to a sailor you may never meet. The keeper kept that promise long after the world stopped remembering his name.`
-            choice
-                `Spend the time and materials to keep the light burning again.`
-                    set_flag "last_lantern_step_3_kind" true
-                    add_flag "last_lantern_compassion" 1
-                `Find a sustainable arrangement; devotion alone cannot supply oil, glass or hands.`
-                    set_flag "last_lantern_step_3_kind" false
-                    add_flag "last_lantern_practical" 1
-    on visit
-        conversation
-            `At Redoubt, the matter is placed before Captain of the Ardent. The coast is still dangerous, but a light can turn a fatal approach into a safe harbour. Somebody once kept that light for you.`
-            branch chosen
-                expression flag('last_lantern_step_3_kind') == true
-            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
-            goto settled
-            label other
-                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
-            label settled
+            `The lantern room is exposed to the wind through a cracked pane. A little soot remains on the metal above the wick. You find the journal beneath an oil jar and turn its pages carefully. The final entries describe a storm, a damaged vessel and the keeper's concern that the light might fail before the ship reached safe water. He has recorded the vessel's name in the margin, apparently intending to inquire after it later.`
+            `There is no further entry confirming whether it survived. You copy the name before descending the stairs.`
+            `In the lantern room you find the final journal beneath a cracked oil jar. It describes a damaged brig sighted during a storm.`
+            `The keeper noted its name, the Lark, and its colours. A naval register at Redoubt may identify its captain.`
     on complete
         conversation
-            `The next part of the account points toward Redoubt. The name to ask for is connected with The Ship That Survived; keep the papers dry and the testimony together.`
             set_flag "last_lantern_step_3_complete" true
-            reward 90
-            log "Last Lantern: The Final Winter. The captain's account has been entered in the journal."

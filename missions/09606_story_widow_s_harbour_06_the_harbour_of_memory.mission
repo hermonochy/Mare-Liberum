@@ -1,49 +1,20 @@
 mission "The Harbour of Memory"
     category "side"
     name "The Harbour of Memory"
-    description "Thomas and Margaret reunite. Together, they return to Widow's Harbour and visit the memorials of those they lost. Margaret asks you to remove Thomas's name from the family memorial. ‘There has been enough taken from me by the sea. Today, for once, it has given something back.’"
+    description "Continue the investigation at San Telmo."
     source "San Telmo"
     destination "Widow's Harbour"
     reward 0
-    speaker "Margaret Hale"
-    speaker visit "Margaret Hale"
-    speaker complete "Margaret Hale"
-    to start
-        expression (docked and docked_port == 'San Telmo' and mission('A Son Returns') == 'done')
+    speaker "Narrator"
+    to offer
+        expression (docked and docked_port == 'San Telmo' and mission('A Son Returns') == "done")
     on accept
         conversation
-            `Thomas and Margaret reunite.`
-            `Together, they return to Widow's Harbour and visit the memorials of those they lost.`
-            `Margaret asks you to remove Thomas's name from the family memorial.`
-            `‘There has been enough taken from me by the sea. Today, for once, it has given something back.’`
-            `The sea takes without asking. When it gives something back, a family deserves time to decide what to do with the gift.`
-            choice
-                `Let the family learn the truth in their own time.`
-                    set_flag "widow_s_harbour_step_6_kind" true
-                    add_flag "widow_s_harbour_compassion" 1
-                `Tell them plainly; a hard truth is kinder than another year of uncertainty.`
-                    set_flag "widow_s_harbour_step_6_kind" false
-                    add_flag "widow_s_harbour_practical" 1
-    on visit
-        conversation
-            `At Widow's Harbour, the matter is placed before Margaret Hale. There are griefs that cannot be repaired, but there may still be a place at the table for someone who has come home.`
-            branch chosen
-                expression flag('widow_s_harbour_step_6_kind') == true
-            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
-            goto settled
-            label other
-                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
-            label settled
+            `Thomas waits on the quay while you find Margaret. When she sees him, she stops in the doorway and grips the frame with both hands. He begins to explain why he never came home, but she reaches for him before he can finish. They remain together for a long time, speaking in fragments about the years they have missed. Later, when the first astonishment has passed, Thomas asks about his father and brother.`
+            `The happiness of the reunion does not erase their absence. Together they decide that the memorial should be corrected.`
+            `Margaret touches Thomas's face as if checking that he is real. Neither speaks for a long while. At last she says, "You have your father's hands."`
+            `They ask to visit the memorial at Widow's Harbour together. Thomas brings a chisel to remove his own name.`
     on complete
         conversation
-            `The account of Widow's Harbour is brought to its proper conclusion. Those who remain can now decide what should be remembered, and what should be built from the ruins.`
+            `Thomas chips away his name, leaving those of his father and brother untouched. Margaret rests her head against his shoulder. "The sea has given me something back."`
             set_flag "widow_s_harbour_step_6_complete" true
-            label reunion
-                `Margaret and Thomas stand before the memorial stones together. The sea has not returned the people they lost, but it has returned one son. Margaret asks that his name be removed from the stone.`
-                reward 160
-            goto finale_end
-            label finale_end
-            set_flag "widows_harbour_family_reunited" true
-            grant_item "Hale Family Keepsake" "A small family keepsake carried through years of separation and returned to the Hales."
-            adjust_relation "Independent" 2
-            log "Widow's Harbour: The Harbour of Memory. The captain's account has been entered in the journal."

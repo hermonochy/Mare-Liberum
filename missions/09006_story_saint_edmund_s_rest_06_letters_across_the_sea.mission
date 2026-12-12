@@ -1,54 +1,29 @@
 mission "Letters Across the Sea"
     category "side"
     name "Letters Across the Sea"
-    description "You return to Eleanor with the letters. She reads them slowly, occasionally stopping to compose herself. ‘All these years, I thought he had died alone. I thought we had left him behind. But he was loved, wasn't he?’ You can tell her about the people her father helped and the community that remembers him. If you refused payment earlier, Eleanor embraces them and gives them her father's pendant. ‘You have given me something that no amount of gold could ever purchase.’"
+    description "Continue the investigation at San Aurelio."
     source "San Aurelio"
     destination "Port Royal"
     reward 0
-    speaker "Eleanor Whitmore"
-    speaker visit "Eleanor Whitmore"
-    speaker complete "Eleanor Whitmore"
-    to start
-        expression (docked and docked_port == 'San Aurelio' and mission('A Life Well Spent') == 'done')
+    speaker "Narrator"
+    to offer
+        expression (docked and docked_port == 'San Aurelio' and mission('A Life Well Spent') == "done")
     on accept
         conversation
-            `You return to Eleanor with the letters.`
-            `She reads them slowly, occasionally stopping to compose herself.`
-            `‘All these years, I thought he had died alone. I thought we had left him behind. But he was loved, wasn't he?’`
-            `You can tell her about the people her father helped and the community that remembers him.`
-            `If you refused payment earlier, Eleanor embraces them and gives them her father's pendant.`
-            `‘You have given me something that no amount of gold could ever purchase.’`
-            `A name in a book is not a life, but it is a way to keep a life from being lost twice.`
-            choice
-                `Give the bereaved the full truth, even where it brings sorrow.`
-                    set_flag "saint_edmund_s_rest_step_6_kind" true
-                    add_flag "saint_edmund_s_rest_compassion" 1
-                `Keep the account measured; hope should not be built on promises you cannot prove.`
-                    set_flag "saint_edmund_s_rest_step_6_kind" false
-                    add_flag "saint_edmund_s_rest_practical" 1
-    on visit
-        conversation
-            `At Port Royal, the matter is placed before Eleanor Whitmore. The people who remain have carried this account longer than you have known of it. They ask that the dead be spoken of as neighbours, not numbers.`
-            branch chosen
-                expression flag('saint_edmund_s_rest_step_6_kind') == true
-            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
-            goto settled
-            label other
-                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
-            label settled
+            `At San Aurelio the chapel keeper leads you through a garden behind the building. Beneath a flowering tree stands a plain stone bearing Whitmore's name. Someone has left a small bunch of fresh flowers against it.`
+            `"He died here," the keeper explains. "Not of the fever. He had a good many years after that. When he could no longer manage the stairs, his patients took turns bringing him supper. My mother was one of them."`
+            `From a cupboard in the chapel she retrieves a bundle of letters tied with faded ribbon. Each bears Eleanor's name. "We sent inquiries to every harbour we could think of. He kept writing nevertheless. I promised him I would keep these until somebody came."`
+            `The letters contain no great adventures. He writes about a leaking roof, a patient who recovered, the taste of the first mango of the season. Every year he remembers Eleanor's birthday. In the last letter he asks her not to mistake his absence for a lack of love. You take the bundle back to Port Royal.`
     on complete
         conversation
-            `The next part of the account points toward Port Royal. The name to ask for is connected with The Bells of Saint Edmund; keep the papers dry and the testimony together.`
-            set_flag "saint_edmund_s_rest_step_6_complete" true
+            `Eleanor reads the letters at her kitchen table. At the last she looks up. "All these years I thought he died alone. But he was loved, wasn’t he?"`
             branch unpaid
-                expression flag('saint_edmund_unpaid') == true
-            label paid
-                `Eleanor reads the letters slowly. She insists that the agreed payment be honoured, then asks you to remember her father as a physician who chose to stay when others fled.`
-                reward 420
-            goto finale_end
+                expression flag("saint_edmund_unpaid") == true
+            `She places the agreed purse beside your hand.`
+            reward 420
+            goto end
             label unpaid
-                `Eleanor embraces you. She gives you her father's pendant, saying you have returned something no amount of gold could purchase: the knowledge that he was loved, and remembered.`
-                grant_item "The Physician's Pendant" "A small silver pendant once worn by Dr. Whitmore."
-            goto finale_end
-            label finale_end
-            log "Saint Edmund's Rest: Letters Across the Sea. The captain's account has been entered in the journal."
+                `She closes your fingers around the silver pendant. "You have brought me my father, in the only way anyone could."`
+                grant_item "The Physician’s Pendant" "A small silver pendant worn by Dr Whitmore."
+            label end
+            set_flag "saint_edmund_s_rest_step_6_complete" true

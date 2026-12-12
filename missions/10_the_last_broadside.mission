@@ -53,5 +53,6 @@ mission "The Last Broadside"
         conversation
             `The last escort breaks apart in a cloud of smoke and splintered timbers. Across the water, the free captains close around the lagoon. A deep boom rolls over the sea as Vane's flagship fires its first broadside, then turns away into the haze.`
             `Bonny watches the black sails disappear beyond the reef. "He has lost his screen and his safe anchorage. He will run for open water now, and every port will be watching for him."`
+            `"Ten years ago they said Blackwater was the end of Silas Vane," Bonny adds, watching the horizon. "I will not put his name on a grave until somebody can show me the man beneath it."`
             `She gives you a hard, proud smile. "The captains are gathering at Tortuga. Come there when the guns are silent. We will decide what kind of freedom we have won."`
         log "Destroyed the escort guarding the King's Ruin. Vane's flagship has fled, and the free captains are gathering at Tortuga."

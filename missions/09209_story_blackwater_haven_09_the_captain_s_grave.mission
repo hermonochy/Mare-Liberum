@@ -1,41 +1,20 @@
 mission "The Captain's Grave"
     category "side"
     name "The Captain's Grave"
-    description "You find Vane's grave and his final letter. Contrary to his reputation, Vane died defending several wounded sailors against his own mutineers. His letter expresses regret for the life he led and asks that part of his fortune be returned to the families of those he wronged."
+    description "Continue the investigation at Puerto Cielo."
     source "Puerto Cielo"
     destination "Blackwater Haven"
     reward 0
-    speaker "Ship's Log"
-    speaker visit "Captain Lucien Graves"
-    speaker complete "Ship's Log"
-    to start
-        expression (docked and docked_port == 'Puerto Cielo' and mission('The Island of Broken Promises') == 'done')
+    speaker "Narrator"
+    to offer
+        expression (docked and docked_port == 'Puerto Cielo' and mission('The Island of Broken Promises') == "done")
     on accept
         conversation
-            `You find Vane's grave and his final letter.`
-            `Contrary to his reputation, Vane died defending several wounded sailors against his own mutineers.`
-            `His letter expresses regret for the life he led and asks that part of his fortune be returned to the families of those he wronged.`
-            `Every pirate swears his treasure was earned honestly. The dead cannot dispute the account, so hear the living before you trust the gold.`
-            choice
-                `Offer the old hands a fair hearing and a fair share.`
-                    set_flag "blackwater_haven_step_9_kind" true
-                    add_flag "blackwater_haven_compassion" 1
-                `Keep the advantage close; a captain who trusts every smile soon loses his purse.`
-                    set_flag "blackwater_haven_step_9_kind" false
-                    add_flag "blackwater_haven_practical" 1
-    on visit
-        conversation
-            `At Blackwater Haven, the matter is placed before Captain Lucien Graves. A rumour becomes a clue only when somebody risks putting a name, a date and a ship beside it.`
-            branch chosen
-                expression flag('blackwater_haven_step_9_kind') == true
-            `Your earlier decision is remembered. The record is handled with care, and the person before you sees that you have not treated this as a mere errand.`
-            goto settled
-            label other
-                `You have kept a more guarded course. It has not closed the door, though those involved will remember that you weighed the risk before offering your word.`
-            label settled
+            `The grave is beneath a low tree overlooking the harbour, far from the grand monuments of the wealthy. The initials are shallow and the stone has no date. The keeper brings you a letter wrapped in cloth, explaining that her mother was reluctant to speak about the men who arrived after the wreck. One paid for medicine with a silver spoon. Another sat beside the injured man for three nights without sleeping.`
+            `She cannot remember which of them left the letter. You compare the seal with the ledger and find the same flaw, but a seal can outlive its owner by generations.`
+            `A weathered stone at Puerto Cielo bears the initials S.V. The family keeper gives you a letter left by the wounded officer: "Return what can be returned. The rest will never make us innocent."`
+            `There is no certainty who lies beneath the stone. The letter describes a cistern at Blackwater and bears a seal strikingly similar to one used by the present Captain Vane.`
+            `The keeper shakes her head. "My mother put up that stone. She never said she buried Vane. Only that a man died here and somebody paid for the marker. If you want a name for the dead, I am afraid I cannot give you one."`
     on complete
         conversation
-            `The next part of the account points toward Blackwater Haven. The name to ask for is connected with The Fortune Beneath the Stone; keep the papers dry and the testimony together.`
             set_flag "blackwater_haven_step_9_complete" true
-            reward 60
-            log "Blackwater Haven: The Captain's Grave. The captain's account has been entered in the journal."
