@@ -6,14 +6,28 @@ mission "The Prisoner's Name"
     destination "King's Sounding"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'San Aurelio' and mission("The Governor's Physician") == "done")
-    on accept
+    on offer
         conversation
             `The prison register is arranged by date rather than by name. You search through entries for several hours before finding a woman recorded as Mary Grey. Her description and the date of transfer agree with the warrant. Samuel notices a note authorising her to attend sick inmates and smiles despite himself. "They put her in prison and she still found patients." A later entry identifies another place of detention.`
             `He copies the entire page, unwilling to lose the trail now that you have found it again.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The prison register records Miriam under the name Mary Grey. A later entry transfers her to King's Sounding.`
             `Samuel finds a note in the margin: "Prisoner permitted to attend sick inmates." He smiles for the first time that day.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The port at King's Sounding is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left San Aurelio. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
+            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
     on complete
         conversation
             set_flag "forgotten_grace_step_15_complete" true

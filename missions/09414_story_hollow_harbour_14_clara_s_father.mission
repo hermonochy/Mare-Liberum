@@ -6,14 +6,28 @@ mission "Clara's Father"
     destination "Port de Lune"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == "King's Sounding" and mission('The Island Without a Name') == "done")
-    on accept
+    on offer
         conversation
             `The pilot remembers Clara as a child, though she has no recollection of him. He takes her to a bench outside the refuge and explains that her father paid for several of the evacuation boats. When the last vessels were preparing to depart, he stayed behind to answer questions from the approaching company representatives. Clara asks whether he was killed.`
             `The pilot cannot say, but produces a recent letter suggesting that a prisoner matching his description remains alive. She reads the letter in silence, then asks you to help her follow the lead.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `At the refuge, an old harbour pilot tells Clara that her father stayed behind to delay the pursuing ships. He was taken prisoner.`
             `A recent letter from a guard identifies a prison vessel registered at Port de Lune. Clara asks you to find him before the company learns of your visit.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `At Port de Lune, you make the promised delivery. You explain what was found during the passage from King's Sounding, setting out the evidence in the order in which it came to light. The details are checked against the local record rather than accepted on a sailor’s word alone.`
+            `The handover is acknowledged and a copy is kept in the harbour book. Whatever doubts remain about Clara's Father, the part entrusted to you has reached those who can judge it. You make a final note before leaving the quay.`
     on complete
         conversation
             set_flag "hollow_harbour_step_14_complete" true

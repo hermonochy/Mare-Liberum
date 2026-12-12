@@ -6,14 +6,28 @@ mission "Letters Across the Sea"
     destination "Port Royal"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'San Aurelio' and mission('A Life Well Spent') == "done")
-    on accept
+    on offer
         conversation
             `At San Aurelio the chapel keeper leads you through a garden behind the building. Beneath a flowering tree stands a plain stone bearing Whitmore's name. Someone has left a small bunch of fresh flowers against it.`
             `"He died here," the keeper explains. "Not of the fever. He had a good many years after that. When he could no longer manage the stairs, his patients took turns bringing him supper. My mother was one of them."`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `From a cupboard in the chapel she retrieves a bundle of letters tied with faded ribbon. Each bears Eleanor's name. "We sent inquiries to every harbour we could think of. He kept writing nevertheless. I promised him I would keep these until somebody came."`
             `The letters contain no great adventures. He writes about a leaking roof, a patient who recovered, the taste of the first mango of the season. Every year he remembers Eleanor's birthday. In the last letter he asks her not to mistake his absence for a lack of love. You take the bundle back to Port Royal.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The port at Port Royal is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left San Aurelio. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
+            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
     on complete
         conversation
             `Eleanor reads the letters at her kitchen table. At the last she looks up. "All these years I thought he died alone. But he was loved, wasn’t he?"`

@@ -6,12 +6,21 @@ mission "A Fortune in Porcelain"
     destination "Port de Lune"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Port Folly' and mission('The Last Investor') == "done")
-    on accept
+    on offer
         conversation
             `It takes two sailors and a crowbar to persuade the swollen doors to move. The smell inside is of wet straw and old packing timber. You pry open a crate, expecting silverware, and find a beautifully painted porcelain vessel with a rather unmistakable purpose. There are dozens more beneath it. The rival captain takes off his hat, scratches his head and asks whether the next crate might contain something less intimate.`
             `His men begin laughing; even his own expression eventually gives way. A maker's mark on the underside is familiar to your purser, who remembers seeing similar pieces in a collector's window.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The warehouse doors open upon ranks of porcelain chamber pots, each decorated with Pemberton's crest. A rival salvager peers over your shoulder. "Where's the silver?"`
             `His mate lifts a pot by its handle. "Well, sir, it is certainly fit for a king." A collector at Port de Lune deals in unusual porcelain; perhaps the expedition need not be a complete disaster.`
             choice
@@ -19,6 +28,11 @@ mission "A Fortune in Porcelain"
                     set_flag "folly_share" true
                 `"The warrant is mine. I shall take the cargo."`
                     set_flag "folly_share" false
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The port at Port de Lune is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left Port Folly. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
+            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
     on complete
         conversation
             set_flag "port_folly_step_3_complete" true

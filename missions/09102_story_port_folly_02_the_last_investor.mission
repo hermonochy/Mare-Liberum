@@ -6,14 +6,28 @@ mission "The Last Investor"
     destination "Port Folly"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == "St Anne's Exchange" and mission('The Magnificent Ruin') == "done")
-    on accept
+    on offer
         conversation
             `You find Bell in a narrow office above a sailmaker's shop, eating an apple over a column of figures. At first he mistakes you for a creditor and begins explaining that the money will be forthcoming on Thursday. When you lay the inventory before him, he stops chewing. He turns the sheet over, examines the seal and fetches a second document from a locked drawer. "That is my signature.`
             `I was twenty-eight and thought myself quite the businessman. My wife told me not to sign it. She has been dead six years and I can still hear her saying so." He draws up a salvage warrant in duplicate, taking particular care to specify the division of proceeds.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `Bell puts down his spectacles. "Port Folly? Good heavens. I had almost managed to forget the place." He produces a key from a drawer full of unpaid accounts.`
             `"Pemberton assured me the island would attract the finest society. It attracted mosquitoes. Bring back whatever is in those warehouses and we shall divide the proceeds."`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `You return to the deserted harbour at Port Folly. No official comes to meet you and no bell is rung to mark your arrival. You make your way to the surviving office and secure a copy of the findings among the records left by the former inhabitants.`
+            `There is no one here to sign for the handover. The empty buildings are the only witnesses, but the account is now preserved in the place to which it belongs. You note the return in your journal before going back aboard.`
     on complete
         conversation
             set_flag "port_folly_step_2_complete" true

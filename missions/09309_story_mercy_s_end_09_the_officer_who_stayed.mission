@@ -6,14 +6,28 @@ mission "The Officer Who Stayed"
     destination "Puerto Cielo"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Port de Lune' and mission("A Sister's Keepsake") == "done")
-    on accept
+    on offer
         conversation
             `The retired officer's house contains a sword above the mantelpiece, but no portrait of him in uniform. He invites you in and then seems unable to decide where to sit. When Abigail introduces herself, he recognises the settlement before she has finished speaking. He fetches a list from a drawer and admits that he began keeping it after the attack, when he could no longer pretend that the prisoners were merely names in a report.`
             `Abigail listens without offering him reassurance. He does not ask for any. Instead he points to the last address beside Hannah's name.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The retired officer cannot meet Abigail's eyes. "I was there. I cannot undo that." He produces a list of people he helped escape, including Hannah.`
             `He gives the location of a refuge near Puerto Cielo. Abigail takes the papers. "I am not ready to forgive you. But thank you for telling me."`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The harbour at Puerto Cielo receives you without ceremony. You explain how the matter developed after you left Port de Lune, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
+            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of The Officer Who Stayed is concluded for now.`
     on complete
         conversation
             set_flag "mercy_s_end_step_9_complete" true

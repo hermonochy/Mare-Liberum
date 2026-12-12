@@ -6,14 +6,28 @@ mission "The Final Winter"
     destination "Redoubt"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Last Lantern' and mission("The Keeper's Daughter") == "done")
-    on accept
+    on offer
         conversation
             `The lantern room is exposed to the wind through a cracked pane. A little soot remains on the metal above the wick. You find the journal beneath an oil jar and turn its pages carefully. The final entries describe a storm, a damaged vessel and the keeper's concern that the light might fail before the ship reached safe water. He has recorded the vessel's name in the margin, apparently intending to inquire after it later.`
             `There is no further entry confirming whether it survived. You copy the name before descending the stairs.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `In the lantern room you find the final journal beneath a cracked oil jar. It describes a damaged brig sighted during a storm.`
             `The keeper noted its name, the Lark, and its colours. A naval register at Redoubt may identify its captain.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The port at Redoubt is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left Last Lantern. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
+            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
     on complete
         conversation
             set_flag "last_lantern_step_3_complete" true

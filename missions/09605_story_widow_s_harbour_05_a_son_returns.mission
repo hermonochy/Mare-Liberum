@@ -6,14 +6,28 @@ mission "A Son Returns"
     destination "San Telmo"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Tortuga' and mission('A Sailor Called Thomas') == "done")
-    on accept
+    on offer
         conversation
             `The sailmaker is working beside an open window, guiding a needle through thick canvas. He looks up at the mention of Widow's Harbour but returns to his work when you ask about his family. Only when you describe the fishing net does he put the needle down. He remembers his father repairing it by the hearth and his mother complaining about the knots. A merchant had told him that no one survived from their street.`
             `He had believed it because he could not bear to go back and see for himself. Now he asks you to repeat Margaret's address.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The mate directs you to a young sailmaker. Thomas listens without speaking as you describe Margaret's net. "They told me everyone was gone."`
             `He asks you to take him to San Telmo, where Margaret is visiting relatives. He carries the old letter in both hands.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `At San Telmo, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving Tortuga. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
+            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
     on complete
         conversation
             set_flag "widow_s_harbour_step_5_complete" true

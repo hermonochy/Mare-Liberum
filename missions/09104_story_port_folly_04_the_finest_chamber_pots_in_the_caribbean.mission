@@ -5,12 +5,21 @@ mission "The Finest Chamber Pots in the Caribbean"
     source "Port de Lune"
     destination "St Anne's Exchange"
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Port de Lune' and mission('A Fortune in Porcelain') == "done")
-    on accept
+    on offer
         conversation
             `The collector's shop is so crowded that your sailors have to carry the crates sideways through the door. Its proprietor spends several minutes examining a tiny imperfection in the painted crest before asking whether you have the matching lids. Apparently the late Sir Reginald commissioned an entire service, and the absurdity of the commission has made it desirable among collectors.`
             `You find yourself negotiating over objects which no sensible captain would ordinarily carry across the Caribbean. When the agreement is finally written, there is still the matter of your partner's share.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The collector examines a chamber pot with the solemnity of a bishop inspecting a relic. "Remarkable glaze. Appalling taste. I shall take the lot."`
             `He offers 600 gold. Bell is waiting at St Anne's Exchange, unaware that his retirement depends upon the sanitary ambitions of a dead aristocrat.`
             choice
@@ -18,6 +27,11 @@ mission "The Finest Chamber Pots in the Caribbean"
                     set_flag "folly_honour" true
                 `"I shall keep the proceeds."`
                     set_flag "folly_honour" false
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `At St Anne's Exchange, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving Port de Lune. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
+            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
     on complete
         conversation
             `Bell studies the account, then begins to laugh. "Nearly thirty years of ruin, Captain, and what saves me? Chamber pots. There is a certain poetry to it."`

@@ -294,11 +294,11 @@ class MissionEventsMixin:
             state = self.ambient_mission_states.setdefault(mission.mission_id, {
                 "status": "waiting", "trigger_count": 0, "cooldown_remaining": 0.0
             })
-            if self.mission_state(mission) == "declined":
+            if self.mission_state(mission) != "available":
                 state["status"] = "completed"
                 continue
             if state["status"] == "active":
-                continue
+                state["status"] = "waiting"
             if state["cooldown_remaining"] > 0.0:
                 state["cooldown_remaining"] = max(0.0, state["cooldown_remaining"] - dt)
                 continue

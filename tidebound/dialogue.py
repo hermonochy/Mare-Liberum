@@ -32,6 +32,15 @@ class Conversation:
     def finish(self):
         if self.ended:
             return
+        if (
+            self.mission is not None
+            and self.section_name == "offer"
+            and isinstance(self.continuation, dict)
+            and self.continuation.get("action") == "finish_ambient_scene"
+            and not getattr(self.mission, "ambient", False)
+            and self.game.mission_state(self.mission) == "available"
+        ):
+            self.game.set_world_flag(f"mission_deferred:{self.mission.mission_id}", True)
         self.ended = True
         self.current = None
         callback = self.on_end
@@ -55,6 +64,8 @@ class Conversation:
             accepted = False
             if mission is not None and not getattr(mission, "ambient", False):
                 accepted = self.game.accept_mission(mission, start_accept_dialogue=False)
+                if not accepted and self.section_name == "offer" and self.continuation is not None:
+                    self.game.set_world_flag(f"mission_deferred:{mission.mission_id}", True)
             self.finish()
             if accepted and mission.sections.get("accept"):
                 self.game.start_conversation(mission, "accept")

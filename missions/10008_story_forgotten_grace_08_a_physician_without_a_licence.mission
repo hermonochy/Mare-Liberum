@@ -6,14 +6,28 @@ mission "A Physician Without a Licence"
     destination "Redoubt"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Port Royal' and mission('The Children of Grace') == "done")
-    on accept
+    on offer
         conversation
             `The licensing official speaks as though Samuel has committed an offence against the entire medical profession. Samuel asks which licensed practitioner was available when the child needed help. The official replies that this is not the question before him. You are permitted to speak with Samuel briefly before the petition is prepared.`
             `He is more worried about whether the child has received further treatment than about his own detention. He asks you to seek a lawful review, explaining that threatening the guards would only make matters worse for the patients he hopes to serve.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `A licensing official detains Samuel for treating the child. The physician protests that no licensed practitioner was available.`
             `A magistrate at Redoubt can review the order. Samuel asks you to carry the petition, not to threaten the guards.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `At Redoubt, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving Port Royal. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
+            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
     on complete
         conversation
             set_flag "forgotten_grace_step_8_complete" true

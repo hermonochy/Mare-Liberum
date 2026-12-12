@@ -6,14 +6,28 @@ mission "Two Versions of History"
     destination "San Aurelio"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Redoubt' and mission('The Blackened Town') == "done")
-    on accept
+    on offer
         conversation
             `The officer welcomes you warmly until you ask to see the original dispatches. He has a printed account ready, complete with an illustration of the enemy's flag above the burning town. The captured dispatch in his archive tells a different story. He dismisses it as propaganda, but cannot explain why several details agree with his own records. After some hesitation he suggests examining the opposing archive.`
             `He seems confident that its contradictions will vindicate his version; you are less certain.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The officer at Redoubt insists the enemy set the fire. A captured dispatch in his archive says the opposite.`
             `He suggests consulting the opposing records at San Aurelio. "They will tell you a very different story."`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `At San Aurelio, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving Redoubt. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
+            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
     on complete
         conversation
             set_flag "ashen_bay_step_2_complete" true

@@ -6,14 +6,28 @@ mission "Witnesses Across the Caribbean"
     destination "San Telmo"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == "St Anne's Exchange" and mission("The Company's Price") == "done" and flag('hollow_company_refused') == true)
-    on accept
+    on offer
         conversation
             `The printer's workshop is warm from the press and smells of ink. Clara sits beside the compositor, reading the names from the original documents while he selects the letters. Several have been misspelled in the company's records, and she corrects them where the survivors have supplied their own accounts. The first sheets emerge slowly.`
             `By the time the work is finished, copies have been entrusted to captains travelling in different directions. Destroying a single bundle will no longer erase the evidence. The originals are wrapped separately for the magistrate who has agreed to examine them.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `A printer at St Anne's Exchange sets the contracts in type. Copies are sent to several independent authorities; the signed originals are bound for San Telmo.`
             `Clara checks every name. "They called these people cargo. Let us at least print their names correctly."`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The harbour at San Telmo receives you without ceremony. You explain how the matter developed after you left St Anne's Exchange, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
+            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of Witnesses Across the Caribbean is concluded for now.`
     on complete
         conversation
             set_flag "hollow_harbour_step_17_complete" true

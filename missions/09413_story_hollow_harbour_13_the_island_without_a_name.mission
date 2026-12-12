@@ -6,14 +6,28 @@ mission "The Island Without a Name"
     destination "King's Sounding"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Port Azure' and mission('A Familiar Face') == "done")
-    on accept
+    on offer
         conversation
             `The contact reads the letter in a quiet corner of the harbour. He asks several questions about the people who gave it to you, not because he doubts your story but because he has promised to protect theirs. Clara shows him her father's correspondence. His expression softens when he recognises the handwriting. He agrees to send a message ahead of your arrival.`
             `The refuge has survived by remaining inconspicuous, and he asks that you approach as a visitor rather than an expedition claiming a discovery.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The contact at Port Azure agrees to send word ahead. "They have built a life at King's Sounding. Do not make them regret trusting us."`
             `Clara recognises a reference to her father in the letter. He helped pay for the evacuation.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The harbour at King's Sounding receives you without ceremony. You explain how the matter developed after you left Port Azure, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
+            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of The Island Without a Name is concluded for now.`
     on complete
         conversation
             set_flag "hollow_harbour_step_13_complete" true

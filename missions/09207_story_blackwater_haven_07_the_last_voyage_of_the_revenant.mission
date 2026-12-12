@@ -6,15 +6,29 @@ mission "The Last Voyage of the Revenant"
     destination "Gallows Key"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Blackwater Haven' and mission('Three Pieces of a Lie') == "done")
-    on accept
+    on offer
         conversation
             `The shelf resists until you remove its lowest board. Behind it is a cavity barely wide enough for a rolled document. The manifest smells of mildew, and the ink has spread where rain entered the wall. You dry it carefully in the shade. The list of chests is followed by a remarkably ordinary inventory of salt pork and water casks. Whoever prepared the voyage expected to be away for some time.`
             `The later receipt is on better paper, with a different fold. Its presence here is more troubling than the old manifest itself: somebody apparently returned to this hiding place years after Blackwater fell.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `Behind the ledger shelf you find a manifest for the Revenant. Its last recorded cargo includes twelve iron-bound chests and provisions for a voyage towards Gallows Key.`
             `A marginal note reads, "If the men learn what I intend, we shall not reach the Key." The date is two days after the bombardment.`
             `A later receipt, dated 1711, is tucked between the pages. Someone drew money against the old captain's account using the same seal. The clerk recorded only the initials S.V. You cannot tell whether the signature belongs to the original owner or someone who inherited his papers.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The port at Gallows Key is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left Blackwater Haven. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
+            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
     on complete
         conversation
             set_flag "blackwater_haven_step_7_complete" true

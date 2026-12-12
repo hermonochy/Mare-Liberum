@@ -6,14 +6,28 @@ mission "The Worthless Cave"
     destination "Port de Lune"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Golden Promise' and mission('The Unfortunate Geologist') == "done")
-    on accept
+    on offer
         conversation
             `The entrance is hidden behind a slope of loose stone. Inside, the air is cool and the sound of the sea fades to a distant murmur. Your lantern illuminates small crystals embedded in the walls, some clear and others coloured by impurities. A sailor declares that they must be diamonds; another asks whether diamonds are usually found in such inconvenient places.`
             `You collect several loose fragments from the floor and wrap them separately. Their value is uncertain, but the surveyor's curiosity appears to have been better founded than the original investors' enthusiasm.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The cave walls glitter in the lamplight. The crystals are not gold, but several samples appear suitable for cutting.`
             `A lapidary at Port de Lune can identify them. You take only loose samples, leaving the formation intact.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `At Port de Lune, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving Golden Promise. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
+            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
     on complete
         conversation
             set_flag "golden_promise_step_3_complete" true

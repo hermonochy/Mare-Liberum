@@ -6,14 +6,28 @@ mission "A Light That Never Died"
     destination "Last Lantern"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == "Mermaid's Rest" and mission('The Storm Returns') == "done")
-    on accept
+    on offer
         conversation
             `The new keeper arrives with an assortment of belongings that would have amused Nathaniel: a kettle, several books and a blanket thick enough for a much colder climate. He has agreed to remain only until the next volunteer arrives. Elizabeth explains the arrangement twice, determined that nobody should feel obliged to stay longer than promised. She carries a small plaque wrapped in cloth.`
             `On the voyage back she tells you about her father's habit of forgetting meals while working, and how she used to bring him supper when she was a child.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The volunteer arrives with a blanket, a kettle and a list of names for the rota. Elizabeth laughs at the kettle. "Father always forgot to bring one."`
             `She asks you to carry the keeper and a memorial plaque to Last Lantern.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `You return to the deserted harbour at Last Lantern. No official comes to meet you and no bell is rung to mark your arrival. You make your way to the surviving office and secure a copy of the findings among the records left by the former inhabitants.`
+            `There is no one here to sign for the handover. The empty buildings are the only witnesses, but the account is now preserved in the place to which it belongs. You note the return in your journal before going back aboard.`
     on complete
         conversation
             `Elizabeth fixes the plaque beside the door: For those who sail through darkness, and those who keep the light. She watches the new keeper climb the stairs. "Father would have liked that kettle."`

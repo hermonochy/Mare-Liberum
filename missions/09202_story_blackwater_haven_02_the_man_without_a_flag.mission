@@ -6,14 +6,28 @@ mission "The Man Without a Flag"
     destination "Tortuga"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Port de Lune' and mission('Cannons Without Masters') == "done")
-    on accept
+    on offer
         conversation
             `The cooper's yard rings with the sound of hoops being hammered onto barrels. When you mention the ledger, the hammering stops. Pike is older than you expected, with fingers permanently bent from an injury he declines to explain. He asks to see the handwriting, not the signature. "A man can buy a seal.`
             `Writing is harder to borrow." He studies the figures for a long while, then admits that the old captain kept his officers ignorant of one another's arrangements. He has no desire to sail under that name again, but the widow of a dead companion deserves to know what became of her husband's share.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The cooper turns pale at Pike's name. A man in his workshop quietly shuts the door. "I was Vane's quartermaster. The Vane of Blackwater, mind you. The admiral calls himself Silas too. I cannot swear they are the same man."`
             `Pike gives you a strip of chart and names the widow of his fellow officer in Tortuga. "Silas trusted three of us. That was three too many."`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `At Tortuga, you make the promised delivery. You explain what was found during the passage from Port de Lune, setting out the evidence in the order in which it came to light. The details are checked against the local record rather than accepted on a sailor’s word alone.`
+            `The handover is acknowledged and a copy is kept in the harbour book. Whatever doubts remain about The Man Without a Flag, the part entrusted to you has reached those who can judge it. You make a final note before leaving the quay.`
     on complete
         conversation
             set_flag "blackwater_haven_step_2_complete" true

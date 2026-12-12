@@ -6,14 +6,28 @@ mission "The Witnesses"
     destination "San Aurelio"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Port de Lune' and mission("The Governor's Offer") == "done" and flag('mercy_governor_refused') == true)
-    on accept
+    on offer
         conversation
             `The witnesses arrive separately, some carrying bundles of clothes as though they expect never to return. One man has written his statement three times because he fears forgetting a name under questioning. Hannah helps an older woman read through hers, correcting a date without changing the woman's account. You arrange places aboard the ship and explain where the hearing will take place.`
             `The youngest children are to remain with friends; their parents spend a long time saying goodbye, although the voyage is not expected to be long.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The witnesses gather at Port de Lune, carrying copies of the orders. A magistrate at San Aurelio has agreed to hear them outside the governor's jurisdiction.`
             `Hannah asks that the children remain behind with trusted friends. "They have had enough voyages made in fear."`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `At San Aurelio, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving Port de Lune. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
+            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
     on complete
         conversation
             set_flag "mercy_s_end_step_12_complete" true

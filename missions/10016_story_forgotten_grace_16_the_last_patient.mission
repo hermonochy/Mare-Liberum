@@ -6,14 +6,28 @@ mission "The Last Patient"
     destination "Free Sailors' Haven"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == "King's Sounding" and mission("The Prisoner's Name") == "done")
-    on accept
+    on offer
         conversation
             `The former prisoner meets you beside a workshop where he earns his living repairing tools. He walks with a slight limp, but demonstrates proudly that he can stand without assistance. Miriam treated his injury when he believed he would never walk again. He remembers her release following an illness in the gaoler's family, and has since received occasional letters from the household where she settled.`
             `He gives Samuel the latest address and asks that his gratitude be conveyed. Samuel folds the letter carefully, scarcely daring to believe that the search may be nearing its end.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `A former prisoner remembers Miriam treating the gaoler's daughter. Her release followed shortly afterwards.`
             `He has received letters from a small household at Free Sailors' Haven. "If you find her, tell her my leg still works."`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `At Free Sailors' Haven, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving King's Sounding. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
+            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
     on complete
         conversation
             set_flag "forgotten_grace_step_16_complete" true

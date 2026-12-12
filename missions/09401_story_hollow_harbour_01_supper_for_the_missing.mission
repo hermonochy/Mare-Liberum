@@ -6,14 +6,28 @@ mission "Supper for the Missing"
     destination "Port Royal"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Hollow Harbour')
-    on accept
+    on offer
         conversation
             `The silence is peculiar even for an abandoned harbour. The boats have not been hauled ashore, and a shutter bangs against a house whose door stands open. Inside, six places have been laid at a table. A small chair has been pulled away as if its occupant rose in a hurry. You examine the hearth, the cupboards and the yard behind the house. Nothing suggests a battle.`
             `The inhabitants appear to have left together, taking very little with them. A delivery receipt pinned beside the kitchen shelf provides the first ordinary, comprehensible clue in a rather extraordinary scene.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `Six plates sit on a table beneath a collapsed shutter. A child's slate bears a half-finished sum. There are no graves, no scorch marks, no signs of a struggle.`
             `You find a harbour seal and a delivery receipt from Port Royal. The merchant who supplied this house might know why its occupants left.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The harbour at Port Royal receives you without ceremony. You explain how the matter developed after you left Hollow Harbour, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
+            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of Supper for the Missing is concluded for now.`
     on complete
         conversation
             set_flag "hollow_harbour_step_1_complete" true

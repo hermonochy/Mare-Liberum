@@ -6,14 +6,28 @@ mission "A Debt of Honour"
     destination "St Anne's Exchange"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Port de Lune' and mission('Names Without Graves') == "done")
-    on accept
+    on offer
         conversation
             `The quartermaster's youngest child is playing beneath the table when you arrive. He sends her outside before examining your papers. His first instinct is to deny remembering the transport; his second is to ask how much you already know. Eventually he retrieves a bundle of notes from a cupboard. The names are written in columns beside numbers representing the people delivered.`
             `"I was proud of how neat my books were," he says, looking at them. A knock at the door makes him start. It is only his landlord, but the conversation that follows explains why he has been reluctant to attract attention.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The quartermaster admits he copied the passenger lists. "I told myself I was only counting people. That was a comfortable lie." His family faces eviction over an unpaid debt.`
             `He names a merchant office at St Anne's Exchange where the transport contracts were filed. The duplicates are still there.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `At St Anne's Exchange, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving Port de Lune. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
+            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
     on complete
         conversation
             set_flag "mercy_s_end_step_4_complete" true

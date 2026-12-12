@@ -6,12 +6,21 @@ mission "The Governor's Offer"
     destination "Port de Lune"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == "Mercy's End" and mission('The Harbour of Refuge') == "done")
-    on accept
+    on offer
         conversation
             `The messenger arrives wearing boots quite unsuitable for the ruined paths. He offers to wait while you read the governor's letter. Its language is courteous, describing the proposed payment as compensation for inconvenience and the surrender of documents as a means of avoiding further misunderstanding. Abigail watches Hannah gathering fragments of pottery near their former house.`
             `Neither sister has much appetite for another confrontation. Yet the papers in your possession concern more families than theirs. The messenger folds his hands and reminds you that the offer will not remain open indefinitely.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `A messenger finds you among the ruins. The governor offers 1800 gold for the original evidence and guarantees the sisters' safety if you abandon the case.`
             `His agent awaits an answer at Port de Lune. Abigail says quietly, "I have my sister. I cannot tell you what to do with the rest."`
             choice
@@ -19,6 +28,11 @@ mission "The Governor's Offer"
                     set_flag "mercy_governor_refused" true
                 `"I accept your terms. The sisters must be safe."`
                     set_flag "mercy_governor_refused" false
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The port at Port de Lune is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left Mercy's End. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
+            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
     on complete
         conversation
             branch refused

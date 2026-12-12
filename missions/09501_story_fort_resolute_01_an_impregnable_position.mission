@@ -6,14 +6,28 @@ mission "An Impregnable Position"
     destination "Redoubt"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Fort Resolute')
-    on accept
+    on offer
         conversation
             `The fortress is impressive enough to make you wonder what enemy could possibly have justified it. You climb through a succession of gates, each designed to delay an invading army, and arrive at a courtyard occupied by weeds. The commander's office contains a collection of reports written in an increasingly desperate tone.`
             `One requests permission to reduce the garrison; another requests a replacement for the previous request, which apparently went missing. The most detailed report concerns a goat. Its author has attached a diagram of the powder store, presumably to establish the gravity of the incident.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The fort's inspection book records twenty years without an enemy sighting. Its only alarm concerns a goat in the powder store.`
             `A final inventory names a retired quartermaster at Redoubt. Several crates remain sealed and officially missing.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The harbour at Redoubt receives you without ceremony. You explain how the matter developed after you left Fort Resolute, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
+            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of An Impregnable Position is concluded for now.`
     on complete
         conversation
             set_flag "fort_resolute_step_1_complete" true

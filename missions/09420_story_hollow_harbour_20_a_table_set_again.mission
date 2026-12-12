@@ -6,14 +6,28 @@ mission "A Table Set Again"
     destination "Hollow Harbour"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == "Free Sailors' Haven" and mission('The Truth of Hollow Harbour') == "done" and flag('hollow_company_refused') == true)
-    on accept
+    on offer
         conversation
             `The families arrive carrying ordinary provisions rather than the possessions of people preparing to resettle. Clara has persuaded her father to come, although he admits that returning will be difficult. During the voyage the survivors exchange recollections of neighbours, gardens and meals interrupted by the bells. When the old harbour comes into view, conversation gradually ceases. Nobody is obliged to remain there.`
             `They have come to finish something that was interrupted nine years earlier, and to leave on their own terms this time.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `Clara brings a basket of bread and a pot of stew. Her father carries six plates wrapped in cloth. "We thought we might finish that supper," she says.`
             `The families ask for passage to Hollow Harbour. Nobody suggests that they must stay; returning once is enough.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `You return to the deserted harbour at Hollow Harbour. No official comes to meet you and no bell is rung to mark your arrival. You make your way to the surviving office and secure a copy of the findings among the records left by the former inhabitants.`
+            `There is no one here to sign for the handover. The empty buildings are the only witnesses, but the account is now preserved in the place to which it belongs. You note the return in your journal before going back aboard.`
     on complete
         conversation
             `At Hollow Harbour the families eat beneath the open shutters. Clara moves an extra chair towards you. "You came looking for ghosts, Captain. I am rather glad you found us instead."`

@@ -6,14 +6,28 @@ mission "The Missing Physician"
     destination "Port Royal"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'San Aurelio' and mission("The Merchant's Daughter") == "done")
-    on accept
+    on offer
         conversation
             `The physician's surgery is small and scrupulously clean. He introduces himself under another name, and only acknowledges Clara's father after examining the letter she carries. He closes the shutters before telling you that several of his patients arrived with injuries they could not explain to the authorities. Hollow Harbour offered them somewhere to recover.`
             `He had expected a few families to help; instead the entire settlement became involved. When threats began arriving, the harbourmaster made a plan. The physician insists that you read the original document rather than rely solely upon his memory.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The physician lives under the name of a deceased cousin. He examines Clara's letter before admitting his identity.`
             `He entrusted the evacuation plan to a harbourmaster at Port Royal. "If you want to know why they left, read what they agreed to do."`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The harbour at Port Royal receives you without ceremony. You explain how the matter developed after you left San Aurelio, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
+            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of The Missing Physician is concluded for now.`
     on complete
         conversation
             set_flag "hollow_harbour_step_9_complete" true

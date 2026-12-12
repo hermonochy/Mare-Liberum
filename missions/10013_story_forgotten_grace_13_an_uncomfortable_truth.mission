@@ -6,14 +6,28 @@ mission "An Uncomfortable Truth"
     destination "Port de Lune"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Port Royal' and mission('The Abandoned Hospital') == "done")
-    on accept
+    on offer
         conversation
             `The colonial office has retained the charge and the correspondence preceding it. Read in order, the documents suggest that the decision to close the refuge was made before the alleged offence was investigated. Several merchants complained that the infirmary was interfering with their arrangements concerning labourers and fugitives. Samuel reads the complaints with growing disbelief.`
             `A physician's supporting statement is attached, followed by an unsuccessful request to withdraw it. The physician's address is recorded in the margin. His account might explain what the official documents do not.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The charge was prepared before the alleged offence. Correspondence shows that commercial interests pressed officials to close Forgotten Grace.`
             `A physician at Port de Lune signed a supporting statement and later attempted to withdraw it. His testimony could establish why.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The harbour at Port de Lune receives you without ceremony. You explain how the matter developed after you left Port Royal, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
+            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of An Uncomfortable Truth is concluded for now.`
     on complete
         conversation
             set_flag "forgotten_grace_step_13_complete" true

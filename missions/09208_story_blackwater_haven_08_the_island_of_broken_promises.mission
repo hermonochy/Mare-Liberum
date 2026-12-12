@@ -6,14 +6,28 @@ mission "The Island of Broken Promises"
     destination "Puerto Cielo"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Gallows Key' and mission('The Last Voyage of the Revenant') == "done")
-    on accept
+    on offer
         conversation
             `The fisherman uses a piece of the wreck as a bench outside his house. You can still distinguish the carved letters beneath layers of paint and salt. He remembers his father describing the night when men came ashore dragging heavy chests, leaving one injured companion on the beach. By morning several had disappeared. "Father said the officer kept asking whether the others had got away.`
             `Never asked about the gold." The fisherman draws a rough picture of the house where the wounded man was taken. He refuses payment for the timber; it has been his seat for as long as he remembers.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `At Gallows Key a fisherman shows you timbers bearing the Revenant's name. His father salvaged them after a wreck. "The men who came ashore quarrelled over the chests."`
             `One survivor was taken to Puerto Cielo with a wounded officer. The fisherman gives you the name of the family who sheltered them.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `At Puerto Cielo, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving Gallows Key. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
+            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
     on complete
         conversation
             set_flag "blackwater_haven_step_8_complete" true

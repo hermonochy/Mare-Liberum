@@ -6,14 +6,28 @@ mission "The Prison Ship"
     destination "Port Royal"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Port de Lune' and mission("Clara's Father") == "done")
-    on accept
+    on offer
         conversation
             `The prison vessel lies at anchor away from the ordinary traffic of the harbour. Its purser receives visitors in a cramped cabin, where a ledger of release payments is kept beside the official register. Clara places the detention order before him and asks him to identify the authority under which her father is held. He searches for a signature that is not there.`
             `The discussion lasts considerably longer than you expected, but eventually he agrees that an inquiry would be inconvenient for everyone concerned. When Clara's father is brought ashore, she recognises him by his voice before she can see his face clearly. He looks bewildered at the sight of her, then asks how long she has been looking for him. She takes his arm and tells him they can discuss that when he has eaten.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The prison vessel's purser has been selling release papers. Clara confronts him with a copy of the original detention order, which bears no magistrate's signature.`
             `The purser agrees to release her father rather than face an inquiry. A company representative at Port Royal requests a meeting.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The port at Port Royal is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left Port de Lune. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
+            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
     on complete
         conversation
             set_flag "hollow_harbour_step_15_complete" true

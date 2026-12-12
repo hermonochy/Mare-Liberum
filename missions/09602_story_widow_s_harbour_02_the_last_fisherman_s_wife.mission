@@ -6,14 +6,28 @@ mission "The Last Fisherman's Wife"
     destination "Widow's Harbour"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Port Royal' and mission('The Stones Facing the Sea') == "done")
-    on accept
+    on offer
         conversation
             `Margaret receives you in a room with a view of the harbour, although her chair faces away from the window. She offers you a cup of tea and asks whether the old houses are still standing. When you describe the stranded boat she recognises it from the colour of its paint. She speaks of her husband and sons in the present tense once, then corrects herself.`
             `The chest she wants contains nothing that would interest a merchant, she explains, but its clasp was made by Thomas and she would like something of his that she can hold.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `Margaret keeps a fishing net folded beside her chair. "Edward made that. I haven't had the heart to mend it." She asks for a chest from her former house.`
             `"There is a little brass clasp on it. Thomas made it when he was fourteen. If you find nothing else, bring me that."`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The quay at Widow's Harbour is as quiet as when you last saw it. You go to the old office, where the roof still holds, and place the record of the voyage beside the papers that survived the settlement’s abandonment.`
+            `No harbourmaster appears and no one claims the work as their own. You enter the result in your journal so that what was learned cannot disappear into the same silence that emptied the port.`
     on complete
         conversation
             set_flag "widow_s_harbour_step_2_complete" true

@@ -6,14 +6,28 @@ mission "The Storm Returns"
     destination "Mermaid's Rest"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Last Lantern' and mission('Timber, Oil and Glass') == "done")
-    on accept
+    on offer
         conversation
             `The wind rises while the workers are fitting the glass. Rain drives through the remaining gaps and a sailor on the shore points towards a vessel struggling beyond the rocks. Elizabeth climbs the stairs carrying a lantern, calling for the final pane to be secured. For a while the flame refuses to catch. Then it steadies, and the light spreads across the water. The distant vessel changes course.`
             `Nobody in the tower speaks until it has cleared the dangerous stretch of coast. Elizabeth rests her hand on the railing her father once climbed every night.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `A squall drives rain through the lantern room. The workers fit the final pane while a distant sail struggles towards the coast. The new light finally catches.`
             `The vessel makes safe water. Elizabeth asks you to collect the next volunteer keeper at Mermaid's Rest so the light will not depend upon her alone.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The port at Mermaid's Rest is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left Last Lantern. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
+            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
     on complete
         conversation
             set_flag "last_lantern_step_7_complete" true

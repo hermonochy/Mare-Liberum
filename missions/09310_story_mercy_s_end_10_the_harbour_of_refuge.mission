@@ -6,14 +6,28 @@ mission "The Harbour of Refuge"
     destination "Mercy's End"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Puerto Cielo' and mission('The Officer Who Stayed') == "done")
-    on accept
+    on offer
         conversation
             `The refuge is a collection of modest houses around a vegetable garden. Children run between the buildings carrying a bucket that is much too heavy for them. A woman on a bench calls after them to mind the steps. Abigail stops at the gate. She has rehearsed what she might say throughout the voyage, but none of it survives the sight of her sister.`
             `Hannah looks older than the girl in the journal; there is a scar on her wrist and a streak of grey in her hair. Yet when she smiles at one of the children, Abigail recognises her before anyone speaks.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `At the refuge a woman is mending a child's shirt. Abigail says her sister's name once. The needle falls. Hannah stares, then reaches for the blue bead.`
             `The sisters ask to visit Mercy's End together. Hannah has not seen the old house since the attack.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `You return to the deserted harbour at Mercy's End. No official comes to meet you and no bell is rung to mark your arrival. You make your way to the surviving office and secure a copy of the findings among the records left by the former inhabitants.`
+            `There is no one here to sign for the handover. The empty buildings are the only witnesses, but the account is now preserved in the place to which it belongs. You note the return in your journal before going back aboard.`
     on complete
         conversation
             set_flag "mercy_s_end_step_10_complete" true

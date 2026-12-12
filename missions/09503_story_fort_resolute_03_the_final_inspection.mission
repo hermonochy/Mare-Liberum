@@ -6,14 +6,28 @@ mission "The Final Inspection"
     destination "Port Royal"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Fort Resolute' and mission('The Forgotten Inventory') == "done")
-    on accept
+    on offer
         conversation
             `The quartermaster walks through the gate with the air of a man returning to a particularly tedious dream. He remembers the names of the men assigned to each room and pauses to straighten a crooked shelf. The unopened crates contain equipment in surprisingly good condition. In the commander's office he discovers the final report, complete with a magnificent seal and a declaration of success.`
             `He reads it aloud to your sailors, who struggle to maintain a respectful silence. Then he folds it carefully and admits that he would rather the old garrison be remembered for something more useful than its paperwork.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The stores contain unused uniforms and artillery fittings. The final commander's report declares the fort a success because no enemy attacked it.`
             `The quartermaster asks you to carry the recovered inventory to Port Royal. "A career spent defending a rock. At least we can close the accounts."`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The port at Port Royal is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left Fort Resolute. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
+            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
     on complete
         conversation
             `The clerk stamps the inventory. The quartermaster salutes with exaggerated gravity. "Fort Resolute has finally completed its mission. The goat remains at large."`

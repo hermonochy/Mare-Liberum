@@ -6,14 +6,28 @@ mission "A Rival Expedition"
     destination "San Aurelio"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Port Royal' and mission("The Widow's Bargain") == "done")
-    on accept
+    on offer
         conversation
             `Graves is waiting in the shade outside the records office, dressed rather better than most men who spend their lives at sea. He knows the name of your ship, the date you arrived at Tortuga and the name of the widow you visited. He presents these facts as evidence of his usefulness rather than an intrusion. "I make it my business to know what people are looking for.`
             `The difficulty is persuading them that finding it together is preferable to finding it separately." When the clerk calls you inside, Graves remains at the door, smiling as though you have already agreed to his proposal.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `Lucien Graves buys you a drink without asking. "A curious little expedition you're making. Three officers, one dead pirate. I have a ship and you have a ledger. We might be useful to one another."`
             `The clerk confirms that the prisoner was transferred to San Aurelio. Graves watches you pocket the warrant. "Do give him my regards."`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `At San Aurelio, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving Port Royal. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
+            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
     on complete
         conversation
             set_flag "blackwater_haven_step_4_complete" true

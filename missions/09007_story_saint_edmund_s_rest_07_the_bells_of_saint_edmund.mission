@@ -6,14 +6,28 @@ mission "The Bells of Saint Edmund"
     destination "Saint Edmund's Rest"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Port Royal' and mission('Letters Across the Sea') == "done" and since_mission('Letters Across the Sea') >= 20)
-    on accept
+    on offer
         conversation
             `When you next visit Eleanor, the letters are arranged across her kitchen table in order of date. She has made little slips of paper marking the places where her father mentions her brother. There is a pot of tea beside them, quite cold.`
             `"I thought I would be angry with him when I read these," she tells you. "And I was, a little. But I can hear him again, Captain. Even the way he complains about the roof. He always complained about roofs." She laughs, then wipes her eyes.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `She asks whether you would take her back to Saint Edmund's Rest. This time she does not offer an excuse for staying away. She has gathered flowers for the church and wrapped the drawing in clean linen.`
             `"Thomas always wanted to ring the bell. Father said he was too small and would pull himself off the ground. I think I should like to ring it for him."`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `You return to the deserted harbour at Saint Edmund's Rest. No official comes to meet you and no bell is rung to mark your arrival. You make your way to the surviving office and secure a copy of the findings among the records left by the former inhabitants.`
+            `There is no one here to sign for the handover. The empty buildings are the only witnesses, but the account is now preserved in the place to which it belongs. You note the return in your journal before going back aboard.`
     on complete
         conversation
             `Eleanor pulls the bell rope. Its cracked note rolls over the empty harbour. She lays the flowers beneath Thomas’s name. "There. He finally got his bell." She takes your hand before you leave.`

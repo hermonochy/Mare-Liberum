@@ -6,14 +6,28 @@ mission "The Official Explanation"
     destination "Bellweather Cay"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == "Mariner's Rest" and mission("The Harbourmaster's Journal") == "done")
-    on accept
+    on offer
         conversation
             `The customs officer offers you a chair but remains standing himself. His explanation sounds rehearsed: the inhabitants were relocated for their own protection, the matter was properly authorised, and no further inquiry is necessary. When you ask where they were taken, he begins discussing the inadequacies of old record keeping.`
             `The register he finally produces contains entries for several neighbouring settlements but none for Hollow Harbour. You point out the omission. He closes the book and says that a fisherman was questioned at the time, apparently relieved to have found somebody else for you to trouble.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The officer insists there was an orderly evacuation. Asked for the register, he produces a book with no entry for Hollow Harbour.`
             `A fisherman at Bellweather Cay was questioned at the time. The officer suggests you ask him instead, then closes his office early.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The port at Bellweather Cay is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left Mariner's Rest. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
+            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
     on complete
         conversation
             set_flag "hollow_harbour_step_3_complete" true

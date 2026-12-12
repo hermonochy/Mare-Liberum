@@ -6,12 +6,21 @@ mission "The Widow's Bargain"
     destination "Port Royal"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Tortuga' and mission('The Man Without a Flag') == "done")
-    on accept
+    on offer
         conversation
             `Mrs Hales receives you in a room furnished with two chairs and a table whose legs have been repaired with mismatched wood. A notice from her landlord lies beside a basket of mending. She makes tea before asking what you want, and listens without interrupting until you mention the fortune. "Men used to come here to borrow money from my husband.`
             `Since his death they have come to collect it." She retrieves the portrait from behind a loose backing board, where she has kept it away from visitors. The painted man's eyes seem familiar, but the artist has flattered him enough to make identification uncertain.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `Mrs Hales lays a folded chart on the table but keeps her hand upon it. "My husband died for that scrap of paper. Now the landlord wants the house."`
             `She unfolds a small portrait. "My husband said this was Silas. A sailor saw it last winter and told me it looked like the admiral. But a painted face is a poor witness, Captain. Especially when the painter was paid by the man in the picture."`
             `She says the third officer was arrested and that a clerk at Port Royal handled his papers. "If you find the fortune, Captain, remember whose blood paid for it."`
@@ -20,6 +29,11 @@ mission "The Widow's Bargain"
                     set_flag "blackwater_help_widow" true
                 `"I am buying the chart, not assuming your debts."`
                     set_flag "blackwater_help_widow" false
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The port at Port Royal is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left Tortuga. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
+            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
     on complete
         conversation
             set_flag "blackwater_haven_step_3_complete" true

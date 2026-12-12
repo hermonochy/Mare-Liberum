@@ -6,14 +6,28 @@ mission "A Reckoning"
     destination "Port Royal"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'San Aurelio' and mission('The Witnesses') == "done" and flag('mercy_governor_refused') == true)
-    on accept
+    on offer
         conversation
             `The hearing is held in a room overlooking the harbour. The governor's representative speaks first, confidently describing an operation against smugglers. Then the clerk reads the dates from the original contracts. A witness describes the food offered to the visiting sailors, and another identifies the transport upon which her family was taken.`
             `The representative begins objecting to details that he had previously called irrelevant. By the end of the afternoon the magistrate has requested copies of every document. Outside, the witnesses wait in silence for news, uncertain whether being believed will be enough.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `At San Aurelio the hearing establishes that the harbour seizure was planned before the accusation of smuggling. The governor's representative leaves before the testimony ends.`
             `The magistrate sends the findings to Port Royal for a formal ruling. The witnesses ask you to accompany their papers.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The harbour at Port Royal receives you without ceremony. You explain how the matter developed after you left San Aurelio, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
+            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of A Reckoning is concluded for now.`
     on complete
         conversation
             set_flag "mercy_s_end_step_13_complete" true

@@ -6,14 +6,28 @@ mission "The Empty Infirmary"
     destination "Free Sailors' Haven"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Forgotten Grace')
-    on accept
+    on offer
         conversation
             `The infirmary is a long, low building with windows facing the sea. The beds have been stripped, but little wooden shelves beside them still bear the marks of cups and medicine bottles. A slate near the entrance records patients by name, without the usual columns for nationality or payment. You find a letter tucked into the frame, written by an apprentice who hoped that anyone returning to the building might contact him.`
             `The address is legible. The inscription above the door has weathered considerably better than the roof.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The infirmary contains rows of empty beds. A slate lists patients without regard to nationality. Above the door: "The worth of a soul is not measured in gold."`
             `A letter from an apprentice named Samuel gives his address at Free Sailors' Haven. He has been asking for news of Sister Miriam.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The harbour at Free Sailors' Haven receives you without ceremony. You explain how the matter developed after you left Forgotten Grace, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
+            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of The Empty Infirmary is concluded for now.`
     on complete
         conversation
             set_flag "forgotten_grace_step_1_complete" true

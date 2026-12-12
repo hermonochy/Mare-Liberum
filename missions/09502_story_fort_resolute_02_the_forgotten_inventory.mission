@@ -6,14 +6,28 @@ mission "The Forgotten Inventory"
     destination "Fort Resolute"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Redoubt' and mission('An Impregnable Position') == "done")
-    on accept
+    on offer
         conversation
             `The retired quartermaster lives above a shop selling rope. He has kept his old uniform in excellent condition, although he admits that it was seldom necessary to wear it at the fortress. When you show him the inventory, he retrieves his own copy and begins comparing the entries. Several items were recorded as urgently required, despite being entirely unsuitable for the climate.`
             `He explains that the garrison once received a shipment of snow shovels, which were eventually used to clear sand from the courtyard. The missing stores, however, are real enough to justify a salvage warrant.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The quartermaster examines the inventory. "Good Lord. They sent us six hundred winter coats. In the Caribbean." He hands you a warrant to recover the stores.`
             `He asks to accompany you to Fort Resolute. "I should like to see whether the goat has been promoted."`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `You return to the deserted harbour at Fort Resolute. No official comes to meet you and no bell is rung to mark your arrival. You make your way to the surviving office and secure a copy of the findings among the records left by the former inhabitants.`
+            `There is no one here to sign for the handover. The empty buildings are the only witnesses, but the account is now preserved in the place to which it belongs. You note the return in your journal before going back aboard.`
     on complete
         conversation
             set_flag "fort_resolute_step_2_complete" true

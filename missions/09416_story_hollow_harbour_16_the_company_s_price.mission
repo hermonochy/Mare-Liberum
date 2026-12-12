@@ -6,12 +6,21 @@ mission "The Company's Price"
     destination "St Anne's Exchange"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Port Royal' and mission('The Prison Ship') == "done")
-    on accept
+    on offer
         conversation
             `The company representative has chosen a comfortable room overlooking the harbour. He offers refreshments before placing a purse beside the documents. His argument is not that the contracts are false, but that publishing them will bring uncertainty to people who have finally found a safe home. Clara's father listens with his hands folded. He knows the language well; he once used much the same arguments himself.`
             `Clara asks whether the promised protection will be put in writing. The representative agrees, but insists that the original papers must be surrendered. You have a choice between a private settlement and a public account whose consequences nobody can entirely predict.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The representative offers 1500 gold for the evidence and promises to leave the refuge alone. Clara's father looks at the purse. "That is rather more than they paid me to look away the first time."`
             `The documents can be copied at St Anne's Exchange if you refuse. Clara will not surrender her father's safety without a discussion.`
             choice
@@ -19,6 +28,11 @@ mission "The Company's Price"
                     set_flag "hollow_company_refused" true
                 `"I accept, provided the families are left alone."`
                     set_flag "hollow_company_refused" false
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `At St Anne's Exchange, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving Port Royal. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
+            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
     on complete
         conversation
             branch refused

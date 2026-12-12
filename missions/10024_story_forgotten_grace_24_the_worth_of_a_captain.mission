@@ -6,14 +6,28 @@ mission "The Worth of a Captain"
     destination "Forgotten Grace"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Saint Brigid' and mission('Forgotten No Longer') == "done" and flag('forgotten_grace_company_refused') == true)
-    on accept
+    on offer
         conversation
             `The workers bring the last of the furniture down to the quay. Samuel checks the medicine chest against a list, while Miriam discovers that someone has packed the clean sheets beneath a crate of tools and insists on rearranging the cargo. During the crossing she tells you about the first patient she treated at Forgotten Grace, a fisherman who apologised for having no money. She remembers being nervous and pretending otherwise.`
             `When the old infirmary comes into view, Samuel stands beside her at the rail. Neither speaks until the ship reaches the landing place.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The workers load beds, shutters and a new sign. Samuel checks the medical chest while Miriam folds clean sheets.`
             `She asks you to take them to Forgotten Grace. "We have patients waiting already. I suppose that means we are open."`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `You return to the deserted harbour at Forgotten Grace. No official comes to meet you and no bell is rung to mark your arrival. You make your way to the surviving office and secure a copy of the findings among the records left by the former inhabitants.`
+            `There is no one here to sign for the handover. The empty buildings are the only witnesses, but the account is now preserved in the place to which it belongs. You note the return in your journal before going back aboard.`
     on complete
         conversation
             `Miriam opens the infirmary doors. A sailor with a bandaged hand waits outside, embarrassed that he cannot pay. Samuel leads him in. Miriam turns to you. "You have brought us home, Captain. Now let us make it a home for somebody else."`

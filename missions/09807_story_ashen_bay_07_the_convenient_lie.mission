@@ -6,12 +6,21 @@ mission "The Convenient Lie"
     destination "Port de Lune"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == "St Anne's Exchange" and mission('Brothers in the Ruins') == "done")
-    on accept
+    on offer
         conversation
             `The official's offer is presented as a reward for historical research. He praises your diligence and selects the documents he wishes to purchase, leaving those concerning his own army untouched. You ask whether the complete account will be published. He replies that the public has little appetite for unnecessary complications. The veterans, who have spent years remembering precisely those complications, are unimpressed.`
             `An independent printer has expressed interest in the whole collection, but publishing it may cost him more than the paper and ink.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `An official offers 900 gold for the documents that embarrass his enemies. He has no interest in the rest.`
             `An independent printer at Port de Lune offers to publish the complete account. The veterans ask you not to turn their testimony into another recruiting poster.`
             choice
@@ -19,6 +28,11 @@ mission "The Convenient Lie"
                     set_flag "ashen_truth" true
                 `"I accept your offer for the selected papers."`
                     set_flag "ashen_truth" false
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The harbour at Port de Lune receives you without ceremony. You explain how the matter developed after you left St Anne's Exchange, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
+            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of The Convenient Lie is concluded for now.`
     on complete
         conversation
             branch refused

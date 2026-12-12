@@ -6,14 +6,28 @@ mission "What Remains of Blackwater"
     destination "Blackwater Haven"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Port Royal' and mission("A Pirate's Choice") == "done")
-    on accept
+    on offer
         conversation
             `The old sailor boards with a bundle small enough to fit beneath his arm. During the crossing he spends much of his time watching the wake. He tells you about a cook who could make a meal from almost nothing, a gunner who wrote letters for men unable to read, and a boy who wanted to see snow. None of their names appears in the accounts you recovered. When Blackwater comes into view he asks to stand alone for a little while.`
             `You slow the ship and give him the time he needs.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `At Port Royal the accounts are closed. A former Blackwater sailor asks for passage to the ruins. "I'd like to see the old place without a gun in my hand."`
             `He carries a small wooden marker. "No name on it. We never did agree which Vane was which. This is for the men who never came home."`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `You return to the deserted harbour at Blackwater Haven. No official comes to meet you and no bell is rung to mark your arrival. You make your way to the surviving office and secure a copy of the findings among the records left by the former inhabitants.`
+            `There is no one here to sign for the handover. The empty buildings are the only witnesses, but the account is now preserved in the place to which it belongs. You note the return in your journal before going back aboard.`
     on complete
         conversation
             `The old sailor sets his marker beside the broken battery. For a moment he seems to listen for a voice that will never answer. The name Vane remains an open question.`

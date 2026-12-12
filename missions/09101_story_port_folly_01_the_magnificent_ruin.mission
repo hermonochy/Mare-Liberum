@@ -5,14 +5,26 @@ mission "The Magnificent Ruin"
     source "Port Folly"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Port Folly')
-    on accept
+    to complete
+        expression (docked and docked_port == "Port Folly")
+    on offer
         conversation
             `The mansion is approached by a flight of marble steps which terminate in a rather muddy puddle. Someone has gone to the trouble of carving dolphins into the balustrade, though the nearest thing to a dolphin in the harbour is a stranded fishing boat. Inside, the ballroom floor has buckled.`
             `A painted ceiling depicts Commerce presenting a laurel wreath to Wisdom; judging by the correspondence scattered beneath it, the two were never introduced to the proprietor. You spend an afternoon sorting the papers into piles, separating the accounts from invitations to balls that never took place.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `In the governor's mansion you find a surveyor's report: no potable water, no safe deep-water berth. Across it Pemberton has written, "Objections noted. Proceed with ballroom."`
             `A sealed inventory names Augustus Bell of St Anne's Exchange as the surviving partner. Three warehouses were never liquidated. The inventory might still be worth something to him.`
     on complete
         conversation
+            `You copy the surveyor's report and Bell's inventory into your log. The mansion is no longer a mystery, though the venture itself was plainly doomed before the first stone was laid. Augustus Bell at St Anne's Exchange is the one surviving partner who may know what became of the three warehouses.`
             set_flag "port_folly_step_1_complete" true

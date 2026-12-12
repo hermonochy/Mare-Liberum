@@ -6,14 +6,28 @@ mission "The Last Pursuit"
     destination "Puerto Cielo"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'San Telmo' and mission('Witnesses Across the Caribbean') == "done" and flag('hollow_company_refused') == true)
-    on accept
+    on offer
         conversation
             `The harbour pilot arrives while the magistrate's clerk is sealing the protection papers. He reports that unfamiliar company vessels have been making inquiries about the families. Nobody knows whether they intend to enforce the old contracts or merely frighten the witnesses into silence. Clara's father suggests waiting for an escort, but the families have already arranged temporary shelter elsewhere.`
             `Clara asks you to carry the papers there promptly. She has spent years searching for these people and has no wish to see them disappear again just when they have begun to speak openly.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `At San Telmo a magistrate issues protection for the witnesses. A harbour pilot reports that company vessels have been asking about the refuge.`
             `The survivors have arranged temporary shelter at Puerto Cielo. Clara asks you to carry the protection papers there before the agents arrive.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `At Puerto Cielo, you make the promised delivery. You explain what was found during the passage from San Telmo, setting out the evidence in the order in which it came to light. The details are checked against the local record rather than accepted on a sailor’s word alone.`
+            `The handover is acknowledged and a copy is kept in the harbour book. Whatever doubts remain about The Last Pursuit, the part entrusted to you has reached those who can judge it. You make a final note before leaving the quay.`
     on complete
         conversation
             set_flag "hollow_harbour_step_18_complete" true

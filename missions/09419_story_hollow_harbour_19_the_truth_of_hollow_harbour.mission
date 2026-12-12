@@ -6,14 +6,28 @@ mission "The Truth of Hollow Harbour"
     destination "Free Sailors' Haven"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Puerto Cielo' and mission('The Last Pursuit') == "done" and flag('hollow_company_refused') == true)
-    on accept
+    on offer
         conversation
             `The survivors gather in a room borrowed from a local merchant. The protection order is read aloud, and copies are given to several families. The company agents who had been making inquiries leave without attempting to challenge it. For the first time, people begin describing the evacuation without lowering their voices whenever a stranger enters.`
             `Their accounts differ in small details but agree on the decision that mattered: the town would not surrender the people it had sheltered. Several families now wish to return to the old harbour, if only to see the houses they left behind.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The protection papers are accepted. The company's local agents withdraw rather than challenge the public inquiry. Survivors begin speaking openly about the evacuation.`
             `Several families have gathered at Free Sailors' Haven and wish to visit their old homes. Clara asks whether you will take them.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The port at Free Sailors' Haven is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left Puerto Cielo. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
+            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
     on complete
         conversation
             set_flag "hollow_harbour_step_19_complete" true

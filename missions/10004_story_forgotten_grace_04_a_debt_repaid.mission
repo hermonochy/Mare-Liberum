@@ -6,14 +6,28 @@ mission "A Debt Repaid"
     destination "San Telmo"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Port Royal' and mission('The Ships of Mercy') == "done")
-    on accept
+    on offer
         conversation
             `The merchant remembers the infirmary with surprising clarity. As a boy he had been frightened of physicians, but Miriam let him hold the spoon while she prepared his medicine. His father later attempted to pay her and was told to help another patient instead. He has since become wealthy, though he admits that he seldom thinks about the people who made that possible.`
             `He asks his clerk to search the insurance records and offers to cover the cost of copying them. One passenger's address appears among the claims filed after the evacuation.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The merchant remembers Miriam treating him as a boy. He offers to pay for copies of the shipping records and gives you a survivor's address at San Telmo.`
             `"She never sent my father a bill. I have been waiting a long time for one."`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `At San Telmo, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving Port Royal. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
+            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
     on complete
         conversation
             set_flag "forgotten_grace_step_4_complete" true

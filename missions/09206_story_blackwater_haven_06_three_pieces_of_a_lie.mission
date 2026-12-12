@@ -6,14 +6,28 @@ mission "Three Pieces of a Lie"
     destination "Blackwater Haven"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == "King's Sounding" and mission('The Prisoner of the Crown') == "done")
-    on accept
+    on offer
         conversation
             `The former guard keeps the confiscated papers in a biscuit tin beneath his bed. He reads Cross's message twice before handing them over. Back aboard your ship, you spread the fragments on the chart table, weighing their corners with cups. The apparent coastline is wrong; the angles only make sense when you turn one fragment sideways. What you have been treating as a map of an island is a plan of a building.`
             `One small rectangle lies precisely where you remember the powder office standing. The discovery makes the long voyage back to the ruined harbour rather more inviting.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The guard produces the papers in exchange for Cross's written permission. Laid beside Pike's chart, they form an outline of Blackwater's old battery.`
             `The marks do not identify a burial site. They identify a hidden compartment beneath the battery's powder ledger. You must return to Blackwater Haven.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `You return to the deserted harbour at Blackwater Haven. No official comes to meet you and no bell is rung to mark your arrival. You make your way to the surviving office and secure a copy of the findings among the records left by the former inhabitants.`
+            `There is no one here to sign for the handover. The empty buildings are the only witnesses, but the account is now preserved in the place to which it belongs. You note the return in your journal before going back aboard.`
     on complete
         conversation
             set_flag "blackwater_haven_step_6_complete" true

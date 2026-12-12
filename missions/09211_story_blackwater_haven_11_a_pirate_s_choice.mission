@@ -6,12 +6,21 @@ mission "A Pirate's Choice"
     destination "Port Royal"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Redoubt' and mission('The Fortune Beneath the Stone') == "done")
-    on accept
+    on offer
         conversation
             `The weighing takes most of the afternoon. The clerk separates the coins from objects bearing names or family arms, and a pile of personal possessions gradually grows beside the scales. Graves complains that a silver spoon is worth exactly as much regardless of who once owned it. The clerk replies that he is welcome to explain that to the people whose names are engraved upon them.`
             `Pike's papers and Mrs Hales's claim are laid before you. The fortune is real, but the ledger of its acquisition makes considerably less pleasant reading than the ledger of its value.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `At Redoubt the treasure is weighed. Graves argues for a captain's share; Pike's claim and the widow's claim lie beside the scales. The list of dispossessed families is longer than either man expected.`
             `A clerk offers to distribute whatever you reserve for the families through Port Royal. The choice is yours, not Silas's.`
             choice
@@ -19,6 +28,11 @@ mission "A Pirate's Choice"
                     set_flag "blackwater_restitution" true
                 `"The treasure is my prize."`
                     set_flag "blackwater_restitution" false
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The port at Port Royal is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left Redoubt. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
+            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
     on complete
         conversation
             branch restitution

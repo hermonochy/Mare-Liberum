@@ -1069,7 +1069,7 @@ class VesselsMixin:
         self.toast_message("HULL BREACHED! Your ship is sinking. The last save will be your only way back.", 6.0)
 
     def update(self, dt):
-        if getattr(self, "mission_result_open", False) or getattr(self, "day_job_result_open", False):
+        if (getattr(self, "mission_result_open", False) or getattr(self, "day_job_result_open", False)) and self.conversation is None:
             return
         if getattr(self, "menu_mode", None) == "game_over":
             self.update_sinking_visuals(dt)

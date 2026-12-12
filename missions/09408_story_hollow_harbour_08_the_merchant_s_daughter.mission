@@ -6,14 +6,28 @@ mission "The Merchant's Daughter"
     destination "San Aurelio"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == "St Anne's Exchange" and mission('The Warning') == "done")
-    on accept
+    on offer
         conversation
             `Clara chooses a table from which she can see both entrances to the inn. She has brought a packet of her father's letters, tied with a ribbon that has been untied and retied many times. When you show her the contracts she does not deny his signature. Instead she lays them in date order and points out a sudden change in the correspondence. His later letters become evasive, then openly fearful.`
             `"I am not asking you to tell me he was innocent," she says. "I am asking you to help me find out what he did after he realised he wasn't."`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `Clara Vale recognises her father's signature on the contracts. "He signed them, yes. But look at the dates. He stopped before the town vanished."`
             `Her father's correspondence names a physician at San Aurelio who treated escaped prisoners. Clara asks to accompany you.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `At San Aurelio, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving St Anne's Exchange. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
+            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
     on complete
         conversation
             set_flag "hollow_harbour_step_8_complete" true

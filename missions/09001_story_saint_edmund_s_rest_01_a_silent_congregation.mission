@@ -5,14 +5,23 @@ mission "A Silent Congregation"
     source "Saint Edmund's Rest"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == "Saint Edmund's Rest")
     to complete
         expression (flag("edmund_register_found") == true)
-    on accept
+    on offer
         conversation
             `The path from the landing place leads between houses whose doors have swollen in their frames. A fishing net hangs from a post, bleached almost white. In the churchyard the grass has grown over the smaller gravestones; you have to part it with your hands to read the dates. Nearly all belong to the same two years.`
             `Inside the church, rain has brought down a great patch of plaster behind the altar. Beneath the lectern you find a burial register. The earlier entries are written in a neat, patient hand, with a little space left between each name. Towards the end the names crowd together. Beside Thomas Whitmore, aged nine, someone has drawn a sailing boat in pencil. Its sails are much too large for its hull.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The last page is not a burial entry at all. It is signed by Dr Whitmore. "Eleanor, if you ever come back, forgive me for not going with you. There are still six people in the schoolhouse who cannot be moved. I have put your mother's things somewhere safe. I shall come after you as soon as I can." The remainder of the page is blank.`
             `You wrap the register in a piece of dry sailcloth. There is no address, no indication of which vessel carried Eleanor away, nor any assurance that she is still alive. As you walk back towards the harbour, you find yourself looking at the windows of the empty houses, wondering which of them was hers.`
             set_flag "edmund_register_found" true

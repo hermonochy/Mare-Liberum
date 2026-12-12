@@ -6,14 +6,28 @@ mission "A Life Well Spent"
     destination "San Aurelio"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'San Telmo' and mission("The Physician's Voyage") == "done")
-    on accept
+    on offer
         conversation
             `The priest at San Telmo receives you in a courtyard where several children are attempting to persuade a rather elderly dog to chase a stick. When you mention Whitmore, he puts aside the basket he has been repairing.`
             `"The English doctor? He stayed with us for nearly a year. We had a dreadful shortage of medicines, and he seemed able to make a little go a very long way. He went on to San Aurelio when they asked for a physician of their own."`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `You show him the pendant and drawing. He studies the little figures. "He had another drawing much like this. He used to tell the children his daughter would make a better sailor than he ever had. I think he missed her terribly."`
             `The priest writes the name of a coastal chapel on a scrap of paper. "If anyone can tell you what became of him, it will be the people there. Give them my regards, Captain."`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `At San Aurelio, you make the promised delivery. You explain what was found during the passage from San Telmo, setting out the evidence in the order in which it came to light. The details are checked against the local record rather than accepted on a sailor’s word alone.`
+            `The handover is acknowledged and a copy is kept in the harbour book. Whatever doubts remain about A Life Well Spent, the part entrusted to you has reached those who can judge it. You make a final note before leaving the quay.`
     on complete
         conversation
             set_flag "saint_edmund_s_rest_step_5_complete" true

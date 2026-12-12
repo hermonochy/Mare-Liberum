@@ -2260,11 +2260,11 @@ class RenderingMixin:
     def draw(self):
         self.draw_world()
         self.draw_hud()
-        if getattr(self, "mission_result_open", False):
+        if getattr(self, "mission_result_open", False) and self.conversation is None:
             self.draw_mission_result_dialog()
             pygame.display.flip()
             return
-        if getattr(self, "day_job_result_open", False):
+        if getattr(self, "day_job_result_open", False) and self.conversation is None:
             self.draw_day_job_result_dialog()
             pygame.display.flip()
             return

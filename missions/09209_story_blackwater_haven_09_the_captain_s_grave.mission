@@ -6,15 +6,29 @@ mission "The Captain's Grave"
     destination "Blackwater Haven"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Puerto Cielo' and mission('The Island of Broken Promises') == "done")
-    on accept
+    on offer
         conversation
             `The grave is beneath a low tree overlooking the harbour, far from the grand monuments of the wealthy. The initials are shallow and the stone has no date. The keeper brings you a letter wrapped in cloth, explaining that her mother was reluctant to speak about the men who arrived after the wreck. One paid for medicine with a silver spoon. Another sat beside the injured man for three nights without sleeping.`
             `She cannot remember which of them left the letter. You compare the seal with the ledger and find the same flaw, but a seal can outlive its owner by generations.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `A weathered stone at Puerto Cielo bears the initials S.V. The family keeper gives you a letter left by the wounded officer: "Return what can be returned. The rest will never make us innocent."`
             `There is no certainty who lies beneath the stone. The letter describes a cistern at Blackwater and bears a seal strikingly similar to one used by the present Captain Vane.`
             `The keeper shakes her head. "My mother put up that stone. She never said she buried Vane. Only that a man died here and somebody paid for the marker. If you want a name for the dead, I am afraid I cannot give you one."`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The quay at Blackwater Haven is as quiet as when you last saw it. You go to the old office, where the roof still holds, and place the record of the voyage beside the papers that survived the settlement’s abandonment.`
+            `No harbourmaster appears and no one claims the work as their own. You enter the result in your journal so that what was learned cannot disappear into the same silence that emptied the port.`
     on complete
         conversation
             set_flag "blackwater_haven_step_9_complete" true

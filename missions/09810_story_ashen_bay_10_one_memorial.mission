@@ -6,14 +6,28 @@ mission "One Memorial"
     destination "Ashen Bay"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Port Royal' and mission('A History Worth Remembering') == "done" and flag('ashen_truth') == true)
-    on accept
+    on offer
         conversation
             `The finished slab is plain enough to disappoint anyone expecting an imperial monument. The names occupy nearly its entire surface. The two veterans examine it together, correcting the spelling of a family they both remember. When the stonecutter asks whether a flag should be carved above the inscription, neither man answers for a moment. Then they agree that the space should remain empty.`
             `You arrange to carry the stone back to the town, where the old memorials still face one another across the ruined square.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The stonecutter delivers a plain slab bearing the names of the dead. The veterans lift it together.`
             `"We spent our youth learning to hate each other," one says. "Perhaps we can spend the rest doing something useful." They ask for passage to Ashen Bay.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `You return to the deserted harbour at Ashen Bay. No official comes to meet you and no bell is rung to mark your arrival. You make your way to the surviving office and secure a copy of the findings among the records left by the former inhabitants.`
+            `There is no one here to sign for the handover. The empty buildings are the only witnesses, but the account is now preserved in the place to which it belongs. You note the return in your journal before going back aboard.`
     on complete
         conversation
             `The veterans set the stone between the old monuments. Neither salutes. A woman places flowers beneath the names, and the two men quietly help her clear the weeds.`

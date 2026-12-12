@@ -6,14 +6,28 @@ mission "The Letter in the Chest"
     destination "Port Royal"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == "Widow's Harbour" and mission("The Last Fisherman's Wife") == "done")
-    on accept
+    on offer
         conversation
             `The house is difficult to recognise from Margaret's directions until you find the remains of a little garden wall. Inside, the floor is covered in sand and fragments of roofing. Your sailors lift a beam and uncover the chest, its brass clasp green with age. The contents smell of damp cloth. A folded letter lies inside a wooden box, protected from the worst of the water.`
             `Thomas writes of wages, a new berth and his intention to surprise his mother with the news. You check the date against the hurricane memorial and realise that he may never have been in the harbour when the storm struck.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The chest has survived beneath a fallen beam. Inside is a letter Thomas wrote before the storm: he had accepted a berth on a merchant vessel and meant to tell his mother upon returning.`
             `The vessel was registered at Port Royal. The date of departure precedes the hurricane by two days.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `At Port Royal, you make the promised delivery. You explain what was found during the passage from Widow's Harbour, setting out the evidence in the order in which it came to light. The details are checked against the local record rather than accepted on a sailor’s word alone.`
+            `The handover is acknowledged and a copy is kept in the harbour book. Whatever doubts remain about The Letter in the Chest, the part entrusted to you has reached those who can judge it. You make a final note before leaving the quay.`
     on complete
         conversation
             set_flag "widow_s_harbour_step_3_complete" true

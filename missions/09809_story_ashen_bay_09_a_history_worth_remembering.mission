@@ -6,14 +6,28 @@ mission "A History Worth Remembering"
     destination "Port Royal"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'San Telmo' and mission('The Unwanted Witnesses') == "done" and flag('ashen_truth') == true)
-    on accept
+    on offer
         conversation
             `The statements are compared with the original orders, the dispatches and the surviving accounts of the inhabitants. No single document explains everything, but together they establish a history considerably less flattering to either army than its official memorial. The families who attend the reading ask for something simpler than a new monument to victory.`
             `They want the names of the people who died, including those whose allegiance was never recorded. A stonecutter offers to prepare the inscription without charging for the additional names.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The statements are recorded and the documents authenticated. The surviving families request a copy for their own memorial rather than another official monument.`
             `A stonecutter at Port Royal has offered to prepare a plaque. The veterans ask that it bear no national emblems.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The port at Port Royal is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left San Telmo. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
+            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
     on complete
         conversation
             set_flag "ashen_bay_step_9_complete" true

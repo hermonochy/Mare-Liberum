@@ -6,14 +6,28 @@ mission "The Dark Lighthouse"
     destination "Mermaid's Rest"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Last Lantern')
-    on accept
+    on offer
         conversation
             `The lighthouse stands above a narrow stretch of coast where waves break against dark rocks. Its door is swollen with damp, and the stairs wind upwards through a tower that smells of old oil. The keeper's room contains a narrow bed, a chair and a table positioned to catch the afternoon light. His journal records ordinary tasks with extraordinary regularity: cleaning glass, trimming wicks, carrying fuel upstairs.`
             `As the entries progress, references to visiting ships become less frequent. The work continues nevertheless. A letter addressed to his daughter lies folded beneath a cup.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The lighthouse stairs creak beneath your feet. A journal records dwindling oil, broken shutters and a light kept burning every night.`
             `The last letter is addressed to Elizabeth Reed at Mermaid's Rest. You take it, leaving the keeper's tools where they lie.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The harbour at Mermaid's Rest receives you without ceremony. You explain how the matter developed after you left Last Lantern, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
+            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of The Dark Lighthouse is concluded for now.`
     on complete
         conversation
             set_flag "last_lantern_step_1_complete" true

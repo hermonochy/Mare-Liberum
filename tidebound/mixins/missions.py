@@ -556,6 +556,7 @@ class MissionMixin:
         self.mission_fleet_spawned = False
         self.mission_result_timer = 0.0
         self.mission_deadline_remaining = max(0.0, float(getattr(mission, "deadline_seconds", 0.0)))
+        self.mission_result_open = False
         self.add_journal(f"Accepted: {mission.name}. {mission.description}")
         if mission.objective_type == "kills":
             self.spawn_mission_fleet(mission)

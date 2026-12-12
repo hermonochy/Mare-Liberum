@@ -6,14 +6,28 @@ mission "Justice and Mercy"
     destination "King's Sounding"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Port Royal' and mission('A Reckoning') == "done" and flag('mercy_governor_refused') == true)
-    on accept
+    on offer
         conversation
             `The ruling is read aloud in a crowded office. It does not restore the years lost by the survivors, nor can it return the people who died. It does, however, recognise their claims and remove the authority under which the harbour was seized. Abigail listens carefully to the provisions concerning restitution. When someone suggests pursuing the governor's relatives as well, she shakes her head.`
             `"I know what it is to be punished for something somebody else has done." Hannah asks whether the families will be permitted to decide for themselves what happens to their old settlement.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The ruling orders restitution and removes the governor's authority over the disputed harbour. Abigail asks that his family not be punished for his conduct.`
             `A council at King's Sounding offers assistance to the displaced families. The sisters wish to hear what can be done with their former home.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `At King's Sounding, you make the promised delivery. You explain what was found during the passage from Port Royal, setting out the evidence in the order in which it came to light. The details are checked against the local record rather than accepted on a sailor’s word alone.`
+            `The handover is acknowledged and a copy is kept in the harbour book. Whatever doubts remain about Justice and Mercy, the part entrusted to you has reached those who can judge it. You make a final note before leaving the quay.`
     on complete
         conversation
             set_flag "mercy_s_end_step_14_complete" true

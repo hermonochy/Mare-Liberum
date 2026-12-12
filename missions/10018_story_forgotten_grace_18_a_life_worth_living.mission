@@ -6,14 +6,28 @@ mission "A Life Worth Living"
     destination "Port Royal"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == "St Anne's Exchange" and mission('The House Above the Sea') == "done")
-    on accept
+    on offer
         conversation
             `The gathering begins with a few former patients and grows as word spreads. One man brings his daughter, another a letter from a brother unable to travel. Miriam remembers some of them by name and others by the ailments that brought them to her. She is particularly pleased to discover that Samuel has become a physician.`
             `When the conversation turns to reopening Forgotten Grace, she asks practical questions about beds, water and supplies rather than making any grand declaration. The merchant offers to help recover the title, and Samuel begins drawing a list of what the infirmary would need.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `Miriam listens as former patients describe their lives. She is astonished that anyone remembers her. "I only did what was in front of me."`
             `The merchant offers to help recover the old infirmary's legal title from Port Royal. Miriam asks Samuel whether he would like to practise there.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `At Port Royal, you make the promised delivery. You explain what was found during the passage from St Anne's Exchange, setting out the evidence in the order in which it came to light. The details are checked against the local record rather than accepted on a sailor’s word alone.`
+            `The handover is acknowledged and a copy is kept in the harbour book. Whatever doubts remain about A Life Worth Living, the part entrusted to you has reached those who can judge it. You make a final note before leaving the quay.`
     on complete
         conversation
             set_flag "forgotten_grace_step_18_complete" true

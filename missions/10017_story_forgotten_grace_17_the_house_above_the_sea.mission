@@ -6,14 +6,28 @@ mission "The House Above the Sea"
     destination "St Anne's Exchange"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == "Free Sailors' Haven" and mission('The Last Patient') == "done")
-    on accept
+    on offer
         conversation
             `The house overlooks a little garden where several children are arguing over an apple. A woman in grey sits beneath the veranda, peeling another with a small knife. Samuel stops so suddenly that you nearly collide with him. He has imagined this meeting for years, yet cannot seem to find anything to say. Miriam looks up, studies his face and sets the knife aside. Her recognition is immediate.`
             `He kneels beside her chair, and for a little while neither of them seems to remember that anyone else is present.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `A woman in grey is peeling an apple for a child. Samuel stops at the doorway. She looks up. "Samuel? My goodness. Look how tall you have grown."`
             `Miriam asks to visit the merchant who has supported her household at St Anne's Exchange. Samuel is reluctant to let her out of his sight.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The harbour at St Anne's Exchange receives you without ceremony. You explain how the matter developed after you left Free Sailors' Haven, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
+            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of The House Above the Sea is concluded for now.`
     on complete
         conversation
             set_flag "forgotten_grace_step_17_complete" true

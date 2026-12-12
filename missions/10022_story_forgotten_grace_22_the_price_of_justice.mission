@@ -6,12 +6,21 @@ mission "The Price of Justice"
     destination "Port de Lune"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == "Free Sailors' Haven" and mission('The Fleet of Mercy') == "done")
-    on accept
+    on offer
         conversation
             `The representative lays a sealed offer on the table and explains that the sum is intended to settle the dispute permanently. It would pay for beds, medicine and repairs many times over. Samuel reads the conditions and asks what will happen to the evidence. The representative replies that it will no longer be necessary. Miriam looks towards the children playing outside.`
             `She has no wish to see innocent employees punished for the decisions of their employers, but she also knows that a private settlement cannot establish what happened to the people who disappeared. She leaves the decision to you.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `A company representative offers 2200 gold to suppress the evidence. Miriam asks that innocent employees not suffer for their directors' conduct.`
             `The legal papers can be lodged at Port de Lune if you refuse. Samuel waits for your decision.`
             choice
@@ -19,6 +28,11 @@ mission "The Price of Justice"
                     set_flag "forgotten_grace_company_refused" true
                 `"I accept the payment and the guarantee of safety."`
                     set_flag "forgotten_grace_company_refused" false
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `At Port de Lune, you make the promised delivery. You explain what was found during the passage from Free Sailors' Haven, setting out the evidence in the order in which it came to light. The details are checked against the local record rather than accepted on a sailor’s word alone.`
+            `The handover is acknowledged and a copy is kept in the harbour book. Whatever doubts remain about The Price of Justice, the part entrusted to you has reached those who can judge it. You make a final note before leaving the quay.`
     on complete
         conversation
             branch refused

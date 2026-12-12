@@ -6,14 +6,28 @@ mission "The Town Built on Gold"
     destination "San Aurelio"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Golden Promise')
-    on accept
+    on offer
         conversation
             `The tavern's sign promises a fortune to anyone willing to purchase a shovel. Inside, the price of a meal has been crossed out and increased several times, apparently in anticipation of wealthy customers. The mine office is less cheerful. Its shelves contain reports whose conclusions become steadily more pessimistic while the advertisements become more extravagant.`
             `One survey is marked in red, as though its author had grown tired of being misunderstood. You copy his name and the address to which the last of his correspondence was forwarded.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `An abandoned tavern advertises fortunes for the price of a shovel. The mine office contains a survey marked "No gold of commercial value" in large red letters.`
             `The surveyor's signature is still legible. His forwarding address is San Aurelio.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `At San Aurelio, you make the promised delivery. You explain what was found during the passage from Golden Promise, setting out the evidence in the order in which it came to light. The details are checked against the local record rather than accepted on a sailor’s word alone.`
+            `The handover is acknowledged and a copy is kept in the harbour book. Whatever doubts remain about The Town Built on Gold, the part entrusted to you has reached those who can judge it. You make a final note before leaving the quay.`
     on complete
         conversation
             set_flag "golden_promise_step_1_complete" true

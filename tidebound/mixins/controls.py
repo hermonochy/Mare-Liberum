@@ -59,11 +59,11 @@ class ControlsMixin:
         key = event.key
         if self.autopilot_active() and key in (pygame.K_UP, pygame.K_DOWN, pygame.K_LEFT, pygame.K_RIGHT):
             self.cancel_port_autopilot()
-        if getattr(self, "mission_result_open", False):
+        if getattr(self, "mission_result_open", False) and self.conversation is None:
             if key in (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE, pygame.K_ESCAPE):
                 self.mission_result_open = False
             return
-        if getattr(self, "day_job_result_open", False):
+        if getattr(self, "day_job_result_open", False) and self.conversation is None:
             if key in (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE, pygame.K_ESCAPE):
                 self.day_job_result_open = False
             return
@@ -279,13 +279,13 @@ class ControlsMixin:
         if event.type == pygame.QUIT:
             self.running = False
             return
-        if getattr(self, "mission_result_open", False):
+        if getattr(self, "mission_result_open", False) and self.conversation is None:
             if event.type == pygame.KEYDOWN:
                 self.handle_keydown(event)
             elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 self.mission_result_open = False
             return
-        if getattr(self, "day_job_result_open", False):
+        if getattr(self, "day_job_result_open", False) and self.conversation is None:
             if event.type == pygame.KEYDOWN:
                 self.handle_keydown(event)
             elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:

@@ -6,14 +6,28 @@ mission "The Stones Facing the Sea"
     destination "Port Royal"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == "Widow's Harbour")
-    on accept
+    on offer
         conversation
             `The path to the memorial passes the remains of a boat stranded well above the highest ordinary tide. Its ribs have split and a shrub grows through the keel. The stones overlooking the harbour are plain, some bearing only first names. A relief notice has been protected beneath a sheet of warped wood. You find a family name repeated on the list of missing fishermen and again on the list of evacuees.`
             `Someone has drawn a line beside the mother's name, indicating that she was taken aboard a relief vessel.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `A memorial faces the sea. Three names are carved beneath the date of the hurricane: Edward Hale and his sons Thomas and Peter.`
             `A faded relief notice names Margaret Hale among the survivors transported to Port Royal. You copy the names in case someone there remembers them.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `At Port Royal, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving Widow's Harbour. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
+            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
     on complete
         conversation
             set_flag "widow_s_harbour_step_1_complete" true

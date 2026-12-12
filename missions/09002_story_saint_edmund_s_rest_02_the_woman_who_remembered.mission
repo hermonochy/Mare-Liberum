@@ -6,12 +6,21 @@ mission "The Woman Who Remembered"
     destination "Saint Edmund's Rest"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Port Royal' and mission('A Silent Congregation') == "done" and flag("edmund_encounter_ready") == true)
-    on accept
+    on offer
         conversation
             `You have scarcely touched your supper when a woman at the neighbouring table asks whether she may look at the book beside your plate. She is perhaps forty, with greying hair and the reddened fingertips of someone accustomed to sewing. You explain where you found it. She pulls out a chair without quite seeming to realise what she is doing.`
             `She turns the pages slowly until she reaches the little sailing boat. For a moment she smiles. "Oh, Thomas. You always wanted another mast." She looks up at you. "Forgive me. I drew that for my brother. Father let me put it there because Thomas had been so frightened of being buried without anything of his own."`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `Her name is Eleanor Whitmore. She tells you how her father carried her aboard the evacuation vessel, promising to follow when the remaining patients could travel. "I was seventeen. I was furious with him. I told him I would never speak to him again if he stayed. Imagine that being the last thing you say to your father."`
             `She takes a little purse from her basket. "There was a blue box under the kitchen boards, beside the stove. Mother kept her silver pendant in it. If the house is still standing, would you look? I cannot go back there myself. Not yet, at any rate."`
             choice
@@ -19,6 +28,11 @@ mission "The Woman Who Remembered"
                     set_flag "saint_edmund_unpaid" true
                 `"We can agree a fee when I return."`
                     set_flag "saint_edmund_unpaid" false
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The quay at Saint Edmund's Rest is as quiet as when you last saw it. You go to the old office, where the roof still holds, and place the record of the voyage beside the papers that survived the settlement’s abandonment.`
+            `No harbourmaster appears and no one claims the work as their own. You enter the result in your journal so that what was learned cannot disappear into the same silence that emptied the port.`
     on complete
         conversation
             set_flag "saint_edmund_s_rest_step_2_complete" true

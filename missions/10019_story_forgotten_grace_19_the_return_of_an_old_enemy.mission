@@ -6,14 +6,28 @@ mission "The Return of an Old Enemy"
     destination "Puerto Cielo"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'Port Royal' and mission('A Life Worth Living') == "done")
-    on accept
+    on offer
         conversation
             `The company agent requests a private conversation and speaks with polished courtesy. He suggests that reopening old matters might create difficulties for the people living under Miriam's protection. Miriam listens until he has finished, then asks him to repeat precisely what he means. He declines to do so. Afterwards she tells Samuel that the children must not be exposed to danger merely because others wish to silence her.`
             `Friends have offered temporary accommodation elsewhere, and she asks you to help arrange it before the inquiry proceeds.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `A company agent warns that reopening the inquiry will endanger the refuge. Miriam refuses to let the children become bargaining counters.`
             `Friends at Puerto Cielo offer temporary accommodation. You can arrange their protection before proceeding with the evidence.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The port at Puerto Cielo is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left Port Royal. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
+            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
     on complete
         conversation
             set_flag "forgotten_grace_step_19_complete" true

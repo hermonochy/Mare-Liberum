@@ -6,14 +6,28 @@ mission "The Woman in the Grey Cloak"
     destination "Puerto Cielo"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == "Free Sailors' Haven" and mission('The Harbour of the Sick') == "done")
-    on accept
+    on offer
         conversation
             `The recovering patient is sitting outside in the sun when Samuel visits. She recognises his account of Miriam and asks whether the woman wore a grey cloak with a repaired sleeve. From a small bundle of belongings she retrieves a letter, its folds almost worn through. Samuel reads the familiar handwriting and checks the date several times. The letter is later than any record he has previously found.`
             `He asks permission to copy it, then spends a few moments looking at the signature before returning it to its owner.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `A recovering patient remembers a woman in grey caring for displaced families at Puerto Cielo. She produces a letter bearing Miriam's familiar handwriting.`
             `Samuel reads it twice. "She was alive when this was written. That is more than I knew yesterday."`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The port at Puerto Cielo is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left Free Sailors' Haven. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
+            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
     on complete
         conversation
             set_flag "forgotten_grace_step_11_complete" true

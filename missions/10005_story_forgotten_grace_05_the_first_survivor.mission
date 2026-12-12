@@ -6,14 +6,28 @@ mission "The First Survivor"
     destination "Puerto Cielo"
     reward 0
     speaker "Narrator"
-    to start
+    to offer
         expression (docked and docked_port == 'San Telmo' and mission('A Debt Repaid') == "done")
-    on accept
+    on offer
         conversation
             `The survivor walks with a stick and insists upon bringing chairs outside before telling her story. She remembers being carried to the quay while Miriam counted the passengers. Several healthier people offered to surrender their places, but Miriam refused to leave anyone behind unnecessarily. The last thing the survivor saw was the sister standing beside the water, checking the remaining names.`
             `She later heard that a damaged vessel reached Puerto Cielo. Her recollection is imperfect, but she remembers the fisherman who helped the passengers ashore because he gave her his own coat.`
+            choice
+                `I will take the matter in hand. You may count on me.`
+                    accept
+                `Not today. I would rather consider it before giving my word.`
+                    defer
+                `I will have no part in this affair.`
+                    decline
+    on accept
+        conversation
             `The survivor remembers Miriam putting the weakest patients aboard first. She stayed on the quay until the last boat departed.`
             `A damaged evacuation vessel put in at Puerto Cielo. The survivor remembers the name of the fisherman who helped unload it.`
+    speaker visit "Narrator"
+    on visit
+        conversation
+            `The harbour at Puerto Cielo receives you without ceremony. You explain how the matter developed after you left San Telmo, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
+            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of The First Survivor is concluded for now.`
     on complete
         conversation
             set_flag "forgotten_grace_step_5_complete" true
