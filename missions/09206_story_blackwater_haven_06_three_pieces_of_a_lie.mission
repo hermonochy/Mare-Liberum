@@ -6,7 +6,7 @@ mission "Three Pieces of a Lie"
     destination "Blackwater Haven"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == "King's Sounding" and mission('The Prisoner of the Crown') == "done")
     on accept
         conversation

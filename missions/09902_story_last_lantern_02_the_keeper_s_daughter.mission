@@ -6,7 +6,7 @@ mission "The Keeper's Daughter"
     destination "Last Lantern"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == "Mermaid's Rest" and mission('The Dark Lighthouse') == "done")
     on accept
         conversation

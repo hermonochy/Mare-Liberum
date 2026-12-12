@@ -6,7 +6,7 @@ mission "Beneath the Warehouse"
     destination "Port de Lune"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'San Telmo' and mission('A Cargo Without a Name') == "done")
     on accept
         conversation

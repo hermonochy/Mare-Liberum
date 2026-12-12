@@ -6,7 +6,7 @@ mission "A Physician Without a Licence"
     destination "Redoubt"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Port Royal' and mission('The Children of Grace') == "done")
     on accept
         conversation

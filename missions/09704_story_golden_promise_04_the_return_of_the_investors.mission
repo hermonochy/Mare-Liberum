@@ -6,7 +6,7 @@ mission "The Return of the Investors"
     destination "St Anne's Exchange"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Port de Lune' and mission('The Worthless Cave') == "done")
     on accept
         conversation

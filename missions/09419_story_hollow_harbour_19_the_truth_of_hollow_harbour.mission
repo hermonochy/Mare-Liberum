@@ -6,7 +6,7 @@ mission "The Truth of Hollow Harbour"
     destination "Free Sailors' Haven"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Puerto Cielo' and mission('The Last Pursuit') == "done" and flag('hollow_company_refused') == true)
     on accept
         conversation

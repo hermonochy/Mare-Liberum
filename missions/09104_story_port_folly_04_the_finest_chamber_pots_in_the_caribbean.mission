@@ -5,7 +5,7 @@ mission "The Finest Chamber Pots in the Caribbean"
     source "Port de Lune"
     destination "St Anne's Exchange"
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Port de Lune' and mission('A Fortune in Porcelain') == "done")
     on accept
         conversation

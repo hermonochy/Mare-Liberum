@@ -6,7 +6,7 @@ mission "A Rather Different Fortune"
     destination "San Aurelio"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == "St Anne's Exchange" and mission('The Return of the Investors') == "done")
     on accept
         conversation

@@ -6,7 +6,7 @@ mission "An Impregnable Position"
     destination "Redoubt"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Fort Resolute')
     on accept
         conversation

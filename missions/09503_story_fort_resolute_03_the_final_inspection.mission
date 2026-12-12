@@ -6,7 +6,7 @@ mission "The Final Inspection"
     destination "Port Royal"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Fort Resolute' and mission('The Forgotten Inventory') == "done")
     on accept
         conversation

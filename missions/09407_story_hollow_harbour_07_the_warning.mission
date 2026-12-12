@@ -6,7 +6,7 @@ mission "The Warning"
     destination "St Anne's Exchange"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Port de Lune' and mission('Beneath the Warehouse') == "done")
     on accept
         conversation

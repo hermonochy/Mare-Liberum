@@ -6,7 +6,7 @@ mission "An Uncomfortable Truth"
     destination "Port de Lune"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Port Royal' and mission('The Abandoned Hospital') == "done")
     on accept
         conversation

@@ -6,7 +6,7 @@ mission "The Abandoned Hospital"
     destination "Port Royal"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Puerto Cielo' and mission('The Woman in the Grey Cloak') == "done")
     on accept
         conversation

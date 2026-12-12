@@ -2,7 +2,7 @@ mission "The Private Colours"
     category "main"
     name "The Private Colours"
     description "Carry Pilot Serrano's statement to Port Azure and identify the officer who diverted the convoy patrol."
-    source "Cormorant Bank"
+    source "Cormorant Quay"
     destination "Port Azure"
     reward 760
     speaker offer "Pilot Ana Serrano"

@@ -6,7 +6,7 @@ mission "A Pirate's Choice"
     destination "Port Royal"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Redoubt' and mission('The Fortune Beneath the Stone') == "done")
     on accept
         conversation

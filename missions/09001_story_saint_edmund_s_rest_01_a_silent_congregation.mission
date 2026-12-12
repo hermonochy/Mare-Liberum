@@ -5,7 +5,7 @@ mission "A Silent Congregation"
     source "Saint Edmund's Rest"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == "Saint Edmund's Rest")
     to complete
         expression (flag("edmund_register_found") == true)

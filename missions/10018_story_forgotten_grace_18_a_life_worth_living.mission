@@ -6,7 +6,7 @@ mission "A Life Worth Living"
     destination "Port Royal"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == "St Anne's Exchange" and mission('The House Above the Sea') == "done")
     on accept
         conversation

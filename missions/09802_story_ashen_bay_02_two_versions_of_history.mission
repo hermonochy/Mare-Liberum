@@ -6,7 +6,7 @@ mission "Two Versions of History"
     destination "San Aurelio"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Redoubt' and mission('The Blackened Town') == "done")
     on accept
         conversation

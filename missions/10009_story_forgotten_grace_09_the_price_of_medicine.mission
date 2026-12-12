@@ -6,7 +6,7 @@ mission "The Price of Medicine"
     destination "St Anne's Exchange"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Redoubt' and mission('A Physician Without a Licence') == "done")
     on accept
         conversation

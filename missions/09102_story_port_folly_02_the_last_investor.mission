@@ -6,7 +6,7 @@ mission "The Last Investor"
     destination "Port Folly"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == "St Anne's Exchange" and mission('The Magnificent Ruin') == "done")
     on accept
         conversation

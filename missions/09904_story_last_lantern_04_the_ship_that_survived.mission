@@ -6,7 +6,7 @@ mission "The Ship That Survived"
     destination "Port Royal"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Redoubt' and mission('The Final Winter') == "done")
     on accept
         conversation

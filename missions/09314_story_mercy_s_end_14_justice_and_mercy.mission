@@ -6,7 +6,7 @@ mission "Justice and Mercy"
     destination "King's Sounding"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Port Royal' and mission('A Reckoning') == "done" and flag('mercy_governor_refused') == true)
     on accept
         conversation

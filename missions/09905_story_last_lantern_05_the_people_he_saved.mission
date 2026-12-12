@@ -6,7 +6,7 @@ mission "The People He Saved"
     destination "St Anne's Exchange"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Port Royal' and mission('The Ship That Survived') == "done")
     on accept
         conversation

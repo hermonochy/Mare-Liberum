@@ -6,7 +6,7 @@ mission "The Physician's Apprentice"
     destination "St Anne's Exchange"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == "Free Sailors' Haven" and mission('The Empty Infirmary') == "done")
     on accept
         conversation

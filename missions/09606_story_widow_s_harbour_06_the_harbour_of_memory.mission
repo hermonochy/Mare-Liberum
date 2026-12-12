@@ -6,7 +6,7 @@ mission "The Harbour of Memory"
     destination "Widow's Harbour"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'San Telmo' and mission('A Son Returns') == "done")
     on accept
         conversation

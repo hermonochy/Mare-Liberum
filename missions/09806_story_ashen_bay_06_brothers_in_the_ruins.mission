@@ -6,7 +6,7 @@ mission "Brothers in the Ruins"
     destination "St Anne's Exchange"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == "King's Sounding" and mission("The Enemy's Letter") == "done")
     on accept
         conversation

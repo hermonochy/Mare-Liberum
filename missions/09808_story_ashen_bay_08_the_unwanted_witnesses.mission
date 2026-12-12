@@ -6,7 +6,7 @@ mission "The Unwanted Witnesses"
     destination "San Telmo"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Port de Lune' and mission('The Convenient Lie') == "done" and flag('ashen_truth') == true)
     on accept
         conversation

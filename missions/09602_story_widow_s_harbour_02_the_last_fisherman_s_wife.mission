@@ -6,7 +6,7 @@ mission "The Last Fisherman's Wife"
     destination "Widow's Harbour"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Port Royal' and mission('The Stones Facing the Sea') == "done")
     on accept
         conversation

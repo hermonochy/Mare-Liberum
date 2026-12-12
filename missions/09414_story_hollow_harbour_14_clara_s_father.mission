@@ -6,7 +6,7 @@ mission "Clara's Father"
     destination "Port de Lune"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == "King's Sounding" and mission('The Island Without a Name') == "done")
     on accept
         conversation

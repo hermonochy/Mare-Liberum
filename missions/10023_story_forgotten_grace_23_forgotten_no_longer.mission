@@ -6,7 +6,7 @@ mission "Forgotten No Longer"
     destination "Saint Brigid"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Port de Lune' and mission('The Price of Justice') == "done" and flag('forgotten_grace_company_refused') == true)
     on accept
         conversation

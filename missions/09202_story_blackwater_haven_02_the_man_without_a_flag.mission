@@ -6,7 +6,7 @@ mission "The Man Without a Flag"
     destination "Tortuga"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Port de Lune' and mission('Cannons Without Masters') == "done")
     on accept
         conversation

@@ -6,7 +6,7 @@ mission "The Witnesses"
     destination "San Aurelio"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Port de Lune' and mission("The Governor's Offer") == "done" and flag('mercy_governor_refused') == true)
     on accept
         conversation

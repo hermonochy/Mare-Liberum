@@ -6,7 +6,7 @@ mission "The Stones Facing the Sea"
     destination "Port Royal"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == "Widow's Harbour")
     on accept
         conversation

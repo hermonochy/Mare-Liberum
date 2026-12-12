@@ -6,7 +6,7 @@ mission "Witnesses Across the Caribbean"
     destination "San Telmo"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == "St Anne's Exchange" and mission("The Company's Price") == "done" and flag('hollow_company_refused') == true)
     on accept
         conversation

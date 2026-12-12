@@ -6,7 +6,7 @@ mission "The Letter in the Chest"
     destination "Port Royal"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == "Widow's Harbour" and mission("The Last Fisherman's Wife") == "done")
     on accept
         conversation

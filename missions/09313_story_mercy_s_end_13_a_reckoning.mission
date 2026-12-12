@@ -6,7 +6,7 @@ mission "A Reckoning"
     destination "Port Royal"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'San Aurelio' and mission('The Witnesses') == "done" and flag('mercy_governor_refused') == true)
     on accept
         conversation

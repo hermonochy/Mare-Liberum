@@ -373,6 +373,10 @@ class MissionParser:
                     body.append(self.lines[self.index])
                     self.index += 1
                 sections[event] = self.parse_nodes(body)
+        if offer_expression and not sections.get("offer"):
+            raise ValueError(f"Mission offer condition has no on offer dialogue in {self.path.name}")
+        if start_expression and not sections.get("accept"):
+            raise ValueError(f"Mission start condition has no on accept dialogue in {self.path.name}")
         from .mission_expression import MissionExpression
         script_reward_mode = any(self.nodes_contain_reward(nodes) for nodes in sections.values())
         for condition_expression in (offer_expression, fail_expression, start_expression, complete_expression, show_expression, display_expression, accept_expression):

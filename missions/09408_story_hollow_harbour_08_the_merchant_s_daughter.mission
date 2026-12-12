@@ -6,7 +6,7 @@ mission "The Merchant's Daughter"
     destination "San Aurelio"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == "St Anne's Exchange" and mission('The Warning') == "done")
     on accept
         conversation

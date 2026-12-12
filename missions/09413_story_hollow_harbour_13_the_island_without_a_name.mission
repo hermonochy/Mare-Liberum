@@ -6,7 +6,7 @@ mission "The Island Without a Name"
     destination "King's Sounding"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Port Azure' and mission('A Familiar Face') == "done")
     on accept
         conversation

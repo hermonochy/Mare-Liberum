@@ -6,7 +6,7 @@ mission "A Rival Expedition"
     destination "San Aurelio"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Port Royal' and mission("The Widow's Bargain") == "done")
     on accept
         conversation

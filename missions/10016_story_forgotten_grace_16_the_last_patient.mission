@@ -6,7 +6,7 @@ mission "The Last Patient"
     destination "Free Sailors' Haven"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == "King's Sounding" and mission("The Prisoner's Name") == "done")
     on accept
         conversation

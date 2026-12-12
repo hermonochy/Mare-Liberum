@@ -6,7 +6,7 @@ mission "A Cargo Without a Name"
     destination "San Telmo"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Port Azure' and mission('The Sailor Who Heard the Bells') == "done")
     on accept
         conversation

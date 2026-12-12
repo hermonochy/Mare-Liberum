@@ -6,7 +6,7 @@ mission "The Captain's Grave"
     destination "Blackwater Haven"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Puerto Cielo' and mission('The Island of Broken Promises') == "done")
     on accept
         conversation

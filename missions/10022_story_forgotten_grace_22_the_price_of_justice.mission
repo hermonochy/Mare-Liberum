@@ -6,7 +6,7 @@ mission "The Price of Justice"
     destination "Port de Lune"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == "Free Sailors' Haven" and mission('The Fleet of Mercy') == "done")
     on accept
         conversation

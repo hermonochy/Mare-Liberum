@@ -6,7 +6,7 @@ mission "A Sister's Keepsake"
     destination "Port de Lune"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'San Aurelio' and mission('The Price of Freedom') == "done")
     on accept
         conversation

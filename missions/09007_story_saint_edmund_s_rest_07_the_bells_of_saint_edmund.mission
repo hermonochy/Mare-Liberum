@@ -6,7 +6,7 @@ mission "The Bells of Saint Edmund"
     destination "Saint Edmund's Rest"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Port Royal' and mission('Letters Across the Sea') == "done" and since_mission('Letters Across the Sea') >= 20)
     on accept
         conversation

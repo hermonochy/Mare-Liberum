@@ -6,7 +6,7 @@ mission "The Woman Who Remembered"
     destination "Saint Edmund's Rest"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Port Royal' and mission('A Silent Congregation') == "done" and flag("edmund_encounter_ready") == true)
     on accept
         conversation

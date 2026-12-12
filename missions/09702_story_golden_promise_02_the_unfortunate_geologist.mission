@@ -6,7 +6,7 @@ mission "The Unfortunate Geologist"
     destination "Golden Promise"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'San Aurelio' and mission('The Town Built on Gold') == "done")
     on accept
         conversation

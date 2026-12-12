@@ -6,7 +6,7 @@ mission "The Harbourmaster's Journal"
     destination "Mariner's Rest"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Port Royal' and mission('Supper for the Missing') == "done")
     on accept
         conversation

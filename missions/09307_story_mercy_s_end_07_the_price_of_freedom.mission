@@ -6,7 +6,7 @@ mission "The Price of Freedom"
     destination "San Aurelio"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Tortuga' and mission('A Familiar Song') == "done")
     on accept
         conversation

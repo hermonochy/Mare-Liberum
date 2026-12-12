@@ -6,7 +6,7 @@ mission "A Familiar Song"
     destination "Tortuga"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Port Royal' and mission("The Governor's Secret") == "done")
     on accept
         conversation

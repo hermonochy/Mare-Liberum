@@ -6,7 +6,7 @@ mission "The Prison Ship"
     destination "Port Royal"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Port de Lune' and mission("Clara's Father") == "done")
     on accept
         conversation

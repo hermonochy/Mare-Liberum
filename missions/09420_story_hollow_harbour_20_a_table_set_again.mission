@@ -6,7 +6,7 @@ mission "A Table Set Again"
     destination "Hollow Harbour"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == "Free Sailors' Haven" and mission('The Truth of Hollow Harbour') == "done" and flag('hollow_company_refused') == true)
     on accept
         conversation

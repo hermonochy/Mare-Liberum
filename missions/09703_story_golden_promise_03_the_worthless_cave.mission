@@ -6,7 +6,7 @@ mission "The Worthless Cave"
     destination "Port de Lune"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Golden Promise' and mission('The Unfortunate Geologist') == "done")
     on accept
         conversation

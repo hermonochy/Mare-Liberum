@@ -6,7 +6,7 @@ mission "Cannons Without Masters"
     destination "Port de Lune"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Blackwater Haven')
     on accept
         conversation

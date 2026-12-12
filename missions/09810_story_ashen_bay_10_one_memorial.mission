@@ -6,7 +6,7 @@ mission "One Memorial"
     destination "Ashen Bay"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Port Royal' and mission('A History Worth Remembering') == "done" and flag('ashen_truth') == true)
     on accept
         conversation

@@ -6,7 +6,7 @@ mission "The Prisoner of the Crown"
     destination "King's Sounding"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'San Aurelio' and mission('A Rival Expedition') == "done")
     on accept
         conversation

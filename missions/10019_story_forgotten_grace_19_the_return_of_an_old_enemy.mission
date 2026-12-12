@@ -6,7 +6,7 @@ mission "The Return of an Old Enemy"
     destination "Puerto Cielo"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Port Royal' and mission('A Life Worth Living') == "done")
     on accept
         conversation

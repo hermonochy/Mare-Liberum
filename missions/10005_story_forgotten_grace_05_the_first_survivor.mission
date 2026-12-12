@@ -6,7 +6,7 @@ mission "The First Survivor"
     destination "Puerto Cielo"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'San Telmo' and mission('A Debt Repaid') == "done")
     on accept
         conversation

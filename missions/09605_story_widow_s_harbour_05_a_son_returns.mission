@@ -6,7 +6,7 @@ mission "A Son Returns"
     destination "San Telmo"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Tortuga' and mission('A Sailor Called Thomas') == "done")
     on accept
         conversation

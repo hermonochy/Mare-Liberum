@@ -6,7 +6,7 @@ mission "The Harbour of the Sick"
     destination "Free Sailors' Haven"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == "St Anne's Exchange" and mission('The Price of Medicine') == "done")
     on accept
         conversation

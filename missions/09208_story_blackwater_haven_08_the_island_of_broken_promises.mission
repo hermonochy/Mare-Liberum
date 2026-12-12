@@ -6,7 +6,7 @@ mission "The Island of Broken Promises"
     destination "Puerto Cielo"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Gallows Key' and mission('The Last Voyage of the Revenant') == "done")
     on accept
         conversation

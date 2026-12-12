@@ -6,7 +6,7 @@ mission "A Voyage Interrupted"
     destination "San Aurelio"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Puerto Cielo' and mission('The First Survivor') == "done")
     on accept
         conversation

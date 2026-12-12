@@ -6,7 +6,7 @@ mission "The Fortune Beneath the Stone"
     destination "Redoubt"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Blackwater Haven' and mission("The Captain's Grave") == "done")
     on accept
         conversation

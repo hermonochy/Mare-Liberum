@@ -6,7 +6,7 @@ mission "The Harbour of Refuge"
     destination "Mercy's End"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Puerto Cielo' and mission('The Officer Who Stayed') == "done")
     on accept
         conversation

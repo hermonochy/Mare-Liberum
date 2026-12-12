@@ -6,7 +6,7 @@ mission "The Physician's Voyage"
     destination "San Telmo"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Port Azure' and mission('Beneath the Floorboards') == "done")
     on accept
         conversation

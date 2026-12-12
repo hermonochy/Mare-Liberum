@@ -6,7 +6,7 @@ mission "What Remains of Blackwater"
     destination "Blackwater Haven"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Port Royal' and mission("A Pirate's Choice") == "done")
     on accept
         conversation

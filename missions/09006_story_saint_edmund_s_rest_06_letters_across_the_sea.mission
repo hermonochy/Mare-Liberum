@@ -6,7 +6,7 @@ mission "Letters Across the Sea"
     destination "Port Royal"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'San Aurelio' and mission('A Life Well Spent') == "done")
     on accept
         conversation

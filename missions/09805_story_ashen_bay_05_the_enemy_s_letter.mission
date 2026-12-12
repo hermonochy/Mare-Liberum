@@ -6,7 +6,7 @@ mission "The Enemy's Letter"
     destination "King's Sounding"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Puerto Cielo' and mission('The Orders') == "done")
     on accept
         conversation

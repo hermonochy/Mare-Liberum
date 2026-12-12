@@ -6,7 +6,7 @@ mission "The Broken Inscription"
     destination "Port Royal"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == "Mercy's End")
     on accept
         conversation

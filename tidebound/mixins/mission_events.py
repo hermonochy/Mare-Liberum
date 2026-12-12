@@ -5,6 +5,46 @@ from ..mission_expression import MissionExpression, MissionExpressionError
 
 class MissionEventsMixin:
     EVENT_STATUSES = {"waiting", "scheduled", "active", "cooldown", "completed", "disabled"}
+    REPAIRED_MISSION_FILES = frozenset({
+        "103_a_reef_of_burning_sails.mission",
+        "104_the_mutiny_at_kings_sounding.mission",
+        "105_a_captains_two_oaths.mission",
+        "106_the_black_armadas_wake.mission",
+        "107_the_price_of_the_crown.mission",
+        "108_one_flag_for_the_dead.mission",
+        "109_the_passage_of_no_return.mission",
+        "122_a_governors_safe_conduct.mission",
+        "123_the_crowns_muster.mission",
+        "124_the_fort_of_quiet_guns.mission",
+        "125_a_royal_debt.mission",
+        "126_the_patrols_oath.mission",
+        "127_the_free_captains_assembly.mission",
+        "128_a_vote_in_saltwater.mission",
+        "129_a_powder_kegs_price.mission",
+        "130_no_flag_at_the_quay.mission",
+        "131_a_harbours_word.mission",
+        "132_the_crowns_hidden_squadron.mission",
+        "133_the_garrison_of_the_drowned_key.mission",
+        "134_the_kings_diver.mission",
+        "135_a_war_beneath_the_flags.mission",
+        "136_the_crowns_share.mission",
+        "137_the_free_fleet_musters.mission",
+        "138_the_captains_mutiny.mission",
+        "139_powder_keg_at_crowns_fall.mission",
+        "140_no_captains_chains.mission",
+        "141_the_charter_of_three_harbours.mission",
+        "142_the_kings_last_squadron.mission",
+        "143_a_governors_choice.mission",
+        "144_the_fleet_at_kings_sounding.mission",
+        "145_the_admiraltys_reckoning.mission",
+        "146_the_crowns_price.mission",
+        "147_a_council_of_captains.mission",
+        "148_the_gallows_key_mutiny.mission",
+        "149_the_free_ports_trial.mission",
+        "150_the_last_black_flag.mission",
+        "151_a_fleet_without_masters.mission",
+        "99_the_harbours_last_lantern.mission",
+    })
 
     def initialise_mission_events(self):
         self.world_flags = {}
@@ -72,6 +112,17 @@ class MissionEventsMixin:
                 current["status"] = status if status in {"waiting", "active", "completed"} else "waiting"
                 current["trigger_count"] = max(0, int(saved.get("trigger_count", 0)))
                 current["cooldown_remaining"] = max(0.0, float(saved.get("cooldown_remaining", 0.0)))
+        mission_states = getattr(self, "mission_states", {})
+        for mission in self.missions:
+            state = self.ambient_mission_states.get(mission.mission_id)
+            if (
+                state is not None
+                and state["status"] == "completed"
+                and mission_states.get(mission.mission_id, "available") == "available"
+                and mission.path.name in self.REPAIRED_MISSION_FILES
+            ):
+                state["status"] = "waiting"
+                state["cooldown_remaining"] = 0.0
         if isinstance(saved_islands, list):
             for island in saved_islands:
                 if not isinstance(island, dict) or not isinstance(island.get("polygon"), list):

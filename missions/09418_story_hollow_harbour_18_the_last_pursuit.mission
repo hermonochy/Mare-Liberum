@@ -6,7 +6,7 @@ mission "The Last Pursuit"
     destination "Puerto Cielo"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'San Telmo' and mission('Witnesses Across the Caribbean') == "done" and flag('hollow_company_refused') == true)
     on accept
         conversation

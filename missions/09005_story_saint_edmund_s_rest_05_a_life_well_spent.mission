@@ -6,7 +6,7 @@ mission "A Life Well Spent"
     destination "San Aurelio"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'San Telmo' and mission("The Physician's Voyage") == "done")
     on accept
         conversation

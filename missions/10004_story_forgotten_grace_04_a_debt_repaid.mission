@@ -6,7 +6,7 @@ mission "A Debt Repaid"
     destination "San Telmo"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Port Royal' and mission('The Ships of Mercy') == "done")
     on accept
         conversation

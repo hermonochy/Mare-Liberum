@@ -6,7 +6,7 @@ mission "The Open Door"
     destination "Mercy's End"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'San Telmo' and mission('A Place to Call Home') == "done" and flag('mercy_governor_refused') == true)
     on accept
         conversation

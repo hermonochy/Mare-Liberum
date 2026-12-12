@@ -6,7 +6,7 @@ mission "The Sailor Who Heard the Bells"
     destination "Port Azure"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Bellweather Cay' and mission('The Official Explanation') == "done")
     on accept
         conversation

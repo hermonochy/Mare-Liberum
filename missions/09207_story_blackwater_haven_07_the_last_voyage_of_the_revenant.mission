@@ -6,7 +6,7 @@ mission "The Last Voyage of the Revenant"
     destination "Gallows Key"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Blackwater Haven' and mission('Three Pieces of a Lie') == "done")
     on accept
         conversation

@@ -1,9 +1,9 @@
 mission "The Missing Convoy"
     category "main"
     name "The Missing Convoy"
-    description "Compare the missing convoy's last route with the pilot records at Cormorant Bank."
+    description "Compare the missing convoy's last route with the pilot records at Cormorant Bank, then meet the pilot at Cormorant Quay."
     source "Isla Verde"
-    destination "Cormorant Bank"
+    destination "Cormorant Quay"
     reward 720
     speaker offer "Harbourmaster of Isla Verde"
     speaker visit "Pilot Ana Serrano"
@@ -14,7 +14,7 @@ mission "The Missing Convoy"
     on offer
         conversation
             `A merchant convoy carrying flour and timber failed to arrive at Cormorant Bank. The Company register calls the vessels overdue; the families on Isla Verde say the ships were taken by force.`
-            `The harbourmaster hands you a copy of the departure orders. "The convoy sailed under a Company escort. If the escort was lost, the records should say so. If it left the route, the pilot at Cormorant Bank may know why. Take the orders to Ana Serrano. She will not be pleased to see a Company seal, but she reads a chart better than any clerk I know."`
+            `The harbourmaster hands you a copy of the departure orders. "The convoy sailed under a Company escort. If the escort was lost, the records should say so. If it left the route, the pilot at Cormorant Bank may know why. Take the orders to Ana Serrano at Cormorant Quay. She will not be pleased to see a Company seal, but she reads a chart better than any clerk I know."`
             choice
                 `"I will take the orders to Cormorant Bank."`
                     accept

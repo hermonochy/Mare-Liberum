@@ -6,7 +6,7 @@ mission "Those Who Stand Together"
     destination "Redoubt"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Puerto Cielo' and mission('The Return of an Old Enemy') == "done")
     on accept
         conversation

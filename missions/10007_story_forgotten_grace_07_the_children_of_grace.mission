@@ -6,7 +6,7 @@ mission "The Children of Grace"
     destination "Port Royal"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'San Aurelio' and mission('A Voyage Interrupted') == "done")
     on accept
         conversation

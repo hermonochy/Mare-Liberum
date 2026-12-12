@@ -5,7 +5,7 @@ mission "The Magnificent Ruin"
     source "Port Folly"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Port Folly')
     on accept
         conversation

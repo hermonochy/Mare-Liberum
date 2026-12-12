@@ -6,7 +6,7 @@ mission "The Orders"
     destination "Puerto Cielo"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Port Royal' and mission("The Survivor's Testimony") == "done")
     on accept
         conversation

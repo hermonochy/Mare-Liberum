@@ -6,7 +6,7 @@ mission "The Final Winter"
     destination "Redoubt"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'Last Lantern' and mission("The Keeper's Daughter") == "done")
     on accept
         conversation

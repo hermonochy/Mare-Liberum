@@ -6,7 +6,7 @@ mission "Beneath the Floorboards"
     destination "Port Azure"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == "Saint Edmund's Rest" and mission('The Woman Who Remembered') == "done")
     on accept
         conversation

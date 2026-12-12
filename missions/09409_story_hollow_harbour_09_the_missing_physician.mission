@@ -6,7 +6,7 @@ mission "The Missing Physician"
     destination "Port Royal"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == 'San Aurelio' and mission("The Merchant's Daughter") == "done")
     on accept
         conversation

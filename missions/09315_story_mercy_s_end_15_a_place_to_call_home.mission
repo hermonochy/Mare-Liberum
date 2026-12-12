@@ -6,7 +6,7 @@ mission "A Place to Call Home"
     destination "San Telmo"
     reward 0
     speaker "Narrator"
-    to offer
+    to start
         expression (docked and docked_port == "King's Sounding" and mission('Justice and Mercy') == "done" and flag('mercy_governor_refused') == true)
     on accept
         conversation
