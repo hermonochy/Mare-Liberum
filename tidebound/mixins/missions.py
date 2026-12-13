@@ -983,6 +983,7 @@ class MissionMixin:
                 self.mission_states[mission.mission_id] = "failed"
 
     def complete_mission(self, mission):
+        self.reward_crew_for_successful_voyage(mission)
         self.remove_mission_support_fleet(mission.mission_id)
         self.release_temporary_mission_fleets(mission.mission_id)
         self.reward_mission_diplomacy(mission)

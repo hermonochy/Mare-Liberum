@@ -153,6 +153,7 @@ class ShipwreckMixin:
             else:
                 damage = {1: 5, 2: 9, 3: 14}[risk]
                 self.player_hull = max(0.0, self.player_hull - damage)
+                self.record_crew_casualties(None, damage, flagship=True)
                 self.update_ship_disabled_state(self)
                 self.player_hit_flash = max(getattr(self, "player_hit_flash", 0.0), 0.22)
                 self.add_journal(f"The hauling line parted at {site.name}. The coffer was lost, and the flagship was scraped against the wreck for {damage} hull damage. The crew got clear without the deep cargo.")
@@ -398,6 +399,7 @@ class ShipwreckMixin:
 
     def damage_player_from_wreck(self, site, damage, description):
         self.player_hull = max(0.0, self.player_hull - damage)
+        self.record_crew_casualties(None, damage, flagship=True)
         self.update_ship_disabled_state(self)
         self.player_hit_flash = max(getattr(self, "player_hit_flash", 0.0), 0.35)
         self.add_journal(f"At {site.name}, {description} Hull damage: {damage}.")

@@ -25,8 +25,13 @@ class ShipyardFleetMixin:
         stats["min_crew"] = minimum_crew
         stats["max_crew"] = maximum_crew
         stats["rowers"] = ship_rower_count(self.current_ship, crew)
+        morale = max(0.0, min(100.0, float(getattr(self, "player_crew_morale", 65.0))))
+        loyalty = max(0.0, min(100.0, float(getattr(self, "player_crew_loyalty", 65.0))))
+        effectiveness = 0.88 + 0.0012 * morale + 0.0004 * loyalty
+        stats["speed"] *= effectiveness
+        stats["turn"] *= effectiveness
         base_rowers = max(1, int(stats.get("minimum_rowers", 1)))
-        stats["oar_power"] *= math.sqrt(max(0.0, stats["rowers"]) / base_rowers)
+        stats["oar_power"] *= math.sqrt(max(0.0, stats["rowers"]) / base_rowers) * effectiveness
         self.player_max_hull = stats["hull"]
         return stats
 

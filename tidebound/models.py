@@ -135,9 +135,13 @@ class PirateShip:
     npc_oars_deployed: bool = False
     disabled: bool = False
     crew: int | None = None
+    crew_morale: float = 65.0
+    crew_loyalty: float = 65.0
 
     def __post_init__(self):
         self.crew = _normalise_model_crew(self.ship_type, self.crew)
+        self.crew_morale = max(0.0, min(100.0, float(self.crew_morale)))
+        self.crew_loyalty = max(0.0, min(100.0, float(self.crew_loyalty)))
 
 
 @dataclass
@@ -167,9 +171,13 @@ class FleetShip:
     parked_port: str = ""
     disabled: bool = False
     crew: int | None = None
+    crew_morale: float = 65.0
+    crew_loyalty: float = 65.0
 
     def __post_init__(self):
         self.crew = _normalise_model_crew(self.ship_type, self.crew)
+        self.crew_morale = max(0.0, min(100.0, float(self.crew_morale)))
+        self.crew_loyalty = max(0.0, min(100.0, float(self.crew_loyalty)))
 
 
 @dataclass
@@ -221,9 +229,13 @@ class TrafficShip:
     quality: dict = field(default_factory=default_ship_quality)
     disabled: bool = False
     crew: int | None = None
+    crew_morale: float = 65.0
+    crew_loyalty: float = 65.0
 
     def __post_init__(self):
         self.crew = _normalise_model_crew(self.ship_type, self.crew)
+        self.crew_morale = max(0.0, min(100.0, float(self.crew_morale)))
+        self.crew_loyalty = max(0.0, min(100.0, float(self.crew_loyalty)))
 
 
 @dataclass

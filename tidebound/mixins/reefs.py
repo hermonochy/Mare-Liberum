@@ -183,7 +183,10 @@ class ReefsMixin:
                  else math.hypot(getattr(vessel, "vx", 0.0), getattr(vessel, "vy", 0.0)))
         if kind == "player":
             damage_rate = 1.1 + min(speed, 210.0) * 0.010
-            self.player_hull = max(0.0, self.player_hull - damage_rate * dt)
+            damage = damage_rate * dt
+            self.player_hull = max(0.0, self.player_hull - damage)
+            if damage >= 0.5:
+                self.record_crew_casualties(None, damage, flagship=True)
             self.update_ship_disabled_state(self)
             self.player_hit_flash = max(getattr(self, "player_hit_flash", 0.0), 0.12)
             self.reef_damage_notice_timer = max(0.0, self.reef_damage_notice_timer - dt)

@@ -174,6 +174,8 @@ class PortMenuMixin:
         list_rect = pygame.Rect(content.x + 8, content.y + 62, content_list_w - 12, content.height - 78)
         detail_rect = pygame.Rect(list_rect.right + 14, list_rect.y,
                                   content.right - list_rect.right - 22, list_rect.height)
+        if self.port_menu_page == "crew":
+            detail_rect = pygame.Rect(content.x + 8, content.y + 62, content.width - 16, content.height - 78)
         category_rect = None
         if self.port_menu_page in {"shipyard", "outfitter"}:
             category_count = len(self.port_menu_category_definitions())
@@ -319,9 +321,11 @@ class PortMenuMixin:
             return False
         if selected["kind"] == "flagship":
             self.player_crew = target
+            self.adjust_crew_state(1.0, 0.5, reason="New hands have joined the ship.")
         else:
             escort = self.fleet[selected["index"]]
             escort.crew = target
+            self.adjust_crew_state(1.0, 0.5, vessel=escort, reason="New hands have joined the ship.")
         self.ship_surface_cache = {}
         self.port_menu_thumbnail_cache.clear()
         self.add_journal(
@@ -345,8 +349,11 @@ class PortMenuMixin:
             return False
         if selected["kind"] == "flagship":
             self.player_crew = target
+            self.adjust_crew_state(-0.5, 0.0, reason="Some hands have been discharged.")
         else:
-            self.fleet[selected["index"]].crew = target
+            escort = self.fleet[selected["index"]]
+            escort.crew = target
+            self.adjust_crew_state(-0.5, 0.0, vessel=escort, reason="Some hands have been discharged.")
         self.ship_surface_cache = {}
         self.port_menu_thumbnail_cache.clear()
         self.add_journal(f"Discharged {discharged:,} hands from {selected['name']} at {self.docked_port}. Her complement is now {target:,}.")
@@ -1260,6 +1267,12 @@ class PortMenuMixin:
                        self.port_menu_detail_scroll + direction * self.port_menu_detail_scroll_step())
             )
             return
+        if position and self.port_menu_page == "shipyard" and layout["detail"].collidepoint(position):
+            self.port_menu_detail_scroll = max(0, min(self.port_menu_detail_scroll_max, self.port_menu_detail_scroll + direction * self.port_menu_detail_scroll_step()))
+            return
+        if position and self.port_menu_page == "crew" and layout["content"].collidepoint(position):
+            self.port_menu_content_scroll = max(0, min(self.port_menu_content_scroll_max, self.port_menu_content_scroll + direction * self.port_menu_detail_scroll_step()))
+            return
         if position and self.port_menu_page in {"overview", "harbourmaster", "captain"} and layout["content"].collidepoint(position):
             self.port_menu_content_scroll = max(
                 0, min(self.port_menu_content_scroll_max,
@@ -1467,6 +1480,18 @@ class PortMenuMixin:
     def port_menu_detail_scroll_step(self):
         return max(32, self.small_font.get_linesize() * 3)
 
+    @staticmethod
+    def crew_condition_label(value):
+        if value >= 80:
+            return "Excellent"
+        if value >= 60:
+            return "Steady"
+        if value >= 40:
+            return "Uneasy"
+        if value >= 20:
+            return "Poor"
+        return "Mutinous"
+
     def draw_port_menu_content(self, layout):
         content = layout["content"]
         page = self.port_menu_page
@@ -1516,54 +1541,39 @@ class PortMenuMixin:
             return
         if page == "crew":
             selected = self.port_menu_selected_ship()
-            records = self.port_menu_ship_records()
-            list_rect = layout["list"]
-            detail_rect = layout["detail"]
-            pygame.draw.rect(self.screen, (213, 195, 157), list_rect, border_radius=4)
-            pygame.draw.rect(self.screen, (155, 118, 73), list_rect, 1, border_radius=4)
-            lines = ["FLEET COMPLEMENT", "Select a ship:", ""]
-            for record in records:
-                marker = "▶ " if record["selection_key"] == selected["selection_key"] else "  "
-                lines.append(f"{marker}{record['name']}")
-                lines.append(f"   {record['crew']:,} / {record['max_crew']:,} crew")
-                lines.append("")
-            entries = []
-            for line in lines:
-                colour = (83, 52, 32) if line == "FLEET COMPLEMENT" else (75, 56, 38)
-                entries.extend((wrapped, colour) for wrapped in wrap_text(self.small_font, line, list_rect.width - 22))
-            area = list_rect.inflate(-10, -10)
-            self.port_menu_content_scroll_max, self.port_menu_content_scroll = self.port_menu_draw_scrolled_lines(
-                area, entries, self.port_menu_content_scroll, self.small_font.get_linesize() + 3, scrollbar=False
-            )
+            detail_rect = pygame.Rect(content.x + 8, content.y + 62, content.width - 16, content.height - 78)
             pygame.draw.rect(self.screen, (213, 195, 157), detail_rect, border_radius=4)
             pygame.draw.rect(self.screen, (155, 118, 73), detail_rect, 1, border_radius=4)
+            flagship = selected["kind"] == "flagship"
+            morale = float(getattr(self, "player_crew_morale", 65.0) if flagship else getattr(self.fleet[selected["index"]], "crew_morale", 65.0))
+            loyalty = float(getattr(self, "player_crew_loyalty", 65.0) if flagship else getattr(self.fleet[selected["index"]], "crew_loyalty", 65.0))
             current_rowers = ship_rower_count(selected["type"], selected["crew"])
             minimum_rowers = int(SHIP_CLASSES[selected["type"]].get("minimum_rowers", 0))
             maximum_rowers = int(SHIP_CLASSES[selected["type"]].get("maximum_rowers", minimum_rowers))
             fleet_weekly = self.total_personal_crew()
             available_slots = max(0, selected["max_crew"] - selected["crew"])
-            weekly = selected["crew"]
-            detail_width = detail_rect.width - 24
             detail_lines = [
                 (selected["name"], (65, 43, 29)),
                 (f"Class: {selected['type']}", (75, 56, 38)),
                 (f"Crew aboard: {selected['crew']:,} / {selected['max_crew']:,}", (75, 56, 38)),
-                (f"Minimum complement: {selected['min_crew']:,}", (75, 56, 38)),
-                (f"Available berths: {available_slots:,}", (75, 56, 38)),
+                (f"Minimum complement: {selected['min_crew']:,}  ·  Available berths: {available_slots:,}", (75, 56, 38)),
                 (f"Rowers: {current_rowers:,} / {maximum_rowers:,} (minimum {minimum_rowers:,})", (75, 56, 38)),
-                (f"This ship's weekly wages: {weekly:,} gold", (75, 56, 38)),
+                (f"Morale: {morale:.0f}/100 — {self.crew_condition_label(morale)}", (75, 56, 38)),
+                (f"Loyalty: {loyalty:.0f}/100 — {self.crew_condition_label(loyalty)}", (75, 56, 38)),
+                (f"This ship's weekly wages: {selected['crew']:,} gold", (75, 56, 38)),
                 (f"Fleet weekly wages: {fleet_weekly:,} gold", (75, 56, 38)),
                 (f"Outstanding wage debt: {int(getattr(self, 'crew_wage_debt', 0)):,} gold", (148, 43, 33) if getattr(self, "crew_wage_debt", 0) else (75, 56, 38)),
-                ("Hire or discharge crew while alongside a settled harbour. Crew cannot fall below the ship's minimum complement.", (104, 74, 48)),
+                ("Unpaid wages damage morale and loyalty. Casualties reduce both; successful voyages restore confidence. Crew remains a per-ship complement for future boarding actions.", (104, 74, 48)),
+                ("Select a vessel in Your Ships to manage its crew. Hire or discharge hands while alongside a settled harbour.", (104, 74, 48)),
             ]
             wrapped = []
             for text, colour in detail_lines:
-                wrapped.extend((line, colour) for line in wrap_text(self.small_font, text, detail_width))
-            action_top = min(rect.top for rect in layout["actions"].values()) - 8 if layout["actions"] else detail_rect.bottom - 8
-            text_area = pygame.Rect(detail_rect.x + 10, detail_rect.y + 8, detail_rect.width - 20,
-                                    max(30, action_top - detail_rect.y - 14))
+                wrapped.extend((line, colour) for line in wrap_text(self.small_font, text, detail_rect.width - 34))
+            action_top = min((rect.top for rect in layout["actions"].values()), default=detail_rect.bottom - 12)
+            text_area = pygame.Rect(detail_rect.x + 12, detail_rect.y + 10, detail_rect.width - 30,
+                                    max(30, action_top - detail_rect.y - 20))
             self.port_menu_content_scroll_max, self.port_menu_content_scroll = self.port_menu_draw_scrolled_lines(
-                text_area, wrapped, self.port_menu_content_scroll, self.small_font.get_linesize() + 3, scrollbar=True
+                text_area, wrapped, self.port_menu_content_scroll, self.small_font.get_linesize() + 4, scrollbar=True
             )
             return
         if page == "harbourmaster":
@@ -1694,15 +1704,17 @@ class PortMenuMixin:
             self.port_menu_detail_scroll_max = maximum
         elif page == "shipyard":
             stats = SHIP_CLASSES[selected_item["key"]]
-            values = [f"Category: {selected_item.get('group', 'Other')}", f"Hull: {stats['hull']}", f"Broadside guns: {stats['guns']}",
+            values = [stats.get("description", ""), f"Category: {selected_item.get('group', 'Other')}", f"Hull: {stats['hull']}", f"Broadside guns: {stats['guns']}",
                       f"Top speed: {stats['speed']:.0f}", f"Purchase as escort: {selected_item['escort_cost']:,} gold",
                       "Drag a ship to the top of Your Ships to make it your flagship."]
-            for line in values:
-                if details_y + 25 > detail_bottom:
-                    break
-                surf = fit_text_surface(self.small_font, line, (73, 47, 31), detail_rect.width - 24, 25)
-                self.screen.blit(surf, (detail_rect.x + 12, details_y))
-                details_y += 29
+            entries = []
+            for value in values:
+                entries.extend((line, (73, 47, 31)) for line in wrap_text(self.small_font, value, detail_rect.width - 38))
+                entries.append(("", (73, 47, 31)))
+            area = pygame.Rect(detail_rect.x + 12, details_y, detail_rect.width - 30, max(1, detail_bottom - details_y))
+            self.port_menu_detail_scroll_max, self.port_menu_detail_scroll = self.port_menu_draw_scrolled_lines(
+                area, entries, self.port_menu_detail_scroll, self.small_font.get_linesize() + 4
+            )
         elif page == "outfitter":
             ship = self.port_menu_selected_ship()
             values = outfitter_detail_lines(selected_item, ship)

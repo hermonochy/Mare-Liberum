@@ -143,6 +143,8 @@ class SaveLoadMixin:
                 "cannon_loadout": dict(self.cannon_loadout),
                 "upgrades": dict(self.upgrades),
                 "crew": int(getattr(self, "player_crew", ship_crew_limits(self.current_ship)[0])),
+                "crew_morale": float(getattr(self, "player_crew_morale", 65.0)),
+                "crew_loyalty": float(getattr(self, "player_crew_loyalty", 65.0)),
                 "hull": self.player_hull,
                 "maximum_hull": self.player_max_hull,
                 "damage_marks": list(getattr(self, "player_damage_marks", [])),
@@ -310,6 +312,8 @@ class SaveLoadMixin:
         if saved_crew is None:
             saved_crew = minimum_crew + legacy_rower_level * 8
         self.player_crew = normalise_ship_crew(self.current_ship, saved_crew)
+        self.player_crew_morale = max(0.0, min(100.0, float(ship.get("crew_morale", 65.0))))
+        self.player_crew_loyalty = max(0.0, min(100.0, float(ship.get("crew_loyalty", 65.0))))
         self.upgrades = {key: max(0, int(saved_upgrades.get(key, 0)))
                          for key in ("cannons", "hull", "rigging", "rudder", "cargo")}
         for key in self.upgrades:
@@ -461,6 +465,8 @@ class SaveLoadMixin:
             if entry.get("crew") is None:
                 minimum_crew, _ = ship_crew_limits(entry.get("ship_type", "Sloop"))
                 entry["crew"] = normalise_ship_crew(entry.get("ship_type", "Sloop"), minimum_crew + legacy_rower_level * 8)
+            entry["crew_morale"] = max(0.0, min(100.0, float(entry.get("crew_morale", 65.0))))
+            entry["crew_loyalty"] = max(0.0, min(100.0, float(entry.get("crew_loyalty", 65.0))))
             entry["parked_port"] = str(entry.get("parked_port", "") or "")
             entry["customisation"] = normalise_ship_customisation(entry.get("customisation"))
             entry["quality"] = normalise_ship_quality(entry.get("quality"))

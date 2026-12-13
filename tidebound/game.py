@@ -179,6 +179,8 @@ class Game(
             self.wind_strength = STARTING_WIND[1]
             self.current_ship = STARTING_SHIP_CLASS
             self.player_crew = normalise_ship_crew(self.current_ship, None)
+            self.player_crew_morale = 65.0
+            self.player_crew_loyalty = 65.0
             self.crew_wage_debt = 0
             self.player_salaries = {}
             self.player_salary_debt = {}

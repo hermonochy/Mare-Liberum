@@ -1101,7 +1101,7 @@ class RenderingMixin:
         crew_stats = self.player_ship_stats()
         cargo_text = fit_text_surface(
             self.tiny_font,
-            f"Crew: {crew_stats['crew']:,}/{crew_stats['max_crew']:,}  ·  Cargo: {self.cargo_load():.1f}/{self.cargo_capacity():.0f} units",
+            f"Crew: {crew_stats['crew']:,}/{crew_stats['max_crew']:,}  ·  Morale {getattr(self, 'player_crew_morale', 65):.0f}  ·  Loyalty {getattr(self, 'player_crew_loyalty', 65):.0f}  ·  Cargo: {self.cargo_load():.1f}/{self.cargo_capacity():.0f} units",
             (255, 236, 193), panel.width - 32, 22
         )
         self.screen.blit(cargo_text, (panel.x + 16, panel.y + 194))

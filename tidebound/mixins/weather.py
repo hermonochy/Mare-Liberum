@@ -63,6 +63,7 @@ class WeatherMixin:
             self.weather_damage_timer = self.rng.uniform(35.0, 70.0) if self.weather_name == "Storm" else self.rng.uniform(70.0, 130.0)
             damage = self.rng.uniform(0.35, 1.0) if self.weather_name == "Storm" else self.rng.uniform(0.15, 0.45)
             self.player_hull = max(0.0, self.player_hull - damage)
+            self.record_crew_casualties(None, damage, flagship=True)
             self.update_ship_disabled_state(self)
             if self.player_hull <= 0.0:
                 self.player_sunk()

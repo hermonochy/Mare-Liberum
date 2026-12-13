@@ -954,6 +954,7 @@ class VesselsMixin:
             self.audio.play("cannon_impact", volume=0.36)
             damage = max(0.25, float(getattr(ball, "damage", 1.0))) * NPC_TO_PLAYER_DAMAGE_SCALE
             self.player_hull = max(0.0, self.player_hull - damage)
+            self.record_crew_casualties(None, damage, flagship=True)
             self.update_ship_disabled_state(self)
             self.player_recent_damage_timer = 4.0
             self.trigger_combat_speed_override(4.0)
@@ -971,6 +972,7 @@ class VesselsMixin:
             self.audio.play("cannon_impact", volume=0.28)
             damage = max(0.25, float(getattr(ball, "damage", 1.0))) * NPC_TO_PLAYER_DAMAGE_SCALE
             escort_hit.hull = max(0.0, escort_hit.hull - damage)
+            self.record_crew_casualties(escort_hit, damage)
             self.update_ship_disabled_state(escort_hit)
             escort_hit.hit_flash = 0.34
             self.record_ship_damage_mark(escort_hit, ball.x, ball.y)
@@ -1141,6 +1143,49 @@ class VesselsMixin:
         self.add_journal("The flagship has taken fatal damage. The crew abandon ship as the hull begins to settle beneath the waves.")
         self.toast_message("HULL BREACHED! Your ship is sinking. The last save will be your only way back.", 6.0)
 
+    def crew_state_for(self, vessel=None):
+        if vessel is None:
+            return float(getattr(self, "player_crew_morale", 65.0)), float(getattr(self, "player_crew_loyalty", 65.0))
+        return float(getattr(vessel, "crew_morale", 65.0)), float(getattr(vessel, "crew_loyalty", 65.0))
+
+    def adjust_crew_state(self, morale=0.0, loyalty=0.0, vessel=None, reason=""):
+        if vessel is None:
+            self.player_crew_morale = max(0.0, min(100.0, self.crew_state_for()[0] + float(morale)))
+            self.player_crew_loyalty = max(0.0, min(100.0, self.crew_state_for()[1] + float(loyalty)))
+            current_morale, current_loyalty = self.crew_state_for()
+        else:
+            vessel.crew_morale = max(0.0, min(100.0, float(getattr(vessel, "crew_morale", 65.0)) + float(morale)))
+            vessel.crew_loyalty = max(0.0, min(100.0, float(getattr(vessel, "crew_loyalty", 65.0)) + float(loyalty)))
+            current_morale, current_loyalty = self.crew_state_for(vessel)
+        if reason:
+            self.add_journal(f"Crew aboard {getattr(vessel, 'name', self.player_ship_name)}: {reason} Morale {current_morale:.0f}/100; loyalty {current_loyalty:.0f}/100.")
+
+    def record_crew_casualties(self, vessel, damage, flagship=False):
+        crew = int(getattr(self, "player_crew", 0) if flagship else getattr(vessel, "crew", 0))
+        maximum_hull = max(1.0, float(self.player_max_hull if flagship else getattr(vessel, "max_hull", 1)))
+        severity = max(0.0, float(damage)) / maximum_hull
+        if crew <= 0 or severity < 0.045:
+            return 0
+        expected = severity * crew * 0.18
+        casualties = min(max(0, crew - 1), int(expected + (self.rng.random() < expected % 1)))
+        if casualties <= 0:
+            return 0
+        if flagship:
+            self.player_crew = max(1, self.player_crew - casualties)
+            self.adjust_crew_state(-min(12.0, 2.0 + casualties * 1.5), -min(8.0, 1.0 + casualties), reason=f"{casualties} hands were lost in the fighting.")
+        else:
+            vessel.crew = max(1, crew - casualties)
+            self.adjust_crew_state(-min(12.0, 2.0 + casualties * 1.5), -min(8.0, 1.0 + casualties), vessel=vessel, reason=f"{casualties} hands were lost in the fighting.")
+        self.toast_message(f"CREW CASUALTIES: {casualties} lost aboard {getattr(vessel, 'name', self.player_ship_name)}.", 3.5)
+        return casualties
+
+    def reward_crew_for_successful_voyage(self, mission):
+        name = getattr(mission, "name", "the voyage")
+        self.adjust_crew_state(5.0, 2.0, reason=f"A successful voyage — {name} — has lifted spirits.")
+        for _, escort in self.personal_fleet_entries():
+            if getattr(escort, "hull", 0) > 0 and not getattr(escort, "sinking", False):
+                self.adjust_crew_state(3.0, 1.0, vessel=escort, reason=f"The fleet returned from {name} with success.")
+
     def total_personal_crew(self):
         total = int(getattr(self, "player_crew", 0))
         for _, ship in self.personal_fleet_entries():
@@ -1155,6 +1200,9 @@ class VesselsMixin:
         self.gold -= paid
         self.crew_wage_debt = due - paid
         if self.crew_wage_debt:
+            self.adjust_crew_state(-7.0, -4.0, reason="Wages have gone unpaid; confidence in the captain is slipping.")
+            for _, escort in self.personal_fleet_entries():
+                self.adjust_crew_state(-5.0, -3.0, vessel=escort, reason="Wages have gone unpaid.")
             self.toast_message(
                 f"CREW WAGES IN ARREARS: {self.crew_wage_debt:,} gold outstanding; {paid:,} gold paid this week.", 4.5
             )
@@ -1162,6 +1210,9 @@ class VesselsMixin:
                 f"Crew wages of {weekly_wages:,} gold fell due this week. {paid:,} gold was paid and {self.crew_wage_debt:,} gold remains owed."
             )
         else:
+            self.adjust_crew_state(1.5, 1.0, reason="The weekly wages were paid in full.")
+            for _, escort in self.personal_fleet_entries():
+                self.adjust_crew_state(1.0, 0.5, vessel=escort, reason="The weekly wages were paid in full.")
             self.toast_message(f"CREW PAID: {due:,} gold in weekly wages and arrears cleared.", 3.2)
             self.add_journal(f"Paid {due:,} gold in crew wages and outstanding arrears.")
 
