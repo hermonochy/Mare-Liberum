@@ -14,5 +14,8 @@
     "force": 1.0,
     "turn": 1.0,
     "detail": "Reliable everyday canvas with balanced speed and handling."
-  }
+  },
+  "install_limit": 1,
+  "exclusive_group": "sail_plan",
+  "capacity_exempt": true
 }

@@ -12,5 +12,8 @@
     "price": 1850,
     "style": "gilded",
     "detail": "Decorative gilded rails and deck fittings."
-  }
+  },
+  "install_limit": 1,
+  "exclusive_group": "visual_upgrade",
+  "capacity_exempt": false
 }

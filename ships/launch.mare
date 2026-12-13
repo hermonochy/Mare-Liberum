@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Launch",
   "stats": {
-    "cost": 260,
+    "cost": 390,
     "hull": 70,
     "speed": 200.0,
     "turn": 1.34,

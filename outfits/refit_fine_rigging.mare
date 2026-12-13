@@ -11,5 +11,8 @@
   "detail": "Improves sail power and maximum speed. Further sets can be fitted, though the gains become increasingly costly.",
   "category": "refit",
   "price": 410,
-  "properties": {}
+  "properties": {},
+  "install_limit": 99,
+  "exclusive_group": null,
+  "capacity_exempt": false
 }

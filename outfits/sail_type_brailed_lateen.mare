@@ -1,0 +1,21 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "sail_type_brailed_lateen",
+  "name": "Brailed Lateen",
+  "category": "sail_type",
+  "group": "Sail Type",
+  "space": 0.0,
+  "price": 3250,
+  "detail": "Light, responsive canvas that can be handled quickly in confined waters.",
+  "properties": {
+    "price": 3250,
+    "speed": 1.045,
+    "force": 1.02,
+    "turn": 1.14,
+    "detail": "Light, responsive canvas that can be handled quickly in confined waters."
+  },
+  "install_limit": 1,
+  "exclusive_group": "sail_plan",
+  "capacity_exempt": true
+}

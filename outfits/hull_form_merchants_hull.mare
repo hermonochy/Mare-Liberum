@@ -18,5 +18,8 @@
     "length": 0.98,
     "beam": 1.15,
     "detail": "A fuller belly carries more cargo and stores, but responds more slowly."
-  }
+  },
+  "install_limit": 1,
+  "exclusive_group": "hull_form",
+  "capacity_exempt": false
 }

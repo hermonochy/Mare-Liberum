@@ -21,5 +21,8 @@
       186
     ],
     "mark": "cross"
-  }
+  },
+  "install_limit": 1,
+  "exclusive_group": "flag_design",
+  "capacity_exempt": false
 }

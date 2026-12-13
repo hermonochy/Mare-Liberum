@@ -11,5 +11,8 @@
   "detail": "Adds 12 units of cargo capacity. This is a substantial structural conversion and occupies considerably more outfit space than a sail or steering refit.",
   "category": "refit",
   "price": 300,
-  "properties": {}
+  "properties": {},
+  "install_limit": 99,
+  "exclusive_group": null,
+  "capacity_exempt": false
 }

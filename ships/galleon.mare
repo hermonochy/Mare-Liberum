@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Galleon",
   "stats": {
-    "cost": 9300,
+    "cost": 13950,
     "hull": 700,
     "speed": 125.0,
     "turn": 0.47,

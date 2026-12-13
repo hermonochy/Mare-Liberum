@@ -154,7 +154,11 @@
     "refit_additional_cannon_pair",
     "refit_fine_rigging",
     "refit_balanced_rudder",
-    "refit_cargo_extension"
+    "refit_cargo_extension",
+    "sail_type_storm_canvas",
+    "sail_type_reefed_racing_cut",
+    "sail_type_trade_canvas",
+    "sail_type_brailed_lateen"
   ],
   "refits": [
     "refit_reinforced_hull",

@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Cutter",
   "stats": {
-    "cost": 950,
+    "cost": 1425,
     "hull": 92,
     "speed": 250.0,
     "turn": 1.5,

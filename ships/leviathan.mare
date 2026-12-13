@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Leviathan",
   "stats": {
-    "cost": 65000,
+    "cost": 97500,
     "hull": 2200,
     "speed": 85.0,
     "turn": 0.22,

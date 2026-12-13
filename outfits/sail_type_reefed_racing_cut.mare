@@ -1,0 +1,21 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "sail_type_reefed_racing_cut",
+  "name": "Reefed Racing Cut",
+  "category": "sail_type",
+  "group": "Sail Type",
+  "space": 0.0,
+  "price": 3900,
+  "detail": "A lean racing cut trades raw pulling power for exceptional speed and response.",
+  "properties": {
+    "price": 3900,
+    "speed": 1.09,
+    "force": 0.96,
+    "turn": 1.08,
+    "detail": "A lean racing cut trades raw pulling power for exceptional speed and response."
+  },
+  "install_limit": 1,
+  "exclusive_group": "sail_plan",
+  "capacity_exempt": true
+}

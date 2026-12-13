@@ -1,4 +1,5 @@
-from .ship_fittings import CUSTOMISATION_CATEGORIES, outfit_option, outfit_upgrade_space
+from .ship_fittings import CUSTOMISATION_CATEGORIES
+from .outfit_catalogue import outfit_option, outfit_upgrade_space
 from .ships import ship_outfit_capacity, ship_outfit_usage
 
 

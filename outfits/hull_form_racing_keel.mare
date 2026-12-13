@@ -18,5 +18,8 @@
     "length": 1.04,
     "beam": 0.91,
     "detail": "A racing hull with exceptionally fine lines offers a major speed advantage, but its lighter framing sacrifices substantial strength and hold volume."
-  }
+  },
+  "install_limit": 1,
+  "exclusive_group": "hull_form",
+  "capacity_exempt": false
 }

@@ -12,5 +12,8 @@
     "price": 0,
     "style": "plain",
     "detail": "A clean, practical finish without extra ornament."
-  }
+  },
+  "install_limit": 1,
+  "exclusive_group": "visual_upgrade",
+  "capacity_exempt": false
 }

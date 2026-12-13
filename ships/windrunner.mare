@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Windrunner",
   "stats": {
-    "cost": 2400,
+    "cost": 3600,
     "hull": 75,
     "speed": 325.0,
     "turn": 1.65,

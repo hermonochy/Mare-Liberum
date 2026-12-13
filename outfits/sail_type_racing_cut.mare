@@ -5,7 +5,7 @@
   "name": "Racing Cut",
   "category": "sail_type",
   "group": "Sail Type",
-  "space": 6.5,
+  "space": 0.0,
   "price": 2450,
   "detail": "A lighter racing cut improves top speed and response, but is expensive to maintain.",
   "properties": {
@@ -14,5 +14,8 @@
     "force": 1.12,
     "turn": 1.035,
     "detail": "A lighter racing cut improves top speed and response, but is expensive to maintain."
-  }
+  },
+  "install_limit": 1,
+  "exclusive_group": "sail_plan",
+  "capacity_exempt": true
 }

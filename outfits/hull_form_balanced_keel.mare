@@ -18,5 +18,8 @@
     "length": 1.0,
     "beam": 1.0,
     "detail": "A dependable all-round hull with no penalty to handling or carrying capacity."
-  }
+  },
+  "install_limit": 1,
+  "exclusive_group": "hull_form",
+  "capacity_exempt": false
 }

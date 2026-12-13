@@ -11,5 +11,8 @@
   "detail": "Installs one additional gun on each broadside, with a corresponding increase in ammunition and gun-crew requirements.",
   "category": "refit",
   "price": 430,
-  "properties": {}
+  "properties": {},
+  "install_limit": 99,
+  "exclusive_group": null,
+  "capacity_exempt": false
 }

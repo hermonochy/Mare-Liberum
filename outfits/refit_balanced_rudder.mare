@@ -11,5 +11,8 @@
   "detail": "Improves turning response and manoeuvrability.",
   "category": "refit",
   "price": 320,
-  "properties": {}
+  "properties": {},
+  "install_limit": 99,
+  "exclusive_group": null,
+  "capacity_exempt": false
 }

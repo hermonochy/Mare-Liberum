@@ -18,5 +18,8 @@
     "length": 1.02,
     "beam": 0.9,
     "detail": "A lighter, shallower hull is nimble in coastal waters but less forgiving in a fight."
-  }
+  },
+  "install_limit": 1,
+  "exclusive_group": "hull_form",
+  "capacity_exempt": false
 }

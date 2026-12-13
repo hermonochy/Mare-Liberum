@@ -21,5 +21,8 @@
       178
     ],
     "mark": "star"
-  }
+  },
+  "install_limit": 1,
+  "exclusive_group": "flag_design",
+  "capacity_exempt": false
 }

@@ -1,0 +1,21 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "sail_type_storm_canvas",
+  "name": "Storm Canvas",
+  "category": "sail_type",
+  "group": "Sail Type",
+  "space": 0.0,
+  "price": 2750,
+  "detail": "Heavy weather canvas favours durability and drive in rough conditions, at the expense of speed.",
+  "properties": {
+    "price": 2750,
+    "speed": 0.91,
+    "force": 1.18,
+    "turn": 0.96,
+    "detail": "Heavy canvas built to hold its shape in hard weather, sacrificing speed for dependable power."
+  },
+  "install_limit": 1,
+  "exclusive_group": "sail_plan",
+  "capacity_exempt": true
+}

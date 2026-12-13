@@ -15,5 +15,8 @@
     "life": 0.95,
     "reload": 0.9,
     "detail": "Short-barrelled carronades devastate targets at close range and reload quickly."
-  }
+  },
+  "install_limit": 1,
+  "exclusive_group": "cannon_type",
+  "capacity_exempt": false
 }

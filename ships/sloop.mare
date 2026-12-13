@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Sloop",
   "stats": {
-    "cost": 360,
+    "cost": 540,
     "hull": 100,
     "speed": 205.0,
     "turn": 1.0,

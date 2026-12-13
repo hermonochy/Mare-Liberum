@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Ship of the Line",
   "stats": {
-    "cost": 18000,
+    "cost": 27000,
     "hull": 1120,
     "speed": 112.0,
     "turn": 0.36,

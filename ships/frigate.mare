@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Frigate",
   "stats": {
-    "cost": 6800,
+    "cost": 10200,
     "hull": 420,
     "speed": 176.0,
     "turn": 0.76,

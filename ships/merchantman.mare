@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Merchantman",
   "stats": {
-    "cost": 5100,
+    "cost": 7650,
     "hull": 430,
     "speed": 148.0,
     "turn": 0.6,

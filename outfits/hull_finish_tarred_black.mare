@@ -20,5 +20,8 @@
       145,
       104
     ]
-  }
+  },
+  "install_limit": 1,
+  "exclusive_group": "hull_finish",
+  "capacity_exempt": false
 }

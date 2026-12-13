@@ -5,7 +5,7 @@
   "name": "Fine-weave Canvas",
   "category": "sail_type",
   "group": "Sail Type",
-  "space": 4.5,
+  "space": 0.0,
   "price": 1850,
   "detail": "Lighter, closely woven cloth catches the wind well and improves acceleration.",
   "properties": {
@@ -14,5 +14,8 @@
     "force": 1.1,
     "turn": 1.0,
     "detail": "Lighter, closely woven cloth catches the wind well and improves acceleration."
-  }
+  },
+  "install_limit": 1,
+  "exclusive_group": "sail_plan",
+  "capacity_exempt": true
 }

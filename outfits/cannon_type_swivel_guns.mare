@@ -15,5 +15,8 @@
     "life": 0.88,
     "reload": 0.58,
     "detail": "Light swivel guns fire rapidly at close range but have little reach."
-  }
+  },
+  "install_limit": 1,
+  "exclusive_group": "cannon_type",
+  "capacity_exempt": false
 }

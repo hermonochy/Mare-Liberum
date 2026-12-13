@@ -1,0 +1,21 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "sail_type_trade_canvas",
+  "name": "Trade Canvas",
+  "category": "sail_type",
+  "group": "Sail Type",
+  "space": 0.0,
+  "price": 1850,
+  "detail": "A broad, dependable sail plan favoured by merchants carrying heavy cargo.",
+  "properties": {
+    "price": 1850,
+    "speed": 0.98,
+    "force": 1.08,
+    "turn": 1.0,
+    "detail": "A broad, dependable sail plan favoured by merchants carrying heavy cargo."
+  },
+  "install_limit": 1,
+  "exclusive_group": "sail_plan",
+  "capacity_exempt": true
+}

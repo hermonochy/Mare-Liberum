@@ -3,7 +3,7 @@
   "version": 1,
   "name": "East Indiaman",
   "stats": {
-    "cost": 10800,
+    "cost": 16200,
     "hull": 760,
     "speed": 139.0,
     "turn": 0.52,

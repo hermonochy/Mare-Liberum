@@ -10,10 +10,11 @@ from .ships import (generate_ship_name, max_broadside_guns, ship_crew_limits,
                     ship_outfit_usage, ship_outfit_space_remaining, ship_outfit_max_additional_upgrade_count)
 from .ship_fittings import (
     CANNON_MOUNTS, CANNON_TYPES, CUSTOMISATION_CATEGORIES, DEFAULT_SHIP_CUSTOMISATION,
-    FLAG_DESIGNS, HULL_FINISHES, HULL_FORMS, SAIL_DESIGNS, SAIL_TYPES, VISUAL_UPGRADES,
+    FLAG_DESIGNS, HULL_FINISHES, HULL_FORMS, OUTFIT_UPGRADES, SAIL_DESIGNS, SAIL_TYPES, VISUAL_UPGRADES,
     default_ship_customisation, normalise_ship_customisation, ship_customisation_effects,
-    ship_customisation_price, ship_fitting_available, outfit_upgrade_cost, outfit_upgrade_space, outfit_option, outfit_upgrade,
+    ship_customisation_price, ship_fitting_available,
 )
+from .outfit_catalogue import outfit_upgrade_cost, outfit_upgrade_space, outfit_option, outfit_upgrade
 from .geometry import *
 from .models import *
 from .mission_system import ChoiceNode, CommandNode, GotoNode, LabelNode, TextNode, OptionNode, load_missions

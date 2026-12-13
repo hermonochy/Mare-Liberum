@@ -21,5 +21,8 @@
       129
     ],
     "pattern": "plain"
-  }
+  },
+  "install_limit": 1,
+  "exclusive_group": "sail_design",
+  "capacity_exempt": false
 }

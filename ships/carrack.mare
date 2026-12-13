@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Carrack",
   "stats": {
-    "cost": 6400,
+    "cost": 9600,
     "hull": 560,
     "speed": 132.0,
     "turn": 0.5,

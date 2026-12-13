@@ -12,5 +12,8 @@
     "price": 1950,
     "mode": "chasers",
     "detail": "One gun is reassigned to each end of the ship. Fire forward with W and aft with S."
-  }
+  },
+  "install_limit": 1,
+  "exclusive_group": "cannon_mount",
+  "capacity_exempt": false
 }

@@ -1,4 +1,6 @@
-from .outfit_catalogue import SHIP_FITTING_DATA, OUTFIT_DEFINITIONS, OUTFIT_UPGRADES, outfit_option, outfit_upgrade
+from .outfit_catalogue import (SHIP_FITTING_DATA, OUTFIT_DEFINITIONS, OUTFIT_UPGRADES,
+                               outfit_option, outfit_upgrade, outfit_upgrade_cost, outfit_upgrade_space)
+
 
 
 DEFAULT_SHIP_CUSTOMISATION = dict(SHIP_FITTING_DATA["DEFAULT_SHIP_CUSTOMISATION"])

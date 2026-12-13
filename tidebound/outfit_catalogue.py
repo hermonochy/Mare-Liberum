@@ -1,4 +1,5 @@
 import json
+import math
 from pathlib import Path
 
 
@@ -36,17 +37,54 @@ def load_outfit_catalogue(directory=OUTFIT_DATA_DIRECTORY):
             raise ValueError(f"Outfit {outfit_id!r} has no name or category.")
         if "space" not in record or "price" not in record or "detail" not in record:
             raise ValueError(f"Outfit {outfit_id!r} must define space, price and detail.")
-        space = float(record["space"])
-        price = int(record["price"])
-        if space < 0 or price < 0:
-            raise ValueError(f"Outfit {outfit_id!r} has negative capacity usage or price.")
+        try:
+            space = float(record["space"])
+            price = int(record["price"])
+        except (TypeError, ValueError, OverflowError) as error:
+            raise ValueError(f"Outfit {outfit_id!r} has invalid capacity usage or price.") from error
+        if not math.isfinite(space) or space < 0 or price < 0:
+            raise ValueError(f"Outfit {outfit_id!r} has invalid capacity usage or price.")
         if not isinstance(record.get("properties", {}), dict):
             raise ValueError(f"Outfit {outfit_id!r} has invalid fitting properties.")
-        record["space"] = space
+        install_limit = record.get("install_limit", 1)
+        if install_limit is not None:
+            try:
+                install_limit = int(install_limit)
+            except (TypeError, ValueError, OverflowError) as error:
+                raise ValueError(f"Outfit {outfit_id!r} has an invalid installation limit.") from error
+            if install_limit < 1:
+                raise ValueError(f"Outfit {outfit_id!r} has an invalid installation limit.")
+        exclusive_group = record.get("exclusive_group")
+        if exclusive_group is not None and (not isinstance(exclusive_group, str) or not exclusive_group.strip()):
+            raise ValueError(f"Outfit {outfit_id!r} has an invalid exclusive group.")
+        if "capacity_exempt" in record and not isinstance(record["capacity_exempt"], bool):
+            raise ValueError(f"Outfit {outfit_id!r} has an invalid capacity-exempt flag.")
+        record["space"] = 0.0 if record.get("capacity_exempt", False) else space
         record["price"] = price
+        record["install_limit"] = None if install_limit is None else int(install_limit)
         outfits[outfit_id] = record
-    if set(catalogue.get("refits", [])).difference(outfits):
-        raise ValueError("The outfit catalogue references missing refit definitions.")
+    declared_refits = list(catalogue.get("refits", []))
+    if len(declared_refits) != len(set(declared_refits)):
+        raise ValueError("The outfit catalogue contains duplicate refit identifiers.")
+    actual_refits = {outfit_id for outfit_id, record in outfits.items() if record.get("category") == "refit"}
+    if set(declared_refits) != actual_refits:
+        raise ValueError("The outfit catalogue refit list does not match its refit definitions.")
+    upgrade_keys = [record.get("upgrade_key") for record in outfits.values() if record.get("category") == "refit"]
+    if any(not isinstance(key, str) or not key.strip() for key in upgrade_keys):
+        raise ValueError("Every refit must define an upgrade_key.")
+    if len(upgrade_keys) != len(set(upgrade_keys)):
+        raise ValueError("Refit definitions contain duplicate upgrade keys.")
+    for record in outfits.values():
+        if record.get("category") == "refit":
+            try:
+                base_price = int(record.get("base_price", record["price"]))
+                price_step = int(record.get("price_step", 0))
+            except (TypeError, ValueError, OverflowError) as error:
+                raise ValueError(f"Refit {record['id']!r} has invalid pricing parameters.") from error
+            if base_price < 0 or price_step < 0:
+                raise ValueError(f"Refit {record['id']!r} has negative pricing parameters.")
+            record["base_price"] = base_price
+            record["price_step"] = price_step
     option_names = {"hull_form": "HULL_FORMS", "hull_finish": "HULL_FINISHES",
                     "sail_design": "SAIL_DESIGNS", "sail_type": "SAIL_TYPES",
                     "flag_design": "FLAG_DESIGNS", "cannon_type": "CANNON_TYPES",

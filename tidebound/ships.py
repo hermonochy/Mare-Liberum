@@ -96,14 +96,14 @@ def ship_outfit_capacity(ship_type):
 
 
 def ship_outfit_usage(ship_type, upgrades=None, customisation=None, cannon_loadout=None):
-    from .outfit_catalogue import outfit_option, outfit_upgrade_space
+    from .outfit_catalogue import OUTFIT_UPGRADES, outfit_option
 
     stats = SHIP_CLASSES.get(ship_type, SHIP_CLASSES[DEFAULT_SHIP_CLASS])
     values = upgrades if isinstance(upgrades, dict) else {}
     selected = customisation if isinstance(customisation, dict) else {}
     usage = max(0.0, float(stats.get("standard_outfit_space", 0.0)))
-    for key in ("hull", "cannons", "rigging", "rudder", "cargo"):
-        usage += max(0, int(values.get(key, 0))) * outfit_upgrade_space(key)
+    for key, definition in OUTFIT_UPGRADES.items():
+        usage += max(0, int(values.get(key, 0))) * float(definition.get("space", 0.0))
     for category, option in selected.items():
         if category == "cannon_type":
             continue
@@ -120,20 +120,29 @@ def ship_outfit_space_remaining(ship_type, upgrades=None, customisation=None, ca
 
 def ship_outfit_max_additional_upgrade_count(ship_type, upgrades, customisation=None,
                                              cannon_loadout=None, upgrade_key="", requested=None):
-    from .outfit_catalogue import outfit_upgrade_space
+    from .outfit_catalogue import outfit_upgrade
     from .ship_armament import normalise_cannon_loadout
 
     key = str(upgrade_key)
-    space = outfit_upgrade_space(key)
-    if space <= 0:
+    definition = outfit_upgrade(key)
+    if not definition:
         return 0
+    space = max(0.0, float(definition.get("space", 0.0)))
     levels = dict(upgrades) if isinstance(upgrades, dict) else {}
     current_level = max(0, int(levels.get(key, 0)))
+    maximum_requested = max(0, int(requested)) if requested is not None else None
+    install_limit = definition.get("install_limit")
+    if install_limit is not None:
+        maximum_by_limit = max(0, int(install_limit) - current_level)
+        maximum_requested = maximum_by_limit if maximum_requested is None else min(maximum_requested, maximum_by_limit)
+    if maximum_requested == 0:
+        return 0
+    if space <= 0:
+        return maximum_requested if maximum_requested is not None else 0
     selected = dict(customisation) if isinstance(customisation, dict) else {}
     selected_type = selected.get("cannon_type", "Standard Culverins")
     loadout = normalise_cannon_loadout(cannon_loadout, ship_type, selected_type, levels.get("cannons", 0))
     stats = SHIP_CLASSES.get(ship_type, SHIP_CLASSES[DEFAULT_SHIP_CLASS])
-    maximum_requested = max(0, int(requested)) if requested is not None else None
     fitted = 0
     while maximum_requested is None or fitted < maximum_requested:
         if key == "cannons" and current_level >= max(0, max_broadside_guns(ship_type) - int(stats.get("guns", 1))):

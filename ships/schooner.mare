@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Schooner",
   "stats": {
-    "cost": 1250,
+    "cost": 1875,
     "hull": 138,
     "speed": 218.0,
     "turn": 1.05,

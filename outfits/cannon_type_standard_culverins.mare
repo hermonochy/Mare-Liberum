@@ -15,5 +15,8 @@
     "life": 1.45,
     "reload": 1.0,
     "detail": "Balanced range, impact and reload time."
-  }
+  },
+  "install_limit": 1,
+  "exclusive_group": "cannon_type",
+  "capacity_exempt": false
 }

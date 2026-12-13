@@ -21,5 +21,8 @@
       49
     ],
     "pattern": "sunburst"
-  }
+  },
+  "install_limit": 1,
+  "exclusive_group": "sail_design",
+  "capacity_exempt": false
 }

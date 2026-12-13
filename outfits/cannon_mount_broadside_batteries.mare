@@ -12,5 +12,8 @@
     "price": 0,
     "mode": "broadside",
     "detail": "Traditional port and starboard batteries. Hold A and D to fire."
-  }
+  },
+  "install_limit": 1,
+  "exclusive_group": "cannon_mount",
+  "capacity_exempt": false
 }
