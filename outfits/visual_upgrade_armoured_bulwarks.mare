@@ -1,0 +1,16 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "visual_upgrade_armoured_bulwarks",
+  "name": "Armoured Bulwarks",
+  "category": "visual_upgrade",
+  "group": "Visual Upgrade",
+  "space": 10.0,
+  "price": 2150,
+  "detail": "Raised reinforced bulwarks, adding a little durability but some weight.",
+  "properties": {
+    "price": 2150,
+    "style": "bulwarks",
+    "detail": "Raised reinforced bulwarks, adding a little durability but some weight."
+  }
+}

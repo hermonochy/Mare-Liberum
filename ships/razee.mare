@@ -36,17 +36,12 @@
       "rudder",
       "cargo"
     ],
-    "upgrade_limits": {
-      "hull": 4,
-      "cannons": 3,
-      "rigging": 3,
-      "rudder": 3,
-      "cargo": 2
-    },
     "description": "Created by removing the upper gun deck of a ship of the line, the razee is the result of a rare moment in naval history when someone decided that fewer cannons might actually improve a warship. Retaining much of its original strength while gaining considerably greater speed and manoeuvrability, it is a formidable opponent for conventional frigates. Unfortunately, purchasing one remains almost as financially painful as purchasing the vessel from which it was made.",
     "min_crew": 260,
     "max_crew": 508,
     "minimum_rowers": 32,
-    "maximum_rowers": 100
+    "maximum_rowers": 100,
+    "outfit_capacity": 220,
+    "standard_outfit_space": 176.0
   }
 }

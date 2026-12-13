@@ -1,0 +1,25 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "sail_design_golden_sunburst",
+  "name": "Golden Sunburst",
+  "category": "sail_design",
+  "group": "Sail Design",
+  "space": 0.1,
+  "price": 1250,
+  "detail": "A shipwright's fitting.",
+  "properties": {
+    "price": 1250,
+    "primary": [
+      235,
+      224,
+      193
+    ],
+    "secondary": [
+      181,
+      127,
+      49
+    ],
+    "pattern": "sunburst"
+  }
+}

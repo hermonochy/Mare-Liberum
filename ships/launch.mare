@@ -32,15 +32,12 @@
       "rigging",
       "rudder"
     ],
-    "upgrade_limits": {
-      "hull": 1,
-      "rigging": 2,
-      "rudder": 3
-    },
     "description": "The launch is little more than a floating declaration of optimism. Cheap, nimble and easily handled by a handful of sailors, it is perfectly suited to harbour work and short coastal voyages. Its solitary cannon offers some reassurance, though considerably more to any prospective enemies than to its crew. Captains intending to make a name for themselves in naval warfare would be advised to purchase something larger.",
     "min_crew": 2,
     "max_crew": 5,
     "minimum_rowers": 1,
-    "maximum_rowers": 4
+    "maximum_rowers": 4,
+    "outfit_capacity": 44,
+    "standard_outfit_space": 36.1
   }
 }

@@ -1,0 +1,16 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "cannon_mount_broadside_batteries",
+  "name": "Broadside Batteries",
+  "category": "cannon_mount",
+  "group": "Cannon Mounting",
+  "space": 0.0,
+  "price": 0,
+  "detail": "Traditional port and starboard batteries. Hold A and D to fire.",
+  "properties": {
+    "price": 0,
+    "mode": "broadside",
+    "detail": "Traditional port and starboard batteries. Hold A and D to fire."
+  }
+}

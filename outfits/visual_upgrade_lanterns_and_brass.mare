@@ -1,0 +1,16 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "visual_upgrade_lanterns_and_brass",
+  "name": "Lanterns and Brass",
+  "category": "visual_upgrade",
+  "group": "Visual Upgrade",
+  "space": 0.5,
+  "price": 1100,
+  "detail": "Brass lanterns and polished fittings along the deck.",
+  "properties": {
+    "price": 1100,
+    "style": "lanterns",
+    "detail": "Brass lanterns and polished fittings along the deck."
+  }
+}

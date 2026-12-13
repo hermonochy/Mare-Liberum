@@ -1,0 +1,25 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "flag_design_red_privateer",
+  "name": "Red Privateer",
+  "category": "flag_design",
+  "group": "Flag Design",
+  "space": 0.0,
+  "price": 650,
+  "detail": "A shipwright's fitting.",
+  "properties": {
+    "price": 650,
+    "field": [
+      145,
+      42,
+      34
+    ],
+    "symbol": [
+      238,
+      218,
+      178
+    ],
+    "mark": "star"
+  }
+}

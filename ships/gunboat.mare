@@ -34,17 +34,12 @@
       "rudder",
       "cargo"
     ],
-    "upgrade_limits": {
-      "hull": 3,
-      "cannons": 5,
-      "rigging": 3,
-      "rudder": 3,
-      "cargo": 1
-    },
     "description": "The gunboat is what happens when a shipwright takes an ordinary sloop and decides that there is no such thing as too many cannons. Sacrificing cargo space and crew comfort for an absurd amount of firepower, this small but formidable vessel can threaten ships well above its class. Though hardly suited to merchants or peaceful explorers, the gunboat is a favourite among captains who prefer to settle disagreements with a broadside rather than a conversation.",
     "min_crew": 10,
     "max_crew": 20,
     "minimum_rowers": 6,
-    "maximum_rowers": 12
+    "maximum_rowers": 12,
+    "outfit_capacity": 100,
+    "standard_outfit_space": 78.0
   }
 }

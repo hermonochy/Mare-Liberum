@@ -1,0 +1,166 @@
+{
+  "format": "MARE_OUTFIT_CATALOGUE",
+  "version": 1,
+  "default_ship_customisation": {
+    "hull_form": "Balanced Keel",
+    "hull_finish": "Use Ship Livery",
+    "sail_design": "Natural Canvas",
+    "sail_type": "Standard Canvas",
+    "flag_design": "Captain's Pennant",
+    "cannon_type": "Standard Culverins",
+    "cannon_mount": "Broadside Batteries",
+    "visual_upgrade": "Plain Finish"
+  },
+  "customisation_categories": [
+    [
+      "hull_form",
+      "Hull Form",
+      "HULL_FORMS"
+    ],
+    [
+      "hull_finish",
+      "Hull Finish",
+      "HULL_FINISHES"
+    ],
+    [
+      "sail_design",
+      "Sail Design",
+      "SAIL_DESIGNS"
+    ],
+    [
+      "sail_type",
+      "Sail Type",
+      "SAIL_TYPES"
+    ],
+    [
+      "flag_design",
+      "Flag Design",
+      "FLAG_DESIGNS"
+    ],
+    [
+      "cannon_type",
+      "Cannon Type",
+      "CANNON_TYPES"
+    ],
+    [
+      "cannon_mount",
+      "Cannon Mounting",
+      "CANNON_MOUNTS"
+    ],
+    [
+      "visual_upgrade",
+      "Visual Upgrade",
+      "VISUAL_UPGRADES"
+    ]
+  ],
+  "outfitter_categories": [
+    [
+      "All Fittings",
+      null
+    ],
+    [
+      "Hull",
+      [
+        "hull",
+        "hull_form",
+        "hull_finish"
+      ]
+    ],
+    [
+      "Weapons",
+      [
+        "cannons",
+        "cannon_type",
+        "cannon_mount"
+      ]
+    ],
+    [
+      "Sails",
+      [
+        "rigging",
+        "sail_design",
+        "sail_type"
+      ]
+    ],
+    [
+      "Cargo & Handling",
+      [
+        "cargo",
+        "rudder"
+      ]
+    ],
+    [
+      "Flags & Colours",
+      [
+        "flag_design"
+      ]
+    ],
+    [
+      "Deck Appearance",
+      [
+        "visual_upgrade"
+      ]
+    ]
+  ],
+  "outfits": [
+    "hull_form_balanced_keel",
+    "hull_form_racing_keel",
+    "hull_form_armoured_keel",
+    "hull_form_merchants_hull",
+    "hull_form_shallow_draught_hull",
+    "hull_finish_use_ship_livery",
+    "hull_finish_weathered_oak",
+    "hull_finish_tarred_black",
+    "hull_finish_royal_blue",
+    "hull_finish_spanish_red",
+    "hull_finish_emerald_green",
+    "hull_finish_ivory_and_gold",
+    "hull_finish_copper_sheathing",
+    "sail_design_natural_canvas",
+    "sail_design_red_racing_stripes",
+    "sail_design_royal_blue_stripes",
+    "sail_design_black_panelled",
+    "sail_design_golden_sunburst",
+    "sail_design_corsair_mark",
+    "sail_design_black_jolly_roger_canvas",
+    "sail_design_emerald_checks",
+    "sail_type_standard_canvas",
+    "sail_type_fine_weave_canvas",
+    "sail_type_heavy_weather_canvas",
+    "sail_type_racing_cut",
+    "sail_type_lateen_cut",
+    "flag_design_captains_pennant",
+    "flag_design_black_jolly_roger",
+    "flag_design_red_privateer",
+    "flag_design_royal_ensign",
+    "flag_design_merchant_pennant",
+    "flag_design_emerald_pennant",
+    "flag_design_ivory_pennant",
+    "flag_design_no_flag",
+    "cannon_type_standard_culverins",
+    "cannon_type_long_nines",
+    "cannon_type_demi_cannons",
+    "cannon_type_carronades",
+    "cannon_type_swivel_guns",
+    "cannon_mount_broadside_batteries",
+    "cannon_mount_bow_and_stern_chasers",
+    "visual_upgrade_plain_finish",
+    "visual_upgrade_carved_figurehead",
+    "visual_upgrade_gilded_rails",
+    "visual_upgrade_stern_gallery",
+    "visual_upgrade_lanterns_and_brass",
+    "visual_upgrade_armoured_bulwarks",
+    "refit_reinforced_hull",
+    "refit_additional_cannon_pair",
+    "refit_fine_rigging",
+    "refit_balanced_rudder",
+    "refit_cargo_extension"
+  ],
+  "refits": [
+    "refit_reinforced_hull",
+    "refit_additional_cannon_pair",
+    "refit_fine_rigging",
+    "refit_balanced_rudder",
+    "refit_cargo_extension"
+  ]
+}

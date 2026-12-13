@@ -35,17 +35,12 @@
       "rudder",
       "cargo"
     ],
-    "upgrade_limits": {
-      "hull": 3,
-      "cannons": 3,
-      "rigging": 3,
-      "rudder": 3,
-      "cargo": 2
-    },
     "description": "The brigantine occupies a comfortable middle ground between the nimble raider and the respectable warship. Its mixed rigging grants it admirable sailing performance, while its broad hull accommodates a substantial crew, a useful cargo hold and a respectable array of cannons. Popular among ambitious privateers, it offers enough strength to challenge smaller vessels without sacrificing the ability to escape larger ones.",
     "min_crew": 20,
     "max_crew": 56,
     "minimum_rowers": 16,
-    "maximum_rowers": 48
+    "maximum_rowers": 48,
+    "outfit_capacity": 115,
+    "standard_outfit_space": 93.2
   }
 }

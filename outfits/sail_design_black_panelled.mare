@@ -1,0 +1,25 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "sail_design_black_panelled",
+  "name": "Black Panelled",
+  "category": "sail_design",
+  "group": "Sail Design",
+  "space": 0.0,
+  "price": 950,
+  "detail": "A shipwright's fitting.",
+  "properties": {
+    "price": 950,
+    "primary": [
+      186,
+      181,
+      162
+    ],
+    "secondary": [
+      39,
+      39,
+      39
+    ],
+    "pattern": "panels"
+  }
+}

@@ -37,17 +37,12 @@
       "rudder",
       "cargo"
     ],
-    "upgrade_limits": {
-      "hull": 5,
-      "cannons": 5,
-      "rigging": 2,
-      "rudder": 1,
-      "cargo": 2
-    },
     "description": "The Leviathan is less a ship than an architectural achievement that has somehow been persuaded to float. Conceived by admirals whose ambitions considerably exceeded their understanding of reasonable naval expenditure, it carries an astonishing number of guns across its towering decks. Its construction alone could impoverish a small nation, while turning it requires advance planning and a generous amount of patience. Nevertheless, few sights upon the Caribbean are more terrifying than a Leviathan preparing its broadside.",
     "min_crew": 250,
     "max_crew": 346,
     "minimum_rowers": 64,
-    "maximum_rowers": 160
+    "maximum_rowers": 160,
+    "outfit_capacity": 350,
+    "standard_outfit_space": 280.0
   }
 }

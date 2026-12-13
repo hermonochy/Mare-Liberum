@@ -36,17 +36,12 @@
       "rudder",
       "cargo"
     ],
-    "upgrade_limits": {
-      "hull": 3,
-      "cannons": 3,
-      "rigging": 3,
-      "rudder": 2,
-      "cargo": 2
-    },
     "description": "The ship of the line is the ultimate expression of naval supremacy: a colossal three-decked fortress carrying enough cannon to turn a respectable fleet into a collection of floating timber. Its immense hull can endure punishment that would sink lesser vessels several times over, though its sluggish speed and ponderous helm demand careful positioning. Ruinously expensive and requiring a small army of sailors, it is not a vessel for the humble merchant or aspiring privateer. It is a vessel for those who no longer wish merely to sail the seas, but to rule them.",
     "min_crew": 120,
     "max_crew": 484,
     "minimum_rowers": 40,
-    "maximum_rowers": 104
+    "maximum_rowers": 104,
+    "outfit_capacity": 300,
+    "standard_outfit_space": 237.0
   }
 }

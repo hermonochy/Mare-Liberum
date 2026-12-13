@@ -1,0 +1,22 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "hull_form_balanced_keel",
+  "name": "Balanced Keel",
+  "category": "hull_form",
+  "group": "Hull Form",
+  "space": 0.0,
+  "price": 0,
+  "detail": "A dependable all-round hull with no penalty to handling or carrying capacity.",
+  "properties": {
+    "price": 0,
+    "hull": 1.0,
+    "speed": 1.0,
+    "turn": 1.0,
+    "cargo": 1.0,
+    "profile": "balanced",
+    "length": 1.0,
+    "beam": 1.0,
+    "detail": "A dependable all-round hull with no penalty to handling or carrying capacity."
+  }
+}

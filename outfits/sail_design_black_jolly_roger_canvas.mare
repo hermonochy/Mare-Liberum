@@ -1,0 +1,25 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "sail_design_black_jolly_roger_canvas",
+  "name": "Black Jolly Roger Canvas",
+  "category": "sail_design",
+  "group": "Sail Design",
+  "space": 0.5,
+  "price": 1850,
+  "detail": "A shipwright's fitting.",
+  "properties": {
+    "price": 1850,
+    "primary": [
+      39,
+      37,
+      35
+    ],
+    "secondary": [
+      229,
+      220,
+      190
+    ],
+    "pattern": "corsair"
+  }
+}

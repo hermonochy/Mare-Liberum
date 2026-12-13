@@ -1,0 +1,16 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "visual_upgrade_plain_finish",
+  "name": "Plain Finish",
+  "category": "visual_upgrade",
+  "group": "Visual Upgrade",
+  "space": 0.0,
+  "price": 0,
+  "detail": "A clean, practical finish without extra ornament.",
+  "properties": {
+    "price": 0,
+    "style": "plain",
+    "detail": "A clean, practical finish without extra ornament."
+  }
+}

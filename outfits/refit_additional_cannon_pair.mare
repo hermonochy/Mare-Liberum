@@ -1,0 +1,15 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "refit_additional_cannon_pair",
+  "name": "Additional Cannon Pair",
+  "upgrade_key": "cannons",
+  "group": "Weapons",
+  "space": 9.5,
+  "base_price": 430,
+  "price_step": 260,
+  "detail": "Installs one additional gun on each broadside, with a corresponding increase in ammunition and gun-crew requirements.",
+  "category": "refit",
+  "price": 430,
+  "properties": {}
+}

@@ -1,0 +1,24 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "hull_finish_emerald_green",
+  "name": "Emerald Green",
+  "category": "hull_finish",
+  "group": "Hull Finish",
+  "space": 0.2,
+  "price": 850,
+  "detail": "A shipwright's fitting.",
+  "properties": {
+    "price": 850,
+    "hull": [
+      40,
+      82,
+      61
+    ],
+    "trim": [
+      204,
+      174,
+      104
+    ]
+  }
+}

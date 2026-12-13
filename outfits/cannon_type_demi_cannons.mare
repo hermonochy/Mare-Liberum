@@ -1,0 +1,19 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "cannon_type_demi_cannons",
+  "name": "Demi-cannons",
+  "category": "cannon_type",
+  "group": "Cannon Type",
+  "space": 2.8,
+  "price": 2850,
+  "detail": "Heavy guns inflict greater damage at the cost of slower firing and shorter reach.",
+  "properties": {
+    "price": 2850,
+    "damage": 2,
+    "speed": 440.0,
+    "life": 1.42,
+    "reload": 1.24,
+    "detail": "Heavy guns inflict greater damage at the cost of slower firing and shorter reach."
+  }
+}

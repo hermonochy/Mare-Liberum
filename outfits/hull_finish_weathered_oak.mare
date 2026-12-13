@@ -1,0 +1,24 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "hull_finish_weathered_oak",
+  "name": "Weathered Oak",
+  "category": "hull_finish",
+  "group": "Hull Finish",
+  "space": 0.0,
+  "price": 350,
+  "detail": "A shipwright's fitting.",
+  "properties": {
+    "price": 350,
+    "hull": [
+      105,
+      66,
+      41
+    ],
+    "trim": [
+      204,
+      155,
+      89
+    ]
+  }
+}

@@ -158,7 +158,7 @@ class FleetShip:
     cooldown: float = 1.0
     anchor_x: float = 0.0
     anchor_y: float = 0.0
-    upgrades: dict = field(default_factory=lambda: {"cannons": 0, "hull": 0, "rigging": 0, "rudder": 0})
+    upgrades: dict = field(default_factory=lambda: {"cannons": 0, "hull": 0, "rigging": 0, "rudder": 0, "cargo": 0})
     sinking: bool = False
     sink_elapsed: float = 0.0
     sink_cause: str = ""

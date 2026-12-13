@@ -1,0 +1,19 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "cannon_type_carronades",
+  "name": "Carronades",
+  "category": "cannon_type",
+  "group": "Cannon Type",
+  "space": 2.0,
+  "price": 2550,
+  "detail": "Short-barrelled carronades devastate targets at close range and reload quickly.",
+  "properties": {
+    "price": 2550,
+    "damage": 2,
+    "speed": 390.0,
+    "life": 0.95,
+    "reload": 0.9,
+    "detail": "Short-barrelled carronades devastate targets at close range and reload quickly."
+  }
+}

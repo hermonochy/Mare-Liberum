@@ -1,0 +1,19 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "cannon_type_swivel_guns",
+  "name": "Swivel Guns",
+  "category": "cannon_type",
+  "group": "Cannon Type",
+  "space": 0.8,
+  "price": 1650,
+  "detail": "Light swivel guns fire rapidly at close range but have little reach.",
+  "properties": {
+    "price": 1650,
+    "damage": 1,
+    "speed": 520.0,
+    "life": 0.88,
+    "reload": 0.58,
+    "detail": "Light swivel guns fire rapidly at close range but have little reach."
+  }
+}

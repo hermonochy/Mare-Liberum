@@ -387,8 +387,10 @@ class PortMenuMixin:
                 continue
             category = SHIPYARD_CATEGORY_BY_CLASS.get(name, "Other")
             escort_price = max(240, int(stats["cost"] * 0.62))
+            capacity = float(stats["outfit_capacity"])
+            standard_space = float(stats["standard_outfit_space"])
             items.append({"key": name, "group": category, "label": f"{name}  ·  {escort_price:,}g as escort",
-                          "detail": f"{stats['description']} Hull {stats['hull']}; crew {stats['min_crew']:,}–{stats['max_crew']:,}; {stats['guns'] * 2} fitted cannons / {stats['max_cannons']} maximum; cargo {stats['cargo']:.0f}.",
+                          "detail": f"{stats['description']} Hull {stats['hull']}; crew {stats['min_crew']:,}–{stats['max_crew']:,}; {stats['guns'] * 2} fitted cannons / {stats['max_cannons']} maximum; cargo {stats['cargo']:.0f}; outfit capacity {capacity:.1f}, with {capacity - standard_space:.1f} free on the standard fit.",
                           "escort_cost": escort_price, "cost": escort_price})
         return items
 
@@ -396,67 +398,81 @@ class PortMenuMixin:
         ship = self.port_menu_selected_ship()
         base_stats = SHIP_CLASSES[ship["type"]]
         upgrades = ship["upgrades"]
-        keys = [key for key in base_stats["outfitting"] if key in {"hull", "cannons", "rigging", "rudder", "cargo"}]
-        if ship["kind"] == "escort":
-            keys = [key for key in keys if key != "cargo"]
+        customisation = normalise_ship_customisation(ship.get("customisation"))
+        loadout = normalise_cannon_loadout(
+            ship.get("cannon_loadout"), ship["type"], customisation["cannon_type"], upgrades.get("cannons", 0)
+        )
+        used_space = ship_outfit_usage(ship["type"], upgrades, customisation, loadout)
+        capacity = ship_outfit_capacity(ship["type"])
+        remaining = capacity - used_space
+        keys = [key for key in base_stats["outfitting"] if key in OUTFIT_UPGRADES]
         items = []
-        titles = {"hull": "Reinforced Hull", "cannons": "Broadside Guns", "rigging": "Fine-cut Rigging",
-                  "rudder": "Balanced Rudder", "cargo": "Expanded Cargo Hold"}
-        details = {
-            "hull": "Strengthens the vessel's maximum hull and restores the added capacity.",
-            "cannons": "Adds one gun to each broadside, subject to this class's total cannon limit.",
-            "rigging": "Improves sail power and maximum speed.",
-            "rudder": "Improves turning response and manoeuvrability.",
-            "cargo": "Adds 12 units to the flagship's cargo capacity.",
-        }
         for key in keys:
             level = int(upgrades.get(key, 0))
-            limit = ship_upgrade_limit(ship["type"], key)
-            cost = (self.upgrade_cost(key) if ship["kind"] == "flagship"
-                    else ESCORT_UPGRADE_BASE_COSTS.get(key, 300) + level * ESCORT_UPGRADE_COST_STEP)
+            definition = outfit_upgrade(key)
+            space = float(definition.get("space", 0.0))
+            cost = outfit_upgrade_cost(key, level)
+            available_count = ship_outfit_max_additional_upgrade_count(
+                ship["type"], upgrades, customisation, loadout, key
+            )
             fitted = ""
             if key == "cannons":
-                fitted = f" Fitted: {base_stats['guns'] * 2 + level * 2}/{base_stats['max_cannons']} cannons."
-            items.append({"kind": "upgrade", "key": key, "group": OUTFITTER_CATEGORY_BY_FITTING.get(key, "Other"),
-                          "label": f"{titles[key]}  ·  Level {level}/{limit}  ·  {cost:,}g" if level < limit else f"{titles[key]}  ·  MAXIMUM FIT",
-                          "detail": details[key] + fitted, "cost": cost, "level": level, "limit": limit,
-                          "action": "upgrade" if ship["kind"] == "flagship" and level < limit else "upgrade_escort" if ship["kind"] == "escort" and level < limit else "none"})
-        loadout = normalise_cannon_loadout(
-            ship.get("cannon_loadout"), ship["type"],
-            ship.get("customisation", {}).get("cannon_type", "Standard Culverins"),
-            upgrades.get("cannons", 0),
-        )
-        capacity = cannon_pair_capacity(ship["type"], upgrades.get("cannons", 0))
+                fitted = f" Fitted: {base_stats['guns'] + level}/{max_broadside_guns(ship['type'])} guns per broadside."
+            action = "upgrade" if available_count > 0 else "none"
+            count_text = f"Installed {level} · {space:.1f} space each · {available_count} more fit" if available_count else f"Installed {level} · {space:.1f} space each · NO ROOM"
+            items.append({"kind": "upgrade", "key": key, "group": definition.get("group", OUTFITTER_CATEGORY_BY_FITTING.get(key, "Other")),
+                          "label": f"{definition['name']}  ·  {cost:,}g", "detail": f"{definition['detail']} {count_text}.{fitted}",
+                          "cost": cost, "level": level, "space": space, "action": action})
         installed_text = ", ".join(f"{name} × {count}" for name, count in loadout.items())
         for cannon_type, cannon in CANNON_TYPES.items():
             source_type = cannon_replacement_type(loadout, cannon_type)
             fitted_count = loadout.get(cannon_type, 0)
             available = source_type is not None
             cost = max(160, int(cannon["price"]))
-            label = f"Fit one pair of {cannon_type}  ·  {cost:,}g" if available else f"{cannon_type}  ·  {fitted_count}/{capacity} pairs fitted"
-            detail = f"{cannon['detail']} Battery: {installed_text or 'No guns fitted'}. Each pair means one port and one starboard gun."
+            replacement_loadout = dict(loadout)
+            delta = 0.0
             if available:
+                replacement_loadout[source_type] -= 1
+                if replacement_loadout[source_type] <= 0:
+                    del replacement_loadout[source_type]
+                replacement_loadout[cannon_type] = replacement_loadout.get(cannon_type, 0) + 1
+                projected = ship_outfit_usage(ship["type"], upgrades, customisation, replacement_loadout)
+                delta = projected - used_space
+                available = projected <= capacity + 0.0001
+            cannon_space = float(outfit_option("cannon_type", cannon_type).get("space", 0.0))
+            label = f"Fit one pair of {cannon_type}  ·  {cost:,}g" if available else f"{cannon_type}  ·  {fitted_count} pairs fitted"
+            detail = f"{cannon['detail']} Battery: {installed_text or 'No guns fitted'}. Each pair means one port and one starboard gun. Outfit-space change: {delta:+.1f} ({cannon_space:.1f} per pair)."
+            if source_type:
                 detail += f" Replaces one pair of {source_type}."
             items.append({"kind": "cannon_pair", "group": "Weapons", "cannon_type": cannon_type, "source_type": source_type,
-                          "label": label, "detail": detail, "cost": cost,
+                          "label": label, "detail": detail, "cost": cost, "space_delta": delta,
                           "action": "cannon_pair" if available else "none"})
-        selected = normalise_ship_customisation(ship.get("customisation"))
         for category, title, options in CUSTOMISATION_CATEGORIES:
             if category == "cannon_type":
                 continue
             for option, values in options.items():
                 if not ship_fitting_available(ship["type"], category, option):
                     continue
-                installed = selected[category] == option
+                installed = customisation[category] == option
                 price = int(values["price"])
+                option_space = float(outfit_option(category, option).get("space", 0.0))
+                projected_customisation = dict(customisation)
+                projected_customisation[category] = option
+                projected = ship_outfit_usage(ship["type"], upgrades, projected_customisation, loadout)
+                can_fit = projected <= capacity + 0.0001
+                action = "none" if installed or not can_fit else "customise"
                 label = f"{title}: {option}  ·  {'INSTALLED' if installed else f'{price:,}g'}"
                 detail = values.get("detail", "A shipwright's custom fitting.")
                 if installed:
                     detail = "Currently installed on this vessel. " + detail
+                else:
+                    detail += f" Outfit space: {option_space:.1f}; projected use {projected:.1f}/{capacity:.1f}."
+                    if not can_fit:
+                        detail += " Not enough room aboard this vessel."
                 items.append({"kind": "customisation", "category": category,
                               "group": OUTFITTER_CATEGORY_BY_FITTING.get(category, "Other"), "option": option,
-                              "label": label, "detail": detail, "cost": price,
-                              "installed": installed, "action": "none" if installed else "customise"})
+                              "label": label, "detail": detail, "cost": price, "space": option_space,
+                              "installed": installed, "action": action})
         allowed_categories = set(self.port_outfitter_categories())
         items = [item for item in items if item.get("group") in allowed_categories]
         return filter_outfitter_items(items, self.port_menu_outfitter_category)
@@ -734,47 +750,52 @@ class PortMenuMixin:
         eligible = []
         skipped = 0
         for ship in ships:
+            ship_upgrades = ship["upgrades"]
+            ship_customisation = normalise_ship_customisation(ship.get("customisation"))
+            ship_loadout = normalise_cannon_loadout(
+                ship.get("cannon_loadout"), ship["type"], ship_customisation["cannon_type"],
+                ship_upgrades.get("cannons", 0)
+            )
             if fitting_kind == "customisation":
                 category = item["category"]
                 option = item["option"]
-                current = (self.ship_customisation if ship["kind"] == "flagship"
-                           else getattr(self.fleet[ship["index"]], "customisation", None))
-                customisation = normalise_ship_customisation(current)
-                if not ship_fitting_available(ship["type"], category, option) or customisation.get(category) == option:
+                candidate = dict(ship_customisation)
+                candidate[category] = option
+                candidate_loadout = (default_cannon_loadout(ship["type"], option, ship_upgrades.get("cannons", 0))
+                                     if category == "cannon_type" else ship_loadout)
+                projected = ship_outfit_usage(ship["type"], ship_upgrades, candidate, candidate_loadout)
+                if (not ship_fitting_available(ship["type"], category, option)
+                        or ship_customisation.get(category) == option
+                        or projected > ship_outfit_capacity(ship["type"]) + 0.0001):
                     skipped += 1
                     continue
                 cost = ship_customisation_price(category, option)
                 eligible.append((ship, cost))
             elif fitting_kind == "cannon_pair":
-                if ship["kind"] == "flagship":
-                    upgrades = self.upgrades
-                    customisation = normalise_ship_customisation(self.ship_customisation)
-                    loadout = normalise_cannon_loadout(self.cannon_loadout, self.current_ship,
-                                                       customisation["cannon_type"], upgrades.get("cannons", 0))
-                else:
-                    escort = self.fleet[ship["index"]]
-                    upgrades = getattr(escort, "upgrades", {}) or {}
-                    customisation = normalise_ship_customisation(getattr(escort, "customisation", None))
-                    loadout = normalise_cannon_loadout(getattr(escort, "cannon_loadout", None), escort.ship_type,
-                                                       customisation["cannon_type"], upgrades.get("cannons", 0))
-                if cannon_replacement_type(loadout, item["cannon_type"]) is None:
+                source_type = cannon_replacement_type(ship_loadout, item["cannon_type"])
+                if source_type is None:
+                    skipped += 1
+                    continue
+                candidate_loadout = dict(ship_loadout)
+                candidate_loadout[source_type] -= 1
+                if candidate_loadout[source_type] <= 0:
+                    del candidate_loadout[source_type]
+                candidate_loadout[item["cannon_type"]] = candidate_loadout.get(item["cannon_type"], 0) + 1
+                projected = ship_outfit_usage(ship["type"], ship_upgrades, ship_customisation, candidate_loadout)
+                if projected > ship_outfit_capacity(ship["type"]) + 0.0001:
                     skipped += 1
                     continue
                 eligible.append((ship, max(0, int(item["cost"]))))
             elif fitting_kind == "upgrade":
                 key = item["key"]
-                if key not in SHIP_CLASSES[ship["type"]]["outfitting"]:
+                space = outfit_upgrade_space(key)
+                available_count = ship_outfit_max_additional_upgrade_count(
+                    ship["type"], ship_upgrades, ship_customisation, ship_loadout, key, requested=1
+                )
+                if key not in SHIP_CLASSES[ship["type"]]["outfitting"] or available_count < 1:
                     skipped += 1
                     continue
-                if ship["kind"] == "escort" and key == "cargo":
-                    skipped += 1
-                    continue
-                level = int(ship["upgrades"].get(key, 0))
-                if level >= ship_upgrade_limit(ship["type"], key):
-                    skipped += 1
-                    continue
-                cost = (self.upgrade_cost(key) if ship["kind"] == "flagship"
-                        else ESCORT_UPGRADE_BASE_COSTS.get(key, 300) + level * ESCORT_UPGRADE_COST_STEP)
+                cost = outfit_upgrade_cost(key, int(ship_upgrades.get(key, 0)))
                 eligible.append((ship, cost))
         if not eligible:
             self.toast_message("None of the selected vessels can accept that fitting.", 3.2)
@@ -854,8 +875,7 @@ class PortMenuMixin:
         self.upgrades = promoted_data["upgrades"]
         self.player_crew = normalise_ship_crew(self.current_ship, promoted_data["crew"])
         for key in ("cannons", "hull", "rigging", "rudder", "cargo"):
-            self.upgrades.setdefault(key, 0)
-            self.upgrades[key] = min(max(0, self.upgrades[key]), ship_upgrade_limit(self.current_ship, key))
+            self.upgrades[key] = max(0, int(self.upgrades.get(key, 0)))
         self.cannon_loadout = normalise_cannon_loadout(
             promoted_data["cannon_loadout"], self.current_ship,
             self.ship_customisation.get("cannon_type", "Standard Culverins"), self.upgrades["cannons"],
@@ -1057,8 +1077,7 @@ class PortMenuMixin:
                          if key in {"cannons", "hull", "rigging", "rudder", "cargo"}}
         self.player_crew = normalise_ship_crew(self.current_ship, getattr(promoted, "crew", None))
         for key in ("cannons", "hull", "rigging", "rudder", "cargo"):
-            self.upgrades.setdefault(key, 0)
-            self.upgrades[key] = min(self.upgrades[key], ship_upgrade_limit(self.current_ship, key))
+            self.upgrades[key] = max(0, int(self.upgrades.get(key, 0)))
         self.cannon_loadout = normalise_cannon_loadout(
             getattr(promoted, "cannon_loadout", None), self.current_ship,
             self.ship_customisation.get("cannon_type", "Standard Culverins"), self.upgrades["cannons"],
@@ -1664,6 +1683,29 @@ class PortMenuMixin:
                          (detail_rect.right - 9, detail_rect.y + 47), 1)
         details_y = detail_rect.y + 59
         detail_bottom = detail_rect.bottom - (88 if len(layout["actions"]) > 2 else 50)
+        if page == "outfitter":
+            selected_ship = self.port_menu_selected_ship()
+            selected_upgrades = selected_ship["upgrades"]
+            selected_customisation = normalise_ship_customisation(selected_ship.get("customisation"))
+            selected_loadout = normalise_cannon_loadout(
+                selected_ship.get("cannon_loadout"), selected_ship["type"],
+                selected_customisation["cannon_type"], selected_upgrades.get("cannons", 0)
+            )
+            capacity = ship_outfit_capacity(selected_ship["type"])
+            used = ship_outfit_usage(selected_ship["type"], selected_upgrades,
+                                     selected_customisation, selected_loadout)
+            ratio = min(1.0, max(0.0, used / max(1.0, capacity)))
+            meter = pygame.Rect(detail_rect.x + 12, details_y, detail_rect.width - 24, 11)
+            pygame.draw.rect(self.screen, (105, 86, 62), meter, border_radius=4)
+            fill = meter.copy()
+            fill.width = int(meter.width * ratio)
+            pygame.draw.rect(self.screen, (163, 82, 47) if ratio > 0.94 else (93, 119, 73), fill, border_radius=4)
+            pygame.draw.rect(self.screen, (141, 105, 69), meter, 1, border_radius=4)
+            capacity_text = fit_text_surface(self.small_font,
+                f"Outfit space: {used:.1f} / {capacity:.1f}  ·  {max(0.0, capacity - used):.1f} remaining",
+                (75, 56, 38), detail_rect.width - 24, 22)
+            self.screen.blit(capacity_text, (detail_rect.x + 12, details_y + 15))
+            details_y += 40
         detail_text = "" if page == "jobs" else selected_item.get("detail", "")
         if detail_text:
             details_y += self.draw_port_menu_text(detail_text, (detail_rect.x + 12, details_y),

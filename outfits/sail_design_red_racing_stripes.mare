@@ -1,0 +1,25 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "sail_design_red_racing_stripes",
+  "name": "Red Racing Stripes",
+  "category": "sail_design",
+  "group": "Sail Design",
+  "space": 0.0,
+  "price": 700,
+  "detail": "A shipwright's fitting.",
+  "properties": {
+    "price": 700,
+    "primary": [
+      230,
+      216,
+      188
+    ],
+    "secondary": [
+      164,
+      55,
+      43
+    ],
+    "pattern": "stripes"
+  }
+}

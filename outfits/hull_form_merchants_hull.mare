@@ -1,0 +1,22 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "hull_form_merchants_hull",
+  "name": "Merchant's Hull",
+  "category": "hull_form",
+  "group": "Hull Form",
+  "space": 17.0,
+  "price": 1850,
+  "detail": "A fuller belly carries more cargo and stores, but responds more slowly.",
+  "properties": {
+    "price": 1850,
+    "hull": 1.08,
+    "speed": 0.94,
+    "turn": 0.89,
+    "cargo": 1.17,
+    "profile": "broad",
+    "length": 0.98,
+    "beam": 1.15,
+    "detail": "A fuller belly carries more cargo and stores, but responds more slowly."
+  }
+}

@@ -1,4 +1,4 @@
-from .world_data import SHIP_FITTING_DATA
+from .outfit_catalogue import SHIP_FITTING_DATA, OUTFIT_DEFINITIONS, OUTFIT_UPGRADES, outfit_option, outfit_upgrade
 
 
 DEFAULT_SHIP_CUSTOMISATION = dict(SHIP_FITTING_DATA["DEFAULT_SHIP_CUSTOMISATION"])

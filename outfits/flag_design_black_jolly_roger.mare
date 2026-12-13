@@ -1,0 +1,25 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "flag_design_black_jolly_roger",
+  "name": "Black Jolly Roger",
+  "category": "flag_design",
+  "group": "Flag Design",
+  "space": 0.0,
+  "price": 700,
+  "detail": "A shipwright's fitting.",
+  "properties": {
+    "price": 700,
+    "field": [
+      27,
+      27,
+      27
+    ],
+    "symbol": [
+      235,
+      226,
+      196
+    ],
+    "mark": "crossbones"
+  }
+}

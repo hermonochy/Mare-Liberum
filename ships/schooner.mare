@@ -35,17 +35,12 @@
       "rudder",
       "cargo"
     ],
-    "upgrade_limits": {
-      "hull": 3,
-      "cannons": 3,
-      "rigging": 3,
-      "rudder": 3,
-      "cargo": 2
-    },
     "description": "Few vessels balance speed, cargo space and firepower quite as elegantly as the schooner. Its two masts and efficient fore-and-aft sails make it a capable trader, explorer and occasional privateer. Merchants appreciate its versatility, smugglers appreciate its speed, and pirates appreciate that it can carry both the means of acquiring wealth and the wealth itself. For a captain unwilling to commit to a single profession, the schooner is an excellent choice.",
     "min_crew": 10,
     "max_crew": 24,
     "minimum_rowers": 8,
-    "maximum_rowers": 16
+    "maximum_rowers": 16,
+    "outfit_capacity": 100,
+    "standard_outfit_space": 80.0
   }
 }

@@ -1,0 +1,18 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "sail_type_fine_weave_canvas",
+  "name": "Fine-weave Canvas",
+  "category": "sail_type",
+  "group": "Sail Type",
+  "space": 4.5,
+  "price": 1850,
+  "detail": "Lighter, closely woven cloth catches the wind well and improves acceleration.",
+  "properties": {
+    "price": 1850,
+    "speed": 1.055,
+    "force": 1.1,
+    "turn": 1.0,
+    "detail": "Lighter, closely woven cloth catches the wind well and improves acceleration."
+  }
+}

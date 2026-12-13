@@ -1,0 +1,15 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "refit_reinforced_hull",
+  "name": "Reinforced Hull Section",
+  "upgrade_key": "hull",
+  "group": "Hull",
+  "space": 9.0,
+  "base_price": 360,
+  "price_step": 210,
+  "detail": "Adds 25 points to maximum hull strength. Further reinforcement remains possible, but each section takes structural room and adds weight.",
+  "category": "refit",
+  "price": 360,
+  "properties": {}
+}

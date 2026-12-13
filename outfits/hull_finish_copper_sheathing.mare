@@ -1,0 +1,24 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "hull_finish_copper_sheathing",
+  "name": "Copper Sheathing",
+  "category": "hull_finish",
+  "group": "Hull Finish",
+  "space": 5.0,
+  "price": 1500,
+  "detail": "A shipwright's fitting.",
+  "properties": {
+    "price": 1500,
+    "hull": [
+      91,
+      99,
+      78
+    ],
+    "trim": [
+      184,
+      133,
+      83
+    ]
+  }
+}

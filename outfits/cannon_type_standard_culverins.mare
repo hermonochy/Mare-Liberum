@@ -1,0 +1,19 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "cannon_type_standard_culverins",
+  "name": "Standard Culverins",
+  "category": "cannon_type",
+  "group": "Cannon Type",
+  "space": 0.0,
+  "price": 0,
+  "detail": "Balanced range, impact and reload time.",
+  "properties": {
+    "price": 0,
+    "damage": 1,
+    "speed": 480.0,
+    "life": 1.45,
+    "reload": 1.0,
+    "detail": "Balanced range, impact and reload time."
+  }
+}

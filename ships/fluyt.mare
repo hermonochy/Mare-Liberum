@@ -35,16 +35,12 @@
       "rigging",
       "cargo"
     ],
-    "upgrade_limits": {
-      "hull": 2,
-      "cannons": 1,
-      "rigging": 2,
-      "cargo": 5
-    },
     "description": "A Dutch invention born from the rather sensible belief that a merchant ship ought to be carrying merchandise rather than cannons. The fluyt possesses an exceptionally spacious hold and requires remarkably few sailors for a vessel of its size. Unfortunately, its designers devoted considerably more thought to profit margins than naval warfare, a decision its captain may come to regret upon encountering pirates.",
     "min_crew": 15,
     "max_crew": 40,
     "minimum_rowers": 10,
-    "maximum_rowers": 24
+    "maximum_rowers": 24,
+    "outfit_capacity": 175,
+    "standard_outfit_space": 147.0
   }
 }

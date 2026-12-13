@@ -36,17 +36,12 @@
       "rudder",
       "cargo"
     ],
-    "upgrade_limits": {
-      "hull": 2,
-      "cannons": 3,
-      "rigging": 3,
-      "rudder": 3,
-      "cargo": 1
-    },
     "description": "Born from the shipbuilding traditions of the Mediterranean, the xebec is a slender, three-masted vessel of remarkable speed. Its sweeping lateen sails and powerful banks of oars allow it to pursue prey with alarming determination. Its cramped hold makes it an unremarkable merchant vessel, but few captains purchase a xebec with honest commerce in mind. What it cannot carry in cargo, it more than compensates for in the ability to catch those who can.",
     "min_crew": 30,
     "max_crew": 42,
     "minimum_rowers": 22,
-    "maximum_rowers": 34
+    "maximum_rowers": 34,
+    "outfit_capacity": 92,
+    "standard_outfit_space": 75.4
   }
 }

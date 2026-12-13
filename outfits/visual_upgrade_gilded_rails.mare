@@ -1,0 +1,16 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "visual_upgrade_gilded_rails",
+  "name": "Gilded Rails",
+  "category": "visual_upgrade",
+  "group": "Visual Upgrade",
+  "space": 1.5,
+  "price": 1850,
+  "detail": "Decorative gilded rails and deck fittings.",
+  "properties": {
+    "price": 1850,
+    "style": "gilded",
+    "detail": "Decorative gilded rails and deck fittings."
+  }
+}

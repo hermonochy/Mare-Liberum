@@ -987,9 +987,28 @@ class MissionEventsMixin:
                     self.add_journal(f"Received {item}. {action.get('description', '')}".strip())
             elif kind == "grant_upgrade":
                 key = str(action.get("upgrade", ""))
-                if key in self.upgrades:
-                    self.upgrades[key] = min(5, max(0, int(self.upgrades.get(key, 0)) + int(action.get("amount", 1))))
-                    self.toast_message(f"Ship upgrade improved: {key.replace('_', ' ').title()}.", 4.0)
+                if key in self.upgrades and key in SHIP_CLASSES[self.current_ship]["outfitting"]:
+                    requested = max(0, int(action.get("amount", 1)))
+                    space = outfit_upgrade_space(key)
+                    granted = ship_outfit_max_additional_upgrade_count(
+                        self.current_ship, self.upgrades, self.ship_customisation,
+                        self.cannon_loadout, key, requested=requested
+                    )
+                    if granted:
+                        old_max = self.player_max_hull
+                        self.upgrades[key] += granted
+                        stats = self.player_ship_stats()
+                        if key == "hull":
+                            self.player_hull = min(stats["hull"], self.player_hull + stats["hull"] - old_max)
+                        if key == "cannons":
+                            self.cannon_loadout = normalise_cannon_loadout(
+                                self.cannon_loadout, self.current_ship,
+                                self.ship_customisation.get("cannon_type", "Standard Culverins"),
+                                self.upgrades["cannons"]
+                            )
+                        self.toast_message(f"Ship fitting improved: {key.replace('_', ' ').title()} × {granted}.", 4.0)
+                    elif requested:
+                        self.toast_message(f"The granted {key} fitting could not be installed; there is not enough outfit space.", 4.0)
             elif kind == "set_bounty":
                 amount = max(0, int(action.get("amount", 0)))
                 self.set_world_flag("player_bounty", amount)

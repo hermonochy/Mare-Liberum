@@ -1,0 +1,25 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "sail_design_corsair_mark",
+  "name": "Corsair Mark",
+  "category": "sail_design",
+  "group": "Sail Design",
+  "space": 0.0,
+  "price": 1450,
+  "detail": "A shipwright's fitting.",
+  "properties": {
+    "price": 1450,
+    "primary": [
+      219,
+      213,
+      188
+    ],
+    "secondary": [
+      37,
+      34,
+      31
+    ],
+    "pattern": "corsair"
+  }
+}

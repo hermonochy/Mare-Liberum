@@ -1,0 +1,16 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "visual_upgrade_stern_gallery",
+  "name": "Stern Gallery",
+  "category": "visual_upgrade",
+  "group": "Visual Upgrade",
+  "space": 4.0,
+  "price": 1650,
+  "detail": "A raised stern gallery with bright windows and trim.",
+  "properties": {
+    "price": 1650,
+    "style": "gallery",
+    "detail": "A raised stern gallery with bright windows and trim."
+  }
+}

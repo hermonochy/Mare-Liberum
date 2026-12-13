@@ -1,0 +1,16 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "hull_finish_use_ship_livery",
+  "name": "Use Ship Livery",
+  "category": "hull_finish",
+  "group": "Hull Finish",
+  "space": 0.0,
+  "price": 0,
+  "detail": "A shipwright's fitting.",
+  "properties": {
+    "price": 0,
+    "hull": null,
+    "trim": null
+  }
+}

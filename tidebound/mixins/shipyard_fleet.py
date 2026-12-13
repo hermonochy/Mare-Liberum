@@ -64,6 +64,9 @@ class ShipyardFleetMixin:
             del loadout[source_type]
         loadout[cannon_type] = loadout.get(cannon_type, 0) + 1
         fitted = normalise_cannon_loadout(loadout, ship_type, customisation["cannon_type"], upgrades.get("cannons", 0))
+        if ship_outfit_usage(ship_type, upgrades, customisation, fitted) > ship_outfit_capacity(ship_type) + 0.0001:
+            self.toast_message(f"There is not enough outfit space aboard {ship_record['name']} for that cannon pair.", 3.4)
+            return
         self.gold -= cost
         if ship_record["kind"] == "flagship":
             self.cannon_loadout = fitted
@@ -98,6 +101,19 @@ class ShipyardFleetMixin:
             old_ratio = escort.hull / max(1, old_max)
         if customisation.get(category) == option:
             self.toast_message("That fitting is already installed aboard this vessel.", 2.6)
+            return
+        candidate = dict(customisation)
+        candidate[category] = option
+        if ship_record["kind"] == "flagship":
+            upgrades = self.upgrades
+            loadout = (default_cannon_loadout(self.current_ship, option, upgrades.get("cannons", 0))
+                       if category == "cannon_type" else self.cannon_loadout)
+        else:
+            upgrades = getattr(escort, "upgrades", {}) or {}
+            loadout = (default_cannon_loadout(escort.ship_type, option, upgrades.get("cannons", 0))
+                       if category == "cannon_type" else getattr(escort, "cannon_loadout", {}))
+        if ship_outfit_usage(ship_record["type"], upgrades, candidate, loadout) > ship_outfit_capacity(ship_record["type"]) + 0.0001:
+            self.toast_message(f"There is not enough outfit space aboard {ship_record['name']} for {option}.", 3.4)
             return
         cost = ship_customisation_price(category, option)
         if self.gold < cost:
@@ -151,32 +167,31 @@ class ShipyardFleetMixin:
                 if ship_name not in available:
                     continue
                 cost = max(240, int(stats["cost"] * 0.62))
+                outfit_capacity = float(stats["outfit_capacity"])
+                standard_space = float(stats["standard_outfit_space"])
                 items.append({
                     "label": f"Buy a {ship_name} escort  —  {cost:,} gold",
-                    "detail": f"{stats['description']} Hull {stats['hull']}, crew {stats['min_crew']:,}–{stats['max_crew']:,}, {stats['guns'] * 2} fitted cannons / {stats['max_cannons']} maximum, top way {int(stats['speed'])} kn.",
+                    "detail": f"{stats['description']} Hull {stats['hull']}, crew {stats['min_crew']:,}–{stats['max_crew']:,}, {stats['guns'] * 2} fitted cannons / {stats['max_cannons']} maximum, top way {int(stats['speed'])} kn. Outfit capacity: {outfit_capacity:.1f}; standard fit uses {standard_space:.1f}, leaving {outfit_capacity - standard_space:.1f} for refits.",
                     "action": "hire", "key": ship_name, "cost": cost,
                 })
         elif self.shipyard_tab == 1:
-            upgrade_info = {
-                "cannons": ("Long guns", "Add one cannon to each broadside and improve reload time."),
-                "hull": ("Reinforced hull", "Add 25 points to your flagship's maximum hull strength."),
-                "rigging": ("Fine-cut rigging", "Improve sail power and maximum speed."),
-                "rudder": ("Balanced rudder", "Improve the ship's turning response."),
-                "cargo": ("Expanded cargo hold", "Add 12 cargo units to your flagship's hold."),
-            }
             stats = SHIP_CLASSES[self.current_ship]
             for key in stats["outfitting"]:
-                title, detail = upgrade_info[key]
-                level = self.upgrades[key]
-                limit = ship_upgrade_limit(self.current_ship, key)
-                if level >= limit:
-                    label = f"{title}  —  maximum fit reached"
-                    action = "none"
-                else:
-                    cost = self.upgrade_cost(key)
-                    label = f"Fit {title}  —  level {level + 1}  —  {cost} gold"
-                    action = "upgrade"
-                items.append({"label": label, "detail": f"{detail} Current level: {level}/{limit}.", "action": action, "key": key})
+                definition = outfit_upgrade(key)
+                if not definition:
+                    continue
+                title = definition["name"]
+                detail = definition["detail"]
+                level = self.upgrades.get(key, 0)
+                space = outfit_upgrade_space(key)
+                remaining = ship_outfit_space_remaining(self.current_ship, self.upgrades, self.ship_customisation, self.cannon_loadout)
+                available_count = ship_outfit_max_additional_upgrade_count(
+                    self.current_ship, self.upgrades, self.ship_customisation, self.cannon_loadout, key
+                )
+                cost = self.upgrade_cost(key)
+                action = "upgrade" if available_count > 0 else "none"
+                label = f"Fit {title}  —  {cost:,} gold" if action == "upgrade" else f"{title}  —  insufficient outfit space"
+                items.append({"label": label, "detail": f"{detail} Installed: {level}; outfit space per fitting: {space:.1f}; {available_count} more fit; {remaining:.1f} total space remains.", "action": action, "key": key})
         elif self.shipyard_tab == 2:
             order_info = [
                 ("fight", "Fight (F)", "Hunt nearby pirate ships and attack with your broadsides."),
@@ -192,24 +207,28 @@ class ShipyardFleetMixin:
                     "action": "set_order", "key": order,
                 })
         elif self.shipyard_tab == 3:
-            escort_refits = [
-                ("hull", "Armoured hull", "Adds 20 maximum hull and restores those points."),
-                ("cannons", "Additional guns", "Adds a gun to each broadside and improves reload speed."),
-                ("rigging", "Escort rigging", "Improves cruising speed and formation keeping."),
-                ("rudder", "Escort rudder", "Improves turning and manoeuvring in battle."),
-            ]
             for escort_index, escort in self.personal_fleet_entries():
-                levels = getattr(escort, "upgrades", None) or {"hull": 0, "cannons": 0, "rigging": 0, "rudder": 0}
-                for upgrade_key, title, detail in escort_refits:
-                    limit = ship_upgrade_limit(escort.ship_type, upgrade_key)
-                    if limit <= 0:
+                levels = dict(getattr(escort, "upgrades", {}) or {})
+                for upgrade_name in ("hull", "cannons", "rigging", "rudder", "cargo"):
+                    levels[upgrade_name] = max(0, int(levels.get(upgrade_name, 0)))
+                escort.upgrades = levels
+                for upgrade_key in SHIP_CLASSES[escort.ship_type]["outfitting"]:
+                    definition = outfit_upgrade(upgrade_key)
+                    if not definition:
                         continue
+                    title = definition["name"]
+                    detail = definition["detail"]
                     level = int(levels.get(upgrade_key, 0))
-                    cost = ESCORT_UPGRADE_BASE_COSTS[upgrade_key] + level * ESCORT_UPGRADE_COST_STEP
-                    action = "upgrade_escort" if level < limit else "none"
-                    label = (f"{escort.name}: fit {title} — level {level + 1} — {cost} gold" if level < limit
-                             else f"{escort.name}: {title} — maximum fit reached")
-                    items.append({"label": label, "detail": f"{detail} Current level: {level}/{limit}.",
+                    cost = outfit_upgrade_cost(upgrade_key, level)
+                    space = outfit_upgrade_space(upgrade_key)
+                    remaining = ship_outfit_space_remaining(escort.ship_type, levels, escort.customisation, escort.cannon_loadout)
+                    available_count = ship_outfit_max_additional_upgrade_count(
+                        escort.ship_type, levels, escort.customisation, escort.cannon_loadout, upgrade_key
+                    )
+                    action = "upgrade_escort" if available_count > 0 else "none"
+                    label = (f"{escort.name}: fit {title} — {cost:,} gold" if action == "upgrade_escort"
+                             else f"{escort.name}: {title} — insufficient outfit space")
+                    items.append({"label": label, "detail": f"{detail} Installed: {level}; space per fitting: {space:.1f}; {available_count} more fit; {remaining:.1f} total space remains.",
                                   "action": action, "key": f"{escort_index}:{upgrade_key}", "cost": cost})
             if not self.personal_fleet_entries():
                 items.append({"label": "No personal escorts in your fleet", "detail": "Hire ships on the Fleet page before fitting them. Allied mission vessels cannot be refitted.", "action": "none", "key": ""})
@@ -243,8 +262,7 @@ class ShipyardFleetMixin:
         return items
 
     def upgrade_cost(self, key):
-        bases = {"cannons": 430, "hull": 360, "rigging": 410, "rudder": 320, "cargo": 300}
-        return bases[key] + self.upgrades[key] * 310
+        return outfit_upgrade_cost(key, self.upgrades.get(key, 0))
 
     def execute_shipyard_selection(self):
         items = self.shipyard_items()
@@ -272,8 +290,14 @@ class ShipyardFleetMixin:
                 return
         if action == "upgrade":
             cost = self.upgrade_cost(key)
-            if self.upgrades[key] >= ship_upgrade_limit(self.current_ship, key):
-                self.toast_message("This vessel cannot take another level of that fitting.", 2.5)
+            space = outfit_upgrade_space(key)
+            remaining = ship_outfit_space_remaining(self.current_ship, self.upgrades, self.ship_customisation, self.cannon_loadout)
+            available_count = ship_outfit_max_additional_upgrade_count(
+                self.current_ship, self.upgrades, self.ship_customisation, self.cannon_loadout, key, requested=1
+            )
+            if (key not in self.upgrades or key not in OUTFIT_UPGRADES
+                    or key not in SHIP_CLASSES[self.current_ship]["outfitting"] or available_count < 1):
+                self.toast_message(f"There is not enough outfit space for another {key} fitting. {remaining:.1f} space remains; {space:.1f} is required.", 3.4)
             elif self.gold < cost:
                 self.toast_message(f"The refit costs {format_gold(cost)} gold. You have {format_gold(self.gold)}.", 3.0)
             else:
@@ -288,7 +312,7 @@ class ShipyardFleetMixin:
                     self.cannon_battery_timers = {-1: [], 1: []}
                     self.cannon_battery_rates = {-1: [], 1: []}
                     self.cannon_first_volley_fired = {-1: False, 1: False}
-                self.toast_message(f"Refit complete: {key.title()} level {self.upgrades[key]}.", 3.0)
+                self.toast_message(f"Refit complete: {key.title()} level {self.upgrades[key]} ({space:.1f} outfit space).", 3.0)
                 self.add_journal(f"Installed level {self.upgrades[key]} {key} refit at {self.docked_port}.")
         elif action == "hire":
             cost = item["cost"]
@@ -326,14 +350,21 @@ class ShipyardFleetMixin:
             except (ValueError, IndexError):
                 self.toast_message("That escort is no longer in the fleet.", 3.0)
                 return
-            levels = getattr(escort, "upgrades", None)
-            if levels is None:
-                escort.upgrades = {"hull": 0, "cannons": 0, "rigging": 0, "rudder": 0}
-                levels = escort.upgrades
+            levels = dict(getattr(escort, "upgrades", {}) or {})
+            for upgrade_name in ("hull", "cannons", "rigging", "rudder", "cargo"):
+                levels[upgrade_name] = max(0, int(levels.get(upgrade_name, 0)))
+            escort.upgrades = levels
             level = int(levels.get(upgrade_key, 0))
             cost = item.get("cost", 999999)
-            if level >= ship_upgrade_limit(escort.ship_type, upgrade_key):
-                self.toast_message("That escort cannot take another level of this fitting.", 3.0)
+            space = outfit_upgrade_space(upgrade_key)
+            remaining = ship_outfit_space_remaining(escort.ship_type, levels, escort.customisation, escort.cannon_loadout)
+            available_count = ship_outfit_max_additional_upgrade_count(
+                escort.ship_type, levels, escort.customisation, escort.cannon_loadout, upgrade_key, requested=1
+            )
+            if (upgrade_key not in OUTFIT_UPGRADES
+                    or upgrade_key not in SHIP_CLASSES[escort.ship_type]["outfitting"]
+                    or available_count < 1):
+                self.toast_message(f"{escort.name} has insufficient outfit space. {remaining:.1f} remains; {space:.1f} is required.", 3.4)
             elif self.gold < cost:
                 self.toast_message(f"The escort refit costs {format_gold(cost)} gold. You have {format_gold(self.gold)}.", 3.2)
             else:
@@ -342,6 +373,12 @@ class ShipyardFleetMixin:
                 if upgrade_key == "hull":
                     escort.max_hull += ESCORT_HULL_UPGRADE_AMOUNT
                     escort.hull = min(escort.max_hull, escort.hull + ESCORT_HULL_UPGRADE_AMOUNT)
+                elif upgrade_key == "cannons":
+                    escort.cannon_loadout = normalise_cannon_loadout(
+                        escort.cannon_loadout, escort.ship_type,
+                        normalise_ship_customisation(escort.customisation)["cannon_type"],
+                        levels["cannons"],
+                    )
                 self.add_journal(f"Installed level {level + 1} {upgrade_key} refit aboard {escort.name} at {self.docked_port}.")
                 self.toast_message(f"{escort.name}: {upgrade_key.title()} upgraded to level {level + 1}.", 3.5)
         elif action == "sell_escort":

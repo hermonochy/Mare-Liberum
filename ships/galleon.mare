@@ -36,17 +36,12 @@
       "rudder",
       "cargo"
     ],
-    "upgrade_limits": {
-      "hull": 3,
-      "cannons": 3,
-      "rigging": 2,
-      "rudder": 1,
-      "cargo": 3
-    },
     "description": "The galleon is a floating monument to wealth, ambition and the determination to keep both. Its towering castles, immense cargo hold and formidable defensive broadside make it a prized vessel among wealthy merchants and imperial fleets. Slow and cumbersome, it has little hope of outrunning a determined pursuer, but its reinforced hull and numerous cannons ensure that capturing one is considerably easier to contemplate than to accomplish.",
     "min_crew": 30,
     "max_crew": 58,
     "minimum_rowers": 22,
-    "maximum_rowers": 50
+    "maximum_rowers": 50,
+    "outfit_capacity": 195,
+    "standard_outfit_space": 152.1
   }
 }

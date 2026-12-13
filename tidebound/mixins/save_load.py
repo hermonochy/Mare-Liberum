@@ -316,8 +316,6 @@ class SaveLoadMixin:
         self.player_crew_loyalty = max(0.0, min(100.0, float(ship.get("crew_loyalty", 65.0))))
         self.upgrades = {key: max(0, int(saved_upgrades.get(key, 0)))
                          for key in ("cannons", "hull", "rigging", "rudder", "cargo")}
-        for key in self.upgrades:
-            self.upgrades[key] = min(self.upgrades[key], ship_upgrade_limit(self.current_ship, key))
         self.cannon_loadout = normalise_cannon_loadout(
             ship.get("cannon_loadout"), self.current_ship,
             self.ship_customisation.get("cannon_type", "Standard Culverins"), self.upgrades.get("cannons", 0),
@@ -459,8 +457,10 @@ class SaveLoadMixin:
         fleet_entries = []
         for entry in data["fleet"]:
             entry = dict(entry)
-            entry.setdefault("upgrades", {"cannons": 0, "hull": 0, "rigging": 0, "rudder": 0})
+            entry.setdefault("upgrades", {"cannons": 0, "hull": 0, "rigging": 0, "rudder": 0, "cargo": 0})
             entry["upgrades"] = dict(entry.get("upgrades", {}) or {})
+            for upgrade_name in ("cannons", "hull", "rigging", "rudder", "cargo"):
+                entry["upgrades"][upgrade_name] = max(0, int(entry["upgrades"].get(upgrade_name, 0)))
             legacy_rower_level = max(0, int(entry["upgrades"].pop("rowers", 0)))
             if entry.get("crew") is None:
                 minimum_crew, _ = ship_crew_limits(entry.get("ship_type", "Sloop"))
@@ -480,8 +480,7 @@ class SaveLoadMixin:
         self.used_ship_names.update(ship.name for ship in self.fleet)
         for escort in self.fleet:
             for upgrade_key in ("cannons", "hull", "rigging", "rudder", "cargo"):
-                level = max(0, int(escort.upgrades.get(upgrade_key, 0)))
-                escort.upgrades[upgrade_key] = min(level, ship_upgrade_limit(escort.ship_type, upgrade_key))
+                escort.upgrades[upgrade_key] = max(0, int(escort.upgrades.get(upgrade_key, 0)))
         formation = "gather" if self.fleet_order == "gather" else "follow"
         active_entries = self.active_fleet_entries()
         for index, escort in enumerate(self.fleet):

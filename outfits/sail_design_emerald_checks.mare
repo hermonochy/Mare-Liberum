@@ -1,0 +1,25 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "sail_design_emerald_checks",
+  "name": "Emerald Checks",
+  "category": "sail_design",
+  "group": "Sail Design",
+  "space": 0.0,
+  "price": 1050,
+  "detail": "A shipwright's fitting.",
+  "properties": {
+    "price": 1050,
+    "primary": [
+      224,
+      218,
+      187
+    ],
+    "secondary": [
+      66,
+      112,
+      78
+    ],
+    "pattern": "checks"
+  }
+}

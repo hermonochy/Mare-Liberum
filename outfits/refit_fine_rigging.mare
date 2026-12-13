@@ -1,0 +1,15 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "refit_fine_rigging",
+  "name": "Fine-cut Rigging",
+  "upgrade_key": "rigging",
+  "group": "Sails",
+  "space": 4.5,
+  "base_price": 410,
+  "price_step": 235,
+  "detail": "Improves sail power and maximum speed. Further sets can be fitted, though the gains become increasingly costly.",
+  "category": "refit",
+  "price": 410,
+  "properties": {}
+}

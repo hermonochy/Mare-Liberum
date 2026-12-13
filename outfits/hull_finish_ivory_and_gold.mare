@@ -1,0 +1,24 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "hull_finish_ivory_and_gold",
+  "name": "Ivory and Gold",
+  "category": "hull_finish",
+  "group": "Hull Finish",
+  "space": 0.4,
+  "price": 1250,
+  "detail": "A shipwright's fitting.",
+  "properties": {
+    "price": 1250,
+    "hull": [
+      188,
+      171,
+      132
+    ],
+    "trim": [
+      234,
+      204,
+      137
+    ]
+  }
+}

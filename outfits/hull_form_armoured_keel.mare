@@ -1,0 +1,22 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "hull_form_armoured_keel",
+  "name": "Armoured Keel",
+  "category": "hull_form",
+  "group": "Hull Form",
+  "space": 18.0,
+  "price": 2350,
+  "detail": "Extra framing and heavier planking improve durability but add weight.",
+  "properties": {
+    "price": 2350,
+    "hull": 1.18,
+    "speed": 0.93,
+    "turn": 0.92,
+    "cargo": 0.97,
+    "profile": "armoured",
+    "length": 0.99,
+    "beam": 1.06,
+    "detail": "Extra framing and heavier planking improve durability but add weight."
+  }
+}

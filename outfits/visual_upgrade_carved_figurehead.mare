@@ -1,0 +1,16 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "visual_upgrade_carved_figurehead",
+  "name": "Carved Figurehead",
+  "category": "visual_upgrade",
+  "group": "Visual Upgrade",
+  "space": 1.0,
+  "price": 1250,
+  "detail": "A carved bow figurehead with gilded highlights.",
+  "properties": {
+    "price": 1250,
+    "style": "figurehead",
+    "detail": "A carved bow figurehead with gilded highlights."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "hull_form_shallow_draught_hull",
+  "name": "Shallow-draught Hull",
+  "category": "hull_form",
+  "group": "Hull Form",
+  "space": 9.0,
+  "price": 1450,
+  "detail": "A lighter, shallower hull is nimble in coastal waters but less forgiving in a fight.",
+  "properties": {
+    "price": 1450,
+    "hull": 0.96,
+    "speed": 1.03,
+    "turn": 1.12,
+    "cargo": 0.94,
+    "profile": "shallow",
+    "length": 1.02,
+    "beam": 0.9,
+    "detail": "A lighter, shallower hull is nimble in coastal waters but less forgiving in a fight."
+  }
+}

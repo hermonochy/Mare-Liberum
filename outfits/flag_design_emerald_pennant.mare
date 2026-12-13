@@ -1,0 +1,25 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "flag_design_emerald_pennant",
+  "name": "Emerald Pennant",
+  "category": "flag_design",
+  "group": "Flag Design",
+  "space": 0.0,
+  "price": 750,
+  "detail": "A shipwright's fitting.",
+  "properties": {
+    "price": 750,
+    "field": [
+      44,
+      101,
+      69
+    ],
+    "symbol": [
+      235,
+      217,
+      167
+    ],
+    "mark": "diamond"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "flag_design_ivory_pennant",
+  "name": "Ivory Pennant",
+  "category": "flag_design",
+  "group": "Flag Design",
+  "space": 0.0,
+  "price": 1050,
+  "detail": "A shipwright's fitting.",
+  "properties": {
+    "price": 1050,
+    "field": [
+      221,
+      211,
+      183
+    ],
+    "symbol": [
+      91,
+      59,
+      37
+    ],
+    "mark": "anchor"
+  }
+}

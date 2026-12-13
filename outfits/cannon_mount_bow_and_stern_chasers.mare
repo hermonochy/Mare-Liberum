@@ -1,0 +1,16 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "cannon_mount_bow_and_stern_chasers",
+  "name": "Bow & Stern Chasers",
+  "category": "cannon_mount",
+  "group": "Cannon Mounting",
+  "space": 7.0,
+  "price": 1950,
+  "detail": "One gun is reassigned to each end of the ship. Fire forward with W and aft with S.",
+  "properties": {
+    "price": 1950,
+    "mode": "chasers",
+    "detail": "One gun is reassigned to each end of the ship. Fire forward with W and aft with S."
+  }
+}

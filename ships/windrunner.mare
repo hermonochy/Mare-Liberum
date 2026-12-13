@@ -35,17 +35,12 @@
       "rudder",
       "cargo"
     ],
-    "upgrade_limits": {
-      "hull": 1,
-      "cannons": 1,
-      "rigging": 5,
-      "rudder": 4,
-      "cargo": 1
-    },
     "description": "The windrunner is a schooner stripped of almost everything its designers considered unnecessary, including much of its armour, cargo space and, according to some sailors, common sense. Its enormous sails propel it across the Caribbean at extraordinary speeds. It is an excellent vessel for captains who wish to arrive somewhere quickly, provided they have no intention of fighting anyone upon arrival.",
     "min_crew": 18,
     "max_crew": 36,
     "minimum_rowers": 8,
-    "maximum_rowers": 16
+    "maximum_rowers": 16,
+    "outfit_capacity": 62,
+    "standard_outfit_space": 48.4
   }
 }

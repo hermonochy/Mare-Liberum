@@ -1,0 +1,18 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "sail_type_heavy_weather_canvas",
+  "name": "Heavy Weather Canvas",
+  "category": "sail_type",
+  "group": "Sail Type",
+  "space": 3.0,
+  "price": 1450,
+  "detail": "Heavy canvas is dependable in rough weather, though it adds weight aloft.",
+  "properties": {
+    "price": 1450,
+    "speed": 0.965,
+    "force": 0.97,
+    "turn": 0.99,
+    "detail": "Heavy canvas is dependable in rough weather, though it adds weight aloft."
+  }
+}

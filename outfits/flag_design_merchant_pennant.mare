@@ -1,0 +1,25 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "flag_design_merchant_pennant",
+  "name": "Merchant Pennant",
+  "category": "flag_design",
+  "group": "Flag Design",
+  "space": 0.0,
+  "price": 700,
+  "detail": "A shipwright's fitting.",
+  "properties": {
+    "price": 700,
+    "field": [
+      180,
+      143,
+      65
+    ],
+    "symbol": [
+      55,
+      48,
+      34
+    ],
+    "mark": "stripe"
+  }
+}

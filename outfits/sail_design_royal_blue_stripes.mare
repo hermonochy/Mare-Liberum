@@ -1,0 +1,25 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "sail_design_royal_blue_stripes",
+  "name": "Royal Blue Stripes",
+  "category": "sail_design",
+  "group": "Sail Design",
+  "space": 0.0,
+  "price": 850,
+  "detail": "A shipwright's fitting.",
+  "properties": {
+    "price": 850,
+    "primary": [
+      224,
+      224,
+      206
+    ],
+    "secondary": [
+      52,
+      88,
+      132
+    ],
+    "pattern": "stripes"
+  }
+}

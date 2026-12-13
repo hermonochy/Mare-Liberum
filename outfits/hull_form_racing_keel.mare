@@ -1,0 +1,22 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "hull_form_racing_keel",
+  "name": "Racing Keel",
+  "category": "hull_form",
+  "group": "Hull Form",
+  "space": 11.0,
+  "price": 1650,
+  "detail": "A racing hull with exceptionally fine lines offers a major speed advantage, but its lighter framing sacrifices substantial strength and hold volume.",
+  "properties": {
+    "price": 1650,
+    "hull": 0.84,
+    "speed": 1.18,
+    "turn": 1.06,
+    "cargo": 0.9,
+    "profile": "fine",
+    "length": 1.04,
+    "beam": 0.91,
+    "detail": "A racing hull with exceptionally fine lines offers a major speed advantage, but its lighter framing sacrifices substantial strength and hold volume."
+  }
+}

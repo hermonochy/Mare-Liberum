@@ -34,17 +34,12 @@
       "rudder",
       "cargo"
     ],
-    "upgrade_limits": {
-      "hull": 3,
-      "cannons": 2,
-      "rigging": 3,
-      "rudder": 3,
-      "cargo": 2
-    },
     "description": "The humble sloop is the starting point of many a captain's fortune, and occasionally the resting place of their ambitions. Affordable, reasonably swift and armed with a respectable little broadside, it is equally suited to modest trading ventures and opportunistic piracy. It may lack the grandeur of larger vessels, but in capable hands, a sloop can earn its captain the gold to purchase something considerably more impressive.",
     "min_crew": 8,
     "max_crew": 28,
     "minimum_rowers": 12,
-    "maximum_rowers": 22
+    "maximum_rowers": 22,
+    "outfit_capacity": 80,
+    "standard_outfit_space": 64.0
   }
 }

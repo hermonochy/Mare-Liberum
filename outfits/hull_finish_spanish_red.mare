@@ -1,0 +1,24 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "hull_finish_spanish_red",
+  "name": "Spanish Red",
+  "category": "hull_finish",
+  "group": "Hull Finish",
+  "space": 0.2,
+  "price": 850,
+  "detail": "A shipwright's fitting.",
+  "properties": {
+    "price": 850,
+    "hull": [
+      116,
+      42,
+      36
+    ],
+    "trim": [
+      218,
+      177,
+      112
+    ]
+  }
+}

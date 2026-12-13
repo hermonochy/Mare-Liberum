@@ -1,4 +1,6 @@
 from .world_data import SHIP_CLASS_GROUPS, SHIP_QUALITY_CONFIG
+from .ships import SHIP_CLASSES
+from .outfit_catalogue import outfit_option
 
 
 NPC_TO_PLAYER_DAMAGE_SCALE = float(SHIP_QUALITY_CONFIG["NPC_TO_PLAYER_DAMAGE_SCALE"])
@@ -69,6 +71,18 @@ def roll_npc_cannon_type(rng, ship_type, faction="pirate"):
         choices = loadouts["small_hull"]
     else:
         choices = loadouts["large_hull"]
+    stats = SHIP_CLASSES.get(ship_type)
+    if stats is not None:
+        available_space = max(0.0, float(stats.get("outfit_capacity", 0.0))
+                              - float(stats.get("standard_outfit_space", 0.0)))
+        gun_pairs = max(1, int(stats.get("guns", 1)))
+        choices = [
+            (name, weight) for name, weight in choices
+            if gun_pairs * float(outfit_option("cannon_type", name).get("space", 0.0))
+            <= available_space + 0.0001
+        ]
+    if not choices:
+        return "Standard Culverins"
     return rng.choices([name for name, _ in choices], weights=[weight for _, weight in choices], k=1)[0]
 
 

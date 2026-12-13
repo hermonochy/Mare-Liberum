@@ -34,17 +34,12 @@
       "rudder",
       "cargo"
     ],
-    "upgrade_limits": {
-      "hull": 2,
-      "cannons": 2,
-      "rigging": 3,
-      "rudder": 3,
-      "cargo": 1
-    },
     "description": "Built for speed rather than splendour, the cutter is a narrow, single-masted vessel favoured by couriers, smugglers and captains with particularly urgent reasons to leave port. Its exceptional manoeuvrability allows it to outwit heavier vessels, though its modest armament and fragile hull make prolonged engagements inadvisable. A cutter's greatest defence is often the considerable distance it can place between itself and trouble.",
     "min_crew": 8,
     "max_crew": 22,
     "minimum_rowers": 6,
-    "maximum_rowers": 14
+    "maximum_rowers": 14,
+    "outfit_capacity": 58,
+    "standard_outfit_space": 45.8
   }
 }

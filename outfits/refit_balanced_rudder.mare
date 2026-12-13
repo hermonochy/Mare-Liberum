@@ -1,0 +1,15 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "refit_balanced_rudder",
+  "name": "Balanced Rudder",
+  "upgrade_key": "rudder",
+  "group": "Cargo & Handling",
+  "space": 4.0,
+  "base_price": 320,
+  "price_step": 190,
+  "detail": "Improves turning response and manoeuvrability.",
+  "category": "refit",
+  "price": 320,
+  "properties": {}
+}

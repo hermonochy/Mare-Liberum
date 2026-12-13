@@ -1,0 +1,24 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "hull_finish_tarred_black",
+  "name": "Tarred Black",
+  "category": "hull_finish",
+  "group": "Hull Finish",
+  "space": 0.2,
+  "price": 650,
+  "detail": "A shipwright's fitting.",
+  "properties": {
+    "price": 650,
+    "hull": [
+      38,
+      35,
+      33
+    ],
+    "trim": [
+      176,
+      145,
+      104
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "refit_cargo_extension",
+  "name": "Cargo Hold Extension",
+  "upgrade_key": "cargo",
+  "group": "Cargo & Handling",
+  "space": 23.0,
+  "base_price": 300,
+  "price_step": 220,
+  "detail": "Adds 12 units of cargo capacity. This is a substantial structural conversion and occupies considerably more outfit space than a sail or steering refit.",
+  "category": "refit",
+  "price": 300,
+  "properties": {}
+}

@@ -36,17 +36,12 @@
       "rudder",
       "cargo"
     ],
-    "upgrade_limits": {
-      "hull": 3,
-      "cannons": 3,
-      "rigging": 3,
-      "rudder": 3,
-      "cargo": 2
-    },
     "description": "Long, graceful and formidably armed, the frigate represents the finest balance between speed and naval firepower. Its extensive gun deck allows it to overwhelm lesser warships, while its comparatively slender hull grants it a freedom of movement that larger vessels can only envy. Equally capable of hunting pirates, leading squadrons or becoming the terror of the Caribbean itself, the frigate is the natural choice of a captain who intends to command respect wherever they sail.",
     "min_crew": 20,
     "max_crew": 70,
     "minimum_rowers": 24,
-    "maximum_rowers": 64
+    "maximum_rowers": 64,
+    "outfit_capacity": 175,
+    "standard_outfit_space": 141.8
   }
 }
