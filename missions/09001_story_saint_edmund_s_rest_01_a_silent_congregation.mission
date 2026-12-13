@@ -14,11 +14,11 @@ mission "A Silent Congregation"
             `The path from the landing place leads between houses whose doors have swollen in their frames. A fishing net hangs from a post, bleached almost white. In the churchyard the grass has grown over the smaller gravestones; you have to part it with your hands to read the dates. Nearly all belong to the same two years.`
             `Inside the church, rain has brought down a great patch of plaster behind the altar. Beneath the lectern you find a burial register. The earlier entries are written in a neat, patient hand, with a little space left between each name. Towards the end the names crowd together. Beside Thomas Whitmore, aged nine, someone has drawn a sailing boat in pencil. Its sails are much too large for its hull.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Wrap the register in sailcloth and take it with you.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation

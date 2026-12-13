@@ -13,11 +13,11 @@ mission "The People He Saved"
             `The family welcomes you into a house filled with the noise of children. The former passenger listens to your account while a little boy attempts to climb onto her lap. She points to a portrait painted the year after the storm and explains which of its subjects were aboard the Lark. The youngest was born later. She had never thought to ask who maintained the light that saved them.`
             `Other survivors, when contacted, offer money, materials or their own labour. Their contributions are modest individually, but together they might be sufficient to restore the tower.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Meet the former passengers.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The People He Saved"
     speaker visit "Narrator"
     on visit
         conversation
-            `The harbour at St Anne's Exchange receives you without ceremony. You explain how the matter developed after you left Port Royal, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
-            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of The People He Saved is concluded for now.`
+            `The supplier at St Anne's Exchange lays out samples of glass and timber. He explains which materials will withstand the exposed coastline.`
+            `Elizabeth studies the estimate, then asks how much oil a keeper would need if the supply vessel were delayed.`
     on complete
         conversation
             set_flag "last_lantern_step_5_complete" true

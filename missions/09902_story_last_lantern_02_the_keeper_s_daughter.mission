@@ -13,11 +13,11 @@ mission "The Keeper's Daughter"
             `Elizabeth opens the letter beside her kitchen window. She recognises the handwriting before reading a word. Her father had a habit of leaving too much space between lines, she explains, because he disliked wasting paper by making mistakes. She remembers arguing with him about the lighthouse, and how he would change the subject whenever she asked him to leave. She has never been able to bring herself to climb the tower again.`
             `After a long silence she asks whether you would retrieve the final journal, if it still survives.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Speak to Elizabeth about her father.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Keeper's Daughter"
     speaker visit "Narrator"
     on visit
         conversation
-            `You return to the deserted harbour at Last Lantern. No official comes to meet you and no bell is rung to mark your arrival. You make your way to the surviving office and secure a copy of the findings among the records left by the former inhabitants.`
-            `There is no one here to sign for the handover. The empty buildings are the only witnesses, but the account is now preserved in the place to which it belongs. You note the return in your journal before going back aboard.`
+            `At Last Lantern the stairs wind upwards through a tower smelling of salt and old oil. The keeper's chair remains beside the window.`
+            `You search the lantern room where Elizabeth described her father's habit of keeping his journal close to the lamp.`
     on complete
         conversation
             set_flag "last_lantern_step_2_complete" true

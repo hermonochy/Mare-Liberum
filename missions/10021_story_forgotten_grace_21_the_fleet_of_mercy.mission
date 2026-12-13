@@ -13,11 +13,11 @@ mission "The Fleet of Mercy"
             `The magistrate reads the petition and signs an order recognising the families' right to travel without interference. The document is less dramatic than a naval victory, but Samuel handles it as carefully as any prize. At the quay the passengers gather with their belongings. Miriam checks the names against the list and notices a child whose family has not yet arrived.`
             `She waits until they appear before allowing the preparations to finish. The crew make room among the supplies, and the passengers begin settling aboard for the crossing.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Escort the families and supplies.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Fleet of Mercy"
     speaker visit "Narrator"
     on visit
         conversation
-            `The harbour at Free Sailors' Haven receives you without ceremony. You explain how the matter developed after you left Redoubt, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
-            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of The Fleet of Mercy is concluded for now.`
+            `At Free Sailors' Haven the families disembark with their supplies. Miriam checks the list at the quay, crossing off each name only after seeing its owner safely ashore.`
+            `Samuel brings the protection order to the household. For once, the children can unpack without being told to keep their belongings ready for another departure.`
     on complete
         conversation
             set_flag "forgotten_grace_step_21_complete" true

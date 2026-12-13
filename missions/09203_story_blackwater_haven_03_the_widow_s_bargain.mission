@@ -13,11 +13,11 @@ mission "The Widow's Bargain"
             `Mrs Hales receives you in a room furnished with two chairs and a table whose legs have been repaired with mismatched wood. A notice from her landlord lies beside a basket of mending. She makes tea before asking what you want, and listens without interrupting until you mention the fortune. "Men used to come here to borrow money from my husband.`
             `Since his death they have come to collect it." She retrieves the portrait from behind a loose backing board, where she has kept it away from visitors. The painted man's eyes seem familiar, but the artist has flattered him enough to make identification uncertain.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Hear Mrs Hales out.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -32,8 +32,8 @@ mission "The Widow's Bargain"
     speaker visit "Narrator"
     on visit
         conversation
-            `The port at Port Royal is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left Tortuga. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
-            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
+            `At Port Royal the clerk examines the prisoner's name and searches a stack of warrants. A well-dressed stranger at the adjoining desk seems unusually interested in the proceedings.`
+            `When the clerk asks you to wait, the stranger moves his hat from the vacant chair. "A long business, these records. Might I offer you a drink?"`
     on complete
         conversation
             set_flag "blackwater_haven_step_3_complete" true

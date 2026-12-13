@@ -13,11 +13,11 @@ mission "The Bells of Saint Edmund"
             `When you next visit Eleanor, the letters are arranged across her kitchen table in order of date. She has made little slips of paper marking the places where her father mentions her brother. There is a pot of tea beside them, quite cold.`
             `"I thought I would be angry with him when I read these," she tells you. "And I was, a little. But I can hear him again, Captain. Even the way he complains about the roof. He always complained about roofs." She laughs, then wipes her eyes.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Offer Eleanor passage back to Saint Edmund's Rest.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,10 +26,10 @@ mission "The Bells of Saint Edmund"
     speaker visit "Narrator"
     on visit
         conversation
-            `You return to the deserted harbour at Saint Edmund's Rest. No official comes to meet you and no bell is rung to mark your arrival. You make your way to the surviving office and secure a copy of the findings among the records left by the former inhabitants.`
-            `There is no one here to sign for the handover. The empty buildings are the only witnesses, but the account is now preserved in the place to which it belongs. You note the return in your journal before going back aboard.`
+            `Eleanor pauses at the landing place, looking towards the church. "It seemed a much longer walk when I was a girl." She takes a few steps, then stops beside a ruined wall. "There was a pear tree here. Thomas used to climb it and pretend he was a lookout."`
+            `She carries the flowers herself. At the church door she straightens her dress, as though arriving late for a service, and asks you to help her find the register's resting place.`
     on complete
         conversation
-            `Eleanor pulls the bell rope. Its cracked note rolls over the empty harbour. She lays the flowers beneath Thomas’s name. "There. He finally got his bell." She takes your hand before you leave.`
+            `Eleanor takes the rope in both hands. The first pull produces nothing but a shower of dust. She looks up, rather indignantly. "Thomas would have said I wasn't pulling hard enough." She tries again. A cracked note rolls out over the churchyard and across the empty harbour. Somewhere outside, a flock of birds rises from the roof of a house. Eleanor laughs. "Oh, Thomas. You would have made an awful nuisance of yourself with that." She rings the bell once more, then lays her flowers beneath his name. She tells you that on Sundays her father used to stand near the door because he was forever being called away to see a patient. Her mother would save him a place regardless. "I thought that was terribly unfair. I had to sit still for the entire sermon." She looks towards the empty pews. "I would give a great deal to sit through one of those sermons now." For a while she walks around the church, naming the families who once occupied each bench. Some names come readily; others take her several attempts. At the door she takes your hand. "I thought coming here would be like losing them all over again. It is not quite like that, is it?" She looks back at the church. "I think I can come here on my own next time." On the walk to the harbour she stops to collect a little stone from the path outside her old home. She puts it in her pocket without explanation.`
             grant_item "Saint Edmund’s Register" "The names of a congregation remembered."
             set_flag "saint_edmund_s_rest_step_7_complete" true

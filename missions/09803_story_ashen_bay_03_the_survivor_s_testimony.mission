@@ -13,11 +13,11 @@ mission "The Survivor's Testimony"
             `The survivor remembers the fire not as a military operation but as the night she lost her house. She describes the heat in the street, the smoke that made it impossible to see and a soldier carrying her neighbour's child. When asked which uniform he wore, she shakes her head. "I was looking at the child, Captain." She remembers a clerk who tried to preserve the original orders after the fighting ended.`
             `His name has stayed with her because he was one of the few officials who returned to ask what the inhabitants had seen.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Listen to the survivor.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Survivor's Testimony"
     speaker visit "Narrator"
     on visit
         conversation
-            `The harbour at Port Royal receives you without ceremony. You explain how the matter developed after you left San Aurelio, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
-            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of The Survivor's Testimony is concluded for now.`
+            `The clerk at Port Royal remembers copying the retreat orders. He opens a drawer containing papers that never reached the official archive.`
+            `"I was told to make a clean copy. It seemed to me they wanted a rather cleaner account of the affair as well."`
     on complete
         conversation
             set_flag "ashen_bay_step_3_complete" true

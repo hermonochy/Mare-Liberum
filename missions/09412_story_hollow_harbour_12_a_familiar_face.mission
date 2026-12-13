@@ -13,11 +13,11 @@ mission "A Familiar Face"
             `The survivor listens to your account while kneading dough. She stops only when you mention the bells. Her daughter, now old enough to help with the baking, asks why her mother has gone quiet. The woman explains that she still remembers the smell of the bread she left behind. There had been time to collect only a few possessions, and she spent the first night at sea worrying that she had forgotten something important.`
             `She fetches a letter from a cupboard, but asks you to respect the wishes of the people who wrote it.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Ask the survivor about the evacuation.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "A Familiar Face"
     speaker visit "Narrator"
     on visit
         conversation
-            `At Port Azure, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving Puerto Cielo. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
-            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
+            `The contact at Port Azure reads the letter carefully and asks you to wait outside while he writes a reply.`
+            `When he returns, he explains that the people you seek have good reason to be cautious. "I can ask them to receive you. I cannot promise they will."`
     on complete
         conversation
             set_flag "hollow_harbour_step_12_complete" true

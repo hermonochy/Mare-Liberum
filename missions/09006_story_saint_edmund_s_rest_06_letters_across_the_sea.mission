@@ -13,11 +13,11 @@ mission "Letters Across the Sea"
             `At San Aurelio the chapel keeper leads you through a garden behind the building. Beneath a flowering tree stands a plain stone bearing Whitmore's name. Someone has left a small bunch of fresh flowers against it.`
             `"He died here," the keeper explains. "Not of the fever. He had a good many years after that. When he could no longer manage the stairs, his patients took turns bringing him supper. My mother was one of them."`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Ask whether the doctor left anything for his daughter.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,11 +26,11 @@ mission "Letters Across the Sea"
     speaker visit "Narrator"
     on visit
         conversation
-            `The port at Port Royal is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left San Aurelio. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
-            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
+            `Eleanor has laid out two cups before you arrive. When she sees the bundle of letters, she forgets to pour the tea. She turns the first envelope over, tracing the familiar handwriting with a finger.`
+            `"He always made his E like that. I used to copy it when I was learning to write." She draws her chair closer to the window and begins to read.`
     on complete
         conversation
-            `Eleanor reads the letters at her kitchen table. At the last she looks up. "All these years I thought he died alone. But he was loved, wasn’t he?"`
+            `Eleanor has reached the last letter. She lays it flat on the table, smoothing a crease which has resisted twenty years of folding. "He says he has been given a chair by the window. He always liked to sit by the window after supper. Mother used to complain that he could never see his book properly there." She reads the last few lines again. "I used to imagine him in that schoolhouse, Captain. Every time I heard rain on the roof I wondered whether it had been raining when he died. And all that time he was somewhere else entirely. Eating supper. Complaining about his roof." She gets up to fetch a handkerchief, then sits down without it. "Did you see his grave? Were there flowers?" You tell her about the chapel keeper and the patients who brought him meals when he could no longer manage the stairs. Eleanor listens intently, asking you to repeat the part about the keeper's mother. "He used to do that at home. He would come back from a patient with a basket of eggs instead of his fee. Sometimes without even the eggs." She laughs, and the laugh turns into a sob. "All these years I thought he died alone. But he was loved, wasn't he?"`
             branch unpaid
                 expression flag("saint_edmund_unpaid") == true
             `She places the agreed purse beside your hand.`

@@ -13,11 +13,11 @@ mission "Beneath the Warehouse"
             `The warehouse has been emptied of everything except broken shelving and a few rotting crates. One shelf is noticeably shallower than the others. Behind it you discover a compartment containing bundles of contracts, each assigning a different name to a person being transported. Some of the descriptions are of children.`
             `You sit on an overturned crate and copy the relevant entries, conscious that the papers might disappear if you leave them here. A forwarding receipt carries a seal you have already encountered, and an address where the consignments were administered.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Search behind the warehouse shelf.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "Beneath the Warehouse"
     speaker visit "Narrator"
     on visit
         conversation
-            `At Port de Lune, you make the promised delivery. You explain what was found during the passage from San Telmo, setting out the evidence in the order in which it came to light. The details are checked against the local record rather than accepted on a sailor’s word alone.`
-            `The handover is acknowledged and a copy is kept in the harbour book. Whatever doubts remain about Beneath the Warehouse, the part entrusted to you has reached those who can judge it. You make a final note before leaving the quay.`
+            `The forwarding office at Port de Lune is still in business. Its clerk denies recognising the seal, although the same design appears on a box beside his desk.`
+            `You leave with your copies intact. Outside, a man who had been waiting near the entrance walks away without entering the office.`
     on complete
         conversation
             set_flag "hollow_harbour_step_6_complete" true

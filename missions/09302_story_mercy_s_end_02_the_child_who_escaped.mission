@@ -13,11 +13,11 @@ mission "The Child Who Escaped"
             `Abigail is reluctant to sit down when you show her the journal. She turns directly to a page near the end and traces a line with her finger. "Hannah used to steal my pencil. I was forever telling her to stop." She gives a small, embarrassed laugh which disappears almost immediately. She has asked at shipping offices for years, but the clerks usually send her away when she cannot supply a ship's name.`
             `She fetches a packet of old replies, each carefully folded. One mentions a transport registered at San Telmo, the only lead she has never been able to follow herself.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Ask Abigail about Hannah.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Child Who Escaped"
     speaker visit "Narrator"
     on visit
         conversation
-            `At San Telmo, you make the promised delivery. You explain what was found during the passage from Port Royal, setting out the evidence in the order in which it came to light. The details are checked against the local record rather than accepted on a sailor’s word alone.`
-            `The handover is acknowledged and a copy is kept in the harbour book. Whatever doubts remain about The Child Who Escaped, the part entrusted to you has reached those who can judge it. You make a final note before leaving the quay.`
+            `The shipping office at San Telmo smells of ink and damp paper. Abigail waits while the clerk searches the transport records, twisting the edge of her sleeve between her fingers.`
+            `The clerk finds the correct volume, but stops at a ragged strip of paper between two entries. "That page ought to be here."`
     on complete
         conversation
             set_flag "mercy_s_end_step_2_complete" true

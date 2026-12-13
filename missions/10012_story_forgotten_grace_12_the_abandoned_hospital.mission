@@ -13,11 +13,11 @@ mission "The Abandoned Hospital"
             `The old refuge is now used for storage, though several hooks for medicine bottles remain fixed to the wall. The keeper allows you to examine the patient register. Its final entries are interrupted by a notice ordering the detention of a woman accused of sheltering fugitives. Samuel recognises Miriam's name and asks whether the charge was ever heard. The keeper cannot tell him.`
             `A transfer warrant survives among the papers, bearing the address of the office that issued it. You copy the warrant before leaving the building.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Examine the refuge's records.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Abandoned Hospital"
     speaker visit "Narrator"
     on visit
         conversation
-            `At Port Royal, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving Puerto Cielo. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
-            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
+            `The colonial clerk at Port Royal retrieves the original charge from a bundle of transfer warrants. Samuel reads the date and asks him to check it again.`
+            `The clerk compares it with the alleged offence. His expression changes. "That is not the order in which these documents should have been written."`
     on complete
         conversation
             set_flag "forgotten_grace_step_12_complete" true

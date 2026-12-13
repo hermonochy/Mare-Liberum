@@ -13,11 +13,11 @@ mission "The Price of Freedom"
             `The estate agent receives you beneath a framed declaration of his respectability. His books show charges for every meal, every blanket and every night spent beneath his employer's roof. The wages entered on the opposite page are scarcely sufficient to cover the interest. One of the survivors quietly explains that she has been told she will owe money even if she works until old age.`
             `The agent calls this an unfortunate contractual circumstance. You ask for copies of the agreements. He objects until you mention that a magistrate has expressed interest in examining them.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Examine the survivors' contracts.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Price of Freedom"
     speaker visit "Narrator"
     on visit
         conversation
-            `The port at San Aurelio is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left Tortuga. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
-            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
+            `At San Aurelio the magistrate listens as the survivors describe their contracts. One man has brought a little book in which he recorded every day's work.`
+            `The magistrate compares it with the debt ledger. "You have paid for your passage several times over." The man asks him to repeat that, very slowly.`
     on complete
         conversation
             set_flag "mercy_s_end_step_7_complete" true

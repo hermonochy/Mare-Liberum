@@ -13,11 +13,11 @@ mission "The Convenient Lie"
             `The official's offer is presented as a reward for historical research. He praises your diligence and selects the documents he wishes to purchase, leaving those concerning his own army untouched. You ask whether the complete account will be published. He replies that the public has little appetite for unnecessary complications. The veterans, who have spent years remembering precisely those complications, are unimpressed.`
             `An independent printer has expressed interest in the whole collection, but publishing it may cost him more than the paper and ink.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Consider the official's proposal.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -31,8 +31,8 @@ mission "The Convenient Lie"
     speaker visit "Narrator"
     on visit
         conversation
-            `The harbour at Port de Lune receives you without ceremony. You explain how the matter developed after you left St Anne's Exchange, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
-            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of The Convenient Lie is concluded for now.`
+            `The printer at Port de Lune has cleared a space beside his press for the papers. An official's messenger waits nearby.`
+            `The veterans watch you place the documents upon the table. Neither speaks; they have already told you what they remember.`
     on complete
         conversation
             branch refused

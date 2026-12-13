@@ -13,11 +13,11 @@ mission "A Rather Different Fortune"
             `The registry clerk takes considerable pleasure in reading the expired concession aloud. Its provisions are precise, and the cave lies outside the area originally leased. The surveyor's report, which the investors ignored, is attached to the file. You realise that the man who was dismissed for telling the truth may have been the only person who understood the island's value.`
             `The samples are yours to dispose of, but the discovery would not have been possible without his work. You consider what account to give him when you return.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Examine the deeds and settle the proceeds.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "A Rather Different Fortune"
     speaker visit "Narrator"
     on visit
         conversation
-            `At San Aurelio, you make the promised delivery. You explain what was found during the passage from St Anne's Exchange, setting out the evidence in the order in which it came to light. The details are checked against the local record rather than accepted on a sailor’s word alone.`
-            `The handover is acknowledged and a copy is kept in the harbour book. Whatever doubts remain about A Rather Different Fortune, the part entrusted to you has reached those who can judge it. You make a final note before leaving the quay.`
+            `The surveyor at San Aurelio is working at his desk when you return. He puts aside his pen as you unwrap the sample.`
+            `"So they really are worth something?" He looks towards the framed report. "I wonder whether anyone would care to read the other thirty-nine pages now."`
     on complete
         conversation
             `The surveyor turns a gemstone in his fingers. "All those years they called me a fool. I shall have this mounted beside the report they never read."`

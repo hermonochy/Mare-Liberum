@@ -13,11 +13,11 @@ mission "The Governor's Offer"
             `The messenger arrives wearing boots quite unsuitable for the ruined paths. He offers to wait while you read the governor's letter. Its language is courteous, describing the proposed payment as compensation for inconvenience and the surrender of documents as a means of avoiding further misunderstanding. Abigail watches Hannah gathering fragments of pottery near their former house.`
             `Neither sister has much appetite for another confrontation. Yet the papers in your possession concern more families than theirs. The messenger folds his hands and reminds you that the offer will not remain open indefinitely.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Read the governor's proposal.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -31,8 +31,8 @@ mission "The Governor's Offer"
     speaker visit "Narrator"
     on visit
         conversation
-            `The port at Port de Lune is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left Mercy's End. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
-            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
+            `The governor's agent at Port de Lune has prepared a receipt and a leather purse. He invites you to sit, then places the two objects side by side.`
+            `"My employer prefers to conclude these matters quietly. I understand you have made your decision." He waits for your answer without touching either object.`
     on complete
         conversation
             branch refused

@@ -13,11 +13,11 @@ mission "The Harbour of the Sick"
             `The wholesaler's storeroom contains carefully labelled boxes, some already packed for shipment. He explains that the physician at Free Sailors' Haven has requested more supplies than he can afford. Samuel counts his own money and sets aside what he can spare. It is not enough to cover the entire consignment. He asks whether you would carry the medicine, acknowledging that your ship has expenses of its own.`
             `He does not pretend that the voyage will be profitable; he simply explains what the supplies are needed for and leaves the decision with you.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Carry the medical supplies.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Harbour of the Sick"
     speaker visit "Narrator"
     on visit
         conversation
-            `At Free Sailors' Haven, you make the promised delivery. You explain what was found during the passage from St Anne's Exchange, setting out the evidence in the order in which it came to light. The details are checked against the local record rather than accepted on a sailor’s word alone.`
-            `The handover is acknowledged and a copy is kept in the harbour book. Whatever doubts remain about The Harbour of the Sick, the part entrusted to you has reached those who can judge it. You make a final note before leaving the quay.`
+            `At Free Sailors' Haven the physician meets the shipment at the quay. He checks the crates against his list, visibly relieved.`
+            `Samuel helps carry the supplies inside. A recovering patient notices his name and asks whether he ever knew a woman called Miriam.`
     on complete
         conversation
             set_flag "forgotten_grace_step_10_complete" true

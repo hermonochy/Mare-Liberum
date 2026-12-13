@@ -13,11 +13,11 @@ mission "A Son Returns"
             `The sailmaker is working beside an open window, guiding a needle through thick canvas. He looks up at the mention of Widow's Harbour but returns to his work when you ask about his family. Only when you describe the fishing net does he put the needle down. He remembers his father repairing it by the hearth and his mother complaining about the knots. A merchant had told him that no one survived from their street.`
             `He had believed it because he could not bear to go back and see for himself. Now he asks you to repeat Margaret's address.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Speak to the sailmaker.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "A Son Returns"
     speaker visit "Narrator"
     on visit
         conversation
-            `At San Telmo, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving Tortuga. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
-            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
+            `At San Telmo Thomas stands upon the quay with the letter folded in his hand. He asks twice whether you are certain that Margaret is staying here.`
+            `When a woman emerges from the house ahead, he stops speaking. She looks towards him, then takes a hesitant step forward.`
     on complete
         conversation
             set_flag "widow_s_harbour_step_5_complete" true

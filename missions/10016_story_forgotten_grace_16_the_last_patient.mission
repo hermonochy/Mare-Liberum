@@ -13,11 +13,11 @@ mission "The Last Patient"
             `The former prisoner meets you beside a workshop where he earns his living repairing tools. He walks with a slight limp, but demonstrates proudly that he can stand without assistance. Miriam treated his injury when he believed he would never walk again. He remembers her release following an illness in the gaoler's family, and has since received occasional letters from the household where she settled.`
             `He gives Samuel the latest address and asks that his gratitude be conveyed. Samuel folds the letter carefully, scarcely daring to believe that the search may be nearing its end.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Ask the former prisoner about Miriam.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Last Patient"
     speaker visit "Narrator"
     on visit
         conversation
-            `At Free Sailors' Haven, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving King's Sounding. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
-            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
+            `At Free Sailors' Haven Samuel follows the directions to a modest house overlooking the water. Children's voices drift from its yard.`
+            `He stops at the gate, suddenly uncertain. "I have imagined this so many times, Captain. I don't quite know what to say if it really is her."`
     on complete
         conversation
             set_flag "forgotten_grace_step_16_complete" true

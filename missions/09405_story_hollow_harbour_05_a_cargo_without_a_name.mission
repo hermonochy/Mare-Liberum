@@ -13,11 +13,11 @@ mission "A Cargo Without a Name"
             `The manifests are kept in a room smelling of ink and old rope. At first the entries appear to be ordinary consignments, but the columns used for weights contain numbers too small to make sense for the crates described. The clerk reluctantly explains that the figures referred to people. He had been instructed to copy them without asking questions. You ask who issued those instructions.`
             `He looks at the door and gives you the address of the warehouse instead, along with a key that he claims was discarded when the account was closed.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Examine the unusual consignments.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "A Cargo Without a Name"
     speaker visit "Narrator"
     on visit
         conversation
-            `The harbour at San Telmo receives you without ceremony. You explain how the matter developed after you left Port Azure, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
-            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of A Cargo Without a Name is concluded for now.`
+            `At San Telmo the discarded key opens a warehouse door whose lock has not been changed. Inside, empty shelves run along the walls.`
+            `One shelf has been fixed across a recess rather than against the wall. You examine the join and discover a narrow space behind it.`
     on complete
         conversation
             set_flag "hollow_harbour_step_5_complete" true

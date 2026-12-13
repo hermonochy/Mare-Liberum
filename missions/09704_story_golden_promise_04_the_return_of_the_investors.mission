@@ -13,11 +13,11 @@ mission "The Return of the Investors"
             `The lapidary examines the samples beneath a lens and asks where you found them. Before the day is over, two gentlemen arrive claiming that their families financed the original expedition. One produces a document with a splendid seal; the other produces an equally splendid document granting apparently incompatible rights. Neither can explain why their predecessors abandoned the island if the rights were so valuable.`
             `The lapidary suggests consulting the original registry. Both gentlemen suddenly discover urgent business elsewhere.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Hear the competing claims.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Return of the Investors"
     speaker visit "Narrator"
     on visit
         conversation
-            `The harbour at St Anne's Exchange receives you without ceremony. You explain how the matter developed after you left Port de Lune, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
-            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of The Return of the Investors is concluded for now.`
+            `The registry clerk at St Anne's Exchange receives both claimants' documents with an expression of increasing weariness.`
+            `"Gentlemen, these cannot both grant exclusive ownership of the same ground." He opens the original register. Neither claimant looks pleased.`
     on complete
         conversation
             set_flag "golden_promise_step_4_complete" true

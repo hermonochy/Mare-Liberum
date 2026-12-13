@@ -13,11 +13,11 @@ mission "The Enemy's Letter"
             `The letter is preserved in a packet of military correspondence. Its author requests enough time to evacuate the houses nearest the fighting, specifying that the arrangement should apply to civilians regardless of allegiance. The refusal is written in a different hand, with no explanation beyond the need to maintain pressure. Two names appear in a later report describing unauthorised rescue efforts.`
             `You copy them and ask where the men might be found. The archivist is surprised that anyone should be interested in soldiers who were never decorated.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Read the officer's letter.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Enemy's Letter"
     speaker visit "Narrator"
     on visit
         conversation
-            `The port at King's Sounding is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left Puerto Cielo. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
-            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
+            `The veterans at King's Sounding greet one another with stiff nods. Each has brought a different account of the fire.`
+            `When you mention the rescue reports, one man looks up sharply. "There was a child in a yellow coat. Does your paper say anything about her?"`
     on complete
         conversation
             set_flag "ashen_bay_step_5_complete" true

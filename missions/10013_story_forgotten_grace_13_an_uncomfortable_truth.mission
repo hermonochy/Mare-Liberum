@@ -13,11 +13,11 @@ mission "An Uncomfortable Truth"
             `The colonial office has retained the charge and the correspondence preceding it. Read in order, the documents suggest that the decision to close the refuge was made before the alleged offence was investigated. Several merchants complained that the infirmary was interfering with their arrangements concerning labourers and fugitives. Samuel reads the complaints with growing disbelief.`
             `A physician's supporting statement is attached, followed by an unsuccessful request to withdraw it. The physician's address is recorded in the margin. His account might explain what the official documents do not.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Read the original charge.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "An Uncomfortable Truth"
     speaker visit "Narrator"
     on visit
         conversation
-            `The harbour at Port de Lune receives you without ceremony. You explain how the matter developed after you left Port Royal, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
-            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of An Uncomfortable Truth is concluded for now.`
+            `The physician at Port de Lune recognises his own signature before you explain the purpose of your visit. He asks his assistant to leave the room.`
+            `Samuel lays the supporting statement before him. "I would like to hear why you signed this, Doctor."`
     on complete
         conversation
             set_flag "forgotten_grace_step_13_complete" true

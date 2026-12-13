@@ -13,11 +13,11 @@ mission "The Fortune Beneath the Stone"
             `The cistern is dry except for a little rainwater at the bottom. Your lantern catches the iron bands of a chest beneath a fallen plank. As your crew lift it, the wood gives way and coins scatter across the stone. Among them is a child's silver cup engraved with a name. It is a curious thing to find amid the accumulated wealth of a pirate fleet, and you set it aside. Footsteps sound above you.`
             `Graves appears at the opening, his customary smile somewhat strained. He looks at the chests, then at your sailors, and seems to reconsider whatever speech he had prepared.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Examine the chests and hear Graves out.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Fortune Beneath the Stone"
     speaker visit "Narrator"
     on visit
         conversation
-            `At Redoubt, you make the promised delivery. You explain what was found during the passage from Blackwater Haven, setting out the evidence in the order in which it came to light. The details are checked against the local record rather than accepted on a sailor’s word alone.`
-            `The handover is acknowledged and a copy is kept in the harbour book. Whatever doubts remain about The Fortune Beneath the Stone, the part entrusted to you has reached those who can judge it. You make a final note before leaving the quay.`
+            `At Redoubt the chests are brought before a clerk with a set of scales. Graves watches every coin placed upon them, but his attention wanders when the clerk begins reading the names engraved on the silver.`
+            `"We came for a fortune," Graves remarks. "I hadn't anticipated an afternoon of family history."`
     on complete
         conversation
             set_flag "blackwater_haven_step_10_complete" true

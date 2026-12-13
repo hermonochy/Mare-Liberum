@@ -13,11 +13,11 @@ mission "A Pirate's Choice"
             `The weighing takes most of the afternoon. The clerk separates the coins from objects bearing names or family arms, and a pile of personal possessions gradually grows beside the scales. Graves complains that a silver spoon is worth exactly as much regardless of who once owned it. The clerk replies that he is welcome to explain that to the people whose names are engraved upon them.`
             `Pike's papers and Mrs Hales's claim are laid before you. The fortune is real, but the ledger of its acquisition makes considerably less pleasant reading than the ledger of its value.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Settle the claims to the fortune.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -31,8 +31,8 @@ mission "A Pirate's Choice"
     speaker visit "Narrator"
     on visit
         conversation
-            `The port at Port Royal is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left Redoubt. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
-            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
+            `The clerk at Port Royal spreads the accounts before you. Beside the figures lie the names of the claimants, some written in a hand considerably older than the ledger itself.`
+            `He dips his pen. "I shall record the division exactly as instructed, Captain. Once the receipts are signed, there will be no misunderstanding about who received what."`
     on complete
         conversation
             branch restitution

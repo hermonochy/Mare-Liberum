@@ -13,11 +13,11 @@ mission "Cannons Without Masters"
             `The battery overlooks a harbour in which a fleet could once have lain concealed. Grass grows through the gun platforms, and the stone parapet bears deep scars. Inside the office, a drawer has been forced open; whoever searched it overlooked a thin account book wedged behind the frame. The entries are meticulous, recording powder, biscuit and payments to men whose names have been crossed out.`
             `Three names recur beside unusually large sums. In the margin someone has drawn a seal with a break through its centre, as though instructing another person how to recognise it.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Examine the battery office.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "Cannons Without Masters"
     speaker visit "Narrator"
     on visit
         conversation
-            `The harbour at Port de Lune receives you without ceremony. You explain how the matter developed after you left Blackwater Haven, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
-            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of Cannons Without Masters is concluded for now.`
+            `The cooper at Port de Lune is fitting a hoop around a barrel when you show him the ledger. His hammer stops halfway through its descent.`
+            `"That is a name we don't use much in this shop. Wait here." He goes into the back room and speaks quietly to someone beyond the partition.`
     on complete
         conversation
             set_flag "blackwater_haven_step_1_complete" true

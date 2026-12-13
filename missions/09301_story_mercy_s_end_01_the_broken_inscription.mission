@@ -13,11 +13,11 @@ mission "The Broken Inscription"
             `The houses are arranged around a little square, with a well at its centre. Someone has tried to mend a broken door with a strip of sailcloth; the cloth has long since rotted away. Inside the house you find a journal among the remains of a sewing basket. The early pages describe ordinary matters: a neighbour's new baby, a shortage of flour, an argument over a borrowed pot. Then the handwriting changes.`
             `The writer records strangers being fed in the meeting house, and her excitement at hearing stories from across the sea. The final entries are hurried and difficult to read.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Examine the journal and the refugee list.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Broken Inscription"
     speaker visit "Narrator"
     on visit
         conversation
-            `The harbour at Port Royal receives you without ceremony. You explain how the matter developed after you left Mercy's End, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
-            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of The Broken Inscription is concluded for now.`
+            `At Port Royal the refugee list attracts the attention of a woman who has spent years helping displaced families find one another. She recognises the sisters' surname.`
+            `"Abigail still lives here. I would be careful how you approach her, Captain. People have brought her news before, and most of it was wrong."`
     on complete
         conversation
             set_flag "mercy_s_end_step_1_complete" true

@@ -13,11 +13,11 @@ mission "The Return of an Old Enemy"
             `The company agent requests a private conversation and speaks with polished courtesy. He suggests that reopening old matters might create difficulties for the people living under Miriam's protection. Miriam listens until he has finished, then asks him to repeat precisely what he means. He declines to do so. Afterwards she tells Samuel that the children must not be exposed to danger merely because others wish to silence her.`
             `Friends have offered temporary accommodation elsewhere, and she asks you to help arrange it before the inquiry proceeds.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Discuss the threat to the refuge.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Return of an Old Enemy"
     speaker visit "Narrator"
     on visit
         conversation
-            `The port at Puerto Cielo is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left Port Royal. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
-            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
+            `At Puerto Cielo the children are shown their temporary rooms. Miriam checks each bed and asks where the nearest physician lives.`
+            `Only when everyone is settled does she sit down to discuss the company's warning. "Now we can talk about the papers without having to worry about where the children will sleep."`
     on complete
         conversation
             set_flag "forgotten_grace_step_19_complete" true

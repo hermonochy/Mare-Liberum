@@ -13,11 +13,11 @@ mission "The Physician's Apprentice"
             `Samuel is grinding something in a mortar when you arrive. He washes his hands before touching the slate, then laughs at a spelling mistake he remembers making as a child. Sister Miriam corrected it without erasing his work, he says, because she wanted him to remember how to write the patient's name. He has searched for her through the shipping offices whenever his work permitted, but his records are incomplete.`
             `He spreads the surviving list of vessels on his desk and asks whether you would help him find the broker who arranged their passage.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Ask Samuel about Sister Miriam.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Physician's Apprentice"
     speaker visit "Narrator"
     on visit
         conversation
-            `At St Anne's Exchange, you make the promised delivery. You explain what was found during the passage from Free Sailors' Haven, setting out the evidence in the order in which it came to light. The details are checked against the local record rather than accepted on a sailor’s word alone.`
-            `The handover is acknowledged and a copy is kept in the harbour book. Whatever doubts remain about The Physician's Apprentice, the part entrusted to you has reached those who can judge it. You make a final note before leaving the quay.`
+            `The broker at St Anne's Exchange searches his old accounts for the evacuation vessels. Samuel watches him untie a bundle of receipts.`
+            `"They paid in silver and furniture," the broker says. Samuel leans forward. "Please let me see the dates."`
     on complete
         conversation
             set_flag "forgotten_grace_step_2_complete" true

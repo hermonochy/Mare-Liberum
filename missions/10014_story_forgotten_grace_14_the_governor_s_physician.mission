@@ -13,11 +13,11 @@ mission "The Governor's Physician"
             `The physician's house is comfortable, and his surgery contains equipment Samuel could scarcely afford. He admits that his licence was threatened when he objected to the charges against Miriam. He had a family to support and persuaded himself that remaining in practice would allow him to do more good. He has kept a copy of the transfer order ever since, though he has never found the courage to use it.`
             `Samuel does not offer him absolution. He asks for the document and listens when the man explains why he fears retaliation against his family.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Hear the physician's testimony.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Governor's Physician"
     speaker visit "Narrator"
     on visit
         conversation
-            `At San Aurelio, you make the promised delivery. You explain what was found during the passage from Port de Lune, setting out the evidence in the order in which it came to light. The details are checked against the local record rather than accepted on a sailor’s word alone.`
-            `The handover is acknowledged and a copy is kept in the harbour book. Whatever doubts remain about The Governor's Physician, the part entrusted to you has reached those who can judge it. You make a final note before leaving the quay.`
+            `At San Aurelio the prison clerk searches for Miriam's name without success. The transfer order, however, bears a second name.`
+            `Samuel watches as the clerk opens another register. "Mary Grey," he reads. "Yes. There is an entry here."`
     on complete
         conversation
             set_flag "forgotten_grace_step_14_complete" true

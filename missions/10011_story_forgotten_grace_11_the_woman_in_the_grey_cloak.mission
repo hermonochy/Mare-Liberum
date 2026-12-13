@@ -13,11 +13,11 @@ mission "The Woman in the Grey Cloak"
             `The recovering patient is sitting outside in the sun when Samuel visits. She recognises his account of Miriam and asks whether the woman wore a grey cloak with a repaired sleeve. From a small bundle of belongings she retrieves a letter, its folds almost worn through. Samuel reads the familiar handwriting and checks the date several times. The letter is later than any record he has previously found.`
             `He asks permission to copy it, then spends a few moments looking at the signature before returning it to its owner.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Ask the patient about the woman in grey.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Woman in the Grey Cloak"
     speaker visit "Narrator"
     on visit
         conversation
-            `The port at Puerto Cielo is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left Free Sailors' Haven. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
-            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
+            `At Puerto Cielo the old refuge has become a quiet, empty building. Samuel examines the shelves where medicines once stood.`
+            `A neighbour brings out the surviving patient records. "They took the woman who ran it away. I thought somebody ought to keep these."`
     on complete
         conversation
             set_flag "forgotten_grace_step_11_complete" true

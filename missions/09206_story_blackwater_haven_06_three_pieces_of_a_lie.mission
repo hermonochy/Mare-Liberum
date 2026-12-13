@@ -13,11 +13,11 @@ mission "Three Pieces of a Lie"
             `The former guard keeps the confiscated papers in a biscuit tin beneath his bed. He reads Cross's message twice before handing them over. Back aboard your ship, you spread the fragments on the chart table, weighing their corners with cups. The apparent coastline is wrong; the angles only make sense when you turn one fragment sideways. What you have been treating as a map of an island is a plan of a building.`
             `One small rectangle lies precisely where you remember the powder office standing. The discovery makes the long voyage back to the ruined harbour rather more inviting.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Compare the recovered papers with the chart.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "Three Pieces of a Lie"
     speaker visit "Narrator"
     on visit
         conversation
-            `You return to the deserted harbour at Blackwater Haven. No official comes to meet you and no bell is rung to mark your arrival. You make your way to the surviving office and secure a copy of the findings among the records left by the former inhabitants.`
-            `There is no one here to sign for the handover. The empty buildings are the only witnesses, but the account is now preserved in the place to which it belongs. You note the return in your journal before going back aboard.`
+            `The old battery at Blackwater looks different with the assembled chart in your hand. The marks correspond not to the coastline but to the spacing of the gun platforms.`
+            `You count the embrasures, find the ruined office and examine the ledger shelf. One of its boards sits slightly proud of the wall.`
     on complete
         conversation
             set_flag "blackwater_haven_step_6_complete" true

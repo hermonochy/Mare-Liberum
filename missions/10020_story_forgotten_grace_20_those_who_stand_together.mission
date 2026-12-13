@@ -13,11 +13,11 @@ mission "Those Who Stand Together"
             `The people gathering at Puerto Cielo bring an assortment of gifts: tools, blankets, coins wrapped in paper and offers of passage aboard their own vessels. Several have travelled considerable distances. A carpenter explains that Miriam once treated his father and that he would like to repay the debt in the only way he knows. Samuel begins recording the offers, but soon finds that the list is longer than expected.`
             `The magistrate's protection is still needed, and the assembled families agree to submit a joint petition rather than rely upon informal promises.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Carry the families' petition.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "Those Who Stand Together"
     speaker visit "Narrator"
     on visit
         conversation
-            `At Redoubt, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving Puerto Cielo. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
-            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
+            `At Redoubt the magistrate receives the petition alongside a list of families requiring protection. Samuel explains why they have gathered.`
+            `The magistrate studies the signatures. "These people have come a considerable distance to put their names to this. I shall hear them."`
     on complete
         conversation
             set_flag "forgotten_grace_step_20_complete" true

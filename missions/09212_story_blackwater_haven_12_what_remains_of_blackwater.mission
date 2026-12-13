@@ -10,14 +10,14 @@ mission "What Remains of Blackwater"
         expression (docked and docked_port == 'Port Royal' and mission("A Pirate's Choice") == "done")
     on offer
         conversation
-            `The old sailor boards with a bundle small enough to fit beneath his arm. During the crossing he spends much of his time watching the wake. He tells you about a cook who could make a meal from almost nothing, a gunner who wrote letters for men unable to read, and a boy who wanted to see snow. None of their names appears in the accounts you recovered. When Blackwater comes into view he asks to stand alone for a little while.`
-            `You slow the ship and give him the time he needs.`
+            `An old sailor approaches with a bundle small enough to fit beneath his arm. He asks whether you are sailing towards Blackwater. He tells you about a cook who could make a meal from almost nothing, a gunner who wrote letters for men unable to read, and a boy who wanted to see snow. None of their names appears in the accounts you recovered. He asks whether you would consider taking him there.`
+            `He waits for your answer, holding the bundle against his chest.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Take the old sailor back to Blackwater.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "What Remains of Blackwater"
     speaker visit "Narrator"
     on visit
         conversation
-            `You return to the deserted harbour at Blackwater Haven. No official comes to meet you and no bell is rung to mark your arrival. You make your way to the surviving office and secure a copy of the findings among the records left by the former inhabitants.`
-            `There is no one here to sign for the handover. The empty buildings are the only witnesses, but the account is now preserved in the place to which it belongs. You note the return in your journal before going back aboard.`
+            `The old sailor walks slowly among the ruined guns, stopping to examine a familiar carriage. "We used to sit here when the watch changed. Never thought I'd outlive the place."`
+            `He takes the marker from its wrapping. The sea is visible through a breach in the wall, just as it was when the battery still had a crew.`
     on complete
         conversation
             `The old sailor sets his marker beside the broken battery. For a moment he seems to listen for a voice that will never answer. The name Vane remains an open question.`

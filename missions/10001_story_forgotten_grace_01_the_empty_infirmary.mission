@@ -13,11 +13,11 @@ mission "The Empty Infirmary"
             `The infirmary is a long, low building with windows facing the sea. The beds have been stripped, but little wooden shelves beside them still bear the marks of cups and medicine bottles. A slate near the entrance records patients by name, without the usual columns for nationality or payment. You find a letter tucked into the frame, written by an apprentice who hoped that anyone returning to the building might contact him.`
             `The address is legible. The inscription above the door has weathered considerably better than the roof.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Examine the infirmary records.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Empty Infirmary"
     speaker visit "Narrator"
     on visit
         conversation
-            `The harbour at Free Sailors' Haven receives you without ceremony. You explain how the matter developed after you left Forgotten Grace, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
-            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of The Empty Infirmary is concluded for now.`
+            `At Free Sailors' Haven a young physician is finishing a consultation when you show him the letter. He recognises the handwriting immediately.`
+            `"I wrote that years ago. I had almost stopped expecting an answer." He clears a place for the slate beside his medical books.`
     on complete
         conversation
             set_flag "forgotten_grace_step_1_complete" true

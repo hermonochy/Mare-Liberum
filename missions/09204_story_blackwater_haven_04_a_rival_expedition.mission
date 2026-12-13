@@ -13,11 +13,11 @@ mission "A Rival Expedition"
             `Graves is waiting in the shade outside the records office, dressed rather better than most men who spend their lives at sea. He knows the name of your ship, the date you arrived at Tortuga and the name of the widow you visited. He presents these facts as evidence of his usefulness rather than an intrusion. "I make it my business to know what people are looking for.`
             `The difficulty is persuading them that finding it together is preferable to finding it separately." When the clerk calls you inside, Graves remains at the door, smiling as though you have already agreed to his proposal.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Speak to Graves and examine the prison records.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "A Rival Expedition"
     speaker visit "Narrator"
     on visit
         conversation
-            `At San Aurelio, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving Port Royal. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
-            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
+            `The gaoler at San Aurelio examines the warrant against the light. "Cross. Yes, we still have him. Rather a quiet fellow until somebody mentions Blackwater."`
+            `He leads you along a passage where the air smells of wet stone. Behind one of the doors a man rises slowly at the sound of your footsteps.`
     on complete
         conversation
             set_flag "blackwater_haven_step_4_complete" true

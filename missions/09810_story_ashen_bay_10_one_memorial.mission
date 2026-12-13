@@ -13,11 +13,11 @@ mission "One Memorial"
             `The finished slab is plain enough to disappoint anyone expecting an imperial monument. The names occupy nearly its entire surface. The two veterans examine it together, correcting the spelling of a family they both remember. When the stonecutter asks whether a flag should be carved above the inscription, neither man answers for a moment. Then they agree that the space should remain empty.`
             `You arrange to carry the stone back to the town, where the old memorials still face one another across the ruined square.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Carry the memorial to Ashen Bay.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,9 +26,9 @@ mission "One Memorial"
     speaker visit "Narrator"
     on visit
         conversation
-            `You return to the deserted harbour at Ashen Bay. No official comes to meet you and no bell is rung to mark your arrival. You make your way to the surviving office and secure a copy of the findings among the records left by the former inhabitants.`
-            `There is no one here to sign for the handover. The empty buildings are the only witnesses, but the account is now preserved in the place to which it belongs. You note the return in your journal before going back aboard.`
+            `At Ashen Bay the veterans carry the slab between the two older monuments. They pause to clear weeds from the ground before setting it down.`
+            `A woman approaches with flowers. She reads the names slowly, then asks whether she may leave them here. Both men step aside.`
     on complete
         conversation
-            `The veterans set the stone between the old monuments. Neither salutes. A woman places flowers beneath the names, and the two men quietly help her clear the weeds.`
+            `The veterans set the stone between the old monuments. Neither salutes. One man kneels to clear weeds from the base, while the other reads the names aloud. He stops halfway down. "I knew that family. The baker's children." His companion nods. "The little girl used to bring us water. Before the fighting started." A woman approaches with flowers and asks whether she may leave them here. Both men step aside. She finds a name near the bottom and touches it with two fingers. "My sister," she says. One veteran begins to offer an explanation, then stops. "I'm sorry," he says instead. She nods and lays the flowers down. The men help her clear the remaining weeds. When the work is finished, one looks towards the two old monuments. "I suppose they'll leave those standing." The other considers this. "Let them. People ought to see what we used to say about each other." They return to the harbour together, arguing over which of them ought to carry the tools.`
             set_flag "ashen_bay_step_10_complete" true

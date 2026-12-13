@@ -13,11 +13,11 @@ mission "A Debt Repaid"
             `The merchant remembers the infirmary with surprising clarity. As a boy he had been frightened of physicians, but Miriam let him hold the spoon while she prepared his medicine. His father later attempted to pay her and was told to help another patient instead. He has since become wealthy, though he admits that he seldom thinks about the people who made that possible.`
             `He asks his clerk to search the insurance records and offers to cover the cost of copying them. One passenger's address appears among the claims filed after the evacuation.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Ask the merchant what he remembers.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "A Debt Repaid"
     speaker visit "Narrator"
     on visit
         conversation
-            `At San Telmo, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving Port Royal. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
-            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
+            `The survivor at San Telmo receives Samuel with a cup of water and a chair. She remembers the evacuation, though some of the names have faded from memory.`
+            `"Miriam was the last person I saw on the quay. She kept counting the children until every one was aboard."`
     on complete
         conversation
             set_flag "forgotten_grace_step_4_complete" true

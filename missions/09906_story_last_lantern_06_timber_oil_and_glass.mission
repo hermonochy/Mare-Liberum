@@ -13,11 +13,11 @@ mission "Timber, Oil and Glass"
             `The supplier has laid out the materials in his yard: panes of glass wrapped in straw, barrels of oil and timber cut to the required lengths. Elizabeth checks the list with a practical eye, then asks who will carry the oil upstairs once the workers leave. The question changes the discussion. Restoring the lantern is one thing; ensuring that nobody must sacrifice their entire life to maintain it is another.`
             `Several survivors offer to organise a rota, and the supplier agrees to include a spare set of fittings in the shipment.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Discuss the materials for the lighthouse.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "Timber, Oil and Glass"
     speaker visit "Narrator"
     on visit
         conversation
-            `You return to the deserted harbour at Last Lantern. No official comes to meet you and no bell is rung to mark your arrival. You make your way to the surviving office and secure a copy of the findings among the records left by the former inhabitants.`
-            `There is no one here to sign for the handover. The empty buildings are the only witnesses, but the account is now preserved in the place to which it belongs. You note the return in your journal before going back aboard.`
+            `At Last Lantern the workers carry the new glass up the narrow staircase. Elizabeth opens the shutters and begins clearing her father's old workbench.`
+            `She finds a little tin of spare screws and laughs. "He never threw anything away. I used to complain about it."`
     on complete
         conversation
             set_flag "last_lantern_step_6_complete" true

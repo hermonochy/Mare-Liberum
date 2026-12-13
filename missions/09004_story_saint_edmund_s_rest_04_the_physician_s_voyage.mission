@@ -13,11 +13,11 @@ mission "The Physician's Voyage"
             `The shipping clerk at Port Azure is initially doubtful that any records from the old fever years have survived. After a lengthy search he returns with a ledger whose lower corner has been eaten by mice. The Providence appears halfway down a page of relief vessels.`
             `The brig was damaged in a storm and diverted to San Telmo. Among its passengers is a physician named Whitmore. The clerk sends for an elderly deckhand who served aboard her and now repairs nets near the quay.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Ask the sailor about the Providence.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Physician's Voyage"
     speaker visit "Narrator"
     on visit
         conversation
-            `The harbour at San Telmo receives you without ceremony. You explain how the matter developed after you left Port Azure, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
-            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of The Physician's Voyage is concluded for now.`
+            `The priest at San Telmo receives you in a room crowded with chairs of different heights. He listens to the account of the Providence without interrupting. At the mention of the doctor's crooked-fingered patient, he smiles.`
+            `"That sounds very much like our physician. He used to complain that sailors expected him to mend their hands without ever persuading them to stop using them. What did you say his daughter's name was?"`
     on complete
         conversation
             set_flag "saint_edmund_s_rest_step_4_complete" true

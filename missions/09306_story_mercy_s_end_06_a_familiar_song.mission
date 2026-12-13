@@ -13,11 +13,11 @@ mission "A Familiar Song"
             `The tune comes from a courtyard where sheets are being hung to dry. Abigail stops so abruptly that you nearly walk into her. She finishes the line under her breath. The washerwoman looks up, and for a moment the two simply stare at each other. They remember the same meeting house, the same woman who always sang too loudly and the same cracked bell. When Abigail asks about Hannah, the woman sits down on an overturned bucket.`
             `She cannot promise that the child she remembers was her sister, but she recalls the estate agent who took charge of the group.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Ask the woman whether she remembers Hannah.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "A Familiar Song"
     speaker visit "Narrator"
     on visit
         conversation
-            `At Tortuga, you make the promised delivery. You explain what was found during the passage from Port Royal, setting out the evidence in the order in which it came to light. The details are checked against the local record rather than accepted on a sailor’s word alone.`
-            `The handover is acknowledged and a copy is kept in the harbour book. Whatever doubts remain about A Familiar Song, the part entrusted to you has reached those who can judge it. You make a final note before leaving the quay.`
+            `The estate agent at Tortuga keeps his accounts in a handsome room overlooking the harbour. He is courteous until Abigail mentions the children from Mercy's End.`
+            `"You must understand, madam, that these arrangements were commercial in nature." Abigail puts both hands on the desk. "My sister was eight. Explain her account to me."`
     on complete
         conversation
             set_flag "mercy_s_end_step_6_complete" true

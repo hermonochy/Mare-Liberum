@@ -7,17 +7,17 @@ mission "The Woman Who Remembered"
     reward 0
     speaker "Narrator"
     to offer
-        expression (docked and docked_port == 'Port Royal' and mission('A Silent Congregation') == "done" and flag("edmund_encounter_ready") == true)
+        expression (docked and docked_port == 'Port Royal' and mission('A Silent Congregation') == "done")
     on offer
         conversation
-            `You have scarcely touched your supper when a woman at the neighbouring table asks whether she may look at the book beside your plate. She is perhaps forty, with greying hair and the reddened fingertips of someone accustomed to sewing. You explain where you found it. She pulls out a chair without quite seeming to realise what she is doing.`
+            `You have scarcely touched your supper when a woman at the neighbouring table asks whether she may look at the book beside your plate. She is perhaps forty-two, with greying hair and the reddened fingertips of someone accustomed to sewing. You explain where you found it. She pulls out a chair without quite seeming to realise what she is doing.`
             `She turns the pages slowly until she reaches the little sailing boat. For a moment she smiles. "Oh, Thomas. You always wanted another mast." She looks up at you. "Forgive me. I drew that for my brother. Father let me put it there because Thomas had been so frightened of being buried without anything of his own."`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Ask Eleanor what she remembers of the evacuation.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -31,8 +31,8 @@ mission "The Woman Who Remembered"
     speaker visit "Narrator"
     on visit
         conversation
-            `The quay at Saint Edmund's Rest is as quiet as when you last saw it. You go to the old office, where the roof still holds, and place the record of the voyage beside the papers that survived the settlement’s abandonment.`
-            `No harbourmaster appears and no one claims the work as their own. You enter the result in your journal so that what was learned cannot disappear into the same silence that emptied the port.`
+            `The kitchen floor of the Whitmore house has buckled where rain came through the roof. Beside the stove, a row of little iron nails still marks the edge of a board. You kneel to examine it, remembering Eleanor's surprisingly precise directions. She has not forgotten the arrangement of this room in twenty-five years.`
+            `There is something blue beneath the timber. You brush away the dirt carefully; the lid is fragile, and whatever lies inside has waited long enough to deserve a little patience.`
     on complete
         conversation
             set_flag "saint_edmund_s_rest_step_2_complete" true

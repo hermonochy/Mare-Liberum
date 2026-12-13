@@ -13,11 +13,11 @@ mission "The Last Voyage of the Revenant"
             `The shelf resists until you remove its lowest board. Behind it is a cavity barely wide enough for a rolled document. The manifest smells of mildew, and the ink has spread where rain entered the wall. You dry it carefully in the shade. The list of chests is followed by a remarkably ordinary inventory of salt pork and water casks. Whoever prepared the voyage expected to be away for some time.`
             `The later receipt is on better paper, with a different fold. Its presence here is more troubling than the old manifest itself: somebody apparently returned to this hiding place years after Blackwater fell.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Search the compartment behind the shelf.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -27,8 +27,8 @@ mission "The Last Voyage of the Revenant"
     speaker visit "Narrator"
     on visit
         conversation
-            `The port at Gallows Key is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left Blackwater Haven. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
-            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
+            `A fisherman at Gallows Key has used a broad piece of salvaged timber as a bench. When you ask about the Revenant, he turns it over with considerable effort.`
+            `Beneath the weathered surface, several painted letters remain. "My father brought that home," he says. "There was a great deal more than wood washed up that year."`
     on complete
         conversation
             set_flag "blackwater_haven_step_7_complete" true

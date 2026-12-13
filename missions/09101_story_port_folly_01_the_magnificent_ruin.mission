@@ -14,11 +14,11 @@ mission "The Magnificent Ruin"
             `The mansion is approached by a flight of marble steps which terminate in a rather muddy puddle. Someone has gone to the trouble of carving dolphins into the balustrade, though the nearest thing to a dolphin in the harbour is a stranded fishing boat. Inside, the ballroom floor has buckled.`
             `A painted ceiling depicts Commerce presenting a laurel wreath to Wisdom; judging by the correspondence scattered beneath it, the two were never introduced to the proprietor. You spend an afternoon sorting the papers into piles, separating the accounts from invitations to balls that never took place.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Examine the papers in the governor's office.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation

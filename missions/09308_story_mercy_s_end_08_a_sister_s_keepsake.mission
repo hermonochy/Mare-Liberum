@@ -13,11 +13,11 @@ mission "A Sister's Keepsake"
             `The woman waits until the others have finished speaking before approaching Abigail. She opens a small cloth purse and tips a necklace into her palm. The blue bead is chipped on one side. Abigail recognises it immediately; she remembers helping Hannah thread it onto a piece of string. She asks the woman to repeat everything she remembers, even the details that seem unimportant.`
             `The woman recalls a child refusing to let go of a smaller boy's hand when the prisoners were separated. It is the first account Abigail has heard in years that sounds unmistakably like her sister.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Ask about the necklace.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "A Sister's Keepsake"
     speaker visit "Narrator"
     on visit
         conversation
-            `At Port de Lune, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving San Aurelio. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
-            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
+            `The retired officer at Port de Lune recognises the blue bead before Abigail finishes explaining it. He puts down his cup.`
+            `"I remember the girl. She wouldn't let go of the little boy's hand." Abigail draws her chair closer. "Then please tell me everything you remember."`
     on complete
         conversation
             set_flag "mercy_s_end_step_8_complete" true

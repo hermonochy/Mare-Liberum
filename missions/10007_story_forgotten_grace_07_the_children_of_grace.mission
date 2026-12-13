@@ -13,11 +13,11 @@ mission "The Children of Grace"
             `The former patients have grown into people with very different lives. One works at the harbour, another keeps a small shop, and a third has children of her own. They remember Miriam's grey cloak and the songs she sang when the younger passengers were frightened. One woman has preserved a letter entrusted to her family during the voyage. While you examine it, Samuel notices a sick child nearby and stops to speak to the mother.`
             `He is reluctant to leave until somebody has attended to the child, despite warnings about the local rules governing medical practice.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Speak to the former patients.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Children of Grace"
     speaker visit "Narrator"
     on visit
         conversation
-            `The port at Port Royal is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left San Aurelio. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
-            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
+            `At Port Royal Samuel notices a sick child before you reach the physician's office. He stops to ask the mother what has happened.`
+            `A local official approaches while Samuel is examining the child. "Have you authority to practise here, sir?" Samuel looks up, his hand still resting on the child's wrist.`
     on complete
         conversation
             set_flag "forgotten_grace_step_7_complete" true

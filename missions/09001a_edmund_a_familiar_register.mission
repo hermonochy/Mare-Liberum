@@ -1,7 +1,0 @@
-mission "A Familiar Register"
-    category "event"
-    event docked and docked_port == 'Port Royal' and mission('A Silent Congregation') == 'done' and random < 65
-    event_delay 0 0
-    event_pause_while_docked false
-    event_action set_flag "edmund_encounter_ready" true
-    event_max_triggers 1

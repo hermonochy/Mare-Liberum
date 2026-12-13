@@ -13,11 +13,11 @@ mission "The Storm Returns"
             `The wind rises while the workers are fitting the glass. Rain drives through the remaining gaps and a sailor on the shore points towards a vessel struggling beyond the rocks. Elizabeth climbs the stairs carrying a lantern, calling for the final pane to be secured. For a while the flame refuses to catch. Then it steadies, and the light spreads across the water. The distant vessel changes course.`
             `Nobody in the tower speaks until it has cleared the dangerous stretch of coast. Elizabeth rests her hand on the railing her father once climbed every night.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Help finish the restoration.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Storm Returns"
     speaker visit "Narrator"
     on visit
         conversation
-            `The port at Mermaid's Rest is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left Last Lantern. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
-            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
+            `At Mermaid's Rest the next volunteer keeper waits beside a pile of provisions. He has brought a kettle, a blanket and several books.`
+            `Elizabeth checks the supplies herself. "If the weather turns, you send word. We are not leaving anybody up there alone for months again."`
     on complete
         conversation
             set_flag "last_lantern_step_7_complete" true

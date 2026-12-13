@@ -13,11 +13,11 @@ mission "The Merchant's Daughter"
             `Clara chooses a table from which she can see both entrances to the inn. She has brought a packet of her father's letters, tied with a ribbon that has been untied and retied many times. When you show her the contracts she does not deny his signature. Instead she lays them in date order and points out a sudden change in the correspondence. His later letters become evasive, then openly fearful.`
             `"I am not asking you to tell me he was innocent," she says. "I am asking you to help me find out what he did after he realised he wasn't."`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Hear Clara's account.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Merchant's Daughter"
     speaker visit "Narrator"
     on visit
         conversation
-            `At San Aurelio, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving St Anne's Exchange. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
-            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
+            `The physician at San Aurelio receives Clara's letter without acknowledging the name on its envelope. He reads it, closes the shutters and asks whether anyone followed you.`
+            `Clara looks at him. "Please. I have spent years being told that my father was a criminal. I would like to know what he actually did."`
     on complete
         conversation
             set_flag "hollow_harbour_step_8_complete" true

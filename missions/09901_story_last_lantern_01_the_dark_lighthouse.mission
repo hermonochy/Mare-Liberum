@@ -13,11 +13,11 @@ mission "The Dark Lighthouse"
             `The lighthouse stands above a narrow stretch of coast where waves break against dark rocks. Its door is swollen with damp, and the stairs wind upwards through a tower that smells of old oil. The keeper's room contains a narrow bed, a chair and a table positioned to catch the afternoon light. His journal records ordinary tasks with extraordinary regularity: cleaning glass, trimming wicks, carrying fuel upstairs.`
             `As the entries progress, references to visiting ships become less frequent. The work continues nevertheless. A letter addressed to his daughter lies folded beneath a cup.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Examine the keeper's journal.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Dark Lighthouse"
     speaker visit "Narrator"
     on visit
         conversation
-            `The harbour at Mermaid's Rest receives you without ceremony. You explain how the matter developed after you left Last Lantern, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
-            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of The Dark Lighthouse is concluded for now.`
+            `Elizabeth Reed at Mermaid's Rest recognises the folded letter before you introduce yourself. She takes it carefully, as though the paper might come apart in her hands.`
+            `"Where did you find this?" She looks towards the harbour. "Have you been to the lighthouse?"`
     on complete
         conversation
             set_flag "last_lantern_step_1_complete" true

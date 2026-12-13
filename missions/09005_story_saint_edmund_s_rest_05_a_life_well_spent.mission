@@ -13,11 +13,11 @@ mission "A Life Well Spent"
             `The priest at San Telmo receives you in a courtyard where several children are attempting to persuade a rather elderly dog to chase a stick. When you mention Whitmore, he puts aside the basket he has been repairing.`
             `"The English doctor? He stayed with us for nearly a year. We had a dreadful shortage of medicines, and he seemed able to make a little go a very long way. He went on to San Aurelio when they asked for a physician of their own."`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Show the priest the things from Eleanor's house.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "A Life Well Spent"
     speaker visit "Narrator"
     on visit
         conversation
-            `At San Aurelio, you make the promised delivery. You explain what was found during the passage from San Telmo, setting out the evidence in the order in which it came to light. The details are checked against the local record rather than accepted on a sailor’s word alone.`
-            `The handover is acknowledged and a copy is kept in the harbour book. Whatever doubts remain about A Life Well Spent, the part entrusted to you has reached those who can judge it. You make a final note before leaving the quay.`
+            `The coastal chapel is scarcely larger than a prosperous merchant's kitchen. Its caretaker is sweeping the threshold when you mention Whitmore. She sets the broom against the wall.`
+            `"We have been waiting for someone to ask about him. Come inside, Captain. There are things I would rather not bring out into the wind."`
     on complete
         conversation
             set_flag "saint_edmund_s_rest_step_5_complete" true

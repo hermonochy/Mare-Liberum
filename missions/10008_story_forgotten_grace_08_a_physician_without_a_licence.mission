@@ -13,11 +13,11 @@ mission "A Physician Without a Licence"
             `The licensing official speaks as though Samuel has committed an offence against the entire medical profession. Samuel asks which licensed practitioner was available when the child needed help. The official replies that this is not the question before him. You are permitted to speak with Samuel briefly before the petition is prepared.`
             `He is more worried about whether the child has received further treatment than about his own detention. He asks you to seek a lawful review, explaining that threatening the guards would only make matters worse for the patients he hopes to serve.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Carry Samuel's petition.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "A Physician Without a Licence"
     speaker visit "Narrator"
     on visit
         conversation
-            `At Redoubt, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving Port Royal. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
-            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
+            `The magistrate at Redoubt reads the petition and asks whether Samuel received payment for the treatment.`
+            `When told that he did not, the magistrate calls for the licensing order. "Let us establish what offence has actually been committed."`
     on complete
         conversation
             set_flag "forgotten_grace_step_8_complete" true

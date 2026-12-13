@@ -13,11 +13,11 @@ mission "The Worthless Cave"
             `The entrance is hidden behind a slope of loose stone. Inside, the air is cool and the sound of the sea fades to a distant murmur. Your lantern illuminates small crystals embedded in the walls, some clear and others coloured by impurities. A sailor declares that they must be diamonds; another asks whether diamonds are usually found in such inconvenient places.`
             `You collect several loose fragments from the floor and wrap them separately. Their value is uncertain, but the surveyor's curiosity appears to have been better founded than the original investors' enthusiasm.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Examine the crystals.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Worthless Cave"
     speaker visit "Narrator"
     on visit
         conversation
-            `At Port de Lune, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving Golden Promise. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
-            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
+            `The lapidary at Port de Lune examines a sample beneath a lens. He turns it several times, then asks where you found it.`
+            `"No, it isn't gold. I suspect that may be the best thing about it." He fetches a second lens and begins examining the remaining stones.`
     on complete
         conversation
             set_flag "golden_promise_step_3_complete" true

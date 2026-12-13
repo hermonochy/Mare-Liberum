@@ -13,11 +13,11 @@ mission "Supper for the Missing"
             `The silence is peculiar even for an abandoned harbour. The boats have not been hauled ashore, and a shutter bangs against a house whose door stands open. Inside, six places have been laid at a table. A small chair has been pulled away as if its occupant rose in a hurry. You examine the hearth, the cupboards and the yard behind the house. Nothing suggests a battle.`
             `The inhabitants appear to have left together, taking very little with them. A delivery receipt pinned beside the kitchen shelf provides the first ordinary, comprehensible clue in a rather extraordinary scene.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Search the house for clues.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "Supper for the Missing"
     speaker visit "Narrator"
     on visit
         conversation
-            `The harbour at Port Royal receives you without ceremony. You explain how the matter developed after you left Hollow Harbour, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
-            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of Supper for the Missing is concluded for now.`
+            `The supplier at Port Royal recognises the seal on the receipt. "Hollow Harbour. We used to send them flour every fortnight." He searches a cupboard behind his counter.`
+            `"The harbourmaster left something with me shortly before the last delivery. I never knew what to make of it."`
     on complete
         conversation
             set_flag "hollow_harbour_step_1_complete" true

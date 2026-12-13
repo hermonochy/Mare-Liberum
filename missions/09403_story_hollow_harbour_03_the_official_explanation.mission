@@ -13,11 +13,11 @@ mission "The Official Explanation"
             `The customs officer offers you a chair but remains standing himself. His explanation sounds rehearsed: the inhabitants were relocated for their own protection, the matter was properly authorised, and no further inquiry is necessary. When you ask where they were taken, he begins discussing the inadequacies of old record keeping.`
             `The register he finally produces contains entries for several neighbouring settlements but none for Hollow Harbour. You point out the omission. He closes the book and says that a fisherman was questioned at the time, apparently relieved to have found somebody else for you to trouble.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Ask to see the evacuation records.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Official Explanation"
     speaker visit "Narrator"
     on visit
         conversation
-            `The port at Bellweather Cay is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left Mariner's Rest. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
-            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
+            `The fisherman at Bellweather Cay is repairing a net when you approach. He listens to the officer's explanation and gives a short laugh.`
+            `"Orderly, was it? Then perhaps somebody ought to explain why they were ringing the bells like that. Sit down, Captain."`
     on complete
         conversation
             set_flag "hollow_harbour_step_3_complete" true

@@ -13,21 +13,21 @@ mission "The Harbour of Refuge"
             `The refuge is a collection of modest houses around a vegetable garden. Children run between the buildings carrying a bucket that is much too heavy for them. A woman on a bench calls after them to mind the steps. Abigail stops at the gate. She has rehearsed what she might say throughout the voyage, but none of it survives the sight of her sister.`
             `Hannah looks older than the girl in the journal; there is a scar on her wrist and a streak of grey in her hair. Yet when she smiles at one of the children, Abigail recognises her before anyone speaks.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Accompany Abigail into the refuge.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
-            `At the refuge a woman is mending a child's shirt. Abigail says her sister's name once. The needle falls. Hannah stares, then reaches for the blue bead.`
+            `At the gate Abigail calls her sister's name. The woman on the bench looks up. Her needle falls into her lap. "Who told you that name?" Abigail holds out the blue bead. "You broke it on the kitchen step. You cried because you thought Mother would be cross." Hannah stares at her. "Abby?" She stands so quickly that the shirt slides onto the ground. Abigail takes a step towards her, then another, and the two women meet in the middle of the path. A child retrieves the fallen shirt and watches them in bewilderment. "I went back for you," Abigail manages at last. "I went back to the house. There was nobody there." Hannah grips her sister's shoulders. "I thought you were on the boat with Father." Neither seems able to finish a sentence. Eventually Hannah leads Abigail to the bench and calls to the children to fetch another cup. "Sit down. Let me look at you properly."`
             `The sisters ask to visit Mercy's End together. Hannah has not seen the old house since the attack.`
     speaker visit "Narrator"
     on visit
         conversation
-            `You return to the deserted harbour at Mercy's End. No official comes to meet you and no bell is rung to mark your arrival. You make your way to the surviving office and secure a copy of the findings among the records left by the former inhabitants.`
-            `There is no one here to sign for the handover. The empty buildings are the only witnesses, but the account is now preserved in the place to which it belongs. You note the return in your journal before going back aboard.`
+            `The sisters walk through Mercy's End together, arguing gently over where their neighbours' houses once stood. Hannah remembers a fig tree; Abigail insists it was a little farther uphill.`
+            `At the remains of their own home, Hannah takes the blue bead from her pocket. "I thought I would never see this place again." Abigail slips an arm around her shoulders.`
     on complete
         conversation
             set_flag "mercy_s_end_step_10_complete" true

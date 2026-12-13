@@ -13,11 +13,11 @@ mission "The First Survivor"
             `The survivor walks with a stick and insists upon bringing chairs outside before telling her story. She remembers being carried to the quay while Miriam counted the passengers. Several healthier people offered to surrender their places, but Miriam refused to leave anyone behind unnecessarily. The last thing the survivor saw was the sister standing beside the water, checking the remaining names.`
             `She later heard that a damaged vessel reached Puerto Cielo. Her recollection is imperfect, but she remembers the fisherman who helped the passengers ashore because he gave her his own coat.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Listen to the survivor's account.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The First Survivor"
     speaker visit "Narrator"
     on visit
         conversation
-            `The harbour at Puerto Cielo receives you without ceremony. You explain how the matter developed after you left San Telmo, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
-            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of The First Survivor is concluded for now.`
+            `The fisherman at Puerto Cielo has kept a receipt from the damaged vessel's repairs. He remembers unloading passengers before attending to the hull.`
+            `Samuel asks whether a woman in grey was among them. The fisherman searches the list rather than trusting his memory.`
     on complete
         conversation
             set_flag "forgotten_grace_step_5_complete" true

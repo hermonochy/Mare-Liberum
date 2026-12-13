@@ -13,11 +13,11 @@ mission "Beneath the Floorboards"
             `Eleanor's directions lead you to a house with a crooked chimney and a fig tree growing through the garden wall. The kitchen roof has fallen in, but the iron stove remains where she described it. You clear away broken tiles and find a loose board beside its feet.`
             `The box beneath it is blue only where the paint has been protected from the damp. Inside, wrapped in a piece of linen, lies a silver pendant, a child's drawing and a folded letter. The drawing shows four people standing beside a ship. Someone has written their names above their heads.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Lift the board beside the stove.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "Beneath the Floorboards"
     speaker visit "Narrator"
     on visit
         conversation
-            `At Port Azure, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving Saint Edmund's Rest. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
-            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
+            `At Port Azure the shipping clerk brings out a volume so heavy that he clears his entire desk to open it. "Providence? There were three vessels of that name. What year did you say?" He runs a finger down the entries, stopping at the relief voyages.`
+            `He taps a line of faded ink. "Here she is. There may still be someone who remembers her crew. Let me ask around before you go chasing another ship."`
     on complete
         conversation
             set_flag "saint_edmund_s_rest_step_3_complete" true

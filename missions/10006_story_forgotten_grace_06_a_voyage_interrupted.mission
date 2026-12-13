@@ -13,11 +13,11 @@ mission "A Voyage Interrupted"
             `The fisherman keeps his old repair receipts in a drawer alongside hooks and lengths of line. He recalls the evacuation vessel arriving with a damaged mast and more passengers than it could comfortably carry. His family helped feed them while arrangements were made for another ship. Samuel studies the transfer list and finds his childhood name, written in a hand he knows.`
             `He remembers very little of the voyage itself, only a woman telling him that the noise of the waves was nothing to fear. The record suggests that she was still with him at this point.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Examine the passenger list.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "A Voyage Interrupted"
     speaker visit "Narrator"
     on visit
         conversation
-            `At San Aurelio, you make the promised delivery. You explain what was found during the passage from Puerto Cielo, setting out the evidence in the order in which it came to light. The details are checked against the local record rather than accepted on a sailor’s word alone.`
-            `The handover is acknowledged and a copy is kept in the harbour book. Whatever doubts remain about A Voyage Interrupted, the part entrusted to you has reached those who can judge it. You make a final note before leaving the quay.`
+            `At San Aurelio the former passengers gather around the list. One recognises Samuel's childhood name and laughs at how small he must have been.`
+            `Another brings a folded letter. "I kept this because I thought somebody might need to know where we went next."`
     on complete
         conversation
             set_flag "forgotten_grace_step_6_complete" true

@@ -13,11 +13,11 @@ mission "A History Worth Remembering"
             `The statements are compared with the original orders, the dispatches and the surviving accounts of the inhabitants. No single document explains everything, but together they establish a history considerably less flattering to either army than its official memorial. The families who attend the reading ask for something simpler than a new monument to victory.`
             `They want the names of the people who died, including those whose allegiance was never recorded. A stonecutter offers to prepare the inscription without charging for the additional names.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Arrange for the memorial to be made.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "A History Worth Remembering"
     speaker visit "Narrator"
     on visit
         conversation
-            `The port at Port Royal is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left San Telmo. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
-            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
+            `The stonecutter at Port Royal reads the proposed inscription and asks where the flags should go.`
+            `The veterans shake their heads. "No flags. Just the names." He takes a fresh sheet and begins drawing the lettering again.`
     on complete
         conversation
             set_flag "ashen_bay_step_9_complete" true

@@ -13,11 +13,11 @@ mission "Brothers in the Ruins"
             `The veterans sit at opposite ends of the table and immediately disagree about the war. One insists that his regiment never fired upon civilians; the other replies that his own officers made exactly the same claim. As their recollections become more specific, the argument slows. A child in a yellow coat, a broken cart and a man waiting at the quay appear in both accounts. They look at one another with dawning recognition.`
             `Neither apologises immediately. Instead one asks the other whether the child survived, and listens closely to the answer.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Hear both veterans' accounts.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "Brothers in the Ruins"
     speaker visit "Narrator"
     on visit
         conversation
-            `At St Anne's Exchange, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving King's Sounding. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
-            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
+            `At St Anne's Exchange the two veterans sit on opposite sides of a table. The clerk asks them to describe the rescue separately.`
+            `Halfway through the first account, the other man interrupts, not to contradict him but to supply the name of the street. They look at one another in surprise.`
     on complete
         conversation
             set_flag "ashen_bay_step_6_complete" true

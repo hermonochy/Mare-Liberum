@@ -13,11 +13,11 @@ mission "The Orders"
             `The clerk lays two copies of the order side by side. They are almost identical until you reach a sentence warning that civilian houses adjoin the stores. It is absent from the later copy. He explains that the amended version was circulated after the fire, when questions began to be asked. He has kept the original at considerable personal risk.`
             `Before you leave, he insists that you examine a letter from the opposing army as well. He does not want his evidence used merely to replace one convenient story with another.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Examine the original orders.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Orders"
     speaker visit "Narrator"
     on visit
         conversation
-            `At Puerto Cielo, you make the promised delivery. You explain what was found during the passage from Port Royal, setting out the evidence in the order in which it came to light. The details are checked against the local record rather than accepted on a sailor’s word alone.`
-            `The handover is acknowledged and a copy is kept in the harbour book. Whatever doubts remain about The Orders, the part entrusted to you has reached those who can judge it. You make a final note before leaving the quay.`
+            `At Puerto Cielo the officer's letter is kept among family correspondence. Its owner unfolds it carefully, explaining that it was never intended for publication.`
+            `The request for a ceasefire is written in hurried ink. The refusal beneath it occupies scarcely a line.`
     on complete
         conversation
             set_flag "ashen_bay_step_4_complete" true

@@ -13,11 +13,11 @@ mission "The Unwanted Witnesses"
             `The printer has received a notice questioning the legality of his business. He shows it to you beside the proofs of the veterans' statements. The threats are indirect but unmistakable. The men agree to travel to a neutral harbour where their testimony can be recorded without the immediate interference of either army. As they prepare to leave, one complains that the other has packed too little clothing.`
             `A spare coat is produced, accompanied by a gruff remark about the foolishness of catching a chill at their age.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Escort the witnesses to San Telmo.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Unwanted Witnesses"
     speaker visit "Narrator"
     on visit
         conversation
-            `At San Telmo, you make the promised delivery. You explain what was found during the passage from Port de Lune, setting out the evidence in the order in which it came to light. The details are checked against the local record rather than accepted on a sailor’s word alone.`
-            `The handover is acknowledged and a copy is kept in the harbour book. Whatever doubts remain about The Unwanted Witnesses, the part entrusted to you has reached those who can judge it. You make a final note before leaving the quay.`
+            `At San Telmo the witnesses are shown into a quiet room. One veteran helps the other remove his coat before the clerk begins taking their statements.`
+            `"You always did complain about the cold," he mutters. The other smiles. "And you always did talk too much."`
     on complete
         conversation
             set_flag "ashen_bay_step_8_complete" true

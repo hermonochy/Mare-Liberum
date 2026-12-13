@@ -13,11 +13,11 @@ mission "The Ship That Survived"
             `The captain of the Lark remembers the storm immediately. His vessel had lost part of its rigging and the crew could no longer establish their position with confidence. He describes a light appearing through the rain just as the sound of breakers became audible. The crew changed course and reached safer water. He had intended to thank the keeper but never learned his name.`
             `When you explain what happened to the lighthouse, he fetches his old passenger list and begins marking the names of people he believes can still be found.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Ask the captain about the Lark.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Ship That Survived"
     speaker visit "Narrator"
     on visit
         conversation
-            `At Port Royal, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving Redoubt. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
-            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
+            `At Port Royal the family receives you in a small room crowded with children's belongings. The former passenger listens to the story of Nathaniel Reed.`
+            `She calls her youngest child from the adjoining room. "Come here a moment. There is someone I should like you to meet."`
     on complete
         conversation
             set_flag "last_lantern_step_4_complete" true

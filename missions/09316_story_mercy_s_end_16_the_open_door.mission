@@ -13,11 +13,11 @@ mission "The Open Door"
             `The volunteers bring tools, sacks of seed and bundles of roofing timber. Among the cargo is a carefully wrapped copy of the old inscription. Abigail has spent several evenings tracing the surviving letters, filling the missing ones from memory. During the crossing the sisters talk about the garden they once tended and the neighbour who taught them to bake. They disagree cheerfully about the location of a plum tree.`
             `For the first time since you met them, their memories of the settlement seem to belong to their childhood rather than solely to its destruction.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Carry the volunteers to Mercy's End.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Open Door"
     speaker visit "Narrator"
     on visit
         conversation
-            `You return to the deserted harbour at Mercy's End. No official comes to meet you and no bell is rung to mark your arrival. You make your way to the surviving office and secure a copy of the findings among the records left by the former inhabitants.`
-            `There is no one here to sign for the handover. The empty buildings are the only witnesses, but the account is now preserved in the place to which it belongs. You note the return in your journal before going back aboard.`
+            `At Mercy's End the volunteers begin clearing the path to the first house. Hannah carries a bucket while Abigail unwraps the copy of the inscription.`
+            `A passing sailor stops to ask whether the harbour is inhabited again. Hannah looks at the unfinished doorway. "Not quite yet. But you're welcome to come ashore."`
     on complete
         conversation
             `Hannah hangs the copied inscription above the first repaired doorway. A stranger arrives asking for water. Abigail goes to fetch a cup before anyone asks his name.`

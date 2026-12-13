@@ -13,11 +13,11 @@ mission "The Sailor Who Heard the Bells"
             `The fisherman is repairing a net beside his boat when you arrive. He remembers the night because the weather was unusually fine and he had intended to remain at sea until morning. The bells began while he was hauling in his lines. At first he assumed there was a fire, but the town remained dark. Then boats began moving out of the harbour, one after another, without the usual calls between crews.`
             `He describes a larger vessel lying beyond them and draws its merchant emblem in the sand. The memory has troubled him for years.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Listen to the fisherman's account.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Sailor Who Heard the Bells"
     speaker visit "Narrator"
     on visit
         conversation
-            `At Port Azure, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving Bellweather Cay. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
-            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
+            `The shipping clerk at Port Azure finds the merchant house's manifests. He is initially pleased to demonstrate the neatness of his records.`
+            `Then you ask him why a consignment has a head count but no weight. He turns the page back and examines the entry more closely.`
     on complete
         conversation
             set_flag "hollow_harbour_step_4_complete" true

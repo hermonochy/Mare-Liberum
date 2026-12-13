@@ -13,11 +13,11 @@ mission "Names Without Graves"
             `The clerk's office is crowded with bundles tied in faded ribbon. He finds the relevant volume after a long search and runs his finger down the binding. Where a page should be there is a narrow strip of paper, neatly cut close to the spine. He looks towards the open door before speaking. "It wasn't the rats.`
             `They generally leave more of a mess." He remembers a quartermaster who made copies of everything, partly out of habit and partly because he distrusted his superiors. He writes an address on the back of a discarded receipt and asks you to put the volume away yourself.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Examine the transport manifest.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "Names Without Graves"
     speaker visit "Narrator"
     on visit
         conversation
-            `The port at Port de Lune is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left San Telmo. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
-            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
+            `The retired quartermaster at Port de Lune invites you inside only after reading the name on your note. His children are eating at the table, so he takes you into the yard.`
+            `"I wondered when somebody would ask about those lists. I hoped it would be after I was dead, if you want the truth."`
     on complete
         conversation
             set_flag "mercy_s_end_step_3_complete" true

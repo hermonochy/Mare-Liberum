@@ -13,11 +13,11 @@ mission "The Witnesses"
             `The witnesses arrive separately, some carrying bundles of clothes as though they expect never to return. One man has written his statement three times because he fears forgetting a name under questioning. Hannah helps an older woman read through hers, correcting a date without changing the woman's account. You arrange places aboard the ship and explain where the hearing will take place.`
             `The youngest children are to remain with friends; their parents spend a long time saying goodbye, although the voyage is not expected to be long.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Escort the witnesses to the hearing.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Witnesses"
     speaker visit "Narrator"
     on visit
         conversation
-            `At San Aurelio, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving Port de Lune. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
-            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
+            `The witnesses arrive at San Aurelio carrying bundles of papers and a few personal belongings. One woman asks whether she will have to speak in front of the governor.`
+            `Hannah tells her that they will wait together. "You needn't remember every date. Just tell them what happened to you."`
     on complete
         conversation
             set_flag "mercy_s_end_step_12_complete" true

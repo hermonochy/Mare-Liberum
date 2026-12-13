@@ -13,21 +13,21 @@ mission "The House Above the Sea"
             `The house overlooks a little garden where several children are arguing over an apple. A woman in grey sits beneath the veranda, peeling another with a small knife. Samuel stops so suddenly that you nearly collide with him. He has imagined this meeting for years, yet cannot seem to find anything to say. Miriam looks up, studies his face and sets the knife aside. Her recognition is immediate.`
             `He kneels beside her chair, and for a little while neither of them seems to remember that anyone else is present.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Accompany Samuel to the house.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
-            `A woman in grey is peeling an apple for a child. Samuel stops at the doorway. She looks up. "Samuel? My goodness. Look how tall you have grown."`
+            `Samuel stops at the doorway. The woman in grey looks up from her apple. "If you've come about the roof, I'm afraid the rain has already found the hole." Samuel tries to speak. "Sister Miriam?" She studies him, and the knife comes to rest on the plate. "Samuel? My goodness. Look how tall you have grown." He kneels beside her chair. "I looked everywhere. I thought they had taken you away for good." Miriam puts a hand against his cheek. "Let me see you. Have you been eating properly?" He laughs in spite of himself. "I'm a physician now." "That is not an answer to my question." A child beside her asks whether the visitor is ill. "No, dear. He is an old friend." Samuel takes her hand and tells her about the years of searching, the people who remembered her, and the patients he has treated. She listens until he begins apologising for not finding her sooner. "Samuel, you were a child. You were supposed to grow up, not spend your life looking for me." He shakes his head. "I did grow up. I just wanted you to know." Miriam draws him closer. For a while the children quietly finish their apples.`
             `Miriam asks to visit the merchant who has supported her household at St Anne's Exchange. Samuel is reluctant to let her out of his sight.`
     speaker visit "Narrator"
     on visit
         conversation
-            `The harbour at St Anne's Exchange receives you without ceremony. You explain how the matter developed after you left Free Sailors' Haven, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
-            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of The House Above the Sea is concluded for now.`
+            `At St Anne's Exchange the merchant welcomes Miriam with a mixture of delight and embarrassment. He has prepared a chair for her, which she immediately offers to someone older.`
+            `Samuel watches her settle into the conversation as though the intervening years had been no more than an inconvenient voyage.`
     on complete
         conversation
             set_flag "forgotten_grace_step_17_complete" true

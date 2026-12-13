@@ -13,11 +13,11 @@ mission "A Reckoning"
             `The hearing is held in a room overlooking the harbour. The governor's representative speaks first, confidently describing an operation against smugglers. Then the clerk reads the dates from the original contracts. A witness describes the food offered to the visiting sailors, and another identifies the transport upon which her family was taken.`
             `The representative begins objecting to details that he had previously called irrelevant. By the end of the afternoon the magistrate has requested copies of every document. Outside, the witnesses wait in silence for news, uncertain whether being believed will be enough.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Attend the hearing and carry the findings.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "A Reckoning"
     speaker visit "Narrator"
     on visit
         conversation
-            `The harbour at Port Royal receives you without ceremony. You explain how the matter developed after you left San Aurelio, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
-            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of A Reckoning is concluded for now.`
+            `The ruling papers reach Port Royal with the magistrate's seal intact. A clerk reads the covering letter and calls a colleague to witness their receipt.`
+            `Abigail watches the documents disappear into the office. "I used to think nobody would ever put our names in a record except to count us as prisoners."`
     on complete
         conversation
             set_flag "mercy_s_end_step_13_complete" true

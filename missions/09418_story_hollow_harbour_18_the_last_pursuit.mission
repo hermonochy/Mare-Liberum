@@ -13,11 +13,11 @@ mission "The Last Pursuit"
             `The harbour pilot arrives while the magistrate's clerk is sealing the protection papers. He reports that unfamiliar company vessels have been making inquiries about the families. Nobody knows whether they intend to enforce the old contracts or merely frighten the witnesses into silence. Clara's father suggests waiting for an escort, but the families have already arranged temporary shelter elsewhere.`
             `Clara asks you to carry the papers there promptly. She has spent years searching for these people and has no wish to see them disappear again just when they have begun to speak openly.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Carry the protection papers to the families.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Last Pursuit"
     speaker visit "Narrator"
     on visit
         conversation
-            `At Puerto Cielo, you make the promised delivery. You explain what was found during the passage from San Telmo, setting out the evidence in the order in which it came to light. The details are checked against the local record rather than accepted on a sailor’s word alone.`
-            `The handover is acknowledged and a copy is kept in the harbour book. Whatever doubts remain about The Last Pursuit, the part entrusted to you has reached those who can judge it. You make a final note before leaving the quay.`
+            `At Puerto Cielo the families have gathered their belongings in anticipation of another departure. The protection papers are read aloud in the courtyard.`
+            `A woman asks whether she can unpack her children's clothes. The local official reads the seal again and tells her that, for the present, she may.`
     on complete
         conversation
             set_flag "hollow_harbour_step_18_complete" true

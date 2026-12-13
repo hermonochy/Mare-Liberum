@@ -13,11 +13,11 @@ mission "The Harbourmaster's Journal"
             `The supplier remembers the harbourmaster as a man who insisted on checking every barrel himself. He has kept the journal because its owner asked him to do so, and because nobody ever returned to collect it. The entries begin with weather observations and complaints about late deliveries. Later pages mention ships arriving after dark, whose captains refused to give their names.`
             `The handwriting remains steady even in the final entry. The decision recorded there seems to have been deliberate, not the panicked act of a man fleeing an unexpected disaster.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Examine the harbourmaster's journal.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Harbourmaster's Journal"
     speaker visit "Narrator"
     on visit
         conversation
-            `At Mariner's Rest, you make the promised delivery. You explain what was found during the passage from Port Royal, setting out the evidence in the order in which it came to light. The details are checked against the local record rather than accepted on a sailor’s word alone.`
-            `The handover is acknowledged and a copy is kept in the harbour book. Whatever doubts remain about The Harbourmaster's Journal, the part entrusted to you has reached those who can judge it. You make a final note before leaving the quay.`
+            `At Mariner's Rest the customs officer listens to your questions with the patience of a man accustomed to dealing with inconvenient paperwork.`
+            `When you quote the harbourmaster's final entry, he closes the register in front of him. "I think you have misunderstood the nature of that evacuation."`
     on complete
         conversation
             set_flag "hollow_harbour_step_2_complete" true

@@ -13,11 +13,11 @@ mission "The Worth of a Captain"
             `The workers bring the last of the furniture down to the quay. Samuel checks the medicine chest against a list, while Miriam discovers that someone has packed the clean sheets beneath a crate of tools and insists on rearranging the cargo. During the crossing she tells you about the first patient she treated at Forgotten Grace, a fisherman who apologised for having no money. She remembers being nervous and pretending otherwise.`
             `When the old infirmary comes into view, Samuel stands beside her at the rail. Neither speaks until the ship reaches the landing place.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Carry the workers and fittings to Forgotten Grace.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,10 +26,10 @@ mission "The Worth of a Captain"
     speaker visit "Narrator"
     on visit
         conversation
-            `You return to the deserted harbour at Forgotten Grace. No official comes to meet you and no bell is rung to mark your arrival. You make your way to the surviving office and secure a copy of the findings among the records left by the former inhabitants.`
-            `There is no one here to sign for the handover. The empty buildings are the only witnesses, but the account is now preserved in the place to which it belongs. You note the return in your journal before going back aboard.`
+            `At Forgotten Grace the workers carry the beds through the old doorway. Samuel opens the shutters, and sunlight falls across the floor where the original infirmary once stood.`
+            `Miriam unfolds the clean sheets. Outside, a sailor waits with his injured hand wrapped in cloth. She notices him and calls Samuel over. The work has begun before the opening ceremony.`
     on complete
         conversation
-            `Miriam opens the infirmary doors. A sailor with a bandaged hand waits outside, embarrassed that he cannot pay. Samuel leads him in. Miriam turns to you. "You have brought us home, Captain. Now let us make it a home for somebody else."`
+            `The sailor begins explaining that he has no money. Samuel interrupts only to ask how long his hand has been hurting. "Since Tuesday. I thought it would settle by itself." Miriam fetches a basin and a clean cloth. "We can discuss your accounts when you have a hand fit to earn something with," she tells him. Samuel leads him inside. From the doorway you hear him asking the man about his work, while a volunteer searches for a suitable bandage. Miriam watches for a moment. "He used to practise tying bandages on the legs of the kitchen chairs. We could scarcely sit down without undoing one of his experiments." She smiles. "Look at him now." A woman arrives carrying a basket of clean linen. Another asks where she ought to put the water. Miriam directs them both, then returns to you. "When we left this place, I thought I would never see that door open again. I was quite certain the best part of my life was behind me." She reaches into her pocket and brings out a plain wooden pendant. "I have very little to give you. This was made for me by one of our patients. I wore it for years, until the string broke. Samuel found a new one this morning." She places it in your hand. "You have brought us home, Captain. Now let us make it a home for somebody else." A voice calls her from inside. She excuses herself, gathers her skirts and goes to see what is needed. There is no grand ceremony. The infirmary is already busy.`
             grant_item "Pendant of Forgotten Grace" "A plain wooden pendant from Sister Miriam."
             set_flag "forgotten_grace_step_24_complete" true

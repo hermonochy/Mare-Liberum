@@ -13,11 +13,11 @@ mission "Two Versions of History"
             `The officer welcomes you warmly until you ask to see the original dispatches. He has a printed account ready, complete with an illustration of the enemy's flag above the burning town. The captured dispatch in his archive tells a different story. He dismisses it as propaganda, but cannot explain why several details agree with his own records. After some hesitation he suggests examining the opposing archive.`
             `He seems confident that its contradictions will vindicate his version; you are less certain.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Ask to see the military records.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "Two Versions of History"
     speaker visit "Narrator"
     on visit
         conversation
-            `At San Aurelio, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving Redoubt. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
-            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
+            `At San Aurelio an archivist listens to the account from Redoubt and produces a report bearing the opposing colours.`
+            `"They blame us, naturally. We blame them. If you want to know what happened to the town, perhaps you should ask someone who lived there."`
     on complete
         conversation
             set_flag "ashen_bay_step_2_complete" true

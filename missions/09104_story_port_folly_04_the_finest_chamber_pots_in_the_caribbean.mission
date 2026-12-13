@@ -12,11 +12,11 @@ mission "The Finest Chamber Pots in the Caribbean"
             `The collector's shop is so crowded that your sailors have to carry the crates sideways through the door. Its proprietor spends several minutes examining a tiny imperfection in the painted crest before asking whether you have the matching lids. Apparently the late Sir Reginald commissioned an entire service, and the absurdity of the commission has made it desirable among collectors.`
             `You find yourself negotiating over objects which no sensible captain would ordinarily carry across the Caribbean. When the agreement is finally written, there is still the matter of your partner's share.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Ask the collector what he will pay for the porcelain.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -30,8 +30,8 @@ mission "The Finest Chamber Pots in the Caribbean"
     speaker visit "Narrator"
     on visit
         conversation
-            `At St Anne's Exchange, you lay out the result of the voyage and recount the circumstances in which it was obtained after leaving Port de Lune. The names, dates and details are compared against what is already known. There is some discussion over their meaning, but no dispute that the account is genuine.`
-            `The recipient acknowledges the delivery and keeps a copy for the next enquiry. You have fulfilled the agreement, even if the wider question is not yet settled. Before returning to the ship, you add the conclusion to your own log.`
+            `Bell clears a corner of his desk for the sale account. He reads the figure, checks the arithmetic, then reads the description of the merchandise. His spectacles slide down his nose. "You mean to tell me somebody bought them? All of them?" He turns the account over as though expecting to find a correction on the reverse. "I spent six months begging Pemberton to purchase a pump. A pump, Captain. We had no water. He told me that the porcelain would establish the character of the settlement." Bell opens a drawer and produces an ancient invoice. "Look at this. Two hundred and forty lids, each painted by hand. I asked him why we needed lids with our family crests on them. He said a gentleman should never be ashamed of his ancestry." He looks towards a framed portrait of Pemberton. "Reginald, you insufferable ass. You finally sold something."`
+            `"You mean to tell me somebody bought them? All of them?" He looks towards a framed portrait of Pemberton. "Reginald, you insufferable ass. You finally sold something."`
     on complete
         conversation
             `Bell studies the account, then begins to laugh. "Nearly thirty years of ruin, Captain, and what saves me? Chamber pots. There is a certain poetry to it."`

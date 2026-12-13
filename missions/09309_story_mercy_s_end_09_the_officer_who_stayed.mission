@@ -13,11 +13,11 @@ mission "The Officer Who Stayed"
             `The retired officer's house contains a sword above the mantelpiece, but no portrait of him in uniform. He invites you in and then seems unable to decide where to sit. When Abigail introduces herself, he recognises the settlement before she has finished speaking. He fetches a list from a drawer and admits that he began keeping it after the attack, when he could no longer pretend that the prisoners were merely names in a report.`
             `Abigail listens without offering him reassurance. He does not ask for any. Instead he points to the last address beside Hannah's name.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Hear what the officer has to say.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Officer Who Stayed"
     speaker visit "Narrator"
     on visit
         conversation
-            `The harbour at Puerto Cielo receives you without ceremony. You explain how the matter developed after you left Port de Lune, and set out the result in enough detail that the next person need not depend on rumour. The important names and dates are checked before the account is accepted.`
-            `The handover is entered in the port record. You leave behind what was requested and carry away only your own notes, with the satisfaction that the voyage has served its purpose. The business of The Officer Who Stayed is concluded for now.`
+            `At Puerto Cielo the refuge is tucked behind a row of modest houses. Children are playing beside the doorway, and someone has hung freshly washed shirts across the yard.`
+            `Abigail stops to ask a woman whether Hannah lives here. The woman points towards a figure sitting in the shade with a needle and thread.`
     on complete
         conversation
             set_flag "mercy_s_end_step_9_complete" true

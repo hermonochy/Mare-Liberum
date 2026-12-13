@@ -13,11 +13,11 @@ mission "The Ships of Mercy"
             `The broker retrieves the receipts from a bundle of accounts marked as settled. The payments are unusual: silver utensils, furniture, a clock and several sums contributed by unnamed donors. Samuel recognises a cupboard listed among the goods sold. He remembers being told that it had been taken away for repair. The realisation leaves him quiet for a while.`
             `The broker explains that one of the vessels was insured elsewhere and that its papers may survive in the merchant's archive. He copies the reference without asking for his usual fee.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Examine the evacuation receipts.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Ships of Mercy"
     speaker visit "Narrator"
     on visit
         conversation
-            `The port at Port Royal is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left St Anne's Exchange. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
-            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
+            `At Port Royal the merchant recognises the insurance receipt and asks why you are investigating the voyage.`
+            `When Samuel mentions Sister Miriam, the merchant sets aside his accounts. "I knew her. Or rather, I owe her rather more than a mere acquaintance."`
     on complete
         conversation
             set_flag "forgotten_grace_step_3_complete" true

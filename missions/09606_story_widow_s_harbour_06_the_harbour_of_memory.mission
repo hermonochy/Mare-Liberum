@@ -13,11 +13,11 @@ mission "The Harbour of Memory"
             `Thomas waits on the quay while you find Margaret. When she sees him, she stops in the doorway and grips the frame with both hands. He begins to explain why he never came home, but she reaches for him before he can finish. They remain together for a long time, speaking in fragments about the years they have missed. Later, when the first astonishment has passed, Thomas asks about his father and brother.`
             `The happiness of the reunion does not erase their absence. Together they decide that the memorial should be corrected.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Accompany the family to the memorial.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,9 +26,9 @@ mission "The Harbour of Memory"
     speaker visit "Narrator"
     on visit
         conversation
-            `The quay at Widow's Harbour is as quiet as when you last saw it. You go to the old office, where the roof still holds, and place the record of the voyage beside the papers that survived the settlement’s abandonment.`
-            `No harbourmaster appears and no one claims the work as their own. You enter the result in your journal so that what was learned cannot disappear into the same silence that emptied the port.`
+            `Margaret and Thomas approach the memorial together. Thomas reads all three names before taking the chisel from his bag.`
+            `"I don't want to damage the others," he says. Margaret holds the stone steady while he begins working on his own name.`
     on complete
         conversation
-            `Thomas chips away his name, leaving those of his father and brother untouched. Margaret rests her head against his shoulder. "The sea has given me something back."`
+            `Thomas sets the chisel against the first letter of his name, then lowers it. "Father cut stones like this for the harbour wall. He showed me how to hold the hammer. I never listened properly." Margaret kneels beside him. "You listened more than you think." He begins again, working slowly so that the names above his own remain untouched. When he finishes, he brushes the dust from the stone with his sleeve. The two remaining names look strangely lonely. "I ought to have been here," he says. Margaret turns towards him. "And what would I have done if you had been? Thomas, I have spent twelve years wishing that one of you might have been somewhere else that morning. I will not spend another day wishing you had been here." He sits beside her on the grass. She tells him about the last time she saw his brother, who had borrowed a coat and promised to return it before supper. Thomas remembers the coat. It was his. They laugh briefly, then fall quiet. Margaret rests her head against his shoulder. "The sea has given me something back." Before leaving, Thomas places a little piece of the broken lettering in his pocket. He does not disturb the rest of the memorial.`
             set_flag "widow_s_harbour_step_6_complete" true

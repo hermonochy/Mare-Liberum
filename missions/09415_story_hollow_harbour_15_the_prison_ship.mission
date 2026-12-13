@@ -13,11 +13,11 @@ mission "The Prison Ship"
             `The prison vessel lies at anchor away from the ordinary traffic of the harbour. Its purser receives visitors in a cramped cabin, where a ledger of release payments is kept beside the official register. Clara places the detention order before him and asks him to identify the authority under which her father is held. He searches for a signature that is not there.`
             `The discussion lasts considerably longer than you expected, but eventually he agrees that an inquiry would be inconvenient for everyone concerned. When Clara's father is brought ashore, she recognises him by his voice before she can see his face clearly. He looks bewildered at the sight of her, then asks how long she has been looking for him. She takes his arm and tells him they can discuss that when he has eaten.`
             choice
-                `I will take the matter in hand. You may count on me.`
+                `Examine the detention order with Clara.`
                     accept
-                `Not today. I would rather consider it before giving my word.`
+                `Leave this for another visit.`
                     defer
-                `I will have no part in this affair.`
+                `Do not become involved.`
                     decline
     on accept
         conversation
@@ -26,8 +26,8 @@ mission "The Prison Ship"
     speaker visit "Narrator"
     on visit
         conversation
-            `The port at Port Royal is already stirring when you come alongside. The person expecting the result of your voyage makes room for your account of what happened after you left Port de Lune. You distinguish what you saw yourself from what others merely reported, and the details are examined without haste.`
-            `A note of the handover is made before you leave. The account is now in other hands, where it can be compared with the records already held here. You enter the result in your own journal; the larger matter may continue, but this passage is finished.`
+            `At Port Royal Clara's father pauses on the quay, apparently uncertain which direction to take. Clara offers him her arm.`
+            `A message from the company awaits you. He recognises the seal and sighs. "I had hoped to go at least one afternoon without seeing that again."`
     on complete
         conversation
             set_flag "hollow_harbour_step_15_complete" true
