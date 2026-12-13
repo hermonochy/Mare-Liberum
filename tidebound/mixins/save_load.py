@@ -123,6 +123,10 @@ class SaveLoadMixin:
             "saved_at": timestamp,
             "captain": {
                 "gold": self.gold,
+                "crew_wage_debt": int(getattr(self, "crew_wage_debt", 0)),
+                "player_salaries": {str(name): int(value) for name, value in getattr(self, "player_salaries", {}).items()},
+                "player_salary_debt": {str(name): max(0, int(value)) for name, value in getattr(self, "player_salary_debt", {}).items()},
+                "last_salary_month": int(getattr(self, "last_salary_month", self.salary_month_index(self.world_time))),
                 "combat_kills": int(getattr(self, "combat_kills", 0)),
                 "journal": list(self.journal),
                 "relics": list(self.relics),
@@ -138,6 +142,7 @@ class SaveLoadMixin:
                 "quality": normalise_ship_quality(getattr(self, "ship_quality", None)),
                 "cannon_loadout": dict(self.cannon_loadout),
                 "upgrades": dict(self.upgrades),
+                "crew": int(getattr(self, "player_crew", ship_crew_limits(self.current_ship)[0])),
                 "hull": self.player_hull,
                 "maximum_hull": self.player_max_hull,
                 "damage_marks": list(getattr(self, "player_damage_marks", [])),
@@ -276,11 +281,17 @@ class SaveLoadMixin:
         self.ship_heading = float(port.exit_heading)
         self.ship_vx = self.ship_vy = 0.0
         self.gold = max(0, int(captain.get("gold", 0)))
+        self.crew_wage_debt = max(0, int(captain.get("crew_wage_debt", 0)))
+        raw_salaries = captain.get("player_salaries", {})
+        self.player_salaries = {str(name): int(value) for name, value in raw_salaries.items() if str(name).strip()} if isinstance(raw_salaries, dict) else {}
+        raw_salary_debt = captain.get("player_salary_debt", {})
+        self.player_salary_debt = {str(name): max(0, int(value)) for name, value in raw_salary_debt.items() if str(name).strip() and int(value) > 0} if isinstance(raw_salary_debt, dict) else {}
         self.combat_kills = max(0, int(captain.get("combat_kills", 0)))
         self.journal = list(captain.get("journal", []))[-24:]
         self.relics = list(captain.get("relics", []))
         self.unique_items = list(captain.get("unique_items", []))
         self.world_time = max(0.0, float(captain.get("world_time", 0.0)))
+        self.last_salary_month = int(captain.get("last_salary_month", self.salary_month_index(self.world_time)))
         self.completed_day_jobs = max(0, int(captain.get("completed_day_jobs", 0)))
 
         self.player_ship_name = str(ship.get("name", "The Wayward Gull"))[:24]
@@ -292,9 +303,16 @@ class SaveLoadMixin:
         self.player_livery = max(0, min(len(SHIP_LIVERIES) - 1, int(ship.get("livery", 0))))
         self.ship_customisation = normalise_ship_customisation(ship.get("customisation"))
         self.ship_quality = normalise_ship_quality(ship.get("quality"))
-        self.upgrades = {key: max(0, int(value)) for key, value in ship.get("upgrades", {}).items()}
-        for key in ("cannons", "hull", "rigging", "rudder", "cargo", "rowers"):
-            self.upgrades.setdefault(key, 0)
+        saved_upgrades = ship.get("upgrades", {}) if isinstance(ship.get("upgrades", {}), dict) else {}
+        minimum_crew, maximum_crew = ship_crew_limits(self.current_ship)
+        legacy_rower_level = max(0, int(saved_upgrades.get("rowers", 0)))
+        saved_crew = ship.get("crew")
+        if saved_crew is None:
+            saved_crew = minimum_crew + legacy_rower_level * 8
+        self.player_crew = normalise_ship_crew(self.current_ship, saved_crew)
+        self.upgrades = {key: max(0, int(saved_upgrades.get(key, 0)))
+                         for key in ("cannons", "hull", "rigging", "rudder", "cargo")}
+        for key in self.upgrades:
             self.upgrades[key] = min(self.upgrades[key], ship_upgrade_limit(self.current_ship, key))
         self.cannon_loadout = normalise_cannon_loadout(
             ship.get("cannon_loadout"), self.current_ship,
@@ -352,6 +370,20 @@ class SaveLoadMixin:
                 story.get("ambient_mission_states", {}),
                 world.get("dynamic_islands", []),
             )
+        free_council_mission = next(
+            (mission for mission in self.missions if mission.mission_id == "the_boom_at_cormorant_quay"),
+            None,
+        )
+        if (
+            free_council_mission is not None
+            and self.mission_states.get(free_council_mission.mission_id) == "done"
+            and not self.world_flags.get("free_council_salary_granted", False)
+        ):
+            if "Free Council" not in self.player_salaries:
+                self.player_salaries["Free Council"] = 100
+                self.add_journal("The Free Council's 100-gold monthly service allowance was added to your account after the council's harbour compact was secured.")
+                self.toast_message("FREE COUNCIL RETAINER: 100 gold per month established.", 4.0)
+            self.world_flags["free_council_salary_granted"] = True
         intro = self.intro_mission_record() if hasattr(self, "intro_mission_record") else None
         if (
             intro is not None
@@ -423,7 +455,12 @@ class SaveLoadMixin:
         fleet_entries = []
         for entry in data["fleet"]:
             entry = dict(entry)
-            entry.setdefault("upgrades", {"cannons": 0, "hull": 0, "rigging": 0, "rudder": 0, "rowers": 0})
+            entry.setdefault("upgrades", {"cannons": 0, "hull": 0, "rigging": 0, "rudder": 0})
+            entry["upgrades"] = dict(entry.get("upgrades", {}) or {})
+            legacy_rower_level = max(0, int(entry["upgrades"].pop("rowers", 0)))
+            if entry.get("crew") is None:
+                minimum_crew, _ = ship_crew_limits(entry.get("ship_type", "Sloop"))
+                entry["crew"] = normalise_ship_crew(entry.get("ship_type", "Sloop"), minimum_crew + legacy_rower_level * 8)
             entry["parked_port"] = str(entry.get("parked_port", "") or "")
             entry["customisation"] = normalise_ship_customisation(entry.get("customisation"))
             entry["quality"] = normalise_ship_quality(entry.get("quality"))
@@ -436,8 +473,9 @@ class SaveLoadMixin:
         self.fleet = fleet_entries
         self.used_ship_names.update(ship.name for ship in self.fleet)
         for escort in self.fleet:
-            for upgrade_key, level in list(escort.upgrades.items()):
-                escort.upgrades[upgrade_key] = min(max(0, int(level)), ship_upgrade_limit(escort.ship_type, upgrade_key))
+            for upgrade_key in ("cannons", "hull", "rigging", "rudder", "cargo"):
+                level = max(0, int(escort.upgrades.get(upgrade_key, 0)))
+                escort.upgrades[upgrade_key] = min(level, ship_upgrade_limit(escort.ship_type, upgrade_key))
         formation = "gather" if self.fleet_order == "gather" else "follow"
         active_entries = self.active_fleet_entries()
         for index, escort in enumerate(self.fleet):

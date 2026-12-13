@@ -11,9 +11,6 @@
     "max_cannons": 14,
     "reload": 1.48,
     "oar_power": 35.0,
-    "rowers": 12,
-    "rower_capacity": 36,
-    "crew": 70,
     "cargo": 68.0,
     "length": 158,
     "beam": 43,
@@ -36,8 +33,7 @@
       "cannons",
       "rigging",
       "rudder",
-      "cargo",
-      "rowers"
+      "cargo"
     ],
     "upgrade_limits": {
       "hull": 3,
@@ -46,6 +42,10 @@
       "rudder": 3,
       "cargo": 2
     },
-    "description": "Few vessels balance speed, cargo space and firepower quite as elegantly as the schooner. Its two masts and efficient fore-and-aft sails make it a capable trader, explorer and occasional privateer. Merchants appreciate its versatility, smugglers appreciate its speed, and pirates appreciate that it can carry both the means of acquiring wealth and the wealth itself. For a captain unwilling to commit to a single profession, the schooner is an excellent choice."
+    "description": "Few vessels balance speed, cargo space and firepower quite as elegantly as the schooner. Its two masts and efficient fore-and-aft sails make it a capable trader, explorer and occasional privateer. Merchants appreciate its versatility, smugglers appreciate its speed, and pirates appreciate that it can carry both the means of acquiring wealth and the wealth itself. For a captain unwilling to commit to a single profession, the schooner is an excellent choice.",
+    "min_crew": 10,
+    "max_crew": 24,
+    "minimum_rowers": 8,
+    "maximum_rowers": 16
   }
 }

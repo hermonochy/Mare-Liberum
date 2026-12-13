@@ -264,7 +264,7 @@ def build_ship_surface(player, allied, rowing, ship_type, faction, player_livery
     flag_x = mast_positions[0] if mast_positions else start_x + length * 0.5
     _draw_flag(surface, int(flag_x), int(center_y - half_beam * 0.54), faction, flag_design)
 
-    visible_rowers = max(0, int(rower_count if rower_count is not None else stats.get("rowers", 0)))
+    visible_rowers = max(0, int(rower_count if rower_count is not None else stats.get("minimum_rowers", 0)))
     if rowing and visible_rowers >= 8:
         stroke = math.sin(world_time * 8.0) * 3.5
         oar_count = max(4, min(24, int(visible_rowers / 3)))

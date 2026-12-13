@@ -152,7 +152,7 @@ def validate_actions(actions, source):
         if kind in {"give_gold", "set_gold", "add_flag", "add_cargo", "remove_cargo", "repair_ship", "grant_upgrade", "set_bounty"}:
             if not math.isfinite(float(action.get("amount", 0))):
                 raise ValueError(f"Action '{kind}' requires a finite amount in {source}")
-        if kind == "grant_upgrade" and str(action.get("upgrade", "")) not in {"cannons", "hull", "rigging", "rudder", "rowers"}:
+        if kind == "grant_upgrade" and str(action.get("upgrade", "")) not in {"cannons", "hull", "rigging", "rudder"}:
             raise ValueError(f"Unknown ship upgrade in {source}")
         if kind == "grant_item" and not action.get("item"):
             raise ValueError(f"grant_item requires an item in {source}")

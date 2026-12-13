@@ -17,7 +17,7 @@ from ..port_services import (
 class PortMenuMixin:
     PORT_MENU_PAGES = (
         ("PORT", (("overview", "Port Overview"), ("trade", "Trade & Cargo"), ("jobs", "Job Board"), ("harbourmaster", "Special Jobs"))),
-        ("VESSELS", (("shipyard", "Shipyard"), ("outfitter", "Outfitter"), ("repairs", "Repairs"), ("fleet", "Fleet Orders"))),
+        ("VESSELS", (("shipyard", "Shipyard"), ("outfitter", "Outfitter"), ("repairs", "Repairs"), ("crew", "Crew Management"), ("fleet", "Fleet Orders"))),
         ("CAPTAIN", (("diplomacy", "Diplomacy"), ("captain", "Captain's Log"))),
     )
 
@@ -51,8 +51,11 @@ class PortMenuMixin:
             self.toast_message("Complete Captain Ward's introduction before taking other harbour work.", 4.5)
             return False
         service = self.port_page_service(page)
-        if service and not self.port_service_available(service):
-            self.toast_message(f"There is no {PORT_SERVICE_LABELS[service].lower()} at {self.docked_port}.", 3.5)
+        if not self.port_page_available(page):
+            if page == "crew":
+                self.toast_message("There are no local hands available for hire here.", 3.5)
+            elif service:
+                self.toast_message(f"There is no {PORT_SERVICE_LABELS[service].lower()} at {self.docked_port}.", 3.5)
             return False
         page_names = {name for _, entries in self.port_menu_groups() for name, _ in entries}
         self.port_menu_page = page if page in page_names else "overview"
@@ -115,12 +118,17 @@ class PortMenuMixin:
             "diplomacy": "diplomacy",
         }.get(page, "")
 
+    def port_page_available(self, page, port=None):
+        port = port or self.ports_by_name.get(self.docked_port)
+        if page == "crew":
+            return bool(port and str(port.faction).lower() != "derelict" and self.port_local_prosperity(port) > 0.0)
+        service = self.port_page_service(page)
+        return not service or self.port_service_available(service, port)
+
     def port_menu_groups(self):
-        port = self.ports_by_name.get(self.docked_port)
         groups = []
         for group, entries in self.PORT_MENU_PAGES:
-            available = [(page, label) for page, label in entries
-                         if not self.port_page_service(page) or self.port_service_available(self.port_page_service(page))]
+            available = [(page, label) for page, label in entries if self.port_page_available(page)]
             if available:
                 groups.append((group, available))
         return groups
@@ -162,7 +170,7 @@ class PortMenuMixin:
         nav = pygame.Rect(panel.x + 26, body_y, nav_w, body_h)
         fleet = pygame.Rect(panel.right - 26 - fleet_w, body_y, fleet_w, body_h)
         content = pygame.Rect(nav.right + 24, body_y, fleet.left - nav.right - 48, body_h)
-        content_list_w = max(150, int(content.width * 0.405))
+        content_list_w = max(132, int(content.width * (0.30 if self.port_menu_page == "crew" else 0.405)))
         list_rect = pygame.Rect(content.x + 8, content.y + 62, content_list_w - 12, content.height - 78)
         detail_rect = pygame.Rect(list_rect.right + 14, list_rect.y,
                                   content.right - list_rect.right - 22, list_rect.height)
@@ -218,6 +226,10 @@ class PortMenuMixin:
             return [("install", "Fit Selected Ships"), ("sell_ship", "Sell Focused Vessel")]
         if page == "repairs":
             return [("repair_selected", "Repair Selected"), ("repair_all", "Repair Entire Fleet")]
+        if page == "crew":
+            return [("hire_one", "Hire 1"), ("hire_five", "Hire 5"),
+                    ("hire_max", "Fill to Max"), ("fire_one", "Discharge 1"),
+                    ("fire_five", "Discharge 5"), ("pay_debt", "Pay Wage Debt")]
         if page == "fleet":
             selected_escorts = [record for record in self.port_menu_selected_ships()
                                 if record["kind"] == "escort"]
@@ -248,7 +260,10 @@ class PortMenuMixin:
                     "type": self.current_ship, "hull": self.player_hull,
                     "max_hull": self.player_max_hull, "upgrades": self.upgrades,
                     "customisation": self.ship_customisation, "cannon_loadout": self.cannon_loadout,
-                    "quality": normalise_ship_quality(getattr(self, "ship_quality", None))}]
+                    "quality": normalise_ship_quality(getattr(self, "ship_quality", None)),
+                    "crew": int(getattr(self, "player_crew", 0)),
+                    "min_crew": ship_crew_limits(self.current_ship)[0],
+                    "max_crew": ship_crew_limits(self.current_ship)[1]}]
         for index, escort in self.personal_fleet_entries():
             records.append({"kind": "escort", "index": index, "selection_key": ("escort", id(escort)), "name": escort.name,
                             "type": escort.ship_type, "hull": escort.hull,
@@ -257,6 +272,9 @@ class PortMenuMixin:
                             "customisation": normalise_ship_customisation(getattr(escort, "customisation", None)),
                             "cannon_loadout": getattr(escort, "cannon_loadout", {}) or {},
                             "quality": normalise_ship_quality(getattr(escort, "quality", None)),
+                            "crew": int(getattr(escort, "crew", 0)),
+                            "min_crew": ship_crew_limits(escort.ship_type)[0],
+                            "max_crew": ship_crew_limits(escort.ship_type)[1],
                             "parked_port": getattr(escort, "parked_port", "")})
         return records
 
@@ -287,6 +305,72 @@ class PortMenuMixin:
             selected = [self.port_menu_selected_ship()]
         return selected
 
+    def hire_crew_for_selected_ship(self, amount):
+        if not self.docked_port or not self.port_page_available("crew"):
+            self.toast_message("Crew can only be hired at a settled harbour.", 3.0)
+            return False
+        selected = self.port_menu_selected_ship()
+        _, maximum = ship_crew_limits(selected["type"])
+        current = normalise_ship_crew(selected["type"], selected["crew"])
+        target = maximum if amount is None else min(maximum, current + max(0, int(amount)))
+        hired = target - current
+        if hired <= 0:
+            self.toast_message(f"{selected['name']} already carries her full complement of {maximum:,} hands.", 3.2)
+            return False
+        if selected["kind"] == "flagship":
+            self.player_crew = target
+        else:
+            escort = self.fleet[selected["index"]]
+            escort.crew = target
+        self.ship_surface_cache = {}
+        self.port_menu_thumbnail_cache.clear()
+        self.add_journal(
+            f"Hired {hired:,} additional hands aboard {selected['name']} at {self.docked_port}. "
+            f"Her complement is now {target:,}/{maximum:,}; weekly wages are {target:,} gold."
+        )
+        self.toast_message(
+            f"Hired {hired:,} hands aboard {selected['name']}. Crew: {target:,}/{maximum:,}. "
+            f"Weekly wages: {target:,} gold.", 4.0
+        )
+        return True
+
+    def discharge_crew_from_selected_ship(self, amount):
+        selected = self.port_menu_selected_ship()
+        minimum, _ = ship_crew_limits(selected["type"])
+        current = normalise_ship_crew(selected["type"], selected["crew"])
+        target = max(minimum, current - max(0, int(amount)))
+        discharged = current - target
+        if discharged <= 0:
+            self.toast_message(f"{selected['name']} cannot fall below her minimum complement of {minimum:,}.", 3.2)
+            return False
+        if selected["kind"] == "flagship":
+            self.player_crew = target
+        else:
+            self.fleet[selected["index"]].crew = target
+        self.ship_surface_cache = {}
+        self.port_menu_thumbnail_cache.clear()
+        self.add_journal(f"Discharged {discharged:,} hands from {selected['name']} at {self.docked_port}. Her complement is now {target:,}.")
+        self.toast_message(f"Discharged {discharged:,} crew from {selected['name']}. {target:,} remain.", 3.5)
+        return True
+
+    def pay_crew_wage_debt(self):
+        debt = max(0, int(getattr(self, "crew_wage_debt", 0)))
+        if debt <= 0:
+            self.toast_message("Your crew wages are fully paid.", 2.8)
+            return False
+        payment = min(max(0, int(self.gold)), debt)
+        if payment <= 0:
+            self.toast_message(f"You owe {debt:,} gold in crew wages, but have no funds to pay it.", 3.4)
+            return False
+        self.gold -= payment
+        self.crew_wage_debt = debt - payment
+        if self.crew_wage_debt:
+            self.toast_message(f"Paid {payment:,} gold toward wages. {self.crew_wage_debt:,} gold remains owed.", 3.6)
+        else:
+            self.toast_message(f"Paid {payment:,} gold. Your crew wage debt is cleared.", 3.4)
+        self.add_journal(f"Paid {payment:,} gold toward outstanding crew wages; {self.crew_wage_debt:,} gold remains owed.")
+        return True
+
     def port_menu_shipyard_items(self):
         items = []
         filtered_types = set(filter_ship_types(SHIP_CLASSES, self.port_menu_shipyard_category))
@@ -297,7 +381,7 @@ class PortMenuMixin:
             category = SHIPYARD_CATEGORY_BY_CLASS.get(name, "Other")
             escort_price = max(240, int(stats["cost"] * 0.62))
             items.append({"key": name, "group": category, "label": f"{name}  ·  {escort_price:,}g as escort",
-                          "detail": f"{stats['description']} Hull {stats['hull']}; {stats['guns'] * 2} fitted cannons / {stats['max_cannons']} maximum; cargo {stats['cargo']:.0f}.",
+                          "detail": f"{stats['description']} Hull {stats['hull']}; crew {stats['min_crew']:,}–{stats['max_crew']:,}; {stats['guns'] * 2} fitted cannons / {stats['max_cannons']} maximum; cargo {stats['cargo']:.0f}.",
                           "escort_cost": escort_price, "cost": escort_price})
         return items
 
@@ -305,19 +389,18 @@ class PortMenuMixin:
         ship = self.port_menu_selected_ship()
         base_stats = SHIP_CLASSES[ship["type"]]
         upgrades = ship["upgrades"]
-        keys = [key for key in base_stats["outfitting"] if key in {"hull", "cannons", "rigging", "rudder", "cargo", "rowers"}]
+        keys = [key for key in base_stats["outfitting"] if key in {"hull", "cannons", "rigging", "rudder", "cargo"}]
         if ship["kind"] == "escort":
-            keys = [key for key in keys if key not in {"cargo", "rowers"}]
+            keys = [key for key in keys if key != "cargo"]
         items = []
         titles = {"hull": "Reinforced Hull", "cannons": "Broadside Guns", "rigging": "Fine-cut Rigging",
-                  "rudder": "Balanced Rudder", "cargo": "Expanded Cargo Hold", "rowers": "Hire Rowers"}
+                  "rudder": "Balanced Rudder", "cargo": "Expanded Cargo Hold"}
         details = {
             "hull": "Strengthens the vessel's maximum hull and restores the added capacity.",
             "cannons": "Adds one gun to each broadside, subject to this class's total cannon limit.",
             "rigging": "Improves sail power and maximum speed.",
             "rudder": "Improves turning response and manoeuvrability.",
             "cargo": "Adds 12 units to the flagship's cargo capacity.",
-            "rowers": "Hire up to eight additional oarsmen. More rowers increase rowing power; press O at sea to deploy the oars.",
         }
         for key in keys:
             level = int(upgrades.get(key, 0))
@@ -327,9 +410,6 @@ class PortMenuMixin:
             fitted = ""
             if key == "cannons":
                 fitted = f" Fitted: {base_stats['guns'] * 2 + level * 2}/{base_stats['max_cannons']} cannons."
-            elif key == "rowers":
-                rower_stats = self.player_ship_stats()
-                fitted = f" Aboard: {rower_stats['rowers']}/{rower_stats['rower_capacity']} rowers."
             items.append({"kind": "upgrade", "key": key, "group": OUTFITTER_CATEGORY_BY_FITTING.get(key, "Other"),
                           "label": f"{titles[key]}  ·  Level {level}/{limit}  ·  {cost:,}g" if level < limit else f"{titles[key]}  ·  MAXIMUM FIT",
                           "detail": details[key] + fitted, "cost": cost, "level": level, "limit": limit,
@@ -435,6 +515,8 @@ class PortMenuMixin:
             return self.port_menu_shipyard_items()
         if page == "outfitter":
             return self.port_menu_refit_items()
+        if page == "crew":
+            return []
         if page == "repairs":
             ship = self.port_menu_selected_ship()
             return [{"key": "selected", "label": f"Repair {ship['name']}",
@@ -465,8 +547,11 @@ class PortMenuMixin:
 
     def port_menu_set_page(self, page):
         service = self.port_page_service(page)
-        if service and not self.port_service_available(service):
-            self.toast_message(f"There is no {PORT_SERVICE_LABELS[service].lower()} at {self.docked_port}.", 3.5)
+        if not self.port_page_available(page):
+            if page == "crew":
+                self.toast_message("There are no local hands available for hire here.", 3.5)
+            elif service:
+                self.toast_message(f"There is no {PORT_SERVICE_LABELS[service].lower()} at {self.docked_port}.", 3.5)
             return
         if page == "jobs" and not self.intro_mission_completed():
             self.toast_message("Complete Captain Ward's introduction before taking other harbour work.", 4.5)
@@ -597,6 +682,20 @@ class PortMenuMixin:
                         escort.disabled_heading = None
                     self.toast_message(f"The entire fleet has been repaired for {total_cost:,} gold.", 3.5)
                 return
+        if page == "crew":
+            if action == "hire_one":
+                self.hire_crew_for_selected_ship(1)
+            elif action == "hire_five":
+                self.hire_crew_for_selected_ship(5)
+            elif action == "hire_max":
+                self.hire_crew_for_selected_ship(None)
+            elif action == "fire_one":
+                self.discharge_crew_from_selected_ship(1)
+            elif action == "fire_five":
+                self.discharge_crew_from_selected_ship(5)
+            elif action == "pay_debt":
+                self.pay_crew_wage_debt()
+            return
         if page == "fleet" and selected:
             if action in {"park_selected_escorts", "park_escort"}:
                 self.park_selected_escorts()
@@ -660,7 +759,7 @@ class PortMenuMixin:
                 if key not in SHIP_CLASSES[ship["type"]]["outfitting"]:
                     skipped += 1
                     continue
-                if ship["kind"] == "escort" and key in {"cargo", "rowers"}:
+                if ship["kind"] == "escort" and key == "cargo":
                     skipped += 1
                     continue
                 level = int(ship["upgrades"].get(key, 0))
@@ -724,6 +823,7 @@ class PortMenuMixin:
                 self.ship_heading, max(1, int(self.player_hull)), max(1, int(self.player_max_hull)),
                 vx=getattr(self, "ship_vx", 0.0), vy=getattr(self, "ship_vy", 0.0),
                 quality=normalise_ship_quality(getattr(self, "ship_quality", None)),
+                crew=int(getattr(self, "player_crew", ship_crew_limits(self.current_ship)[0])),
             )
             old_flagship.upgrades = {key: int(value) for key, value in self.upgrades.items()}
             old_flagship.customisation = normalise_ship_customisation(self.ship_customisation)
@@ -737,6 +837,7 @@ class PortMenuMixin:
             "customisation": normalise_ship_customisation(getattr(promoted, "customisation", None)),
             "upgrades": {key: int(value) for key, value in (getattr(promoted, "upgrades", {}) or {}).items()},
             "cannon_loadout": dict(getattr(promoted, "cannon_loadout", {}) or {}),
+            "crew": int(getattr(promoted, "crew", ship_crew_limits(promoted.ship_type)[0])),
             "hull_ratio": max(0.0, min(1.0, promoted.hull / max(1, promoted.max_hull))),
         }
         self.current_ship = promoted_data["type"]
@@ -744,7 +845,8 @@ class PortMenuMixin:
         self.ship_quality = promoted_data["quality"]
         self.ship_customisation = promoted_data["customisation"]
         self.upgrades = promoted_data["upgrades"]
-        for key in ("cannons", "hull", "rigging", "rudder", "cargo", "rowers"):
+        self.player_crew = normalise_ship_crew(self.current_ship, promoted_data["crew"])
+        for key in ("cannons", "hull", "rigging", "rudder", "cargo"):
             self.upgrades.setdefault(key, 0)
             self.upgrades[key] = min(max(0, self.upgrades[key]), ship_upgrade_limit(self.current_ship, key))
         self.cannon_loadout = normalise_cannon_loadout(
@@ -944,8 +1046,10 @@ class PortMenuMixin:
         self.current_ship = promoted.ship_type
         self.player_ship_name = promoted.name[:24]
         self.ship_customisation = normalise_ship_customisation(getattr(promoted, "customisation", None))
-        self.upgrades = {key: int(value) for key, value in getattr(promoted, "upgrades", {}).items()}
-        for key in ("cannons", "hull", "rigging", "rudder", "cargo", "rowers"):
+        self.upgrades = {key: int(value) for key, value in getattr(promoted, "upgrades", {}).items()
+                         if key in {"cannons", "hull", "rigging", "rudder", "cargo"}}
+        self.player_crew = normalise_ship_crew(self.current_ship, getattr(promoted, "crew", None))
+        for key in ("cannons", "hull", "rigging", "rudder", "cargo"):
             self.upgrades.setdefault(key, 0)
             self.upgrades[key] = min(self.upgrades[key], ship_upgrade_limit(self.current_ship, key))
         self.cannon_loadout = normalise_cannon_loadout(
@@ -998,7 +1102,7 @@ class PortMenuMixin:
         if key == pygame.K_ESCAPE:
             self.close_port_menu()
             return
-        if self.port_menu_page in {"jobs", "overview", "harbourmaster", "captain"} and key in (pygame.K_PAGEUP, pygame.K_PAGEDOWN, pygame.K_HOME, pygame.K_END):
+        if self.port_menu_page in {"jobs", "overview", "harbourmaster", "captain", "crew"} and key in (pygame.K_PAGEUP, pygame.K_PAGEDOWN, pygame.K_HOME, pygame.K_END):
             detail_panel = self.port_menu_page == "jobs"
             scroll = self.port_menu_detail_scroll if detail_panel else self.port_menu_content_scroll
             maximum = self.port_menu_detail_scroll_max if detail_panel else self.port_menu_content_scroll_max
@@ -1368,7 +1472,7 @@ class PortMenuMixin:
         page = self.port_menu_page
         page_titles = {"overview": "HARBOUR OVERVIEW", "trade": "TRADE & CARGO", "jobs": "AVAILABLE WORK",
                        "shipyard": "SHIPYARD", "outfitter": "OUTFITTER", "repairs": "REPAIRS & REFITS",
-                       "fleet": "FLEET ORDERS", "diplomacy": "DIPLOMACY", "harbourmaster": "HARBOURMASTER",
+                       "fleet": "FLEET ORDERS", "crew": "CREW MANAGEMENT", "diplomacy": "DIPLOMACY", "harbourmaster": "HARBOURMASTER",
                        "captain": "CAPTAIN'S LOG"}
         page_title = page_titles.get(page, page.upper())
         if page == "jobs":
@@ -1410,6 +1514,58 @@ class PortMenuMixin:
                 area, entries, self.port_menu_content_scroll, self.small_font.get_linesize() + 4
             )
             return
+        if page == "crew":
+            selected = self.port_menu_selected_ship()
+            records = self.port_menu_ship_records()
+            list_rect = layout["list"]
+            detail_rect = layout["detail"]
+            pygame.draw.rect(self.screen, (213, 195, 157), list_rect, border_radius=4)
+            pygame.draw.rect(self.screen, (155, 118, 73), list_rect, 1, border_radius=4)
+            lines = ["FLEET COMPLEMENT", "Select a ship:", ""]
+            for record in records:
+                marker = "▶ " if record["selection_key"] == selected["selection_key"] else "  "
+                lines.append(f"{marker}{record['name']}")
+                lines.append(f"   {record['crew']:,} / {record['max_crew']:,} crew")
+                lines.append("")
+            entries = []
+            for line in lines:
+                colour = (83, 52, 32) if line == "FLEET COMPLEMENT" else (75, 56, 38)
+                entries.extend((wrapped, colour) for wrapped in wrap_text(self.small_font, line, list_rect.width - 22))
+            area = list_rect.inflate(-10, -10)
+            self.port_menu_content_scroll_max, self.port_menu_content_scroll = self.port_menu_draw_scrolled_lines(
+                area, entries, self.port_menu_content_scroll, self.small_font.get_linesize() + 3, scrollbar=False
+            )
+            pygame.draw.rect(self.screen, (213, 195, 157), detail_rect, border_radius=4)
+            pygame.draw.rect(self.screen, (155, 118, 73), detail_rect, 1, border_radius=4)
+            current_rowers = ship_rower_count(selected["type"], selected["crew"])
+            minimum_rowers = int(SHIP_CLASSES[selected["type"]].get("minimum_rowers", 0))
+            maximum_rowers = int(SHIP_CLASSES[selected["type"]].get("maximum_rowers", minimum_rowers))
+            fleet_weekly = self.total_personal_crew()
+            available_slots = max(0, selected["max_crew"] - selected["crew"])
+            weekly = selected["crew"]
+            detail_width = detail_rect.width - 24
+            detail_lines = [
+                (selected["name"], (65, 43, 29)),
+                (f"Class: {selected['type']}", (75, 56, 38)),
+                (f"Crew aboard: {selected['crew']:,} / {selected['max_crew']:,}", (75, 56, 38)),
+                (f"Minimum complement: {selected['min_crew']:,}", (75, 56, 38)),
+                (f"Available berths: {available_slots:,}", (75, 56, 38)),
+                (f"Rowers: {current_rowers:,} / {maximum_rowers:,} (minimum {minimum_rowers:,})", (75, 56, 38)),
+                (f"This ship's weekly wages: {weekly:,} gold", (75, 56, 38)),
+                (f"Fleet weekly wages: {fleet_weekly:,} gold", (75, 56, 38)),
+                (f"Outstanding wage debt: {int(getattr(self, 'crew_wage_debt', 0)):,} gold", (148, 43, 33) if getattr(self, "crew_wage_debt", 0) else (75, 56, 38)),
+                ("Hire or discharge crew while alongside a settled harbour. Crew cannot fall below the ship's minimum complement.", (104, 74, 48)),
+            ]
+            wrapped = []
+            for text, colour in detail_lines:
+                wrapped.extend((line, colour) for line in wrap_text(self.small_font, text, detail_width))
+            action_top = min(rect.top for rect in layout["actions"].values()) - 8 if layout["actions"] else detail_rect.bottom - 8
+            text_area = pygame.Rect(detail_rect.x + 10, detail_rect.y + 8, detail_rect.width - 20,
+                                    max(30, action_top - detail_rect.y - 14))
+            self.port_menu_content_scroll_max, self.port_menu_content_scroll = self.port_menu_draw_scrolled_lines(
+                text_area, wrapped, self.port_menu_content_scroll, self.small_font.get_linesize() + 3, scrollbar=True
+            )
+            return
         if page == "harbourmaster":
             info = "The harbourmaster handles special commissions and unusual contracts. Ordinary repeatable work is listed on the Job Board."
             hint = "Choose the Special Jobs Ledger action below to speak with the harbourmaster."
@@ -1427,8 +1583,14 @@ class PortMenuMixin:
             lines = [f"Flagship: {self.player_ship_name} ({self.current_ship})", f"Hull: {self.player_hull:.0f}/{self.player_max_hull}",
                      f"Vessel quality: {ship_quality_description(getattr(self, 'ship_quality', None))}",
                      f"Armament: {self.ship_customisation.get('cannon_type', 'Standard Culverins')}",
-                     f"Crew: {self.player_ship_stats().get('crew', 0)}", f"Fleet size: {len(self.personal_fleet_entries())} personal escorts",
-                     f"Cargo: {self.cargo_load():.1f}/{self.cargo_capacity():.0f}", f"Current voyage: {active.name if active else 'None'}",
+                     f"Crew: {self.player_ship_stats().get('crew', 0):,}/{self.player_ship_stats().get('max_crew', 0):,}", f"Fleet size: {len(self.personal_fleet_entries())} personal escorts",
+                     f"Cargo: {self.cargo_load():.1f}/{self.cargo_capacity():.0f}",
+                     f"Weekly crew wages: {self.total_personal_crew():,} gold  ·  Wage debt: {int(getattr(self, 'crew_wage_debt', 0)):,} gold",
+                     f"Monthly salary income: {sum(max(0, int(value)) for value in getattr(self, 'player_salaries', {}).values()):,} gold",
+                     f"Monthly salary payments: {sum(max(0, -int(value)) for value in getattr(self, 'player_salaries', {}).values()):,} gold",
+                     f"Outstanding salary debt: {sum(max(0, int(value)) for value in getattr(self, 'player_salary_debt', {}).values()):,} gold",
+                     *[f"  {name}: {int(value):+,} gold/month" for name, value in getattr(self, 'player_salaries', {}).items()],
+                     f"Current voyage: {active.name if active else 'None'}",
                      f"Objective: {objective}", f"Completed day jobs: {self.completed_day_jobs}"]
             entries = []
             for line in lines:
@@ -1621,7 +1783,8 @@ class PortMenuMixin:
             if thumbnail is None:
                 base_thumbnail = self.create_ship_surface(player=ship["kind"] == "flagship",
                     allied=ship["kind"] == "escort", ship_type=ship["type"], customisation=customisation,
-                    rower_count=self.player_ship_stats()["rowers"] if ship["kind"] == "flagship" else None,
+                    rower_count=(self.player_ship_stats()["rowers"] if ship["kind"] == "flagship"
+                                 else ship_rower_count(ship["type"], ship["crew"])),
                     cannon_loadout=cannon_loadout, cannon_upgrade=cannon_upgrade)
                 thumbnail = pygame.transform.smoothscale(base_thumbnail, (82, 60))
                 self.port_menu_thumbnail_cache[thumbnail_key] = thumbnail
@@ -1630,9 +1793,12 @@ class PortMenuMixin:
             tag_surface = fit_text_surface(self.tiny_font, tag, (104, 74, 48), row.width - 98, 18)
             self.screen.blit(tag_surface, (text_x, row.y + 7))
             name = fit_text_surface(self.small_font, ship["name"], (65, 43, 29), row.width - 98, 22)
-            self.screen.blit(name, (text_x, row.y + 27))
+            self.screen.blit(name, (text_x, row.y + 25))
+            crew_label = fit_text_surface(self.tiny_font, f"Crew {ship['crew']:,}/{ship['max_crew']:,}",
+                                           (91, 65, 43), row.width - 98, 17)
+            self.screen.blit(crew_label, (text_x, row.y + 49))
             condition = max(0.0, min(1.0, ship["hull"] / max(1.0, ship["max_hull"])))
-            bar = pygame.Rect(text_x, row.bottom - 16, max(10, row.width - 106), 6)
+            bar = pygame.Rect(text_x, row.bottom - 12, max(10, row.width - 106), 6)
             pygame.draw.rect(self.screen, (93, 70, 48), bar, border_radius=2)
             pygame.draw.rect(self.screen, (145, 104, 66), pygame.Rect(bar.x, bar.y, int(bar.width * condition), bar.height), border_radius=2)
         self.screen.set_clip(previous_clip)
@@ -1644,6 +1810,7 @@ class PortMenuMixin:
             selected_label = f"Rename vessel: {self.ship_name_input or selected['name']}  ·  Enter to confirm"
         else:
             selected_label = (f"{selected['type']}  ·  {selected['hull']:.0f}/{selected['max_hull']:.0f} hull  ·  "
+                              f"Crew {selected['crew']:,}/{selected['max_crew']:,}  ·  "
                               f"{len(self.port_menu_selected_ships())} selected  ·  Select an escort, then Set as Flagship")
         selected_text = fit_text_surface(self.tiny_font, selected_label,
                                           (104, 74, 48), rect.width - 20, 20)

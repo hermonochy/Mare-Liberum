@@ -11,9 +11,6 @@
     "max_cannons": 4,
     "reload": 1.18,
     "oar_power": 33.0,
-    "rowers": 10,
-    "rower_capacity": 24,
-    "crew": 18,
     "cargo": 30.0,
     "length": 102,
     "beam": 31,
@@ -35,8 +32,7 @@
       "hull",
       "rigging",
       "rudder",
-      "cargo",
-      "rowers"
+      "cargo"
     ],
     "upgrade_limits": {
       "hull": 2,
@@ -44,6 +40,10 @@
       "rudder": 3,
       "cargo": 1
     },
-    "description": "Small, graceful and remarkably easy to handle, the yawl is a familiar sight among the reefs and scattered islands of the Caribbean. Its shallow draught and responsive helm make it a fine companion for explorers and coastal traders, though its limited armament leaves much to be desired in battle. The yawl is best suited to captains who seek the secrets of the sea rather than dominion over it."
+    "description": "Small, graceful and remarkably easy to handle, the yawl is a familiar sight among the reefs and scattered islands of the Caribbean. Its shallow draught and responsive helm make it a fine companion for explorers and coastal traders, though its limited armament leaves much to be desired in battle. The yawl is best suited to captains who seek the secrets of the sea rather than dominion over it.",
+    "min_crew": 12,
+    "max_crew": 22,
+    "minimum_rowers": 10,
+    "maximum_rowers": 20
   }
 }

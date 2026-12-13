@@ -5,7 +5,7 @@ import sys
 import pygame
 
 from .config import *
-from .ships import generate_ship_name, max_broadside_guns, ship_upgrade_limit, ROWERS_PER_UPGRADE, ROWER_HIRE_COST_PER_PERSON
+from .ships import generate_ship_name, max_broadside_guns, ship_upgrade_limit, ship_crew_limits, normalise_ship_crew, ship_rower_count
 from .ship_fittings import (
     CANNON_MOUNTS, CANNON_TYPES, CUSTOMISATION_CATEGORIES, DEFAULT_SHIP_CUSTOMISATION,
     FLAG_DESIGNS, HULL_FINISHES, HULL_FORMS, SAIL_DESIGNS, SAIL_TYPES, VISUAL_UPGRADES,

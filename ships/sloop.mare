@@ -11,9 +11,6 @@
     "max_cannons": 10,
     "reload": 1.45,
     "oar_power": 36.0,
-    "rowers": 12,
-    "rower_capacity": 32,
-    "crew": 48,
     "cargo": 42.0,
     "length": 122,
     "beam": 38,
@@ -35,8 +32,7 @@
       "cannons",
       "rigging",
       "rudder",
-      "cargo",
-      "rowers"
+      "cargo"
     ],
     "upgrade_limits": {
       "hull": 3,
@@ -45,6 +41,10 @@
       "rudder": 3,
       "cargo": 2
     },
-    "description": "The humble sloop is the starting point of many a captain's fortune, and occasionally the resting place of their ambitions. Affordable, reasonably swift and armed with a respectable little broadside, it is equally suited to modest trading ventures and opportunistic piracy. It may lack the grandeur of larger vessels, but in capable hands, a sloop can earn its captain the gold to purchase something considerably more impressive."
+    "description": "The humble sloop is the starting point of many a captain's fortune, and occasionally the resting place of their ambitions. Affordable, reasonably swift and armed with a respectable little broadside, it is equally suited to modest trading ventures and opportunistic piracy. It may lack the grandeur of larger vessels, but in capable hands, a sloop can earn its captain the gold to purchase something considerably more impressive.",
+    "min_crew": 8,
+    "max_crew": 28,
+    "minimum_rowers": 12,
+    "maximum_rowers": 22
   }
 }

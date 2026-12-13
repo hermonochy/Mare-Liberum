@@ -11,9 +11,6 @@
     "max_cannons": 14,
     "reload": 2.0,
     "oar_power": 32.0,
-    "rowers": 18,
-    "rower_capacity": 56,
-    "crew": 170,
     "cargo": 300.0,
     "length": 211,
     "beam": 72,
@@ -36,8 +33,7 @@
       "hull",
       "cannons",
       "rigging",
-      "cargo",
-      "rowers"
+      "cargo"
     ],
     "upgrade_limits": {
       "hull": 3,
@@ -45,6 +41,10 @@
       "rigging": 2,
       "cargo": 3
     },
-    "description": "The merchantman was built with one noble purpose in mind: making its owner wealthy. Its broad hull conceals an enormous cargo hold, protected by sturdy timbers and a modest complement of cannons. Neither particularly swift nor graceful, it is unlikely to win a race or a naval engagement against a dedicated warship. Nevertheless, a captain who measures success in gold rather than sunken enemies will find few vessels more agreeable."
+    "description": "The merchantman was built with one noble purpose in mind: making its owner wealthy. Its broad hull conceals an enormous cargo hold, protected by sturdy timbers and a modest complement of cannons. Neither particularly swift nor graceful, it is unlikely to win a race or a naval engagement against a dedicated warship. Nevertheless, a captain who measures success in gold rather than sunken enemies will find few vessels more agreeable.",
+    "min_crew": 70,
+    "max_crew": 98,
+    "minimum_rowers": 18,
+    "maximum_rowers": 66
   }
 }

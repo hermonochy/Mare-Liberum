@@ -1,4 +1,5 @@
 from ..common import *
+from ..voyage_calendar import SIMULATION_SECONDS_PER_GAME_DAY
 
 
 PLAYER_PROJECTILE_OWNERS = frozenset({"player", "fleet"})
@@ -541,8 +542,9 @@ class VesselsMixin:
         wind_power = max(0.075, 0.5 + 0.5 * math.cos(heading - math.radians(self.wind_angle)))
         wind_strength = max(0.0, float(self.wind_strength))
         sail_thrust = base_thrust * wind_power * wind_strength * self.weather_sailing_factor()
-        rowers = int(stats.get("rowers", 0))
-        oar_power = float(stats.get("oar_power", 0.0))
+        rowers = ship_rower_count(vessel.ship_type, getattr(vessel, "crew", None))
+        minimum_rowers = max(1, int(stats.get("minimum_rowers", rowers or 1)))
+        oar_power = float(stats.get("oar_power", 0.0)) * math.sqrt(max(0.0, rowers) / minimum_rowers)
         rowing = rowers >= 8 and oar_power > 0.0 and (wind_power < 0.32 or wind_strength < 0.22)
         oar_thrust = 0.0
         if rowing:
@@ -1139,6 +1141,81 @@ class VesselsMixin:
         self.add_journal("The flagship has taken fatal damage. The crew abandon ship as the hull begins to settle beneath the waves.")
         self.toast_message("HULL BREACHED! Your ship is sinking. The last save will be your only way back.", 6.0)
 
+    def total_personal_crew(self):
+        total = int(getattr(self, "player_crew", 0))
+        for _, ship in self.personal_fleet_entries():
+            if getattr(ship, "hull", 0) > 0 and not getattr(ship, "sinking", False):
+                total += max(0, int(getattr(ship, "crew", 0)))
+        return total
+
+    def process_crew_weekly_wages(self):
+        weekly_wages = self.total_personal_crew()
+        due = max(0, int(getattr(self, "crew_wage_debt", 0))) + weekly_wages
+        paid = min(max(0, int(self.gold)), due)
+        self.gold -= paid
+        self.crew_wage_debt = due - paid
+        if self.crew_wage_debt:
+            self.toast_message(
+                f"CREW WAGES IN ARREARS: {self.crew_wage_debt:,} gold outstanding; {paid:,} gold paid this week.", 4.5
+            )
+            self.add_journal(
+                f"Crew wages of {weekly_wages:,} gold fell due this week. {paid:,} gold was paid and {self.crew_wage_debt:,} gold remains owed."
+            )
+        else:
+            self.toast_message(f"CREW PAID: {due:,} gold in weekly wages and arrears cleared.", 3.2)
+            self.add_journal(f"Paid {due:,} gold in crew wages and outstanding arrears.")
+
+    @staticmethod
+    def salary_month_index(world_time):
+        from ..voyage_calendar import voyage_datetime
+        current = voyage_datetime(world_time)
+        return current.year * 12 + current.month - 1
+
+    def process_player_monthly_salary(self, month_index=None):
+        salaries = getattr(self, "player_salaries", {})
+        income = sum(max(0, int(value)) for value in salaries.values())
+        obligations = {
+            str(name): max(0, int(value))
+            for name, value in getattr(self, "player_salary_debt", {}).items()
+            if str(name).strip() and int(value) > 0
+        }
+        for name, value in salaries.items():
+            amount = int(value)
+            if amount < 0:
+                key = str(name)
+                obligations[key] = obligations.get(key, 0) + abs(amount)
+        self.gold = max(0, int(self.gold)) + income
+        total_due = sum(obligations.values())
+        paid_total = min(self.gold, total_due)
+        funds = self.gold
+        remaining = {}
+        for name, due in obligations.items():
+            paid = min(funds, due)
+            funds -= paid
+            unpaid = due - paid
+            if unpaid > 0:
+                remaining[name] = unpaid
+        self.gold = funds
+        self.player_salary_debt = remaining
+        unpaid_total = sum(remaining.values())
+        entries = []
+        entries.extend(f"{name}: +{int(value):,}" for name, value in salaries.items() if int(value) > 0)
+        entries.extend(f"{name}: -{abs(int(value)):,}" for name, value in salaries.items() if int(value) < 0)
+        if income or total_due or paid_total:
+            summary = f"Monthly salary income: {income:,} gold; salary payments and arrears paid: {paid_total:,} gold."
+            if unpaid_total:
+                summary += f" Outstanding salary debt: {unpaid_total:,} gold."
+            if entries:
+                summary += " Arrangements: " + "; ".join(entries) + "."
+            self.add_journal(summary)
+            if unpaid_total:
+                self.toast_message(f"SALARY PAYMENTS: {paid_total:,} gold paid; {unpaid_total:,} gold remains owed.", 4.5)
+            elif total_due:
+                self.toast_message(f"MONTHLY SALARIES: {income:,} received; {paid_total:,} paid out.", 4.0)
+            elif income:
+                self.toast_message(f"MONTHLY SALARY: Received {income:,} gold.", 4.0)
+        self.last_salary_month = month_index if month_index is not None else self.salary_month_index(self.world_time)
+
     def update(self, dt):
         if (getattr(self, "mission_result_open", False) or getattr(self, "day_job_result_open", False)) and self.conversation is None:
             return
@@ -1152,7 +1229,18 @@ class VesselsMixin:
             return
         if getattr(self, "menu_mode", None) or getattr(self, "save_dialog_open", False):
             return
+        previous_game_day = int(self.world_time // SIMULATION_SECONDS_PER_GAME_DAY)
+        previous_month = self.salary_month_index(self.world_time)
         self.world_time += dt
+        current_game_day = int(self.world_time // SIMULATION_SECONDS_PER_GAME_DAY)
+        previous_week = previous_game_day // 7
+        current_week = current_game_day // 7
+        for _ in range(max(0, current_week - previous_week)):
+            self.process_crew_weekly_wages()
+        current_month = self.salary_month_index(self.world_time)
+        last_paid_month = int(getattr(self, "last_salary_month", previous_month))
+        for month_index in range(last_paid_month + 1, current_month + 1):
+            self.process_player_monthly_salary(month_index)
         self.update_active_day_job_deadlines()
         self.update_day_job_boards(dt)
         self.player_recent_damage_timer = max(0.0, getattr(self, "player_recent_damage_timer", 0.0) - dt)

@@ -130,6 +130,33 @@ class Conversation:
                     current = 0
                 self.game.set_world_flag(key, current + amount)
             return False
+        if node.command in {"set_salary", "adjust_salary"}:
+            parts = shlex.split(node.value)
+            if len(parts) >= 2:
+                name = parts[0].strip()
+                try:
+                    amount = int(float(parts[1]))
+                except (TypeError, ValueError):
+                    amount = 0
+                if name:
+                    salaries = getattr(self.game, "player_salaries", None)
+                    if not isinstance(salaries, dict):
+                        salaries = {}
+                        self.game.player_salaries = salaries
+                    if node.command == "set_salary":
+                        salaries[name] = amount
+                    else:
+                        salaries[name] = int(salaries.get(name, 0)) + amount
+                    current = salaries[name]
+                    if current > 0:
+                        description = f"{current:,} gold per month paid to you"
+                    elif current < 0:
+                        description = f"{abs(current):,} gold per month paid by you"
+                    else:
+                        description = "no monthly payment"
+                    self.game.add_journal(f"Salary arrangement '{name}' set to {description}.")
+                    self.game.toast_message(f"Salary arrangement: {name} — {description}.", 4.0)
+            return False
         if node.command == "give_gold":
             amount = int(float(node.value.strip() or 0))
             self.game.gold = max(0, self.game.gold + amount)

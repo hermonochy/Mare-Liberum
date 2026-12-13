@@ -122,7 +122,7 @@ on complete
 
 Supported additional actions include `give_gold`, `set_gold`, `set_flag`, `add_flag`, `remove_flag`, `set_mission_state`, `schedule_event`, `enable_event`, `disable_event`, `retreat_fleet`, `reveal_island`, `reveal_wreck`, `spawn_island`, `set_port_faction`, `set_wind`, and `set_sea_state`.
 
-`repair_ship` restores the specified number of hull points, up to the flagship's maximum. `grant_item` adds a keepsake to the unique-item and relic collections. `grant_upgrade` increases one of `cannons`, `hull`, `rigging`, `rudder`, or `rowers`. `add_cargo` and `remove_cargo` use the good's ID and respect hold capacity and available stock.
+`repair_ship` restores the specified number of hull points, up to the flagship's maximum. `grant_item` adds a keepsake to the unique-item and relic collections. `grant_upgrade` increases one of `cannons`, `hull`, `rigging`, or `rudder`. Crew is managed separately at ports. `add_cargo` and `remove_cargo` use the good's ID and respect hold capacity and available stock.
 
 ## Spawned fleets
 
@@ -180,3 +180,16 @@ mission "A Message for the Islands"
 ```
 
 For an offer that should be an automatic encounter at sea, use `offer_at "sea"` and give it an `on offer` section. For an automatically launched mission, use `start_expression` instead.
+
+
+### Player salaries
+
+Mission dialogue actions can establish or adjust named monthly salaries. A salary is paid automatically when the in-game calendar advances into a new month, and named entries remain available for later adjustment.
+
+```
+set_salary "Free Council" 100
+adjust_salary "Free Council" -10
+set_salary "Free Council" 90
+```
+
+`set_salary` replaces the named amount. `adjust_salary` adds to or subtracts from the existing amount. Positive values are paid to the player; negative values are recurring payments made by the player to the named person or organisation. Multiple arrangements are processed once per in-game month. If the player cannot cover a negative salary, the unpaid amount is recorded as debt and remains due in later months, even if the arrangement is subsequently changed or stopped.

@@ -11,9 +11,6 @@
     "max_cannons": 14,
     "reload": 1.34,
     "oar_power": 48.0,
-    "rowers": 42,
-    "rower_capacity": 64,
-    "crew": 120,
     "cargo": 38.0,
     "length": 151,
     "beam": 40,
@@ -37,8 +34,7 @@
       "cannons",
       "rigging",
       "rudder",
-      "cargo",
-      "rowers"
+      "cargo"
     ],
     "upgrade_limits": {
       "hull": 2,
@@ -47,6 +43,10 @@
       "rudder": 3,
       "cargo": 1
     },
-    "description": "Born from the shipbuilding traditions of the Mediterranean, the xebec is a slender, three-masted vessel of remarkable speed. Its sweeping lateen sails and powerful banks of oars allow it to pursue prey with alarming determination. Its cramped hold makes it an unremarkable merchant vessel, but few captains purchase a xebec with honest commerce in mind. What it cannot carry in cargo, it more than compensates for in the ability to catch those who can."
+    "description": "Born from the shipbuilding traditions of the Mediterranean, the xebec is a slender, three-masted vessel of remarkable speed. Its sweeping lateen sails and powerful banks of oars allow it to pursue prey with alarming determination. Its cramped hold makes it an unremarkable merchant vessel, but few captains purchase a xebec with honest commerce in mind. What it cannot carry in cargo, it more than compensates for in the ability to catch those who can.",
+    "min_crew": 30,
+    "max_crew": 42,
+    "minimum_rowers": 22,
+    "maximum_rowers": 34
   }
 }

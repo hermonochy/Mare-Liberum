@@ -50,4 +50,10 @@ mission "The Boom at Cormorant Quay"
     on complete
         conversation
             `The free captains can now reach the Spanish Main, and the Company can no longer close the river with one signal.`
-        log "Completed The Boom at Cormorant Quay. Received 760 gold. The free captains now have a route into the Company's richest waters."
+            `Calderon waits until the harbour crews have finished raising the chain. "You have stood with us through the convoy dispute, the archive, and now the guns at the boom. I would not call that a brief acquaintance any longer."`
+            `She lays a signed council warrant beside the chart. "The delegates have agreed to place you on the Free Council's regular service roll. It is not a fortune, and it does not purchase your obedience. It is a standing allowance of one hundred gold each month, so that when we ask you to carry a message, inspect a harbour, or answer a danger at sea, you need not choose between the work and the upkeep of your ship."`
+            `"You remain your own captain. The council may raise or reduce the allowance when its circumstances change, and you may refuse any commission we offer. But the warrant is official. You have earned it."`
+            action
+                set_salary "Free Council" 100
+                set_flag "free_council_salary_granted" true
+        log "Completed The Boom at Cormorant Quay. Received 760 gold. The Free Council has placed the captain on its service roll, granting an official monthly allowance of 100 gold."

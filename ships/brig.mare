@@ -11,9 +11,6 @@
     "max_cannons": 18,
     "reload": 1.76,
     "oar_power": 35.0,
-    "rowers": 20,
-    "rower_capacity": 56,
-    "crew": 145,
     "cargo": 118.0,
     "length": 188,
     "beam": 54,
@@ -36,8 +33,7 @@
       "cannons",
       "rigging",
       "rudder",
-      "cargo",
-      "rowers"
+      "cargo"
     ],
     "upgrade_limits": {
       "hull": 3,
@@ -46,6 +42,10 @@
       "rudder": 3,
       "cargo": 2
     },
-    "description": "With two square-rigged masts, a sturdy hull and a substantial gun deck, the brig is a vessel for captains whose ambitions have outgrown the brigantine. Though somewhat less agile than its lighter cousin, it compensates with greater durability, carrying capacity and firepower. A well-equipped brig commands considerable respect in Caribbean waters, particularly among those unfortunate enough to encounter it under a black flag."
+    "description": "With two square-rigged masts, a sturdy hull and a substantial gun deck, the brig is a vessel for captains whose ambitions have outgrown the brigantine. Though somewhat less agile than its lighter cousin, it compensates with greater durability, carrying capacity and firepower. A well-equipped brig commands considerable respect in Caribbean waters, particularly among those unfortunate enough to encounter it under a black flag.",
+    "min_crew": 45,
+    "max_crew": 81,
+    "minimum_rowers": 20,
+    "maximum_rowers": 56
   }
 }

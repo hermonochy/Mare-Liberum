@@ -1888,8 +1888,7 @@
       "hull": 0,
       "rigging": 0,
       "rudder": 0,
-      "cargo": 0,
-      "rowers": 0
+      "cargo": 0
     },
     "STARTING_FLEET_ORDER": "follow",
     "STARTING_RANDOM_SEED": 41,
@@ -2349,7 +2348,6 @@
         "Sails": 0.0,
         "Cargo & Handling": 0.0,
         "Weapons": 34.0,
-        "Crew & Oars": 42.0,
         "Flags & Colours": 58.0,
         "Deck Appearance": 66.0
       },
@@ -2368,9 +2366,6 @@
             "Pirate Brotherhood"
           ],
           "favoured_chance": 0.92
-        },
-        "Crew & Oars": {
-          "default": 0.78
         },
         "Flags & Colours": {
           "default": 0.3,
@@ -2433,7 +2428,6 @@
           "Hull",
           "Weapons",
           "Sails",
-          "Crew & Oars",
           "Cargo & Handling",
           "Flags & Colours",
           "Deck Appearance"
@@ -2464,8 +2458,7 @@
           "Hull",
           "Sails",
           "Cargo & Handling",
-          "Weapons",
-          "Crew & Oars"
+          "Weapons"
         ]
       },
       "Havana": {
@@ -2504,7 +2497,6 @@
           "Sails",
           "Cargo & Handling",
           "Weapons",
-          "Crew & Oars",
           "Deck Appearance"
         ]
       },
@@ -2537,8 +2529,7 @@
           "Hull",
           "Sails",
           "Cargo & Handling",
-          "Weapons",
-          "Crew & Oars"
+          "Weapons"
         ]
       },
       "Saint Brigid": {
@@ -2628,7 +2619,6 @@
           "Hull",
           "Sails",
           "Cargo & Handling",
-          "Crew & Oars",
           "Deck Appearance"
         ]
       },
@@ -2656,8 +2646,7 @@
         "outfitter_categories": [
           "Hull",
           "Sails",
-          "Cargo & Handling",
-          "Crew & Oars"
+          "Cargo & Handling"
         ]
       },
       "Blackwater Reach": {
@@ -2692,7 +2681,6 @@
           "Hull",
           "Sails",
           "Cargo & Handling",
-          "Crew & Oars",
           "Flags & Colours",
           "Deck Appearance"
         ]
@@ -2722,7 +2710,6 @@
           "Hull",
           "Sails",
           "Cargo & Handling",
-          "Crew & Oars",
           "Flags & Colours"
         ]
       },
@@ -2799,7 +2786,6 @@
           "Sails",
           "Cargo & Handling",
           "Weapons",
-          "Crew & Oars",
           "Deck Appearance"
         ]
       },
@@ -2843,7 +2829,6 @@
           "Sails",
           "Cargo & Handling",
           "Weapons",
-          "Crew & Oars",
           "Deck Appearance"
         ]
       },
@@ -2914,7 +2899,6 @@
           "Sails",
           "Cargo & Handling",
           "Weapons",
-          "Crew & Oars",
           "Flags & Colours",
           "Deck Appearance"
         ]
@@ -2980,8 +2964,7 @@
           "Hull",
           "Sails",
           "Cargo & Handling",
-          "Weapons",
-          "Crew & Oars"
+          "Weapons"
         ]
       },
       "Santa Isabela": {
@@ -3052,7 +3035,6 @@
           "Hull",
           "Sails",
           "Cargo & Handling",
-          "Crew & Oars",
           "Flags & Colours",
           "Deck Appearance"
         ]
@@ -3085,8 +3067,7 @@
           "Hull",
           "Sails",
           "Cargo & Handling",
-          "Weapons",
-          "Crew & Oars"
+          "Weapons"
         ]
       },
       "Redoubt": {
@@ -3115,7 +3096,6 @@
           "Sails",
           "Cargo & Handling",
           "Weapons",
-          "Crew & Oars",
           "Flags & Colours"
         ]
       },
@@ -3149,7 +3129,6 @@
           "Sails",
           "Cargo & Handling",
           "Weapons",
-          "Crew & Oars",
           "Flags & Colours"
         ]
       },
@@ -3186,7 +3165,6 @@
           "Sails",
           "Cargo & Handling",
           "Weapons",
-          "Crew & Oars",
           "Flags & Colours"
         ]
       },
@@ -3245,8 +3223,7 @@
         "outfitter_categories": [
           "Hull",
           "Sails",
-          "Cargo & Handling",
-          "Crew & Oars"
+          "Cargo & Handling"
         ]
       },
       "San Aurelio": {
@@ -3274,8 +3251,7 @@
           "Hull",
           "Sails",
           "Cargo & Handling",
-          "Weapons",
-          "Crew & Oars"
+          "Weapons"
         ]
       },
       "Gallows Key": {
@@ -3303,7 +3279,6 @@
           "Hull",
           "Sails",
           "Cargo & Handling",
-          "Crew & Oars",
           "Flags & Colours"
         ]
       },
@@ -3571,7 +3546,6 @@
           "Sails",
           "Cargo & Handling",
           "Weapons",
-          "Crew & Oars",
           "Flags & Colours",
           "Deck Appearance"
         ]
@@ -3637,7 +3611,6 @@
           "Sails",
           "Cargo & Handling",
           "Weapons",
-          "Crew & Oars",
           "Flags & Colours",
           "Deck Appearance"
         ]
@@ -3673,7 +3646,6 @@
           "Sails",
           "Cargo & Handling",
           "Weapons",
-          "Crew & Oars",
           "Flags & Colours"
         ]
       },
@@ -4673,12 +4645,6 @@
             "rigging",
             "sail_design",
             "sail_type"
-          ]
-        ],
-        [
-          "Crew & Oars",
-          [
-            "rowers"
           ]
         ],
         [

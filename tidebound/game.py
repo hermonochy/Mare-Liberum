@@ -178,6 +178,11 @@ class Game(
             self.wind_angle = STARTING_WIND[0]
             self.wind_strength = STARTING_WIND[1]
             self.current_ship = STARTING_SHIP_CLASS
+            self.player_crew = normalise_ship_crew(self.current_ship, None)
+            self.crew_wage_debt = 0
+            self.player_salaries = {}
+            self.player_salary_debt = {}
+            self.last_salary_month = self.salary_month_index(self.world_time)
             self.ship_quality = roll_ship_quality(self.rng)
             self.player_ship_name = STARTING_SHIP_NAME
             self.used_ship_names = {STARTING_SHIP_NAME}

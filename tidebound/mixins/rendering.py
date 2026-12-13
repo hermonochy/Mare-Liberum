@@ -926,6 +926,7 @@ class RenderingMixin:
                                allied=True, ship_type=escort.ship_type, hit_flash=getattr(escort, "hit_flash", 0.0),
                                sinking_progress=progress, damage_marks=getattr(escort, "damage_marks", []),
                                customisation=getattr(escort, "customisation", None),
+                               rower_count=ship_rower_count(escort.ship_type, getattr(escort, "crew", None)),
                                cannon_loadout=getattr(escort, "cannon_loadout", None),
                                cannon_upgrade=(getattr(escort, "upgrades", {}) or {}).get("cannons", 0),
                                sinking_elapsed=getattr(escort, "sink_elapsed", 0.0),
@@ -949,6 +950,7 @@ class RenderingMixin:
                                ship_type=traffic.ship_type, faction=traffic.role,
                                hit_flash=getattr(traffic, "hit_flash", 0.0), sinking_progress=progress,
                                damage_marks=getattr(traffic, "damage_marks", []),
+                               rower_count=ship_rower_count(traffic.ship_type, getattr(traffic, "crew", None)),
                                sinking_elapsed=getattr(traffic, "sink_elapsed", 0.0),
                                sinking_direction=getattr(traffic, "sink_list_direction", 1.0),
                                sinking_spin=getattr(traffic, "sink_spin", 0.0),
@@ -970,6 +972,7 @@ class RenderingMixin:
                                ship_type=pirate.ship_type, faction=getattr(pirate, "faction", "Pirate Brotherhood"),
                                hit_flash=getattr(pirate, "hit_flash", 0.0),
                                sinking_progress=progress, damage_marks=getattr(pirate, "damage_marks", []),
+                               rower_count=ship_rower_count(pirate.ship_type, getattr(pirate, "crew", None)),
                                sinking_elapsed=getattr(pirate, "sink_elapsed", 0.0),
                                sinking_direction=getattr(pirate, "sink_list_direction", 1.0),
                                sinking_spin=getattr(pirate, "sink_spin", 0.0),
@@ -1095,7 +1098,12 @@ class RenderingMixin:
         fleet_line = fit_text_surface(self.tiny_font, fleet_status, (255, 236, 193), panel.width - 32, 23)
         self.screen.blit(ship_line, (panel.x + 16, panel.y + 147))
         self.screen.blit(fleet_line, (panel.x + 16, panel.y + 171))
-        cargo_text = fit_text_surface(self.tiny_font, f"Cargo: {self.cargo_load():.1f} / {self.cargo_capacity():.0f} units", (255, 236, 193), panel.width - 32, 22)
+        crew_stats = self.player_ship_stats()
+        cargo_text = fit_text_surface(
+            self.tiny_font,
+            f"Crew: {crew_stats['crew']:,}/{crew_stats['max_crew']:,}  ·  Cargo: {self.cargo_load():.1f}/{self.cargo_capacity():.0f} units",
+            (255, 236, 193), panel.width - 32, 22
+        )
         self.screen.blit(cargo_text, (panel.x + 16, panel.y + 194))
         if self.combat_speed_override_timer > 0.0 and self.auto_slowdown_under_attack:
             speed_label_text = "UNDER ATTACK  ·  SPEED AUTO-REDUCED TO 1×"

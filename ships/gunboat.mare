@@ -11,9 +11,6 @@
     "max_cannons": 20,
     "reload": 1.45,
     "oar_power": 30.0,
-    "rowers": 10,
-    "rower_capacity": 20,
-    "crew": 50,
     "cargo": 20.0,
     "length": 122,
     "beam": 38,
@@ -35,8 +32,7 @@
       "cannons",
       "rigging",
       "rudder",
-      "cargo",
-      "rowers"
+      "cargo"
     ],
     "upgrade_limits": {
       "hull": 3,
@@ -45,6 +41,10 @@
       "rudder": 3,
       "cargo": 1
     },
-    "description": "The gunboat is what happens when a shipwright takes an ordinary sloop and decides that there is no such thing as too many cannons. Sacrificing cargo space and crew comfort for an absurd amount of firepower, this small but formidable vessel can threaten ships well above its class. Though hardly suited to merchants or peaceful explorers, the gunboat is a favourite among captains who prefer to settle disagreements with a broadside rather than a conversation."
+    "description": "The gunboat is what happens when a shipwright takes an ordinary sloop and decides that there is no such thing as too many cannons. Sacrificing cargo space and crew comfort for an absurd amount of firepower, this small but formidable vessel can threaten ships well above its class. Though hardly suited to merchants or peaceful explorers, the gunboat is a favourite among captains who prefer to settle disagreements with a broadside rather than a conversation.",
+    "min_crew": 10,
+    "max_crew": 20,
+    "minimum_rowers": 6,
+    "maximum_rowers": 12
   }
 }

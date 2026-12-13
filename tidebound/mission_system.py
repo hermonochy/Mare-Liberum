@@ -552,7 +552,7 @@ class MissionParser:
             return {"type": kind, "item": required(0), "description": " ".join(args[1:])}
         if kind == "grant_upgrade":
             upgrade = required(0)
-            if upgrade not in {"cannons", "hull", "rigging", "rudder", "rowers"}:
+            if upgrade not in {"cannons", "hull", "rigging", "rudder"}:
                 raise ValueError(f"Unknown ship upgrade '{upgrade}'")
             return {"type": kind, "upgrade": upgrade, "amount": amount(1) if len(args) > 1 else 1}
         if kind == "set_bounty":
@@ -658,6 +658,9 @@ class MissionParser:
                     nodes.append(CommandNode("set_flag", payload))
             elif text.startswith("clear "):
                 nodes.append(CommandNode("clear_flag", text.partition(" ")[2].strip()))
+            elif text.startswith(("set_salary ", "adjust_salary ")):
+                command, _, payload = text.partition(" ")
+                nodes.append(CommandNode(command, payload.strip()))
             elif text.startswith((
                 "set_flag ", "clear_flag ", "give_gold ", "set_gold ", "add_flag ",
                 "remove_flag ", "adjust_relation ", "schedule_event ", "set_mission_state ",

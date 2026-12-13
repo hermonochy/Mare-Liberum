@@ -11,9 +11,6 @@
     "max_cannons": 24,
     "reload": 2.12,
     "oar_power": 30.0,
-    "rowers": 32,
-    "rower_capacity": 80,
-    "crew": 420,
     "cargo": 360.0,
     "length": 237,
     "beam": 82,
@@ -37,8 +34,7 @@
       "cannons",
       "rigging",
       "rudder",
-      "cargo",
-      "rowers"
+      "cargo"
     ],
     "upgrade_limits": {
       "hull": 3,
@@ -47,6 +43,10 @@
       "rudder": 1,
       "cargo": 3
     },
-    "description": "The galleon is a floating monument to wealth, ambition and the determination to keep both. Its towering castles, immense cargo hold and formidable defensive broadside make it a prized vessel among wealthy merchants and imperial fleets. Slow and cumbersome, it has little hope of outrunning a determined pursuer, but its reinforced hull and numerous cannons ensure that capturing one is considerably easier to contemplate than to accomplish."
+    "description": "The galleon is a floating monument to wealth, ambition and the determination to keep both. Its towering castles, immense cargo hold and formidable defensive broadside make it a prized vessel among wealthy merchants and imperial fleets. Slow and cumbersome, it has little hope of outrunning a determined pursuer, but its reinforced hull and numerous cannons ensure that capturing one is considerably easier to contemplate than to accomplish.",
+    "min_crew": 30,
+    "max_crew": 58,
+    "minimum_rowers": 22,
+    "maximum_rowers": 50
   }
 }

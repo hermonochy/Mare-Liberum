@@ -5,6 +5,12 @@ from .port_services import default_local_prosperity, default_service_profile, po
 from dataclasses import dataclass, field
 
 
+def _normalise_model_crew(ship_type, crew):
+    from .ships import normalise_ship_crew
+    return normalise_ship_crew(ship_type, crew)
+
+
+
 @dataclass
 class Port:
     name: str
@@ -128,6 +134,10 @@ class PirateShip:
     temporary_owner: str = ""
     npc_oars_deployed: bool = False
     disabled: bool = False
+    crew: int | None = None
+
+    def __post_init__(self):
+        self.crew = _normalise_model_crew(self.ship_type, self.crew)
 
 
 @dataclass
@@ -144,7 +154,7 @@ class FleetShip:
     cooldown: float = 1.0
     anchor_x: float = 0.0
     anchor_y: float = 0.0
-    upgrades: dict = field(default_factory=lambda: {"cannons": 0, "hull": 0, "rigging": 0, "rudder": 0, "rowers": 0})
+    upgrades: dict = field(default_factory=lambda: {"cannons": 0, "hull": 0, "rigging": 0, "rudder": 0})
     sinking: bool = False
     sink_elapsed: float = 0.0
     sink_cause: str = ""
@@ -156,6 +166,10 @@ class FleetShip:
     mission_support_for: str = ""
     parked_port: str = ""
     disabled: bool = False
+    crew: int | None = None
+
+    def __post_init__(self):
+        self.crew = _normalise_model_crew(self.ship_type, self.crew)
 
 
 @dataclass
@@ -206,6 +220,10 @@ class TrafficShip:
     cannon_type: str = "Standard Culverins"
     quality: dict = field(default_factory=default_ship_quality)
     disabled: bool = False
+    crew: int | None = None
+
+    def __post_init__(self):
+        self.crew = _normalise_model_crew(self.ship_type, self.crew)
 
 
 @dataclass

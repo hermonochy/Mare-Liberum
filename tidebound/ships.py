@@ -51,13 +51,31 @@ SHIP_NAME_COMBINATIONS = tuple(dict.fromkeys(
     for prefix, suffix in itertools.product(SHIP_NAME_PREFIXES, SHIP_NAME_SUFFIXES)
     if len(name := f"The {prefix} {suffix}") <= 24
 ))
-ROWERS_PER_UPGRADE = 8
-ROWER_HIRE_COST_PER_PERSON = 45
+def ship_crew_limits(ship_type):
+    stats = SHIP_CLASSES.get(ship_type, SHIP_CLASSES[DEFAULT_SHIP_CLASS])
+    minimum = max(1, int(stats.get("min_crew", 1)))
+    maximum = max(minimum, int(stats.get("max_crew", minimum)))
+    return minimum, maximum
 
-for ship_stats in SHIP_CLASSES.values():
-    base_rowers = int(ship_stats.get("rowers", 0))
-    rower_capacity = int(ship_stats.get("rower_capacity", base_rowers))
-    ship_stats["upgrade_limits"]["rowers"] = int(math.ceil(max(0, rower_capacity - base_rowers) / ROWERS_PER_UPGRADE))
+
+def normalise_ship_crew(ship_type, crew=None):
+    minimum, maximum = ship_crew_limits(ship_type)
+    if crew is None:
+        return minimum
+    try:
+        value = int(crew)
+    except (TypeError, ValueError, OverflowError):
+        value = minimum
+    return max(0, min(maximum, value))
+
+
+def ship_rower_count(ship_type, crew):
+    stats = SHIP_CLASSES.get(ship_type, SHIP_CLASSES[DEFAULT_SHIP_CLASS])
+    minimum_crew, _ = ship_crew_limits(ship_type)
+    minimum_rowers = max(0, int(stats.get("minimum_rowers", 0)))
+    maximum_rowers = max(minimum_rowers, int(stats.get("maximum_rowers", minimum_rowers)))
+    current_crew = normalise_ship_crew(ship_type, crew)
+    return min(maximum_rowers, max(0, minimum_rowers + current_crew - minimum_crew))
 
 
 def max_broadside_guns(ship_type):
@@ -67,9 +85,6 @@ def max_broadside_guns(ship_type):
 
 def ship_upgrade_limit(ship_type, upgrade):
     stats = SHIP_CLASSES.get(ship_type, SHIP_CLASSES[DEFAULT_SHIP_CLASS])
-    if upgrade == "rowers":
-        remaining = max(0, int(stats.get("rower_capacity", stats.get("rowers", 0))) - int(stats.get("rowers", 0)))
-        return int(math.ceil(remaining / ROWERS_PER_UPGRADE))
     return max(0, int(stats.get("upgrade_limits", {}).get(upgrade, 0)))
 
 

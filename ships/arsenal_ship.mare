@@ -11,9 +11,6 @@
     "max_cannons": 54,
     "reload": 1.85,
     "oar_power": 32.0,
-    "rowers": 24,
-    "rower_capacity": 64,
-    "crew": 420,
     "cargo": 35.0,
     "length": 258,
     "beam": 76,
@@ -37,8 +34,7 @@
       "cannons",
       "rigging",
       "rudder",
-      "cargo",
-      "rowers"
+      "cargo"
     ],
     "upgrade_limits": {
       "hull": 3,
@@ -47,6 +43,10 @@
       "rudder": 2,
       "cargo": 1
     },
-    "description": "If the gunboat represents a shipwright's enthusiasm for cannons, the arsenal ship represents his complete descent into madness. Built upon the hull of a frigate, nearly every available space has been occupied by guns, ammunition or the unfortunate sailors required to operate them. Its sailing performance is dreadful, its cargo capacity laughable, and its broadside sufficient to make even experienced admirals reconsider their career choices."
+    "description": "If the gunboat represents a shipwright's enthusiasm for cannons, the arsenal ship represents his complete descent into madness. Built upon the hull of a frigate, nearly every available space has been occupied by guns, ammunition or the unfortunate sailors required to operate them. Its sailing performance is dreadful, its cargo capacity laughable, and its broadside sufficient to make even experienced admirals reconsider their career choices.",
+    "min_crew": 42,
+    "max_crew": 60,
+    "minimum_rowers": 24,
+    "maximum_rowers": 54
   }
 }

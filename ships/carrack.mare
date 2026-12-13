@@ -11,9 +11,6 @@
     "max_cannons": 18,
     "reload": 2.08,
     "oar_power": 31.0,
-    "rowers": 24,
-    "rower_capacity": 72,
-    "crew": 260,
     "cargo": 300.0,
     "length": 221,
     "beam": 77,
@@ -36,8 +33,7 @@
       "hull",
       "cannons",
       "rigging",
-      "cargo",
-      "rowers"
+      "cargo"
     ],
     "upgrade_limits": {
       "hull": 3,
@@ -45,6 +41,10 @@
       "rigging": 2,
       "cargo": 3
     },
-    "description": "A relic of an older age of exploration, the carrack is a towering, high-sided vessel whose virtues lie in endurance rather than elegance. Its immense hold and exceptionally sturdy hull make it a dependable companion on lengthy commercial voyages. Turning one is an exercise in patience, and escaping a determined pursuer is an exercise in optimism. Fortunately, a carrack is built to withstand the sort of punishment that smaller vessels would rather avoid altogether."
+    "description": "A relic of an older age of exploration, the carrack is a towering, high-sided vessel whose virtues lie in endurance rather than elegance. Its immense hold and exceptionally sturdy hull make it a dependable companion on lengthy commercial voyages. Turning one is an exercise in patience, and escaping a determined pursuer is an exercise in optimism. Fortunately, a carrack is built to withstand the sort of punishment that smaller vessels would rather avoid altogether.",
+    "min_crew": 30,
+    "max_crew": 58,
+    "minimum_rowers": 24,
+    "maximum_rowers": 42
   }
 }

@@ -18,12 +18,15 @@ class ShipyardFleetMixin:
         stats["turn"] *= fitting_effects["turn"]
         stats["cargo"] *= fitting_effects["cargo"]
         stats["sail_force"] = fitting_effects["sail_force"]
-        base_rowers = max(1, int(stats.get("rowers", 8)))
-        rower_capacity = max(base_rowers, int(stats.get("rower_capacity", base_rowers)))
-        rower_level = max(0, int(getattr(self, "upgrades", {}).get("rowers", 0)))
-        stats["rowers"] = min(rower_capacity, base_rowers + rower_level * ROWERS_PER_UPGRADE)
-        stats["rower_capacity"] = rower_capacity
-        stats["oar_power"] *= math.sqrt(stats["rowers"] / base_rowers)
+        minimum_crew, maximum_crew = ship_crew_limits(self.current_ship)
+        crew = normalise_ship_crew(self.current_ship, getattr(self, "player_crew", minimum_crew))
+        self.player_crew = crew
+        stats["crew"] = crew
+        stats["min_crew"] = minimum_crew
+        stats["max_crew"] = maximum_crew
+        stats["rowers"] = ship_rower_count(self.current_ship, crew)
+        base_rowers = max(1, int(stats.get("minimum_rowers", 1)))
+        stats["oar_power"] *= math.sqrt(max(0.0, stats["rowers"]) / base_rowers)
         self.player_max_hull = stats["hull"]
         return stats
 
@@ -145,7 +148,7 @@ class ShipyardFleetMixin:
                 cost = max(240, int(stats["cost"] * 0.62))
                 items.append({
                     "label": f"Buy a {ship_name} escort  —  {cost:,} gold",
-                    "detail": f"{stats['description']} Hull {stats['hull']}, {stats['guns'] * 2} fitted cannons / {stats['max_cannons']} maximum, {stats.get('crew', 12)} crew, top way {int(stats['speed'])} kn.",
+                    "detail": f"{stats['description']} Hull {stats['hull']}, crew {stats['min_crew']:,}–{stats['max_crew']:,}, {stats['guns'] * 2} fitted cannons / {stats['max_cannons']} maximum, top way {int(stats['speed'])} kn.",
                     "action": "hire", "key": ship_name, "cost": cost,
                 })
         elif self.shipyard_tab == 1:
@@ -155,7 +158,6 @@ class ShipyardFleetMixin:
                 "rigging": ("Fine-cut rigging", "Improve sail power and maximum speed."),
                 "rudder": ("Balanced rudder", "Improve the ship's turning response."),
                 "cargo": ("Expanded cargo hold", "Add 12 cargo units to your flagship's hold."),
-                "rowers": ("Hire Rowers", "Hire additional oarsmen, increasing rowing power. Press O to deploy the oars."),
             }
             stats = SHIP_CLASSES[self.current_ship]
             for key in stats["outfitting"]:
@@ -236,12 +238,6 @@ class ShipyardFleetMixin:
         return items
 
     def upgrade_cost(self, key):
-        if key == "rowers":
-            stats = self.player_ship_stats()
-            current = int(stats["rowers"])
-            capacity = int(stats["rower_capacity"])
-            hired = min(ROWERS_PER_UPGRADE, max(0, capacity - current))
-            return hired * ROWER_HIRE_COST_PER_PERSON
         bases = {"cannons": 430, "hull": 360, "rigging": 410, "rudder": 320, "cargo": 300}
         return bases[key] + self.upgrades[key] * 310
 
@@ -278,7 +274,6 @@ class ShipyardFleetMixin:
             else:
                 self.gold -= cost
                 old_max = self.player_max_hull
-                previous_rowers = self.player_ship_stats()["rowers"]
                 self.upgrades[key] += 1
                 stats = self.player_ship_stats()
                 if key == "hull":
@@ -288,11 +283,7 @@ class ShipyardFleetMixin:
                     self.cannon_battery_timers = {-1: [], 1: []}
                     self.cannon_battery_rates = {-1: [], 1: []}
                     self.cannon_first_volley_fired = {-1: False, 1: False}
-                if key == "rowers":
-                    hired = stats["rowers"] - previous_rowers
-                    self.toast_message(f"Hired {hired} additional oarsmen. {stats['rowers']}/{stats['rower_capacity']} rowers aboard.", 3.5)
-                else:
-                    self.toast_message(f"Refit complete: {key.title()} level {self.upgrades[key]}.", 3.0)
+                self.toast_message(f"Refit complete: {key.title()} level {self.upgrades[key]}.", 3.0)
                 self.add_journal(f"Installed level {self.upgrades[key]} {key} refit at {self.docked_port}.")
         elif action == "hire":
             cost = item["cost"]
