@@ -401,7 +401,8 @@ class TrafficMixin:
                 continue
             seen.add(fid)
             members = self.fleet_members(ship)
-            living = [m for m in members if (m.hull > 0 if hasattr(m, "hull") else not m.dead)]
+            living = [m for m in members if (m.hull > 0 if hasattr(m, "hull") else not m.dead)
+                      and not self.ship_is_disabled(m)]
             if not living:
                 continue
             leader = min(living, key=lambda m: getattr(m, "formation_slot", 0))
@@ -413,6 +414,8 @@ class TrafficMixin:
             if should_retreat and not any(getattr(m, "retreating", False) for m in members):
                 self.record_commander_retreat(members)
             for member in members:
+                if self.ship_is_disabled(member):
+                    continue
                 member.fleet_morale = strength
                 if should_retreat:
                     member.retreating = True
@@ -428,8 +431,8 @@ class TrafficMixin:
                     dest = self.ports_by_name[leader.destination]
                     away = math.degrees(math.atan2(dest.y-leader.y, dest.x-leader.x))
                 else:
-                    threats = [v for v in self.traffic_ships if v.hull > 0]
-                    threats += [p for p in self.pirates if not p.dead and p.fleet_id != fid]
+                    threats = [v for v in self.traffic_ships if v.hull > 0 and not self.ship_is_disabled(v)]
+                    threats += [p for p in self.pirates if not p.dead and p.fleet_id != fid and not self.ship_is_disabled(p)]
                     target_name = getattr(leader, "npc_target_name", "")
                     named_target = next((v for v in threats if getattr(v, "name", "") == target_name), None)
                     threat = named_target or (min(threats, key=lambda v: math.hypot(v.x-leader.x, v.y-leader.y)) if threats else None)
@@ -438,19 +441,21 @@ class TrafficMixin:
                     else:
                         away = leader.heading
                 for member in living:
+                    if self.ship_is_disabled(member):
+                        continue
                     member.heading = (member.heading + clamp(angle_difference(away, member.heading), -30*dt, 30*dt)) % 360
 
     def assign_npc_battle_targets(self):
-        living_pirates = [pirate for pirate in self.pirates if not pirate.dead and pirate.hull > 0]
+        living_pirates = [pirate for pirate in self.pirates if not pirate.dead and pirate.hull > 0 and not self.ship_is_disabled(pirate)]
         battle_vessels = [
             ship for ship in self.traffic_ships
-            if ship.hull > 0 and ship.role in {"merchant", "naval patrol"}
+            if ship.hull > 0 and not self.ship_is_disabled(ship) and ship.role in {"merchant", "naval patrol"}
         ]
         living_escorts = [escort for escort in self.fleet
-                          if escort.hull > 0 and not getattr(escort, "sinking", False)
+                          if escort.hull > 0 and not self.ship_is_disabled(escort) and not getattr(escort, "sinking", False)
                           and not getattr(escort, "parked_port", "")]
         player_targets = []
-        if not self.docked_port and not getattr(self, "player_sinking_active", False) and not getattr(self, "player_lost", False):
+        if not self.docked_port and not getattr(self, "player_sinking_active", False) and not getattr(self, "player_lost", False) and not self.ship_is_disabled(self):
             player_targets.append(("__player__", self, self.ship_x, self.ship_y))
             player_targets.extend((escort.name, escort, escort.x, escort.y) for escort in living_escorts)
 
@@ -483,7 +488,7 @@ class TrafficMixin:
                 vessel for group_name, vessel in nearby_entries if group_name == "traffic"
             )
             for ship in candidate_vessels:
-                if ship.hull <= 0 or ship.role not in {"merchant", "naval patrol"}:
+                if ship.hull <= 0 or self.ship_is_disabled(ship) or ship.role not in {"merchant", "naval patrol"}:
                     continue
                 ship_is_hostile = bool(getattr(ship, "hostile_to_player", False))
                 target_match = explicit_target in {
@@ -567,11 +572,11 @@ class TrafficMixin:
         for ship in self.traffic_ships:
             ship.combat_target_name = ""
             ship.under_attack = False
-            if ship.hostile_to_player and ship.hull > 0 and not ship.retreating:
+            if ship.hostile_to_player and ship.hull > 0 and not ship.retreating and not self.ship_is_disabled(self):
                 ship.combat_target_name = "__player__"
                 ship.under_attack = True
                 continue
-            if ship.hull <= 0 or ship.retreating or ship.role not in {"merchant", "naval patrol"}:
+            if ship.hull <= 0 or self.ship_is_disabled(ship) or ship.retreating or ship.role not in {"merchant", "naval patrol"}:
                 continue
             candidates = []
             nearby_entries = self.nearby_npc_spatial_entries(ship.x, ship.y, 1650.0)
@@ -579,7 +584,7 @@ class TrafficMixin:
                 vessel for group_name, vessel in nearby_entries if group_name == "pirate"
             )
             for pirate in candidate_pirates:
-                if pirate.dead or pirate.hull <= 0:
+                if pirate.dead or pirate.hull <= 0 or self.ship_is_disabled(pirate):
                     continue
                 if getattr(pirate, "player_attitude", "neutral") == "friendly" and not pirate.player_provoked:
                     continue
@@ -614,11 +619,11 @@ class TrafficMixin:
 
     def _combat_target_for_traffic(self, ship):
         if ship.combat_target_name == "__player__":
-            return self
+            return None if self.ship_is_disabled(self) else self
         if not ship.combat_target_name:
             return None
         target = getattr(self, "_npc_pirate_target_lookup", {}).get(ship.combat_target_name)
-        return target if target is not None and not target.dead else None
+        return target if target is not None and not target.dead and not self.ship_is_disabled(target) else None
 
     def _battle_target_position(self, target):
         if target is self:
@@ -636,14 +641,14 @@ class TrafficMixin:
 
     def _combat_target_for_pirate(self, pirate):
         if pirate.npc_target_name == "__player__":
-            return self
+            return None if self.ship_is_disabled(self) else self
         if not pirate.npc_target_name:
             return None
         target = getattr(self, "_npc_fleet_target_lookup", {}).get(pirate.npc_target_name)
-        if target is not None and getattr(target, "hull", 0) > 0:
+        if target is not None and getattr(target, "hull", 0) > 0 and not self.ship_is_disabled(target):
             return target
         target = getattr(self, "_npc_traffic_target_lookup", {}).get(pirate.npc_target_name)
-        return target if target is not None and getattr(target, "hull", 0) > 0 else None
+        return target if target is not None and getattr(target, "hull", 0) > 0 and not self.ship_is_disabled(target) else None
 
     @staticmethod
     def _broadside_course(bearing, current_heading, distance):
@@ -653,6 +658,8 @@ class TrafficMixin:
         return min(choices, key=lambda course: abs(angle_difference(course, current_heading)))
 
     def fire_npc_broadside(self, attacker, target, owner, shot_count=3):
+        if self.ship_is_disabled(attacker):
+            return False
         cannon_type = getattr(attacker, "cannon_type", "Standard Culverins")
         profile = CANNON_TYPES.get(cannon_type, CANNON_TYPES["Standard Culverins"])
         quality = normalise_ship_quality(getattr(attacker, "quality", None))
@@ -715,7 +722,7 @@ class TrafficMixin:
         self.npc_battle_notice_timer = battle_notice_timer
 
         for pirate in self.pirates:
-            if pirate.dead or pirate.hull <= 0 or pirate.sinking or pirate.retreating:
+            if pirate.dead or pirate.hull <= 0 or pirate.sinking or pirate.retreating or self.ship_is_disabled(pirate):
                 continue
             target = self._combat_target_for_pirate(pirate)
             if target is None:
@@ -738,7 +745,7 @@ class TrafficMixin:
                     self.npc_battle_notice_timer = 5.0
 
         for ship in self.traffic_ships:
-            if ship.hull <= 0 or ship.retreating:
+            if ship.hull <= 0 or self.ship_is_disabled(ship) or ship.retreating:
                 continue
             if ship.role not in {"merchant", "naval patrol"} and not ship.hostile_to_player:
                 continue
@@ -784,7 +791,7 @@ class TrafficMixin:
                 occupied_berths.setdefault(berth_port, set()).add(slot)
 
         for ship in self.traffic_ships:
-            if ship.hull <= 0:
+            if ship.hull <= 0 or self.ship_is_disabled(ship):
                 continue
             self.ensure_traffic_route(ship)
             combat_target = None if ship.retreating else self._combat_target_for_traffic(ship)

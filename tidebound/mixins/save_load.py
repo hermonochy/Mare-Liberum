@@ -305,6 +305,9 @@ class SaveLoadMixin:
         saved_hull_ratio = saved_hull / saved_max_hull
         self.player_max_hull = self.player_ship_stats()["hull"]
         self.player_hull = max(1.0, min(float(self.player_max_hull), self.player_max_hull * saved_hull_ratio))
+        self.player_disabled = saved_hull_ratio <= 0.15
+        self.player_disabled_heading = None
+        self.autopilot_repair_target = None
         self.sail_setting = max(0.0, min(1.0, float(ship.get("sail_setting", 0.72))))
         self.oars_deployed = False
         self.fleet_order = ship.get("fleet_order", "follow")

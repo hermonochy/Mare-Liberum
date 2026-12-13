@@ -127,6 +127,8 @@ class PirateShip:
     temporary_seconds: float = 0.0
     temporary_owner: str = ""
     npc_oars_deployed: bool = False
+    disabled: bool = False
+
 
 @dataclass
 class FleetShip:
@@ -153,6 +155,7 @@ class FleetShip:
     quality: dict = field(default_factory=default_ship_quality)
     mission_support_for: str = ""
     parked_port: str = ""
+    disabled: bool = False
 
 
 @dataclass
@@ -202,6 +205,8 @@ class TrafficShip:
     damage_marks: list = field(default_factory=list)
     cannon_type: str = "Standard Culverins"
     quality: dict = field(default_factory=default_ship_quality)
+    disabled: bool = False
+
 
 @dataclass
 class Cannonball:

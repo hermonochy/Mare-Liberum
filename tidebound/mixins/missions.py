@@ -871,7 +871,8 @@ class MissionMixin:
             pirate.temporary_seconds = -1.0
             pirate.retreating = True
             pirate.mission_behavior = "retreat"
-            pirate.heading = math.degrees(math.atan2(pirate.y - self.ship_y, pirate.x - self.ship_x)) % 360.0
+            if not self.ship_is_disabled(pirate):
+                pirate.heading = math.degrees(math.atan2(pirate.y - self.ship_y, pirate.x - self.ship_x)) % 360.0
 
     def fail_active_mission(self, mission=None, reason="The contract has been marked as failed.", event_name="fail"):
         mission = mission or self.active_mission()

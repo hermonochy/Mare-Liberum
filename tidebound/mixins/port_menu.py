@@ -573,6 +573,8 @@ class PortMenuMixin:
                     escort = self.fleet[ship["index"]]
                     self.gold -= cost
                     escort.hull = escort.max_hull
+                    escort.disabled = False
+                    escort.disabled_heading = None
                     self.toast_message(f"{escort.name} fully repaired for {cost} gold.", 3.0)
                 return
             if action == "repair_all":
@@ -587,8 +589,12 @@ class PortMenuMixin:
                 else:
                     self.gold -= total_cost
                     self.player_hull = self.player_max_hull
+                    self.player_disabled = False
+                    self.player_disabled_heading = None
                     for escort in personal_fleet:
                         escort.hull = escort.max_hull
+                        escort.disabled = False
+                        escort.disabled_heading = None
                     self.toast_message(f"The entire fleet has been repaired for {total_cost:,} gold.", 3.5)
                 return
         if page == "fleet" and selected:

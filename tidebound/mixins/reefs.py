@@ -184,6 +184,7 @@ class ReefsMixin:
         if kind == "player":
             damage_rate = 1.1 + min(speed, 210.0) * 0.010
             self.player_hull = max(0.0, self.player_hull - damage_rate * dt)
+            self.update_ship_disabled_state(self)
             self.player_hit_flash = max(getattr(self, "player_hit_flash", 0.0), 0.12)
             self.reef_damage_notice_timer = max(0.0, self.reef_damage_notice_timer - dt)
             if self.reef_damage_notice_timer <= 0.0:
@@ -200,6 +201,7 @@ class ReefsMixin:
             damage_rate = 0.55 + min(speed, 210.0) * 0.0045
         before = getattr(vessel, "hull", 0)
         vessel.hull = max(0.0, before - damage_rate * dt)
+        self.update_ship_disabled_state(vessel)
         if before > 0 and vessel.hull <= 0:
             self.record_commander_ship_loss(vessel, f"the reef at {reef.name}")
             self.start_ship_sinking(vessel, f"the reef at {reef.name}")

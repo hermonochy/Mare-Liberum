@@ -370,6 +370,8 @@ class ShipyardFleetMixin:
             elif self.gold >= cost:
                 self.gold -= cost
                 self.player_hull = self.player_max_hull
+                self.player_disabled = False
+                self.player_disabled_heading = None
                 self.toast_message(f"Flagship repaired. {cost} gold paid.", 3.0)
             else:
                 self.toast_message(f"Repairs cost {format_gold(cost)} gold. You have {format_gold(self.gold)}.", 3.0)
@@ -383,6 +385,8 @@ class ShipyardFleetMixin:
                 self.gold -= cost
                 for escort in personal_fleet:
                     escort.hull = escort.max_hull
+                    escort.disabled = False
+                    escort.disabled_heading = None
                 self.toast_message(f"Fleet repaired. {cost} gold paid.", 3.0)
             else:
                 self.toast_message(f"Fleet repairs cost {format_gold(cost)} gold. You have {format_gold(self.gold)}.", 3.0)
@@ -480,14 +484,28 @@ class ShipyardFleetMixin:
     def update_fleet(self, dt):
         if self.docked_port or self.conversation or self.shipyard_open:
             return
-        nearby_pirates = [pirate for pirate in self.pirates if not pirate.dead and pirate.hull > 0 and not pirate.sinking and not pirate.retreating]
+        nearby_pirates = [pirate for pirate in self.pirates if not pirate.dead and pirate.hull > 0 and not self.ship_is_disabled(pirate) and not pirate.sinking and not pirate.retreating]
         active_entries = self.active_fleet_entries()
         fleet_count = len(active_entries)
         target_load = {}
         for formation_index, (index, escort) in enumerate(active_entries):
-            if escort.hull <= 0:
+            if escort.hull <= 0 or self.ship_is_disabled(escort):
                 continue
             escort.cooldown = max(0.0, escort.cooldown - dt)
+            if self.ship_is_disabled(self):
+                if formation_index == 0:
+                    angle = math.radians(self.ship_heading + 90.0)
+                    recovery_x = self.ship_x + math.cos(angle) * 78.0
+                    recovery_y = self.ship_y + math.sin(angle) * 78.0
+                    distance_to_player = math.hypot(recovery_x - escort.x, recovery_y - escort.y)
+                    if distance_to_player <= 92.0 and math.hypot(escort.vx, escort.vy) <= 28.0:
+                        self.player_hull = min(self.player_max_hull, max(1.0, math.ceil(self.player_max_hull * 0.20)))
+                        self.player_disabled = False
+                        self.player_disabled_heading = None
+                        self.toast_message(f"{escort.name} has come alongside and restored your ship's manoeuvrability. Full repairs are still needed in port.", 5.0)
+                    else:
+                        self.steer_escort_toward(escort, recovery_x, recovery_y, dt, 52.0, 42.0)
+                continue
             support_mission_id = getattr(escort, "mission_support_for", "")
             mission_support = bool(support_mission_id and self.active_mission_id == support_mission_id)
             target_pirate = None

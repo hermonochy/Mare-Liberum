@@ -188,6 +188,9 @@ class Game(
             self.cannon_loadout = default_cannon_loadout(self.current_ship, self.ship_customisation["cannon_type"], self.upgrades["cannons"])
             self.player_max_hull = self.player_ship_stats()["hull"]
             self.player_hull = self.player_max_hull
+            self.player_disabled = False
+            self.player_disabled_heading = None
+            self.autopilot_repair_target = None
             self.player_hit_flash = 0.0
             self.player_damage_marks = []
             self.player_sinking_active = False

@@ -226,6 +226,8 @@ class ControlsMixin:
         elif key == pygame.K_c:
             self.recenter_camera()
         elif key == pygame.K_o:
+            if self.ship_is_disabled(self):
+                return
             stats = self.player_ship_stats()
             if self.docked_port:
                 self.toast_message("The oarsmen are ashore while the ship is moored.", 2.8)
@@ -368,8 +370,15 @@ class ControlsMixin:
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button in (1, 2, 3):
             if not self.menu_mode and not self.save_dialog_open and not self.conversation and not self.journal_open and not self.treasure_chart_open and not self.shipyard_open and not self.job_board_open and not self.world_map_open and not self.market_open:
                 if event.button == 1:
-                    port = self.simulation_port_at_screen(event.pos)
+                    disabled_target = self.disabled_ship_at_screen(event.pos)
                     if self.register_autopilot_double_click(event.pos, "sailing"):
+                        if disabled_target is not None:
+                            self.start_repair_autopilot(disabled_target)
+                            return
+                        if self.ship_is_disabled(self):
+                            self.toast_message("Your flagship is disabled and cannot take the helm.", 3.2)
+                            return
+                        port = self.simulation_port_at_screen(event.pos)
                         if port is not None:
                             self.start_port_autopilot(port)
                         else:

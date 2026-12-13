@@ -61,8 +61,52 @@ class AutopilotMixin:
     def register_port_double_click(self, port, position, source):
         return self.register_autopilot_double_click(position, source)
 
+    def disabled_ship_at_screen(self, position):
+        candidates = []
+        for vessel in (*getattr(self, "pirates", ()), *getattr(self, "traffic_ships", ()), *getattr(self, "fleet", ())):
+            if getattr(vessel, "hull", 0) <= 0 or getattr(vessel, "sinking", False):
+                continue
+            if not self.ship_is_disabled(vessel):
+                continue
+            point = self.world_to_screen(vessel.x, vessel.y)
+            distance = math.hypot(position[0] - point[0], position[1] - point[1])
+            if distance <= max(19.0, min(34.0, 15.0 + self.camera_zoom * 13.0)):
+                candidates.append((distance, vessel))
+        return min(candidates, key=lambda item: item[0])[1] if candidates else None
+
+    def vessel_is_friendly_to_player(self, vessel):
+        if vessel is None:
+            return False
+        if any(member is vessel for member in getattr(self, "fleet", ())):
+            return True
+        if getattr(vessel, "player_provoked", False) or getattr(vessel, "hostile_to_player", False):
+            return False
+        attitude = str(getattr(vessel, "player_attitude", "neutral")).lower()
+        if attitude not in {"friendly", "neutral", "hostile"} and hasattr(self, "npc_relation_label"):
+            attitude = str(self.npc_relation_label(vessel)).lower()
+        return attitude == "friendly"
+
+    def start_repair_autopilot(self, target):
+        if target is None or self.ship_is_disabled(self) or self.docked_port:
+            return False
+        if getattr(target, "hull", 0) <= 0 or not self.ship_is_disabled(target):
+            return False
+        if not self.vessel_is_friendly_to_player(target):
+            self.toast_message("We cannot repair an enemy vessel. Boarding will require a separate action.", 4.0)
+            return False
+        self.cancel_port_autopilot(show_message=False)
+        self.autopilot_repair_target = target
+        self.autopilot_port_name = None
+        self.autopilot_target_point = (target.x, target.y)
+        self.autopilot_previous_oars = bool(self.oars_deployed)
+        self.autopilot_course_heading = self.ship_heading
+        self.camera_follow = True
+        self.invalidate_navigation_route(self)
+        self.toast_message(f"First mate is coming alongside {target.name} to make repairs.", 4.0)
+        return True
+
     def autopilot_active(self):
-        return bool(getattr(self, "autopilot_port_name", None) or getattr(self, "autopilot_target_point", None))
+        return bool(getattr(self, "autopilot_port_name", None) or getattr(self, "autopilot_target_point", None) or getattr(self, "autopilot_repair_target", None))
 
     def autopilot_point_is_navigable(self, x, y):
         if not (0.0 <= x <= WORLD_WIDTH and 0.0 <= y <= WORLD_HEIGHT):
@@ -71,7 +115,7 @@ class AutopilotMixin:
         return self._navigation_point_clear(float(x), float(y), clearance, self.navigation_obstacles())
 
     def start_point_autopilot(self, x, y):
-        if getattr(self, "player_sinking_active", False) or getattr(self, "player_lost", False):
+        if self.ship_is_disabled(self) or getattr(self, "player_sinking_active", False) or getattr(self, "player_lost", False):
             return False
         x, y = float(x), float(y)
         if not self.autopilot_point_is_navigable(x, y):
@@ -102,7 +146,7 @@ class AutopilotMixin:
         return True
 
     def start_port_autopilot(self, port):
-        if port is None or getattr(self, "player_sinking_active", False) or getattr(self, "player_lost", False):
+        if port is None or self.ship_is_disabled(self) or getattr(self, "player_sinking_active", False) or getattr(self, "player_lost", False):
             return False
         if self.docked_port == port.name:
             self.toast_message(f"You are already berthed at {port.name}.", 2.8)
@@ -141,6 +185,7 @@ class AutopilotMixin:
         previous_oars = getattr(self, "autopilot_previous_oars", None)
         self.autopilot_port_name = None
         self.autopilot_target_point = None
+        self.autopilot_repair_target = None
         self.autopilot_harbour_stage = None
         self.invalidate_navigation_route(self)
         if restore_oars and previous_oars is not None and not self.docked_port:
@@ -219,22 +264,41 @@ class AutopilotMixin:
         )
 
     def autopilot_point_control_inputs(self, dt):
+        repair_target = getattr(self, "autopilot_repair_target", None)
         target = getattr(self, "autopilot_target_point", None)
+        if repair_target is not None:
+            if (repair_target.hull <= 0 or not self.ship_is_disabled(repair_target)
+                    or not self.vessel_is_friendly_to_player(repair_target)):
+                self.autopilot_repair_target = None
+                self.cancel_port_autopilot(show_message=False)
+                return None
+            angle = math.radians(float(getattr(repair_target, "heading", 0.0)) + 90.0)
+            target = (repair_target.x + math.cos(angle) * 78.0,
+                      repair_target.y + math.sin(angle) * 78.0)
         if not target:
             return None
         target_x, target_y = float(target[0]), float(target[1])
         if self.player_sinking_active or self.player_lost or self.docked_port:
             self.cancel_port_autopilot(show_message=False)
             return None
-        if not self.autopilot_point_is_navigable(target_x, target_y):
+        if repair_target is None and not self.autopilot_point_is_navigable(target_x, target_y):
             self.cancel_port_autopilot(show_message=False)
             self.toast_message("The marked water is no longer navigable. The first mate gives up the course.", 3.8)
             return None
         distance = math.hypot(target_x - self.ship_x, target_y - self.ship_y)
         speed = math.hypot(self.ship_vx, self.ship_vy)
-        if distance <= 82.0 and speed <= 26.0:
-            self.cancel_port_autopilot(show_message=False, restore_oars=False)
-            self.toast_message("The ship has reached the marked position. The first mate leaves the helm to you.", 3.8)
+        if distance <= 92.0 and speed <= 25.0:
+            if repair_target is not None:
+                restored = max(1, int(math.ceil(repair_target.max_hull * 0.20)))
+                repair_target.hull = min(repair_target.max_hull, restored)
+                repair_target.disabled = False
+                repair_target.disabled_heading = None
+                self.autopilot_repair_target = None
+                self.cancel_port_autopilot(show_message=False, restore_oars=False)
+                self.toast_message(f"{repair_target.name} is afloat and manoeuvrable again. The hull still needs proper repairs in port.", 5.0)
+            else:
+                self.cancel_port_autopilot(show_message=False, restore_oars=False)
+                self.toast_message("The ship has reached the marked position. The first mate leaves the helm to you.", 3.8)
             return {"docked": True}
 
         radius = SHIP_COLLISION_RADII.get(self.current_ship, PLAYER_RADIUS)

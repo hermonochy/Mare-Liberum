@@ -969,8 +969,9 @@ class MissionEventsMixin:
                 for pirate in self.pirates:
                     if getattr(pirate, "event_id", "") == target and not pirate.dead:
                         pirate.retreating = True
-                        heading = math.degrees(math.atan2(pirate.y - self.ship_y, pirate.x - self.ship_x))
-                        pirate.heading = heading % 360.0
+                        if not self.ship_is_disabled(pirate):
+                            heading = math.degrees(math.atan2(pirate.y - self.ship_y, pirate.x - self.ship_x))
+                            pirate.heading = heading % 360.0
             elif kind == "repair_ship":
                 amount = max(0.0, float(action.get("amount", 0)))
                 repair = min(max(0.0, self.player_max_hull - self.player_hull), amount)

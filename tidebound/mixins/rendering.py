@@ -80,6 +80,17 @@ class RenderingMixin:
         self.toast = message
         self.toast_time = duration
 
+    def draw_disabled_ship_indicator(self, x, y):
+        sx, sy = self.world_to_screen(x, y)
+        center = (sx + max(13, int(18 * self.camera_zoom)), sy - max(10, int(16 * self.camera_zoom)))
+        radius = max(6, min(10, int(8 * max(0.75, self.camera_zoom))))
+        pygame.draw.circle(self.screen, (33, 22, 20), center, radius + 3)
+        pygame.draw.circle(self.screen, (170, 49, 36), center, radius)
+        pygame.draw.line(self.screen, (255, 236, 208), (center[0], center[1] - radius // 2),
+                         (center[0], center[1] + radius // 4), max(2, radius // 4))
+        pygame.draw.circle(self.screen, (255, 236, 208),
+                           (center[0], center[1] + max(2, radius // 2)), max(1, radius // 7))
+
     def draw_world_label(self, value, center, font=None, text_color=(245, 229, 185), background=(31, 45, 39),
                          padding=(8, 4), max_width=240, offsets=None):
         font = font or self.tiny_font
@@ -921,16 +932,20 @@ class RenderingMixin:
                                sinking_direction=getattr(escort, "sink_list_direction", 1.0),
                                sinking_spin=getattr(escort, "sink_spin", 0.0),
                                sinking_drift=(getattr(escort, "sink_drift_x", escort.vx), getattr(escort, "sink_drift_y", escort.vy)))
+                escort_disabled = self.ship_is_disabled(escort)
+                if escort_disabled:
+                    self.draw_disabled_ship_indicator(escort.x, escort.y)
                 if progress < 0.85:
                     label_pos = self.world_to_screen(escort.x, escort.y - 56)
-                    label = f"{escort.name} · allied support" if getattr(escort, "mission_support_for", "") else escort.name
+                    label = f"{escort.name} · DISABLED" if escort_disabled else (f"{escort.name} · allied support" if getattr(escort, "mission_support_for", "") else escort.name)
                     self.draw_world_label(label, label_pos, self.tiny_font,
-                                          (210, 237, 220), (25, 48, 42), max_width=190)
+                                          (255, 209, 183) if escort_disabled else (210, 237, 220),
+                                          (64, 29, 24) if escort_disabled else (25, 48, 42), max_width=190)
         for traffic in self.traffic_ships:
             if (traffic.hull > 0 or getattr(traffic, "sinking", False)) and self.world_point_visible(traffic.x, traffic.y, 240.0):
                 progress = min(1.0, traffic.sink_elapsed / NPC_SINK_DURATION) if getattr(traffic, "sinking", False) else 0.0
                 self.draw_ship(traffic.x, traffic.y, traffic.heading, False, traffic.hull, traffic.max_hull,
-                               rowing=bool(getattr(traffic, "npc_oars_deployed", False)),
+                               rowing=bool(getattr(traffic, "npc_oars_deployed", False) and not self.ship_is_disabled(traffic)),
                                ship_type=traffic.ship_type, faction=traffic.role,
                                hit_flash=getattr(traffic, "hit_flash", 0.0), sinking_progress=progress,
                                damage_marks=getattr(traffic, "damage_marks", []),
@@ -938,15 +953,20 @@ class RenderingMixin:
                                sinking_direction=getattr(traffic, "sink_list_direction", 1.0),
                                sinking_spin=getattr(traffic, "sink_spin", 0.0),
                                sinking_drift=(getattr(traffic, "sink_drift_x", traffic.vx), getattr(traffic, "sink_drift_y", traffic.vy)))
+                traffic_disabled = self.ship_is_disabled(traffic)
+                if traffic_disabled:
+                    self.draw_disabled_ship_indicator(traffic.x, traffic.y)
                 if self.camera_zoom > 0.82 and progress < 0.85:
                     label_pos = self.world_to_screen(traffic.x, traffic.y - 54)
-                    self.draw_world_label(f"{traffic.name} · {traffic.role.title()}", label_pos, self.tiny_font,
-                                          (234, 229, 196), (29, 47, 53), max_width=220)
+                    traffic_label = f"{traffic.name} · DISABLED" if traffic_disabled else f"{traffic.name} · {traffic.role.title()}"
+                    self.draw_world_label(traffic_label, label_pos, self.tiny_font,
+                                          (255, 209, 183) if traffic_disabled else (234, 229, 196),
+                                          (64, 29, 24) if traffic_disabled else (29, 47, 53), max_width=220)
         for pirate in self.pirates:
             if (not pirate.dead or getattr(pirate, "sinking", False)) and self.world_point_visible(pirate.x, pirate.y, 240.0):
                 progress = min(1.0, pirate.sink_elapsed / NPC_SINK_DURATION) if getattr(pirate, "sinking", False) else 0.0
                 self.draw_ship(pirate.x, pirate.y, pirate.heading, False, pirate.hull, pirate.max_hull,
-                               rowing=bool(getattr(pirate, "npc_oars_deployed", False)),
+                               rowing=bool(getattr(pirate, "npc_oars_deployed", False) and not self.ship_is_disabled(pirate)),
                                ship_type=pirate.ship_type, faction=getattr(pirate, "faction", "Pirate Brotherhood"),
                                hit_flash=getattr(pirate, "hit_flash", 0.0),
                                sinking_progress=progress, damage_marks=getattr(pirate, "damage_marks", []),
@@ -954,14 +974,18 @@ class RenderingMixin:
                                sinking_direction=getattr(pirate, "sink_list_direction", 1.0),
                                sinking_spin=getattr(pirate, "sink_spin", 0.0),
                                sinking_drift=(getattr(pirate, "sink_drift_x", pirate.vx), getattr(pirate, "sink_drift_y", pirate.vy)))
-                if pirate.objective_target and progress < 0.85:
+                pirate_disabled = self.ship_is_disabled(pirate)
+                if pirate_disabled:
+                    self.draw_disabled_ship_indicator(pirate.x, pirate.y)
+                if pirate.objective_target and progress < 0.85 and not pirate_disabled:
                     target_pos = self.world_to_screen(pirate.x, pirate.y)
                     pygame.draw.circle(self.screen, (255, 185, 92), target_pos, max(17, int(27 * self.camera_zoom)), max(2, int(3 * self.camera_zoom)))
                 if self.camera_zoom > 0.72 and progress < 0.85:
                     label_pos = self.world_to_screen(pirate.x, pirate.y - 52)
-                    label_color = (255, 191, 113) if pirate.objective_target else (255, 224, 185)
-                    self.draw_world_label(pirate.name, label_pos, self.tiny_font, label_color,
-                                          (37, 28, 24), max_width=190)
+                    label_text = f"{pirate.name} · DISABLED" if pirate_disabled else pirate.name
+                    label_color = (255, 191, 150) if pirate_disabled else ((255, 191, 113) if pirate.objective_target else (255, 224, 185))
+                    self.draw_world_label(label_text, label_pos, self.tiny_font, label_color,
+                                          (64, 29, 24) if pirate_disabled else (37, 28, 24), max_width=220)
         if self.player_sinking_active:
             self.draw_ship(self.ship_x, self.ship_y, self.ship_heading, True, self.player_hull, self.player_max_hull,
                            rowing=False, ship_type=self.current_ship,
@@ -975,10 +999,12 @@ class RenderingMixin:
                            cannon_loadout=self.cannon_loadout, cannon_upgrade=self.upgrades.get("cannons", 0))
         elif not self.player_lost:
             self.draw_ship(self.ship_x, self.ship_y, self.ship_heading, True, self.player_hull, self.player_max_hull,
-                           rowing=self.oars_deployed, ship_type=self.current_ship, hit_flash=self.player_hit_flash,
+                           rowing=self.oars_deployed and not self.ship_is_disabled(self), ship_type=self.current_ship, hit_flash=self.player_hit_flash,
                            damage_marks=self.player_damage_marks, customisation=self.ship_customisation,
                            sail_setting=self.sail_setting, rower_count=self.player_ship_stats()["rowers"],
                            cannon_loadout=self.cannon_loadout, cannon_upgrade=self.upgrades.get("cannons", 0))
+            if self.ship_is_disabled(self):
+                self.draw_disabled_ship_indicator(self.ship_x, self.ship_y)
         self.draw_floating_debris()
         self.draw_cannon_smoke()
         self.draw_cannonballs()
@@ -1053,7 +1079,10 @@ class RenderingMixin:
         pygame.draw.rect(self.screen, (159, 55, 42), fill)
         pygame.draw.rect(self.screen, (232, 202, 155), bar, 1)
         speed = math.hypot(self.ship_vx, self.ship_vy)
-        way_text = fit_text_surface(self.small_font, f"Spd: {int(speed)} kn", (255, 236, 193), 220, 31)
+        if self.ship_is_disabled(self):
+            way_text = fit_text_surface(self.small_font, "DISABLED · AWAITING AID", (255, 174, 145), 220, 31)
+        else:
+            way_text = fit_text_surface(self.small_font, f"Spd: {int(speed)} kn", (255, 236, 193), 220, 31)
         self.screen.blit(way_text, (panel.x + 260, panel.y + 112))
         ship_line = fit_text_surface(self.tiny_font, f"Flagship: {self.player_ship_name}", (255, 236, 193), panel.width - 32, 23)
         order_display = {"fight": "Fight", "hold_fire": "Hold fire", "gather": "Gather", "follow": "Follow"}.get(self.fleet_order, self.fleet_order.title())
