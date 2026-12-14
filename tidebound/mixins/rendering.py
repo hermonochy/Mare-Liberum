@@ -1506,6 +1506,7 @@ class RenderingMixin:
             label = fit_text_surface(self.map_heading_font, label_text, (43, 51, 43), 180, 26)
             draw_chart_label(label, label.get_rect(center=pos), fill=(231, 221, 188), border=(128, 105, 72), padding=(8, 4))
 
+        grouped = [(name, entries) for name, entries in self.world_map_port_groups() if entries]
         port_entries = [(index, port, map_point(port.x, port.y)) for index, port in enumerate(self.ports, start=1)]
         display_port_points = self.world_map_port_marker_positions()
         for (index, port, raw_point), (px, py) in zip(port_entries, display_port_points):
@@ -1593,7 +1594,19 @@ class RenderingMixin:
         self.screen.set_clip(previous_clip)
 
         mode = getattr(self, "world_map_sort_mode", "faction")
-        mode_label = "FACTION" if mode == "faction" else "HOSTILITY"
+        mode_labels = {
+            "faction": "FACTION",
+            "hostility": "HOSTILITY",
+            "shipyard": "SHIPYARD",
+            "outfitter": "OUTFITTER",
+            "repairs": "REPAIRS",
+            "crew": "CREW MANAGEMENT",
+            "trade": "TRADE MARKET",
+            "jobs": "JOB BOARD",
+            "prosperity": "PROSPERITY",
+            "trade_prices": "TRADING PRICES",
+        }
+        mode_label = mode_labels.get(mode, "FACTION")
         pygame.draw.rect(self.screen, (224, 213, 184), legend, border_radius=4)
         pygame.draw.rect(self.screen, (128, 96, 61), legend, 1, border_radius=4)
         legend_title = fit_text_surface(self.map_heading_font, f"PORTS BY {mode_label}", (43, 43, 34), legend.width - 24, 23)
@@ -1601,8 +1614,14 @@ class RenderingMixin:
         key_y = legend.y + 34
         if mode == "hostility":
             key_items = [("Hostile", (204, 69, 57)), ("Neutral", (211, 171, 82)), ("Friendly", (83, 166, 119))]
-        else:
+        elif mode == "faction":
             key_items = [(name, colour) for name, colour in FACTION_COLOURS.items()]
+        elif mode in {"shipyard", "outfitter", "repairs", "crew", "trade", "jobs"}:
+            key_items = [("Available", (83, 166, 119)), ("Unavailable", (160, 102, 86))]
+        elif mode == "prosperity":
+            key_items = [("High", (83, 166, 119)), ("Moderate", (211, 171, 82)), ("Low", (204, 69, 57))]
+        else:
+            key_items = [("Lower prices", (83, 166, 119)), ("Middle", (211, 171, 82)), ("Higher prices", (204, 69, 57))]
         key_x = legend.x + 12
         key_gap = 8
         for key_name, key_colour in key_items:
@@ -1615,8 +1634,7 @@ class RenderingMixin:
             self.screen.blit(label, (key_x + 12, key_y))
             key_x += item_width + key_gap
 
-        grouped = self.world_map_port_groups()
-        grouped = [(name, ports) for name, ports in grouped if ports]
+        self.world_map_port_list_rects = {}
         columns = [[], []]
         heights = [0, 0]
         for region_name, ports_in_region in grouped:
@@ -1640,9 +1658,13 @@ class RenderingMixin:
                 self.screen.blit(heading_surf, (x, y))
                 y += row_step
                 for index, port in ports_in_region:
+                    detail = getattr(self, "world_map_port_details", {}).get(id(port))
                     label = f"{index:02d}  {port.name}"
+                    if detail:
+                        label = f"{label}  ·  {detail}"
                     if port.name == target_port:
                         label = "> " + label
+                    self.world_map_port_list_rects[port.name] = pygame.Rect(x, y, col_width, row_step)
                     pygame.draw.circle(self.screen, self.world_map_port_colour(port),
                                        (x + 4, y + max(3, row_step // 2)), max(2, min(4, row_step // 3)))
                     entry = fit_text_surface(self.map_font, label, (42, 44, 37), col_width - 12, row_step)
@@ -1655,20 +1677,44 @@ class RenderingMixin:
         status_rect = status.get_rect(topleft=(chart.x + 8, chart.bottom + 6))
         draw_chart_label(status, status_rect, fill=(233, 223, 194), border=(131, 105, 69), padding=(5, 2))
 
-        selector = pygame.Rect(box.centerx - 118, box.bottom - 63, 236, 29)
+        selector = pygame.Rect(legend.centerx - 118, box.bottom - 63, 236, 29)
         self.world_map_sort_selector_rect = selector
         pygame.draw.rect(self.screen, (37, 49, 43), selector, border_radius=4)
         pygame.draw.rect(self.screen, (185, 147, 94), selector, 1, border_radius=4)
-        selector_text = fit_text_surface(self.map_font, f"Colour ports by: {mode_label}  v", (250, 232, 196), selector.width - 16, 22)
+        selector_text = fit_text_surface(self.map_font, f"Sort ports by: {mode_labels.get(mode, 'Faction').title()}  v", (250, 232, 196), selector.width - 16, 22)
         self.screen.blit(selector_text, selector_text.get_rect(center=selector.center))
         self.world_map_sort_option_rects = {}
+        self.world_map_sort_menu_rect = None
         if getattr(self, "world_map_sort_menu_open", False):
-            options = [("faction", "Faction"), ("hostility", "Hostility")]
-            option_width = 150
-            option_height = 27
-            start_y = selector.y - len(options) * option_height - 5
+            options = [
+                ("faction", "Faction"),
+                ("hostility", "Hostility"),
+                ("shipyard", "Shipyard"),
+                ("outfitter", "Outfitter"),
+                ("repairs", "Repairs"),
+                ("crew", "Crew Management"),
+                ("trade", "Trade Market"),
+                ("jobs", "Job Board"),
+                ("prosperity", "Prosperity"),
+                ("trade_prices", "Trading Prices (avg. buy)"),
+            ]
+            option_width = 143
+            option_height = 25
+            column_gap = 6
+            columns = 2
+            rows = (len(options) + columns - 1) // columns
+            menu_width = columns * option_width + (columns - 1) * column_gap
+            menu_height = rows * option_height
+            start_x = legend.centerx - menu_width // 2
+            start_y = selector.y - menu_height - 5
+            self.world_map_sort_menu_rect = pygame.Rect(start_x - 4, start_y - 4, menu_width + 8, menu_height + 8)
+            pygame.draw.rect(self.screen, (42, 49, 43), self.world_map_sort_menu_rect, border_radius=4)
+            pygame.draw.rect(self.screen, (190, 154, 104), self.world_map_sort_menu_rect, 1, border_radius=4)
             for index, (option_mode, option_label) in enumerate(options):
-                option_rect = pygame.Rect(selector.centerx - option_width // 2, start_y + index * option_height, option_width, option_height)
+                row = index // columns
+                column = index % columns
+                option_rect = pygame.Rect(start_x + column * (option_width + column_gap), start_y + row * option_height,
+                                          option_width, option_height)
                 self.world_map_sort_option_rects[option_mode] = option_rect
                 active_option = option_mode == mode
                 pygame.draw.rect(self.screen, (71, 79, 59) if active_option else (37, 49, 43), option_rect, border_radius=3)

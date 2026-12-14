@@ -135,28 +135,129 @@ class CameraMixin:
         self.toast_message("The atlas has been returned to its full-chart view.", 2.4)
 
     def world_map_port_colour(self, port):
-        mode = getattr(self, "world_map_sort_mode", "faction")
-        if mode == "hostility":
-            colours = {
-                "HOSTILE": (204, 69, 57),
-                "NEUTRAL": (211, 171, 82),
-                "FRIENDLY": (83, 166, 119),
-            }
-            return colours.get(self.port_attitude(port), (211, 171, 82))
-        return FACTION_COLOURS.get(getattr(port, "faction", "Independent"), (255, 222, 152))
+        colours = getattr(self, "world_map_port_colours", {})
+        return colours.get(id(port), FACTION_COLOURS.get(getattr(port, "faction", "Independent"), (255, 222, 152)))
+
+    def world_map_port_service_value(self, port, mode):
+        if mode == "shipyard":
+            return bool(self.port_shipyard_stock(port))
+        if mode == "outfitter":
+            return bool(self.port_outfitter_categories(port))
+        if mode == "repairs":
+            return self.port_service_available("repairs", port)
+        if mode == "crew":
+            return self.port_page_available("crew", port)
+        if mode == "trade":
+            return self.port_service_available("trade", port)
+        if mode == "jobs":
+            return self.port_service_available("job_board", port)
+        return False
+
+    def world_map_port_average_buy_price(self, port):
+        prices = [
+            self.market_buy_price(port.name, good["id"])
+            for good in TRADE_GOODS
+            if good.get("id")
+        ]
+        return sum(prices) / len(prices) if prices else 0.0
 
     def world_map_port_groups(self):
-        if getattr(self, "world_map_sort_mode", "faction") == "hostility":
-            group_order = ["HOSTILE", "NEUTRAL", "FRIENDLY"]
+        mode = getattr(self, "world_map_sort_mode", "faction")
+        ports = list(enumerate(self.ports, start=1))
+        self.world_map_port_colours = {}
+        self.world_map_port_details = {}
+        faction_colours = FACTION_COLOURS
+        hostility_colours = {
+            "HOSTILE": (204, 69, 57),
+            "NEUTRAL": (211, 171, 82),
+            "FRIENDLY": (83, 166, 119),
+        }
+        available_colour = (83, 166, 119)
+        unavailable_colour = (160, 102, 86)
+        prosperity_colours = {
+            "High prosperity": (83, 166, 119),
+            "Moderate prosperity": (211, 171, 82),
+            "Low prosperity": (204, 69, 57),
+        }
+        price_colours = {
+            "Lower average prices": (83, 166, 119),
+            "Middle average prices": (211, 171, 82),
+            "Higher average prices": (204, 69, 57),
+        }
+
+        if mode == "faction":
+            for _, port in ports:
+                self.world_map_port_colours[id(port)] = faction_colours.get(port.faction, (255, 222, 152))
             return [
-                (attitude.title(), [(index, port) for index, port in enumerate(self.ports, start=1)
-                                    if self.port_attitude(port) == attitude])
-                for attitude in group_order
+                (faction, [(index, port) for index, port in ports if port.faction == faction])
+                for faction in faction_colours
             ]
+
+        if mode == "hostility":
+            for _, port in ports:
+                self.world_map_port_colours[id(port)] = hostility_colours.get(self.port_attitude(port), (211, 171, 82))
+            return [
+                (attitude.title(), [(index, port) for index, port in ports if self.port_attitude(port) == attitude])
+                for attitude in ("HOSTILE", "NEUTRAL", "FRIENDLY")
+            ]
+
+        if mode in {"shipyard", "outfitter", "repairs", "crew", "trade", "jobs"}:
+            values = {}
+            for _, port in ports:
+                available = self.world_map_port_service_value(port, mode)
+                values[id(port)] = available
+                self.world_map_port_colours[id(port)] = available_colour if available else unavailable_colour
+            return [
+                ("Available", [(index, port) for index, port in ports if values[id(port)]]),
+                ("Unavailable", [(index, port) for index, port in ports if not values[id(port)]]),
+            ]
+
+        if mode == "prosperity":
+            groups = {
+                "High prosperity": [],
+                "Moderate prosperity": [],
+                "Low prosperity": [],
+            }
+            for index, port in ports:
+                prosperity = self.port_local_prosperity(port)
+                if prosperity >= 70.0:
+                    group = "High prosperity"
+                elif prosperity >= 35.0:
+                    group = "Moderate prosperity"
+                else:
+                    group = "Low prosperity"
+                groups[group].append((index, port))
+                self.world_map_port_colours[id(port)] = prosperity_colours[group]
+                self.world_map_port_details[id(port)] = f"{prosperity:.0f}%"
+            for group in groups:
+                groups[group].sort(key=lambda entry: self.port_local_prosperity(entry[1]), reverse=True)
+            return [(group, entries) for group, entries in groups.items()]
+
+        if mode == "trade_prices":
+            priced_ports = [
+                (self.world_map_port_average_buy_price(port), index, port)
+                for index, port in ports
+            ]
+            priced_ports.sort(key=lambda entry: (entry[0], entry[2].name.casefold()))
+            groups = {
+                "Lower average prices": [],
+                "Middle average prices": [],
+                "Higher average prices": [],
+            }
+            total = len(priced_ports)
+            for rank, (price, index, port) in enumerate(priced_ports):
+                band = min(2, (rank * 3) // max(1, total))
+                group = tuple(groups)[band]
+                groups[group].append((index, port))
+                self.world_map_port_colours[id(port)] = price_colours[group]
+                self.world_map_port_details[id(port)] = f"avg {price:.0f}g"
+            return [(group, entries) for group, entries in groups.items()]
+
+        for _, port in ports:
+            self.world_map_port_colours[id(port)] = faction_colours.get(port.faction, (255, 222, 152))
         return [
-            (faction, [(index, port) for index, port in enumerate(self.ports, start=1)
-                       if getattr(port, "faction", "Independent") == faction])
-            for faction in FACTION_COLOURS
+            (faction, [(index, port) for index, port in ports if port.faction == faction])
+            for faction in faction_colours
         ]
 
     def handle_world_map_click(self, position, button=1):
@@ -165,6 +266,8 @@ class CameraMixin:
             if hasattr(self, "autopilot_last_port_click"):
                 self.autopilot_last_port_click = None
             self.world_map_sort_menu_open = not self.world_map_sort_menu_open
+            if not self.world_map_sort_menu_open:
+                self.world_map_sort_menu_rect = None
             return
         for mode, rect in getattr(self, "world_map_sort_option_rects", {}).items():
             if rect.collidepoint(position):
@@ -172,16 +275,34 @@ class CameraMixin:
                     self.autopilot_last_port_click = None
                 self.world_map_sort_mode = mode
                 self.world_map_sort_menu_open = False
+                self.world_map_sort_menu_rect = None
                 return
+        menu_rect = getattr(self, "world_map_sort_menu_rect", None)
+        if menu_rect and menu_rect.collidepoint(position):
+            self.world_map_sort_menu_open = False
+            self.world_map_sort_menu_rect = None
+            if hasattr(self, "autopilot_last_port_click"):
+                self.autopilot_last_port_click = None
+            return
         if getattr(self, "world_map_sort_menu_open", False):
             self.world_map_sort_menu_open = False
+        for port_name, rect in getattr(self, "world_map_port_list_rects", {}).items():
+            if rect.collidepoint(position):
+                if button == 1 and self.register_autopilot_double_click(rect.center, "atlas_list", ("port", port_name)):
+                    port = self.ports_by_name.get(port_name)
+                    if port is not None:
+                        self.start_port_autopilot(port)
+                elif button != 1 and hasattr(self, "autopilot_last_port_click"):
+                    self.autopilot_last_port_click = None
+                return
         chart = getattr(self, "world_map_chart_rect", None)
         if chart and chart.collidepoint(position):
             if button != 1 and hasattr(self, "autopilot_last_port_click"):
                 self.autopilot_last_port_click = None
             if button == 1 and hasattr(self, "register_autopilot_double_click"):
                 port = self.world_map_port_at_screen(position)
-                if self.register_autopilot_double_click(position, "atlas"):
+                target_key = ("port", port.name) if port is not None else ("point",)
+                if self.register_autopilot_double_click(position, "atlas", target_key):
                     if port is not None:
                         self.start_port_autopilot(port)
                     else:

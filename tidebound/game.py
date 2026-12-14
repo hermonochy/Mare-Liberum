@@ -142,6 +142,8 @@ class Game(
             self.world_map_chart_rect = None
             self.world_map_sort_selector_rect = None
             self.world_map_sort_option_rects = {}
+            self.world_map_sort_menu_rect = None
+            self.world_map_port_list_rects = {}
             self.camera_dragging = False
             self.camera_drag_last = (0, 0)
             self.autopilot_port_name = None

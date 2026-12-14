@@ -44,18 +44,19 @@ class AutopilotMixin:
         if math.hypot(position[0] - old_position[0], position[1] - old_position[1]) > 9.0:
             self.autopilot_last_port_click = None
 
-    def register_autopilot_double_click(self, position, source):
+    def register_autopilot_double_click(self, position, source, target_key=None):
         now = time.monotonic()
         previous = getattr(self, "autopilot_last_port_click", None)
         if previous:
-            _, previous_source, previous_position, previous_time = previous
+            previous_target, previous_source, previous_position, previous_time = previous
+            same_target = previous_target == target_key
             same_source = previous_source == source
             close_enough = math.hypot(position[0] - previous_position[0], position[1] - previous_position[1]) <= 18.0
             timely = 0.0 <= now - previous_time <= 0.48
-            if same_source and close_enough and timely:
+            if same_target and same_source and close_enough and timely:
                 self.autopilot_last_port_click = None
                 return True
-        self.autopilot_last_port_click = ("", source, tuple(position), now)
+        self.autopilot_last_port_click = (target_key, source, tuple(position), now)
         return False
 
     def register_port_double_click(self, port, position, source):
