@@ -141,11 +141,8 @@ class PortMenuMixin:
         if port is None or not self.port_service_available("shipyard", port):
             return []
         prosperity = self.port_local_prosperity(port)
-        authored_stock = getattr(port, "ship_stock", None)
-        if authored_stock is None:
-            return shipyard_stock_for(port.name, port.faction, prosperity)
-        return [ship_type for ship_type in authored_stock
-                if ship_type in SHIP_CLASSES and ship_type in shipyard_stock_for(port.name, port.faction, prosperity)]
+        return [ship_type for ship_type in shipyard_stock_for(port.name, port.faction, prosperity)
+                if ship_type in SHIP_CLASSES]
 
     def port_outfitter_categories(self, port=None):
         port = port or self.ports_by_name.get(self.docked_port)

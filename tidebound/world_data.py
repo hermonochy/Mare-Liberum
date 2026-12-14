@@ -29,7 +29,7 @@ def load_world_data(path=WORLD_DATA_FILE):
         "STARTING_SAIL_SETTING", "STARTING_WIND", "STARTING_GOLD", "STARTING_JOURNAL",
         "PORT_GREETING_TEXT", "PORT_NEWS_TEXT", "PORT_TEXT_TEMPLATES", "FACTION_NAMES", "TRADE_GOODS",
         "FACTION_PRODUCES", "FACTION_WANTS", "TRAFFIC_ROLES", "ADMIRAL_NAMES",
-        "PORT_SERVICE_CONFIG", "PORT_SERVICE_DATA", "SETTLEMENT_PROFILES",
+        "PORT_SERVICE_CONFIG", "PORT_SERVICE_DATA", "SHIPYARD_DEFINITIONS", "SETTLEMENT_PROFILES",
         "PORT_CATALOGUE_DATA", "VOYAGE_CALENDAR", "HARBOUR_GEOMETRY", "WORLD_GENERATION",
         "ISLAND_FEATURE_GENERATION", "REGION_MAP_LABELS", "STARTING_TOAST", "DEFAULT_STARTING_PORT",
         "DEFAULT_PLAYER_SHIP_NAME", "DEFAULT_WORLD_REGION", "REGION_MAP_LABEL_DATA",
@@ -56,7 +56,7 @@ for _key in (
     "STARTING_SHIP_LIVERY", "STARTING_SHIP_UPGRADES", "STARTING_FLEET_ORDER", "STARTING_RANDOM_SEED",
     "INITIAL_TRAFFIC_COUNT", "INITIAL_TRAFFIC_SPAWN_INTERVAL", "STARTING_CAMERA_ZOOM",
     "STARTING_SAIL_SETTING", "STARTING_GOLD", "PORT_GREETING_TEXT", "PORT_NEWS_TEXT",
-    "TRADE_GOODS", "TRAFFIC_ROLES", "ADMIRAL_NAMES", "PORT_SERVICE_CONFIG", "PORT_SERVICE_DATA",
+    "TRADE_GOODS", "TRAFFIC_ROLES", "ADMIRAL_NAMES", "PORT_SERVICE_CONFIG", "PORT_SERVICE_DATA", "SHIPYARD_DEFINITIONS",
     "PORT_CATALOGUE_DATA", "HARBOUR_GEOMETRY", "WORLD_GENERATION",
     "ISLAND_FEATURE_GENERATION", "REGION_MAP_LABELS", "PORT_TEXT_TEMPLATES", "STARTING_TOAST",
     "DEFAULT_STARTING_PORT", "DEFAULT_PLAYER_SHIP_NAME", "DEFAULT_WORLD_REGION",
@@ -67,6 +67,26 @@ for _key in (
     "WORLD_LAYOUT_TRANSFORM", "SINGLE_PORT_LAYOUT",
 ):
     globals()[_key] = WORLD_OBJECTS[_key]
+
+SHIPYARD_DEFINITIONS = WORLD_OBJECTS["SHIPYARD_DEFINITIONS"]
+
+for _port_name, _profile in PORT_SERVICE_DATA.items():
+    if not isinstance(_profile, dict):
+        raise ValueError(f"Port service profile for {_port_name!r} must be an object.")
+    if "shipyards" in _profile:
+        _yard_ids = _profile["shipyards"]
+        if not isinstance(_yard_ids, list):
+            raise ValueError(f"Shipyards for port {_port_name!r} must be a list.")
+        _unknown_yards = sorted(set(_yard_ids).difference(SHIPYARD_DEFINITIONS))
+        if _unknown_yards:
+            raise ValueError(f"Port {_port_name!r} references unknown shipyards: {', '.join(_unknown_yards)}")
+
+for _yard_id, _yard in SHIPYARD_DEFINITIONS.items():
+    if not isinstance(_yard, dict) or not isinstance(_yard.get("ship_classes"), list):
+        raise ValueError(f"Shipyard definition {_yard_id!r} must define a ship_classes list.")
+    _unknown_classes = sorted(set(_yard["ship_classes"]).difference(SHIP_CLASS_ORDER))
+    if _unknown_classes:
+        raise ValueError(f"Shipyard definition {_yard_id!r} references unknown ship classes: {', '.join(_unknown_classes)}")
 
 WORLD_SETTINGS = WORLD_OBJECTS["WORLD_SETTINGS"]
 MAP_DESIGN_WIDTH = int(WORLD_SETTINGS["MAP_DESIGN_WIDTH"])
@@ -110,7 +130,7 @@ __all__ = [
     "STARTING_CAMERA_ZOOM", "STARTING_SAIL_SETTING", "STARTING_WIND", "STARTING_GOLD",
     "STARTING_JOURNAL", "PORT_GREETING_TEXT", "PORT_NEWS_TEXT", "PORT_TEXT_TEMPLATES",
     "FACTION_NAMES", "TRADE_GOODS", "FACTION_PRODUCES", "FACTION_WANTS", "TRAFFIC_ROLES",
-    "ADMIRAL_NAMES", "PORT_SERVICE_CONFIG", "PORT_SERVICE_DATA", "SETTLEMENT_PROFILES",
+    "ADMIRAL_NAMES", "PORT_SERVICE_CONFIG", "PORT_SERVICE_DATA", "SHIPYARD_DEFINITIONS", "SETTLEMENT_PROFILES",
     "PORT_CATALOGUE_DATA", "VOYAGE_CALENDAR", "HARBOUR_GEOMETRY",
     "WORLD_GENERATION", "ISLAND_FEATURE_GENERATION", "REGION_MAP_LABELS", "STARTING_TOAST",
     "DEFAULT_STARTING_PORT", "DEFAULT_PLAYER_SHIP_NAME", "DEFAULT_WORLD_REGION", "REGION_MAP_LABEL_DATA",

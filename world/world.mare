@@ -6,8 +6,8 @@
     "REGIONAL_PORT_DATA": [
       [
         "Isla Verde",
-        6720.0,
-        2150.0,
+        4300.0,
+        9200.0,
         "Windward Reach",
         "A green volcanic island whose sheltered harbour trades in fruit, rope, and quiet gossip."
       ],
@@ -20,8 +20,8 @@
       ],
       [
         "Lantern Bay",
-        12180.0,
-        1760.0,
+        1700.0,
+        11200.0,
         "Windward Reach",
         "A lantern tower watches a busy anchorage used by pilots, smugglers, and coastal traders."
       ],
@@ -248,6 +248,76 @@
         14240.0,
         "The Far Shoals",
         "Forgotten Grace was home to a religious community devoted to caring for injured sailors, escaped prisoners and those with nowhere else to turn. When a fleet threatened the island, the inhabitants surrendered their provisions to secure safe passage for their patients. They departed aboard overcrowded vessels and never returned. Above the old infirmary are carved the words: “The worth of a soul is not measured in gold.”"
+      ],
+      [
+        "Gannet's Reach",
+        31000,
+        2600,
+        "Outer Antilles",
+        "A remote fishing settlement beyond the established trade lanes, known for its hardy pilots and sheltered northern cove."
+      ],
+      [
+        "Crownward Cay",
+        3600,
+        16400,
+        "Outer Antilles",
+        "A British colonial outpost guarding the southern approaches, with a modest fort and a loyal harbour watch."
+      ],
+      [
+        "Belle Rive",
+        8500,
+        2000,
+        "Outer Antilles",
+        "A French-speaking island settlement of sugar growers, chandlers and independent coastal traders."
+      ],
+      [
+        "San Gabriel del Este",
+        30000,
+        6200,
+        "Spanish Main",
+        "A Spanish colonial port on the far eastern route, established to protect shipping beyond the old silver road."
+      ],
+      [
+        "Freehaven",
+        22000,
+        17000,
+        "The Far Shoals",
+        "A self-governing settlement founded by sailors who preferred distance from imperial governors and customs houses."
+      ],
+      [
+        "Rookery Cove",
+        31200,
+        10000,
+        "Outer Antilles",
+        "A pirate anchorage hidden behind broken reefs, where stolen cargo is exchanged for repairs and silence."
+      ],
+      [
+        "Red Knife Anchorage",
+        30800,
+        16000,
+        "Outer Antilles",
+        "A rough corsair port whose captains prey on isolated shipping and compete fiercely for the best harbour berths."
+      ],
+      [
+        "The Broken Mast",
+        16000,
+        17500,
+        "The Far Shoals",
+        "A pirate settlement built from salvaged hulls and wreck timber, beyond the reach of routine patrols."
+      ],
+      [
+        "Black Gull Haven",
+        8400,
+        15600,
+        "The Far Shoals",
+        "A discreet pirate haven on a remote island, used by crews who avoid the larger and more notorious anchorages."
+      ],
+      [
+        "Northwatch",
+        12000,
+        1400,
+        "Windward Reach",
+        "A small British watch settlement established to extend patrol coverage along the northern passage."
       ]
     ],
     "REGIONAL_PORT_FACTIONS": {
@@ -285,7 +355,17 @@
       "Golden Promise": "Derelict",
       "Ashen Bay": "Derelict",
       "Last Lantern": "Derelict",
-      "Forgotten Grace": "Derelict"
+      "Forgotten Grace": "Derelict",
+      "Gannet's Reach": "Independent",
+      "Crownward Cay": "British Crown",
+      "Belle Rive": "French Crown",
+      "San Gabriel del Este": "Spanish Crown",
+      "Freehaven": "Independent",
+      "Rookery Cove": "Pirate Brotherhood",
+      "Red Knife Anchorage": "Pirate Brotherhood",
+      "The Broken Mast": "Pirate Brotherhood",
+      "Black Gull Haven": "Pirate Brotherhood",
+      "Northwatch": "British Crown"
     },
     "MULTI_PORT_ISLAND_GROUPS": [
       {
@@ -2201,8 +2281,8 @@
     },
     "INITIAL_PIRATE_DATA": [],
     "WORLD_SETTINGS": {
-      "MAP_DESIGN_WIDTH": 28000,
-      "MAP_DESIGN_HEIGHT": 16000,
+      "MAP_DESIGN_WIDTH": 34000,
+      "MAP_DESIGN_HEIGHT": 19500,
       "WORLD_SCALE": 3.2,
       "SEA_COLOUR": [
         22,
@@ -2413,17 +2493,6 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop",
-          "Schooner",
-          "Xebec",
-          "Brigantine",
-          "Gunboat",
-          "Windrunner"
-        ],
         "outfitter_categories": [
           "Hull",
           "Weapons",
@@ -2431,6 +2500,13 @@
           "Cargo & Handling",
           "Flags & Colours",
           "Deck Appearance"
+        ],
+        "shipyards": [
+          "basic",
+          "merchant_basic",
+          "merchant_medium",
+          "merchant_advanced",
+          "pirate_basic"
         ]
       },
       "Tortuga": {
@@ -2448,17 +2524,17 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
           "Cargo & Handling",
           "Weapons"
+        ],
+        "shipyards": [
+          "basic",
+          "merchant_basic",
+          "merchant_medium",
+          "pirate_basic"
         ]
       },
       "Havana": {
@@ -2476,28 +2552,19 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop",
-          "Schooner",
-          "Xebec",
-          "Brigantine",
-          "Brig",
-          "Corvette",
-          "Barque",
-          "Merchantman",
-          "Gunboat",
-          "Windrunner",
-          "Fluyt"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
           "Cargo & Handling",
           "Weapons",
           "Deck Appearance"
+        ],
+        "shipyards": [
+          "basic",
+          "military_basic",
+          "military_medium",
+          "military_advanced",
+          "merchant_basic"
         ]
       },
       "Isla Verde": {
@@ -2515,21 +2582,17 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop",
-          "Schooner",
-          "Xebec",
-          "Brigantine",
-          "Gunboat"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
           "Cargo & Handling",
           "Weapons"
+        ],
+        "shipyards": [
+          "basic",
+          "military_basic",
+          "military_medium",
+          "merchant_basic"
         ]
       },
       "Saint Brigid": {
@@ -2547,20 +2610,12 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop",
-          "Schooner",
-          "Xebec",
-          "Brigantine"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
           "Cargo & Handling"
-        ]
+        ],
+        "shipyards": []
       },
       "Lantern Bay": {
         "faction": "British Crown",
@@ -2577,19 +2632,18 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop",
-          "Windrunner"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
           "Cargo & Handling",
           "Weapons",
           "Deck Appearance"
+        ],
+        "shipyards": [
+          "basic",
+          "military_basic",
+          "military_medium",
+          "merchant_basic"
         ]
       },
       "Port Azure": {
@@ -2607,19 +2661,18 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop",
-          "Windrunner",
-          "Fluyt"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
           "Cargo & Handling",
           "Deck Appearance"
+        ],
+        "shipyards": [
+          "basic",
+          "merchant_basic",
+          "merchant_medium",
+          "merchant_advanced",
+          "pirate_basic"
         ]
       },
       "Pelican's Rest": {
@@ -2637,16 +2690,15 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
           "Cargo & Handling"
+        ],
+        "shipyards": [
+          "basic",
+          "merchant_basic",
+          "merchant_medium"
         ]
       },
       "Blackwater Reach": {
@@ -2664,25 +2716,19 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop",
-          "Schooner",
-          "Xebec",
-          "Brigantine",
-          "Brig",
-          "Corvette",
-          "Barque",
-          "Merchantman"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
           "Cargo & Handling",
           "Flags & Colours",
           "Deck Appearance"
+        ],
+        "shipyards": [
+          "basic",
+          "merchant_basic",
+          "merchant_medium",
+          "merchant_advanced",
+          "pirate_basic"
         ]
       },
       "San Telmo": {
@@ -2700,17 +2746,17 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
           "Cargo & Handling",
           "Flags & Colours"
+        ],
+        "shipyards": [
+          "basic",
+          "military_basic",
+          "military_medium",
+          "merchant_basic"
         ]
       },
       "Mariner's Rest": {
@@ -2728,27 +2774,18 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop",
-          "Schooner",
-          "Xebec",
-          "Brigantine",
-          "Brig",
-          "Corvette",
-          "Barque",
-          "Merchantman",
-          "Carrack",
-          "Galleon",
-          "East Indiaman"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
           "Cargo & Handling",
           "Weapons"
+        ],
+        "shipyards": [
+          "basic",
+          "merchant_basic",
+          "merchant_medium",
+          "merchant_advanced",
+          "pirate_basic"
         ]
       },
       "Puerto Cielo": {
@@ -2766,27 +2803,19 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop",
-          "Schooner",
-          "Xebec",
-          "Brigantine",
-          "Brig",
-          "Corvette",
-          "Barque",
-          "Merchantman",
-          "Fluyt",
-          "Razee"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
           "Cargo & Handling",
           "Weapons",
           "Deck Appearance"
+        ],
+        "shipyards": [
+          "basic",
+          "military_basic",
+          "military_medium",
+          "military_advanced",
+          "merchant_basic"
         ]
       },
       "Cormorant Quay": {
@@ -2804,32 +2833,19 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop",
-          "Schooner",
-          "Xebec",
-          "Brigantine",
-          "Brig",
-          "Corvette",
-          "Barque",
-          "Merchantman",
-          "Carrack",
-          "Galleon",
-          "East Indiaman",
-          "Frigate",
-          "Arsenal Ship",
-          "Razee",
-          "Leviathan"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
           "Cargo & Handling",
           "Weapons",
           "Deck Appearance"
+        ],
+        "shipyards": [
+          "basic",
+          "military_basic",
+          "military_medium",
+          "military_advanced",
+          "merchant_basic"
         ]
       },
       "Nueva Esperanza": {
@@ -2847,18 +2863,13 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
           "Cargo & Handling",
           "Weapons"
-        ]
+        ],
+        "shipyards": []
       },
       "Crown's Fall": {
         "faction": "British Crown",
@@ -2875,25 +2886,6 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop",
-          "Schooner",
-          "Xebec",
-          "Brigantine",
-          "Brig",
-          "Corvette",
-          "Barque",
-          "Merchantman",
-          "Carrack",
-          "Galleon",
-          "East Indiaman",
-          "Frigate",
-          "Arsenal Ship",
-          "Razee"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
@@ -2901,6 +2893,13 @@
           "Weapons",
           "Flags & Colours",
           "Deck Appearance"
+        ],
+        "shipyards": [
+          "basic",
+          "military_basic",
+          "military_medium",
+          "military_advanced",
+          "merchant_basic"
         ]
       },
       "Sugarhook": {
@@ -2918,16 +2917,15 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
           "Cargo & Handling"
+        ],
+        "shipyards": [
+          "basic",
+          "merchant_basic",
+          "merchant_medium"
         ]
       },
       "Port de Lune": {
@@ -2945,26 +2943,16 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop",
-          "Schooner",
-          "Xebec",
-          "Brigantine",
-          "Brig",
-          "Corvette",
-          "Barque",
-          "Merchantman",
-          "Gunboat",
-          "Fluyt"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
           "Cargo & Handling",
           "Weapons"
+        ],
+        "shipyards": [
+          "basic",
+          "military_basic",
+          "military_medium"
         ]
       },
       "Santa Isabela": {
@@ -2982,31 +2970,19 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop",
-          "Schooner",
-          "Xebec",
-          "Brigantine",
-          "Brig",
-          "Corvette",
-          "Barque",
-          "Merchantman",
-          "Carrack",
-          "Galleon",
-          "East Indiaman",
-          "Frigate",
-          "Arsenal Ship",
-          "Razee"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
           "Cargo & Handling",
           "Weapons",
           "Flags & Colours"
+        ],
+        "shipyards": [
+          "basic",
+          "military_basic",
+          "military_medium",
+          "military_advanced",
+          "merchant_basic"
         ]
       },
       "Mermaid's Rest": {
@@ -3024,19 +3000,18 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop",
-          "Fluyt"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
           "Cargo & Handling",
           "Flags & Colours",
           "Deck Appearance"
+        ],
+        "shipyards": [
+          "basic",
+          "merchant_basic",
+          "merchant_medium",
+          "pirate_basic"
         ]
       },
       "Stormhaven": {
@@ -3054,21 +3029,13 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop",
-          "Schooner",
-          "Xebec",
-          "Brigantine"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
           "Cargo & Handling",
           "Weapons"
-        ]
+        ],
+        "shipyards": []
       },
       "Redoubt": {
         "faction": "British Crown",
@@ -3085,18 +3052,18 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
           "Cargo & Handling",
           "Weapons",
           "Flags & Colours"
+        ],
+        "shipyards": [
+          "basic",
+          "military_basic",
+          "military_medium",
+          "merchant_basic"
         ]
       },
       "Saint's Refuge": {
@@ -3114,22 +3081,19 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop",
-          "Schooner",
-          "Xebec",
-          "Brigantine",
-          "Windrunner"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
           "Cargo & Handling",
           "Weapons",
           "Flags & Colours"
+        ],
+        "shipyards": [
+          "basic",
+          "merchant_basic",
+          "merchant_medium",
+          "merchant_advanced",
+          "pirate_basic"
         ]
       },
       "Last Light": {
@@ -3147,25 +3111,18 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop",
-          "Schooner",
-          "Xebec",
-          "Brigantine",
-          "Brig",
-          "Corvette",
-          "Barque",
-          "Merchantman"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
           "Cargo & Handling",
           "Weapons",
           "Flags & Colours"
+        ],
+        "shipyards": [
+          "basic",
+          "military_basic",
+          "military_medium",
+          "merchant_basic"
         ]
       },
       "Wreckers' Moon": {
@@ -3183,21 +3140,13 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop",
-          "Schooner",
-          "Xebec",
-          "Brigantine"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
           "Cargo & Handling",
           "Weapons"
-        ]
+        ],
+        "shipyards": []
       },
       "Bellweather Cay": {
         "faction": "Independent",
@@ -3214,16 +3163,15 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
           "Cargo & Handling"
+        ],
+        "shipyards": [
+          "basic",
+          "merchant_basic",
+          "merchant_medium"
         ]
       },
       "San Aurelio": {
@@ -3241,17 +3189,16 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
           "Cargo & Handling",
           "Weapons"
+        ],
+        "shipyards": [
+          "basic",
+          "military_basic",
+          "military_medium"
         ]
       },
       "Gallows Key": {
@@ -3269,17 +3216,17 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
           "Cargo & Handling",
           "Flags & Colours"
+        ],
+        "shipyards": [
+          "basic",
+          "merchant_basic",
+          "merchant_medium",
+          "pirate_basic"
         ]
       },
       "Saint Edmund's Rest": {
@@ -3297,8 +3244,8 @@
           "fleet": false,
           "diplomacy": false
         },
-        "ship_stock": [],
-        "outfitter_categories": []
+        "outfitter_categories": [],
+        "shipyards": []
       },
       "Port Folly": {
         "faction": "Derelict",
@@ -3315,8 +3262,8 @@
           "fleet": false,
           "diplomacy": false
         },
-        "ship_stock": [],
-        "outfitter_categories": []
+        "outfitter_categories": [],
+        "shipyards": []
       },
       "Blackwater Haven": {
         "faction": "Derelict",
@@ -3333,8 +3280,8 @@
           "fleet": false,
           "diplomacy": false
         },
-        "ship_stock": [],
-        "outfitter_categories": []
+        "outfitter_categories": [],
+        "shipyards": []
       },
       "Mercy's End": {
         "faction": "Derelict",
@@ -3351,8 +3298,8 @@
           "fleet": false,
           "diplomacy": false
         },
-        "ship_stock": [],
-        "outfitter_categories": []
+        "outfitter_categories": [],
+        "shipyards": []
       },
       "Hollow Harbour": {
         "faction": "Derelict",
@@ -3369,8 +3316,8 @@
           "fleet": false,
           "diplomacy": false
         },
-        "ship_stock": [],
-        "outfitter_categories": []
+        "outfitter_categories": [],
+        "shipyards": []
       },
       "Fort Resolute": {
         "faction": "Derelict",
@@ -3387,8 +3334,8 @@
           "fleet": false,
           "diplomacy": false
         },
-        "ship_stock": [],
-        "outfitter_categories": []
+        "outfitter_categories": [],
+        "shipyards": []
       },
       "Widow's Harbour": {
         "faction": "Derelict",
@@ -3405,8 +3352,8 @@
           "fleet": false,
           "diplomacy": false
         },
-        "ship_stock": [],
-        "outfitter_categories": []
+        "outfitter_categories": [],
+        "shipyards": []
       },
       "Golden Promise": {
         "faction": "Derelict",
@@ -3423,8 +3370,8 @@
           "fleet": false,
           "diplomacy": false
         },
-        "ship_stock": [],
-        "outfitter_categories": []
+        "outfitter_categories": [],
+        "shipyards": []
       },
       "Ashen Bay": {
         "faction": "Derelict",
@@ -3441,8 +3388,8 @@
           "fleet": false,
           "diplomacy": false
         },
-        "ship_stock": [],
-        "outfitter_categories": []
+        "outfitter_categories": [],
+        "shipyards": []
       },
       "Last Lantern": {
         "faction": "Derelict",
@@ -3459,8 +3406,8 @@
           "fleet": false,
           "diplomacy": false
         },
-        "ship_stock": [],
-        "outfitter_categories": []
+        "outfitter_categories": [],
+        "shipyards": []
       },
       "Forgotten Grace": {
         "faction": "Derelict",
@@ -3477,8 +3424,8 @@
           "fleet": false,
           "diplomacy": false
         },
-        "ship_stock": [],
-        "outfitter_categories": []
+        "outfitter_categories": [],
+        "shipyards": []
       },
       "Black Flag Anchorage": {
         "faction": "Pirate Brotherhood",
@@ -3495,21 +3442,17 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop",
-          "Schooner",
-          "Xebec",
-          "Brigantine"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
           "Cargo & Handling",
           "Weapons",
           "Deck Appearance"
+        ],
+        "shipyards": [
+          "basic",
+          "pirate_basic",
+          "pirate_medium"
         ]
       },
       "King's Sounding": {
@@ -3527,20 +3470,6 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop",
-          "Schooner",
-          "Xebec",
-          "Brigantine",
-          "Brig",
-          "Corvette",
-          "Barque",
-          "Merchantman",
-          "Gunboat"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
@@ -3548,6 +3477,13 @@
           "Weapons",
           "Flags & Colours",
           "Deck Appearance"
+        ],
+        "shipyards": [
+          "basic",
+          "military_basic",
+          "military_medium",
+          "military_advanced",
+          "merchant_basic"
         ]
       },
       "Puerto Escondido": {
@@ -3565,18 +3501,13 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
           "Cargo & Handling",
           "Weapons"
-        ]
+        ],
+        "shipyards": []
       },
       "La Compagnie": {
         "faction": "French Crown",
@@ -3593,19 +3524,6 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop",
-          "Schooner",
-          "Xebec",
-          "Brigantine",
-          "Brig",
-          "Corvette",
-          "Barque",
-          "Merchantman"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
@@ -3613,6 +3531,13 @@
           "Weapons",
           "Flags & Colours",
           "Deck Appearance"
+        ],
+        "shipyards": [
+          "basic",
+          "military_basic",
+          "military_medium",
+          "military_advanced",
+          "merchant_basic"
         ]
       },
       "St Anne's Exchange": {
@@ -3630,23 +3555,18 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop",
-          "Schooner",
-          "Xebec",
-          "Brigantine",
-          "Windrunner",
-          "Fluyt"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
           "Cargo & Handling",
           "Weapons",
           "Flags & Colours"
+        ],
+        "shipyards": [
+          "basic",
+          "merchant_basic",
+          "merchant_medium",
+          "pirate_basic"
         ]
       },
       "Free Sailors' Haven": {
@@ -3664,21 +3584,297 @@
           "fleet": true,
           "diplomacy": true
         },
-        "ship_stock": [
-          "Launch",
-          "Cutter",
-          "Yawl",
-          "Sloop",
-          "Schooner",
-          "Xebec",
-          "Brigantine",
-          "Gunboat"
-        ],
         "outfitter_categories": [
           "Hull",
           "Sails",
           "Cargo & Handling",
           "Flags & Colours"
+        ],
+        "shipyards": [
+          "basic",
+          "merchant_basic",
+          "merchant_medium",
+          "pirate_basic"
+        ]
+      },
+      "Gannet's Reach": {
+        "faction": "Independent",
+        "prosperity": 42,
+        "cannon_count": 4,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": true,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
+        },
+        "outfitter_categories": [
+          "Hull",
+          "Weapons",
+          "Sails",
+          "Cargo & Handling",
+          "Flags & Colours",
+          "Deck Appearance"
+        ],
+        "shipyards": [
+          "basic",
+          "merchant_basic"
+        ]
+      },
+      "Crownward Cay": {
+        "faction": "British Crown",
+        "prosperity": 42,
+        "cannon_count": 4,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": true,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
+        },
+        "outfitter_categories": [
+          "Hull",
+          "Weapons",
+          "Sails",
+          "Cargo & Handling",
+          "Flags & Colours",
+          "Deck Appearance"
+        ],
+        "shipyards": [
+          "basic",
+          "military_basic"
+        ]
+      },
+      "Belle Rive": {
+        "faction": "French Crown",
+        "prosperity": 42,
+        "cannon_count": 4,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": true,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
+        },
+        "outfitter_categories": [
+          "Hull",
+          "Weapons",
+          "Sails",
+          "Cargo & Handling",
+          "Flags & Colours",
+          "Deck Appearance"
+        ],
+        "shipyards": [
+          "basic",
+          "military_basic"
+        ]
+      },
+      "San Gabriel del Este": {
+        "faction": "Spanish Crown",
+        "prosperity": 42,
+        "cannon_count": 4,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": true,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
+        },
+        "outfitter_categories": [
+          "Hull",
+          "Weapons",
+          "Sails",
+          "Cargo & Handling",
+          "Flags & Colours",
+          "Deck Appearance"
+        ],
+        "shipyards": [
+          "basic",
+          "military_basic"
+        ]
+      },
+      "Freehaven": {
+        "faction": "Independent",
+        "prosperity": 42,
+        "cannon_count": 4,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": true,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
+        },
+        "outfitter_categories": [
+          "Hull",
+          "Weapons",
+          "Sails",
+          "Cargo & Handling",
+          "Flags & Colours",
+          "Deck Appearance"
+        ],
+        "shipyards": [
+          "basic",
+          "merchant_basic"
+        ]
+      },
+      "Rookery Cove": {
+        "faction": "Pirate Brotherhood",
+        "prosperity": 55,
+        "cannon_count": 8,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": true,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
+        },
+        "outfitter_categories": [
+          "Hull",
+          "Weapons",
+          "Sails",
+          "Cargo & Handling",
+          "Flags & Colours",
+          "Deck Appearance"
+        ],
+        "shipyards": [
+          "basic",
+          "pirate_basic"
+        ]
+      },
+      "Red Knife Anchorage": {
+        "faction": "Pirate Brotherhood",
+        "prosperity": 55,
+        "cannon_count": 8,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": true,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
+        },
+        "outfitter_categories": [
+          "Hull",
+          "Weapons",
+          "Sails",
+          "Cargo & Handling",
+          "Flags & Colours",
+          "Deck Appearance"
+        ],
+        "shipyards": [
+          "basic",
+          "pirate_basic"
+        ]
+      },
+      "The Broken Mast": {
+        "faction": "Pirate Brotherhood",
+        "prosperity": 55,
+        "cannon_count": 8,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": true,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
+        },
+        "outfitter_categories": [
+          "Hull",
+          "Weapons",
+          "Sails",
+          "Cargo & Handling",
+          "Flags & Colours",
+          "Deck Appearance"
+        ],
+        "shipyards": [
+          "basic",
+          "pirate_basic"
+        ]
+      },
+      "Black Gull Haven": {
+        "faction": "Pirate Brotherhood",
+        "prosperity": 55,
+        "cannon_count": 8,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": true,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
+        },
+        "outfitter_categories": [
+          "Hull",
+          "Weapons",
+          "Sails",
+          "Cargo & Handling",
+          "Flags & Colours",
+          "Deck Appearance"
+        ],
+        "shipyards": [
+          "basic",
+          "pirate_basic"
+        ]
+      },
+      "Northwatch": {
+        "faction": "British Crown",
+        "prosperity": 42,
+        "cannon_count": 4,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": true,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
+        },
+        "outfitter_categories": [
+          "Hull",
+          "Weapons",
+          "Sails",
+          "Cargo & Handling",
+          "Flags & Colours",
+          "Deck Appearance"
+        ],
+        "shipyards": [
+          "basic",
+          "military_basic"
         ]
       }
     },
@@ -5980,6 +6176,128 @@
       },
       "Free Sailors' Haven": {
         "bearing": 350.0
+      },
+      "Gannet's Reach": {
+        "bearing": 35
+      },
+      "Crownward Cay": {
+        "bearing": 120
+      },
+      "Belle Rive": {
+        "bearing": 210
+      },
+      "San Gabriel del Este": {
+        "bearing": 300
+      },
+      "Freehaven": {
+        "bearing": 145
+      },
+      "Rookery Cove": {
+        "bearing": 40
+      },
+      "Red Knife Anchorage": {
+        "bearing": 225
+      },
+      "The Broken Mast": {
+        "bearing": 315
+      },
+      "Black Gull Haven": {
+        "bearing": 80
+      },
+      "Northwatch": {
+        "bearing": 260
+      }
+    },
+    "SHIPYARD_DEFINITIONS": {
+      "basic": {
+        "name": "Basic Shipyard",
+        "description": "Small, affordable general-purpose vessels.",
+        "ship_classes": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop",
+          "Schooner"
+        ]
+      },
+      "merchant_basic": {
+        "name": "Basic Merchant Shipyard",
+        "description": "Small merchant craft and coastal cargo vessels.",
+        "ship_classes": [
+          "Schooner",
+          "Fluyt"
+        ]
+      },
+      "merchant_medium": {
+        "name": "Medium Merchant Shipyard",
+        "description": "Established merchant vessels for regional and long-distance trade.",
+        "ship_classes": [
+          "Barque",
+          "Merchantman"
+        ]
+      },
+      "merchant_advanced": {
+        "name": "Advanced Merchant Shipyard",
+        "description": "Large, expensive merchantmen for major trading houses.",
+        "ship_classes": [
+          "Carrack",
+          "Galleon",
+          "East Indiaman"
+        ]
+      },
+      "military_basic": {
+        "name": "Basic Military Shipyard",
+        "description": "Small armed craft and basic naval escorts.",
+        "ship_classes": [
+          "Gunboat",
+          "Brig"
+        ]
+      },
+      "military_medium": {
+        "name": "Medium Military Shipyard",
+        "description": "Larger warships and capable naval escorts.",
+        "ship_classes": [
+          "Corvette",
+          "Frigate",
+          "Razee"
+        ]
+      },
+      "military_advanced": {
+        "name": "Advanced Military Shipyard",
+        "description": "The largest and most powerful purpose-built warships.",
+        "ship_classes": [
+          "Arsenal Ship",
+          "Ship of the Line",
+          "Leviathan"
+        ]
+      },
+      "pirate_basic": {
+        "name": "Basic Pirate Shipyard",
+        "description": "Fast, lightly built vessels favoured by coastal raiders.",
+        "ship_classes": [
+          "Xebec",
+          "Brigantine",
+          "Windrunner"
+        ]
+      },
+      "pirate_medium": {
+        "name": "Medium Pirate Shipyard",
+        "description": "Specialist corsair vessels and powerful raiders.",
+        "ship_classes": [
+          "Xebec",
+          "Brigantine",
+          "Razee",
+          "Windrunner"
+        ]
+      },
+      "pirate_advanced": {
+        "name": "Advanced Pirate Shipyard",
+        "description": "Rare, formidable vessels available through the most capable pirate yards.",
+        "ship_classes": [
+          "Razee",
+          "Leviathan",
+          "Windrunner"
+        ]
       }
     }
   }

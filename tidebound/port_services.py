@@ -1,6 +1,6 @@
 import hashlib
 
-from .world_data import PORT_SERVICE_CONFIG, PORT_SERVICE_DATA, FACTION_SETTINGS
+from .world_data import PORT_SERVICE_CONFIG, PORT_SERVICE_DATA, SHIPYARD_DEFINITIONS, FACTION_SETTINGS
 
 
 PORT_SERVICE_KEYS = tuple(PORT_SERVICE_CONFIG["PORT_SERVICE_KEYS"])
@@ -100,10 +100,14 @@ def normalise_ship_stock(values, faction):
 
 
 def shipyard_stock_for(port_name, faction, prosperity):
-    prosperity = max(0.0, min(100.0, float(prosperity)))
     profile = _port_profile(port_name, faction)
-    if profile is not None and "ship_stock" in profile and abs(float(profile["prosperity"]) - prosperity) < 0.05:
-        return list(profile["ship_stock"])
+    if profile is not None and "shipyards" in profile:
+        result = []
+        for yard_id in profile.get("shipyards", []):
+            definition = SHIPYARD_DEFINITIONS.get(yard_id, {})
+            result.extend(definition.get("ship_classes", ()))
+        return list(dict.fromkeys(result))
+    prosperity = max(0.0, min(100.0, float(prosperity)))
     highest_tier = 0
     for tier in range(1, len(SHIPYARD_STOCK_TIERS)):
         if prosperity < SHIPYARD_TIER_PROSPERITY[tier]:
