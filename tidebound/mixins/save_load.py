@@ -675,6 +675,7 @@ class SaveLoadMixin:
         self.camera_follow = True
         self.recenter_camera()
         self.toast_message(f"Welcome back, captain. Your ship is berthed at {port.name}.", 5.0)
+        self._new_voyage_preinitialised = False
         return port
 
     def begin_save_dialog(self, return_to_pause=False):
@@ -702,7 +703,9 @@ class SaveLoadMixin:
         self.menu_mode = "pause" if self.save_dialog_return_to_pause else None
 
     def start_new_voyage(self):
-        self.__init__()
+        if not getattr(self, "_new_voyage_preinitialised", False):
+            self.__init__()
+        self._new_voyage_preinitialised = False
         self.menu_mode = None
         self.show_help = True
         self.open_port_menu("overview")

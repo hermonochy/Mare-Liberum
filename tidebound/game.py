@@ -95,6 +95,7 @@ class Game(
         self._startup_status = "Opening the admiralty charts..."
         self._startup_error = None
         self._draw_loading_screen()
+        self._new_voyage_preinitialised = False
         worker = threading.Thread(target=self._initialise_world_state, name="MareLiberumInitialisation", daemon=True)
         worker.start()
         while worker.is_alive():
@@ -111,6 +112,7 @@ class Game(
         if self._startup_error is not None:
             raise self._startup_error
         pygame.event.pump()
+        self._new_voyage_preinitialised = True
 
     def _initialise_world_state(self):
         try:
