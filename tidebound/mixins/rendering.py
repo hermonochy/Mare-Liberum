@@ -1506,7 +1506,6 @@ class RenderingMixin:
             label = fit_text_surface(self.map_heading_font, label_text, (43, 51, 43), 180, 26)
             draw_chart_label(label, label.get_rect(center=pos), fill=(231, 221, 188), border=(128, 105, 72), padding=(8, 4))
 
-        grouped = [(name, entries) for name, entries in self.world_map_port_groups() if entries]
         port_entries = [(index, port, map_point(port.x, port.y)) for index, port in enumerate(self.ports, start=1)]
         display_port_points = self.world_map_port_marker_positions()
         for (index, port, raw_point), (px, py) in zip(port_entries, display_port_points):
@@ -1594,19 +1593,7 @@ class RenderingMixin:
         self.screen.set_clip(previous_clip)
 
         mode = getattr(self, "world_map_sort_mode", "faction")
-        mode_labels = {
-            "faction": "FACTION",
-            "hostility": "HOSTILITY",
-            "shipyard": "SHIPYARD",
-            "outfitter": "OUTFITTER",
-            "repairs": "REPAIRS",
-            "crew": "CREW MANAGEMENT",
-            "trade": "TRADE MARKET",
-            "jobs": "JOB BOARD",
-            "prosperity": "PROSPERITY",
-            "trade_prices": "TRADING PRICES",
-        }
-        mode_label = mode_labels.get(mode, "FACTION")
+        mode_label = "FACTION" if mode == "faction" else "HOSTILITY"
         pygame.draw.rect(self.screen, (224, 213, 184), legend, border_radius=4)
         pygame.draw.rect(self.screen, (128, 96, 61), legend, 1, border_radius=4)
         legend_title = fit_text_surface(self.map_heading_font, f"PORTS BY {mode_label}", (43, 43, 34), legend.width - 24, 23)
@@ -1614,14 +1601,8 @@ class RenderingMixin:
         key_y = legend.y + 34
         if mode == "hostility":
             key_items = [("Hostile", (204, 69, 57)), ("Neutral", (211, 171, 82)), ("Friendly", (83, 166, 119))]
-        elif mode == "faction":
-            key_items = [(name, colour) for name, colour in FACTION_COLOURS.items()]
-        elif mode in {"shipyard", "outfitter", "repairs", "crew", "trade", "jobs"}:
-            key_items = [("Available", (83, 166, 119)), ("Unavailable", (160, 102, 86))]
-        elif mode == "prosperity":
-            key_items = [("High", (83, 166, 119)), ("Moderate", (211, 171, 82)), ("Low", (204, 69, 57))]
         else:
-            key_items = [("Lower prices", (83, 166, 119)), ("Middle", (211, 171, 82)), ("Higher prices", (204, 69, 57))]
+            key_items = [(name, colour) for name, colour in FACTION_COLOURS.items()]
         key_x = legend.x + 12
         key_gap = 8
         for key_name, key_colour in key_items:
@@ -1634,7 +1615,8 @@ class RenderingMixin:
             self.screen.blit(label, (key_x + 12, key_y))
             key_x += item_width + key_gap
 
-        self.world_map_port_list_rects = {}
+        grouped = self.world_map_port_groups()
+        grouped = [(name, ports) for name, ports in grouped if ports]
         columns = [[], []]
         heights = [0, 0]
         for region_name, ports_in_region in grouped:
@@ -1658,13 +1640,9 @@ class RenderingMixin:
                 self.screen.blit(heading_surf, (x, y))
                 y += row_step
                 for index, port in ports_in_region:
-                    detail = getattr(self, "world_map_port_details", {}).get(id(port))
                     label = f"{index:02d}  {port.name}"
-                    if detail:
-                        label = f"{label}  ·  {detail}"
                     if port.name == target_port:
                         label = "> " + label
-                    self.world_map_port_list_rects[port.name] = pygame.Rect(x, y, col_width, row_step)
                     pygame.draw.circle(self.screen, self.world_map_port_colour(port),
                                        (x + 4, y + max(3, row_step // 2)), max(2, min(4, row_step // 3)))
                     entry = fit_text_surface(self.map_font, label, (42, 44, 37), col_width - 12, row_step)
@@ -1677,44 +1655,20 @@ class RenderingMixin:
         status_rect = status.get_rect(topleft=(chart.x + 8, chart.bottom + 6))
         draw_chart_label(status, status_rect, fill=(233, 223, 194), border=(131, 105, 69), padding=(5, 2))
 
-        selector = pygame.Rect(legend.centerx - 118, box.bottom - 63, 236, 29)
+        selector = pygame.Rect(box.centerx - 118, box.bottom - 63, 236, 29)
         self.world_map_sort_selector_rect = selector
         pygame.draw.rect(self.screen, (37, 49, 43), selector, border_radius=4)
         pygame.draw.rect(self.screen, (185, 147, 94), selector, 1, border_radius=4)
-        selector_text = fit_text_surface(self.map_font, f"Sort ports by: {mode_labels.get(mode, 'Faction').title()}  v", (250, 232, 196), selector.width - 16, 22)
+        selector_text = fit_text_surface(self.map_font, f"Colour ports by: {mode_label}  v", (250, 232, 196), selector.width - 16, 22)
         self.screen.blit(selector_text, selector_text.get_rect(center=selector.center))
         self.world_map_sort_option_rects = {}
-        self.world_map_sort_menu_rect = None
         if getattr(self, "world_map_sort_menu_open", False):
-            options = [
-                ("faction", "Faction"),
-                ("hostility", "Hostility"),
-                ("shipyard", "Shipyard"),
-                ("outfitter", "Outfitter"),
-                ("repairs", "Repairs"),
-                ("crew", "Crew Management"),
-                ("trade", "Trade Market"),
-                ("jobs", "Job Board"),
-                ("prosperity", "Prosperity"),
-                ("trade_prices", "Trading Prices (avg. buy)"),
-            ]
-            option_width = 143
-            option_height = 25
-            column_gap = 6
-            columns = 2
-            rows = (len(options) + columns - 1) // columns
-            menu_width = columns * option_width + (columns - 1) * column_gap
-            menu_height = rows * option_height
-            start_x = legend.centerx - menu_width // 2
-            start_y = selector.y - menu_height - 5
-            self.world_map_sort_menu_rect = pygame.Rect(start_x - 4, start_y - 4, menu_width + 8, menu_height + 8)
-            pygame.draw.rect(self.screen, (42, 49, 43), self.world_map_sort_menu_rect, border_radius=4)
-            pygame.draw.rect(self.screen, (190, 154, 104), self.world_map_sort_menu_rect, 1, border_radius=4)
+            options = [("faction", "Faction"), ("hostility", "Hostility")]
+            option_width = 150
+            option_height = 27
+            start_y = selector.y - len(options) * option_height - 5
             for index, (option_mode, option_label) in enumerate(options):
-                row = index // columns
-                column = index % columns
-                option_rect = pygame.Rect(start_x + column * (option_width + column_gap), start_y + row * option_height,
-                                          option_width, option_height)
+                option_rect = pygame.Rect(selector.centerx - option_width // 2, start_y + index * option_height, option_width, option_height)
                 self.world_map_sort_option_rects[option_mode] = option_rect
                 active_option = option_mode == mode
                 pygame.draw.rect(self.screen, (71, 79, 59) if active_option else (37, 49, 43), option_rect, border_radius=3)
@@ -1770,118 +1724,327 @@ class RenderingMixin:
         pygame.draw.rect(self.screen, (157, 116, 71), box, 2, border_radius=6)
         self.screen.blit(text, text.get_rect(center=box.center))
 
-    def draw_conversation_choice_options(self, box, current, prompt_text):
-        prompt = fit_text_surface(self.font, prompt_text, (56, 43, 31), box.width - 64, 33)
-        self.screen.blit(prompt, (box.x + 30, box.y + 72))
-        start_y = box.y + 116
-        footer_top = box.bottom - 48
-        available_height = max(36, footer_top - start_y)
+    def dialogue_parchment_surface(self, size):
+        cache = getattr(self, "_dialogue_parchment_cache", None)
+        if cache is not None and cache.get("size") == size:
+            return cache["surface"]
+        width, height = size
+        surface = pygame.Surface(size)
+        for y in range(height):
+            vertical = y / max(1, height - 1)
+            warmth = 3.5 * math.sin(vertical * math.pi)
+            colour = (int(246 + warmth), int(224 + warmth * 0.82), int(188 + warmth * 0.58))
+            pygame.draw.line(surface, colour, (0, y), (width - 1, y))
+        noise_width = max(48, min(144, width // 9))
+        noise_height = max(36, min(96, height // 8))
+        rng = random.Random(1715 + width * 3 + height)
+        mottling = pygame.Surface((noise_width, noise_height), pygame.SRCALPHA)
+        for y in range(noise_height):
+            for x in range(noise_width):
+                value = rng.randint(-1, 1)
+                if value < 0:
+                    pixel = (111, 72, 39, rng.randint(3, 7))
+                elif value > 0:
+                    pixel = (255, 244, 215, rng.randint(3, 8))
+                else:
+                    pixel = (178, 132, 77, rng.randint(1, 4))
+                mottling.set_at((x, y), pixel)
+        surface.blit(pygame.transform.smoothscale(mottling, size), (0, 0))
+        vignette_width = max(1, width // 4)
+        vignette_height = max(1, height // 4)
+        vignette = pygame.Surface((vignette_width, vignette_height), pygame.SRCALPHA)
+        edge_x = max(1.0, vignette_width * 0.24)
+        edge_y = max(1.0, vignette_height * 0.28)
+        for y in range(vignette_height):
+            distance_y = min(y, vignette_height - 1 - y)
+            vertical_depth = max(0.0, 1.0 - distance_y / edge_y)
+            for x in range(vignette_width):
+                distance_x = min(x, vignette_width - 1 - x)
+                horizontal_depth = max(0.0, 1.0 - distance_x / edge_x)
+                corner_depth = horizontal_depth * vertical_depth
+                alpha = int(7 * max(horizontal_depth, vertical_depth) ** 2 + 57 * corner_depth ** 1.45)
+                if alpha:
+                    vignette.set_at((x, y), (83, 49, 25, min(68, alpha)))
+        surface.blit(pygame.transform.smoothscale(vignette, size), (0, 0))
+        fibres = pygame.Surface(size, pygame.SRCALPHA)
+        fibre_count = max(180, width * height // 3100)
+        for _ in range(fibre_count):
+            x = rng.randrange(width)
+            y = rng.randrange(height)
+            length = rng.choices((2, 3, 4, 6, 8), (5, 5, 4, 2, 1))[0]
+            drift = rng.choice((-1, 0, 0, 0, 1))
+            end = (min(width - 1, x + length), max(0, min(height - 1, y + drift)))
+            shade = (112, 76, 42, rng.randint(2, 5)) if rng.random() < 0.72 else (255, 246, 221, rng.randint(2, 5))
+            pygame.draw.aaline(fibres, shade, (x, y), end)
+        surface.blit(fibres, (0, 0))
+        self._dialogue_parchment_cache = {"size": size, "surface": surface}
+        return surface
+
+    @staticmethod
+    def dialogue_bezier_points(start, control_one, control_two, end, steps=24):
+        points = []
+        for index in range(steps + 1):
+            t = index / steps
+            inverse = 1.0 - t
+            x = (inverse ** 3 * start[0] + 3 * inverse ** 2 * t * control_one[0]
+                 + 3 * inverse * t ** 2 * control_two[0] + t ** 3 * end[0])
+            y = (inverse ** 3 * start[1] + 3 * inverse ** 2 * t * control_one[1]
+                 + 3 * inverse * t ** 2 * control_two[1] + t ** 3 * end[1])
+            points.append((round(x), round(y)))
+        return points
+
+    def draw_dialogue_divider(self, center_x, y, width):
+        ink = (105, 66, 35)
+        highlight = (242, 220, 181)
+        half_width = max(1, width // 2)
+        ornament_half = min(112, max(64, int(width * 0.105)))
+        ornament_height = min(29, max(18, int(width * 0.026)))
+        left_end = center_x - ornament_half - 5
+        right_start = center_x + ornament_half + 5
+        pygame.draw.aaline(self.screen, ink, (center_x - half_width, y), (left_end, y))
+        pygame.draw.aaline(self.screen, ink, (right_start, y), (center_x + half_width, y))
+        pygame.draw.aaline(self.screen, highlight, (center_x - half_width, y + 1), (left_end, y + 1))
+        pygame.draw.aaline(self.screen, highlight, (right_start, y + 1), (center_x + half_width, y + 1))
+
+        def stroke(points, offset=0, thickness=1):
+            shifted = [(px, py + offset) for px, py in points]
+            if len(shifted) > 1:
+                pygame.draw.aalines(self.screen, ink, False, shifted)
+                if thickness > 1:
+                    pygame.draw.lines(self.screen, ink, False, shifted, thickness)
+                if offset == 0:
+                    pygame.draw.aalines(self.screen, highlight, False, [(px, py + 1) for px, py in points])
+
+        cx = center_x
+        h = ornament_height
+        stroke(self.dialogue_bezier_points((cx, y - h), (cx - 13, y - 8), (cx - 13, y + 8), (cx, y + h), 20))
+        stroke(self.dialogue_bezier_points((cx, y + h), (cx + 13, y + 8), (cx + 13, y - 8), (cx, y - h), 20))
+        stroke(self.dialogue_bezier_points((cx, y - h + 7), (cx - 6, y - 4), (cx - 6, y + 4), (cx, y + h - 7), 14))
+        stroke(self.dialogue_bezier_points((cx, y + h - 7), (cx + 6, y + 4), (cx + 6, y - 4), (cx, y - h + 7), 14))
+        pygame.draw.aalines(self.screen, ink, False, [(cx, y - h - 8), (cx + 4, y - 4), (cx, y + h + 8), (cx - 4, y + 4), (cx, y - h - 8)])
+        pygame.draw.aalines(self.screen, highlight, False, [(cx, y - h - 5), (cx + 2, y - 3), (cx, y + h + 5)])
+        for direction in (-1, 1):
+            def p(dx, dy):
+                return (cx + direction * dx, y + dy)
+            stroke(self.dialogue_bezier_points(p(9, -1), p(28, -19), p(54, -17), p(ornament_half - 5, 0), 22))
+            stroke(self.dialogue_bezier_points(p(ornament_half - 5, 0), p(54, 17), p(28, 19), p(9, 1), 22))
+            stroke(self.dialogue_bezier_points(p(20, -1), p(32, -10), p(45, -8), p(57, 0), 18))
+            stroke(self.dialogue_bezier_points(p(57, 0), p(45, 8), p(32, 10), p(20, 1), 18))
+            stroke(self.dialogue_bezier_points(p(31, -2), p(38, -13), p(52, -10), p(49, -1), 16))
+            stroke(self.dialogue_bezier_points(p(49, -1), p(46, 7), p(37, 7), p(34, 2), 14))
+            diamond_x = cx + direction * (ornament_half - 2)
+            pygame.draw.aalines(self.screen, ink, False, [(diamond_x - direction * 5, y), (diamond_x, y - 3), (diamond_x + direction * 5, y), (diamond_x, y + 3), (diamond_x - direction * 5, y)])
+
+    def draw_dialogue_corner_filagree(self, rect):
+        colour = (111, 68, 34)
+        highlight = (238, 211, 165)
+        corners = (
+            (rect.left, rect.top, 1, 1),
+            (rect.right, rect.top, -1, 1),
+            (rect.left, rect.bottom, 1, -1),
+            (rect.right, rect.bottom, -1, -1),
+        )
+        for x, y, sx, sy in corners:
+            path_one = self.dialogue_bezier_points(
+                (x + sx * 13, y + sy * 48),
+                (x + sx * 8, y + sy * 20),
+                (x + sx * 20, y + sy * 8),
+                (x + sx * 48, y + sy * 13),
+                18,
+            )
+            path_two = self.dialogue_bezier_points(
+                (x + sx * 22, y + sy * 38),
+                (x + sx * 17, y + sy * 25),
+                (x + sx * 25, y + sy * 17),
+                (x + sx * 38, y + sy * 22),
+                14,
+            )
+            pygame.draw.aalines(self.screen, colour, False, path_one)
+            pygame.draw.aalines(self.screen, highlight, False, [(px, py + sy) for px, py in path_one])
+            pygame.draw.aalines(self.screen, colour, False, path_two)
+
+    def dialogue_history_lines(self, width):
+        conversation = self.conversation
+        lines = []
+        for paragraph in conversation.read_history:
+            if lines:
+                lines.append(("", False))
+            chosen = paragraph.startswith("› ")
+            text = paragraph[2:] if chosen else paragraph
+            wrapped = wrap_text(self.font, text, width - (22 if chosen else 0))
+            lines.extend((line, chosen) for line in wrapped)
+        current = conversation.current
+        if isinstance(current, TextNode):
+            if lines:
+                lines.append(("", False))
+            lines.extend((line, False) for line in wrap_text(self.font, current.text, width))
+        return lines
+
+    def draw_conversation_history(self, content, pinned_height=0):
+        conversation = self.conversation
+        line_step = max(24, self.font.get_linesize() + 8)
+        history_height = max(line_step, content.height - pinned_height)
+        history_rect = pygame.Rect(content.x, content.y, content.width, history_height)
+        lines = self.dialogue_history_lines(history_rect.width)
+        visible_count = max(1, history_rect.height // line_step)
+        maximum_offset = max(0, len(lines) - visible_count)
+        conversation.scroll_offset = max(0, min(maximum_offset, int(conversation.scroll_offset)))
+        visible = lines[conversation.scroll_offset:conversation.scroll_offset + visible_count]
+        previous_clip = self.screen.get_clip()
+        self.screen.set_clip(history_rect)
+        for index, (line, chosen) in enumerate(visible):
+            if not line:
+                continue
+            if chosen:
+                marker = fit_text_surface(self.small_font, "›", (117, 67, 31), 18, line_step)
+                self.screen.blit(marker, (history_rect.x + 1, history_rect.y + index * line_step))
+                rendered = fit_text_surface(self.font, line, (111, 61, 31), history_rect.width - 24, line_step - 3)
+                self.screen.blit(rendered, (history_rect.x + 22, history_rect.y + index * line_step))
+            else:
+                rendered = fit_text_surface(self.font, line, (56, 43, 31), history_rect.width, line_step - 3)
+                self.screen.blit(rendered, (history_rect.x, history_rect.y + index * line_step))
+        self.screen.set_clip(previous_clip)
+        return maximum_offset, visible_count, history_rect
+
+    def draw_conversation_choice_options(self, box, current, prompt_text, history_rect):
         option_count = len(current.options)
         if not option_count:
             return
-        visible_count = max(1, min(option_count, available_height // 46))
-        row_height = max(34, min(70, available_height // visible_count))
-        visible_count = max(1, min(option_count, available_height // row_height))
+        divider_y = history_rect.bottom + 9
+        self.draw_dialogue_divider(box.centerx, divider_y, min(box.width - 150, 900))
+        start_y = divider_y + 17
+        footer_y = box.bottom - 42
+        available_height = max(48, footer_y - start_y)
+        row_step = max(42, min(58, available_height // max(1, option_count)))
+        row_height = max(36, row_step - 7)
+        visible_count = max(1, min(option_count, available_height // row_step))
         selected_index = max(0, min(option_count - 1, self.conversation.selected))
         self.conversation.selected = selected_index
         first_index = max(0, min(selected_index - visible_count // 2, option_count - visible_count))
-        options_rect = pygame.Rect(box.x + 22, start_y, box.width - 44, row_height * visible_count)
+        options_rect = pygame.Rect(box.x + 64, start_y, box.width - 128, row_step * visible_count)
         previous_clip = self.screen.get_clip()
         self.screen.set_clip(options_rect)
-        option_font = self.small_font if row_height >= 50 else self.tiny_font
-        line_step = max(16, option_font.get_linesize() + 2)
-        max_lines = max(1, min(2, (row_height - 8) // line_step))
         for visible_index in range(visible_count):
             option_index = first_index + visible_index
             option = current.options[option_index]
-            row = pygame.Rect(options_rect.x, options_rect.y + visible_index * row_height,
-                              options_rect.width, row_height - 4)
+            row = pygame.Rect(options_rect.x, options_rect.y + visible_index * row_step, options_rect.width, row_height)
+            points = [
+                (row.x + 9, row.y), (row.right - 9, row.y),
+                (row.right, row.y + 8), (row.right, row.bottom - 8),
+                (row.right - 9, row.bottom), (row.x + 9, row.bottom),
+                (row.x, row.bottom - 8), (row.x, row.y + 8),
+            ]
             selected = option_index == selected_index
             if selected:
-                pygame.draw.rect(self.screen, (210, 188, 143), row, border_radius=4)
-                pygame.draw.rect(self.screen, (144, 105, 66), row, 1, border_radius=4)
-            text = ("▶  " if selected else "   ") + option.text
-            color = (93, 44, 26) if selected else (64, 51, 37)
-            lines = wrap_text(option_font, text, row.width - 28)
-            for line_index, line in enumerate(lines[:max_lines]):
-                rendered = fit_text_surface(option_font, line, color, row.width - 28, line_step - 2)
-                self.screen.blit(rendered, (row.x + 10, row.y + 3 + line_index * line_step))
+                pygame.draw.polygon(self.screen, (91, 49, 24), points)
+                pygame.draw.polygon(self.screen, (219, 164, 76), points, 3)
+                inner = [(x + (2 if x < row.centerx else -2), y + (2 if y < row.centery else -2)) for x, y in points]
+                pygame.draw.polygon(self.screen, (239, 200, 125), inner, 1)
+                label_colour = (255, 235, 195)
+                arrow = [(row.x + 19, row.centery), (row.x + 31, row.centery - 8), (row.x + 31, row.centery + 8)]
+                pygame.draw.polygon(self.screen, (255, 213, 119), arrow)
+                text_x = row.x + 48
+            else:
+                pygame.draw.polygon(self.screen, (231, 211, 172), points)
+                pygame.draw.polygon(self.screen, (104, 67, 39), points, 2)
+                pygame.draw.line(self.screen, (250, 233, 198), (row.x + 12, row.y + 3), (row.right - 12, row.y + 3), 1)
+                pygame.draw.line(self.screen, (180, 145, 98), (row.x + 12, row.bottom - 3), (row.right - 12, row.bottom - 3), 1)
+                label_colour = (54, 39, 26)
+                text_x = row.x + 30
+            lines = wrap_text(self.small_font, option.text, row.width - (text_x - row.x) - 22)
+            line_step = self.small_font.get_linesize() + 1
+            block_height = min(len(lines), 2) * line_step
+            y = row.centery - block_height // 2
+            for line in lines[:2]:
+                rendered = fit_text_surface(self.small_font, line, label_colour, row.right - text_x - 14, line_step)
+                self.screen.blit(rendered, (text_x, y))
+                y += line_step
         self.screen.set_clip(previous_clip)
-        hint_text = f"Up / Down: choose   Enter: confirm   {selected_index + 1}/{option_count}"
-        hint = fit_text_surface(self.small_font, hint_text, (104, 74, 48), box.width - 50, 25)
-        self.screen.blit(hint, hint.get_rect(bottomright=(box.right - 24, box.bottom - 15)))
+        hint = fit_text_surface(self.small_font, "↑ / ↓ Choose   ·   Enter Select   ·   Wheel / PgUp / PgDn Review", (104, 72, 43), box.width - 80, 22)
+        self.screen.blit(hint, hint.get_rect(midbottom=(box.centerx, box.bottom - 12)))
 
     def draw_conversation_text(self, box, current):
-        line_step = max(22, self.font.get_linesize() + 4)
-        content = pygame.Rect(box.x + 30, box.y + 78, box.width - 82, max(40, box.height - 142))
-        lines = wrap_text(self.font, current.text, content.width)
-        visible_count = max(1, content.height // line_step)
-        maximum_offset = max(0, len(lines) - visible_count)
-        conversation = self.conversation
-        conversation.scroll_offset = max(0, min(maximum_offset, int(conversation.scroll_offset)))
-        visible_lines = lines[conversation.scroll_offset:conversation.scroll_offset + visible_count]
-        previous_clip = self.screen.get_clip()
-        self.screen.set_clip(content)
-        for index, line in enumerate(visible_lines):
-            rendered = fit_text_surface(self.font, line, (56, 43, 31), content.width, line_step - 2)
-            self.screen.blit(rendered, (content.x, content.y + index * line_step))
-        self.screen.set_clip(previous_clip)
+        content = pygame.Rect(box.x + 64, box.y + 100, box.width - 128, box.height - 178)
+        maximum_offset, visible_count, history_rect = self.draw_conversation_history(content)
         if maximum_offset:
-            track = pygame.Rect(box.right - 31, content.y, 7, content.height)
-            pygame.draw.rect(self.screen, (188, 164, 126), track, border_radius=3)
-            thumb_height = max(22, int(track.height * visible_count / max(1, len(lines))))
+            track = pygame.Rect(box.right - 39, history_rect.y, 7, history_rect.height)
+            pygame.draw.rect(self.screen, (183, 151, 105), track, border_radius=3)
+            thumb_height = max(28, int(track.height * visible_count / max(1, visible_count + maximum_offset)))
             travel = max(0, track.height - thumb_height)
-            thumb_y = track.y + int(travel * conversation.scroll_offset / max(1, maximum_offset))
-            pygame.draw.rect(self.screen, (91, 65, 43), pygame.Rect(track.x, thumb_y, track.width, thumb_height), border_radius=3)
-            hint_text = "↑ / ↓ Scroll  ·  PgUp / PgDn Page  ·  Wheel Scroll  ·  Enter Continue"
-        else:
-            hint_text = "Enter / Space: continue"
-        prompt = fit_text_surface(self.small_font, hint_text, (54, 42, 30), box.width - 60, 26)
-        self.screen.blit(prompt, prompt.get_rect(bottomright=(box.right - 28, box.bottom - 15)))
+            thumb_y = track.y + int(travel * self.conversation.scroll_offset / max(1, maximum_offset))
+            pygame.draw.rect(self.screen, (105, 70, 43), pygame.Rect(track.x, thumb_y, track.width, thumb_height), border_radius=3)
+        hint = fit_text_surface(self.small_font, "↑ / ↓ Scroll   ·   PgUp / PgDn Page   ·   Wheel Review   ·   Enter Continue", (104, 72, 43), box.width - 80, 23)
+        self.screen.blit(hint, hint.get_rect(midbottom=(box.centerx, box.bottom - 18)))
 
     def draw_port_menu_conversation(self):
+        self.draw_conversation_panel("Available special commissions")
+
+    def draw_conversation_panel(self, choice_prompt):
         width, height = self.screen.get_size()
-        box_height = min(390, height - 36)
-        box = pygame.Rect(30, height - box_height - 18, width - 60, box_height)
-        pygame.draw.rect(self.screen, (39, 25, 18), box.inflate(8, 8), border_radius=8)
-        pygame.draw.rect(self.screen, (224, 207, 163), box, border_radius=5)
-        pygame.draw.rect(self.screen, (155, 118, 73), box, 2, border_radius=5)
+        veil = pygame.Surface((width, height), pygame.SRCALPHA)
+        veil.fill((16, 11, 8, 82))
+        self.screen.blit(veil, (0, 0))
+        box_width = min(width - 48, int(width * 0.89))
+        box_height = min(height - 48, int(height * 0.86))
+        box_top = max(48, int(height * 0.078))
+        box_height = min(box_height, height - box_top - 24)
+        box = pygame.Rect((width - box_width) // 2, box_top, box_width, box_height)
+
+        def chamfered(rect, cut):
+            return [
+                (rect.x + cut, rect.y), (rect.right - cut, rect.y),
+                (rect.right, rect.y + cut), (rect.right, rect.bottom - cut),
+                (rect.right - cut, rect.bottom), (rect.x + cut, rect.bottom),
+                (rect.x, rect.bottom - cut), (rect.x, rect.y + cut),
+            ]
+
+        shadow = box.move(7, 9).inflate(18, 18)
+        frame = box.inflate(12, 12)
+        pygame.draw.polygon(self.screen, (32, 21, 14), chamfered(shadow, 24))
+        pygame.draw.polygon(self.screen, (61, 35, 19), chamfered(frame, 22))
+        pygame.draw.polygon(self.screen, (176, 125, 65), chamfered(frame, 22), 3)
+        pygame.draw.polygon(self.screen, (42, 26, 16), chamfered(box, 17))
+
+        parchment_rect = box.inflate(-12, -12)
+        parchment = self.dialogue_parchment_surface(parchment_rect.size)
+        self.screen.blit(parchment, parchment_rect)
+        pygame.draw.polygon(self.screen, (103, 64, 34), chamfered(parchment_rect, 16), 3)
+        inner_frame = parchment_rect.inflate(-9, -9)
+        pygame.draw.polygon(self.screen, (244, 221, 178), chamfered(inner_frame, 13), 1)
+        inset_frame = parchment_rect.inflate(-19, -19)
+        pygame.draw.polygon(self.screen, (151, 103, 58), chamfered(inset_frame, 12), 1)
+        self.draw_dialogue_corner_filagree(inset_frame.inflate(-13, -13))
+
         previous_clip = self.screen.get_clip()
-        self.screen.set_clip(box)
-        heading = fit_text_surface(self.title_font, self.dialogue_speaker.upper(), (83, 48, 31), box.width - 48, 44)
-        self.screen.blit(heading, (box.x + 24, box.y + 12))
-        pygame.draw.line(self.screen, (156, 119, 77), (box.x + 22, box.y + 61), (box.right - 22, box.y + 61), 2)
+        self.screen.set_clip(parchment_rect)
+        heading = fit_text_surface(self.title_font, self.dialogue_speaker, (57, 34, 21), parchment_rect.width - 120, 58)
+        self.screen.blit(heading, heading.get_rect(midtop=(box.centerx, box.y + 17)))
+        self.draw_dialogue_divider(box.centerx, box.y + 75, min(box.width - 150, 960))
+        content = pygame.Rect(box.x + 64, box.y + 99, box.width - 128, box.height - 177)
         current = self.conversation.current
-        if isinstance(current, TextNode):
+        if isinstance(current, ChoiceNode):
+            choice_area_height = min(230, max(185, int(content.height * 0.34)))
+            history_area = pygame.Rect(content.x, content.y, content.width, max(72, content.height - choice_area_height - 14))
+            maximum_offset, visible_count, history_rect = self.draw_conversation_history(history_area)
+            self.draw_conversation_choice_options(box, current, choice_prompt, history_rect)
+            if maximum_offset:
+                track = pygame.Rect(box.right - 40, history_rect.y, 6, history_rect.height)
+                pygame.draw.rect(self.screen, (181, 148, 101), track)
+                thumb_height = max(26, int(track.height * visible_count / max(1, visible_count + maximum_offset)))
+                travel = max(0, track.height - thumb_height)
+                thumb_y = track.y + int(travel * self.conversation.scroll_offset / max(1, maximum_offset))
+                pygame.draw.rect(self.screen, (103, 66, 39), pygame.Rect(track.x, thumb_y, track.width, thumb_height))
+        elif isinstance(current, TextNode):
             self.draw_conversation_text(box, current)
-        elif isinstance(current, ChoiceNode):
-            self.draw_conversation_choice_options(box, current, "Available special commissions")
         self.screen.set_clip(previous_clip)
+
     def draw_conversation(self):
         if not self.conversation or not self.conversation.current:
             return
         if getattr(self, "port_menu_open", False):
             self.draw_port_menu_conversation()
             return
-        width, height = self.screen.get_size()
-        box_height = min(390, height - 36)
-        box = pygame.Rect(30, height - box_height - 18, width - 60, box_height)
-        pygame.draw.rect(self.screen, (39, 25, 18), box.inflate(8, 8), border_radius=8)
-        pygame.draw.rect(self.screen, (125, 79, 43), box, border_radius=7)
-        parchment = box.inflate(-8, -8)
-        pygame.draw.rect(self.screen, (224, 207, 163), parchment, border_radius=5)
-        pygame.draw.rect(self.screen, (155, 118, 73), parchment, 2, border_radius=5)
-        previous_clip = self.screen.get_clip()
-        self.screen.set_clip(box)
-        heading = fit_text_surface(self.title_font, self.dialogue_speaker.upper(), (83, 48, 31), box.width - 48, 44)
-        self.screen.blit(heading, (box.x + 24, box.y + 12))
-        pygame.draw.line(self.screen, (156, 119, 77), (box.x + 22, box.y + 61), (box.right - 22, box.y + 61), 2)
-        current = self.conversation.current
-        if isinstance(current, TextNode):
-            self.draw_conversation_text(box, current)
-        elif isinstance(current, ChoiceNode):
-            self.draw_conversation_choice_options(box, current, "What do you say?")
-        self.screen.set_clip(previous_clip)
+        self.draw_conversation_panel("What do you say?")
 
     def draw_treasure_chart(self):
         width, height = self.screen.get_size()

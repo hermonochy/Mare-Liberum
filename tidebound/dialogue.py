@@ -17,6 +17,7 @@ class Conversation:
         self.section_name = section_name
         self.continuation = dict(continuation) if isinstance(continuation, dict) else None
         self.scroll_offset = 0
+        self.read_history = []
         self.ended = False
         self.flatten(nodes)
         self.advance()
@@ -291,13 +292,16 @@ class Conversation:
         return False
 
     def advance(self):
+        if isinstance(self.current, TextNode):
+            self.read_history.append(self.current.text)
+            self.scroll_offset = 10 ** 9
         while self.index < len(self.nodes):
             node = self.nodes[self.index]
             self.index += 1
             if isinstance(node, TextNode):
                 self.current = node
                 self.selected = 0
-                self.scroll_offset = 0
+                self.scroll_offset = 10 ** 9 if self.read_history else 0
                 return
             if isinstance(node, ChoiceNode):
                 self.current = node
@@ -371,6 +375,7 @@ class Conversation:
             "current_index": current_index,
             "selected": int(self.selected),
             "scroll_offset": int(self.scroll_offset),
+            "read_history": list(self.read_history),
             "continuation": dict(self.continuation) if self.continuation else None,
         }
 
@@ -401,6 +406,8 @@ class Conversation:
         continuation = data.get("continuation")
         conversation.continuation = dict(continuation) if isinstance(continuation, dict) else None
         conversation.scroll_offset = max(0, int(data.get("scroll_offset", 0)))
+        history = data.get("read_history", [])
+        conversation.read_history = [str(value) for value in history] if isinstance(history, list) else []
         conversation.ended = False
         return conversation
 
@@ -408,6 +415,8 @@ class Conversation:
         if not isinstance(self.current, ChoiceNode) or not self.current.options:
             return
         option = self.current.options[self.selected]
+        self.read_history.append(f"› {option.text}")
+        self.scroll_offset = 10 ** 9
         actions = []
         for action in option.actions:
             if isinstance(action, GotoNode):
@@ -424,7 +433,7 @@ class Conversation:
         self.advance()
 
     def scroll_by(self, amount):
-        if isinstance(self.current, TextNode):
+        if isinstance(self.current, (TextNode, ChoiceNode)):
             self.scroll_offset = max(0, int(self.scroll_offset) + int(amount))
 
     def handle_key(self, key):
@@ -444,6 +453,10 @@ class Conversation:
                 self.selected = (self.selected - 1) % len(self.current.options)
             elif key in (pygame.K_DOWN, pygame.K_s):
                 self.selected = (self.selected + 1) % len(self.current.options)
+            elif key in (pygame.K_PAGEUP,):
+                self.scroll_by(-6)
+            elif key in (pygame.K_PAGEDOWN,):
+                self.scroll_by(6)
             elif key in (pygame.K_RETURN, pygame.K_SPACE, pygame.K_e):
                 self.choose()
         elif key in (pygame.K_RETURN, pygame.K_SPACE, pygame.K_e):
