@@ -2,7 +2,7 @@ mission "The Black Armada"
     name "The Black Armada"
     description "A vast pirate force hunts powerful fleets across the Caribbean."
     category event
-    event escorts > 10 and random > 50
+    event escorts > 10
     event_delay 110 260
     event_pause_while_docked true
     event_repeatable false

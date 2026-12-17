@@ -1,0 +1,45 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Reef Skimmer",
+  "stats": {
+    "cost": 2800,
+    "hull": 80,
+    "speed": 285,
+    "turn": 1.72,
+    "guns": 2,
+    "max_cannons": 6,
+    "reload": 1.65,
+    "oar_power": 40.0,
+    "cargo": 36,
+    "length": 108,
+    "beam": 32,
+    "hull_profile": [
+      0.17,
+      0.36,
+      0.45,
+      0.34,
+      0.12
+    ],
+    "collision_radius": 50.0,
+    "rig": "cutter",
+    "masts": [
+      0.65
+    ],
+    "sail_span": 25,
+    "outfitting": [
+      "hull",
+      "cannons",
+      "rigging",
+      "rudder",
+      "cargo"
+    ],
+    "description": "The boatbuilders of Gannet’s Reach have produced a slender courier with an exceptionally responsive helm. She is intended for navigating the awkward waters around the outlying cays, where a ponderous merchantman is more liability than asset. Her light framing will not forgive a careless captain, but few vessels can match her agility.",
+    "min_crew": 6,
+    "max_crew": 20,
+    "minimum_rowers": 6,
+    "maximum_rowers": 14,
+    "outfit_capacity": 70,
+    "standard_outfit_space": 55
+  }
+}

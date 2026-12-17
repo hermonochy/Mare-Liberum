@@ -1,0 +1,45 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Driftwood Sloop",
+  "stats": {
+    "cost": 260,
+    "hull": 65,
+    "speed": 168,
+    "turn": 0.82,
+    "guns": 2,
+    "max_cannons": 6,
+    "reload": 1.8,
+    "oar_power": 36.0,
+    "cargo": 30,
+    "length": 122,
+    "beam": 38,
+    "hull_profile": [
+      0.2,
+      0.38,
+      0.48,
+      0.38,
+      0.13
+    ],
+    "collision_radius": 52.0,
+    "rig": "sloop",
+    "masts": [
+      0.61
+    ],
+    "sail_span": 29,
+    "outfitting": [
+      "hull",
+      "cannons",
+      "rigging",
+      "rudder",
+      "cargo"
+    ],
+    "description": "A vessel assembled from the remains of several others, none of which its builder will identify. Her mismatched timbers creak in even the gentlest swell, and the stern appears to have belonged to something considerably grander. Nevertheless, she floats, carries a modest cargo and costs less than many respectable sets of sails. For a captain whose fortune has deserted them, she offers a remarkably affordable second beginning.",
+    "min_crew": 6,
+    "max_crew": 18,
+    "minimum_rowers": 6,
+    "maximum_rowers": 18,
+    "outfit_capacity": 55,
+    "standard_outfit_space": 48
+  }
+}

@@ -1590,7 +1590,21 @@
       "Arsenal Ship",
       "Razee",
       "Ship of the Line",
-      "Leviathan"
+      "Leviathan",
+      "Driftwood Sloop",
+      "Patchwork Brig",
+      "Corsair",
+      "Boarding Brig",
+      "Black Frigate",
+      "Reaver",
+      "Reef Skimmer",
+      "Treasure Carrier",
+      "Dreadnought",
+      "Dispatch Schooner",
+      "Galliot",
+      "Galley",
+      "Wreckers Barge",
+      "Privateer Snow"
     ],
     "SHIP_NAME_PREFIXES": [
       "Amber",
@@ -2382,8 +2396,7 @@
         [
           5,
           [
-            "Ship of the Line",
-            "Leviathan"
+            "Ship of the Line"
           ]
         ]
       ],
@@ -2534,7 +2547,8 @@
           "basic",
           "merchant_basic",
           "merchant_medium",
-          "pirate_basic"
+          "pirate_basic",
+          "pirate_medium"
         ]
       },
       "Havana": {
@@ -2564,7 +2578,8 @@
           "military_basic",
           "military_medium",
           "military_advanced",
-          "merchant_basic"
+          "merchant_basic",
+          "havana_oar"
         ]
       },
       "Isla Verde": {
@@ -2671,8 +2686,7 @@
           "basic",
           "merchant_basic",
           "merchant_medium",
-          "merchant_advanced",
-          "pirate_basic"
+          "merchant_advanced"
         ]
       },
       "Pelican's Rest": {
@@ -2728,7 +2742,7 @@
           "merchant_basic",
           "merchant_medium",
           "merchant_advanced",
-          "pirate_basic"
+          "blackwater_special"
         ]
       },
       "San Telmo": {
@@ -2756,7 +2770,8 @@
           "basic",
           "military_basic",
           "military_medium",
-          "merchant_basic"
+          "merchant_basic",
+          "san_telmo_oar"
         ]
       },
       "Mariner's Rest": {
@@ -2784,8 +2799,7 @@
           "basic",
           "merchant_basic",
           "merchant_medium",
-          "merchant_advanced",
-          "pirate_basic"
+          "merchant_advanced"
         ]
       },
       "Puerto Cielo": {
@@ -2845,7 +2859,8 @@
           "military_basic",
           "military_medium",
           "military_advanced",
-          "merchant_basic"
+          "merchant_basic",
+          "cormorant_special"
         ]
       },
       "Nueva Esperanza": {
@@ -2952,7 +2967,8 @@
         "shipyards": [
           "basic",
           "military_basic",
-          "military_medium"
+          "military_medium",
+          "lune_special"
         ]
       },
       "Santa Isabela": {
@@ -3010,8 +3026,7 @@
         "shipyards": [
           "basic",
           "merchant_basic",
-          "merchant_medium",
-          "pirate_basic"
+          "merchant_medium"
         ]
       },
       "Stormhaven": {
@@ -3133,7 +3148,7 @@
           "trade": true,
           "job_board": true,
           "special_jobs": false,
-          "shipyard": false,
+          "shipyard": true,
           "outfitter": false,
           "repairs": true,
           "harbour_news": true,
@@ -3146,7 +3161,9 @@
           "Cargo & Handling",
           "Weapons"
         ],
-        "shipyards": []
+        "shipyards": [
+          "salvage"
+        ]
       },
       "Bellweather Cay": {
         "faction": "Independent",
@@ -3452,7 +3469,9 @@
         "shipyards": [
           "basic",
           "pirate_basic",
-          "pirate_medium"
+          "pirate_medium",
+          "pirate_advanced",
+          "black_flag_special"
         ]
       },
       "King's Sounding": {
@@ -3565,8 +3584,7 @@
         "shipyards": [
           "basic",
           "merchant_basic",
-          "merchant_medium",
-          "pirate_basic"
+          "merchant_medium"
         ]
       },
       "Free Sailors' Haven": {
@@ -3594,7 +3612,8 @@
           "basic",
           "merchant_basic",
           "merchant_medium",
-          "pirate_basic"
+          "pirate_basic",
+          "free_snow"
         ]
       },
       "Gannet's Reach": {
@@ -3622,7 +3641,8 @@
         ],
         "shipyards": [
           "basic",
-          "merchant_basic"
+          "merchant_basic",
+          "gannet_special"
         ]
       },
       "Crownward Cay": {
@@ -3734,7 +3754,8 @@
         ],
         "shipyards": [
           "basic",
-          "merchant_basic"
+          "merchant_basic",
+          "salvage"
         ]
       },
       "Rookery Cove": {
@@ -3762,7 +3783,9 @@
         ],
         "shipyards": [
           "basic",
-          "pirate_basic"
+          "pirate_basic",
+          "pirate_medium",
+          "rookery_oar"
         ]
       },
       "Red Knife Anchorage": {
@@ -3790,7 +3813,9 @@
         ],
         "shipyards": [
           "basic",
-          "pirate_basic"
+          "pirate_basic",
+          "pirate_medium",
+          "red_knife_special"
         ]
       },
       "The Broken Mast": {
@@ -3818,7 +3843,8 @@
         ],
         "shipyards": [
           "basic",
-          "pirate_basic"
+          "pirate_basic",
+          "salvage"
         ]
       },
       "Black Gull Haven": {
@@ -4207,7 +4233,9 @@
             "Launch",
             "Cutter",
             "Yawl",
-            "Windrunner"
+            "Windrunner",
+            "Reef Skimmer",
+            "Dispatch Schooner"
           ]
         ],
         [
@@ -4239,7 +4267,8 @@
           "Battleships",
           [
             "Ship of the Line",
-            "Leviathan"
+            "Leviathan",
+            "Dreadnought"
           ]
         ],
         [
@@ -4250,7 +4279,24 @@
             "Merchantman",
             "Carrack",
             "East Indiaman",
-            "Fluyt"
+            "Fluyt",
+            "Treasure Carrier"
+          ]
+        ],
+        [
+          "Pirate Raiders",
+          [
+            "Corsair",
+            "Boarding Brig",
+            "Black Frigate",
+            "Reaver"
+          ]
+        ],
+        [
+          "Salvaged Ships",
+          [
+            "Driftwood Sloop",
+            "Patchwork Brig"
           ]
         ]
       ]
@@ -4838,7 +4884,12 @@
         "Schooner",
         "Brigantine",
         "Gunboat",
-        "Windrunner"
+        "Windrunner",
+        "Driftwood Sloop",
+        "Corsair",
+        "Reef Skimmer",
+        "Dispatch Schooner",
+        "Galliot"
       ]
     },
     "SHIP_SPAWN_POOLS": {
@@ -4850,14 +4901,19 @@
         "Brigantine",
         "Brig",
         "Corvette",
-        "Gunboat"
+        "Gunboat",
+        "Corsair",
+        "Boarding Brig",
+        "Patchwork Brig"
       ],
       "day_job_bounty": [
         "Cutter",
         "Sloop",
         "Schooner",
         "Brigantine",
-        "Gunboat"
+        "Gunboat",
+        "Driftwood Sloop",
+        "Patchwork Brig"
       ],
       "mission_enemy": [
         "Cutter",
@@ -6267,8 +6323,7 @@
         "description": "The largest and most powerful purpose-built warships.",
         "ship_classes": [
           "Arsenal Ship",
-          "Ship of the Line",
-          "Leviathan"
+          "Ship of the Line"
         ]
       },
       "pirate_basic": {
@@ -6277,26 +6332,105 @@
         "ship_classes": [
           "Xebec",
           "Brigantine",
-          "Windrunner"
+          "Corsair"
         ]
       },
       "pirate_medium": {
         "name": "Medium Pirate Shipyard",
         "description": "Specialist corsair vessels and powerful raiders.",
         "ship_classes": [
-          "Xebec",
-          "Brigantine",
-          "Razee",
-          "Windrunner"
+          "Corsair",
+          "Boarding Brig",
+          "Gunboat"
         ]
       },
       "pirate_advanced": {
         "name": "Advanced Pirate Shipyard",
         "description": "Rare, formidable vessels available through the most capable pirate yards.",
         "ship_classes": [
+          "Boarding Brig",
           "Razee",
-          "Leviathan",
-          "Windrunner"
+          "Arsenal Ship"
+        ]
+      },
+      "salvage": {
+        "name": "Salvage Slip",
+        "description": "Rebuilt hulls for captains with more determination than gold.",
+        "ship_classes": [
+          "Driftwood Sloop",
+          "Patchwork Brig",
+          "Wreckers Barge"
+        ]
+      },
+      "black_flag_special": {
+        "name": "Black Flag Prize Works",
+        "description": "Captured hulls rebuilt as formidable pirate flagships.",
+        "ship_classes": [
+          "Reaver"
+        ]
+      },
+      "red_knife_special": {
+        "name": "Red Knife Conversion Yard",
+        "description": "Fast frigates converted for independent raiding.",
+        "ship_classes": [
+          "Black Frigate"
+        ]
+      },
+      "gannet_special": {
+        "name": "Gannet Reef Works",
+        "description": "Light, responsive craft for the outer cays.",
+        "ship_classes": [
+          "Reef Skimmer"
+        ]
+      },
+      "blackwater_special": {
+        "name": "Blackwater Heavy Merchant Works",
+        "description": "Enormous cargo vessels for the wealthiest trading houses.",
+        "ship_classes": [
+          "Treasure Carrier"
+        ]
+      },
+      "cormorant_special": {
+        "name": "Cormorant Admiralty Yard",
+        "description": "Exceptional heavy warships commissioned by the Crown.",
+        "ship_classes": [
+          "Dreadnought",
+          "Leviathan"
+        ]
+      },
+      "lune_special": {
+        "name": "Lune Dispatch Works",
+        "description": "Fine-lined schooners for urgent dispatches.",
+        "ship_classes": [
+          "Dispatch Schooner"
+        ]
+      },
+      "havana_oar": {
+        "name": "Havana Oar Works",
+        "description": "Specialist vessels built to local designs.",
+        "ship_classes": [
+          "Galley"
+        ]
+      },
+      "san_telmo_oar": {
+        "name": "San Telmo Arsenal",
+        "description": "Specialist vessels built to local designs.",
+        "ship_classes": [
+          "Galley"
+        ]
+      },
+      "rookery_oar": {
+        "name": "Rookery Rowing Slip",
+        "description": "Specialist vessels built to local designs.",
+        "ship_classes": [
+          "Galliot"
+        ]
+      },
+      "free_snow": {
+        "name": "Free Captains Prize Yard",
+        "description": "Specialist vessels built to local designs.",
+        "ship_classes": [
+          "Privateer Snow"
         ]
       }
     }

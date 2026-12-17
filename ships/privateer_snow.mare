@@ -1,0 +1,46 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Privateer Snow",
+  "stats": {
+    "cost": 4600,
+    "hull": 245,
+    "speed": 225,
+    "turn": 0.98,
+    "guns": 8,
+    "max_cannons": 20,
+    "reload": 1.76,
+    "oar_power": 35.0,
+    "cargo": 75,
+    "length": 188,
+    "beam": 54,
+    "hull_profile": [
+      0.24,
+      0.43,
+      0.5,
+      0.43,
+      0.17
+    ],
+    "collision_radius": 64.0,
+    "rig": "brig",
+    "masts": [
+      0.33,
+      0.73
+    ],
+    "sail_span": 41,
+    "outfitting": [
+      "hull",
+      "cannons",
+      "rigging",
+      "rudder",
+      "cargo"
+    ],
+    "description": "The snow is a stout two-masted cruiser with an additional small mast abaft the mainmast. This privateering variant carries a generous battery without sacrificing the sailing qualities upon which its captain depends. It is a respectable vessel for a rather less respectable occupation, particularly when the paperwork authorising its activities has expired.",
+    "min_crew": 35,
+    "max_crew": 80,
+    "minimum_rowers": 20,
+    "maximum_rowers": 56,
+    "outfit_capacity": 145,
+    "standard_outfit_space": 119
+  }
+}

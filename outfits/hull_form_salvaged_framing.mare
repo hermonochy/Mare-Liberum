@@ -1,0 +1,25 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "hull_form_salvaged_framing",
+  "name": "Salvaged Framing",
+  "category": "hull_form",
+  "group": "Hull Form",
+  "space": 5,
+  "price": 120,
+  "detail": "Mismatched recycled timbers offer a cheap but inferior replacement hull form.",
+  "properties": {
+    "price": 120,
+    "hull": 0.88,
+    "speed": 0.91,
+    "turn": 0.94,
+    "cargo": 1.03,
+    "profile": "armoured",
+    "length": 1,
+    "beam": 1.04,
+    "detail": "Mismatched recycled timbers offer a cheap but inferior replacement hull form."
+  },
+  "install_limit": 1,
+  "exclusive_group": "hull_form",
+  "capacity_exempt": false
+}

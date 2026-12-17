@@ -7,7 +7,7 @@
   "group": "Hull Finish",
   "space": 0.4,
   "price": 1250,
-  "detail": "A shipwright's fitting.",
+  "detail": "Ivory and Gold gives your vessel a distinctive hull finish.",
   "properties": {
     "price": 1250,
     "hull": [

@@ -1,0 +1,46 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Patchwork Brig",
+  "stats": {
+    "cost": 1900,
+    "hull": 155,
+    "speed": 145,
+    "turn": 0.59,
+    "guns": 6,
+    "max_cannons": 16,
+    "reload": 2.0,
+    "oar_power": 35.0,
+    "cargo": 95,
+    "length": 188,
+    "beam": 54,
+    "hull_profile": [
+      0.24,
+      0.43,
+      0.5,
+      0.43,
+      0.17
+    ],
+    "collision_radius": 64.0,
+    "rig": "brig",
+    "masts": [
+      0.33,
+      0.73
+    ],
+    "sail_span": 41,
+    "outfitting": [
+      "hull",
+      "cannons",
+      "rigging",
+      "rudder",
+      "cargo"
+    ],
+    "description": "The patchwork brig is the collective achievement of wreckers, scavengers and shipwrights with unusually flexible ideas about matching timber. Her foremast came from a schooner, her stern from a merchantman, and her guns from several captains who no longer required them. She is slow, awkward and inexpensive, but can carry a respectable prize home if her various components agree to remain acquainted.",
+    "min_crew": 22,
+    "max_crew": 55,
+    "minimum_rowers": 20,
+    "maximum_rowers": 55,
+    "outfit_capacity": 100,
+    "standard_outfit_space": 88
+  }
+}

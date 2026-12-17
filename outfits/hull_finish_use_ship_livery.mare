@@ -7,7 +7,7 @@
   "group": "Hull Finish",
   "space": 0.0,
   "price": 0,
-  "detail": "A shipwright's fitting.",
+  "detail": "Use Ship Livery gives your vessel a distinctive hull finish.",
   "properties": {
     "price": 0,
     "hull": null,

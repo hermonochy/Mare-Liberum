@@ -7,7 +7,7 @@
   "group": "Hull Finish",
   "space": 5.0,
   "price": 1500,
-  "detail": "A shipwright's fitting.",
+  "detail": "Copper Sheathing gives your vessel a distinctive hull finish.",
   "properties": {
     "price": 1500,
     "hull": [

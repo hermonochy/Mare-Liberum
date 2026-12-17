@@ -1,0 +1,27 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "hull_finish_mismatched_oak",
+  "name": "Mismatched Oak",
+  "category": "hull_finish",
+  "group": "Hull Finish",
+  "space": 0.2,
+  "price": 90,
+  "detail": "Unpainted salvaged planks and dark tar give the hull a weathered appearance.",
+  "properties": {
+    "price": 90,
+    "hull": [
+      103,
+      76,
+      49
+    ],
+    "trim": [
+      72,
+      57,
+      42
+    ]
+  },
+  "install_limit": 1,
+  "exclusive_group": "hull_finish",
+  "capacity_exempt": false
+}

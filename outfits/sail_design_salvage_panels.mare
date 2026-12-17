@@ -1,0 +1,28 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "sail_design_salvage_panels",
+  "name": "Salvage Panels",
+  "category": "sail_design",
+  "group": "Sail Design",
+  "space": 0,
+  "price": 110,
+  "detail": "A patchwork of faded canvas and darker replacement panels.",
+  "properties": {
+    "price": 110,
+    "primary": [
+      181,
+      161,
+      119
+    ],
+    "secondary": [
+      102,
+      92,
+      75
+    ],
+    "pattern": "panels"
+  },
+  "install_limit": 1,
+  "exclusive_group": "sail_design",
+  "capacity_exempt": false
+}

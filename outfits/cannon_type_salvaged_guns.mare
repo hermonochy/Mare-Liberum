@@ -1,0 +1,22 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "cannon_type_salvaged_guns",
+  "name": "Salvaged Guns",
+  "category": "cannon_type",
+  "group": "Cannon Type",
+  "space": 1,
+  "price": 180,
+  "detail": "An assortment of inexpensive guns with short reach and slow reload.",
+  "properties": {
+    "price": 180,
+    "damage": 1,
+    "speed": 420,
+    "life": 1.05,
+    "reload": 1.25,
+    "detail": "An assortment of inexpensive guns with short reach and slow reload."
+  },
+  "install_limit": 1,
+  "exclusive_group": "cannon_type",
+  "capacity_exempt": false
+}

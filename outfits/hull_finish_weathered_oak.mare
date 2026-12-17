@@ -7,7 +7,7 @@
   "group": "Hull Finish",
   "space": 0.0,
   "price": 350,
-  "detail": "A shipwright's fitting.",
+  "detail": "Weathered Oak gives your vessel a distinctive hull finish.",
   "properties": {
     "price": 350,
     "hull": [

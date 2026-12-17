@@ -1,0 +1,46 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Dispatch Schooner",
+  "stats": {
+    "cost": 4200,
+    "hull": 115,
+    "speed": 292,
+    "turn": 1.28,
+    "guns": 3,
+    "max_cannons": 8,
+    "reload": 1.55,
+    "oar_power": 35.0,
+    "cargo": 52,
+    "length": 158,
+    "beam": 43,
+    "hull_profile": [
+      0.2,
+      0.39,
+      0.47,
+      0.39,
+      0.13
+    ],
+    "collision_radius": 57.0,
+    "rig": "schooner",
+    "masts": [
+      0.35,
+      0.72
+    ],
+    "sail_span": 32,
+    "outfitting": [
+      "hull",
+      "cannons",
+      "rigging",
+      "rudder",
+      "cargo"
+    ],
+    "description": "The sailmakers of Port de Lune have fashioned a swift dispatch vessel for captains who must carry more than a letter but cannot afford to arrive late. Fine rigging and a generous spread of canvas give her excellent speed without the extreme fragility of the Windrunner. Her modest guns are intended chiefly to discourage pursuit, not to encourage it.",
+    "min_crew": 9,
+    "max_crew": 26,
+    "minimum_rowers": 8,
+    "maximum_rowers": 16,
+    "outfit_capacity": 95,
+    "standard_outfit_space": 75
+  }
+}

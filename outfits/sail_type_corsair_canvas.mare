@@ -1,0 +1,21 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "sail_type_corsair_canvas",
+  "name": "Corsair Canvas",
+  "category": "sail_type",
+  "group": "Sail Type",
+  "space": 0,
+  "price": 1800,
+  "detail": "A responsive sail plan for close manoeuvring, at the expense of peak speed.",
+  "properties": {
+    "price": 1800,
+    "speed": 1.02,
+    "force": 1.06,
+    "turn": 1.12,
+    "detail": "A responsive sail plan for close manoeuvring, at the expense of peak speed."
+  },
+  "install_limit": 1,
+  "exclusive_group": "sail_plan",
+  "capacity_exempt": true
+}

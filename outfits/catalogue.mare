@@ -158,7 +158,16 @@
     "sail_type_storm_canvas",
     "sail_type_reefed_racing_cut",
     "sail_type_trade_canvas",
-    "sail_type_brailed_lateen"
+    "sail_type_brailed_lateen",
+    "hull_form_salvaged_framing",
+    "hull_form_raiders_hull",
+    "sail_type_patchwork_canvas",
+    "sail_type_corsair_canvas",
+    "cannon_type_salvaged_guns",
+    "cannon_type_pursuit_guns",
+    "hull_finish_mismatched_oak",
+    "sail_design_salvage_panels",
+    "sail_design_crimson_corsair"
   ],
   "refits": [
     "refit_reinforced_hull",

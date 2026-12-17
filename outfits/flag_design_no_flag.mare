@@ -7,7 +7,7 @@
   "group": "Flag Design",
   "space": 0.0,
   "price": 150,
-  "detail": "A shipwright's fitting.",
+  "detail": "No Flag gives your vessel a distinctive ensign.",
   "properties": {
     "price": 150,
     "field": [

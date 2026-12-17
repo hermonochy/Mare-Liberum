@@ -1,0 +1,47 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Corsair",
+  "stats": {
+    "cost": 3900,
+    "hull": 160,
+    "speed": 278,
+    "turn": 1.18,
+    "guns": 7,
+    "max_cannons": 18,
+    "reload": 1.55,
+    "oar_power": 48.0,
+    "cargo": 48,
+    "length": 151,
+    "beam": 40,
+    "hull_profile": [
+      0.16,
+      0.36,
+      0.46,
+      0.36,
+      0.11
+    ],
+    "collision_radius": 55.0,
+    "rig": "xebec",
+    "masts": [
+      0.31,
+      0.57,
+      0.81
+    ],
+    "sail_span": 31,
+    "outfitting": [
+      "hull",
+      "cannons",
+      "rigging",
+      "rudder",
+      "cargo"
+    ],
+    "description": "Built by men who consider honest commerce an unnecessarily elaborate means of acquiring cargo, the corsair is a swift raider with a narrow hull and a formidable crew. She can pursue most merchantmen and withdraw from heavier warships, though her light construction is ill suited to a prolonged exchange of broadsides. Her captain is expected to choose prey with rather more care than her reputation suggests.",
+    "min_crew": 24,
+    "max_crew": 62,
+    "minimum_rowers": 22,
+    "maximum_rowers": 34,
+    "outfit_capacity": 115,
+    "standard_outfit_space": 93
+  }
+}

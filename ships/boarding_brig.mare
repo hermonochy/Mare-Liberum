@@ -1,0 +1,46 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Boarding Brig",
+  "stats": {
+    "cost": 5100,
+    "hull": 220,
+    "speed": 205,
+    "turn": 0.95,
+    "guns": 4,
+    "max_cannons": 12,
+    "reload": 1.8,
+    "oar_power": 35.0,
+    "cargo": 70,
+    "length": 177,
+    "beam": 50,
+    "hull_profile": [
+      0.24,
+      0.43,
+      0.5,
+      0.43,
+      0.17
+    ],
+    "collision_radius": 61.0,
+    "rig": "brigantine",
+    "masts": [
+      0.34,
+      0.73
+    ],
+    "sail_span": 38,
+    "outfitting": [
+      "hull",
+      "cannons",
+      "rigging",
+      "rudder",
+      "cargo"
+    ],
+    "description": "The boarding brig sacrifices much of her gun deck to accommodate a remarkably large company of sailors. Her builders reasoned that a captured merchantman is worth considerably more than a sunken one. A sturdy bow and generous deck space make her a favourite among captains who prefer to acquire their prizes intact, although a determined frigate may make them reconsider the wisdom of approaching so closely.",
+    "min_crew": 24,
+    "max_crew": 105,
+    "minimum_rowers": 16,
+    "maximum_rowers": 48,
+    "outfit_capacity": 145,
+    "standard_outfit_space": 116
+  }
+}

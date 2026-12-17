@@ -1,0 +1,47 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Wreckers Barge",
+  "stats": {
+    "cost": 1150,
+    "hull": 130,
+    "speed": 105,
+    "turn": 0.42,
+    "guns": 2,
+    "max_cannons": 6,
+    "reload": 2.0,
+    "oar_power": 24,
+    "cargo": 155,
+    "length": 188,
+    "beam": 54,
+    "hull_profile": [
+      0.24,
+      0.43,
+      0.5,
+      0.43,
+      0.17
+    ],
+    "collision_radius": 64.0,
+    "rig": "brig",
+    "masts": [
+      0.33,
+      0.73
+    ],
+    "sail_span": 41,
+    "outfitting": [
+      "hull",
+      "cannons",
+      "rigging",
+      "rudder",
+      "cargo"
+    ],
+    "description": "The wreckers barge is a collection of salvaged timbers persuaded into the approximate shape of a ship. Its builders have made no serious attempt at speed, elegance or even symmetry, preferring a capacious hold and a price that a ruined captain might actually afford. It is best employed carrying cargo between nearby harbours, preferably in weather that does not ask difficult questions of its workmanship.",
+    "min_crew": 12,
+    "max_crew": 30,
+    "minimum_rowers": 8,
+    "maximum_rowers": 20,
+    "outfit_capacity": 95,
+    "standard_outfit_space": 82,
+    "base_sail_force": 0.72
+  }
+}

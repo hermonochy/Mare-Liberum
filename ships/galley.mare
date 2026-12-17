@@ -1,0 +1,47 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Galley",
+  "stats": {
+    "cost": 5200,
+    "hull": 210,
+    "speed": 255,
+    "turn": 1.25,
+    "guns": 4,
+    "max_cannons": 12,
+    "reload": 1.34,
+    "oar_power": 115,
+    "cargo": 40,
+    "length": 220,
+    "beam": 42,
+    "hull_profile": [
+      0.16,
+      0.36,
+      0.46,
+      0.36,
+      0.11
+    ],
+    "collision_radius": 73,
+    "rig": "xebec",
+    "masts": [
+      0.38,
+      0.7
+    ],
+    "sail_span": 24,
+    "outfitting": [
+      "hull",
+      "cannons",
+      "rigging",
+      "rudder",
+      "cargo"
+    ],
+    "description": "While other captains curse a becalmed sea, the captain of a galley merely calls for another stroke. Her modest sails are scarcely worth boasting about, but her long banks of oars can carry her against wind and current with astonishing determination. Her cramped hold and enormous company make her an expensive companion on long voyages; in a dead calm, however, even a frigate may envy her.",
+    "min_crew": 90,
+    "max_crew": 150,
+    "minimum_rowers": 72,
+    "maximum_rowers": 120,
+    "outfit_capacity": 125,
+    "standard_outfit_space": 104,
+    "base_sail_force": 0.32
+  }
+}

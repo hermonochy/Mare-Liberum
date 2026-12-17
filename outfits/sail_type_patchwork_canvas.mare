@@ -1,0 +1,21 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "sail_type_patchwork_canvas",
+  "name": "Patchwork Canvas",
+  "category": "sail_type",
+  "group": "Sail Type",
+  "space": 0,
+  "price": 85,
+  "detail": "Cheap stitched remnants of several sails. Serviceable, if rather slow.",
+  "properties": {
+    "price": 85,
+    "speed": 0.91,
+    "force": 0.9,
+    "turn": 0.97,
+    "detail": "Cheap stitched remnants of several sails. Serviceable, if rather slow."
+  },
+  "install_limit": 1,
+  "exclusive_group": "sail_plan",
+  "capacity_exempt": true
+}

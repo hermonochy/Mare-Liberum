@@ -1,0 +1,47 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Reaver",
+  "stats": {
+    "cost": 23500,
+    "hull": 850,
+    "speed": 148,
+    "turn": 0.51,
+    "guns": 23,
+    "max_cannons": 52,
+    "reload": 2.05,
+    "oar_power": 30.0,
+    "cargo": 115,
+    "length": 237,
+    "beam": 82,
+    "hull_profile": [
+      0.31,
+      0.48,
+      0.5,
+      0.47,
+      0.24
+    ],
+    "collision_radius": 82.0,
+    "rig": "galleon",
+    "masts": [
+      0.23,
+      0.49,
+      0.77
+    ],
+    "sail_span": 57,
+    "outfitting": [
+      "hull",
+      "cannons",
+      "rigging",
+      "rudder",
+      "cargo"
+    ],
+    "description": "The Reaver began as a captured treasure galleon and acquired a second career considerably less agreeable to its former owners. Its vast hold has been divided into gun decks, crew quarters and a surprisingly small space for the spoils of victory. It is a formidable pirate flagship, though feeding and paying its company may prove a more enduring challenge than capturing its prizes.",
+    "min_crew": 95,
+    "max_crew": 250,
+    "minimum_rowers": 22,
+    "maximum_rowers": 50,
+    "outfit_capacity": 265,
+    "standard_outfit_space": 216
+  }
+}

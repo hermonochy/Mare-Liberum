@@ -37,10 +37,10 @@
       "cargo"
     ],
     "description": "If the gunboat represents a shipwright's enthusiasm for cannons, the arsenal ship represents his complete descent into madness. Built upon the hull of a frigate, nearly every available space has been occupied by guns, ammunition or the unfortunate sailors required to operate them. Its sailing performance is dreadful, its cargo capacity laughable, and its broadside sufficient to make even experienced admirals reconsider their career choices.",
-    "min_crew": 42,
-    "max_crew": 60,
+    "min_crew": 65,
+    "max_crew": 150,
     "minimum_rowers": 24,
-    "maximum_rowers": 54,
+    "maximum_rowers": 60,
     "outfit_capacity": 230,
     "standard_outfit_space": 177.1
   }

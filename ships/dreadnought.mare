@@ -1,0 +1,47 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Dreadnought",
+  "stats": {
+    "cost": 44000,
+    "hull": 1450,
+    "speed": 102,
+    "turn": 0.3,
+    "guns": 29,
+    "max_cannons": 64,
+    "reload": 2.4,
+    "oar_power": 32.0,
+    "cargo": 180,
+    "length": 286,
+    "beam": 94,
+    "hull_profile": [
+      0.28,
+      0.47,
+      0.5,
+      0.46,
+      0.21
+    ],
+    "collision_radius": 96.0,
+    "rig": "ship_of_line",
+    "masts": [
+      0.2,
+      0.47,
+      0.75
+    ],
+    "sail_span": 80,
+    "outfitting": [
+      "hull",
+      "cannons",
+      "rigging",
+      "rudder",
+      "cargo"
+    ],
+    "description": "Cormorant Quay’s master shipwrights designed the Dreadnought for admirals who found the ordinary ship of the line insufficiently persuasive. Extra framing and a crowded gun deck make her a formidable battle vessel, but she is costly, slow and hungry for crew. Her designers recommend choosing a direction well before intending to turn.",
+    "min_crew": 150,
+    "max_crew": 420,
+    "minimum_rowers": 40,
+    "maximum_rowers": 104,
+    "outfit_capacity": 320,
+    "standard_outfit_space": 265
+  }
+}

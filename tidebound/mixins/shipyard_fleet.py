@@ -17,7 +17,7 @@ class ShipyardFleetMixin:
         stats["speed"] *= fitting_effects["speed"]
         stats["turn"] *= fitting_effects["turn"]
         stats["cargo"] *= fitting_effects["cargo"]
-        stats["sail_force"] = fitting_effects["sail_force"]
+        stats["sail_force"] = fitting_effects["sail_force"] * stats.get("base_sail_force", 1.0)
         minimum_crew, maximum_crew = ship_crew_limits(self.current_ship)
         crew = normalise_ship_crew(self.current_ship, getattr(self, "player_crew", minimum_crew))
         self.player_crew = crew

@@ -541,15 +541,18 @@ class VesselsMixin:
         heading = math.radians(float(getattr(vessel, "heading", 0.0)))
         wind_power = max(0.075, 0.5 + 0.5 * math.cos(heading - math.radians(self.wind_angle)))
         wind_strength = max(0.0, float(self.wind_strength))
-        sail_thrust = base_thrust * wind_power * wind_strength * self.weather_sailing_factor()
+        sail_factor = float(stats.get("base_sail_force", 1.0))
+        sail_thrust = base_thrust * wind_power * wind_strength * self.weather_sailing_factor() * sail_factor
         rowers = ship_rower_count(vessel.ship_type, getattr(vessel, "crew", None))
         minimum_rowers = max(1, int(stats.get("minimum_rowers", rowers or 1)))
         oar_power = float(stats.get("oar_power", 0.0)) * math.sqrt(max(0.0, rowers) / minimum_rowers)
-        rowing = rowers >= 8 and oar_power > 0.0 and (wind_power < 0.32 or wind_strength < 0.22)
+        rowing = rowers >= 8 and oar_power > 0.0 and (sail_factor < 0.6 or wind_power < 0.32 or wind_strength < 0.22)
         oar_thrust = 0.0
         if rowing:
             stroke_power = 0.90 + 0.10 * (0.5 + 0.5 * math.sin(self.world_time * 8.0))
-            oar_thrust = min(oar_power * 0.30 * stroke_power, max(4.0, base_thrust * 0.48))
+            oar_thrust = oar_power * 0.30 * stroke_power
+            if sail_factor >= 0.6:
+                oar_thrust = min(oar_thrust, max(4.0, base_thrust * 0.48))
         vessel.npc_oars_deployed = rowing
         return sail_thrust + oar_thrust
 

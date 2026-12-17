@@ -1,0 +1,28 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "sail_design_crimson_corsair",
+  "name": "Crimson Corsair",
+  "category": "sail_design",
+  "group": "Sail Design",
+  "space": 0,
+  "price": 850,
+  "detail": "Dark canvas broken by crimson panels, popular among independent raiders.",
+  "properties": {
+    "price": 850,
+    "primary": [
+      45,
+      42,
+      40
+    ],
+    "secondary": [
+      135,
+      38,
+      35
+    ],
+    "pattern": "panels"
+  },
+  "install_limit": 1,
+  "exclusive_group": "sail_design",
+  "capacity_exempt": false
+}

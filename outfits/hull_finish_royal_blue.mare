@@ -7,7 +7,7 @@
   "group": "Hull Finish",
   "space": 0.2,
   "price": 850,
-  "detail": "A shipwright's fitting.",
+  "detail": "Royal Blue gives your vessel a distinctive hull finish.",
   "properties": {
     "price": 850,
     "hull": [

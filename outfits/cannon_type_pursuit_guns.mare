@@ -1,0 +1,22 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "cannon_type_pursuit_guns",
+  "name": "Pursuit Guns",
+  "category": "cannon_type",
+  "group": "Cannon Type",
+  "space": 3,
+  "price": 3100,
+  "detail": "Light long-barrelled pieces trade impact for rapid ranged fire.",
+  "properties": {
+    "price": 3100,
+    "damage": 1,
+    "speed": 570,
+    "life": 1.65,
+    "reload": 0.92,
+    "detail": "Light long-barrelled pieces trade impact for rapid ranged fire."
+  },
+  "install_limit": 1,
+  "exclusive_group": "cannon_type",
+  "capacity_exempt": false
+}

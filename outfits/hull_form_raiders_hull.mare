@@ -1,0 +1,25 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "hull_form_raiders_hull",
+  "name": "Raider’s Hull",
+  "category": "hull_form",
+  "group": "Hull Form",
+  "space": 13,
+  "price": 1900,
+  "detail": "Fine lines and reinforced framing favour pursuit and handling over cargo.",
+  "properties": {
+    "price": 1900,
+    "hull": 0.94,
+    "speed": 1.09,
+    "turn": 1.13,
+    "cargo": 0.8,
+    "profile": "fine",
+    "length": 1.02,
+    "beam": 0.94,
+    "detail": "Fine lines and reinforced framing favour pursuit and handling over cargo."
+  },
+  "install_limit": 1,
+  "exclusive_group": "hull_form",
+  "capacity_exempt": false
+}
