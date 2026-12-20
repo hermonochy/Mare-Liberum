@@ -306,7 +306,7 @@ class Conversation:
             if isinstance(node, ChoiceNode):
                 self.current = node
                 self.selected = 0
-                self.scroll_offset = 0
+                self.scroll_offset = 10 ** 9
                 return
             if isinstance(node, GotoNode):
                 self.jump(node.label)

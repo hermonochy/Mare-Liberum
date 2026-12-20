@@ -301,6 +301,18 @@ class ControlsMixin:
             elif event.type == pygame.MOUSEWHEEL:
                 self.move_treasure_chart_selection(-event.y)
             return
+        if self.conversation and event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            owner = getattr(self, "_dialogue_click_owner", None)
+            if owner == (self.conversation, self.conversation.current):
+                for rect, index in getattr(self, "_dialogue_click_targets", []):
+                    if rect.collidepoint(event.pos):
+                        if index is None:
+                            self.conversation.advance()
+                        else:
+                            self.conversation.selected = index
+                            self.conversation.choose()
+                        break
+            return
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1 and self.handle_simulation_speed_click(event.pos):
             return
         if getattr(self, "port_menu_open", False):

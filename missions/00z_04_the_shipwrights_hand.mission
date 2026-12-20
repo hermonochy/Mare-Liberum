@@ -4,7 +4,7 @@ mission "The Shipwright's Hand"
     reward 0
     speaker accept "Captain Elias Ward"
     to start
-        expression (docked and flag('tutorial_combat_practised') and mission("A Gunner's Lesson") == 'done')
+        expression (docked and mission("Destination: Havana") == 'done')
     on accept
         set tutorial_shipwright_done true
         conversation

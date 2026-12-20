@@ -1353,9 +1353,10 @@ class PortMenuMixin:
             return
         self.port_menu_sync_ship_selection()
         width, height = self.screen.get_size()
-        overlay = pygame.Surface((width, height), pygame.SRCALPHA)
-        overlay.fill((9, 17, 19, 190))
-        self.screen.blit(overlay, (0, 0))
+        if not (self.conversation and self.conversation.current):
+            overlay = pygame.Surface((width, height), pygame.SRCALPHA)
+            overlay.fill((9, 17, 19, 190))
+            self.screen.blit(overlay, (0, 0))
         layout = self.port_menu_layout()
         port = self.ports_by_name[self.docked_port]
         faction = port.faction

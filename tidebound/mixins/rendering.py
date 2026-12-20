@@ -1,3 +1,4 @@
+from pathlib import Path
 from ..common import *
 from ..ship_rendering import build_ship_surface
 from ..voyage_calendar import format_voyage_datetime
@@ -1725,60 +1726,22 @@ class RenderingMixin:
         self.screen.blit(text, text.get_rect(center=box.center))
 
     def dialogue_parchment_surface(self, size):
-        cache = getattr(self, "_dialogue_parchment_cache", None)
-        if cache is not None and cache.get("size") == size:
-            return cache["surface"]
-        width, height = size
-        surface = pygame.Surface(size)
-        for y in range(height):
-            vertical = y / max(1, height - 1)
-            warmth = 3.5 * math.sin(vertical * math.pi)
-            colour = (int(246 + warmth), int(224 + warmth * 0.82), int(188 + warmth * 0.58))
-            pygame.draw.line(surface, colour, (0, y), (width - 1, y))
-        noise_width = max(48, min(144, width // 9))
-        noise_height = max(36, min(96, height // 8))
-        rng = random.Random(1715 + width * 3 + height)
-        mottling = pygame.Surface((noise_width, noise_height), pygame.SRCALPHA)
-        for y in range(noise_height):
-            for x in range(noise_width):
-                value = rng.randint(-1, 1)
-                if value < 0:
-                    pixel = (111, 72, 39, rng.randint(3, 7))
-                elif value > 0:
-                    pixel = (255, 244, 215, rng.randint(3, 8))
-                else:
-                    pixel = (178, 132, 77, rng.randint(1, 4))
-                mottling.set_at((x, y), pixel)
-        surface.blit(pygame.transform.smoothscale(mottling, size), (0, 0))
-        vignette_width = max(1, width // 4)
-        vignette_height = max(1, height // 4)
-        vignette = pygame.Surface((vignette_width, vignette_height), pygame.SRCALPHA)
-        edge_x = max(1.0, vignette_width * 0.24)
-        edge_y = max(1.0, vignette_height * 0.28)
-        for y in range(vignette_height):
-            distance_y = min(y, vignette_height - 1 - y)
-            vertical_depth = max(0.0, 1.0 - distance_y / edge_y)
-            for x in range(vignette_width):
-                distance_x = min(x, vignette_width - 1 - x)
-                horizontal_depth = max(0.0, 1.0 - distance_x / edge_x)
-                corner_depth = horizontal_depth * vertical_depth
-                alpha = int(7 * max(horizontal_depth, vertical_depth) ** 2 + 57 * corner_depth ** 1.45)
-                if alpha:
-                    vignette.set_at((x, y), (83, 49, 25, min(68, alpha)))
-        surface.blit(pygame.transform.smoothscale(vignette, size), (0, 0))
-        fibres = pygame.Surface(size, pygame.SRCALPHA)
-        fibre_count = max(180, width * height // 3100)
-        for _ in range(fibre_count):
-            x = rng.randrange(width)
-            y = rng.randrange(height)
-            length = rng.choices((2, 3, 4, 6, 8), (5, 5, 4, 2, 1))[0]
-            drift = rng.choice((-1, 0, 0, 0, 1))
-            end = (min(width - 1, x + length), max(0, min(height - 1, y + drift)))
-            shade = (112, 76, 42, rng.randint(2, 5)) if rng.random() < 0.72 else (255, 246, 221, rng.randint(2, 5))
-            pygame.draw.aaline(fibres, shade, (x, y), end)
-        surface.blit(fibres, (0, 0))
-        self._dialogue_parchment_cache = {"size": size, "surface": surface}
-        return surface
+        cached = getattr(self, "_dialogue_parchment_cache", None)
+        if cached is None or cached[0] != size:
+            path = Path(__file__).resolve().parents[2] / "assets" / "dialogue" / "parchment.png"
+            surface = pygame.transform.smoothscale(pygame.image.load(str(path)).convert_alpha(), size)
+            self._dialogue_parchment_cache = (size, surface)
+        return self._dialogue_parchment_cache[1]
+
+    def dialogue_illustration(self):
+        mission = self.conversation.mission
+        key = getattr(mission, "mission_id", "")
+        cache = getattr(self, "_dialogue_art", {})
+        if key not in cache:
+            path = Path(__file__).resolve().parents[2] / "assets" / "dialogue" / "illustrations" / (key + ".png")
+            cache[key] = pygame.image.load(str(path)).convert_alpha() if key and path.is_file() else None
+            self._dialogue_art = cache
+        return cache[key]
 
     @staticmethod
     def dialogue_bezier_points(start, control_one, control_two, end, steps=24):
@@ -1793,258 +1756,211 @@ class RenderingMixin:
             points.append((round(x), round(y)))
         return points
 
+    def dialogue_divider_radius(self, width):
+        return min(29, max(18, int(width * 0.026))) + 9
+
     def draw_dialogue_divider(self, center_x, y, width):
-        ink = (105, 66, 35)
-        highlight = (242, 220, 181)
-        half_width = max(1, width // 2)
-        ornament_half = min(112, max(64, int(width * 0.105)))
-        ornament_height = min(29, max(18, int(width * 0.026)))
-        left_end = center_x - ornament_half - 5
-        right_start = center_x + ornament_half + 5
-        pygame.draw.aaline(self.screen, ink, (center_x - half_width, y), (left_end, y))
-        pygame.draw.aaline(self.screen, ink, (right_start, y), (center_x + half_width, y))
-        pygame.draw.aaline(self.screen, highlight, (center_x - half_width, y + 1), (left_end, y + 1))
-        pygame.draw.aaline(self.screen, highlight, (right_start, y + 1), (center_x + half_width, y + 1))
+        width = max(1, int(width))
+        radius = self.dialogue_divider_radius(width)
+        cache = getattr(self, "_dialogue_dividers", {})
+        if width not in cache:
+            scale = 3
+            surface = pygame.Surface((width * scale, (2 * radius + 1) * scale), pygame.SRCALPHA)
+            ink = (83, 45, 20)
+            unit = min(radius / 23, width / 180)
+            cx, cy = width / 2, radius
 
-        def stroke(points, offset=0, thickness=1):
-            shifted = [(px, py + offset) for px, py in points]
-            if len(shifted) > 1:
-                pygame.draw.aalines(self.screen, ink, False, shifted)
-                if thickness > 1:
-                    pygame.draw.lines(self.screen, ink, False, shifted, thickness)
-                if offset == 0:
-                    pygame.draw.aalines(self.screen, highlight, False, [(px, py + 1) for px, py in points])
+            def point(x, y):
+                return (round((cx + x * unit) * scale), round((cy + y * unit) * scale))
 
-        cx = center_x
-        h = ornament_height
-        stroke(self.dialogue_bezier_points((cx, y - h), (cx - 13, y - 8), (cx - 13, y + 8), (cx, y + h), 20))
-        stroke(self.dialogue_bezier_points((cx, y + h), (cx + 13, y + 8), (cx + 13, y - 8), (cx, y - h), 20))
-        stroke(self.dialogue_bezier_points((cx, y - h + 7), (cx - 6, y - 4), (cx - 6, y + 4), (cx, y + h - 7), 14))
-        stroke(self.dialogue_bezier_points((cx, y + h - 7), (cx + 6, y + 4), (cx + 6, y - 4), (cx, y - h + 7), 14))
-        pygame.draw.aalines(self.screen, ink, False, [(cx, y - h - 8), (cx + 4, y - 4), (cx, y + h + 8), (cx - 4, y + 4), (cx, y - h - 8)])
-        pygame.draw.aalines(self.screen, highlight, False, [(cx, y - h - 5), (cx + 2, y - 3), (cx, y + h + 5)])
-        for direction in (-1, 1):
-            def p(dx, dy):
-                return (cx + direction * dx, y + dy)
-            stroke(self.dialogue_bezier_points(p(9, -1), p(28, -19), p(54, -17), p(ornament_half - 5, 0), 22))
-            stroke(self.dialogue_bezier_points(p(ornament_half - 5, 0), p(54, 17), p(28, 19), p(9, 1), 22))
-            stroke(self.dialogue_bezier_points(p(20, -1), p(32, -10), p(45, -8), p(57, 0), 18))
-            stroke(self.dialogue_bezier_points(p(57, 0), p(45, 8), p(32, 10), p(20, 1), 18))
-            stroke(self.dialogue_bezier_points(p(31, -2), p(38, -13), p(52, -10), p(49, -1), 16))
-            stroke(self.dialogue_bezier_points(p(49, -1), p(46, 7), p(37, 7), p(34, 2), 14))
-            diamond_x = cx + direction * (ornament_half - 2)
-            pygame.draw.aalines(self.screen, ink, False, [(diamond_x - direction * 5, y), (diamond_x, y - 3), (diamond_x + direction * 5, y), (diamond_x, y + 3), (diamond_x - direction * 5, y)])
+            def leaf(start, c1, c2, end, weight):
+                left, right = [], []
+                for i in range(49):
+                    t = i / 48
+                    u = 1 - t
+                    x = u**3 * start[0] + 3*u*u*t*c1[0] + 3*u*t*t*c2[0] + t**3*end[0]
+                    y = u**3 * start[1] + 3*u*u*t*c1[1] + 3*u*t*t*c2[1] + t**3*end[1]
+                    dx = 3*u*u*(c1[0]-start[0]) + 6*u*t*(c2[0]-c1[0]) + 3*t*t*(end[0]-c2[0])
+                    dy = 3*u*u*(c1[1]-start[1]) + 6*u*t*(c2[1]-c1[1]) + 3*t*t*(end[1]-c2[1])
+                    length = max(.001, math.hypot(dx, dy))
+                    thickness = .25 + weight * math.sin(math.pi*t)**.85
+                    nx, ny = -dy / length * thickness, dx / length * thickness
+                    left.append(point(x+nx, y+ny))
+                    right.append(point(x-nx, y-ny))
+                pygame.draw.polygon(surface, ink, left + right[::-1])
 
-    def draw_dialogue_corner_filagree(self, rect):
-        colour = (111, 68, 34)
-        highlight = (238, 211, 165)
-        corners = (
-            (rect.left, rect.top, 1, 1),
-            (rect.right, rect.top, -1, 1),
-            (rect.left, rect.bottom, 1, -1),
-            (rect.right, rect.bottom, -1, -1),
-        )
-        for x, y, sx, sy in corners:
-            path_one = self.dialogue_bezier_points(
-                (x + sx * 13, y + sy * 48),
-                (x + sx * 8, y + sy * 20),
-                (x + sx * 20, y + sy * 8),
-                (x + sx * 48, y + sy * 13),
-                18,
-            )
-            path_two = self.dialogue_bezier_points(
-                (x + sx * 22, y + sy * 38),
-                (x + sx * 17, y + sy * 25),
-                (x + sx * 25, y + sy * 17),
-                (x + sx * 38, y + sy * 22),
-                14,
-            )
-            pygame.draw.aalines(self.screen, colour, False, path_one)
-            pygame.draw.aalines(self.screen, highlight, False, [(px, py + sy) for px, py in path_one])
-            pygame.draw.aalines(self.screen, colour, False, path_two)
+            for side in (-1, 1):
+                reach = (width / 2 - 1) / unit
+                pygame.draw.polygon(surface, ink, [point(side*x, yy) for x, yy in [(48, 0), (60, -1.7), (reach, 0), (60, 1.7)]])
+                for vertical in (-1, 1):
+                    def p(x, y):
+                        return side*x, vertical*y
+                    leaf(p(4, 0), p(13, -19), p(27, -15), p(29, -5), 1.15)
+                    leaf(p(29, -5), p(26, 3), p(16, -2), p(20, -8), .85)
+                    leaf(p(10, 0), p(25, -3), p(34, -16), p(45, 0), 1.25)
+                    leaf(p(32, -3), p(38, -8), p(43, -4), p(51, 0), .75)
+                    leaf(p(0, -20), p(2, -12), p(14, -12), p(0, -3), 1.05)
+                pygame.draw.polygon(surface, ink, [point(side*x, yy) for x, yy in [(43, 0), (49, -3), (55, 0), (49, 3)]])
+            pygame.draw.polygon(surface, ink, [point(0, -8), point(7, 0), point(0, 8), point(-7, 0)])
+            pygame.draw.polygon(surface, (0, 0, 0, 0), [point(0, -4), point(3, 0), point(0, 4), point(-3, 0)])
+            cache[width] = pygame.transform.smoothscale(surface, (width, 2 * radius + 1))
+            if len(cache) > 24:
+                cache.pop(next(iter(cache)))
+            self._dialogue_dividers = cache
+        self.screen.blit(cache[width], (center_x - width // 2, y - radius))
 
-    def dialogue_history_lines(self, width):
-        conversation = self.conversation
+    def dialogue_fonts(self):
+        size = max(16, min(32, round(self.screen.get_height() / 36)))
+        cached = getattr(self, "_dialogue_fonts", None)
+        if cached is None or cached[0] != size:
+            family = pygame.font.match_font("georgia,timesnewroman,nimbusroman,liberationserif,dejavuserif")
+            body = pygame.font.Font(family, size)
+            italic = pygame.font.Font(family, size)
+            italic.set_italic(True)
+            title = pygame.font.Font(family, round(size * 1.85))
+            title.set_bold(True)
+            cached = (size, body, italic, title)
+            self._dialogue_fonts = cached
+        return cached[1:]
+
+    def draw_conversation_history(self, area):
+        body, italic, _ = self.dialogue_fonts()
+        step = body.get_linesize() + 3
+        art = self.dialogue_illustration()
+        art_width = int(area.width * .36) if art else 0
+        art_height = min(int(art_width * art.get_height() / art.get_width()), int(area.height * .85)) if art else 0
+        art_rows = (art_height + step - 1) // step if art else 0
+        paragraphs = list(self.conversation.read_history)
+        if isinstance(self.conversation.current, TextNode):
+            paragraphs.append(self.conversation.current.text)
         lines = []
-        for paragraph in conversation.read_history:
+        for paragraph in paragraphs:
             if lines:
                 lines.append(("", False))
             chosen = paragraph.startswith("› ")
-            text = paragraph[2:] if chosen else paragraph
-            wrapped = wrap_text(self.font, text, width - (22 if chosen else 0))
-            lines.extend((line, chosen) for line in wrapped)
-        current = conversation.current
-        if isinstance(current, TextNode):
-            if lines:
-                lines.append(("", False))
-            lines.extend((line, False) for line in wrap_text(self.font, current.text, width))
-        return lines
-
-    def draw_conversation_history(self, content, pinned_height=0):
+            font = italic if chosen else body
+            words = (paragraph[2:] if chosen else paragraph).split()
+            line = ""
+            for word in words:
+                candidate = (line + " " + word).strip()
+                available = area.width - (art_width + 22 if len(lines) < art_rows else 0) - (24 if chosen else 0)
+                if line and font.size(candidate)[0] > available:
+                    lines.append((line, chosen))
+                    line = word
+                else:
+                    line = candidate
+            if line:
+                lines.append((line, chosen))
+        visible = max(1, area.height // step)
+        maximum = max(0, max(len(lines), art_rows) - visible)
         conversation = self.conversation
-        line_step = max(24, self.font.get_linesize() + 8)
-        history_height = max(line_step, content.height - pinned_height)
-        history_rect = pygame.Rect(content.x, content.y, content.width, history_height)
-        lines = self.dialogue_history_lines(history_rect.width)
-        visible_count = max(1, history_rect.height // line_step)
-        maximum_offset = max(0, len(lines) - visible_count)
-        conversation.scroll_offset = max(0, min(maximum_offset, int(conversation.scroll_offset)))
-        visible = lines[conversation.scroll_offset:conversation.scroll_offset + visible_count]
-        previous_clip = self.screen.get_clip()
-        self.screen.set_clip(history_rect)
-        for index, (line, chosen) in enumerate(visible):
-            if not line:
-                continue
-            if chosen:
-                marker = fit_text_surface(self.small_font, "›", (117, 67, 31), 18, line_step)
-                self.screen.blit(marker, (history_rect.x + 1, history_rect.y + index * line_step))
-                rendered = fit_text_surface(self.font, line, (111, 61, 31), history_rect.width - 24, line_step - 3)
-                self.screen.blit(rendered, (history_rect.x + 22, history_rect.y + index * line_step))
-            else:
-                rendered = fit_text_surface(self.font, line, (56, 43, 31), history_rect.width, line_step - 3)
-                self.screen.blit(rendered, (history_rect.x, history_rect.y + index * line_step))
-        self.screen.set_clip(previous_clip)
-        return maximum_offset, visible_count, history_rect
+        conversation.scroll_offset = max(0, min(maximum, int(conversation.scroll_offset)))
+        previous = self.screen.get_clip()
+        self.screen.set_clip(area)
+        if art:
+            size = (art_width, art_height)
+            cached = getattr(self, "_dialogue_scaled_art", None)
+            if cached is None or cached[:2] != (art, size):
+                cached = (art, size, pygame.transform.smoothscale(art, size))
+                self._dialogue_scaled_art = cached
+            self.screen.blit(cached[2], (area.x, area.y - conversation.scroll_offset * step))
+        for index in range(conversation.scroll_offset, min(len(lines), conversation.scroll_offset + visible)):
+            line, chosen = lines[index]
+            x = area.x + (art_width + 22 if index < art_rows else 0) + (24 if chosen else 0)
+            y = area.y + (index - conversation.scroll_offset) * step
+            self.screen.blit((italic if chosen else body).render(line, True, (112, 67, 37) if chosen else (38, 25, 15)), (x, y))
+        self.screen.set_clip(previous)
 
-    def draw_conversation_choice_options(self, box, current, prompt_text, history_rect):
-        option_count = len(current.options)
-        if not option_count:
-            return
-        divider_y = history_rect.bottom + 9
-        self.draw_dialogue_divider(box.centerx, divider_y, min(box.width - 150, 900))
-        start_y = divider_y + 17
-        footer_y = box.bottom - 42
-        available_height = max(48, footer_y - start_y)
-        row_step = max(42, min(58, available_height // max(1, option_count)))
-        row_height = max(36, row_step - 7)
-        visible_count = max(1, min(option_count, available_height // row_step))
-        selected_index = max(0, min(option_count - 1, self.conversation.selected))
-        self.conversation.selected = selected_index
-        first_index = max(0, min(selected_index - visible_count // 2, option_count - visible_count))
-        options_rect = pygame.Rect(box.x + 64, start_y, box.width - 128, row_step * visible_count)
-        previous_clip = self.screen.get_clip()
-        self.screen.set_clip(options_rect)
-        for visible_index in range(visible_count):
-            option_index = first_index + visible_index
-            option = current.options[option_index]
-            row = pygame.Rect(options_rect.x, options_rect.y + visible_index * row_step, options_rect.width, row_height)
-            points = [
-                (row.x + 9, row.y), (row.right - 9, row.y),
-                (row.right, row.y + 8), (row.right, row.bottom - 8),
-                (row.right - 9, row.bottom), (row.x + 9, row.bottom),
-                (row.x, row.bottom - 8), (row.x, row.y + 8),
-            ]
-            selected = option_index == selected_index
-            if selected:
-                pygame.draw.polygon(self.screen, (91, 49, 24), points)
-                pygame.draw.polygon(self.screen, (219, 164, 76), points, 3)
-                inner = [(x + (2 if x < row.centerx else -2), y + (2 if y < row.centery else -2)) for x, y in points]
-                pygame.draw.polygon(self.screen, (239, 200, 125), inner, 1)
-                label_colour = (255, 235, 195)
-                arrow = [(row.x + 19, row.centery), (row.x + 31, row.centery - 8), (row.x + 31, row.centery + 8)]
-                pygame.draw.polygon(self.screen, (255, 213, 119), arrow)
-                text_x = row.x + 48
-            else:
-                pygame.draw.polygon(self.screen, (231, 211, 172), points)
-                pygame.draw.polygon(self.screen, (104, 67, 39), points, 2)
-                pygame.draw.line(self.screen, (250, 233, 198), (row.x + 12, row.y + 3), (row.right - 12, row.y + 3), 1)
-                pygame.draw.line(self.screen, (180, 145, 98), (row.x + 12, row.bottom - 3), (row.right - 12, row.bottom - 3), 1)
-                label_colour = (54, 39, 26)
-                text_x = row.x + 30
-            lines = wrap_text(self.small_font, option.text, row.width - (text_x - row.x) - 22)
-            line_step = self.small_font.get_linesize() + 1
-            block_height = min(len(lines), 2) * line_step
-            y = row.centery - block_height // 2
-            for line in lines[:2]:
-                rendered = fit_text_surface(self.small_font, line, label_colour, row.right - text_x - 14, line_step)
-                self.screen.blit(rendered, (text_x, y))
-                y += line_step
-        self.screen.set_clip(previous_clip)
-        hint = fit_text_surface(self.small_font, "↑ / ↓ Choose   ·   Enter Select   ·   Wheel / PgUp / PgDn Review", (104, 72, 43), box.width - 80, 22)
-        self.screen.blit(hint, hint.get_rect(midbottom=(box.centerx, box.bottom - 12)))
-
-    def draw_conversation_text(self, box, current):
-        content = pygame.Rect(box.x + 64, box.y + 100, box.width - 128, box.height - 178)
-        maximum_offset, visible_count, history_rect = self.draw_conversation_history(content)
-        if maximum_offset:
-            track = pygame.Rect(box.right - 39, history_rect.y, 7, history_rect.height)
-            pygame.draw.rect(self.screen, (183, 151, 105), track, border_radius=3)
-            thumb_height = max(28, int(track.height * visible_count / max(1, visible_count + maximum_offset)))
-            travel = max(0, track.height - thumb_height)
-            thumb_y = track.y + int(travel * self.conversation.scroll_offset / max(1, maximum_offset))
-            pygame.draw.rect(self.screen, (105, 70, 43), pygame.Rect(track.x, thumb_y, track.width, thumb_height), border_radius=3)
-        hint = fit_text_surface(self.small_font, "↑ / ↓ Scroll   ·   PgUp / PgDn Page   ·   Wheel Review   ·   Enter Continue", (104, 72, 43), box.width - 80, 23)
-        self.screen.blit(hint, hint.get_rect(midbottom=(box.centerx, box.bottom - 18)))
-
-    def draw_port_menu_conversation(self):
-        self.draw_conversation_panel("Available special commissions")
+    def dialogue_button(self, rect, text, selected, font):
+        cut = 8
+        points = [(rect.left + cut, rect.top), (rect.right - cut, rect.top), (rect.right, rect.top + cut), (rect.right, rect.bottom - cut), (rect.right - cut, rect.bottom), (rect.left + cut, rect.bottom), (rect.left, rect.bottom - cut), (rect.left, rect.top + cut)]
+        texture = self.screen.subsurface(rect).copy()
+        texture.fill((105, 72, 40) if selected else (247, 226, 190), special_flags=pygame.BLEND_RGB_MULT)
+        mask = pygame.Surface(rect.size, pygame.SRCALPHA)
+        pygame.draw.polygon(mask, (255, 255, 255, 255), [(x - rect.x, y - rect.y) for x, y in points])
+        texture = texture.convert_alpha()
+        texture.blit(mask, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
+        self.screen.blit(texture, rect)
+        pygame.draw.polygon(self.screen, (250, 205, 105) if selected else (105, 63, 28), points, 2)
+        if selected:
+            pygame.draw.rect(self.screen, (180, 121, 44), rect.inflate(-9, -8), 1, border_radius=4)
+            pygame.draw.polygon(self.screen, (255, 223, 151), [(rect.x + 12, rect.centery - 6), (rect.x + 21, rect.centery), (rect.x + 12, rect.centery + 6)])
+        lines = wrap_text(font, text, rect.width - 44)
+        step = font.get_linesize()
+        y = rect.centery - len(lines) * step // 2
+        for line in lines:
+            self.screen.blit(font.render(line, True, (255, 240, 209) if selected else (53, 31, 17)), (rect.x + 30, y))
+            y += step
 
     def draw_conversation_panel(self, choice_prompt):
         width, height = self.screen.get_size()
-        veil = pygame.Surface((width, height), pygame.SRCALPHA)
-        veil.fill((16, 11, 8, 82))
-        self.screen.blit(veil, (0, 0))
-        box_width = min(width - 48, int(width * 0.89))
-        box_height = min(height - 48, int(height * 0.86))
-        box_top = max(48, int(height * 0.078))
-        box_height = min(box_height, height - box_top - 24)
-        box = pygame.Rect((width - box_width) // 2, box_top, box_width, box_height)
-
-        def chamfered(rect, cut):
-            return [
-                (rect.x + cut, rect.y), (rect.right - cut, rect.y),
-                (rect.right, rect.y + cut), (rect.right, rect.bottom - cut),
-                (rect.right - cut, rect.bottom), (rect.x + cut, rect.bottom),
-                (rect.x, rect.bottom - cut), (rect.x, rect.y + cut),
-            ]
-
-        shadow = box.move(7, 9).inflate(18, 18)
-        frame = box.inflate(12, 12)
-        pygame.draw.polygon(self.screen, (32, 21, 14), chamfered(shadow, 24))
-        pygame.draw.polygon(self.screen, (61, 35, 19), chamfered(frame, 22))
-        pygame.draw.polygon(self.screen, (176, 125, 65), chamfered(frame, 22), 3)
-        pygame.draw.polygon(self.screen, (42, 26, 16), chamfered(box, 17))
-
-        parchment_rect = box.inflate(-12, -12)
-        parchment = self.dialogue_parchment_surface(parchment_rect.size)
-        self.screen.blit(parchment, parchment_rect)
-        pygame.draw.polygon(self.screen, (103, 64, 34), chamfered(parchment_rect, 16), 3)
-        inner_frame = parchment_rect.inflate(-9, -9)
-        pygame.draw.polygon(self.screen, (244, 221, 178), chamfered(inner_frame, 13), 1)
-        inset_frame = parchment_rect.inflate(-19, -19)
-        pygame.draw.polygon(self.screen, (151, 103, 58), chamfered(inset_frame, 12), 1)
-        self.draw_dialogue_corner_filagree(inset_frame.inflate(-13, -13))
-
-        previous_clip = self.screen.get_clip()
-        self.screen.set_clip(parchment_rect)
-        heading = fit_text_surface(self.title_font, self.dialogue_speaker, (57, 34, 21), parchment_rect.width - 120, 58)
-        self.screen.blit(heading, heading.get_rect(midtop=(box.centerx, box.y + 17)))
-        self.draw_dialogue_divider(box.centerx, box.y + 75, min(box.width - 150, 960))
-        content = pygame.Rect(box.x + 64, box.y + 99, box.width - 128, box.height - 177)
+        body, italic, title_font = self.dialogue_fonts()
+        shade = pygame.Surface((width, height), pygame.SRCALPHA)
+        shade.fill((9, 17, 19, 90))
+        self.screen.blit(shade, (0, 0))
+        panel = pygame.Rect(int(width * .065), int(height * .035), int(width * .87), int(height * .93))
+        self.screen.blit(self.dialogue_parchment_surface(panel.size), panel.topleft)
+        box = pygame.Rect(int(width * .10), int(height * .09), int(width * .80), int(height * .82))
+        mission = self.conversation.mission
+        heading = getattr(mission, "title", "") or getattr(mission, "name", "") or self.dialogue_speaker
+        label = fit_text_surface(title_font, heading, (48, 28, 13), box.width - 30, int(height * .085))
+        title_top = box.y + max(8, round(height * .012))
+        self.screen.blit(label, label.get_rect(midtop=(box.centerx, title_top)))
+        divider_width = int(box.width * .76)
+        radius = self.dialogue_divider_radius(divider_width)
+        gap = max(7, round(height * .009))
+        divider_y = title_top + label.get_height() + gap + radius
+        self.draw_dialogue_divider(box.centerx, divider_y, divider_width)
+        margin = int(box.width * .045)
+        content_top = divider_y + radius + gap
+        area = pygame.Rect(box.x + margin, content_top, box.width - 2 * margin, max(1, box.bottom - content_top - gap))
+        if not self.dialogue_illustration():
+            reading_width = min(area.width, body.size("n" * 86)[0])
+            area.x = box.centerx - reading_width // 2
+            area.width = reading_width
         current = self.conversation.current
-        if isinstance(current, ChoiceNode):
-            choice_area_height = min(230, max(185, int(content.height * 0.34)))
-            history_area = pygame.Rect(content.x, content.y, content.width, max(72, content.height - choice_area_height - 14))
-            maximum_offset, visible_count, history_rect = self.draw_conversation_history(history_area)
-            self.draw_conversation_choice_options(box, current, choice_prompt, history_rect)
-            if maximum_offset:
-                track = pygame.Rect(box.right - 40, history_rect.y, 6, history_rect.height)
-                pygame.draw.rect(self.screen, (181, 148, 101), track)
-                thumb_height = max(26, int(track.height * visible_count / max(1, visible_count + maximum_offset)))
-                travel = max(0, track.height - thumb_height)
-                thumb_y = track.y + int(travel * self.conversation.scroll_offset / max(1, maximum_offset))
-                pygame.draw.rect(self.screen, (103, 66, 39), pygame.Rect(track.x, thumb_y, track.width, thumb_height))
+        self._dialogue_click_targets = []
+        self._dialogue_click_owner = (self.conversation, current)
+        if isinstance(current, ChoiceNode) and current.options:
+            step = body.get_linesize()
+            heights = [max(42, len(wrap_text(body, option.text, area.width - 44)) * step + 18) for option in current.options]
+            separator = 2 * self.dialogue_divider_radius(area.width) + 2 * gap
+            budget = max(1, min(area.height - separator - body.get_linesize(), int(area.height * .48)))
+            selected = self.conversation.selected
+            first = selected
+            last = selected + 1
+            used = heights[selected]
+            while first > 0 and used + heights[first - 1] + 7 <= budget:
+                first -= 1
+                used += heights[first] + 7
+            while last < len(heights) and used + heights[last] + 7 <= budget:
+                used += heights[last] + 7
+                last += 1
+            history = area.copy()
+            history.height = max(1, area.height - used - separator)
+            self.draw_conversation_history(history)
+            y = history.bottom + separator
+            self.draw_dialogue_divider(area.centerx, history.bottom + separator // 2, area.width)
+            for i in range(first, last):
+                row = pygame.Rect(area.x, y, area.width, heights[i])
+                self.dialogue_button(row, current.options[i].text, i == selected, body)
+                self._dialogue_click_targets.append((row, i))
+                y += heights[i] + 7
+            if first or last < len(heights):
+                hint = italic.render(f"{selected + 1} / {len(heights)}  ·  ↑ ↓", True, (110, 75, 43))
+                self.screen.blit(hint, hint.get_rect(midtop=(box.centerx, area.bottom + 2)))
         elif isinstance(current, TextNode):
-            self.draw_conversation_text(box, current)
-        self.screen.set_clip(previous_clip)
+            row = pygame.Rect(0, 0, min(250, area.width), 46)
+            row.midbottom = (area.centerx, area.bottom)
+            history = area.copy()
+            history.height = max(1, row.top - area.top - 20)
+            self.draw_conversation_history(history)
+            self.dialogue_button(row, "Continue  ›", True, body)
+            self._dialogue_click_targets.append((row, None))
 
     def draw_conversation(self):
-        if not self.conversation or not self.conversation.current:
-            return
-        if getattr(self, "port_menu_open", False):
-            self.draw_port_menu_conversation()
-            return
-        self.draw_conversation_panel("What do you say?")
+        if self.conversation and self.conversation.current:
+            self.draw_conversation_panel("What do you say?")
 
     def draw_treasure_chart(self):
         width, height = self.screen.get_size()
