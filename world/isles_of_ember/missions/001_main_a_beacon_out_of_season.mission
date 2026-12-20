@@ -1,0 +1,39 @@
+mission "A Beacon Out of Season"
+    category "main"
+    name "A Beacon Out of Season"
+    description "A beacon has burned on a clear night when its keeper swears the signal lens was removed years ago."
+    source "Ashen Crown"
+    destination "Cinderwatch"
+    reward 420
+    speaker offer "Captain Maelin Vey"
+    speaker visit "Captain Maelin Vey"
+    speaker complete "Captain Maelin Vey"
+    offer_expression "not flag('isles_of_ember_01_resolved')"
+    priority 100
+    on offer
+        conversation
+            `A beacon has burned on a clear night when its keeper swears the signal lens was removed years ago.`
+            `Carry the keeper’s sealed account to the harbour council before the signal is mistaken for a declaration of war.`
+            choice
+                `I will protect the people first, even if the inquiry takes longer.`
+                    set isles_of_ember_01_approach careful
+                    accept
+                `I will press for the truth now, before the conspirators can move again.`
+                    set isles_of_ember_01_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Carry the keeper’s sealed account to the harbour council before the signal is mistaken for a declaration of war.`
+        log "Accepted A Beacon Out of Season. A beacon has burned on a clear night when its keeper swears the signal lens was removed years ago."
+    on visit
+        conversation
+            `The keeper admits that the light was lit by a stranger who knew the old naval code and asked after the missing chart.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set isles_of_ember_01_resolved true
+        conversation
+            `The council records the signal as a deliberate warning rather than an accident. The stranger’s description matches a courier seen at the next island.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed A Beacon Out of Season. Received 420 gold."

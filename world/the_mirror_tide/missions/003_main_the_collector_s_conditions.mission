@@ -1,0 +1,38 @@
+mission "The Collector’s Conditions"
+    category "main"
+    name "The Collector’s Conditions"
+    description "The owner of the second fragment will lend it only if a disputed family archive is returned."
+    source "Morrowglass"
+    destination "Hollow Star"
+    reward 524
+    speaker offer "Archivist Seris Anwen"
+    speaker visit "Archivist Seris Anwen"
+    speaker complete "Archivist Seris Anwen"
+    offer_expression "not flag('mirror_tide_03_resolved') and flag('mirror_tide_02_resolved')"
+    on offer
+        conversation
+            `The owner of the second fragment will lend it only if a disputed family archive is returned.`
+            `Resolve the archive dispute without allowing either claimant to destroy the records.`
+            choice
+                `I will insist that both shores have an equal voice.`
+                    set mirror_tide_03_approach careful
+                    accept
+                `I will secure the passage first and settle the terms before it is used.`
+                    set mirror_tide_03_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Resolve the archive dispute without allowing either claimant to destroy the records.`
+        log "Accepted The Collector’s Conditions. The owner of the second fragment will lend it only if a disputed family archive is returned."
+    on visit
+        conversation
+            `The archive belongs to a school whose founder entrusted it to the collector during a flood. The promise was temporary; the collector’s descendants treated it as a sale.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set mirror_tide_03_resolved true
+        conversation
+            `The archive is returned to the school and the fragment is copied under the witness of both families.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed The Collector’s Conditions. Received 524 gold."

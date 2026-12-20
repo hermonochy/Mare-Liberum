@@ -585,7 +585,7 @@ class MissionEventsMixin:
         commander = str(action.get("commander", "")) or self.rng.choice(ADMIRAL_NAMES["pirate"])
         fleet_name = str(action.get("name", "Pirate Squadron"))
         attitude = str(action.get("attitude") or "hostile").lower()
-        faction = str(action.get("faction") or "pirate")
+        faction = str(action.get("faction") or FACTION_SETTINGS["PIRATE_FACTION"])
         minimum_ships = max(1, int(action.get("minimum_ships", action.get("min_ships", 6))))
         maximum_ships = max(minimum_ships, int(action.get("maximum_ships", action.get("max_ships", 48))))
         hard_maximum = max(maximum_ships, int(action.get("hard_maximum_ships", 128)))
@@ -700,7 +700,7 @@ class MissionEventsMixin:
 
         for pirate in spawned:
             pirate.fleet_size = len(spawned)
-        faction = str(action.get("faction", "pirate"))
+        faction = str(action.get("faction", FACTION_SETTINGS["PIRATE_FACTION"]))
         for ship in spawned:
             ship.player_attitude = attitude
             ship.player_provoked = attitude == "hostile"
@@ -828,7 +828,7 @@ class MissionEventsMixin:
             serial = int(getattr(self, "mission_fleet_action_serial", 0)) + 1
             self.mission_fleet_action_serial = serial
             if not action.get("faction"):
-                action["faction"] = "Independent"
+                action["faction"] = FACTION_SETTINGS["DEFAULT_FACTION"]
             if action.get("attitude") == "friendly" and action.get("temporary", 0) > 0 and action.get("behavior") == "standard":
                 action["behavior"] = "escort"
             fleet_id = self.spawn_event_fleet(
@@ -920,7 +920,7 @@ class MissionEventsMixin:
                 self.world_flags.pop(str(action.get("key", "")), None)
             elif kind == "adjust_relation":
                 self.adjust_faction_relation(
-                    str(action.get("faction", "Independent")),
+                    str(action.get("faction", FACTION_SETTINGS["DEFAULT_FACTION"])),
                     int(action.get("amount", 0)),
                     str(action.get("reason", event["name"])),
                 )
@@ -1029,7 +1029,7 @@ class MissionEventsMixin:
             elif kind == "set_port_faction":
                 port = self.ports_by_name.get(str(action.get("port", "")))
                 if port:
-                    port.faction = str(action.get("faction", "Independent"))
+                    port.faction = str(action.get("faction", FACTION_SETTINGS["DEFAULT_FACTION"]))
                     self.port_greetings[port.name] = f"The harbour office at {port.name} flies the colours of the {port.faction}."
                     self.add_journal(f"Control of {port.name} has changed. The port now flies the colours of the {port.faction}.")
             elif kind == "set_wind":

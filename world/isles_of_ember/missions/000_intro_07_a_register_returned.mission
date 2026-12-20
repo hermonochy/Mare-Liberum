@@ -1,0 +1,50 @@
+mission "A Register Returned"
+    category "intro"
+    name "A Register Returned"
+    description "Take Orel Dast's corrected service and warning register through Mothlight and return it to Ashen Crown."
+    source "Vesper Quay"
+    waypoint "Mothlight" "Have beacon keeper Ilya Roan verify the change record."
+    destination "Ashen Crown"
+    reward 165
+    speaker "Chart Clerk Orel Dast"
+    speaker accept "Chart Clerk Orel Dast"
+    speaker waypoint_1 "Beacon Keeper Ilya Roan"
+    speaker visit "Harbourmaster Edda Marr"
+    speaker complete "Harbourmaster Edda Marr"
+    start_expression "docked and docked_port == 'Vesper Quay' and flag('ember_intro_services_seen')"
+    on accept
+        conversation
+            `Orel seals the corrected register in a narrow case. The old entry and the amended copy are both included, along with a signed statement that the dates do not match. He explains that the harbour office will want a clean record, but a clean record is not always the same as an honest one.`
+            `Make the required call at Mothlight and show the register to Ilya Roan. Then return to Ashen Crown and place the case in Edda Marr's hands. The gold route will mark the next required port. The map and side list remain available while you travel, and the journal will retain the names of the people who have checked the record.`
+            `Orel looks again at the two dates. "If the copy is corrected without preserving the first entry, we may lose the only evidence that someone changed it. If we leave the error unmarked, the next keeper may follow a false signal. There is no perfect page here. There is only the choice we can explain to the people who must use it."`
+        log "Carry the corrected warning and service register via Mothlight to Ashen Crown."
+    on waypoint_1
+        conversation
+            `Ilya Roan receives you in the lower room of Mothlight's beacon house. The pale trees outside have begun to glow in the evening mist, but the keeper is studying a lamp that has been removed from its bracket. He says it was replaced two nights ago by a lens that gave the wrong colour at long range.`
+            `He compares the register with his own watch book. The changed date is real, but the person who made the entry copied the keeper's signature from an earlier page. Ilya believes the original should remain attached to the corrected record; otherwise the council can dismiss the discrepancy as a clerk's mistake. He also understands why Orel wants a clear, usable copy for the next watch.`
+            `How should the record be presented to Edda Marr?`
+            choice
+                `Preserve both entries and attach Ilya's signed testimony. The council should see exactly what was changed.`
+                    set ember_intro_preserve_record true
+                `Use the corrected copy as the working register, but keep the disputed original sealed as evidence.`
+                    set ember_intro_preserve_record false
+            `Ilya signs the statement and gives you a small brass tag from the removed lens. Its maker's mark belongs to a workshop in Cinderwatch, though he cannot say who ordered the replacement.`
+    on visit
+        conversation
+            `Edda Marr is waiting when you return to Ashen Crown. She reads the register without speaking, then asks the clerk to compare the dates with the harbour's own watch book. The marks agree with Ilya's testimony. The signal was altered deliberately, and the public record was changed after the keepers had reported the truth.`
+            `She turns the brass tag over in her hand. "This is enough to begin an inquiry, not enough to accuse a whole harbour. We will send a request to Cinderwatch and keep the beacon watch under joint observation until the matter is understood."`
+    on complete
+        set tutorial_complete true
+        conversation
+            branch ember_intro_preserve_outcome
+                expression flag('ember_intro_preserve_record')
+            goto ember_intro_corrected_outcome
+            label ember_intro_preserve_outcome
+                `Edda enters both the original and the corrected record in the council ledger, with Ilya's testimony attached. The council cannot erase the alteration, and the next beacon keeper will see the warning before taking up the watch. Orel's copy remains useful without hiding the first entry. The Free Harbours agree to send an independent clerk to the inquiry.`
+                goto ember_intro_record_end
+            label ember_intro_corrected_outcome
+                `Edda seals the disputed original as evidence and issues the corrected register for immediate use. The next watch will have a clear instruction, while the original remains available to the inquiry. Ilya is not entirely satisfied, but he accepts that the warning must be made safe before the council can settle who altered it.`
+            label ember_intro_record_end
+                `Edda pays the 165 gold and returns the brass tag to the case. "You have learned the work of a captain here," she says. "Not only to carry a letter, but to understand why it was written, whose name stands beneath it, and who may suffer if it is wrong."`
+            `A visitor has been waiting in the outer office. Captain Maelin Vey has heard that you carried the register without allowing either the original or the correction to disappear. A beacon has burned at Cinderwatch on a clear night, though its keeper insists the lens was removed years ago. Maelin believes the false light may be connected to the changed records. The matter is yours to hear when you are ready.`
+        log "Completed A Register Returned. The introductory voyage is complete; Captain Maelin Vey has a new matter to discuss at Ashen Crown."

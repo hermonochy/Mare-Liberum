@@ -1,0 +1,38 @@
+mission "The Apprentice Pilot"
+    category "side"
+    name "The Apprentice Pilot"
+    description "A new pilot asks you to test a route that experienced captains have dismissed as too shallow."
+    source "Dawn's Lantern"
+    destination "Lanternfall"
+    reward 488
+    speaker offer "Harbour Factor Elowen"
+    speaker visit "Harbour Factor Elowen"
+    speaker complete "Harbour Factor Elowen"
+    offer_expression "not flag('isles_of_ember_side_15_resolved')"
+    on offer
+        conversation
+            `A new pilot asks you to test a route that experienced captains have dismissed as too shallow.`
+            `Examine the route with the apprentice and decide whether the chart deserves a place in the harbour office.`
+            choice
+                `I will take the time to hear everyone affected before deciding.`
+                    set isles_of_ember_side_15_approach careful
+                    accept
+                `I will act firmly where delay would leave people in danger.`
+                    set isles_of_ember_side_15_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Examine the route with the apprentice and decide whether the chart deserves a place in the harbour office.`
+        log "Accepted The Apprentice Pilot. A new pilot asks you to test a route that experienced captains have dismissed as too shallow."
+    on visit
+        conversation
+            `The route is safe only on a narrow tide window. The apprentice’s measurements are accurate, but the warning is missing from the chart.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set isles_of_ember_side_15_resolved true
+        conversation
+            `The route is recorded with its limits. The apprentice earns a place among the licensed pilots.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed The Apprentice Pilot. Received 488 gold."

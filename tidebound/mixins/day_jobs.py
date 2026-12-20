@@ -393,7 +393,7 @@ class DayJobsMixin:
 
     def open_day_job_board(self):
         if not self.intro_mission_completed():
-            self.toast_message("Complete Captain Ward's first voyage before taking other harbour work.", 4.5)
+            self.toast_message("Complete the harbour introduction before taking other harbour work.", 4.5)
             return
         if not self.docked_port:
             self.toast_message("The harbour job board is ashore. Make fast at a port first.", 3.0)
@@ -490,8 +490,9 @@ class DayJobsMixin:
             event_id=job.target_event_id,
             gun_count=min(10, max_broadside_guns(ship_type)),
             reload_seconds=float(stats["reload"]),
-            cannon_type=roll_npc_cannon_type(self.rng, ship_type, "pirate"),
+            cannon_type=roll_npc_cannon_type(self.rng, ship_type, FACTION_SETTINGS["PIRATE_FACTION"]),
             quality=quality,
+            faction=FACTION_SETTINGS["PIRATE_FACTION"],
         )
         target.player_attitude = "hostile"
         self.pirates.append(target)

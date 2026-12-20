@@ -1,0 +1,22 @@
+mission "The Canvas"
+    category "intro"
+    name "The Canvas"
+    description "Learn how sail setting and steering affect the Wayfarer in open water."
+    reward 0
+    speaker "Pilot Lio Meret"
+    speaker accept "Pilot Lio Meret"
+    speaker complete "Pilot Lio Meret"
+    start_expression "at_sea and mission('A Berth Beneath the Clock') == 'done'"
+    on accept
+        conversation
+            `Lio waits until Pearlward's pale walls are behind you. "A tide table can tell you when the water should rise, but the sails decide how you meet it. The ship needs a moment to gather way, and the helm will answer according to her speed, the wind and the weight she carries."`
+            `UP raises more canvas and DOWN reefs it in. More sail usually brings more speed in a fair wind, but it gives a squall more to catch and makes a sudden turn less forgiving. LEFT and RIGHT turn the bow. Make a small correction, wait for the hull to answer, then decide whether it needs another.`
+            `The water ahead is smooth, yet a narrow band of ripples moves across it at an angle to the wind. Lio says the current is already changing. "Do not mistake a calm surface for a still sea. Watch the sail, the wake and the marks on the coast together. One measure alone can deceive you."`
+            `Try changing the sail and steering through a safe arc. Lio will watch the rigging while you learn the Wayfarer's response.`
+        log "Pilot Lio Meret has explained sail setting and steering. Practise UP, DOWN, LEFT and RIGHT while at sea."
+    on complete
+        conversation
+            `Lio watches the wake straighten behind the ship. "Better. You have begun to allow for the time between an order and its answer. A ship that is turned too sharply may lose her way just when the current is strongest."`
+            `He points towards the Saltward Isles. "There are passages where the wind will not help you, and a tide can set you sideways against the rocks. We shall try the oars next. They give you a little control when the canvas cannot provide it, though they cannot carry a heavy ship indefinitely."`
+        log "Completed The Canvas. Sail and steering practice recorded."
+    complete_expression "flag('tutorial_sails_practised')"

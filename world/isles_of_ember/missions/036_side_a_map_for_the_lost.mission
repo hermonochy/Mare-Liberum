@@ -1,0 +1,38 @@
+mission "A Map for the Lost"
+    category "side"
+    name "A Map for the Lost"
+    description "A grieving parent asks you to find a child’s fishing boat last seen beyond the outer shoals."
+    source "Mothlight"
+    destination "Cinderwatch"
+    reward 290
+    speaker offer "Harbour Factor Elowen"
+    speaker visit "Harbour Factor Elowen"
+    speaker complete "Harbour Factor Elowen"
+    offer_expression "not flag('isles_of_ember_side_06_resolved')"
+    on offer
+        conversation
+            `A grieving parent asks you to find a child’s fishing boat last seen beyond the outer shoals.`
+            `Search the likely route and bring back news, not merely a story designed to comfort.`
+            choice
+                `I will take the time to hear everyone affected before deciding.`
+                    set isles_of_ember_side_06_approach careful
+                    accept
+                `I will act firmly where delay would leave people in danger.`
+                    set isles_of_ember_side_06_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Search the likely route and bring back news, not merely a story designed to comfort.`
+        log "Accepted A Map for the Lost. A grieving parent asks you to find a child’s fishing boat last seen beyond the outer shoals."
+    on visit
+        conversation
+            `The boat sheltered in a cove after losing its mast. The child is safe but ashamed of having ignored a storm warning.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set isles_of_ember_side_06_resolved true
+        conversation
+            `The family is reunited. The harbour school begins teaching the warning signs the child missed.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed A Map for the Lost. Received 290 gold."

@@ -1,0 +1,38 @@
+mission "The Tidepool Garden"
+    category "side"
+    name "The Tidepool Garden"
+    description "A healer asks for help collecting a rare plant before the next spring tide destroys its beds."
+    source "Serein"
+    destination "Morrowglass"
+    reward 664
+    speaker offer "Pilot Ilyra Fen"
+    speaker visit "Pilot Ilyra Fen"
+    speaker complete "Pilot Ilyra Fen"
+    offer_expression "not flag('the_mirror_tide_side_23_resolved')"
+    on offer
+        conversation
+            `A healer asks for help collecting a rare plant before the next spring tide destroys its beds.`
+            `Reach the tide pools safely and gather enough for treatment without stripping the colony.`
+            choice
+                `I will take the time to hear everyone affected before deciding.`
+                    set the_mirror_tide_side_23_approach careful
+                    accept
+                `I will act firmly where delay would leave people in danger.`
+                    set the_mirror_tide_side_23_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Reach the tide pools safely and gather enough for treatment without stripping the colony.`
+        log "Accepted The Tidepool Garden. A healer asks for help collecting a rare plant before the next spring tide destroys its beds."
+    on visit
+        conversation
+            `The plant grows only where fresh water meets the sea. The healer’s notes show that a small harvest is sufficient.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set the_mirror_tide_side_23_resolved true
+        conversation
+            `The treatment is prepared and the remaining plants are marked as protected ground.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remmeridian whether you listened before giving an order.`
+        log "Completed The Tidepool Garden. Received 664 gold."

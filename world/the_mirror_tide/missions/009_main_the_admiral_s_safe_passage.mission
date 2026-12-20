@@ -1,0 +1,38 @@
+mission "The Admiral’s Safe Passage"
+    category "main"
+    name "The Admiral’s Safe Passage"
+    description "Ors offers a protected passage in exchange for exclusive custody of the fragments."
+    source "Veyr's Crossing"
+    destination "Pearlward"
+    reward 716
+    speaker offer "Archivist Seris Anwen"
+    speaker visit "Archivist Seris Anwen"
+    speaker complete "Archivist Seris Anwen"
+    offer_expression "not flag('mirror_tide_09_resolved') and flag('mirror_tide_08_resolved')"
+    on offer
+        conversation
+            `Ors offers a protected passage in exchange for exclusive custody of the fragments.`
+            `Negotiate terms that protect the survey and prevent one faction from controlling the findings.`
+            choice
+                `I will insist that both shores have an equal voice.`
+                    set mirror_tide_09_approach careful
+                    accept
+                `I will secure the passage first and settle the terms before it is used.`
+                    set mirror_tide_09_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Negotiate terms that protect the survey and prevent one faction from controlling the findings.`
+        log "Accepted The Admiral’s Safe Passage. Ors offers a protected passage in exchange for exclusive custody of the fragments."
+    on visit
+        conversation
+            `Ors believes the hidden current can move a fleet unseen and argues that secrecy is the only defence against invasion.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set mirror_tide_09_resolved true
+        conversation
+            `He accepts shared custody in public, but his clerk quietly warns that the admiral has already dispatched a private vessel.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed The Admiral’s Safe Passage. Received 716 gold."

@@ -1,0 +1,38 @@
+mission "The Night of Three Fires"
+    category "main"
+    name "The Night of Three Fires"
+    description "Three signal stations are attacked in the same night, each blamed on a different faction."
+    source "Cinderwatch"
+    destination "Lanternfall"
+    reward 945
+    speaker offer "Captain Maelin Vey"
+    speaker visit "Captain Maelin Vey"
+    speaker complete "Captain Maelin Vey"
+    offer_expression "not flag('isles_of_ember_16_resolved') and flag('isles_of_ember_15_resolved')"
+    on offer
+        conversation
+            `Three signal stations are attacked in the same night, each blamed on a different faction.`
+            `Protect the stations and identify the attackers before retaliation begins.`
+            choice
+                `I will protect the people first, even if the inquiry takes longer.`
+                    set isles_of_ember_16_approach careful
+                    accept
+                `I will press for the truth now, before the conspirators can move again.`
+                    set isles_of_ember_16_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Protect the stations and identify the attackers before retaliation begins.`
+        log "Accepted The Night of Three Fires. Three signal stations are attacked in the same night, each blamed on a different faction."
+    on visit
+        conversation
+            `The attackers carry equipment issued to the hidden fleet, but their orders are written to resemble faction commands.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set isles_of_ember_16_resolved true
+        conversation
+            `The stations hold. The council issues a joint statement and denies the Regent the confusion he intended.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed The Night of Three Fires. Received 945 gold."

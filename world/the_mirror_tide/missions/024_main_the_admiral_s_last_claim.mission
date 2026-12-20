@@ -1,0 +1,38 @@
+mission "The Admiral’s Last Claim"
+    category "main"
+    name "The Admiral’s Last Claim"
+    description "Ors reaches the chamber with the officers still loyal to him and demands the Lens in the name of defence."
+    source "Last Meridian"
+    destination "Serein"
+    reward 1196
+    speaker offer "Archivist Seris Anwen"
+    speaker visit "Archivist Seris Anwen"
+    speaker complete "Archivist Seris Anwen"
+    offer_expression "not flag('mirror_tide_24_resolved') and flag('mirror_tide_23_resolved')"
+    on offer
+        conversation
+            `Ors reaches the chamber with the officers still loyal to him and demands the Lens in the name of defence.`
+            `Confront the admiral and prevent the final dispute from destroying the mechanism.`
+            choice
+                `I will insist that both shores have an equal voice.`
+                    set mirror_tide_24_approach careful
+                    accept
+                `I will secure the passage first and settle the terms before it is used.`
+                    set mirror_tide_24_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Confront the admiral and prevent the final dispute from destroying the mechanism.`
+        log "Accepted The Admiral’s Last Claim. Ors reaches the chamber with the officers still loyal to him and demands the Lens in the name of defence."
+    on visit
+        conversation
+            `Ors admits that he feared being remembered as the admiral who let the sea change beyond his control. He is offered a hearing, not command.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set mirror_tide_24_resolved true
+        conversation
+            `The officers stand down when the crews refuse to follow. Ors surrenders the key and is taken to answer before both councils.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed The Admiral’s Last Claim. Received 1196 gold."

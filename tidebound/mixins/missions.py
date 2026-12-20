@@ -319,7 +319,7 @@ class MissionMixin:
                 ship_type=ship_type,
                 gun_count=min(10, max_broadside_guns(ship_type)),
                 reload_seconds=float(stats["reload"]),
-                cannon_type=roll_npc_cannon_type(self.rng, ship_type, "pirate" if mission.enemy_faction == "Pirate Brotherhood" else "naval patrol"),
+                cannon_type=roll_npc_cannon_type(self.rng, ship_type, FACTION_SETTINGS["PIRATE_FACTION"] if mission.enemy_faction == FACTION_SETTINGS["PIRATE_FACTION"] else "naval patrol"),
                 quality=quality,
                 faction=mission.enemy_faction,
                 scripted_mission_target=True,
@@ -654,6 +654,16 @@ class MissionMixin:
             self.conversation = conversation
 
     def open_port_talk(self):
+        if not self.intro_mission_completed():
+            intro = self.available_intro_mission_at_port()
+            if intro is not None:
+                self.start_conversation(intro, "offer")
+            else:
+                self.start_custom_conversation(
+                    "Harbour office",
+                    [TextNode("Your harbour introduction is still in progress. The next lesson or passage will become available when its conditions are met.")],
+                )
+            return
         if self.docked_port and hasattr(self, "port_service_available") and not self.port_service_available("special_jobs"):
             self.start_custom_conversation("Harbour office", [TextNode(f"There is no special commissions office at {self.docked_port}. The harbour has no ledger for unusual contracts.")])
             return
@@ -675,7 +685,7 @@ class MissionMixin:
     def open_intro_mission_offer(self):
         mission = self.available_intro_mission_at_port()
         if mission is None:
-            message = "You have completed Captain Ward's introduction. The next chapter is yours to choose." if self.intro_mission_completed() else "Captain Ward's introduction continues as you travel. The next lesson will begin when you reach the right moment in your voyage."
+            message = "You have completed the harbour introduction. The next chapter is yours to choose." if self.intro_mission_completed() else "The harbour introduction continues as you travel. The next lesson will begin when you reach the right moment in your voyage."
             self.start_custom_conversation("Harbour office", [TextNode(message)])
             return
         self.start_conversation(mission, "offer")

@@ -1,0 +1,73 @@
+mission "The Quiet Ledger of Blackwake"
+    category "side"
+    name "The Quiet Ledger of Blackwake"
+    description "A widow at Blackwake is paying a debt that was settled years ago, because the original receipt has vanished from the salvage office books."
+    source "Blackwake"
+    destination "Embercross"
+    reward 345
+    speaker offer "Ledger Keeper Varo Senn"
+    speaker accept "Ledger Keeper Varo Senn"
+    speaker visit "Ledger Keeper Varo Senn"
+    speaker complete "Ledger Keeper Varo Senn"
+    offer_expression "not flag('isles_of_ember_side_blackwake_ledger_resolved')"
+    on offer
+        conversation
+            `Ledger Keeper Varo Senn has found a widow named Pell paying interest on a loan that was settled after her husband’s last voyage. The salvage office says the receipt was never entered and the debt remains lawful. Varo has compared the account with his own private notes; the figures match, but the signature on the receipt is missing.`
+            `The widow cannot afford a lawyer and has begun selling the tools her husband left behind. Varo suspects that someone has been buying old debts cheaply, then restoring them to the books after the witnesses have died or moved away.`
+            `He asks you to travel to Embercross and find the retired clerk who balanced the account. Varo will not erase a debt on suspicion alone; he wants a record that can protect others whose names may be hidden in the same book.`
+            choice
+                `Request the public debt register and compare every entry with Varo’s notes.`
+                    set isles_of_ember_side_blackwake_ledger_method false
+                    accept
+                `Speak with the widow and former clerk before approaching the office.`
+                    set isles_of_ember_side_blackwake_ledger_method true
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Pell remembers paying the balance at the old Embercross counting room. The clerk gave her a paper receipt and told her the debt was closed; she kept it in a tin box until a roof leak ruined the papers.`
+            `The former clerk, Teren Olt, now repairs scales near Embercross market. He retired soon after the counting room moved, and Varo believes he kept a duplicate of the final day’s ledger.`
+            branch isles_of_ember_side_blackwake_ledger_method_b
+                expression flag('isles_of_ember_side_blackwake_ledger_method')
+            label isles_of_ember_side_blackwake_ledger_method_a
+                `Varo gives you a sealed copy of his calculations. A public comparison may expose the practice, but the office will know which accounts are being questioned.`
+                goto isles_of_ember_side_blackwake_ledger_method_end
+            label isles_of_ember_side_blackwake_ledger_method_b
+                `Varo introduces you to Pell and asks you to hear what she remembers. He says the debtors may know how the records were altered, even if they cannot prove who ordered it.`
+            label isles_of_ember_side_blackwake_ledger_method_end
+    on visit
+        conversation
+            `Teren produces a narrow book with the day’s settlements written in red ink. Pell’s payment is there, but the salvage office copy has been rewritten in black, turning the word “closed” into “carried”. Teren says the alteration was made after he left and that the debt was sold with several others to a factor at Blackwake.`
+            `He has a second list of accounts that were changed in the same way. Some belong to widows; others belong to sailors who were declared missing and could not contest the charges. Teren fears that publishing the list will expose families who have been hiding from creditors, but keeping it secret will let the practice continue.`
+            `Varo asks whether the list should be sent directly to the harbour court or first used to clear the debts of the people who can be found. He will honour either decision, but wants the original book preserved as evidence.`
+            `How should the altered debt accounts be exposed?`
+            choice
+                `Submit the full list to the harbour court so every changed account can be examined.`
+                    set isles_of_ember_side_blackwake_ledger_choice false
+                `Clear the reachable families first, then expose the method without publishing their names.`
+                    set isles_of_ember_side_blackwake_ledger_choice true
+    on complete
+        set isles_of_ember_side_blackwake_ledger_resolved true
+        conversation
+            branch isles_of_ember_side_blackwake_ledger_outcome_b
+                expression flag('isles_of_ember_side_blackwake_ledger_choice')
+            label isles_of_ember_side_blackwake_ledger_outcome_a
+                `The court receives the original book and orders the salvage office to suspend collection on every disputed account. Several families come forward once they learn the entries are being reviewed. The factor denies authorising the alterations, but the court finds his purchase marks beside each rewritten debt.`
+                `The inquiry is broad and public. Some debtors dislike having their names read aloud, yet the suspension gives them a chance to challenge the claims before their remaining property is taken.`
+                goto isles_of_ember_side_blackwake_ledger_outcome_end
+            label isles_of_ember_side_blackwake_ledger_outcome_b
+                `Varo and Teren contact the families one by one and prepare corrected statements for each account. Pell’s debt is struck from the book, and the remaining records are sent to the court with names covered until the hearings begin.`
+                `The families are spared a public list of their troubles, but the inquiry will take longer. Varo accepts the burden of the additional work, saying that a record should serve the people named in it rather than turn their misfortune into a warning for spectators.`
+            label isles_of_ember_side_blackwake_ledger_outcome_end
+            `The salvage office is ordered to keep duplicate settlement books in two ports, and no debt may be transferred without the debtor’s original account being copied. Pell receives her husband’s tools back from the factor’s store.`
+            `Varo gives you the red-ink copy. He says the quietest thefts are often made in the language of ordinary accounts, where a single altered word can keep a dead man in debt.`
+            branch isles_of_ember_side_blackwake_ledger_relation_b
+                expression flag('isles_of_ember_side_blackwake_ledger_choice')
+            label isles_of_ember_side_blackwake_ledger_relation_a
+                adjust_relation "Free Harbours" 1
+                goto isles_of_ember_side_blackwake_ledger_relation_end
+            label isles_of_ember_side_blackwake_ledger_relation_b
+                adjust_relation "Ashen Compact" 1
+            label isles_of_ember_side_blackwake_ledger_relation_end
+        log "Completed The Quiet Ledger of Blackwake. Received 345 gold."

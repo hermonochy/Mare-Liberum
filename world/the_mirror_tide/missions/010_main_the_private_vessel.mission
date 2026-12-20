@@ -1,0 +1,38 @@
+mission "The Private Vessel"
+    category "main"
+    name "The Private Vessel"
+    description "A fast ship has left Veyr’s Crossing without registering its destination or cargo."
+    source "Nacre"
+    destination "Asterport"
+    reward 748
+    speaker offer "Archivist Seris Anwen"
+    speaker visit "Archivist Seris Anwen"
+    speaker complete "Archivist Seris Anwen"
+    offer_expression "not flag('mirror_tide_10_resolved') and flag('mirror_tide_09_resolved')"
+    on offer
+        conversation
+            `A fast ship has left Veyr’s Crossing without registering its destination or cargo.`
+            `Find the vessel and establish whether it carries the fragments or merely the admiral’s scouts.`
+            choice
+                `I will insist that both shores have an equal voice.`
+                    set mirror_tide_10_approach careful
+                    accept
+                `I will secure the passage first and settle the terms before it is used.`
+                    set mirror_tide_10_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Find the vessel and establish whether it carries the fragments or merely the admiral’s scouts.`
+        log "Accepted The Private Vessel. A fast ship has left Veyr’s Crossing without registering its destination or cargo."
+    on visit
+        conversation
+            `The crew carries copied bearings and a sealed order to reach the Sunken Choir before the survey party.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set mirror_tide_10_resolved true
+        conversation
+            `The ship is intercepted without a fight. Its captain says Ors intends to reach the mechanism first and close it permanently.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed The Private Vessel. Received 748 gold."

@@ -1,0 +1,73 @@
+mission "The Names in the Pipe"
+    category "side"
+    name "The Names in the Pipe"
+    description "A sound pipe beneath Sunken Choir connects the bell tower to a chamber where old voices may have been preserved as mechanical echoes."
+    source "Sunken Choir"
+    destination "Greywater"
+    reward 450
+    speaker offer "Tide Archivist Oren Vale"
+    speaker accept "Tide Archivist Oren Vale"
+    speaker visit "Tide Archivist Oren Vale"
+    speaker complete "Tide Archivist Oren Vale"
+    offer_expression "not flag('the_mirror_tide_side_choir_02_resolved') and flag('the_mirror_tide_side_choir_01_resolved')"
+    on offer
+        conversation
+            `Oren Vale has compared the bell chamber’s pipe with the plans held at Greywater’s shipyard. The same bore was used in early pressure instruments, which could carry a voice through water if the receiver was fitted with a sealed diaphragm.`
+            `The plans name a maker: Edras Venn, a shipwright who left the Mirror Sea after the drowned city was abandoned. His surviving apprentice built a pressure chamber at Greywater, then refused every commission to repair it. The apprentice’s daughter now keeps his papers.`
+            `Oren asks you to find the chamber and establish whether the voices are recordings, echoes, or a signal sent by someone still below the tide line. He does not want the Court to claim the device until its purpose is known.`
+            choice
+                `Ask the shipwright guild to witness the chamber inspection.`
+                    set the_mirror_tide_side_choir_02_method false
+                    accept
+                `Approach the apprentice’s daughter and inspect the private plans first.`
+                    set the_mirror_tide_side_choir_02_method true
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `The apprentice’s daughter, Mara Venn, has kept the pressure chamber sealed since her father died. She says it was built to preserve the last words of sailors who could not be recovered from the drowned streets.`
+            `At Greywater, ask Mara to show you the receiver diaphragm and the book of names. Oren believes the list may explain why the pipe repeated the same voices in the same order.`
+            branch the_mirror_tide_side_choir_02_method_b
+                expression flag('the_mirror_tide_side_choir_02_method')
+            label the_mirror_tide_side_choir_02_method_a
+                `Oren sends a sealed request to Greywater’s guild. He expects resistance, but believes a witnessed inspection will prevent either the Court or the League from quietly taking the instrument.`
+                goto the_mirror_tide_side_choir_02_method_end
+            label the_mirror_tide_side_choir_02_method_b
+                `Oren gives you a copy of the old pipe drawing and asks that the family be allowed to explain the work before a guild officer arrives with an order.`
+            label the_mirror_tide_side_choir_02_method_end
+    on visit
+        conversation
+            `Mara opens the chamber and turns the receiver wheel. A voice emerges through the diaphragm, broken by water and age, speaking a sequence of names followed by tide measurements. The instrument has preserved sound mechanically, not magically; a brass strip and a set of tuned cavities can hold a pattern long after the speaker is gone.`
+            `The book records the final watch of the old city. The voices were gathered before the flood to preserve instructions for opening the lower gates. The last entry is in the hand of a tide engineer who warned that the gates had been closed against the wrong current.`
+            `Mara believes the recordings should be played for the descendants of the lost households. The shipwright guild wants to keep them sealed as a dangerous engineering record. Oren asks whether the chamber should become a public memorial or a protected research instrument.`
+            `Who should have access to the preserved voices?`
+            choice
+                `Let the families hear the recordings first, with the guild present to explain the mechanism.`
+                    set the_mirror_tide_side_choir_02_choice false
+                `Keep the chamber under guild custody until the gate instructions are understood.`
+                    set the_mirror_tide_side_choir_02_choice true
+    on complete
+        set the_mirror_tide_side_choir_02_resolved true
+        conversation
+            branch the_mirror_tide_side_choir_02_outcome_b
+                expression flag('the_mirror_tide_side_choir_02_choice')
+            label the_mirror_tide_side_choir_02_outcome_a
+                `Mara arranges a small listening at Greywater. Families hear the names and the final watch instructions, and several recognise phrases preserved in their own household songs. The guild records the mechanism but agrees not to remove the receiver.`
+                `The chamber becomes a place of remembrance as well as study. The instructions remain incomplete, but the families now know that the old city’s last engineers tried to warn them rather than abandon them.`
+                goto the_mirror_tide_side_choir_02_outcome_end
+            label the_mirror_tide_side_choir_02_outcome_b
+                `The guild places the diaphragm under seal and assigns two engineers from different ports to study the gate instructions. Mara receives a complete copy of the recordings, but the original chamber will remain closed until the pressure system is understood.`
+                `The instrument is protected and the engineering work can proceed without interruption. Oren notes that families have been asked to wait again, and requires the guild to publish an interim report before the next spring tide.`
+            label the_mirror_tide_side_choir_02_outcome_end
+            `The gate instructions identify a third pipe leading toward The Drowned Bell. The final voice gives a pressure sequence that should have opened the lower city gates, but the wheel was turned in the opposite direction.`
+            `Mara gives you her father’s brass key. She says the chamber was built to preserve instructions, not to decide who deserved to hear them. That choice now belongs to the living.`
+            branch the_mirror_tide_side_choir_02_relation_b
+                expression flag('the_mirror_tide_side_choir_02_choice')
+            label the_mirror_tide_side_choir_02_relation_a
+                adjust_relation "Concord of Isles" 2
+                goto the_mirror_tide_side_choir_02_relation_end
+            label the_mirror_tide_side_choir_02_relation_b
+                adjust_relation "Luminous Court" 1
+            label the_mirror_tide_side_choir_02_relation_end
+        log "Completed The Names in the Pipe. Received 450 gold."

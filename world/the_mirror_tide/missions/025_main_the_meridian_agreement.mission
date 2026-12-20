@@ -1,0 +1,38 @@
+mission "The Meridian Agreement"
+    category "main"
+    name "The Meridian Agreement"
+    description "The boundary is stable for now, and the two seas must begin living with the consequences of knowing one another."
+    source "Pearlward"
+    destination "The Drowned Bell"
+    reward 1228
+    speaker offer "Archivist Seris Anwen"
+    speaker visit "Archivist Seris Anwen"
+    speaker complete "Archivist Seris Anwen"
+    offer_expression "not flag('mirror_tide_25_resolved') and flag('mirror_tide_24_resolved')"
+    on offer
+        conversation
+            `The boundary is stable for now, and the two seas must begin living with the consequences of knowing one another.`
+            `Witness the first passage under the new agreement and ensure the trust begins its work in public.`
+            choice
+                `I will insist that both shores have an equal voice.`
+                    set mirror_tide_25_approach careful
+                    accept
+                `I will secure the passage first and settle the terms before it is used.`
+                    set mirror_tide_25_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Witness the first passage under the new agreement and ensure the trust begins its work in public.`
+        log "Accepted The Meridian Agreement. The boundary is stable for now, and the two seas must begin living with the consequences of knowing one another."
+    on visit
+        conversation
+            `The first ships cross under joint pilots. The inner settlement sends a chartmaker to the outer islands, while the Concord accepts observers from beyond the boundary.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set mirror_tide_25_resolved true
+        conversation
+            `The Meridian Lens is placed under shared custody. The Mirror Sea gains a new neighbour, not a new possession, and the chart is left open for those who will sail after you.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed The Meridian Agreement. Received 1228 gold."

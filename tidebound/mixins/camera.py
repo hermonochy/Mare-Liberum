@@ -136,7 +136,7 @@ class CameraMixin:
 
     def world_map_port_colour(self, port):
         colours = getattr(self, "world_map_port_colours", {})
-        return colours.get(id(port), FACTION_COLOURS.get(getattr(port, "faction", "Independent"), (255, 222, 152)))
+        return colours.get(id(port), FACTION_COLOURS.get(getattr(port, "faction", FACTION_SETTINGS["DEFAULT_FACTION"]), (255, 222, 152)))
 
     def world_map_port_service_value(self, port, mode):
         if mode == "shipyard":

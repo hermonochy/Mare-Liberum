@@ -1,0 +1,38 @@
+mission "The Old Road Markers"
+    category "side"
+    name "The Old Road Markers"
+    description "Mountain road markers have been moved, sending pack trains toward unstable ground."
+    source "Mothlight"
+    destination "Cinderwatch"
+    reward 554
+    speaker offer "Harbour Factor Elowen"
+    speaker visit "Harbour Factor Elowen"
+    speaker complete "Harbour Factor Elowen"
+    offer_expression "not flag('isles_of_ember_side_18_resolved')"
+    on offer
+        conversation
+            `Mountain road markers have been moved, sending pack trains toward unstable ground.`
+            `Restore the route and discover who benefits from the confusion.`
+            choice
+                `I will take the time to hear everyone affected before deciding.`
+                    set isles_of_ember_side_18_approach careful
+                    accept
+                `I will act firmly where delay would leave people in danger.`
+                    set isles_of_ember_side_18_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Restore the route and discover who benefits from the confusion.`
+        log "Accepted The Old Road Markers. Mountain road markers have been moved, sending pack trains toward unstable ground."
+    on visit
+        conversation
+            `A quarry contractor shifted the markers to divert traffic past his weigh station. He underestimated the danger to the pack animals.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set isles_of_ember_side_18_resolved true
+        conversation
+            `The markers are restored and the contractor pays for the injured animals and road repairs.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed The Old Road Markers. Received 554 gold."

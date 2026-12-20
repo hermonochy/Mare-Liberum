@@ -1,0 +1,21 @@
+mission "The Oars"
+    category "intro"
+    name "The Oars"
+    description "Deploy the Wayfarer's oars and learn when rowing is useful in confined or windless water."
+    reward 0
+    speaker "Pilot Tovin Rell"
+    speaker accept "Pilot Tovin Rell"
+    speaker complete "Pilot Tovin Rell"
+    start_expression "at_sea and flag('tutorial_sails_practised') and mission('The Canvas') == 'done'"
+    on accept
+        conversation
+            `Tovin has the deckhands bring the oars out from their racks. "Sail carries a ship across the broad water. Oars help when the wind fails, when you must turn in a narrow reach, or when the tide is trying to put you against a wall. They cost strength and they do not make a laden vessel light, so use them with purpose."`
+            `Press O to deploy or ship the oars. The rowers will work according to the strength of your crew and the fitting of the vessel. You will feel the difference most when the canvas is slack or when you need a measured movement near a harbour entrance. Oars are not available while the ship is docked, and not every vessel is built to carry them.`
+            `A dark line of water runs between two volcanic shelves. Tovin asks you to make a short change of course under oars, then ship them again before the ship reaches the deeper channel. He reminds you that the helmsman must still steer; the oars only give the hull another source of movement.`
+        log "Pilot Tovin Rell has explained rowing. Press O while at sea to deploy and ship the oars."
+    on complete
+        conversation
+            `The oars rise together and settle into their racks. Tovin watches the crew take their breath. "That is enough for a first lesson. A captain should know what the vessel can do, but must also know what each order costs the people carrying it out."`
+            `Ahead, a low ridge of black rock divides the channel. The gunner has been listening from the waist and now asks whether you have ever fired a broadside in open water. Tovin says the next lesson will be brief, and that you will not be asked to waste powder merely to make a noise.`
+        log "Completed The Oars. Rowing practice recorded."
+    complete_expression "flag('tutorial_oars_practised')"

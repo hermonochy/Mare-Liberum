@@ -1,0 +1,38 @@
+mission "The Ferryman’s Debt"
+    category "side"
+    name "The Ferryman’s Debt"
+    description "A ferryman has been blamed for a cargo lost in a channel that the harbour charts mark as safe."
+    source "Vesper Quay"
+    destination "Glasshaven"
+    reward 180
+    speaker offer "Harbour Factor Elowen"
+    speaker visit "Harbour Factor Elowen"
+    speaker complete "Harbour Factor Elowen"
+    offer_expression "not flag('isles_of_ember_side_01_resolved')"
+    on offer
+        conversation
+            `A ferryman has been blamed for a cargo lost in a channel that the harbour charts mark as safe.`
+            `Establish whether he was careless or whether someone altered the channel markers.`
+            choice
+                `I will take the time to hear everyone affected before deciding.`
+                    set isles_of_ember_side_01_approach careful
+                    accept
+                `I will act firmly where delay would leave people in danger.`
+                    set isles_of_ember_side_01_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Establish whether he was careless or whether someone altered the channel markers.`
+        log "Accepted The Ferryman’s Debt. A ferryman has been blamed for a cargo lost in a channel that the harbour charts mark as safe."
+    on visit
+        conversation
+            `The marker was moved to protect a smuggler’s passage. The ferryman kept silent because the smuggler had threatened his daughter.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set isles_of_ember_side_01_resolved true
+        conversation
+            `The channel is marked correctly and the ferryman is cleared. The harbour agrees to maintain a public record of marker changes.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed The Ferryman’s Debt. Received 180 gold."

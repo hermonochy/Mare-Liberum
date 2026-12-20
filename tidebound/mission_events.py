@@ -3,7 +3,7 @@ import math
 import re
 from pathlib import Path
 
-from .config import MISSION_SUPPORT_CONFIG, SHIP_CLASSES, TRADE_GOODS_BY_ID
+from .config import FACTION_SETTINGS, MISSION_SUPPORT_CONFIG, SHIP_CLASSES, TRADE_GOODS_BY_ID
 from .mission_system import MissionParser
 from .outfit_catalogue import OUTFIT_UPGRADES
 
@@ -386,7 +386,7 @@ def load_mission_events(directory):
         for action in actions:
             if action.get("type") == "spawn_fleet":
                 if not action.get("faction"):
-                    action["faction"] = data.get("faction", "pirate")
+                    action["faction"] = data.get("faction", FACTION_SETTINGS["PIRATE_FACTION"])
                 if not action.get("attitude"):
                     action["attitude"] = data.get("attitude", "hostile")
         if spawn_config:
@@ -394,7 +394,7 @@ def load_mission_events(directory):
             fleet_action["type"] = "spawn_fleet"
             fleet_action["ship_types"] = data.get("ship_types") or fleet_action.get("ship_types") or list(MISSION_SUPPORT_CONFIG["event_default_ship_types"])
             fleet_action["ship_names"] = data.get("ship_names", [])
-            fleet_action["faction"] = data.get("faction", "pirate") if not fleet_action.get("faction") else fleet_action["faction"]
+            fleet_action["faction"] = data.get("faction", FACTION_SETTINGS["PIRATE_FACTION"]) if not fleet_action.get("faction") else fleet_action["faction"]
             fleet_action["attitude"] = data.get("attitude", "hostile") if not fleet_action.get("attitude") else fleet_action["attitude"]
             for key in ("announcement", "announcement_seconds", "journal_entry"):
                 if key in data:

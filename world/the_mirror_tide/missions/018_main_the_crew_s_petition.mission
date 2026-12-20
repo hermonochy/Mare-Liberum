@@ -1,0 +1,38 @@
+mission "The Crew’s Petition"
+    category "main"
+    name "The Crew’s Petition"
+    description "Sailors from Ors’s fleet ask for safe conduct if they abandon the admiral."
+    source "Tallowmere"
+    destination "Nacre"
+    reward 1004
+    speaker offer "Archivist Seris Anwen"
+    speaker visit "Archivist Seris Anwen"
+    speaker complete "Archivist Seris Anwen"
+    offer_expression "not flag('mirror_tide_18_resolved') and flag('mirror_tide_17_resolved')"
+    on offer
+        conversation
+            `Sailors from Ors’s fleet ask for safe conduct if they abandon the admiral.`
+            `Arrange a surrender that distinguishes coerced crews from officers who planned the seizure.`
+            choice
+                `I will insist that both shores have an equal voice.`
+                    set mirror_tide_18_approach careful
+                    accept
+                `I will secure the passage first and settle the terms before it is used.`
+                    set mirror_tide_18_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Arrange a surrender that distinguishes coerced crews from officers who planned the seizure.`
+        log "Accepted The Crew’s Petition. Sailors from Ors’s fleet ask for safe conduct if they abandon the admiral."
+    on visit
+        conversation
+            `The crews provide the admiral’s route and the names of officers who altered the tide records.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set mirror_tide_18_resolved true
+        conversation
+            `The crews are granted safe conduct and the evidence is placed before a neutral tribunal.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed The Crew’s Petition. Received 1004 gold."

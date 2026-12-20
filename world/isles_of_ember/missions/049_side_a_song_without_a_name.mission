@@ -1,0 +1,38 @@
+mission "A Song Without a Name"
+    category "side"
+    name "A Song Without a Name"
+    description "A travelling singer performs a ballad that seems to describe a private meeting among the island leaders."
+    source "Hearthmere"
+    destination "Embercross"
+    reward 576
+    speaker offer "Harbour Factor Elowen"
+    speaker visit "Harbour Factor Elowen"
+    speaker complete "Harbour Factor Elowen"
+    offer_expression "not flag('isles_of_ember_side_19_resolved')"
+    on offer
+        conversation
+            `A travelling singer performs a ballad that seems to describe a private meeting among the island leaders.`
+            `Find the source of the song and decide whether its details should be published.`
+            choice
+                `I will take the time to hear everyone affected before deciding.`
+                    set isles_of_ember_side_19_approach careful
+                    accept
+                `I will act firmly where delay would leave people in danger.`
+                    set isles_of_ember_side_19_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Find the source of the song and decide whether its details should be published.`
+        log "Accepted A Song Without a Name. A travelling singer performs a ballad that seems to describe a private meeting among the island leaders."
+    on visit
+        conversation
+            `The singer heard the meeting through a ventilation shaft while carrying food to the council hall. The verses are accurate but omit the arguments that changed the decision.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set isles_of_ember_side_19_resolved true
+        conversation
+            `The singer agrees to add the missing context and the council opens its minutes to the public.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed A Song Without a Name. Received 576 gold."

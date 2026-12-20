@@ -1,0 +1,38 @@
+mission "A Cargo of Winter Apples"
+    category "side"
+    name "A Cargo of Winter Apples"
+    description "A merchant has brought a cargo of apples that are spoiling before they can be sold."
+    source "Lanternfall"
+    destination "Dawn's Lantern"
+    reward 466
+    speaker offer "Harbour Factor Elowen"
+    speaker visit "Harbour Factor Elowen"
+    speaker complete "Harbour Factor Elowen"
+    offer_expression "not flag('isles_of_ember_side_14_resolved')"
+    on offer
+        conversation
+            `A merchant has brought a cargo of apples that are spoiling before they can be sold.`
+            `Arrange storage or distribution before the cargo becomes a total loss.`
+            choice
+                `I will take the time to hear everyone affected before deciding.`
+                    set isles_of_ember_side_14_approach careful
+                    accept
+                `I will act firmly where delay would leave people in danger.`
+                    set isles_of_ember_side_14_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Arrange storage or distribution before the cargo becomes a total loss.`
+        log "Accepted A Cargo of Winter Apples. A merchant has brought a cargo of apples that are spoiling before they can be sold."
+    on visit
+        conversation
+            `The merchant misjudged the voyage and cannot afford to give the apples away, while the nearby school has no fresh fruit.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set isles_of_ember_side_14_resolved true
+        conversation
+            `A shared sale and donation keeps the cargo useful and gives the school a supply for the week.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed A Cargo of Winter Apples. Received 466 gold."

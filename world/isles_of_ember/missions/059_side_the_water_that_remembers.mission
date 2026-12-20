@@ -1,0 +1,73 @@
+mission "The Water That Remembers"
+    category "side"
+    name "The Water That Remembers"
+    description "Hearthmere’s upper orchards are failing because a spring that fed three valleys has been diverted into the private cisterns of an abandoned quarry."
+    source "Hearthmere"
+    destination "The Sable Steps"
+    reward 390
+    speaker offer "Waterwright Talia Morren"
+    speaker accept "Waterwright Talia Morren"
+    speaker visit "Waterwright Talia Morren"
+    speaker complete "Waterwright Talia Morren"
+    offer_expression "not flag('isles_of_ember_side_spring_01_resolved')"
+    on offer
+        conversation
+            `Waterwright Talia Morren lays three jars on the council table. One holds clear spring water, one carries a skin of black mineral dust, and the third contains only a few drops gathered from the last working channel. The orchard families insist the spring has not failed; it has been taken.`
+            `The old channel begins above the Sable Steps, where a quarry was closed after a rockfall. The quarry owner’s descendants still collect a fee from anyone who repairs the upper sluice, though none can show a deed granting them the water itself.`
+            `Talia asks you to trace the channel before the next dry week. She has no wish to begin a feud with the quarry families, but the youngest trees will not survive another season of arguments.`
+            choice
+                `Take the council’s petition to the quarry families and ask for the old water deed.`
+                    set isles_of_ember_side_spring_01_method false
+                    accept
+                `Follow the watercourse first. A physical account may settle what a disputed deed cannot.`
+                    set isles_of_ember_side_spring_01_method true
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `The last clear water was measured at a stone basin above the quarry. Its level has fallen by a handspan in two months, yet the upper spring still runs beneath the rock. The loss is somewhere between the source and the orchard.`
+            `At the Sable Steps, seek the old sluice keeper, Oren Pell. He remembers the quarry before its collapse and kept the water measurements when the owners stopped paying him.`
+            branch isles_of_ember_side_spring_01_method_b
+                expression flag('isles_of_ember_side_spring_01_method')
+            label isles_of_ember_side_spring_01_method_a
+                `Talia seals the petition with the names of every orchard household. She says the families should be seen asking for what they need, rather than arriving as a crowd that can be dismissed as a threat.`
+                goto isles_of_ember_side_spring_01_method_end
+            label isles_of_ember_side_spring_01_method_b
+                `Talia gives you a survey chain and a jar for each change in the water. She asks you to record every diversion, including those that seem too small to matter.`
+            label isles_of_ember_side_spring_01_method_end
+    on visit
+        conversation
+            `Oren leads you through a narrow service passage to a chamber behind the quarry’s fallen face. The original channel is intact. A newer pipe has been laid through its lower wall, diverting the spring into two cisterns marked with the quarry family seal.`
+            `The pipe is not the whole answer. Oren shows you a second gate, fitted with a wheel that can release water to the orchards for a single night. Its key is held by the family steward, who claims the gate was installed to prevent a flood after the collapse.`
+            `Oren has copied the old measurements. The figures show that the quarry has taken more water each month than its stored cisterns could ever need. He asks whether you will confront the steward with the numbers or first open the channel and let the families see the water return.`
+            `The evidence is strong, but the orchard cannot wait for a formal hearing. What should happen first?`
+            choice
+                `Open the gate for one night, then present the full measurements to the council.`
+                    set isles_of_ember_side_spring_01_choice false
+                `Keep the gate closed until the steward answers publicly for the diversion.`
+                    set isles_of_ember_side_spring_01_choice true
+    on complete
+        set isles_of_ember_side_spring_01_resolved true
+        conversation
+            branch isles_of_ember_side_spring_01_outcome_b
+                expression flag('isles_of_ember_side_spring_01_choice')
+            label isles_of_ember_side_spring_01_outcome_a
+                `Oren turns the wheel while you stand watch. The channel fills slowly, then the first water reaches the lower orchard. The families send no celebratory crowd; they bring buckets and begin clearing the silt that has gathered over the old stone run.`
+                `The steward arrives with two guards, but the sight of the water moving through the original channel unsettles his claim that the spring had been abandoned. The council now has both the measurements and proof that the old system can still work.`
+                goto isles_of_ember_side_spring_01_outcome_end
+            label isles_of_ember_side_spring_01_outcome_b
+                `The steward is called before the council with the measurements laid out in his own ledger. He admits the cisterns were enlarged for a private glassworks that never opened, but refuses to call the diversion theft until the old deed is found.`
+                `The hearing is orderly and the record is secure. It is also slow. Talia returns to Hearthmere with a ration plan for the youngest trees and makes clear that a lawful answer which arrives after the roots die will still be a failure.`
+            label isles_of_ember_side_spring_01_outcome_end
+            `The council orders the upper channel measured by surveyors from two settlements and suspends the quarry fee until the deed can be examined. The orchard receives a temporary share of the spring, though the permanent arrangement remains unsettled.`
+            `Talia gives you one of the jars, now filled from the restored channel. She says water remembers every stone it has passed; people ought to keep records with the same patience.`
+            branch isles_of_ember_side_spring_01_relation_b
+                expression flag('isles_of_ember_side_spring_01_choice')
+            label isles_of_ember_side_spring_01_relation_a
+                adjust_relation "Free Harbours" 1
+                goto isles_of_ember_side_spring_01_relation_end
+            label isles_of_ember_side_spring_01_relation_b
+                adjust_relation "Cinder Throne" 1
+            label isles_of_ember_side_spring_01_relation_end
+        log "Completed The Water That Remembers. Received 390 gold."

@@ -1,0 +1,38 @@
+mission "The Unsent Orders"
+    category "side"
+    name "The Unsent Orders"
+    description "A retired officer has kept a packet of orders that would clear a dead sailor’s name."
+    source "Blackwake"
+    destination "Starfall Abbey"
+    reward 686
+    speaker offer "Harbour Factor Elowen"
+    speaker visit "Harbour Factor Elowen"
+    speaker complete "Harbour Factor Elowen"
+    offer_expression "not flag('isles_of_ember_side_24_resolved')"
+    on offer
+        conversation
+            `A retired officer has kept a packet of orders that would clear a dead sailor’s name.`
+            `Find the family and decide how to deliver a truth that may reopen an old wound.`
+            choice
+                `I will take the time to hear everyone affected before deciding.`
+                    set isles_of_ember_side_24_approach careful
+                    accept
+                `I will act firmly where delay would leave people in danger.`
+                    set isles_of_ember_side_24_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Find the family and decide how to deliver a truth that may reopen an old wound.`
+        log "Accepted The Unsent Orders. A retired officer has kept a packet of orders that would clear a dead sailor’s name."
+    on visit
+        conversation
+            `The orders prove the sailor refused an unlawful attack and was punished for it. His family has spent years believing he was a coward.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set isles_of_ember_side_24_resolved true
+        conversation
+            `The record is delivered with witnesses. The harbour agrees to correct the memorial and preserve the orders.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed The Unsent Orders. Received 686 gold."

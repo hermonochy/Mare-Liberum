@@ -1,0 +1,73 @@
+mission "The Star in the Inland Lake"
+    category "side"
+    name "The Star in the Inland Lake"
+    description "A mirror at Hollow Star reflects a constellation that should be below the horizon, and its pattern changes whenever the tide turns."
+    source "Hollow Star"
+    destination "Asterport"
+    reward 410
+    speaker offer "Chartmaker Leth Arven"
+    speaker accept "Chartmaker Leth Arven"
+    speaker visit "Chartmaker Leth Arven"
+    speaker complete "Chartmaker Leth Arven"
+    offer_expression "not flag('the_mirror_tide_side_mirror_01_resolved')"
+    on offer
+        conversation
+            `Chartmaker Leth Arven has brought a sketch made at the crater lake beside Hollow Star. Its surface reflects a constellation that is absent from the night sky, and the stars move when the sea tide turns, though the lake is separated from the coast by a ridge of stone.`
+            `The local keepers believe the reflection is a warning left by the first settlers. The Luminous Court calls it a navigational error and has ordered the mirror covered. Leth thinks the pattern is a map, but cannot read it without comparing the reflection to the old tide tables at Asterport.`
+            `He asks you to carry the sketch to the tide clock and find out whether the lake responds to the sea or to some deeper motion beneath the islands. He will not ask the keepers to uncover the mirror again until there is a reason to do so.`
+            choice
+                `Ask the tide court to compare the sketch with its official star tables.`
+                    set the_mirror_tide_side_mirror_01_method false
+                    accept
+                `Find an independent navigator to compare the pattern with older charts.`
+                    set the_mirror_tide_side_mirror_01_method true
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `The sketch records nine points of light and a curved line beneath them. The curve matches no known reef, but its angle changes by the same amount each time the tide clock advances one mark.`
+            `At Asterport, ask Tide Reader Maelis Orr to compare the drawing with the clock’s earliest calibration. She once found an error in the official star tables and may know which records were removed after the correction.`
+            branch the_mirror_tide_side_mirror_01_method_b
+                expression flag('the_mirror_tide_side_mirror_01_method')
+            label the_mirror_tide_side_mirror_01_method_a
+                `Leth signs the sketch and accepts that the Court may claim the discovery. He wants a reliable comparison before the lake is disturbed by another inspection.`
+                goto the_mirror_tide_side_mirror_01_method_end
+            label the_mirror_tide_side_mirror_01_method_b
+                `Leth gives you a copy without the keeper’s seal. He says the oldest charts were made before the Court standardised the tide clock and may preserve a different account of the stars.`
+            label the_mirror_tide_side_mirror_01_method_end
+    on visit
+        conversation
+            `Maelis finds the pattern in a set of discarded calibration sheets. The reflected stars correspond to a constellation used by the first navigators, but the curved line is a depth contour rather than a coast. The lake is reflecting a map of the seabed beneath the Mirror Sea.`
+            `The pattern shifts because the water pressure changes with the tide. Maelis believes the lake rests above a hollow chamber connected to the outer sea by a narrow fissure. The Court’s official charts omit the contour because the first surveyors thought it was an impossible depth.`
+            `Leth asks whether the original calibration sheets should be returned to the Court or copied for the Hollow Star keepers. The Court may protect the discovery, but it has already ordered the mirror covered.`
+            `Who should keep the first complete reading of the inland mirror?`
+            choice
+                `Give the original sheets to the Hollow Star keepers and let them decide when the mirror is uncovered.`
+                    set the_mirror_tide_side_mirror_01_choice false
+                `Return the sheets to the Court archive with a public copy of the seabed contour.`
+                    set the_mirror_tide_side_mirror_01_choice true
+    on complete
+        set the_mirror_tide_side_mirror_01_resolved true
+        conversation
+            branch the_mirror_tide_side_mirror_01_outcome_b
+                expression flag('the_mirror_tide_side_mirror_01_choice')
+            label the_mirror_tide_side_mirror_01_outcome_a
+                `Maelis copies the readings for the keepers and marks the Court’s original sheets as borrowed rather than surrendered. Hollow Star agrees to reopen the mirror under a schedule witnessed by pilots from two ports.`
+                `The discovery remains close to the place where it was made. The Court complains that the record is incomplete, but the keepers can now compare the reflection with the sea without waiting for permission from Asterport.`
+                goto the_mirror_tide_side_mirror_01_outcome_end
+            label the_mirror_tide_side_mirror_01_outcome_b
+                `The Court receives the original calibration sheets and adds the contour to a restricted chart series. A public copy shows the depth change without revealing the exact location of the lake’s fissure.`
+                `The seabed anomaly is recognised by the official survey, but the mirror remains under Court supervision. Leth accepts the copy as a beginning, though he worries that a discovery can be made safe by being made difficult to reach.`
+            label the_mirror_tide_side_mirror_01_outcome_end
+            `Maelis identifies a second set of reflected points near Last Meridian. The pattern suggests that the lake is not unique; it is one of several inland surfaces that can show the same submerged contour.`
+            `Leth asks you to meet him at Hollow Star when the next long tide begins. The mirror has offered a map, but not yet an explanation of why the sea beneath the islands seems to have more than one horizon.`
+            branch the_mirror_tide_side_mirror_01_relation_b
+                expression flag('the_mirror_tide_side_mirror_01_choice')
+            label the_mirror_tide_side_mirror_01_relation_a
+                adjust_relation "Concord of Isles" 1
+                goto the_mirror_tide_side_mirror_01_relation_end
+            label the_mirror_tide_side_mirror_01_relation_b
+                adjust_relation "Luminous Court" 1
+            label the_mirror_tide_side_mirror_01_relation_end
+        log "Completed The Star in the Inland Lake. Received 410 gold."

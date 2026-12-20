@@ -1,4 +1,4 @@
-from .world_data import SHIP_CLASS_GROUPS, SHIP_QUALITY_CONFIG
+from .world_data import SHIP_CLASS_GROUPS, SHIP_QUALITY_CONFIG, FACTION_SETTINGS
 from .ships import SHIP_CLASSES
 from .outfit_catalogue import outfit_option
 
@@ -59,7 +59,8 @@ def ship_hull_quality(quality):
     return normalise_ship_quality(quality)["hull"]
 
 
-def roll_npc_cannon_type(rng, ship_type, faction="pirate"):
+def roll_npc_cannon_type(rng, ship_type, faction=None):
+    faction = FACTION_SETTINGS["PIRATE_FACTION"] if faction is None else faction
     small_hulls = set(SHIP_CLASS_GROUPS["small_hulls"])
     groups = SHIP_QUALITY_CONFIG["QUALITY_FACTION_GROUPS"]
     loadouts = SHIP_QUALITY_CONFIG["QUALITY_CANNON_LOADOUTS"]

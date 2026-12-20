@@ -1,0 +1,38 @@
+mission "The Lantern Tax"
+    category "side"
+    name "The Lantern Tax"
+    description "A local official has imposed a fee on every household that keeps a light burning after dusk."
+    source "Blackwake"
+    destination "Starfall Abbey"
+    reward 422
+    speaker offer "Harbour Factor Elowen"
+    speaker visit "Harbour Factor Elowen"
+    speaker complete "Harbour Factor Elowen"
+    offer_expression "not flag('isles_of_ember_side_12_resolved')"
+    on offer
+        conversation
+            `A local official has imposed a fee on every household that keeps a light burning after dusk.`
+            `Investigate the order and decide whether it is a safety measure or a means of raising private revenue.`
+            choice
+                `I will take the time to hear everyone affected before deciding.`
+                    set isles_of_ember_side_12_approach careful
+                    accept
+                `I will act firmly where delay would leave people in danger.`
+                    set isles_of_ember_side_12_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Investigate the order and decide whether it is a safety measure or a means of raising private revenue.`
+        log "Accepted The Lantern Tax. A local official has imposed a fee on every household that keeps a light burning after dusk."
+    on visit
+        conversation
+            `The fee was intended to fund beacon repairs, but the receipts do not match the work completed.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set isles_of_ember_side_12_resolved true
+        conversation
+            `The levy is suspended until the accounts are public, and the beacon receives a voluntary crew-funded repair.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed The Lantern Tax. Received 422 gold."

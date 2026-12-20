@@ -1,0 +1,73 @@
+mission "A Common Measure"
+    category "side"
+    name "A Common Measure"
+    description "With the old spring grant recovered, the valley settlements must agree how to share water through the next ash season without repeating the quarry dispute."
+    source "Glasshaven"
+    destination "Hearthmere"
+    reward 490
+    speaker offer "Waterwright Talia Morren"
+    speaker accept "Waterwright Talia Morren"
+    speaker visit "Waterwright Talia Morren"
+    speaker complete "Waterwright Talia Morren"
+    offer_expression "not flag('isles_of_ember_side_spring_03_resolved') and flag('isles_of_ember_side_spring_02_resolved')"
+    on offer
+        conversation
+            `Talia Morren has brought representatives from Hearthmere, the Sable Steps and the quarry workers to a meeting beside the restored channel. The deed gives the valleys a common right, but it does not say how to divide a spring when ashfall blocks the upper run or when one settlement’s crops need more than another’s.`
+            `The quarry families ask for the seasonal reserve named in the deed. The orchard households want measured shares and public gates. The workers argue that a reserve which exists only on paper will be taken first whenever the cisterns run low.`
+            `Talia asks you to chair the first measure. She has prepared a plan, but refuses to impose it without hearing what each settlement can reasonably maintain. A rule that cannot be kept by the people who use it will fail before the next dry season.`
+            choice
+                `Begin with equal household shares and let the settlements negotiate the reserve.`
+                    set isles_of_ember_side_spring_03_method false
+                    accept
+                `Begin with a seasonal reserve for workers and crops, then measure what remains.`
+                    set isles_of_ember_side_spring_03_method true
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `At Hearthmere, the channel has been cleared and the first new orchard beds are being watered. The people have come to the meeting with their own containers, each marked with a household name.`
+            `Speak with the quarry representative, the orchard keeper and the millwright before the measure is fixed. They disagree about the amount each settlement needs, but all have brought records of what they used during the last dry season.`
+            branch isles_of_ember_side_spring_03_method_b
+                expression flag('isles_of_ember_side_spring_03_method')
+            label isles_of_ember_side_spring_03_method_a
+                `Talia puts a household measure on the table. The plan is simple enough for every keeper to check, though it may not reflect the different needs of orchard, quarry and workshop.`
+                goto isles_of_ember_side_spring_03_method_end
+            label isles_of_ember_side_spring_03_method_b
+                `Talia opens with the deed’s ash-season allowance. She says the reserve must be visible and accounted for, or it will become another private cistern under a respectable name.`
+            label isles_of_ember_side_spring_03_method_end
+    on visit
+        conversation
+            `The records reveal that no settlement took the same amount in either of the last two years. The orchard used more during the first ashfall; the quarry used more when its pumps were needed to clear the lower galleries; Glasshaven’s workshops drew heavily from the channel while its glass furnaces were working.`
+            `A fixed share would be easy to explain and easy to break. A seasonal measure would adapt to need, but would give the waterwright considerable power to decide which need matters most. Talia asks you to choose the principle that should govern the first year, not to pretend it will settle every future dispute.`
+            `The three representatives agree that every gate should carry a public tally and that no single steward may change a measure alone. The remaining question is whether the shares themselves should be equal or adjusted by declared seasonal use.`
+            `Which rule should govern the first year of the common spring?`
+            choice
+                `Set equal household shares, reviewed in public after each season.`
+                    set isles_of_ember_side_spring_03_choice false
+                `Set seasonal shares against recorded need, with the reserve protected by the deed.`
+                    set isles_of_ember_side_spring_03_choice true
+    on complete
+        set isles_of_ember_side_spring_03_resolved true
+        conversation
+            branch isles_of_ember_side_spring_03_outcome_b
+                expression flag('isles_of_ember_side_spring_03_choice')
+            label isles_of_ember_side_spring_03_outcome_a
+                `The measure is cut into a brass plate and fixed beside the upper gate. Each household receives an equal allowance, and any change must be entered at the public tally. The quarry workers accept the rule after the reserve is counted separately rather than hidden inside the household shares.`
+                `The arrangement is plain and easy to audit. Some orchard families will need to trade shares during a dry week, but they can do so openly rather than bargaining with a private steward.`
+                goto isles_of_ember_side_spring_03_outcome_end
+            label isles_of_ember_side_spring_03_outcome_b
+                `The representatives establish a seasonal board with one keeper from each settlement. Their records determine the shares, while the reserve is locked to the allowance named in the deed and cannot be diverted without all three signatures.`
+                `The system requires more work and more trust. It also recognises that the valley does not use water in the same way every year, and gives the quarry workers a written place in the agreement.`
+            label isles_of_ember_side_spring_03_outcome_end
+            `The first common measure is entered in the water court book. A small dispute over the height of the lower gate is settled before the meeting ends, and the representatives leave with copies rather than promises.`
+            `Talia watches the water pass the orchard stones. She says the spring has not become endless, nor have the settlements become friends. But the channel is open, the measure can be checked, and the next argument will have to begin with the truth.`
+            branch isles_of_ember_side_spring_03_relation_b
+                expression flag('isles_of_ember_side_spring_03_choice')
+            label isles_of_ember_side_spring_03_relation_a
+                adjust_relation "Free Harbours" 2
+                goto isles_of_ember_side_spring_03_relation_end
+            label isles_of_ember_side_spring_03_relation_b
+                adjust_relation "Cinder Throne" 1
+            label isles_of_ember_side_spring_03_relation_end
+        log "Completed A Common Measure. Received 490 gold."

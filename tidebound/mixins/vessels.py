@@ -520,8 +520,9 @@ class VesselsMixin:
                 ship_type=ship_type,
                 gun_count=min(10, max_broadside_guns(ship_type)),
                 reload_seconds=float(stats["reload"]),
-                cannon_type=roll_npc_cannon_type(self.rng, ship_type, "pirate"),
+                cannon_type=roll_npc_cannon_type(self.rng, ship_type, FACTION_SETTINGS["PIRATE_FACTION"]),
                 quality=quality,
+                faction=FACTION_SETTINGS["PIRATE_FACTION"],
             )
             new_pirate.player_attitude = self.npc_relation_label(new_pirate).lower()
             self.pirates.append(new_pirate)
@@ -705,7 +706,7 @@ class VesselsMixin:
             target = None
             target_x = target_y = None
             owner = "port"
-            if port.faction != "Pirate Brotherhood":
+            if port.faction != FACTION_SETTINGS["PIRATE_FACTION"]:
                 nearby = spatial_query(port.x, port.y, gun_range) if spatial_query is not None else None
                 order_map = (getattr(self, "_npc_spatial_index_orders", {}).get("pirate", {})
                              if nearby is not None else {})

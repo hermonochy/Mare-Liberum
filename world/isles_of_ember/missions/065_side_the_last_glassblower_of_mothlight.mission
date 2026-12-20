@@ -1,0 +1,73 @@
+mission "The Last Glassblower of Mothlight"
+    category "side"
+    name "The Last Glassblower of Mothlight"
+    description "A master glassblower refuses to light her furnace after a new lens begins showing a second coastline beyond the eastern reefs."
+    source "Mothlight"
+    destination "Glasshaven"
+    reward 360
+    speaker offer "Glassblower Ysra Pell"
+    speaker accept "Glassblower Ysra Pell"
+    speaker visit "Glassblower Ysra Pell"
+    speaker complete "Glassblower Ysra Pell"
+    offer_expression "not flag('isles_of_ember_side_mothlight_glass_resolved')"
+    on offer
+        conversation
+            `Ysra Pell has shut her furnace and covered its windows. The last lens she made shows a coastline beyond the eastern reefs, though every chart places open water there. Her apprentices think she has finally succumbed to the fumes; Ysra says the image is not a reflection and refuses to make another lens until someone has examined the glass.`
+            `The lens was ordered by a surveyor who paid in old silver and asked that the workshop keep no record of the commission. He returned once, saw the coastline, and left without taking the instrument. Since then, two apprentices have dreamed of hearing gulls from a shore they have never visited.`
+            `Ysra asks you to carry the lens to Glasshaven, where the guild keeps the old furnace standards. She does not want the glass destroyed simply because it shows something the charts do not contain.`
+            choice
+                `Carry it openly to the guild and ask for an independent examination.`
+                    set isles_of_ember_side_mothlight_glass_method false
+                    accept
+                `Show it to a retired surveyor before the guild can claim it.`
+                    set isles_of_ember_side_mothlight_glass_method true
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `The glass is heavier than its frame suggests, and the coastline remains visible even when the lens is turned away from the eastern reefs. Ysra believes the image is held within the glass rather than reflected from a distant object.`
+            `At Glasshaven, ask Master Lenswright Orrel to compare it with the guild’s earliest sea-glass samples. He is the only living craftsperson who still knows how the old survey lenses were annealed.`
+            branch isles_of_ember_side_mothlight_glass_method_b
+                expression flag('isles_of_ember_side_mothlight_glass_method')
+            label isles_of_ember_side_mothlight_glass_method_a
+                `Ysra wraps the lens in her own maker’s cloth and signs the work order. She would rather face questions about her craft than let a stranger decide what the glass is allowed to show.`
+                goto isles_of_ember_side_mothlight_glass_method_end
+            label isles_of_ember_side_mothlight_glass_method_b
+                `Ysra gives you the name of a surveyor who left the guild after refusing to alter a coastal chart. She asks that the lens remain in your custody until its image can be explained.`
+            label isles_of_ember_side_mothlight_glass_method_end
+    on visit
+        conversation
+            `Orrel finds a thin seam inside the lens, like a line of trapped water. When the instrument is warmed gently, the second coastline fades and a pattern of black stones appears beneath it. He believes the lens was made with sand from a beach that no longer exists.`
+            `The guild records say a survey expedition vanished beyond the eastern reefs a century ago. Its glassblower returned alone and claimed the shore had moved while the party slept. The guild removed the account from its charts, but kept one lens sealed in a cabinet.`
+            `Orrel offers to melt Ysra’s lens and compare its sand with the sealed sample. Ysra’s craft would be lost, but the material might establish whether the image is a memory of a vanished shore or a view of a place that is still there.`
+            `Should the lens be sacrificed to establish its origin, or preserved as a unique instrument?`
+            choice
+                `Melt a small portion and compare the glass. The truth is worth a controlled loss.`
+                    set isles_of_ember_side_mothlight_glass_choice false
+                `Preserve the lens intact and record the image as an unresolved phenomenon.`
+                    set isles_of_ember_side_mothlight_glass_choice true
+    on complete
+        set isles_of_ember_side_mothlight_glass_resolved true
+        conversation
+            branch isles_of_ember_side_mothlight_glass_outcome_b
+                expression flag('isles_of_ember_side_mothlight_glass_choice')
+            label isles_of_ember_side_mothlight_glass_outcome_a
+                `Orrel removes a shaving from the lens edge and melts it beside the sealed sample. The two glasses flow together without separating. The image clears for a moment: the black stones are a breakwater, and a line of lights stands behind it.`
+                `Ysra is angry at the damage but accepts the result. Her lens was made from the same sand as the expedition sample, which means the vanished shore may have been part of the chain rather than a trick of light.`
+                goto isles_of_ember_side_mothlight_glass_outcome_end
+            label isles_of_ember_side_mothlight_glass_outcome_b
+                `The guild records the lens under Ysra’s name and refuses to classify it as a false instrument. Orrel builds a padded case that keeps the glass from heat and vibration; the coastline remains visible, though no second viewing reveals the lights behind the breakwater.`
+                `Ysra reopens the furnace for ordinary work but will not take commissions for survey lenses. She says an unanswered question can still be handled carefully, and that a craftsperson should know when not to force an answer.`
+            label isles_of_ember_side_mothlight_glass_outcome_end
+            `The guild places the old expedition record beside the lens entry and allows Ysra to retain the instrument. No new chart is issued, but the eastern survey is marked as incomplete rather than empty.`
+            `Ysra thanks you by making a small blue bead from the glass left on her workbench. It holds no coastline, only a pale line that shifts when turned towards the sea.`
+            branch isles_of_ember_side_mothlight_glass_relation_b
+                expression flag('isles_of_ember_side_mothlight_glass_choice')
+            label isles_of_ember_side_mothlight_glass_relation_a
+                adjust_relation "Free Harbours" 1
+                goto isles_of_ember_side_mothlight_glass_relation_end
+            label isles_of_ember_side_mothlight_glass_relation_b
+                adjust_relation "Cinder Throne" 1
+            label isles_of_ember_side_mothlight_glass_relation_end
+        log "Completed The Last Glassblower of Mothlight. Received 360 gold."

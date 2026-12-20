@@ -1,0 +1,38 @@
+mission "A Compact of Many Harbours"
+    category "main"
+    name "A Compact of Many Harbours"
+    description "The factions must decide how the Ember Crown and the chain’s shared defences will be governed."
+    source "Vesper Quay"
+    destination "Glasshaven"
+    reward 1295
+    speaker offer "Captain Maelin Vey"
+    speaker visit "Captain Maelin Vey"
+    speaker complete "Captain Maelin Vey"
+    offer_expression "not flag('isles_of_ember_26_resolved') and flag('isles_of_ember_25_resolved')"
+    on offer
+        conversation
+            `The factions must decide how the Ember Crown and the chain’s shared defences will be governed.`
+            `Chair the final negotiations and ensure that the settlement protects small harbours as well as powerful ports.`
+            choice
+                `I will protect the people first, even if the inquiry takes longer.`
+                    set isles_of_ember_26_approach careful
+                    accept
+                `I will press for the truth now, before the conspirators can move again.`
+                    set isles_of_ember_26_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Chair the final negotiations and ensure that the settlement protects small harbours as well as powerful ports.`
+        log "Accepted A Compact of Many Harbours. The factions must decide how the Ember Crown and the chain’s shared defences will be governed."
+    on visit
+        conversation
+            `The delegates accept that no single faction can own the sea gates. They ask you to record the terms and witness the transfer of the keys.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set isles_of_ember_26_resolved true
+        conversation
+            `The compact is renewed with shared custody, public accounts and a right of appeal for every harbour. The Regent faces a hearing, while the islands begin the slower work of rebuilding trust.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed A Compact of Many Harbours. Received 1295 gold."

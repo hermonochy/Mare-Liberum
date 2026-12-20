@@ -1,0 +1,37 @@
+mission "A Berth in the Ember Chain"
+    category "intro"
+    name "A Berth in the Ember Chain"
+    description "Meet the harbourmaster at Ashen Crown, learn the local port customs and decide whether to sail with Pilot Tovin Rell."
+    source "Ashen Crown"
+    reward 0
+    speaker "Harbourmaster Edda Marr"
+    speaker offer "Harbourmaster Edda Marr"
+    speaker accept "Harbourmaster Edda Marr"
+    speaker complete "Harbourmaster Edda Marr"
+    on offer
+        conversation
+            `The harbourmaster's office stands above the black-stone quay, where the morning tide has left a thin line of pumice against the steps. Edda Marr is checking three ledgers at once. One records grain stores, another the duty paid by passing ships, and the third lists which beacon keepers have acknowledged last night's signal. She closes the first two when you enter, but leaves the third open.`
+            `"A new captain, with a sound hull and no friends in the council," she says. "That is not an accusation. It is simply the position from which most people begin here. The Ember Chain has three powers that call themselves guardians of the same water: the Cinder Throne, the Free Harbours and the Ashen Compact. They agree on the charts and argue over everything written beside them."`
+            `Edda explains that the warning beacons are maintained jointly. A light shown in the wrong order can close a passage, strand a grain convoy or be mistaken for a declaration of war. The harbours have survived eruptions, ash seasons and private feuds by keeping their records in common. Lately, those records have not been as reliable as the people who depend on them.`
+            `A lean pilot waits by the outer door. Edda introduces him as Tovin Rell, a harbour pilot who has spent more time at sea than in any council chamber. He offers to show you the essentials during a short passage, provided you are willing to listen before you decide that every old custom is foolish.`
+            choice
+                `I will take the passage. A captain should learn the waters before judging the people who keep them.`
+                    accept
+                `I would rather sail alone. Mark the introduction complete and let me make my own mistakes.`
+                    set tutorial_complete true
+                    decline
+                `I need a little time. I will return when I am ready to leave the harbour.`
+                    defer
+    on accept
+        conversation
+            `Edda gives you a small harbour book. It lists the services available at each port, but she warns that it is a guide rather than a promise. A prosperous harbour may have a shipyard and a full market; a smaller anchorage may offer little beyond fresh water and a safe berth. The service marks on your map are more dependable than rumours brought in by passing crews.`
+            `While you are in port, E opens the port overview. Q calls the harbour office. L casts off when you are ready to sail. The journal records instructions and discoveries, and the world chart shows the islands, known passages and port services. There is no need to memorise everything at once; Tovin will explain the sea as you meet it.`
+            `Tovin takes the harbour book and checks the seal. "Keep this dry. It has saved more than one captain from sailing to a port that cannot repair a mast or sell a barrel of provisions. We shall begin with the canvas. The rest can wait until the ship is moving."`
+        set ember_intro_harbour_ready true
+        log "Edda Marr has introduced you to the three powers of the Ember Chain and given you a guide to its harbour services. Pilot Tovin Rell is ready to teach you the first lessons at sea."
+    on complete
+        conversation
+            `Edda records your name in the harbour ledger and signs the pilot's book. "You are not bound to the council by taking his advice," she says. "Only to the ordinary duty of a captain: know where you are, know what you have promised, and do not let a signal be mistaken for something it is not."`
+            `Tovin waits beside your gangplank. The Wayfarer is provisioned and the berth is clear. Beyond the breakwater, the open water is streaked with ash from the high slopes. He asks you to cast off when you are ready.`
+        log "Completed A Berth in the Ember Chain. The harbour introduction has begun."
+    complete_expression "flag('ember_intro_harbour_ready')"

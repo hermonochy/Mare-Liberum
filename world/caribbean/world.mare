@@ -2302,7 +2302,9 @@
         22,
         86,
         112
-      ]
+      ],
+      "WORLD_NAME": "The Caribbean",
+      "IS_DEFAULT_WORLD": true
     },
     "PORT_TEXT_TEMPLATES": {
       "GREETING": "The harbour office at {port} smells of tar, salt, and damp ledgers. A clerk looks up as you enter.",

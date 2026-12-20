@@ -1,0 +1,3136 @@
+{
+  "format": "MARE_ARCHIPELAGO",
+  "version": 1,
+  "coordinates": "design",
+  "objects": {
+    "REGIONAL_PORT_DATA": [
+      [
+        "Ashen Crown",
+        2200,
+        2200,
+        "The Ember Chain",
+        "A black-stone harbour beneath a sleeping volcano, where glassmakers and pilots share the same cautious respect for the mountain."
+      ],
+      [
+        "Vesper Quay",
+        5200,
+        1800,
+        "The Ember Chain",
+        "A lantern-lit port of astronomers, navigators and merchants who trade in maps of waters that appear only under certain moons."
+      ],
+      [
+        "Mothlight",
+        8500,
+        2400,
+        "The Ember Chain",
+        "A fishing town built around a grove of pale trees whose leaves shine faintly after sunset."
+      ],
+      [
+        "Cinderwatch",
+        12200,
+        1800,
+        "The Ember Chain",
+        "A fortified harbour guarding the narrow passage between the volcanic islands and the open sea."
+      ],
+      [
+        "Glasshaven",
+        15800,
+        3300,
+        "The Sable Reach",
+        "A prosperous town of black glass roofs and bright workshops, famous for lenses that reveal distant lights."
+      ],
+      [
+        "The Sable Steps",
+        2500,
+        5600,
+        "The Sable Reach",
+        "A steep settlement of stairways and rope lifts, where miners bring obsidian down from the high interior."
+      ],
+      [
+        "Lanternfall",
+        5900,
+        5400,
+        "The Sable Reach",
+        "A quiet harbour whose old lighthouse burns with a blue flame that no keeper admits to tending."
+      ],
+      [
+        "Hearthmere",
+        9800,
+        6000,
+        "The Sable Reach",
+        "A broad, sheltered bay of farms, smokehouses and communal storehouses built to survive long ash seasons."
+      ],
+      [
+        "Blackwake",
+        14000,
+        6200,
+        "The Sable Reach",
+        "A hard-used anchorage where salvage crews, privateers and exiles bargain beneath a weathered bell tower."
+      ],
+      [
+        "Starfall Abbey",
+        3400,
+        9300,
+        "The Far Cinders",
+        "A monastery and chart house standing on a cliff above a field of old shipwrecks."
+      ],
+      [
+        "Embercross",
+        8200,
+        9800,
+        "The Far Cinders",
+        "A busy crossroads port where caravels exchange cargo with island traders and the mountain roads."
+      ],
+      [
+        "Dawn's Lantern",
+        14300,
+        10200,
+        "The Far Cinders",
+        "The easternmost harbour, built around a beacon said to have guided the first settlers through a sea of falling stars."
+      ]
+    ],
+    "REGIONAL_PORT_FACTIONS": {
+      "Ashen Crown": "Cinder Throne",
+      "Vesper Quay": "Free Harbours",
+      "Mothlight": "Free Harbours",
+      "Cinderwatch": "Cinder Throne",
+      "Glasshaven": "Free Harbours",
+      "The Sable Steps": "Cinder Throne",
+      "Lanternfall": "Free Harbours",
+      "Hearthmere": "Free Harbours",
+      "Blackwake": "Ashen Compact",
+      "Starfall Abbey": "Cinder Throne",
+      "Embercross": "Free Harbours",
+      "Dawn's Lantern": "Ashen Compact"
+    },
+    "MULTI_PORT_ISLAND_GROUPS": [],
+    "FACTION_PORT_DATA": [],
+    "SCATTERED_CAY_ANCHORS": [],
+    "BASE_LAND_POLYGONS": [],
+    "STARTING_PORT_DATA": [],
+    "STARTING_TREASURE_DATA": [],
+    "REEF_ANCHORS": [],
+    "SHIPWRECK_DATA": [],
+    "REEF_TARGET_COUNT": 9,
+    "REEF_SIZE_PROFILES": [
+      [
+        58.0,
+        92.0,
+        26.0,
+        48.0
+      ],
+      [
+        205.0,
+        285.0,
+        92.0,
+        142.0
+      ],
+      [
+        118.0,
+        178.0,
+        52.0,
+        88.0
+      ],
+      [
+        68.0,
+        105.0,
+        30.0,
+        54.0
+      ],
+      [
+        220.0,
+        305.0,
+        100.0,
+        155.0
+      ],
+      [
+        125.0,
+        188.0,
+        56.0,
+        94.0
+      ],
+      [
+        52.0,
+        84.0,
+        24.0,
+        44.0
+      ],
+      [
+        195.0,
+        270.0,
+        88.0,
+        132.0
+      ],
+      [
+        112.0,
+        165.0,
+        48.0,
+        82.0
+      ]
+    ],
+    "REEF_NAMES": [
+      "Ashen Teeth",
+      "The Cinder Shelf",
+      "Mothlight Shoal",
+      "The Glass Knuckles",
+      "Bellfounder Reef",
+      "The Sable Ledge",
+      "Lanternfall Bank",
+      "The Blackwater Crown",
+      "The Ember Needles",
+      "Hearthmere Spit",
+      "The Fallen Beacon",
+      "Starfall Teeth",
+      "The Obsidian Garden",
+      "Crownfire Shoal",
+      "The Warden’s Table",
+      "The Pale Furnace",
+      "The Red Crater",
+      "The Broken Anvil",
+      "The Last Smoke",
+      "Dawnfire Bank"
+    ],
+    "SHIP_CLASS_ORDER": [
+      "Launch",
+      "Cutter",
+      "Sloop",
+      "Gunboat",
+      "Yawl",
+      "Xebec",
+      "Schooner",
+      "Windrunner",
+      "Brigantine",
+      "Brig",
+      "Barque",
+      "Corvette",
+      "Merchantman",
+      "Fluyt",
+      "Carrack",
+      "Galleon",
+      "East Indiaman",
+      "Frigate",
+      "Arsenal Ship",
+      "Razee",
+      "Ship of the Line",
+      "Leviathan",
+      "Driftwood Sloop",
+      "Patchwork Brig",
+      "Corsair",
+      "Boarding Brig",
+      "Black Frigate",
+      "Reaver",
+      "Reef Skimmer",
+      "Treasure Carrier",
+      "Dreadnought",
+      "Dispatch Schooner",
+      "Galliot",
+      "Galley",
+      "Wreckers Barge",
+      "Privateer Snow"
+    ],
+    "SHIP_NAME_PREFIXES": [
+      "Amber",
+      "Ashen",
+      "Azure",
+      "Battered",
+      "Black",
+      "Blue",
+      "Bold",
+      "Brave",
+      "Bright",
+      "Broken",
+      "Burning",
+      "Calm",
+      "Carmine",
+      "Clever",
+      "Copper",
+      "Coral",
+      "Crimson",
+      "Crooked",
+      "Dancing",
+      "Daring",
+      "Dawn",
+      "Deep",
+      "Distant",
+      "Drifting",
+      "Dusky",
+      "Emerald",
+      "Endless",
+      "Faithful",
+      "Fallen",
+      "Faraway",
+      "Fearless",
+      "Fierce",
+      "Firelit",
+      "First",
+      "Flying",
+      "Forgotten",
+      "Fortunate",
+      "Free",
+      "Golden",
+      "Graceful",
+      "Grave",
+      "Grey",
+      "Hidden",
+      "Hollow",
+      "Indigo",
+      "Ivory",
+      "Jade",
+      "Jolly",
+      "Last",
+      "Laughing",
+      "Lucky",
+      "Merry",
+      "Midnight",
+      "Misty",
+      "Noble",
+      "Northern",
+      "Old",
+      "Patient",
+      "Pale",
+      "Proud",
+      "Quiet",
+      "Ragged",
+      "Raven",
+      "Red",
+      "Restless",
+      "Rising",
+      "Royal",
+      "Ruby",
+      "Sacred",
+      "Sable",
+      "Salty",
+      "Scarlet",
+      "Secret",
+      "Shining",
+      "Silent",
+      "Silver",
+      "Solitary",
+      "Southern",
+      "Sovereign",
+      "Starlit",
+      "Steady",
+      "Stormy",
+      "Swift",
+      "Tall",
+      "Tattered",
+      "Tempest",
+      "Thrifty",
+      "Wandering",
+      "Warm",
+      "Wayward",
+      "Western",
+      "White",
+      "Wild",
+      "Windward",
+      "Worthy",
+      "Yellow",
+      "Zealous",
+      "Starless",
+      "Moonlit",
+      "Sea-worn"
+    ],
+    "SHIP_NAME_SUFFIXES": [
+      "Arrow",
+      "Asp",
+      "Badger",
+      "Banshee",
+      "Bastion",
+      "Beacon",
+      "Belle",
+      "Bess",
+      "Blade",
+      "Blessing",
+      "Blossom",
+      "Bonny",
+      "Bounty",
+      "Breeze",
+      "Caper",
+      "Caravel",
+      "Carib",
+      "Charm",
+      "Chaser",
+      "Corsair",
+      "Crescent",
+      "Crown",
+      "Dancer",
+      "Dart",
+      "Dawn",
+      "Defiant",
+      "Dolphin",
+      "Dove",
+      "Dragon",
+      "Dream",
+      "Eagle",
+      "Eclipse",
+      "Endeavour",
+      "Falcon",
+      "Felicity",
+      "Fidelity",
+      "Firefly",
+      "Fortune",
+      "Fox",
+      "Freedom",
+      "Gannet",
+      "Gale",
+      "Galleon",
+      "Gambit",
+      "Glory",
+      "Goddess",
+      "Goliath",
+      "Grace",
+      "Gull",
+      "Hawk",
+      "Herald",
+      "Hope",
+      "Horizon",
+      "Hound",
+      "Ibis",
+      "Indigo",
+      "Jasmine",
+      "Jester",
+      "Kestrel",
+      "Kingfisher",
+      "Kite",
+      "Liberty",
+      "Lily",
+      "Lion",
+      "Lively",
+      "Loyalty",
+      "Maid",
+      "Mariner",
+      "Marlin",
+      "Mermaid",
+      "Meridian",
+      "Minstrel",
+      "Mockingbird",
+      "Mongoose",
+      "Morrow",
+      "Nightingale",
+      "Nomad",
+      "Osprey",
+      "Owl",
+      "Pelican",
+      "Petrel",
+      "Phoenix",
+      "Pioneer",
+      "Plover",
+      "Privateer",
+      "Providence",
+      "Ranger",
+      "Raven",
+      "Reckoning",
+      "Revenge",
+      "Riddle",
+      "Rover",
+      "Sable",
+      "Sailor",
+      "Sally",
+      "Salvation",
+      "Seahorse",
+      "Seeker",
+      "Sentinel",
+      "Serpent",
+      "Shamrock",
+      "Shepherd",
+      "Skylark",
+      "Solace",
+      "Sparrow",
+      "Spectre",
+      "Spirit",
+      "Star",
+      "Stingray",
+      "Swallow",
+      "Tempest",
+      "Thistle",
+      "Thunder",
+      "Trident",
+      "Triumph",
+      "Turtle",
+      "Vagabond",
+      "Valour",
+      "Venture",
+      "Vigilant",
+      "Viper",
+      "Vixen",
+      "Wanderer",
+      "Warrior",
+      "Wave",
+      "Wren",
+      "Zephyr",
+      "Widow",
+      "Whisper"
+    ],
+    "SHIP_LIVERIES": [
+      [
+        "Weathered Pirate",
+        [
+          98,
+          47,
+          31
+        ],
+        [
+          205,
+          155,
+          89
+        ],
+        [
+          227,
+          215,
+          177
+        ]
+      ],
+      [
+        "Royal Blue",
+        [
+          38,
+          66,
+          91
+        ],
+        [
+          190,
+          163,
+          104
+        ],
+        [
+          222,
+          225,
+          211
+        ]
+      ],
+      [
+        "Emerald Corsair",
+        [
+          39,
+          83,
+          59
+        ],
+        [
+          197,
+          157,
+          81
+        ],
+        [
+          227,
+          219,
+          180
+        ]
+      ],
+      [
+        "Blood Red",
+        [
+          104,
+          35,
+          34
+        ],
+        [
+          204,
+          155,
+          90
+        ],
+        [
+          231,
+          210,
+          184
+        ]
+      ],
+      [
+        "Ivory & Gold",
+        [
+          130,
+          105,
+          69
+        ],
+        [
+          221,
+          190,
+          116
+        ],
+        [
+          246,
+          235,
+          207
+        ]
+      ]
+    ],
+    "FACTION_COLOURS": {
+      "Cinder Throne": [
+        132,
+        67,
+        48
+      ],
+      "Free Harbours": [
+        67,
+        125,
+        111
+      ],
+      "Ashen Compact": [
+        91,
+        79,
+        112
+      ]
+    },
+    "STARTING_SHIP_POSITION": [
+      2200.0,
+      2200.0
+    ],
+    "STARTING_SHIP_HEADING": 90.0,
+    "STARTING_PORT_NAME": "Ashen Crown",
+    "STARTING_SHIP_CLASS": "Sloop",
+    "STARTING_SHIP_NAME": "Wayfarer",
+    "STARTING_SHIP_LIVERY": 0,
+    "STARTING_SHIP_UPGRADES": {
+      "cannons": 0,
+      "hull": 0,
+      "rigging": 0,
+      "rudder": 0,
+      "cargo": 0
+    },
+    "STARTING_FLEET_ORDER": "follow",
+    "STARTING_RANDOM_SEED": 173,
+    "INITIAL_TRAFFIC_COUNT": 17,
+    "INITIAL_TRAFFIC_SPAWN_INTERVAL": 13.0,
+    "STARTING_CAMERA_ZOOM": 1.0,
+    "STARTING_SAIL_SETTING": 0.72,
+    "STARTING_WIND": [
+      24.0,
+      1.0
+    ],
+    "STARTING_GOLD": 1800,
+    "STARTING_JOURNAL": [
+      "The Wayfarer was purchased from the Ashen Crown harbour auction after its previous owner abandoned a disputed claim to the vessel. The papers are in order, though the harbour clerk refuses to say who settled the final account.",
+      "Her hull is sound and the rigging has been repaired for a modest first passage. The shipwright took his payment in gold and a promise that the vessel would not be used to carry false beacon orders.",
+      "The Ember Chain lies ahead: a string of volcanic islands whose harbours rely on warning fires, shared water and agreements that have begun to fray."
+    ],
+    "PORT_GREETING_TEXT": {},
+    "PORT_NEWS_TEXT": {},
+    "FACTION_NAMES": [
+      "Cinder Throne",
+      "Free Harbours",
+      "Ashen Compact"
+    ],
+    "TRADE_GOODS": [
+      {
+        "id": "sugar",
+        "name": "Raw Sugar",
+        "base": 11,
+        "space": 1.0,
+        "description": "Cane sugar for refineries, taverns and the kitchens of the islands."
+      },
+      {
+        "id": "rum",
+        "name": "Rum",
+        "base": 24,
+        "space": 1.0,
+        "description": "Casks of island rum. Popular with sailors, taverns and privateers."
+      },
+      {
+        "id": "tobacco",
+        "name": "Tobacco",
+        "base": 19,
+        "space": 1.0,
+        "description": "Bales of cured leaf, prized by merchants and colonial factors."
+      },
+      {
+        "id": "coffee",
+        "name": "Coffee",
+        "base": 31,
+        "space": 1.0,
+        "description": "Green coffee beans from the warmer upland plantations."
+      },
+      {
+        "id": "cocoa",
+        "name": "Cocoa",
+        "base": 28,
+        "space": 1.0,
+        "description": "Cocoa beans and cakes for the growing chocolate trade."
+      },
+      {
+        "id": "spices",
+        "name": "Spices",
+        "base": 43,
+        "space": 0.7,
+        "description": "Pepper, nutmeg and other costly aromatics in sealed bales."
+      },
+      {
+        "id": "fish",
+        "name": "Salt Fish",
+        "base": 9,
+        "space": 1.0,
+        "description": "Preserved fish, a staple for ships and settlements far from fresh water."
+      },
+      {
+        "id": "salt",
+        "name": "Salt",
+        "base": 10,
+        "space": 1.0,
+        "description": "Salt for curing food, preserving hides and provisioning fleets."
+      },
+      {
+        "id": "timber",
+        "name": "Ship Timber",
+        "base": 18,
+        "space": 1.5,
+        "description": "Hardwood beams and planking for yards, wharves and repairs."
+      },
+      {
+        "id": "rope",
+        "name": "Rope & Hemp",
+        "base": 21,
+        "space": 1.0,
+        "description": "Cordage for rigging, anchors, blocks and dockside work."
+      },
+      {
+        "id": "canvas",
+        "name": "Sailcloth",
+        "base": 32,
+        "space": 1.0,
+        "description": "Heavy canvas and sailcloth for merchantmen and warships."
+      },
+      {
+        "id": "tools",
+        "name": "Iron Tools",
+        "base": 45,
+        "space": 0.9,
+        "description": "Tools and fittings needed by shipwrights, smiths and builders."
+      },
+      {
+        "id": "gunpowder",
+        "name": "Gunpowder",
+        "base": 58,
+        "space": 0.8,
+        "description": "Sealed powder kegs. Valuable, regulated and dangerous cargo."
+      },
+      {
+        "id": "silver",
+        "name": "Silver Ingots",
+        "base": 138,
+        "space": 0.35,
+        "description": "Small, heavy ingots from the Spanish silver routes."
+      },
+      {
+        "id": "contraband",
+        "name": "Contraband",
+        "base": 82,
+        "space": 0.65,
+        "description": "Unregistered luxury goods. Profitable, but not welcome in every customs house."
+      }
+    ],
+    "FACTION_PRODUCES": {
+      "Cinder Throne": [
+        "gunpowder",
+        "tools",
+        "canvas"
+      ],
+      "Free Harbours": [
+        "fish",
+        "rope",
+        "salt",
+        "timber"
+      ],
+      "Ashen Compact": [
+        "spices",
+        "silver",
+        "contraband",
+        "rum"
+      ]
+    },
+    "FACTION_WANTS": {
+      "Cinder Throne": [
+        "fish",
+        "salt",
+        "timber"
+      ],
+      "Free Harbours": [
+        "canvas",
+        "tools",
+        "gunpowder"
+      ],
+      "Ashen Compact": [
+        "tools",
+        "canvas",
+        "fish"
+      ]
+    },
+    "TRAFFIC_ROLES": {
+      "merchant": {
+        "types": [
+          "Schooner",
+          "Brigantine",
+          "Brig",
+          "Barque",
+          "Corvette",
+          "Merchantman",
+          "Frigate",
+          "East Indiaman",
+          "Fluyt"
+        ],
+        "hull": 7,
+        "speed": 58.0
+      },
+      "fishing": {
+        "types": [
+          "Launch",
+          "Cutter",
+          "Sloop",
+          "Yawl"
+        ],
+        "hull": 4,
+        "speed": 66.0
+      },
+      "naval patrol": {
+        "types": [
+          "Brig",
+          "Corvette",
+          "Frigate",
+          "Ship of the Line",
+          "Gunboat",
+          "Razee"
+        ],
+        "hull": 9,
+        "speed": 61.0
+      },
+      "mail packet": {
+        "types": [
+          "Cutter",
+          "Sloop",
+          "Schooner",
+          "Xebec",
+          "Windrunner"
+        ],
+        "hull": 5,
+        "speed": 78.0
+      },
+      "whaler": {
+        "types": [
+          "Brigantine",
+          "Brig",
+          "Barque",
+          "Merchantman",
+          "Carrack",
+          "Fluyt"
+        ],
+        "hull": 8,
+        "speed": 48.0
+      }
+    },
+    "ADMIRAL_NAMES": {
+      "naval patrol": [
+        "Admiral Horatio Vale",
+        "Commodore Anne Wycliffe",
+        "Captain-General Mateo Ruiz"
+      ],
+      "merchant": [
+        "Commodore Elias Harcourt",
+        "Master Mariner Beatrice Shaw",
+        "Captain Tomas Bell"
+      ],
+      "pirate": [
+        "Black Jack Rourke",
+        "Madame Sabine Voss",
+        "Calico Ned Mercer",
+        "Red Tom Kersey"
+      ]
+    },
+    "INITIAL_PIRATE_DATA": [],
+    "WORLD_SETTINGS": {
+      "MAP_DESIGN_WIDTH": 18000,
+      "MAP_DESIGN_HEIGHT": 12500,
+      "WORLD_SCALE": 3.2,
+      "SEA_COLOUR": [
+        22,
+        86,
+        112
+      ],
+      "WORLD_NAME": "The Isles of Ember",
+      "IS_DEFAULT_WORLD": false
+    },
+    "PORT_TEXT_TEMPLATES": {
+      "GREETING": "The harbour office at {port} smells of tar, salt, and damp ledgers. A clerk looks up as you enter.",
+      "NEWS": "Word from {region}: merchant captains report strange sails, missing cargoes, and unfamiliar agents asking after old charts.",
+      "FACTION_SUFFIX": " The harbour flies the colours of the {faction}.",
+      "MISSION_EVENT_GREETING": "The harbour office at {port} flies the colours of the {faction}."
+    },
+    "STARTING_TOAST": "The Wayfarer is ready in Ashen Crown. The Ember Chain awaits.",
+    "DEFAULT_STARTING_PORT": "Ashen Crown",
+    "DEFAULT_PLAYER_SHIP_NAME": "Wayfarer",
+    "PORT_SERVICE_CONFIG": {
+      "PORT_SERVICE_KEYS": [
+        "trade",
+        "job_board",
+        "special_jobs",
+        "shipyard",
+        "outfitter",
+        "repairs",
+        "harbour_news",
+        "fleet",
+        "diplomacy"
+      ],
+      "PORT_SERVICE_LABELS": {
+        "trade": "Trade market",
+        "job_board": "Job board",
+        "special_jobs": "Special commissions",
+        "shipyard": "Shipyard",
+        "outfitter": "Outfitter",
+        "repairs": "Repairs",
+        "harbour_news": "Harbour news",
+        "fleet": "Fleet orders",
+        "diplomacy": "Diplomacy"
+      },
+      "PORT_SERVICE_PROSPERITY_MINIMUMS": {
+        "trade": 10.0,
+        "job_board": 0.0,
+        "special_jobs": 32.0,
+        "shipyard": 12.0,
+        "outfitter": 18.0,
+        "repairs": 0.0,
+        "harbour_news": 0.0,
+        "fleet": 0.0,
+        "diplomacy": 0.0
+      },
+      "SHIPYARD_STOCK_TIERS": [
+        [
+          0,
+          [
+            "Launch"
+          ]
+        ],
+        [
+          1,
+          [
+            "Cutter",
+            "Yawl",
+            "Sloop",
+            "Gunboat"
+          ]
+        ],
+        [
+          2,
+          [
+            "Schooner",
+            "Xebec",
+            "Brigantine",
+            "Windrunner"
+          ]
+        ],
+        [
+          3,
+          [
+            "Brig",
+            "Corvette",
+            "Barque",
+            "Merchantman",
+            "Fluyt"
+          ]
+        ],
+        [
+          4,
+          [
+            "Carrack",
+            "Galleon",
+            "East Indiaman",
+            "Frigate",
+            "Arsenal Ship",
+            "Razee"
+          ]
+        ],
+        [
+          5,
+          [
+            "Ship of the Line"
+          ]
+        ]
+      ],
+      "SHIPYARD_TIER_PROSPERITY": [
+        0.0,
+        20.0,
+        38.0,
+        52.0,
+        68.0,
+        82.0
+      ],
+      "SHIPYARD_TIER_CHANCES": [
+        1.0,
+        0.98,
+        0.8,
+        0.66,
+        0.43,
+        0.38
+      ],
+      "SHIPYARD_FACTION_RESTRICTIONS": {
+        "Free Harbours": [
+          "Frigate",
+          "Ship of the Line",
+          "Arsenal Ship",
+          "Razee",
+          "Leviathan"
+        ],
+        "Ashen Compact": [
+          "Ship of the Line",
+          "Leviathan"
+        ]
+      },
+      "OUTFITTER_CATEGORY_PROSPERITY": {
+        "Hull": 0.0,
+        "Sails": 0.0,
+        "Cargo & Handling": 0.0,
+        "Weapons": 34.0,
+        "Flags & Colours": 58.0,
+        "Deck Appearance": 66.0
+      },
+      "SHIPYARD_TIER_5_FACTIONS": [
+        "Cinder Throne"
+      ],
+      "OUTFITTER_OPPORTUNITIES": {
+        "Weapons": {
+          "default": 0.58,
+          "favoured": [
+            "Cinder Throne",
+            "Ashen Compact"
+          ],
+          "favoured_chance": 0.92
+        },
+        "Flags & Colours": {
+          "default": 0.3,
+          "favoured": [
+            "Cinder Throne",
+            "Free Harbours"
+          ],
+          "favoured_chance": 0.82
+        },
+        "Deck Appearance": {
+          "default": 0.7
+        }
+      },
+      "OUTFITTER_FLAGS_FACTIONS": [
+        "Cinder Throne",
+        "Ashen Compact",
+        "Free Harbours"
+      ],
+      "PORT_FACILITY_KEYS": [
+        "trade",
+        "job_board",
+        "special_jobs",
+        "shipyard",
+        "outfitter",
+        "repairs"
+      ]
+    },
+    "PORT_SERVICE_DATA": {
+      "Ashen Crown": {
+        "faction": "Cinder Throne",
+        "prosperity": 82,
+        "cannon_count": 12,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": true,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
+        },
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Weapons"
+        ],
+        "shipyards": [
+          "basic",
+          "merchant_basic",
+          "military_basic"
+        ]
+      },
+      "Vesper Quay": {
+        "faction": "Free Harbours",
+        "prosperity": 61,
+        "cannon_count": 6,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": false,
+          "shipyard": false,
+          "outfitter": true,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": false,
+          "diplomacy": true
+        },
+        "outfitter_categories": [
+          "Hull",
+          "Sails"
+        ],
+        "shipyards": []
+      },
+      "Mothlight": {
+        "faction": "Free Harbours",
+        "prosperity": 48,
+        "cannon_count": 4,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": false,
+          "shipyard": false,
+          "outfitter": false,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": false,
+          "diplomacy": true
+        },
+        "outfitter_categories": [
+          "Hull",
+          "Sails"
+        ],
+        "shipyards": []
+      },
+      "Cinderwatch": {
+        "faction": "Cinder Throne",
+        "prosperity": 76,
+        "cannon_count": 16,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": true,
+          "shipyard": true,
+          "outfitter": false,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
+        },
+        "outfitter_categories": [
+          "Hull",
+          "Sails"
+        ],
+        "shipyards": [
+          "basic",
+          "merchant_basic",
+          "military_basic"
+        ]
+      },
+      "Glasshaven": {
+        "faction": "Free Harbours",
+        "prosperity": 90,
+        "cannon_count": 8,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": false,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": false,
+          "diplomacy": true
+        },
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Weapons"
+        ],
+        "shipyards": [
+          "basic",
+          "merchant_basic",
+          "military_basic"
+        ]
+      },
+      "The Sable Steps": {
+        "faction": "Cinder Throne",
+        "prosperity": 38,
+        "cannon_count": 9,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": false,
+          "shipyard": false,
+          "outfitter": false,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": false,
+          "diplomacy": true
+        },
+        "outfitter_categories": [
+          "Hull",
+          "Sails"
+        ],
+        "shipyards": []
+      },
+      "Lanternfall": {
+        "faction": "Free Harbours",
+        "prosperity": 54,
+        "cannon_count": 4,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": false,
+          "shipyard": false,
+          "outfitter": false,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": false,
+          "diplomacy": true
+        },
+        "outfitter_categories": [
+          "Hull",
+          "Sails"
+        ],
+        "shipyards": []
+      },
+      "Hearthmere": {
+        "faction": "Free Harbours",
+        "prosperity": 72,
+        "cannon_count": 7,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": false,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": false,
+          "diplomacy": true
+        },
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Weapons"
+        ],
+        "shipyards": [
+          "basic",
+          "merchant_basic",
+          "military_basic"
+        ]
+      },
+      "Blackwake": {
+        "faction": "Ashen Compact",
+        "prosperity": 45,
+        "cannon_count": 14,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": true,
+          "shipyard": true,
+          "outfitter": false,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": true,
+          "diplomacy": true
+        },
+        "outfitter_categories": [
+          "Hull",
+          "Sails"
+        ],
+        "shipyards": [
+          "basic",
+          "merchant_basic",
+          "military_basic"
+        ]
+      },
+      "Starfall Abbey": {
+        "faction": "Cinder Throne",
+        "prosperity": 68,
+        "cannon_count": 5,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": false,
+          "shipyard": false,
+          "outfitter": false,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": false,
+          "diplomacy": true
+        },
+        "outfitter_categories": [
+          "Hull",
+          "Sails"
+        ],
+        "shipyards": []
+      },
+      "Embercross": {
+        "faction": "Free Harbours",
+        "prosperity": 59,
+        "cannon_count": 8,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": false,
+          "shipyard": true,
+          "outfitter": true,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": false,
+          "diplomacy": true
+        },
+        "outfitter_categories": [
+          "Hull",
+          "Sails",
+          "Cargo & Handling",
+          "Weapons"
+        ],
+        "shipyards": [
+          "basic",
+          "merchant_basic",
+          "military_basic"
+        ]
+      },
+      "Dawn's Lantern": {
+        "faction": "Ashen Compact",
+        "prosperity": 43,
+        "cannon_count": 10,
+        "services": {
+          "trade": true,
+          "job_board": true,
+          "special_jobs": false,
+          "shipyard": false,
+          "outfitter": false,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": false,
+          "diplomacy": true
+        },
+        "outfitter_categories": [
+          "Hull",
+          "Sails"
+        ],
+        "shipyards": []
+      }
+    },
+    "SETTLEMENT_PROFILES": {
+      "Cinder Throne": {
+        "style": "Crown Colonial",
+        "scale": 1.16,
+        "buildings": [
+          31,
+          39
+        ],
+        "layout": "terraced",
+        "facades": [
+          [
+            193,
+            181,
+            151
+          ],
+          [
+            177,
+            165,
+            139
+          ],
+          [
+            211,
+            197,
+            164
+          ]
+        ],
+        "roofs": [
+          [
+            126,
+            57,
+            43
+          ],
+          [
+            91,
+            75,
+            65
+          ],
+          [
+            147,
+            68,
+            48
+          ]
+        ],
+        "special": "fort",
+        "walled": true
+      },
+      "Free Harbours": {
+        "style": "Island Freehold",
+        "scale": 1.08,
+        "buildings": [
+          25,
+          35
+        ],
+        "layout": "organic",
+        "facades": [
+          [
+            203,
+            195,
+            163
+          ],
+          [
+            174,
+            180,
+            145
+          ],
+          [
+            218,
+            205,
+            170
+          ]
+        ],
+        "roofs": [
+          [
+            77,
+            111,
+            105
+          ],
+          [
+            91,
+            104,
+            121
+          ],
+          [
+            137,
+            83,
+            58
+          ]
+        ],
+        "special": "market",
+        "walled": false
+      },
+      "Ashen Compact": {
+        "style": "Corsair Haven",
+        "scale": 1.02,
+        "buildings": [
+          24,
+          33
+        ],
+        "layout": "cove",
+        "facades": [
+          [
+            115,
+            91,
+            68
+          ],
+          [
+            91,
+            72,
+            58
+          ],
+          [
+            143,
+            111,
+            77
+          ]
+        ],
+        "roofs": [
+          [
+            55,
+            52,
+            46
+          ],
+          [
+            91,
+            55,
+            41
+          ],
+          [
+            73,
+            45,
+            38
+          ]
+        ],
+        "special": "tavern",
+        "walled": true
+      }
+    },
+    "PORT_CATALOGUE_DATA": {
+      "SHIPYARD_CATEGORIES": [
+        [
+          "All Ships",
+          null
+        ],
+        [
+          "Couriers & Scouts",
+          [
+            "Launch",
+            "Cutter",
+            "Yawl",
+            "Windrunner",
+            "Reef Skimmer",
+            "Dispatch Schooner"
+          ]
+        ],
+        [
+          "Light Warships",
+          [
+            "Sloop",
+            "Xebec",
+            "Gunboat"
+          ]
+        ],
+        [
+          "Medium Warships",
+          [
+            "Brigantine",
+            "Brig",
+            "Corvette"
+          ]
+        ],
+        [
+          "Large Warships",
+          [
+            "Frigate",
+            "Galleon",
+            "Arsenal Ship",
+            "Razee"
+          ]
+        ],
+        [
+          "Battleships",
+          [
+            "Ship of the Line",
+            "Leviathan",
+            "Dreadnought"
+          ]
+        ],
+        [
+          "Merchantmen",
+          [
+            "Schooner",
+            "Barque",
+            "Merchantman",
+            "Carrack",
+            "East Indiaman",
+            "Fluyt",
+            "Treasure Carrier"
+          ]
+        ],
+        [
+          "Pirate Raiders",
+          [
+            "Corsair",
+            "Boarding Brig",
+            "Black Frigate",
+            "Reaver"
+          ]
+        ],
+        [
+          "Salvaged Ships",
+          [
+            "Driftwood Sloop",
+            "Patchwork Brig"
+          ]
+        ]
+      ]
+    },
+    "VOYAGE_CALENDAR": {
+      "EPOCH": [
+        1715,
+        1,
+        1,
+        6,
+        0
+      ],
+      "SIMULATION_SECONDS_PER_GAME_DAY": 60.0,
+      "MONTH_ABBREVIATIONS": [
+        "JAN",
+        "FEB",
+        "MAR",
+        "APR",
+        "MAY",
+        "JUN",
+        "JUL",
+        "AUG",
+        "SEP",
+        "OCT",
+        "NOV",
+        "DEC"
+      ]
+    },
+    "HARBOUR_GEOMETRY": {
+      "HARBOUR_BERTH_ANCHOR_DISTANCE": 245.0,
+      "HARBOUR_WATER_LENGTH": 360.0,
+      "HARBOUR_START_INLAND": -22.0,
+      "HARBOUR_BREAKWATER_WIDTH": 14.0,
+      "HARBOUR_SIDE_CLEARANCE": 78.0,
+      "HARBOUR_ENTRANCE_HALF_WIDTH": 140.0,
+      "HARBOUR_FINGER_PIER_WIDTH": 9.0,
+      "HARBOUR_FINGER_PIER_END": 174.0,
+      "PORT_BERTH_COUNT": 9,
+      "PORT_BERTH_SPACING": 78.0
+    },
+    "WORLD_GENERATION": {
+      "regional_island": {
+        "seed": 18319,
+        "seed_stride": 977,
+        "vertex_count": [
+          11,
+          17
+        ],
+        "rotation": [
+          0.0,
+          6.283185307179586
+        ],
+        "size_classes": [
+          [
+            105.0,
+            155.0,
+            72.0,
+            112.0
+          ],
+          [
+            520.0,
+            690.0,
+            330.0,
+            470.0
+          ],
+          [
+            720.0,
+            940.0,
+            440.0,
+            620.0
+          ],
+          [
+            145.0,
+            215.0,
+            92.0,
+            148.0
+          ],
+          [
+            1120.0,
+            1480.0,
+            680.0,
+            980.0
+          ],
+          [
+            315.0,
+            410.0,
+            215.0,
+            295.0
+          ],
+          [
+            600.0,
+            780.0,
+            380.0,
+            535.0
+          ],
+          [
+            1250.0,
+            1680.0,
+            820.0,
+            1160.0
+          ],
+          [
+            220.0,
+            320.0,
+            135.0,
+            215.0
+          ],
+          [
+            850.0,
+            1120.0,
+            540.0,
+            760.0
+          ],
+          [
+            90.0,
+            135.0,
+            62.0,
+            98.0
+          ],
+          [
+            430.0,
+            570.0,
+            285.0,
+            395.0
+          ]
+        ],
+        "broad_coast_amplitude": 0.17,
+        "broad_coast_frequency": 2,
+        "small_bays_range": [
+          -0.15,
+          0.15
+        ],
+        "spur_amplitude": 0.07,
+        "spur_frequency": 5,
+        "cove_notch_amplitude": 0.34,
+        "cove_notch_width": 0.24,
+        "minimum_variation": 0.58,
+        "rotation_jitter": [
+          -0.35,
+          0.35
+        ],
+        "spur_index_phase": 0.7,
+        "cove_index_stride": 7
+      },
+      "megaisland": {
+        "seed": 8419,
+        "seed_stride": 187,
+        "vertex_count": [
+          22,
+          30
+        ],
+        "rotation": [
+          -0.12,
+          0.12
+        ],
+        "broad_coast_amplitude": 0.1,
+        "broad_coast_frequency": 2,
+        "bays_range": [
+          -0.09,
+          0.09
+        ],
+        "long_inlets_amplitude": 0.06,
+        "inlet_frequency": 5,
+        "cove_notch_amplitude": 0.25,
+        "cove_notch_width": 0.19,
+        "minimum_factor": 0.7,
+        "broad_coast_index_phase": 0.7,
+        "cove_index_stride": 11
+      },
+      "faction_ports": {
+        "seed": 20900,
+        "seed_stride": 137,
+        "attempts": 900,
+        "x_offset": [
+          -650.0,
+          650.0
+        ],
+        "y_offset": [
+          -500.0,
+          500.0
+        ],
+        "world_margin": 350.0,
+        "land_clearance": 520.0,
+        "port_clearance": 900.0,
+        "treasure_clearance": 420.0,
+        "harbour_length": 180.0,
+        "skip_grouped_ports": [
+          "Puerto Escondido"
+        ],
+        "island_index_offset": 100
+      },
+      "scattered_cays": {
+        "seed": 97420,
+        "attempts": 80,
+        "x_offset": [
+          -340.0,
+          340.0
+        ],
+        "y_offset": [
+          -300.0,
+          300.0
+        ],
+        "land_clearance": 360.0,
+        "port_clearance": 720.0,
+        "treasure_clearance": 340.0,
+        "shape_seed": 42137,
+        "shape_seed_stride": 613,
+        "vertex_count": [
+          7,
+          11
+        ],
+        "rotation": [
+          0.0,
+          6.283185307179586
+        ],
+        "radius_x": [
+          62.0,
+          118.0
+        ],
+        "radius_y": [
+          48.0,
+          91.0
+        ],
+        "variation": [
+          0.76,
+          1.22
+        ],
+        "variation_sine_amplitude": 0.08,
+        "variation_sine_frequency": 3
+      },
+      "regional_port_harbour_length": 190.0,
+      "treasure_tree_count": 7,
+      "regional_port_shore_inset": 6.0,
+      "abandoned_islands": {
+        "size_classes": [
+          [
+            95.0,
+            145.0,
+            62.0,
+            102.0
+          ],
+          [
+            165.0,
+            230.0,
+            100.0,
+            160.0
+          ],
+          [
+            230.0,
+            310.0,
+            140.0,
+            210.0
+          ],
+          [
+            280.0,
+            380.0,
+            180.0,
+            260.0
+          ],
+          [
+            125.0,
+            190.0,
+            80.0,
+            135.0
+          ],
+          [
+            350.0,
+            470.0,
+            220.0,
+            320.0
+          ],
+          [
+            190.0,
+            270.0,
+            110.0,
+            180.0
+          ],
+          [
+            410.0,
+            560.0,
+            250.0,
+            390.0
+          ],
+          [
+            150.0,
+            215.0,
+            90.0,
+            150.0
+          ],
+          [
+            300.0,
+            420.0,
+            190.0,
+            290.0
+          ],
+          [
+            80.0,
+            125.0,
+            55.0,
+            90.0
+          ]
+        ],
+        "size_profile": [
+          130.0,
+          240.0,
+          80.0,
+          150.0
+        ]
+      },
+      "regional_islands": true,
+      "settlement_generation": true
+    },
+    "ISLAND_FEATURE_GENERATION": {
+      "seed": 60291,
+      "seed_stride": 1877,
+      "styles": [
+        "forest",
+        "grassland",
+        "sand",
+        "dirt",
+        "highlands",
+        "rock",
+        "cove",
+        "mixed"
+      ],
+      "style_index_multiplier": 5,
+      "small_island_threshold": 420.0,
+      "small_style_replacements": [
+        "sand",
+        "rock",
+        "grassland",
+        "forest"
+      ],
+      "small_style_restricted": [
+        "cove",
+        "highlands"
+      ],
+      "small_rock_base": "rock",
+      "mixed_base_options": [
+        "grassland",
+        "dirt",
+        "sand"
+      ],
+      "cove_base_options": [
+        "grassland",
+        "sand"
+      ],
+      "patch_types": {
+        "forest": [
+          "forest",
+          "grassland",
+          "dirt"
+        ],
+        "grassland": [
+          "grassland",
+          "forest",
+          "dirt"
+        ],
+        "sand": [
+          "sand",
+          "grassland",
+          "dirt"
+        ],
+        "dirt": [
+          "dirt",
+          "grassland",
+          "rock"
+        ],
+        "rock": [
+          "rock",
+          "dirt",
+          "grassland"
+        ],
+        "highlands": [
+          "dirt",
+          "rock",
+          "grassland",
+          "sand"
+        ],
+        "cove": [
+          "grassland",
+          "forest",
+          "sand"
+        ],
+        "mixed": [
+          "forest",
+          "grassland",
+          "sand",
+          "dirt",
+          "rock"
+        ]
+      },
+      "forest_styles": [
+        "forest",
+        "mixed",
+        "cove"
+      ],
+      "ridge_styles": [
+        "highlands",
+        "mixed",
+        "rock"
+      ],
+      "forest_center_scale": [
+        0.38,
+        0.34
+      ],
+      "forest_center_angle": [
+        -0.6,
+        0.6
+      ],
+      "small_patch_count": 4,
+      "large_patch_count": [
+        7,
+        13
+      ],
+      "small_patch_radius": [
+        55.0,
+        115.0
+      ],
+      "large_patch_radius": [
+        100.0,
+        250.0
+      ],
+      "patch_y_radius_ratio": [
+        0.48,
+        0.9
+      ],
+      "patch_rotation": [
+        -0.8,
+        0.8
+      ],
+      "inside_setback": 28.0,
+      "inside_attempts": 240,
+      "small_forest_tree_count": [
+        9,
+        18
+      ],
+      "large_forest_tree_count": [
+        16,
+        32
+      ],
+      "tree_scale": [
+        0.75,
+        1.3
+      ],
+      "small_ridge_count": 2,
+      "large_ridge_count": [
+        3,
+        6
+      ],
+      "ridge_min_length": 100.0,
+      "ridge_bend": [
+        -0.17,
+        0.17
+      ],
+      "ridge_steps": 9,
+      "ridge_scale": [
+        0.75,
+        1.25
+      ],
+      "small_cliff_count": 2,
+      "large_cliff_count": [
+        3,
+        6
+      ],
+      "cliff_height": [
+        24.0,
+        58.0
+      ],
+      "cave_chance": 0.55,
+      "small_beach_count": 2,
+      "large_beach_count": [
+        3,
+        7
+      ],
+      "beach_width": [
+        28.0,
+        76.0
+      ],
+      "boundary_fraction": [
+        0.08,
+        0.92
+      ],
+      "base_patch_weight": 4,
+      "other_patch_weight": 2,
+      "style_non_small_rock_replacement": "highlands",
+      "highlands_base": "dirt",
+      "other_base_rule": "style",
+      "forest_style_defaults": [
+        "forest",
+        "mixed",
+        "cove"
+      ],
+      "default_inside_point_average": true,
+      "small_patch_type_weights": true,
+      "inside_default_setback": 38.0,
+      "patch_inside_setback": 28.0
+    },
+    "REGION_MAP_LABELS": {
+      "The Ember Chain": "The Ember Chain",
+      "The Sable Reach": "The Sable Reach",
+      "The Far Cinders": "The Far Cinders"
+    },
+    "DEFAULT_WORLD_REGION": "The Ember Chain",
+    "REGION_MAP_LABEL_DATA": [
+      {
+        "label": "THE EMBER CHAIN",
+        "region": "The Ember Chain",
+        "fallback": [
+          9000,
+          6200
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
+    ],
+    "STARTING_TUTORIAL_JOURNAL": "Your voyage begins among the Ember Chain, where the warning beacons have grown unreliable and old agreements are beginning to fail. Speak with the harbour master at Ashen Crown to learn what has changed.",
+    "ECONOMY_SETTINGS": {
+      "DAY_JOB_BOARD_MIN_SIZE": 2,
+      "DAY_JOB_BOARD_MAX_SIZE": 9,
+      "TRADE_QUANTITY_OPTIONS": [
+        1,
+        5,
+        "MAX"
+      ],
+      "MARKET_TICK_SECONDS": 75.0
+    },
+    "DEFAULT_SHIP_CLASS": "Sloop",
+    "SHIP_NAME_FALLBACK_PREFIX": "Horizon",
+    "SHIP_CLASS_GROUPS": {
+      "small_hulls": [
+        "Launch",
+        "Cutter",
+        "Sloop",
+        "Yawl",
+        "Xebec",
+        "Schooner",
+        "Brigantine",
+        "Gunboat",
+        "Windrunner",
+        "Driftwood Sloop",
+        "Corsair",
+        "Reef Skimmer",
+        "Dispatch Schooner",
+        "Galliot"
+      ]
+    },
+    "SHIP_SPAWN_POOLS": {
+      "pirate_patrol": [
+        "Cutter",
+        "Sloop",
+        "Xebec",
+        "Schooner",
+        "Brigantine",
+        "Brig",
+        "Corvette",
+        "Gunboat",
+        "Corsair",
+        "Boarding Brig",
+        "Patchwork Brig"
+      ],
+      "day_job_bounty": [
+        "Cutter",
+        "Sloop",
+        "Schooner",
+        "Brigantine",
+        "Gunboat",
+        "Driftwood Sloop",
+        "Patchwork Brig"
+      ],
+      "mission_enemy": [
+        "Cutter",
+        "Sloop",
+        "Xebec",
+        "Schooner",
+        "Brigantine",
+        "Brig",
+        "Corvette",
+        "Frigate",
+        "Gunboat"
+      ]
+    },
+    "MISSION_SUPPORT_CONFIG": {
+      "event_default_ship_types": [
+        "Schooner",
+        "Brigantine",
+        "Brig",
+        "Corvette",
+        "Frigate",
+        "Ship of the Line"
+      ],
+      "event_fallback_ship_types": [
+        "Schooner",
+        "Brigantine",
+        "Brig"
+      ],
+      "main_campaign_reward_tiers": [
+        {
+          "reward_below": 800,
+          "minimum_count": 2,
+          "maximum_count": 3,
+          "target_count_bonus": 0,
+          "ship_types": [
+            "Brigantine",
+            "Schooner",
+            "Brig"
+          ]
+        },
+        {
+          "reward_below": 1200,
+          "minimum_count": 3,
+          "maximum_count": 4,
+          "target_count_bonus": 0,
+          "ship_types": [
+            "Brig",
+            "Brigantine",
+            "Corvette",
+            "Schooner"
+          ]
+        },
+        {
+          "reward_below": 1600,
+          "minimum_count": 3,
+          "maximum_count": 5,
+          "target_count_bonus": 0,
+          "ship_types": [
+            "Corvette",
+            "Brig",
+            "Frigate",
+            "Brigantine",
+            "Schooner"
+          ]
+        },
+        {
+          "reward_below": null,
+          "minimum_count": 3,
+          "maximum_count": 6,
+          "target_count_bonus": 1,
+          "ship_types": [
+            "Frigate",
+            "Corvette",
+            "Brig",
+            "Brigantine",
+            "Schooner",
+            "Corvette",
+            "Razee",
+            "Arsenal Ship"
+          ]
+        }
+      ]
+    },
+    "FACTION_SETTINGS": {
+      "DEFAULT_FACTION": "Free Harbours",
+      "PIRATE_FACTION": "Ashen Compact",
+      "NAVAL_FACTIONS": [
+        "Cinder Throne"
+      ],
+      "TRADE_FACTIONS": [
+        "Free Harbours",
+        "Ashen Compact"
+      ],
+      "CIVILIAN_FACTIONS": [
+        "Free Harbours"
+      ],
+      "CONTRABAND_RESTRICTED_FACTIONS": [
+        "Cinder Throne"
+      ],
+      "INITIAL_RELATIONS": {
+        "Cinder Throne": 0,
+        "Free Harbours": 12,
+        "Ashen Compact": -2
+      },
+      "NPC_ROLE_FACTIONS": {
+        "naval patrol": "Cinder Throne",
+        "merchant": "Free Harbours",
+        "fishing": "Free Harbours",
+        "mail packet": "Free Harbours",
+        "whaler": "Ashen Compact"
+      },
+      "NPC_ROLE_DISPLAY_NAMES": {
+        "naval patrol": "Cinder Guard",
+        "merchant": "Free Harbour Traders",
+        "pirate": "Ashen Compact"
+      },
+      "PIRATE_SINK_RELATION_GAINS": [
+        [
+          "Cinder Throne",
+          2
+        ],
+        [
+          "Free Harbours",
+          2
+        ]
+      ],
+      "SMUGGLING_INSPECTION_CHANCES": {
+        "pirate": 0.06,
+        "naval": 0.3,
+        "default": 0.18
+      },
+      "DERELICT_FACTION": null
+    },
+    "TRAFFIC_FACTION_WEIGHTS": {
+      "naval patrol": [
+        [
+          "Cinder Throne",
+          100
+        ]
+      ],
+      "merchant": [
+        [
+          "Free Harbours",
+          75
+        ],
+        [
+          "Ashen Compact",
+          25
+        ]
+      ],
+      "fishing": [
+        [
+          "Free Harbours",
+          100
+        ]
+      ],
+      "mail packet": [
+        [
+          "Cinder Throne",
+          20
+        ],
+        [
+          "Free Harbours",
+          80
+        ]
+      ],
+      "whaler": [
+        [
+          "Ashen Compact",
+          100
+        ]
+      ]
+    },
+    "FACTION_VISUALS": {
+      "HARBOUR_WOOD": {
+        "Cinder Throne": [
+          [
+            51,
+            32,
+            27
+          ],
+          [
+            128,
+            67,
+            43
+          ],
+          [
+            213,
+            158,
+            91
+          ]
+        ],
+        "Free Harbours": [
+          [
+            38,
+            65,
+            61
+          ],
+          [
+            62,
+            108,
+            92
+          ],
+          [
+            188,
+            180,
+            125
+          ]
+        ],
+        "Ashen Compact": [
+          [
+            43,
+            39,
+            55
+          ],
+          [
+            86,
+            67,
+            94
+          ],
+          [
+            174,
+            153,
+            122
+          ]
+        ]
+      },
+      "FLAG_PALETTES": {
+        "Cinder Throne": [
+          [
+            132,
+            67,
+            48
+          ],
+          [
+            213,
+            158,
+            91
+          ],
+          "star"
+        ],
+        "Free Harbours": [
+          [
+            67,
+            125,
+            111
+          ],
+          [
+            188,
+            180,
+            125
+          ],
+          "star"
+        ],
+        "Ashen Compact": [
+          [
+            91,
+            79,
+            112
+          ],
+          [
+            174,
+            153,
+            122
+          ],
+          "star"
+        ],
+        "default": [
+          [
+            93,
+            83,
+            67
+          ],
+          [
+            239,
+            225,
+            190
+          ],
+          "stripe"
+        ],
+        "allied": [
+          [
+            224,
+            216,
+            184
+          ],
+          [
+            52,
+            88,
+            76
+          ],
+          "anchor"
+        ]
+      },
+      "SHIP_PALETTES": {
+        "Cinder Throne": [
+          [
+            51,
+            32,
+            27
+          ],
+          [
+            128,
+            67,
+            43
+          ],
+          [
+            213,
+            158,
+            91
+          ]
+        ],
+        "Free Harbours": [
+          [
+            38,
+            65,
+            61
+          ],
+          [
+            62,
+            108,
+            92
+          ],
+          [
+            188,
+            180,
+            125
+          ]
+        ],
+        "Ashen Compact": [
+          [
+            43,
+            39,
+            55
+          ],
+          [
+            86,
+            67,
+            94
+          ],
+          [
+            174,
+            153,
+            122
+          ]
+        ],
+        "default": [
+          [
+            68,
+            47,
+            35
+          ],
+          [
+            173,
+            126,
+            74
+          ],
+          [
+            218,
+            207,
+            174
+          ]
+        ],
+        "allied": [
+          [
+            45,
+            88,
+            76
+          ],
+          [
+            175,
+            194,
+            145
+          ],
+          [
+            211,
+            225,
+            194
+          ]
+        ]
+      }
+    },
+    "SHIP_QUALITY_CONFIG": {
+      "NPC_TO_PLAYER_DAMAGE_SCALE": 11.0,
+      "QUALITY_LIMITS": {
+        "weapons": [
+          0.88,
+          1.14
+        ],
+        "powder": [
+          0.9,
+          1.12
+        ],
+        "crew": [
+          0.88,
+          1.14
+        ],
+        "aim": [
+          0.86,
+          1.14
+        ],
+        "hull": [
+          0.92,
+          1.1
+        ],
+        "maintenance": [
+          0.89,
+          1.12
+        ]
+      },
+      "QUALITY_SPREADS": {
+        "weapons": 0.055,
+        "powder": 0.035,
+        "crew": 0.055,
+        "aim": 0.065,
+        "hull": 0.035,
+        "maintenance": 0.05
+      },
+      "QUALITY_CANNON_LOADOUTS": {
+        "naval": [
+          [
+            "Standard Culverins",
+            25
+          ],
+          [
+            "Long Nines",
+            30
+          ],
+          [
+            "Demi-cannons",
+            25
+          ],
+          [
+            "Carronades",
+            16
+          ],
+          [
+            "Swivel Guns",
+            4
+          ]
+        ],
+        "merchant": [
+          [
+            "Standard Culverins",
+            45
+          ],
+          [
+            "Long Nines",
+            12
+          ],
+          [
+            "Demi-cannons",
+            8
+          ],
+          [
+            "Carronades",
+            15
+          ],
+          [
+            "Swivel Guns",
+            20
+          ]
+        ],
+        "small_hull": [
+          [
+            "Standard Culverins",
+            30
+          ],
+          [
+            "Long Nines",
+            8
+          ],
+          [
+            "Demi-cannons",
+            8
+          ],
+          [
+            "Carronades",
+            32
+          ],
+          [
+            "Swivel Guns",
+            22
+          ]
+        ],
+        "large_hull": [
+          [
+            "Standard Culverins",
+            30
+          ],
+          [
+            "Long Nines",
+            22
+          ],
+          [
+            "Demi-cannons",
+            22
+          ],
+          [
+            "Carronades",
+            20
+          ],
+          [
+            "Swivel Guns",
+            6
+          ]
+        ]
+      },
+      "QUALITY_FACTION_GROUPS": {
+        "naval": [
+          "naval patrol",
+          "Cinder Throne"
+        ],
+        "merchant": [
+          "merchant",
+          "Free Harbours",
+          "mail packet",
+          "whaler",
+          "fishing"
+        ]
+      },
+      "DAMAGE_QUALITY_MULTIPLIER_LIMITS": [
+        0.82,
+        1.2
+      ],
+      "RELOAD_QUALITY_MULTIPLIER_LIMITS": [
+        0.8,
+        1.24
+      ],
+      "AIM_QUALITY_MULTIPLIER_LIMITS": [
+        0.84,
+        1.16
+      ]
+    },
+    "TRADE_GOODS_RULES": {
+      "port_name_region_production": [
+        {
+          "tokens": [
+            "sugar",
+            "cane",
+            "hook"
+          ],
+          "regions": [
+            "windward"
+          ],
+          "goods": [
+            "sugar",
+            "rum"
+          ]
+        },
+        {
+          "tokens": [
+            "havana",
+            "esperanza",
+            "isabela",
+            "aurelio",
+            "escondido"
+          ],
+          "regions": [
+            "spanish"
+          ],
+          "goods": [
+            "silver",
+            "cocoa",
+            "tobacco"
+          ]
+        },
+        {
+          "tokens": [
+            "pelican",
+            "fisher",
+            "rest",
+            "brigid",
+            "lark"
+          ],
+          "goods": [
+            "fish"
+          ]
+        },
+        {
+          "tokens": [
+            "lune",
+            "azure",
+            "compagnie"
+          ],
+          "goods": [
+            "canvas",
+            "coffee",
+            "spices"
+          ]
+        },
+        {
+          "tokens": [
+            "wrecker",
+            "gallows",
+            "black flag",
+            "tortuga"
+          ],
+          "goods": [
+            "contraband",
+            "gunpowder"
+          ]
+        },
+        {
+          "tokens": [
+            "timber",
+            "reach",
+            "haven",
+            "sound"
+          ],
+          "goods": [
+            "timber",
+            "rope"
+          ]
+        }
+      ]
+    },
+    "TRAFFIC_ROLE_SELECTION": {
+      "default_weights": [
+        42,
+        23,
+        14,
+        15,
+        6
+      ],
+      "maximum_ships": 44,
+      "fixed_role_weights": [
+        23,
+        14,
+        15,
+        6
+      ],
+      "merchant_weight_minimum": 16,
+      "merchant_weight_maximum": 58,
+      "merchant_weight_base": 37,
+      "merchant_prosperity_factor": 0.34,
+      "merchant_shortage_factor": 0.12
+    },
+    "SETTLEMENT_GENERATION": {
+      "polygon_area_epsilon": 0.001,
+      "ellipse": {
+        "default_irregularity": 0.12,
+        "wave_frequency": 3.0,
+        "random_jitter_scale": 0.35
+      },
+      "road_curve": {
+        "bend_cap": 52.0,
+        "bend_distance_ratio": 0.12,
+        "reductions": [
+          1.0,
+          0.65,
+          0.35,
+          0.0
+        ],
+        "control_points": [
+          0.31,
+          0.69
+        ],
+        "random_bend_scale": 0.65
+      },
+      "building_kind_chances": {
+        "warehouse_layout_warehouse": 0.31,
+        "shop": 0.12,
+        "tavern": 0.19
+      },
+      "road_candidate": {
+        "along_range": [
+          0.12,
+          0.88
+        ],
+        "offset_range": [
+          62.0,
+          150.0
+        ],
+        "side_options": [
+          -1.0,
+          1.0
+        ]
+      },
+      "town_center_search": {
+        "minimum_step": 180.0,
+        "radius_step": 0.34,
+        "maximum_rings": 8,
+        "spacing_margin": 48.0
+      },
+      "ports": {
+        "default_seed": 82931,
+        "port_seed_stride": 7919,
+        "island_seed_stride": 131,
+        "island_share_base": 1.25,
+        "variation_range": [
+          0.91,
+          1.09
+        ],
+        "town_scale_limits": [
+          1.08,
+          1.82
+        ],
+        "town_scale_factor": 1.34,
+        "span_limits": [
+          390.0,
+          1120.0
+        ],
+        "span_scale": 0.72,
+        "depth_limits": [
+          350.0,
+          940.0
+        ],
+        "depth_scale": 0.64,
+        "inset_max_fraction": 0.68,
+        "inset_minimum": 250.0,
+        "inset_depth_fraction": 0.46,
+        "coastal_setback_limits": [
+          46.0,
+          96.0
+        ],
+        "coastal_setback_scale": 0.07,
+        "town_radius_scale": 0.51,
+        "road_shore_offset": 14.0,
+        "road_width_factor": 0.72,
+        "plaza_radius_limits": [
+          68.0,
+          54.0
+        ],
+        "plaza_scale_factors": [
+          0.11,
+          0.095
+        ],
+        "plaza_vertex_count": 9,
+        "plaza_irregularity": 0.09,
+        "building_count_multiplier": 1.16,
+        "attempts_per_building": 150,
+        "plaza_exclusion_margin": 38.0,
+        "large_building_kinds": [
+          "warehouse",
+          "church",
+          "fort"
+        ],
+        "large_building_length": [
+          67.0,
+          98.0
+        ],
+        "large_building_width": [
+          43.0,
+          65.0
+        ],
+        "public_building_kinds": [
+          "shop",
+          "tavern",
+          "market"
+        ],
+        "public_building_length": [
+          43.0,
+          66.0
+        ],
+        "public_building_width": [
+          31.0,
+          47.0
+        ],
+        "small_building_chance": 0.22,
+        "small_building_length": [
+          25.0,
+          35.0
+        ],
+        "small_building_width": [
+          19.0,
+          27.0
+        ],
+        "very_large_building_chance": 0.88,
+        "very_large_building_length": [
+          55.0,
+          68.0
+        ],
+        "very_large_building_width": [
+          38.0,
+          48.0
+        ],
+        "medium_building_length": [
+          34.0,
+          48.0
+        ],
+        "medium_building_width": [
+          25.0,
+          35.0
+        ],
+        "building_rotation_variance": 0.28,
+        "building_separation_margin": 9.0,
+        "large_size_class_threshold": 62.0,
+        "small_size_class_threshold": 38.0,
+        "town_wall_radius_scale": 0.51,
+        "town_wall_vertex_count": 13,
+        "town_wall_irregularity": 0.16
+      }
+    },
+    "REEF_GENERATION": {
+      "polygon_vertex_count": 14,
+      "polygon_base_irregularity": 0.1,
+      "polygon_wave_frequency": 3.0,
+      "polygon_seed_phase_scale": 0.017,
+      "polygon_random_irregularity": 0.055,
+      "random_seed": 5285026,
+      "coast_clearance_margin": 58.0,
+      "port_clearance_margin": 330.0,
+      "reef_separation_margin": 100.0,
+      "anchor_attempt_limit": 260,
+      "anchor_spread_base": 90.0,
+      "anchor_spread_attempt_scale": 4.0,
+      "anchor_y_spread_scale": 0.72,
+      "anchor_world_edge_margin": 260.0,
+      "anchor_rotation_range": 0.42,
+      "anchor_polygon_seed_base": 14800,
+      "anchor_polygon_seed_stride": 91,
+      "shoreline_outline_clearance": 36.0,
+      "anchor_port_outline_clearance": 260.0,
+      "filler_attempt_limit": 2400,
+      "filler_world_edge_margin": 700.0,
+      "filler_rotation_range": 0.5,
+      "filler_polygon_seed_base": 103000,
+      "filler_port_clearance_margin": 330.0
+    },
+    "WORLD_LAYOUT_TRANSFORM": {
+      "version": 2,
+      "previous_design_width": 19000,
+      "previous_design_height": 11000,
+      "spread_factor_x": 1.3,
+      "spread_factor_y": 1.3
+    },
+    "SINGLE_PORT_LAYOUT": {
+      "Ashen Crown": {
+        "bearing": 0,
+        "radius": 0.0
+      },
+      "Vesper Quay": {
+        "bearing": 137,
+        "radius": 0.0
+      },
+      "Mothlight": {
+        "bearing": 274,
+        "radius": 0.0
+      },
+      "Cinderwatch": {
+        "bearing": 51,
+        "radius": 0.0
+      },
+      "Glasshaven": {
+        "bearing": 188,
+        "radius": 0.0
+      },
+      "The Sable Steps": {
+        "bearing": 325,
+        "radius": 0.0
+      },
+      "Lanternfall": {
+        "bearing": 102,
+        "radius": 0.0
+      },
+      "Hearthmere": {
+        "bearing": 239,
+        "radius": 0.0
+      },
+      "Blackwake": {
+        "bearing": 16,
+        "radius": 0.0
+      },
+      "Starfall Abbey": {
+        "bearing": 153,
+        "radius": 0.0
+      },
+      "Embercross": {
+        "bearing": 290,
+        "radius": 0.0
+      },
+      "Dawn's Lantern": {
+        "bearing": 67,
+        "radius": 0.0
+      }
+    },
+    "SHIPYARD_DEFINITIONS": {
+      "basic": {
+        "name": "Basic Shipyard",
+        "description": "Small, affordable general-purpose vessels.",
+        "ship_classes": [
+          "Launch",
+          "Cutter",
+          "Yawl",
+          "Sloop",
+          "Schooner"
+        ]
+      },
+      "merchant_basic": {
+        "name": "Basic Merchant Shipyard",
+        "description": "Small merchant craft and coastal cargo vessels.",
+        "ship_classes": [
+          "Schooner",
+          "Fluyt"
+        ]
+      },
+      "merchant_medium": {
+        "name": "Medium Merchant Shipyard",
+        "description": "Established merchant vessels for regional and long-distance trade.",
+        "ship_classes": [
+          "Barque",
+          "Merchantman"
+        ]
+      },
+      "merchant_advanced": {
+        "name": "Advanced Merchant Shipyard",
+        "description": "Large, expensive merchantmen for major trading houses.",
+        "ship_classes": [
+          "Carrack",
+          "Galleon",
+          "East Indiaman"
+        ]
+      },
+      "military_basic": {
+        "name": "Basic Military Shipyard",
+        "description": "Small armed craft and basic naval escorts.",
+        "ship_classes": [
+          "Gunboat",
+          "Brig"
+        ]
+      },
+      "military_medium": {
+        "name": "Medium Military Shipyard",
+        "description": "Larger warships and capable naval escorts.",
+        "ship_classes": [
+          "Corvette",
+          "Frigate",
+          "Razee"
+        ]
+      },
+      "military_advanced": {
+        "name": "Advanced Military Shipyard",
+        "description": "The largest and most powerful purpose-built warships.",
+        "ship_classes": [
+          "Arsenal Ship",
+          "Ship of the Line"
+        ]
+      },
+      "pirate_basic": {
+        "name": "Basic Pirate Shipyard",
+        "description": "Fast, lightly built vessels favoured by coastal raiders.",
+        "ship_classes": [
+          "Xebec",
+          "Brigantine",
+          "Corsair"
+        ]
+      },
+      "pirate_medium": {
+        "name": "Medium Pirate Shipyard",
+        "description": "Specialist corsair vessels and powerful raiders.",
+        "ship_classes": [
+          "Corsair",
+          "Boarding Brig",
+          "Gunboat"
+        ]
+      },
+      "pirate_advanced": {
+        "name": "Advanced Pirate Shipyard",
+        "description": "Rare, formidable vessels available through the most capable pirate yards.",
+        "ship_classes": [
+          "Boarding Brig",
+          "Razee",
+          "Arsenal Ship"
+        ]
+      },
+      "salvage": {
+        "name": "Salvage Slip",
+        "description": "Rebuilt hulls for captains with more determination than gold.",
+        "ship_classes": [
+          "Driftwood Sloop",
+          "Patchwork Brig",
+          "Wreckers Barge"
+        ]
+      },
+      "black_flag_special": {
+        "name": "Black Flag Prize Works",
+        "description": "Captured hulls rebuilt as formidable pirate flagships.",
+        "ship_classes": [
+          "Reaver"
+        ]
+      },
+      "red_knife_special": {
+        "name": "Red Knife Conversion Yard",
+        "description": "Fast frigates converted for independent raiding.",
+        "ship_classes": [
+          "Black Frigate"
+        ]
+      },
+      "gannet_special": {
+        "name": "Gannet Reef Works",
+        "description": "Light, responsive craft for the outer cays.",
+        "ship_classes": [
+          "Reef Skimmer"
+        ]
+      },
+      "blackwater_special": {
+        "name": "Blackwater Heavy Merchant Works",
+        "description": "Enormous cargo vessels for the wealthiest trading houses.",
+        "ship_classes": [
+          "Treasure Carrier"
+        ]
+      },
+      "cormorant_special": {
+        "name": "Cormorant Admiralty Yard",
+        "description": "Exceptional heavy warships commissioned by the Crown.",
+        "ship_classes": [
+          "Dreadnought",
+          "Leviathan"
+        ]
+      },
+      "lune_special": {
+        "name": "Lune Dispatch Works",
+        "description": "Fine-lined schooners for urgent dispatches.",
+        "ship_classes": [
+          "Dispatch Schooner"
+        ]
+      },
+      "havana_oar": {
+        "name": "Havana Oar Works",
+        "description": "Specialist vessels built to local designs.",
+        "ship_classes": [
+          "Galley"
+        ]
+      },
+      "san_telmo_oar": {
+        "name": "San Telmo Arsenal",
+        "description": "Specialist vessels built to local designs.",
+        "ship_classes": [
+          "Galley"
+        ]
+      },
+      "rookery_oar": {
+        "name": "Rookery Rowing Slip",
+        "description": "Specialist vessels built to local designs.",
+        "ship_classes": [
+          "Galliot"
+        ]
+      },
+      "free_snow": {
+        "name": "Free Captains Prize Yard",
+        "description": "Specialist vessels built to local designs.",
+        "ship_classes": [
+          "Privateer Snow"
+        ]
+      }
+    }
+  }
+}

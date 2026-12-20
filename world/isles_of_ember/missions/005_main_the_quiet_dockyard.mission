@@ -1,0 +1,38 @@
+mission "The Quiet Dockyard"
+    category "main"
+    name "The Quiet Dockyard"
+    description "A shipyard has been ordered to build identical hulls under different owners’ names."
+    source "Glasshaven"
+    destination "Hearthmere"
+    reward 560
+    speaker offer "Captain Maelin Vey"
+    speaker visit "Captain Maelin Vey"
+    speaker complete "Captain Maelin Vey"
+    offer_expression "not flag('isles_of_ember_05_resolved') and flag('isles_of_ember_04_resolved')"
+    on offer
+        conversation
+            `A shipyard has been ordered to build identical hulls under different owners’ names.`
+            `Inspect the yard and obtain proof before the foreman can destroy the contracts.`
+            choice
+                `I will protect the people first, even if the inquiry takes longer.`
+                    set isles_of_ember_05_approach careful
+                    accept
+                `I will press for the truth now, before the conspirators can move again.`
+                    set isles_of_ember_05_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Inspect the yard and obtain proof before the foreman can destroy the contracts.`
+        log "Accepted The Quiet Dockyard. A shipyard has been ordered to build identical hulls under different owners’ names."
+    on visit
+        conversation
+            `The foreman says he was promised protection for his workers, but the contracts require the vessels to sail under false colours.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set isles_of_ember_05_resolved true
+        conversation
+            `The contracts connect the hidden fleet to the Regent’s household and to a financier at Blackwake.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed The Quiet Dockyard. Received 560 gold."

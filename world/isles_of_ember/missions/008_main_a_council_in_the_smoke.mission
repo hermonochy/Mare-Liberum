@@ -1,0 +1,38 @@
+mission "A Council in the Smoke"
+    category "main"
+    name "A Council in the Smoke"
+    description "The island council is divided over whether to publish the evidence or prepare for open conflict."
+    source "Hearthmere"
+    destination "Embercross"
+    reward 665
+    speaker offer "Captain Maelin Vey"
+    speaker visit "Captain Maelin Vey"
+    speaker complete "Captain Maelin Vey"
+    offer_expression "not flag('isles_of_ember_08_resolved') and flag('isles_of_ember_07_resolved')"
+    on offer
+        conversation
+            `The island council is divided over whether to publish the evidence or prepare for open conflict.`
+            `Bring the delegates together and prevent the emergency meeting from breaking into factional accusations.`
+            choice
+                `I will protect the people first, even if the inquiry takes longer.`
+                    set isles_of_ember_08_approach careful
+                    accept
+                `I will press for the truth now, before the conspirators can move again.`
+                    set isles_of_ember_08_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Bring the delegates together and prevent the emergency meeting from breaking into factional accusations.`
+        log "Accepted A Council in the Smoke. The island council is divided over whether to publish the evidence or prepare for open conflict."
+    on visit
+        conversation
+            `The delegates will not trust a report written by one faction. They ask you to assemble independent testimony and a practical plan for protecting civilians.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set isles_of_ember_08_resolved true
+        conversation
+            `The council agrees to a joint inquiry and appoints a temporary harbour watch answerable to all three factions.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed A Council in the Smoke. Received 665 gold."

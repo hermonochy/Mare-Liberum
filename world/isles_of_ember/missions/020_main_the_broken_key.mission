@@ -1,0 +1,38 @@
+mission "The Broken Key"
+    category "main"
+    name "The Broken Key"
+    description "One custodian’s key piece has been stolen, leaving the Crown’s controls incomplete."
+    source "Hearthmere"
+    destination "Embercross"
+    reward 1085
+    speaker offer "Captain Maelin Vey"
+    speaker visit "Captain Maelin Vey"
+    speaker complete "Captain Maelin Vey"
+    offer_expression "not flag('isles_of_ember_20_resolved') and flag('isles_of_ember_19_resolved')"
+    on offer
+        conversation
+            `One custodian’s key piece has been stolen, leaving the Crown’s controls incomplete.`
+            `Recover the piece and learn who betrayed the custodians.`
+            choice
+                `I will protect the people first, even if the inquiry takes longer.`
+                    set isles_of_ember_20_approach careful
+                    accept
+                `I will press for the truth now, before the conspirators can move again.`
+                    set isles_of_ember_20_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Recover the piece and learn who betrayed the custodians.`
+        log "Accepted The Broken Key. One custodian’s key piece has been stolen, leaving the Crown’s controls incomplete."
+    on visit
+        conversation
+            `The thief is a former apprentice who believed the mechanism could end the ash seasons forever. He was promised a cure for his sister’s lung sickness.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set isles_of_ember_20_resolved true
+        conversation
+            `The key is recovered. The apprentice’s account shows the Regent has been promised control of the vents by an engineer who has never seen the mountain.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed The Broken Key. Received 1085 gold."

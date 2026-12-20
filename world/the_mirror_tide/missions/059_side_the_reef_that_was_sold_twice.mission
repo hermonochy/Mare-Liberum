@@ -1,0 +1,73 @@
+mission "The Reef That Was Sold Twice"
+    category "side"
+    name "The Reef That Was Sold Twice"
+    description "Pearl divers from Nacre and Pearlward have both been charged rent for the same reef, under two leases issued by rival authorities."
+    source "Nacre"
+    destination "Pearlward"
+    reward 385
+    speaker offer "Diver Advocate Ilyra Sen"
+    speaker accept "Diver Advocate Ilyra Sen"
+    speaker visit "Diver Advocate Ilyra Sen"
+    speaker complete "Diver Advocate Ilyra Sen"
+    offer_expression "not flag('the_mirror_tide_side_pearl_01_resolved')"
+    on offer
+        conversation
+            `Diver Advocate Ilyra Sen has brought two lease tablets to the Nacre quay. Each grants exclusive rights to the same pearl reef, and each carries a seal that appears genuine. One was issued by the Luminous Court; the other by a local council that claims the Court abandoned the reef generations ago.`
+            `The divers have stopped working rather than risk having their boats seized by whichever authority arrives first. The reef is not empty: several families have worked its shallows for decades, using seasonal markers that predate both leases.`
+            `Ilyra asks you to take the tablets to Pearlward and compare them with the original reef register. She wants to establish who issued the leases and whether the divers’ customary rights were ever surrendered.`
+            choice
+                `Submit both tablets to the Court’s registrar for formal authentication.`
+                    set the_mirror_tide_side_pearl_01_method false
+                    accept
+                `Speak with the reef families before the authorities can seize their markers.`
+                    set the_mirror_tide_side_pearl_01_method true
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `The two tablets differ by a single word: one grants the right to gather pearls, while the other grants the right to manage the reef and its moorings. The distinction may explain why each authority believes it owns the whole place.`
+            `At Pearlward, seek Registrar Cael Orin. He keeps the old coastal grants and can determine whether the seals belong to the same period or whether one was copied from the other.`
+            branch the_mirror_tide_side_pearl_01_method_b
+                expression flag('the_mirror_tide_side_pearl_01_method')
+            label the_mirror_tide_side_pearl_01_method_a
+                `Ilyra prepares a sworn statement from the divers and asks the registrar to enter both seals in the record. She hopes the Court will be forced to explain how two exclusive grants could exist.`
+                goto the_mirror_tide_side_pearl_01_method_end
+            label the_mirror_tide_side_pearl_01_method_b
+                `Ilyra gives you the names of three divers who remember the old boundaries. They may not possess a written deed, but their knowledge of the reef has been passed down with every season’s work.`
+            label the_mirror_tide_side_pearl_01_method_end
+    on visit
+        conversation
+            `Cael confirms that both seals are real. The first lease was issued by the Court to maintain a safe passage through the reef; the second was issued decades later by the local council to regulate pearl gathering. Neither document grants ownership of the reef itself.`
+            `The later registrar copied the first lease without its boundary note, then treated the copied phrase as an exclusive right. The divers’ seasonal markers were ignored because they were not written in the Court’s hand. Cael admits that the error enriched the local council, which collected rent from both the divers and the Court’s pilots.`
+            `Ilyra asks whether the inquiry should begin with the divers’ accounts or with the registrar who copied the lease. The families want their markers restored, but the Court may refuse to recognise custom unless the record shows how long it has been observed.`
+            `Which evidence should lead the hearing?`
+            choice
+                `Present the divers’ seasonal records first. The people who work the reef know its boundaries.`
+                    set the_mirror_tide_side_pearl_01_choice false
+                `Begin with the registrar’s copied lease and establish the administrative error.`
+                    set the_mirror_tide_side_pearl_01_choice true
+    on complete
+        set the_mirror_tide_side_pearl_01_resolved true
+        conversation
+            branch the_mirror_tide_side_pearl_01_outcome_b
+                expression flag('the_mirror_tide_side_pearl_01_choice')
+            label the_mirror_tide_side_pearl_01_outcome_a
+                `The divers lay their markers and season books before the registrar. Their records show that each family has left a portion of the reef untouched during spawning season, a practice the leases never mention. Cael enters the custom as evidence rather than dismissing it as an informal arrangement.`
+                `The Court must now consider the reef as a working commons, not an empty resource waiting for a grant. The local council objects, but the families have a record that can be carried to any future hearing.`
+                goto the_mirror_tide_side_pearl_01_outcome_end
+            label the_mirror_tide_side_pearl_01_outcome_b
+                `Cael produces the earlier register and identifies the missing boundary note. The later lease is suspended, and the local council is ordered to repay the double rents collected under its misreading.`
+                `The administrative error is clear and difficult to dispute. The divers’ seasonal practice is still not formally recognised, however, and Ilyra says the next dispute may return unless the families’ knowledge is written into the new terms.`
+            label the_mirror_tide_side_pearl_01_outcome_end
+            `The two leases are entered as separate rights: safe passage for pilots and seasonal management for the divers. Neither grants exclusive ownership. A joint review is scheduled before the next pearl season.`
+            `Ilyra carries the tablets back to Nacre. She says a reef does not become empty because the people who know it have never learned to write their names in the Court’s books.`
+            branch the_mirror_tide_side_pearl_01_relation_b
+                expression flag('the_mirror_tide_side_pearl_01_choice')
+            label the_mirror_tide_side_pearl_01_relation_a
+                adjust_relation "Concord of Isles" 1
+                goto the_mirror_tide_side_pearl_01_relation_end
+            label the_mirror_tide_side_pearl_01_relation_b
+                adjust_relation "Luminous Court" 1
+            label the_mirror_tide_side_pearl_01_relation_end
+        log "Completed The Reef That Was Sold Twice. Received 385 gold."

@@ -1,0 +1,38 @@
+mission "A Harbour for the Returning"
+    category "side"
+    name "A Harbour for the Returning"
+    description "A group of families wishes to return to an island abandoned after a severe ash fall."
+    source "Vesper Quay"
+    destination "Glasshaven"
+    reward 708
+    speaker offer "Harbour Factor Elowen"
+    speaker visit "Harbour Factor Elowen"
+    speaker complete "Harbour Factor Elowen"
+    offer_expression "not flag('isles_of_ember_side_25_resolved')"
+    on offer
+        conversation
+            `A group of families wishes to return to an island abandoned after a severe ash fall.`
+            `Assess the harbour, water and fields before encouraging anyone to resettle.`
+            choice
+                `I will take the time to hear everyone affected before deciding.`
+                    set isles_of_ember_side_25_approach careful
+                    accept
+                `I will act firmly where delay would leave people in danger.`
+                    set isles_of_ember_side_25_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Assess the harbour, water and fields before encouraging anyone to resettle.`
+        log "Accepted A Harbour for the Returning. A group of families wishes to return to an island abandoned after a severe ash fall."
+    on visit
+        conversation
+            `The harbour is sound, but the first wells are contaminated and the old storehouse roof is unsafe.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set isles_of_ember_side_25_resolved true
+        conversation
+            `The families receive a realistic plan for repairs and water testing rather than a promise that the island is ready today.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed A Harbour for the Returning. Received 708 gold."

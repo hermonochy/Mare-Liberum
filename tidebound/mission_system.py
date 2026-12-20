@@ -163,7 +163,7 @@ class MissionParser:
             "actions": [],
             "on_complete": [],
             "on_repelled": [],
-            "faction": "pirate",
+            "faction": FACTION_SETTINGS["PIRATE_FACTION"],
             "attitude": "hostile",
         }
         section_speakers = {}

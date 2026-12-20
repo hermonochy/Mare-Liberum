@@ -1,0 +1,73 @@
+mission "The Price of a Wreck"
+    category "side"
+    name "The Price of a Wreck"
+    description "A lamp log links the false beacon to a salvage ledger at Blackwake, where shipwrecks have been entered as profitable cargo before their crews were declared lost."
+    source "Vesper Quay"
+    destination "Blackwake"
+    reward 525
+    speaker offer "Salvage Pilot Rusk Dain"
+    speaker accept "Salvage Pilot Rusk Dain"
+    speaker visit "Salvage Pilot Rusk Dain"
+    speaker complete "Salvage Pilot Rusk Dain"
+    offer_expression "not flag('isles_of_ember_side_wreck_03_resolved') and flag('isles_of_ember_side_wreck_02_resolved')"
+    on offer
+        conversation
+            `Rusk Dain has compared Edrin’s lamp log with the Blackwake harbour books. Each false signal was followed by a salvage claim filed before the nearest port received word of the wreck. The claims name the same counting house, but the signatures belong to captains who deny ever seeing the tower.`
+            `The dead crews have been counted as lost cargo. Their shares were transferred to a private fund, while the families received only the value of the hulls. Rusk has found his own name on one claim: he was listed as witness to a recovery he never attended.`
+            `He asks you to enter the counting house and obtain the original ledger. The Ashen Compact may be involved, but he will not condemn every salvage captain for the deeds of a few. Many make their living recovering ships honestly, and their trade will suffer if the inquiry becomes a purge.`
+            choice
+                `Bring the ledger before the harbour assembly and let the whole salvage trade answer it.`
+                    set isles_of_ember_side_wreck_03_method false
+                    accept
+                `Secure the ledger and identify the guilty captains before exposing the entire trade.`
+                    set isles_of_ember_side_wreck_03_method true
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `The counting house is built into the old bell tower at Blackwake. Its public books record ordinary salvage shares, while the sealed room below is said to hold claims that have not yet been settled.`
+            `Rusk gives you the names of two captains who appear in the lamp log. One is known for rescuing crews in bad weather; the other has purchased three ships at a fraction of their value after declaring them lost.`
+            branch isles_of_ember_side_wreck_03_method_b
+                expression flag('isles_of_ember_side_wreck_03_method')
+            label isles_of_ember_side_wreck_03_method_a
+                `Rusk agrees that an open hearing will protect honest crews from being judged by rumour. He knows the Compact will call it an attack on their livelihood, but says a trade that cannot bear an account should not control the account books.`
+                goto isles_of_ember_side_wreck_03_method_end
+            label isles_of_ember_side_wreck_03_method_b
+                `Rusk supports a narrower inquiry. He says the families need the truth, not a spectacle in which every honest pilot is made to defend a profession they have practised cleanly.`
+            label isles_of_ember_side_wreck_03_method_end
+    on visit
+        conversation
+            `The sealed ledger contains the false claims, the lamp payments and a list of crew families whose names were removed before compensation was issued. The operation was directed by a Compact factor who argued that wrecks were inevitable and that a prepared salvage fleet merely collected what the sea would otherwise destroy.`
+            `The factor is present with two captains. He does not deny the ledger, but says the false light was ordered only after the Cinder Throne refused to recognise the Compact’s salvage rights. He offers to surrender the names of the lamp operators if the inquiry stops short of the captains who financed the tower.`
+            `Rusk recognises his own false witness mark. It was copied from an old registration form and used to make the claims appear legitimate. He asks whether the full ledger should be read before the assembly or whether you should first separate the rescued crews and families from the men who arranged the wrecks.`
+            `The ledger can expose the whole arrangement now, or be used to build a narrower case that protects the wider salvage trade. What do you choose?`
+            choice
+                `Read the full ledger before the assembly. Every family deserves to know how the claims were made.`
+                    set isles_of_ember_side_wreck_03_choice false
+                `Secure the testimony and pursue the organisers first. The trade must not be condemned with them.`
+                    set isles_of_ember_side_wreck_03_choice true
+    on complete
+        set isles_of_ember_side_wreck_03_resolved true
+        conversation
+            branch isles_of_ember_side_wreck_03_outcome_b
+                expression flag('isles_of_ember_side_wreck_03_choice')
+            label isles_of_ember_side_wreck_03_outcome_a
+                `The ledger is read aloud, including the names of the families whose compensation was withheld. Several captains leave before the hearing ends, but two remain and offer testimony. The assembly suspends the counting house and appoints independent salvage assessors.`
+                `The truth is public, and the victims can begin their claims. Honest salvage crews will face scrutiny, but the assembly also records that recovery work itself is not a crime; false signals and fraudulent declarations are.`
+                goto isles_of_ember_side_wreck_03_outcome_end
+            label isles_of_ember_side_wreck_03_outcome_b
+                `The factor and the two captains are held on the strength of the lamp log and the sealed claims. Rusk helps identify the copied witness marks, allowing the court to distinguish the false recoveries from legitimate work.`
+                `The inquiry is slower and some families must wait for the full account. Yet the salvage trade remains open under temporary oversight, and the organisers cannot use a general accusation to turn every honest pilot against the investigation.`
+            label isles_of_ember_side_wreck_03_outcome_end
+            `The east tower is closed and its lens broken under the eye of the harbour keepers. A register of lost crews is established at Blackwake, and the first compensation claims are entered without requiring families to prove that their ships were deliberately lured onto the reef.`
+            `Rusk returns the copied witness mark to you. He says a name can be stolen as easily as a ship, and that the dead should not have to keep proving they were ever aboard.`
+            branch isles_of_ember_side_wreck_03_relation_b
+                expression flag('isles_of_ember_side_wreck_03_choice')
+            label isles_of_ember_side_wreck_03_relation_a
+                adjust_relation "Free Harbours" 2
+                goto isles_of_ember_side_wreck_03_relation_end
+            label isles_of_ember_side_wreck_03_relation_b
+                adjust_relation "Ashen Compact" 1
+            label isles_of_ember_side_wreck_03_relation_end
+        log "Completed The Price of a Wreck. Received 525 gold."

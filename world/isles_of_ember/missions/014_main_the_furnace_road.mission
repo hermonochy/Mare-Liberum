@@ -1,0 +1,38 @@
+mission "The Furnace Road"
+    category "main"
+    name "The Furnace Road"
+    description "The old route to the vent chamber has collapsed in places and is watched by the Regent’s men."
+    source "Vesper Quay"
+    destination "Glasshaven"
+    reward 875
+    speaker offer "Captain Maelin Vey"
+    speaker visit "Captain Maelin Vey"
+    speaker complete "Captain Maelin Vey"
+    offer_expression "not flag('isles_of_ember_14_resolved') and flag('isles_of_ember_13_resolved')"
+    on offer
+        conversation
+            `The old route to the vent chamber has collapsed in places and is watched by the Regent’s men.`
+            `Clear a safe passage and bring a small team through without sacrificing the workers who know the tunnels.`
+            choice
+                `I will protect the people first, even if the inquiry takes longer.`
+                    set isles_of_ember_14_approach careful
+                    accept
+                `I will press for the truth now, before the conspirators can move again.`
+                    set isles_of_ember_14_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Clear a safe passage and bring a small team through without sacrificing the workers who know the tunnels.`
+        log "Accepted The Furnace Road. The old route to the vent chamber has collapsed in places and is watched by the Regent’s men."
+    on visit
+        conversation
+            `The workers reveal that the Regent’s engineers have already forced one gate and are preparing to open the central vent.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set isles_of_ember_14_resolved true
+        conversation
+            `The route is secured, but the evidence suggests the Regent intends to cause a controlled eruption and blame the free harbours.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed The Furnace Road. Received 875 gold."

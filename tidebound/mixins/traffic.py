@@ -98,16 +98,26 @@ class TrafficMixin:
         ship_stats = SHIP_CLASSES[ship_type]
         quality = roll_ship_quality(self.rng)
         ship_hull = max(1, int(round(max(int(profile["hull"]), int(round(ship_stats["hull"] / 35.0))) * ship_hull_quality(quality))))
-        faction_weights = {
-            "naval patrol": [("British Crown", 48), ("Spanish Crown", 32), ("French Crown", 20)],
-            "merchant": [("Merchant League", 58), ("Independent", 20), ("British Crown", 8), ("Spanish Crown", 8), ("French Crown", 6)],
-            "fishing": [("Independent", 85), ("Merchant League", 15)],
-            "mail packet": [("British Crown", 30), ("Spanish Crown", 20), ("French Crown", 20), ("Merchant League", 20), ("Independent", 10)],
-            "whaler": [("Merchant League", 50), ("Independent", 50)],
-        }
-        faction_choices = faction_weights.get(role, [("Independent", 1)])
-        ship_faction = self.rng.choices([item[0] for item in faction_choices],
-                                        weights=[item[1] for item in faction_choices], k=1)[0]
+        configured_choices = TRAFFIC_FACTION_WEIGHTS.get(role, [])
+        faction_choices = []
+        for entry in configured_choices:
+            if not isinstance(entry, (list, tuple)) or len(entry) != 2:
+                continue
+            faction_name, weight = str(entry[0]), float(entry[1])
+            if faction_name in FACTION_NAMES and math.isfinite(weight) and weight > 0.0:
+                faction_choices.append((faction_name, weight))
+        if not faction_choices:
+            fallback_faction = FACTION_SETTINGS.get("NPC_ROLE_FACTIONS", {}).get(
+                role, FACTION_SETTINGS.get("DEFAULT_FACTION", FACTION_NAMES[0] if FACTION_NAMES else "")
+            )
+            if fallback_faction not in FACTION_NAMES:
+                fallback_faction = FACTION_SETTINGS.get("DEFAULT_FACTION", FACTION_NAMES[0] if FACTION_NAMES else "")
+            faction_choices = [(fallback_faction, 1.0)] if fallback_faction else []
+        ship_faction = self.rng.choices(
+            [item[0] for item in faction_choices],
+            weights=[item[1] for item in faction_choices],
+            k=1,
+        )[0] if faction_choices else FACTION_SETTINGS.get("DEFAULT_FACTION", "")
         attitude = self.relation_label(self.faction_standing(ship_faction))
         ship = TrafficShip(
             name=name,
@@ -221,7 +231,7 @@ class TrafficMixin:
             "ships_sunk": 0,
             "ships_lost": 0,
             "retreats": 0,
-            "last_event": "Recently entered Caribbean waters",
+            "last_event": f"Recently entered the waters of {ACTIVE_WORLD_NAME.removeprefix('The ')}",
         })
         # Keep a commander's allegiance stable if a similarly named captain is
         # ever encountered in another context.
@@ -237,7 +247,7 @@ class TrafficMixin:
         reputation = int(record.get("reputation", 50))
         notoriety = int(record.get("notoriety", 0))
         if faction == "pirate":
-            if notoriety >= 90: return "Terror of the Caribbean"
+            if notoriety >= 90: return f"Terror of the {ACTIVE_WORLD_NAME.removeprefix('The ')}"
             if notoriety >= 65: return "Dread Captain"
             if notoriety >= 40: return "Infamous Raider"
             if notoriety >= 20: return "Wanted Captain"
@@ -330,7 +340,7 @@ class TrafficMixin:
                     record["reputation"] = max(0, int(record.get("reputation", 50)) - 10)
                     record["notoriety"] = min(1000, int(record.get("notoriety", 0)) + 4)
                     record["last_event"] = "Commanded a fleet that was destroyed"
-                    self.add_journal(f"The fleet of {victim_commander} has been destroyed; their standing suffers across the Caribbean.")
+                    self.add_journal(f"The fleet of {victim_commander} has been destroyed; their standing suffers across the {ACTIVE_WORLD_NAME.removeprefix('The ')}.")
         if attacker:
             attacker_name = getattr(attacker, "source_commander", "")
             attacker_faction = getattr(attacker, "source_faction", "")
@@ -344,7 +354,7 @@ class TrafficMixin:
                 self.add_journal(f"{attacker_name} wins renown after {victim.name} is sunk in an independent battle.")
 
     def commander_faction_label(self, faction):
-        return {"naval patrol": "Royal Navy", "merchant": "Merchant Fleet", "pirate": "Pirate Brotherhood"}.get(faction, faction.title())
+        return FACTION_SETTINGS.get("NPC_ROLE_DISPLAY_NAMES", {}).get(faction, faction.title())
 
     def rebuild_npc_fleet_index(self, force=False):
         signature = (
@@ -461,7 +471,7 @@ class TrafficMixin:
 
         target_load = {}
         fleet_targets = {}
-        player_relation = self.faction_standing("Pirate Brotherhood")
+        player_relation = self.faction_standing(FACTION_SETTINGS["PIRATE_FACTION"])
         active_mission_id = getattr(self, "active_mission_id", "")
         active_bounty_ids = {
             getattr(job, "target_event_id", "")
@@ -708,7 +718,7 @@ class TrafficMixin:
                 math.sin(aim) * projectile_speed + attacker.vy * 0.12,
                 projectile_life, owner,
                 getattr(attacker, "commander_name", ""),
-                str(getattr(attacker, "faction", "pirate")) if isinstance(attacker, PirateShip) else getattr(attacker, "role", ""),
+                str(getattr(attacker, "faction", FACTION_SETTINGS["PIRATE_FACTION"])) if isinstance(attacker, PirateShip) else getattr(attacker, "role", ""),
                 getattr(attacker, "fleet_id", ""), damage=damage,
             ))
             self.spawn_cannon_smoke(muzzle_x, muzzle_y, math.cos(broadside), math.sin(broadside), amount=1)

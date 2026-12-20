@@ -1,0 +1,38 @@
+mission "The Tidepool Garden"
+    category "side"
+    name "The Tidepool Garden"
+    description "A healer asks for help collecting a rare plant before the next spring tide destroys its beds."
+    source "Cinderwatch"
+    destination "Mothlight"
+    reward 664
+    speaker offer "Harbour Factor Elowen"
+    speaker visit "Harbour Factor Elowen"
+    speaker complete "Harbour Factor Elowen"
+    offer_expression "not flag('isles_of_ember_side_23_resolved')"
+    on offer
+        conversation
+            `A healer asks for help collecting a rare plant before the next spring tide destroys its beds.`
+            `Reach the tide pools safely and gather enough for treatment without stripping the colony.`
+            choice
+                `I will take the time to hear everyone affected before deciding.`
+                    set isles_of_ember_side_23_approach careful
+                    accept
+                `I will act firmly where delay would leave people in danger.`
+                    set isles_of_ember_side_23_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Reach the tide pools safely and gather enough for treatment without stripping the colony.`
+        log "Accepted The Tidepool Garden. A healer asks for help collecting a rare plant before the next spring tide destroys its beds."
+    on visit
+        conversation
+            `The plant grows only where fresh water meets the sea. The healer’s notes show that a small harvest is sufficient.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set isles_of_ember_side_23_resolved true
+        conversation
+            `The treatment is prepared and the remaining plants are marked as protected ground.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed The Tidepool Garden. Received 664 gold."

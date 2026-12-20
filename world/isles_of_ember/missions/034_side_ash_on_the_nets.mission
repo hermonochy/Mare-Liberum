@@ -1,0 +1,38 @@
+mission "Ash on the Nets"
+    category "side"
+    name "Ash on the Nets"
+    description "Fishermen are bringing home empty nets and blaming the mountain’s latest tremor."
+    source "Glasshaven"
+    destination "Vesper Quay"
+    reward 246
+    speaker offer "Harbour Factor Elowen"
+    speaker visit "Harbour Factor Elowen"
+    speaker complete "Harbour Factor Elowen"
+    offer_expression "not flag('isles_of_ember_side_04_resolved')"
+    on offer
+        conversation
+            `Fishermen are bringing home empty nets and blaming the mountain’s latest tremor.`
+            `Compare their catches and find whether the fish have moved or the grounds have been poisoned.`
+            choice
+                `I will take the time to hear everyone affected before deciding.`
+                    set isles_of_ember_side_04_approach careful
+                    accept
+                `I will act firmly where delay would leave people in danger.`
+                    set isles_of_ember_side_04_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Compare their catches and find whether the fish have moved or the grounds have been poisoned.`
+        log "Accepted Ash on the Nets. Fishermen are bringing home empty nets and blaming the mountain’s latest tremor."
+    on visit
+        conversation
+            `A dye works has been emptying waste into the inlet. The owner says the process is necessary to keep the town employed.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set isles_of_ember_side_04_resolved true
+        conversation
+            `The waste is stopped and the works receives a safer method. The fishing families agree to monitor the inlet together.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed Ash on the Nets. Received 246 gold."

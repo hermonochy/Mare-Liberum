@@ -1,0 +1,38 @@
+mission "The Regent’s Offer"
+    category "main"
+    name "The Regent’s Offer"
+    description "Odran Vale offers to meet you aboard his flagship before the Crown is activated."
+    source "Dawn's Lantern"
+    destination "Mothlight"
+    reward 1225
+    speaker offer "Captain Maelin Vey"
+    speaker visit "Captain Maelin Vey"
+    speaker complete "Captain Maelin Vey"
+    offer_expression "not flag('isles_of_ember_24_resolved') and flag('isles_of_ember_23_resolved')"
+    on offer
+        conversation
+            `Odran Vale offers to meet you aboard his flagship before the Crown is activated.`
+            `Hear him out and decide whether there remains a peaceful way to end the crisis.`
+            choice
+                `I will protect the people first, even if the inquiry takes longer.`
+                    set isles_of_ember_24_approach careful
+                    accept
+                `I will press for the truth now, before the conspirators can move again.`
+                    set isles_of_ember_24_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Hear him out and decide whether there remains a peaceful way to end the crisis.`
+        log "Accepted The Regent’s Offer. Odran Vale offers to meet you aboard his flagship before the Crown is activated."
+    on visit
+        conversation
+            `The Regent says he inherited a chain of quarrelling islands and believes the Crown can make them safe under one hand. He does not deny falsifying signals or starving settlements to force obedience.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set isles_of_ember_24_resolved true
+        conversation
+            `You refuse his claim to rule by fear, but offer him a public hearing if he stands down and releases the controls.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed The Regent’s Offer. Received 1225 gold."

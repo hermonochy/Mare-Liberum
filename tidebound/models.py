@@ -20,8 +20,8 @@ class Port:
     shore_y: float
     exit_heading: float
     description: str
-    region: str = "Old Caribbean"
-    faction: str = "Independent"
+    region: str = ""
+    faction: str = ""
     cannon_count: int = -1
     services: dict | list | tuple | set | None = None
     local_prosperity: float = -1.0
@@ -125,7 +125,7 @@ class PirateShip:
     reload_seconds: float = 2.8
     cannon_type: str = "Standard Culverins"
     quality: dict = field(default_factory=default_ship_quality)
-    faction: str = "Pirate Brotherhood"
+    faction: str = ""
     scripted_mission_target: bool = False
     mission_behavior: str = "standard"
     mission_target: str = ""

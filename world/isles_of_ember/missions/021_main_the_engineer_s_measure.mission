@@ -1,0 +1,38 @@
+mission "The Engineer’s Measure"
+    category "main"
+    name "The Engineer’s Measure"
+    description "The engineer has calculated a way to open the central vent, but ignored the pressure building beneath the western ridge."
+    source "Blackwake"
+    destination "Dawn's Lantern"
+    reward 1120
+    speaker offer "Captain Maelin Vey"
+    speaker visit "Captain Maelin Vey"
+    speaker complete "Captain Maelin Vey"
+    offer_expression "not flag('isles_of_ember_21_resolved') and flag('isles_of_ember_20_resolved')"
+    on offer
+        conversation
+            `The engineer has calculated a way to open the central vent, but ignored the pressure building beneath the western ridge.`
+            `Find the engineer and make him understand the consequences before the mechanism is activated.`
+            choice
+                `I will protect the people first, even if the inquiry takes longer.`
+                    set isles_of_ember_21_approach careful
+                    accept
+                `I will press for the truth now, before the conspirators can move again.`
+                    set isles_of_ember_21_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Find the engineer and make him understand the consequences before the mechanism is activated.`
+        log "Accepted The Engineer’s Measure. The engineer has calculated a way to open the central vent, but ignored the pressure building beneath the western ridge."
+    on visit
+        conversation
+            `He admits the calculations were altered by the Regent’s office and gives you the correct sequence for balancing the gates.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set isles_of_ember_21_resolved true
+        conversation
+            `The true sequence is secured, and the engineer agrees to testify if the villages are evacuated before the final operation.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed The Engineer’s Measure. Received 1120 gold."

@@ -1,0 +1,28 @@
+mission "A Chart Beyond the Ash"
+    category "intro"
+    name "A Chart Beyond the Ash"
+    description "Carry a sealed warning-register copy from the open water to the chart clerks at Vesper Quay."
+    destination "Vesper Quay"
+    reward 90
+    speaker "Pilot Tovin Rell"
+    speaker accept "Pilot Tovin Rell"
+    speaker visit "Chart Clerk Orel Dast"
+    speaker complete "Chart Clerk Orel Dast"
+    start_expression "at_sea and flag('tutorial_combat_practised')"
+    on accept
+        conversation
+            `Tovin gives you a narrow oilskin packet. The seal bears the mark of Ashen Crown's harbour office, but the paper inside is a copy rather than an original. "Orel Dast keeps the public chart at Vesper Quay. Take him this register. He can show you how the map distinguishes a confirmed harbour from a place that has merely been reported by a passing ship."`
+            `Press M to open the world map. You can pan and zoom to inspect the islands, compare ports and sort the side list by services or faction. A gold route marks the autopilot course when one is plotted. Double-click a port marker or its name in the side list to set autopilot; the arrow keys can interrupt the course when you need to take the helm yourself.`
+            `The journal records discoveries and instructions. The treasure chart and site records are separate references; an island shown on a map is not proof that every story told about it is true. If a port lacks repairs or a shipyard, the map's service marks should save you a wasted passage.`
+            `Set a course for Vesper Quay. Tovin will not choose the route for you. He wants you to read the chart, note the wind and bring the register there in a condition that Orel can examine.`
+        log "Carry the sealed warning-register copy to Vesper Quay. Use M to inspect the map and double-click the port marker or name to plot autopilot."
+    on visit
+        conversation
+            `Chart Clerk Orel Dast receives the packet without breaking its seal. He compares the outer mark with the copy kept in his office, then lays two sheets side by side. One records the warning beacons as they were maintained last season; the other lists three changes made in the last fortnight. The dates do not agree.`
+            `"This is not a navigational error," Orel says. "Someone has altered the public copy after the keepers sent their acknowledgements. If the wrong signal is entered into the chart, a ship may close a passage that is meant to remain open. I will preserve this sheet and send a verified note to Ashen Crown."`
+            `He makes a small correction to your map book: Vesper Quay has a market, an outfitter and repair work, but no shipyard. A captain who needs a new hull must go elsewhere. He says the chart is useful only when it records what a harbour can actually provide, not what its name suggests.`
+    on complete
+        conversation
+            `Orel pays the agreed 90 gold and gives you a signed extract of the service register. "A map is not merely a picture of where the land lies," he says. "It is a record of what can be relied upon. A port that cannot repair your rudder is a different place to the captain who has lost one."`
+            `He has marked the next matter in the margin: a ledger of harbour facilities has been copied without its latest amendments. The original can be checked at Vesper Quay, and a corrected register must eventually be returned to Ashen Crown. He asks you to speak with him again before leaving.`
+        log "Completed A Chart Beyond the Ash. Received 90 gold and a verified extract of Vesper Quay's harbour services."

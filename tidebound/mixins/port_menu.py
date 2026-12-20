@@ -48,7 +48,7 @@ class PortMenuMixin:
         if not self.docked_port:
             return False
         if page == "jobs" and not self.intro_mission_completed():
-            self.toast_message("Complete Captain Ward's introduction before taking other harbour work.", 4.5)
+            self.toast_message("Complete the harbour introduction before taking other harbour work.", 4.5)
             return False
         service = self.port_page_service(page)
         if not self.port_page_available(page):
@@ -574,7 +574,7 @@ class PortMenuMixin:
                 self.toast_message(f"There is no {PORT_SERVICE_LABELS[service].lower()} at {self.docked_port}.", 3.5)
             return
         if page == "jobs" and not self.intro_mission_completed():
-            self.toast_message("Complete Captain Ward's introduction before taking other harbour work.", 4.5)
+            self.toast_message("Complete the harbour introduction before taking other harbour work.", 4.5)
             return
         if page == "trade" and self.port_attitude(self.ports_by_name[self.docked_port]) == "HOSTILE":
             self.toast_message("The harbour's factors refuse to trade with a hostile captain.", 3.2)

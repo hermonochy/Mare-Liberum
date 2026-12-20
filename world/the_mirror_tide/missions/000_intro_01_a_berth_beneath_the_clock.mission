@@ -1,0 +1,37 @@
+mission "A Berth Beneath the Clock"
+    category "intro"
+    name "A Berth Beneath the Clock"
+    description "Meet the harbour office at Pearlward, learn the customs of the Mirror Sea and decide whether to sail with Pilot Lio Meret."
+    source "Pearlward"
+    reward 0
+    speaker "Archivist Seris Anwen"
+    speaker offer "Archivist Seris Anwen"
+    speaker accept "Archivist Seris Anwen"
+    speaker complete "Archivist Seris Anwen"
+    on offer
+        conversation
+            `The harbour office at Pearlward is built beneath a tide clock whose face can be read from the outer pier. Its brass hands move with a quiet regularity, but the harbourmaster has placed a folded chart beneath the glass. The chart marks a high tide that has not yet arrived. Several captains have already asked whether their ships should leave before the water falls.`
+            `Archivist Seris Anwen is examining the figures. She explains that the Mirror Sea is held together by three powers: the Luminous Court, the Concord of Isles and the Tidebound League. Their navigators share observations because no single port can measure every current. They disagree over who owns a channel, but until recently they have agreed on the time at which a channel may safely be crossed.`
+            `The tide clock's reading is a day ahead of the water. The error may be in the instrument, the chart or the sea itself. Seris does not want a new captain blamed for a mistake made by older hands, but she asks whether you will help carry a copy of the measurements to the people who know the passages.`
+            `Pilot Lio Meret is waiting by the quay. He has spent years taking soundings around the Saltward Isles. He offers to teach you the vessel during a short voyage, and says the lessons will be practical: what the sails can do, how the oars help in a narrow channel, and when a gun should remain silent.`
+            choice
+                `I will sail with Lio. A chart is only useful when the captain knows how the ship answers.`
+                    accept
+                `I prefer to learn by myself. Mark the introduction complete and let me take my own course.`
+                    set tutorial_complete true
+                    decline
+                `I need time to consider it. I will return before leaving Pearlward.`
+                    defer
+    on accept
+        conversation
+            `Seris gives you a small tide almanac. It lists the services offered by the known ports, along with the names of their chart offices and the last date on which their soundings were confirmed. She warns that a port's reputation is not a guarantee of its facilities. A place famous for shipbuilding may have closed its yards, while a quieter harbour may still have sound repair hands.`
+            `E opens the port overview, Q calls the harbour office, and L casts off when you are ready. M opens the world map, where you can inspect known ports, compare services and plot a route. The journal keeps the written instructions and the discoveries you make along the way. Seris says the chart should be read as a record of evidence, not as an authority that cannot be questioned.`
+            `Lio takes the almanac and checks the tide marks. "We will begin with the canvas. The clock can wait a little. The sea will not."`
+        set mirror_intro_harbour_ready true
+        log "Seris Anwen has introduced you to the factions of the Mirror Sea and given you a tide almanac. Pilot Lio Meret is ready to teach you at sea."
+    on complete
+        conversation
+            `Seris enters your name in the Pearlward register and adds a note that you have agreed to carry the measurements without altering them. "The first duty of a navigator is to preserve what was observed. The second is to say when the observation no longer describes the water."`
+            `Lio waits at the gangplank. The Wayfarer is provisioned and the berth is clear. Beyond the harbour mouth the sea is bright enough to show the bottom in places, though the chart says the channel is much deeper. He asks you to cast off when ready.`
+        log "Completed A Berth Beneath the Clock. The harbour introduction has begun."
+    complete_expression "flag('mirror_intro_harbour_ready')"

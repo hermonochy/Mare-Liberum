@@ -281,6 +281,16 @@ class ControlsMixin:
         if event.type == pygame.QUIT:
             self.running = False
             return
+        if not getattr(self, "_world_state_ready", False):
+            if event.type == pygame.KEYDOWN and getattr(self, "menu_mode", None):
+                self.handle_menu_key(event.key)
+            elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1 and (getattr(self, "menu_mode", None) or getattr(self, "save_dialog_open", False)):
+                self.handle_menu_click(event.pos)
+            elif event.type == getattr(pygame, "VIDEORESIZE", -1):
+                current_surface = pygame.display.get_surface()
+                if current_surface is not None:
+                    self.screen = current_surface
+            return
         if getattr(self, "mission_result_open", False) and self.conversation is None:
             if event.type == pygame.KEYDOWN:
                 self.handle_keydown(event)

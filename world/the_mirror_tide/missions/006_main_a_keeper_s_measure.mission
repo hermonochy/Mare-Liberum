@@ -1,0 +1,38 @@
+mission "A Keeper’s Measure"
+    category "main"
+    name "A Keeper’s Measure"
+    description "The keeper at Hollow Star has been recording the sea’s reflection in the crater lake and refuses to share the results."
+    source "Tallowmere"
+    destination "Nacre"
+    reward 620
+    speaker offer "Archivist Seris Anwen"
+    speaker visit "Archivist Seris Anwen"
+    speaker complete "Archivist Seris Anwen"
+    offer_expression "not flag('mirror_tide_06_resolved') and flag('mirror_tide_05_resolved')"
+    on offer
+        conversation
+            `The keeper at Hollow Star has been recording the sea’s reflection in the crater lake and refuses to share the results.`
+            `Earn the keeper’s confidence and compare the lake observations with the harbour tide tables.`
+            choice
+                `I will insist that both shores have an equal voice.`
+                    set mirror_tide_06_approach careful
+                    accept
+                `I will secure the passage first and settle the terms before it is used.`
+                    set mirror_tide_06_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Earn the keeper’s confidence and compare the lake observations with the harbour tide tables.`
+        log "Accepted A Keeper’s Measure. The keeper at Hollow Star has been recording the sea’s reflection in the crater lake and refuses to share the results."
+    on visit
+        conversation
+            `The lake reflects a second sky on nights when the sea current reverses. The keeper has seen a ship sail across that reflection and vanish.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set mirror_tide_06_resolved true
+        conversation
+            `The keeper gives you the dates and bearings. The missing cartographer was aboard the last vessel.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed A Keeper’s Measure. Received 620 gold."

@@ -1,0 +1,38 @@
+mission "The Ship That Returned Empty"
+    category "main"
+    name "The Ship That Returned Empty"
+    description "A vessel has returned to Greywater with its cargo intact and every crew member missing."
+    source "Hollow Star"
+    destination "Sunken Choir"
+    reward 652
+    speaker offer "Archivist Seris Anwen"
+    speaker visit "Archivist Seris Anwen"
+    speaker complete "Archivist Seris Anwen"
+    offer_expression "not flag('mirror_tide_07_resolved') and flag('mirror_tide_06_resolved')"
+    on offer
+        conversation
+            `A vessel has returned to Greywater with its cargo intact and every crew member missing.`
+            `Inspect the ship and interview the dockworkers before the harbour authorities seal it.`
+            choice
+                `I will insist that both shores have an equal voice.`
+                    set mirror_tide_07_approach careful
+                    accept
+                `I will secure the passage first and settle the terms before it is used.`
+                    set mirror_tide_07_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Inspect the ship and interview the dockworkers before the harbour authorities seal it.`
+        log "Accepted The Ship That Returned Empty. A vessel has returned to Greywater with its cargo intact and every crew member missing."
+    on visit
+        conversation
+            `The log ends with a routine entry, then a blank page that smells of salt despite being dry. A carpenter found a new mark beneath the keel.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set mirror_tide_07_resolved true
+        conversation
+            `The mark matches the armature beneath the bell. The ship crossed a current boundary that should not exist.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed The Ship That Returned Empty. Received 652 gold."

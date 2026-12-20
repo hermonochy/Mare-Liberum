@@ -1,0 +1,38 @@
+mission "The Cartographer’s Shore"
+    category "main"
+    name "The Cartographer’s Shore"
+    description "Seris Anwen is alive, but she has spent months protecting a settlement whose people do not know the outer islands exist."
+    source "Greywater"
+    destination "Last Meridian"
+    reward 1068
+    speaker offer "Archivist Seris Anwen"
+    speaker visit "Archivist Seris Anwen"
+    speaker complete "Archivist Seris Anwen"
+    offer_expression "not flag('mirror_tide_20_resolved') and flag('mirror_tide_19_resolved')"
+    on offer
+        conversation
+            `Seris Anwen is alive, but she has spent months protecting a settlement whose people do not know the outer islands exist.`
+            `Meet Seris and learn why she chose to remain beyond the boundary.`
+            choice
+                `I will insist that both shores have an equal voice.`
+                    set mirror_tide_20_approach careful
+                    accept
+                `I will secure the passage first and settle the terms before it is used.`
+                    set mirror_tide_20_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Meet Seris and learn why she chose to remain beyond the boundary.`
+        log "Accepted The Cartographer’s Shore. Seris Anwen is alive, but she has spent months protecting a settlement whose people do not know the outer islands exist."
+    on visit
+        conversation
+            `Seris says the mechanism is failing because both seas are being pulled into alignment. She stayed to prevent the inner settlement from being used as proof of a new conquest.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set mirror_tide_20_resolved true
+        conversation
+            `Seris agrees to return only if the settlement is given a voice in the decision about the Lens.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed The Cartographer’s Shore. Received 1068 gold."

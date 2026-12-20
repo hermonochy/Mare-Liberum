@@ -1,0 +1,38 @@
+mission "The False Chart"
+    category "main"
+    name "The False Chart"
+    description "A chart circulating among captains marks safe passages as reefs and reefs as deep water."
+    source "Blackwake"
+    destination "Dawn's Lantern"
+    reward 700
+    speaker offer "Captain Maelin Vey"
+    speaker visit "Captain Maelin Vey"
+    speaker complete "Captain Maelin Vey"
+    offer_expression "not flag('isles_of_ember_09_resolved') and flag('isles_of_ember_08_resolved')"
+    on offer
+        conversation
+            `A chart circulating among captains marks safe passages as reefs and reefs as deep water.`
+            `Find its maker and establish whether the errors were deliberate.`
+            choice
+                `I will protect the people first, even if the inquiry takes longer.`
+                    set isles_of_ember_09_approach careful
+                    accept
+                `I will press for the truth now, before the conspirators can move again.`
+                    set isles_of_ember_09_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Find its maker and establish whether the errors were deliberate.`
+        log "Accepted The False Chart. A chart circulating among captains marks safe passages as reefs and reefs as deep water."
+    on visit
+        conversation
+            `A young chart engraver admits copying a master plate supplied by a masked patron. She kept the plate because the false soundings troubled her.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set isles_of_ember_09_resolved true
+        conversation
+            `The plate reveals a second layer of marks: the hidden fleet’s intended rendezvous points.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed The False Chart. Received 700 gold."

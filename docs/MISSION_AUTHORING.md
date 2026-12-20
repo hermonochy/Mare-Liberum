@@ -1,6 +1,6 @@
 # Mission authoring
 
-Missions are human-readable `.mission` files in `missions/`. Existing mission files remain valid. The additions below are optional.
+Missions are human-readable `.mission` files in `world/<world_id>/missions/`. Existing mission files remain valid. The additions below are optional.
 
 ## Offer locations and any-harbour contracts
 
@@ -193,3 +193,5 @@ set_salary "Free Council" 90
 ```
 
 `set_salary` replaces the named amount. `adjust_salary` adds to or subtracts from the existing amount. Positive values are paid to the player; negative values are recurring payments made by the player to the named person or organisation. Multiple arrangements are processed once per in-game month. If the player cannot cover a negative salary, the unpaid amount is recorded as debt and remains due in later months, even if the arrangement is subsequently changed or stopped.
+
+Each world has its own mission namespace and progression state. Place a mission only in the `missions/` directory inside the world whose geography and flags it references. The game discovers world folders automatically.

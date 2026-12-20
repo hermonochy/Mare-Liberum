@@ -1,6 +1,6 @@
 # Mare Liberum mission and event scripting
 
-Mission files remain plain-text `.mission` files in `missions/`. The existing mission files and JSON save format remain the source of truth. New mission features extend that format; they do not require a second mission or save format.
+Mission files remain plain-text `.mission` files in `world/<world_id>/missions/`. The existing mission files and JSON save format remain the source of truth. New mission features extend that format; they do not require a second mission or save format.
 
 This is a maritime adaptation of the mission-system patterns in Endless Sky. Keywords that depend on a star-system galaxy, planet economy, equipment inventory, or boarding simulation are not copied literally when Mare Liberum has no equivalent gameplay object.
 
@@ -171,7 +171,7 @@ Likewise, NPC fleets are maritime vessel groups, not a general-purpose clone of 
 
 ## Authoring and validation
 
-- Keep mission and event scripts in `missions/*.mission`.
+- Keep mission and event scripts in `world/<world_id>/missions/*.mission`.
 - Use descriptive, unique mission titles and event names.
 - Prefer `offer_expression` and the documented maritime functions for location-aware logic.
 - Use `event` plus `event_action` for world changes that do not need a conversation.

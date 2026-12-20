@@ -43,7 +43,7 @@ class Game(
         pygame.draw.rect(self.screen, (239, 224, 188), inset, 1, border_radius=5)
         heading = fit_text_surface(self.big_font, "MARE LIBERUM", (75, 43, 27), panel.width - 50, 60)
         self.screen.blit(heading, heading.get_rect(center=(panel.centerx, panel.y + 62)))
-        motto = fit_text_surface(self.small_font, "A CAPTAIN'S CHRONICLE OF THE CARIBBEAN",
+        motto = fit_text_surface(self.small_font, f"A CAPTAIN'S CHRONICLE OF {getattr(self, 'world_name', '') or ACTIVE_WORLD_NAME}".upper(),
                                  (111, 77, 47), panel.width - 70, 25)
         self.screen.blit(motto, motto.get_rect(center=(panel.centerx, panel.y + 99)))
         pygame.draw.line(self.screen, (154, 116, 74), (panel.x + 34, panel.y + 124),
@@ -83,19 +83,49 @@ class Game(
         self._loading_background_size = None
         self._loading_overlay = None
         self._loading_overlay_size = None
-        loading_art = PROJECT_ROOT / "assets" / "loading_caribbean.jpg"
-        if loading_art.exists():
+        self._menu_overlay = None
+        self._menu_overlay_size = None
+        menu_art = PROJECT_ROOT / "assets" / "loading_caribbean.jpg"
+        if menu_art.exists():
             try:
-                self._loading_background_source = pygame.image.load(str(loading_art)).convert()
+                self._loading_background_source = pygame.image.load(str(menu_art)).convert()
             except pygame.error:
                 self._loading_background_source = None
         self.load_user_settings()
         self.apply_text_scale()
         self.running = True
-        self._startup_status = "Opening the admiralty charts..."
+        self._startup_status = "Preparing your voyage..."
         self._startup_error = None
-        self._draw_loading_screen()
+        self._world_state_ready = False
         self._new_voyage_preinitialised = False
+        self.world_id = ""
+        self.world_name = ""
+        self.menu_mode = "main"
+        self.menu_selection = 0
+        self.menu_scroll = 0
+        self.load_return_mode = "main"
+        self.save_dialog_open = False
+        self.save_dialog_return_to_pause = False
+        self.save_name_input = ""
+        self.world_selection_worlds = []
+        self.world_selection_action = "new"
+        self.menu_error = ""
+        self.settings_return_mode = "main"
+        self.guide_return_mode = "main"
+        self.guide_page_index = 0
+        self.guide_scroll = 0
+        self.auto_slowdown_under_attack = True
+
+    def _initialise_selected_world(self):
+        self._world_state_ready = False
+        self._startup_error = None
+        self.menu_error = ""
+        self._startup_status = "Opening the admiralty charts..."
+        self._loading_background_scaled = None
+        self._loading_background_size = None
+        self._loading_overlay = None
+        self._loading_overlay_size = None
+        self._draw_loading_screen()
         worker = threading.Thread(target=self._initialise_world_state, name="MareLiberumInitialisation", daemon=True)
         worker.start()
         while worker.is_alive():
@@ -106,13 +136,37 @@ class Game(
                     current_surface = pygame.display.get_surface()
                     if current_surface is not None:
                         self.screen = current_surface
-            self._draw_loading_screen()
+            if self.running:
+                self._draw_loading_screen()
             self.clock.tick(GAME_TARGET_FPS)
         worker.join()
-        if self._startup_error is not None:
-            raise self._startup_error
         pygame.event.pump()
+        if self._startup_error is not None:
+            self.menu_mode = "main"
+            self.menu_selection = 0
+            self.menu_error = f"Unable to prepare {self.world_name}: {self._startup_error}"
+            self._world_state_ready = False
+            self._new_voyage_preinitialised = False
+            return False
+        self._world_state_ready = True
         self._new_voyage_preinitialised = True
+        return self.running
+
+    def _draw_menu_background(self):
+        width, height = self.screen.get_size()
+        if self._loading_background_source is not None:
+            size = (width, height)
+            if self._loading_background_size != size:
+                self._loading_background_scaled = pygame.transform.smoothscale(self._loading_background_source, size)
+                self._loading_background_size = size
+            self.screen.blit(self._loading_background_scaled, (0, 0))
+            if self._menu_overlay_size != size:
+                self._menu_overlay = pygame.Surface(size, pygame.SRCALPHA)
+                self._menu_overlay.fill((5, 18, 23, 135))
+                self._menu_overlay_size = size
+            self.screen.blit(self._menu_overlay, (0, 0))
+        else:
+            self.screen.fill((28, 48, 55))
 
     def _initialise_world_state(self):
         try:
@@ -151,7 +205,7 @@ class Game(
             self.autopilot_previous_oars = None
             self.autopilot_course_heading = STARTING_SHIP_HEADING
             self.autopilot_last_port_click = None
-            self.toast = "Port Royal. The Wayward Gull is ready to sail; now you need a first passage."
+            self.toast = STARTING_TOAST
             self.toast_time = 6.0
             self.show_help = True
             self.journal_open = False
@@ -227,7 +281,7 @@ class Game(
             self.projectiles = []
             self.cannon_smoke = []
             self.journal = list(STARTING_JOURNAL)
-            self._startup_status = "Charting the Caribbean coastlines..."
+            self._startup_status = f"Charting {ACTIVE_WORLD_NAME} coastlines..."
             self.land = [list(map(tuple, polygon)) for polygon in BASE_LAND_POLYGONS]
             self.ports = [Port(*data) for data in STARTING_PORT_DATA]
             self.add_regional_islands_and_ports()
@@ -290,8 +344,10 @@ class Game(
             self._startup_status = "Mustering ships and crews..."
             self.pirates = [PirateShip(*args, **kwargs) for args, kwargs in INITIAL_PIRATE_DATA]
             for pirate in self.pirates:
+                if not pirate.faction:
+                    pirate.faction = FACTION_SETTINGS["PIRATE_FACTION"]
                 pirate.quality = roll_ship_quality(self.rng)
-                pirate.cannon_type = roll_npc_cannon_type(self.rng, pirate.ship_type, "pirate")
+                pirate.cannon_type = roll_npc_cannon_type(self.rng, pirate.ship_type, FACTION_SETTINGS["PIRATE_FACTION"])
                 pirate.max_hull = max(1, int(round(pirate.max_hull * ship_hull_quality(pirate.quality))))
                 pirate.hull = min(pirate.max_hull, max(1, int(round(pirate.hull * ship_hull_quality(pirate.quality)))))
             self.reinforcement_number = 1
@@ -310,7 +366,7 @@ class Game(
             self.traffic_spawn_timer = INITIAL_TRAFFIC_SPAWN_INTERVAL
             self.traffic_serial = 1
             self.initialise_traffic_ships(INITIAL_TRAFFIC_COUNT)
-            self.last_docked_port = self.docked_port or "Port Royal"
+            self.last_docked_port = self.docked_port or DEFAULT_STARTING_PORT
             self.menu_mode = "main"
             self.menu_selection = 0
             self.menu_scroll = 0
@@ -351,8 +407,12 @@ class Game(
         self.ship_y *= factor
         self.camera_x *= factor
         self.camera_y *= factor
-        if self.ports:
-            self.ship_x, self.ship_y = self.harbour_berth_position(self.ports[0], self.player_berth_slot)
+        starting_port_name = str(STARTING_PORT_NAME or DEFAULT_STARTING_PORT)
+        starting_port = next((port for port in self.ports if port.name == starting_port_name), None)
+        if starting_port is not None:
+            self.ship_x, self.ship_y = self.harbour_berth_position(starting_port, self.player_berth_slot)
+            self.ship_heading = float(starting_port.exit_heading) % 360.0
+            self.autopilot_course_heading = self.ship_heading
             self.camera_x, self.camera_y = self.ship_x, self.ship_y
 
     def make_regional_island_polygon(self, cx, cy, index, size_profile=None, size_scale=1.0):
@@ -443,7 +503,7 @@ class Game(
             for port_name, bearing in group["ports"]:
                 if port_name in regional_rows:
                     _, _, _, region, description = regional_rows[port_name]
-                    faction = REGIONAL_PORT_FACTIONS.get(port_name, "Independent")
+                    faction = REGIONAL_PORT_FACTIONS.get(port_name, FACTION_SETTINGS["DEFAULT_FACTION"])
                 elif port_name in faction_rows:
                     _, _, _, region, description, faction = faction_rows[port_name]
                 else:
@@ -472,7 +532,7 @@ class Game(
             harbour_length = float(WORLD_GENERATION["regional_port_harbour_length"])
             berth_x = shore_x + dx * harbour_length
             berth_y = shore_y + dy * harbour_length
-            faction = REGIONAL_PORT_FACTIONS.get(name, "Independent")
+            faction = REGIONAL_PORT_FACTIONS.get(name, FACTION_SETTINGS["DEFAULT_FACTION"])
             self.ports.append(
                 Port(name, berth_x, berth_y, shore_x, shore_y, bearing % 360.0, description, region, faction)
             )
@@ -656,6 +716,9 @@ class Game(
         )
 
     def advance_simulation(self, frame_dt):
+        if not getattr(self, "_world_state_ready", False):
+            self._wake_simulation_dt = 0.0
+            return
         frame_dt = max(0.0, float(frame_dt))
         simulation_elapsed = 0.0
         if self.menu_mode == "game_over":
@@ -716,6 +779,7 @@ class Game(
                 self.handle_event(event)
             self.advance_simulation(dt)
             self.draw()
-        self.audio.close()
+        if self.audio is not None:
+            self.audio.close()
         pygame.quit()
         sys.exit()

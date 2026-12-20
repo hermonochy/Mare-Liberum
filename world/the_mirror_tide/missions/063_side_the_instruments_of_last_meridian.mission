@@ -1,0 +1,73 @@
+mission "The Instruments of Last Meridian"
+    category "side"
+    name "The Instruments of Last Meridian"
+    description "A second inland reflection at Last Meridian matches the Hollow Star pattern, but the observatory instruments have been altered to hide a change in the sea floor."
+    source "Asterport"
+    destination "Last Meridian"
+    reward 455
+    speaker offer "Chartmaker Leth Arven"
+    speaker accept "Chartmaker Leth Arven"
+    speaker visit "Chartmaker Leth Arven"
+    speaker complete "Chartmaker Leth Arven"
+    offer_expression "not flag('the_mirror_tide_side_mirror_02_resolved') and flag('the_mirror_tide_side_mirror_01_resolved')"
+    on offer
+        conversation
+            `Leth Arven has found the same submerged contour in a survey kept at Last Meridian. The observatory there was built to watch the horizon, but its oldest instruments point inland, towards a dry basin that has been sealed for thirty years.`
+            `The observatory keeper insists the instruments were adjusted after a storm damaged the sighting frames. Maelis Orr has compared the brass marks and believes the adjustment was deliberate: the frames were turned away from a second reflection that appeared beneath the basin’s floor.`
+            `Leth asks you to travel to Last Meridian with Maelis’s calibration sheets. He wants the instruments examined before the Court can dismiss the matching pattern as a flaw in the old survey.`
+            choice
+                `Request a formal inspection of the observatory under the Court’s authority.`
+                    set the_mirror_tide_side_mirror_02_method false
+                    accept
+                `Ask the observatory keeper to show the original sighting frames before the Court arrives.`
+                    set the_mirror_tide_side_mirror_02_method true
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `The observatory’s lower frame is bolted to a stone plinth, but the bolt heads show recent tool marks. A narrow tube leads from the frame to a chamber beneath the basin, carrying light rather than sound.`
+            `At Last Meridian, find Keeper Sava Ren and ask why the lower instrument was turned away from the basin. Bring Maelis’s original measurements; the angle is the only reliable way to distinguish a true reflection from a copied plate.`
+            branch the_mirror_tide_side_mirror_02_method_b
+                expression flag('the_mirror_tide_side_mirror_02_method')
+            label the_mirror_tide_side_mirror_02_method_a
+                `Leth sends the calibration sheets to the registrar and asks for an engineer to witness the inspection. The keeper may resist, but any finding will have a place in the public record.`
+                goto the_mirror_tide_side_mirror_02_method_end
+            label the_mirror_tide_side_mirror_02_method_b
+                `Leth writes privately to the keeper and promises that the first account will be his. He believes the altered instruments may have been moved to protect someone who feared the Court’s response.`
+            label the_mirror_tide_side_mirror_02_method_end
+    on visit
+        conversation
+            `Sava admits that the lower instrument was turned after a survey party saw a second horizon beneath the basin. The Court ordered the observation sealed because it appeared to show stars below the seabed. Sava has kept the original plates, but one has been removed and replaced with a copy that omits a small cluster of points.`
+            `The missing plate was taken by an engineer who believed the reflection showed a pressure chamber beneath the islands. His notes survive in the observatory wall: a sequence of measurements that rises and falls with the sea tide, even though the chamber lies inland.`
+            `Sava asks whether the original plate should be returned to the Court or shown to the other observatories. The Court’s order was meant to prevent panic, but the altered frame has left every later survey working from a false horizon.`
+            `Should the original observation be restored to the official archive or shared among the observatories first?`
+            choice
+                `Restore the original plate to the Court archive and require the order to be reconsidered.`
+                    set the_mirror_tide_side_mirror_02_choice false
+                `Send verified copies to the other observatories before returning the original.`
+                    set the_mirror_tide_side_mirror_02_choice true
+    on complete
+        set the_mirror_tide_side_mirror_02_resolved true
+        conversation
+            branch the_mirror_tide_side_mirror_02_outcome_b
+                expression flag('the_mirror_tide_side_mirror_02_choice')
+            label the_mirror_tide_side_mirror_02_outcome_a
+                `Maelis and Sava restore the plate to the archive under a new seal. The registrar agrees to reopen the order, though the Court keeps the exact chamber location restricted until an engineering survey can be completed.`
+                `The official record is corrected and the original observation can no longer be dismissed as a forgery. The other observatories must wait for the review, but they now have grounds to demand access.`
+                goto the_mirror_tide_side_mirror_02_outcome_end
+            label the_mirror_tide_side_mirror_02_outcome_b
+                `The observatories receive copies with matching calibration marks. Three independent readers confirm the second horizon, making it difficult for the Court to close the matter again. The original plate is returned with a public note that its measurements have been verified.`
+                `The discovery spreads beyond one authority before a formal explanation exists. The Court is displeased, but the pattern is now held in several archives and cannot be altered by changing a single plate.`
+            label the_mirror_tide_side_mirror_02_outcome_end
+            `The engineer’s notes point to a pressure chamber beneath the basin and to a third observation site near Serein. The reflected points form a line between the islands, like markers placed above a buried channel.`
+            `Sava gives you the missing plate’s frame, but keeps the plate itself in the observatory. He says the sky below the sea has been hidden long enough; the next survey must include the people who sail above it.`
+            branch the_mirror_tide_side_mirror_02_relation_b
+                expression flag('the_mirror_tide_side_mirror_02_choice')
+            label the_mirror_tide_side_mirror_02_relation_a
+                adjust_relation "Luminous Court" 1
+                goto the_mirror_tide_side_mirror_02_relation_end
+            label the_mirror_tide_side_mirror_02_relation_b
+                adjust_relation "Concord of Isles" 2
+            label the_mirror_tide_side_mirror_02_relation_end
+        log "Completed The Instruments of Last Meridian. Received 455 gold."

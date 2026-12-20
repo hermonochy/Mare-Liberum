@@ -1,0 +1,73 @@
+mission "The Blue Light in the Rain"
+    category "side"
+    name "The Blue Light in the Rain"
+    description "Two ships have struck the outer reefs after following a blue light that does not appear on any recognised harbour chart."
+    source "Blackwake"
+    destination "Dawn's Lantern"
+    reward 420
+    speaker offer "Salvage Pilot Rusk Dain"
+    speaker accept "Salvage Pilot Rusk Dain"
+    speaker visit "Salvage Pilot Rusk Dain"
+    speaker complete "Salvage Pilot Rusk Dain"
+    offer_expression "not flag('isles_of_ember_side_wreck_01_resolved')"
+    on offer
+        conversation
+            `Salvage pilot Rusk Dain has laid a broken lantern lens on the Blackwake quay. The glass is blue, cut with a narrow spiral, and carries the mark of a signal house that was abandoned before the present harbour walls were built.`
+            `Two vessels followed the light in separate storms. One was lost with all hands; the other grounded on the reef and was stripped before its crew could be brought ashore. Rusk recovered the lens from a wreck buoy and believes the light was placed deliberately, not washed there by the sea.`
+            `He asks you to trace its maker at Dawn’s Lantern. He has no proof against the Ashen Compact, though several captains have already named them. Rusk wants the light stopped before another crew is turned into a salvage claim.`
+            choice
+                `Take the lens to the beacon keepers and demand a public comparison with their signal records.`
+                    set isles_of_ember_side_wreck_01_method false
+                    accept
+                `Ask a retired lampwright to identify the cut before the keepers are alerted.`
+                    set isles_of_ember_side_wreck_01_method true
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `The lens has been fitted into a brass ring rather than a normal lantern frame. A groove around its edge suggests it could be turned from a distance by a counterweight or a line hidden inside a tower.`
+            `At Dawn’s Lantern, Keeper Ilva Ren maintains the oldest signal book in the chain. If the glass belongs to a recognised beacon, she should know its maker and the code it was meant to carry.`
+            branch isles_of_ember_side_wreck_01_method_b
+                expression flag('isles_of_ember_side_wreck_01_method')
+            label isles_of_ember_side_wreck_01_method_a
+                `Rusk signs the recovery statement and agrees to stand beside you at the keeper’s table. He expects the Compact to hear of it quickly, but says the dead should not be made to disappear into a private ledger.`
+                goto isles_of_ember_side_wreck_01_method_end
+            label isles_of_ember_side_wreck_01_method_b
+                `Rusk gives you the name of an old lampwright who left the signal service after a dispute over salvage rights. He warns that the man has reason to distrust both the keepers and the Compact.`
+            label isles_of_ember_side_wreck_01_method_end
+    on visit
+        conversation
+            `Ilva recognises the spiral as a focusing mark used by the old coast surveyors. She shows you a chart where the blue light is listed as a weather signal, but the entry has been crossed out and replaced with the word “closed”. The correction bears no name.`
+            `A watch apprentice admits that a blue flash was seen from the abandoned east tower on both nights of the wrecks. He did not report it because the tower is now controlled by salvage crews who claim the light is part of a private warning system.`
+            `Ilva believes the lens was turned to make the reef appear farther from the channel than it is. She can prove the light was false, but not who set it. Rusk asks whether the apprentice should be named in the report or protected until the tower can be inspected.`
+            `The apprentice is the only living witness to the tower being used. How should his account be handled?`
+            choice
+                `Name him as a witness and ask the keepers to protect him openly.`
+                    set isles_of_ember_side_wreck_01_choice false
+                `Keep his name sealed until the tower and its records are secured.`
+                    set isles_of_ember_side_wreck_01_choice true
+    on complete
+        set isles_of_ember_side_wreck_01_resolved true
+        conversation
+            branch isles_of_ember_side_wreck_01_outcome_b
+                expression flag('isles_of_ember_side_wreck_01_choice')
+            label isles_of_ember_side_wreck_01_outcome_a
+                `The apprentice gives his account before Ilva and two harbour officers. He is frightened, but the public record makes it harder for the salvage crews to dismiss him as a rumour. Ilva assigns a keeper to escort him back to the lighthouse.`
+                `Rusk is satisfied that the inquiry has begun in the open. He also warns that an exposed witness may be pressured, and asks you to reach the east tower before the men who use it have time to clear their equipment.`
+                goto isles_of_ember_side_wreck_01_outcome_end
+            label isles_of_ember_side_wreck_01_outcome_b
+                `Ilva records the apprentice’s statement under seal and sends a second copy to a keeper at Blackwake. The boy remains at Dawn’s Lantern under protection while the tower is examined.`
+                `The witness is safer for now, but the inquiry cannot yet name the source of the light. Rusk accepts the delay only after Ilva promises that the sealed record will be opened if anyone tries to destroy the tower evidence.`
+            label isles_of_ember_side_wreck_01_outcome_end
+            `The lens is entered as a false navigation instrument and removed from the keeper’s signal catalogue. Ilva gives you a rubbing of the east tower’s old mechanism, which shows that the lamp could be operated from a chamber below the lantern room.`
+            `Rusk says the reef has claimed enough ships. He will meet you at the tower if the trail continues, but asks that the next report remember the crews by name rather than by the value of their cargo.`
+            branch isles_of_ember_side_wreck_01_relation_b
+                expression flag('isles_of_ember_side_wreck_01_choice')
+            label isles_of_ember_side_wreck_01_relation_a
+                adjust_relation "Free Harbours" 1
+                goto isles_of_ember_side_wreck_01_relation_end
+            label isles_of_ember_side_wreck_01_relation_b
+                adjust_relation "Ashen Compact" -1
+            label isles_of_ember_side_wreck_01_relation_end
+        log "Completed The Blue Light in the Rain. Received 420 gold."

@@ -1,0 +1,73 @@
+mission "The Season of Open Water"
+    category "side"
+    name "The Season of Open Water"
+    description "The dispute over the pearl reef has revealed that its spawning beds are declining, and the divers must agree how much of the season should remain closed to gathering."
+    source "The Drowned Bell"
+    destination "Nacre"
+    reward 495
+    speaker offer "Diver Advocate Ilyra Sen"
+    speaker accept "Diver Advocate Ilyra Sen"
+    speaker visit "Diver Advocate Ilyra Sen"
+    speaker complete "Diver Advocate Ilyra Sen"
+    offer_expression "not flag('the_mirror_tide_side_pearl_03_resolved') and flag('the_mirror_tide_side_pearl_02_resolved')"
+    on offer
+        conversation
+            `The new channel register has been accepted, but the divers have brought Ilyra a more difficult concern. The pearl beds are thinning. Each family blames the others for gathering too early, while the Court’s lease records treat every season as if the reef recovered at the same rate.`
+            `Teren Voss has compared three generations of shell sizes. The oldest entries show a longer recovery after warm currents, and the most recent season was warmer than any in the surviving record. If the reef is worked as before, the next generation may inherit only empty beds and a stack of disputed leases.`
+            `Ilyra asks you to help establish a closed season and a common measure. The families disagree over how long they can afford to leave the reef untouched, and the Court will not enforce a rule that the divers themselves refuse to keep.`
+            choice
+                `Begin with a fixed closed season for every family.`
+                    set the_mirror_tide_side_pearl_03_method false
+                    accept
+                `Use shell size and water temperature to decide when each bed can reopen.`
+                    set the_mirror_tide_side_pearl_03_method true
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `At Nacre, the families have gathered beside the pearl scales. Each has brought samples from the last three seasons, including shells they chose not to open. The Court’s registrar is present, but has agreed to let the divers speak first.`
+            `Ask Teren to present the old measurements and the younger divers to describe what they have found this season. The agreement must protect the beds without making the smallest families surrender their only source of income.`
+            branch the_mirror_tide_side_pearl_03_method_b
+                expression flag('the_mirror_tide_side_pearl_03_method')
+            label the_mirror_tide_side_pearl_03_method_a
+                `Ilyra drafts a simple calendar that can be enforced at every harbour. It will be easy to explain and may be too rigid for a reef whose currents change from year to year.`
+                goto the_mirror_tide_side_pearl_03_method_end
+            label the_mirror_tide_side_pearl_03_method_b
+                `Ilyra asks Teren to bring the old shell records and the new current readings. The rule will need trained divers to measure the beds, but it may reflect the reef’s actual condition.`
+            label the_mirror_tide_side_pearl_03_method_end
+    on visit
+        conversation
+            `The samples show that the outer beds recover at different rates. The northern shelf can be gathered every second season, while the warm southern basin needs longer rest after a high-temperature year. A single calendar would close some beds too long and leave others open too soon.`
+            `The younger divers propose a rotating measure overseen by three families from different ports. The Court offers to provide a surveyor, but wants the power to suspend the arrangement if the pearl tax falls below its expected amount.`
+            `Ilyra asks whether the measure should be controlled by the divers with the Court as witness, or by the Court with divers appointed as advisers. The distinction will determine whether the new rules belong to the people who depend on the reef or to the authority that taxes it.`
+            `Who should hold the authority to set and revise the closed season?`
+            choice
+                `Give the divers a rotating board, with the Court recording its decisions.`
+                    set the_mirror_tide_side_pearl_03_choice false
+                `Give the Court final authority, with divers supplying the measurements.`
+                    set the_mirror_tide_side_pearl_03_choice true
+    on complete
+        set the_mirror_tide_side_pearl_03_resolved true
+        conversation
+            branch the_mirror_tide_side_pearl_03_outcome_b
+                expression flag('the_mirror_tide_side_pearl_03_choice')
+            label the_mirror_tide_side_pearl_03_outcome_a
+                `The families elect three keepers from separate ports and agree to publish their shell counts at the end of each season. The Court records the measure and retains the right to challenge fraud, but cannot shorten a closure simply to meet a revenue target.`
+                `The arrangement asks more of the divers, who must keep records and accept that a bed may remain closed when a family needs it. Yet the people who know the water now hold the first responsibility for its future.`
+                goto the_mirror_tide_side_pearl_03_outcome_end
+            label the_mirror_tide_side_pearl_03_outcome_b
+                `The Court appoints a surveyor and gives the divers seats on a review board. The closed season is set by the shell counts, but any change must be approved by the registrar.`
+                `The measure is likely to be uniform across the islands and easier to enforce against a single family. Ilyra warns that the Court must publish its reasons whenever it changes a date, or the old double leases will return under a new name.`
+            label the_mirror_tide_side_pearl_03_outcome_end
+            `The first protected season is entered in the reef register, and the channel remains open for passage while gathering is suspended in the recovering beds. Families receive a small common fund from the lease repayments to help them through the closure.`
+            `Teren places one unopened shell on the council table. He says the reef has given the islands wealth for longer than any charter has existed; the least the islands can do is leave it time to make more.`
+            branch the_mirror_tide_side_pearl_03_relation_b
+                expression flag('the_mirror_tide_side_pearl_03_choice')
+            label the_mirror_tide_side_pearl_03_relation_a
+                adjust_relation "Concord of Isles" 2
+                goto the_mirror_tide_side_pearl_03_relation_end
+            label the_mirror_tide_side_pearl_03_relation_b
+                adjust_relation "Luminous Court" 2
+            label the_mirror_tide_side_pearl_03_relation_end
+        log "Completed The Season of Open Water. Received 495 gold."

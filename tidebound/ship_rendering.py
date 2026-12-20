@@ -34,6 +34,38 @@ def _blend(first, second, amount):
     return tuple(int(a + (b - a) * amount) for a, b in zip(first, second))
 
 
+def _faction_visual_palette(kind, key, fallback):
+    palettes = FACTION_VISUALS.get(kind, {})
+    if not isinstance(palettes, dict):
+        return fallback
+    candidates = [palettes.get(key), palettes.get("default"), *palettes.values()]
+    for palette in candidates:
+        if not isinstance(palette, (list, tuple)) or len(palette) != 3:
+            continue
+        if kind == "FLAG_PALETTES":
+            first, second, mark = palette
+            if not isinstance(mark, str):
+                continue
+            colours = (first, second)
+        else:
+            colours = palette
+        valid = True
+        normalised = []
+        for colour in colours:
+            if not isinstance(colour, (list, tuple)) or len(colour) != 3:
+                valid = False
+                break
+            try:
+                rgb = tuple(max(0, min(255, int(component))) for component in colour)
+            except (TypeError, ValueError, OverflowError):
+                valid = False
+                break
+            normalised.append(rgb)
+        if valid:
+            return (*normalised, mark) if kind == "FLAG_PALETTES" else tuple(normalised)
+    return fallback
+
+
 def _hull_profile(base, profile):
     bow, fore, middle, aft, stern = base
     if profile == "fine":
@@ -55,7 +87,9 @@ def _draw_flag(surface, mast_x, flag_y, faction, flag_design):
         symbol = design["symbol"]
         mark = design["mark"]
     else:
-        field, symbol, mark = FACTION_VISUALS["FLAG_PALETTES"].get(faction, FACTION_VISUALS["FLAG_PALETTES"]["default"])
+        field, symbol, mark = _faction_visual_palette(
+            "FLAG_PALETTES", faction, ((100, 100, 91), (235, 226, 196), "stripe")
+        )
         field, symbol = tuple(field), tuple(symbol)
     if mark == "none":
         return
@@ -129,7 +163,9 @@ def build_ship_surface(player, allied, rowing, ship_type, faction, player_livery
         hull_color, trim_color, sail_color = livery[1], livery[2], livery[3]
     else:
         palette_key = "allied" if allied else faction
-        palette = FACTION_VISUALS["SHIP_PALETTES"].get(palette_key, FACTION_VISUALS["SHIP_PALETTES"]["default"])
+        palette = _faction_visual_palette(
+            "SHIP_PALETTES", palette_key, ((69, 39, 34), (165, 92, 65), (201, 188, 158))
+        )
         hull_color, trim_color, sail_color = tuple(palette[0]), tuple(palette[1]), tuple(palette[2])
 
     sail_pattern = "plain"

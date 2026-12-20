@@ -1,0 +1,38 @@
+mission "A House of Warm Bread"
+    category "side"
+    name "A House of Warm Bread"
+    description "A baker is feeding shipwreck survivors without charging them, but the flour supply is nearly exhausted."
+    source "Lanternfall"
+    destination "Dawn's Lantern"
+    reward 202
+    speaker offer "Harbour Factor Elowen"
+    speaker visit "Harbour Factor Elowen"
+    speaker complete "Harbour Factor Elowen"
+    offer_expression "not flag('isles_of_ember_side_02_resolved')"
+    on offer
+        conversation
+            `A baker is feeding shipwreck survivors without charging them, but the flour supply is nearly exhausted.`
+            `Find a fair way to replenish the bakery without taking food from the villages already rationing.`
+            choice
+                `I will take the time to hear everyone affected before deciding.`
+                    set isles_of_ember_side_02_approach careful
+                    accept
+                `I will act firmly where delay would leave people in danger.`
+                    set isles_of_ember_side_02_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Find a fair way to replenish the bakery without taking food from the villages already rationing.`
+        log "Accepted A House of Warm Bread. A baker is feeding shipwreck survivors without charging them, but the flour supply is nearly exhausted."
+    on visit
+        conversation
+            `The baker has been keeping a list of every person helped and refuses to let the names become a public debt.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set isles_of_ember_side_02_resolved true
+        conversation
+            `A cooperative grain purchase keeps the ovens working, and the survivors are given work rather than charity alone.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed A House of Warm Bread. Received 202 gold."

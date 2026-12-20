@@ -1,0 +1,38 @@
+mission "The Harbour That Held"
+    category "main"
+    name "The Harbour That Held"
+    description "The Regent’s remaining ships threaten a harbour filled with refugees and supply vessels."
+    source "Lanternfall"
+    destination "Starfall Abbey"
+    reward 1050
+    speaker offer "Captain Maelin Vey"
+    speaker visit "Captain Maelin Vey"
+    speaker complete "Captain Maelin Vey"
+    offer_expression "not flag('isles_of_ember_19_resolved') and flag('isles_of_ember_18_resolved')"
+    on offer
+        conversation
+            `The Regent’s remaining ships threaten a harbour filled with refugees and supply vessels.`
+            `Organise the defence without turning the harbour into a trap for the people sheltering there.`
+            choice
+                `I will protect the people first, even if the inquiry takes longer.`
+                    set isles_of_ember_19_approach careful
+                    accept
+                `I will press for the truth now, before the conspirators can move again.`
+                    set isles_of_ember_19_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Organise the defence without turning the harbour into a trap for the people sheltering there.`
+        log "Accepted The Harbour That Held. The Regent’s remaining ships threaten a harbour filled with refugees and supply vessels."
+    on visit
+        conversation
+            `The harbour crews have prepared evacuation boats, but the old sea gate must be opened to give them a clear channel.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set isles_of_ember_19_resolved true
+        conversation
+            `The evacuation succeeds. The Regent’s ships pass the harbour and head for the central vent.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed The Harbour That Held. Received 1050 gold."

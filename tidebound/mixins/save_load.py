@@ -4,6 +4,7 @@ from dataclasses import asdict
 from datetime import datetime
 from pathlib import Path
 
+from .. import world_data
 from ..common import *
 from ..port_services import DERELICT_FACTION, is_derelict_name
 
@@ -78,16 +79,33 @@ class SaveLoadMixin:
         self.effects_volume = DEFAULT_EFFECTS_VOLUME
         self.ambience_volume = DEFAULT_AMBIENCE_VOLUME
         self.auto_slowdown_under_attack = True
-        self.combat_speed_override_timer = 3.0 if self.player_under_attack() else 0.0
-        self.simulation_speed = 1.0 if self.combat_speed_override_timer > 0.0 else self.requested_simulation_speed
+        if getattr(self, "_world_state_ready", False):
+            self.combat_speed_override_timer = 3.0 if self.player_under_attack() else 0.0
+            self.simulation_speed = 1.0 if self.combat_speed_override_timer > 0.0 else self.requested_simulation_speed
         self.apply_text_scale()
         self.apply_audio_settings()
         self.save_user_settings()
         self.toast_message("Display and sound settings restored to their defaults.", 3.5)
 
     def save_directory(self):
-        directory = Path(__file__).resolve().parents[2] / "saves"
+        root = PROJECT_ROOT / "saves"
+        directory = root / ACTIVE_WORLD_ID
         directory.mkdir(parents=True, exist_ok=True)
+        if ACTIVE_WORLD_IS_DEFAULT:
+            for legacy_path in root.glob(f"*{SAVE_FILE_EXTENSION}"):
+                try:
+                    legacy_data = json.loads(legacy_path.read_text(encoding="utf-8"))
+                    legacy_world_id = legacy_data.get("world_id", DEFAULT_WORLD_ID)
+                except (OSError, json.JSONDecodeError, AttributeError):
+                    legacy_world_id = DEFAULT_WORLD_ID
+                if legacy_world_id != ACTIVE_WORLD_ID:
+                    continue
+                target = directory / legacy_path.name
+                serial = 1
+                while target.exists():
+                    target = directory / f"{legacy_path.stem} legacy {serial}{legacy_path.suffix}"
+                    serial += 1
+                legacy_path.replace(target)
         return directory
 
     def save_files(self):
@@ -119,6 +137,8 @@ class SaveLoadMixin:
         timestamp = datetime.now().astimezone().isoformat(timespec="seconds")
         data = {
             "format": SAVE_FORMAT_IDENTIFIER,
+            "world_id": ACTIVE_WORLD_ID,
+            "world_name": ACTIVE_WORLD_NAME,
             "description": "Human-readable Mare Liberum voyage record.",
             "saved_at": timestamp,
             "captain": {
@@ -252,6 +272,9 @@ class SaveLoadMixin:
         data = json.loads(path.read_text(encoding="utf-8"))
         if not isinstance(data, dict) or data.get("format") != SAVE_FORMAT_IDENTIFIER:
             raise ValueError("This file is not a Mare Liberum voyage save.")
+        saved_world_id = str(data.get("world_id") or DEFAULT_WORLD_ID)
+        if saved_world_id != ACTIVE_WORLD_ID:
+            raise ValueError(f"This voyage belongs to {data.get('world_name') or saved_world_id}, not {ACTIVE_WORLD_NAME}.")
         required_sections = (
             "captain", "ship", "last_berth", "story", "treasure", "shipwrecks",
             "fleet", "pirate_ships", "other_ships", "trade", "day_work", "world",
@@ -296,7 +319,7 @@ class SaveLoadMixin:
         self.last_salary_month = int(captain.get("last_salary_month", self.salary_month_index(self.world_time)))
         self.completed_day_jobs = max(0, int(captain.get("completed_day_jobs", 0)))
 
-        self.player_ship_name = str(ship.get("name", "The Wayward Gull"))[:24]
+        self.player_ship_name = str(ship.get("name", DEFAULT_PLAYER_SHIP_NAME))[:24]
         self.current_ship = ship.get("class", "Sloop")
         self.used_ship_names = set(str(name) for name in ship.get("used_names", []) if name)
         self.used_ship_names.add(self.player_ship_name)
@@ -388,7 +411,8 @@ class SaveLoadMixin:
             self.world_flags["free_council_salary_granted"] = True
         intro = self.intro_mission_record() if hasattr(self, "intro_mission_record") else None
         if (
-            intro is not None
+            world_data.ACTIVE_WORLD_ID == "caribbean"
+            and intro is not None
             and self.mission_states.get(intro.mission_id) in {"done", "declined", "active"}
             and not self.world_flags.get("ward_aboard", False)
             and not self.world_flags.get("tutorial_complete", False)
@@ -407,6 +431,17 @@ class SaveLoadMixin:
                     self.mission_states[tutorial_mission.mission_id] = "done"
             self.world_flags["tutorial_complete"] = True
             self.add_journal("Captain Ward's introduction was updated after this voyage was begun. The earlier opening passage has been treated as complete so the existing voyage can continue.")
+        elif (
+            world_data.ACTIVE_WORLD_ID in {"isles_of_ember", "the_mirror_tide"}
+            and intro is not None
+            and intro.mission_id not in story.get("mission_states", {})
+            and not self.world_flags.get("tutorial_complete", False)
+        ):
+            for tutorial_mission in self.missions:
+                if tutorial_mission.category == "intro":
+                    self.mission_states[tutorial_mission.mission_id] = "done"
+            self.world_flags["tutorial_complete"] = True
+            self.add_journal("The harbour introduction was added after this voyage had begun. It has been marked complete so your existing expedition can continue without interruption.")
 
         treasure_flags = {entry.get("id"): entry for entry in data["treasure"]}
         for site in self.treasure_sites:
@@ -505,7 +540,10 @@ class SaveLoadMixin:
                 "scripted_mission_target",
                 bool(entry.get("mission_id") and entry.get("objective_target") and not entry.get("event_id")),
             )
-            self.pirates.append(PirateShip(**entry))
+            pirate = PirateShip(**entry)
+            if not pirate.faction:
+                pirate.faction = FACTION_SETTINGS["PIRATE_FACTION"]
+            self.pirates.append(pirate)
         self.traffic_ships = []
         for entry in data["other_ships"]:
             entry = dict(entry)
@@ -702,9 +740,31 @@ class SaveLoadMixin:
         pygame.key.stop_text_input()
         self.menu_mode = "pause" if self.save_dialog_return_to_pause else None
 
+    def open_world_selection(self, action="new"):
+        self.world_selection_worlds = world_data.discover_worlds()
+        self.world_selection_action = action
+        self.menu_selection = 0
+        self.menu_scroll = 0
+        self.menu_mode = "world_select"
+
+    def select_world_for_menu(self, record):
+        action = getattr(self, "world_selection_action", "new")
+        selected_world_id = record["id"]
+        if selected_world_id != world_data.ACTIVE_WORLD_ID:
+            world_data.activate_world(selected_world_id)
+        self.world_id = selected_world_id
+        self.world_name = record["name"]
+        if not self._initialise_selected_world():
+            return
+        if action == "load":
+            self.open_load_menu("main")
+        else:
+            self.start_new_voyage()
+
     def start_new_voyage(self):
         if not getattr(self, "_new_voyage_preinitialised", False):
-            self.__init__()
+            self.open_world_selection("new")
+            return
         self._new_voyage_preinitialised = False
         self.menu_mode = None
         self.show_help = True
@@ -740,7 +800,9 @@ class SaveLoadMixin:
     def handle_menu_click(self, position):
         if self.save_dialog_open:
             return False
-        if self.menu_mode == "main":
+        if self.menu_mode == "world_select":
+            options = [record["name"] for record in getattr(self, "world_selection_worlds", [])]
+        elif self.menu_mode == "main":
             options = ["New Voyage", "Load Voyage", "Captain's Guide", "Game Settings", "Quit"]
         elif self.menu_mode == "settings":
             options = self.settings_menu_options()
@@ -853,6 +915,21 @@ class SaveLoadMixin:
                 self.guide_scroll += 1
             return
 
+        if self.menu_mode == "world_select":
+            worlds = getattr(self, "world_selection_worlds", [])
+            if key == pygame.K_ESCAPE:
+                self.menu_mode = "main"
+                self.menu_selection = 0
+            elif worlds and key in (pygame.K_UP, pygame.K_w):
+                self.menu_selection = (self.menu_selection - 1) % len(worlds)
+                self.update_menu_scroll(len(worlds))
+            elif worlds and key in (pygame.K_DOWN, pygame.K_s):
+                self.menu_selection = (self.menu_selection + 1) % len(worlds)
+                self.update_menu_scroll(len(worlds))
+            elif worlds and key in (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE):
+                self.select_world_for_menu(worlds[self.menu_selection])
+            return
+
         if self.menu_mode == "main":
             options = ["New Voyage", "Load Voyage", "Captain's Guide", "Game Settings", "Quit"]
         elif self.menu_mode == "settings":
@@ -913,9 +990,9 @@ class SaveLoadMixin:
             choice = options[self.menu_selection]
             if self.menu_mode == "main":
                 if choice == "New Voyage":
-                    self.start_new_voyage()
+                    self.open_world_selection("new")
                 elif choice == "Load Voyage":
-                    self.open_load_menu("main")
+                    self.open_world_selection("load")
                 elif choice == "Captain's Guide":
                     self.open_guide("main")
                 elif choice == "Game Settings":
@@ -961,15 +1038,16 @@ class SaveLoadMixin:
 
     def set_auto_combat_slowdown(self, enabled):
         self.auto_slowdown_under_attack = bool(enabled)
-        if not self.auto_slowdown_under_attack:
-            self.combat_speed_override_timer = 0.0
-            self.simulation_speed = float(self.requested_simulation_speed)
-            self.toast_message("Automatic combat slow-down disabled.", 2.8)
-        else:
-            if self.player_under_attack():
-                self.combat_speed_override_timer = 3.0
-                self.simulation_speed = 1.0
-            self.toast_message("Automatic combat slow-down enabled.", 2.8)
+        if getattr(self, "_world_state_ready", False):
+            if not self.auto_slowdown_under_attack:
+                self.combat_speed_override_timer = 0.0
+                self.simulation_speed = float(self.requested_simulation_speed)
+                self.toast_message("Automatic combat slow-down disabled.", 2.8)
+            else:
+                if self.player_under_attack():
+                    self.combat_speed_override_timer = 3.0
+                    self.simulation_speed = 1.0
+                self.toast_message("Automatic combat slow-down enabled.", 2.8)
         self.save_user_settings()
 
     def open_settings(self, return_mode="main"):
@@ -991,7 +1069,7 @@ class SaveLoadMixin:
     def guide_pages(self):
         return [
             ("GETTING UNDER WAY", [
-                "Your first voyage begins at Port Royal. Captain Elias Ward has stopped for a word and may have a small passage for you; talk with him using Q while docked.",
+                "Your first voyage begins at the principal harbour of the world you selected. Visit the harbour office and speak with the local harbourmaster; there may be a passage or a useful introduction waiting for you.",
                 "Up sets more sail; Down reefs it. Left and Right steer. O deploys oars when the wind is unhelpful. Momentum matters, so slow down before entering a harbour.",
                 "L takes the nearest available harbour berth or casts off. When close to a pier, the prompt tells you when docking is possible. E reopens port services while berthed.",
                 "Use the mouse wheel to zoom around the pointer, drag the chart to look around, and press C to centre the view on your ship.",
@@ -1003,7 +1081,7 @@ class SaveLoadMixin:
                 "Long Nines travel farther, Demi-cannons hit harder, Carronades devastate at close range and Swivel Guns reload rapidly. Each cannon type trades range, damage and reload speed.",
                 "Powder smoke, recoil and impact sounds help show when a broadside has fired or landed. Watch your hull indicator and repair at a shipyard.",
                 "Your escorts obey F (fight), H (hold fire), G (gather) and V (follow). In a port, open Fleet Orders and hold Shift while selecting ship rows to select a range; Park Selected Escorts lays up the selected escorts, and Unpark Selected Escorts recommissions those at the current port.",
-                "Pirate bands actively attack nearby flagships and escorts, manoeuvre to bring their broadsides to bear, and lead moving targets. Hitting one pirate provokes its surviving band; a friendly standing with the Pirate Brotherhood can discourage ordinary crews.",
+                f"Pirate bands actively attack nearby flagships and escorts, manoeuvre to bring their broadsides to bear, and lead moving targets. Hitting one pirate provokes its surviving band; a friendly standing with the {FACTION_SETTINGS['PIRATE_FACTION']} can discourage ordinary crews.",
                 "Hostile merchant or naval vessels can return fire when you enter their gun range. A stray cannonball can turn a friendly ship hostile, so check your target before firing.",
             ]),
             ("CHARTS & DISCOVERIES", [
@@ -1024,7 +1102,7 @@ class SaveLoadMixin:
         ]
 
     def draw_main_menu(self):
-        self.draw_menu_panel("MARE LIBERUM", "A Caribbean life under sail", 
+        self.draw_menu_panel("MARE LIBERUM", f"A captain's life under sail in {ACTIVE_WORLD_NAME}", 
                              ["New Voyage", "Load Voyage", "Captain's Guide", "Game Settings", "Quit"],
                              selected=self.menu_selection, footer="Up / Down: choose    Enter: select")
 

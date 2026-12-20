@@ -1,0 +1,38 @@
+mission "Pressure at Greywater"
+    category "main"
+    name "Pressure at Greywater"
+    description "The deep dock has begun to rise and fall against the tide, threatening the ships under repair."
+    source "Asterport"
+    destination "Tallowmere"
+    reward 876
+    speaker offer "Archivist Seris Anwen"
+    speaker visit "Archivist Seris Anwen"
+    speaker complete "Archivist Seris Anwen"
+    offer_expression "not flag('mirror_tide_14_resolved') and flag('mirror_tide_13_resolved')"
+    on offer
+        conversation
+            `The deep dock has begun to rise and fall against the tide, threatening the ships under repair.`
+            `Measure the pressure changes and prevent the dock from flooding while the calibration is taken.`
+            choice
+                `I will insist that both shores have an equal voice.`
+                    set mirror_tide_14_approach careful
+                    accept
+                `I will secure the passage first and settle the terms before it is used.`
+                    set mirror_tide_14_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Measure the pressure changes and prevent the dock from flooding while the calibration is taken.`
+        log "Accepted Pressure at Greywater. The deep dock has begun to rise and fall against the tide, threatening the ships under repair."
+    on visit
+        conversation
+            `A valve beneath the dock was opened from the sea side. The pressure pattern matches the current boundary described in the journal.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set mirror_tide_14_resolved true
+        conversation
+            `The second calibration is secured and the valve is closed without damaging the dock.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed Pressure at Greywater. Received 876 gold."

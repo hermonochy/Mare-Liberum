@@ -1,0 +1,73 @@
+mission "The Tower Below the Tower"
+    category "side"
+    name "The Tower Below the Tower"
+    description "The false blue beacon was operated from a buried chamber beneath the abandoned east tower, where a missing keeper may still be held."
+    source "Dawn's Lantern"
+    destination "Vesper Quay"
+    reward 465
+    speaker offer "Salvage Pilot Rusk Dain"
+    speaker accept "Salvage Pilot Rusk Dain"
+    speaker visit "Salvage Pilot Rusk Dain"
+    speaker complete "Salvage Pilot Rusk Dain"
+    offer_expression "not flag('isles_of_ember_side_wreck_02_resolved') and flag('isles_of_ember_side_wreck_01_resolved')"
+    on offer
+        conversation
+            `Rusk Dain has found a maintenance sketch that matches the hidden counterweight beneath the east tower. The chamber was built to let a keeper lower the lamp without showing a figure in the tower window. It was sealed after the old signal service was dissolved.`
+            `A name appears on the sketch: Edrin Sorn, the last keeper assigned to the station. His wages continued for three months after the tower closed, then stopped. A Vesper Quay chandlery still receives small orders in his handwriting.`
+            `Rusk believes Edrin may have been forced to operate the false light. He asks you to follow the supply trail before confronting the men who have turned the tower into a private salvage marker.`
+            choice
+                `Bring the supply orders to Vesper Quay’s harbour court and seek a warrant.`
+                    set isles_of_ember_side_wreck_02_method false
+                    accept
+                `Trace the chandlery deliveries quietly and find Edrin before the court is involved.`
+                    set isles_of_ember_side_wreck_02_method true
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `The orders were paid in small amounts and signed with a mark used by tower keepers who could not write their full names. The chandlery owner says the goods were collected by a woman in a grey coat, always at low tide.`
+            `At Vesper Quay, ask Clerk Nima Voss to search the delivery books. She once managed the signal service accounts and may recognise the handwriting even if the name was false.`
+            branch isles_of_ember_side_wreck_02_method_b
+                expression flag('isles_of_ember_side_wreck_02_method')
+            label isles_of_ember_side_wreck_02_method_a
+                `Rusk agrees to submit the sketch and orders. He says a warrant may alert the people at the tower, but it gives any witness you find a lawful place to stand.`
+                goto isles_of_ember_side_wreck_02_method_end
+            label isles_of_ember_side_wreck_02_method_b
+                `Rusk marks the order dates and asks you to speak with the chandlery’s oldest clerk. He wants Edrin alive and able to tell his own story, not turned into a name in another public accusation.`
+            label isles_of_ember_side_wreck_02_method_end
+    on visit
+        conversation
+            `Nima finds the orders, then closes the book before giving you the second page. Edrin Sorn was not paid for keeping a light; he was paid for lamp oil, rope and food delivered to the lower chamber. The account also lists medicine, bought regularly until the last month.`
+            `The clerk remembers a woman named Della who collected the packages. Della was Edrin’s sister and now works on a ferry between Vesper Quay and Mothlight. She confirms that Edrin is alive, but says he will not leave the tower while the salvage crews hold his apprentice as a debtor.`
+            `Rusk wants to send the harbour guard. Nima warns that a raid may cause the crews to move the apprentice, and Della says she will guide you to a service entrance if you can promise that no one will seize the tower’s stores as prize.`
+            `How will you secure the apprentice and bring Edrin out?`
+            choice
+                `Take a warrant and enter with the harbour guard, protecting both witnesses under law.`
+                    set isles_of_ember_side_wreck_02_choice false
+                `Use Della’s service passage and negotiate the apprentice’s release before announcing the inquiry.`
+                    set isles_of_ember_side_wreck_02_choice true
+    on complete
+        set isles_of_ember_side_wreck_02_resolved true
+        conversation
+            branch isles_of_ember_side_wreck_02_outcome_b
+                expression flag('isles_of_ember_side_wreck_02_choice')
+            label isles_of_ember_side_wreck_02_outcome_a
+                `The guard enters with the warrant and finds the apprentice chained to a store ledger rather than a cell. Edrin refuses to leave until the boy is released and the debts are read aloud. The officer agrees; the men who operated the lamp are arrested, but several escape through the lower stairs.`
+                `The witnesses are safe and their statements can be recorded. The tower’s accounts are seized, giving the court evidence of payments, false salvage claims and the crews who profited from each wreck.`
+                goto isles_of_ember_side_wreck_02_outcome_end
+            label isles_of_ember_side_wreck_02_outcome_b
+                `Della leads you through the service passage. You reach the lower chamber before the night watch changes and find Edrin keeping the counterweight locked in place. The apprentice is freed after the salvage foreman accepts a written promise that the tower’s stores will be inventoried rather than taken.`
+                `The release is quiet, and no one is hurt. The foreman keeps his freedom for the moment, but Edrin gives you the lamp log and agrees to testify once his apprentice is beyond the crews’ reach.`
+            label isles_of_ember_side_wreck_02_outcome_end
+            `Edrin’s lamp log records every false flash and the vessel that came to claim the wrecks. The same ship appears at Blackwake under three different cargo names. Rusk believes the salvage operation is organised from the harbour’s old counting house.`
+            `Edrin asks you to remember that he was not the keeper of a false light by choice. He kept the lamp working because the men below had made his apprentice’s freedom depend on it.`
+            branch isles_of_ember_side_wreck_02_relation_b
+                expression flag('isles_of_ember_side_wreck_02_choice')
+            label isles_of_ember_side_wreck_02_relation_a
+                adjust_relation "Cinder Throne" 1
+                goto isles_of_ember_side_wreck_02_relation_end
+            label isles_of_ember_side_wreck_02_relation_b
+                adjust_relation "Ashen Compact" -1
+            label isles_of_ember_side_wreck_02_relation_end
+        log "Completed The Tower Below the Tower. Received 465 gold."

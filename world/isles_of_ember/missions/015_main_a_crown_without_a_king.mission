@@ -1,0 +1,38 @@
+mission "A Crown Without a King"
+    category "main"
+    name "A Crown Without a King"
+    description "The Regent offers to surrender the fleet if the council recognises his emergency authority."
+    source "Mothlight"
+    destination "The Sable Steps"
+    reward 910
+    speaker offer "Captain Maelin Vey"
+    speaker visit "Captain Maelin Vey"
+    speaker complete "Captain Maelin Vey"
+    offer_expression "not flag('isles_of_ember_15_resolved') and flag('isles_of_ember_14_resolved')"
+    on offer
+        conversation
+            `The Regent offers to surrender the fleet if the council recognises his emergency authority.`
+            `Hear the offer and determine whether it is a genuine retreat or another attempt to divide the islands.`
+            choice
+                `I will protect the people first, even if the inquiry takes longer.`
+                    set isles_of_ember_15_approach careful
+                    accept
+                `I will press for the truth now, before the conspirators can move again.`
+                    set isles_of_ember_15_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Hear the offer and determine whether it is a genuine retreat or another attempt to divide the islands.`
+        log "Accepted A Crown Without a King. The Regent offers to surrender the fleet if the council recognises his emergency authority."
+    on visit
+        conversation
+            `His envoy admits that the Regent fears the old compact will end his family’s claim to rule. He believes only a single command can prevent the islands from collapsing into feuds.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set isles_of_ember_15_resolved true
+        conversation
+            `The council refuses an unchecked regency but offers a lawful hearing. The envoy secretly gives you the Regent’s timetable.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
+        log "Completed A Crown Without a King. Received 910 gold."

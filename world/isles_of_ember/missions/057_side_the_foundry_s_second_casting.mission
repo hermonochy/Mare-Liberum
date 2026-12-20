@@ -1,0 +1,73 @@
+mission "The Foundry’s Second Casting"
+    category "side"
+    name "The Foundry’s Second Casting"
+    description "A retired foundry apprentice recognises the false bell clapper and claims its mould was taken from a sealed workshop beneath the Sable Steps."
+    source "Cinderwatch"
+    destination "The Sable Steps"
+    reward 410
+    speaker offer "Foundry Clerk Anja Pell"
+    speaker accept "Foundry Clerk Anja Pell"
+    speaker visit "Foundry Clerk Anja Pell"
+    speaker complete "Foundry Clerk Anja Pell"
+    offer_expression "not flag('isles_of_ember_side_bell_02_resolved') and flag('isles_of_ember_side_bell_01_resolved')"
+    on offer
+        conversation
+            `Foundry Clerk Anja Pell has found a second crescent mark on a shipment of scrap bronze. It matches the mark on the bell socket, but the shipment was weighed as ordinary furnace waste and sent inland.`
+            `Anja remembers the old signal moulds. One was sealed beneath the Sable Steps after a foundry collapse, when the Throne ordered the records destroyed and paid the surviving families to leave the district.`
+            `She wants the mould found before another clapper is cast. The trail is not merely a question of theft: the bronze may have been taken from the very supports that hold the old signal chamber above the vent road.`
+            choice
+                `Take Anja’s signed inventory to the Sable Steps guild. Make the foundry answer in the open.`
+                    set isles_of_ember_side_bell_02_method false
+                    accept
+                `Go first to the retired apprentices. Let those who know the tunnels show us where to look.`
+                    set isles_of_ember_side_bell_02_method true
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Anja provides a charcoal rubbing of the mould’s maker’s mark and the last recorded weight of the scrap shipment. The figures differ by enough bronze to cast two clappers, not one.`
+            `Take the inventory to the Sable Steps and find the retired pattern-maker, Deren Vos. He was the last person to sign the mould ledger before the collapse.`
+            branch isles_of_ember_side_bell_02_method_b
+                expression flag('isles_of_ember_side_bell_02_method')
+            label isles_of_ember_side_bell_02_method_a
+                `Anja signs the inventory and adds the names of the weighers. She says she will stand by it, even if the guild tries to make an example of her.`
+                goto isles_of_ember_side_bell_02_method_end
+            label isles_of_ember_side_bell_02_method_b
+                `Anja gives you an old shift token and asks you not to expose the apprentices until you know whether the guild has threatened them.`
+            label isles_of_ember_side_bell_02_method_end
+    on visit
+        conversation
+            `Deren Vos lives above the rope-lift station, where the walls tremble whenever the mountain shifts. He recognises the mark and admits that he helped move the mould after the collapse, but insists it was never destroyed.`
+            `He leads you to a bricked chamber behind an abandoned furnace. The mould is gone. In its place are fresh chisel marks and a strip of blue cloth used by the workers of the Cinder Throne’s private foundry.`
+            `Deren also finds a child’s slate wedged beneath the furnace stone. It records the names of three apprentices who carried the bronze out. One is now a respected guild foreman; another disappeared after refusing a second commission. Deren asks whether the names should be given to the guild or to the families who were paid to forget.`
+            `The slate proves that apprentices were ordered to move the mould, but not that they knew what it would be used for. Who should receive the names?`
+            choice
+                `Give the slate to the families first. They were made to carry the silence, and they deserve the truth before the guild does.`
+                    set isles_of_ember_side_bell_02_choice false
+                `Present the slate to the guild in a formal hearing. The record must be preserved before anyone can destroy it.`
+                    set isles_of_ember_side_bell_02_choice true
+    on complete
+        set isles_of_ember_side_bell_02_resolved true
+        conversation
+            branch isles_of_ember_side_bell_02_outcome_b
+                expression flag('isles_of_ember_side_bell_02_choice')
+            label isles_of_ember_side_bell_02_outcome_a
+                `Deren takes the slate to the families under witness. One recognises her brother’s hand and says he was promised a safe post if he kept quiet. The foreman is summoned only after the families have heard the evidence.`
+                `The guild cannot pretend that the inquiry concerns only stolen bronze. It must answer for the old payments and for the apprentices whose names were traded like tools.`
+                goto isles_of_ember_side_bell_02_outcome_end
+            label isles_of_ember_side_bell_02_outcome_b
+                `The guild seals the slate in its archive and calls the surviving foreman to account. He admits the apprentices moved the mould but claims the commission came from a Throne officer whose name is missing from every surviving ledger.`
+                `The evidence is secure, but the families must wait for the guild’s hearing. Deren warns that an archive can protect a truth or keep it out of reach.`
+            label isles_of_ember_side_bell_02_outcome_end
+            `The mould is still missing, but the old foundry’s route is now known. A fresh set of tool marks points east, towards the abandoned signal shed above Lanternfall.`
+            `Anja receives the slate’s recorded weight and compares it with the bronze shipment. The figures show that the stolen mould was not used for a single test; someone has made enough copies to equip a chain of signal posts.`
+            branch isles_of_ember_side_bell_02_relation_b
+                expression flag('isles_of_ember_side_bell_02_choice')
+            label isles_of_ember_side_bell_02_relation_a
+                adjust_relation "Free Harbours" 1
+                goto isles_of_ember_side_bell_02_relation_end
+            label isles_of_ember_side_bell_02_relation_b
+                adjust_relation "Cinder Throne" -1
+            label isles_of_ember_side_bell_02_relation_end
+        log "Completed The Foundry’s Second Casting. Received 410 gold."

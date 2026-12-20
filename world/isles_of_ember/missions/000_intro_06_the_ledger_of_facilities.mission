@@ -1,0 +1,24 @@
+mission "The Ledger of Facilities"
+    category "intro"
+    name "The Ledger of Facilities"
+    description "Review the service ledger at Vesper Quay and learn how the map's harbour information reflects actual port facilities."
+    source "Vesper Quay"
+    reward 0
+    speaker "Chart Clerk Orel Dast"
+    speaker accept "Chart Clerk Orel Dast"
+    speaker complete "Chart Clerk Orel Dast"
+    start_expression "docked and docked_port == 'Vesper Quay' and mission('A Chart Beyond the Ash') == 'done'"
+    on accept
+        conversation
+            `Orel takes you to a broad table where the harbour book is kept open beneath a glass weight. The entry for Vesper Quay lists a market, repair hands and an outfitter, but no shipyard. He shows you how the same marks appear beside each known port on the world chart. A service may be absent because the settlement is too small, because its guild has withdrawn, or because the harbour cannot safely support the work.`
+            `E opens the port overview. From there you can inspect the local services and their availability. The trade market shows current prices, which change with local supply and demand. The outfitter handles ship equipment, repairs restore hull and fittings, and crew management lets you hire or dismiss hands when the port has the relevant service. A shipyard is a separate facility for purchasing vessels; not every outfitter can build one.`
+            `The job board offers ordinary local work. The harbour office handles special commissions, while news and diplomacy give a different account of what is happening beyond the quay. Fleet management and the captain's records are available from their own ledgers. You need not visit every screen now; the important lesson is to check what a port actually offers before planning a voyage around it.`
+            `At Vesper Quay, the market and outfitter are open, repairs can be arranged, and the shipyard is absent. Orel has written the same distinctions in your book. Use the service marks when planning the next passage, especially when a damaged ship cannot afford to call at the wrong harbour.`
+        set ember_intro_services_seen true
+        log "Orel Dast has reviewed the Ember Chain's port-service ledger. Vesper Quay offers trade, outfitting and repairs, but has no shipyard."
+    on complete
+        conversation
+            `Orel signs the service extract and places it in an oilskin cover. "This copy will be useful only if it reaches the harbour that keeps the original. Ashen Crown must receive the corrected register, and the beacon keeper there should see the discrepancy before the next change of watch."`
+            `He asks you to call at Mothlight on the way. Its keeper, Ilya Roan, has a separate record of the warning lamps and may be able to confirm whether the changes were made at the source or only in the public ledger. The route is longer than a direct return, but the additional witness matters.`
+        log "Completed The Ledger of Facilities. The harbour-service system has been explained."
+    complete_expression "flag('ember_intro_services_seen')"

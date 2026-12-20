@@ -1,0 +1,73 @@
+mission "A Ship’s Second Shadow"
+    category "side"
+    name "A Ship’s Second Shadow"
+    description "A merchant vessel has appeared on the water beside its own reflection, sailing a different course and arriving at port before the real ship."
+    source "Asterport"
+    destination "Morrowglass"
+    reward 390
+    speaker offer "Harbour Factor Neris Vale"
+    speaker accept "Harbour Factor Neris Vale"
+    speaker visit "Harbour Factor Neris Vale"
+    speaker complete "Harbour Factor Neris Vale"
+    offer_expression "not flag('the_mirror_tide_side_second_shadow_resolved')"
+    on offer
+        conversation
+            `Harbour Factor Neris Vale has received two arrival notices for the same merchant vessel. One was filed at Asterport by the ship’s master; the other came from Morrowglass and describes the vessel entering harbour a day earlier, with a different cargo and a crew member who has been dead for six years.`
+            `The master insists that his ship never left the route. The second notice is written in the hand of a clerk who vanished during the last great tide shift. Neris has no wish to call the report a ghost story, but the two arrival stamps are genuine and the cargo marks do not match.`
+            `She asks you to carry the notices to Morrowglass and find the clerk’s old supervisor. If the second record is forged, it may be part of a fraud. If it is not, the harbour books may be recording a voyage that has not yet happened.`
+            choice
+                `Ask the harbour court to preserve both arrival notices and investigate the cargo marks.`
+                    set the_mirror_tide_side_second_shadow_method false
+                    accept
+                `Find the clerk’s supervisor privately before the reports become a public curiosity.`
+                    set the_mirror_tide_side_second_shadow_method true
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `The second arrival notice lists a cargo of white stone, although the vessel carried dyed cloth. Its master’s signature is correct, but the date is one day earlier than the ship’s departure from Asterport.`
+            `At Morrowglass, seek Archive Keeper Sella Or. She supervised the missing clerk and once refused to certify a harbour ledger after finding two versions of the same tide report.`
+            branch the_mirror_tide_side_second_shadow_method_b
+                expression flag('the_mirror_tide_side_second_shadow_method')
+            label the_mirror_tide_side_second_shadow_method_a
+                `Neris has the notices sealed in a public evidence case. She expects the Court to be slow, but wants to prevent either record from being quietly removed.`
+                goto the_mirror_tide_side_second_shadow_method_end
+            label the_mirror_tide_side_second_shadow_method_b
+                `Neris gives you the supervisor’s name and asks you not to repeat the dead crewman’s name until you know why it appears on the second notice.`
+            label the_mirror_tide_side_second_shadow_method_end
+    on visit
+        conversation
+            `Sella remembers the clerk, Haren Voss. He was not a forger; he believed the tide clock sometimes recorded the reflection of a ship before the vessel itself arrived. He kept two books, one for actual arrivals and one for reflected notices. The second book was removed after the Court ordered the practice stopped.`
+            `The white stone cargo belongs to a warehouse that has been empty for years. Its mark was used on a ship that sank before the current harbour was built. Sella believes the second notice is not a future voyage but a reflection of an older arrival caught in the tide record.`
+            `Neris asks whether the second book should be restored as a separate archive or destroyed so no merchant can use its entries to claim cargo that never arrived. Sella says the record may be dangerous, but false certainty about the sea has caused more losses than an honest account of what is not understood.`
+            `What should be done with the second arrival book?`
+            choice
+                `Restore it as a separate archive, clearly marked as reflected and not actual arrivals.`
+                    set the_mirror_tide_side_second_shadow_choice false
+                `Destroy the book and preserve only the verified record of real vessels.`
+                    set the_mirror_tide_side_second_shadow_choice true
+    on complete
+        set the_mirror_tide_side_second_shadow_resolved true
+        conversation
+            branch the_mirror_tide_side_second_shadow_outcome_b
+                expression flag('the_mirror_tide_side_second_shadow_choice')
+            label the_mirror_tide_side_second_shadow_outcome_a
+                `Sella restores the second book under a separate seal and writes a warning on its cover. The Court accepts the archive as a record of unusual observations, not as proof of ownership or arrival. Neris orders all future notices to carry the tide clock reading and the harbour witness.`
+                `The second record survives, and future clerks will be able to compare it with actual arrivals. Merchants cannot use it to claim cargo, but navigators may learn why certain ships appear twice in the tide books.`
+                goto the_mirror_tide_side_second_shadow_outcome_end
+            label the_mirror_tide_side_second_shadow_outcome_b
+                `The second book is destroyed in the presence of two archivists, while its verified observations are copied into a sealed report. The Court agrees that no cargo claim may be based on a reflection or a notice without a living harbour witness.`
+                `The risk of fraud is reduced, but the pattern that Haren Voss studied is lost. Sella accepts the decision and asks that the warning remain in the clerk’s manual, so no future worker is punished for reporting what the tide clock appears to show.`
+            label the_mirror_tide_side_second_shadow_outcome_end
+            `The two arrival notices are separated in the Asterport register. The merchant vessel’s real cargo is confirmed and its master is cleared of false reporting, while the reflected notice is preserved or destroyed according to the decision made at Morrowglass.`
+            `Neris thanks you for refusing to treat the sea’s contradiction as either a joke or a licence to invent facts. She says a harbour book must tell the truth about what it knows, and be honest about what it cannot.`
+            branch the_mirror_tide_side_second_shadow_relation_b
+                expression flag('the_mirror_tide_side_second_shadow_choice')
+            label the_mirror_tide_side_second_shadow_relation_a
+                adjust_relation "Luminous Court" 1
+                goto the_mirror_tide_side_second_shadow_relation_end
+            label the_mirror_tide_side_second_shadow_relation_b
+                adjust_relation "Concord of Isles" 1
+            label the_mirror_tide_side_second_shadow_relation_end
+        log "Completed A Ship’s Second Shadow. Received 390 gold."

@@ -1,0 +1,73 @@
+mission "The Bell Without a Tongue"
+    category "side"
+    name "The Bell Without a Tongue"
+    description "The harbour bell at Ashen Crown has sounded an emergency note although its clapper was removed before the last ash season. The keeper fears someone is testing a signal that can empty a port without showing a ship."
+    source "Ashen Crown"
+    destination "Cinderwatch"
+    reward 365
+    speaker offer "Bellwright Sera Venn"
+    speaker accept "Bellwright Sera Venn"
+    speaker visit "Bellwright Sera Venn"
+    speaker complete "Bellwright Sera Venn"
+    offer_expression "not flag('isles_of_ember_side_bell_01_resolved')"
+    on offer
+        conversation
+            `Bellwright Sera Venn has brought the clapper’s empty socket wrapped in sailcloth. The bell sounded at the second watch, though its clapper has been in her locked workshop for eleven months.`
+            `No ships were lost, but three fishing boats abandoned their nets and a grain lighter turned away from the harbour mouth. Sera believes the note was made by striking the bell from inside its frame, a method known only to the old signal crews.`
+            `She asks you to carry the socket marks and her account to Keeper Harl at Cinderwatch. She will not accuse the Throne without evidence, and she will not let the matter be buried as a harmless prank.`
+            choice
+                `Let Sera’s account stand in her own name. A public inquiry is harder to silence.`
+                    set isles_of_ember_side_bell_01_method false
+                    accept
+                `Keep Sera’s name out of the first report and ask the keeper to examine the evidence privately.`
+                    set isles_of_ember_side_bell_01_method true
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `The marks are not random. A narrow crescent has been filed into the bronze where the clapper should have rested; it is a maker’s sign used by the old watch foundries.`
+            `Carry the wrapped socket to Cinderwatch and ask Keeper Harl to compare it with the signal register. Do not let anyone replace the evidence with a convenient story about drunken sailors.`
+            branch isles_of_ember_side_bell_01_method_b
+                expression flag('isles_of_ember_side_bell_01_method')
+            label isles_of_ember_side_bell_01_method_a
+                `Sera signs the account with her full name. She warns that the Cinderwatch officers may close ranks, but says a record that can be read by every harbour is worth the risk.`
+                goto isles_of_ember_side_bell_01_method_end
+            label isles_of_ember_side_bell_01_method_b
+                `Sera gives you the socket marks without signing the account. She is relieved, though she makes you promise that privacy will not become another word for forgetting.`
+            label isles_of_ember_side_bell_01_method_end
+    on visit
+        conversation
+            `Keeper Harl receives the socket after dismissing the two watchmen at his door. He knows the crescent mark. It belongs to a pattern of emergency bells once used when ash clouds hid the sea and ordinary lantern codes could not be seen.`
+            `He shows you the register. One signal was struck out, not because it was obsolete, but because it was reserved for a danger the Throne never wished to name: a breach in the old vent tunnels beneath the harbour road.`
+            `The bell did not ring by itself. Someone has made a substitute clapper and used the old pattern to test whether the watch still obeys it. Harl asks whether the discovery should go to the public council or remain with the keepers until the maker is found.`
+            `The signal register can be copied for the harbour council, or sealed until the maker is identified. What do you advise?`
+            choice
+                `Copy the warning into the public register. The people who must flee deserve to know what the bell means.`
+                    set isles_of_ember_side_bell_01_choice false
+                `Seal the register for a short inquiry. A warning without a clear cause may become a weapon in careless hands.`
+                    set isles_of_ember_side_bell_01_choice true
+    on complete
+        set isles_of_ember_side_bell_01_resolved true
+        conversation
+            branch isles_of_ember_side_bell_01_outcome_b
+                expression flag('isles_of_ember_side_bell_01_choice')
+            label isles_of_ember_side_bell_01_outcome_a
+                `Harl orders a copy made in the presence of the dock guild and the night watch. The old signal is no longer a private instrument of the Throne; every harbour keeper will receive its meaning.`
+                `The decision brings questions Harl cannot answer, and the Cinder Throne will not thank you for making the warning common knowledge. Yet the next bell will not leave the fishing families guessing whether to run.`
+                goto isles_of_ember_side_bell_01_outcome_end
+            label isles_of_ember_side_bell_01_outcome_b
+                `Harl seals the page and appoints two keepers from rival ports to witness the investigation. The warning remains restricted, but the seal prevents any single officer from quietly altering it.`
+                `The choice buys time and keeps panic from the quay. It also leaves Sera’s neighbours dependent on a chain of trust that has already shown a weak link.`
+            label isles_of_ember_side_bell_01_outcome_end
+            `The socket marks are entered into the Cinderwatch records, and Harl sends a duplicate to a keeper beyond the Throne’s direct command.`
+            `Sera receives a copy of the finding. She studies it for a long while before saying that a bell is only useful when the living can understand what it asks of them.`
+            branch isles_of_ember_side_bell_01_relation_b
+                expression flag('isles_of_ember_side_bell_01_choice')
+            label isles_of_ember_side_bell_01_relation_a
+                adjust_relation "Free Harbours" 1
+                goto isles_of_ember_side_bell_01_relation_end
+            label isles_of_ember_side_bell_01_relation_b
+                adjust_relation "Cinder Throne" 1
+            label isles_of_ember_side_bell_01_relation_end
+        log "Completed The Bell Without a Tongue. Received 365 gold."

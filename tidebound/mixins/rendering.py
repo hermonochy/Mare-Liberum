@@ -4,6 +4,27 @@ from ..ship_rendering import build_ship_surface
 from ..voyage_calendar import format_voyage_datetime
 
 
+def region_map_label_positions(region_data, region_labels, ports, world_scale, map_point):
+    positions = []
+    for entry in region_data:
+        region_name = str(entry.get("region", ""))
+        regional_ports = [port for port in ports if port.region == region_name]
+        fallback = entry.get("fallback")
+        if regional_ports:
+            world_x = sum(port.x for port in regional_ports) / len(regional_ports)
+            world_y = sum(port.y for port in regional_ports) / len(regional_ports)
+        elif fallback is not None:
+            world_x, world_y = float(fallback[0]) * world_scale, float(fallback[1]) * world_scale
+        else:
+            continue
+        offset = entry.get("offset", (0, 0))
+        world_x += float(offset[0]) * world_scale
+        world_y += float(offset[1]) * world_scale
+        label = str(entry.get("label") or region_labels.get(region_name, region_name).upper())
+        positions.append((label, map_point(world_x, world_y)))
+    return positions
+
+
 class RenderingMixin:
     def world_point_visible(self, x, y, margin=120.0):
         width, height = self.screen.get_size()
@@ -394,15 +415,17 @@ class RenderingMixin:
 
 
     def draw_harbour_wall(self, polygon, faction):
-        wood = {
-            "British Crown": ((48, 32, 21), (111, 69, 38), (176, 128, 74)),
-            "Spanish Crown": ((50, 32, 19), (121, 73, 38), (190, 137, 75)),
-            "French Crown": ((48, 34, 24), (116, 78, 48), (179, 135, 83)),
-            "Merchant League": ((47, 30, 19), (126, 79, 40), (196, 143, 77)),
-            "Pirate Brotherhood": ((36, 26, 19), (91, 56, 34), (150, 101, 57)),
-            "Independent": ((46, 32, 22), (112, 72, 42), (173, 125, 72)),
-        }
-        base, deck, highlight = wood.get(faction, wood["Independent"])
+        wood = FACTION_VISUALS.get("HARBOUR_WOOD", {})
+        neutral = ((66, 55, 43), (125, 102, 76), (184, 151, 107))
+        palette = wood.get(faction, wood.get("default", neutral))
+        if not isinstance(palette, (list, tuple)) or len(palette) != 3:
+            palette = neutral
+        try:
+            base, deck, highlight = tuple(tuple(max(0, min(255, int(value))) for value in colour) for colour in palette)
+            if any(len(colour) != 3 for colour in (base, deck, highlight)):
+                raise ValueError
+        except (TypeError, ValueError, OverflowError):
+            base, deck, highlight = neutral
         points = self.polygon_to_screen(polygon)
         if len(points) != 4:
             pygame.draw.polygon(self.screen, deck, points)
@@ -485,7 +508,7 @@ class RenderingMixin:
                     pygame.draw.circle(self.screen, (40, 28, 19), post, max(2, int(4 * self.camera_zoom)))
                     pygame.draw.circle(self.screen, (154, 99, 53), (post[0] - 1, post[1] - 1), max(1, int(2 * self.camera_zoom)))
 
-        faction_color = FACTION_COLOURS.get(getattr(port, "faction", "Independent"), (35, 30, 28))
+        faction_color = FACTION_COLOURS.get(getattr(port, "faction", FACTION_SETTINGS["DEFAULT_FACTION"]), (35, 30, 28))
         flag_x = sx + int(22 * self.camera_zoom)
         flag_y = sy - int(25 * self.camera_zoom)
         pygame.draw.line(self.screen, (45, 31, 21), (flag_x, flag_y), (flag_x, flag_y - int(27 * self.camera_zoom)), max(1, int(2 * self.camera_zoom)))
@@ -970,7 +993,7 @@ class RenderingMixin:
                 progress = min(1.0, pirate.sink_elapsed / NPC_SINK_DURATION) if getattr(pirate, "sinking", False) else 0.0
                 self.draw_ship(pirate.x, pirate.y, pirate.heading, False, pirate.hull, pirate.max_hull,
                                rowing=bool(getattr(pirate, "npc_oars_deployed", False) and not self.ship_is_disabled(pirate)),
-                               ship_type=pirate.ship_type, faction=getattr(pirate, "faction", "Pirate Brotherhood"),
+                               ship_type=pirate.ship_type, faction=getattr(pirate, "faction", FACTION_SETTINGS["PIRATE_FACTION"]),
                                hit_flash=getattr(pirate, "hit_flash", 0.0),
                                sinking_progress=progress, damage_marks=getattr(pirate, "damage_marks", []),
                                rower_count=ship_rower_count(pirate.ship_type, getattr(pirate, "crew", None)),
@@ -1199,14 +1222,14 @@ class RenderingMixin:
                 fitted_line = fit_text_surface(self.tiny_font, line, (240, 239, 212), day_box.width - 28, 20)
                 self.screen.blit(fitted_line, (day_box.x + 14, day_box.y + 35 + line_index * 24))
         if self.near_port and not self.docked_port:
-            faction_name = getattr(self.near_port, "faction", "Independent")
+            faction_name = getattr(self.near_port, "faction", FACTION_SETTINGS["DEFAULT_FACTION"])
             prompt = fit_text_surface(self.small_font, f"L  Take nearest open berth at {self.near_port.name} · {faction_name}", (255, 239, 198), width - 54, 34)
             box = prompt.get_rect(center=(width // 2, height - 35)).inflate(25, 13)
             pygame.draw.rect(self.screen, (36, 29, 21), box, border_radius=5)
             self.screen.blit(prompt, prompt.get_rect(center=box.center))
         elif self.docked_port:
             port_record = self.ports_by_name.get(self.docked_port)
-            faction_name = getattr(port_record, "faction", "Independent")
+            faction_name = getattr(port_record, "faction", FACTION_SETTINGS["DEFAULT_FACTION"])
             standing = self.faction_attitude(faction_name)
             prompt_text = f"{self.docked_port} · {faction_name} ({standing})  |  L: depart  ·  E: port services"
             prompt = fit_text_surface(self.small_font, prompt_text, (255, 239, 198), width - 54, 34)
@@ -1285,7 +1308,7 @@ class RenderingMixin:
             px = inner.x + int((port.x - left) * sx)
             py = inner.y + int((port.y - top) * sy)
             if inner.collidepoint(px, py):
-                pygame.draw.circle(self.screen, FACTION_COLOURS.get(getattr(port, "faction", "Independent"), (243, 210, 139)), (px, py), 3)
+                pygame.draw.circle(self.screen, FACTION_COLOURS.get(getattr(port, "faction", FACTION_SETTINGS["DEFAULT_FACTION"]), (243, 210, 139)), (px, py), 3)
         for wreck in getattr(self, "shipwrecks", []):
             if wreck.discovered:
                 wx = inner.x + int((wreck.x - left) * sx)
@@ -1423,7 +1446,7 @@ class RenderingMixin:
         pygame.draw.rect(self.screen, (42, 31, 22), box.inflate(12, 12), border_radius=8)
         pygame.draw.rect(self.screen, (222, 190, 135), box, border_radius=6)
         pygame.draw.rect(self.screen, (116, 79, 48), box.inflate(-8, -8), 2, border_radius=5)
-        title = fit_text_surface(self.big_font, "THE CARIBBEAN & OUTER SEAS", (0, 0, 0), box.width - 60, 54)
+        title = fit_text_surface(self.big_font, f"{ACTIVE_WORLD_NAME.upper()} — WORLD ATLAS", (0, 0, 0), box.width - 60, 54)
         self.screen.blit(title, title.get_rect(midtop=(box.centerx, box.y + 10)))
 
         content_top = box.y + 76
@@ -1480,32 +1503,10 @@ class RenderingMixin:
                 pygame.draw.lines(reef_overlay, (255, 133, 117, 195), True, points, 1)
         self.screen.blit(reef_overlay, chart.topleft)
 
-        regions = [
-            ("OLD CARIBBEAN", "Old Caribbean", (1450 * WORLD_SCALE, 1850 * WORLD_SCALE)),
-            ("WINDWARD REACH", "Windward Reach", None),
-            ("LEEWARD EXPANSE", "Leeward Expanse", None),
-            ("SPANISH MAIN", "Spanish Main", None),
-            ("OUTER ANTILLES", "Outer Antilles", None),
-            ("THE FAR SHOALS", "The Far Shoals", None),
-        ]
-        label_offsets = {
-            "Old Caribbean": (0, 0),
-            "Windward Reach": (0, -360),
-            "Leeward Expanse": (250, 150),
-            "Spanish Main": (0, -300),
-            "Outer Antilles": (180, 170),
-        }
-        for label_text, region_name, fallback in regions:
-            regional_ports = [port for port in self.ports if port.region == region_name]
-            if regional_ports and region_name != "Old Caribbean":
-                world_x = sum(port.x for port in regional_ports) / len(regional_ports)
-                world_y = sum(port.y for port in regional_ports) / len(regional_ports)
-            else:
-                world_x, world_y = fallback
-            offset_x, offset_y = label_offsets.get(region_name, (0, 0))
-            pos = map_point(world_x + offset_x, world_y + offset_y)
+        for label_text, position in region_map_label_positions(
+                REGION_MAP_LABEL_DATA, REGION_MAP_LABELS, self.ports, WORLD_SCALE, map_point):
             label = fit_text_surface(self.map_heading_font, label_text, (43, 51, 43), 180, 26)
-            draw_chart_label(label, label.get_rect(center=pos), fill=(231, 221, 188), border=(128, 105, 72), padding=(8, 4))
+            draw_chart_label(label, label.get_rect(center=position), fill=(231, 221, 188), border=(128, 105, 72), padding=(8, 4))
 
         port_entries = [(index, port, map_point(port.x, port.y)) for index, port in enumerate(self.ports, start=1)]
         display_port_points = self.world_map_port_marker_positions()
@@ -2420,6 +2421,24 @@ class RenderingMixin:
         self.screen.set_clip(previous_clip)
 
     def draw(self):
+        if not getattr(self, "_world_state_ready", False):
+            self._draw_menu_background()
+            if self.menu_mode == "world_select":
+                worlds = getattr(self, "world_selection_worlds", [])
+                labels = [record["name"] for record in worlds] or ["No playable worlds found"]
+                action = getattr(self, "world_selection_action", "new")
+                subtitle = "Choose the world for your new voyage." if action == "new" else "Choose the world containing the voyage to load."
+                self.draw_menu_panel("SELECT A WORLD", subtitle, labels,
+                                     selected=self.menu_selection,
+                                     footer="Up / Down: choose    Enter: select    Esc: back")
+            elif self.menu_mode == "main":
+                self.draw_main_menu()
+            elif self.menu_mode == "settings":
+                self.draw_settings_menu()
+            elif self.menu_mode == "guide":
+                self.draw_guide_menu()
+            pygame.display.flip()
+            return
         self.draw_world()
         self.draw_hud()
         if getattr(self, "mission_result_open", False) and self.conversation is None:
@@ -2428,6 +2447,16 @@ class RenderingMixin:
             return
         if getattr(self, "day_job_result_open", False) and self.conversation is None:
             self.draw_day_job_result_dialog()
+            pygame.display.flip()
+            return
+        if self.menu_mode == "world_select":
+            worlds = getattr(self, "world_selection_worlds", [])
+            labels = [record["name"] for record in worlds] or ["No playable worlds found"]
+            action = getattr(self, "world_selection_action", "new")
+            subtitle = "Choose the world for your new voyage." if action == "new" else "Choose the world containing the voyage to load."
+            self.draw_menu_panel("SELECT A WORLD", subtitle, labels,
+                                 selected=self.menu_selection,
+                                 footer="Up / Down: choose    Enter: select    Esc: back")
             pygame.display.flip()
             return
         if self.menu_mode == "main":

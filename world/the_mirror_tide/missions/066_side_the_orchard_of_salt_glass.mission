@@ -1,0 +1,73 @@
+mission "The Orchard of Salt Glass"
+    category "side"
+    name "The Orchard of Salt Glass"
+    description "A garden at Serein is dying because its glass gutters collect salt instead of rain, and the gardener refuses to replace them with ordinary stone."
+    source "Serein"
+    destination "Morrowglass"
+    reward 350
+    speaker offer "Gardener Evin Sar"
+    speaker accept "Gardener Evin Sar"
+    speaker visit "Gardener Evin Sar"
+    speaker complete "Gardener Evin Sar"
+    offer_expression "not flag('the_mirror_tide_side_salt_garden_resolved')"
+    on offer
+        conversation
+            `Gardener Evin Sar has kept the cloud gardens at Serein alive for forty years. Their glass gutters collect water from sea mist and carry it into cisterns beneath the terraces. This season, the water has turned brackish, and the youngest trees are losing their leaves.`
+            `The glass was made in Morrowglass from a pale sand that should repel salt. The last replacement panes were supplied by a merchant who has since disappeared, leaving Evin with a garden full of dying roots and a stack of unpaid invoices.`
+            `Evin asks you to take a sample of the glass to Morrowglass and find the workshop that made it. He refuses to replace the gutters with stone because the garden was built to catch water that ordinary roofs cannot hold.`
+            choice
+                `Ask the glass guild to test the sample and identify the maker.`
+                    set the_mirror_tide_side_salt_garden_method false
+                    accept
+                `Find the retired furnace master who developed the salt-repelling glass.`
+                    set the_mirror_tide_side_salt_garden_method true
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `The sample contains grains of ordinary beach sand mixed through the pale glass. The surface is still smooth, but tiny pits have formed where salt has settled. The change is subtle enough to escape a casual inspection.`
+            `At Morrowglass, seek Furnace Master Ossa Pell. She developed the original mixture and now teaches apprentices how to test glass by sound rather than appearance.`
+            branch the_mirror_tide_side_salt_garden_method_b
+                expression flag('the_mirror_tide_side_salt_garden_method')
+            label the_mirror_tide_side_salt_garden_method_a
+                `Evin seals the sample in a small jar and writes down the date the water first turned brackish. He would rather have the failure recorded as a fault in the glass than let the merchant blame the garden’s upkeep.`
+                goto the_mirror_tide_side_salt_garden_method_end
+            label the_mirror_tide_side_salt_garden_method_b
+                `Evin gives you an old workshop mark scratched beneath the gutter frame. He believes the recipe was changed after the master retired and wants to know why.`
+            label the_mirror_tide_side_salt_garden_method_end
+    on visit
+        conversation
+            `Ossa strikes the sample with a small bronze pin. It rings at the wrong pitch. The original glass was cooled slowly in a salt-free chamber; the merchant’s workshop shortened the cooling period and used cheaper sand to meet a larger order. The defect would not be visible until the glass had carried water through a full season.`
+            `Ossa has a notebook showing that the merchant knew the first batch was flawed. He sold it to Serein at the price of the original and used the saved money to pay a debt at Veyr’s Crossing. The merchant’s apprentice, however, says the order was changed by the workshop factor, who threatened to close the furnace if production stopped.`
+            `Evin asks whether the guild should pursue the merchant for the full loss or whether the workshop should be given a chance to replace the gutters under public inspection. The garden cannot survive another season without new glass.`
+            `What remedy will best protect the garden and prevent the same failure?`
+            choice
+                `Demand repayment from the merchant and commission a new batch under the guild’s supervision.`
+                    set the_mirror_tide_side_salt_garden_choice false
+                `Allow the workshop to replace the panes under public inspection, with the defect recorded.`
+                    set the_mirror_tide_side_salt_garden_choice true
+    on complete
+        set the_mirror_tide_side_salt_garden_resolved true
+        conversation
+            branch the_mirror_tide_side_salt_garden_outcome_b
+                expression flag('the_mirror_tide_side_salt_garden_choice')
+            label the_mirror_tide_side_salt_garden_outcome_a
+                `The guild freezes the merchant’s account and uses the recovered payment to commission a new batch from Ossa’s furnace. The workshop factor is required to surrender the production records, and the apprentice is permitted to testify without losing his place.`
+                `The remedy is costly and the garden must ration water until the new panes arrive. Yet the merchant cannot profit from a known defect, and the guild has a clear record against anyone who tries to sell the same mixture again.`
+                goto the_mirror_tide_side_salt_garden_outcome_end
+            label the_mirror_tide_side_salt_garden_outcome_b
+                `Ossa supervises the replacement batch and has every pane tested before it leaves the furnace. The workshop keeps its contract, but the defect is entered in the guild book and the apprentice is named as the person who reported it.`
+                `Evin accepts the repair because the garden needs water more than it needs a public victory. The workshop has a chance to recover its reputation, though its future orders will depend on passing the same tests.`
+            label the_mirror_tide_side_salt_garden_outcome_end
+            `The new panes are carried to Serein and fitted before the next mist season. The first clean water runs through the gutters into the cisterns, and Evin plants a young tree where the oldest one died.`
+            `He gives you a small piece of salt glass. It is cloudy and imperfect, but it rings true when struck; Evin says that is what a useful thing ought to do.`
+            branch the_mirror_tide_side_salt_garden_relation_b
+                expression flag('the_mirror_tide_side_salt_garden_choice')
+            label the_mirror_tide_side_salt_garden_relation_a
+                adjust_relation "Luminous Court" 1
+                goto the_mirror_tide_side_salt_garden_relation_end
+            label the_mirror_tide_side_salt_garden_relation_b
+                adjust_relation "Concord of Isles" 1
+            label the_mirror_tide_side_salt_garden_relation_end
+        log "Completed The Orchard of Salt Glass. Received 350 gold."

@@ -1,0 +1,38 @@
+mission "The Unclaimed Figurehead"
+    category "side"
+    name "The Unclaimed Figurehead"
+    description "A carved figurehead has washed ashore and several captains claim it came from their ships."
+    source "Sunken Choir"
+    destination "Greywater"
+    reward 378
+    speaker offer "Pilot Ilyra Fen"
+    speaker visit "Pilot Ilyra Fen"
+    speaker complete "Pilot Ilyra Fen"
+    offer_expression "not flag('the_mirror_tide_side_10_resolved')"
+    on offer
+        conversation
+            `A carved figurehead has washed ashore and several captains claim it came from their ships.`
+            `Identify the vessel and return the carving to its rightful owners.`
+            choice
+                `I will take the time to hear everyone affected before deciding.`
+                    set the_mirror_tide_side_10_approach careful
+                    accept
+                `I will act firmly where delay would leave people in danger.`
+                    set the_mirror_tide_side_10_approach bold
+                    accept
+                `I need time to consider the matter.`
+                    defer
+    on accept
+        conversation
+            `Identify the vessel and return the carving to its rightful owners.`
+        log "Accepted The Unclaimed Figurehead. A carved figurehead has washed ashore and several captains claim it came from their ships."
+    on visit
+        conversation
+            `The carving belonged to a ship lost during a rescue attempt. The surviving crew had assumed it was buried with their captain.`
+            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+    on complete
+        set the_mirror_tide_side_10_resolved true
+        conversation
+            `The figurehead is returned to the crew, who place it above their new workshop as a memorial.`
+            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remmeridian whether you listened before giving an order.`
+        log "Completed The Unclaimed Figurehead. Received 378 gold."

@@ -158,7 +158,7 @@ class DiplomacyMixin:
                 self.adjust_commander_relation(commander, -15,
                     f"{source} struck a vessel in their pirate band.")
             pirate.player_incident_recorded = True
-            self.add_journal(f"Your attack on {pirate.name} has been reported among the Pirate Brotherhood.")
+            self.add_journal(f"Your attack on {pirate.name} has been reported among the {FACTION_SETTINGS['PIRATE_FACTION']}.")
             self.start_active_mission_hook("provoke")
         for member in group:
             member.player_provoked = True
