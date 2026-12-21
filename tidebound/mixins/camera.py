@@ -2,6 +2,21 @@ from ..common import *
 
 
 class CameraMixin:
+    def world_map_sort_options(self):
+        return (
+            ("faction", "Faction"),
+            ("hostility", "Hostility"),
+            ("trade_prices", "Trade prices"),
+            ("prosperity", "Prosperity"),
+            ("shipyard", "Shipyard"),
+            ("outfitter", "Outfitter"),
+            ("repairs", "Repairs"),
+        )
+
+    def world_map_sort_label(self, mode=None):
+        selected_mode = mode or getattr(self, "world_map_sort_mode", "faction")
+        return dict(self.world_map_sort_options()).get(selected_mode, "Faction")
+
     def screen_to_world(self, screen_x, screen_y):
         width, height = self.screen.get_size()
         world_x = self.camera_x + (screen_x - width / 2) / self.camera_zoom
