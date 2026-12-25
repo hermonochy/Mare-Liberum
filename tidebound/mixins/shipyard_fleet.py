@@ -478,9 +478,13 @@ class ShipyardFleetMixin:
 
     def steer_escort_toward(self, escort, target_x, target_y, dt, turn_rate=54.0, thrust=58.0):
         fitting_effects = ship_customisation_effects(getattr(escort, "customisation", None))
+        ship_stats = SHIP_CLASSES.get(escort.ship_type, SHIP_CLASSES["Sloop"])
+        speed = math.hypot(escort.vx, escort.vy)
+        turn_rate = (7.0 + min(speed, 170.0) * 0.19) * float(ship_stats.get("turn", 1.0))
         turn_rate *= fitting_effects["turn"]
         quality = normalise_ship_quality(getattr(escort, "quality", None))
         turn_rate *= 0.96 + quality["crew"] * 0.04
+        turn_rate *= self.weather_turn_factor()
         thrust *= fitting_effects["sail_force"] * (0.97 + quality["maintenance"] * 0.03)
         dx = target_x - escort.x
         dy = target_y - escort.y
@@ -509,7 +513,13 @@ class ShipyardFleetMixin:
             desired_heading = min(heading_options, key=lambda value: abs(angle_difference(value, escort.heading)))
         difference = angle_difference(desired_heading, escort.heading)
         rudder_level = (getattr(escort, "upgrades", {}) or {}).get("rudder", 0)
-        aim_turn_rate = 66.0 * (1.0 + rudder_level * ESCORT_RUDDER_TURN_PER_LEVEL)
+        ship_stats = SHIP_CLASSES.get(escort.ship_type, SHIP_CLASSES["Sloop"])
+        speed = math.hypot(escort.vx, escort.vy)
+        aim_turn_rate = (7.0 + min(speed, 170.0) * 0.19) * float(ship_stats.get("turn", 1.0))
+        aim_turn_rate *= ship_customisation_effects(getattr(escort, "customisation", None))["turn"]
+        aim_turn_rate *= 1.0 + rudder_level * ESCORT_RUDDER_TURN_PER_LEVEL
+        aim_turn_rate *= 0.96 + normalise_ship_quality(getattr(escort, "quality", None))["crew"] * 0.04
+        aim_turn_rate *= self.weather_turn_factor()
         escort.heading = (escort.heading + clamp(difference, -aim_turn_rate * dt, aim_turn_rate * dt)) % 360.0
         if abs(difference) < 24.0 and escort.cooldown <= 0:
             self.fire_fleet_broadside(escort, target)

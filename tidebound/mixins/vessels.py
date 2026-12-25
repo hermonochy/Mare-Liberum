@@ -247,7 +247,6 @@ class VesselsMixin:
         return self.cannon_loadout
 
     def player_cannon_profile(self):
-        selected = normalise_ship_customisation(getattr(self, "ship_customisation", None))
         sequence = cannon_loadout_sequence(
             self.player_cannon_loadout(), self.current_ship,
             selected["cannon_type"], self.upgrades.get("cannons", 0),
@@ -291,14 +290,14 @@ class VesselsMixin:
             return
         if self.docked_port or self.player_sinking_active or self.player_lost or self.conversation or self.journal_open or self.shipyard_open or self.job_board_open or self.world_map_open or getattr(self, "market_open", False) or getattr(self, "diplomacy_open", False):
             return
-        _, mount_mode = self.player_cannon_profile()
-        if mount_mode != "chasers":
+        selected = normalise_ship_customisation(getattr(self, "ship_customisation", None))
+        mount_profile = CANNON_MOUNTS[selected["cannon_mount"]]
+        if mount_profile["mode"] != "chasers":
             self.toast_message("Bow and stern chasers are not fitted to this vessel.", 2.4)
             return
         if self.chaser_cooldowns.get(end, 0.0) > 0.0:
             return
         stats = self.player_ship_stats()
-        selected = normalise_ship_customisation(getattr(self, "ship_customisation", None))
         sequence = cannon_loadout_sequence(
             self.player_cannon_loadout(), self.current_ship,
             selected["cannon_type"], self.upgrades.get("cannons", 0),
@@ -322,7 +321,8 @@ class VesselsMixin:
         self.apply_cannon_recoil(self, direction[0], direction[1], 8.0)
         self.spawn_cannon_smoke(x, y, direction[0], direction[1], amount=1)
         self.audio.play("cannon_fire", volume=0.30)
-        self.chaser_cooldowns[end] = stats["reload"] * cannon_profile["reload"] * ship_reload_quality(getattr(self, "ship_quality", None)) * 1.15
+        reload_multiplier = float(mount_profile.get("reload_time_multiplier", 1.0))
+        self.chaser_cooldowns[end] = stats["reload"] * cannon_profile["reload"] * ship_reload_quality(getattr(self, "ship_quality", None)) * reload_multiplier
         self.toast_message("Bow chaser fired!" if end == "bow" else "Stern chaser fired!", 1.4)
 
     def fire_broadside(self, side):

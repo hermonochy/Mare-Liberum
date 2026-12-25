@@ -766,7 +766,13 @@ class TrafficMixin:
             distance = math.hypot(target_x - ship.x, target_y - ship.y)
             bearing = math.degrees(math.atan2(target_y - ship.y, target_x - ship.x))
             desired = self._broadside_course(bearing, ship.heading, distance)
-            ship.heading = (ship.heading + clamp(angle_difference(desired, ship.heading), -38.0 * dt, 38.0 * dt)) % 360.0
+            ship_stats = SHIP_CLASSES.get(ship.ship_type, SHIP_CLASSES["Sloop"])
+            speed = math.hypot(ship.vx, ship.vy)
+            turn_rate = (7.0 + min(speed, 170.0) * 0.19) * float(ship_stats.get("turn", 1.0))
+            turn_rate *= ship_customisation_effects(getattr(ship, "customisation", None))["turn"]
+            turn_rate *= 0.96 + normalise_ship_quality(getattr(ship, "quality", None))["crew"] * 0.04
+            turn_rate *= self.weather_turn_factor()
+            ship.heading = (ship.heading + clamp(angle_difference(desired, ship.heading), -turn_rate * dt, turn_rate * dt)) % 360.0
             ship.combat_cooldown = max(0.0, ship.combat_cooldown - dt)
             shot_limit = 820.0 if ship.role == "naval patrol" else 730.0
             if distance <= shot_limit and ship.combat_cooldown <= 0.0:
@@ -934,7 +940,12 @@ class TrafficMixin:
             desired = self.npc_yielding_heading(ship, desired, target_player=(combat_target is self),
                                                 target_x=navigation_target[0], target_y=navigation_target[1])
             difference = angle_difference(desired, ship.heading)
-            turn_rate = 25.0 if ship.role == "whaler" else (38.0 if combat_target is not None else 34.0)
+            ship_stats = SHIP_CLASSES.get(ship.ship_type, SHIP_CLASSES["Sloop"])
+            speed = math.hypot(ship.vx, ship.vy)
+            turn_rate = (7.0 + min(speed, 170.0) * 0.19) * float(ship_stats.get("turn", 1.0))
+            turn_rate *= ship_customisation_effects(getattr(ship, "customisation", None))["turn"]
+            turn_rate *= 0.96 + normalise_ship_quality(getattr(ship, "quality", None))["crew"] * 0.04
+            turn_rate *= self.weather_turn_factor()
             ship.heading = (ship.heading + clamp(difference, -turn_rate * dt, turn_rate * dt)) % 360.0
             heading = math.radians(ship.heading)
             forward_x, forward_y = math.cos(heading), math.sin(heading)

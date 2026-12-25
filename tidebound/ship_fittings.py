@@ -67,7 +67,8 @@ def ship_fitting_available(ship_type, category, option):
     if category == "cannon_mount":
         mode = CANNON_MOUNTS[option]["mode"]
         cannon_limit = int(stats["max_cannons"])
-        if mode == "chasers" and cannon_limit < 8:
+        minimum_cannons = int(CANNON_MOUNTS[option].get("minimum_ship_cannons", 0))
+        if mode == "chasers" and cannon_limit < minimum_cannons:
             return False
     return True
 
