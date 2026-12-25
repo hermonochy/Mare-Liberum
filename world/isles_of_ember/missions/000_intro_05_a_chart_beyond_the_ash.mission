@@ -12,6 +12,7 @@ mission "A Chart Beyond the Ash"
     on accept
         conversation
             `Tovin gives you a narrow oilskin packet. The seal bears the mark of Ashen Crown's harbour office, but the paper inside is a copy rather than an original. "Orel Dast keeps the public chart at Vesper Quay. Take him this register. He can show you how the map distinguishes a confirmed harbour from a place that has merely been reported by a passing ship."`
+            `Tovin unfolds the chart on a barrel and holds down its corners with two mugs. "Vesper Quay. Find it before you cast your eyes at the horizon. A good chart is cheaper than a new keel."`
             `Press M to open the world map. You can pan and zoom to inspect the islands, compare ports and sort the side list by services or faction. A gold route marks the autopilot course when one is plotted. Double-click a port marker or its name in the side list to set autopilot; the arrow keys can interrupt the course when you need to take the helm yourself.`
             `The journal records discoveries and instructions. The treasure chart and site records are separate references; an island shown on a map is not proof that every story told about it is true. If a port lacks repairs or a shipyard, the map's service marks should save you a wasted passage.`
             `Set a course for Vesper Quay. Tovin will not choose the route for you. He wants you to read the chart, note the wind and bring the register there in a condition that Orel can examine.`
@@ -25,4 +26,5 @@ mission "A Chart Beyond the Ash"
         conversation
             `Orel pays the agreed 90 gold and gives you a signed extract of the service register. "A map is not merely a picture of where the land lies," he says. "It is a record of what can be relied upon. A port that cannot repair your rudder is a different place to the captain who has lost one."`
             `He has marked the next matter in the margin: a ledger of harbour facilities has been copied without its latest amendments. The original can be checked at Vesper Quay, and a corrected register must eventually be returned to Ashen Crown. He asks you to speak with him again before leaving.`
+            `The clerk lays your packet beside a register stained with salt. One entry has been scratched out so vigorously that the paper is almost transparent. He does not look pleased.`
         log "Completed A Chart Beyond the Ash. Received 90 gold and a verified extract of Vesper Quay's harbour services."

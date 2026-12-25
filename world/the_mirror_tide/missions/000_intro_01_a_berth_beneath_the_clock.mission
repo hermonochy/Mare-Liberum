@@ -14,6 +14,7 @@ mission "A Berth Beneath the Clock"
             `Archivist Seris Anwen is examining the figures. She explains that the Mirror Sea is held together by three powers: the Luminous Court, the Concord of Isles and the Tidebound League. Their navigators share observations because no single port can measure every current. They disagree over who owns a channel, but until recently they have agreed on the time at which a channel may safely be crossed.`
             `The tide clock's reading is a day ahead of the water. The error may be in the instrument, the chart or the sea itself. Seris does not want a new captain blamed for a mistake made by older hands, but she asks whether you will help carry a copy of the measurements to the people who know the passages.`
             `Pilot Lio Meret is waiting by the quay. He has spent years taking soundings around the Saltward Isles. He offers to teach you the vessel during a short voyage, and says the lessons will be practical: what the sails can do, how the oars help in a narrow channel, and when a gun should remain silent.`
+            `Seris has chalked the predicted waterline on a harbour pillar. A dockhand points to the actual water, a foot above it. "Either your clock is wrong or my boots are," he says. She offers him a dry rag and turns to you.`
             choice
                 `I will sail with Lio. A chart is only useful when the captain knows how the ship answers.`
                     accept
@@ -33,5 +34,6 @@ mission "A Berth Beneath the Clock"
         conversation
             `Seris enters your name in the Pearlward register and adds a note that you have agreed to carry the measurements without altering them. "The first duty of a navigator is to preserve what was observed. The second is to say when the observation no longer describes the water."`
             `Lio waits at the gangplank. The Wayfarer is provisioned and the berth is clear. Beyond the harbour mouth the sea is bright enough to show the bottom in places, though the chart says the channel is much deeper. He asks you to cast off when ready.`
+            `Lio waits at the gangplank with a chart rolled under his arm. "Seris can argue with the clock. We shall learn how to get a ship out of the harbour."`
         log "Completed A Berth Beneath the Clock. The harbour introduction has begun."
     complete_expression "flag('mirror_intro_harbour_ready')"

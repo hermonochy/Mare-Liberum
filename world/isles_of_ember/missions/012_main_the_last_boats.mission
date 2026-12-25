@@ -1,0 +1,27 @@
+mission "The Last Boats"
+    category "main"
+    name "The Last Boats"
+    description "Accompany Maelin Vey to Embercross as part of the investigation."
+    source "Cinderwatch"
+    destination "Embercross"
+    reward 1060
+    speaker offer "Maelin Vey"
+    offer_expression "flag('ember_revised_11') and not flag('ember_revised_12')"
+    on offer
+        conversation
+            `The evacuation order is short enough to fit on a single sheet. Maelin folds it into her coat. "No speeches. No inspection fees. If it floats, it carries people."`
+            `Maelin reads the evacuation order aloud to the crew. A sailor asks whether the refugees will have room for their livestock. "If we have room for your ridiculous collection of shells, we have room for a goat."`
+            choice
+                `"Very well. We sail for Embercross."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `At Embercross, Ada has marked every family on a chalkboard. One boat is missing, but a fisherman reports seeing it enter the sheltered bay before dawn. The last refugees are already aboard the relief vessels. Tess's captains have brought spare water and blankets.`
+    on complete
+        set ember_revised_12 true
+        conversation
+            `Ada strikes the final name off the board. She asks you to tell Bram that his sister is safe, and that he owes her a new kettle. The western station can now be opened. Maelin asks you to take the confirmation to Dawn's Lantern.`
+            `Ada leaves the chalkboard standing. The empty spaces are more reassuring than any speech. She presses the confirmation into your hand and makes you repeat the order of the gates.`
+        log "Completed The Last Boats."

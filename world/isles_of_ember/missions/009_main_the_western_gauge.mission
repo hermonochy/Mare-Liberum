@@ -1,0 +1,27 @@
+mission "The Western Gauge"
+    category "main"
+    name "The Western Gauge"
+    description "Accompany Bram to Dawn's Lantern as part of the investigation."
+    source "Embercross"
+    destination "Dawn's Lantern"
+    reward 895
+    speaker offer "Bram"
+    offer_expression "flag('ember_revised_08') and not flag('ember_revised_09')"
+    on offer
+        conversation
+            `Bram has built a pressure gauge that cannot be stopped by a brass pin. He demonstrates it by blowing into a tube until the needle hits the end. "Now we need to attach it to something considerably bigger than my lungs."`
+            `Sorn examines the new gauge and quietly removes the old one from his bag. "I made that stop," he says. "Let me fit this instrument properly." Bram hands him the wrench.`
+            choice
+                `"Very well. We sail for Dawn's Lantern."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `The keeper at Dawn's Lantern takes you to the station entrance. A crack runs across the stone floor, and steam hisses from a joint in the old pipe. Sorn fits the gauge. The needle rises, hesitates, then climbs again. He calculates that the western ridge will fail if the central regulator is opened too quickly.`
+    on complete
+        set ember_revised_09 true
+        conversation
+            `The station records reveal a second outlet beneath Cinderwatch. Both outlets must be opened in sequence. The key at Dawn's Lantern operates only the western outlet. The eastern key is held at Ashen Crown. Bram sends Sorn to prepare the western station while you carry the readings to Vale.`
+            `The keeper marks the two outlets on a slate. West first, east second. Maelin copies the order twice. "No heroics. Nobody opens anything until Ada says the coast is clear."`
+        log "Completed The Western Gauge."

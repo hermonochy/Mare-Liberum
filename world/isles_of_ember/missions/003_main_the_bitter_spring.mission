@@ -1,0 +1,27 @@
+mission "The Bitter Spring"
+    category "main"
+    name "The Bitter Spring"
+    description "Accompany Bram to Hearthmere as part of the investigation."
+    source "Glasshaven"
+    destination "Hearthmere"
+    reward 565
+    speaker offer "Bram"
+    offer_expression "flag('ember_revised_02') and not flag('ember_revised_03')"
+    on offer
+        conversation
+            `Bram arrives carrying two jars and an absurdly large bundle of tools. "My sister wrote that her well tastes of pennies. I thought she was complaining about the bucket." He asks you to take him to Hearthmere.`
+            `Bram tries to fit his tools into a single chest, fails, and leaves a hammer behind with visible reluctance. "Ada will have one. She has everything I ever borrowed from her, except the things I broke."`
+            choice
+                `"Very well. We sail for Hearthmere."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `The village spring has turned cloudy. Bram's sister Ada pours a little water into a copper bowl; a yellow crust forms around its rim. Children are carrying empty buckets back up the hill. Ada has closed the spring and is distributing stored rainwater. Bram kneels beside a pipe emerging from the rock. It bears the three-circle mark.`
+    on complete
+        set ember_revised_03 true
+        conversation
+            `Ada shows you an old maintenance chart. The pipe is connected to a chain of pressure shafts running beneath the islands. The recent tremors are not isolated incidents. Bram stops joking. "If this chart is right, somebody has shut a valve that was meant to stay open." The oldest copy of the chart is kept at Starfall Abbey.`
+            `Ada catches Bram looking at the children with empty buckets. "Do not promise me a cure," she says. "Promise me you will find out what is wrong." He nods without looking up.`
+        log "Completed The Bitter Spring."

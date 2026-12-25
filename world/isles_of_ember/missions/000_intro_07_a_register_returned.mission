@@ -23,6 +23,7 @@ mission "A Register Returned"
             `Ilya Roan receives you in the lower room of Mothlight's beacon house. The pale trees outside have begun to glow in the evening mist, but the keeper is studying a lamp that has been removed from its bracket. He says it was replaced two nights ago by a lens that gave the wrong colour at long range.`
             `He compares the register with his own watch book. The changed date is real, but the person who made the entry copied the keeper's signature from an earlier page. Ilya believes the original should remain attached to the corrected record; otherwise the council can dismiss the discrepancy as a clerk's mistake. He also understands why Orel wants a clear, usable copy for the next watch.`
             `How should the record be presented to Edda Marr?`
+            `The register is wrapped in oilskin, but Tovin keeps a finger on the disputed entry. "A keeper may make a mistake. Two keepers making the same mistake is a different matter."`
             choice
                 `Preserve both entries and attach Ilya's signed testimony. The council should see exactly what was changed.`
                     set ember_intro_preserve_record true
@@ -47,4 +48,5 @@ mission "A Register Returned"
             label ember_intro_record_end
                 `Edda pays the 165 gold and returns the brass tag to the case. "You have learned the work of a captain here," she says. "Not only to carry a letter, but to understand why it was written, whose name stands beneath it, and who may suffer if it is wrong."`
             `A visitor has been waiting in the outer office. Captain Maelin Vey has heard that you carried the register without allowing either the original or the correction to disappear. A beacon has burned at Cinderwatch on a clear night, though its keeper insists the lens was removed years ago. Maelin believes the false light may be connected to the changed records. The matter is yours to hear when you are ready.`
+            `Edda lays the returned register beside her own. For the first time since you met her, she stops writing altogether. "I shall ask Maelin to look at this."`
         log "Completed A Register Returned. The introductory voyage is complete; Captain Maelin Vey has a new matter to discuss at Ashen Crown."

@@ -1,0 +1,27 @@
+mission "A Crown Without a King"
+    category "main"
+    name "A Crown Without a King"
+    description "Accompany Maelin Vey to The Sable Steps as part of the investigation."
+    source "Starfall Abbey"
+    destination "The Sable Steps"
+    reward 675
+    speaker offer "Maelin Vey"
+    offer_expression "flag('ember_revised_04') and not flag('ember_revised_05')"
+    on offer
+        conversation
+            `Maelin lays out the political situation on your chart. "The Throne runs the forts and the mines. The Free Harbours run their own towns. Blackwake's Ashen Compact sells protection to anyone who pays. None of them can move a mountain. We need Vale to understand that."`
+            `Bram wants to take the clay models. Pell refuses. Maelin settles the argument by drawing the channels on a fresh sheet. "We need the regent to understand the danger, not to inherit an abbey."`
+            choice
+                `"Very well. We sail for The Sable Steps."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `At the mining office, Vale receives you in a plain work coat. He is younger than Maelin expected. He listens to Bram, then produces casualty lists from the capital's last eruption. "I closed one shaft and saved thousands. You ask me to reopen it without knowing what will happen." He offers access to his engineers if you bring proof of the danger.`
+    on complete
+        set ember_revised_05 true
+        conversation
+            `Outside, a miner shows Bram a discarded pressure gauge. Its needle has been filed down so it cannot reach the red band. Vale's own reports have been falsified. Maelin looks back at the office. "He may be wrong, but someone is making sure he stays wrong." The gauge was manufactured at Lanternfall.`
+            `The miner keeps glancing toward the office. Maelin promises not to name him. Bram pockets the gauge carefully. "A broken instrument can be an accident. A stop fitted inside it is a decision."`
+        log "Completed A Crown Without a King."

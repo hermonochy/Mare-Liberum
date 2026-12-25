@@ -1,0 +1,27 @@
+mission "The Admiral's Safe Passage"
+    category "main"
+    name "The Admiral's Safe Passage"
+    description "Accompany Neral to Veyr's Crossing as part of the investigation."
+    source "Last Meridian"
+    destination "Veyr's Crossing"
+    reward 620
+    speaker offer "Neral"
+    offer_expression "flag('mirror_revised_03') and not flag('mirror_revised_04')"
+    on offer
+        conversation
+            `Neral gives you Seris's survey papers. The Luminous Court controls the eastern passage; the Concord of Isles funds the observatories and merchant ports. The Tidebound League runs salvage boats and illicit trade. Admiral Thane Ors commands the Court's patrols. Neral warns that Ors has been closing routes without consulting the Concord.`
+            `Mira is visible on the patrol quay, checking the names of arriving vessels. Neral warns you that Ors regards every unknown ship as a potential military problem.`
+            choice
+                `"Very well. We sail for Veyr's Crossing."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `Ors receives you aboard the harbour office's veranda. He studies the signal chart and offers an escort if Seris surrenders all her findings to the Court. "A new passage is a new invasion route," he says. He has already sent a patrol after her cutter.`
+    on complete
+        set mirror_revised_04 true
+        conversation
+            `The admiral grants you ordinary passage but refuses to withdraw his patrol. His junior officer, Mira, quietly gives you a copy of the cutter's last reported position. The cutter was seen heading toward Greywater. Mira asks you to find Seris before the admiral does.`
+            `Mira folds the position report inside an ordinary harbour receipt. "Find her. I would rather explain a missing piece of paper than a missing captain."`
+        log "Completed The Admiral's Safe Passage."

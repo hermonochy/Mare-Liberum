@@ -1,0 +1,31 @@
+mission "The Regent's Decision"
+    category "main"
+    name "The Regent's Decision"
+    description "Accompany Maelin Vey to Ashen Crown as part of the investigation."
+    source "Dawn's Lantern"
+    destination "Ashen Crown"
+    reward 950
+    speaker offer "Maelin Vey"
+    offer_expression "flag('ember_revised_09') and not flag('ember_revised_10')"
+    on offer
+        conversation
+            `Maelin asks you to carry the readings to the capital. "Vale needs to hear this from somebody who has seen the spring and the refugees. If he opens the wrong gate, his own harbour will be the first to suffer."`
+            `Maelin folds the readings around the filed gauge. "Vale saw a safe needle because someone made it impossible for him to see a dangerous one. This time he gets both the instrument and the numbers."`
+            choice
+                `"I will deliver the readings, but they must be made public."`
+                    set ember_public_readings true
+                    accept
+                `"I will ask Vale to mobilise his patrols first."`
+                    set ember_public_readings false
+                    accept
+                `"I need to prepare my ship first."`
+                    defer
+    on visit
+        conversation
+            `Vale studies the readings in silence. Outside his office, bells announce another tremor. He dismisses the officials who supplied the false reports and unlocks a cabinet containing the eastern key. He admits that the Throne has no complete understanding of the Crown; its engineers have been operating it by inherited instructions.`
+    on complete
+        set ember_revised_10 true
+        conversation
+            `Vale gives you the key and orders Cinderwatch to admit Bram. He will send his patrols to help the evacuation. For the first time he addresses Maelin by name rather than title. "Bring my people home, Captain." A dispatch arrives: Rusk's ships have been sighted off Cinderwatch.`
+            `Vale watches a patrol captain take the evacuation order. "My seal will open the harbour gates," he says. "It will not open the mountain. That is your engineers' work."`
+        log "Completed The Regent's Decision."

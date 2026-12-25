@@ -1,0 +1,27 @@
+mission "A Song for Two Shores"
+    category "side"
+    name "A Song for Two Shores"
+    description "Help Kesh at Sunken Choir."
+    source "Last Meridian"
+    destination "Sunken Choir"
+    reward 225
+    speaker offer "Kesh"
+    offer_expression "flag('mirror_revised_08') and not flag('mirror_revised_side_03')"
+    on offer
+        conversation
+            `Kesh has heard a human sailor singing a tune familiar from Iri childhood. He asks you to take him to Eno, who keeps the oldest songs of the archipelago.`
+            `Kesh hums the first notes and stops when a sailor on the quay answers them. "That is not our ending," he says, delighted rather than offended.`
+            choice
+                `"Very well. We sail for Sunken Choir."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `Eno sings the first verse; Kesh answers with a melody in his own language. The rhythms fit. The words describe different things: a human voyage and an Iri harvest. Both remember a shared festival lost to history.`
+    on complete
+        set mirror_revised_side_03 true
+        conversation
+            `Eno writes down both versions without trying to make them agree. Kesh asks for a copy to take home. "We have been apart a long time," he says. "Not so long that we forgot the tune."`
+            `Eno leaves space between the two versions on the page. "There is room for another verse, should either of you remember one."`
+        log "Completed A Song for Two Shores."

@@ -1,0 +1,35 @@
+mission "The Meridian Agreement"
+    category "main"
+    name "The Meridian Agreement"
+    description "Accompany Seris Anwen to Pearlward as part of the investigation."
+    source "Reedhaven"
+    destination "Pearlward"
+    reward 1115
+    speaker offer "Seris Anwen"
+    offer_expression "flag('mirror_revised_12') and not flag('mirror_revised_13')"
+    on offer
+        conversation
+            `Seris asks Kesh whether the Iri would prefer a private meeting. Kesh considers this. "No. Your people should see us. But no guns." She promises there will be no salute.`
+            `Seris asks whether you remember the chalk mark at Pearlward. "I thought the tide was the mystery. I was rather pleased with myself. Imagine how much I had missed."`
+            choice
+                `"Very well. We sail for Pearlward."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `The harbour clock strikes noon as the Iri delegation steps ashore. The Court and Concord agree to keep the passage open under joint pilotage. The Iri retain their machinery and decide which designs to share. The Tidebound League offers salvage and transport services under the same rules.`
+    on complete
+        set mirror_revised_13 true
+        conversation
+            branch consent
+                expression flag('mirror_consent')
+            `Kesh asks the council to put its promise concerning the designs in writing. Seris helps draft the clause.`
+            goto consent_end
+            label consent
+                `Kesh recalls your insistence on permission before publication. The council incorporates that principle into the agreement.`
+            label consent_end
+                `Both delegations sign the clause.`
+            `Kesh gives you a small ceramic tile bearing the old harbour symbol. Seris adds a new mark to her chart, then leaves the rest of the eastern shore blank. "We have enough discoveries for one year," she says. "Next year, perhaps you will take me farther."`
+            `The harbour clock strikes again as Kesh leaves the council chamber. Seris does not check her watch. She is too busy asking him about the next voyage.`
+        log "Completed The Meridian Agreement."

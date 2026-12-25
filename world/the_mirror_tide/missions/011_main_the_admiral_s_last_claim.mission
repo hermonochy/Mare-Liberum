@@ -1,0 +1,28 @@
+mission "The Admiral's Last Claim"
+    category "main"
+    name "The Admiral's Last Claim"
+    description "Accompany Mira to Morrowglass as part of the investigation."
+    source "Asterport"
+    destination "Morrowglass"
+    reward 1005
+    speaker offer "Mira"
+    offer_expression "flag('mirror_revised_10') and not flag('mirror_revised_11')"
+    on offer
+        conversation
+            `Mira has exchanged her uniform for a borrowed coat that is much too large. "I am now a private citizen. Apparently that means I have to buy my own breakfast." She asks you to help the supply convoy reach Morrowglass.`
+            `Mira tries to salute a passing officer out of habit, catches herself and laughs. "Apparently I have resigned everything except my right arm."`
+            choice
+                `"Very well. We sail for Morrowglass."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `The harbour is preparing the cargo when Ors's patrol arrives. His officers demand the Iri plans and threaten to seize the convoy. Mira shows them the unsigned order. Several sailors refuse to obey; the admiral's loyal vessels remain outside the harbour.`
+    on complete
+        set mirror_revised_11 true
+        adjust_relation "Concord of Isles" 5
+        conversation
+            `The council agrees to protect the convoy under the Concord's flag. Mira sends the plans to the Court itself, asking its judges to review Ors's orders. The supplies must reach Reedhaven through the Last Meridian passage before the next high tide. Seris asks you to accompany the shipment.`
+            `The convoy clerk writes the destination as Reedhaven, via the Last Meridian passage. Mira checks the manifest herself before handing it over.`
+        log "Completed The Admiral's Last Claim."

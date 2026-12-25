@@ -1,0 +1,27 @@
+mission "The Apprentice Pilot"
+    category "side"
+    name "The Apprentice Pilot"
+    description "Help Ilya Roan at Cinderwatch."
+    source "Vesper Quay"
+    destination "Cinderwatch"
+    reward 255
+    speaker offer "Ilya Roan"
+    offer_expression "flag('ember_revised_01') and not flag('ember_revised_side_05')"
+    on offer
+        conversation
+            `A young pilot named Fen has drawn a route around the shoals that saves a considerable distance. Ilya wants an independent captain to take the chart to the fort's survey office before Fen attempts the passage alone.`
+            `Fen has drawn her route in bright red ink and signed it in letters large enough to be read across the room. Ilya asks her to bring the sounding notes as well.`
+            choice
+                `"Very well. We sail for Cinderwatch."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `The surveyor compares Fen's chart with the latest soundings. The route is safe at high water but not at low water. Fen has confused the height of the tide with the depth beneath the keel. She is mortified.`
+    on complete
+        set ember_revised_side_05 true
+        conversation
+            `Ilya makes her correct the chart herself. The surveyor offers her a place on his next survey boat. "A mistake caught on paper is a cheap lesson," he says.`
+            `Fen redraws the shallow patch in blue and signs the correction just as boldly. The surveyor smiles. "Now that is a chart I would sail by."`
+        log "Completed The Apprentice Pilot."

@@ -10,6 +10,7 @@ mission "A Gunner's Lesson"
     on accept
         conversation
             `Pell Ordan, the Wayfarer's gunner, has laid a powder measure and a chalked firing table on the deck. He is not an old man, but the left side of his coat has been patched so often that its original colour is hard to name. "A gun is a tool with a long argument attached to it," he says. "Do not begin by asking how much damage it can do. Begin by asking whether the shot is worth making."`
+            `Pell places a chalk mark on the rail where the broadside points. "That is where the shot goes. Not where your bow points. I have seen captains discover the distinction at considerable expense."`
             `A and D operate the port and starboard broadsides. W fires the bow chasers and S the stern chasers. Broadside guns need a useful angle and a sensible range; chasers are made for a target ahead or astern. The shot loses effect beyond its useful distance, and a poor bearing can send good powder into empty water.`
             `Pell asks you to turn the ship through a safe arc and test the firing controls only when the guns are loaded. The exercise is not a contest. Watch the bearing, allow the ship to settle and remember that firing one side may alter the way a crew handles the deck in a close engagement.`
         log "Gunner Pell Ordan has explained broadside and chaser controls. Practise A, D, W or S while at sea."
@@ -17,5 +18,6 @@ mission "A Gunner's Lesson"
         conversation
             `Pell checks the guns and has the crew sponge the barrels. "Good enough. You have learned where the orders are; judgement will take longer. A shot fired in anger can end a fight, begin another or leave a harbour with a debt that outlives the captain who ordered it."`
             `Tovin spreads a chart across the capstan. Your next passage is to Vesper Quay, where the chart clerks keep a public record of signal changes. He wants you to carry a copy of the latest warning register. The voyage will teach you how to use the map and how to tell a useful mark from a rumour.`
+            `A gull rises indignantly at the report. Pell watches it depart. "Our first enemy has withdrawn. I expect the admiralty will be delighted."`
         log "Completed A Gunner's Lesson. Combat controls explained and practice recorded."
     complete_expression "flag('tutorial_combat_practised')"

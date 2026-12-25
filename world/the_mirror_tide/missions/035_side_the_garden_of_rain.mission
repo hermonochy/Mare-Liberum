@@ -1,0 +1,27 @@
+mission "The Garden of Rain"
+    category "side"
+    name "The Garden of Rain"
+    description "Help Neral at Hollow Star."
+    source "Serein"
+    destination "Hollow Star"
+    reward 255
+    speaker offer "Neral"
+    offer_expression "flag('mirror_revised_07') and not flag('mirror_revised_side_05')"
+    on offer
+        conversation
+            `A gardener at Serein has built glass gutters to collect rainwater. The plants are dying despite the abundance of water. Neral asks you to carry a sample to the observatory.`
+            `Neral examines a wilted leaf and asks whether the gardener has tasted the water. The gardener looks horrified. "It was meant for the plants."`
+            choice
+                `"Very well. We sail for Hollow Star."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `The sample leaves a crust of salt on a heated plate. The gutters are collecting sea spray rather than rain. The gardener has placed them facing the prevailing wind, precisely where they collect the most moisture.`
+    on complete
+        set mirror_revised_side_05 true
+        conversation
+            `Neral sketches a sheltered collector and sends the drawing back with a packet boat. He admits that the gardener's design was beautiful. "Unfortunately, the plants have no appreciation of architecture."`
+            `The gardener promises to keep one of the old gutters as a reminder. Neral suggests using it to collect salt instead.`
+        log "Completed The Garden of Rain."

@@ -1,0 +1,27 @@
+mission "The Observatory's Missing Night"
+    category "main"
+    name "The Observatory's Missing Night"
+    description "Accompany Seris Anwen to Last Meridian as part of the investigation."
+    source "Nacre"
+    destination "Last Meridian"
+    reward 565
+    speaker offer "Seris Anwen"
+    offer_expression "flag('mirror_revised_02') and not flag('mirror_revised_03')"
+    on offer
+        conversation
+            `Seris spends the voyage trying to teach you the difference between a bearing and a longitude. When you ask whether the stars can simply be wrong, she grins. "That is a much better question than you think."`
+            `Seris has brought a notebook with a blank page headed EASTERN HARBOUR. "If Neral proves me wrong, I shall use it for shopping lists."`
+            choice
+                `"Very well. We sail for Last Meridian."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `Astronomer Neral shows you his observation book. On the night the tide changed, the coastal beacon at Last Meridian was answered from the east. The answering signal used a sequence no local pilot knows. He has drawn its position on a chart, well within the waters of the archipelago.`
+    on complete
+        set mirror_revised_03 true
+        conversation
+            `Seris asks Neral to copy the signal sequence. She intends to sail ahead aboard a survey cutter while you obtain permission to cross the Court's patrol line at Veyr's Crossing. "If I find a harbour, I will send a boat back. If I find nothing, you may mock me for the rest of my life."`
+            `Neral marks the answering signal on the chart. "That is a bearing, not a destination. Seris will need a clear passage to investigate it."`
+        log "Completed The Observatory's Missing Night."

@@ -6,87 +6,94 @@
     "REGIONAL_PORT_DATA": [
       [
         "Pearlward",
-        1800,
         2000,
+        2200,
         "The Mirror Sea",
         "A pale limestone harbour where pearl divers sell their finds beneath arcades carved with the names of drowned kings."
       ],
       [
         "Asterport",
-        5200,
+        5400,
         1600,
         "The Mirror Sea",
         "A cosmopolitan port of star readers and shipwrights, built around a tide clock that has not been wrong in living memory."
       ],
       [
         "Morrowglass",
-        9300,
-        2100,
+        8900,
+        2500,
         "The Mirror Sea",
         "A town of mirrored windows and quiet courtyards, where merchants prefer written contracts to spoken promises."
       ],
       [
         "Serein",
-        13900,
-        2600,
+        13000,
+        3100,
         "The Mirror Sea",
         "A rain-washed harbour whose gardens collect water from the clouds and whose pilots know every hidden current."
       ],
       [
         "The Drowned Bell",
-        17000,
+        16000,
         5200,
         "The Saltward Isles",
-        "A settlement around a half-submerged bell tower; the bell rings below the water before certain storms."
+        "A settlement around an old bell tower, where keepers measure the tide against marked stone steps."
       ],
       [
         "Tallowmere",
-        2400,
-        5500,
+        2500,
+        5900,
         "The Saltward Isles",
         "A practical fishing port whose chandlers make the best storm lanterns in the archipelago."
       ],
       [
         "Hollow Star",
-        6500,
-        5600,
+        6300,
+        6200,
         "The Saltward Isles",
-        "A remote anchorage beside a crater lake, where the night sky appears reflected even at noon."
+        "An observatory and anchorage beside a crater lake, where astronomers test instruments against the open sea."
       ],
       [
         "Greywater",
-        10600,
-        6100,
+        10500,
+        6500,
         "The Saltward Isles",
         "A shipbuilding town with broad dry docks and a reputation for taking difficult commissions without asking why."
       ],
       [
         "Veyr's Crossing",
-        15100,
-        7600,
+        14800,
+        7800,
         "The Saltward Isles",
         "A fortified passage port where toll collectors, smugglers and honest pilots all claim to protect the same channel."
       ],
       [
         "Nacre",
-        2700,
-        9600,
+        3100,
+        10000,
         "The Far Meridian",
         "A small port of shell carvers and navigators who preserve their charts on thin sheets of mother-of-pearl."
       ],
       [
         "Sunken Choir",
         8000,
-        10000,
+        10500,
         "The Far Meridian",
         "A harbour built around the roofs of an older city, whose submerged streets can be crossed at the lowest spring tides."
       ],
       [
         "Last Meridian",
-        14500,
+        16000,
         10500,
         "The Far Meridian",
-        "A distant watch port where the sea reflects stars that are absent from the ordinary sky."
+        "A remote watch harbour facing the eastern passage, with a beacon visible far out to sea."
+      ],
+      [
+        "Reedhaven",
+        17300,
+        9500,
+        "The Far Meridian",
+        "A low harbour of reed-roofed houses and carefully tended tidal channels, home to the Iri."
       ]
     ],
     "REGIONAL_PORT_FACTIONS": {
@@ -98,10 +105,11 @@
       "Tallowmere": "Concord of Isles",
       "Hollow Star": "Concord of Isles",
       "Greywater": "Concord of Isles",
-      "Veyr's Crossing": "Tidebound League",
+      "Veyr's Crossing": "Luminous Court",
       "Nacre": "Luminous Court",
       "Sunken Choir": "Tidebound League",
-      "Last Meridian": "Tidebound League"
+      "Last Meridian": "Tidebound League",
+      "Reedhaven": "Iri"
     },
     "MULTI_PORT_ISLAND_GROUPS": [],
     "FACTION_PORT_DATA": [],
@@ -568,11 +576,16 @@
         151,
         112,
         73
+      ],
+      "Iri": [
+        166,
+        126,
+        188
       ]
     },
     "STARTING_SHIP_POSITION": [
-      1800.0,
-      2000.0
+      2000,
+      2200
     ],
     "STARTING_SHIP_HEADING": 90.0,
     "STARTING_PORT_NAME": "Pearlward",
@@ -598,16 +611,36 @@
     ],
     "STARTING_GOLD": 1800,
     "STARTING_JOURNAL": [
-      "The Wayfarer was bought at the Pearlward harbour auction, where the clerk entered the vessel under a name that had been erased from the registry. No one present could explain the alteration.",
-      "The shipwright has made the hull sound and the rigging serviceable. He advised keeping a careful log: in the Mirror Sea, a vessel can return by a route its captain never sailed.",
-      "Beyond Pearlward, the currents are arriving out of season and the chartmakers have begun withholding their soundings. Your first passage begins in uncertain waters."
+      "You have purchased the Wayfarer at Pearlward. The Luminous Court maintains the patrols, the Concord of Isles funds trade and research, and the Tidebound League operates salvage and private vessels.",
+      "The tide tables have begun to disagree with observations. Archivist Seris Anwen is collecting independent measurements."
     ],
-    "PORT_GREETING_TEXT": {},
-    "PORT_NEWS_TEXT": {},
+    "PORT_GREETING_TEXT": {
+      "Pearlward": "A pale limestone harbour where pearl divers sell their finds beneath arcades carved with the names of drowned kings.",
+      "Asterport": "A cosmopolitan port of star readers and shipwrights, built around a tide clock that has not been wrong in living memory.",
+      "Morrowglass": "A town of mirrored windows and quiet courtyards, where merchants prefer written contracts to spoken promises.",
+      "Serein": "A rain-washed harbour whose gardens collect water from the clouds and whose pilots know every hidden current.",
+      "The Drowned Bell": "A settlement around an old bell tower, where keepers measure the tide against marked stone steps.",
+      "Tallowmere": "A practical fishing port whose chandlers make the best storm lanterns in the archipelago.",
+      "Hollow Star": "An observatory and anchorage beside a crater lake, where astronomers test instruments against the open sea.",
+      "Greywater": "A shipbuilding town with broad dry docks and a reputation for taking difficult commissions without asking why.",
+      "Veyr's Crossing": "A fortified passage port where toll collectors, smugglers and honest pilots all claim to protect the same channel.",
+      "Nacre": "A small port of shell carvers and navigators who preserve their charts on thin sheets of mother-of-pearl.",
+      "Sunken Choir": "A harbour built around the roofs of an older city, whose submerged streets can be crossed at the lowest spring tides.",
+      "Last Meridian": "A remote watch harbour facing the eastern passage, with a beacon visible far out to sea.",
+      "Reedhaven": "Low reed roofs overlook a harbour of tidal channels and small wooden vessels."
+    },
+    "PORT_NEWS_TEXT": {
+      "Pearlward": "The Luminous Court maintains the eastern patrols. The Concord funds the observatories and most merchant harbours.",
+      "Asterport": "The Concord is collecting independent tide measurements after several pilots reported unusual currents.",
+      "Last Meridian": "The Tidebound League maintains a distant watch station here. Its pilots report unfamiliar signals offshore.",
+      "Veyr's Crossing": "Admiral Ors commands the Court patrols at this passage. Captains must show their papers before proceeding.",
+      "Reedhaven": "The harbour keepers are concerned about the damaged tidal gate."
+    },
     "FACTION_NAMES": [
       "Luminous Court",
       "Concord of Isles",
-      "Tidebound League"
+      "Tidebound League",
+      "Iri"
     ],
     "TRADE_GOODS": [
       {
@@ -733,6 +766,11 @@
         "silver",
         "contraband",
         "rum"
+      ],
+      "Iri": [
+        "fish",
+        "tools",
+        "rope"
       ]
     },
     "FACTION_WANTS": {
@@ -750,6 +788,10 @@
         "tools",
         "canvas",
         "fish"
+      ],
+      "Iri": [
+        "timber",
+        "canvas"
       ]
     },
     "TRAFFIC_ROLES": {
@@ -816,20 +858,19 @@
     },
     "ADMIRAL_NAMES": {
       "naval patrol": [
-        "Admiral Horatio Vale",
-        "Commodore Anne Wycliffe",
-        "Captain-General Mateo Ruiz"
+        "Commander Mira Dane",
+        "Captain Orrel",
+        "Captain Tern"
       ],
       "merchant": [
-        "Commodore Elias Harcourt",
-        "Master Mariner Beatrice Shaw",
-        "Captain Tomas Bell"
+        "Captain Moss",
+        "Captain Linn",
+        "Captain Wren"
       ],
       "pirate": [
-        "Black Jack Rourke",
-        "Madame Sabine Voss",
-        "Calico Ned Mercer",
-        "Red Tom Kersey"
+        "Captain Flint",
+        "Captain Dusk",
+        "Captain Pike"
       ]
     },
     "INITIAL_PIRATE_DATA": [],
@@ -838,9 +879,9 @@
       "MAP_DESIGN_HEIGHT": 12500,
       "WORLD_SCALE": 3.2,
       "SEA_COLOUR": [
-        22,
-        86,
-        112
+        28,
+        76,
+        105
       ],
       "WORLD_NAME": "The Mirror Tide",
       "IS_DEFAULT_WORLD": false
@@ -1208,7 +1249,7 @@
         ]
       },
       "Veyr's Crossing": {
-        "faction": "Tidebound League",
+        "faction": "Luminous Court",
         "prosperity": 45,
         "cannon_count": 14,
         "services": {
@@ -1294,6 +1335,27 @@
           "harbour_news": true,
           "fleet": false,
           "diplomacy": true
+        },
+        "outfitter_categories": [
+          "Hull",
+          "Sails"
+        ],
+        "shipyards": []
+      },
+      "Reedhaven": {
+        "faction": "Iri",
+        "prosperity": 55,
+        "cannon_count": 0,
+        "services": {
+          "trade": true,
+          "job_board": false,
+          "special_jobs": true,
+          "shipyard": false,
+          "outfitter": false,
+          "repairs": true,
+          "harbour_news": true,
+          "fleet": false,
+          "diplomacy": false
         },
         "outfitter_categories": [
           "Hull",
@@ -1437,6 +1499,51 @@
         ],
         "special": "tavern",
         "walled": true
+      },
+      "Iri": {
+        "style": "Island Freehold",
+        "scale": 1.08,
+        "buildings": [
+          25,
+          35
+        ],
+        "layout": "organic",
+        "facades": [
+          [
+            188,
+            178,
+            151
+          ],
+          [
+            168,
+            160,
+            139
+          ],
+          [
+            205,
+            194,
+            166
+          ]
+        ],
+        "roofs": [
+          [
+            82,
+            97,
+            76
+          ],
+          [
+            104,
+            116,
+            82
+          ],
+          [
+            125,
+            117,
+            85
+          ]
+        ],
+        "special": "market",
+        "walled": false
       }
     },
     "PORT_CATALOGUE_DATA": {
@@ -2187,7 +2294,8 @@
       "INITIAL_RELATIONS": {
         "Luminous Court": 0,
         "Concord of Isles": 12,
-        "Tidebound League": -2
+        "Tidebound League": -2,
+        "Iri": 0
       },
       "NPC_ROLE_FACTIONS": {
         "naval patrol": "Luminous Court",
@@ -2310,6 +2418,23 @@
             174,
             116
           ]
+        ],
+        "Iri": [
+          [
+            58,
+            45,
+            70
+          ],
+          [
+            116,
+            88,
+            132
+          ],
+          [
+            210,
+            192,
+            155
+          ]
         ]
       },
       "FLAG_PALETTES": {
@@ -2324,7 +2449,7 @@
             205,
             164
           ],
-          "star"
+          "cross"
         ],
         "Concord of Isles": [
           [
@@ -2337,7 +2462,7 @@
             185,
             143
           ],
-          "star"
+          "anchor"
         ],
         "Tidebound League": [
           [
@@ -2350,7 +2475,7 @@
             174,
             116
           ],
-          "star"
+          "diamond"
         ],
         "default": [
           [
@@ -2377,6 +2502,19 @@
             101
           ],
           "anchor"
+        ],
+        "Iri": [
+          [
+            166,
+            126,
+            188
+          ],
+          [
+            238,
+            220,
+            180
+          ],
+          "star"
         ]
       },
       "SHIP_PALETTES": {
@@ -2463,6 +2601,23 @@
             228,
             235,
             220
+          ]
+        ],
+        "Iri": [
+          [
+            58,
+            45,
+            70
+          ],
+          [
+            116,
+            88,
+            132
+          ],
+          [
+            210,
+            192,
+            155
           ]
         ]
       }
@@ -2959,6 +3114,10 @@
       },
       "Last Meridian": {
         "bearing": 67,
+        "radius": 0.0
+      },
+      "Reedhaven": {
+        "bearing": 180,
         "radius": 0.0
       }
     },

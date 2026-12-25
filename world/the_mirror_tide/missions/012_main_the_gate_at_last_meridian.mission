@@ -1,0 +1,27 @@
+mission "The Gate at Last Meridian"
+    category "main"
+    name "The Gate at Last Meridian"
+    description "Accompany Seris Anwen to Reedhaven as part of the investigation."
+    source "Morrowglass"
+    destination "Reedhaven"
+    reward 1060
+    speaker offer "Seris Anwen"
+    offer_expression "flag('mirror_revised_11') and not flag('mirror_revised_12')"
+    on offer
+        conversation
+            `Seris has not slept. She keeps checking the cargo list and the tide table. Kesh sits beside her, carving a small wooden model of the broken gate. "You worry very loudly," Kesh tells her.`
+            `Kesh sets the wooden gate model beside Seris's tide table. "We know what must happen. We do not know whether the old stone will bear it."`
+            choice
+                `"Very well. We sail for Reedhaven."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `The Iri delegation meets the convoy at Reedhaven. Their engineers inspect the timber and metal, then load them aboard their own vessels. Kesh invites you to watch from the quay as the repair boats depart. The tide rises almost to the top step before the current begins to ease.`
+    on complete
+        set mirror_revised_12 true
+        conversation
+            `A signal arrives from the repair crew: the gate is holding. Reedhaven is safe. The Court has recalled Ors and authorised a joint survey of the passage. Seris asks you to return to Pearlward for the first public meeting between the two peoples.`
+            `A child on the quay points to the receding water. Kesh watches the exposed step for a long time before turning to you. "Now we can invite you back without asking you to bring timber."`
+        log "Completed The Gate at Last Meridian."

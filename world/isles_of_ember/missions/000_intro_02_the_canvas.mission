@@ -10,6 +10,7 @@ mission "The Canvas"
     on accept
         conversation
             `Tovin waits until the harbour wall has fallen behind you. "A ship is not a cart with the wheels removed. She has to gather way before the helm can answer, and the wind is part of the bargain. You can ask for more canvas, but you cannot order the sea to carry it gently."`
+            `A deckhand lets a sheet run through his fingers and the canvas cracks overhead. Tovin catches the loose end. "There is your first argument with the wind. It generally wins." He points to the wake rather than the compass; watch the hull respond before issuing another order.`
             `Use the UP key to make more sail and DOWN to reef it in. More canvas brings speed when the wind is fair, but it also asks more of the rigging and makes a sudden squall harder to manage. LEFT and RIGHT turn the bow. Make a modest correction and watch how long the hull takes to answer; a heavy ship will not pivot beneath you like a boat at a quay.`
             `The wind is crossing the Ember Chain from the south-east. Tovin points out a pale line of ash on the water, where the current has carried the mountain's fine dust beyond the reefs. "Do not chase speed for its own sake. A captain who arrives with a mast standing has usually made better time than one who must explain a broken spar."`
             `Try changing the sail and making a few measured turns. Tovin will watch the rigging while you learn the ship's response.`
@@ -18,5 +19,6 @@ mission "The Canvas"
         conversation
             `Tovin nods as the Wayfarer settles onto her new course. "There. You are beginning to feel the difference between asking the helm and forcing it. In calm water the delay is easy to forgive. Near a reef or in a squall, it is the difference between a clean turn and a damaged keel."`
             `He checks the sail's angle and looks towards the low, dark islands ahead. "Next we shall try the oars. They are not a substitute for wind over a long passage, but there are places in this chain where a little controlled movement is worth more than a great deal of canvas."`
+            `Tovin offers you the helm without another instruction. For a little while the only sounds are the blocks creaking and the water passing the stern.`
         log "Completed The Canvas. Sail and steering practice recorded."
     complete_expression "flag('tutorial_sails_practised')"

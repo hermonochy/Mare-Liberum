@@ -1,0 +1,27 @@
+mission "The Glass That Sang"
+    category "main"
+    name "The Glass That Sang"
+    description "Accompany Maelin Vey to Glasshaven as part of the investigation."
+    source "Cinderwatch"
+    destination "Glasshaven"
+    reward 510
+    speaker offer "Maelin Vey"
+    offer_expression "flag('ember_revised_01') and not flag('ember_revised_02')"
+    on offer
+        conversation
+            `At breakfast Maelin holds the lamp against her ear. "It sounds like my mother's kettle. Except her kettle never made a harbour evacuate." She wants the glassmaker who made the lens to examine it before the watch confiscates it.`
+            `Maelin wraps the lens in her own scarf. "Bram made a window for my cabin once. It survived a storm and fell out when I shut the door. I trust his glass more than his carpentry."`
+            choice
+                `"Very well. We sail for Glasshaven."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `Glassmaker Bram is a broad man with burned fingertips and a habit of answering questions by performing experiments. He hangs the lens on a wire and strikes a tuning fork. A second lens across the room answers. Then every window in his workshop begins to rattle. He cuts the wire with his shears. Silence returns.`
+    on complete
+        set ember_revised_02 true
+        conversation
+            `Bram shows you the original commission: a replacement for an ancient warning instrument, not a naval signal. The Cinder Throne's engineers ordered twelve copies. "They think the things are broken bells," he says. "I think the bells are listening." He asks to accompany you to Hearthmere, where his sister tends the communal springs.`
+            `Bram holds the broken lens up to the light. "The glass is not making the noise. Something is making the glass move." He draws three circles in the dust. "Find the thing beneath the bell and we find the reason for the alarm."`
+        log "Completed The Glass That Sang."

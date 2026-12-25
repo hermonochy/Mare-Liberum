@@ -1,0 +1,27 @@
+mission "The Ship That Returned Empty"
+    category "main"
+    name "The Ship That Returned Empty"
+    description "Accompany Mira to Greywater as part of the investigation."
+    source "Veyr's Crossing"
+    destination "Greywater"
+    reward 675
+    speaker offer "Mira"
+    offer_expression "flag('mirror_revised_04') and not flag('mirror_revised_05')"
+    on offer
+        conversation
+            `Mira meets you at the quay with a torn dispatch. A survey cutter has drifted into Greywater. Its name is Seris's. No one aboard has answered the harbour signals.`
+            `Mira has not put on her uniform coat properly. She keeps asking the dockhands whether anyone saw a boat leave the cutter. Nobody has an answer.`
+            choice
+                `"Very well. We sail for Greywater."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `The cutter lies against the dry dock, its sails neatly furled. There is no blood and no sign of a fight. In the cabin, a pot of tea has dried into a black ring. The lifeboat is gone. On the table is a drawing of a creature with four long fingers and a note: They asked us to come ashore.`
+    on complete
+        set mirror_revised_05 true
+        conversation
+            `Dockmaster Rell finds a second note wedged behind the compass. Seris wrote that she had met people who could not be brought aboard without alarming them. She sent the cutter back as a signal, not a distress call. The note names Sunken Choir as the place to seek an interpreter. Mira asks you to go there before Ors impounds the ship.`
+            `Rell points to the neatly secured rigging. "A frightened crew does not usually leave a ship like that." Mira reads the note again, this time with something approaching hope.`
+        log "Completed The Ship That Returned Empty."

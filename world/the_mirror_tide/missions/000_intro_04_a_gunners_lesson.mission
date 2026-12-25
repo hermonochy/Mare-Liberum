@@ -10,6 +10,7 @@ mission "A Gunner's Lesson"
     on accept
         conversation
             `Iven Rusk lays a chalked firing table beside the rail. He has the calm manner of a man who has seen a gun crew panic and knows that shouting only makes it worse. "The gun is the last part of the decision," he says. "First comes the bearing, then the range, then the question of whether there is anything to be gained by firing."`
+            `Iven chalks an arrow across the deck. "A broadside goes that way. The bow chaser goes the other way. Remember which before you frighten a friendly fisherman."`
             `A and D operate the port and starboard broadsides. W fires the bow chasers and S the stern chasers. Broadside guns need the target within their firing arc, while chasers are intended for a target ahead or astern. Range matters: a shot beyond its useful distance is powder spent for the sound of it.`
             `Iven asks you to turn through a safe arc and test the firing controls only when the guns are loaded. Observe how the ship presents her side to the target. In a real engagement, a broadside may expose your own hull, and a chaser may be useful only while the target remains in the correct line.`
             `He does not ask you to fire at another ship. The lesson is to know the controls and to understand the limits of the weapon before anyone's life depends on it.`
@@ -18,5 +19,6 @@ mission "A Gunner's Lesson"
         conversation
             `Iven orders the guns checked and the powder secured. "You know which keys call the guns. What matters next is whether you have a reason to use them. A captain who treats every unknown sail as an enemy will soon have no friends left to guide him through a shifting channel."`
             `Lio has marked Asterport on the chart. The tide clock there is known to be accurate, yet its latest reading places the next high water a day ahead of the sea. He wants you to carry a copy of the observations to the clockmaker. The map will help you choose the passage; the measurements will tell you whether the chart is still true.`
+            `Iven wipes the chalk away with his sleeve. "You have made a noise and kept the mast standing. A promising beginning."`
         log "Completed A Gunner's Lesson. Combat controls explained and practice recorded."
     complete_expression "flag('tutorial_combat_practised')"

@@ -1,39 +1,27 @@
 mission "A Beacon Out of Season"
     category "main"
     name "A Beacon Out of Season"
-    description "A beacon has burned on a clear night when its keeper swears the signal lens was removed years ago."
+    description "Accompany Maelin Vey to Cinderwatch as part of the investigation."
     source "Ashen Crown"
     destination "Cinderwatch"
-    reward 420
-    speaker offer "Captain Maelin Vey"
-    speaker visit "Captain Maelin Vey"
-    speaker complete "Captain Maelin Vey"
-    offer_expression "not flag('isles_of_ember_01_resolved')"
-    priority 100
+    reward 455
+    speaker offer "Maelin Vey"
+    offer_expression "flag('tutorial_complete') and not flag('ember_revised_01')"
     on offer
         conversation
-            `A beacon has burned on a clear night when its keeper swears the signal lens was removed years ago.`
-            `Carry the keeper’s sealed account to the harbour council before the signal is mistaken for a declaration of war.`
+            `Maelin Vey catches you on the quay with a brass signal lamp tucked under one arm. She sets it on a bollard and opens its shutter. Inside, the glass is cracked into a perfect circle. "You brought Edda that altered register. Now look at this. Cinderwatch signalled an evacuation last night. Nobody there admits sending it."`
+            `A fisherman interrupts Maelin to ask whether he should take his sons out tonight. She looks at the cracked lamp, then at him. "Not east of the headland. I cannot tell you why yet." When he leaves she turns to you. "That is why I need a captain, not another clerk."`
             choice
-                `I will protect the people first, even if the inquiry takes longer.`
-                    set isles_of_ember_01_approach careful
+                `"Very well. We sail for Cinderwatch."`
                     accept
-                `I will press for the truth now, before the conspirators can move again.`
-                    set isles_of_ember_01_approach bold
-                    accept
-                `I need time to consider the matter.`
+                `"Not just yet."`
                     defer
-    on accept
-        conversation
-            `Carry the keeper’s sealed account to the harbour council before the signal is mistaken for a declaration of war.`
-        log "Accepted A Beacon Out of Season. A beacon has burned on a clear night when its keeper swears the signal lens was removed years ago."
     on visit
         conversation
-            `The keeper admits that the light was lit by a stranger who knew the old naval code and asked after the missing chart.`
-            `The people here have heard several versions of the affair. Their accounts agree on the important detail, but differ on who first chose to turn a difficulty into a weapon. You can still decide what kind of captain you will be.`
+            `At Cinderwatch, the keeper Ilya has spread wet blankets over the beacon machinery. "Feel that," he says. The iron shaft is warm, although the firebox is empty. A low vibration passes through the floor and the lamp flashes without a flame. Outside, the harbour watch is already preparing to punish the keeper for a false alarm.`
     on complete
-        set isles_of_ember_01_resolved true
+        set ember_revised_01 true
         conversation
-            `The council records the signal as a deliberate warning rather than an accident. The stranger’s description matches a courier seen at the next island.`
-            `The immediate business is settled. It has not made the islands simple, nor erased the cost paid by those who had no part in the dispute. Your name will travel ahead of you, carried by sailors who remember whether you listened before giving an order.`
-        log "Completed A Beacon Out of Season. Received 420 gold."
+            `Maelin puts herself between Ilya and the watch. "Arrest him tomorrow if you must. Tonight, I want every fishing boat out of the eastern bay." The captain of the watch reluctantly agrees. Ilya hands you a strip of paper marked with three circles. The same pattern is engraved on the lamp. He says the next circle belongs to Glasshaven, where the lens was made.`
+            `Outside the tower a fishing family is hauling its boat above the tide line. Maelin helps with the rope until the keel clears the stones. "If we are wrong, they lose a night of fishing. If we are right, they keep their children."`
+        log "Completed A Beacon Out of Season."

@@ -1,0 +1,27 @@
+mission "A Kettle for Ada"
+    category "side"
+    name "A Kettle for Ada"
+    description "Help Ada at Glasshaven."
+    source "Embercross"
+    destination "Glasshaven"
+    reward 270
+    speaker offer "Ada"
+    offer_expression "flag('ember_revised_14') and not flag('ember_revised_side_06')"
+    on offer
+        conversation
+            `Ada has finally found time to replace the kettle Bram broke while testing his pressure gauge. She asks you to accompany her to Glasshaven, where she intends to make him pay for it.`
+            `Ada produces the kettle from a sack. Its spout points sideways. "He said it would withstand pressure. It did not withstand Bram."`
+            choice
+                `"Very well. We sail for Glasshaven."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `Bram is delighted to see his sister until she produces the broken kettle. He attempts to explain that it was a valuable scientific instrument. Ada asks whether it could make tea. He admits that it could not.`
+    on complete
+        set ember_revised_side_06 true
+        conversation
+            `Bram buys two kettles, one for Ada and one for his workshop. She invites you both to supper. For once, nobody discusses the mountain.`
+            `Bram serves tea in his perfectly breakable cups. Ada examines the kettle before accepting a second helping.`
+        log "Completed A Kettle for Ada."

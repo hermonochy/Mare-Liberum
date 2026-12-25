@@ -1,0 +1,27 @@
+mission "A Roof for the Observatory"
+    category "side"
+    name "A Roof for the Observatory"
+    description "Help Neral at Greywater."
+    source "Hollow Star"
+    destination "Greywater"
+    reward 270
+    speaker offer "Neral"
+    offer_expression "flag('mirror_revised_07') and not flag('mirror_revised_side_06')"
+    on offer
+        conversation
+            `A storm has torn a section of the observatory roof away. Neral has moved his instruments under the stairs and is attempting to observe the stars through a keyhole. He asks you to carry a timber order to Greywater.`
+            `Neral has tied a cloth over his most valuable instrument. A drop lands precisely in the middle of his notebook. "The heavens are becoming excessively accessible."`
+            choice
+                `"Very well. We sail for Greywater."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `Rell finds suitable planks in his yard, but they are reserved for a merchant's new cabin. He offers to use sound timber salvaged from an old vessel instead. Neral is delighted by the idea.`
+    on complete
+        set mirror_revised_side_06 true
+        conversation
+            `The timber is loaded for the observatory's own supply boat. Neral promises to name the first new observation after Rell. Rell asks him to name it after the ship whose planks made it possible.`
+            `Rell marks the salvaged planks with the name of their old ship. Neral promises to leave the marks visible when the roof is repaired.`
+        log "Completed A Roof for the Observatory."

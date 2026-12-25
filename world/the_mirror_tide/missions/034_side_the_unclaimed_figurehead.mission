@@ -1,0 +1,27 @@
+mission "The Unclaimed Figurehead"
+    category "side"
+    name "The Unclaimed Figurehead"
+    description "Help Rell at Morrowglass."
+    source "Greywater"
+    destination "Morrowglass"
+    reward 240
+    speaker offer "Rell"
+    offer_expression "flag('mirror_revised_05') and not flag('mirror_revised_side_04')"
+    on offer
+        conversation
+            `Rell has recovered a carved wooden bird from a wreck. Three captains claim it, but only one can describe the inscription hidden beneath its wing. He asks you to take it to the carver at Morrowglass.`
+            `Rell has placed the bird on his counter, facing away from the three claimants. "They can all describe its beak. I want someone who remembers what is underneath."`
+            choice
+                `"Very well. We sail for Morrowglass."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `The carver recognises the bird as his father's work. The inscription is not a ship's name but a child's birthday. The owner is a retired captain who commissioned it when his daughter was born.`
+    on complete
+        set mirror_revised_side_04 true
+        conversation
+            `The captain offers to buy the bird back, but Rell refuses payment. He asks only that the daughter visit the dock and tell him about the ship her father sailed.`
+            `The retired captain runs a finger over the carving. Rell turns away to give him a moment alone.`
+        log "Completed The Unclaimed Figurehead."

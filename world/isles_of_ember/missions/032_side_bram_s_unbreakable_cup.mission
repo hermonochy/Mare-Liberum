@@ -1,0 +1,27 @@
+mission "Bram's Unbreakable Cup"
+    category "side"
+    name "Bram's Unbreakable Cup"
+    description "Help Bram at Vesper Quay."
+    source "Glasshaven"
+    destination "Vesper Quay"
+    reward 210
+    speaker offer "Bram"
+    offer_expression "flag('ember_revised_02') and not flag('ember_revised_side_02')"
+    on offer
+        conversation
+            `Bram has made a glass cup that he claims will survive a fall from a mast. He wants you to take it to a merchant who has offered to buy a hundred. "Do not test it," he adds, rather too quickly.`
+            `Bram offers to demonstrate the cup by dropping it from your rail. Maelin suggests he stand underneath it. He decides the merchant can perform the demonstration instead.`
+            choice
+                `"Very well. We sail for Vesper Quay."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `The merchant drops the cup onto a folded cloth. It survives. He drops it again onto the stone floor. It shatters. Bram stares at the pieces, then admits he has been testing cups over his workshop's wooden floor.`
+    on complete
+        set ember_revised_side_02 true
+        conversation
+            `The merchant offers to buy ordinary cups instead, provided Bram stops calling them unbreakable. Bram accepts. He gives you the surviving sample, wrapped in three layers of cloth. "A perfectly breakable cup. A revolutionary invention."`
+            `Bram sweeps the fragments into a box. "I shall keep these as evidence that my next invention needs a stone floor."`
+        log "Completed Bram's Unbreakable Cup."

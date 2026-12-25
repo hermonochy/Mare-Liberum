@@ -1,0 +1,35 @@
+mission "A Table for Twelve"
+    category "main"
+    name "A Table for Twelve"
+    description "Accompany Maelin Vey to Glasshaven as part of the investigation."
+    source "Dawn's Lantern"
+    destination "Glasshaven"
+    reward 1170
+    speaker offer "Maelin Vey"
+    offer_expression "flag('ember_revised_13') and not flag('ember_revised_14')"
+    on offer
+        conversation
+            `Maelin asks you to attend a meeting at Bram's workshop. "No regents, no admirals, no grand titles. Twelve harbours, twelve chairs. And Ada says there will be food."`
+            `Maelin has brought a clean shirt for the meeting and managed to stain it with coffee before boarding. "If anyone asks, this is the ceremonial uniform of the Free Harbours."`
+            choice
+                `"Very well. We sail for Glasshaven."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `Vale arrives without his guard. Tess brings the Compact's charts. The keepers agree to publish readings from every station, and Bram proposes that no single harbour hold both keys. Ada interrupts the argument about who will chair the committee by putting a kettle on the table.`
+    on complete
+        set ember_revised_14 true
+        conversation
+            branch public_readings
+                expression flag('ember_public_readings')
+            `Vale lays the readings on the table. He admits that publishing them sooner might have prevented the crisis.`
+            goto readings_end
+            label public_readings
+                `Copies of the readings are already hanging in the harbour offices. Vale thanks you for insisting on their publication, even when it embarrassed him.`
+            label readings_end
+                `The keepers agree that the records will remain public.`
+            `The agreement is signed. The relief harbour at Embercross remains under the Free Harbours, and the Throne agrees to maintain the eastern station. Bram presents you with the repaired signal lamp. It no longer flashes by itself. Maelin raises her cup. "To a quiet mountain. And to the captain who got us here."`
+            `Ada raises her cup to the keepers who kept the lamps burning. Bram begins a speech, sees her expression, and sits down. The next sound is laughter rather than an alarm.`
+        log "Completed A Table for Twelve."

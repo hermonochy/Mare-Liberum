@@ -1,0 +1,31 @@
+mission "A Bargain at the Clock"
+    category "main"
+    name "A Bargain at the Clock"
+    description "Accompany Seris Anwen to Asterport as part of the investigation."
+    source "Serein"
+    destination "Asterport"
+    reward 950
+    speaker offer "Seris Anwen"
+    offer_expression "flag('mirror_revised_09') and not flag('mirror_revised_10')"
+    on offer
+        conversation
+            `Seris asks you to carry Kesh's list of materials to the Concord council. The Iri offer their pump designs in return, but will not surrender control of the regulator.`
+            `Kesh has drawn the required pieces to scale. Seris points to the largest beam. "This is not a gift of curiosity. It is the difference between a working gate and a flooded home."`
+            choice
+                `"I will ask the council to publish the Iri designs only with their permission."`
+                    set mirror_consent true
+                    accept
+                `"I will concentrate on obtaining the supplies first."`
+                    set mirror_consent false
+                    accept
+                `"I need to make preparations."`
+                    defer
+    on visit
+        conversation
+            `The council is astonished by Kesh's drawings. A shipwright immediately proposes a contract; a pilot asks whether the pumps could keep the dry docks open at low tide. The councillors agree to provide materials. Then a Court officer arrives with an order forbidding the export of metal to the eastern harbour.`
+    on complete
+        set mirror_revised_10 true
+        conversation
+            `Mira reads the order and points out that it was signed by Ors alone, not the Court. She resigns her commission rather than enforce it. The Concord prepares the supplies at Morrowglass. Seris asks you to carry the council's agreement there and organise the shipment.`
+            `Mira removes her insignia and places it on the council table. Kesh waits until she has finished speaking before offering a quiet word of thanks.`
+        log "Completed A Bargain at the Clock."

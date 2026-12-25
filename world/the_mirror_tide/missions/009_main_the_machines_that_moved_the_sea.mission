@@ -1,0 +1,27 @@
+mission "The Machines That Moved the Sea"
+    category "main"
+    name "The Machines That Moved the Sea"
+    description "Accompany Seris Anwen to Serein as part of the investigation."
+    source "Reedhaven"
+    destination "Serein"
+    reward 895
+    speaker offer "Seris Anwen"
+    offer_expression "flag('mirror_revised_08') and not flag('mirror_revised_09')"
+    on offer
+        conversation
+            `Seris draws a cross-section of a tidal pump. "They do not command the sea. They move water through channels, just as a miller does. Only their channels are very large." She wants Kesh to explain the old machinery to the local pilots.`
+            `Kesh places two cups on the table and pours water between them through a narrow trough. "Your people ask how we move the sea. We ask why you think it must be moved all at once."`
+            choice
+                `"Very well. We sail for Serein."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `At Serein, Kesh demonstrates a model of the regulator using a basin and two wooden gates. Closing one gate raises the water on the other side. The device that once protected the Iri harbour also controlled the current through the outer islands. The changing tide means one of its gates has failed.`
+    on complete
+        set mirror_revised_09 true
+        conversation
+            `Neral realises the Iri did not reopen the passage deliberately. Their own harbour is in danger. Repairing the gate will require timber and metal from the outer islands. Seris asks you to negotiate supplies at Asterport. Kesh asks a quieter question: "Will your admiral let the wood reach us?"`
+            `Seris looks at the supply list. "We came looking for a harbour. Now we have to make sure there is still a harbour when we return."`
+        log "Completed The Machines That Moved the Sea."

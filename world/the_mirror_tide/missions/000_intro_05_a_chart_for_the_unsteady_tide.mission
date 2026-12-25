@@ -12,6 +12,7 @@ mission "A Chart for the Unsteady Tide"
     on accept
         conversation
             `Lio gives you a folded sheet sealed with the mark of Pearlward's archive. It contains the last three tide readings from the outer pier, including the time at which the water reached the lower steps. The sheet is not a chart of the whole sea; it is a record that can be compared with the clock at Asterport.`
+            `Lio shows you the three measurements on the sheet. "Neral can compare these with Asterport. Do not let him persuade you to carry his entire observatory back."`
             `Press M to open the world map. Pan and zoom to inspect the islands, use the side list to compare ports and sort them by services or faction, and double-click a port marker or its name to plot autopilot. The gold route shows the course. The arrow keys interrupt autopilot when you need to take the helm yourself.`
             `The journal records instructions and discoveries. Treasure charts and site records are separate from the navigational map. A chart can show where a port lies, but it cannot promise that the port has repairs, a shipyard or a market. Check the service marks before you plan around them.`
             `Take the measurements to Neral Voss at Asterport. He will compare them with the tide clock and tell you whether the difference began in the instrument or in the water.`
@@ -25,4 +26,5 @@ mission "A Chart for the Unsteady Tide"
         conversation
             `Neral pays the agreed 90 gold and gives you a signed note explaining that the clock is accurate. "The instruments agree with themselves," he says. "The water is what has changed. If the chart is to remain useful, the people who take the readings must compare them before they argue over which clock is wrong."`
             `He has marked a second task in the ledger: Asterport's own service list needs to be compared with Pearlward's, then a corrected tide table must be carried home. The two ports do not offer identical facilities, and the archive wants the distinction recorded as carefully as the water levels.`
+            `Neral takes the packet, checks the seal and immediately asks for the time of your departure. He is already reaching for another notebook.`
         log "Completed A Chart for the Unsteady Tide. Received 90 gold and Neral Voss's verification."

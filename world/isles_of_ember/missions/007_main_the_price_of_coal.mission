@@ -1,0 +1,27 @@
+mission "The Price of Coal"
+    category "main"
+    name "The Price of Coal"
+    description "Accompany Maelin Vey to Blackwake as part of the investigation."
+    source "Lanternfall"
+    destination "Blackwake"
+    reward 785
+    speaker offer "Maelin Vey"
+    offer_expression "flag('ember_revised_06') and not flag('ember_revised_07')"
+    on offer
+        conversation
+            `Maelin asks you to take Sorn's confession to the Compact's harbour. "We need their ships, not their apologies. If the western ridge goes, every boat in these islands will be needed."`
+            `Sorn offers to remain aboard. Maelin shakes her head. "Tess needs to hear who paid you. You need to hear what she says."`
+            choice
+                `"Very well. We sail for Blackwake."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `Blackwake's broker, Tess, reads the confession over a bowl of fish stew. She calls in three captains and asks whether they knew what the payments were for. Two deny it. The third, Captain Rusk, overturns the table and leaves. Tess opens her warehouse to the relief crews. "I sell coal. I do not sell funerals."`
+    on complete
+        set ember_revised_07 true
+        conversation
+            `Rusk has taken two armed vessels and the Compact's western station charts. Tess sends word to her captains not to follow him. She asks you to warn Embercross, where the largest evacuation fleet can assemble. Maelin takes a second bowl of stew for the road. "Best meeting we've had all week. Apart from the table."`
+            `Tess orders her clerk to strike Rusk from the convoy list. "If he wants to be a pirate, he can pay for his own coal." She hands Maelin the names of captains willing to carry refugees.`
+        log "Completed The Price of Coal."

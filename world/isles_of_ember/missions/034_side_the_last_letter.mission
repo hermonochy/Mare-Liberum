@@ -1,0 +1,27 @@
+mission "The Last Letter"
+    category "side"
+    name "The Last Letter"
+    description "Help Tess at Blackwake."
+    source "Ashen Crown"
+    destination "Blackwake"
+    reward 240
+    speaker offer "Tess"
+    offer_expression "flag('ember_revised_07') and not flag('ember_revised_side_04')"
+    on offer
+        conversation
+            `A retired sailor presses a letter into your hand. He has written to his former captain, Tess, whom he deserted during a storm. He does not ask forgiveness; he wants her to know why he left.`
+            `The old sailor has addressed the envelope three times and crossed out every attempt at a title. "She was my captain. I suppose that is enough."`
+            choice
+                `"Very well. We sail for Blackwake."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `Tess reads the letter behind her warehouse counter. The sailor had left to care for his sick son, not to steal the ship's wages as she had believed. She takes a long time to fold the letter.`
+    on complete
+        set ember_revised_side_04 true
+        conversation
+            `She writes a reply and asks a passing packet captain to deliver it. "Tell him he owes me a game of cards, not an apology." She pays you from her own purse.`
+            `Tess puts the reply beside her account book, then moves it to the top of the pile. "That one goes first."`
+        log "Completed The Last Letter."

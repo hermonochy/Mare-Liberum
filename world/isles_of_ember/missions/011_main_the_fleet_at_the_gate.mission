@@ -1,0 +1,33 @@
+mission "The Fleet at the Gate"
+    category "main"
+    name "The Fleet at the Gate"
+    description "Defeat Rusk’s two raiders near Cinderwatch, then dock at the fort."
+    source "Ashen Crown"
+    destination "Cinderwatch"
+    reward 1005
+    speaker offer "Maelin Vey"
+    offer_expression "flag('ember_revised_10') and not flag('ember_revised_11')"
+    objective kills 2
+    battlefield "Eastern approach" 11600 2700
+    enemy "Rusk’s Fortune"
+    enemy "The Coal Knife"
+    enemy_faction "Ashen Compact"
+    support_ship "Cinder Guard" "Brigantine"
+    on offer
+        conversation
+            `Maelin studies the dispatch. Rusk intends to seize the eastern station and demand payment for access. "He thinks the gate is a tollhouse. We need to get past him before he discovers what it really is."`
+            `Bram looks at the eastern key in your hand. "If Rusk gets that, he can hold an entire island to ransom without firing another shot." Maelin asks you to keep the station road in mind when engaging the raiders.`
+            choice
+                `"I will help clear the raiders."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `The fort commander meets you after the battle. The fort's quay is lined with sailors carrying powder and medical supplies. Bram points out the station house below the wall. The raiders are gone and the harbour guard has secured the station road.`
+    on complete
+        set ember_revised_11 true
+        conversation
+            `The commander reports that the station road is open. Bram and the keeper take the eastern key down to the regulator. Maelin asks you to return to Embercross with the evacuation order: the western settlements must be clear before the valves are opened.`
+            `Bram refuses to celebrate while the western villages are still occupied. He and the keeper check the key against the lock, then wait for your confirmation.`
+        log "Completed The Fleet at the Gate."

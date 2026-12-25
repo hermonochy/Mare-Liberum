@@ -1,0 +1,27 @@
+mission "The Signal in the Lake"
+    category "main"
+    name "The Signal in the Lake"
+    description "Accompany Eno to Hollow Star as part of the investigation."
+    source "Sunken Choir"
+    destination "Hollow Star"
+    reward 785
+    speaker offer "Eno"
+    offer_expression "flag('mirror_revised_06') and not flag('mirror_revised_07')"
+    on offer
+        conversation
+            `Eno asks you to take the greeting signals to the observatory. He has added a note in the margin: do not fire a salute. The old account says the visitors mistook cannon fire for a threat.`
+            `Neral sets his mirror on a stand and asks you to hold a shutter steady. "We are not sending a naval signal. We are trying to say hello."`
+            choice
+                `"Very well. We sail for Hollow Star."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `At Hollow Star, Neral uses a polished mirror to reproduce the signal. A small vessel offshore answers with the same sequence. Its sails are woven in a pattern unlike any local sailcloth. A human sailor steps onto the quay and hands Neral a letter written in Seris's unmistakable hand.`
+    on complete
+        set mirror_revised_07 true
+        conversation
+            `Seris is alive. She is staying with the inhabitants of the eastern harbour, whom she calls the Iri. Their ancestors closed the channel after a war with human raiders. The changing current has reopened it. She asks you to meet her at Reedhaven, the Iri harbour, where they have agreed to receive a second human captain.`
+            `The answering vessel turns away without firing. Neral watches until its sail disappears. "Well. That is the first experiment I have ever conducted that wrote back."`
+        log "Completed The Signal in the Lake."

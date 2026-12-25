@@ -1,0 +1,27 @@
+mission "The Cartographer's Shore"
+    category "main"
+    name "The Cartographer's Shore"
+    description "Accompany Neral to Reedhaven as part of the investigation."
+    source "Hollow Star"
+    destination "Reedhaven"
+    reward 840
+    speaker offer "Neral"
+    offer_expression "flag('mirror_revised_07') and not flag('mirror_revised_08')"
+    on offer
+        conversation
+            `Neral packs his instruments and then unpacks half of them. "If I arrive with twelve boxes of apparatus, they will think I am selling something." He settles on a notebook and a telescope.`
+            `Seris's letter includes a small sketch of the quay at Reedhaven and a warning not to sound a gun salute. Neral reads the warning twice before packing.`
+            choice
+                `"Very well. We sail for Reedhaven."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `Seris runs down the quay as you arrive, her coat patched with unfamiliar cloth. Behind her stands an Iri named Kesh, tall and narrow-shouldered, with four long fingers on each hand. Kesh touches the quay with a cane before stepping onto it. Seris introduces you using a series of gestures and words. Kesh replies in halting human speech: "Your ships are loud."`
+    on complete
+        set mirror_revised_08 true
+        conversation
+            `Kesh explains that the Iri are not strangers to humanity. They remember human traders and a war that followed the discovery of their tidal machinery. Their records say humans tried to seize the machinery and accidentally drowned a district. Seris wants to show you the surviving pump plans at Serein, where the Iri have sent a delegation.`
+            `Kesh examines the buckle on your coat with open curiosity. Seris explains that questions are welcome on both sides. For once, she waits for someone else to ask the first one.`
+        log "Completed The Cartographer's Shore."

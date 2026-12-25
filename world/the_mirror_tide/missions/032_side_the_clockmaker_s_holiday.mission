@@ -1,0 +1,27 @@
+mission "The Clockmaker's Holiday"
+    category "side"
+    name "The Clockmaker's Holiday"
+    description "Help Neral at Tallowmere."
+    source "Asterport"
+    destination "Tallowmere"
+    reward 210
+    speaker offer "Neral"
+    offer_expression "flag('mirror_revised_03') and not flag('mirror_revised_side_02')"
+    on offer
+        conversation
+            `Neral's friend, clockmaker Joss, has not left his workshop in eleven years. He has finally agreed to spend a day fishing, provided someone can carry him and his absurd collection of clocks to Tallowmere.`
+            `Joss arrives with a clock wrapped in each spare shirt. Neral asks him which one tells the time for fishing. Joss considers this a serious question.`
+            choice
+                `"Very well. We sail for Tallowmere."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `Joss spends the first hour comparing his watch with the harbour bell. A fisherman takes the watch away and hands him a line. By sunset Joss has caught nothing, but he has stopped checking the time.`
+    on complete
+        set mirror_revised_side_02 true
+        conversation
+            `He asks you to leave the clocks packed for the return voyage. "I shall be late for something," he says happily. "I have always wondered what that feels like."`
+            `The fisherman returns the watch. Joss puts it away without opening it, which Neral declares the greatest scientific discovery of the day.`
+        log "Completed The Clockmaker's Holiday."

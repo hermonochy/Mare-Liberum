@@ -1,0 +1,27 @@
+mission "The Mountain's Plumbing"
+    category "main"
+    name "The Mountain's Plumbing"
+    description "Accompany Bram to Starfall Abbey as part of the investigation."
+    source "Hearthmere"
+    destination "Starfall Abbey"
+    reward 620
+    speaker offer "Bram"
+    offer_expression "flag('ember_revised_03') and not flag('ember_revised_04')"
+    on offer
+        conversation
+            `Bram has spent the night drawing pipes on the back of your chart. He has used your best ink. "Sorry. I can buy ink. I cannot buy another mountain." He asks to consult the abbey's records.`
+            `Maelin traces the line from Hearthmere to the abbey. "We have a hot beacon and a poisoned spring. If those are connected, the trouble is bigger than either harbour."`
+            choice
+                `"Very well. We sail for Starfall Abbey."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `Brother Pell leads you into a dry storehouse overlooking the sea. Its shelves contain clay models of the islands, each pierced by channels. The models fit together into a single diagram. The islands' ancestors built a network of relief shafts to divert volcanic gases away from inhabited valleys. They called its central regulator the Ember Crown.`
+    on complete
+        set ember_revised_04 true
+        conversation
+            `Pell opens a recent letter from Regent Odran Vale of the Cinder Throne. Vale has ordered the regulator sealed to stop earthquakes near his capital. The order has worked there, but pressure is moving elsewhere. The abbey sent a warning six weeks ago. No answer came. Maelin wants to confront Vale's engineers at the Sable Steps.`
+            `Pell sets the capital model on the table and blocks its outlet with a cork. Bram pours water into the connected channels; it spills over the model of Hearthmere. Nobody needs a second demonstration.`
+        log "Completed The Mountain's Plumbing."

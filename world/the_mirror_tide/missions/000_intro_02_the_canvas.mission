@@ -10,6 +10,7 @@ mission "The Canvas"
     on accept
         conversation
             `Lio waits until Pearlward's pale walls are behind you. "A tide table can tell you when the water should rise, but the sails decide how you meet it. The ship needs a moment to gather way, and the helm will answer according to her speed, the wind and the weight she carries."`
+            `Lio points to a ribbon of foam moving across your wake. "The wind and the water are not obliged to agree. Watch both."`
             `UP raises more canvas and DOWN reefs it in. More sail usually brings more speed in a fair wind, but it gives a squall more to catch and makes a sudden turn less forgiving. LEFT and RIGHT turn the bow. Make a small correction, wait for the hull to answer, then decide whether it needs another.`
             `The water ahead is smooth, yet a narrow band of ripples moves across it at an angle to the wind. Lio says the current is already changing. "Do not mistake a calm surface for a still sea. Watch the sail, the wake and the marks on the coast together. One measure alone can deceive you."`
             `Try changing the sail and steering through a safe arc. Lio will watch the rigging while you learn the Wayfarer's response.`
@@ -18,5 +19,6 @@ mission "The Canvas"
         conversation
             `Lio watches the wake straighten behind the ship. "Better. You have begun to allow for the time between an order and its answer. A ship that is turned too sharply may lose her way just when the current is strongest."`
             `He points towards the Saltward Isles. "There are passages where the wind will not help you, and a tide can set you sideways against the rocks. We shall try the oars next. They give you a little control when the canvas cannot provide it, though they cannot carry a heavy ship indefinitely."`
+            `The sail settles and Lio lets go of the rail. "Good. I can stop pretending I am not nervous."`
         log "Completed The Canvas. Sail and steering practice recorded."
     complete_expression "flag('tutorial_sails_practised')"

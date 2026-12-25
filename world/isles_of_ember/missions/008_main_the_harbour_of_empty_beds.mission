@@ -1,0 +1,28 @@
+mission "The Harbour of Empty Beds"
+    category "main"
+    name "The Harbour of Empty Beds"
+    description "Accompany Maelin Vey to Embercross as part of the investigation."
+    source "Blackwake"
+    destination "Embercross"
+    reward 840
+    speaker offer "Maelin Vey"
+    offer_expression "flag('ember_revised_07') and not flag('ember_revised_08')"
+    on offer
+        conversation
+            `The approach to Embercross is crowded with small boats carrying mattresses, goats and cooking pots. Maelin counts the vessels twice. "They have come from the western villages. We need to make room before the next wave arrives."`
+            `A small boat passes with a goat standing on its roof. Bram starts to laugh, then notices a child asleep beneath a wet blanket. Maelin asks the crew to clear space on deck for anyone the harbour cannot take.`
+            choice
+                `"Very well. We sail for Embercross."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `Ada has reached Embercross with the first families. She commandeers a warehouse and assigns Bram to move beds. He protests that he is an engineer. "Then engineer me another bed," she replies. At the quay, the Throne's officers are refusing entry to unregistered Compact vessels.`
+    on complete
+        set ember_revised_08 true
+        set_port_faction "Embercross" "Free Harbours"
+        conversation
+            `You bring the officers Tess's offer of transport. They agree to admit the relief ships. Maelin asks the harbour council to organise the evacuation under the Free Harbours' flag rather than wait for distant orders. The council agrees. Bram discovers the western station is still accessible from Dawn's Lantern.`
+            `Ada hands you a list of villages, not a list of officials. "These are the people we still need to account for. Bring the engineers back with an answer."`
+        log "Completed The Harbour of Empty Beds."

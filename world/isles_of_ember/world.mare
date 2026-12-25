@@ -13,80 +13,80 @@
       ],
       [
         "Vesper Quay",
-        5200,
-        1800,
+        5300,
+        1400,
         "The Ember Chain",
-        "A lantern-lit port of astronomers, navigators and merchants who trade in maps of waters that appear only under certain moons."
+        "A busy Free Harbour where pilots compare beacon signals and merchants buy charts."
       ],
       [
         "Mothlight",
-        8500,
-        2400,
+        7200,
+        3000,
         "The Ember Chain",
-        "A fishing town built around a grove of pale trees whose leaves shine faintly after sunset."
+        "A fishing town beneath pale coastal trees, home to a network of warning beacons."
       ],
       [
         "Cinderwatch",
-        12200,
-        1800,
+        12000,
+        2500,
         "The Ember Chain",
         "A fortified harbour guarding the narrow passage between the volcanic islands and the open sea."
       ],
       [
         "Glasshaven",
-        15800,
-        3300,
+        15200,
+        4300,
         "The Sable Reach",
         "A prosperous town of black glass roofs and bright workshops, famous for lenses that reveal distant lights."
       ],
       [
         "The Sable Steps",
-        2500,
-        5600,
+        3300,
+        5700,
         "The Sable Reach",
         "A steep settlement of stairways and rope lifts, where miners bring obsidian down from the high interior."
       ],
       [
         "Lanternfall",
-        5900,
-        5400,
+        6100,
+        6400,
         "The Sable Reach",
-        "A quiet harbour whose old lighthouse burns with a blue flame that no keeper admits to tending."
+        "A harbour of instrument makers and engineers, built beside a steaming inlet."
       ],
       [
         "Hearthmere",
-        9800,
-        6000,
+        9500,
+        5500,
         "The Sable Reach",
         "A broad, sheltered bay of farms, smokehouses and communal storehouses built to survive long ash seasons."
       ],
       [
         "Blackwake",
-        14000,
-        6200,
+        14500,
+        7200,
         "The Sable Reach",
         "A hard-used anchorage where salvage crews, privateers and exiles bargain beneath a weathered bell tower."
       ],
       [
         "Starfall Abbey",
-        3400,
-        9300,
+        4000,
+        9500,
         "The Far Cinders",
         "A monastery and chart house standing on a cliff above a field of old shipwrecks."
       ],
       [
         "Embercross",
-        8200,
-        9800,
+        8800,
+        9300,
         "The Far Cinders",
-        "A busy crossroads port where caravels exchange cargo with island traders and the mountain roads."
+        "A sheltered crossroads harbour with warehouses large enough to receive an evacuation fleet."
       ],
       [
         "Dawn's Lantern",
-        14300,
-        10200,
+        13500,
+        10700,
         "The Far Cinders",
-        "The easternmost harbour, built around a beacon said to have guided the first settlers through a sea of falling stars."
+        "A remote watch harbour above the western pressure station."
       ]
     ],
     "REGIONAL_PORT_FACTIONS": {
@@ -100,7 +100,7 @@
       "Hearthmere": "Free Harbours",
       "Blackwake": "Ashen Compact",
       "Starfall Abbey": "Cinder Throne",
-      "Embercross": "Free Harbours",
+      "Embercross": "Cinder Throne",
       "Dawn's Lantern": "Ashen Compact"
     },
     "MULTI_PORT_ISLAND_GROUPS": [],
@@ -571,8 +571,8 @@
       ]
     },
     "STARTING_SHIP_POSITION": [
-      2200.0,
-      2200.0
+      2200,
+      2200
     ],
     "STARTING_SHIP_HEADING": 90.0,
     "STARTING_PORT_NAME": "Ashen Crown",
@@ -598,12 +598,29 @@
     ],
     "STARTING_GOLD": 1800,
     "STARTING_JOURNAL": [
-      "The Wayfarer was purchased from the Ashen Crown harbour auction after its previous owner abandoned a disputed claim to the vessel. The papers are in order, though the harbour clerk refuses to say who settled the final account.",
-      "Her hull is sound and the rigging has been repaired for a modest first passage. The shipwright took his payment in gold and a promise that the vessel would not be used to carry false beacon orders.",
-      "The Ember Chain lies ahead: a string of volcanic islands whose harbours rely on warning fires, shared water and agreements that have begun to fray."
+      "You have purchased the Wayfarer at Ashen Crown. The Cinder Throne governs the forts and mines; the Free Harbours are independent trading towns; the Ashen Compact operates from Blackwake.",
+      "The islands share an ancient network of warning beacons. Recent false signals have worried the keepers."
     ],
-    "PORT_GREETING_TEXT": {},
-    "PORT_NEWS_TEXT": {},
+    "PORT_GREETING_TEXT": {
+      "Ashen Crown": "A black-stone harbour beneath a sleeping volcano, where glassmakers and pilots share the same cautious respect for the mountain.",
+      "Vesper Quay": "A busy Free Harbour where pilots compare beacon signals and merchants buy charts.",
+      "Mothlight": "A fishing town beneath pale coastal trees, home to a network of warning beacons.",
+      "Cinderwatch": "A fortified harbour guarding the narrow passage between the volcanic islands and the open sea.",
+      "Glasshaven": "A prosperous town of black glass roofs and bright workshops, famous for lenses that reveal distant lights.",
+      "The Sable Steps": "A steep settlement of stairways and rope lifts, where miners bring obsidian down from the high interior.",
+      "Lanternfall": "A harbour of instrument makers and engineers, built beside a steaming inlet.",
+      "Hearthmere": "A broad, sheltered bay of farms, smokehouses and communal storehouses built to survive long ash seasons.",
+      "Blackwake": "A hard-used anchorage where salvage crews, privateers and exiles bargain beneath a weathered bell tower.",
+      "Starfall Abbey": "A monastery and chart house standing on a cliff above a field of old shipwrecks.",
+      "Embercross": "A sheltered crossroads harbour with warehouses large enough to receive an evacuation fleet.",
+      "Dawn's Lantern": "A remote watch harbour above the western pressure station."
+    },
+    "PORT_NEWS_TEXT": {
+      "Ashen Crown": "The Throne maintains the forts and mines. Free Harbour merchants are complaining about unexplained beacon warnings.",
+      "Blackwake": "The Ashen Compact sells coal, salvage and protection. Its captains answer to their own contracts, not the Regent.",
+      "Hearthmere": "The communal springs supply the farms. Recent tremors have made the keepers inspect the old pipes.",
+      "Embercross": "The largest sheltered anchorage in the chain is administered by the Throne, but most of its traders belong to the Free Harbours."
+    },
     "FACTION_NAMES": [
       "Cinder Throne",
       "Free Harbours",
@@ -816,20 +833,19 @@
     },
     "ADMIRAL_NAMES": {
       "naval patrol": [
-        "Admiral Horatio Vale",
-        "Commodore Anne Wycliffe",
-        "Captain-General Mateo Ruiz"
+        "Commander Harl",
+        "Captain Venn",
+        "Captain Sable"
       ],
       "merchant": [
-        "Commodore Elias Harcourt",
-        "Master Mariner Beatrice Shaw",
-        "Captain Tomas Bell"
+        "Captain Moss",
+        "Captain Linn",
+        "Captain Wren"
       ],
       "pirate": [
-        "Black Jack Rourke",
-        "Madame Sabine Voss",
-        "Calico Ned Mercer",
-        "Red Tom Kersey"
+        "Captain Flint",
+        "Captain Dusk",
+        "Captain Pike"
       ]
     },
     "INITIAL_PIRATE_DATA": [],
@@ -1254,7 +1270,7 @@
         "shipyards": []
       },
       "Embercross": {
-        "faction": "Free Harbours",
+        "faction": "Cinder Throne",
         "prosperity": 59,
         "cannon_count": 8,
         "services": {
@@ -2324,7 +2340,7 @@
             158,
             91
           ],
-          "star"
+          "cross"
         ],
         "Free Harbours": [
           [
@@ -2337,7 +2353,7 @@
             180,
             125
           ],
-          "star"
+          "anchor"
         ],
         "Ashen Compact": [
           [
@@ -2350,7 +2366,7 @@
             153,
             122
           ],
-          "star"
+          "diamond"
         ],
         "default": [
           [

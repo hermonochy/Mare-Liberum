@@ -1,0 +1,27 @@
+mission "The Engineer Who Lied"
+    category "main"
+    name "The Engineer Who Lied"
+    description "Accompany Bram to Lanternfall as part of the investigation."
+    source "The Sable Steps"
+    destination "Lanternfall"
+    reward 730
+    speaker offer "Bram"
+    offer_expression "flag('ember_revised_05') and not flag('ember_revised_06')"
+    on offer
+        conversation
+            `Bram insists on taking the gauge apart aboard your ship. Inside is a tiny stop made from fresh brass. He recognises the workmanship of his former teacher, engineer Sorn. "He taught me never to trust a measurement I couldn't repeat. I hope he remembers."`
+            `Bram rehearses what he intends to say to Sorn, then gives up. "I used to think he knew everything. I would rather be wrong about this than right."`
+            choice
+                `"Very well. We sail for Lanternfall."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `Sorn's workshop overlooks a steaming inlet. He admits fitting the stops, but not for Vale. He has been paid by the Ashen Compact to keep the Crown sealed until the capital's grain and coal reserves run low. The Compact intends to sell supplies at a fortune. Sorn expected a few weeks of shortages, not poisoned springs.`
+    on complete
+        set ember_revised_06 true
+        conversation
+            `Sorn gives you the true readings and a key to the western relief station. The readings show a sudden rise that cannot be stopped by reopening the original shaft alone. Bram asks him to come along. Sorn refuses at first, then sees the jar from Ada's spring. He packs his tools without another word. The Compact's headquarters is at Blackwake.`
+            `Sorn reaches for his coat. Bram stops him. "The key first. I am not leaving here with another promise." Sorn lays it on the bench between them.`
+        log "Completed The Engineer Who Lied."

@@ -1,0 +1,27 @@
+mission "The Drowned Archive"
+    category "main"
+    name "The Drowned Archive"
+    description "Accompany Mira to Sunken Choir as part of the investigation."
+    source "Greywater"
+    destination "Sunken Choir"
+    reward 730
+    speaker offer "Mira"
+    offer_expression "flag('mirror_revised_05') and not flag('mirror_revised_06')"
+    on offer
+        conversation
+            `Mira has copied the note and returned the original to the cutter. "If Ors asks, I have been inspecting the dock's accounts. Which is technically true. I inspected them for nearly a minute."`
+            `Mira studies the drawing of the hand. "Four fingers. Either Seris has forgotten how to draw, or the admiral has considerably underestimated this expedition."`
+            choice
+                `"Very well. We sail for Sunken Choir."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on visit
+        conversation
+            `At Sunken Choir, the old archive stands above the flooded streets. Keeper Eno recognises the drawing. His grandfather described people with four fingers who came to the harbour during a famine and taught the locals to build tidal pumps. The records were later dismissed as sailors' tales.`
+    on complete
+        set mirror_revised_06 true
+        conversation
+            `Eno shows you a picture of a ship with a human crew and a second crew of tall, narrow-faced beings. The inscription names the eastern harbour as Last Meridian's sister settlement. He gives you a copy of the old greeting signals. The observatory at Hollow Star has the instruments needed to reproduce them.`
+            `Eno closes the archive carefully. "My grandfather was laughed at for telling that story. I wish he could see your face now."`
+        log "Completed The Drowned Archive."
