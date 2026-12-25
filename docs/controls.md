@@ -1,55 +1,113 @@
-# Sailing controls
+# Mare Liberum — Controls and Captain's Guide
 
-## Sailing and docking
+This guide explains the controls and their practical use. A keyboard and mouse reference is at the end. 
+
+## Sailing and navigation
+
+Use the **Up arrow** to increase sail and **Down arrow** to reduce sail. Hold **Left** or **Right** to turn the ship. Wind direction, sail configuration, momentum, hull design and weather influence speed and handling. Reduce sail well before approaching a quay or making a tight turn. Reefs damage the hull, particularly at speed; avoid their marked warning areas. Storms and rough seas can impair handling and cannon accuracy.
+
+On vessels equipped with oars and sufficient rowers, press **O** to deploy or stow them. Oars provide propulsion even in unfavourable winds. They cannot be deployed while moored or when the flagship is disabled.
+
+Double-click a harbour marker, a port in the atlas list, or a navigable open-water position to instruct the first mate to sail there. Harbour destinations include an automatic docking approach. The route planner avoids land, reefs and harbour obstacles; invalid destinations are refused. Press any arrow key to cancel autopilot and take the helm. Double-clicking a disabled friendly ship in the sailing view instead initiates a repair approach.
+
+Drag the sailing view with a mouse button to move the camera independently of your ship. Scroll the mouse wheel to zoom towards the pointer. Press **C** to return the camera to the flagship and resume following it.
+
+### Simulation speed
+
+Use **+** (or **=**) and **-** to move through 1×, 2×, 4×, 8× and 16× simulation speeds, or click the corresponding HUD button. Faster speeds are useful for long passages, but normal speed provides more time to react during combat and harbour approaches. Game Settings includes an automatic combat slowdown option; when enabled, danger can temporarily reduce the simulation to 1× before restoring your requested speed.
+
+### World atlas
+
+Press **M** to open the world atlas. Drag the chart to pan, scroll the mouse wheel to zoom, and press **Home** to reset its view. The selector allows ports to be grouped by faction or diplomatic hostility. Use the chart and compass to identify destinations and the next required mission stop.
+
+## Docking and harbour services
+
+Approach a port slowly and press **L** when within docking range. Berths are shared with visiting vessels; if none is available, wait and try again. Docking opens the port services screen. Choose **Depart** or press **L** to cast off. Press **Esc** to close the services screen without departing, and **E** to reopen it while berthed.
+
+The harbour navigation column provides access to the overview, market, jobs, harbourmaster, shipyard, outfitter, repairs, fleet orders, crew, diplomacy and captain's records. 
+
+**Enter** or **Space** activates the current page's default action. Be careful: depending on the page, this can depart, buy goods, commission an escort, install an outfit, pay for repairs or offer a gift. Use the labelled buttons when you want a different action. 
+
+## Conversations, missions and jobs
+
+Speak to the harbourmaster for authored adventures, rumours and other encounters. Use the job board for routine work such as cargo deliveries, passenger transport and rescues. Select offers with the mouse or arrow keys; **Space** toggles job selection and **Enter** accepts selected jobs. Several routine jobs can be active together. For multi-stop missions, visit each required waypoint in order; arriving at the final port early does not replace an outstanding intermediate stop.
+
+During dialogue, click Continue or press **Enter**, **Space** or **E** to advance. Scroll with the mouse wheel, **Up/W**, **Down/S** or **Page Up/Page Down** to revisit text. When choices appear, **Up/W** and **Down/S** select responses instead; confirm with Enter, Space or E, or click the desired response. Page Up/Page Down and the wheel remain useful for reading history. **Esc** finishes the conversation; do not use it merely to scroll back. Result windows can be dismissed with a click, Enter, Space or Esc.
+
+## Trade and cargo
+
+While docked, choose Trade & Cargo. Select a commodity, inspect its local stock, purchase and sale prices, cargo space and possible trade opportunities. Prices change with production, consumption, shortages and merchant activity. Buy where supplies are plentiful and sell where demand is high, allowing for travel and repair costs.
+
+In the harbour trade page, use **Up** and **Down** to select goods and **Left** or **Right** to adjust the quantity. Enter or Space buys the selected quantity; use the labelled Sell button to sell.
+
+## Ships, outfits, repairs and crew
+
+Open the shipyard while docked. Select a vessel in Your Ships to inspect it, rename it, refit it, sell it or set it as flagship. Use the catalogue and its labelled actions to commission a replacement or hire an escort. 
+
+In the harbour ship list, click a vessel to select it. Use Set as Flagship to transfer command to an escort; dragging an escort to the top of the list is an alternative. Rename using the on-screen action, type the new name, use Backspace to correct it, Enter to confirm or Esc to cancel. Selling the flagship promotes a surviving escort; you cannot sell your only ship.
+
+The outfitter offers hull, weapons, sails and rigging, cargo and handling, flags and colours, and deck appearance options. Select the ship and fitting, check cost, compatibility and remaining outfit space, then use the install action. Gunport limits restrict the number of cannons; cannon pairs can be mixed.
+
+Use the Repairs page to repair selected vessels or the fleet, and Crew Management to hire or manage sailors. Crew complements affect ship operation and rowing; wages are an ongoing expense.
+
+## Naval combat and fleet orders
+
+Hold **A** to fire the port (left) broadside or **D** for starboard (right). Cannons reload independently after firing. **W** fires forward chasers and **S** fires stern chasers if fitted. The arrow keys remain your helm and sail controls. Position the ship so the appropriate battery faces the target, and account for range, reload time and sea conditions. Firing on friendly ships can provoke retaliation and damage faction standing.
+
+Use **F** to order escorts to fight, **H** to hold fire, **G** to gather close to the flagship and **V** to follow in formation. Fight encourages pursuit and engagement; Gather prioritises threats close to the fleet; Follow maintains formation while allowing defensive action. Use Fleet Orders at a port to park selected escorts or recommission ships parked at that port. Parked ships do not participate in active fleet simulation.
+
+Disabled vessels cannot operate normally. Double-click a disabled friendly vessel while your own flagship is operational and at sea to instruct the first mate to approach and assist it. Enemy vessels cannot be repaired this way. Boarding and longboat controls are not included because they are not implemented in the inspected build. If your flagship sinks, load a saved voyage to continue.
+
+## Diplomacy and records
+
+Press **I** to open the diplomacy ledger. Use **Up/W** and **Down/S** to select a faction, **P** to request safe conduct and **G** to offer a gift, subject to the relevant port, relationship and payment requirements. Close with I or Esc. Hostile factions may refuse docking and defend their harbours. The harbour diplomacy page also provides labelled diplomatic actions.
+
+Press **N** to open the Admirals' & Captains' Ledger. Use Up/W and Down/S to scroll, and N or Esc to close. This records information about individual commanders and encounters.
+
+Press **J** to open the captain's journal, which records story leads, discoveries and important events. Press J or Esc to close it.
+
+## Treasure, wrecks and discoveries
+
+Press **T** to view treasure charts. Select a chart with Up/W or Down/S, the mouse wheel or a click. Press Enter or Space to plot the selected treasure course; press **C** within the chart interface to clear it. Close with T or Esc.
+
+Approach a relevant location and press **R** to interact. The game checks routine job interactions, wrecks, and treasure. Wreck encounters may offer surface salvage or riskier investigations; treasure encounters may require following clues before digging. Read the available choices before committing.
+
+## Menus, settings and saving
+
+Press **P**, **Esc** or **F9** during ordinary sailing to open the pause menu. Press any of those again while the pause menu is open to resume. Use Up/W and Down/S to select menu entries, Enter or Space to confirm, or click the labelled options. Settings use Left/A and Right/D to adjust values. The main menu allows you to start a voyage, choose a world, load a save, adjust settings, consult the guide or quit.
+
+Press **F1** during sailing to show or hide Captain's Orders, the on-screen control reference. Press **F5** to open the named-save dialog; type a name, use Backspace to edit, Enter to confirm or Esc to cancel. The game also maintains a rolling docking autosave. Saving at sea records voyage progress but loading returns the ship to its last recorded harbour berth. Save before dangerous expeditions. Settings are saved separately; use them to adjust text size, sound and automatic combat slowdown.
+
+## Complete quick reference
 
 | Action | Control |
 | --- | --- |
-| Set sails / reduce sail | Up / Down |
-| Steer | Left / Right |
-| Dock at the nearest available berth | L |
-| Cast off / leave a port | L |
-| Reopen port services while berthed | E |
-| Deploy / stow oars | O |
-| Zoom sailing view | Mouse wheel |
-| Centre the camera on your ship | C |
-
-Approach a harbour at low speed and press **L** to take an available berth. When docked, press **L** again to cast off. The port-services screen opens automatically on docking; after closing it with **Esc**, press **E** to reopen it.
-
-Double-click any open-water position in the sailing view or world atlas to send the first mate there. The route avoids islands and reefs; a destination on land or reef is refused. Double-clicking a port still plots a harbour approach and docks the ship. Press any arrow key to cancel the course and take the helm.
-
-## Pause and voyage management
-
-| Action | Control |
-| --- | --- |
-| Pause / resume sailing | P |
-| Open / close the pause menu (alternative) | Esc / F9 |
-| Save voyage | F5 |
-| Open Captain's Guide | F1 |
-
-Pressing **P** opens the pause menu. Press **P** again, **Esc**, or **F9** to resume sailing. The simulation remains stopped while the pause menu is open.
-
-## Combat and fleet
-
-| Action | Control |
-| --- | --- |
-| Fire port / starboard broadsides | Hold A / D |
-| Fire bow / stern chasers, when fitted | W / S |
-| Escort order: fight / hold fire / gather / follow | F / H / G / V |
-| Park / recommission selected escorts | Port menu → Fleet Orders |
-| Change simulation speed | + / - |
-
-## Charts, jobs and records
-
-| Action | Control |
-| --- | --- |
-| Interact with jobs, wrecks and treasure | R |
-| View treasure charts | T |
-| Open world atlas | M |
-| Open Captain's Journal | J |
-| Open Admirals' & Captains' Ledger | N |
-| Open diplomacy ledger | I |
-| Open trade market while docked | Y |
-| Open shipyard while docked | B |
-| Speak with harbourmaster | Q |
-
-In Fleet Orders, hold **Shift** while clicking another ship in the Your Ships list to select a continuous range. Park Selected Escorts lays up every selected escort at the current port and removes them from active fleet simulation. Unpark Selected Escorts recommissions selected ships laid up at the current port. Ships parked elsewhere must be recommissioned at their own port.
+| Set sails / reduce sail | **Up / Down arrow** |
+| Steer | **Left / Right arrow** |
+| Simulation speed | Press **+** to increase and **−** to decrease through **1×, 2×, 4×, 8×, 16×**; or click a speed button in the HUD. Automatic combat slow-down can be enabled or disabled in Game Settings |
+| Deploy / stow oars | **O** |
+| Fire port / starboard cannons | Hold **A / D** |
+| Fire bow / stern chasers (when fitted, at sea) | **W / S** |
+| Dock at nearest available berth / leave port | **L** |
+| Reopen port services while docked | **E** |
+| Depart from port services screen | **L** or choose **Depart** |
+| Speak with harbour office | Choose **Harbourmaster** (or **Q** when the port screen is closed) |
+| Open shipyard / trading | Choose **Shipyard** / **Trade & Cargo** (or **B / Y** when the port screen is closed) |
+| Close port services screen | **Esc** |
+| Escort fleet: fight / hold fire / gather / follow | **F / H / G / V** |
+| Interact with jobs, treasure and wrecks | **R** |
+| View treasure charts | **T** |
+| Open world atlas | **M** |
+| Centre camera on ship | **C** |
+| Zoom sailing view in / out | Mouse wheel (up to 480%) |
+| Zoom in / out on world atlas | Mouse wheel or **+ / -** |
+| Pan world atlas | Drag inside the chart |
+| First-mate autopilot to a port | Double-click its harbour marker or map icon; any arrow key takes back control |
+| Reset world atlas view | **Home** |
+| Open captain's journal | **J** |
+| Open Admirals' & Captains' Ledger | **N** |
+| Open diplomacy ledger | **I** |
+| Show / hide Captain's Orders | **F1** |
+| Save voyage | **F5** |
+| Pause / resume | **P** |
+| Pause menu (alternative) | **Esc / F9** |
