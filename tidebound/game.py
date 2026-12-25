@@ -109,6 +109,8 @@ class Game(
         self.save_name_input = ""
         self.world_selection_worlds = []
         self.world_selection_action = "new"
+        self.pending_load_world_record = None
+        self.load_return_selection = 0
         self.menu_error = ""
         self.settings_return_mode = "main"
         self.guide_return_mode = "main"
@@ -555,8 +557,16 @@ class Game(
         """Place extra faction strongholds without obstructing existing port approaches."""
         anchor_offset = float(HARBOUR_GEOMETRY["HARBOUR_BERTH_ANCHOR_DISTANCE"]) / WORLD_SCALE
         anchor_clearance = 35.0
+        generation = WORLD_GENERATION["faction_ports"]
+        grouped_names = {
+            str(port_ref[0])
+            for group in MULTI_PORT_ISLAND_GROUPS
+            for port_ref in group.get("ports", [])
+            if isinstance(port_ref, (list, tuple)) and port_ref
+        }
+        skip_grouped = set(generation.get("skip_grouped_ports", [])) | grouped_names
         for index, (name, anchor_x, anchor_y, region, description, faction) in enumerate(FACTION_PORT_DATA):
-            if name == "Puerto Escondido":
+            if name in skip_grouped:
                 continue
             layout = SINGLE_PORT_LAYOUT.get(name, {})
             bearing = float(layout.get("bearing", ((100 + index) * 137.508) % 360.0))

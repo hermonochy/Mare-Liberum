@@ -25,7 +25,7 @@ mission "The Missing Colours"
                     goto locker
                 `"This is naval business. I should stay out of it."`
                     defer
-                `"I will not carry orders for the Crown."`
+                `"I will not carry orders for the Meridian Company."`
                     decline
             label locker
             `Harcourt looks towards the empty hooks. "The lock was not forced. The person who opened it had a key or knew where the spare was kept. That is why I want the clerk's account before I accuse a sentry."`

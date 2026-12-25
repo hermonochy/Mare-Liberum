@@ -19,7 +19,7 @@ mission "The Last Black Flag"
     on offer
         conversation
             `Captain Rake has taken the last black flag and joined Rook’s fleet. He claims the Free Captains’ council has betrayed the revolution by refusing to collect a toll and maintain a permanent navy. Bonny says he has the right to disagree, but not to sell the route to the Company. The breakaway ships are gathering off Stormhaven.`
-            `Rake’s crew includes captains who fought Vane and protected the outer ports. Some joined him because they fear the Crown will return; others believe a strong captain is the only answer to Rook. Bonny wants their ships stopped, but she hopes the crews will surrender and return to the ports.`
+            `Rake’s crew includes captains who fought Vane and protected the outer ports. Some joined him because they fear the Meridian Company will return; others believe a strong captain is the only answer to Rook. Bonny wants their ships stopped, but she hopes the crews will surrender and return to the ports.`
             choice
                 `Offer surrender to the breakaway crews and protect Stormhaven.`
                     set last_black_flag_method mercy
@@ -34,7 +34,7 @@ mission "The Last Black Flag"
                 `Not this time. I may return.`
                     defer
             label terms_again
-                `Rake’s crew includes captains who fought Vane and protected the outer ports. Some joined him because they fear the Crown will return; others believe a strong captain is the only answer to Rook. Bonny wants their ships stopped, but she hopes the crews will surrender and return to the ports.`
+                `Rake’s crew includes captains who fought Vane and protected the outer ports. Some joined him because they fear the Meridian Company will return; others believe a strong captain is the only answer to Rook. Bonny wants their ships stopped, but she hopes the crews will surrender and return to the ports.`
                 choice
                     `I will take the voyage.`
                         accept

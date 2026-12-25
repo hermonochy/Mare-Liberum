@@ -22,7 +22,7 @@ mission "A Convenient Forgery"
                 `"My crew did not sign on for this kind of trouble."`
                     close
             label details
-                `He taps the false stamp with a fingernail. "Men do not counterfeit a crown's seal for pocket money. Someone wants these instruments trusted by captains who do not know any better. Find out who placed the order."`
+                `He taps the false stamp with a fingernail. "Men do not counterfeit an old royal seal for pocket money. Someone wants these instruments trusted by captains who do not know any better. Find out who placed the order."`
                 choice
                     `"I will do what I can. We should get underway."`
                         accept

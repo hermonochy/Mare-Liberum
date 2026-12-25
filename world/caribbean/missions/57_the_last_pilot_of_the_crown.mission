@@ -1,6 +1,6 @@
 mission "The Last Pilot of the Crown"
-    name "The Last Pilot of the Crown"
-    description "Find retired pilot Tomas Vale, whose family once guided the lost expedition."
+    name "The Last Pilot of the Old Crown"
+    description "Find retired pilot Tomas Vale, whose family once guided the old Crown's lost expedition."
     source "Havana"
     destination "Crown's Fall"
     reward 1070
@@ -29,7 +29,7 @@ mission "The Last Pilot of the Crown"
                     `"I will not be persuaded. Farewell."`
                         close
     on accept
-        log "Accepted The Last Pilot of the Crown. Find retired pilot Tomas Vale, whose family once guided the lost expedition."
+        log "Accepted The Last Pilot of the Old Crown. Find retired pilot Tomas Vale, whose family once guided the lost expedition."
     on visit
         conversation
             `At Crown's Fall, Tomas lays the family charts beside the expedition's notes. The marks point toward a place removed from official maps. "We were told to keep our heading and ask no questions," he says. "Now I know why the questions mattered."`
@@ -37,4 +37,4 @@ mission "The Last Pilot of the Crown"
         conversation
             `Tomas closes the chart case. "I cannot change what my family did not know. But I can tell you what they saw. Take the truth to the people who live along that coast; they have waited long enough."`
             `The old pilot remembers a voice calling from the fog in the voice of his dead wife. He did not answer. Years later he learned that the voice had spoken his childhood name, which his wife had never known. He now believes it was repeating a name it had heard from someone else. The ship that answered returned with every lamp burning and no living crew aboard.`
-        log "Completed The Last Pilot of the Crown. Received 1070 gold. Find retired pilot Tomas Vale, whose family once guided the lost expedition."
+        log "Completed The Last Pilot of the Old Crown. Received 1070 gold. Find retired pilot Tomas Vale, whose family once guided the lost expedition."

@@ -12,7 +12,7 @@ mission "The Captains' Mutiny"
     on offer
         conversation
             `Captain Vega has discovered that one of the elected captains, Silas Crow, has been passing signal times to the Company. Crow claims he did it to prevent a massacre, but the fleet has already changed course twice to avoid ambushes. Bonny fears that if Crow is tried by his rivals, the anchorage will split into armed camps.`
-            `Vega wants a hearing, not a hanging. Crow’s crew says he was threatened with the arrest of his sister, who works in the Crown’s customs office. The threat is real, but he has also accepted money and given away the fleet’s movements. The mutiny began when his own gunner refused to obey an order to arrest him.`
+            `Vega wants a hearing, not a hanging. Crow’s crew says he was threatened with the arrest of his sister, who works in the Meridian Company’s customs office. The threat is real, but he has also accepted money and given away the fleet’s movements. The mutiny began when his own gunner refused to obey an order to arrest him.`
             choice
                 `Free Crow’s sister and bring him to a public hearing.`
                     set captains_mutiny_verdict mercy
@@ -27,7 +27,7 @@ mission "The Captains' Mutiny"
                 `Not this time. I may return.`
                     defer
             label terms_again
-                `Vega wants a hearing, not a hanging. Crow’s crew says he was threatened with the arrest of his sister, who works in the Crown’s customs office. The threat is real, but he has also accepted money and given away the fleet’s movements. The mutiny began when his own gunner refused to obey an order to arrest him.`
+                `Vega wants a hearing, not a hanging. Crow’s crew says he was threatened with the arrest of his sister, who works in the Meridian Company’s customs office. The threat is real, but he has also accepted money and given away the fleet’s movements. The mutiny began when his own gunner refused to obey an order to arrest him.`
                 choice
                     `I will take the voyage.`
                         accept

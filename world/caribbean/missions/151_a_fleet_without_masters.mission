@@ -43,6 +43,6 @@ mission "A Fleet Without Masters"
             `The council offers the dissenting crew a choice: serve under the agreed charter or return to their home port with their wages. The crew’s captain asks for one exception that would let him command for the whole campaign. Bonny refuses, saying the last battle must not undo the first promise.`
     on complete
         conversation
-            `The fleet accepts the charter and prepares to sail under rotating command. Bonny remains as a captain, not an admiral. The council gives you the next task: join the final negotiations and make sure the Crown, the ports and the surviving Company workers have a place at the table.`
-            `The Free path has chosen a fleet that can be governed rather than a ruler who cannot be challenged. The final compact will test whether that choice can stand beside the Crown’s reformed patrol and the Company’s remaining services.`
+            `The fleet accepts the charter and prepares to sail under rotating command. Bonny remains as a captain, not an admiral. The council gives you the next task: join the final negotiations and make sure the Meridian Company, the port councils and the Company’s remaining service crews have a place at the table.`
+            `The Free path has chosen a fleet that can be governed rather than a ruler who cannot be challenged. The final compact will test whether that choice can stand beside the Meridian Company’s reformed patrol and the Company’s remaining services.`
         log "Completed A Fleet Without Masters. Received 1180 gold. Bring the Free Fleet back under the ports’ charter and prepare the final defence without appointing a permanent admiral."

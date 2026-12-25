@@ -112,6 +112,26 @@ class SaveLoadMixin:
         files = list(self.save_directory().glob(f"*{SAVE_FILE_EXTENSION}"))
         return sorted(files, key=lambda path: path.stat().st_mtime, reverse=True)
 
+    def save_files_for_world(self, record):
+        root = PROJECT_ROOT / "saves"
+        directory = root / str(record["id"])
+        files = list(directory.glob(f"*{SAVE_FILE_EXTENSION}")) if directory.is_dir() else []
+        if record.get("is_default"):
+            known = {path.resolve() for path in files}
+            for path in root.glob(f"*{SAVE_FILE_EXTENSION}"):
+                try:
+                    data = json.loads(path.read_text(encoding="utf-8"))
+                    saved_world_id = str(data.get("world_id") or DEFAULT_WORLD_ID)
+                except (OSError, ValueError, TypeError, AttributeError, json.JSONDecodeError):
+                    saved_world_id = DEFAULT_WORLD_ID
+                if saved_world_id == record["id"] and path.resolve() not in known:
+                    files.append(path)
+        return sorted(files, key=lambda path: path.stat().st_mtime, reverse=True)
+
+    def load_menu_save_files(self):
+        record = getattr(self, "pending_load_world_record", None)
+        return self.save_files_for_world(record) if record is not None else self.save_files()
+
     def default_save_name(self):
         existing = {path.stem for path in self.save_files()}
         number = 1
@@ -123,6 +143,12 @@ class SaveLoadMixin:
     def clean_save_name(name):
         cleaned = re.sub(r"[^A-Za-z0-9 _-]", "", name).strip()
         return cleaned[:36] or "Unnamed Voyage"
+
+    @staticmethod
+    def migrate_saved_faction(faction):
+        value = str(faction or "")
+        aliases = FACTION_SETTINGS.get("FACTION_ALIASES", {})
+        return str(aliases.get(value, value))
 
     def save_game(self, slot_name, notify=True):
         if getattr(self, "player_sinking_active", False) or getattr(self, "player_lost", False):
@@ -384,7 +410,7 @@ class SaveLoadMixin:
         for port_name, faction in world.get("port_factions", {}).items():
             if port_name in self.ports_by_name:
                 port = self.ports_by_name[port_name]
-                port.faction = DERELICT_FACTION if is_derelict_name(port.name) else str(faction)
+                port.faction = DERELICT_FACTION if is_derelict_name(port.name) else self.migrate_saved_faction(faction)
                 port.refresh_service_profile()
         self.mission_result_timer = 0.0
         self.mission_result_open = False
@@ -492,6 +518,8 @@ class SaveLoadMixin:
         fleet_entries = []
         for entry in data["fleet"]:
             entry = dict(entry)
+            if entry.get("faction"):
+                entry["faction"] = self.migrate_saved_faction(entry["faction"])
             entry.setdefault("upgrades", {"cannons": 0, "hull": 0, "rigging": 0, "rudder": 0, "cargo": 0})
             entry["upgrades"] = dict(entry.get("upgrades", {}) or {})
             for upgrade_name in ("cannons", "hull", "rigging", "rudder", "cargo"):
@@ -533,6 +561,8 @@ class SaveLoadMixin:
         self.pirates = []
         for entry in data["pirate_ships"]:
             entry = dict(entry)
+            if entry.get("faction"):
+                entry["faction"] = self.migrate_saved_faction(entry["faction"])
             entry["quality"] = normalise_ship_quality(entry.get("quality"))
             if entry.get("cannon_type") not in CANNON_TYPES:
                 entry["cannon_type"] = "Standard Culverins"
@@ -547,6 +577,8 @@ class SaveLoadMixin:
         self.traffic_ships = []
         for entry in data["other_ships"]:
             entry = dict(entry)
+            if entry.get("faction"):
+                entry["faction"] = self.migrate_saved_faction(entry["faction"])
             entry["quality"] = normalise_ship_quality(entry.get("quality"))
             if entry.get("cannon_type") not in CANNON_TYPES:
                 entry["cannon_type"] = "Standard Culverins"
@@ -608,12 +640,17 @@ class SaveLoadMixin:
         self.commander_records = dict(world["commander_records"])
         self.commander_fleets = dict(world["commander_fleets"])
         saved_diplomacy = world["diplomacy"]
-        self.faction_relations = {
-            faction: self.clamp_relation(saved_diplomacy.get("faction_relations", {}).get(
-                faction, FACTION_SETTINGS["INITIAL_RELATIONS"].get(faction, 0)
-            ))
-            for faction in FACTION_NAMES
-        }
+        saved_relations = saved_diplomacy.get("faction_relations", {})
+        aliases = FACTION_SETTINGS.get("FACTION_ALIASES", {})
+        self.faction_relations = {}
+        for faction in FACTION_NAMES:
+            if faction in saved_relations:
+                value = saved_relations[faction]
+            else:
+                legacy_values = [saved_relations[old_name] for old_name, new_name in aliases.items()
+                                 if new_name == faction and old_name in saved_relations]
+                value = sum(float(item) for item in legacy_values) / len(legacy_values) if legacy_values else FACTION_SETTINGS["INITIAL_RELATIONS"].get(faction, 0)
+            self.faction_relations[faction] = self.clamp_relation(value)
         self.commander_relations = {
             str(name): self.clamp_relation(value)
             for name, value in saved_diplomacy["commander_relations"].items()
@@ -743,6 +780,7 @@ class SaveLoadMixin:
     def open_world_selection(self, action="new"):
         self.world_selection_worlds = world_data.discover_worlds()
         self.world_selection_action = action
+        self.pending_load_world_record = None
         self.menu_selection = 0
         self.menu_scroll = 0
         self.menu_mode = "world_select"
@@ -750,16 +788,18 @@ class SaveLoadMixin:
     def select_world_for_menu(self, record):
         action = getattr(self, "world_selection_action", "new")
         selected_world_id = record["id"]
+        if action == "load":
+            self.load_return_selection = self.menu_selection
+            self.pending_load_world_record = record
+            self.open_load_menu("world_select", world_record=record)
+            return
         if selected_world_id != world_data.ACTIVE_WORLD_ID:
             world_data.activate_world(selected_world_id)
         self.world_id = selected_world_id
         self.world_name = record["name"]
         if not self._initialise_selected_world():
             return
-        if action == "load":
-            self.open_load_menu("main")
-        else:
-            self.start_new_voyage()
+        self.start_new_voyage()
 
     def start_new_voyage(self):
         if not getattr(self, "_new_voyage_preinitialised", False):
@@ -811,7 +851,7 @@ class SaveLoadMixin:
         elif self.menu_mode == "game_over":
             options = ["Load Last Save", "Choose a Save", "Return to Main Menu", "Quit"]
         elif self.menu_mode == "load":
-            options = self.save_files()
+            options = self.load_menu_save_files()
         else:
             return False
         rects, start = self.menu_option_rects(len(options))
@@ -826,29 +866,50 @@ class SaveLoadMixin:
                 return True
         return True
 
-    def open_load_menu(self, return_mode="main"):
-        self.cannon_held[-1] = False
-        self.cannon_held[1] = False
+    def open_load_menu(self, return_mode="main", world_record=None):
+        cannon_held = getattr(self, "cannon_held", None)
+        if isinstance(cannon_held, dict):
+            cannon_held[-1] = False
+            cannon_held[1] = False
         self.load_return_mode = return_mode
+        self.pending_load_world_record = world_record
         self.menu_mode = "load"
         self.menu_selection = 0
         self.menu_scroll = 0
         self.load_scroll = 0
 
     def load_selected_save(self):
-        saves = self.save_files()
+        saves = self.load_menu_save_files()
         if not saves:
-            self.toast_message("No saved voyages yet. Start a voyage and press F5 to save.", 4.0)
+            self.toast_message("No saved voyages were found for that world.", 4.0)
             return
         index = max(0, min(self.menu_selection, len(saves) - 1))
+        selected_save = saves[index]
+        record = getattr(self, "pending_load_world_record", None)
         try:
-            self.load_game_file(saves[index])
+            if record is not None:
+                save_data = json.loads(selected_save.read_text(encoding="utf-8"))
+                if not isinstance(save_data, dict) or save_data.get("format") != SAVE_FORMAT_IDENTIFIER:
+                    raise ValueError("This file is not a Mare Liberum voyage save.")
+                saved_world_id = str(save_data.get("world_id") or DEFAULT_WORLD_ID)
+                if saved_world_id != record["id"]:
+                    raise ValueError("This voyage belongs to a different world.")
+                if record["id"] != world_data.ACTIVE_WORLD_ID:
+                    world_data.activate_world(record["id"])
+                self.world_id = record["id"]
+                self.world_name = record["name"]
+                if not self._initialise_selected_world():
+                    self.pending_load_world_record = None
+                    return
+            self.load_game_file(selected_save)
         except (OSError, ValueError, TypeError, KeyError, json.JSONDecodeError) as error:
             self.toast_message(f"Could not load that voyage: {error}", 6.0)
             return
         self.menu_mode = None
         self.save_dialog_open = False
-        self.add_journal(f"Loaded voyage '{saves[index].stem}' from {self.last_docked_port}.")
+        self._new_voyage_preinitialised = False
+        self.pending_load_world_record = None
+        self.add_journal(f"Loaded voyage '{selected_save.stem}' from {self.last_docked_port}.")
 
     def load_last_save(self):
         saves = self.save_files()
@@ -937,13 +998,25 @@ class SaveLoadMixin:
         elif self.menu_mode == "pause":
             options = ["Resume Sailing", "Save Voyage", "Load Voyage", "Captain's Guide", "Game Settings", "Main Menu", "Quit"]
         elif self.menu_mode == "load":
-            options = self.save_files()
+            options = self.load_menu_save_files()
             if key == pygame.K_ESCAPE:
                 self.menu_mode = self.load_return_mode or "main"
+                self.pending_load_world_record = None
+                if self.menu_mode == "world_select":
+                    worlds = getattr(self, "world_selection_worlds", [])
+                    self.menu_selection = max(0, min(getattr(self, "load_return_selection", 0), max(0, len(worlds) - 1)))
+                    self.menu_scroll = 0
+                    self.update_menu_scroll(len(worlds))
                 return
             if not options:
                 if key in (pygame.K_RETURN, pygame.K_KP_ENTER):
                     self.menu_mode = self.load_return_mode or "main"
+                    self.pending_load_world_record = None
+                    if self.menu_mode == "world_select":
+                        worlds = getattr(self, "world_selection_worlds", [])
+                        self.menu_selection = max(0, min(getattr(self, "load_return_selection", 0), max(0, len(worlds) - 1)))
+                        self.menu_scroll = 0
+                        self.update_menu_scroll(len(worlds))
                 return
             if key in (pygame.K_UP, pygame.K_w):
                 self.menu_selection = (self.menu_selection - 1) % len(options)
@@ -1157,7 +1230,7 @@ class SaveLoadMixin:
         self.screen.blit(foot, foot.get_rect(center=(panel.centerx, panel.bottom - 28)))
 
     def draw_load_menu(self):
-        saves = self.save_files()
+        saves = self.load_menu_save_files()
         labels = []
         for save in saves:
             try:
@@ -1170,7 +1243,10 @@ class SaveLoadMixin:
                 labels.append(f"{save.stem}   —   unreadable save")
         if not labels:
             labels = ["No saved voyages found"]
-        self.draw_menu_panel("LOAD A VOYAGE", "Choose a saved captain's log.", labels,
+        record = getattr(self, "pending_load_world_record", None)
+        world_name = record["name"] if record is not None else getattr(self, "world_name", "")
+        subtitle = f"{world_name}: choose a saved captain's log." if world_name else "Choose a saved captain's log."
+        self.draw_menu_panel("LOAD A VOYAGE", subtitle, labels,
                              selected=self.menu_selection, footer="Up / Down: choose    Enter: load    Esc: back")
 
     def draw_save_dialog(self):

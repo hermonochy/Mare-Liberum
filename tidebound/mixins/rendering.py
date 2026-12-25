@@ -2479,6 +2479,8 @@ class RenderingMixin:
                                      footer="Up / Down: choose    Enter: select    Esc: back")
             elif self.menu_mode == "main":
                 self.draw_main_menu()
+            elif self.menu_mode == "load":
+                self.draw_load_menu()
             elif self.menu_mode == "settings":
                 self.draw_settings_menu()
             elif self.menu_mode == "guide":

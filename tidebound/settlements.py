@@ -4,7 +4,7 @@ import random
 from .geometry import point_in_polygon, nearest_polygon_edge
 
 
-from .world_data import SETTLEMENT_PROFILES as FACTION_SETTLEMENT_PROFILES, FACTION_SETTINGS, SETTLEMENT_GENERATION
+from .world_data import SETTLEMENT_PROFILES as FACTION_SETTLEMENT_PROFILES, PORT_SETTLEMENT_PROFILES, FACTION_SETTINGS, SETTLEMENT_GENERATION
 
 
 GENERATION = SETTLEMENT_GENERATION
@@ -176,7 +176,7 @@ def build_port_settlements(ports, land_polygons, seed=None):
     for port_index, port in enumerate(ports):
         island_index = port_islands[port.name]
         polygon = land_polygons[island_index]
-        profile = FACTION_SETTLEMENT_PROFILES.get(port.faction, FACTION_SETTLEMENT_PROFILES[FACTION_SETTINGS["DEFAULT_FACTION"]])
+        profile = PORT_SETTLEMENT_PROFILES.get(port.name, FACTION_SETTLEMENT_PROFILES.get(port.faction, FACTION_SETTLEMENT_PROFILES[FACTION_SETTINGS["DEFAULT_FACTION"]]))
         rng = random.Random(seed + port_index * PORT_GENERATION["port_seed_stride"] + island_index * PORT_GENERATION["island_seed_stride"])
         centroid = _polygon_centroid(polygon)
         inward_x = centroid[0] - port.shore_x

@@ -11,7 +11,7 @@ mission "The Charter of Three Harbours"
     offer_expression "mission("No Captain's Chains") == 'done' and flag('campaign_side') == 'free'"
     on offer
         conversation
-            `Bonny has asked the councils of Gallows Key, Crown’s Fall and Black Flag Anchorage to meet aboard a neutral sloop. The agreement would give each harbour a vote, require a common rescue signal, and forbid any captain from selling prisoners or claiming a permanent toll. Some captains say the rules will make the fleet too weak to fight the Crown.`
+            `Bonny has asked the councils of Gallows Key, Crown’s Fall and Black Flag Anchorage to meet aboard a neutral sloop. The agreement would give each harbour a vote, require a common rescue signal, and forbid any captain from selling prisoners or claiming a permanent toll. Some captains say the rules will make the fleet too weak to resist the Meridian Company.`
             `The three ports need protection from Company raids, but they also fear Bonny’s growing influence. Bonny is willing to give up command after the crisis if the ports agree to maintain a shared watch. She asks you to carry the charter and witness the vote, not to decide it for them.`
             choice
                 `Protect the harbour councils’ right to reject any permanent admiral.`

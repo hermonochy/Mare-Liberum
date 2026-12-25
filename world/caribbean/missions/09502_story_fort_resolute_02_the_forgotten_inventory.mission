@@ -27,7 +27,7 @@ mission "The Forgotten Inventory"
     on visit
         conversation
             `Back at Fort Resolute the quartermaster leads you through a succession of locked storerooms. He identifies each by the number of complaints he once submitted about its roof.`
-            `Behind the final door stand several sealed crates. "Remarkable. The Crown has finally managed to find its own property."`
+            `Behind the final door stand several sealed crates. "Remarkable. The old Crown has finally managed to find its own property."`
     on complete
         conversation
             set_flag "fort_resolute_step_2_complete" true

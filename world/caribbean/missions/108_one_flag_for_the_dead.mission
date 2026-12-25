@@ -11,8 +11,8 @@ mission "One Flag for the Dead"
     offer_expression "mission('The Price of the Crown') == 'done'"
     on offer
         conversation
-            `Inez has gathered the names of sailors killed in the Gallows Tide, the false-beacon wrecks and the battles at Lantern Passage. The list includes Crown marines, Free Captains, Company workers and ordinary merchants. Rook’s remaining officers have offered to exchange their prisoners for safe passage, but the families want the names read before another bargain is made.`
-            `The memorial is not a pardon. Inez wants every death recorded, including those caused by the Crown’s orders and the Free Captains’ raids. She says a peace that hides the dead will leave every family ready to fight again. The prisoners should be held under the same law, no matter which flag they served.`
+            `Inez has gathered the names of sailors killed in the Gallows Tide, the false-beacon wrecks and the battles at Lantern Passage. The list includes Company marines, Free Captains, Company workers and ordinary merchants. Rook’s remaining officers have offered to exchange their prisoners for safe passage, but the families want the names read before another bargain is made.`
+            `The memorial is not a pardon. Inez wants every death recorded, including those caused by the Company’s orders and the Free Captains’ raids. She says a peace that hides the dead will leave every family ready to fight again. The prisoners should be held under the same law, no matter which flag they served.`
             choice
                 `Hold the memorial before negotiating the prisoners’ release.`
                     set one_flag_for_dead mercy
@@ -20,14 +20,14 @@ mission "One Flag for the Dead"
                     accept
                 `Secure the prisoners first, then give the families a full hearing.`
                     set one_flag_for_dead hard
-                    adjust_relation "British Crown" 3
+                    adjust_relation "Meridian Company" 3
                     accept
                 `Tell me more before I commit.`
                     goto terms_again
                 `Not this time. I may return.`
                     defer
             label terms_again
-                `The memorial is not a pardon. Inez wants every death recorded, including those caused by the Crown’s orders and the Free Captains’ raids. She says a peace that hides the dead will leave every family ready to fight again. The prisoners should be held under the same law, no matter which flag they served.`
+                `The memorial is not a pardon. Inez wants every death recorded, including those caused by the Company’s orders and the Free Captains’ raids. She says a peace that hides the dead will leave every family ready to fight again. The prisoners should be held under the same law, no matter which flag they served.`
                 choice
                     `I will take the voyage.`
                         accept

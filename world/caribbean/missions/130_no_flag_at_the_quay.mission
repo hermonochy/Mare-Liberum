@@ -15,7 +15,7 @@ mission "No Flag at the Quay"
     offer_expression "mission("A Powder Keg's Price") == 'done' and flag('campaign_side') == 'free'"
     on offer
         conversation
-            `A crew calling itself the Black Pennants has occupied Port de Lune’s quay and is collecting a passage fee from every ship. Its captain claims to act in the Free Captains’ name, but Bonny has denied giving the order. The harbour council has asked for help and refuses to raise either a Crown or Company flag. Inez wants the crew removed without punishing the families living beside the docks.`
+            `A crew calling itself the Black Pennants has occupied Port de Lune’s quay and is collecting a passage fee from every ship. Its captain claims to act in the Free Captains’ name, but Bonny has denied giving the order. The harbour council has asked for help and refuses to raise either the Company flag or the Free Captains’ flag. Inez wants the crew removed without punishing the families living beside the docks.`
             `The Black Pennants include sailors who lost their homes in the Company raids and believe the new council is too weak to protect them. Their captain says a toll is the only way to pay for guns. Inez agrees that the harbour needs defence, but says no free port can charge a ship simply for passing through its water.`
             choice
                 `Offer the crew a public hearing and keep Port de Lune neutral.`

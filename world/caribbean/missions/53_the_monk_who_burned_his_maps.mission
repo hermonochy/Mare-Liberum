@@ -22,7 +22,7 @@ mission "The Monk Who Burned His Maps"
                 `"I have no wish to become a pawn in someone else's quarrel."`
                     close
             label details
-                `He places one finger on the western edge of the surviving map. "This passage does not appear in the Crown's atlases. If the collector takes the chart, it will disappear into a private archive—and so will the only lead we have."`
+                `He places one finger on the western edge of the surviving map. "This passage does not appear in the old Crown's atlases. If the collector takes the chart, it will disappear into a private archive—and so will the only lead we have."`
                 choice
                     `"All right. I will follow the evidence."`
                         accept

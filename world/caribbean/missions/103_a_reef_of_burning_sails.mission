@@ -18,7 +18,7 @@ mission "A Reef of Burning Sails"
     on offer
         conversation
             `The restored signal chain has detected seven fire ships moving through the outer reef. They are unmanned and loaded with lamp oil, powder and tar. The fishing fleet has taken shelter at Blackwater Reach, where the narrow channel offers no room to turn. Morant asks you to intercept the fire ships and tow the damaged ones clear before the wind changes.`
-            `The ships are not all under Rook’s direct command. Some were prepared by Company workers who believed the fleet would be used against the Crown; others were loaded by mercenaries who knew exactly what they were doing. Morant says a fire ship that can be safely boarded should not be destroyed beside a fishing harbour.`
+            `The ships are not all under Rook’s direct command. Some were prepared by Company workers who believed the fleet would be used against the Meridian Company patrol; others were loaded by mercenaries who knew exactly what they were doing. Morant says a fire ship that can be safely boarded should not be destroyed beside a fishing harbour.`
             choice
                 `Tow the burning ships clear of the fishing harbour before attacking the gunboat.`
                     set burning_sails_tactic mercy
@@ -33,7 +33,7 @@ mission "A Reef of Burning Sails"
                 `Not this time. I may return.`
                     defer
             label terms_again
-                `The ships are not all under Rook’s direct command. Some were prepared by Company workers who believed the fleet would be used against the Crown; others were loaded by mercenaries who knew exactly what they were doing. Morant says a fire ship that can be safely boarded should not be destroyed beside a fishing harbour.`
+                `The ships are not all under Rook’s direct command. Some were prepared by Company workers who believed the fleet would be used against the Meridian Company patrol; others were loaded by mercenaries who knew exactly what they were doing. Morant says a fire ship that can be safely boarded should not be destroyed beside a fishing harbour.`
                 choice
                     `I will take the voyage.`
                         accept
@@ -49,6 +49,6 @@ mission "A Reef of Burning Sails"
             `A Company gunboat appears behind the fire ships and begins firing at the towing craft. Its captain signals that he has orders to leave no witnesses. Morant asks you to take the gunboat out of the fight while he and the fishermen tow the fire ships into open water.`
     on complete
         conversation
-            `The fire ships are pulled clear and the gunboat is disabled. The fishing fleet survives, though several boats are damaged. One captured crew member says the fire ships were meant to make the ports blame the Crown patrol for failing to protect them.`
+            `The fire ships are pulled clear and the gunboat is disabled. The fishing fleet survives, though several boats are damaged. One captured crew member says the fire ships were meant to make the ports blame the Meridian Company patrol for failing to protect them.`
             `Rook is trying to turn every rescue into an accusation. The next danger is inside the allied fleet itself: a mutiny has broken out among crews who have not been paid and fear they are being sent to die for a charter they never signed.`
         log "Completed A Reef of Burning Sails. Received 1820 gold. Stop a squadron of fire ships before it reaches the fishing fleet sheltering behind Blackwater Reach."

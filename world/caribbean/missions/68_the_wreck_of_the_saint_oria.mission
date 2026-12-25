@@ -52,7 +52,7 @@ mission "The Wreck of the Saint Oria"
     on complete
         conversation
             `The logbook is found beneath the captain's bunk, wrapped in oilskin and bound with a strip of pale material that flexes when Marda touches it. The last entry is dated three hundred years ago, though the ink is still wet.`
-            `The captain writes that the ship passed through a wall of blue water and emerged beneath a sky full of stars. He describes tall figures waiting on the shore, their throats shining with blue light. They raised no weapons. The Crown's marines fired first.`
+            `The captain writes that the ship passed through a wall of blue water and emerged beneath a sky full of stars. He describes tall figures waiting on the shore, their throats shining with blue light. They raised no weapons. The old Crown's marines fired first.`
             `Marda closes the book. "There is your answer, captain. Not to where the ship went. To what we did when we found it."`
         action
             set_flag "saint_oria_logbook_recovered" true

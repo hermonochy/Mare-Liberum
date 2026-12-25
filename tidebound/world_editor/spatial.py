@@ -415,6 +415,8 @@ def build_features(objects):
         if not isinstance(row, list) or len(row) < 6:
             continue
         name, x, y, region, description, faction = row[:6]
+        if str(name) in grouped_ports:
+            continue
         path = _path("FACTION_PORT_DATA", index)
         color = faction_colours.get(faction)
         _append(features, "faction_port", name, path, (float(x), float(y)), layer="ports",

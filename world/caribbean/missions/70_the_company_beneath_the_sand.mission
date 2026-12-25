@@ -1,6 +1,6 @@
 mission "The Company Beneath the Sand"
     name "The Company Beneath the Sand"
-    description "Free the mapmaker and uncover who has been financing the Crown's hidden war."
+    description "Free the mapmaker and uncover how the Meridian Company inherited and concealed an old colonial war."
     source "Redoubt"
     destination "Sugarhook"
     reward 1915
@@ -22,21 +22,21 @@ mission "The Company Beneath the Sand"
                 `"I will not make enemies of every counting house in the islands."`
                     close
             label details
-                `Ardent's reply is written in a cramped hand. "The money comes through a respectable Company, but the orders bear the Admiralty's private seal. They are not searching for a kingdom. They are trying to destroy the evidence that the Crown fired first."`
+                `Ardent's reply is written in a cramped hand. "The money comes through a respectable Company, but the orders bear the Admiralty's private seal. They are not searching for a kingdom. They are trying to destroy the evidence that the old Crown administration fired first."`
                 choice
                     `"Then we shall have the evidence in daylight."`
                         accept
                     `"I cannot take this on."`
                         close
     on accept
-        log "Accepted The Company Beneath the Sand. Free the mapmaker and uncover who has been financing the Crown's hidden war."
+        log "Accepted The Company Beneath the Sand. Free the mapmaker and uncover how the Meridian Company inherited and concealed an old colonial war."
     on visit
         conversation
             `At Sugarhook, Ardent is free and has recovered the account book. It records payments to false pilots, wreckers, hired warships and the men who burned the old signal stations.`
-            `He turns to the final page. "The Company did not begin this. It inherited the work from the Crown. Three hundred years ago, the Admiralty sent a fleet to seize a living bell from the Aruun. The marines fired on their envoys. The first dead were theirs."`
+            `He turns to the final page. "The Company did not begin this. It inherited the work from the old Crown. Three hundred years ago, the Admiralty sent a fleet to seize a living bell from the Aruun. The marines fired on their envoys. The first dead were theirs."`
     on complete
         conversation
-            `Ardent places the account book in your hands. "The Company kept the passage closed because it feared the Aruun would return for what was stolen. But the Crown made the theft, the Crown fired the first shot, and the Crown called the answering ships monsters. Every generation since has been made to pay for that lie."`
+            `Ardent places the account book in your hands. "The Company kept the passage closed because it feared the Aruun would return for what was stolen. But the old Crown administration made the theft, fired the first shot, and called the answering ships monsters. Every generation since has been made to pay for that lie."`
             `A final payment is dated only six months ago. Its recipient is Admiral Vale. The order beside it reads: prevent the opening of the passage, by force if required.`
         action
             set_flag "crown_first_shot_exposed" true

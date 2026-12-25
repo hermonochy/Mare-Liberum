@@ -20,8 +20,8 @@
       ],
       [
         "Lantern Bay",
-        926.6572995273002,
-        10746.67670021043,
+        1556.8803287796386,
+        11407.8943046719,
         "Windward Reach",
         "A lantern tower watches a busy anchorage used by pilots, smugglers, and coastal traders."
       ],
@@ -79,14 +79,14 @@
         16355.847652640852,
         2670.0,
         "Spanish Main",
-        "A prosperous colonial harbour where silver buyers, customs men, and private agents cross paths."
+        "A Meridian-administered colonial harbour where silver buyers, customs officers, and mainland agents still meet beneath the old stone arcades."
       ],
       [
         "Crown's Fall",
         20515.847652640852,
         5400.0,
         "Spanish Main",
-        "A former royal outpost whose old fort now overlooks a growing community of independent traders."
+        "A former outpost of the old colonial Crown whose fort now overlooks a growing community of independent traders."
       ],
       [
         "Sugarhook",
@@ -100,14 +100,14 @@
         17395.847652640852,
         7155.0,
         "Spanish Main",
-        "A French-speaking port of chandlers, map sellers, and ship brokers who ask few questions."
+        "A French-speaking harbour under Meridian Company administration, known for its chandlers, map sellers, and ship brokers who ask few questions."
       ],
       [
         "Santa Isabela",
         24025.847652640852,
         7545.0,
         "Spanish Main",
-        "A grand stone harbour guarding the old silver road and the approaches to the mainland."
+        "A grand stone harbour administered by the Meridian Company, guarding the old silver road and the approaches to the mainland."
       ],
       [
         "Mermaid's Rest",
@@ -163,7 +163,7 @@
         18305.847652640852,
         4035.0,
         "The Far Shoals",
-        "A quiet Spanish mission port built around a ruined monastery and an archive of forbidden charts."
+        "A Spanish-founded mission harbour now administered by the Meridian Company, built around a ruined monastery and an archive of forbidden charts."
       ],
       [
         "Gallows Key",
@@ -181,15 +181,15 @@
       ],
       [
         "Port Folly",
-        21685.847652640852,
-        13460.0,
+        21281.91134557064,
+        13867.82031002281,
         "Outer Antilles",
         "Founded by an extraordinarily wealthy merchant on an island with no fresh water, poor soil and a dangerously shallow harbour, Port Folly survived less than three years. Its magnificent governor's residence remains a monument to the remarkable things wealth can accomplish when accompanied by an absence of common sense."
       ],
       [
         "Blackwater Haven",
-        8295.847652640852,
-        11120.0,
+        21277.633501103133,
+        21837.834267969203,
         "Leeward Expanse",
         "Once a notorious refuge for pirates, smugglers and fugitives, Blackwater Haven was abandoned after a brutal naval bombardment. Shattered defensive batteries still overlook the harbour, their rusting cannons pointing towards an empty horizon. Rumours persist that pirates concealed their wealth before the attack, though countless treasure hunters have departed poorer than they arrived."
       ],
@@ -212,7 +212,7 @@
         26235.847652640852,
         5790.0,
         "Outer Antilles",
-        "Built at enormous expense to defend a strategically important passage, Fort Resolute was considered practically impregnable. The passage proved far less important than anticipated, and its garrison spent most of its existence defending itself against boredom. Eventually abandoned by the Crown, its imposing walls remain a testament to military engineering, imperial ambition and the occasional absurdity of both."
+        "Built at enormous expense to defend a strategically important passage, Fort Resolute was considered practically impregnable. The passage proved far less important than anticipated, and its garrison spent most of its existence defending itself against boredom. Eventually abandoned by the old Crown administration, its imposing walls remain a testament to military engineering, imperial ambition and the occasional absurdity of both."
       ],
       [
         "Widow's Harbour",
@@ -244,8 +244,8 @@
       ],
       [
         "Forgotten Grace",
-        14925.847652640852,
-        14240.0,
+        2886.199807903552,
+        18706.509807130522,
         "The Far Shoals",
         "Forgotten Grace was home to a religious community devoted to caring for injured sailors, escaped prisoners and those with nowhere else to turn. When a fleet threatened the island, the inhabitants surrendered their provisions to secure safe passage for their patients. They departed aboard overcrowded vessels and never returned. Above the old infirmary are carved the words: “The worth of a soul is not measured in gold.”"
       ],
@@ -261,7 +261,7 @@
         4785.847652640852,
         16400.0,
         "Outer Antilles",
-        "A British colonial outpost guarding the southern approaches, with a modest fort and a loyal harbour watch."
+        "A former British colonial outpost now administered by the Meridian Company, guarding the southern approaches with a modest fort and harbour watch."
       ],
       [
         "Belle Rive",
@@ -275,7 +275,7 @@
         31193.7275961437,
         6207.87994350285,
         "Spanish Main",
-        "A Spanish colonial port on the far eastern route, established to protect shipping beyond the old silver road."
+        "A Spanish-founded colonial port now administered by the Meridian Company, established to protect shipping beyond the old silver road."
       ],
       [
         "Freehaven",
@@ -286,8 +286,8 @@
       ],
       [
         "Rookery Cove",
-        32385.847652640852,
-        10000.0,
+        32042.114493421752,
+        10101.557524314734,
         "Outer Antilles",
         "A pirate anchorage hidden behind broken reefs, where stolen cargo is exchanged for repairs and silence."
       ],
@@ -317,33 +317,33 @@
         13185.847652640852,
         1400.0,
         "Windward Reach",
-        "A small British watch settlement established to extend patrol coverage along the northern passage."
+        "A Meridian Company watch settlement at the northern passage, where a compact signal station extends the Company patrol's coverage."
       ]
     ],
     "REGIONAL_PORT_FACTIONS": {
-      "Isla Verde": "British Crown",
+      "Isla Verde": "Meridian Company",
       "Saint Brigid": "Independent",
-      "Lantern Bay": "British Crown",
+      "Lantern Bay": "Meridian Company",
       "Port Azure": "Merchant League",
       "Pelican's Rest": "Independent",
       "Blackwater Reach": "Merchant League",
-      "San Telmo": "Spanish Crown",
+      "San Telmo": "Meridian Company",
       "Mariner's Rest": "Merchant League",
-      "Puerto Cielo": "Spanish Crown",
-      "Cormorant Quay": "British Crown",
-      "Nueva Esperanza": "Spanish Crown",
-      "Crown's Fall": "British Crown",
+      "Puerto Cielo": "Meridian Company",
+      "Cormorant Quay": "Meridian Company",
+      "Nueva Esperanza": "Meridian Company",
+      "Crown's Fall": "Meridian Company",
       "Sugarhook": "Merchant League",
-      "Port de Lune": "French Crown",
-      "Santa Isabela": "Spanish Crown",
+      "Port de Lune": "Meridian Company",
+      "Santa Isabela": "Meridian Company",
       "Mermaid's Rest": "Merchant League",
-      "Stormhaven": "British Crown",
-      "Redoubt": "British Crown",
+      "Stormhaven": "Meridian Company",
+      "Redoubt": "Meridian Company",
       "Saint's Refuge": "Independent",
-      "Last Light": "British Crown",
+      "Last Light": "Meridian Company",
       "Wreckers' Moon": "Independent",
       "Bellweather Cay": "Independent",
-      "San Aurelio": "Spanish Crown",
+      "San Aurelio": "Meridian Company",
       "Gallows Key": "Independent",
       "Saint Edmund's Rest": "Derelict",
       "Port Folly": "Derelict",
@@ -357,15 +357,15 @@
       "Last Lantern": "Derelict",
       "Forgotten Grace": "Derelict",
       "Gannet's Reach": "Independent",
-      "Crownward Cay": "British Crown",
-      "Belle Rive": "French Crown",
-      "San Gabriel del Este": "Spanish Crown",
+      "Crownward Cay": "Meridian Company",
+      "Belle Rive": "Meridian Company",
+      "San Gabriel del Este": "Meridian Company",
       "Freehaven": "Independent",
       "Rookery Cove": "Pirate Brotherhood",
       "Red Knife Anchorage": "Pirate Brotherhood",
       "The Broken Mast": "Pirate Brotherhood",
       "Black Gull Haven": "Pirate Brotherhood",
-      "Northwatch": "British Crown"
+      "Northwatch": "Meridian Company"
     },
     "MULTI_PORT_ISLAND_GROUPS": [
       {
@@ -474,8 +474,8 @@
       {
         "name": "The Outer Antilles",
         "center": [
-          23245.847652640852,
-          10925.0
+          23735.23202466822,
+          11616.352525562475
         ],
         "radius": [
           1500,
@@ -527,24 +527,24 @@
         4200.847652640852,
         11380.0,
         "Leeward Expanse",
-        "A remote Royal Navy station with a signal tower, a powder store, and officers who take the Crown's business seriously.",
-        "British Crown"
+        "A remote Meridian Company naval station with a signal tower, a powder store, and officers tasked with keeping the convoy routes open.",
+        "Meridian Company"
       ],
       [
         "Puerto Escondido",
         26755.847652640852,
         14630.0,
         "Spanish Main",
-        "A Spanish Crown harbour on the far southern route, watched by customs cutters and guarded by an old stone battery.",
-        "Spanish Crown"
+        "A Meridian Company harbour on the far southern route, watched by customs cutters and guarded by an old stone battery.",
+        "Meridian Company"
       ],
       [
         "La Compagnie",
         4850.847652640852,
         6700.0,
         "The Far Shoals",
-        "A French charter-company port where brokers trade in sugar, maps, private contracts, and information from every flag.",
-        "French Crown"
+        "A Meridian Company charter port where brokers trade in sugar, maps, private contracts, and information from every flag.",
+        "Meridian Company"
       ],
       [
         "St Anne's Exchange",
@@ -593,8 +593,8 @@
         3255.0
       ],
       [
-        17785.847652640852,
-        14240.0
+        17665.44356111031,
+        15043.988611187826
       ],
       [
         26755.847652640852,
@@ -756,8 +756,8 @@
           1400.0125717793326
         ],
         [
-          3632.9169055465377,
-          1428.7092824063923
+          3624.0341403703737,
+          1342.102321938796
         ],
         [
           3718.6950261769634,
@@ -788,8 +788,8 @@
           1516.524978144257
         ],
         [
-          3441.2233833545574,
-          1587.741638461142
+          3310.9798389590565,
+          1534.1119437100535
         ]
       ],
       [
@@ -950,8 +950,8 @@
           4969.381776905717
         ],
         [
-          5187.171496941221,
-          5134.330941625152
+          5176.0680404710165,
+          5074.372276686047
         ],
         [
           5305.847652640852,
@@ -980,32 +980,32 @@
       ],
       [
         [
-          7060.847652640852,
-          5400.0
+          7156.337378284612,
+          5466.620738821228
         ],
         [
-          7229.847652640852,
-          5289.5
+          7325.337378284612,
+          5356.120738821228
         ],
         [
-          7437.847652640852,
-          5348.0
+          7533.337378284612,
+          5414.620738821228
         ],
         [
-          7567.847652640852,
-          5530.0
+          7663.337378284612,
+          5596.620738821228
         ],
         [
-          7273.890213514716,
-          5500.391290779158
+          7369.379939158476,
+          5567.012029600386
         ],
         [
-          7137.667844425179,
-          5515.889476358149
+          7277.571395949757,
+          5671.337866941015
         ],
         [
-          7086.847652640852,
-          5673.0
+          7182.337378284612,
+          5739.620738821228
         ]
       ]
     ],
@@ -1039,9 +1039,9 @@
         5764.452965280847,
         2310.2344868641717,
         -90.0,
-        "A fortified Spanish harbour with high stone walls, merchant galleons, and watchful soldiers.",
+        "A fortified harbour administered by the Meridian Company, with high stone walls, merchant galleons, and watchful company soldiers.",
         "Old Caribbean",
-        "Spanish Crown"
+        "Meridian Company"
       ]
     ],
     "STARTING_TREASURE_DATA": [
@@ -1235,8 +1235,8 @@
         7610.0
       ],
       [
-        6930.847652640852,
-        12485.0
+        16869.219430062672,
+        14128.941196265265
       ],
       [
         12065.847652640852,
@@ -1263,16 +1263,16 @@
         14890.0
       ],
       [
-        9595.847652640852,
-        14435.0
+        17951.416542749423,
+        15875.146833091883
       ],
       [
         5110.847652640852,
         8195.0
       ],
       [
-        13885.847652640852,
-        14370.0
+        15190.131576950482,
+        14947.417362324575
       ],
       [
         18305.847652640852,
@@ -1532,7 +1532,7 @@
         "blue_lantern",
         "The Blue Lantern",
         15897.203995521222,
-        2887.7280343151347,
+        2587.7280343151347,
         84,
         "merchant schooner",
         "A merchant schooner whose lantern was seen long after the ship disappeared",
@@ -2020,21 +2020,6 @@
       ]
     ],
     "FACTION_COLOURS": {
-      "British Crown": [
-        62,
-        104,
-        160
-      ],
-      "Spanish Crown": [
-        183,
-        61,
-        48
-      ],
-      "French Crown": [
-        72,
-        118,
-        177
-      ],
       "Merchant League": [
         205,
         169,
@@ -2054,6 +2039,11 @@
         104,
         105,
         101
+      ],
+      "Meridian Company": [
+        42,
+        91,
+        111
       ]
     },
     "STARTING_SHIP_POSITION": [
@@ -2099,9 +2089,7 @@
       "Havana": "The merchants complain that no convoy dares leave harbour. The governor promises safety, but the harbour guns have been loaded for days."
     },
     "FACTION_NAMES": [
-      "British Crown",
-      "Spanish Crown",
-      "French Crown",
+      "Meridian Company",
       "Merchant League",
       "Pirate Brotherhood",
       "Independent",
@@ -2215,22 +2203,16 @@
       }
     ],
     "FACTION_PRODUCES": {
-      "British Crown": [
+      "Meridian Company": [
         "canvas",
         "gunpowder",
         "rum",
-        "tools"
-      ],
-      "Spanish Crown": [
+        "tools",
         "cocoa",
         "silver",
         "sugar",
-        "tobacco"
-      ],
-      "French Crown": [
-        "canvas",
+        "tobacco",
         "coffee",
-        "rum",
         "spices"
       ],
       "Merchant League": [
@@ -2255,26 +2237,18 @@
       "Derelict": []
     },
     "FACTION_WANTS": {
-      "British Crown": [
+      "Meridian Company": [
         "cocoa",
         "coffee",
         "fish",
         "spices",
-        "sugar"
-      ],
-      "Spanish Crown": [
+        "sugar",
         "canvas",
-        "coffee",
         "gunpowder",
         "rope",
-        "tools"
-      ],
-      "French Crown": [
-        "fish",
+        "tools",
         "silver",
-        "sugar",
-        "tobacco",
-        "tools"
+        "tobacco"
       ],
       "Merchant League": [
         "canvas",
@@ -2383,8 +2357,8 @@
     },
     "INITIAL_PIRATE_DATA": [],
     "WORLD_SETTINGS": {
-      "MAP_DESIGN_WIDTH": 35200,
-      "MAP_DESIGN_HEIGHT": 23800,
+      "MAP_DESIGN_WIDTH": 34800,
+      "MAP_DESIGN_HEIGHT": 23100,
       "WORLD_SCALE": 3.2,
       "SEA_COLOUR": [
         22,
@@ -2535,17 +2509,13 @@
         "Deck Appearance": 66.0
       },
       "SHIPYARD_TIER_5_FACTIONS": [
-        "British Crown",
-        "Spanish Crown",
-        "French Crown"
+        "Meridian Company"
       ],
       "OUTFITTER_OPPORTUNITIES": {
         "Weapons": {
           "default": 0.58,
           "favoured": [
-            "British Crown",
-            "Spanish Crown",
-            "French Crown",
+            "Meridian Company",
             "Pirate Brotherhood"
           ],
           "favoured_chance": 0.92
@@ -2553,22 +2523,19 @@
         "Flags & Colours": {
           "default": 0.3,
           "favoured": [
-            "British Crown",
-            "Spanish Crown",
-            "French Crown",
+            "Meridian Company",
             "Merchant League"
           ],
           "favoured_chance": 0.82
         },
         "Deck Appearance": {
-          "default": 0.7
+          "default": 0.7,
+          "favoured": []
         }
       },
       "OUTFITTER_FLAGS_FACTIONS": [
         "Pirate Brotherhood",
-        "British Crown",
-        "Spanish Crown",
-        "French Crown",
+        "Meridian Company",
         "Merchant League"
       ],
       "PORT_FACILITY_KEYS": [
@@ -2642,7 +2609,7 @@
         ]
       },
       "Havana": {
-        "faction": "Spanish Crown",
+        "faction": "Meridian Company",
         "prosperity": 74.0,
         "cannon_count": 15,
         "services": {
@@ -2673,7 +2640,7 @@
         ]
       },
       "Isla Verde": {
-        "faction": "British Crown",
+        "faction": "Meridian Company",
         "prosperity": 58.8,
         "cannon_count": 10,
         "services": {
@@ -2723,7 +2690,7 @@
         "shipyards": []
       },
       "Lantern Bay": {
-        "faction": "British Crown",
+        "faction": "Meridian Company",
         "prosperity": 69.8,
         "cannon_count": 13,
         "services": {
@@ -2836,7 +2803,7 @@
         ]
       },
       "San Telmo": {
-        "faction": "Spanish Crown",
+        "faction": "Meridian Company",
         "prosperity": 59.3,
         "cannon_count": 9,
         "services": {
@@ -2893,7 +2860,7 @@
         ]
       },
       "Puerto Cielo": {
-        "faction": "Spanish Crown",
+        "faction": "Meridian Company",
         "prosperity": 82.3,
         "cannon_count": 15,
         "services": {
@@ -2923,7 +2890,7 @@
         ]
       },
       "Cormorant Quay": {
-        "faction": "British Crown",
+        "faction": "Meridian Company",
         "prosperity": 85.7,
         "cannon_count": 14,
         "services": {
@@ -2954,7 +2921,7 @@
         ]
       },
       "Nueva Esperanza": {
-        "faction": "Spanish Crown",
+        "faction": "Meridian Company",
         "prosperity": 37.0,
         "cannon_count": 6,
         "services": {
@@ -2977,7 +2944,7 @@
         "shipyards": []
       },
       "Crown's Fall": {
-        "faction": "British Crown",
+        "faction": "Meridian Company",
         "prosperity": 70.1,
         "cannon_count": 15,
         "services": {
@@ -3034,7 +3001,7 @@
         ]
       },
       "Port de Lune": {
-        "faction": "French Crown",
+        "faction": "Meridian Company",
         "prosperity": 54.1,
         "cannon_count": 11,
         "services": {
@@ -3062,7 +3029,7 @@
         ]
       },
       "Santa Isabela": {
-        "faction": "Spanish Crown",
+        "faction": "Meridian Company",
         "prosperity": 76.8,
         "cannon_count": 13,
         "services": {
@@ -3120,7 +3087,7 @@
         ]
       },
       "Stormhaven": {
-        "faction": "British Crown",
+        "faction": "Meridian Company",
         "prosperity": 44.2,
         "cannon_count": 11,
         "services": {
@@ -3143,7 +3110,7 @@
         "shipyards": []
       },
       "Redoubt": {
-        "faction": "British Crown",
+        "faction": "Meridian Company",
         "prosperity": 59.8,
         "cannon_count": 9,
         "services": {
@@ -3202,7 +3169,7 @@
         ]
       },
       "Last Light": {
-        "faction": "British Crown",
+        "faction": "Meridian Company",
         "prosperity": 58.7,
         "cannon_count": 10,
         "services": {
@@ -3282,7 +3249,7 @@
         ]
       },
       "San Aurelio": {
-        "faction": "Spanish Crown",
+        "faction": "Meridian Company",
         "prosperity": 54.9,
         "cannon_count": 10,
         "services": {
@@ -3565,7 +3532,7 @@
         ]
       },
       "King's Sounding": {
-        "faction": "British Crown",
+        "faction": "Meridian Company",
         "prosperity": 74.7,
         "cannon_count": 15,
         "services": {
@@ -3596,7 +3563,7 @@
         ]
       },
       "Puerto Escondido": {
-        "faction": "Spanish Crown",
+        "faction": "Meridian Company",
         "prosperity": 51.1,
         "cannon_count": 10,
         "services": {
@@ -3619,7 +3586,7 @@
         "shipyards": []
       },
       "La Compagnie": {
-        "faction": "French Crown",
+        "faction": "Meridian Company",
         "prosperity": 74.5,
         "cannon_count": 12,
         "services": {
@@ -3736,7 +3703,7 @@
         ]
       },
       "Crownward Cay": {
-        "faction": "British Crown",
+        "faction": "Meridian Company",
         "prosperity": 42,
         "cannon_count": 4,
         "services": {
@@ -3764,7 +3731,7 @@
         ]
       },
       "Belle Rive": {
-        "faction": "French Crown",
+        "faction": "Meridian Company",
         "prosperity": 42,
         "cannon_count": 4,
         "services": {
@@ -3792,7 +3759,7 @@
         ]
       },
       "San Gabriel del Este": {
-        "faction": "Spanish Crown",
+        "faction": "Meridian Company",
         "prosperity": 42,
         "cannon_count": 4,
         "services": {
@@ -3966,7 +3933,7 @@
         ]
       },
       "Northwatch": {
-        "faction": "British Crown",
+        "faction": "Meridian Company",
         "prosperity": 42,
         "cannon_count": 4,
         "services": {
@@ -3995,141 +3962,6 @@
       }
     },
     "SETTLEMENT_PROFILES": {
-      "British Crown": {
-        "style": "Crown Colonial",
-        "scale": 1.16,
-        "buildings": [
-          31,
-          39
-        ],
-        "layout": "terraced",
-        "facades": [
-          [
-            193,
-            181,
-            151
-          ],
-          [
-            177,
-            165,
-            139
-          ],
-          [
-            211,
-            197,
-            164
-          ]
-        ],
-        "roofs": [
-          [
-            126,
-            57,
-            43
-          ],
-          [
-            91,
-            75,
-            65
-          ],
-          [
-            147,
-            68,
-            48
-          ]
-        ],
-        "special": "fort",
-        "walled": true
-      },
-      "Spanish Crown": {
-        "style": "Spanish Colonial",
-        "scale": 1.22,
-        "buildings": [
-          35,
-          45
-        ],
-        "layout": "plaza",
-        "facades": [
-          [
-            211,
-            187,
-            143
-          ],
-          [
-            196,
-            166,
-            119
-          ],
-          [
-            229,
-            211,
-            171
-          ]
-        ],
-        "roofs": [
-          [
-            157,
-            66,
-            43
-          ],
-          [
-            181,
-            81,
-            48
-          ],
-          [
-            121,
-            57,
-            44
-          ]
-        ],
-        "special": "church",
-        "walled": true
-      },
-      "French Crown": {
-        "style": "French Colonial",
-        "scale": 1.1,
-        "buildings": [
-          28,
-          37
-        ],
-        "layout": "quarter",
-        "facades": [
-          [
-            202,
-            192,
-            171
-          ],
-          [
-            185,
-            180,
-            163
-          ],
-          [
-            218,
-            208,
-            185
-          ]
-        ],
-        "roofs": [
-          [
-            72,
-            91,
-            116
-          ],
-          [
-            82,
-            95,
-            112
-          ],
-          [
-            125,
-            92,
-            73
-          ]
-        ],
-        "special": "market",
-        "walled": false
-      },
       "Merchant League": {
         "style": "Merchant Quarter",
         "scale": 1.28,
@@ -4309,6 +4141,51 @@
         ],
         "special": "market",
         "walled": false
+      },
+      "Meridian Company": {
+        "style": "Meridian Company",
+        "scale": 1.17,
+        "buildings": [
+          32,
+          41
+        ],
+        "layout": "company_quarter",
+        "facades": [
+          [
+            190,
+            181,
+            157
+          ],
+          [
+            174,
+            171,
+            154
+          ],
+          [
+            207,
+            196,
+            168
+          ]
+        ],
+        "roofs": [
+          [
+            91,
+            74,
+            64
+          ],
+          [
+            117,
+            69,
+            52
+          ],
+          [
+            74,
+            88,
+            99
+          ]
+        ],
+        "special": "fort",
+        "walled": true
       }
     },
     "PORT_CATALOGUE_DATA": {
@@ -5090,14 +4967,10 @@
       "DEFAULT_FACTION": "Independent",
       "PIRATE_FACTION": "Pirate Brotherhood",
       "NAVAL_FACTIONS": [
-        "British Crown",
-        "Spanish Crown",
-        "French Crown"
+        "Meridian Company"
       ],
       "TRADE_FACTIONS": [
-        "British Crown",
-        "Spanish Crown",
-        "French Crown",
+        "Meridian Company",
         "Merchant League"
       ],
       "CIVILIAN_FACTIONS": [
@@ -5105,42 +4978,30 @@
         "Independent"
       ],
       "CONTRABAND_RESTRICTED_FACTIONS": [
-        "British Crown",
-        "Spanish Crown",
-        "French Crown"
+        "Meridian Company"
       ],
       "INITIAL_RELATIONS": {
-        "British Crown": 5,
-        "Spanish Crown": 0,
-        "French Crown": 0,
+        "Meridian Company": 2,
         "Merchant League": 8,
         "Pirate Brotherhood": -5,
         "Independent": 12,
         "Derelict": 0
       },
       "NPC_ROLE_FACTIONS": {
-        "naval patrol": "British Crown",
+        "naval patrol": "Meridian Company",
         "merchant": "Merchant League",
         "fishing": "Independent",
         "mail packet": "Independent",
         "whaler": "Merchant League"
       },
       "NPC_ROLE_DISPLAY_NAMES": {
-        "naval patrol": "Royal Navy",
+        "naval patrol": "Meridian Company Fleet",
         "merchant": "Merchant Fleet",
         "pirate": "Pirate Brotherhood"
       },
       "PIRATE_SINK_RELATION_GAINS": [
         [
-          "British Crown",
-          2
-        ],
-        [
-          "Spanish Crown",
-          2
-        ],
-        [
-          "French Crown",
+          "Meridian Company",
           2
         ],
         [
@@ -5157,21 +5018,18 @@
         "naval": 0.3,
         "default": 0.18
       },
-      "DERELICT_FACTION": "Derelict"
+      "DERELICT_FACTION": "Derelict",
+      "FACTION_ALIASES": {
+        "British Crown": "Meridian Company",
+        "Spanish Crown": "Meridian Company",
+        "French Crown": "Meridian Company"
+      }
     },
     "TRAFFIC_FACTION_WEIGHTS": {
       "naval patrol": [
         [
-          "British Crown",
-          48
-        ],
-        [
-          "Spanish Crown",
-          32
-        ],
-        [
-          "French Crown",
-          20
+          "Meridian Company",
+          100
         ]
       ],
       "merchant": [
@@ -5184,16 +5042,8 @@
           20
         ],
         [
-          "British Crown",
-          8
-        ],
-        [
-          "Spanish Crown",
-          8
-        ],
-        [
-          "French Crown",
-          6
+          "Meridian Company",
+          22
         ]
       ],
       "fishing": [
@@ -5208,24 +5058,16 @@
       ],
       "mail packet": [
         [
-          "British Crown",
-          30
-        ],
-        [
-          "Spanish Crown",
-          20
-        ],
-        [
-          "French Crown",
-          20
-        ],
-        [
           "Merchant League",
           20
         ],
         [
           "Independent",
           10
+        ],
+        [
+          "Meridian Company",
+          70
         ]
       ],
       "whaler": [
@@ -5241,57 +5083,6 @@
     },
     "FACTION_VISUALS": {
       "HARBOUR_WOOD": {
-        "British Crown": [
-          [
-            48,
-            32,
-            21
-          ],
-          [
-            111,
-            69,
-            38
-          ],
-          [
-            176,
-            128,
-            74
-          ]
-        ],
-        "Spanish Crown": [
-          [
-            50,
-            32,
-            19
-          ],
-          [
-            121,
-            73,
-            38
-          ],
-          [
-            190,
-            137,
-            75
-          ]
-        ],
-        "French Crown": [
-          [
-            48,
-            34,
-            24
-          ],
-          [
-            116,
-            78,
-            48
-          ],
-          [
-            179,
-            135,
-            83
-          ]
-        ],
         "Merchant League": [
           [
             47,
@@ -5359,6 +5150,23 @@
             120,
             103
           ]
+        ],
+        "Meridian Company": [
+          [
+            44,
+            34,
+            25
+          ],
+          [
+            112,
+            74,
+            45
+          ],
+          [
+            179,
+            132,
+            76
+          ]
         ]
       },
       "FLAG_PALETTES": {
@@ -5413,45 +5221,6 @@
             206
           ],
           "stripe"
-        ],
-        "British Crown": [
-          [
-            45,
-            74,
-            120
-          ],
-          [
-            238,
-            226,
-            197
-          ],
-          "cross"
-        ],
-        "Spanish Crown": [
-          [
-            176,
-            48,
-            39
-          ],
-          [
-            241,
-            202,
-            94
-          ],
-          "stripe"
-        ],
-        "French Crown": [
-          [
-            63,
-            98,
-            157
-          ],
-          [
-            239,
-            231,
-            216
-          ],
-          "diamond"
         ],
         "Merchant League": [
           [
@@ -5556,6 +5325,19 @@
             165
           ],
           "stripe"
+        ],
+        "Meridian Company": [
+          [
+            34,
+            73,
+            94
+          ],
+          [
+            225,
+            190,
+            119
+          ],
+          "diamond"
         ]
       },
       "SHIP_PALETTES": {
@@ -5642,57 +5424,6 @@
             224,
             224,
             209
-          ]
-        ],
-        "British Crown": [
-          [
-            39,
-            60,
-            86
-          ],
-          [
-            206,
-            194,
-            151
-          ],
-          [
-            224,
-            224,
-            209
-          ]
-        ],
-        "Spanish Crown": [
-          [
-            111,
-            42,
-            37
-          ],
-          [
-            215,
-            174,
-            87
-          ],
-          [
-            231,
-            217,
-            182
-          ]
-        ],
-        "French Crown": [
-          [
-            55,
-            76,
-            105
-          ],
-          [
-            198,
-            195,
-            175
-          ],
-          [
-            224,
-            224,
-            214
           ]
         ],
         "Pirate Brotherhood": [
@@ -5795,6 +5526,23 @@
             154,
             146,
             126
+          ]
+        ],
+        "Meridian Company": [
+          [
+            38,
+            74,
+            91
+          ],
+          [
+            205,
+            172,
+            105
+          ],
+          [
+            225,
+            224,
+            208
           ]
         ]
       }
@@ -5929,9 +5677,7 @@
         "naval": [
           "naval patrol",
           "navy",
-          "British Crown",
-          "Spanish Crown",
-          "French Crown"
+          "Meridian Company"
         ],
         "merchant": [
           "merchant",
@@ -6482,7 +6228,7 @@
       },
       "cormorant_special": {
         "name": "Cormorant Admiralty Yard",
-        "description": "Exceptional heavy warships commissioned by the Crown.",
+        "description": "Exceptional heavy warships commissioned by the Meridian Company Admiralty.",
         "ship_classes": [
           "Dreadnought",
           "Leviathan"
@@ -6522,6 +6268,953 @@
         "ship_classes": [
           "Privateer Snow"
         ]
+      }
+    },
+    "PORT_SETTLEMENT_PROFILES": {
+      "Isla Verde": {
+        "style": "British Colonial Heritage",
+        "scale": 1.16,
+        "buildings": [
+          31,
+          39
+        ],
+        "layout": "terraced",
+        "facades": [
+          [
+            193,
+            181,
+            151
+          ],
+          [
+            177,
+            165,
+            139
+          ],
+          [
+            211,
+            197,
+            164
+          ]
+        ],
+        "roofs": [
+          [
+            126,
+            57,
+            43
+          ],
+          [
+            91,
+            75,
+            65
+          ],
+          [
+            147,
+            68,
+            48
+          ]
+        ],
+        "special": "fort",
+        "walled": true
+      },
+      "Lantern Bay": {
+        "style": "British Colonial Heritage",
+        "scale": 1.16,
+        "buildings": [
+          31,
+          39
+        ],
+        "layout": "terraced",
+        "facades": [
+          [
+            193,
+            181,
+            151
+          ],
+          [
+            177,
+            165,
+            139
+          ],
+          [
+            211,
+            197,
+            164
+          ]
+        ],
+        "roofs": [
+          [
+            126,
+            57,
+            43
+          ],
+          [
+            91,
+            75,
+            65
+          ],
+          [
+            147,
+            68,
+            48
+          ]
+        ],
+        "special": "fort",
+        "walled": true
+      },
+      "San Telmo": {
+        "style": "Spanish Colonial Heritage",
+        "scale": 1.22,
+        "buildings": [
+          35,
+          45
+        ],
+        "layout": "plaza",
+        "facades": [
+          [
+            211,
+            187,
+            143
+          ],
+          [
+            196,
+            166,
+            119
+          ],
+          [
+            229,
+            211,
+            171
+          ]
+        ],
+        "roofs": [
+          [
+            157,
+            66,
+            43
+          ],
+          [
+            181,
+            81,
+            48
+          ],
+          [
+            121,
+            57,
+            44
+          ]
+        ],
+        "special": "church",
+        "walled": true
+      },
+      "Puerto Cielo": {
+        "style": "Spanish Colonial Heritage",
+        "scale": 1.22,
+        "buildings": [
+          35,
+          45
+        ],
+        "layout": "plaza",
+        "facades": [
+          [
+            211,
+            187,
+            143
+          ],
+          [
+            196,
+            166,
+            119
+          ],
+          [
+            229,
+            211,
+            171
+          ]
+        ],
+        "roofs": [
+          [
+            157,
+            66,
+            43
+          ],
+          [
+            181,
+            81,
+            48
+          ],
+          [
+            121,
+            57,
+            44
+          ]
+        ],
+        "special": "church",
+        "walled": true
+      },
+      "Cormorant Quay": {
+        "style": "British Colonial Heritage",
+        "scale": 1.16,
+        "buildings": [
+          31,
+          39
+        ],
+        "layout": "terraced",
+        "facades": [
+          [
+            193,
+            181,
+            151
+          ],
+          [
+            177,
+            165,
+            139
+          ],
+          [
+            211,
+            197,
+            164
+          ]
+        ],
+        "roofs": [
+          [
+            126,
+            57,
+            43
+          ],
+          [
+            91,
+            75,
+            65
+          ],
+          [
+            147,
+            68,
+            48
+          ]
+        ],
+        "special": "fort",
+        "walled": true
+      },
+      "Nueva Esperanza": {
+        "style": "Spanish Colonial Heritage",
+        "scale": 1.22,
+        "buildings": [
+          35,
+          45
+        ],
+        "layout": "plaza",
+        "facades": [
+          [
+            211,
+            187,
+            143
+          ],
+          [
+            196,
+            166,
+            119
+          ],
+          [
+            229,
+            211,
+            171
+          ]
+        ],
+        "roofs": [
+          [
+            157,
+            66,
+            43
+          ],
+          [
+            181,
+            81,
+            48
+          ],
+          [
+            121,
+            57,
+            44
+          ]
+        ],
+        "special": "church",
+        "walled": true
+      },
+      "Crown's Fall": {
+        "style": "British Colonial Heritage",
+        "scale": 1.16,
+        "buildings": [
+          31,
+          39
+        ],
+        "layout": "terraced",
+        "facades": [
+          [
+            193,
+            181,
+            151
+          ],
+          [
+            177,
+            165,
+            139
+          ],
+          [
+            211,
+            197,
+            164
+          ]
+        ],
+        "roofs": [
+          [
+            126,
+            57,
+            43
+          ],
+          [
+            91,
+            75,
+            65
+          ],
+          [
+            147,
+            68,
+            48
+          ]
+        ],
+        "special": "fort",
+        "walled": true
+      },
+      "Port de Lune": {
+        "style": "French Colonial Heritage",
+        "scale": 1.1,
+        "buildings": [
+          28,
+          37
+        ],
+        "layout": "quarter",
+        "facades": [
+          [
+            202,
+            192,
+            171
+          ],
+          [
+            185,
+            180,
+            163
+          ],
+          [
+            218,
+            208,
+            185
+          ]
+        ],
+        "roofs": [
+          [
+            72,
+            91,
+            116
+          ],
+          [
+            82,
+            95,
+            112
+          ],
+          [
+            125,
+            92,
+            73
+          ]
+        ],
+        "special": "market",
+        "walled": false
+      },
+      "Santa Isabela": {
+        "style": "Spanish Colonial Heritage",
+        "scale": 1.22,
+        "buildings": [
+          35,
+          45
+        ],
+        "layout": "plaza",
+        "facades": [
+          [
+            211,
+            187,
+            143
+          ],
+          [
+            196,
+            166,
+            119
+          ],
+          [
+            229,
+            211,
+            171
+          ]
+        ],
+        "roofs": [
+          [
+            157,
+            66,
+            43
+          ],
+          [
+            181,
+            81,
+            48
+          ],
+          [
+            121,
+            57,
+            44
+          ]
+        ],
+        "special": "church",
+        "walled": true
+      },
+      "Stormhaven": {
+        "style": "British Colonial Heritage",
+        "scale": 1.16,
+        "buildings": [
+          31,
+          39
+        ],
+        "layout": "terraced",
+        "facades": [
+          [
+            193,
+            181,
+            151
+          ],
+          [
+            177,
+            165,
+            139
+          ],
+          [
+            211,
+            197,
+            164
+          ]
+        ],
+        "roofs": [
+          [
+            126,
+            57,
+            43
+          ],
+          [
+            91,
+            75,
+            65
+          ],
+          [
+            147,
+            68,
+            48
+          ]
+        ],
+        "special": "fort",
+        "walled": true
+      },
+      "Redoubt": {
+        "style": "British Colonial Heritage",
+        "scale": 1.16,
+        "buildings": [
+          31,
+          39
+        ],
+        "layout": "terraced",
+        "facades": [
+          [
+            193,
+            181,
+            151
+          ],
+          [
+            177,
+            165,
+            139
+          ],
+          [
+            211,
+            197,
+            164
+          ]
+        ],
+        "roofs": [
+          [
+            126,
+            57,
+            43
+          ],
+          [
+            91,
+            75,
+            65
+          ],
+          [
+            147,
+            68,
+            48
+          ]
+        ],
+        "special": "fort",
+        "walled": true
+      },
+      "Last Light": {
+        "style": "British Colonial Heritage",
+        "scale": 1.16,
+        "buildings": [
+          31,
+          39
+        ],
+        "layout": "terraced",
+        "facades": [
+          [
+            193,
+            181,
+            151
+          ],
+          [
+            177,
+            165,
+            139
+          ],
+          [
+            211,
+            197,
+            164
+          ]
+        ],
+        "roofs": [
+          [
+            126,
+            57,
+            43
+          ],
+          [
+            91,
+            75,
+            65
+          ],
+          [
+            147,
+            68,
+            48
+          ]
+        ],
+        "special": "fort",
+        "walled": true
+      },
+      "San Aurelio": {
+        "style": "Spanish Colonial Heritage",
+        "scale": 1.22,
+        "buildings": [
+          35,
+          45
+        ],
+        "layout": "plaza",
+        "facades": [
+          [
+            211,
+            187,
+            143
+          ],
+          [
+            196,
+            166,
+            119
+          ],
+          [
+            229,
+            211,
+            171
+          ]
+        ],
+        "roofs": [
+          [
+            157,
+            66,
+            43
+          ],
+          [
+            181,
+            81,
+            48
+          ],
+          [
+            121,
+            57,
+            44
+          ]
+        ],
+        "special": "church",
+        "walled": true
+      },
+      "Crownward Cay": {
+        "style": "British Colonial Heritage",
+        "scale": 1.16,
+        "buildings": [
+          31,
+          39
+        ],
+        "layout": "terraced",
+        "facades": [
+          [
+            193,
+            181,
+            151
+          ],
+          [
+            177,
+            165,
+            139
+          ],
+          [
+            211,
+            197,
+            164
+          ]
+        ],
+        "roofs": [
+          [
+            126,
+            57,
+            43
+          ],
+          [
+            91,
+            75,
+            65
+          ],
+          [
+            147,
+            68,
+            48
+          ]
+        ],
+        "special": "fort",
+        "walled": true
+      },
+      "Belle Rive": {
+        "style": "French Colonial Heritage",
+        "scale": 1.1,
+        "buildings": [
+          28,
+          37
+        ],
+        "layout": "quarter",
+        "facades": [
+          [
+            202,
+            192,
+            171
+          ],
+          [
+            185,
+            180,
+            163
+          ],
+          [
+            218,
+            208,
+            185
+          ]
+        ],
+        "roofs": [
+          [
+            72,
+            91,
+            116
+          ],
+          [
+            82,
+            95,
+            112
+          ],
+          [
+            125,
+            92,
+            73
+          ]
+        ],
+        "special": "market",
+        "walled": false
+      },
+      "San Gabriel del Este": {
+        "style": "Spanish Colonial Heritage",
+        "scale": 1.22,
+        "buildings": [
+          35,
+          45
+        ],
+        "layout": "plaza",
+        "facades": [
+          [
+            211,
+            187,
+            143
+          ],
+          [
+            196,
+            166,
+            119
+          ],
+          [
+            229,
+            211,
+            171
+          ]
+        ],
+        "roofs": [
+          [
+            157,
+            66,
+            43
+          ],
+          [
+            181,
+            81,
+            48
+          ],
+          [
+            121,
+            57,
+            44
+          ]
+        ],
+        "special": "church",
+        "walled": true
+      },
+      "Northwatch": {
+        "style": "British Colonial Heritage",
+        "scale": 1.16,
+        "buildings": [
+          31,
+          39
+        ],
+        "layout": "terraced",
+        "facades": [
+          [
+            193,
+            181,
+            151
+          ],
+          [
+            177,
+            165,
+            139
+          ],
+          [
+            211,
+            197,
+            164
+          ]
+        ],
+        "roofs": [
+          [
+            126,
+            57,
+            43
+          ],
+          [
+            91,
+            75,
+            65
+          ],
+          [
+            147,
+            68,
+            48
+          ]
+        ],
+        "special": "fort",
+        "walled": true
+      },
+      "King's Sounding": {
+        "style": "British Colonial Heritage",
+        "scale": 1.16,
+        "buildings": [
+          31,
+          39
+        ],
+        "layout": "terraced",
+        "facades": [
+          [
+            193,
+            181,
+            151
+          ],
+          [
+            177,
+            165,
+            139
+          ],
+          [
+            211,
+            197,
+            164
+          ]
+        ],
+        "roofs": [
+          [
+            126,
+            57,
+            43
+          ],
+          [
+            91,
+            75,
+            65
+          ],
+          [
+            147,
+            68,
+            48
+          ]
+        ],
+        "special": "fort",
+        "walled": true
+      },
+      "Puerto Escondido": {
+        "style": "Spanish Colonial Heritage",
+        "scale": 1.22,
+        "buildings": [
+          35,
+          45
+        ],
+        "layout": "plaza",
+        "facades": [
+          [
+            211,
+            187,
+            143
+          ],
+          [
+            196,
+            166,
+            119
+          ],
+          [
+            229,
+            211,
+            171
+          ]
+        ],
+        "roofs": [
+          [
+            157,
+            66,
+            43
+          ],
+          [
+            181,
+            81,
+            48
+          ],
+          [
+            121,
+            57,
+            44
+          ]
+        ],
+        "special": "church",
+        "walled": true
+      },
+      "La Compagnie": {
+        "style": "French Colonial Heritage",
+        "scale": 1.1,
+        "buildings": [
+          28,
+          37
+        ],
+        "layout": "quarter",
+        "facades": [
+          [
+            202,
+            192,
+            171
+          ],
+          [
+            185,
+            180,
+            163
+          ],
+          [
+            218,
+            208,
+            185
+          ]
+        ],
+        "roofs": [
+          [
+            72,
+            91,
+            116
+          ],
+          [
+            82,
+            95,
+            112
+          ],
+          [
+            125,
+            92,
+            73
+          ]
+        ],
+        "special": "market",
+        "walled": false
+      },
+      "Havana": {
+        "style": "Spanish Colonial Heritage",
+        "scale": 1.22,
+        "buildings": [
+          35,
+          45
+        ],
+        "layout": "plaza",
+        "facades": [
+          [
+            211,
+            187,
+            143
+          ],
+          [
+            196,
+            166,
+            119
+          ],
+          [
+            229,
+            211,
+            171
+          ]
+        ],
+        "roofs": [
+          [
+            157,
+            66,
+            43
+          ],
+          [
+            181,
+            81,
+            48
+          ],
+          [
+            121,
+            57,
+            44
+          ]
+        ],
+        "special": "church",
+        "walled": true
       }
     }
   }

@@ -19,7 +19,7 @@ mission "The Black Armada's Wake"
     offer_expression "mission("A Captain's Two Oaths") == 'done'"
     on offer
         conversation
-            `Rook has gathered every ship still loyal to him: hired frigates, converted merchants, former privateers and captains who fear losing their wages. The fleet is spread across the outer islands, but the restored signal chain has exposed its movements. Bonny asks you to lead the first strike while the Crown patrol blocks the eastern channel.`
+            `Rook has gathered every ship still loyal to him: hired frigates, converted merchants, former privateers and captains who fear losing their wages. The fleet is spread across the outer islands, but the restored signal chain has exposed its movements. Bonny asks you to lead the first strike while the Meridian Company patrol blocks the eastern channel.`
             `The armada is dangerous because it is desperate. Some crews will fight to the end; others are only waiting for a chance to surrender. Bonny and Danforth agree that the allied fleet must offer quarter when a ship strikes its colours, but Rook’s officers may use a false surrender to buy time.`
             choice
                 `Open a rescue corridor for the burning frigate before engaging the flagship.`

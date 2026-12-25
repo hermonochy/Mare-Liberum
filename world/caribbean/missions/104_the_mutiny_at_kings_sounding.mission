@@ -20,7 +20,7 @@ mission "The Mutiny at King's Sounding"
                     accept
                 `Secure the harbour entrance first, then negotiate the crew’s return.`
                     set kings_sound_mutiny hard
-                    adjust_relation "British Crown" 3
+                    adjust_relation "Meridian Company" 3
                     accept
                 `Tell me more before I commit.`
                     goto terms_again

@@ -35,5 +35,5 @@ mission "A Name Scratched in Brass"
             `At Nueva Esperanza, Celia matches the token's seal to a private entry in the register. "The expedition's name was removed from the public copy," she says. "But someone forgot to remove the mark from the margin."`
     on complete
         conversation
-            `Celia closes the register and locks it away. "There is a name here, though not yet a face. That is enough to keep the inquiry alive. I will preserve the record where no single crown can quietly claim it."`
+            `Celia closes the register and locks it away. "There is a name here, though not yet a face. That is enough to keep the inquiry alive. I will preserve the record where no single power can quietly claim it."`
         log "Completed A Name Scratched in Brass. Received 1135 gold. Deliver the recovered token to an archivist who recognises the expedition's private seal."

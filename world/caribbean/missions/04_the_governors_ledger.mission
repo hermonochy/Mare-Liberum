@@ -58,5 +58,5 @@ mission "The Governor's Ledger"
     on complete
         conversation
             `Nell watches you hide the page beneath your coat. "There. Now the governor cannot pretend the ink is a sailor's invention. Marta at Tortuga will know what to do with it."`
-            `She gives you a small purse. "And captain? Do not trust any ship flying clean colours. Some of the dirtiest work is done under a royal flag."`
+            `She gives you a small purse. "And captain? Do not trust any ship flying clean colours. Some of the dirtiest work is done under the Company pennant."`
         log "Found the ledger evidence in Port Royal. The governor has been secretly supplying Captain Vane."

@@ -27,7 +27,7 @@ mission "The Signalman of Port Azure"
                     goto signal
                 `"I cannot take a passenger on this route."`
                     defer
-                `"The Crown can settle its own quarrels."`
+                `"The Meridian Company can settle its own internal quarrels."`
                     decline
             label signal
             `Morant unfolds a narrow strip of cloth. The signal is three colours: blue above white, then red. He explains that it means a patrol is to hold position and wait for a second order. The false entry says it was a command to close the channel.`

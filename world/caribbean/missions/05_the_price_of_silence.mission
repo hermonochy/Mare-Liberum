@@ -16,7 +16,7 @@ mission "The Price of Silence"
             choice
                 `"I'll take it straight to Marta."`
                     goto accept_job
-                `"Should I show it to the Spanish commander?"`
+                `"Should I show it to the Meridian Company commander?"`
                     goto question
                 `"I won't carry treason papers."`
                     goto decline_job

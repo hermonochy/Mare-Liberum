@@ -1,6 +1,6 @@
 mission "The King's Unwritten Order"
-    name "The King's Unwritten Order"
-    description "Recover the missing page from an old monastery register before the governor's agents arrive."
+    name "The Old Crown's Unwritten Order"
+    description "Recover the missing page of an old Crown expedition's orders before the governor's agents arrive."
     source "Mariner's Rest"
     destination "San Aurelio"
     reward 1460
@@ -29,11 +29,11 @@ mission "The King's Unwritten Order"
                     `"Not for me. Let another captain take the work."`
                         close
     on accept
-        log "Accepted The King's Unwritten Order. Recover the missing page from an old monastery register before the governor's agents arrive."
+        log "Accepted The Old Crown's Unwritten Order. Recover the missing page from an old monastery register before the governor's agents arrive."
     on visit
         conversation
             `At San Aurelio, Mateo compares the recovered page with the monastery's surviving entries. "The expedition was given a sealed order," he says. "The register names the authority behind it, but not the destination."`
     on complete
         conversation
             `Mateo returns the page to the register and closes the cover. "A record should not be kept in a drawer where a governor's man can take it away. I will keep it with the rest of the history, where it belongs."`
-        log "Completed The King's Unwritten Order. Received 1460 gold. Recover the missing page from an old monastery register before the governor's agents arrive."
+        log "Completed The Old Crown's Unwritten Order. Received 1460 gold. Recover the missing page from an old monastery register before the governor's agents arrive."

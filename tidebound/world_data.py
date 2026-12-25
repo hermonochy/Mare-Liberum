@@ -29,7 +29,7 @@ REQUIRED_OBJECTS = {
     "TRADE_GOODS_RULES", "TRAFFIC_ROLE_SELECTION", "SETTLEMENT_GENERATION", "REEF_GENERATION",
     "WORLD_LAYOUT_TRANSFORM", "SINGLE_PORT_LAYOUT",
 }
-OPTIONAL_WORLD_OBJECTS = ("ISLAND_NAMES", "SCATTERED_CAY_NAMES", "SCATTERED_CAY_OUTLINES", "REEF_OUTLINES")
+OPTIONAL_WORLD_OBJECTS = ("ISLAND_NAMES", "SCATTERED_CAY_NAMES", "SCATTERED_CAY_OUTLINES", "REEF_OUTLINES", "PORT_SETTLEMENT_PROFILES")
 for _optional_key in OPTIONAL_WORLD_OBJECTS:
     globals()[_optional_key] = {}
 WORLD_BINDINGS = tuple(sorted(REQUIRED_OBJECTS))
@@ -88,7 +88,7 @@ def _bind_world(record):
     global MISSION_DIR, WORLD_OBJECTS, WORLD_SETTINGS, MAP_DESIGN_WIDTH, MAP_DESIGN_HEIGHT
     global WORLD_SCALE, SEA_COLOUR, FACTION_COLOURS, SHIP_LIVERIES, STARTING_SHIP_POSITION
     global STARTING_WIND, STARTING_JOURNAL, FACTION_NAMES, FACTION_PRODUCES, FACTION_WANTS
-    global INITIAL_PIRATE_DATA, SETTLEMENT_PROFILES, SHIPYARD_DEFINITIONS
+    global INITIAL_PIRATE_DATA, SETTLEMENT_PROFILES, PORT_SETTLEMENT_PROFILES, SHIPYARD_DEFINITIONS
 
     objects = load_world_data(record["world_file"])
     ACTIVE_WORLD_ID = record["id"]
@@ -140,14 +140,21 @@ def _bind_world(record):
     FACTION_PRODUCES = {faction: set(goods) for faction, goods in WORLD_OBJECTS["FACTION_PRODUCES"].items()}
     FACTION_WANTS = {faction: set(goods) for faction, goods in WORLD_OBJECTS["FACTION_WANTS"].items()}
     INITIAL_PIRATE_DATA = [(tuple(args), kwargs) for args, kwargs in WORLD_OBJECTS["INITIAL_PIRATE_DATA"]]
-    SETTLEMENT_PROFILES = {
-        faction: {
+    def normalise_settlement_profile(profile):
+        return {
             **profile,
             "buildings": tuple(profile["buildings"]),
             "facades": [tuple(colour) for colour in profile["facades"]],
             "roofs": [tuple(colour) for colour in profile["roofs"]],
         }
+
+    SETTLEMENT_PROFILES = {
+        faction: normalise_settlement_profile(profile)
         for faction, profile in WORLD_OBJECTS["SETTLEMENT_PROFILES"].items()
+    }
+    PORT_SETTLEMENT_PROFILES = {
+        port_name: normalise_settlement_profile(profile)
+        for port_name, profile in WORLD_OBJECTS.get("PORT_SETTLEMENT_PROFILES", {}).items()
     }
     SHIPYARD_DEFINITIONS = WORLD_OBJECTS["SHIPYARD_DEFINITIONS"]
 
@@ -232,4 +239,5 @@ __all__ = [
     "MAP_DESIGN_WIDTH", "MAP_DESIGN_HEIGHT", "WORLD_SCALE", "SEA_COLOUR", "FACTION_COLOURS",
     "SHIP_LIVERIES", "STARTING_SHIP_POSITION", "STARTING_WIND", "STARTING_JOURNAL",
     "FACTION_NAMES", "FACTION_PRODUCES", "FACTION_WANTS", "INITIAL_PIRATE_DATA", "SETTLEMENT_PROFILES",
+    *OPTIONAL_WORLD_OBJECTS,
 ]

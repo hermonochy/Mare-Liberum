@@ -1,6 +1,6 @@
 mission "The Prisoner of the Crown"
     category "side"
-    name "The Prisoner of the Crown"
+    name "The Prisoner at San Aurelio"
     description "Continue the investigation at San Aurelio."
     source "San Aurelio"
     destination "King's Sounding"
