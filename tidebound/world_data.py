@@ -29,6 +29,9 @@ REQUIRED_OBJECTS = {
     "TRADE_GOODS_RULES", "TRAFFIC_ROLE_SELECTION", "SETTLEMENT_GENERATION", "REEF_GENERATION",
     "WORLD_LAYOUT_TRANSFORM", "SINGLE_PORT_LAYOUT",
 }
+OPTIONAL_WORLD_OBJECTS = ("ISLAND_NAMES", "SCATTERED_CAY_NAMES", "SCATTERED_CAY_OUTLINES", "REEF_OUTLINES")
+for _optional_key in OPTIONAL_WORLD_OBJECTS:
+    globals()[_optional_key] = {}
 WORLD_BINDINGS = tuple(sorted(REQUIRED_OBJECTS))
 
 
@@ -99,6 +102,8 @@ def _bind_world(record):
 
     for key in WORLD_BINDINGS:
         globals()[key] = objects[key]
+    for key in OPTIONAL_WORLD_OBJECTS:
+        globals()[key] = objects.get(key, {})
 
     for port_name, profile in PORT_SERVICE_DATA.items():
         if not isinstance(profile, dict):

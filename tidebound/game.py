@@ -498,7 +498,7 @@ class Game(
         for index, group in enumerate(MULTI_PORT_ISLAND_GROUPS):
             cx, cy = group["center"]
             rx, ry = group["radius"]
-            polygon = self.make_megaisland_polygon(cx, cy, rx, ry, index)
+            polygon = group.get("outline") or self.make_megaisland_polygon(cx, cy, rx, ry, index)
             self.land.append(polygon)
             for port_name, bearing in group["ports"]:
                 if port_name in regional_rows:
@@ -523,7 +523,7 @@ class Game(
                 continue
             layout = SINGLE_PORT_LAYOUT.get(name, {})
             size_profile = WORLD_GENERATION["abandoned_islands"]["size_profile"] if layout.get("abandoned") else None
-            polygon = self.make_regional_island_polygon(
+            polygon = layout.get("outline") or self.make_regional_island_polygon(
                 cx, cy, index, size_profile=size_profile, size_scale=layout.get("size_scale", 1.0)
             )
             self.land.append(polygon)
@@ -618,10 +618,19 @@ class Game(
         placed = 0
         for anchor_index, (anchor_x, anchor_y) in enumerate(SCATTERED_CAY_ANCHORS):
             accepted = None
+            authored_outline = SCATTERED_CAY_OUTLINES.get(str(anchor_index))
+            if authored_outline:
+                accepted = authored_outline
+                if any(point_in_polygon((anchor_x, anchor_y), existing) for existing in self.land):
+                    accepted = None
+                if accepted is not None:
+                    self.land.append(accepted)
+                    placed += 1
+                    continue
             for attempt in range(80):
                 cx = anchor_x + cay_rng.uniform(-340.0, 340.0)
                 cy = anchor_y + cay_rng.uniform(-300.0, 300.0)
-                polygon = self.make_scattered_cay_polygon(cx, cy, anchor_index)
+                polygon = SCATTERED_CAY_OUTLINES.get(str(anchor_index)) or self.make_scattered_cay_polygon(cx, cy, anchor_index)
                 if any(point_in_polygon((cx, cy), existing) for existing in self.land):
                     continue
                 clear_of_land = True

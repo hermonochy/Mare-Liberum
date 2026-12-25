@@ -70,7 +70,7 @@ class ReefsMixin:
                     continue
                 rx, ry = reef_dimensions(len(accepted), rng)
                 rotation = rng.uniform(-REEF_CONFIG["anchor_rotation_range"], REEF_CONFIG["anchor_rotation_range"])
-                polygon = self.make_reef_polygon(cx, cy, rx, ry, rotation, REEF_CONFIG["anchor_polygon_seed_base"] + index * REEF_CONFIG["anchor_polygon_seed_stride"] + attempt)
+                polygon = REEF_OUTLINES.get(str(index)) or self.make_reef_polygon(cx, cy, rx, ry, rotation, REEF_CONFIG["anchor_polygon_seed_base"] + index * REEF_CONFIG["anchor_polygon_seed_stride"] + attempt)
                 if not clear_candidate(polygon, cx, cy, rx, ry):
                     continue
                 # Sample the full outline so no sharp reef point clips a coast.
