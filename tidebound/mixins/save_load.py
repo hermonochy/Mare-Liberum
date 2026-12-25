@@ -1,4 +1,5 @@
 import json
+import os
 import re
 from dataclasses import asdict
 from datetime import datetime
@@ -7,27 +8,32 @@ from pathlib import Path
 from .. import world_data
 from ..common import *
 from ..port_services import DERELICT_FACTION, is_derelict_name
+from ..user_paths import legacy_save_files_for_world, legacy_settings_path, user_saves_root, user_settings_path
 
 
 class SaveLoadMixin:
     def settings_path(self):
-        return PROJECT_ROOT / SETTINGS_FILE_NAME
+        return user_settings_path()
 
     def load_user_settings(self):
         self.text_scale = DEFAULT_TEXT_SCALE
         self.effects_volume = DEFAULT_EFFECTS_VOLUME
         self.ambience_volume = DEFAULT_AMBIENCE_VOLUME
         self.auto_slowdown_under_attack = True
-        path = self.settings_path()
-        try:
-            settings = json.loads(path.read_text(encoding="utf-8"))
-            self.text_scale = max(MIN_TEXT_SCALE, min(MAX_TEXT_SCALE, float(settings.get("text_scale", DEFAULT_TEXT_SCALE))))
-            self.effects_volume = max(0.0, min(1.0, float(settings.get("effects_volume", DEFAULT_EFFECTS_VOLUME))))
-            self.ambience_volume = max(0.0, min(1.0, float(settings.get("ambience_volume", DEFAULT_AMBIENCE_VOLUME))))
-            self.auto_slowdown_under_attack = bool(settings.get("auto_slowdown_under_attack", True))
-        except (OSError, ValueError, TypeError, json.JSONDecodeError):
-            # A missing or malformed preference file should never stop a voyage.
-            pass
+        for path in (self.settings_path(), legacy_settings_path()):
+            try:
+                if not path.is_file():
+                    continue
+                settings = json.loads(path.read_text(encoding="utf-8"))
+                if not isinstance(settings, dict):
+                    continue
+                self.text_scale = max(MIN_TEXT_SCALE, min(MAX_TEXT_SCALE, float(settings.get("text_scale", DEFAULT_TEXT_SCALE))))
+                self.effects_volume = max(0.0, min(1.0, float(settings.get("effects_volume", DEFAULT_EFFECTS_VOLUME))))
+                self.ambience_volume = max(0.0, min(1.0, float(settings.get("ambience_volume", DEFAULT_AMBIENCE_VOLUME))))
+                self.auto_slowdown_under_attack = bool(settings.get("auto_slowdown_under_attack", True))
+                break
+            except (OSError, ValueError, TypeError, json.JSONDecodeError):
+                continue
 
     def save_user_settings(self):
         path = self.settings_path()
@@ -40,6 +46,11 @@ class SaveLoadMixin:
         try:
             temporary = path.with_suffix(path.suffix + ".tmp")
             temporary.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            if os.name != "nt":
+                try:
+                    temporary.chmod(0o600)
+                except OSError:
+                    pass
             temporary.replace(path)
             return True
         except OSError:
@@ -88,45 +99,34 @@ class SaveLoadMixin:
         self.toast_message("Display and sound settings restored to their defaults.", 3.5)
 
     def save_directory(self):
-        root = PROJECT_ROOT / "saves"
+        root = user_saves_root(DEFAULT_WORLD_ID)
         directory = root / ACTIVE_WORLD_ID
-        directory.mkdir(parents=True, exist_ok=True)
-        if ACTIVE_WORLD_IS_DEFAULT:
-            for legacy_path in root.glob(f"*{SAVE_FILE_EXTENSION}"):
-                try:
-                    legacy_data = json.loads(legacy_path.read_text(encoding="utf-8"))
-                    legacy_world_id = legacy_data.get("world_id", DEFAULT_WORLD_ID)
-                except (OSError, json.JSONDecodeError, AttributeError):
-                    legacy_world_id = DEFAULT_WORLD_ID
-                if legacy_world_id != ACTIVE_WORLD_ID:
-                    continue
-                target = directory / legacy_path.name
-                serial = 1
-                while target.exists():
-                    target = directory / f"{legacy_path.stem} legacy {serial}{legacy_path.suffix}"
-                    serial += 1
-                legacy_path.replace(target)
+        try:
+            directory.mkdir(parents=True, exist_ok=True, mode=0o700)
+        except OSError:
+            pass
+        if directory.is_dir() and os.name != "nt":
+            try:
+                directory.chmod(0o700)
+            except OSError:
+                pass
         return directory
 
     def save_files(self):
-        files = list(self.save_directory().glob(f"*{SAVE_FILE_EXTENSION}"))
-        return sorted(files, key=lambda path: path.stat().st_mtime, reverse=True)
+        directory = self.save_directory()
+        files = list(directory.glob(f"*{SAVE_FILE_EXTENSION}")) if directory.is_dir() else []
+        files.extend(legacy_save_files_for_world(ACTIVE_WORLD_ID, DEFAULT_WORLD_ID))
+        unique = {path.resolve(): path for path in files}
+        return sorted(unique.values(), key=lambda path: path.stat().st_mtime, reverse=True)
 
     def save_files_for_world(self, record):
-        root = PROJECT_ROOT / "saves"
-        directory = root / str(record["id"])
+        world_id = str(record["id"])
+        root = user_saves_root(DEFAULT_WORLD_ID)
+        directory = root / world_id
         files = list(directory.glob(f"*{SAVE_FILE_EXTENSION}")) if directory.is_dir() else []
-        if record.get("is_default"):
-            known = {path.resolve() for path in files}
-            for path in root.glob(f"*{SAVE_FILE_EXTENSION}"):
-                try:
-                    data = json.loads(path.read_text(encoding="utf-8"))
-                    saved_world_id = str(data.get("world_id") or DEFAULT_WORLD_ID)
-                except (OSError, ValueError, TypeError, AttributeError, json.JSONDecodeError):
-                    saved_world_id = DEFAULT_WORLD_ID
-                if saved_world_id == record["id"] and path.resolve() not in known:
-                    files.append(path)
-        return sorted(files, key=lambda path: path.stat().st_mtime, reverse=True)
+        files.extend(legacy_save_files_for_world(world_id, DEFAULT_WORLD_ID))
+        unique = {path.resolve(): path for path in files}
+        return sorted(unique.values(), key=lambda path: path.stat().st_mtime, reverse=True)
 
     def load_menu_save_files(self):
         record = getattr(self, "pending_load_world_record", None)
@@ -288,6 +288,11 @@ class SaveLoadMixin:
         text = json.dumps(data, ensure_ascii=False, indent=2)
         temporary = path.with_suffix(path.suffix + ".tmp")
         temporary.write_text(text + "\n", encoding="utf-8")
+        if os.name != "nt":
+            try:
+                temporary.chmod(0o600)
+            except OSError:
+                pass
         temporary.replace(path)
         if notify:
             self.toast_message(f"Voyage saved as '{safe_name}' at {port.name}.", 4.5)
