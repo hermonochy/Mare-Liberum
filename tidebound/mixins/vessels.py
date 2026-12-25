@@ -247,6 +247,7 @@ class VesselsMixin:
         return self.cannon_loadout
 
     def player_cannon_profile(self):
+        selected = normalise_ship_customisation(getattr(self, "ship_customisation", None))
         sequence = cannon_loadout_sequence(
             self.player_cannon_loadout(), self.current_ship,
             selected["cannon_type"], self.upgrades.get("cannons", 0),
@@ -266,8 +267,10 @@ class VesselsMixin:
         cannon_profile = CANNON_TYPES[cannon_type]
         firing_angle = heading + side * math.pi / 2
         firing_direction = (math.cos(firing_angle), math.sin(firing_angle))
-        spacing = 13.0
-        offset = (gun_index - (gun_count - 1) / 2) * spacing
+        hull_length = float(SHIP_CLASSES[self.current_ship].get("length", 120.0)) * ship_customisation_effects(getattr(self, "ship_customisation", None))["length"] * WORLD_SHIP_RENDER_SCALE
+        usable_length = max(12.0, hull_length * 0.72)
+        spacing = min(13.0, usable_length / max(1, gun_count - 1)) if gun_count > 1 else 0.0
+        offset = clamp((gun_index - (gun_count - 1) / 2) * spacing, -usable_length * 0.5, usable_length * 0.5)
         x = self.ship_x + forward[0] * offset + firing_direction[0] * CANNON_MUZZLE_OFFSET
         y = self.ship_y + forward[1] * offset + firing_direction[1] * CANNON_MUZZLE_OFFSET
         quality = normalise_ship_quality(getattr(self, "ship_quality", None))
@@ -322,7 +325,10 @@ class VesselsMixin:
         self.spawn_cannon_smoke(x, y, direction[0], direction[1], amount=1)
         self.audio.play("cannon_fire", volume=0.30)
         reload_multiplier = float(mount_profile.get("reload_time_multiplier", 1.0))
-        self.chaser_cooldowns[end] = stats["reload"] * cannon_profile["reload"] * ship_reload_quality(getattr(self, "ship_quality", None)) * reload_multiplier
+        self.chaser_cooldowns[end] = max(
+            float(mount_profile.get("minimum_reload_time", 0.65)),
+            stats["reload"] * cannon_profile["reload"] * ship_reload_quality(getattr(self, "ship_quality", None)) * reload_multiplier,
+        )
         self.toast_message("Bow chaser fired!" if end == "bow" else "Stern chaser fired!", 1.4)
 
     def fire_broadside(self, side):
@@ -648,7 +654,13 @@ class VesselsMixin:
                 horizon=1900.0, repath_interval=1.55,
             )
             difference = angle_difference(desired, pirate.heading)
-            pirate.heading = (pirate.heading + clamp(difference, -43.0 * dt, 43.0 * dt)) % 360.0
+            pirate_stats = SHIP_CLASSES.get(getattr(pirate, "ship_type", "Sloop"), SHIP_CLASSES["Sloop"])
+            pirate_speed = math.hypot(pirate.vx, pirate.vy)
+            turn_rate = (7.0 + min(pirate_speed, 170.0) * 0.19) * float(pirate_stats.get("turn", 1.0))
+            turn_rate *= ship_customisation_effects(getattr(pirate, "customisation", None))["turn"]
+            turn_rate *= 0.96 + normalise_ship_quality(getattr(pirate, "quality", None))["crew"] * 0.04
+            turn_rate *= self.weather_turn_factor()
+            pirate.heading = (pirate.heading + clamp(difference, -turn_rate * dt, turn_rate * dt)) % 360.0
             no_safe_heading = bool(getattr(pirate, "_navigation_no_safe_heading", False))
             if no_safe_heading:
                 thrust = 0.0

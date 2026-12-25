@@ -14,5 +14,6 @@
   "properties": {},
   "install_limit": 99,
   "exclusive_group": null,
-  "capacity_exempt": false
+  "capacity_exempt": false,
+  "resale_fraction": 0.5
 }

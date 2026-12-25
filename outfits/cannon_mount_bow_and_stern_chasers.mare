@@ -12,10 +12,12 @@
     "price": 1950,
     "mode": "chasers",
     "detail": "One gun is reassigned to each end of the ship. Fire forward with W and aft with S.",
-    "reload_time_multiplier": 0.25,
-    "minimum_ship_cannons": 8
+    "reload_time_multiplier": 0.01,
+    "minimum_ship_cannons": 8,
+    "minimum_reload_time": 0.65
   },
   "install_limit": 1,
   "exclusive_group": "cannon_mount",
-  "capacity_exempt": false
+  "capacity_exempt": false,
+  "resale_fraction": 0.5
 }

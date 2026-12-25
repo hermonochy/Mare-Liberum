@@ -18,5 +18,6 @@
   },
   "install_limit": 1,
   "exclusive_group": "cannon_type",
-  "capacity_exempt": false
+  "capacity_exempt": false,
+  "resale_fraction": 0.5
 }

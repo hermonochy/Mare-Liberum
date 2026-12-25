@@ -21,5 +21,6 @@
   },
   "install_limit": 1,
   "exclusive_group": "hull_form",
-  "capacity_exempt": false
+  "capacity_exempt": false,
+  "resale_fraction": 0.5
 }

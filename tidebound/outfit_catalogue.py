@@ -44,6 +44,12 @@ def load_outfit_catalogue(directory=OUTFIT_DATA_DIRECTORY):
             raise ValueError(f"Outfit {outfit_id!r} has invalid capacity usage or price.") from error
         if not math.isfinite(space) or space < 0 or price < 0:
             raise ValueError(f"Outfit {outfit_id!r} has invalid capacity usage or price.")
+        try:
+            resale_fraction = float(record["resale_fraction"])
+        except (KeyError, TypeError, ValueError, OverflowError) as error:
+            raise ValueError(f"Outfit {outfit_id!r} must define a resale fraction.") from error
+        if not math.isfinite(resale_fraction) or not 0.0 <= resale_fraction <= 1.0:
+            raise ValueError(f"Outfit {outfit_id!r} has an invalid resale fraction.")
         if not isinstance(record.get("properties", {}), dict):
             raise ValueError(f"Outfit {outfit_id!r} has invalid fitting properties.")
         install_limit = record.get("install_limit", 1)
@@ -61,6 +67,7 @@ def load_outfit_catalogue(directory=OUTFIT_DATA_DIRECTORY):
             raise ValueError(f"Outfit {outfit_id!r} has an invalid capacity-exempt flag.")
         record["space"] = 0.0 if record.get("capacity_exempt", False) else space
         record["price"] = price
+        record["resale_fraction"] = resale_fraction
         record["install_limit"] = None if install_limit is None else int(install_limit)
         outfits[outfit_id] = record
     declared_refits = list(catalogue.get("refits", []))
@@ -97,7 +104,9 @@ def load_outfit_catalogue(directory=OUTFIT_DATA_DIRECTORY):
             if record.get("category") == category:
                 if record["name"] in values:
                     raise ValueError(f"Duplicate outfit name {record['name']!r} in category {category!r}.")
-                values[record["name"]] = dict(record.get("properties", {}))
+                properties = dict(record.get("properties", {}))
+                properties["resale_fraction"] = record["resale_fraction"]
+                values[record["name"]] = properties
         data[dictionary_name] = values
     for category, option in data["DEFAULT_SHIP_CUSTOMISATION"].items():
         if category not in option_names or option not in data[option_names[category]]:

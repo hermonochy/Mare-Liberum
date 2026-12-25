@@ -222,7 +222,7 @@ class PortMenuMixin:
         if page == "shipyard":
             return [("hire_escort", "Buy as Escort")]
         if page == "outfitter":
-            return [("install", "Fit Selected Ships"), ("sell_ship", "Sell Focused Vessel")]
+            return [("install", "Fit Selected Ships"), ("sell_fitting", "Sell Installed Fitting (X)")]
         if page == "repairs":
             return [("repair_selected", "Repair Selected"), ("repair_all", "Repair Entire Fleet")]
         if page == "crew":
@@ -660,8 +660,8 @@ class PortMenuMixin:
         if page == "outfitter":
             if action == "install" and selected:
                 self.port_menu_install_selected_fitting(selected)
-            elif action == "sell_ship":
-                self.port_menu_sell_selected_ship()
+            elif action == "sell_fitting":
+                self.port_menu_sell_selected_fitting()
             return
         if page == "repairs":
             if action == "repair_selected":
@@ -816,6 +816,166 @@ class PortMenuMixin:
             self.port_menu_thumbnail_cache.clear()
         skipped_text = f" {skipped} selected vessel(s) could not take it." if skipped else ""
         self.toast_message(f"Fitting installed aboard {len(eligible)} vessel(s) for {format_gold(total_cost)} gold.{skipped_text}", 4.2)
+
+    def port_menu_outfit_sale_plan(self):
+        if self.port_menu_page != "outfitter":
+            return []
+        items = self.port_menu_current_items()
+        if not items:
+            return []
+        item_index = max(0, min(len(items) - 1, int(self.port_menu_selection)))
+        item = items[item_index]
+        plan = []
+        for record in self.port_menu_selected_ships():
+            ship_type = record["type"]
+            upgrades = record["upgrades"]
+            customisation = normalise_ship_customisation(record.get("customisation"))
+            loadout = normalise_cannon_loadout(
+                record.get("cannon_loadout"), ship_type, customisation["cannon_type"], upgrades.get("cannons", 0)
+            )
+            item_kind = item.get("kind")
+            if item_kind == "upgrade":
+                key = item.get("key", "")
+                level = max(0, int(upgrades.get(key, 0)))
+                if level <= 0:
+                    continue
+                definition = outfit_upgrade(key)
+                paid_price = outfit_upgrade_cost(key, level - 1)
+                value = int(round(paid_price * float(definition["resale_fraction"])))
+            elif item_kind == "customisation":
+                category = item.get("category", "")
+                option = item.get("option", "")
+                if (customisation.get(category) != option
+                        or DEFAULT_SHIP_CUSTOMISATION.get(category) == option):
+                    continue
+                definition = outfit_option(category, option)
+                paid_price = ship_customisation_price(category, option)
+                value = int(round(paid_price * float(definition["resale_fraction"])))
+            elif item_kind == "cannon_pair":
+                cannon_type = item.get("cannon_type", "")
+                if cannon_type == "Standard Culverins" or int(loadout.get(cannon_type, 0)) <= 0:
+                    continue
+                definition = CANNON_TYPES.get(cannon_type, {})
+                paid_price = int(definition.get("price", 0))
+                value = int(round(paid_price * float(definition["resale_fraction"])))
+            else:
+                continue
+            if paid_price > 0 and value >= 0:
+                plan.append({"record": record, "item": item, "value": value, "paid_price": paid_price})
+        return plan
+
+    def port_menu_sell_selected_fitting(self):
+        if not self.port_service_available("outfitter"):
+            self.toast_message(f"There is no outfitter at {self.docked_port}.", 3.2)
+            return False
+        plan = self.port_menu_outfit_sale_plan()
+        if not plan:
+            self.toast_message("Select an installed fitting before selling. Standard equipment cannot be sold.", 3.2)
+            return False
+        total_value = 0
+        item = plan[0]["item"]
+        item_name = item.get("label", "fitting").split("  ·  ")[0]
+        for entry in plan:
+            record = entry["record"]
+            selected_item = entry["item"]
+            ship_type = record["type"]
+            upgrades = record["upgrades"]
+            customisation = normalise_ship_customisation(record.get("customisation"))
+            loadout = normalise_cannon_loadout(
+                record.get("cannon_loadout"), ship_type, customisation["cannon_type"], upgrades.get("cannons", 0)
+            )
+            item_kind = selected_item["kind"]
+            if item_kind == "upgrade":
+                key = selected_item["key"]
+                upgrades[key] = max(0, int(upgrades.get(key, 0)) - 1)
+                if key == "cannons":
+                    removable = [name for name, count in loadout.items() if int(count) > 0]
+                    if removable:
+                        least_cost_type = min(removable, key=lambda name: (int(CANNON_TYPES.get(name, {}).get("price", 0)), name))
+                        loadout[least_cost_type] -= 1
+                        if loadout[least_cost_type] <= 0:
+                            del loadout[least_cost_type]
+                    loadout = normalise_cannon_loadout(
+                        loadout, ship_type, customisation["cannon_type"], upgrades.get("cannons", 0)
+                    )
+                    self.port_menu_store_ship_cannon_loadout(record, loadout)
+                if key == "hull":
+                    self.port_menu_refresh_ship_hull(record, customisation, upgrades)
+            elif item_kind == "customisation":
+                category = selected_item["category"]
+                if record["kind"] == "flagship":
+                    old_max_hull = max(1, int(self.player_ship_stats()["hull"]))
+                    old_hull_ratio = max(0.0, min(1.0, self.player_hull / old_max_hull))
+                else:
+                    escort = self.fleet[record["index"]]
+                    old_hull_ratio = max(0.0, min(1.0, escort.hull / max(1, escort.max_hull)))
+                customisation[category] = DEFAULT_SHIP_CUSTOMISATION[category]
+                self.port_menu_store_ship_customisation(record, customisation)
+                self.port_menu_refresh_ship_hull(record, customisation, upgrades)
+                if record["kind"] == "flagship":
+                    self.player_hull = max(1, min(self.player_max_hull, int(round(self.player_max_hull * old_hull_ratio))))
+                else:
+                    escort.hull = max(1, min(escort.max_hull, int(round(escort.max_hull * old_hull_ratio))))
+                if category == "cannon_mount" and record["kind"] == "flagship":
+                    self.chaser_cooldowns = {"bow": 0.0, "stern": 0.0}
+            elif item_kind == "cannon_pair":
+                cannon_type = selected_item["cannon_type"]
+                loadout[cannon_type] = max(0, int(loadout.get(cannon_type, 0)) - 1)
+                if loadout[cannon_type] <= 0:
+                    loadout.pop(cannon_type, None)
+                loadout["Standard Culverins"] = loadout.get("Standard Culverins", 0) + 1
+                loadout = normalise_cannon_loadout(
+                    loadout, ship_type, customisation["cannon_type"], upgrades.get("cannons", 0)
+                )
+                self.port_menu_store_ship_cannon_loadout(record, loadout)
+            total_value += entry["value"]
+            self.add_journal(
+                f"Sold one {item_name} fitting from {record['name']} at {self.docked_port} for {entry['value']:,} gold."
+            )
+        self.gold += total_value
+        self.ship_surface_cache = {}
+        if hasattr(self, "port_menu_thumbnail_cache"):
+            self.port_menu_thumbnail_cache.clear()
+        self.cannon_battery_timers = {-1: [], 1: []}
+        self.cannon_battery_rates = {-1: [], 1: []}
+        self.cannon_first_volley_fired = {-1: False, 1: False}
+        if hasattr(self, "chaser_cooldowns") and any(
+                entry["item"].get("kind") == "customisation"
+                and entry["item"].get("category") == "cannon_mount" for entry in plan):
+            self.chaser_cooldowns = {"bow": 0.0, "stern": 0.0}
+        vessel_count = len(plan)
+        self.toast_message(
+            f"Sold {item_name} from {vessel_count} vessel{'s' if vessel_count != 1 else ''} for {total_value:,} gold.", 4.0
+        )
+        return True
+
+    def port_menu_store_ship_customisation(self, record, customisation):
+        selected = normalise_ship_customisation(customisation)
+        if record["kind"] == "flagship":
+            self.ship_customisation = selected
+        else:
+            self.fleet[record["index"]].customisation = selected
+
+    def port_menu_store_ship_cannon_loadout(self, record, loadout):
+        if record["kind"] == "flagship":
+            self.cannon_loadout = dict(loadout)
+        else:
+            escort = self.fleet[record["index"]]
+            escort.cannon_loadout = dict(loadout)
+            escort.cooldown = 0.0
+
+    def port_menu_refresh_ship_hull(self, record, customisation, upgrades):
+        if record["kind"] == "flagship":
+            stats = self.player_ship_stats()
+            self.player_max_hull = stats["hull"]
+            self.player_hull = max(1, min(self.player_max_hull, int(self.player_hull)))
+            return
+        escort = self.fleet[record["index"]]
+        effects = ship_customisation_effects(customisation)
+        base_hull = SHIP_CLASSES[escort.ship_type]["hull"] * ship_hull_quality(getattr(escort, "quality", None))
+        hull_upgrade = max(0, int(upgrades.get("hull", 0))) * ESCORT_HULL_UPGRADE_AMOUNT
+        escort.max_hull = max(1, int(round(base_hull * effects["hull"])) + hull_upgrade)
+        escort.hull = max(1, min(escort.max_hull, int(escort.hull)))
 
     def port_menu_promote_escort_to_flagship(self, escort_index, demote_old=True):
         try:
@@ -1177,6 +1337,8 @@ class PortMenuMixin:
             action = defaults.get(self.port_menu_page)
             if action:
                 self.port_menu_activate_action(action)
+        elif key == pygame.K_x and self.port_menu_page == "outfitter":
+            self.port_menu_activate_action("sell_fitting")
         elif key == pygame.K_l and self.docked_port:
             self.undock()
         elif key == pygame.K_b:
@@ -1428,10 +1590,14 @@ class PortMenuMixin:
             (104, 74, 48), panel.width - 52, 22)
         self.screen.blit(footer, footer.get_rect(midbottom=(panel.centerx, panel.bottom - 13)))
         for action, rect in layout["actions"].items():
-            pygame.draw.rect(self.screen, (111, 72, 41), rect, border_radius=5)
-            pygame.draw.rect(self.screen, (145, 104, 66), rect, 2, border_radius=5)
+            enabled = action != "sell_fitting" or bool(self.port_menu_outfit_sale_plan())
+            fill = (111, 72, 41) if enabled else (145, 130, 106)
+            border = (145, 104, 66) if enabled else (163, 151, 132)
+            text_color = (248, 221, 172) if enabled else (218, 207, 184)
+            pygame.draw.rect(self.screen, fill, rect, border_radius=5)
+            pygame.draw.rect(self.screen, border, rect, 2, border_radius=5)
             label = dict(self.port_menu_actions()).get(action, action.replace("_", " ").title())
-            label_surface = fit_text_surface(self.small_font, label, (248, 221, 172), rect.width - 8, rect.height - 6)
+            label_surface = fit_text_surface(self.small_font, label, text_color, rect.width - 8, rect.height - 6)
             self.screen.blit(label_surface, label_surface.get_rect(center=rect.center))
 
     def port_menu_job_detail_entries(self, job, width):
@@ -1758,6 +1924,12 @@ class PortMenuMixin:
         elif page == "outfitter":
             ship = self.port_menu_selected_ship()
             values = outfitter_detail_lines(selected_item, ship)
+            sale_plan = self.port_menu_outfit_sale_plan()
+            if sale_plan:
+                sale_total = sum(entry["value"] for entry in sale_plan)
+                values.append(f"Sell with X or the button below for {sale_total:,} gold across {len(sale_plan)} selected vessel(s).")
+            else:
+                values.append("Select an installed fitting to sell it; standard equipment cannot be sold.")
             selected_count = len(self.port_menu_selected_ships())
             if selected_count > 1:
                 values.append(f"Fitting applies to {selected_count} selected ships where compatible.")
