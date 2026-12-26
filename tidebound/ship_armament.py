@@ -1,5 +1,7 @@
 from .ship_fittings import CANNON_TYPES
 from .ships import DEFAULT_SHIP_CLASS, SHIP_CLASSES, max_broadside_guns
+from .config import WORLD_SHIP_RENDER_SCALE
+from .ship_fittings import ship_customisation_effects
 
 
 def cannon_pair_capacity(ship_type, cannon_upgrade=0):
@@ -58,3 +60,18 @@ def cannon_replacement_type(loadout, requested_type):
     if not alternatives:
         return None
     return max(alternatives)[1]
+
+
+def cannon_deck_offsets(ship_type, gun_count, customisation=None):
+    count = max(0, int(gun_count))
+    if count <= 1:
+        return [0.0] * count
+    stats = SHIP_CLASSES.get(ship_type, SHIP_CLASSES[DEFAULT_SHIP_CLASS])
+    try:
+        length_factor = float(ship_customisation_effects(customisation)["length"])
+    except (TypeError, ValueError, KeyError):
+        length_factor = 1.0
+    hull_length = max(0.0, float(stats.get("length", 100.0)) * WORLD_SHIP_RENDER_SCALE * length_factor)
+    half_span = hull_length * 0.34
+    step = (half_span * 2.0) / (count - 1)
+    return [-half_span + step * index for index in range(count)]

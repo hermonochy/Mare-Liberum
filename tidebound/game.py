@@ -15,6 +15,17 @@ class Game(
     AutopilotMixin, NavigationMixin, TreasureMixin, MissionMixin, MissionEventsMixin, DayJobsMixin, ShipyardFleetMixin, ControlsMixin,
     VesselsMixin, CameraMixin, RenderingMixin, TrafficRoutesMixin, TrafficMixin, SaveLoadMixin, DiplomacyMixin, ReefsMixin, ShipwreckMixin, TradeMixin, PortMenuMixin, WeatherMixin,
 ):
+    @property
+    def gold(self):
+        return self._gold
+
+    @gold.setter
+    def gold(self, value):
+        try:
+            self._gold = max(0, int(round(float(value))))
+        except (TypeError, ValueError, OverflowError):
+            self._gold = 0
+
     def _draw_loading_screen(self):
         width, height = self.screen.get_size()
         size = (width, height)
@@ -116,7 +127,6 @@ class Game(
         self.guide_return_mode = "main"
         self.guide_page_index = 0
         self.guide_scroll = 0
-        self.auto_slowdown_under_attack = True
 
     def _initialise_selected_world(self):
         self._world_state_ready = False
@@ -280,6 +290,7 @@ class Game(
             self.cannon_battery_timers = {-1: [], 1: []}
             self.cannon_battery_rates = {-1: [], 1: []}
             self.chaser_cooldowns = {"bow": 0.0, "stern": 0.0}
+            self.chaser_held = {"bow": False, "stern": False}
             self.projectiles = []
             self.cannon_smoke = []
             self.journal = list(STARTING_JOURNAL)

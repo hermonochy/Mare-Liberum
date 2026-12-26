@@ -19,7 +19,7 @@ from .geometry import *
 from .models import *
 from .mission_system import ChoiceNode, CommandNode, GotoNode, LabelNode, TextNode, OptionNode, load_missions
 from .mission_events import load_mission_events
-from .ship_armament import cannon_pair_capacity, cannon_loadout_sequence, cannon_replacement_type, cannon_type_for_gun, default_cannon_loadout, normalise_cannon_loadout
+from .ship_armament import cannon_pair_capacity, cannon_loadout_sequence, cannon_replacement_type, cannon_type_for_gun, default_cannon_loadout, normalise_cannon_loadout, cannon_deck_offsets
 from .ship_quality import NPC_TO_PLAYER_DAMAGE_SCALE, default_ship_quality, normalise_ship_quality, roll_ship_quality, roll_npc_cannon_type, ship_damage_quality, ship_reload_quality, ship_aim_quality, ship_hull_quality, ship_quality_description
 from .dialogue import Conversation
 

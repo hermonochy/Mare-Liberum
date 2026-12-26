@@ -321,8 +321,8 @@ class SaveLoadMixin:
         berth = data["last_berth"]
         if "port" not in berth or "slot" not in berth:
             raise ValueError("The voyage save does not record a valid harbour berth.")
-        port = self.ports_by_name.get(berth["port"])
-        if port is None:
+        saved_berth_port = self.ports_by_name.get(berth["port"])
+        if saved_berth_port is None:
             raise ValueError(f"The saved harbour '{berth['port']}' is not present on this chart.")
 
         saved_player_slot = int(berth["slot"])
@@ -330,11 +330,11 @@ class SaveLoadMixin:
             raise ValueError("The saved harbour berth is outside the available quay slots.")
         self.player_berth_slot = saved_player_slot
         self.last_docked_port_slot = saved_player_slot
-        self.last_docked_port = port.name
-        self.docked_port = port.name
-        self.near_port = port
-        self.ship_x, self.ship_y = self.harbour_berth_position(port, self.player_berth_slot)
-        self.ship_heading = float(port.exit_heading)
+        self.last_docked_port = saved_berth_port.name
+        self.docked_port = saved_berth_port.name
+        self.near_port = saved_berth_port
+        self.ship_x, self.ship_y = self.harbour_berth_position(saved_berth_port, self.player_berth_slot)
+        self.ship_heading = float(saved_berth_port.exit_heading)
         self.ship_vx = self.ship_vy = 0.0
         self.gold = max(0, int(captain.get("gold", 0)))
         self.crew_wage_debt = max(0, int(captain.get("crew_wage_debt", 0)))
@@ -604,11 +604,11 @@ class SaveLoadMixin:
                 continue
             used_slots = occupied_saved_berths.setdefault(berth_port.name, set())
             requested_slot = int(getattr(npc_ship, "berth_slot", -1))
-            player_reserved = (berth_port.name == port.name and requested_slot == self.player_berth_slot)
+            player_reserved = (berth_port.name == saved_berth_port.name and requested_slot == self.player_berth_slot)
             if requested_slot not in range(PORT_BERTH_COUNT) or requested_slot in used_slots or player_reserved:
                 alternatives = [slot for slot in range(PORT_BERTH_COUNT)
                                 if slot not in used_slots
-                                and not (berth_port.name == port.name and slot == self.player_berth_slot)]
+                                and not (berth_port.name == saved_berth_port.name and slot == self.player_berth_slot)]
                 if not alternatives:
                     npc_ship.berth_port = ""
                     npc_ship.berth_slot = -1
@@ -711,6 +711,7 @@ class SaveLoadMixin:
         self.cannon_battery_timers = {-1: [], 1: []}
         self.cannon_battery_rates = {-1: [], 1: []}
         self.chaser_cooldowns = {"bow": 0.0, "stern": 0.0}
+        self.chaser_held = {"bow": False, "stern": False}
         self.ship_surface_cache = {}
         self.conversation = None
         self.shipyard_open = False
@@ -754,9 +755,9 @@ class SaveLoadMixin:
         self.world_map_open = False
         self.camera_follow = True
         self.recenter_camera()
-        self.toast_message(f"Welcome back, captain. Your ship is berthed at {port.name}.", 5.0)
+        self.toast_message(f"Welcome back, captain. Your ship is berthed at {saved_berth_port.name}.", 5.0)
         self._new_voyage_preinitialised = False
-        return port
+        return saved_berth_port
 
     def begin_save_dialog(self, return_to_pause=False):
         self.cannon_held[-1] = False
@@ -1242,7 +1243,7 @@ class SaveLoadMixin:
                 data = json.loads(save.read_text(encoding="utf-8"))
                 port = data.get("last_berth", {}).get("port", "Unknown harbour")
                 captain = data.get("captain", {})
-                gold = captain.get("gold", 0)
+                gold = format_gold(captain.get("gold", 0))
                 labels.append(f"{save.stem}   —   {port}   —   {gold} gold")
             except Exception:
                 labels.append(f"{save.stem}   —   unreadable save")

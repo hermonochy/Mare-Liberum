@@ -57,6 +57,10 @@ class ControlsMixin:
         return False
     def handle_keydown(self, event):
         key = event.key
+        if key not in (pygame.K_w, pygame.K_s, pygame.K_a, pygame.K_d,
+                       pygame.K_UP, pygame.K_DOWN, pygame.K_LEFT, pygame.K_RIGHT):
+            self.chaser_held["bow"] = False
+            self.chaser_held["stern"] = False
         if self.autopilot_active() and key in (pygame.K_UP, pygame.K_DOWN, pygame.K_LEFT, pygame.K_RIGHT):
             self.cancel_port_autopilot()
         if getattr(self, "mission_result_open", False) and self.conversation is None:
@@ -77,6 +81,8 @@ class ControlsMixin:
         if key == pygame.K_p and not getattr(self, "ship_rename_mode", False) and not getattr(self, "port_menu_open", False) and not self.conversation and not getattr(self, "diplomacy_open", False):
             self.cannon_held[-1] = False
             self.cannon_held[1] = False
+            self.chaser_held["bow"] = False
+            self.chaser_held["stern"] = False
             self.menu_mode = "pause"
             self.menu_selection = 0
             self.menu_scroll = 0
@@ -195,6 +201,8 @@ class ControlsMixin:
         if key in (pygame.K_ESCAPE, pygame.K_F9):
             self.cannon_held[-1] = False
             self.cannon_held[1] = False
+            self.chaser_held["bow"] = False
+            self.chaser_held["stern"] = False
             self.menu_mode = "pause"
             self.menu_selection = 0
             self.menu_scroll = 0
@@ -261,8 +269,10 @@ class ControlsMixin:
                 else:
                     self.dock(self.near_port)
         elif key == pygame.K_w:
+            self.chaser_held["bow"] = True
             self.fire_chaser_battery("bow")
         elif key == pygame.K_s:
+            self.chaser_held["stern"] = True
             self.fire_chaser_battery("stern")
         elif key == pygame.K_a:
             self.set_cannon_held(-1, True)
@@ -387,6 +397,10 @@ class ControlsMixin:
                 self.set_cannon_held(-1, False)
             elif event.key == pygame.K_d:
                 self.set_cannon_held(1, False)
+            elif event.key == pygame.K_w:
+                self.chaser_held["bow"] = False
+            elif event.key == pygame.K_s:
+                self.chaser_held["stern"] = False
         elif event.type == pygame.MOUSEBUTTONDOWN and self.job_board_open and event.button == 1:
             self.handle_day_job_board_click(event.pos)
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button in (1, 2, 3):

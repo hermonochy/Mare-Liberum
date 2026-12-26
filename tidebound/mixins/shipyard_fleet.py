@@ -143,6 +143,7 @@ class ShipyardFleetMixin:
         self.cannon_battery_rates = {-1: [], 1: []}
         self.cannon_first_volley_fired = {-1: False, 1: False}
         self.chaser_cooldowns = {"bow": 0.0, "stern": 0.0}
+        self.chaser_held = {"bow": False, "stern": False}
         self.add_journal(f"Installed {option} on {ship_record['name']} at {self.docked_port} for {cost:,} gold.")
         self.toast_message(f"{option} fitted to {ship_record['name']} for {cost:,} gold.", 3.3)
 
@@ -237,14 +238,14 @@ class ShipyardFleetMixin:
             flagship_cost = flagship_missing * 2
             items.append({
                 "label": f"Repair flagship  —  {flagship_cost} gold",
-                "detail": f"Restore your flagship to full hull. Current condition: {self.player_hull}/{self.player_max_hull}.",
+                "detail": f"Restore your flagship to full hull. Current condition: {self.player_hull:.0f}/{self.player_max_hull:.0f}.",
                 "action": "repair_flagship", "key": "",
             })
             fleet_missing = sum(max(0, escort.max_hull - escort.hull) for _, escort in self.personal_fleet_entries())
             fleet_cost = fleet_missing * 2
             items.append({
                 "label": f"Repair all escorts  —  {fleet_cost} gold",
-                "detail": f"Restore all surviving fleet ships. Combined missing hull: {fleet_missing}.",
+                "detail": f"Restore all surviving fleet ships. Combined missing hull: {fleet_missing:.0f}.",
                 "action": "repair_fleet", "key": "",
             })
         else:
@@ -701,10 +702,11 @@ class ShipyardFleetMixin:
             traverse = clamp(angle_difference(math.degrees(broadside_angle), math.degrees(target_angle)), -18.0, 18.0)
             firing_angle = broadside_angle + math.radians(traverse)
             gun_count = cannon_pair_capacity(escort.ship_type, escort_upgrades.get("cannons", 0))
+            offsets = cannon_deck_offsets(escort.ship_type, gun_count, escort.customisation)
             for index in range(gun_count):
                 profile = CANNON_TYPES[sequence[min(index, len(sequence) - 1)]]
                 fired_profiles.append(profile)
-                offset = (index - (gun_count - 1) / 2) * 14
+                offset = offsets[index]
                 x = escort.x + forward[0] * offset + broadside[0] * CANNON_MUZZLE_OFFSET
                 y = escort.y + forward[1] * offset + broadside[1] * CANNON_MUZZLE_OFFSET
                 shot_dispersion = self.cannon_dispersion_degrees(escort, target, profile, quality)

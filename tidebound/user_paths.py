@@ -176,8 +176,49 @@ def legacy_settings_path():
 def user_settings_path():
     destination = user_config_root() / "settings.json"
     legacy = legacy_settings_path()
-    if not destination.exists() and legacy.is_file():
+    if not legacy.is_file() or legacy.resolve() == destination.resolve():
+        return destination
+    if not destination.exists():
         _move_file(legacy, destination)
+        return destination
+
+    try:
+        destination_data = json.loads(destination.read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError, json.JSONDecodeError):
+        destination_data = None
+    try:
+        legacy_data = json.loads(legacy.read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError, json.JSONDecodeError):
+        legacy_data = None
+
+    if isinstance(destination_data, dict) and isinstance(legacy_data, dict):
+        try:
+            destination_is_newer = destination.stat().st_mtime >= legacy.stat().st_mtime
+        except OSError:
+            destination_is_newer = True
+        merged = dict(legacy_data if destination_is_newer else destination_data)
+        merged.update(destination_data if destination_is_newer else legacy_data)
+    elif isinstance(destination_data, dict):
+        merged = destination_data
+    elif isinstance(legacy_data, dict):
+        merged = legacy_data
+    else:
+        return destination
+
+    temporary = destination.with_suffix(destination.suffix + ".tmp")
+    try:
+        temporary.write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        _secure_file(temporary)
+        temporary.replace(destination)
+    except OSError:
+        try:
+            temporary.unlink(missing_ok=True)
+        except OSError:
+            pass
+        return destination
+
+    backup = legacy.with_name(f"{legacy.stem} - migrated{legacy.suffix}")
+    _move_file(legacy, backup)
     return destination
 
 

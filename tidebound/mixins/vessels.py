@@ -267,10 +267,8 @@ class VesselsMixin:
         cannon_profile = CANNON_TYPES[cannon_type]
         firing_angle = heading + side * math.pi / 2
         firing_direction = (math.cos(firing_angle), math.sin(firing_angle))
-        hull_length = float(SHIP_CLASSES[self.current_ship].get("length", 120.0)) * ship_customisation_effects(getattr(self, "ship_customisation", None))["length"] * WORLD_SHIP_RENDER_SCALE
-        usable_length = max(12.0, hull_length * 0.72)
-        spacing = min(13.0, usable_length / max(1, gun_count - 1)) if gun_count > 1 else 0.0
-        offset = clamp((gun_index - (gun_count - 1) / 2) * spacing, -usable_length * 0.5, usable_length * 0.5)
+        offsets = cannon_deck_offsets(self.current_ship, gun_count, self.ship_customisation)
+        offset = offsets[gun_index]
         x = self.ship_x + forward[0] * offset + firing_direction[0] * CANNON_MUZZLE_OFFSET
         y = self.ship_y + forward[1] * offset + firing_direction[1] * CANNON_MUZZLE_OFFSET
         quality = normalise_ship_quality(getattr(self, "ship_quality", None))
@@ -296,6 +294,8 @@ class VesselsMixin:
         selected = normalise_ship_customisation(getattr(self, "ship_customisation", None))
         mount_profile = CANNON_MOUNTS[selected["cannon_mount"]]
         if mount_profile["mode"] != "chasers":
+            if hasattr(self, "chaser_held"):
+                self.chaser_held[end] = False
             self.toast_message("Bow and stern chasers are not fitted to this vessel.", 2.4)
             return
         if self.chaser_cooldowns.get(end, 0.0) > 0.0:
@@ -346,8 +346,11 @@ class VesselsMixin:
     def update_player_cannons(self, dt):
         if self.player_sinking_active or self.player_lost or self.ship_is_disabled(self):
             return
+        held_chasers = getattr(self, "chaser_held", {})
         for end in ("bow", "stern"):
             self.chaser_cooldowns[end] = max(0.0, self.chaser_cooldowns.get(end, 0.0) - dt)
+            if held_chasers.get(end, False) and self.chaser_cooldowns[end] <= 0.0:
+                self.fire_chaser_battery(end)
         for side in (-1, 1):
             gun_count = self.ensure_cannon_battery(side)
             timers = self.cannon_battery_timers[side]
@@ -997,7 +1000,7 @@ class VesselsMixin:
                 self.start_ship_sinking(escort_hit, "enemy cannon fire")
                 self.toast_message(f"{escort_hit.name} has been struck below the waterline and is sinking!", 3.2)
             else:
-                self.toast_message(f"{escort_hit.name} takes a hit. Hull: {escort_hit.hull}/{escort_hit.max_hull}.", 2.0)
+                self.toast_message(f"{escort_hit.name} takes a hit. Hull: {int(round(escort_hit.hull))}/{int(round(escort_hit.max_hull))}.", 2.0)
             return True
         return False
 
@@ -1088,7 +1091,7 @@ class VesselsMixin:
                                 self.record_commander_ship_loss(pirate, "the captain's guns")
                             self.register_pirate_sunk(pirate, by_player=ball.owner in PLAYER_PROJECTILE_OWNERS)
                         elif ball.owner not in {"port", "npc_navy", "npc_merchant", "mission_support"}:
-                            self.toast_message(f"Hit {pirate.name}! Hull remaining: {pirate.hull}.", 1.3)
+                            self.toast_message(f"Hit {pirate.name}! Hull remaining: {int(round(pirate.hull))}.", 1.3)
                         break
                 if hit:
                     continue

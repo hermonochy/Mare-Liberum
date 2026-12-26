@@ -706,8 +706,10 @@ class TrafficMixin:
         damage = float(profile["damage"]) * ship_damage_quality(quality)
         if target is self:
             self.trigger_combat_speed_override()
+        offsets = cannon_deck_offsets(getattr(attacker, "ship_type", getattr(attacker, "ship_class", "Sloop")),
+                                      shot_count, getattr(attacker, "customisation", None))
         for index in range(shot_count):
-            offset = (index - (shot_count - 1) / 2.0) * 12.0
+            offset = offsets[index]
             muzzle_x = attacker.x + math.cos(forward) * offset + math.cos(broadside) * CANNON_MUZZLE_OFFSET
             muzzle_y = attacker.y + math.sin(forward) * offset + math.sin(broadside) * CANNON_MUZZLE_OFFSET
             shot_error = self.cannon_shot_error_radians(base_dispersion)

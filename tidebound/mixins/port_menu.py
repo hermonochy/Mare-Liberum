@@ -918,6 +918,7 @@ class PortMenuMixin:
                     escort.hull = max(1, min(escort.max_hull, int(round(escort.max_hull * old_hull_ratio))))
                 if category == "cannon_mount" and record["kind"] == "flagship":
                     self.chaser_cooldowns = {"bow": 0.0, "stern": 0.0}
+                    self.chaser_held = {"bow": False, "stern": False}
             elif item_kind == "cannon_pair":
                 cannon_type = selected_item["cannon_type"]
                 loadout[cannon_type] = max(0, int(loadout.get(cannon_type, 0)) - 1)
@@ -943,6 +944,7 @@ class PortMenuMixin:
                 entry["item"].get("kind") == "customisation"
                 and entry["item"].get("category") == "cannon_mount" for entry in plan):
             self.chaser_cooldowns = {"bow": 0.0, "stern": 0.0}
+            self.chaser_held = {"bow": False, "stern": False}
         vessel_count = len(plan)
         self.toast_message(
             f"Sold {item_name} from {vessel_count} vessel{'s' if vessel_count != 1 else ''} for {total_value:,} gold.", 4.0
@@ -1047,6 +1049,7 @@ class PortMenuMixin:
         self.cannon_battery_timers = {-1: [], 1: []}
         self.cannon_battery_rates = {-1: [], 1: []}
         self.chaser_cooldowns = {"bow": 0.0, "stern": 0.0}
+        self.chaser_held = {"bow": False, "stern": False}
         self.ship_surface_cache = {}
         if hasattr(self, "port_menu_thumbnail_cache"):
             self.port_menu_thumbnail_cache.clear()
@@ -1247,6 +1250,7 @@ class PortMenuMixin:
         self.cannon_battery_timers = {-1: [], 1: []}
         self.cannon_battery_rates = {-1: [], 1: []}
         self.chaser_cooldowns = {"bow": 0.0, "stern": 0.0}
+        self.chaser_held = {"bow": False, "stern": False}
         self.ship_surface_cache = {}
         self.gold += value
         self.port_menu_ship_selection = -1

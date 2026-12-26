@@ -156,8 +156,8 @@ class ShipwreckMixin:
                 self.record_crew_casualties(None, damage, flagship=True)
                 self.update_ship_disabled_state(self)
                 self.player_hit_flash = max(getattr(self, "player_hit_flash", 0.0), 0.22)
-                self.add_journal(f"The hauling line parted at {site.name}. The coffer was lost, and the flagship was scraped against the wreck for {damage} hull damage. The crew got clear without the deep cargo.")
-                self.toast_message(f"THE LINE PARTED: No deep cargo recovered; hull -{damage}.", 4.5)
+                self.add_journal(f"The hauling line parted at {site.name}. The coffer was lost, and the flagship was scraped against the wreck for {int(round(damage))} hull damage. The crew got clear without the deep cargo.")
+                self.toast_message(f"THE LINE PARTED: No deep cargo recovered; hull -{int(round(damage))}.", 4.5)
                 if self.player_hull <= 0:
                     self.player_sunk()
             return
@@ -402,8 +402,8 @@ class ShipwreckMixin:
         self.record_crew_casualties(None, damage, flagship=True)
         self.update_ship_disabled_state(self)
         self.player_hit_flash = max(getattr(self, "player_hit_flash", 0.0), 0.35)
-        self.add_journal(f"At {site.name}, {description} Hull damage: {damage}.")
-        self.toast_message(f"WRECK ESCAPE: No deep cargo recovered; hull -{damage}.", 5.0)
+        self.add_journal(f"At {site.name}, {description} Hull damage: {int(round(damage))}.")
+        self.toast_message(f"WRECK ESCAPE: No deep cargo recovered; hull -{int(round(damage))}.", 5.0)
         if self.player_hull <= 0.0:
             self.player_sunk()
 
