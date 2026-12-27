@@ -278,6 +278,7 @@ class Game(
             self.player_lost = False
             self.floating_debris = []
             self.fleet = []
+            self.selected_vessel = None
             self.fleet_serial = 1
             self.fleet_order = STARTING_FLEET_ORDER
             self.shipyard_open = False

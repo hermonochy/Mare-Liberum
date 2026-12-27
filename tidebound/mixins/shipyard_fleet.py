@@ -445,12 +445,42 @@ class ShipyardFleetMixin:
             return
         self.fleet_order = order
         for _, escort in self.personal_fleet_entries():
+            escort.fleet_order = ""
             escort.anchor_x = escort.x
             escort.anchor_y = escort.y
         if self.personal_fleet_entries():
             self.toast_message(f"Fleet orders: {order_names[order]}.", 3.2)
         else:
             self.toast_message(f"Orders set: {order_names[order]}. They will apply when you hire escorts.", 3.2)
+
+
+    def selected_personal_escort(self):
+        selected = getattr(self, "selected_vessel", None)
+        for _, escort in self.personal_fleet_entries():
+            if escort is selected:
+                return escort
+        return None
+
+    def escort_order(self, escort):
+        order = str(getattr(escort, "fleet_order", "") or "")
+        return order if order in {"fight", "hold_fire", "gather", "follow"} else self.fleet_order
+
+    def set_selected_escort_order(self, order):
+        if order not in {"fight", "hold_fire", "gather", "follow"}:
+            return False
+        escort = self.selected_personal_escort()
+        if escort is None:
+            return False
+        escort.fleet_order = order
+        escort.anchor_x = escort.x
+        escort.anchor_y = escort.y
+        labels = {"fight": "Fight", "hold_fire": "Hold fire", "gather": "Gather", "follow": "Follow"}
+        self.toast_message(f"{escort.name}: {labels[order]} orders issued.", 3.0)
+        return True
+
+    def set_selected_or_fleet_order(self, order):
+        if not self.set_selected_escort_order(order):
+            self.set_fleet_order(order)
 
     def fleet_formation_target(self, index, count, order):
         heading = math.radians(self.ship_heading)
@@ -553,9 +583,10 @@ class ShipyardFleetMixin:
                 continue
             support_mission_id = getattr(escort, "mission_support_for", "")
             mission_support = bool(support_mission_id and self.active_mission_id == support_mission_id)
+            escort_order = self.escort_order(escort)
             target_pirate = None
             target_score = float("inf")
-            engage_radius = 2300.0 if mission_support else (1600.0 if self.fleet_order == "fight" else (980.0 if self.fleet_order == "follow" else 660.0))
+            engage_radius = 2300.0 if mission_support else (1600.0 if escort_order == "fight" else (980.0 if escort_order == "follow" else 660.0))
             if mission_support:
                 mission_targets = [
                     pirate for pirate in nearby_pirates
@@ -569,7 +600,7 @@ class ShipyardFleetMixin:
                     if score < target_score:
                         target_score = score
                         target_pirate = pirate
-            elif self.fleet_order != "hold_fire":
+            elif escort_order != "hold_fire":
                 for pirate in nearby_pirates:
                     distance = math.hypot(pirate.x - escort.x, pirate.y - escort.y)
                     if distance > engage_radius:
@@ -589,7 +620,7 @@ class ShipyardFleetMixin:
                 target_load[target_pirate.name] = target_load.get(target_pirate.name, 0) + 1
 
             escort_rudder = (getattr(escort, "upgrades", {}) or {}).get("rudder", 0)
-            if (mission_support or self.fleet_order == "fight") and target_pirate:
+            if (mission_support or escort_order == "fight") and target_pirate:
                 if enemy_distance > 455.0:
                     self.steer_escort_toward(
                         escort, target_pirate.x, target_pirate.y, dt,
@@ -606,15 +637,15 @@ class ShipyardFleetMixin:
                 if 105.0 < enemy_distance < 1080.0:
                     self.aim_and_fire_fleet_broadside(escort, target_pirate, dt)
             else:
-                formation_order = "gather" if self.fleet_order == "gather" else "follow"
+                formation_order = "gather" if escort_order == "gather" else "follow"
                 target_x, target_y = self.fleet_formation_target(formation_index, fleet_count, formation_order)
                 self.steer_escort_toward(
                     escort, target_x, target_y, dt,
                     58.0 * (1.0 + escort_rudder * ESCORT_RUDDER_TURN_PER_LEVEL), 64.0,
                 )
-                if target_pirate and self.fleet_order == "follow" and 105.0 < enemy_distance < 920.0:
+                if target_pirate and escort_order == "follow" and 105.0 < enemy_distance < 920.0:
                     self.aim_and_fire_fleet_broadside(escort, target_pirate, dt)
-                elif target_pirate and self.fleet_order == "gather" and getattr(target_pirate, "npc_target_name", "") in {escort.name, "__player__"} and 105.0 < enemy_distance < 690.0:
+                elif target_pirate and escort_order == "gather" and getattr(target_pirate, "npc_target_name", "") in {escort.name, "__player__"} and 105.0 < enemy_distance < 690.0:
                     self.aim_and_fire_fleet_broadside(escort, target_pirate, dt)
 
             escort.vx *= math.exp(-0.19 * dt)

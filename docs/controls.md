@@ -10,7 +10,7 @@ On vessels equipped with oars and sufficient rowers, press **O** to deploy or st
 
 Double-click a harbour marker, a port in the atlas list, or a navigable open-water position to instruct the first mate to sail there. Harbour destinations include an automatic docking approach. The route planner avoids land, reefs and harbour obstacles; invalid destinations are refused. Press any arrow key to cancel autopilot and take the helm. Double-clicking a disabled friendly ship in the sailing view instead initiates a repair approach.
 
-Drag the sailing view with a mouse button to move the camera independently of your ship. Scroll the mouse wheel to zoom towards the pointer. Press **C** to return the camera to the flagship and resume following it.
+Click a vessel in the sailing view to select it and inspect its profile beneath the MARE LIBERUM panel, including its class, faction or role, bearing and range from your flagship, hull and crew. Drag the sailing view with a mouse button to move the camera independently of your ship; use the middle or right button to begin a drag directly over a vessel. Scroll the mouse wheel to zoom towards the pointer. Press **C** to return the camera to the flagship and resume following it.
 
 ### Simulation speed
 
@@ -52,9 +52,9 @@ Use the Repairs page to repair selected vessels or the fleet, and Crew Managemen
 
 ## Naval combat and fleet orders
 
-Hold **A** to fire the port (left) broadside or **D** for starboard (right). Cannons reload independently after firing. **W** fires forward chasers and **S** fires stern chasers if fitted. The arrow keys remain your helm and sail controls. Position the ship so the appropriate battery faces the target, and account for range, reload time and sea conditions. Firing on friendly ships can provoke retaliation and damage faction standing.
+Hold **A** to fire the port (left) broadside or **D** for starboard (right). Cannons reload independently after firing. **W** fires forward chasers and **S** fires stern chasers if fitted. The arrow keys remain your helm and sail controls. Position the ship so the appropriate battery faces the target, and account for range, reload time and sea conditions. Friendly and neutral vessels are protected from accidental player and escort fire. To deliberately fire on one, click it to select it before firing; the attack will still provoke its fleet and damage faction standing.
 
-Use **F** to order escorts to fight, **H** to hold fire, **G** to gather close to the flagship and **V** to follow in formation. Fight encourages pursuit and engagement; Gather prioritises threats close to the fleet; Follow maintains formation while allowing defensive action. Use Fleet Orders at a port to park selected escorts or recommission ships parked at that port. Parked ships do not participate in active fleet simulation.
+Use **F** to order escorts to fight, **H** to hold fire, **G** to gather close to the flagship and **V** to follow in formation. With no escort selected, these keys set the order for the whole personal fleet. Select an individual escort at sea to apply the same keys to that ship alone, or click its order buttons in the selected-ship panel. This allows different escorts to follow, hold position in formation or engage independently. Fight encourages pursuit and engagement; Gather prioritises threats close to the fleet; Follow maintains formation while allowing defensive action. Use Fleet Orders at a port to park selected escorts or recommission ships parked at that port. Parked ships do not participate in active fleet simulation.
 
 Disabled vessels cannot operate normally. Double-click a disabled friendly vessel while your own flagship is operational and at sea to instruct the first mate to approach and assist it. Enemy vessels cannot be repaired this way. Boarding and longboat controls are not included because they are not implemented in the inspected build. If your flagship sinks, load a saved voyage to continue.
 
@@ -94,7 +94,9 @@ Press **F1** during sailing to show or hide Captain's Orders, the on-screen cont
 | Speak with harbour office | Choose **Harbourmaster** (or **Q** when the port screen is closed) |
 | Open shipyard / trading | Choose **Shipyard** / **Trade & Cargo** (or **B / Y** when the port screen is closed) |
 | Close port services screen | **Esc** |
-| Escort fleet: fight / hold fire / gather / follow | **F / H / G / V** |
+| Inspect a vessel / select an escort | Single-click the ship in the sailing view |
+| Selected escort: fight / hold fire / gather / follow | **F / H / G / V** (or click its order buttons) |
+| Whole personal fleet: fight / hold fire / gather / follow | **F / H / G / V** when no escort is selected |
 | Interact with jobs, treasure and wrecks | **R** |
 | View treasure charts | **T** |
 | Open world atlas | **M** |

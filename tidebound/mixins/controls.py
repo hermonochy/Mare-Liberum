@@ -13,6 +13,74 @@ class ControlsMixin:
             for index, multiplier in enumerate(multipliers)
         ]
 
+
+    def selectable_vessel_at_screen(self, position):
+        candidates = []
+        if not self.player_sinking_active and not self.player_lost:
+            candidates.append(self)
+        candidates.extend(
+            escort for escort in self.fleet
+            if escort.hull > 0 and not getattr(escort, "sinking", False)
+            and not getattr(escort, "parked_port", "")
+        )
+        candidates.extend(
+            ship for ship in self.traffic_ships
+            if ship.hull > 0 and not getattr(ship, "sinking", False)
+        )
+        candidates.extend(
+            ship for ship in self.pirates
+            if not ship.dead and ship.hull > 0 and not getattr(ship, "sinking", False)
+        )
+        best = None
+        best_distance = float("inf")
+        zoom = max(0.2, float(self.camera_zoom))
+        for vessel in candidates:
+            if vessel is self:
+                x, y, ship_type = self.ship_x, self.ship_y, self.current_ship
+            else:
+                x, y, ship_type = vessel.x, vessel.y, vessel.ship_type
+            point = self.world_to_screen(x, y)
+            distance = math.hypot(position[0] - point[0], position[1] - point[1])
+            length = SHIP_CLASSES.get(ship_type, SHIP_CLASSES[DEFAULT_SHIP_CLASS]).get("length", 90.0)
+            radius = max(15.0, min(38.0, length * WORLD_SHIP_RENDER_SCALE * zoom * 0.43 + 8.0))
+            if distance <= radius and distance < best_distance:
+                best = vessel
+                best_distance = distance
+        return best
+
+    def selected_vessel_is_available(self):
+        vessel = getattr(self, "selected_vessel", None)
+        if vessel is None:
+            return None
+        if vessel is self:
+            return None if self.player_lost else vessel
+        collections = (self.fleet, self.traffic_ships, self.pirates)
+        if not any(any(candidate is vessel for candidate in collection) for collection in collections):
+            self.selected_vessel = None
+            return None
+        if getattr(vessel, "hull", 0) <= 0 and not getattr(vessel, "sinking", False):
+            self.selected_vessel = None
+            return None
+        return vessel
+
+    def vessel_is_non_hostile_to_player(self, vessel):
+        if vessel is None:
+            return False
+        if any(member is vessel for member in self.fleet):
+            return True
+        if getattr(vessel, "player_provoked", False) or getattr(vessel, "hostile_to_player", False):
+            return False
+        attitude = str(getattr(vessel, "player_attitude", "neutral")).lower()
+        if attitude not in {"friendly", "neutral", "hostile"} and hasattr(self, "npc_relation_label"):
+            attitude = str(self.npc_relation_label(vessel)).lower()
+        return attitude != "hostile"
+
+    def selected_friendly_fire_target(self):
+        vessel = self.selected_vessel_is_available()
+        if vessel is None or vessel is self:
+            return None
+        return vessel if self.vessel_is_non_hostile_to_player(vessel) else None
+
     def set_simulation_speed(self, multiplier):
         if multiplier not in (1, 2, 4, 8, 16):
             return
@@ -279,13 +347,13 @@ class ControlsMixin:
         elif key == pygame.K_d:
             self.set_cannon_held(1, True)
         elif key == pygame.K_f:
-            self.set_fleet_order("fight")
+            self.set_selected_or_fleet_order("fight")
         elif key == pygame.K_h:
-            self.set_fleet_order("hold_fire")
+            self.set_selected_or_fleet_order("hold_fire")
         elif key == pygame.K_g:
-            self.set_fleet_order("gather")
+            self.set_selected_or_fleet_order("gather")
         elif key == pygame.K_v:
-            self.set_fleet_order("follow")
+            self.set_selected_or_fleet_order("follow")
 
     def handle_event(self, event):
         if event.type == pygame.QUIT:
@@ -411,11 +479,17 @@ class ControlsMixin:
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button in (1, 2, 3):
             if not self.menu_mode and not self.save_dialog_open and not self.conversation and not self.journal_open and not self.treasure_chart_open and not self.shipyard_open and not self.job_board_open and not self.world_map_open and not self.market_open:
                 if event.button == 1:
-                    disabled_target = self.disabled_ship_at_screen(event.pos)
+                    if self.handle_selected_ship_panel_click(event.pos):
+                        return
+                    selected_target = self.selectable_vessel_at_screen(event.pos)
+                    if selected_target is not None:
+                        self.selected_vessel = selected_target
+                        self.camera_dragging = False
+                        if self.register_autopilot_double_click(event.pos, "ship", id(selected_target)):
+                            if selected_target is not self and self.ship_is_disabled(selected_target):
+                                self.start_repair_autopilot(selected_target)
+                        return
                     if self.register_autopilot_double_click(event.pos, "sailing"):
-                        if disabled_target is not None:
-                            self.start_repair_autopilot(disabled_target)
-                            return
                         if self.ship_is_disabled(self):
                             self.toast_message("Your flagship is disabled and cannot take the helm.", 3.2)
                             return

@@ -547,6 +547,10 @@ class SaveLoadMixin:
             entry["crew_morale"] = max(0.0, min(100.0, float(entry.get("crew_morale", 65.0))))
             entry["crew_loyalty"] = max(0.0, min(100.0, float(entry.get("crew_loyalty", 65.0))))
             entry["parked_port"] = str(entry.get("parked_port", "") or "")
+            entry["fleet_order"] = str(entry.get("fleet_order", "") or "")
+            if entry["fleet_order"] not in {"", "fight", "hold_fire", "gather", "follow"}:
+                entry["fleet_order"] = ""
+            entry["player_incident_recorded"] = bool(entry.get("player_incident_recorded", False))
             entry["customisation"] = normalise_ship_customisation(entry.get("customisation"))
             entry["quality"] = normalise_ship_quality(entry.get("quality"))
             entry["cannon_loadout"] = normalise_cannon_loadout(
@@ -556,6 +560,7 @@ class SaveLoadMixin:
             )
             fleet_entries.append(FleetShip(**entry))
         self.fleet = fleet_entries
+        self.selected_vessel = None
         if saved_combat_rating is None:
             legacy_fleet_power = float(self.player_fleet_power()) if hasattr(self, "player_fleet_power") else 1.0
             self.combat_rating = round(self.combat_kills * 2.5 + legacy_fleet_power * 7.5, 1)

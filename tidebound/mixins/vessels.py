@@ -279,7 +279,7 @@ class VesselsMixin:
         vx = math.cos(shot_angle) * cannon_profile["speed"] + self.ship_vx * 0.18 + math.sin(shot_angle) * wind_drift
         vy = math.sin(shot_angle) * cannon_profile["speed"] + self.ship_vy * 0.18 - math.cos(shot_angle) * wind_drift
         damage = cannon_profile["damage"] * ship_damage_quality(quality)
-        self.projectiles.append(Cannonball(x, y, vx, vy, cannon_profile["life"], "player", damage=damage))
+        self.projectiles.append(Cannonball(x, y, vx, vy, cannon_profile["life"], "player", damage=damage, friendly_target=self.selected_friendly_fire_target()))
         self.apply_cannon_recoil(self, firing_direction[0], firing_direction[1], 12.0 / max(1, gun_count))
         self.spawn_cannon_smoke(x, y, firing_direction[0], firing_direction[1], amount=1)
         self.audio.play("cannon_fire", volume=0.30)
@@ -320,7 +320,7 @@ class VesselsMixin:
         vx = shot_direction[0] * cannon_profile["speed"] + self.ship_vx * 0.18
         vy = shot_direction[1] * cannon_profile["speed"] + self.ship_vy * 0.18
         damage = cannon_profile["damage"] * ship_damage_quality(quality)
-        self.projectiles.append(Cannonball(x, y, vx, vy, cannon_profile["life"], "player", damage=damage))
+        self.projectiles.append(Cannonball(x, y, vx, vy, cannon_profile["life"], "player", damage=damage, friendly_target=self.selected_friendly_fire_target()))
         self.apply_cannon_recoil(self, direction[0], direction[1], 8.0)
         self.spawn_cannon_smoke(x, y, direction[0], direction[1], amount=1)
         self.audio.play("cannon_fire", volume=0.30)
@@ -1013,6 +1013,62 @@ class VesselsMixin:
             return True
         return False
 
+
+    def apply_player_projectile_to_selected_friendly(self, ball, previous_position):
+        if ball.owner != "player":
+            return False
+        target = getattr(ball, "friendly_target", None)
+        if target is None:
+            return False
+        is_fleet_ship = any(vessel is target for vessel in self.fleet)
+        is_traffic_ship = any(vessel is target for vessel in self.traffic_ships)
+        is_pirate_ship = any(vessel is target for vessel in self.pirates)
+        if not (is_fleet_ship or is_traffic_ship or is_pirate_ship):
+            return False
+        if not is_fleet_ship and not self.vessel_is_non_hostile_to_player(target):
+            return False
+        previous_x, previous_y = previous_position
+        radius = 23.0 if is_fleet_ship else 27.0
+        if segment_point_distance_squared(previous_x, previous_y, ball.x, ball.y, target.x, target.y) >= radius * radius:
+            return False
+        self.audio.play("cannon_impact", volume=0.28)
+        if is_traffic_ship:
+            self.provoke_traffic_ship(target, "Your broadside")
+        elif is_pirate_ship:
+            self.record_player_attack_on_pirate(target, "Your broadside")
+        elif not getattr(target, "player_incident_recorded", False):
+            target.player_incident_recorded = True
+            for escort in self.fleet:
+                escort.crew_morale = max(0.0, float(getattr(escort, "crew_morale", 65.0)) - 4.0)
+                escort.crew_loyalty = max(0.0, float(getattr(escort, "crew_loyalty", 65.0)) - 7.0)
+            self.add_journal(f"Your fleet is angered after your guns strike your own escort {target.name}.")
+        damage = max(0.25, float(getattr(ball, "damage", 1.0)))
+        target.hull = max(0.0, target.hull - damage)
+        self.record_crew_casualties(target, damage)
+        self.update_ship_disabled_state(target)
+        target.hit_flash = 0.34
+        self.record_ship_damage_mark(target, ball.x, ball.y)
+        self.spawn_cannon_impact(ball.x, ball.y, "ship")
+        if target.hull <= 0:
+            if is_pirate_ship:
+                self.record_commander_ship_loss(target, "the captain's guns")
+                self.start_ship_sinking(target, "the captain's guns")
+                self.register_pirate_sunk(target, by_player=True)
+                self.toast_message(f"{target.name} is sinking after your broadside!", 3.0)
+            elif is_traffic_ship:
+                self.combat_kills = max(0, int(getattr(self, "combat_kills", 0))) + 1
+                self.increase_combat_rating(2.5)
+                self.record_player_sunk_npc(target)
+                self.record_commander_ship_loss(target, "the player's guns")
+                self.start_ship_sinking(target, "the player's guns")
+                self.toast_message(f"The {target.role} ship {target.name} is going down!", 3.2)
+            else:
+                self.start_ship_sinking(target, "friendly fire from the flagship")
+                self.toast_message(f"Your escort {target.name} is sinking after a friendly broadside!", 3.2)
+        else:
+            self.toast_message(f"Your broadside struck {target.name}. Hull: {int(round(target.hull))}/{int(round(target.max_hull))}.", 2.2)
+        return True
+
     def update_projectiles(self, dt):
         remaining = []
         for ball in self.projectiles:
@@ -1069,6 +1125,10 @@ class VesselsMixin:
                 for pirate in pirate_candidates:
                     if pirate.dead or pirate.hull <= 0 or pirate.sinking:
                         continue
+                    if (ball.owner in PLAYER_PROJECTILE_OWNERS
+                            and self.vessel_is_non_hostile_to_player(pirate)
+                            and getattr(ball, "friendly_target", None) is not pirate):
+                        continue
                     if segment_point_distance_squared(previous_x, previous_y, ball.x, ball.y, pirate.x, pirate.y) < 27 * 27:
                         if ball.owner in PLAYER_PROJECTILE_OWNERS:
                             source = "your flagship" if ball.owner == "player" else "your escort fleet"
@@ -1105,7 +1165,11 @@ class VesselsMixin:
                 if hit:
                     continue
                 if ball.owner in PLAYER_PROJECTILE_OWNERS:
-                    traffic_hit = next((ship for ship in traffic_candidates if ship.hull > 0 and not ship.sinking and segment_point_distance_squared(previous_x, previous_y, ball.x, ball.y, ship.x, ship.y) < 27 * 27), None)
+                    traffic_hit = next((ship for ship in traffic_candidates
+                                        if ship.hull > 0 and not ship.sinking
+                                        and (not self.vessel_is_non_hostile_to_player(ship)
+                                             or (ball.owner == "player" and getattr(ball, "friendly_target", None) is ship))
+                                        and segment_point_distance_squared(previous_x, previous_y, ball.x, ball.y, ship.x, ship.y) < 27 * 27), None)
                     if traffic_hit:
                         self.audio.play("cannon_impact", volume=0.26)
                         source = "Your broadside" if ball.owner == "player" else "Your escort fleet"
@@ -1145,6 +1209,8 @@ class VesselsMixin:
                 if self.apply_enemy_projectile_to_player_fleet(ball, (previous_x, previous_y)):
                     continue
             elif self.apply_enemy_projectile_to_player_fleet(ball, (previous_x, previous_y)):
+                continue
+            if self.apply_player_projectile_to_selected_friendly(ball, (previous_x, previous_y)):
                 continue
             remaining.append(ball)
         self.projectiles = remaining

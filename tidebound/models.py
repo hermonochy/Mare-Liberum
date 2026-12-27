@@ -173,6 +173,8 @@ class FleetShip:
     crew: int | None = None
     crew_morale: float = 65.0
     crew_loyalty: float = 65.0
+    fleet_order: str = ""
+    player_incident_recorded: bool = False
 
     def __post_init__(self):
         self.crew = _normalise_model_crew(self.ship_type, self.crew)
@@ -250,6 +252,7 @@ class Cannonball:
     source_faction: str = ""
     source_fleet_id: str = ""
     damage: float = 1.0
+    friendly_target: object = None
 
 @dataclass
 class TreasureSite:
