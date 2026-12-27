@@ -1094,6 +1094,7 @@ class MissionMixin:
     def register_pirate_sunk(self, pirate, by_player=False):
         if by_player:
             self.combat_kills = max(0, int(getattr(self, "combat_kills", 0))) + 1
+            self.increase_combat_rating(2.5)
             bounty = max(0, int(getattr(pirate, "bounty_reward", 0)))
             if bounty:
                 self.gold += bounty

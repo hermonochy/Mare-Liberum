@@ -115,8 +115,8 @@ class RenderingMixin:
 
     def message_log_rect(self):
         width, height = self.screen.get_size()
-        log_height = min(340, max(120, height - 100))
-        log_width = max(1, min(480, width - 36))
+        log_height = min(210, max(120, height - 100))
+        log_width = max(1, min(640, width - 36))
         return pygame.Rect(18, max(8, height - log_height - 22), log_width, log_height)
 
     def scroll_message_log(self, amount):
@@ -1827,8 +1827,12 @@ class RenderingMixin:
         previous_clip = self.screen.get_clip()
         self.screen.set_clip(content)
         y = content.y
+        docked = bool(getattr(self, "docked_port", None))
+        text_colour = (166, 151, 130) if docked else (246, 232, 205)
         for line in lines[start:end]:
-            rendered = self.tiny_font.render(line, True, (246, 232, 205))
+            rendered = self.tiny_font.render(line, True, text_colour)
+            if docked:
+                rendered.set_alpha(185)
             self.screen.blit(rendered, (content.x, y))
             y += line_height
         self.screen.set_clip(previous_clip)

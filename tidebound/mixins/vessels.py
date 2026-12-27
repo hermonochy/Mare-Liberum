@@ -460,9 +460,18 @@ class VesselsMixin:
         return int(self.gold + flagship_value + escort_value * 0.65 + upgrade_value + relic_value)
 
     def player_combat_rating(self):
-        recorded_kills = max(0, int(getattr(self, "combat_kills", 0)))
-        fleet_power = float(self.player_fleet_power()) if hasattr(self, "player_fleet_power") else 1.0
-        return round(recorded_kills * 2.5 + fleet_power * 7.5, 1)
+        try:
+            rating = float(getattr(self, "combat_rating", 0.0))
+        except (TypeError, ValueError, OverflowError):
+            return 0.0
+        return max(0.0, rating) if math.isfinite(rating) else 0.0
+
+    def increase_combat_rating(self, amount=2.5):
+        increment = float(amount)
+        if not math.isfinite(increment) or increment <= 0.0:
+            return self.player_combat_rating()
+        self.combat_rating = self.player_combat_rating() + increment
+        return self.combat_rating
 
     def pirate_attraction(self):
         wealth = self.estimated_player_wealth()
@@ -1108,6 +1117,7 @@ class VesselsMixin:
                         self.spawn_cannon_impact(ball.x, ball.y, "ship")
                         if traffic_hit.hull <= 0:
                             self.combat_kills = max(0, int(getattr(self, "combat_kills", 0))) + 1
+                            self.increase_combat_rating(2.5)
                             self.record_player_sunk_npc(traffic_hit)
                             self.record_commander_ship_loss(traffic_hit, "the player's guns")
                             self.start_ship_sinking(traffic_hit, "the player's guns")

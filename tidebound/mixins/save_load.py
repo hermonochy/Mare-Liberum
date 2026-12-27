@@ -165,7 +165,7 @@ class SaveLoadMixin:
             "format": SAVE_FORMAT_IDENTIFIER,
             "world_id": ACTIVE_WORLD_ID,
             "world_name": ACTIVE_WORLD_NAME,
-            "description": "Human-readable Mare Liberum voyage record.",
+            "description": "Mare Liberum voyage record.",
             "saved_at": timestamp,
             "captain": {
                 "gold": self.gold,
@@ -175,6 +175,7 @@ class SaveLoadMixin:
                 "player_salary_debt": {str(name): max(0, int(value)) for name, value in getattr(self, "player_salary_debt", {}).items()},
                 "last_salary_month": int(getattr(self, "last_salary_month", self.salary_month_index(self.world_time))),
                 "combat_kills": int(getattr(self, "combat_kills", 0)),
+                "combat_rating": round(self.player_combat_rating(), 2),
                 "journal": list(self.journal),
                 "relics": list(self.relics),
                 "unique_items": list(getattr(self, "unique_items", [])),
@@ -345,6 +346,14 @@ class SaveLoadMixin:
         raw_salary_debt = captain.get("player_salary_debt", {})
         self.player_salary_debt = {str(name): max(0, int(value)) for name, value in raw_salary_debt.items() if str(name).strip() and int(value) > 0} if isinstance(raw_salary_debt, dict) else {}
         self.combat_kills = max(0, int(captain.get("combat_kills", 0)))
+        saved_combat_rating = captain.get("combat_rating")
+        try:
+            saved_combat_rating = float(saved_combat_rating) if saved_combat_rating is not None else None
+        except (TypeError, ValueError, OverflowError):
+            saved_combat_rating = None
+        if saved_combat_rating is not None and not math.isfinite(saved_combat_rating):
+            saved_combat_rating = None
+        self.combat_rating = max(0.0, saved_combat_rating) if saved_combat_rating is not None else 0.0
         self.journal = list(captain.get("journal", []))[-24:]
         self.relics = list(captain.get("relics", []))
         self.unique_items = list(captain.get("unique_items", []))
@@ -547,6 +556,9 @@ class SaveLoadMixin:
             )
             fleet_entries.append(FleetShip(**entry))
         self.fleet = fleet_entries
+        if saved_combat_rating is None:
+            legacy_fleet_power = float(self.player_fleet_power()) if hasattr(self, "player_fleet_power") else 1.0
+            self.combat_rating = round(self.combat_kills * 2.5 + legacy_fleet_power * 7.5, 1)
         self.used_ship_names.update(ship.name for ship in self.fleet)
         for escort in self.fleet:
             for upgrade_key in ("cannons", "hull", "rigging", "rudder", "cargo"):
