@@ -221,7 +221,7 @@ class Game(
             self.toast_time = 6.0
             self.message_log = [STARTING_TOAST] if STARTING_TOAST else []
             self.message_log_scroll = 0
-            self.show_help = True
+            self.show_help = bool(getattr(self, "show_help", DEFAULT_SHOW_HELP))
             self.journal_open = False
             self.treasure_chart_open = False
             self.treasure_chart_selected_id = None
@@ -281,6 +281,7 @@ class Game(
             self.selected_vessel = None
             self.fleet_serial = 1
             self.fleet_order = STARTING_FLEET_ORDER
+            self.fleet_focus_target = None
             self.shipyard_open = False
             self.shipyard_tab = 0
             self.shipyard_selection = 0

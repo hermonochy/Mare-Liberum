@@ -444,6 +444,7 @@ class ShipyardFleetMixin:
         if order not in order_names:
             return
         self.fleet_order = order
+        self.fleet_focus_target = None
         for _, escort in self.personal_fleet_entries():
             escort.fleet_order = ""
             escort.anchor_x = escort.x
@@ -478,7 +479,35 @@ class ShipyardFleetMixin:
         self.toast_message(f"{escort.name}: {labels[order]} orders issued.", 3.0)
         return True
 
+    def active_fleet_focus_target(self):
+        target = getattr(self, "fleet_focus_target", None)
+        if target is None:
+            return None
+        present = any(target is vessel for vessel in self.pirates) or any(
+            target is vessel for vessel in self.traffic_ships
+        )
+        if not present or getattr(target, "hull", 0) <= 0 or getattr(target, "sinking", False):
+            self.fleet_focus_target = None
+            return None
+        return target
+
     def set_selected_or_fleet_order(self, order):
+        if order == "fight":
+            selected = self.selected_vessel_is_available()
+            if (selected is not None and selected is not self
+                    and not any(member is selected for member in self.fleet)
+                    and (any(member is selected for member in self.pirates)
+                         or any(member is selected for member in self.traffic_ships))):
+                self.fleet_focus_target = selected
+                self.fleet_order = "fight"
+                for _, escort in self.personal_fleet_entries():
+                    escort.fleet_order = "fight"
+                    escort.anchor_x = escort.x
+                    escort.anchor_y = escort.y
+                self.toast_message(
+                    f"Fleet focus: {selected.name}. Your personal escorts will attack this ship.", 3.4
+                )
+                return
         if not self.set_selected_escort_order(order):
             self.set_fleet_order(order)
 
@@ -562,6 +591,7 @@ class ShipyardFleetMixin:
         nearby_pirates = [pirate for pirate in self.pirates if not pirate.dead and pirate.hull > 0 and not self.ship_is_disabled(pirate) and not pirate.sinking and not pirate.retreating]
         active_entries = self.active_fleet_entries()
         fleet_count = len(active_entries)
+        fleet_focus_target = self.active_fleet_focus_target()
         target_load = {}
         for formation_index, (index, escort) in enumerate(active_entries):
             if escort.hull <= 0 or self.ship_is_disabled(escort):
@@ -600,6 +630,8 @@ class ShipyardFleetMixin:
                     if score < target_score:
                         target_score = score
                         target_pirate = pirate
+            elif escort_order == "fight" and fleet_focus_target is not None:
+                target_pirate = fleet_focus_target
             elif escort_order != "hold_fire":
                 for pirate in nearby_pirates:
                     distance = math.hypot(pirate.x - escort.x, pirate.y - escort.y)
@@ -696,6 +728,12 @@ class ShipyardFleetMixin:
         }
         dispersion = self.cannon_dispersion_degrees(escort, target, average_profile, quality)
         volley_error = self.cannon_volley_error_radians(dispersion)
+        projectile_owner = "mission_support" if getattr(escort, "mission_support_for", "") else "fleet"
+        focused_target = self.active_fleet_focus_target()
+        friendly_target = target if (
+            projectile_owner == "fleet" and target is focused_target
+            and self.vessel_is_non_hostile_to_player(target)
+        ) else None
         if mount_mode == "chasers":
             difference = abs(angle_difference(bearing, escort.heading))
             if difference > 30.0:
@@ -715,8 +753,8 @@ class ShipyardFleetMixin:
             damage = profile["damage"] * ship_damage_quality(quality)
             self.projectiles.append(Cannonball(
                 x, y, vx, vy, profile["life"],
-                "mission_support" if getattr(escort, "mission_support_for", "") else "fleet",
-                damage=damage,
+                projectile_owner,
+                damage=damage, friendly_target=friendly_target,
             ))
             self.spawn_cannon_smoke(x, y, firing_direction[0], firing_direction[1], amount=1)
             self.apply_cannon_recoil(escort, firing_direction[0], firing_direction[1], 8.0)
@@ -748,10 +786,10 @@ class ShipyardFleetMixin:
                 vy = math.sin(projectile_angle) * profile["speed"] + escort.vy * 0.14
                 damage = profile["damage"] * ship_damage_quality(quality)
                 self.projectiles.append(Cannonball(
-                x, y, vx, vy, profile["life"],
-                "mission_support" if getattr(escort, "mission_support_for", "") else "fleet",
-                damage=damage,
-            ))
+                    x, y, vx, vy, profile["life"],
+                    projectile_owner,
+                    damage=damage, friendly_target=friendly_target,
+                ))
                 self.spawn_cannon_smoke(x, y, broadside[0], broadside[1], amount=1)
             self.apply_cannon_recoil(escort, broadside[0], broadside[1], 8.0)
         if not fired_profiles:

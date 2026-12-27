@@ -31,19 +31,19 @@ class ControlsMixin:
             ship for ship in self.pirates
             if not ship.dead and ship.hull > 0 and not getattr(ship, "sinking", False)
         )
+        world_position = self.screen_to_world(*position)
         best = None
         best_distance = float("inf")
-        zoom = max(0.2, float(self.camera_zoom))
         for vessel in candidates:
-            if vessel is self:
-                x, y, ship_type = self.ship_x, self.ship_y, self.current_ship
-            else:
-                x, y, ship_type = vessel.x, vessel.y, vessel.ship_type
-            point = self.world_to_screen(x, y)
-            distance = math.hypot(position[0] - point[0], position[1] - point[1])
-            length = SHIP_CLASSES.get(ship_type, SHIP_CLASSES[DEFAULT_SHIP_CLASS]).get("length", 90.0)
-            radius = max(15.0, min(38.0, length * WORLD_SHIP_RENDER_SCALE * zoom * 0.43 + 8.0))
-            if distance <= radius and distance < best_distance:
+            polygon = self.vessel_hull_polygon(vessel)
+            edge_tolerance = 7.0 / max(0.25, float(getattr(self, "camera_zoom", 1.0)))
+            if (not point_in_polygon(world_position, polygon)
+                    and nearest_polygon_edge(world_position[0], world_position[1], polygon)[1] > edge_tolerance):
+                continue
+            vessel_x = self.ship_x if vessel is self else vessel.x
+            vessel_y = self.ship_y if vessel is self else vessel.y
+            distance = math.hypot(world_position[0] - vessel_x, world_position[1] - vessel_y)
+            if distance < best_distance:
                 best = vessel
                 best_distance = distance
         return best
@@ -277,7 +277,7 @@ class ControlsMixin:
         elif key == pygame.K_F5:
             self.begin_save_dialog(return_to_pause=False)
         elif key == pygame.K_F1:
-            self.show_help = not self.show_help
+            self.set_show_help(not self.show_help)
         elif key == pygame.K_m:
             self.world_map_open = True
         elif key == pygame.K_j:
@@ -489,6 +489,7 @@ class ControlsMixin:
                             if selected_target is not self and self.ship_is_disabled(selected_target):
                                 self.start_repair_autopilot(selected_target)
                         return
+                    self.selected_vessel = None
                     if self.register_autopilot_double_click(event.pos, "sailing"):
                         if self.ship_is_disabled(self):
                             self.toast_message("Your flagship is disabled and cannot take the helm.", 3.2)

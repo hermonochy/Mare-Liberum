@@ -145,9 +145,9 @@ def _draw_visual_fittings(surface, style, start_x, end_x, center_y, beam, trim_c
         _line(surface, (95, 73, 53), (start_x + 10, center_y + beam * 0.39), (end_x - 8, center_y + beam * 0.39), max(2, int(beam * 0.045)))
 
 
-def build_ship_surface(player, allied, rowing, ship_type, faction, player_livery, world_time, customisation=None, sail_setting=1.0, rower_count=None, cannon_loadout=None, cannon_upgrade=0):
+def ship_hull_geometry(ship_type, customisation=None):
     stats = SHIP_CLASSES.get(ship_type, SHIP_CLASSES[DEFAULT_SHIP_CLASS])
-    selected = normalise_ship_customisation(customisation) if player or allied else None
+    selected = normalise_ship_customisation(customisation) if customisation else None
     effects = ship_customisation_effects(selected) if selected else None
     length = int(stats["length"] * effects["length"]) if effects else int(stats["length"])
     beam = int(stats["beam"] * effects["beam"]) if effects else int(stats["beam"])
@@ -156,6 +156,46 @@ def build_ship_surface(player, allied, rowing, ship_type, faction, player_livery
     center_y = canvas_height // 2
     start_x = 20
     end_x = start_x + length
+    hull_profile_style = HULL_FORMS[selected["hull_form"]]["profile"] if selected else "balanced"
+    half_beam = beam / 2.0
+    bow_shoulder, fore_beam, mid_beam, aft_beam, stern_shoulder = _hull_profile(stats["hull_profile"], hull_profile_style)
+    hull = [
+        (start_x + length * 0.035, center_y),
+        (start_x + length * 0.10, center_y - half_beam * bow_shoulder),
+        (start_x + length * 0.27, center_y - half_beam * fore_beam),
+        (start_x + length * 0.57, center_y - half_beam * mid_beam),
+        (start_x + length * 0.84, center_y - half_beam * aft_beam),
+        (start_x + length * 0.96, center_y - half_beam * stern_shoulder),
+        (end_x + 7, center_y),
+        (start_x + length * 0.96, center_y + half_beam * stern_shoulder),
+        (start_x + length * 0.84, center_y + half_beam * aft_beam),
+        (start_x + length * 0.57, center_y + half_beam * mid_beam),
+        (start_x + length * 0.27, center_y + half_beam * fore_beam),
+        (start_x + length * 0.10, center_y + half_beam * bow_shoulder),
+    ]
+    return length, beam, canvas_width, canvas_height, center_y, start_x, end_x, hull
+
+
+def ship_hull_world_polygon(ship_type, x, y, heading, customisation=None, scale=0.5):
+    _, _, canvas_width, canvas_height, _, _, _, hull = ship_hull_geometry(ship_type, customisation)
+    centre_x = canvas_width * 0.5
+    centre_y = canvas_height * 0.5
+    angle = math.radians(float(heading))
+    cosine = math.cos(angle)
+    sine = math.sin(angle)
+    return tuple(
+        (
+            float(x) + ((point_x - centre_x) * cosine - (point_y - centre_y) * sine) * scale,
+            float(y) + ((point_x - centre_x) * sine + (point_y - centre_y) * cosine) * scale,
+        )
+        for point_x, point_y in hull
+    )
+
+
+def build_ship_surface(player, allied, rowing, ship_type, faction, player_livery, world_time, customisation=None, sail_setting=1.0, rower_count=None, cannon_loadout=None, cannon_upgrade=0):
+    stats = SHIP_CLASSES.get(ship_type, SHIP_CLASSES[DEFAULT_SHIP_CLASS])
+    selected = normalise_ship_customisation(customisation) if player or allied else None
+    length, beam, canvas_width, canvas_height, center_y, start_x, end_x, hull = ship_hull_geometry(ship_type, selected)
     surface = pygame.Surface((canvas_width, canvas_height), pygame.SRCALPHA)
 
     if player:
@@ -187,22 +227,6 @@ def build_ship_surface(player, allied, rowing, ship_type, faction, player_livery
         flag_design = None
 
     half_beam = beam / 2.0
-    profile = _hull_profile(stats["hull_profile"], hull_profile_style)
-    bow_shoulder, fore_beam, mid_beam, aft_beam, stern_shoulder = profile
-    hull = [
-        (start_x + length * 0.035, center_y),
-        (start_x + length * 0.10, center_y - half_beam * bow_shoulder),
-        (start_x + length * 0.27, center_y - half_beam * fore_beam),
-        (start_x + length * 0.57, center_y - half_beam * mid_beam),
-        (start_x + length * 0.84, center_y - half_beam * aft_beam),
-        (start_x + length * 0.96, center_y - half_beam * stern_shoulder),
-        (end_x + 7, center_y),
-        (start_x + length * 0.96, center_y + half_beam * stern_shoulder),
-        (start_x + length * 0.84, center_y + half_beam * aft_beam),
-        (start_x + length * 0.57, center_y + half_beam * mid_beam),
-        (start_x + length * 0.27, center_y + half_beam * fore_beam),
-        (start_x + length * 0.10, center_y + half_beam * bow_shoulder),
-    ]
     hull_shadow = [(x + 1, y + 4) for x, y in hull]
     center_x = sum(x for x, _ in hull) / len(hull)
     center_y_hull = sum(y for _, y in hull) / len(hull)

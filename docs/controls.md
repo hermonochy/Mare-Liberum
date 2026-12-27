@@ -52,9 +52,9 @@ Use the Repairs page to repair selected vessels or the fleet, and Crew Managemen
 
 ## Naval combat and fleet orders
 
-Hold **A** to fire the port (left) broadside or **D** for starboard (right). Cannons reload independently after firing. **W** fires forward chasers and **S** fires stern chasers if fitted. The arrow keys remain your helm and sail controls. Position the ship so the appropriate battery faces the target, and account for range, reload time and sea conditions. Friendly and neutral vessels are protected from accidental player and escort fire. To deliberately fire on one, click it to select it before firing; the attack will still provoke its fleet and damage faction standing.
+Hold **A** to fire the port (left) broadside or **D** for starboard (right). Cannons reload independently after firing. **W** fires forward chasers and **S** fires stern chasers if fitted. The arrow keys remain your helm and sail controls. Position the ship so the appropriate battery faces the target, and account for range, reload time and sea conditions. Friendly and neutral vessels are protected from accidental player and escort fire. To deliberately fire on one, click it to select it before firing. Pressing **F** while a non-escort NPC ship is selected orders your personal escorts to focus on that target; the attack still provokes its fleet and affects faction standing.
 
-Use **F** to order escorts to fight, **H** to hold fire, **G** to gather close to the flagship and **V** to follow in formation. With no escort selected, these keys set the order for the whole personal fleet. Select an individual escort at sea to apply the same keys to that ship alone, or click its order buttons in the selected-ship panel. This allows different escorts to follow, hold position in formation or engage independently. Fight encourages pursuit and engagement; Gather prioritises threats close to the fleet; Follow maintains formation while allowing defensive action. Use Fleet Orders at a port to park selected escorts or recommission ships parked at that port. Parked ships do not participate in active fleet simulation.
+Use **F** to order escorts to fight, **H** to hold fire, **G** to gather close to the flagship and **V** to follow in formation. Select an individual escort at sea to apply the order to that ship alone, or click its order buttons in the selected-ship panel. Other escorts keep their existing orders. Select a non-escort NPC vessel and press **F** to make your personal escorts focus their fire on that specific target. When no personal escort is selected, **H**, **G** and **V** set orders for the whole personal fleet; **F** does the same unless a non-escort NPC target is selected. This allows part of the fleet to engage while the rest follows. Fight encourages pursuit and engagement; Gather prioritises threats close to the fleet; Follow maintains formation while allowing defensive action. Use Fleet Orders at a port to park selected escorts or recommission ships parked at that port. Parked ships do not participate in active fleet simulation.
 
 Disabled vessels cannot operate normally. Double-click a disabled friendly vessel while your own flagship is operational and at sea to instruct the first mate to approach and assist it. Enemy vessels cannot be repaired this way. Boarding and longboat controls are not included because they are not implemented in the inspected build. If your flagship sinks, load a saved voyage to continue.
 
@@ -96,7 +96,8 @@ Press **F1** during sailing to show or hide Captain's Orders, the on-screen cont
 | Close port services screen | **Esc** |
 | Inspect a vessel / select an escort | Single-click the ship in the sailing view |
 | Selected escort: fight / hold fire / gather / follow | **F / H / G / V** (or click its order buttons) |
-| Whole personal fleet: fight / hold fire / gather / follow | **F / H / G / V** when no escort is selected |
+| Whole personal fleet: fight / hold fire / gather / follow | **F / H / G / V** when no personal escort is selected (see focus-fire row) |
+| Escort fleet: focus a selected non-escort target | **F** with a non-escort vessel selected |
 | Interact with jobs, treasure and wrecks | **R** |
 | View treasure charts | **T** |
 | Open world atlas | **M** |

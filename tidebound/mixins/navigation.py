@@ -645,7 +645,7 @@ class NavigationMixin:
 
         return entries()
 
-    def nearby_npc_projectile_targets(self, start_x, start_y, end_x, end_y, padding=64.0,
+    def nearby_npc_projectile_targets(self, start_x, start_y, end_x, end_y, padding=128.0,
                                       include_pirates=True, include_traffic=True):
         mid_x = (start_x + end_x) * 0.5
         mid_y = (start_y + end_y) * 0.5

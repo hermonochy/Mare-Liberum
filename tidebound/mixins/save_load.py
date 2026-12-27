@@ -20,6 +20,7 @@ class SaveLoadMixin:
         self.effects_volume = DEFAULT_EFFECTS_VOLUME
         self.ambience_volume = DEFAULT_AMBIENCE_VOLUME
         self.auto_slowdown_under_attack = True
+        self.show_help = DEFAULT_SHOW_HELP
         for path in (self.settings_path(), legacy_settings_path()):
             try:
                 if not path.is_file():
@@ -31,6 +32,7 @@ class SaveLoadMixin:
                 self.effects_volume = max(0.0, min(1.0, float(settings.get("effects_volume", DEFAULT_EFFECTS_VOLUME))))
                 self.ambience_volume = max(0.0, min(1.0, float(settings.get("ambience_volume", DEFAULT_AMBIENCE_VOLUME))))
                 self.auto_slowdown_under_attack = bool(settings.get("auto_slowdown_under_attack", True))
+                self.show_help = bool(settings.get("show_help", DEFAULT_SHOW_HELP))
                 break
             except (OSError, ValueError, TypeError, json.JSONDecodeError):
                 continue
@@ -42,6 +44,7 @@ class SaveLoadMixin:
             "effects_volume": round(self.effects_volume, 2),
             "ambience_volume": round(self.ambience_volume, 2),
             "auto_slowdown_under_attack": bool(self.auto_slowdown_under_attack),
+            "show_help": bool(self.show_help),
         }
         try:
             temporary = path.with_suffix(path.suffix + ".tmp")
@@ -90,6 +93,7 @@ class SaveLoadMixin:
         self.effects_volume = DEFAULT_EFFECTS_VOLUME
         self.ambience_volume = DEFAULT_AMBIENCE_VOLUME
         self.auto_slowdown_under_attack = True
+        self.show_help = DEFAULT_SHOW_HELP
         if getattr(self, "_world_state_ready", False):
             self.combat_speed_override_timer = 3.0 if self.player_under_attack() else 0.0
             self.simulation_speed = 1.0 if self.combat_speed_override_timer > 0.0 else self.requested_simulation_speed
@@ -561,6 +565,7 @@ class SaveLoadMixin:
             fleet_entries.append(FleetShip(**entry))
         self.fleet = fleet_entries
         self.selected_vessel = None
+        self.fleet_focus_target = None
         if saved_combat_rating is None:
             legacy_fleet_power = float(self.player_fleet_power()) if hasattr(self, "player_fleet_power") else 1.0
             self.combat_rating = round(self.combat_kills * 2.5 + legacy_fleet_power * 7.5, 1)
@@ -832,7 +837,7 @@ class SaveLoadMixin:
             return
         self._new_voyage_preinitialised = False
         self.menu_mode = None
-        self.show_help = True
+        self.show_help = bool(getattr(self, "show_help", DEFAULT_SHOW_HELP))
         self.open_port_menu("overview")
         self.close_port_menu()
         intro = self.intro_mission_record()
@@ -1070,6 +1075,8 @@ class SaveLoadMixin:
                     self.adjust_selected_setting(0.05)
                 elif self.menu_selection == 3:
                     self.set_auto_combat_slowdown(not self.auto_slowdown_under_attack)
+                elif self.menu_selection == 4:
+                    self.set_show_help(not self.show_help)
                 elif choice == "Reset defaults":
                     self.reset_user_settings()
                 elif choice == "Back":
@@ -1120,6 +1127,7 @@ class SaveLoadMixin:
             f"Sound effects: {round(self.effects_volume * 100)}%",
             f"Sea ambience: {round(self.ambience_volume * 100)}%",
             f"Automatically reduce speed under attack: {'On' if self.auto_slowdown_under_attack else 'Off'}",
+            f"Bottom-right controls cheatsheet: {'On' if self.show_help else 'Off'}",
             "Reset defaults",
             "Back",
         ]
@@ -1133,6 +1141,12 @@ class SaveLoadMixin:
             self.adjust_audio_volume("ambience", amount)
         elif self.menu_selection == 3:
             self.set_auto_combat_slowdown(amount > 0)
+        elif self.menu_selection == 4:
+            self.set_show_help(amount > 0)
+
+    def set_show_help(self, enabled):
+        self.show_help = bool(enabled)
+        self.save_user_settings()
 
     def set_auto_combat_slowdown(self, enabled):
         self.auto_slowdown_under_attack = bool(enabled)

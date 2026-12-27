@@ -128,7 +128,8 @@ class RenderingMixin:
         if vessel is None:
             return None
         width = min(480, max(280, self.screen.get_width() - 36))
-        return pygame.Rect(18, 358, width, 126)
+        height = min(260, max(214, self.screen.get_height() - 372))
+        return pygame.Rect(18, 358, width, height)
 
     def selected_ship_order_buttons(self):
         panel = self.selected_ship_panel_rect()
@@ -215,30 +216,31 @@ class RenderingMixin:
                 group = "pirate"
             order = self.escort_order(vessel) if group == "fleet" and not getattr(vessel, "mission_support_for", "") else None
         role, faction_label = self.selected_ship_identity(vessel)
+        directions = ("E", "SE", "S", "SW", "W", "NW", "N", "NE")
         if vessel is self:
             distance = 0.0
-            bearing = 0.0
+            direction_label = "—"
         else:
             dx = float(vessel.x) - self.ship_x
             dy = float(vessel.y) - self.ship_y
             distance = math.hypot(dx, dy)
             bearing = math.degrees(math.atan2(dy, dx)) % 360.0
-        directions = ("E", "SE", "S", "SW", "W", "NW", "N", "NE")
-        cardinal = directions[int((bearing + 22.5) // 45.0) % 8]
+            direction_label = directions[int((bearing + 22.5) // 45.0) % 8]
+        heading_cardinal = directions[int((heading + 22.5) // 45.0) % 8]
         relation = "YOUR SHIP" if vessel is self or any(member is vessel for member in self.fleet) else (
             "FRIENDLY" if self.vessel_is_friendly_to_player(vessel) else (
                 "NEUTRAL" if self.vessel_is_non_hostile_to_player(vessel) else "HOSTILE"
             )
         )
-        heading_cardinal = directions[int((heading + 22.5) // 45.0) % 8]
-        title = fit_text_surface(self.small_font, f"{name}  ·  {ship_type}", (248, 220, 169), panel.width - 22, 21)
+        title = fit_text_surface(self.small_font, name, (248, 220, 169), panel.width - 22, 21)
         self.screen.blit(title, (panel.x + 10, panel.y + 5))
-        preview_rect = pygame.Rect(panel.x + 9, panel.y + 28, 128, 70)
+        preview_rect = pygame.Rect(panel.x + 9, panel.y + 28, 126, panel.height - 38)
         pygame.draw.rect(self.screen, (27, 36, 34), preview_rect, border_radius=4)
         pygame.draw.rect(self.screen, (121, 103, 77), preview_rect, 1, border_radius=4)
+        visual_faction = str(getattr(vessel, "role", faction)) if group == "traffic" else faction
         ship_surface = self.create_ship_surface(
             player=group == "flagship", allied=group == "fleet", rowing=rowing,
-            ship_type=ship_type, faction=faction, customisation=customisation,
+            ship_type=ship_type, faction=visual_faction, customisation=customisation,
             sail_setting=self.sail_setting if group == "flagship" else 1.0,
             rower_count=rower_count, cannon_loadout=cannon_loadout, cannon_upgrade=cannon_upgrade,
         )
@@ -249,18 +251,36 @@ class RenderingMixin:
                         max(1, int(ship_surface.get_height() * scale)))
         ship_surface = pygame.transform.smoothscale(ship_surface, preview_size)
         self.screen.blit(ship_surface, ship_surface.get_rect(center=preview_rect.center))
-        text_x = panel.x + 148
+        text_x = panel.x + 146
         text_width = panel.right - text_x - 10
-        range_line = "At the flagship" if vessel is self else f"Range {distance:,.0f}  ·  Bearing {cardinal} {bearing:03.0f}°"
+        if group == "fleet" and order is not None:
+            order_display = {"fight": "Fight", "hold_fire": "Hold fire", "gather": "Gather", "follow": "Follow"}.get(order, order.title())
+        elif vessel is self:
+            order_display = {"fight": "Fight", "hold_fire": "Hold fire", "gather": "Gather", "follow": "Follow"}.get(self.fleet_order, self.fleet_order.title())
+        elif getattr(self, "fleet_focus_target", None) is vessel:
+            order_display = "Fleet focusing fire on this ship"
+        elif group == "traffic" or group == "pirate":
+            order_display = "Press F to focus escorts on this ship"
+        else:
+            order_display = "No individual orders"
         lines = (
-            f"{role}  ·  {faction_label}  ·  {relation}",
-            range_line,
-            f"Heading {heading_cardinal} {heading:03.0f}°  ·  Crew {crew:,}/{ship_crew_limits(ship_type)[1]:,}",
-            f"Hull {int(round(hull)):,}/{int(round(maximum_hull)):,}  ({max(0, min(100, int(100 * hull / maximum_hull)))}%)  ·  Morale {morale:.0f}  ·  Loyalty {loyalty:.0f}",
+            f"Class: {ship_type}",
+            f"Role: {role}",
+            f"Faction: {faction_label}",
+            f"Standing: {relation}",
+            f"Direction: {direction_label}",
+            f"Distance: {distance:,.0f} chart units",
+            f"Heading: {heading_cardinal} {heading:03.0f}°",
+            f"Hull: {int(round(hull)):,}/{int(round(maximum_hull)):,}  ·  {max(0, min(100, int(100 * hull / maximum_hull)))}%",
+            f"Crew: {crew:,}/{ship_crew_limits(ship_type)[1]:,}",
+            f"Morale: {morale:.0f}/100",
+            f"Loyalty: {loyalty:.0f}/100",
+            f"Orders: {order_display}",
         )
+        line_spacing = max(12, min(16, (panel.height - 60) // max(1, len(lines))))
         for index, line in enumerate(lines):
-            rendered = fit_text_surface(self.tiny_font, line, (235, 220, 190), text_width, 18)
-            self.screen.blit(rendered, (text_x, panel.y + 29 + index * 18))
+            rendered = fit_text_surface(self.tiny_font, line, (235, 220, 190), text_width, line_spacing - 1)
+            self.screen.blit(rendered, (text_x, panel.y + 28 + index * line_spacing))
         if order is not None:
             for key, label, rect in self.selected_ship_order_buttons():
                 active = key == order
@@ -268,10 +288,6 @@ class RenderingMixin:
                 pygame.draw.rect(self.screen, (229, 196, 137) if active else (130, 100, 66), rect, 1, border_radius=3)
                 rendered = fit_text_surface(self.tiny_font, label, (255, 240, 211), rect.width - 4, rect.height - 2)
                 self.screen.blit(rendered, rendered.get_rect(center=rect.center))
-        else:
-            status = "SELECT AN ESCORT TO ISSUE INDIVIDUAL ORDERS" if group == "flagship" else "NOT UNDER YOUR COMMAND"
-            rendered = fit_text_surface(self.tiny_font, status, (202, 174, 135), text_width, 18)
-            self.screen.blit(rendered, (text_x, panel.bottom - 22))
 
     def scroll_message_log(self, amount):
         box = self.message_log_rect()
@@ -806,7 +822,11 @@ class RenderingMixin:
             base = pygame.transform.smoothscale(base, (scaled_w, scaled_h))
         list_amount = min(1.0, progress / 0.78)
         wobble = math.sin(elapsed * 3.1) * (7.0 * (1.0 - progress * 0.72))
-        render_heading = heading + sinking_direction * (5.0 + 67.0 * list_amount + wobble) + sinking_spin * elapsed * 0.32 * progress
+        render_heading = (
+            heading + sinking_direction * (5.0 + 67.0 * list_amount + wobble)
+            + sinking_spin * elapsed * 0.32 * progress
+            if progress > 0.0 else heading
+        )
         rotated = pygame.transform.rotate(base, -render_heading)
         if progress > 0.0:
             rotated.set_alpha(max(0, int(255 * (1.0 - max(0.0, progress - 0.72) * 2.6))))
@@ -1213,15 +1233,23 @@ class RenderingMixin:
                 self.draw_disabled_ship_indicator(self.ship_x, self.ship_y)
         selected_vessel = self.selected_vessel_is_available()
         if selected_vessel is not None:
-            if selected_vessel is self:
-                selected_x, selected_y, selected_type = self.ship_x, self.ship_y, self.current_ship
-            else:
-                selected_x, selected_y, selected_type = selected_vessel.x, selected_vessel.y, selected_vessel.ship_type
-            if self.world_point_visible(selected_x, selected_y, 100.0):
-                selected_point = self.world_to_screen(selected_x, selected_y)
-                radius = max(17, min(44, int(SHIP_COLLISION_RADII.get(selected_type, 30.0) * WORLD_SHIP_RENDER_SCALE * self.camera_zoom + 12)))
-                pygame.draw.circle(self.screen, (255, 218, 143), selected_point, radius, max(2, int(2 * self.camera_zoom)))
-                pygame.draw.circle(self.screen, (61, 43, 28), selected_point, max(4, radius - 4), 1)
+            selected_x = self.ship_x if selected_vessel is self else selected_vessel.x
+            selected_y = self.ship_y if selected_vessel is self else selected_vessel.y
+            if self.world_point_visible(selected_x, selected_y, 180.0):
+                selected_outline = [self.world_to_screen(*point) for point in self.vessel_hull_polygon(selected_vessel)]
+                outline_left = int(math.floor(min(point[0] for point in selected_outline)))
+                outline_top = int(math.floor(min(point[1] for point in selected_outline)))
+                outline_right = int(math.ceil(max(point[0] for point in selected_outline)))
+                outline_bottom = int(math.ceil(max(point[1] for point in selected_outline)))
+                outline_surface = pygame.Surface(
+                    (max(1, outline_right - outline_left + 4), max(1, outline_bottom - outline_top + 4)),
+                    pygame.SRCALPHA,
+                )
+                local_outline = [(int(round(x - outline_left + 2)), int(round(y - outline_top + 2)))
+                                 for x, y in selected_outline]
+                outline_width = max(1, min(2, int(round(self.camera_zoom))))
+                pygame.draw.polygon(outline_surface, (194, 174, 139, 112), local_outline, outline_width)
+                self.screen.blit(outline_surface, (outline_left - 2, outline_top - 2))
         self.draw_cannon_smoke()
         self.draw_cannonballs()
         self.draw_cannon_impacts()

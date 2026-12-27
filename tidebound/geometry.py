@@ -104,6 +104,33 @@ def segment_intersects_polygon(start, end, polygon):
     return False
 
 
+def segment_intersects_polygon_with_radius(start, end, polygon, radius=0.0):
+    radius = max(0.0, float(radius))
+    if segment_intersects_polygon(start, end, polygon):
+        return True
+    if radius <= 0.0 or len(polygon) < 3:
+        return False
+    radius_squared = radius * radius
+    x1, y1 = start
+    x2, y2 = end
+    min_x, min_y, max_x, max_y = polygon_bounds(polygon)
+    if (max(x1, x2) < min_x - radius or min(x1, x2) > max_x + radius
+            or max(y1, y2) < min_y - radius or min(y1, y2) > max_y + radius):
+        return False
+    for index in range(len(polygon)):
+        ax, ay = polygon[index]
+        bx, by = polygon[(index + 1) % len(polygon)]
+        distances = (
+            segment_point_distance_squared(x1, y1, x2, y2, ax, ay),
+            segment_point_distance_squared(x1, y1, x2, y2, bx, by),
+            segment_point_distance_squared(ax, ay, bx, by, x1, y1),
+            segment_point_distance_squared(ax, ay, bx, by, x2, y2),
+        )
+        if min(distances) <= radius_squared:
+            return True
+    return False
+
+
 def closest_point_on_segment(px, py, ax, ay, bx, by):
     dx = bx - ax
     dy = by - ay
