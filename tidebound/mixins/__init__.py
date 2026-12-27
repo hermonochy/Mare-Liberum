@@ -1,5 +1,6 @@
 from .autopilot import AutopilotMixin
 from .camera import CameraMixin
+from .boarding import BoardingMixin
 from .controls import ControlsMixin
 from .day_jobs import DayJobsMixin
 from .diplomacy import DiplomacyMixin
@@ -21,6 +22,7 @@ from .weather import WeatherMixin
 
 __all__ = [
     "AutopilotMixin",
+    "BoardingMixin",
     "CameraMixin",
     "ControlsMixin",
     "DayJobsMixin",

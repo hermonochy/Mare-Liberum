@@ -8,6 +8,7 @@ class TradeMixin:
         self.market_state = {}
         self.cargo_hold = {}
         self.cargo_average_cost = {}
+        self.salvage_hold = []
         self.trade_ledger = {
             "trades": 0, "gold_spent": 0, "gold_earned": 0,
             "realised_profit": 0, "trade_volume": 0,
@@ -88,6 +89,11 @@ class TradeMixin:
             good = TRADE_GOODS_BY_ID.get(good_id)
             if good:
                 total += max(0, int(quantity)) * good["space"]
+        for item in getattr(self, "salvage_hold", []):
+            try:
+                total += max(0, int(item.get("quantity", 0))) * max(0.0, float(item.get("space", 0.0)))
+            except (AttributeError, TypeError, ValueError, OverflowError):
+                continue
         return total
 
     def cargo_free_space(self):
@@ -391,6 +397,7 @@ class TradeMixin:
     def trade_state_for_save(self):
         return {
             "cargo_hold": dict(self.cargo_hold),
+            "salvage_hold": [dict(item) for item in getattr(self, "salvage_hold", [])],
             "cargo_average_cost": dict(self.cargo_average_cost),
             "trade_ledger": dict(self.trade_ledger),
             "market_tick_timer": round(self.market_tick_timer, 2),
@@ -403,6 +410,7 @@ class TradeMixin:
             # Pre-trading saves receive fresh, balanced markets and an empty hold.
             self.cargo_hold = {}
             self.cargo_average_cost = {}
+            self.salvage_hold = []
             self.trade_ledger = {"trades": 0, "gold_spent": 0, "gold_earned": 0, "realised_profit": 0, "trade_volume": 0}
             self.market_tick_timer = 0.0
             self.refresh_faction_shortages()
@@ -418,6 +426,24 @@ class TradeMixin:
             for good_id, value in saved.get("cargo_average_cost", {}).items()
             if good_id in valid_goods
         }
+        self.salvage_hold = []
+        for item in saved.get("salvage_hold", []):
+            if not isinstance(item, dict):
+                continue
+            try:
+                quantity = max(0, min(10000, int(item.get("quantity", 0))))
+                space = max(0.0, min(10000.0, float(item.get("space", 0.0))))
+                name = str(item.get("name", "Recovered fitting"))[:80]
+                category = str(item.get("category", ""))[:40]
+                option = str(item.get("option", ""))[:80]
+                if quantity and space > 0.0:
+                    self.salvage_hold.append({
+                        "id": str(item.get("id", "recovered_fitting"))[:100],
+                        "name": name, "category": category, "option": option,
+                        "quantity": quantity, "space": space,
+                    })
+            except (TypeError, ValueError, OverflowError):
+                continue
         ledger_defaults = {"trades": 0, "gold_spent": 0, "gold_earned": 0, "realised_profit": 0, "trade_volume": 0}
         ledger_defaults.update({key: int(value) for key, value in saved.get("trade_ledger", {}).items() if key in ledger_defaults})
         self.trade_ledger = ledger_defaults
@@ -603,6 +629,7 @@ class TradeMixin:
         capacity_text = fit_text_surface(self.tiny_font, f"CARGO HOLD  {loaded:.1f} / {capacity:.0f} units  ·  {self.cargo_free_space():.1f} free", (83, 59, 38), right_width, 22)
         self.screen.blit(capacity_text, (right_x, bar_rect.y + 19))
         manifest = [f"{TRADE_GOODS_BY_ID[gid]['name']} ×{qty}" for gid, qty in self.cargo_hold.items() if qty > 0]
+        manifest.extend(f"{item['name']} ×{item['quantity']} (recovered)" for item in getattr(self, "salvage_hold", []) if item.get("quantity", 0) > 0)
         manifest_text = "Manifest: " + (", ".join(manifest[:3]) if manifest else "empty")
         if len(manifest) > 3:
             manifest_text += f" +{len(manifest) - 3} more"

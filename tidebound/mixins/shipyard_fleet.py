@@ -28,10 +28,12 @@ class ShipyardFleetMixin:
         morale = max(0.0, min(100.0, float(getattr(self, "player_crew_morale", 65.0))))
         loyalty = max(0.0, min(100.0, float(getattr(self, "player_crew_loyalty", 65.0))))
         effectiveness = 0.88 + 0.0012 * morale + 0.0004 * loyalty
-        stats["speed"] *= effectiveness
-        stats["turn"] *= effectiveness
+        crew_efficiency = self.vessel_crew_efficiency(self, "movement")
+        stats["speed"] *= effectiveness * crew_efficiency
+        stats["turn"] *= effectiveness * crew_efficiency
+        stats["sail_force"] *= crew_efficiency
         base_rowers = max(1, int(stats.get("minimum_rowers", 1)))
-        stats["oar_power"] *= math.sqrt(max(0.0, stats["rowers"]) / base_rowers) * effectiveness
+        stats["oar_power"] *= math.sqrt(max(0.0, stats["rowers"]) / base_rowers) * effectiveness * crew_efficiency
         self.player_max_hull = stats["hull"]
         return stats
 
@@ -545,8 +547,10 @@ class ShipyardFleetMixin:
         turn_rate *= fitting_effects["turn"]
         quality = normalise_ship_quality(getattr(escort, "quality", None))
         turn_rate *= 0.96 + quality["crew"] * 0.04
+        crew_efficiency = self.vessel_crew_efficiency(escort, "movement")
+        turn_rate *= crew_efficiency
         turn_rate *= self.weather_turn_factor()
-        thrust *= fitting_effects["sail_force"] * (0.97 + quality["maintenance"] * 0.03)
+        thrust *= fitting_effects["sail_force"] * (0.97 + quality["maintenance"] * 0.03) * crew_efficiency
         dx = target_x - escort.x
         dy = target_y - escort.y
         distance = math.hypot(dx, dy)
@@ -556,6 +560,7 @@ class ShipyardFleetMixin:
                 clearance=SHIP_COLLISION_RADII.get(escort.ship_type, 21.0) + 76.0,
                 horizon=2050.0, repath_interval=1.35,
             )
+            desired += self.vessel_crew_steering_error(escort)
             difference = angle_difference(desired, escort.heading)
             escort.heading = (escort.heading + clamp(difference, -turn_rate * dt, turn_rate * dt)) % 360.0
             angle = math.radians(escort.heading)
@@ -593,6 +598,7 @@ class ShipyardFleetMixin:
         fleet_count = len(active_entries)
         fleet_focus_target = self.active_fleet_focus_target()
         target_load = {}
+        assisted_escorts = set()
         for formation_index, (index, escort) in enumerate(active_entries):
             if escort.hull <= 0 or self.ship_is_disabled(escort):
                 continue
@@ -610,6 +616,29 @@ class ShipyardFleetMixin:
                         self.toast_message(f"{escort.name} has come alongside and restored your ship's manoeuvrability. Full repairs are still needed in port.", 5.0)
                     else:
                         self.steer_escort_toward(escort, recovery_x, recovery_y, dt, 52.0, 42.0)
+                continue
+            disabled_friends = [
+                vessel for _, vessel in active_entries
+                if vessel is not escort and id(vessel) not in assisted_escorts
+                and vessel.hull > 0 and not getattr(vessel, "sinking", False)
+                and self.ship_is_disabled(vessel)
+            ]
+            if disabled_friends:
+                disabled_friend = min(disabled_friends, key=lambda vessel: math.hypot(vessel.x - escort.x, vessel.y - escort.y))
+                assisted_escorts.add(id(disabled_friend))
+                side = math.radians(float(getattr(disabled_friend, "heading", escort.heading)) + 90.0)
+                recovery_x = disabled_friend.x + math.cos(side) * 78.0
+                recovery_y = disabled_friend.y + math.sin(side) * 78.0
+                distance_to_friend = math.hypot(recovery_x - escort.x, recovery_y - escort.y)
+                relative_speed = math.hypot(escort.vx - disabled_friend.vx, escort.vy - disabled_friend.vy)
+                if distance_to_friend <= 92.0 and relative_speed <= 28.0:
+                    restored = max(1, int(math.ceil(disabled_friend.max_hull * 0.20)))
+                    disabled_friend.hull = min(disabled_friend.max_hull, max(disabled_friend.hull, restored))
+                    disabled_friend.disabled = False
+                    disabled_friend.disabled_heading = None
+                    self.toast_message(f"{escort.name} has come alongside {disabled_friend.name} and restored her manoeuvrability.", 4.4)
+                else:
+                    self.steer_escort_toward(escort, recovery_x, recovery_y, dt, 52.0, 42.0)
                 continue
             support_mission_id = getattr(escort, "mission_support_for", "")
             mission_support = bool(support_mission_id and self.active_mission_id == support_mission_id)
@@ -687,7 +716,7 @@ class ShipyardFleetMixin:
             customisation_effects = ship_customisation_effects(getattr(escort, "customisation", None))
             quality = normalise_ship_quality(getattr(escort, "quality", None))
             formation_speed = 0.84 if mission_support else 0.68
-            max_speed = SHIP_CLASSES[escort.ship_type]["speed"] * customisation_effects["speed"] * quality["maintenance"] * formation_speed * (1.0 + escort_upgrades.get("rigging", 0) * ESCORT_RIGGING_SPEED_PER_LEVEL)
+            max_speed = SHIP_CLASSES[escort.ship_type]["speed"] * customisation_effects["speed"] * quality["maintenance"] * formation_speed * (1.0 + escort_upgrades.get("rigging", 0) * ESCORT_RIGGING_SPEED_PER_LEVEL) * self.vessel_crew_efficiency(escort, "movement")
             if speed > max_speed:
                 escort.vx *= max_speed / speed
                 escort.vy *= max_speed / speed
@@ -702,6 +731,8 @@ class ShipyardFleetMixin:
             self.apply_reef_damage(escort, dt, kind="npc", ship_radius=SHIP_COLLISION_RADII.get(escort.ship_type, 21.0))
 
     def fire_fleet_broadside(self, escort, target):
+        if self.vessel_crew_misfires(escort):
+            return
         customisation = normalise_ship_customisation(getattr(escort, "customisation", None))
         mount_mode = CANNON_MOUNTS[customisation["cannon_mount"]]["mode"]
         escort_upgrades = getattr(escort, "upgrades", {}) or {}
@@ -734,6 +765,7 @@ class ShipyardFleetMixin:
             projectile_owner == "fleet" and target is focused_target
             and self.vessel_is_non_hostile_to_player(target)
         ) else None
+        crew_fire_efficiency = self.vessel_crew_efficiency(escort, "fire")
         if mount_mode == "chasers":
             difference = abs(angle_difference(bearing, escort.heading))
             if difference > 30.0:
@@ -750,7 +782,7 @@ class ShipyardFleetMixin:
             firing_direction = (math.cos(projectile_angle), math.sin(projectile_angle))
             vx = firing_direction[0] * profile["speed"] + escort.vx * 0.14
             vy = firing_direction[1] * profile["speed"] + escort.vy * 0.14
-            damage = profile["damage"] * ship_damage_quality(quality)
+            damage = profile["damage"] * ship_damage_quality(quality) * crew_fire_efficiency
             self.projectiles.append(Cannonball(
                 x, y, vx, vy, profile["life"],
                 projectile_owner,
@@ -772,6 +804,8 @@ class ShipyardFleetMixin:
             traverse = clamp(angle_difference(math.degrees(broadside_angle), math.degrees(target_angle)), -18.0, 18.0)
             firing_angle = broadside_angle + math.radians(traverse)
             gun_count = cannon_pair_capacity(escort.ship_type, escort_upgrades.get("cannons", 0))
+            if gun_count > 0 and crew_fire_efficiency < 0.999:
+                gun_count = max(1, int(round(gun_count * crew_fire_efficiency)))
             offsets = cannon_deck_offsets(escort.ship_type, gun_count, escort.customisation)
             for index in range(gun_count):
                 profile = CANNON_TYPES[sequence[min(index, len(sequence) - 1)]]
@@ -784,7 +818,7 @@ class ShipyardFleetMixin:
                 projectile_angle = firing_angle + volley_error + shot_error
                 vx = math.cos(projectile_angle) * profile["speed"] + escort.vx * 0.14
                 vy = math.sin(projectile_angle) * profile["speed"] + escort.vy * 0.14
-                damage = profile["damage"] * ship_damage_quality(quality)
+                damage = profile["damage"] * ship_damage_quality(quality) * crew_fire_efficiency
                 self.projectiles.append(Cannonball(
                     x, y, vx, vy, profile["life"],
                     projectile_owner,
@@ -798,7 +832,7 @@ class ShipyardFleetMixin:
         self.audio.play("cannon_fire", volume=max(0.04, 0.25 * (1.0 - distance_to_player / 2700.0)))
         reload_base = SHIP_CLASSES[escort.ship_type]["reload"]
         reload_factor = sum(profile["reload"] for profile in fired_profiles) / len(fired_profiles)
-        escort.cooldown = reload_base * reload_factor * ship_reload_quality(quality) * max(0.72, 1.0 - escort_upgrades.get("cannons", 0) * ESCORT_CANNON_RELOAD_PER_LEVEL) * self.rng.uniform(0.92, 1.10) + 0.18
+        escort.cooldown = reload_base * reload_factor * ship_reload_quality(quality) * max(0.72, 1.0 - escort_upgrades.get("cannons", 0) * ESCORT_CANNON_RELOAD_PER_LEVEL) / max(0.20, crew_fire_efficiency) * self.rng.uniform(0.92, 1.10) + 0.18
 
     def draw_shipyard(self):
         width, height = self.screen.get_size()

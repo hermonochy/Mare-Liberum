@@ -668,7 +668,7 @@ class TrafficMixin:
         return min(choices, key=lambda course: abs(angle_difference(course, current_heading)))
 
     def fire_npc_broadside(self, attacker, target, owner, shot_count=3):
-        if self.ship_is_disabled(attacker):
+        if self.ship_is_disabled(attacker) or self.vessel_crew_misfires(attacker):
             return False
         cannon_type = getattr(attacker, "cannon_type", "Standard Culverins")
         profile = CANNON_TYPES.get(cannon_type, CANNON_TYPES["Standard Culverins"])
@@ -697,13 +697,14 @@ class TrafficMixin:
         broadside = forward + side * math.pi / 2.0
         shot_count = max(1, int(shot_count))
         base_dispersion = self.cannon_dispersion_degrees(attacker, target, profile, quality)
-        volley_error = self.cannon_volley_error_radians(base_dispersion)
+        volley_error = self.cannon_volley_error_radians(base_dispersion) + math.radians(self.vessel_crew_fire_error(attacker))
         centre_muzzle_x = attacker.x + math.cos(broadside) * CANNON_MUZZLE_OFFSET
         centre_muzzle_y = attacker.y + math.sin(broadside) * CANNON_MUZZLE_OFFSET
         target_angle = math.atan2(predicted_y - centre_muzzle_y, predicted_x - centre_muzzle_x)
         traverse = clamp(angle_difference(math.degrees(broadside), math.degrees(target_angle)), -18.0, 18.0)
         firing_angle = broadside + math.radians(traverse)
-        damage = float(profile["damage"]) * ship_damage_quality(quality)
+        fire_efficiency = self.vessel_crew_efficiency(attacker, "fire")
+        damage = float(profile["damage"]) * ship_damage_quality(quality) * fire_efficiency
         if target is self:
             self.trigger_combat_speed_override()
         offsets = cannon_deck_offsets(getattr(attacker, "ship_type", getattr(attacker, "ship_class", "Sloop")),
@@ -736,11 +737,14 @@ class TrafficMixin:
         for pirate in self.pirates:
             if pirate.dead or pirate.hull <= 0 or pirate.sinking or pirate.retreating or self.ship_is_disabled(pirate):
                 continue
+            if self._npc_boarding_target_for(pirate) is not None or self._npc_rescue_target_for(pirate) is not None:
+                continue
             target = self._combat_target_for_pirate(pirate)
             if target is None:
                 continue
             is_event_ship = bool(getattr(pirate, "event_id", ""))
-            pirate_shots = max(2, min(8, int(round(getattr(pirate, "gun_count", 3) * 0.72))))
+            pirate_fire_efficiency = self.vessel_crew_efficiency(pirate, "fire")
+            pirate_shots = max(1, min(8, int(round(getattr(pirate, "gun_count", 3) * 0.72 * pirate_fire_efficiency))))
             projectile_owner = (
                 "event_friendly"
                 if is_event_ship and getattr(pirate, "player_attitude", "hostile") == "friendly"
@@ -749,7 +753,7 @@ class TrafficMixin:
             if pirate.cooldown <= 0.0 and self.fire_npc_broadside(
                     pirate, target, projectile_owner, shot_count=pirate_shots):
                 profile = CANNON_TYPES.get(getattr(pirate, "cannon_type", "Standard Culverins"), CANNON_TYPES["Standard Culverins"])
-                reload_seconds = max(0.95, float(getattr(pirate, "reload_seconds", 2.8)) * profile["reload"] * ship_reload_quality(getattr(pirate, "quality", None)))
+                reload_seconds = max(0.95, float(getattr(pirate, "reload_seconds", 2.8)) * profile["reload"] * ship_reload_quality(getattr(pirate, "quality", None)) / max(0.20, pirate_fire_efficiency))
                 pirate.cooldown = reload_seconds + self.rng.uniform(0.08, 0.28)
                 if math.hypot(pirate.x - self.ship_x, pirate.y - self.ship_y) < 1500.0 and self.npc_battle_notice_timer <= 0.0:
                     target_name = "your flagship" if target is self else getattr(target, "name", "your escort")
@@ -758,6 +762,8 @@ class TrafficMixin:
 
         for ship in self.traffic_ships:
             if ship.hull <= 0 or self.ship_is_disabled(ship) or ship.retreating:
+                continue
+            if self._npc_boarding_target_for(ship) is not None or self._npc_rescue_target_for(ship) is not None:
                 continue
             if ship.role not in {"merchant", "naval patrol"} and not ship.hostile_to_player:
                 continue
@@ -773,22 +779,26 @@ class TrafficMixin:
             turn_rate = (7.0 + min(speed, 170.0) * 0.19) * float(ship_stats.get("turn", 1.0))
             turn_rate *= ship_customisation_effects(getattr(ship, "customisation", None))["turn"]
             turn_rate *= 0.96 + normalise_ship_quality(getattr(ship, "quality", None))["crew"] * 0.04
+            turn_rate *= self.vessel_crew_efficiency(ship, "movement")
             turn_rate *= self.weather_turn_factor()
             ship.heading = (ship.heading + clamp(angle_difference(desired, ship.heading), -turn_rate * dt, turn_rate * dt)) % 360.0
             ship.combat_cooldown = max(0.0, ship.combat_cooldown - dt)
             shot_limit = 820.0 if ship.role == "naval patrol" else 730.0
             if distance <= shot_limit and ship.combat_cooldown <= 0.0:
                 base_guns = SHIP_CLASSES.get(ship.ship_type, SHIP_CLASSES["Sloop"])["guns"]
-                shots = min(max_broadside_guns(ship.ship_type), max(2, int(base_guns * (0.78 if ship.role == "naval patrol" else 0.48))))
+                fire_efficiency = self.vessel_crew_efficiency(ship, "fire")
+                shots = min(max_broadside_guns(ship.ship_type), max(1, int(round(max(2, int(base_guns * (0.78 if ship.role == "naval patrol" else 0.48))) * fire_efficiency))))
                 owner = "npc_traffic_hostile" if target is self else ("npc_navy" if ship.role == "naval patrol" else "npc_merchant")
                 if self.fire_npc_broadside(ship, target, owner, shot_count=shots):
                     profile = CANNON_TYPES.get(getattr(ship, "cannon_type", "Standard Culverins"), CANNON_TYPES["Standard Culverins"])
                     base_reload = SHIP_CLASSES.get(ship.ship_type, SHIP_CLASSES["Sloop"])["reload"]
-                    ship.combat_cooldown = max(1.0, base_reload * profile["reload"] * ship_reload_quality(getattr(ship, "quality", None))) + self.rng.uniform(0.08, 0.30)
+                    ship.combat_cooldown = max(1.0, base_reload * profile["reload"] * ship_reload_quality(getattr(ship, "quality", None)) / max(0.20, fire_efficiency)) + self.rng.uniform(0.08, 0.30)
                     if math.hypot(ship.x - self.ship_x, ship.y - self.ship_y) < 1500.0 and self.npc_battle_notice_timer <= 0.0:
                         target_name = "your flagship" if target is self else target.name
                         self.toast_message(f"{ship.name} opens fire on {target_name}.", 2.6)
                         self.npc_battle_notice_timer = 5.0
+
+        self.update_npc_boarding_and_rescue_actions(dt)
 
     def update_traffic_ships(self, dt):
         self.traffic_spawn_timer -= dt
@@ -812,7 +822,10 @@ class TrafficMixin:
             if ship.hull <= 0 or self.ship_is_disabled(ship):
                 continue
             self.ensure_traffic_route(ship)
-            combat_target = None if ship.retreating else self._combat_target_for_traffic(ship)
+            boarding_target = self._npc_boarding_target_for(ship)
+            rescue_target = self._npc_rescue_target_for(ship) if boarding_target is None else None
+            approach_target = boarding_target or rescue_target
+            combat_target = None if ship.retreating else (approach_target or self._combat_target_for_traffic(ship))
 
             if ship.port_queue_wait > 0.0 and combat_target is None and not ship.retreating:
                 target_x, target_y, target_port = self.traffic_route_stop(ship)
@@ -887,6 +900,7 @@ class TrafficMixin:
                     if ship.fleet_id:
                         ship.port_dwell += min(12.0, max(0, ship.fleet_size - 1) * 3.0)
                     self.traffic_port_call_started(ship, target_port)
+                    self.replenish_npc_ship_at_port(ship)
                     ship.x, ship.y = self.harbour_berth_position(target_port, slot)
                     ship.vx = ship.vy = 0.0
                     ship.heading = target_port.exit_heading
@@ -907,6 +921,13 @@ class TrafficMixin:
             navigation_target = (target_x, target_y)
             if ship.retreating:
                 desired = ship.heading
+            elif approach_target is not None:
+                battle_target_x, battle_target_y = self._npc_approach_target_position(approach_target)
+                navigation_target = (battle_target_x, battle_target_y)
+                battle_dx = battle_target_x - ship.x
+                battle_dy = battle_target_y - ship.y
+                battle_bearing = math.degrees(math.atan2(battle_dy, battle_dx))
+                desired = battle_bearing
             elif combat_target is not None:
                 battle_target_x, battle_target_y = self._battle_target_position(combat_target)
                 battle_dx = battle_target_x - ship.x
@@ -939,6 +960,7 @@ class TrafficMixin:
                     ship, desired, dt, clearance=ship_clearance_radius + 82.0,
                     horizon=1900.0, repath_interval=1.5,
                 )
+            desired += self.vessel_crew_steering_error(ship)
             desired = self.npc_yielding_heading(ship, desired, target_player=(combat_target is self),
                                                 target_x=navigation_target[0], target_y=navigation_target[1])
             difference = angle_difference(desired, ship.heading)
@@ -947,13 +969,19 @@ class TrafficMixin:
             turn_rate = (7.0 + min(speed, 170.0) * 0.19) * float(ship_stats.get("turn", 1.0))
             turn_rate *= ship_customisation_effects(getattr(ship, "customisation", None))["turn"]
             turn_rate *= 0.96 + normalise_ship_quality(getattr(ship, "quality", None))["crew"] * 0.04
+            turn_rate *= self.vessel_crew_efficiency(ship, "movement")
             turn_rate *= self.weather_turn_factor()
             ship.heading = (ship.heading + clamp(difference, -turn_rate * dt, turn_rate * dt)) % 360.0
             heading = math.radians(ship.heading)
             forward_x, forward_y = math.cos(heading), math.sin(heading)
             side_x, side_y = -forward_y, forward_x
             profile = TRAFFIC_ROLES[ship.role]
-            thrust = self.npc_propulsion_thrust(ship, profile["speed"] * 0.62)
+            if approach_target is not None:
+                approach_distance = math.hypot(navigation_target[0] - ship.x, navigation_target[1] - ship.y)
+                approach_thrust = 48.0 if approach_distance > 420.0 else (24.0 if approach_distance > 185.0 else 7.0)
+                thrust = self.npc_propulsion_thrust(ship, approach_thrust)
+            else:
+                thrust = self.npc_propulsion_thrust(ship, profile["speed"] * 0.62)
             ship.vx += forward_x * thrust * dt
             ship.vy += forward_y * thrust * dt
             forward_speed = ship.vx * forward_x + ship.vy * forward_y
@@ -964,7 +992,7 @@ class TrafficMixin:
             ship.vx = forward_x * forward_speed + side_x * lateral_speed
             ship.vy = forward_y * forward_speed + side_y * lateral_speed
             speed = math.hypot(ship.vx, ship.vy)
-            maximum = profile["speed"]
+            maximum = profile["speed"] * self.vessel_crew_efficiency(ship, "movement")
             if speed > maximum:
                 ship.vx *= maximum / speed
                 ship.vy *= maximum / speed

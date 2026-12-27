@@ -369,6 +369,14 @@ class ControlsMixin:
                 if current_surface is not None:
                     self.screen = current_surface
             return
+        if getattr(self, "boarding_open", False):
+            if event.type == pygame.KEYDOWN:
+                self.handle_boarding_key(event.key)
+            elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                self.handle_boarding_click(event.pos)
+            elif event.type == pygame.MOUSEWHEEL:
+                self.handle_boarding_wheel(event.y)
+            return
         if getattr(self, "mission_result_open", False) and self.conversation is None:
             if event.type == pygame.KEYDOWN:
                 self.handle_keydown(event)
@@ -486,8 +494,10 @@ class ControlsMixin:
                         self.selected_vessel = selected_target
                         self.camera_dragging = False
                         if self.register_autopilot_double_click(event.pos, "ship", id(selected_target)):
-                            if selected_target is not self and self.ship_is_disabled(selected_target):
+                            if selected_target is not self and self.ship_is_disabled(selected_target) and self.vessel_is_friendly_to_player(selected_target):
                                 self.start_repair_autopilot(selected_target)
+                            elif self.is_boardable_hostile_ship(selected_target):
+                                self.start_boarding_autopilot(selected_target)
                         return
                     self.selected_vessel = None
                     if self.register_autopilot_double_click(event.pos, "sailing"):

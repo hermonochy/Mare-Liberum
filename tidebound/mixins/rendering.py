@@ -2748,6 +2748,10 @@ class RenderingMixin:
             return
         self.draw_world()
         self.draw_hud()
+        if getattr(self, "boarding_open", False):
+            self.draw_boarding_screen()
+            pygame.display.flip()
+            return
         if getattr(self, "mission_result_open", False) and self.conversation is None:
             self.draw_mission_result_dialog()
             pygame.display.flip()

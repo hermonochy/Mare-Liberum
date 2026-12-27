@@ -137,6 +137,11 @@ class PirateShip:
     crew: int | None = None
     crew_morale: float = 65.0
     crew_loyalty: float = 65.0
+    boarding_loot: list = field(default_factory=list)
+    boarding_loot_generated: bool = False
+    npc_boarding_target_name: str = ""
+    npc_boarding_timer: float = 0.0
+    npc_rescue_target_name: str = ""
 
     def __post_init__(self):
         self.crew = _normalise_model_crew(self.ship_type, self.crew)
@@ -175,6 +180,8 @@ class FleetShip:
     crew_loyalty: float = 65.0
     fleet_order: str = ""
     player_incident_recorded: bool = False
+    boarding_loot: list = field(default_factory=list)
+    boarding_loot_generated: bool = False
 
     def __post_init__(self):
         self.crew = _normalise_model_crew(self.ship_type, self.crew)
@@ -233,6 +240,11 @@ class TrafficShip:
     crew: int | None = None
     crew_morale: float = 65.0
     crew_loyalty: float = 65.0
+    boarding_loot: list = field(default_factory=list)
+    boarding_loot_generated: bool = False
+    npc_boarding_target_name: str = ""
+    npc_boarding_timer: float = 0.0
+    npc_rescue_target_name: str = ""
 
     def __post_init__(self):
         self.crew = _normalise_model_crew(self.ship_type, self.crew)

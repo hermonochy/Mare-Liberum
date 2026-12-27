@@ -107,7 +107,7 @@ class AutopilotMixin:
         return True
 
     def autopilot_active(self):
-        return bool(getattr(self, "autopilot_port_name", None) or getattr(self, "autopilot_target_point", None) or getattr(self, "autopilot_repair_target", None))
+        return bool(getattr(self, "autopilot_port_name", None) or getattr(self, "autopilot_target_point", None) or getattr(self, "autopilot_repair_target", None) or getattr(self, "autopilot_boarding_target", None))
 
     def autopilot_point_is_navigable(self, x, y):
         if not (0.0 <= x <= WORLD_WIDTH and 0.0 <= y <= WORLD_HEIGHT):
@@ -187,6 +187,7 @@ class AutopilotMixin:
         self.autopilot_port_name = None
         self.autopilot_target_point = None
         self.autopilot_repair_target = None
+        self.autopilot_boarding_target = None
         self.autopilot_harbour_stage = None
         self.invalidate_navigation_route(self)
         if restore_oars and previous_oars is not None and not self.docked_port:
@@ -266,8 +267,19 @@ class AutopilotMixin:
 
     def autopilot_point_control_inputs(self, dt):
         repair_target = getattr(self, "autopilot_repair_target", None)
+        boarding_target = getattr(self, "autopilot_boarding_target", None)
         target = getattr(self, "autopilot_target_point", None)
-        if repair_target is not None:
+        if boarding_target is not None:
+            if not self.is_boardable_hostile_ship(boarding_target):
+                self.cancel_port_autopilot(show_message=False)
+                self.toast_message("The target vessel is no longer available for boarding. The first mate abandons the approach.", 4.0)
+                return None
+            target = self.boarding_approach_point(boarding_target)
+            previous = getattr(self, "boarding_last_target_position", None)
+            if previous is None or math.hypot(target[0] - previous[0], target[1] - previous[1]) > 85.0:
+                self.invalidate_navigation_route(self)
+            self.boarding_last_target_position = target
+        elif repair_target is not None:
             if (repair_target.hull <= 0 or not self.ship_is_disabled(repair_target)
                     or not self.vessel_is_friendly_to_player(repair_target)):
                 self.autopilot_repair_target = None
@@ -282,13 +294,25 @@ class AutopilotMixin:
         if self.player_sinking_active or self.player_lost or self.docked_port:
             self.cancel_port_autopilot(show_message=False)
             return None
-        if repair_target is None and not self.autopilot_point_is_navigable(target_x, target_y):
+        if repair_target is None and boarding_target is None and not self.autopilot_point_is_navigable(target_x, target_y):
             self.cancel_port_autopilot(show_message=False)
             self.toast_message("The marked water is no longer navigable. The first mate gives up the course.", 3.8)
             return None
         distance = math.hypot(target_x - self.ship_x, target_y - self.ship_y)
         speed = math.hypot(self.ship_vx, self.ship_vy)
-        if distance <= 92.0 and speed <= 25.0:
+        if boarding_target is not None:
+            relative_speed = math.hypot(self.ship_vx - float(getattr(boarding_target, "vx", 0.0)),
+                                        self.ship_vy - float(getattr(boarding_target, "vy", 0.0)))
+            speed_limit = max(8.0, float(self.boarding_settings().get("approach_speed_limit", 28.0)))
+            if distance <= 44.0 and relative_speed <= speed_limit:
+                self.ship_x, self.ship_y = target_x, target_y
+                self.ship_heading = float(getattr(boarding_target, "heading", self.ship_heading)) % 360.0
+                self.ship_vx = float(getattr(boarding_target, "vx", 0.0))
+                self.ship_vy = float(getattr(boarding_target, "vy", 0.0))
+                self.cancel_port_autopilot(show_message=False, restore_oars=False)
+                self.open_boarding_screen(boarding_target)
+                return {"docked": True}
+        elif distance <= 92.0 and speed <= 25.0:
             if repair_target is not None:
                 restored = max(1, int(math.ceil(repair_target.max_hull * 0.20)))
                 repair_target.hull = min(repair_target.max_hull, restored)

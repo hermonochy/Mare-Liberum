@@ -1156,6 +1156,8 @@ class MissionMixin:
         self.ship_x, self.ship_y = self.harbour_berth_position(port, slot)
         self.ship_vx = 0.0
         self.ship_vy = 0.0
+        if hasattr(self, "replenish_undercrewed_ships_at_port"):
+            self.replenish_undercrewed_ships_at_port(port.name)
         self.near_port = port
         self.toast_message(f"Made fast at {port.name}, berth {slot + 1}. Q: speak to the harbourmaster.", 4.0)
         active = self.active_mission()

@@ -7216,6 +7216,38 @@
         "special": "church",
         "walled": true
       }
+    },
+    "BOARDING_CONFIG": {
+      "approach_side_offset": 76.0,
+      "approach_speed_limit": 28.0,
+      "battle_round_seconds": 2.4,
+      "player_casualty_rate": 0.055,
+      "enemy_casualty_rate": 0.095,
+      "morale_influence": 0.25,
+      "under_crew_movement_floor": 0.28,
+      "under_crew_fire_floor": 0.22,
+      "under_crew_curve": 1.4,
+      "cannon_space_per_unit": 0.55,
+      "sail_set_space": 4.0,
+      "fitting_space": 1.5,
+      "pirate_cargo_minimum": 4,
+      "pirate_cargo_maximum": 16,
+      "merchant_cargo_fraction": 0.35,
+      "departure_separation_speed": 12.0,
+      "retreat_separation_speed": 22.0
     }
+  },
+  "BOARDING_CONFIG": {
+    "under_crew_curve": 2.0,
+    "defender_advantage_multiplier": 1.18,
+    "enemy_counterattack_chance": 0.32,
+    "under_crew_turn_error_degrees": 32.0,
+    "under_crew_fire_error_degrees": 24.0,
+    "under_crew_misfire_chance": 0.42,
+    "npc_boarding_detection_range": 1550.0,
+    "npc_boarding_dock_speed_limit": 58.0,
+    "npc_boarding_round_seconds": 3.4,
+    "npc_rescue_detection_range": 1300.0,
+    "npc_rescue_hull_fraction": 0.2
   }
 }

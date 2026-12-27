@@ -6,13 +6,13 @@ from .harbour_geometry import harbour_layout, position_port_anchor
 from .settlements import build_port_settlements
 from .island_features import build_island_features
 from .mixins import (
-    AutopilotMixin, NavigationMixin, TreasureMixin, MissionMixin, MissionEventsMixin, DayJobsMixin, ShipyardFleetMixin, ControlsMixin,
+    BoardingMixin, AutopilotMixin, NavigationMixin, TreasureMixin, MissionMixin, MissionEventsMixin, DayJobsMixin, ShipyardFleetMixin, ControlsMixin,
     VesselsMixin, CameraMixin, RenderingMixin, TrafficRoutesMixin, TrafficMixin, SaveLoadMixin, DiplomacyMixin, ReefsMixin, ShipwreckMixin, TradeMixin, PortMenuMixin, WeatherMixin,
 )
 
 
 class Game(
-    AutopilotMixin, NavigationMixin, TreasureMixin, MissionMixin, MissionEventsMixin, DayJobsMixin, ShipyardFleetMixin, ControlsMixin,
+    BoardingMixin, AutopilotMixin, NavigationMixin, TreasureMixin, MissionMixin, MissionEventsMixin, DayJobsMixin, ShipyardFleetMixin, ControlsMixin,
     VesselsMixin, CameraMixin, RenderingMixin, TrafficRoutesMixin, TrafficMixin, SaveLoadMixin, DiplomacyMixin, ReefsMixin, ShipwreckMixin, TradeMixin, PortMenuMixin, WeatherMixin,
 ):
     @property
@@ -271,6 +271,7 @@ class Game(
             self.player_disabled = False
             self.player_disabled_heading = None
             self.autopilot_repair_target = None
+            self.autopilot_boarding_target = None
             self.player_hit_flash = 0.0
             self.player_damage_marks = []
             self.player_sinking_active = False
@@ -395,6 +396,7 @@ class Game(
             self.save_name_input = ""
             self._startup_status = "Stocking the harbours and preparing the ledgers..."
             self.initialise_trade_economy()
+            self.initialise_boarding()
             self.initialise_port_menu()
 
         except BaseException as error:

@@ -238,6 +238,9 @@ class VesselsMixin:
         if mount_mode in {"chasers", "combined"}:
             fitted_guns = max(0, fitted_guns - (2 if mount_mode == "combined" else 1))
         gun_count = min(max_broadside_guns(self.current_ship), fitted_guns)
+        crew_efficiency = self.vessel_crew_efficiency(self, "fire")
+        if gun_count > 0 and crew_efficiency < 0.999:
+            gun_count = max(1, int(round(gun_count * crew_efficiency)))
         timers = self.cannon_battery_timers[side]
         rates = self.cannon_battery_rates[side]
         sequence = cannon_loadout_sequence(
@@ -248,7 +251,7 @@ class VesselsMixin:
             gun_index = len(timers)
             profile = CANNON_TYPES[sequence[min(gun_index, len(sequence) - 1)]]
             base_reload = stats["reload"] * profile["reload"] * max(0.72, 1.0 - self.upgrades["cannons"] * 0.07)
-            rate = base_reload * ship_reload_quality(getattr(self, "ship_quality", None)) * self.rng.uniform(0.90, 1.10)
+            rate = base_reload * ship_reload_quality(getattr(self, "ship_quality", None)) / max(0.20, crew_efficiency) * self.rng.uniform(0.90, 1.10)
             rates.append(rate)
             timers.append(self.rng.uniform(0.4, 1.2) * rate if self.cannon_first_volley_fired[side] else 0.0)
         if len(timers) > gun_count:
@@ -273,7 +276,7 @@ class VesselsMixin:
         return CANNON_TYPES[sequence[0]], CANNON_MOUNTS[selected["cannon_mount"]]["mode"]
 
     def fire_single_cannon(self, side, gun_index, gun_count, show_effect=False):
-        if self.ship_is_disabled(self):
+        if self.ship_is_disabled(self) or self.vessel_crew_misfires(self):
             return
         heading = math.radians(self.ship_heading)
         forward = (math.cos(heading), math.sin(heading))
@@ -292,11 +295,11 @@ class VesselsMixin:
         quality = normalise_ship_quality(getattr(self, "ship_quality", None))
         dispersion = self.cannon_dispersion_degrees(self, None, cannon_profile, quality)
         spread = self.cannon_shot_error_radians(dispersion)
-        shot_angle = firing_angle + spread
+        shot_angle = firing_angle + spread + math.radians(self.vessel_crew_fire_error(self))
         wind_drift = self.wind_strength * (self.weather_cannon_factor() - 0.85) * 18.0
         vx = math.cos(shot_angle) * cannon_profile["speed"] + self.ship_vx * 0.18 + math.sin(shot_angle) * wind_drift
         vy = math.sin(shot_angle) * cannon_profile["speed"] + self.ship_vy * 0.18 - math.cos(shot_angle) * wind_drift
-        damage = cannon_profile["damage"] * ship_damage_quality(quality)
+        damage = cannon_profile["damage"] * ship_damage_quality(quality) * self.vessel_crew_efficiency(self, "fire")
         self.projectiles.append(Cannonball(x, y, vx, vy, cannon_profile["life"], "player", damage=damage, friendly_target=self.selected_friendly_fire_target()))
         self.apply_cannon_recoil(self, firing_direction[0], firing_direction[1], 12.0 / max(1, gun_count))
         self.spawn_cannon_smoke(x, y, firing_direction[0], firing_direction[1], amount=1)
@@ -308,6 +311,8 @@ class VesselsMixin:
         if self.ship_is_disabled(self):
             return
         if self.docked_port or self.player_sinking_active or self.player_lost or self.conversation or self.journal_open or self.shipyard_open or self.job_board_open or self.world_map_open or getattr(self, "market_open", False) or getattr(self, "diplomacy_open", False):
+            return
+        if self.vessel_crew_misfires(self):
             return
         selected = normalise_ship_customisation(getattr(self, "ship_customisation", None))
         mount_profile = CANNON_MOUNTS[selected["cannon_mount"]]
@@ -333,11 +338,12 @@ class VesselsMixin:
         y = self.ship_y + direction[1] * offset
         quality = normalise_ship_quality(getattr(self, "ship_quality", None))
         dispersion = self.cannon_dispersion_degrees(self, None, cannon_profile, quality)
-        shot_angle = angle + self.cannon_shot_error_radians(dispersion)
+        shot_angle = angle + self.cannon_shot_error_radians(dispersion) + math.radians(self.vessel_crew_fire_error(self))
         shot_direction = (math.cos(shot_angle), math.sin(shot_angle))
         vx = shot_direction[0] * cannon_profile["speed"] + self.ship_vx * 0.18
         vy = shot_direction[1] * cannon_profile["speed"] + self.ship_vy * 0.18
-        damage = cannon_profile["damage"] * ship_damage_quality(quality)
+        fire_efficiency = self.vessel_crew_efficiency(self, "fire")
+        damage = cannon_profile["damage"] * ship_damage_quality(quality) * fire_efficiency
         self.projectiles.append(Cannonball(x, y, vx, vy, cannon_profile["life"], "player", damage=damage, friendly_target=self.selected_friendly_fire_target()))
         self.apply_cannon_recoil(self, direction[0], direction[1], 8.0)
         self.spawn_cannon_smoke(x, y, direction[0], direction[1], amount=1)
@@ -345,7 +351,7 @@ class VesselsMixin:
         reload_multiplier = float(mount_profile.get("reload_time_multiplier", 1.0))
         self.chaser_cooldowns[end] = max(
             float(mount_profile.get("minimum_reload_time", 0.65)),
-            stats["reload"] * cannon_profile["reload"] * ship_reload_quality(getattr(self, "ship_quality", None)) * reload_multiplier,
+            stats["reload"] * cannon_profile["reload"] * ship_reload_quality(getattr(self, "ship_quality", None)) * reload_multiplier / max(0.20, fire_efficiency),
         )
         self.toast_message("Bow chaser fired!" if end == "bow" else "Stern chaser fired!", 1.4)
 
@@ -400,6 +406,11 @@ class VesselsMixin:
             if autopilot_controls.get("docked"):
                 return
             rudder = autopilot_controls["rudder"]
+        instability = self.vessel_crew_instability(self)
+        if instability > 0.0:
+            rudder = clamp(rudder + self.vessel_crew_steering_error(self) / 90.0, -1.0, 1.0)
+            if self.rng.random() < instability * max(0.0, dt) * 0.18:
+                rudder *= -0.35
         speed = math.hypot(self.ship_vx, self.ship_vy)
         stats = self.player_ship_stats()
         turn_rate = (7.0 + min(speed, 170.0) * 0.19) * stats["turn"] * (1.0 + self.upgrades["rudder"] * 0.12) * self.weather_turn_factor()
@@ -584,6 +595,9 @@ class VesselsMixin:
         minimum_rowers = max(1, int(stats.get("minimum_rowers", rowers or 1)))
         oar_power = float(stats.get("oar_power", 0.0)) * math.sqrt(max(0.0, rowers) / minimum_rowers)
         rowing = rowers >= 8 and oar_power > 0.0 and (sail_factor < 0.6 or wind_power < 0.32 or wind_strength < 0.22)
+        crew_efficiency = self.vessel_crew_efficiency(vessel, "movement")
+        sail_thrust *= crew_efficiency
+        oar_power *= crew_efficiency
         oar_thrust = 0.0
         if rowing:
             stroke_power = 0.90 + 0.10 * (0.5 + 0.5 * math.sin(self.world_time * 8.0))
@@ -618,6 +632,9 @@ class VesselsMixin:
                     and pirate.hull > 0 and pirate.hull / max(1, pirate.max_hull) <= 0.48):
                 pirate.retreating = True
             npc_target = self._combat_target_for_pirate(pirate)
+            boarding_target = self._npc_boarding_target_for(pirate)
+            rescue_target = self._npc_rescue_target_for(pirate) if boarding_target is None else None
+            approach_target = boarding_target or rescue_target
             if pirate.retreating:
                 # Fleet-command logic has already pointed this vessel toward
                 # a withdrawal course; preserve it and make way from the fight.
@@ -625,6 +642,14 @@ class VesselsMixin:
                 bearing = pirate.heading
                 desired = pirate.heading
                 thrust = 43.0
+            elif approach_target is not None:
+                target_x, target_y = self._npc_approach_target_position(approach_target)
+                dx = target_x - pirate.x
+                dy = target_y - pirate.y
+                distance = math.hypot(dx, dy)
+                bearing = math.degrees(math.atan2(dy, dx))
+                desired = bearing
+                thrust = 48.0 if distance > 420.0 else (26.0 if distance > 190.0 else 8.0)
             elif npc_target is not None:
                 target_x, target_y = self._battle_target_position(npc_target)
                 dx = target_x - pirate.x
@@ -683,12 +708,14 @@ class VesselsMixin:
                 clearance=SHIP_COLLISION_RADII.get(getattr(pirate, "ship_type", "Sloop"), 21.0) + 120.0,
                 horizon=1900.0, repath_interval=1.55,
             )
+            desired += self.vessel_crew_steering_error(pirate)
             difference = angle_difference(desired, pirate.heading)
             pirate_stats = SHIP_CLASSES.get(getattr(pirate, "ship_type", "Sloop"), SHIP_CLASSES["Sloop"])
             pirate_speed = math.hypot(pirate.vx, pirate.vy)
             turn_rate = (7.0 + min(pirate_speed, 170.0) * 0.19) * float(pirate_stats.get("turn", 1.0))
             turn_rate *= ship_customisation_effects(getattr(pirate, "customisation", None))["turn"]
             turn_rate *= 0.96 + normalise_ship_quality(getattr(pirate, "quality", None))["crew"] * 0.04
+            turn_rate *= self.vessel_crew_efficiency(pirate, "movement")
             turn_rate *= self.weather_turn_factor()
             pirate.heading = (pirate.heading + clamp(difference, -turn_rate * dt, turn_rate * dt)) % 360.0
             no_safe_heading = bool(getattr(pirate, "_navigation_no_safe_heading", False))
@@ -704,9 +731,10 @@ class VesselsMixin:
             pirate.vx *= math.exp(-drag * dt)
             pirate.vy *= math.exp(-drag * dt)
             speed = math.hypot(pirate.vx, pirate.vy)
-            if speed > 135:
-                pirate.vx *= 135 / speed
-                pirate.vy *= 135 / speed
+            maximum_speed = 135.0 * self.vessel_crew_efficiency(pirate, "movement")
+            if speed > maximum_speed:
+                pirate.vx *= maximum_speed / speed
+                pirate.vy *= maximum_speed / speed
             pirate.x += pirate.vx * dt
             pirate.y += pirate.vy * dt
             pirate_radius = SHIP_COLLISION_RADII.get(getattr(pirate, "ship_type", "Sloop"), 21.0)
@@ -719,7 +747,7 @@ class VesselsMixin:
             self.apply_reef_damage(pirate, dt, kind="npc", ship_radius=SHIP_COLLISION_RADII.get(getattr(pirate, "ship_type", "Sloop"), 21.0))
             if pirate.dead:
                 continue
-            if (npc_target is None and not self.ship_is_disabled(self) and not pirate.retreating and not self.docked_port
+            if (npc_target is None and approach_target is None and not self.ship_is_disabled(self) and not pirate.retreating and not self.docked_port
                     and 160 < distance < 560 and pirate.cooldown <= 0
                     and (pirate.objective_target or getattr(pirate, "player_attitude", "neutral") == "hostile")):
                 self.enemy_fire_if_aligned(pirate, bearing, distance)
@@ -804,12 +832,13 @@ class VesselsMixin:
                 self.port_defence_notice_timer = 4.0
 
     def enemy_fire_if_aligned(self, pirate, bearing, distance):
-        shot_count = max(1, int(getattr(pirate, "gun_count", 3)))
+        fire_efficiency = self.vessel_crew_efficiency(pirate, "fire")
+        shot_count = max(1, int(round(getattr(pirate, "gun_count", 3) * fire_efficiency)))
         if not self.fire_npc_broadside(pirate, self, "enemy", shot_count=shot_count):
             return
         profile = CANNON_TYPES.get(getattr(pirate, "cannon_type", "Standard Culverins"), CANNON_TYPES["Standard Culverins"])
         quality = normalise_ship_quality(getattr(pirate, "quality", None))
-        pirate.cooldown = max(0.95, float(getattr(pirate, "reload_seconds", 2.8)) * profile["reload"] * ship_reload_quality(quality)) + self.rng.uniform(0.08, 0.28)
+        pirate.cooldown = max(0.95, float(getattr(pirate, "reload_seconds", 2.8)) * profile["reload"] * ship_reload_quality(quality) / max(0.20, fire_efficiency)) + self.rng.uniform(0.08, 0.28)
 
     def spawn_cannon_impact(self, x, y, kind="ground", building=None):
         if not hasattr(self, "cannon_impacts"):
@@ -1440,6 +1469,11 @@ class VesselsMixin:
         self.last_salary_month = month_index if month_index is not None else self.salary_month_index(self.world_time)
 
     def update(self, dt):
+        if getattr(self, "boarding_open", False):
+            self.update_boarding(dt)
+            self.cannon_held[-1] = False
+            self.cannon_held[1] = False
+            return
         if (getattr(self, "mission_result_open", False) or getattr(self, "day_job_result_open", False)) and self.conversation is None:
             return
         if getattr(self, "menu_mode", None) == "game_over":
@@ -1530,6 +1564,7 @@ class VesselsMixin:
         if self._npc_target_elapsed >= 0.20:
             self._npc_target_elapsed = 0.0
             self.assign_npc_battle_targets()
+            self.assign_npc_boarding_and_rescue_targets()
 
         self.rebuild_npc_target_lookup()
         self.update_pirates(dt)
