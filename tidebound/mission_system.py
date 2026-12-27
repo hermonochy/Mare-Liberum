@@ -1,4 +1,5 @@
 import math
+import json
 import re
 import shlex
 from dataclasses import dataclass, field
@@ -80,6 +81,7 @@ class Mission:
     offer_expression: str = ""
     fail_expression: str = ""
     start_expression: str = ""
+    start_events: list = field(default_factory=list)
     complete_expression: str = ""
     show_expression: str = ""
     display_expression: str = ""
@@ -144,6 +146,7 @@ class MissionParser:
         offer_expression = ""
         fail_expression = ""
         start_expression = ""
+        start_events = []
         complete_expression = ""
         show_expression = ""
         display_expression = ""
@@ -238,6 +241,12 @@ class MissionParser:
                 fail_expression = self.quoted(text)
             elif text.startswith("start_expression "):
                 start_expression = self.quoted(text)
+            elif text.startswith(("start_on ", "start_event ")):
+                values = shlex.split(text.partition(" ")[2])
+                start_events.extend(
+                    self.normalise_event_name(value)
+                    for token in values for value in token.split(",") if value.strip()
+                )
             elif text.startswith("complete_expression "):
                 complete_expression = self.quoted(text)
             elif text.startswith("show_expression "):
@@ -367,7 +376,7 @@ class MissionParser:
                 else:
                     complete_expression = locals_value
             elif text.startswith("on "):
-                event = text[3:].strip()
+                event = self.normalise_event_name(text[3:])
                 body = []
                 while self.index < len(self.lines) and self.lines[self.index][0] > 4:
                     body.append(self.lines[self.index])
@@ -375,7 +384,7 @@ class MissionParser:
                 sections[event] = self.parse_nodes(body)
         if offer_expression and not sections.get("offer"):
             raise ValueError(f"Mission offer condition has no on offer dialogue in {self.path.name}")
-        if start_expression and not sections.get("accept"):
+        if start_expression and not start_events and not sections.get("accept"):
             raise ValueError(f"Mission start condition has no on accept dialogue in {self.path.name}")
         from .mission_expression import MissionExpression
         script_reward_mode = any(self.nodes_contain_reward(nodes) for nodes in sections.values())
@@ -412,6 +421,7 @@ class MissionParser:
             offer_expression=offer_expression,
             fail_expression=fail_expression,
             start_expression=start_expression,
+            start_events=list(dict.fromkeys(start_events)),
             complete_expression=complete_expression,
             show_expression=show_expression,
             display_expression=display_expression,
@@ -441,6 +451,22 @@ class MissionParser:
                 if any(MissionParser.nodes_contain_reward(option.actions) for option in node.options):
                     return True
         return False
+
+    @staticmethod
+    def normalise_event_name(value):
+        name = str(value or "").strip().lower().replace("-", "_").replace(" ", "_")
+        while name.startswith("on_"):
+            name = name[3:]
+        aliases = {
+            "port_landing": "landing", "landed": "landing", "port_entered": "landing",
+            "player_disabled": "disabled", "ship_disabled": "disabled", "vessel_disabled": "disabled",
+            "boarding_start": "boarding", "board_ship": "boarding",
+            "ship_destroyed": "destroyed", "vessel_destroyed": "destroyed",
+            "ship_sunk": "destroyed", "vessel_sunk": "destroyed", "destroying_ship": "destroyed",
+            "combat_rating": "combat_rating_changed", "rating_changed": "combat_rating_changed",
+            "ship_captured": "boarding_captured", "captured_ship": "boarding_captured",
+        }
+        return aliases.get(name, name)
 
     @staticmethod
     def parse_event_action(text):
@@ -557,6 +583,57 @@ class MissionParser:
             return {"type": kind, "upgrade": upgrade, "amount": amount(1) if len(args) > 1 else 1}
         if kind == "set_bounty":
             return {"type": kind, "amount": amount(0)}
+        if kind in {"create_entity", "spawn_entity"}:
+            entity_kind = required(0).lower()
+            entity_id = required(1)
+            try:
+                properties = json.loads(required(2))
+            except (json.JSONDecodeError, IndexError) as error:
+                raise ValueError(f"{kind} requires a JSON properties object") from error
+            if not isinstance(properties, dict):
+                raise ValueError(f"{kind} properties must be a JSON object")
+            return {"type": "create_entity", "entity_kind": entity_kind, "entity_id": entity_id, "properties": properties}
+        if kind in {"modify_entity", "set_entity_property"}:
+            entity_kind = required(0).lower()
+            entity_id = required(1)
+            property_name = required(2)
+            try:
+                value = json.loads(required(3))
+            except json.JSONDecodeError:
+                value = required(3)
+            return {"type": "modify_entity", "entity_kind": entity_kind, "entity_id": entity_id, "property": property_name, "value": value}
+        if kind in {"delete_entity", "remove_entity"}:
+            return {"type": "delete_entity", "entity_kind": required(0).lower(), "entity_id": required(1)}
+        if kind == "move_entity":
+            return {"type": kind, "entity_kind": required(0).lower(), "entity_id": required(1), "x": float(required(2)), "y": float(required(3))}
+        if kind in {"add_port_service", "remove_port_service"}:
+            return {"type": kind, "port": required(0), "service": required(1)}
+        if kind in {"add_shipyard_ship", "remove_shipyard_ship"}:
+            return {"type": kind, "shipyard": required(0), "ship_class": required(1)}
+        if kind in {"set_variable", "add_variable", "remove_variable"}:
+            scope = "world"
+            scoped_form = args and args[0].lower() in {"world", "mission", "faction", "port"}
+            if scoped_form and (kind == "remove_variable" and len(args) >= 2 or kind != "remove_variable" and len(args) >= 3):
+                scope = required(0).lower()
+                key = required(1)
+                raw_value = required(2) if kind != "remove_variable" else None
+            else:
+                key = required(0)
+                raw_value = required(1) if kind != "remove_variable" else None
+            if kind == "remove_variable":
+                value = None
+            else:
+                try:
+                    value = json.loads(raw_value)
+                except (json.JSONDecodeError, TypeError):
+                    value = raw_value
+            return {"type": kind, "scope": scope, "key": key, "value": value}
+        if kind == "schedule_action":
+            if len(args) < 3:
+                raise ValueError("schedule_action requires a delay, command and command arguments")
+            return {"type": kind, "delay": float(args[0]), "command": args[1], "payload": shlex.join(args[2:])}
+        if kind == "emit_event":
+            return {"type": kind, "event": required(0), "payload": json.loads(required(1)) if len(args) > 1 else {}}
         if kind == "reveal_island":
             return {"type": kind, "name": required(0)}
         if kind == "reveal_wreck":
@@ -668,6 +745,11 @@ class MissionParser:
                 "reveal_wreck ", "spawn_island ", "set_port_faction ", "set_wind ",
                 "set_sea_state ", "spawn_fleet ", "add_cargo ", "remove_cargo ",
                 "repair_ship ", "grant_item ", "grant_upgrade ", "set_bounty ",
+                "create_entity ", "spawn_entity ", "modify_entity ", "set_entity_property ",
+                "delete_entity ", "remove_entity ", "move_entity ", "add_port_service ",
+                "remove_port_service ", "add_shipyard_ship ", "remove_shipyard_ship ",
+                "set_variable ", "add_variable ", "remove_variable ", "schedule_action ",
+                "emit_event ",
             )):
                 command, _, payload = text.partition(" ")
                 payload = payload.strip()

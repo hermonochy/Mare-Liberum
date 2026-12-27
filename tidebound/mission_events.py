@@ -44,6 +44,15 @@ CONDITION_TYPES = {
     "distance_to_port",
     "port_faction",
     "current_port_faction",
+    "current_port_prosperity",
+    "current_port_service",
+    "current_port_shipyard",
+    "script_variable",
+    "combat_rating",
+    "combat_kills",
+    "disabled",
+    "boarding",
+    "boarding_target",
     "random",
     "constant",
 }
@@ -75,6 +84,19 @@ ACTION_TYPES = {
     "grant_item",
     "grant_upgrade",
     "set_bounty",
+    "create_entity",
+    "modify_entity",
+    "delete_entity",
+    "move_entity",
+    "add_port_service",
+    "remove_port_service",
+    "add_shipyard_ship",
+    "remove_shipyard_ship",
+    "set_variable",
+    "add_variable",
+    "remove_variable",
+    "schedule_action",
+    "emit_event",
 }
 
 COMPARISON_OPERATORS = {"==", "!=", ">", ">=", "<", "<=", "in", "not_in", "contains"}
@@ -109,6 +131,15 @@ def validate_condition(condition, source):
             good_id = str(condition.get("good", condition.get("key", "")))
             if kind == "cargo_quantity" and good_id not in TRADE_GOODS_BY_ID:
                 raise ValueError(f"Unknown cargo good '{good_id}' in {source}")
+        if kind == "current_port_service" and not str(condition.get("service", "")).strip():
+            raise ValueError(f"current_port_service requires a service in {source}")
+        if kind == "current_port_shipyard" and not str(condition.get("shipyard", "")).strip():
+            raise ValueError(f"current_port_shipyard requires a shipyard in {source}")
+        if kind == "script_variable":
+            if not str(condition.get("key", "")).strip():
+                raise ValueError(f"script_variable requires a key in {source}")
+            if str(condition.get("scope", "world")).lower() not in {"world", "mission", "faction", "port"}:
+                raise ValueError(f"script_variable has an invalid scope in {source}")
         if kind == "random" and not math.isfinite(float(condition.get("value", 0))):
             raise ValueError(f"Random event threshold must be finite in {source}")
     if not has_expression:
@@ -124,6 +155,28 @@ def validate_actions(actions, source):
         kind = str(action.get("type", "")).strip()
         if kind not in ACTION_TYPES:
             raise ValueError(f"Unknown action type '{kind}' in {source}")
+        if kind in {"create_entity", "modify_entity", "delete_entity", "move_entity"}:
+            entity_kind = str(action.get("entity_kind", action.get("kind", ""))).strip().lower().replace("-", "_")
+            entity_id = str(action.get("entity_id", action.get("id", ""))).strip()
+            if not entity_kind or not entity_id:
+                raise ValueError(f"Action '{kind}' requires an entity kind and id in {source}")
+            if kind == "create_entity" and not isinstance(action.get("properties", {}), dict):
+                raise ValueError(f"create_entity properties must be an object in {source}")
+            if kind == "modify_entity" and not str(action.get("property", "")).strip():
+                raise ValueError(f"modify_entity requires a property in {source}")
+            if kind == "move_entity" and not all(math.isfinite(float(action.get(field, 0))) for field in ("x", "y")):
+                raise ValueError(f"move_entity coordinates must be finite in {source}")
+        if kind in {"add_port_service", "remove_port_service"} and (not action.get("port") or not action.get("service")):
+            raise ValueError(f"Action '{kind}' requires a port and service in {source}")
+        if kind in {"add_shipyard_ship", "remove_shipyard_ship"} and (not action.get("shipyard") or not action.get("ship_class")):
+            raise ValueError(f"Action '{kind}' requires a shipyard and ship class in {source}")
+        if kind in {"set_variable", "add_variable", "remove_variable"} and not action.get("key"):
+            raise ValueError(f"Action '{kind}' requires a variable key in {source}")
+        if kind == "schedule_action":
+            if not action.get("command") or not math.isfinite(float(action.get("delay", 0))):
+                raise ValueError(f"schedule_action requires a command and finite delay in {source}")
+        if kind == "emit_event" and not action.get("event"):
+            raise ValueError(f"emit_event requires an event name in {source}")
         if kind == "spawn_fleet":
             ship_types = action.setdefault("ship_types", list(MISSION_SUPPORT_CONFIG["event_default_ship_types"]))
             if not isinstance(ship_types, list) or not ship_types:
@@ -212,13 +265,24 @@ EVENT_VARIABLES = {
     "sail_setting": "sail_setting",
     "speed": "speed",
     "nearby_ships": "nearby_ships",
+    "combat_rating": "combat_rating",
+    "rating": "combat_rating",
+    "combat_kills": "combat_kills",
+    "disabled": "disabled",
+    "is_disabled": "disabled",
+    "boarding": "boarding",
+    "boarding_target": "boarding_target",
+    "current_port_prosperity": "current_port_prosperity",
+    "port_prosperity": "current_port_prosperity",
+    "port_faction_current": "current_port_faction",
+    "current_port_faction": "current_port_faction",
 }
 
 EVENT_FUNCTIONS = {
     "standing": ("faction_standing", "faction"),
     "flag": ("flag", "key"),
-    "variable": ("flag", "key"),
-    "var": ("flag", "key"),
+    "variable": ("script_variable", "key"),
+    "var": ("script_variable", "key"),
     "visited": ("port_visited", "port"),
     "visits": ("port_visit_count", "port"),
     "mission": ("mission_state", "mission"),
@@ -233,6 +297,12 @@ EVENT_FUNCTIONS = {
     "wreck_known": ("wreck_known", "name"),
     "distance_to_port": ("distance_to_port", "port"),
     "port_faction": ("port_faction", "port"),
+    "port_service": ("current_port_service", "service"),
+    "has_service": ("current_port_service", "service"),
+    "port_has_service": ("current_port_service", "service"),
+    "port_shipyard": ("current_port_shipyard", "shipyard"),
+    "has_shipyard": ("current_port_shipyard", "shipyard"),
+    "port_has_shipyard": ("current_port_shipyard", "shipyard"),
 }
 
 

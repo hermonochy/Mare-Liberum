@@ -315,6 +315,15 @@ class BoardingMixin:
         target = getattr(self, "boarding_target", None)
         if target is None:
             return False
+        self.dispatch_mission_trigger("boarding", {
+            "name": getattr(target, "name", "Unknown vessel"),
+            "ship_class": getattr(target, "ship_type", ""),
+            "faction": getattr(target, "faction", ""),
+            "hull_percent": 100.0 * float(getattr(target, "hull", 0)) / max(1.0, float(getattr(target, "max_hull", 1))),
+            "by_player": True,
+        })
+        if self.conversation is not None:
+            return True
         if max(0, int(getattr(target, "crew", 0))) <= 0:
             self.capture_boarded_ship(target)
             return True
@@ -554,6 +563,12 @@ class BoardingMixin:
         self.add_journal(
             f"Captured {captured.name}, a {ship_type}, after defeating its entire crew. The prize was added to the fleet and crew was redistributed automatically."
         )
+        self.dispatch_mission_trigger("boarding_captured", {
+            "name": captured.name,
+            "ship_class": ship_type,
+            "faction": getattr(captured, "faction", ""),
+            "by_player": True,
+        })
         self.invalidate_navigation_route(captured)
         self.toast_message(f"SHIP CAPTURED: {captured.name} has struck her colours and joins your fleet.", 5.0)
         return True
@@ -680,6 +695,15 @@ class BoardingMixin:
                 new_name = "__player__" if target is self else (getattr(target, "name", "") if target else "")
                 if old_name != new_name:
                     attacker.npc_boarding_timer = max(0.0, float(self.boarding_settings().get("npc_boarding_round_seconds", 3.4)))
+                    if target is not None:
+                        self.dispatch_mission_trigger("boarding", {
+                            "name": "Player Flagship" if target is self else getattr(target, "name", "Unknown vessel"),
+                            "ship_class": self.current_ship if target is self else getattr(target, "ship_type", ""),
+                            "faction": "Player" if target is self else getattr(target, "faction", ""),
+                            "attacker": getattr(attacker, "name", "Unknown vessel"),
+                            "attacker_faction": getattr(attacker, "faction", ""),
+                            "by_player": False,
+                        })
                 attacker.npc_boarding_target_name = new_name
             else:
                 target = current
@@ -780,6 +804,11 @@ class BoardingMixin:
             self.menu_mode = "game_over"
             self.menu_selection = 0
             attacker.npc_boarding_target_name = ""
+            self.dispatch_mission_trigger("boarding_captured", {
+                "name": "Player Flagship", "ship_class": self.current_ship,
+                "attacker": getattr(attacker, "name", "Unknown vessel"),
+                "attacker_faction": getattr(attacker, "faction", ""), "by_player": False,
+            })
             self.add_journal(f"Enemy boarders from {attacker.name} overwhelmed the flagship and captured her.")
             self.toast_message("Your crew has been defeated. The flagship has been captured.", 8.0)
             return
@@ -854,6 +883,14 @@ class BoardingMixin:
         target.npc_boarding_target_name = ""
         target.npc_rescue_target_name = ""
         target.npc_boarding_timer = 0.0
+        self.dispatch_mission_trigger("boarding_captured", {
+            "name": getattr(prize, "name", getattr(target, "name", "Unknown vessel")),
+            "ship_class": getattr(prize, "ship_type", getattr(target, "ship_type", "")),
+            "faction": getattr(prize, "faction", ""),
+            "attacker": getattr(attacker, "name", "Unknown vessel"),
+            "attacker_faction": getattr(attacker, "faction", ""),
+            "by_player": False,
+        })
         self.add_journal(f"{attacker.name} defeated the crew of {target.name} and captured the disabled vessel.")
         self.toast_message(f"{attacker.name} has captured {target.name} after defeating its crew.", 5.0)
         if hasattr(self, "rebuild_npc_target_lookup"):

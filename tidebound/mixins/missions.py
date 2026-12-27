@@ -1,4 +1,5 @@
 from ..common import *
+from .. import world_data as world_data_module
 from ..mission_expression import MissionExpression, MissionExpressionError
 
 
@@ -971,7 +972,8 @@ class MissionMixin:
         cache_key = (id(self.missions), len(self.missions))
         if getattr(self, "_mission_start_condition_candidates_key", None) != cache_key:
             self._mission_start_condition_candidates = tuple(
-                mission for mission in self.missions if getattr(mission, "start_expression", "")
+                mission for mission in self.missions
+                if getattr(mission, "start_expression", "") and not getattr(mission, "start_events", [])
             )
             self._mission_start_condition_candidates_key = cache_key
         for mission in self._mission_start_condition_candidates:
@@ -1047,6 +1049,15 @@ class MissionMixin:
         ]
 
     def trigger_port_visit(self, port):
+        if self.dispatch_mission_trigger("landing", {
+            "port": port.name,
+            "name": port.name,
+            "faction": port.faction,
+            "prosperity": float(getattr(port, "local_prosperity", 0.0)),
+            "services": [key for key, enabled in (getattr(port, "services", {}) or {}).items() if enabled],
+            "shipyards": list(world_data_module.PORT_SERVICE_DATA.get(port.name, {}).get("shipyards", [])),
+        }):
+            return
         mission = self.active_mission()
         if not mission:
             return

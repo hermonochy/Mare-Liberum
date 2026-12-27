@@ -16,6 +16,7 @@ class Conversation:
         self.on_end = on_end
         self.section_name = section_name
         self.continuation = dict(continuation) if isinstance(continuation, dict) else None
+        self.trigger_context = {}
         self.scroll_offset = 0
         self.read_history = []
         self.ended = False
@@ -216,6 +217,10 @@ class Conversation:
             "add_flag", "remove_flag", "set_mission_state", "enable_event",
             "disable_event", "retreat_fleet", "spawn_island", "set_port_faction",
             "reveal_island", "reveal_wreck", "set_wind", "set_sea_state",
+            "create_entity", "spawn_entity", "modify_entity", "set_entity_property",
+            "delete_entity", "remove_entity", "move_entity", "add_port_service",
+            "remove_port_service", "add_shipyard_ship", "remove_shipyard_ship",
+            "set_variable", "add_variable", "remove_variable", "schedule_action", "emit_event",
         }:
             self.game.execute_mission_script_action(node.command, node.value, self.mission)
             return False
@@ -377,6 +382,7 @@ class Conversation:
             "scroll_offset": int(self.scroll_offset),
             "read_history": list(self.read_history),
             "continuation": dict(self.continuation) if self.continuation else None,
+            "trigger_context": dict(getattr(self, "trigger_context", {}) or {}),
         }
 
     @classmethod
@@ -405,6 +411,8 @@ class Conversation:
         conversation.section_name = str(data.get("section_name", ""))
         continuation = data.get("continuation")
         conversation.continuation = dict(continuation) if isinstance(continuation, dict) else None
+        trigger_context = data.get("trigger_context", {})
+        conversation.trigger_context = dict(trigger_context) if isinstance(trigger_context, dict) else {}
         conversation.scroll_offset = max(0, int(data.get("scroll_offset", 0)))
         history = data.get("read_history", [])
         conversation.read_history = [str(value) for value in history] if isinstance(history, list) else []

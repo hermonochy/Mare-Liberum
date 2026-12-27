@@ -233,6 +233,11 @@ class SaveLoadMixin:
                 "mission_event_states": getattr(self, "mission_event_states", {}),
                 "ambient_mission_states": getattr(self, "ambient_mission_states", {}),
                 "world_flags": getattr(self, "world_flags", {}),
+                "script_entities": getattr(self, "script_entities", {}),
+                "script_variables": getattr(self, "script_variables", {}),
+                "scheduled_script_actions": getattr(self, "scheduled_script_actions", []),
+                "script_deleted_entities": getattr(self, "script_deleted_entities", {}),
+                "pending_mission_triggers": getattr(self, "pending_mission_triggers", []),
             },
             "treasure": [
                 {
@@ -440,6 +445,11 @@ class SaveLoadMixin:
                 story.get("world_flags", {}),
                 story.get("ambient_mission_states", {}),
                 world.get("dynamic_islands", []),
+                story.get("script_entities", {}),
+                story.get("script_variables", {}),
+                story.get("scheduled_script_actions", []),
+                story.get("script_deleted_entities", {}),
+                story.get("pending_mission_triggers", []),
             )
         free_council_mission = next(
             (mission for mission in self.missions if mission.mission_id == "the_boom_at_cormorant_quay"),
@@ -612,6 +622,8 @@ class SaveLoadMixin:
             if entry.get("cannon_type") not in CANNON_TYPES:
                 entry["cannon_type"] = "Standard Culverins"
             self.traffic_ships.append(TrafficShip(**entry))
+        if hasattr(self, "restore_scripted_ship_metadata"):
+            self.restore_scripted_ship_metadata(story.get("script_entities", {}))
         self.used_ship_names.update(ship.name for ship in self.pirates)
         self.used_ship_names.update(ship.name for ship in self.traffic_ships)
         # Re-seat traffic ships using the current quay geometry and keep the

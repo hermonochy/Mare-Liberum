@@ -136,7 +136,7 @@ def _bind_world(record):
     STARTING_SHIP_POSITION = tuple(WORLD_OBJECTS["STARTING_SHIP_POSITION"])
     STARTING_WIND = tuple(WORLD_OBJECTS["STARTING_WIND"])
     STARTING_JOURNAL = tuple(WORLD_OBJECTS["STARTING_JOURNAL"])
-    FACTION_NAMES = tuple(WORLD_OBJECTS["FACTION_NAMES"])
+    FACTION_NAMES = list(WORLD_OBJECTS["FACTION_NAMES"])
     FACTION_PRODUCES = {faction: set(goods) for faction, goods in WORLD_OBJECTS["FACTION_PRODUCES"].items()}
     FACTION_WANTS = {faction: set(goods) for faction, goods in WORLD_OBJECTS["FACTION_WANTS"].items()}
     INITIAL_PIRATE_DATA = [(tuple(args), kwargs) for args, kwargs in WORLD_OBJECTS["INITIAL_PIRATE_DATA"]]

@@ -72,6 +72,13 @@ class VesselsMixin:
                     self.cancel_port_autopilot(show_message=False, restore_oars=False)
                 if newly_disabled:
                     self.toast_message("Your flagship is disabled! It cannot manoeuvre or fire. A friendly vessel must come alongside to restore it.", 5.0)
+                    self.dispatch_mission_trigger("disabled", {
+                        "name": "Player Flagship",
+                        "ship_class": self.current_ship,
+                        "hull_percent": 100.0 * self.player_hull / max(1.0, self.player_max_hull),
+                        "faction": "Player",
+                        "by_player": True,
+                    })
                 self.cannon_held[-1] = self.cannon_held[1] = False
             return bool(getattr(self, "player_disabled", False))
         if vessel.hull > 0 and vessel.hull / max(1.0, float(vessel.max_hull)) <= self.DISABLED_HULL_THRESHOLD:
@@ -84,6 +91,13 @@ class VesselsMixin:
             vessel.npc_oars_deployed = False
             if newly_disabled:
                 self.toast_message(f"{vessel.name} is disabled and drifting helplessly.", 3.8)
+                self.dispatch_mission_trigger("vessel_disabled", {
+                    "name": getattr(vessel, "name", "Unknown vessel"),
+                    "ship_class": getattr(vessel, "ship_type", ""),
+                    "hull_percent": 100.0 * vessel.hull / max(1.0, float(vessel.max_hull)),
+                    "faction": getattr(vessel, "faction", ""),
+                    "by_player": False,
+                })
         return bool(getattr(vessel, "disabled", False))
 
     def cannon_volley_error_radians(self, dispersion):
@@ -499,7 +513,13 @@ class VesselsMixin:
         increment = float(amount)
         if not math.isfinite(increment) or increment <= 0.0:
             return self.player_combat_rating()
-        self.combat_rating = self.player_combat_rating() + increment
+        previous = self.player_combat_rating()
+        self.combat_rating = previous + increment
+        self.dispatch_mission_trigger("combat_rating_changed", {
+            "previous": previous,
+            "combat_rating": self.combat_rating,
+            "amount": increment,
+        })
         return self.combat_rating
 
     def pirate_attraction(self):
@@ -901,9 +921,18 @@ class VesselsMixin:
         })
         del marks[:-18]
 
-    def start_ship_sinking(self, vessel, cause="combat"):
+    def start_ship_sinking(self, vessel, cause="combat", by_player=False):
         if vessel is None or getattr(vessel, "sinking", False):
             return False
+        self.dispatch_mission_trigger("destroyed", {
+            "name": getattr(vessel, "name", "Unknown vessel"),
+            "faction": getattr(vessel, "faction", ""),
+            "ship_class": getattr(vessel, "ship_type", ""),
+            "cause": str(cause),
+            "by_player": bool(by_player),
+            "x": float(getattr(vessel, "x", 0.0)),
+            "y": float(getattr(vessel, "y", 0.0)),
+        })
         vessel.hull = 0
         vessel.sinking = True
         vessel.sink_elapsed = 0.0
@@ -1104,7 +1133,7 @@ class VesselsMixin:
             if is_pirate_ship:
                 source_name = "the captain's guns" if ball.owner == "player" else "the escort fleet's guns"
                 self.record_commander_ship_loss(target, source_name)
-                self.start_ship_sinking(target, source_name)
+                self.start_ship_sinking(target, source_name, by_player=True)
                 self.register_pirate_sunk(target, by_player=True)
                 self.toast_message(f"{target.name} is sinking after {source_name} fire!", 3.0)
             elif is_traffic_ship:
@@ -1113,11 +1142,11 @@ class VesselsMixin:
                 self.record_player_sunk_npc(target)
                 source_name = "the player's guns" if ball.owner == "player" else "the player's escort fleet"
                 self.record_commander_ship_loss(target, source_name)
-                self.start_ship_sinking(target, source_name)
+                self.start_ship_sinking(target, source_name, by_player=True)
                 self.toast_message(f"The {target.role} ship {target.name} is going down under {source_name} fire!", 3.2)
             else:
                 source_name = "the flagship" if ball.owner == "player" else "the escort fleet"
-                self.start_ship_sinking(target, f"friendly fire from {source_name}")
+                self.start_ship_sinking(target, f"friendly fire from {source_name}", by_player=True)
                 self.toast_message(f"Your escort {target.name} is sinking after friendly fire from {source_name}!", 3.2)
         else:
             source_name = "Your broadside" if ball.owner == "player" else "Your escort fleet"
@@ -1197,7 +1226,7 @@ class VesselsMixin:
                         self.audio.play("cannon_impact", volume=0.25)
                         hit = True
                         if pirate.hull <= 0:
-                            self.start_ship_sinking(pirate, "cannon fire")
+                            self.start_ship_sinking(pirate, "cannon fire", by_player=ball.owner in PLAYER_PROJECTILE_OWNERS)
                             if ball.owner == "port":
                                 self.record_commander_ship_loss(pirate, "harbour guns")
                                 self.add_journal(f"{pirate.name} was sunk by the harbour guns.")
@@ -1244,7 +1273,7 @@ class VesselsMixin:
                             self.record_player_sunk_npc(traffic_hit)
                             source_name = "the player's guns" if ball.owner == "player" else "the player's escort fleet"
                             self.record_commander_ship_loss(traffic_hit, source_name)
-                            self.start_ship_sinking(traffic_hit, source_name)
+                            self.start_ship_sinking(traffic_hit, source_name, by_player=True)
                             self.toast_message(f"The {traffic_hit.role} ship {traffic_hit.name} is going down under {source_name} fire!", 3.2)
                         elif ball.owner != "player":
                             self.toast_message(f"A ball strikes {traffic_hit.name}!", 1.3)
