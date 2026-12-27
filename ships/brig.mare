@@ -4,6 +4,7 @@
   "name": "Brig",
   "stats": {
     "cost": 4425,
+    "costs": 0,
     "hull": 235,
     "speed": 188.0,
     "turn": 0.84,

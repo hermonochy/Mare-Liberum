@@ -6,6 +6,7 @@
   "category": "flag_design",
   "group": "Flag Design",
   "space": 0.0,
+  "costs": 0,
   "price": 650,
   "detail": "Red Privateer gives your vessel a distinctive ensign.",
   "properties": {

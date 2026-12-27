@@ -33,10 +33,12 @@ def load_ship_classes(directory=SHIP_DATA_DIRECTORY):
         try:
             capacity = float(stats["outfit_capacity"])
             standard_space = float(stats["standard_outfit_space"])
-        except (KeyError, TypeError, ValueError) as error:
-            raise ValueError(f"Ship class {name!r} in {path} must define outfit_capacity and standard_outfit_space.") from error
-        if capacity <= 0 or standard_space < 0 or standard_space > capacity:
-            raise ValueError(f"Ship class {name!r} in {path} has invalid outfit capacity values.")
+            running_cost = float(stats.get("costs", 0.0))
+        except (KeyError, TypeError, ValueError, OverflowError) as error:
+            raise ValueError(f"Ship class {name!r} in {path} must define valid outfit capacity and running-cost values.") from error
+        if not all(math.isfinite(value) for value in (capacity, standard_space, running_cost)) or capacity <= 0:
+            raise ValueError(f"Ship class {name!r} in {path} has invalid numeric capacity or running-cost values.")
+        stats["costs"] = running_cost
         loaded[name] = stats
     missing = [name for name in SHIP_CLASS_ORDER if name not in loaded]
     unexpected = sorted(set(loaded).difference(SHIP_CLASS_ORDER))
@@ -101,7 +103,7 @@ def ship_outfit_usage(ship_type, upgrades=None, customisation=None, cannon_loado
     stats = SHIP_CLASSES.get(ship_type, SHIP_CLASSES[DEFAULT_SHIP_CLASS])
     values = upgrades if isinstance(upgrades, dict) else {}
     selected = customisation if isinstance(customisation, dict) else {}
-    usage = max(0.0, float(stats.get("standard_outfit_space", 0.0)))
+    usage = float(stats.get("standard_outfit_space", 0.0))
     for key, definition in OUTFIT_UPGRADES.items():
         usage += max(0, int(values.get(key, 0))) * float(definition.get("space", 0.0))
     for category, option in selected.items():
@@ -112,6 +114,25 @@ def ship_outfit_usage(ship_type, upgrades=None, customisation=None, cannon_loado
         for cannon_type, count in cannon_loadout.items():
             usage += max(0, int(count)) * float(outfit_option("cannon_type", cannon_type).get("space", 0.0))
     return usage
+
+
+def ship_weekly_running_cost(ship_type, upgrades=None, customisation=None, cannon_loadout=None):
+    from .outfit_catalogue import OUTFIT_UPGRADES, outfit_option
+
+    stats = SHIP_CLASSES.get(ship_type, SHIP_CLASSES[DEFAULT_SHIP_CLASS])
+    total = float(stats.get("costs", 0.0))
+    levels = upgrades if isinstance(upgrades, dict) else {}
+    selected = customisation if isinstance(customisation, dict) else {}
+    for key, definition in OUTFIT_UPGRADES.items():
+        total += max(0, int(levels.get(key, 0))) * float(definition.get("costs", 0.0))
+    for category, option in selected.items():
+        if category == "cannon_type":
+            continue
+        total += float(outfit_option(category, option).get("costs", 0.0))
+    if isinstance(cannon_loadout, dict):
+        for cannon_type, count in cannon_loadout.items():
+            total += max(0, int(count)) * float(outfit_option("cannon_type", cannon_type).get("costs", 0.0))
+    return total
 
 
 def ship_outfit_space_remaining(ship_type, upgrades=None, customisation=None, cannon_loadout=None):
@@ -127,7 +148,7 @@ def ship_outfit_max_additional_upgrade_count(ship_type, upgrades, customisation=
     definition = outfit_upgrade(key)
     if not definition:
         return 0
-    space = max(0.0, float(definition.get("space", 0.0)))
+    space = float(definition.get("space", 0.0))
     levels = dict(upgrades) if isinstance(upgrades, dict) else {}
     current_level = max(0, int(levels.get(key, 0)))
     maximum_requested = max(0, int(requested)) if requested is not None else None

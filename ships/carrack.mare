@@ -4,6 +4,7 @@
   "name": "Carrack",
   "stats": {
     "cost": 9600,
+    "costs": 0,
     "hull": 560,
     "speed": 132.0,
     "turn": 0.5,

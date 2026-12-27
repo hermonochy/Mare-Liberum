@@ -69,11 +69,11 @@ class VesselsMixin:
         return bool(getattr(vessel, "disabled", False))
 
     def cannon_volley_error_radians(self, dispersion):
-        return math.radians(self.rng.gauss(0.0, float(dispersion) * 0.48))
+        return math.radians(self.rng.gauss(0.0, float(dispersion) * 0.40))
 
     def cannon_shot_error_radians(self, dispersion):
-        return math.radians(self.rng.gauss(0.0, float(dispersion) * 0.78)
-                            + self.rng.uniform(-0.9, 0.9))
+        return math.radians(self.rng.gauss(0.0, float(dispersion) * 0.66)
+                            + self.rng.uniform(-0.7, 0.7))
 
     def cannon_dispersion_degrees(self, attacker, target, profile, quality=None):
         projectile_speed = float(profile["speed"])
@@ -96,10 +96,10 @@ class VesselsMixin:
         sea_penalty = float(self.WEATHER_PROFILES.get(getattr(self, "weather_name", "Clear"), {}).get("sea", 0.12)) * 1.7
         range_penalty = clamp(distance / max(1.0, range_limit), 0.0, 1.0) * 3.8
         motion_penalty = clamp((target_speed + attacker_speed * 0.35) / 100.0, 0.0, 1.5) * 1.25
-        crew_variation = self.rng.uniform(0.72, 1.38)
-        return (3.8 + range_penalty + motion_penalty + sea_penalty) * crew_variation / max(
+        crew_variation = self.rng.uniform(0.84, 1.16)
+        return (3.5 + range_penalty + motion_penalty + sea_penalty) * crew_variation / max(
             0.78, ship_aim_quality(quality)
-        )
+        ) * float(profile.get("accuracy_multiplier", 1.0))
 
     def trigger_combat_speed_override(self, seconds=3.0):
         if not getattr(self, "auto_slowdown_under_attack", True):
@@ -217,8 +217,8 @@ class VesselsMixin:
         customisation = normalise_ship_customisation(getattr(self, "ship_customisation", None))
         mount_mode = CANNON_MOUNTS[customisation["cannon_mount"]]["mode"]
         fitted_guns = stats["guns"] + self.upgrades["cannons"]
-        if mount_mode == "chasers":
-            fitted_guns = max(0, fitted_guns - 1)
+        if mount_mode in {"chasers", "combined"}:
+            fitted_guns = max(0, fitted_guns - (2 if mount_mode == "combined" else 1))
         gun_count = min(max_broadside_guns(self.current_ship), fitted_guns)
         timers = self.cannon_battery_timers[side]
         rates = self.cannon_battery_rates[side]
@@ -293,7 +293,7 @@ class VesselsMixin:
             return
         selected = normalise_ship_customisation(getattr(self, "ship_customisation", None))
         mount_profile = CANNON_MOUNTS[selected["cannon_mount"]]
-        if mount_profile["mode"] != "chasers":
+        if mount_profile["mode"] not in {"chasers", "combined"}:
             if hasattr(self, "chaser_held"):
                 self.chaser_held[end] = False
             self.toast_message("Bow and stern chasers are not fitted to this vessel.", 2.4)
@@ -1212,6 +1212,50 @@ class VesselsMixin:
                 total += max(0, int(getattr(ship, "crew", 0)))
         return total
 
+    def total_personal_fleet_weekly_costs(self):
+        total = ship_weekly_running_cost(
+            self.current_ship, self.upgrades, self.ship_customisation, self.cannon_loadout
+        )
+        for _, ship in self.personal_fleet_entries():
+            if getattr(ship, "hull", 0) <= 0 or getattr(ship, "sinking", False):
+                continue
+            total += ship_weekly_running_cost(
+                ship.ship_type,
+                getattr(ship, "upgrades", {}) or {},
+                getattr(ship, "customisation", None),
+                getattr(ship, "cannon_loadout", {}) or {},
+            )
+        return int(round(total))
+
+    def process_weekly_outfit_costs(self):
+        weekly_costs = self.total_personal_fleet_weekly_costs()
+        previous_debt = max(0, int(getattr(self, "outfit_cost_debt", 0)))
+        net_due = previous_debt + weekly_costs
+        if net_due < 0:
+            income = -net_due
+            self.gold += income
+            self.outfit_cost_debt = 0
+            self.toast_message(f"FITTING INCOME: Your ships and installed outfits earned {income:,} gold this week.", 4.0)
+            self.add_journal(f"Ship and outfit operating income: {income:,} gold this week.")
+            return
+        if net_due == 0:
+            self.outfit_cost_debt = 0
+            return
+        paid = min(max(0, int(self.gold)), net_due)
+        self.gold -= paid
+        self.outfit_cost_debt = net_due - paid
+        if self.outfit_cost_debt:
+            self.toast_message(
+                f"SHIP & OUTFIT COSTS: {paid:,} gold paid; {self.outfit_cost_debt:,} gold remains owed.", 4.5
+            )
+            self.add_journal(
+                f"Weekly ship and outfit costs of {weekly_costs:,} gold fell due. "
+                f"{paid:,} gold was paid and {self.outfit_cost_debt:,} gold remains owed."
+            )
+        elif weekly_costs > 0 or previous_debt > 0:
+            self.toast_message(f"SHIP & OUTFIT COSTS: {net_due:,} gold paid this week.", 3.5)
+            self.add_journal(f"Paid {net_due:,} gold in weekly ship and outfit costs, including arrears.")
+
     def process_crew_weekly_wages(self):
         weekly_wages = self.total_personal_crew()
         due = max(0, int(getattr(self, "crew_wage_debt", 0))) + weekly_wages
@@ -1307,6 +1351,7 @@ class VesselsMixin:
         current_week = current_game_day // 7
         for _ in range(max(0, current_week - previous_week)):
             self.process_crew_weekly_wages()
+            self.process_weekly_outfit_costs()
         current_month = self.salary_month_index(self.world_time)
         last_paid_month = int(getattr(self, "last_salary_month", previous_month))
         for month_index in range(last_paid_month + 1, current_month + 1):

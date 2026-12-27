@@ -6,6 +6,7 @@
   "category": "sail_type",
   "group": "Sail Type",
   "space": 0,
+  "costs": 0,
   "price": 85,
   "detail": "Cheap stitched remnants of several sails. Serviceable, if rather slow.",
   "properties": {

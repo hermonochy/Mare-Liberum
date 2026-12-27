@@ -4,6 +4,7 @@
   "name": "Merchantman",
   "stats": {
     "cost": 7650,
+    "costs": 0,
     "hull": 430,
     "speed": 148.0,
     "turn": 0.6,

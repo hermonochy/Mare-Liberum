@@ -4,6 +4,7 @@
   "name": "Boarding Brig",
   "stats": {
     "cost": 5100,
+    "costs": 0,
     "hull": 220,
     "speed": 205,
     "turn": 0.95,

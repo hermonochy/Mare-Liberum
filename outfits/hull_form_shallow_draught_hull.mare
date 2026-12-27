@@ -5,7 +5,8 @@
   "name": "Shallow-draught Hull",
   "category": "hull_form",
   "group": "Hull Form",
-  "space": 9.0,
+  "space": 4.0,
+  "costs": 0,
   "price": 1450,
   "detail": "A lighter, shallower hull is nimble in coastal waters but less forgiving in a fight.",
   "properties": {

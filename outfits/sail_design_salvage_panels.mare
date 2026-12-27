@@ -6,6 +6,7 @@
   "category": "sail_design",
   "group": "Sail Design",
   "space": 0,
+  "costs": 0,
   "price": 110,
   "detail": "A patchwork of faded canvas and darker replacement panels.",
   "properties": {
@@ -25,5 +26,5 @@
   "install_limit": 1,
   "exclusive_group": "sail_design",
   "capacity_exempt": false,
-  "resale_fraction": 0.5
+  "resale_fraction": 0.0
 }

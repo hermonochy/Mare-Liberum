@@ -6,6 +6,7 @@
   "category": "sail_type",
   "group": "Sail Type",
   "space": 0.0,
+  "costs": 0,
   "price": 3900,
   "detail": "A lean racing cut trades raw pulling power for exceptional speed and response.",
   "properties": {

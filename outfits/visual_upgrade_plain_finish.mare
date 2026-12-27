@@ -6,6 +6,7 @@
   "category": "visual_upgrade",
   "group": "Visual Upgrade",
   "space": 0.0,
+  "costs": 0,
   "price": 0,
   "detail": "A clean, practical finish without extra ornament.",
   "properties": {

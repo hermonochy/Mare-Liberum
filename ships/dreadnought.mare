@@ -4,6 +4,7 @@
   "name": "Dreadnought",
   "stats": {
     "cost": 44000,
+    "costs": 0,
     "hull": 1450,
     "speed": 102,
     "turn": 0.3,

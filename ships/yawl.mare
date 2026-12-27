@@ -4,6 +4,7 @@
   "name": "Yawl",
   "stats": {
     "cost": 1170,
+    "costs": 0,
     "hull": 84,
     "speed": 224.0,
     "turn": 1.28,

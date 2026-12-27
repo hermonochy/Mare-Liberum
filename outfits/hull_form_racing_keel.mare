@@ -5,7 +5,8 @@
   "name": "Racing Keel",
   "category": "hull_form",
   "group": "Hull Form",
-  "space": 11.0,
+  "space": 5.0,
+  "costs": 0,
   "price": 1650,
   "detail": "A racing hull with exceptionally fine lines offers a major speed advantage, but its lighter framing sacrifices substantial strength and hold volume.",
   "properties": {

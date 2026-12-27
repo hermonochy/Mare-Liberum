@@ -6,6 +6,7 @@
   "category": "sail_type",
   "group": "Sail Type",
   "space": 0.0,
+  "costs": 0,
   "price": 2750,
   "detail": "Heavy weather canvas favours durability and drive in rough conditions, at the expense of speed.",
   "properties": {

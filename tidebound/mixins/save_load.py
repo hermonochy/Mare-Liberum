@@ -170,6 +170,7 @@ class SaveLoadMixin:
             "captain": {
                 "gold": self.gold,
                 "crew_wage_debt": int(getattr(self, "crew_wage_debt", 0)),
+                "outfit_cost_debt": int(getattr(self, "outfit_cost_debt", 0)),
                 "player_salaries": {str(name): int(value) for name, value in getattr(self, "player_salaries", {}).items()},
                 "player_salary_debt": {str(name): max(0, int(value)) for name, value in getattr(self, "player_salary_debt", {}).items()},
                 "last_salary_month": int(getattr(self, "last_salary_month", self.salary_month_index(self.world_time))),
@@ -338,6 +339,7 @@ class SaveLoadMixin:
         self.ship_vx = self.ship_vy = 0.0
         self.gold = max(0, int(captain.get("gold", 0)))
         self.crew_wage_debt = max(0, int(captain.get("crew_wage_debt", 0)))
+        self.outfit_cost_debt = max(0, int(captain.get("outfit_cost_debt", 0)))
         raw_salaries = captain.get("player_salaries", {})
         self.player_salaries = {str(name): int(value) for name, value in raw_salaries.items() if str(name).strip()} if isinstance(raw_salaries, dict) else {}
         raw_salary_debt = captain.get("player_salary_debt", {})

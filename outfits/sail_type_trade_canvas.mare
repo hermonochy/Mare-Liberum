@@ -6,6 +6,7 @@
   "category": "sail_type",
   "group": "Sail Type",
   "space": 0.0,
+  "costs": 0,
   "price": 1850,
   "detail": "A broad, dependable sail plan favoured by merchants carrying heavy cargo.",
   "properties": {

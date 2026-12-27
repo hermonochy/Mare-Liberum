@@ -386,8 +386,9 @@ class PortMenuMixin:
             escort_price = max(240, int(stats["cost"] * 0.62))
             capacity = float(stats["outfit_capacity"])
             standard_space = float(stats["standard_outfit_space"])
+            weekly_cost = int(round(float(stats.get("costs", 0.0))))
             items.append({"key": name, "group": category, "label": f"{name}  ·  {escort_price:,}g as escort",
-                          "detail": f"{stats['description']} Hull {stats['hull']}; crew {stats['min_crew']:,}–{stats['max_crew']:,}; {stats['guns'] * 2} fitted cannons / {stats['max_cannons']} maximum; cargo {stats['cargo']:.0f}; outfit capacity {capacity:.1f}, with {capacity - standard_space:.1f} free on the standard fit.",
+                          "detail": f"{stats['description']} Hull {stats['hull']}; crew {stats['min_crew']:,}–{stats['max_crew']:,}; {stats['guns'] * 2} fitted cannons / {stats['max_cannons']} maximum; cargo {stats['cargo']:.0f}; outfit capacity {capacity:.1f}, with {capacity - standard_space:.1f} free on the standard fit. Weekly ship running cost: {weekly_cost:+,} gold.",
                           "escort_cost": escort_price, "cost": escort_price})
         return items
 
@@ -417,15 +418,17 @@ class PortMenuMixin:
                 fitted = f" Fitted: {base_stats['guns'] + level}/{max_broadside_guns(ship['type'])} guns per broadside."
             action = "upgrade" if available_count > 0 else "none"
             count_text = f"Installed {level} · {space:.1f} space each · {available_count} more fit" if available_count else f"Installed {level} · {space:.1f} space each · NO ROOM"
+            weekly_cost = float(definition.get("costs", 0.0))
+            cost_detail = f" Weekly cost per fitting: {int(round(weekly_cost)):+,} gold." if weekly_cost else ""
             items.append({"kind": "upgrade", "key": key, "group": definition.get("group", OUTFITTER_CATEGORY_BY_FITTING.get(key, "Other")),
-                          "label": f"{definition['name']}  ·  {cost:,}g", "detail": f"{definition['detail']} {count_text}.{fitted}",
+                          "label": f"{definition['name']}  ·  {cost:,}g", "detail": f"{definition['detail']} {count_text}.{fitted}{cost_detail}",
                           "cost": cost, "level": level, "space": space, "action": action})
         installed_text = ", ".join(f"{name} × {count}" for name, count in loadout.items())
         for cannon_type, cannon in CANNON_TYPES.items():
             source_type = cannon_replacement_type(loadout, cannon_type)
             fitted_count = loadout.get(cannon_type, 0)
             available = source_type is not None
-            cost = max(160, int(cannon["price"]))
+            cost = int(cannon["price"])
             replacement_loadout = dict(loadout)
             delta = 0.0
             if available:
@@ -438,7 +441,10 @@ class PortMenuMixin:
                 available = projected <= capacity + 0.0001
             cannon_space = float(outfit_option("cannon_type", cannon_type).get("space", 0.0))
             label = f"Fit one pair of {cannon_type}  ·  {cost:,}g" if available else f"{cannon_type}  ·  {fitted_count} pairs fitted"
+            cannon_weekly_cost = float(outfit_option("cannon_type", cannon_type).get("costs", 0.0))
             detail = f"{cannon['detail']} Battery: {installed_text or 'No guns fitted'}. Each pair means one port and one starboard gun. Outfit-space change: {delta:+.1f} ({cannon_space:.1f} per pair)."
+            if cannon_weekly_cost:
+                detail += f" Weekly cost per pair: {int(round(cannon_weekly_cost)):+,} gold."
             if source_type:
                 detail += f" Replaces one pair of {source_type}."
             items.append({"kind": "cannon_pair", "group": "Weapons", "cannon_type": cannon_type, "source_type": source_type,
@@ -460,6 +466,9 @@ class PortMenuMixin:
                 action = "none" if installed or not can_fit else "customise"
                 label = f"{title}: {option}  ·  {'INSTALLED' if installed else f'{price:,}g'}"
                 detail = values.get("detail", "A shipwright's custom fitting.")
+                weekly_cost = float(values.get("costs", 0.0))
+                if weekly_cost:
+                    detail += f" Weekly running cost: {int(round(weekly_cost)):+,} gold."
                 if installed:
                     detail = "Currently installed on this vessel. " + detail
                 else:
@@ -782,7 +791,7 @@ class PortMenuMixin:
                 if projected > ship_outfit_capacity(ship["type"]) + 0.0001:
                     skipped += 1
                     continue
-                eligible.append((ship, max(0, int(item["cost"]))))
+                eligible.append((ship, int(item["cost"])))
             elif fitting_kind == "upgrade":
                 key = item["key"]
                 space = outfit_upgrade_space(key)
@@ -860,7 +869,7 @@ class PortMenuMixin:
                 value = int(round(paid_price * float(definition["resale_fraction"])))
             else:
                 continue
-            if paid_price > 0 and value >= 0:
+            if paid_price != 0:
                 plan.append({"record": record, "item": item, "value": value, "paid_price": paid_price})
         return plan
 
@@ -872,7 +881,12 @@ class PortMenuMixin:
         if not plan:
             self.toast_message("Select an installed fitting before selling. Standard equipment cannot be sold.", 3.2)
             return False
-        total_value = 0
+        total_value = sum(int(entry["value"]) for entry in plan)
+        if total_value < 0 and self.gold < abs(total_value):
+            self.toast_message(
+                f"Removing these fittings requires {abs(total_value):,} gold. You have {self.gold:,}.", 3.5
+            )
+            return False
         item = plan[0]["item"]
         item_name = item.get("label", "fitting").split("  ·  ")[0]
         for entry in plan:
@@ -929,7 +943,6 @@ class PortMenuMixin:
                     loadout, ship_type, customisation["cannon_type"], upgrades.get("cannons", 0)
                 )
                 self.port_menu_store_ship_cannon_loadout(record, loadout)
-            total_value += entry["value"]
             self.add_journal(
                 f"Sold one {item_name} fitting from {record['name']} at {self.docked_port} for {entry['value']:,} gold."
             )
@@ -1869,11 +1882,18 @@ class PortMenuMixin:
             fill.width = int(meter.width * ratio)
             pygame.draw.rect(self.screen, (163, 82, 47) if ratio > 0.94 else (93, 119, 73), fill, border_radius=4)
             pygame.draw.rect(self.screen, (141, 105, 69), meter, 1, border_radius=4)
+            weekly_cost = ship_weekly_running_cost(
+                selected_ship["type"], selected_upgrades, selected_customisation, selected_loadout
+            )
             capacity_text = fit_text_surface(self.small_font,
-                f"Outfit space: {used:.1f} / {capacity:.1f}  ·  {max(0.0, capacity - used):.1f} remaining",
+                f"Outfit space: {used:.1f} / {capacity:.1f}  ·  {capacity - used:.1f} remaining",
                 (75, 56, 38), detail_rect.width - 24, 22)
             self.screen.blit(capacity_text, (detail_rect.x + 12, details_y + 15))
-            details_y += 40
+            cost_text = fit_text_surface(self.tiny_font,
+                f"Weekly running costs: {int(round(weekly_cost)):+,} gold",
+                (111, 68, 39) if weekly_cost >= 0 else (59, 111, 67), detail_rect.width - 24, 18)
+            self.screen.blit(cost_text, (detail_rect.x + 12, details_y + 38))
+            details_y += 60
         detail_text = "" if page == "jobs" else selected_item.get("detail", "")
         if detail_text:
             details_y += self.draw_port_menu_text(detail_text, (detail_rect.x + 12, details_y),

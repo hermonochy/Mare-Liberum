@@ -40,16 +40,17 @@ def load_outfit_catalogue(directory=OUTFIT_DATA_DIRECTORY):
         try:
             space = float(record["space"])
             price = int(record["price"])
+            costs = float(record.get("costs", 0.0))
         except (TypeError, ValueError, OverflowError) as error:
-            raise ValueError(f"Outfit {outfit_id!r} has invalid capacity usage or price.") from error
-        if not math.isfinite(space) or space < 0 or price < 0:
-            raise ValueError(f"Outfit {outfit_id!r} has invalid capacity usage or price.")
+            raise ValueError(f"Outfit {outfit_id!r} has invalid numeric attributes.") from error
+        if not math.isfinite(space) or not math.isfinite(costs):
+            raise ValueError(f"Outfit {outfit_id!r} has non-finite numeric attributes.")
         try:
             resale_fraction = float(record["resale_fraction"])
         except (KeyError, TypeError, ValueError, OverflowError) as error:
             raise ValueError(f"Outfit {outfit_id!r} must define a resale fraction.") from error
-        if not math.isfinite(resale_fraction) or not 0.0 <= resale_fraction <= 1.0:
-            raise ValueError(f"Outfit {outfit_id!r} has an invalid resale fraction.")
+        if not math.isfinite(resale_fraction):
+            raise ValueError(f"Outfit {outfit_id!r} has a non-finite resale fraction.")
         if not isinstance(record.get("properties", {}), dict):
             raise ValueError(f"Outfit {outfit_id!r} has invalid fitting properties.")
         install_limit = record.get("install_limit", 1)
@@ -65,8 +66,9 @@ def load_outfit_catalogue(directory=OUTFIT_DATA_DIRECTORY):
             raise ValueError(f"Outfit {outfit_id!r} has an invalid exclusive group.")
         if "capacity_exempt" in record and not isinstance(record["capacity_exempt"], bool):
             raise ValueError(f"Outfit {outfit_id!r} has an invalid capacity-exempt flag.")
-        record["space"] = 0.0 if record.get("capacity_exempt", False) else space
+        record["space"] = space if space < 0.0 else (0.0 if record.get("capacity_exempt", False) else space)
         record["price"] = price
+        record["costs"] = costs
         record["resale_fraction"] = resale_fraction
         record["install_limit"] = None if install_limit is None else int(install_limit)
         outfits[outfit_id] = record
@@ -88,8 +90,6 @@ def load_outfit_catalogue(directory=OUTFIT_DATA_DIRECTORY):
                 price_step = int(record.get("price_step", 0))
             except (TypeError, ValueError, OverflowError) as error:
                 raise ValueError(f"Refit {record['id']!r} has invalid pricing parameters.") from error
-            if base_price < 0 or price_step < 0:
-                raise ValueError(f"Refit {record['id']!r} has negative pricing parameters.")
             record["base_price"] = base_price
             record["price_step"] = price_step
     option_names = {"hull_form": "HULL_FORMS", "hull_finish": "HULL_FINISHES",
@@ -106,6 +106,7 @@ def load_outfit_catalogue(directory=OUTFIT_DATA_DIRECTORY):
                     raise ValueError(f"Duplicate outfit name {record['name']!r} in category {category!r}.")
                 properties = dict(record.get("properties", {}))
                 properties["resale_fraction"] = record["resale_fraction"]
+                properties["costs"] = record["costs"]
                 values[record["name"]] = properties
         data[dictionary_name] = values
     for category, option in data["DEFAULT_SHIP_CUSTOMISATION"].items():

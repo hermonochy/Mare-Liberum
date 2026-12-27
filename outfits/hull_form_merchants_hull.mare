@@ -5,7 +5,8 @@
   "name": "Merchant's Hull",
   "category": "hull_form",
   "group": "Hull Form",
-  "space": 17.0,
+  "space": -5.0,
+  "costs": 0,
   "price": 1850,
   "detail": "A fuller belly carries more cargo and stores, but responds more slowly.",
   "properties": {

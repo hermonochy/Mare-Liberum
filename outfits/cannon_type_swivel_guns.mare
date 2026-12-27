@@ -5,7 +5,8 @@
   "name": "Swivel Guns",
   "category": "cannon_type",
   "group": "Cannon Type",
-  "space": 0.8,
+  "space": 0.2,
+  "costs": 0,
   "price": 1650,
   "detail": "Light swivel guns fire rapidly at close range but have little reach.",
   "properties": {
@@ -14,7 +15,8 @@
     "speed": 520.0,
     "life": 0.88,
     "reload": 0.58,
-    "detail": "Light swivel guns fire rapidly at close range but have little reach."
+    "detail": "Light swivel guns fire rapidly at close range but have little reach.",
+    "accuracy_multiplier": 0.82
   },
   "install_limit": 1,
   "exclusive_group": "cannon_type",

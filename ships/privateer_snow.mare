@@ -4,6 +4,7 @@
   "name": "Privateer Snow",
   "stats": {
     "cost": 4600,
+    "costs": 0,
     "hull": 245,
     "speed": 225,
     "turn": 0.98,

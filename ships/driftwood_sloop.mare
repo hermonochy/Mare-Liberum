@@ -4,6 +4,7 @@
   "name": "Driftwood Sloop",
   "stats": {
     "cost": 260,
+    "costs": 0,
     "hull": 65,
     "speed": 168,
     "turn": 0.82,

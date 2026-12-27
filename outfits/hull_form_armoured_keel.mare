@@ -5,7 +5,8 @@
   "name": "Armoured Keel",
   "category": "hull_form",
   "group": "Hull Form",
-  "space": 18.0,
+  "space": 10.0,
+  "costs": 0,
   "price": 2350,
   "detail": "Extra framing and heavier planking improve durability but add weight.",
   "properties": {

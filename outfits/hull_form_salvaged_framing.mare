@@ -6,6 +6,7 @@
   "category": "hull_form",
   "group": "Hull Form",
   "space": 5,
+  "costs": 0,
   "price": 120,
   "detail": "Mismatched recycled timbers offer a cheap but inferior replacement hull form.",
   "properties": {

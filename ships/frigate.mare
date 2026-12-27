@@ -4,6 +4,7 @@
   "name": "Frigate",
   "stats": {
     "cost": 10200,
+    "costs": 0,
     "hull": 420,
     "speed": 176.0,
     "turn": 0.76,

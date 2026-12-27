@@ -4,6 +4,7 @@
   "name": "Reef Skimmer",
   "stats": {
     "cost": 2800,
+    "costs": 0,
     "hull": 80,
     "speed": 285,
     "turn": 1.72,

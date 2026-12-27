@@ -5,7 +5,8 @@
   "name": "Salvaged Guns",
   "category": "cannon_type",
   "group": "Cannon Type",
-  "space": 1,
+  "space": 1.0,
+  "costs": 0,
   "price": 180,
   "detail": "An assortment of inexpensive guns with short reach and slow reload.",
   "properties": {
@@ -14,7 +15,8 @@
     "speed": 420,
     "life": 1.05,
     "reload": 1.25,
-    "detail": "An assortment of inexpensive guns with short reach and slow reload."
+    "detail": "An assortment of inexpensive guns with short reach and slow reload.",
+    "accuracy_multiplier": 0.82
   },
   "install_limit": 1,
   "exclusive_group": "cannon_type",

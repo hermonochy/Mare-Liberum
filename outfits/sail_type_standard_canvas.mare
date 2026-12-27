@@ -6,6 +6,7 @@
   "category": "sail_type",
   "group": "Sail Type",
   "space": 0.0,
+  "costs": 0,
   "price": 0,
   "detail": "Reliable everyday canvas with balanced speed and handling.",
   "properties": {

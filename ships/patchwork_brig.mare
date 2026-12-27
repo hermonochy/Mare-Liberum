@@ -4,6 +4,7 @@
   "name": "Patchwork Brig",
   "stats": {
     "cost": 1900,
+    "costs": 0,
     "hull": 155,
     "speed": 145,
     "turn": 0.59,

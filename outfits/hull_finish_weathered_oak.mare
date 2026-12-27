@@ -6,6 +6,7 @@
   "category": "hull_finish",
   "group": "Hull Finish",
   "space": 0.0,
+  "costs": 0,
   "price": 350,
   "detail": "Weathered Oak gives your vessel a distinctive hull finish.",
   "properties": {
@@ -24,5 +25,5 @@
   "install_limit": 1,
   "exclusive_group": "hull_finish",
   "capacity_exempt": false,
-  "resale_fraction": 0.5
+  "resale_fraction": 0.0
 }

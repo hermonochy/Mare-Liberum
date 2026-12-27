@@ -4,6 +4,7 @@
   "name": "Launch",
   "stats": {
     "cost": 390,
+    "costs": 0,
     "hull": 70,
     "speed": 200.0,
     "turn": 1.34,

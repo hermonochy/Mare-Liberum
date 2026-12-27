@@ -4,6 +4,7 @@
   "name": "Barque",
   "stats": {
     "cost": 6300,
+    "costs": 0,
     "hull": 310,
     "speed": 171.0,
     "turn": 0.72,

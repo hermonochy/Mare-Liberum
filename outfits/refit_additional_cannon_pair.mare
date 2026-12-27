@@ -5,7 +5,8 @@
   "name": "Additional Cannon Pair",
   "upgrade_key": "cannons",
   "group": "Weapons",
-  "space": 9.5,
+  "space": 2.5,
+  "costs": 0,
   "base_price": 430,
   "price_step": 260,
   "detail": "Installs one additional gun on each broadside, with a corresponding increase in ammunition and gun-crew requirements.",
@@ -15,5 +16,5 @@
   "install_limit": 99,
   "exclusive_group": null,
   "capacity_exempt": false,
-  "resale_fraction": 0.5
+  "resale_fraction": 0.0
 }

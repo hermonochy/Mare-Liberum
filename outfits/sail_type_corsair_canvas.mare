@@ -6,6 +6,7 @@
   "category": "sail_type",
   "group": "Sail Type",
   "space": 0,
+  "costs": 0,
   "price": 1800,
   "detail": "A responsive sail plan for close manoeuvring, at the expense of peak speed.",
   "properties": {

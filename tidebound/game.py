@@ -219,6 +219,8 @@ class Game(
             self.autopilot_last_port_click = None
             self.toast = STARTING_TOAST
             self.toast_time = 6.0
+            self.message_log = [STARTING_TOAST] if STARTING_TOAST else []
+            self.message_log_scroll = 0
             self.show_help = True
             self.journal_open = False
             self.treasure_chart_open = False
@@ -252,6 +254,7 @@ class Game(
             self.player_crew_morale = 65.0
             self.player_crew_loyalty = 65.0
             self.crew_wage_debt = 0
+            self.outfit_cost_debt = 0
             self.player_salaries = {}
             self.player_salary_debt = {}
             self.last_salary_month = self.salary_month_index(self.world_time)

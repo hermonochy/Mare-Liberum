@@ -6,6 +6,7 @@
   "upgrade_key": "hull",
   "group": "Hull",
   "space": 9.0,
+  "costs": 0,
   "base_price": 360,
   "price_step": 210,
   "detail": "Adds 25 points to maximum hull strength. Further reinforcement remains possible, but each section takes structural room and adds weight.",

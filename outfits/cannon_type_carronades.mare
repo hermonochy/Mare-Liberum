@@ -5,7 +5,8 @@
   "name": "Carronades",
   "category": "cannon_type",
   "group": "Cannon Type",
-  "space": 2.0,
+  "space": 1.0,
+  "costs": 0,
   "price": 2550,
   "detail": "Short-barrelled carronades devastate targets at close range and reload quickly.",
   "properties": {
@@ -14,7 +15,8 @@
     "speed": 390.0,
     "life": 0.95,
     "reload": 0.9,
-    "detail": "Short-barrelled carronades devastate targets at close range and reload quickly."
+    "detail": "Short-barrelled carronades devastate targets at close range and reload quickly.",
+    "accuracy_multiplier": 0.82
   },
   "install_limit": 1,
   "exclusive_group": "cannon_type",

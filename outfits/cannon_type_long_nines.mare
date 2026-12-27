@@ -5,7 +5,8 @@
   "name": "Long Nines",
   "category": "cannon_type",
   "group": "Cannon Type",
-  "space": 1.4,
+  "space": 0.5,
+  "costs": 0,
   "price": 2350,
   "detail": "Long-barrelled guns carry farther and strike at range, but reload more slowly.",
   "properties": {
@@ -14,7 +15,8 @@
     "speed": 610.0,
     "life": 1.82,
     "reload": 1.13,
-    "detail": "Long-barrelled guns carry farther and strike at range, but reload more slowly."
+    "detail": "Long-barrelled guns carry farther and strike at range, but reload more slowly.",
+    "accuracy_multiplier": 0.82
   },
   "install_limit": 1,
   "exclusive_group": "cannon_type",

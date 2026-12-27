@@ -4,6 +4,7 @@
   "name": "Dispatch Schooner",
   "stats": {
     "cost": 4200,
+    "costs": 0,
     "hull": 115,
     "speed": 292,
     "turn": 1.28,

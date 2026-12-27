@@ -4,6 +4,7 @@
   "name": "Razee",
   "stats": {
     "cost": 20250,
+    "costs": 0,
     "hull": 780,
     "speed": 163.0,
     "turn": 0.63,

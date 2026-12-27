@@ -6,6 +6,7 @@
   "category": "cannon_mount",
   "group": "Cannon Mounting",
   "space": 0.0,
+  "costs": 0,
   "price": 0,
   "detail": "Traditional port and starboard batteries. Hold A and D to fire.",
   "properties": {

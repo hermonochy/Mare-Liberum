@@ -4,6 +4,7 @@
   "name": "Cutter",
   "stats": {
     "cost": 1425,
+    "costs": 0,
     "hull": 92,
     "speed": 250.0,
     "turn": 1.5,

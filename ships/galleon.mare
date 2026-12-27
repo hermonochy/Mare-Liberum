@@ -4,6 +4,7 @@
   "name": "Galleon",
   "stats": {
     "cost": 13950,
+    "costs": 0,
     "hull": 700,
     "speed": 125.0,
     "turn": 0.47,

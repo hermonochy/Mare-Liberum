@@ -4,6 +4,7 @@
   "name": "Corsair",
   "stats": {
     "cost": 3900,
+    "costs": 0,
     "hull": 160,
     "speed": 278,
     "turn": 1.18,

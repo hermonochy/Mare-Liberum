@@ -99,8 +99,32 @@ class RenderingMixin:
         return None
 
     def toast_message(self, message, duration=3.0):
-        self.toast = message
+        text = str(message).strip()
+        if not text:
+            return
+        history = getattr(self, "message_log", None)
+        if history is None:
+            history = []
+            self.message_log = history
+        history.append(text)
+        if len(history) > 250:
+            del history[:-250]
+        self.message_log_scroll = 0
+        self.toast = text
         self.toast_time = duration
+
+    def message_log_rect(self):
+        width, height = self.screen.get_size()
+        log_height = min(340, max(120, height - 100))
+        log_width = max(1, min(480, width - 36))
+        return pygame.Rect(18, max(8, height - log_height - 22), log_width, log_height)
+
+    def scroll_message_log(self, amount):
+        box = self.message_log_rect()
+        lines = self.message_log_lines(max(1, box.width - 4))
+        visible = max(1, (box.height - 4) // max(15, self.tiny_font.get_linesize()))
+        self.message_log_scroll = max(0, min(max(0, len(lines) - visible),
+                                             int(getattr(self, "message_log_scroll", 0)) + int(amount)))
 
     def draw_disabled_ship_indicator(self, x, y):
         sx, sy = self.world_to_screen(x, y)
@@ -941,6 +965,7 @@ class RenderingMixin:
             self.draw_port(port)
         self.draw_mission_waypoint()
         self.draw_vessel_wakes()
+        self.draw_floating_debris()
         for escort in self.fleet:
             if getattr(escort, "parked_port", ""):
                 continue
@@ -1032,7 +1057,6 @@ class RenderingMixin:
                            cannon_loadout=self.cannon_loadout, cannon_upgrade=self.upgrades.get("cannons", 0))
             if self.ship_is_disabled(self):
                 self.draw_disabled_ship_indicator(self.ship_x, self.ship_y)
-        self.draw_floating_debris()
         self.draw_cannon_smoke()
         self.draw_cannonballs()
         self.draw_cannon_impacts()
@@ -1090,7 +1114,7 @@ class RenderingMixin:
 
     def draw_hud(self):
         width, height = self.screen.get_size()
-        panel = pygame.Rect(18, 16, 480, 300)
+        panel = pygame.Rect(18, 50, 480, 300)
         pygame.draw.rect(self.screen, (38, 25, 19), panel.inflate(6, 6), border_radius=7)
         pygame.draw.rect(self.screen, (120, 77, 43), panel, border_radius=6)
         pygame.draw.rect(self.screen, (221, 185, 122), panel.inflate(-6, -6), 2, border_radius=5)
@@ -1164,8 +1188,8 @@ class RenderingMixin:
             helm_text = fit_text_surface(self.tiny_font, f"FIRST MATE AT HELM: {destination}  ·  Arrow key to override", (255, 218, 145), info.width - 24, 19)
             self.screen.blit(helm_text, (info.x + 12, info.y + 151))
         date_label = format_voyage_datetime(self.world_time)
-        date_text = fit_text_surface(self.tiny_font, date_label, (255, 236, 193), 220, 18)
-        date_box = pygame.Rect(18, height - 31, 230, 23)
+        date_text = fit_text_surface(self.tiny_font, date_label, (255, 236, 193), 300, 20)
+        date_box = pygame.Rect(18, 14, 300, 26)
         pygame.draw.rect(self.screen, (31, 22, 17), date_box, border_radius=3)
         pygame.draw.rect(self.screen, (120, 87, 54), date_box, 1, border_radius=3)
         self.screen.blit(date_text, date_text.get_rect(center=date_box.center))
@@ -1762,15 +1786,52 @@ class RenderingMixin:
                 self.screen.blit(rendered, (x, box.y + 49 + row_index * row_height))
         self.screen.set_clip(previous_clip)
 
-    def draw_toast(self):
-        if self.toast_time <= 0:
+    def message_log_lines(self, width):
+        font = self.tiny_font
+        lines = []
+        indent = "    "
+        for message in getattr(self, "message_log", []):
+            words = str(message).split()
+            if not words:
+                lines.append("")
+                continue
+            current = ""
+            first_line = True
+            for word in words:
+                prefix = "" if first_line else indent
+                candidate = word if not current else current + " " + word
+                if current and font.size(prefix + candidate)[0] > width:
+                    lines.append(("" if first_line else indent) + current)
+                    first_line = False
+                    current = word
+                else:
+                    current = candidate
+            if current:
+                lines.append(("" if first_line else indent) + current)
+        return lines
+
+    def draw_message_log(self):
+        history = getattr(self, "message_log", [])
+        if not history:
             return
-        width = self.screen.get_width()
-        text = fit_text_surface(self.small_font, self.toast, (252, 235, 200), width - 52, 38)
-        box = text.get_rect(center=(width // 2, 25)).inflate(24, 12)
-        pygame.draw.rect(self.screen, (42, 27, 20), box, border_radius=6)
-        pygame.draw.rect(self.screen, (157, 116, 71), box, 2, border_radius=6)
-        self.screen.blit(text, text.get_rect(center=box.center))
+        box = self.message_log_rect()
+        if box.width < 100 or box.height < 60:
+            return
+        line_height = max(15, self.tiny_font.get_linesize())
+        content = box.inflate(-4, -4)
+        lines = self.message_log_lines(content.width)
+        visible = max(1, content.height // line_height)
+        scroll = max(0, min(len(lines) - visible, int(getattr(self, "message_log_scroll", 0))))
+        end = max(0, len(lines) - scroll)
+        start = max(0, end - visible)
+        previous_clip = self.screen.get_clip()
+        self.screen.set_clip(content)
+        y = content.y
+        for line in lines[start:end]:
+            rendered = self.tiny_font.render(line, True, (246, 232, 205))
+            self.screen.blit(rendered, (content.x, y))
+            y += line_height
+        self.screen.set_clip(previous_clip)
 
     def dialogue_parchment_surface(self, size):
         cached = getattr(self, "_dialogue_parchment_cache", None)
@@ -2531,7 +2592,7 @@ class RenderingMixin:
             self.draw_port_menu()
             if self.conversation:
                 self.draw_conversation()
-            self.draw_toast()
+            self.draw_message_log()
             pygame.display.flip()
             return
         if self.menu_mode == "game_over":
@@ -2550,7 +2611,7 @@ class RenderingMixin:
             return
         if self.show_help and not self.conversation and not self.journal_open:
             self.draw_help()
-        self.draw_toast()
+        self.draw_message_log()
         if self.conversation:
             self.draw_conversation()
         if self.journal_open:

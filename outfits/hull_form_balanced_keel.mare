@@ -6,6 +6,7 @@
   "category": "hull_form",
   "group": "Hull Form",
   "space": 0.0,
+  "costs": 0,
   "price": 0,
   "detail": "A dependable all-round hull with no penalty to handling or carrying capacity.",
   "properties": {

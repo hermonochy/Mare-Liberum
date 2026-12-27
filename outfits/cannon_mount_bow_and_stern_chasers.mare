@@ -5,13 +5,14 @@
   "name": "Bow & Stern Chasers",
   "category": "cannon_mount",
   "group": "Cannon Mounting",
-  "space": 7.0,
+  "space": 0.0,
+  "costs": 0,
   "price": 1950,
-  "detail": "One gun is reassigned to each end of the ship. Fire forward with W and aft with S.",
+  "detail": "Adds a bow and stern chaser while retaining port and starboard broadside batteries. Hold W and S for chasers; hold A and D for broadsides.",
   "properties": {
     "price": 1950,
-    "mode": "chasers",
-    "detail": "One gun is reassigned to each end of the ship. Fire forward with W and aft with S.",
+    "mode": "combined",
+    "detail": "Adds a bow and stern chaser while retaining port and starboard broadside batteries. Hold W and S for chasers; hold A and D for broadsides.",
     "reload_time_multiplier": 0.42,
     "minimum_ship_cannons": 8,
     "minimum_reload_time": 0.65

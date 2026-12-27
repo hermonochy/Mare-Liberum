@@ -7,7 +7,8 @@ import pygame
 from .config import *
 from .ships import (generate_ship_name, max_broadside_guns, ship_crew_limits,
                     normalise_ship_crew, ship_rower_count, ship_outfit_capacity,
-                    ship_outfit_usage, ship_outfit_space_remaining, ship_outfit_max_additional_upgrade_count)
+                    ship_outfit_usage, ship_outfit_space_remaining, ship_outfit_max_additional_upgrade_count,
+                    ship_weekly_running_cost)
 from .ship_fittings import (
     CANNON_MOUNTS, CANNON_TYPES, CUSTOMISATION_CATEGORIES, DEFAULT_SHIP_CUSTOMISATION,
     FLAG_DESIGNS, HULL_FINISHES, HULL_FORMS, OUTFIT_UPGRADES, SAIL_DESIGNS, SAIL_TYPES, VISUAL_UPGRADES,
@@ -41,4 +42,4 @@ def format_gold(value):
         amount = int(round(float(value)))
     except (TypeError, ValueError, OverflowError):
         amount = 0
-    return f"{max(0, amount):,}"
+    return f"{amount:,}"

@@ -4,6 +4,7 @@
   "name": "Ship of the Line",
   "stats": {
     "cost": 27000,
+    "costs": 0,
     "hull": 1120,
     "speed": 112.0,
     "turn": 0.36,

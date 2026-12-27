@@ -5,7 +5,8 @@
   "name": "Standard Culverins",
   "category": "cannon_type",
   "group": "Cannon Type",
-  "space": 0.0,
+  "space": 0.5,
+  "costs": 0,
   "price": 0,
   "detail": "Balanced range, impact and reload time.",
   "properties": {
@@ -14,7 +15,8 @@
     "speed": 480.0,
     "life": 1.45,
     "reload": 1.0,
-    "detail": "Balanced range, impact and reload time."
+    "detail": "Balanced range, impact and reload time.",
+    "accuracy_multiplier": 0.82
   },
   "install_limit": 1,
   "exclusive_group": "cannon_type",

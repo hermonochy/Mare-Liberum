@@ -6,6 +6,7 @@
   "category": "visual_upgrade",
   "group": "Visual Upgrade",
   "space": 1.0,
+  "costs": 0,
   "price": 1250,
   "detail": "A carved bow figurehead with gilded highlights.",
   "properties": {

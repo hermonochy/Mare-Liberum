@@ -4,6 +4,7 @@
   "name": "Arsenal Ship",
   "stats": {
     "cost": 13800,
+    "costs": 0,
     "hull": 390,
     "speed": 138.0,
     "turn": 0.52,

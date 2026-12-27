@@ -5,7 +5,8 @@
   "name": "Pursuit Guns",
   "category": "cannon_type",
   "group": "Cannon Type",
-  "space": 3,
+  "space": 1.2,
+  "costs": 0,
   "price": 3100,
   "detail": "Light long-barrelled pieces trade impact for rapid ranged fire.",
   "properties": {
@@ -14,7 +15,8 @@
     "speed": 570,
     "life": 1.65,
     "reload": 0.92,
-    "detail": "Light long-barrelled pieces trade impact for rapid ranged fire."
+    "detail": "Light long-barrelled pieces trade impact for rapid ranged fire.",
+    "accuracy_multiplier": 0.82
   },
   "install_limit": 1,
   "exclusive_group": "cannon_type",

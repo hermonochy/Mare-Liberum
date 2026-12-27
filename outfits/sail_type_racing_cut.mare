@@ -6,6 +6,7 @@
   "category": "sail_type",
   "group": "Sail Type",
   "space": 0.0,
+  "costs": 0,
   "price": 2450,
   "detail": "A lighter racing cut improves top speed and response, but is expensive to maintain.",
   "properties": {

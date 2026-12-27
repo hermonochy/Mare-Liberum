@@ -4,6 +4,7 @@
   "name": "Sloop",
   "stats": {
     "cost": 540,
+    "costs": 0,
     "hull": 100,
     "speed": 205.0,
     "turn": 1.0,

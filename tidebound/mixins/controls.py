@@ -3,7 +3,7 @@ from ..common import *
 
 class ControlsMixin:
     def simulation_speed_buttons(self):
-        panel = pygame.Rect(18, 16, 480, 300)
+        panel = pygame.Rect(18, 50, 480, 300)
         multipliers = (1, 2, 4, 8, 16)
         button_width = 57
         button_gap = 8
@@ -391,7 +391,12 @@ class ControlsMixin:
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1 and self.market_open:
             self.handle_trade_market_click(event.pos)
         elif event.type == pygame.KEYDOWN:
-            self.handle_keydown(event)
+            if event.key == pygame.K_PAGEUP:
+                self.scroll_message_log(5)
+            elif event.key == pygame.K_PAGEDOWN:
+                self.scroll_message_log(-5)
+            else:
+                self.handle_keydown(event)
         elif event.type == pygame.KEYUP:
             if event.key == pygame.K_a:
                 self.set_cannon_held(-1, False)
@@ -434,6 +439,9 @@ class ControlsMixin:
                 self.camera_follow = False
                 self.camera_drag_last = event.pos
         elif event.type == pygame.MOUSEWHEEL and not self.menu_mode and not self.save_dialog_open and not self.conversation and not self.journal_open and not self.treasure_chart_open and not self.shipyard_open and not self.job_board_open and not self.world_map_open and not self.market_open:
+            if self.message_log_rect().collidepoint(pygame.mouse.get_pos()):
+                self.scroll_message_log(-event.y * 3)
+                return
             anchor = getattr(event, "mouse_pos", None)
             if anchor is None and hasattr(event, "mouse_x") and hasattr(event, "mouse_y"):
                 anchor = (event.mouse_x, event.mouse_y)

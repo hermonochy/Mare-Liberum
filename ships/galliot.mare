@@ -4,6 +4,7 @@
   "name": "Galliot",
   "stats": {
     "cost": 2100,
+    "costs": 0,
     "hull": 105,
     "speed": 230,
     "turn": 1.55,

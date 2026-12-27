@@ -55,7 +55,7 @@ class ShipyardFleetMixin:
         if source_type is None:
             self.toast_message(f"The {ship_record['name']} already carries as many {cannon_type} as its battery can hold.", 3.0)
             return
-        cost = max(0, int(cost))
+        cost = int(cost)
         if self.gold < cost:
             self.toast_message(f"One pair of {cannon_type} costs {format_gold(cost)} gold. You have {format_gold(self.gold)}.", 3.3)
             return
@@ -170,9 +170,10 @@ class ShipyardFleetMixin:
                 cost = max(240, int(stats["cost"] * 0.62))
                 outfit_capacity = float(stats["outfit_capacity"])
                 standard_space = float(stats["standard_outfit_space"])
+                weekly_cost = int(round(float(stats.get("costs", 0.0))))
                 items.append({
                     "label": f"Buy a {ship_name} escort  —  {cost:,} gold",
-                    "detail": f"{stats['description']} Hull {stats['hull']}, crew {stats['min_crew']:,}–{stats['max_crew']:,}, {stats['guns'] * 2} fitted cannons / {stats['max_cannons']} maximum, top way {int(stats['speed'])} kn. Outfit capacity: {outfit_capacity:.1f}; standard fit uses {standard_space:.1f}, leaving {outfit_capacity - standard_space:.1f} for refits.",
+                    "detail": f"{stats['description']} Hull {stats['hull']}, crew {stats['min_crew']:,}–{stats['max_crew']:,}, {stats['guns'] * 2} fitted cannons / {stats['max_cannons']} maximum, top way {int(stats['speed'])} kn. Outfit capacity: {outfit_capacity:.1f}; standard fit uses {standard_space:.1f}, leaving {outfit_capacity - standard_space:.1f} for refits. Weekly ship running cost: {weekly_cost:+,} gold.",
                     "action": "hire", "key": ship_name, "cost": cost,
                 })
         elif self.shipyard_tab == 1:
