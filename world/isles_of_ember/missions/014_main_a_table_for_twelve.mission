@@ -1,7 +1,7 @@
 mission "A Table for Twelve"
     category "main"
     name "A Table for Twelve"
-    description "Accompany Maelin Vey to Glasshaven as part of the investigation."
+    description "Attend the settlement conference at Bram’s workshop."
     source "Dawn's Lantern"
     destination "Glasshaven"
     reward 1170

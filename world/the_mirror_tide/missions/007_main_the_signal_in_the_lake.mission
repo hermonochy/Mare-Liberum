@@ -1,7 +1,7 @@
 mission "The Signal in the Lake"
     category "main"
     name "The Signal in the Lake"
-    description "Accompany Eno to Hollow Star as part of the investigation."
+    description "Reproduce the greeting signal at Hollow Star."
     source "Sunken Choir"
     destination "Hollow Star"
     reward 785

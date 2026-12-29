@@ -1,6 +1,6 @@
 mission "A Free Caribbean"
     name "A Free Caribbean"
-    description "Sail to Tortuga and help the free captains agree on a new code for the islands."
+    description "Carry the Free Captains’ charter from Tortuga to Port Royal for ratification."
     source "Tortuga"
     destination "Port Royal"
     reward 1500
@@ -42,6 +42,8 @@ mission "A Free Caribbean"
             `The people of Port Royal gather along the quay as you bring the charter ashore. Nell reads it aloud, and the crowd grows quiet at the promise that no crew will be sold and no ship forced to serve a tyrant.`
             `One by one, captains press their marks into the wax. Even the old harbourmaster signs, then pretends he has something in his eye.`
     on complete
+        modify_entity port "Port Royal" faction "Independent"
+        modify_entity port "Port Royal" description "The captains have signed Bonny’s charter. The harbour council governs locally while crews retain their own colours."
         conversation
             `Bonny arrives a day later aboard her battered sloop. She stands at the end of the pier and looks out over the harbour, where the flags of a dozen crews now fly side by side.`
             `"Vane may still be out there somewhere," she says. "There will always be another storm, another governor, another man who thinks the sea belongs to him. But today, these islands have chosen their own course."`

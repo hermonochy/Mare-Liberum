@@ -1,7 +1,7 @@
 mission "The Engineer Who Lied"
     category "main"
     name "The Engineer Who Lied"
-    description "Accompany Bram to Lanternfall as part of the investigation."
+    description "Confront Sorn about the falsified gauge at Lanternfall."
     source "The Sable Steps"
     destination "Lanternfall"
     reward 730

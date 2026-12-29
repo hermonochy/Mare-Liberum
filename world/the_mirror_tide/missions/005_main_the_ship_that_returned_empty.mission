@@ -1,7 +1,7 @@
 mission "The Ship That Returned Empty"
     category "main"
     name "The Ship That Returned Empty"
-    description "Accompany Mira to Greywater as part of the investigation."
+    description "Search the returned cutter at Greywater."
     source "Veyr's Crossing"
     destination "Greywater"
     reward 675

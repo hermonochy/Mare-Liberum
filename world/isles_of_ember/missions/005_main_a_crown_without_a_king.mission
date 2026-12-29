@@ -1,7 +1,7 @@
 mission "A Crown Without a King"
     category "main"
     name "A Crown Without a King"
-    description "Accompany Maelin Vey to The Sable Steps as part of the investigation."
+    description "Present the evidence to Regent Vale at the Sable Steps."
     source "Starfall Abbey"
     destination "The Sable Steps"
     reward 675

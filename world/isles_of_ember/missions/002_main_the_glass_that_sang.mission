@@ -1,7 +1,7 @@
 mission "The Glass That Sang"
     category "main"
     name "The Glass That Sang"
-    description "Accompany Maelin Vey to Glasshaven as part of the investigation."
+    description "Take the cracked warning lens to Bram at Glasshaven."
     source "Cinderwatch"
     destination "Glasshaven"
     reward 510

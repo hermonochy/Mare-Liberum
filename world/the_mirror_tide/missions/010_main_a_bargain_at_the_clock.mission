@@ -1,7 +1,7 @@
 mission "A Bargain at the Clock"
     category "main"
     name "A Bargain at the Clock"
-    description "Accompany Seris Anwen to Asterport as part of the investigation."
+    description "Negotiate relief supplies with the Concord council."
     source "Serein"
     destination "Asterport"
     reward 950
@@ -14,9 +14,11 @@ mission "A Bargain at the Clock"
             choice
                 `"I will ask the council to publish the Iri designs only with their permission."`
                     set mirror_consent true
+                    set_variable world mirror_consent true
                     accept
                 `"I will concentrate on obtaining the supplies first."`
                     set mirror_consent false
+                    set_variable world mirror_consent false
                     accept
                 `"I need to make preparations."`
                     defer

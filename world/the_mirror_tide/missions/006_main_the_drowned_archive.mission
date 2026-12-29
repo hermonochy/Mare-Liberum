@@ -1,7 +1,7 @@
 mission "The Drowned Archive"
     category "main"
     name "The Drowned Archive"
-    description "Accompany Mira to Sunken Choir as part of the investigation."
+    description "Find an interpreter in the old archive at Sunken Choir."
     source "Greywater"
     destination "Sunken Choir"
     reward 730

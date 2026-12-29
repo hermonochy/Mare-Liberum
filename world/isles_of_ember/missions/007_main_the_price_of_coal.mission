@@ -1,7 +1,7 @@
 mission "The Price of Coal"
     category "main"
     name "The Price of Coal"
-    description "Accompany Maelin Vey to Blackwake as part of the investigation."
+    description "Ask Tess at Blackwake for relief ships and confront the Compact."
     source "Lanternfall"
     destination "Blackwake"
     reward 785
@@ -20,6 +20,7 @@ mission "The Price of Coal"
         conversation
             `Blackwake's broker, Tess, reads the confession over a bowl of fish stew. She calls in three captains and asks whether they knew what the payments were for. Two deny it. The third, Captain Rusk, overturns the table and leaves. Tess opens her warehouse to the relief crews. "I sell coal. I do not sell funerals."`
     on complete
+        modify_entity port "Blackwake" description "Tess has opened the coal warehouses to relief crews. Rusk and his raiders have broken with the Compact."
         set ember_revised_07 true
         conversation
             `Rusk has taken two armed vessels and the Compact's western station charts. Tess sends word to her captains not to follow him. She asks you to warn Embercross, where the largest evacuation fleet can assemble. Maelin takes a second bowl of stew for the road. "Best meeting we've had all week. Apart from the table."`

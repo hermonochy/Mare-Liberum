@@ -1,7 +1,7 @@
 mission "The Meridian Agreement"
     category "main"
     name "The Meridian Agreement"
-    description "Accompany Seris Anwen to Pearlward as part of the investigation."
+    description "Witness the joint pilotage agreement at Pearlward."
     source "Reedhaven"
     destination "Pearlward"
     reward 1115
@@ -20,11 +20,23 @@ mission "The Meridian Agreement"
         conversation
             `The harbour clock strikes noon as the Iri delegation steps ashore. The Court and Concord agree to keep the passage open under joint pilotage. The Iri retain their machinery and decide which designs to share. The Tidebound League offers salvage and transport services under the same rules.`
     on complete
+        add_port_service "Reedhaven" trade
+        add_port_service "Reedhaven" repairs
+        add_port_service "Reedhaven" diplomacy
+        modify_entity port "Pearlward" description "The harbour clock overlooks the quay where the Court, Concord and Iri signed their joint pilotage agreement."
         set mirror_revised_13 true
         conversation
             branch consent
                 expression flag('mirror_consent')
-            `Kesh asks the council to put its promise concerning the designs in writing. Seris helps draft the clause.`
+            branch consent_kept
+                expression flag('mirror_consent')
+            `Kesh asks you to witness the clause protecting Iri designs. "You brought the timber first. Now help us keep our word."`
+            goto consent_end
+            label consent_kept
+                `Kesh sets a copy of the council's earlier promise beside the agreement. "You asked them to write this before we knew whether our homes would survive. I remember."`
+                adjust_relation "Iri" 5
+            label consent_end
+                `Seris signs as witness. The Iri retain the right to decide what knowledge they share.`
             goto consent_end
             label consent
                 `Kesh recalls your insistence on permission before publication. The council incorporates that principle into the agreement.`

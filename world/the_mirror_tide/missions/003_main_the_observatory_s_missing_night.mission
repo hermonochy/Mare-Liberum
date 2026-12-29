@@ -1,7 +1,7 @@
 mission "The Observatory's Missing Night"
     category "main"
     name "The Observatory's Missing Night"
-    description "Accompany Seris Anwen to Last Meridian as part of the investigation."
+    description "Investigate the missing survey records at Last Meridian."
     source "Nacre"
     destination "Last Meridian"
     reward 565

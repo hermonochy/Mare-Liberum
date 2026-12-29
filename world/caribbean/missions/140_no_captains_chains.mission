@@ -7,7 +7,7 @@ mission "No Captain's Chains"
     reward 1420
     objective kills 2
     battlefield "Gallows Tide" 1500 830
-    enemy_faction "Merchant League"
+    enemy_faction "Meridian Company"
     enemy "The Contract Hulk"
     enemy "The Guard Sloop"
     speaker offer "Doctor Inez Salvatierra"

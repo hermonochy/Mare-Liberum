@@ -1,7 +1,7 @@
 mission "The Mountain's Plumbing"
     category "main"
     name "The Mountain's Plumbing"
-    description "Accompany Bram to Starfall Abbey as part of the investigation."
+    description "Consult the ancient pressure-shaft records at Starfall Abbey."
     source "Hearthmere"
     destination "Starfall Abbey"
     reward 620

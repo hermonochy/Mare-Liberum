@@ -1,7 +1,7 @@
 mission "A Chart in Mother of Pearl"
     category "main"
     name "A Chart in Mother of Pearl"
-    description "Accompany Sella to Nacre as part of the investigation."
+    description "Identify the ceramic navigation mark at Nacre."
     source "The Drowned Bell"
     destination "Nacre"
     reward 510

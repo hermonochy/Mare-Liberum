@@ -1,7 +1,7 @@
 mission "The Tide Arrived Early"
     category "main"
     name "The Tide Arrived Early"
-    description "Accompany Seris Anwen to The Drowned Bell as part of the investigation."
+    description "Compare the abnormal tide with Sella’s observations."
     source "Pearlward"
     destination "The Drowned Bell"
     reward 455
@@ -20,6 +20,7 @@ mission "The Tide Arrived Early"
         conversation
             `At the Drowned Bell, keeper Sella lowers a weighted line from the tower steps. The line pulls sideways against the current. She retrieves it and shows you a piece of blue ceramic caught on the weight. It is stamped with a navigational symbol neither of you recognises.`
     on complete
+        modify_entity port "The Drowned Bell" description "An abnormal current pulls against the harbour steps. Sella records the rising tide from the bell tower."
         set mirror_revised_01 true
         conversation
             `Sella compares the measurements with her own. The current is drawing water through a passage absent from every chart. She gives you the ceramic fragment and asks you to visit Nacre, where the shell engravers preserve older maps. Seris sends word that she will meet you there.`

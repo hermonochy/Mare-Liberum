@@ -18,14 +18,14 @@ mission "A Sea Without Masters"
             choice
                 `"You have my attention. What needs doing first?"`
                     goto accept_job
-                `"Who stands to gain if the truth stays buried?"`
+                `"What becomes of the Company crews and rescue stations?"`
                     goto more_details
                 `"I have no wish to become a pawn in someone else's quarrel."`
                     goto decline_job
             label more_details
                 `Commodore Anne Bonny leans closer. "We will not tear down every Company light or send every pilot home. Those things saved lives. We will end the monopoly and place the services under a league the ports can inspect, amend, and leave. Carry the articles to Port Royal. Let the people who live with the rules sign them."`
                 choice
-                    `"All right. I will follow the evidence."`
+                    `"I will carry the articles to Port Royal."`
                         goto accept_job
                     `"My answer has not changed. I will not sail."`
                         goto decline_job
@@ -41,6 +41,10 @@ mission "A Sea Without Masters"
         conversation
             `The free captains and island councils sign the new articles. Ashcombe's emergency command is dissolved and the Company loses its monopoly over the ports. Its pilots, repair yards, convoy crews, and rescue stations may continue under voluntary contracts, published tariffs, local oversight, and independent audits. Company sailors are offered fair terms to remain, or safe passage home.`
     on complete
+        modify_entity port "Port Royal" faction "Independent"
+        modify_entity port "Port Royal" description "The harbour council governs under the voluntary maritime articles. Pilots and rescue crews remain in service under local contracts."
+        modify_entity port "Havana" faction "Independent"
+        modify_entity port "Havana" description "The harbour has adopted the voluntary articles. Former Company crews maintain its yards and convoy services."
         conversation
-            `The sea remains wide and dangerous. The islands have not chosen isolation: they have chosen to share what they need without surrendering the right to question it. Your chart now shows thirty-three harbours across six island regions open to exploration.`
+            `The sea remains wide and dangerous. The islands have not chosen isolation: they have chosen to share what they need without surrendering the right to question it. At Port Royal, the Company colours come down and the harbour council raises its own flag.`
         log "Completed A Sea Without Masters. Received 2200 gold. Ashcombe's emergency command has ended; the islands retain shared convoy and rescue services under voluntary contracts, public accounts, and local oversight."

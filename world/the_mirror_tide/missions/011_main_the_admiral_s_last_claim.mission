@@ -1,7 +1,7 @@
 mission "The Admiral's Last Claim"
     category "main"
     name "The Admiral's Last Claim"
-    description "Accompany Mira to Morrowglass as part of the investigation."
+    description "Secure the relief convoy against Ors’s embargo."
     source "Asterport"
     destination "Morrowglass"
     reward 1005
@@ -20,6 +20,8 @@ mission "The Admiral's Last Claim"
         conversation
             `The harbour is preparing the cargo when Ors's patrol arrives. His officers demand the Iri plans and threaten to seize the convoy. Mira shows them the unsigned order. Several sailors refuse to obey; the admiral's loyal vessels remain outside the harbour.`
     on complete
+        set_variable world mirror_convoy_authorised true
+        modify_entity port "Morrowglass" description "The Concord has authorised a relief convoy to Reedhaven despite the admiral's embargo."
         set mirror_revised_11 true
         adjust_relation "Concord of Isles" 5
         conversation

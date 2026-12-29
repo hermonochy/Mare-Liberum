@@ -1,7 +1,7 @@
 mission "The Harbour of Empty Beds"
     category "main"
     name "The Harbour of Empty Beds"
-    description "Accompany Maelin Vey to Embercross as part of the investigation."
+    description "Open Embercross to the evacuation fleet."
     source "Blackwake"
     destination "Embercross"
     reward 840
@@ -20,6 +20,9 @@ mission "The Harbour of Empty Beds"
         conversation
             `Ada has reached Embercross with the first families. She commandeers a warehouse and assigns Bram to move beds. He protests that he is an engineer. "Then engineer me another bed," she replies. At the quay, the Throne's officers are refusing entry to unregistered Compact vessels.`
     on complete
+        modify_entity port "Embercross" prosperity 35
+        add_port_service "Embercross" repairs
+        modify_entity port "Embercross" description "Refugees fill the warehouses. The harbour council coordinates evacuation under the Free Harbours flag."
         set ember_revised_08 true
         set_port_faction "Embercross" "Free Harbours"
         conversation

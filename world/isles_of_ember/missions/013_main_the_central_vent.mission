@@ -1,7 +1,7 @@
 mission "The Central Vent"
     category "main"
     name "The Central Vent"
-    description "Accompany Bram to Dawn's Lantern as part of the investigation."
+    description "Carry Ada’s all-clear to the western station and open the relief outlets."
     source "Embercross"
     destination "Dawn's Lantern"
     reward 1115
@@ -20,6 +20,11 @@ mission "The Central Vent"
         conversation
             `Sorn reads the confirmation and turns the western key. The gauge drops, then rises again. He opens the bypass a fraction at a time. A deep rumble rolls out across the bay. Far offshore a plume of steam rises where the sea was clear an hour earlier. The keeper sends the agreed signal to Cinderwatch.`
     on complete
+        add_port_service "Dawn's Lantern" shipyard
+        modify_entity port "Dawn's Lantern" description "The western relief valve is open. The pressure has fallen and the harbour workshops have reopened."
+        schedule_action 60 modify_entity port "Hearthmere" prosperity 55
+        schedule_action 60 modify_entity port "Hearthmere" description "The spring is recovering. Ada supervises the return of families and tests the water before reopening it."
+        schedule_action 60 modify_entity port "Embercross" prosperity 60
         set ember_revised_13 true
         conversation
             `The answering lamp flashes twice. The eastern gate has opened. Sorn watches the needle settle below the danger mark. Nobody speaks for a long moment. Then he sits on the floor and laughs. The mountain is not dead, but the pressure is falling. The evacuation fleet can return when the engineers have inspected the coast.`

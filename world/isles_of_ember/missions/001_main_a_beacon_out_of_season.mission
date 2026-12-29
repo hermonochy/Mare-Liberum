@@ -1,7 +1,7 @@
 mission "A Beacon Out of Season"
     category "main"
     name "A Beacon Out of Season"
-    description "Accompany Maelin Vey to Cinderwatch as part of the investigation."
+    description "Investigate the unexplained evacuation signal at Cinderwatch."
     source "Ashen Crown"
     destination "Cinderwatch"
     reward 455

@@ -7,7 +7,7 @@ mission "A Reef of Burning Sails"
     reward 1820
     objective kills 3
     battlefield "The Western Boom" 10500 6000
-    enemy_faction "Merchant League"
+    enemy_faction "Meridian Company"
     enemy "The Fire Ship"
     enemy "The Tar Crown"
     enemy "The Burning Pennant"

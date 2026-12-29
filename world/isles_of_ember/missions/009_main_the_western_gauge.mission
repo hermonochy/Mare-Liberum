@@ -1,7 +1,7 @@
 mission "The Western Gauge"
     category "main"
     name "The Western Gauge"
-    description "Accompany Bram to Dawn's Lantern as part of the investigation."
+    description "Install a reliable gauge at the western relief station."
     source "Embercross"
     destination "Dawn's Lantern"
     reward 895
@@ -20,6 +20,8 @@ mission "The Western Gauge"
         conversation
             `The keeper at Dawn's Lantern takes you to the station entrance. A crack runs across the stone floor, and steam hisses from a joint in the old pipe. Sorn fits the gauge. The needle rises, hesitates, then climbs again. He calculates that the western ridge will fail if the central regulator is opened too quickly.`
     on complete
+        remove_port_service "Dawn's Lantern" shipyard
+        modify_entity port "Dawn's Lantern" description "The western relief station is under emergency control. Steam escapes through cracks beside the quay."
         set ember_revised_09 true
         conversation
             `The station records reveal a second outlet beneath Cinderwatch. Both outlets must be opened in sequence. The key at Dawn's Lantern operates only the western outlet. The eastern key is held at Ashen Crown. Bram sends Sorn to prepare the western station while you carry the readings to Vale.`

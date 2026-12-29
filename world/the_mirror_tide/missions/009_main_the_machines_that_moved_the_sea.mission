@@ -1,7 +1,7 @@
 mission "The Machines That Moved the Sea"
     category "main"
     name "The Machines That Moved the Sea"
-    description "Accompany Seris Anwen to Serein as part of the investigation."
+    description "Learn why the tidal gate failed and what is needed to repair it."
     source "Reedhaven"
     destination "Serein"
     reward 895
@@ -20,6 +20,8 @@ mission "The Machines That Moved the Sea"
         conversation
             `At Serein, Kesh demonstrates a model of the regulator using a basin and two wooden gates. Closing one gate raises the water on the other side. The device that once protected the Iri harbour also controlled the current through the outer islands. The changing tide means one of its gates has failed.`
     on complete
+        modify_entity port "Reedhaven" prosperity 25
+        modify_entity port "Reedhaven" description "The failed tidal gate threatens the lower streets. Engineers await timber and metal from the western islands."
         set mirror_revised_09 true
         conversation
             `Neral realises the Iri did not reopen the passage deliberately. Their own harbour is in danger. Repairing the gate will require timber and metal from the outer islands. Seris asks you to negotiate supplies at Asterport. Kesh asks a quieter question: "Will your admiral let the wood reach us?"`

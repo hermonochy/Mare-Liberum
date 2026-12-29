@@ -1,7 +1,7 @@
 mission "The Cartographer's Shore"
     category "main"
     name "The Cartographer's Shore"
-    description "Accompany Neral to Reedhaven as part of the investigation."
+    description "Meet Seris and the Iri at Reedhaven."
     source "Hollow Star"
     destination "Reedhaven"
     reward 840
@@ -20,6 +20,8 @@ mission "The Cartographer's Shore"
         conversation
             `Seris runs down the quay as you arrive, her coat patched with unfamiliar cloth. Behind her stands an Iri named Kesh, tall and narrow-shouldered, with four long fingers on each hand. Kesh touches the quay with a cane before stepping onto it. Seris introduces you using a series of gestures and words. Kesh replies in halting human speech: "Your ships are loud."`
     on complete
+        add_port_service "Reedhaven" harbour_news
+        modify_entity port "Reedhaven" description "The Iri have welcomed a human expedition. Kesh and Seris arrange meetings on the quay; cannon salutes are forbidden."
         set mirror_revised_08 true
         conversation
             `Kesh explains that the Iri are not strangers to humanity. They remember human traders and a war that followed the discovery of their tidal machinery. Their records say humans tried to seize the machinery and accidentally drowned a district. Seris wants to show you the surviving pump plans at Serein, where the Iri have sent a delegation.`

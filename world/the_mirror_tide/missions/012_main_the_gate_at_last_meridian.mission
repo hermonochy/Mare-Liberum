@@ -1,7 +1,7 @@
 mission "The Gate at Last Meridian"
     category "main"
     name "The Gate at Last Meridian"
-    description "Accompany Seris Anwen to Reedhaven as part of the investigation."
+    description "Deliver the repair materials to Reedhaven."
     source "Morrowglass"
     destination "Reedhaven"
     reward 1060
@@ -20,6 +20,10 @@ mission "The Gate at Last Meridian"
         conversation
             `The Iri delegation meets the convoy at Reedhaven. Their engineers inspect the timber and metal, then load them aboard their own vessels. Kesh invites you to watch from the quay as the repair boats depart. The tide rises almost to the top step before the current begins to ease.`
     on complete
+        modify_entity port "Reedhaven" prosperity 65
+        modify_entity port "Reedhaven" description "The repaired gate holds. Families return to the lower streets and the Iri welcome visiting captains."
+        add_port_service "Veyr's Crossing" special_jobs
+        modify_entity port "Veyr's Crossing" description "The Court has recalled Ors. Civilian passage and private commissions have resumed."
         set mirror_revised_12 true
         conversation
             `A signal arrives from the repair crew: the gate is holding. Reedhaven is safe. The Court has recalled Ors and authorised a joint survey of the passage. Seris asks you to return to Pearlward for the first public meeting between the two peoples.`

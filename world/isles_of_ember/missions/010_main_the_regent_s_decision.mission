@@ -1,7 +1,7 @@
 mission "The Regent's Decision"
     category "main"
     name "The Regent's Decision"
-    description "Accompany Maelin Vey to Ashen Crown as part of the investigation."
+    description "Obtain the eastern key and evacuation authority from Vale."
     source "Dawn's Lantern"
     destination "Ashen Crown"
     reward 950
@@ -14,9 +14,12 @@ mission "The Regent's Decision"
             choice
                 `"I will deliver the readings, but they must be made public."`
                     set ember_public_readings true
+                    set_variable world ember_public_readings true
+                    add_port_service "Ashen Crown" harbour_news
                     accept
                 `"I will ask Vale to mobilise his patrols first."`
                     set ember_public_readings false
+                    set_variable world ember_public_readings false
                     accept
                 `"I need to prepare my ship first."`
                     defer

@@ -12,7 +12,7 @@ mission "Three Flags at Dusk"
         expression since_mission('the_convoy_that_never_arrived') >= 120
     on offer
         conversation
-            `The meeting place is a quiet quay at dusk. Three commanders have agreed to attend under separate flags, and none has brought more than a handful of guards.`
+            `The meeting place is a quiet quay at dusk. A Meridian Company officer, a Merchant League convoy captain and a delegate of the independent harbours have agreed to attend under separate flags, and none has brought more than a handful of guards.`
             `Admiral Vale watches the three sets of colours above the quay. "The expedition's trail has brought old enemies into the same harbour. If they leave believing the others are hiding something, we may have another war before we learn what happened."`
             choice
                 `"Fair enough. Give me a heading and I will sail."`
@@ -32,7 +32,7 @@ mission "Three Flags at Dusk"
         log "Accepted Three Flags at Dusk. Attend a secret parley between rival commanders before the expedition's trail becomes a new war."
     on visit
         conversation
-            `At San Telmo, Vale brings the three parties to the table. The evidence points to a place deliberately removed from the charts, not a treasure cache. "We have spent years arguing over flags," Vale says. "Now we must agree on what the papers actually say."`
+            `At San Telmo, Vale seats the Company officer opposite the League captain. The independent delegate lays the expedition chart between them. The evidence points to a place deliberately removed from the charts, not a treasure cache. "We have spent years arguing over flags," Vale says. "Now we must agree on what the papers actually say."`
     on complete
         conversation
             `The admiral watches the commanders depart. "They have agreed to continue the inquiry without bringing their fleets into it. That is not peace, not yet. But it is a better beginning than another line of broadsides."`
