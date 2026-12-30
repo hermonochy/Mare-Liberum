@@ -8,7 +8,7 @@ mission "A Bolt Out of Place"
         has "The Port Azure Foundry: done"
     on offer
         conversation
-            `"That's from *Duhamel on Fittings*," says the assayer. "Everyone's got the one drawing, and it's for a first-rate. There's a proper table in the back that tells you how to make it smaller, but nobody ever reads the back." He looks for his copy, and it's propping up the bench. "There's one at Port de Lune, at Madame Garance's. She was married to him, you know. To Belloc. She's an engineer as well. She's the better one."`
+            `Before you leave the workshop, you ask the assayer where Belloc might have found the bolt pattern. "That's from *Duhamel on Fittings*," he says. "Everyone's got the one drawing, and it's for a first-rate. There's a proper table in the back that tells you how to make it smaller, but nobody ever reads the back." He looks for his copy and discovers it propping up the bench. "There's one at Port de Lune, at Madame Garance's. She was married to him, you know. To Belloc. She's an engineer as well. She's the better one."`
             choice
                 `"This gets more interesting."`
                     accept
@@ -18,7 +18,7 @@ mission "A Bolt Out of Place"
         log "Looking for the table at the back of Duhamel on Fittings. Madame Garance at Port de Lune has a copy. She used to be married to Belloc."
     on visit
         conversation
-            `Madame Garance has the book, and she's written in it. She's written in all the margins, and between the lines.`
+            `At Port de Lune, you explain the accident to Madame Garance and ask to see the relevant drawing. She fetches her copy of the book, crowded with notes in the margins and between the lines.`
             `"It's on page four hundred," she says. "I told him in 1709. I told him in 1711. He said that he *felt* the bolts, in his soul." She writes the figures out for you, hard. "It's two bolts, and not four. And tell him to test the thing over *water*, for once in his life. Is he eating?"`
     on complete
         log "Madame Garance has the right figures for the bolts. She has told Belloc twice before. She'd like to know if he's eating."

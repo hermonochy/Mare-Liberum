@@ -8,7 +8,7 @@ mission "Names Beneath the Sailcloth"
         has "A Harbour for All: done"
     on offer
         conversation
-            `Nerea has gone round the sail loft with a pencil. She's got everybody.`
+            `The official relief list has left most of the refugees unaccounted for. When you call on Nerea at Saint's Refuge, she has a new list for you to take to the committee at Port Azure. She has been round the sail loft with a pencil and missed nobody.`
             `"The clerk says that he can only put down people with a trade," she says. "So I've given them one." She shows you. *Josefa Ruiz, sailmaker. Ana Prieto, pilot. Consuelo Prieto (four), assistant pilot. Baby Marques, inspector of milk.*`
             choice
                 `"It looks to be in order."`
@@ -19,7 +19,7 @@ mission "Names Beneath the Sailcloth"
         log "Taking Nerea's list to the relief committee at Port Azure. It includes an inspector of milk."
     on visit
         conversation
-            `The committee clerk goes down the list, stamping. He stamps the sailmaker. He stamps the pilot. He gets to the inspector of milk, and stops, and looks up at you over his glasses.`
+            `At Port Azure, you hand Nerea's list to the relief committee clerk. He stamps the entries for the sailmaker and the pilot without hesitation. At the inspector of milk, he stops and looks up at you over his glasses.`
             `"I had one of those," he says. "Up at all hours. Very thorough." He stamps it.`
     on complete
         log "The Port Azure committee has passed Nerea's whole list, including the inspector of milk."

@@ -10,7 +10,7 @@ mission "A Place at the Table"
         has "The Empty House Register: done"
     on offer
         conversation
-            `The clerk at Port Azure has been thinking. A letter arrives from him before you've left the quay. *I've found a grant for the repair of empty houses,* he writes. *It's paid to whoever does the work. It doesn't say that they have to own the house. I've got the stoves here. Do come soon. I'm enjoying this more than I should.*`
+            `You are preparing to leave Nueva Esperanza with the register when a letter from the Port Azure clerk reaches you. He has found a way to put the empty houses to use. *I've found a grant for the repair of empty houses,* he writes. *It's paid to whoever does the work. It doesn't say that they have to own the house. I've got the stoves here. Do come soon. I'm enjoying this more than I should.*`
             choice
                 `"Stoves it is."`
                     accept
@@ -20,10 +20,10 @@ mission "A Place at the Table"
         log "Loading stoves and glass at Port Azure, for thirty-four empty houses at Stormhaven."
     on waypoint_1
         conversation
-            `There are stoves, glass, whitewash and hinges. On top there's a small tin badge that the clerk has cut out himself, with a pin on the back. It says INSPECTOR OF MILK.`
+            `At Port Azure, the clerk has assembled stoves, glass, whitewash and hinges for you to load. On top of the supplies lies a small tin badge he has cut out himself, with a pin on the back. It says INSPECTOR OF MILK.`
     on visit
         conversation
-            `The chairman comes down to the quay and tells you that there must be a mistake. You show him the register. He tells you that there's been a misunderstanding. Nerea reads him the terms of the grant.`
+            `Nerea meets your ship at Stormhaven to organise the unloading. The chairman comes down to the quay and tells you that there must be a mistake. You show him the register. He tells you that there's been a misunderstanding. Nerea reads him the terms of the grant.`
             `"If we mend them, we've a right to live in them for seven years," she says. "It's the law. You voted for it."`
             `"I thought that it was about *barns*," says the chairman.`
             `Behind her, three hundred people are already carrying the stoves up the hill.`

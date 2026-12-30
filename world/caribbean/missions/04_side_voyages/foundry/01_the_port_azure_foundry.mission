@@ -8,7 +8,7 @@ mission "The Port Azure Foundry"
         expression time >= 1200 and jobs >= 2
     on offer
         conversation
-            `There's a hole in the roof of the foundry at Port Azure, in the shape of an anchor. Étienne Belloc is standing under it, looking up.`
+            `At Port Azure, a foundry apprentice asks whether you can carry a piece of damaged iron to Havana for testing. He takes you to meet his employer, Étienne Belloc, who is standing beneath a hole in the foundry roof. It is shaped like an anchor.`
             `"It's a very *light* anchor," he says. "It weighs a third of an ordinary one. It holds the ship like the hand of God, for four minutes. Then the shackle breaks, and it goes. Well, you see." He gives you a piece of iron, twisted like toffee. "It isn't the metal. I'm nearly sure that it isn't the metal. There's a man at Havana who can say."`
             choice
                 `"I'll take it. Stand clear of the hole."`
@@ -26,7 +26,7 @@ mission "The Port Azure Foundry"
         log "Taking a broken shackle to be tested at Havana. Étienne Belloc's new anchor is very light, and has gone through his own roof."
     on visit
         conversation
-            `The assayer at Havana files it, bends it, bites it and drops it down a well.`
+            `In Havana, you take the broken shackle to the assayer Belloc recommended. He files it, bends it, bites it and drops it down a well.`
             `"There's nothing the matter with this," he says. "It's lovely stuff. But who told him to put four bolts in it? There's more hole than shackle. That's what you'd do for a *big* ship." He holds it up to his eye and looks at you through it. "He's copied it from somewhere."`
     on complete
         log "The metal in Belloc's anchor is good. The bolts are wrong. They were meant for something much bigger."

@@ -11,7 +11,7 @@ mission "A Trial by Anchor"
         has "The Pattern Book: done"
     on offer
         conversation
-            `"The guild wants it tried in deep water, in front of a witness who isn't a friend of mine," says Belloc. "Somebody with no reason to be kind." He's wearing a clean shirt. "I've written to ask for Madame Garance. I don't suppose that she'll come."`
+            `On your next visit to the foundry, Belloc shows you the rebuilt anchor and asks whether he might test it aboard your ship. "The guild wants it tried in deep water, in front of a witness who isn't a friend of mine," he explains. "Somebody with no reason to be kind." He's wearing a clean shirt. "I've written to ask for Madame Garance. I don't suppose that she'll come."`
             choice
                 `"I'll fetch her."`
                     accept
@@ -21,11 +21,11 @@ mission "A Trial by Anchor"
         log "Collecting Madame Garance at Port de Lune to witness the trial of Belloc's anchor off Tortuga."
     on waypoint_1
         conversation
-            `"It's purely professional," says Madame Garance. She's brought the book, a plumb line, and a hat that you'd swear was new.`
+            `At Port de Lune, Madame Garance is waiting on the quay when you arrive to collect her. "It's purely professional," she assures you. She's brought the book, a plumb line, and a hat that you'd swear was new.`
             `They shake hands on your quarterdeck. "You're thin," she says. "You've put a *skylight* in, I hear."`
     on visit
         conversation
-            `Off Tortuga it comes on to blow. You let go the anchor. It's so small that the hands laugh at it. It takes hold, and your ship comes up all standing like a dog on a chain. Four minutes go by. Then an hour does. It's still blowing at dawn, and you haven't moved a yard.`
-            `They've been up all night at the rail with a lamp, checking the shackle. That's what they say that they were doing.`
+            `Off Tortuga, the wind picks up as you prepare for the trial. The hands laugh at the little anchor as it goes over the side, but it takes hold and brings your ship up short like a dog on a chain. Four minutes pass, then an hour. By dawn the wind is still blowing and the anchor has not dragged a yard.`
+            `Belloc and Garance have spent the night together at the rail with a lamp, checking the shackle. At least, that's what they say they were doing.`
     on complete
         log "Belloc's anchor held us all night in a gale off Tortuga. He and Madame Garance were up until dawn, checking it."

@@ -8,7 +8,7 @@ mission "The Fitting with a Measure"
         has "A Trial by Anchor: done"
     on offer
         conversation
-            `The guild has passed it. It'll be on every fishing boat in the islands by the new year. It only needs a name.`
+            `Before leaving Tortuga, you call on the two engineers to arrange their passage home. The guild has approved the new anchor, and Belloc reckons it'll be on every fishing boat in the islands by the new year. It only needs a name.`
             `"The Belloc," says Madame Garance.`
             `"The *Garance*," says Belloc.`
             `"It's the first thing we've disagreed about since Tuesday," she tells you.`
@@ -21,7 +21,7 @@ mission "The Fitting with a Measure"
         log "Taking Belloc and Madame Garance to Port Azure. They can't agree on what to call the anchor."
     on visit
         conversation
-            `There's a glazier at the foundry. They're keeping the hole. It'll be a skylight, just the shape of an anchor, and at noon it puts one on the floor.`
+            `On returning to Port Azure, you accompany the engineers to the foundry, where a glazier is at work. They're keeping the hole: an anchor-shaped skylight that casts the same shape on the floor at noon.`
             `The first of the new anchors is hanging over the door. On the shank it says how big a ship it's for, and how many bolts, and *SEE PAGE 400*.`
             `They've called it the Assayer.`
     on complete

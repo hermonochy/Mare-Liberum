@@ -9,7 +9,7 @@ mission "A Quarantine with Doors"
         has "The Water Barge: done"
     on offer
         conversation
-            `You've got the dyer's statement, sixty clean casks, and a doctor waiting on the end of a rope. It would be a good idea to hurry.`
+            `The dyer's statement gives you something useful to take back to Doctor Sol. Before leaving Port Royal, you arrange for sixty clean casks to replace the suspect ones. Sol is still waiting at the quarantine line; there is little time to spare.`
             choice
                 `Load the casks and go.`
                     accept
@@ -19,8 +19,8 @@ mission "A Quarantine with Doors"
         log "Taking clean casks and the truth about the blue ones to Doctor Sol at Saint Brigid. We have sixteen days."
     on visit
         conversation
-            `Doctor Sol reads the statement in her boat. Then she rows, quite calmly, to the council steps, and you go with her, since she hasn't told you not to.`
-            `The chairman of the council is in bed. He's been there for a week. He has told nobody, and beside him is a jug, and beside the jug is a small, neat, blue cask.`
+            `You meet Doctor Sol at the quarantine rope and hand her the statement. After reading it, she rows to the council steps with remarkable composure. You follow, curious to see what the chairman has to say.`
+            `At the chairman's house you discover that he has been ill in bed for a week without telling anyone. A jug stands beside him, next to a small, neat blue cask.`
             `"I kept one back," he whispers. "It seemed a shame to waste it."`
             `"How much did you make on the others?" asks Doctor Sol, taking his pulse.`
             `"Eleven shillings," says the chairman, and shuts his eyes.`

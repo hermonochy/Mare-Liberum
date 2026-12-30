@@ -9,7 +9,7 @@ mission "A Harbour Made Ready"
         expression since_mission("A Place at the Table") >= 700
     on offer
         conversation
-            `There are curtains all along the hill at Stormhaven, and every chimney is going. Nerea has a pencil behind each ear. They've made her clerk of the council, because the last one resigned rather than redraw the form.`
+            `On a later visit to Stormhaven, you see curtains in the windows of the once-empty houses and smoke rising from every chimney. Nerea asks you to call at the council office. She has a pencil behind each ear; they have made her clerk because the last one resigned rather than redraw the form.`
             `"This is for Saint's Refuge," she says. It's a sea chest, and it's heavy. "They fed us, and I asked how we could pay, and the woman said that we'd know. So everybody has put something in."`
             choice
                 `"I'll take it to them."`
@@ -20,7 +20,7 @@ mission "A Harbour Made Ready"
         log "Taking a chest from the storm families to Saint's Refuge."
     on visit
         conversation
-            `The woman with the list opens the chest on the kitchen table. There are blankets in it, sixty-two of them, all washed. There's a new list, ruled by hand, with a line on it for everybody.`
+            `At Saint's Refuge, you carry the chest to the kitchen where the families first received their meals. The woman who welcomed them opens it on the table. Inside are sixty-two freshly washed blankets and a new list, ruled by hand, with a line for everybody.`
             `At the bottom there's a wash-house door handle, polished.`
             `"Well," says the woman. She puts it on the shelf over the stove. There are a good many other things on that shelf, and now that you look, you can guess what most of them are.`
     on complete

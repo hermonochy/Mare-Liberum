@@ -11,7 +11,7 @@ mission "In Plain Sight"
         has "An Officer of the Customs: done"
     on offer
         conversation
-            `You go to see him. He's a tall, untidy man, with ink on his ear. He asks if you're warm enough.`
+            `Before leaving Mermaid's Rest, you ask the gaoler whether you may speak to Lovell. You find a tall, untidy man with ink on his ear. His first question is whether you're warm enough.`
             `"I'd be obliged if you wouldn't mention it to her," says Lovell. "She'd think that it was her fault. It isn't. I've had six very good years." He looks at his hands. "I did always wonder what she looked like. I had an idea about the eyebrows."`
             choice
                 `"I won't mention it."`
@@ -22,11 +22,11 @@ mission "In Plain Sight"
         log "Lovell asked me not to tell Miss Tarn that he's in gaol. I'm going straight to Black Gull Haven to tell her."
     on waypoint_1
         conversation
-            `She doesn't say anything at all. She puts on her hat. She takes the drawer out of the desk, the whole of it, and gets it under her arm, and goes and stands by your gangway.`
+            `At Black Gull Haven, you tell Miss Tarn about the hearing. Without a word, she puts on her hat, pulls the entire drawer out of her desk and carries it down to your gangway.`
             `"It's a *hanging* matter, for me," she says when you're out at sea. "I know that. Can't this thing go any faster?"`
     on visit
         conversation
-            `"Is there anybody," says the magistrate at San Gabriel, "who can say what became of these goods?"`
+            `You accompany Miss Tarn to the hearing at San Gabriel. The magistrate is examining Lovell's records. "Is there anybody," he asks, "who can say what became of these goods?"`
             `"I can," says Wilhelmina Tarn. She walks right up through the middle of the court. She tips out the drawer. There are six years of notes in it, and six years of receipts, and every one matches. "There's four hundred pounds of bark. It's what I paid, and it's what I sold it for. Not a penny over. You can ask any doctor. You can ask anyone who's still *alive*."`
             `Lovell has stood up. He's looking at her eyebrows.`
             `"I was right," he says.`

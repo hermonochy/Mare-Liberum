@@ -8,7 +8,7 @@ mission "The Fever Line"
         expression time >= 1500 and jobs >= 3
     on offer
         conversation
-            `There's a rope across the harbour mouth with yellow rags tied along it. Doctor Amara Sol meets you at the rope, in a rowing boat. She has been awake for two days and it has made her very polite.`
+            `As you approach Saint Brigid, a rope hung with yellow rags bars the harbour entrance. A woman in a rowing boat comes alongside to explain why you cannot enter. She introduces herself as Doctor Amara Sol. Two days without sleep have made her exceptionally polite.`
             `"I have nineteen sick, on three ships. Everyone ashore will tell you that it came from the fishing village, because everyone ashore dislikes the fishing village." She passes up a packet on the end of a boathook. "It didn't. Nobody from the village is ill. I'd like someone at Havana to look at my notes and tell me what I'm not seeing."`
             choice
                 `"I'll go now."`
@@ -26,7 +26,7 @@ mission "The Fever Line"
         log "Taking Doctor Sol's notes to Havana. There's fever on three ships at Saint Brigid, and the fishing village is being blamed for it."
     on visit
         conversation
-            `The physicians at Havana lay the notes out on a long table. They argue for an hour, and then a very old one, who hasn't spoken, puts his finger on three lines.`
+            `At Havana, you deliver Sol's packet to the physicians and wait while they examine her notes. They argue for an hour. Eventually an elderly physician who has remained silent points to three lines.`
             `"These ships came from different places. They carried different things. They never met. But look here. All of them bought *water*."`
     on complete
         log "The three fever ships had nothing in common, except that all of them bought water."

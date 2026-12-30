@@ -10,7 +10,7 @@ mission "Declared"
         expression since_mission("In Plain Sight") >= 200
     on offer
         conversation
-            `They're standing on the quay about a yard apart. They've been writing to each other for six years, and it's the first time that either of them has had to talk.`
+            `Before leaving San Gabriel, you offer Miss Tarn and Lovell a passage to Black Gull Haven. You find them on the quay, standing about a yard apart. After six years of correspondence, neither seems quite sure how to begin a conversation.`
             `"It's going to blow from the north," says Lovell finally.`
             `"Then we ought to wait until Thursday," says Miss Tarn.`
             `Neither of them seems to mind.`
@@ -23,7 +23,7 @@ mission "Declared"
         log "Taking Miss Tarn and Mr Lovell to Black Gull Haven, on Thursday."
     on visit
         conversation
-            `She's painted out *TARN* on the boathouse. It says *TARN AND LOVELL, Importers*. They pay all their duty. He insists on it. He fills in the forms himself, of an evening, with enormous pleasure, and she checks them.`
+            `At Black Gull Haven, you notice that the old sign on the boathouse has been painted over. It now reads *TARN AND LOVELL, Importers*. They pay all their duty. He insists on it. He fills in the forms himself, of an evening, with enormous pleasure, and she checks them.`
             `You leave them to it. There's a lantern on the step, so that you won't trip. There's a note under it.`
             `*One captain,* it says. *Seen by us.*`
             `It's in two different hands.`

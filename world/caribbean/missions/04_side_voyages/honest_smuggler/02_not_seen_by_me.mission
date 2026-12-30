@@ -8,7 +8,7 @@ mission "Not Seen By Me"
         has "Duty Unpaid: done"
     on offer
         conversation
-            `You find that you've put the note in your pocket. It's a very tidy hand. It reminds you of somebody's receipts.`
+            `Before leaving Mermaid's Rest, you take another look at the note Lovell left beside the lantern. His tidy handwriting reminds you of Miss Tarn's receipts.`
             choice
                 `Show it to Miss Tarn.`
                     accept
@@ -18,7 +18,7 @@ mission "Not Seen By Me"
         log "Taking the customs officer's note back to Miss Tarn at Black Gull Haven."
     on visit
         conversation
-            `She reads it. She reads it again. She goes the colour of a good claret.`
+            `Back at the boathouse, you hand Miss Tarn the customs officer's note. She reads it twice and goes the colour of a good claret.`
             `"He knows about the *stair*," she says. "He mended the last one." She unlocks a drawer. There are a lot of small notes in it, in the same tidy hand, tied up with a bit of tarred string. They go back for six years. *One cask, not seen by me. It's going to blow from the north, I should wait until Thursday. Four casks. Happy birthday.*`
             `"We've never met," says Wilhelmina Tarn. "It wouldn't be *right*. He's got his job." She shuts the drawer. "He's never missed anything I've brought in. Not once. He's only ever let through the bark."`
     on complete

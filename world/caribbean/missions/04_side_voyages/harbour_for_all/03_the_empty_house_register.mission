@@ -8,7 +8,7 @@ mission "The Empty House Register"
         has "Names Beneath the Sailcloth: done"
     on offer
         conversation
-            `"Blankets I can do," says the clerk. "Houses, no. Stormhaven tells me that there isn't an empty house in the place." He leans over the desk. "The register's kept at Nueva Esperanza, though. Nobody ever asks to see it. I have often wondered why nobody asks to see it."`
+            `With the list approved, you ask the committee clerk what can be done about permanent accommodation. "Blankets I can do," he says. "Houses, no. Stormhaven tells me that there isn't an empty house in the place." He leans over the desk. "The register's kept at Nueva Esperanza, though. Nobody ever asks to see it. I have often wondered why nobody asks to see it."`
             choice
                 `"I'll ask to see it."`
                     accept
@@ -18,7 +18,7 @@ mission "The Empty House Register"
         log "Going to Nueva Esperanza for the register of empty houses at Stormhaven. I'm told there aren't any."
     on visit
         conversation
-            `There are thirty-four empty houses at Stormhaven. They're in a row, along the hill, dry and shuttered. They have been empty for six years, waiting for the price to go up.`
+            `At the land office in Nueva Esperanza, you ask to see the register for Stormhaven. It lists thirty-four vacant houses in a row along the hill, all dry and shuttered. They have stood empty for six years while their owner waits for prices to rise.`
             `They all belong to the same man. He is the chairman of the Stormhaven relief council.`
     on complete
         log "There are thirty-four empty houses at Stormhaven. They all belong to the chairman of the relief council, who says that there aren't any."

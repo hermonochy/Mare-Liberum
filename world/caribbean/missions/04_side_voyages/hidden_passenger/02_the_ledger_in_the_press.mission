@@ -14,10 +14,10 @@ mission "The Ledger in the Press"
     objective port
     on offer
         conversation
-            `Jonas is waiting beneath the awning of a shuttered chandlery. He has changed his coat and shaved the rough growth from his jaw, but the bruised skin around one eye is still visible. He does not invite you inside. Instead, he passes you the second packet and watches the harbour as he speaks.`
+            `On a later visit to Port Royal, you arrange to meet Jonas away from the customs office to discuss the delivery to Tortuga. He is waiting beneath the awning of a shuttered chandlery. He has changed his coat and shaved the rough growth from his jaw, but the bruised skin around one eye is still visible. He does not invite you inside. Instead, he asks whether you still have the packet and watches the harbour as he speaks.`
             `"Nell Pike has a small press in Tortuga. She keeps old shipping notices and knows which captains have paid to make a name disappear. This is a copy of the Cinder Gull's private account. The public page says three men drowned. The private page records a payment for each delivery to Blackwater Reach."`
-            `He taps the bottom of the page. His own initials appear beside several entries. "I wrote those numbers. I was paid to write them. I will not ask you to believe I was always on the right side. I only ask you to let the record be seen before Sloane can buy another version of it."`
-            `Jonas has no money to offer beyond the purse he has already given you. Nell will pay for a safe delivery and, more importantly, will be able to check the names against the records she keeps.`
+            `He taps the bottom of the page. His own initials appear beside several entries. "Those are my initials. Nell must leave them in if she prints it. Otherwise I'm just doing what Sloane paid me to do."`
+            `Jonas cannot afford another fare, but says Nell has offered to cover the cost of delivering the papers.`
             choice
                 `"I'll carry the packet to Nell Pike in Tortuga."`
                     goto accept_route
@@ -26,7 +26,7 @@ mission "The Ledger in the Press"
                 `"I have changed my mind. I will not be part of this."`
                     decline
             label accept_route
-                `Jonas lets out a breath he seems to have been holding since you first found him. "Then take the southern passage. Nell keeps her press behind the old chandlery, near the net-makers' sheds. Give the packet to her and no one else."`
+                `Jonas checks that the packet is securely wrapped. "Then take the southern passage. Nell keeps her press behind the old chandlery, near the net-makers' sheds. Give the packet to her and no one else."`
                 action
                     set_flag "hidden_passenger_ledger_carried" true
                 accept
@@ -43,9 +43,9 @@ mission "The Ledger in the Press"
             log "I declined to carry Jonas Fenn's second copy of the Cinder Gull's manifest."
     on visit
         conversation
-            `Nell Pike's print room is wedged behind a chandlery in Tortuga. The front windows are crowded with coils of rope and patched sailcloth; the press itself sits in a narrow room that smells of ink, salt and hot metal. Nell reads the first page without speaking. Then she lays it beside a stack of harbour notices and begins comparing dates.`
+            `In Tortuga, you take Jonas's packet to Nell Pike, the printer who helped you investigate the Company's records. Her print room is wedged behind a chandlery. The front windows are crowded with coils of rope and patched sailcloth; the press itself sits in a narrow room that smells of ink, salt and hot metal. You explain where the papers came from. Nell reads the first page, lays it beside a stack of harbour notices and begins comparing dates.`
             `"These three names were entered as drowned," she says at last. "But the same week, this account records a delivery fee at Blackwater Reach. I have seen the public notices. I have never seen the private copy."`
-            `She turns another sheet over. "There is a fourth name. Not a sailor, but the man who signed for the payments. Rafe Sloane did not act alone. The factor who arranged the contracts used the same seal on the port records. If I print this, the whole chain will be visible. If I send it to the Admiralty, the inquiry may be quieter, and slower. Either way, Jonas's own initials are here. He will have to answer for what he did."`
+            `She turns another sheet over. "There is a fourth name. Not a sailor, but the man who signed for the payments. Rafe Sloane did not act alone. The factor who arranged the contracts used the same seal on the port records. I can print this and let every harbour see it, or send it to the Admiralty and hope they investigate. Either way, Jonas's own initials are here. He will have to answer for what he did."`
             choice
                 `"Print the names and the figures. Let the ports judge the record."`
                     goto publish
@@ -57,7 +57,7 @@ mission "The Ledger in the Press"
                 action
                     set_flag "hidden_passenger_public" true
                     set_flag "hidden_passenger_evidence_delivered" true
-                `Nell nods once. She sets fresh type and begins laying out the names. "It will not be a pleasant read," she says. "But the dead deserve better than a line in a false register, and the living deserve to know who sold them."`
+                `Nell nods once. She sets fresh type and begins laying out the names. "It will not be a pleasant read," she says. "I'll print the dates as well. Let Sloane explain how he delivered three drowned men."`
                 goto visit_end
             label official_copy
                 action
@@ -71,7 +71,7 @@ mission "The Ledger in the Press"
                 `Nell waits for you to confirm. Then she feeds the page into the small stove, one corner at a time. The ink blackens, curls and disappears. "Perhaps you have saved Jonas," she says. "Perhaps you have saved Sloane. I cannot tell which."`
                 goto visit_end
             label visit_end
-                `The press room falls quiet again. Nell folds her hands and waits while the last of the paper is put away.`
+                `Nell clears a space on her workbench and asks you to wait while she finishes.`
     on complete
         branch public
             has "hidden_passenger_public"
@@ -88,7 +88,7 @@ mission "The Ledger in the Press"
             log "Nell Pike sent a sealed, witnessed copy of the Cinder Gull's private manifest to the Admiralty rather than printing it. The evidence names the men who were reported drowned and records payments for their delivery to Blackwater Reach."
             goto finished
         label destroyed
-            `There is no printed account and no sworn statement. Nell gives you the ash from the stove in a folded scrap of paper. Jonas may never know what became of his evidence. You have prevented the page from being used against him, but you have also left the men in the ledger without a public record.`
+            `There is no printed account and no sworn statement. Nell gives you the ash from the stove in a folded scrap of paper. There will be no record of the three men in Nell's next broadsheet. Jonas still has his own copy, if he has managed to keep it safe.`
             log "I chose to destroy the Cinder Gull's copied manifest. The evidence against Rafe Sloane and the Blackwater Reach factor is gone."
         label finished
-            `Nell pays you for the passage and the risk. As you leave the print room, she says that a story does not end when the ink dries. It ends when the people named in it can stand in the same harbour as everyone else and be counted.`
+            `Nell pays you for the passage and the risk. At the door she asks you to send word if you hear anything of the three missing sailors.`

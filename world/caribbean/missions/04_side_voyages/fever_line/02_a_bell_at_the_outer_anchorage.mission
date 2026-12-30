@@ -9,8 +9,8 @@ mission "A Bell at the Outer Anchorage"
         expression since_mission("The Fever Line") >= 1
     on offer
         conversation
-            `"There's a barge that sells water to ships that don't want to pay harbour dues," says the old physician. "She has a bell. You hear her more often than you see her. She was working off Mermaid's Rest last month."`
-            `He puts on his hat, and then remembers that he's too old to come with you, and takes it off again.`
+            `When you return to the physicians for their conclusions, the elderly doctor has a lead. "There's a barge that sells water to ships that don't want to pay harbour dues," says the old physician. "She has a bell. You hear her more often than you see her. She was working off Mermaid's Rest last month."`
+            `He reaches for his hat as though he means to accompany you, thinks better of it and puts it back.`
             choice
                 `"I'll listen for the bell."`
                     accept
@@ -20,7 +20,7 @@ mission "A Bell at the Outer Anchorage"
         log "Looking for a water barge that sells to ships in the roads off Mermaid's Rest. She carries a bell."
     on visit
         conversation
-            `You find the barge at a mooring off Mermaid's Rest, with her bell tied up in a cloth. The man aboard is thin and yellow, and he's glad to see anyone at all.`
+            `At Mermaid's Rest, you ask the harbour boatmen about the water seller. They direct you to a barge at the outer moorings. Her bell is muffled with cloth. The thin, yellow-faced bargeman seems glad of a visitor.`
             `"I've had it, too," he says. "I'm over it. I thought that if I kept away from people, it'd stop." He shows you the casks. They're good casks, newly scrubbed, and under the scrubbing you can still see that every one of them has been blue.`
             `"They were cheap," he says. "They were *council* casks. From Saint Brigid."`
     on complete

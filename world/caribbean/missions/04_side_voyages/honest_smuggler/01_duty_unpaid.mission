@@ -9,7 +9,7 @@ mission "Duty Unpaid"
         expression time >= 1700 and jobs >= 3
     on offer
         conversation
-            `Her name's Wilhelmina Tarn. She runs the neatest smuggling concern in the islands, out of a boathouse at Black Gull Haven, and she keeps receipts.`
+            `While looking for freight at Black Gull Haven, you hear of a woman offering good money for a discreet delivery. You find Wilhelmina Tarn in her boathouse, checking a stack of receipts. She runs what may be the neatest smuggling concern in the islands.`
             `"It's bark, for fevers," she says. "It's sixty pounds of it. The duty's more than it's *worth*, so nobody will bring it in, and people sit there and shake. I bring it in. I sell it for what I gave for it." She sees your face. "I make it back on brandy. The officer at Mermaid's Rest is called Lovell. He's very good. He's extremely annoying. Try not to be seen."`
             choice
                 `"He'll never know that I was there."`
@@ -20,7 +20,7 @@ mission "Duty Unpaid"
         log "Smuggling fever bark into Mermaid's Rest for a Miss Tarn. We've got twenty-two days. The customs officer's called Lovell, and he's good."
     on visit
         conversation
-            `You get it ashore, and up the back lane, in the dark. It's perfect. You put it down on the doctor's step. There's something there already. It's a small lantern, lit, so that you wouldn't trip.`
+            `You carry the bark ashore after dark and slip up the back lane to the doctor's house without incident. A small lantern is already burning on the step, just where you need to put the cask.`
             `There's a note tucked under it. *One cask of bark, sixty pounds, not seen by me,* it says. *Mind the loose stair. J. Lovell, Customs.*`
     on complete
         log "Got the bark to the doctor at Mermaid's Rest. The customs officer left a lantern out for me, and a note to say that he hadn't seen me."
