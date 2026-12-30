@@ -65,12 +65,20 @@ class ControlsMixin:
             return False
         if any(member is vessel for member in self.fleet):
             return True
-        if getattr(vessel, "player_provoked", False) or getattr(vessel, "hostile_to_player", False):
+        if vessel is self:
+            return True
+        if vessel.player_provoked or getattr(vessel, "hostile_to_player", False) or self.is_wanted(vessel):
+            return False
+        if self.is_attacking_player(vessel):
             return False
         attitude = str(getattr(vessel, "player_attitude", "neutral")).lower()
         if attitude not in {"friendly", "neutral", "hostile"} and hasattr(self, "npc_relation_label"):
             attitude = str(self.npc_relation_label(vessel)).lower()
         return attitude != "hostile"
+
+    def is_attacking_player(self, vessel):
+        target = getattr(vessel, "npc_target_name", "") or getattr(vessel, "combat_target_name", "")
+        return bool(target) and (target == "__player__" or any(escort.name == target for escort in self.fleet))
 
     def selected_friendly_fire_target(self):
         vessel = self.selected_vessel_is_available()
@@ -204,7 +212,7 @@ class ControlsMixin:
                 pygame.K_n: self.open_commander_ledger,
                 pygame.K_i: self.open_diplomacy_ledger,
                 pygame.K_y: self.open_trade_market,
-                pygame.K_b: self.open_shipyard,
+                pygame.K_b: self.use_boat,
                 pygame.K_e: self.open_harbour_services,
                 pygame.K_q: self.ask_at_harbour_office,
                 pygame.K_r: self.look_about,
@@ -255,8 +263,10 @@ class ControlsMixin:
         stats = self.player_ship_stats()
         if self.docked_port:
             self.toast_message("Your rowers are ashore.", 2.8)
-        elif stats.get("oar_power", 0.0) <= 0 or stats.get("rowers", 0) < 8:
+        elif stats.get("oar_power", 0.0) <= 0 or not pulls_oars(self.current_ship, stats["rowers"]):
             self.toast_message("There are no oars that would move her.", 3.0)
+        elif stats.get("base_sail_force", 1.0) <= 0.0:
+            self.toast_message("Up to pull harder, Down to ease off. There's nothing here but oars.", 3.4)
         else:
             self.oars_deployed = not self.oars_deployed
             lesson = self.active_mission()
@@ -267,6 +277,8 @@ class ControlsMixin:
     def dock_or_cast_off(self):
         if self.docked_port:
             self.undock()
+        elif self.land_here():
+            return
         elif self.near_port:
             if math.hypot(self.ship_vx, self.ship_vy) > CLOSE_ENOUGH_TO_DOCK:
                 self.toast_message("Too much way on her. Take in sail and come alongside slowly.", 3.0)

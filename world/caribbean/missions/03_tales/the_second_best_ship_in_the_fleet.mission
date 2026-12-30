@@ -5,7 +5,7 @@ mission "The Second Best Ship in the Fleet"
     destination "Rookery Cove"
     reward 720
     objective kills 1
-    enemy "The Best" "Corvette"
+    enemy "The Best" "Corvette" aggressive hunting
     battlefield "the waters off Black Gull Haven" 29792 20148
     to show
         expression time >= 2400 and jobs >= 4
@@ -22,6 +22,9 @@ mission "The Second Best Ship in the Fleet"
     on victory
         conversation
             `*The Best* goes down by the stern. Her captain's holding on to a spar. He isn't waving. Mo Tarrant sails past, quite slowly. She doesn't either. She thinks about it, though. You can see her hand.`
+    on capture
+        conversation
+            `*The Best* hauls down her flag. Her captain's sitting on a coil of rope with his hands on his head. He isn't waving. Mo Tarrant sails past, quite slowly. She doesn't either. She thinks about it, though. You can see her hand.`
     on visit
         conversation
             `They've been at it all night at Rookery Cove. Somebody has got a pot of paint out.`
@@ -31,4 +34,4 @@ mission "The Second Best Ship in the Fleet"
             `"What's the first?" you ask.`
             `"Haven't decided," says Mo. She's looking at the sea.`
     on complete
-        log "The Best is sunk. The Second Best has a new name, or nearly. Mo Tarrant hasn't decided what the first one is."
+        log "The Best is beaten. The Second Best has a new name, or nearly. Mo Tarrant hasn't decided what the first one is."

@@ -5,8 +5,8 @@ mission "The Fleet at the Blue Line"
     destination "Last Light"
     reward 1100
     objective kills 2
-    enemy "Old Reserve" "Brig"
-    enemy "Double Pay" "Corvette"
+    enemy "Old Reserve" "Brig" fighting guarding stubborn
+    enemy "Double Pay" "Corvette" aggressive hunting veteran
     battlefield "the waters off Sugarhook" 22477 4160
     support_ship "Orlan's Folly" "Brig"
     passengers 1
@@ -28,6 +28,9 @@ mission "The Fleet at the Blue Line"
     on victory
         conversation
             `The last of Quint's ships goes down where the sea's still flat and blue. For a moment you can see her, a long way under, and she's lit up from below. She lands quite gently on somebody else's beach.`
+    on capture
+        conversation
+            `You're standing on her deck when the sea goes flat and blue underneath her. You can see right down through it. There's a beach down there, and somebody on it, looking up. They wave.`
     on visit
         conversation
             `Agnes Calder has got every blanket in Last Light down on the quay.`

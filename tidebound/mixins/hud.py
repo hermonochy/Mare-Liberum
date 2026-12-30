@@ -3,7 +3,7 @@ from typing import NamedTuple
 from ..common import *
 from ..voyage_calendar import format_voyage_day, format_watch
 
-SHIP_PANEL_HEIGHT = 262
+SHIP_PANEL_HEIGHT = 282
 NOTICE_REFRESH_MILLISECONDS = 200
 NOTICE_LINES = 4
 ROOMY_WINDOW = (1120, 700)
@@ -16,7 +16,7 @@ ORDER_NAMES = {"fight": "fighting", "hold_fire": "holding fire", "gather": "gath
 KEY_HELP = (
     ("Up, Down", "set or reef sail"), ("Left, Right", "steer"), ("O", "oars"), ("L", "dock or cast off"),
     ("A, D", "broadsides"), ("W, S", "chase guns"), ("F H G V", "fleet orders"), ("+, -", "speed up time"),
-    ("R", "search or dig"), ("Q", "special jobs"), ("Y", "market"), ("B", "shipyard"),
+    ("R", "search or dig"), ("Q", "special jobs"), ("Y", "market"), ("B", "ship's boat, or shipyard"),
     ("J", "logbook"), ("M", "chart"), ("T", "treasure charts"), ("I, N", "who is who"),
     ("C", "centre the view"), ("F5", "save"), ("P", "pause"), ("F1", "hide this"),
 )
@@ -111,8 +111,9 @@ class HudMixin:
         ui.draw_coin(screen, (left + px(9), panel.y + px(109)), px(9))
         write(format_gold(self.gold), hud.small, ui.GOLD, left + px(25), 95, px(120))
         disabled = self.ship_is_disabled(self)
+        crew_only_rows = SHIP_CLASSES[self.current_ship].get("base_sail_force", 1.0) <= 0.0
         way = "disabled" if disabled else f"{math.hypot(self.ship_vx, self.ship_vy) / 10:.0f} knots"
-        sails = "oars out" if self.oars_deployed else "sails furled" if self.sail_setting < 0.02 else f"{self.sail_setting * 100:.0f}% sail"
+        sails = f"{self.sail_setting * 100:.0f}% oars" if crew_only_rows else "oars out" if self.oars_deployed else "sails furled" if self.sail_setting < 0.02 else f"{self.sail_setting * 100:.0f}% sail"
         write(f"{way}  ·  {sails}", hud.tiny, (255, 176, 146) if disabled else ui.CREAM, right, 98, px(180), "topright")
 
         crew = self.player_ship_stats()
@@ -126,6 +127,10 @@ class HudMixin:
         if self.combat_speed_override_timer > 0.0 and self.auto_slowdown_under_attack:
             return "Under attack: time slowed"
         support = sum(1 for escort in self.fleet if getattr(escort, "mission_support_for", ""))
+        waiting = self.ship_left_at_anchor()
+        if self.in_boat() and waiting is not None:
+            leagues = math.hypot(waiting.x - self.ship_x, waiting.y - self.ship_y) / UNITS_PER_LEAGUE
+            return f"{waiting.name} is waiting, {leagues:.1f} leagues {cardinal(math.degrees(math.atan2(waiting.y - self.ship_y, waiting.x - self.ship_x)))}"
         escorts = len(self.personal_fleet_entries())
         if not escorts and not support:
             return "Sailing alone"
@@ -290,7 +295,22 @@ class HudMixin:
             return ("R", f"search the beach of {site.island_name}") if site.map_found else (None, f"{site.island_name} is on no chart you own")
         if self.near_port:
             return "L", f"take a berth at {self.near_port.name}"
-        return None
+        return self.boat_prompt()
+
+    def boat_prompt(self):
+        if self.in_boat():
+            ship = self.ship_within_hail()
+            beach = "run her up the beach" if self.shore_within_reach() else ""
+            if ship is not None:
+                return "B", f"go aboard {ship.name}" + (f"   ·   L  {beach}" if beach else "")
+            return ("L", beach) if beach else None
+        boat = self.boat_on_deck()
+        if not boat:
+            return None
+        if self.ship_is_disabled(self):
+            return "B", f"take to the {self.boat_name(boat)}"
+        near_reef = self.reef_contact(self.ship_x, self.ship_y, 170.0) is not None
+        return ("B", f"lower the {self.boat_name(boat)}") if near_reef or self.lying_off_a_beach() else None
 
     def day_job_within_reach(self):
         reachable = [
@@ -400,7 +420,7 @@ class HudMixin:
             return {
                 "name": self.player_ship_name, "class": self.current_ship, "heading": self.ship_heading,
                 "hull": (self.player_hull, self.player_max_hull), "crew": self.player_crew, "morale": morale, "loyalty": loyalty,
-                "allegiance": "Your flagship", "standing": "", "place": "", "order": None,
+                "allegiance": "Your flagship", "standing": "", "nature": "", "place": "", "order": None,
                 "look": self.flagship_look(),
             }
         in_fleet = any(member is vessel for member in self.fleet)
@@ -417,6 +437,7 @@ class HudMixin:
             "morale": float(getattr(vessel, "crew_morale", 65.0)), "loyalty": float(getattr(vessel, "crew_loyalty", 65.0)),
             "allegiance": ("Sailing with you for now" if supporting else "One of yours") if in_fleet else f"{faction}, {role}" if in_traffic and role else faction,
             "standing": standing, "place": f"{math.hypot(dx, dy) / UNITS_PER_LEAGUE:.1f} leagues {cardinal(math.degrees(math.atan2(dy, dx)))}",
+            "nature": "" if in_fleet else describe_attributes(vessel.attributes),
             "order": self.escort_order(vessel) if in_fleet and not supporting else None,
             "look": self.vessel_look(vessel, role if in_traffic else faction, in_fleet),
         }
@@ -441,6 +462,7 @@ class HudMixin:
         rows = [
             f"{details['class']}  ·  hull {hull:,.0f}/{maximum:,.0f}",
             details["allegiance"] + (f"  ·  {details['standing']}" if details["standing"] else ""),
+            details["nature"],
             f"Crew {details['crew']:,}  ·  morale {details['morale']:.0f}  ·  loyalty {details['loyalty']:.0f}",
             details["place"],
         ]

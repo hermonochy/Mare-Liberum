@@ -84,11 +84,9 @@ class DiplomacyMixin:
             attitude = self.npc_relation_label(ship)
             ship.player_attitude = attitude.lower()
             ship.hostile_to_player = bool(getattr(ship, "player_provoked", False) or attitude == "HOSTILE")
-            if ship.hostile_to_player and ship.hull > 0 and not ship.retreating:
-                ship.combat_target_name = "__player__"
-            elif ship.combat_target_name == "__player__":
-                ship.combat_target_name = ""
         for pirate in getattr(self, "pirates", []):
+            if pirate.event_id and not pirate.player_provoked:
+                continue
             pirate.player_attitude = self.npc_relation_label(pirate).lower()
 
     def adjust_faction_relation(self, faction, amount, reason, announce=True):
@@ -141,8 +139,6 @@ class DiplomacyMixin:
             member.player_provoked = True
             member.hostile_to_player = True
             member.player_attitude = "hostile"
-            member.combat_target_name = "__player__"
-            member.under_attack = True
         self.refresh_port_standings()
 
     def record_player_attack_on_pirate(self, pirate, source="your guns"):
@@ -150,7 +146,6 @@ class DiplomacyMixin:
             pirate.player_incident_recorded = True
             pirate.player_provoked = True
             pirate.player_attitude = "hostile"
-            pirate.npc_target_name = "__player__"
             return
         if self.faction_for_npc(pirate) != FACTION_SETTINGS["PIRATE_FACTION"]:
             self.record_player_attack_on_npc(pirate, source)
@@ -173,7 +168,6 @@ class DiplomacyMixin:
         for member in group:
             member.player_provoked = True
             member.player_attitude = "hostile"
-            member.npc_target_name = "__player__"
 
     def record_player_sunk_npc(self, ship):
         faction = self.faction_for_npc(ship)

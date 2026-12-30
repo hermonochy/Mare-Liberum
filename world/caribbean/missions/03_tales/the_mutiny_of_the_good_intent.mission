@@ -5,7 +5,7 @@ mission "The Mutiny of the Good Intent"
     destination "Free Sailors' Haven"
     reward 620
     objective kills 1
-    enemy "Discipline" "Brig"
+    enemy "Discipline" "Brig" aggressive hunting stubborn
     battlefield "the waters off Black Flag Anchorage" 26266 12154
     to show
         expression time >= 1500 and jobs >= 3
@@ -22,6 +22,9 @@ mission "The Mutiny of the Good Intent"
     on victory
         conversation
             `There's a man in the water, giving orders to it. Nothing's happening. The mutineers throw him a line. Somebody asks him if he'd like a sandwich.`
+    on capture
+        conversation
+            `Their old captain's locked himself in his cabin, and he's giving orders through the keyhole. Nothing's happening. After a while the mutineers push a sandwich under the door.`
     on visit
         conversation
             `There are proper forms, at Free Sailors' Haven. *Reason for mutiny*, it says, and there's a space. They pass it round. They can't decide how to put it.`

@@ -5,7 +5,7 @@ mission "Four Hundred Names"
     destination "Sugarhook"
     reward 840
     objective kills 1
-    enemy "Sweet Reason" "Brig"
+    enemy "Sweet Reason" "Brig" fighting fleeing
     battlefield "the waters off La Compagnie" 5587 8022
     passengers 3
     to offer
@@ -25,6 +25,10 @@ mission "Four Hundred Names"
     on victory
         conversation
             `Vaughan's in the water, in his white coat. He's shouting that he'll have the law on you.`
+            `"Which law?" calls Madame Zéphirine, over the rail. "The one about reading things before you sign them?"`
+    on capture
+        conversation
+            `Vaughan's on his own quarterdeck, in his white coat, with a pike on either side of him. He's shouting that he'll have the law on you.`
             `"Which law?" calls Madame Zéphirine, over the rail. "The one about reading things before you sign them?"`
     on visit
         conversation

@@ -9,9 +9,9 @@ mission "Somebody Talked"
     support_ship "Nancy" "Brig"
     support_ship "Flint's Regards" "Brigantine"
     battlefield "the Blue Channel" 8450 3150
-    enemy "Ragged Crown" "Brig"
-    enemy "Crimson Gull" "Brigantine"
-    enemy "Iron Vow" "Corvette"
+    enemy "Ragged Crown" "Brig" aggressive guarding
+    enemy "Crimson Gull" "Brigantine" aggressive hunting
+    enemy "Iron Vow" "Corvette" aggressive guarding stubborn
     to offer
         has "A Crate of Mouldering Sermons: done"
     on offer

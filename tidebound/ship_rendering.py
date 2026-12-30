@@ -13,11 +13,13 @@ from .ship_fittings import (
     FLAG_DESIGNS,
     HULL_FINISHES,
     HULL_FORMS,
+    NO_BOAT,
     SAIL_DESIGNS,
     VISUAL_UPGRADES,
     normalise_ship_customisation,
     ship_customisation_effects,
 )
+from .ships import is_ships_boat, pulls_oars
 
 SHIP_MARGIN = 30
 DECK = (156, 116, 74)
@@ -72,7 +74,7 @@ def ship_hull_geometry(ship_type, customisation=None):
     hull = [
         (start_x + length * 0.035, centre_y),
         *((x, centre_y - breadth) for x, breadth in zip(stations, breadths)),
-        (end_x + 7, centre_y),
+        (end_x + min(7.0, length * 0.06), centre_y),
         *((x, centre_y + breadth) for x, breadth in reversed(list(zip(stations, breadths)))),
     ]
     return length, beam, canvas_width, canvas_height, centre_y, start_x, end_x, hull
@@ -100,6 +102,7 @@ class ShipPainter:
     def __init__(self, ship_type, customisation, detail):
         self.stats = SHIP_CLASSES.get(ship_type, SHIP_CLASSES[DEFAULT_SHIP_CLASS])
         self.rig = self.stats["rig"]
+        self.is_boat = is_ships_boat(ship_type)
         (self.length, self.beam, width, height, self.centre_y,
          self.start_x, self.end_x, hull) = ship_hull_geometry(ship_type, customisation)
         self.half_beam = self.beam / 2.0
@@ -159,12 +162,70 @@ class ShipPainter:
             x = self.at(0.53)
             canvas.circle((66, 44, 28), (x, self.centre_y), self.beam * 0.07)
             canvas.circle((150, 108, 66), (x, self.centre_y), self.beam * 0.045)
-            boat = self.at(0.66)
-            canvas.ellipse((70, 46, 29), (boat, self.centre_y), (self.beam * 0.24, self.beam * 0.085))
-            canvas.ellipse((176, 136, 88), (boat, self.centre_y), (self.beam * 0.20, self.beam * 0.055))
         canvas.outline((70, 47, 30), bow_curve((self.end_x - self.length * 0.02, self.centre_y),
                                               (self.end_x + self.length * 0.13, self.centre_y), (0, 0), 2),
                        max(1.6, self.beam * 0.045), False)
+
+    def draw_boat_on_deck(self, boat):
+        """Her boat, on its chocks amidships and a little to one side."""
+        stats = SHIP_CLASSES[boat]
+        x = self.at(0.60)
+        reach = self.breadth_at(x) or self.half_beam * 0.8
+        length = min(stats["length"], self.length * 0.36) / 2
+        beam = min(stats["beam"] / 2, reach * 0.50)
+        y = self.centre_y + reach * 0.16
+        self.canvas.ellipse((52, 35, 22), (x + 1.2, y + 1.2), (length * 1.04, beam * 1.08))
+        if stats["rig"] == "raft":
+            for log in range(-2, 3):
+                self.canvas.line((152, 112, 70), (x - length, y + log * beam * 0.38), (x + length, y + log * beam * 0.38), beam * 0.30)
+            return
+        self.canvas.ellipse((214, 200, 170), (x, y), (length, beam))
+        self.canvas.ellipse((104, 72, 44), (x, y), (length * 0.88, beam * 0.72))
+        for thwart in (-0.45, 0.0, 0.45):
+            self.canvas.line((186, 146, 96), (x + length * thwart, y - beam * 0.66), (x + length * thwart, y + beam * 0.66), 1.4)
+
+    def draw_open_boat(self, colour, trim):
+        """A boat with no deck: planks, ribs, thwarts to sit on and a tiller."""
+        canvas = self.canvas
+        canvas.polygon((20, 15, 13), self.inset(1.02, 1.08))
+        canvas.polygon(shade(colour, 1.10), self.hull)
+        canvas.outline(trim, self.inset(0.985, 0.92), 1.4)
+        canvas.polygon((84, 57, 35), self.inset(0.95, 0.78))
+        canvas.polygon((122, 87, 54), self.inset(0.88, 0.56))
+        for rib in range(1, 10):
+            x = self.at(rib * 0.1)
+            reach = self.breadth_at(x) * 0.76
+            canvas.line((66, 44, 28), (x, self.centre_y - reach), (x, self.centre_y + reach), 0.6)
+        canvas.line((74, 50, 31), (self.at(0.06), self.centre_y), (self.at(0.95), self.centre_y), 1.2)
+        for along in (0.24, 0.40, 0.56, 0.72):
+            x = self.at(along)
+            reach = self.breadth_at(x) * 0.84
+            canvas.line((58, 38, 24), (x + 0.8, self.centre_y - reach), (x + 0.8, self.centre_y + reach), 3.6)
+            canvas.line((190, 148, 98), (x, self.centre_y - reach), (x, self.centre_y + reach), 2.8)
+        canvas.line((60, 40, 25), (self.at(0.01), self.centre_y), (self.at(0.15), self.centre_y), 1.6)
+        canvas.outline((92, 66, 42), self.hull, 0.8)
+
+    def draw_raft(self):
+        """Logs, crosspieces, a good deal of rope, and a barrel."""
+        canvas = self.canvas
+        logs = 6
+        for log in range(logs):
+            y = self.centre_y + (log - (logs - 1) / 2) * self.beam / logs
+            short = self.length * (0.02 + 0.035 * ((log * 5) % 3))
+            for thickness, tone in ((self.beam / logs * 1.04, (48, 33, 21)), (self.beam / logs * 0.86, (134, 97, 60)), (self.beam / logs * 0.34, (176, 134, 88))):
+                canvas.line(tone, (self.start_x + short, y), (self.end_x - short * 0.7, y), thickness)
+            canvas.circle((198, 160, 112), (self.end_x - short * 0.7, y), self.beam / logs * 0.36)
+        for along in (0.16, 0.50, 0.84):
+            x = self.at(along)
+            canvas.line((52, 35, 22), (x + 0.8, self.centre_y - self.half_beam), (x + 0.8, self.centre_y + self.half_beam), 4.4)
+            canvas.line((164, 122, 78), (x, self.centre_y - self.half_beam), (x, self.centre_y + self.half_beam), 3.2)
+            for log in range(logs):
+                y = self.centre_y + (log - (logs - 1) / 2) * self.beam / logs
+                canvas.line((214, 196, 156), (x - 2.4, y - 1.4), (x + 2.4, y + 1.4), 0.9)
+        barrel = (self.at(0.30), self.centre_y - self.beam * 0.16)
+        canvas.circle((44, 30, 19), barrel, 4.4)
+        canvas.circle((158, 114, 70), barrel, 3.6)
+        canvas.circle((96, 90, 84), barrel, 3.6, 0.7)
 
     def draw_quarterdeck(self, trim):
         """Raised decks at the stern, each lighter than the one below it."""
@@ -236,7 +297,7 @@ class ShipPainter:
 
     def draw_oars(self, rowers, stroke):
         stroke = math.sin(stroke * math.tau) * 5.0
-        count = max(4, min(24, rowers // 3))
+        count = (rowers + 1) // 2 if self.is_boat else max(4, min(24, rowers // 3))
         for index in range(count):
             x = self.at(0.27 + 0.52 * index / max(1, count - 1))
             reach = self.breadth_at(x)
@@ -338,11 +399,21 @@ def paint_hull(look, detail, rowers=0, stroke=0.0):
     fittings = look.fittings
     painter = ShipPainter(look.ship_type, fittings, detail)
     colour, trim, _ = _paintwork(look, fittings)
-    if rowers >= 8:
+    if rowers and pulls_oars(look.ship_type, rowers):
         painter.draw_oars(rowers, stroke)
+    if painter.is_boat:
+        if painter.rig == "raft":
+            painter.draw_raft()
+        else:
+            painter.draw_open_boat(colour, trim)
+            painter.draw_masts()
+        return painter.canvas.surface
     painter.draw_hull(colour, trim)
     painter.draw_planking()
     painter.draw_deck_fittings()
+    boat = fittings["ships_boat"] if fittings else "Longboat" if painter.length > 170 else NO_BOAT
+    if boat != NO_BOAT:
+        painter.draw_boat_on_deck(boat)
     painter.draw_quarterdeck(trim)
     cannon = fittings["cannon_type"] if fittings else "Standard Culverins"
     sequence = cannon_loadout_sequence(dict(look.cannon_loadout) or None, look.ship_type, cannon, look.cannon_upgrade)
@@ -371,5 +442,6 @@ def paint_canvas(look, detail, trim, deployment, flutter=0.0):
     phase = flutter * math.tau
     SailPlan(painter.canvas, painter.stats, painter.centre_y, painter.half_beam, colour, design["secondary"], pattern, sail_type,
              pirate, deployment, trim, phase).draw(painter.masts, painter.rig)
-    painter.draw_ensign(look.faction, flag_design, trim.flag, phase)
+    if painter.rig != "raft":
+        painter.draw_ensign(look.faction, flag_design, trim.flag, phase)
     return painter.canvas.surface

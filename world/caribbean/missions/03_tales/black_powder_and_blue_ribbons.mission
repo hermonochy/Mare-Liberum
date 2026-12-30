@@ -5,7 +5,7 @@ mission "Black Powder and Blue Ribbons"
     destination "Black Flag Anchorage"
     reward 680
     objective kills 1
-    enemy "Sour Grapes" "Brig"
+    enemy "Sour Grapes" "Brig" aggressive hunting
     battlefield "the waters off Port Royal" 4281 2143
     to show
         expression time >= 1900 and jobs >= 3
@@ -22,6 +22,9 @@ mission "Black Powder and Blue Ribbons"
     on victory
         conversation
             `He's still arguing when they pull him out. "It was *underdone!*" he's shouting. "In the *middle!*"`
+    on capture
+        conversation
+            `He's still arguing when they bring him up on deck. "It was *underdone!*" he's shouting. "In the *middle!*"`
     on visit
         conversation
             `There's a shelf at Black Flag Anchorage where the pirates keep the things they're proudest of. There's a Spanish admiral's sword, and the ear of somebody famous. They clear a space. They put the cup in the middle.`

@@ -4,7 +4,7 @@ mission "The False Light"
     event_delay 14 28
     event_faction "Pirate Brotherhood"
     event_attitude "hostile"
-    event_action spawn_fleet "The False Light" "Captain Jem Skerritt" 2 3 4 0.42 820 "Schooner" "Sloop" "Xebec" attitude=hostile faction="Pirate Brotherhood" behavior=aggressive bounty=35 aggressive=true
+    event_action spawn_fleet "The False Light" "Captain Jem Skerritt" 2 3 4 0.42 820 "Schooner" "Sloop" "Xebec" aggressive bounty attitude=hostile faction="Pirate Brotherhood" bounty=35
     event_action set_flag "false_light_ambush_seen" true
     event_announcement "A lantern flashes twice from a low black hull. The signal is answered from both sides of your wake. The lights are false; the guns are not." 8
     event_journal_entry "The False Light used a pair of signal lamps to draw ships into a crossfire. Its captain was Jem Skerritt."

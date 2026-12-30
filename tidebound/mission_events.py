@@ -6,6 +6,7 @@ from pathlib import Path
 from .config import FACTION_SETTINGS, MISSION_SUPPORT_CONFIG, SHIP_CLASSES, TRADE_GOODS_BY_ID
 from .mission_system import MissionParser
 from .outfit_catalogue import OUTFIT_UPGRADES
+from .ship_attributes import parse_attributes
 
 
 CONDITION_TYPES = {
@@ -63,6 +64,8 @@ ACTION_TYPES = {
     "journal",
     "give_gold",
     "set_gold",
+    "crew_morale",
+    "add_crew",
     "set_flag",
     "add_flag",
     "remove_flag",
@@ -197,13 +200,15 @@ def validate_actions(actions, source):
                     raise ValueError(f"spawn_fleet field '{field}' must be finite in {source}")
             if str(action.get("attitude", "hostile")) not in {"", "hostile", "friendly", "neutral"}:
                 raise ValueError(f"spawn_fleet attitude is invalid in {source}")
-            if str(action.get("behavior", "standard")) not in {"", "standard", "aggressive", "cowardly", "escort", "bounty"}:
-                raise ValueError(f"spawn_fleet behavior is invalid in {source}")
+            try:
+                action["attributes"] = parse_attributes(action.get("attributes", ()))
+            except ValueError as error:
+                raise ValueError(f"spawn_fleet: {error} in {source}") from error
         if kind in {"add_cargo", "remove_cargo"}:
             good_id = str(action.get("good", ""))
             if good_id not in TRADE_GOODS_BY_ID:
                 raise ValueError(f"Unknown cargo good '{good_id}' in {source}")
-        if kind in {"give_gold", "set_gold", "add_flag", "add_cargo", "remove_cargo", "repair_ship", "grant_upgrade", "set_bounty"}:
+        if kind in {"give_gold", "set_gold", "crew_morale", "add_crew", "add_flag", "add_cargo", "remove_cargo", "repair_ship", "grant_upgrade", "set_bounty"}:
             if not math.isfinite(float(action.get("amount", 0))):
                 raise ValueError(f"Action '{kind}' requires a finite amount in {source}")
         if kind == "grant_upgrade" and str(action.get("upgrade", "")) not in OUTFIT_UPGRADES:

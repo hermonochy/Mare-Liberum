@@ -5,6 +5,7 @@ import pygame
 from .graphics.textures import SurfaceCache
 from .sail_trim import BROADSIDE_TRIM, Rigging, SailTrim
 from .ship_rendering import paint_canvas, paint_hull
+from .ships import pulls_oars
 
 DETAIL_LEVELS = (0.75, 1.5, 3.0, 6.0)
 OVERSAMPLING = 2.2
@@ -53,8 +54,8 @@ class ShipSprites:
         trim = SailTrim(*(round(value / step) * step for value, step in zip(trim, TRIM_STEPS)))
         deployment = round(max(0.0, min(1.0, deployment)) * 10) / 10
         flutter = int(seconds / FLUTTER_SECONDS * FLUTTER_FRAMES) % FLUTTER_FRAMES if deployment else 0
-        stroke = int(seconds / OAR_SECONDS * OAR_FRAMES) % OAR_FRAMES if rowers >= 8 else 0
-        rowers = rowers if rowers >= 8 else 0
+        stroke = int(seconds / OAR_SECONDS * OAR_FRAMES) % OAR_FRAMES if rowers and pulls_oars(look.ship_type, rowers) else 0
+        rowers = rowers if pulls_oars(look.ship_type, rowers) else 0
         key = (look, trim, deployment, flutter, rowers, stroke, scale)
         if key not in self.dressed:
             if owner in self.latest and (self.rested < FRAMES_PER_PAINTING or self.zooming):

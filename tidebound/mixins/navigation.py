@@ -680,7 +680,8 @@ class NavigationMixin:
         desired_y = math.sin(desired_angle)
         player_radius = SHIP_COLLISION_RADII.get(self.current_ship, 34.0)
         distance_to_player = math.hypot(self.ship_x - x, self.ship_y - y)
-        if distance_to_player < 620.0:
+        going_alongside = self.ship_to_come_alongside(vessel)
+        if distance_to_player < 620.0 and going_alongside is not self:
             other_vx, other_vy = self.ship_vx, self.ship_vy
             rel_x, rel_y = self.ship_x - x, self.ship_y - y
             rel_vx, rel_vy = other_vx - vx, other_vy - vy
@@ -705,7 +706,7 @@ class NavigationMixin:
                 + [("pirate", other) for other in getattr(self, "pirates", ())]
             )
         for group_name, other in nearby_entries:
-            if other is vessel:
+            if other is vessel or other is going_alongside:
                 continue
             dx = other.x - x
             dy = other.y - y

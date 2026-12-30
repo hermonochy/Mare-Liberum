@@ -36,9 +36,9 @@ python tools/playtest_missions.py caribbean # plays the story through with rando
 | `lead "..."` | The sentence shown when this mission is the next one available: in the log, on the slip at the bottom right, and when the mission before it ends. Name the harbour. |
 | `illustration "harbour_dawn"` | A picture from `assets/dialogue/illustrations`, by file name without its extension. |
 | `deadline_days 12` | Game days allowed. One day is 60 seconds of sailing at normal speed. |
-| `enemy "The Kestrel" "Corvette"` | A named target for a battle. The class is optional. |
+| `enemy "The Kestrel" "Corvette" fleeing laden` | A named target for a battle. The class is optional, and so are the [attributes](#ship-attributes) after it. |
 | `battlefield "the waters off Redoubt" 23178 10720` | Where the battle is, in the same units as `world.mare`. Every battle needs one. |
-| `support_ship "Nancy" "Brig"` | A ship that sails with the player for this mission. |
+| `support_ship "Nancy" "Brig" aggressive` | A ship that sails with the player for this mission, with attributes if she needs any. |
 | `log "text"` | Adds a line to the Voyage page. |
 | `log "People" "Mara Bell" "text"` | Adds a note about somebody to the People page. |
 
@@ -53,7 +53,39 @@ choice
         goto quiet
 ```
 
-Conversations belong to a stage of the mission: `on offer`, `on accept`, `on depart`, `on waypoint_1`, `on visit` at the destination and `on complete`. A battle can also have `on kill`, after each ship, and `on victory`, which takes its place after the last one. Missions that end at sea, such as `objective explore`, go straight to `on complete`.
+Conversations belong to a stage of the mission: `on offer`, `on accept`, `on depart`, `on waypoint_1`, `on visit` at the destination and `on complete`. A battle can also have `on kill`, after each ship, and `on victory`, which takes its place after the last one. If the last ship was boarded and taken rather than sunk, `on capture` plays instead, when there is one. Missions that end at sea, such as `objective explore`, go straight to `on complete`.
+
+## Ship attributes
+
+Attributes say what a ship is like, and so what she does. Every ship has some. List them after the name and class, in any order:
+
+```text
+enemy "Bounty Bess" "Schooner" fighting fleeing bounty
+enemy "The Long Shadow" "Frigate" aggressive stubborn veteran
+support_ship "The Magpie" "Sloop" fleeing
+```
+
+| Attribute | What she does |
+| --- | --- |
+| `aggressive` | Goes looking for enemies. With none in sight she sails for the last place one was reported. |
+| `fighting` | Fights whatever comes near, but doesn't go looking. |
+| `fleeing` | Runs from danger. With `fighting` as well, she weighs up the other side: she fights if she thinks she can win and runs if she doesn't. |
+| `hunting` | Comes after the player from up to 6,000 units away. |
+| `guarding` | Stays round the place she started from and leaves alone anything further off. |
+| `escort` | Keeps beside the first ship in her mission or fleet that isn't an escort. A friendly escort keeps beside the player. |
+| `stubborn` | Never breaks off, however badly it's going. |
+| `yielding` | Strikes her colours as soon as she's boarded, without a fight. |
+| `veteran` | Shoots straighter, reloads faster and is harder to board. |
+| `laden` | Carries three times the usual cargo, so she's worth more taken than sunk. |
+| `bounty` | Has a gold piece over her on the screen and a ring on the chart. This only marks her: the reward is the mission's, or the event's `bounty=`. |
+
+A ship whose attributes don't include `aggressive`, `fighting` or `fleeing` is given `fighting`. An `enemy` with no attributes at all is `aggressive hunting`. Some pairs contradict each other, such as `aggressive` and `fleeing`, and the checker refuses them.
+
+Every enemy can be crippled, boarded and taken like any other ship, and taking her counts as dealing with her. Write the victory scene with that in mind, or add an `on capture` one.
+
+Ships that no script has described take theirs from the `SHIP_ATTRIBUTES` table in `world.mare`. Each role has a list of `[weight, [attributes]]`, and one is drawn for each new ship. The roles are the ones in `TRAFFIC_ROLES`, and `pirate`, `wanted` for the job board's bounties, and `mission enemy`.
+
+To add an attribute, name it in `tidebound/ship_attributes.py`, and give it something to do in `tidebound/mixins/conduct.py`, where captains make up their minds.
 
 ## Starting missions from conditions or events
 
@@ -158,7 +190,7 @@ create_entity ship "League Escort" '{"ship_type": "Sloop", "attitude": "escort",
 create_entity fleet "Salt League Squadron" '{"attitude": "friendly", "ships": [{"name": "League Scout", "ship_type": "Sloop", "x": 18300, "y": 12300}, {"name": "League Guard", "ship_type": "Brig", "x": 18400, "y": 12400}]}'
 ```
 
-A new island or reef accepts either a polygon (at least three `[x, y]` points) or an `x`, `y`, and radius/size. A ship requires a known `ship_type`. Ship attitudes are `hostile`, `neutral`, `friendly`, and `escort` (also `player`/`fleet` for ships added to the player's fleet). A fleet accepts a `ships` array; each entry supplies the same ship properties as `create_entity ship`, and the fleet's `attitude` is used as the default for its ships.
+A new island or reef accepts either a polygon (at least three `[x, y]` points) or an `x`, `y`, and radius/size. A ship requires a known `ship_type`. It can have `attributes`, as a list. Ship attitudes are `hostile`, `neutral`, `friendly`, and `escort` (also `player`/`fleet` for ships added to the player's fleet). A fleet accepts a `ships` array; each entry supplies the same ship properties as `create_entity ship`, and the fleet's `attitude` is used as the default for its ships.
 
 A new ship class inherits unspecified characteristics from the default ship class; provide the changed values under `stats`. Optional `groups` and `spawn_pools` arrays place the class into existing hull categories and random fleet-generation pools. When omitted, the class inherits the default ship class's memberships. For example:
 
@@ -193,6 +225,29 @@ delete_entity shipyard "salt_yard"
 `modify_entity` accepts direct properties and dotted properties such as `services.trade` or `stats.hull`. Nested objects can be supplied as JSON. Ship-class changes update the active class catalogue and its derived cargo/collision values; changing `groups` or `spawn_pools` updates those memberships. `move_entity` supports ports, islands, reefs, wrecks, ships, fleets and generic map entities. Moving a fleet translates all its member ships together. `distance_to_entity` resolves a fleet to the average position of its surviving member ships. Removing the only remaining port or the port where the player is currently docked is refused. A ship class in active use cannot be deleted, and a faction currently used by a port or ship cannot be deleted.
 
 Entity-kind aliases include `harbour`, `harbor`, and `settlement` for `port`; `shipwreck` for `wreck`; `vessel` for `ship`; `class` for `ship_class`; `yard` for `shipyard`; `shoal` for `reef`; and `isle` for `island`.
+
+### The crew
+
+```text
+crew_morale 5
+add_crew 1
+```
+
+`crew_morale` raises the spirits of the flagship's crew, or lowers them if it's negative. `add_crew` takes people on, as far as there is room for them.
+
+### Beaches
+
+What a captain finds after landing a boat comes from the `LANDFALLS` list in `world.mare`. Each entry has some `text`, and either `options` or something to `do` straight away. An option has its own `text`, a `reply` and something to `do`. The things to do are any of the commands on this page.
+
+```json
+{
+  "text": ["There's a goat on the beach. It's wearing a hat."],
+  "options": [
+    {"text": "Take the hat.", "reply": ["There are some coins sewn into the lining."], "do": ["give_gold 12"]},
+    {"text": "Salute.", "reply": ["Two of the crew say that it saluted back."], "do": ["crew_morale 5"]}
+  ]
+}
+```
 
 ### Port services and shipyard inventories
 
@@ -254,5 +309,11 @@ This means the same mission can create different ports, factions, fleets or trad
 ## Ambient mission events
 
 The ambient event format also supports the expanded condition and action types. Existing logical groups (`all`, `any`, `not`) and comparisons can be combined with conditions for current-port faction/prosperity/service/shipyard, script variables, combat rating/kills, disabled state and boarding state. New actions use the same entity, variable, scheduling and event commands, represented in the event JSON as `create_entity`, `modify_entity`, `delete_entity`, `move_entity`, `add_port_service`, `remove_port_service`, `add_shipyard_ship`, `remove_shipyard_ship`, `set_variable`, `add_variable`, `remove_variable`, `schedule_action`, and `emit_event`.
+
+`spawn_fleet` takes attributes among its ship classes, and they apply to the whole fleet:
+
+```text
+event_action spawn_fleet "The False Light" "Captain Jem Skerritt" 2 3 4 0.42 820 "Schooner" "Sloop" aggressive bounty attitude=hostile bounty=35
+```
 
 The full expression language available to mission `start_expression` is broader than the ambient-event expression parser. Ambient event trigger expressions support the event variables and named one-argument functions listed by the event parser; use mission `start_expression` for compound distance-to-entity checks or multi-argument world queries.

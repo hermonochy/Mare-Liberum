@@ -2369,6 +2369,181 @@
         "speed": 48.0
       }
     },
+    "SHIP_ATTRIBUTES": {
+      "merchant": [
+        [
+          4,
+          [
+            "fleeing"
+          ]
+        ],
+        [
+          3,
+          [
+            "fighting"
+          ]
+        ],
+        [
+          4,
+          [
+            "fighting",
+            "fleeing"
+          ]
+        ],
+        [
+          1,
+          [
+            "fleeing",
+            "laden"
+          ]
+        ],
+        [
+          1,
+          [
+            "fighting",
+            "laden"
+          ]
+        ]
+      ],
+      "fishing": [
+        [
+          4,
+          [
+            "fleeing",
+            "yielding"
+          ]
+        ],
+        [
+          1,
+          [
+            "fleeing"
+          ]
+        ]
+      ],
+      "naval patrol": [
+        [
+          5,
+          [
+            "aggressive"
+          ]
+        ],
+        [
+          2,
+          [
+            "aggressive",
+            "stubborn"
+          ]
+        ],
+        [
+          1,
+          [
+            "aggressive",
+            "veteran"
+          ]
+        ]
+      ],
+      "mail packet": [
+        [
+          1,
+          [
+            "fleeing"
+          ]
+        ]
+      ],
+      "whaler": [
+        [
+          3,
+          [
+            "fighting",
+            "fleeing"
+          ]
+        ],
+        [
+          1,
+          [
+            "fleeing"
+          ]
+        ],
+        [
+          1,
+          [
+            "fighting"
+          ]
+        ]
+      ],
+      "pirate": [
+        [
+          7,
+          [
+            "aggressive"
+          ]
+        ],
+        [
+          2,
+          [
+            "fighting",
+            "fleeing"
+          ]
+        ],
+        [
+          1,
+          [
+            "aggressive",
+            "veteran"
+          ]
+        ],
+        [
+          1,
+          [
+            "aggressive",
+            "stubborn"
+          ]
+        ]
+      ],
+      "wanted": [
+        [
+          3,
+          [
+            "aggressive",
+            "bounty"
+          ]
+        ],
+        [
+          3,
+          [
+            "fighting",
+            "fleeing",
+            "bounty"
+          ]
+        ],
+        [
+          2,
+          [
+            "fleeing",
+            "laden",
+            "bounty"
+          ]
+        ],
+        [
+          1,
+          [
+            "aggressive",
+            "stubborn",
+            "veteran",
+            "bounty"
+          ]
+        ]
+      ],
+      "mission enemy": [
+        [
+          1,
+          [
+            "aggressive",
+            "hunting"
+          ]
+        ]
+      ]
+    },
     "ADMIRAL_NAMES": {
       "naval patrol": [
         "Admiral Horatio Strand",
@@ -7369,7 +7544,422 @@
           }
         ]
       }
-    }
+    },
+    "LANDFALLS": [
+      {
+        "text": [
+          "Somebody's been living here. There's a hut, with a doorstep, and a row of shells down each side of the garden path. A man comes round the corner with a watering can.",
+          "\"Oh,\" he says. \"Visitors.\" He looks at his feet. \"I wasn't expecting anybody till I'd finished the porch.\""
+        ],
+        "options": [
+          {
+            "text": "\"Do you want rescuing?\"",
+            "reply": [
+              "He thinks about it. \"Would I have to give a week's notice?\" he says. In the end he comes just as he is, with the can."
+            ],
+            "do": [
+              "add_crew 1"
+            ]
+          },
+          {
+            "text": "\"It's a lovely porch.\"",
+            "reply": [
+              "He goes quite pink. He gives you a bag of limes, and waves until you're out of sight."
+            ],
+            "do": [
+              "crew_morale 5"
+            ]
+          }
+        ]
+      },
+      {
+        "text": [
+          "There's a cross at the top of the beach, made out of two barrel staves. There's a name cut in it, quite carefully. It says TOM. That's all it says.",
+          "Somebody's put flowers there. They aren't old."
+        ],
+        "options": [
+          {
+            "text": "Pick some more.",
+            "reply": [
+              "You leave some of the yellow ones. The crew are quiet going back, but it's a good sort of quiet."
+            ],
+            "do": [
+              "crew_morale 4"
+            ]
+          },
+          {
+            "text": "Look for whoever it was.",
+            "reply": [
+              "There's nobody. There's only the mark of a keel, going down to the water. You find a silver button where it ends, and you put it on the cross."
+            ],
+            "do": [
+              "crew_morale 3"
+            ]
+          }
+        ]
+      },
+      {
+        "text": [
+          "There's a post, with a brass plate on it. PROPERTY OF THE MERIDIAN COMPANY, it says. There isn't anything else here. It's forty yards of sand, with a post in it."
+        ],
+        "options": [
+          {
+            "text": "Take the plate.",
+            "reply": [
+              "It's good brass. The sand doesn't look any different without it."
+            ],
+            "do": [
+              "give_gold 18"
+            ]
+          },
+          {
+            "text": "Add something underneath.",
+            "reply": [
+              "You scratch *ALSO THE TIDE'S* below it. It seems only fair to warn them."
+            ],
+            "do": [
+              "crew_morale 5"
+            ]
+          }
+        ]
+      },
+      {
+        "text": [
+          "There are six bundles under an upturned skiff, all sewn up in oilcloth. There's a tally on the rock behind it in chalk. The last mark's four years old."
+        ],
+        "options": [
+          {
+            "text": "Take them.",
+            "reply": [
+              "Tobacco, and lace, and a very large number of spoons. None of it's ever paid duty."
+            ],
+            "do": [
+              "add_cargo contraband 4"
+            ]
+          },
+          {
+            "text": "Leave them for whoever's late.",
+            "reply": [
+              "You add a stroke to the tally before you go, so that they'll know somebody called."
+            ],
+            "do": [
+              "crew_morale 3"
+            ]
+          }
+        ]
+      },
+      {
+        "text": [
+          "There are three children on the beach, flying a kite. They stop when they see you. You look at the chart. There isn't a village on it.",
+          "\"There isn't one,\" says the tallest. \"Our mum said to say so.\""
+        ],
+        "options": [
+          {
+            "text": "\"Then we haven't seen it.\"",
+            "reply": [
+              "She nods. She's got a good deal of authority. \"You can have a fish,\" she says. They give you eleven."
+            ],
+            "do": [
+              "add_cargo fish 2"
+            ]
+          },
+          {
+            "text": "\"Would she like a box of nails?\"",
+            "reply": [
+              "It turns out that she would. She comes down herself to say so, and brings a cake. She's wearing a cutlass, but she's put a clean apron on over it."
+            ],
+            "do": [
+              "crew_morale 7"
+            ]
+          }
+        ]
+      },
+      {
+        "text": [
+          "A storm's been tidying up. There's a whole beach of good straight timber here, all lying the same way, as if somebody meant to come back for it.",
+          "You wait for a bit, in case they do."
+        ],
+        "do": [
+          "add_cargo timber 3"
+        ]
+      },
+      {
+        "text": [
+          "There's an old woman sitting under a palm tree, writing in a book. She holds up a finger for you to wait, and finishes the line.",
+          "\"I came here to get away from people,\" she says. \"That was nineteen years ago. How are they?\""
+        ],
+        "options": [
+          {
+            "text": "\"Much the same.\"",
+            "reply": [
+              "\"Ah,\" she says. She sounds a bit disappointed, but not surprised. She writes it down."
+            ],
+            "do": [
+              "crew_morale 2"
+            ]
+          },
+          {
+            "text": "\"Some of them are all right.\"",
+            "reply": [
+              "She looks up at you, for quite a while. \"Well,\" she says. \"I'll think about it.\" There's soup."
+            ],
+            "do": [
+              "crew_morale 6"
+            ]
+          }
+        ]
+      },
+      {
+        "text": [
+          "There's the skeleton of a ship at the top of the beach, a long way above the tide. There are ferns growing out of her.",
+          "The brass on her wheel's still bright. Somebody comes here and polishes it."
+        ],
+        "options": [
+          {
+            "text": "Look in the hold.",
+            "reply": [
+              "There's a locker, with fourteen silver spoons in it, and a card. *For whoever needs them*, it says. *Please leave one.*"
+            ],
+            "do": [
+              "give_gold 40"
+            ]
+          },
+          {
+            "text": "Give the wheel a polish.",
+            "reply": [
+              "It takes ten minutes. It looks lovely."
+            ],
+            "do": [
+              "crew_morale 5"
+            ]
+          }
+        ]
+      },
+      {
+        "text": [
+          "Somebody's written HELP on the beach, in stones, in letters ten feet high. It's got moss on it.",
+          "You find him behind the next dune, asleep in a hammock. \"Oh, *that*,\" he says. \"That was years ago. I'm fine.\""
+        ],
+        "options": [
+          {
+            "text": "\"Shall we tidy it up, then?\"",
+            "reply": [
+              "It takes all of you an hour to carry the stones away. He has you leave the H. He says that it might come in."
+            ],
+            "do": [
+              "crew_morale 4"
+            ]
+          },
+          {
+            "text": "\"Come with us anyway.\"",
+            "reply": [
+              "He looks at the hammock. He looks at the sea. \"I'd better bring a coat,\" he says."
+            ],
+            "do": [
+              "add_crew 1"
+            ]
+          }
+        ]
+      },
+      {
+        "text": [
+          "The trees behind the beach are nutmegs. Somebody planted them in rows once, and then went away. They've been getting on with it by themselves."
+        ],
+        "do": [
+          "add_cargo spices 3"
+        ]
+      },
+      {
+        "text": [
+          "There are four old cannon at the top of the beach, looking out to sea. They're so rusty that there are wrens living in them."
+        ],
+        "options": [
+          {
+            "text": "See if there's any powder left.",
+            "reply": [
+              "Most of it's porridge. There's a little at the back, sealed up in lead, that's as dry as the day it was packed."
+            ],
+            "do": [
+              "add_cargo gunpowder 2"
+            ]
+          },
+          {
+            "text": "Don't disturb the wrens.",
+            "reply": [
+              "A small brown head comes out of the nearest muzzle, and tells you what it thinks of you."
+            ],
+            "do": [
+              "crew_morale 4"
+            ]
+          }
+        ]
+      },
+      {
+        "text": [
+          "There's a goat on the beach. It's wearing a hat.",
+          "It's quite a good hat."
+        ],
+        "options": [
+          {
+            "text": "Take the hat.",
+            "reply": [
+              "The goat lets you have it. It gives you a long look, though, as if it's making a note of your name. There are some coins sewn into the lining."
+            ],
+            "do": [
+              "give_gold 12"
+            ]
+          },
+          {
+            "text": "Salute, and leave it to its work.",
+            "reply": [
+              "The crew talk about it for days. Two of them say that it saluted back."
+            ],
+            "do": [
+              "crew_morale 5"
+            ]
+          }
+        ]
+      },
+      {
+        "text": [
+          "A stream comes down out of the trees, and it's so cold that it makes your teeth ache.",
+          "Nobody says anything for a while. Somebody takes their boots off."
+        ],
+        "do": [
+          "crew_morale 6"
+        ]
+      },
+      {
+        "text": [
+          "There's a cask on the tideline, with a crab sitting on top of it. The crab seems to think that it's his."
+        ],
+        "options": [
+          {
+            "text": "Come to an arrangement with the crab.",
+            "reply": [
+              "It takes the better part of an hour, and a biscuit. It's rum."
+            ],
+            "do": [
+              "add_cargo rum 3"
+            ]
+          },
+          {
+            "text": "Let him keep it.",
+            "reply": [
+              "Fair's fair. He was here first. You can hear him knocking on it as you push off, as if he expects somebody to answer."
+            ],
+            "do": [
+              "crew_morale 3"
+            ]
+          }
+        ]
+      },
+      {
+        "text": [
+          "There's a chessboard on a flat rock, with a game half played on it. The pieces are shells. There's a note under a stone. It says, *Your move. Back Thursday.*"
+        ],
+        "options": [
+          {
+            "text": "Make a move.",
+            "reply": [
+              "You put your knight, or possibly your bishop, where it'll do the most good. You feel rather clever. You're halfway back to the boat when you see it."
+            ],
+            "do": [
+              "crew_morale 3"
+            ]
+          },
+          {
+            "text": "Leave it alone.",
+            "reply": [
+              "It isn't your game. You do look at it for quite a long time."
+            ],
+            "do": [
+              "crew_morale 2"
+            ]
+          }
+        ]
+      },
+      {
+        "text": [
+          "The trees are full of parrots, and they all say the same thing.",
+          "They say, \"Oh, not *again*, Gerald.\""
+        ],
+        "do": [
+          "crew_morale 5"
+        ]
+      },
+      {
+        "text": [
+          "There's a hollow in the rock where the tide gets in and the sun gets at it. It's white to the brim.",
+          "\"That's money, that is,\" says the bosun, and he gets out his spoon."
+        ],
+        "do": [
+          "add_cargo salt 4"
+        ]
+      },
+      {
+        "text": [
+          "There's a pool up in the rocks, and it's hot.",
+          "The bosun hasn't had a bath since he was christened. He says that he didn't care for it then. An hour later you can't get him out."
+        ],
+        "do": [
+          "crew_morale 8"
+        ]
+      },
+      {
+        "text": [
+          "There's a footprint in the sand. There's just the one.",
+          "You look round for the other one for some time. Nobody much likes to say anything."
+        ],
+        "options": [
+          {
+            "text": "Follow it.",
+            "reply": [
+              "It's difficult to follow one footprint. You do your best. It points at a coconut."
+            ],
+            "do": [
+              "crew_morale 3"
+            ]
+          },
+          {
+            "text": "Put your own foot next to it.",
+            "reply": [
+              "There. Now there are two. It looks a lot happier."
+            ],
+            "do": [
+              "crew_morale 4"
+            ]
+          }
+        ]
+      },
+      {
+        "text": [
+          "There's a table on the beach, with a cloth on it, and a jar on the cloth. There's a box with a slot in the lid. HONEST JAM, it says. ONE PIECE."
+        ],
+        "options": [
+          {
+            "text": "Pay for the jam.",
+            "reply": [
+              "It's guava. It's very good. You never do find out who makes it."
+            ],
+            "do": [
+              "give_gold -1",
+              "crew_morale 7"
+            ]
+          },
+          {
+            "text": "Just take the jam.",
+            "reply": [
+              "You get about twenty yards. Then you go back, and pay for it."
+            ],
+            "do": [
+              "give_gold -1",
+              "crew_morale 6"
+            ]
+          }
+        ]
+      }
+    ]
   },
   "BOARDING_CONFIG": {
     "under_crew_curve": 2.0,

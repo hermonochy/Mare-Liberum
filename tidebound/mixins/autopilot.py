@@ -176,7 +176,7 @@ class AutopilotMixin:
         self.invalidate_navigation_route(self)
         if restore_oars and previous_oars is not None and not self.docked_port:
             stats = self.player_ship_stats()
-            self.oars_deployed = bool(previous_oars and stats.get("rowers", 0) >= 8 and stats.get("oar_power", 0.0) > 0.0)
+            self.oars_deployed = bool(previous_oars and pulls_oars(self.current_ship, stats["rowers"]) and stats.get("oar_power", 0.0) > 0.0)
         self.autopilot_previous_oars = None
         self._autopilot_navigation_hold_notified = False
         if show_message:
@@ -329,7 +329,7 @@ class AutopilotMixin:
         wind_power = max(0.075, 0.5 + 0.5 * math.cos(
             math.radians(self.autopilot_course_heading - self.wind_angle)
         ))
-        can_row = stats.get("rowers", 0) >= 8 and stats.get("oar_power", 0.0) > 0.0
+        can_row = pulls_oars(self.current_ship, stats["rowers"]) and stats.get("oar_power", 0.0) > 0.0
         self.oars_deployed = bool(can_row and distance > 220.0 and (stats.get("base_sail_force", 1.0) < 0.6 or wind_power < 0.30) and speed < target_speed * 0.82)
 
         if getattr(self, "_navigation_no_safe_heading", False):
@@ -430,7 +430,7 @@ class AutopilotMixin:
         wind_power = max(0.075, 0.5 + 0.5 * math.cos(
             math.radians(self.autopilot_course_heading - self.wind_angle)
         ))
-        can_row = (stage in ("approach", "align") or stats.get("base_sail_force", 1.0) < 0.6) and stats.get("rowers", 0) >= 8 and stats.get("oar_power", 0.0) > 0.0
+        can_row = (stage in ("approach", "align") or stats.get("base_sail_force", 1.0) < 0.6) and pulls_oars(self.current_ship, stats["rowers"]) and stats.get("oar_power", 0.0) > 0.0
         rowing_distance = max(approach_distance, alignment_distance) if stats.get("base_sail_force", 1.0) < 0.6 else (approach_distance if stage == "approach" else alignment_distance)
         self.oars_deployed = bool(
             can_row and rowing_distance > 220.0 and (stats.get("base_sail_force", 1.0) < 0.6 or wind_power < 0.30) and speed < target_speed * 0.82

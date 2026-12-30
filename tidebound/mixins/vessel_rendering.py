@@ -120,7 +120,7 @@ class VesselRenderingMixin:
         rowing = getattr(vessel, "npc_oars_deployed", False) and not disabled
         self.draw_ship(
             id(vessel), self.vessel_look(vessel, faction, allied), vessel.x, vessel.y, vessel.heading,
-            sail_setting=0.0 if getattr(vessel, "berth_port", "") else 0.4 if disabled else 1.0,
+            sail_setting=0.0 if getattr(vessel, "berth_port", "") or getattr(vessel, "left_at_anchor", False) else 0.4 if disabled else 1.0,
             rowers=ship_rower_count(vessel.ship_type, getattr(vessel, "crew", None)) if rowing else 0,
             hull_ratio=vessel.hull / max(1.0, vessel.max_hull), hit_flash=getattr(vessel, "hit_flash", 0.0),
             sinking=sinking, damage_marks=getattr(vessel, "damage_marks", ()),
@@ -206,13 +206,17 @@ class VesselRenderingMixin:
                 self.draw_quarry_marker((sx, sy), max(20, round(34 * self.camera_zoom)))
             if kind != "traffic" or vessel.hull < vessel.max_hull:
                 self.draw_hull_bar(sx, sy - clearance, vessel.hull / max(1.0, vessel.max_hull), kind)
-            if kind != "fleet" and not hunted and self.camera_zoom <= (0.72 if kind == "pirate" else 0.82):
+            if vessel.has("bounty"):
+                self.draw_bounty_marker((sx, sy - clearance - 34))
+            if kind != "fleet" and not hunted and not vessel.has("bounty") and self.camera_zoom <= (0.72 if kind == "pirate" else 0.82):
                 continue
             name = vessel.name
             if disabled:
                 name += " · disabled"
             elif kind == "traffic":
                 name += f" · {vessel.role}"
+            elif getattr(vessel, "bounty_reward", 0):
+                name += f" · {vessel.bounty_reward:,} gold"
             elif getattr(vessel, "mission_support_for", ""):
                 name += " · sailing with you"
             colour = (255, 200, 170) if disabled else {"fleet": (208, 238, 216), "traffic": (236, 228, 200), "pirate": (255, 196, 148)}[kind]
@@ -230,6 +234,19 @@ class VesselRenderingMixin:
         pygame.draw.rect(self.screen, (24, 16, 12), bar, border_radius=2)
         filled = pygame.Rect(bar.x + 1, bar.y + 1, round((width - 2) * max(0.0, min(1.0, fraction))), 3)
         pygame.draw.rect(self.screen, (178, 54, 40) if kind == "pirate" else (104, 170, 118), filled, border_radius=1)
+
+    def draw_bounty_marker(self, centre):
+        """A gold piece with a skull on it, over any ship with a price on her."""
+        x, y = centre
+        pygame.draw.circle(self.screen, (38, 24, 12), (x, y), 12)
+        pygame.draw.circle(self.screen, (222, 176, 82), (x, y), 11)
+        pygame.draw.circle(self.screen, (152, 106, 40), (x, y), 9, 1)
+        pygame.draw.circle(self.screen, (54, 34, 18), (x, y - 1), 5)
+        pygame.draw.rect(self.screen, (54, 34, 18), (x - 3, y + 2, 7, 4))
+        for side in (-2, 2):
+            pygame.draw.circle(self.screen, (222, 176, 82), (x + side, y - 1), 1)
+        for tooth in (-1, 1):
+            pygame.draw.line(self.screen, (222, 176, 82), (x + tooth, y + 3), (x + tooth, y + 5))
 
     def draw_quarry_marker(self, centre, radius):
         for quarter in range(4):

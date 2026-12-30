@@ -11,10 +11,10 @@ mission "The Last Performance of Captain Vane"
     support_ship "Honest Penny" "Schooner"
     support_ship "Mrs Holt's Sundries" "Corvette"
     battlefield "the waters off Hollow Harbour" 15100 9350
-    enemy "Gallows Star" "Frigate"
-    enemy "Pale Tempest" "Corvette"
-    enemy "Iron Duchess" "Corvette"
-    enemy "Widow's Due" "Brig"
+    enemy "Gallows Star" "Frigate" aggressive stubborn
+    enemy "Pale Tempest" "Corvette" aggressive hunting
+    enemy "Iron Duchess" "Corvette" fighting escort
+    enemy "Widow's Due" "Brig" fighting fleeing
     to offer
         has "Carry Them Home: done"
     on offer
@@ -42,7 +42,7 @@ mission "The Last Performance of Captain Vane"
             expression (flag('hearth_fort_resolute') or flag('hearth_mercys_end') or flag('hearth_ashen_bay') or flag('hearth_last_lantern'))
         goto friends_done
         label many_friends
-            spawn_fleet "The Hearth Boats" "Sergeant Pym" 2 3 4 0.35 700 Sloop Cutter attitude=friendly faction=Independent behavior=escort temporary=600
+            spawn_fleet "The Hearth Boats" "Sergeant Pym" 2 3 4 0.35 700 Sloop Cutter escort fighting attitude=friendly faction=Independent temporary=600
         label friends_done
         log "Nine black ships are off Hollow Harbour. We're going out to meet them. If they put out the fires before the Commissioner comes, there is nothing left to show him."
     on depart

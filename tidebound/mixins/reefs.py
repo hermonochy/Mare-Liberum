@@ -162,6 +162,8 @@ class ReefsMixin:
         return None
 
     def apply_reef_damage(self, vessel, dt, kind="npc", ship_radius=30.0):
+        if kind == "player" and self.in_boat():
+            return False
         x = self.ship_x if kind == "player" else vessel.x
         y = self.ship_y if kind == "player" else vessel.y
         reef = self.reef_contact(x, y, ship_radius)
@@ -177,6 +179,7 @@ class ReefsMixin:
                 self.record_crew_casualties(None, damage, flagship=True)
             self.update_ship_disabled_state(self)
             self.player_hit_flash = max(getattr(self, "player_hit_flash", 0.0), 0.12)
+            self.hear_grounding(0.55)
             self.reef_damage_notice_timer = max(0.0, self.reef_damage_notice_timer - dt)
             if self.reef_damage_notice_timer <= 0.0:
                 self.toast_message(f"Coral under the keel. You are on {reef.name}.", 2.5)
@@ -197,7 +200,7 @@ class ReefsMixin:
             self.record_commander_ship_loss(vessel, f"the reef at {reef.name}")
             self.start_ship_sinking(vessel, f"the reef at {reef.name}")
             if isinstance(vessel, PirateShip):
-                self.register_pirate_sunk(vessel, by_player=False)
+                self.register_pirate_beaten(vessel, by_player=False)
                 self.add_journal(f"{vessel.name} struck {reef.name} and is sinking.")
             elif vessel in getattr(self, "traffic_ships", []):
                 self.add_journal(f"{vessel.name} struck {reef.name} and is sinking.")

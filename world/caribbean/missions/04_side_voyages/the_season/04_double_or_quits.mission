@@ -5,9 +5,9 @@ mission "Double or Quits"
     destination "Santa Isabela"
     reward 640
     objective kills 1
-    enemy "Foreclosure" "Cutter"
+    enemy "Foreclosure" "Cutter" aggressive hunting
     battlefield "the waters off Nueva Esperanza" 17830 3844
-    support_ship "Dandelion" "Schooner"
+    support_ship "Dandelion" "Schooner" aggressive
     to offer
         has "What Lord Tansy Didn't Say: done"
     on offer

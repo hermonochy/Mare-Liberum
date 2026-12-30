@@ -1,8 +1,10 @@
 from .atlas import AtlasMixin
 from .autopilot import AutopilotMixin
 from .boarding import BoardingMixin
+from .boats import BoatsMixin
 from .camera import CameraMixin
 from .charts import ChartsMixin
+from .conduct import ConductMixin
 from .controls import ControlsMixin
 from .day_jobs import DayJobsMixin
 from .dialogue_rendering import DialogueRenderingMixin
@@ -21,6 +23,7 @@ from .rendering import RenderingMixin
 from .save_load import SaveLoadMixin
 from .shipwrecks import ShipwreckMixin
 from .shipyard_fleet import ShipyardFleetMixin
+from .sound import SoundMixin
 from .trade import TradeMixin
 from .traffic import TrafficMixin
 from .traffic_routes import TrafficRoutesMixin
@@ -34,8 +37,10 @@ __all__ = [
     "AtlasMixin",
     "AutopilotMixin",
     "BoardingMixin",
+    "BoatsMixin",
     "CameraMixin",
     "ChartsMixin",
+    "ConductMixin",
     "ControlsMixin",
     "DayJobsMixin",
     "DialogueRenderingMixin",
@@ -54,6 +59,7 @@ __all__ = [
     "SaveLoadMixin",
     "ShipwreckMixin",
     "ShipyardFleetMixin",
+    "SoundMixin",
     "TradeMixin",
     "TrafficMixin",
     "TrafficRoutesMixin",

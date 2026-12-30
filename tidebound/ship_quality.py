@@ -33,6 +33,12 @@ def roll_ship_quality(rng):
     return quality
 
 
+def veteran_ship_quality(quality):
+    """The guns, powder and drill of a crew that has done this before. Her timbers are no younger for it."""
+    values = normalise_ship_quality(quality)
+    return {key: value if key == "hull" else max(value, high) for (key, value), (_, high) in zip(values.items(), QUALITY_LIMITS.values())}
+
+
 def math_is_finite(value):
     return value == value and value not in (float("inf"), float("-inf"))
 

@@ -9,8 +9,8 @@ mission "A Convoy in the Shoals"
     support_ship "Mariner's Rest Guard" "Brigantine"
     support_ship "Open Door" "Brig"
     support_ship "Little Gull Patrol" "Schooner"
-    enemy "The Mercy's Due"
-    enemy "The Red Penny"
+    enemy "The Mercy's Due" aggressive
+    enemy "The Red Penny" aggressive laden
     reward 0
     offer_at "port"
     offer_expression "docked_port == "Mariner's Rest" and mission('the_harbour_steward_s_invitation') == 'done' and since_mission('the_harbour_steward_s_invitation') >= 1800 and visits("Mariner's Rest") >= 4"

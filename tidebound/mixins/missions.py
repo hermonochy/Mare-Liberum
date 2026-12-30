@@ -209,9 +209,9 @@ class MissionMixin:
         original_count = len(self.active_fleet_entries())
         total_count = original_count + len(roster)
         spawned = []
-        for offset, (name, ship_type) in enumerate(roster):
-            if not name or name in self.used_ship_names:
-                name = generate_ship_name(self.rng, self.used_ship_names)
+        for offset, (authored_name, ship_type) in enumerate(roster):
+            afloat = any(ship.name == authored_name for ship in (*self.fleet, *self.pirates, *self.traffic_ships))
+            name = generate_ship_name(self.rng, self.used_ship_names) if afloat or not authored_name else authored_name
             self.used_ship_names.add(name)
             stats = SHIP_CLASSES[ship_type]
             quality = roll_ship_quality(self.rng)
@@ -228,6 +228,7 @@ class MissionMixin:
                 quality=quality,
             )
             support.mission_support_for = mission.mission_id
+            support.give_attributes(mission.ship_attributes.get(authored_name) or [DEFAULT_CONDUCT])
             support.customisation["cannon_type"] = roll_npc_cannon_type(self.rng, ship_type, "naval patrol")
             support.cannon_loadout = default_cannon_loadout(
                 ship_type, support.customisation["cannon_type"], support.upgrades.get("cannons", 0)
@@ -296,7 +297,9 @@ class MissionMixin:
                 quality=quality,
                 faction=mission.enemy_faction,
                 scripted_mission_target=True,
+                post=[x, y],
             )
+            pirate.give_attributes(mission.ship_attributes.get(name) or attributes_for_role(self.rng, "mission enemy"))
             self.pirates.append(pirate)
             spawned.append(pirate)
         self.mission_fleet_spawned = len(spawned) == mission.objective_count
@@ -407,8 +410,8 @@ class MissionMixin:
                 return f"It is done. Make for {mission.destination} and tell them so."
             if mission.objective_count == 1 and mission.enemy_names:
                 name = mission.enemy_names[0]
-                return f"Sail to {mission.battlefield} and sink {name if name.startswith('The ') else 'the ' + name}."
-            return f"Sail to {mission.battlefield} and sink the ships waiting there ({self.mission_kills} of {mission.objective_count} down)."
+                return f"Sail to {mission.battlefield}, and sink or take {name if name.startswith('The ') else 'the ' + name}."
+            return f"Sail to {mission.battlefield}, and sink or take the ships waiting there ({self.mission_kills} of {mission.objective_count} dealt with)."
         if mission.objective_type == "explore":
             return f"Find {mission.objective_target} and close with the shore."
         if mission.objective_type == "salvage":
@@ -692,7 +695,6 @@ class MissionMixin:
                 continue
             pirate.temporary_seconds = -1.0
             pirate.retreating = True
-            pirate.mission_behavior = "retreat"
             if not self.ship_is_disabled(pirate):
                 pirate.heading = math.degrees(math.atan2(pirate.y - self.ship_y, pirate.x - self.ship_x)) % 360.0
 
@@ -908,47 +910,41 @@ class MissionMixin:
             continuation={"action": "start_completion", "mission_id": mission.mission_id},
         )
 
-    def register_pirate_sunk(self, pirate, by_player=False):
+    def register_pirate_beaten(self, pirate, by_player=False, captured=False):
+        """Settle everything that hangs on this ship: bounties, contracts and the mission that sent you after her."""
+        fate = "taken" if captured else "sunk"
         if by_player:
             self.combat_kills = max(0, int(getattr(self, "combat_kills", 0))) + 1
             self.increase_combat_rating(2.5)
             bounty = max(0, int(getattr(pirate, "bounty_reward", 0)))
             if bounty:
                 self.gold += bounty
-                self.add_journal(f"Collected a {bounty:,} gold bounty for sinking {pirate.name}.")
+                self.add_journal(f"Collected a {bounty:,} gold bounty. {pirate.name} is {fate}.")
                 self.toast_message(f"A bounty of {bounty:,} gold is paid.", 4.5)
                 pirate.bounty_reward = 0
-            self.record_player_sunk_pirate(pirate)
-            if not getattr(pirate, "objective_target", False) and not getattr(pirate, "event_id", ""):
-                self.gold += 65
-                self.add_journal(f"Sank {pirate.name}. Salvaged 65 gold from the wreckage.")
-                self.toast_message(f"{pirate.name} is going down. You fish 65 gold out of the wreckage.", 3.6)
-        self.settle_day_job_bounty(pirate, by_player)
+            if not captured:
+                self.record_player_sunk_pirate(pirate)
+                if not pirate.objective_target and not pirate.event_id:
+                    self.gold += 65
+                    self.add_journal(f"Sank {pirate.name}. Salvaged 65 gold from the wreckage.")
+                    self.toast_message(f"{pirate.name} is going down. You fish 65 gold out of the wreckage.", 3.6)
+        self.settle_day_job_bounty(pirate, by_player, fate)
         mission = self.active_mission()
-        if (
-            mission
-            and mission.objective_type == "kills"
-            and pirate.objective_target
-            and pirate.mission_id == mission.mission_id
-            and not self.mission_returning
-        ):
-            self.mission_kills += 1
-            self.toast_message(
-                f"{pirate.name} goes down. That is {self.mission_kills} of {mission.objective_count}.",
-                4.0,
-            )
-            self.add_journal(f"Mission target destroyed: {pirate.name} ({self.mission_kills}/{mission.objective_count}).")
-            finished = self.mission_kills >= mission.objective_count
-            scene = "victory" if finished and mission.sections.get("victory") else "kill"
-            if mission.sections.get(scene):
-                self.start_conversation(mission, scene)
-            if finished:
-                self.mission_returning = True
-                self.toast_message(
-                    f"That is the last of them. Make for {mission.destination}.",
-                    8.0,
-                )
-                self.add_journal(f"Battle objective complete. Return to {mission.destination} for the debrief and reward.")
+        if (mission is None or mission.objective_type != "kills" or self.mission_returning
+                or not pirate.objective_target or pirate.mission_id != mission.mission_id):
+            return
+        self.mission_kills += 1
+        self.toast_message(f"{pirate.name} is {fate}. That is {self.mission_kills} of {mission.objective_count}.", 4.0)
+        self.add_journal(f"Mission target {fate}: {pirate.name} ({self.mission_kills}/{mission.objective_count}).")
+        finished = self.mission_kills >= mission.objective_count
+        scenes = (["capture"] if captured else []) + ["victory", "kill"] if finished else ["kill"]
+        scene = next((name for name in scenes if mission.sections.get(name)), None)
+        if scene:
+            self.start_conversation(mission, scene)
+        if finished:
+            self.mission_returning = True
+            self.toast_message(f"That is the last of them. Make for {mission.destination}.", 8.0)
+            self.add_journal(f"Battle objective complete. Return to {mission.destination} for the debrief and reward.")
 
     def dock(self, port):
         if self.port_attitude(port) == "HOSTILE":
@@ -988,6 +984,8 @@ class MissionMixin:
         else:
             self.trigger_port_visit(port)
         self.complete_day_job_at_port(port)
+        if self.conversation is None:
+            self.look_after_the_shipwrecked()
         try:
             self.save_game(AUTOSAVE_SLOT_NAME, notify=False)
             self.toast_message(f"Made fast at {port.name}, berth {slot + 1}. Autosaved.", 3.8)

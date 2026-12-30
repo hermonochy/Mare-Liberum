@@ -13,6 +13,7 @@ from ..port_services import (
 )
 
 PAGES_OF_PROSE = {"overview", "crew", "captain"}
+SHIPS_BOATS_GROUP = "Ship's Boats"
 
 
 class PortMenuMixin:
@@ -151,7 +152,7 @@ class PortMenuMixin:
         authored_categories = getattr(port, "outfitter_categories", None)
         available = (outfitter_categories_for(port.name, port.faction, prosperity)
                      if authored_categories is None else list(authored_categories))
-        return filter_outfitter_categories(available, port.faction, prosperity)
+        return [*filter_outfitter_categories(available, port.faction, prosperity), SHIPS_BOATS_GROUP]
 
     def port_menu_layout(self):
         width, height = self.screen.get_size()
@@ -265,6 +266,8 @@ class PortMenuMixin:
                     "min_crew": ship_crew_limits(self.current_ship)[0],
                     "max_crew": ship_crew_limits(self.current_ship)[1]}]
         for index, escort in self.personal_fleet_entries():
+            if self.is_out_of_reach_at_anchor(escort):
+                continue
             records.append({"kind": "escort", "index": index, "selection_key": ("escort", id(escort)), "name": escort.name,
                             "type": escort.ship_type, "hull": escort.hull,
                             "max_hull": escort.max_hull,
@@ -391,6 +394,8 @@ class PortMenuMixin:
 
     def port_menu_refit_items(self):
         ship = self.port_menu_selected_ship()
+        if is_ships_boat(ship["type"]):
+            return []
         base_stats = SHIP_CLASSES[ship["type"]]
         upgrades = ship["upgrades"]
         customisation = normalise_ship_customisation(ship.get("customisation"))
@@ -453,7 +458,7 @@ class PortMenuMixin:
             if category == "cannon_type":
                 continue
             for option, values in options.items():
-                if not ship_fitting_available(ship["type"], category, option):
+                if option == NO_BOAT or not ship_fitting_available(ship["type"], category, option):
                     continue
                 installed = customisation[category] == option
                 price = int(values["price"])
@@ -1013,60 +1018,17 @@ class PortMenuMixin:
         personal_indices = [index for index, ship in self.personal_fleet_entries()]
         if int(escort_index) not in personal_indices:
             return False
-        old_flagship = None
+        if self.in_boat():
+            return self.board_from_harbour(promoted)
         old_flagship_name = self.player_ship_name
-        if demote_old:
-            old_flagship = FleetShip(
-                old_flagship_name, self.current_ship, self.ship_x, self.ship_y,
-                self.ship_heading, max(1, int(self.player_hull)), max(1, int(self.player_max_hull)),
-                vx=getattr(self, "ship_vx", 0.0), vy=getattr(self, "ship_vy", 0.0),
-                quality=normalise_ship_quality(getattr(self, "ship_quality", None)),
-                crew=int(getattr(self, "player_crew", ship_crew_limits(self.current_ship)[0])),
-            )
-            old_flagship.upgrades = {key: int(value) for key, value in self.upgrades.items()}
-            old_flagship.customisation = normalise_ship_customisation(self.ship_customisation)
-            old_flagship.cannon_loadout = dict(self.cannon_loadout)
-            old_flagship.anchor_x = old_flagship.x
-            old_flagship.anchor_y = old_flagship.y
-        promoted_data = {
-            "name": promoted.name,
-            "type": promoted.ship_type,
-            "quality": normalise_ship_quality(getattr(promoted, "quality", None)),
-            "customisation": normalise_ship_customisation(getattr(promoted, "customisation", None)),
-            "upgrades": {key: int(value) for key, value in (getattr(promoted, "upgrades", {}) or {}).items()},
-            "cannon_loadout": dict(getattr(promoted, "cannon_loadout", {}) or {}),
-            "crew": int(getattr(promoted, "crew", ship_crew_limits(promoted.ship_type)[0])),
-            "hull_ratio": max(0.0, min(1.0, promoted.hull / max(1, promoted.max_hull))),
-        }
-        self.current_ship = promoted_data["type"]
-        self.player_ship_name = promoted_data["name"][:24]
-        self.ship_quality = promoted_data["quality"]
-        self.ship_customisation = promoted_data["customisation"]
-        self.upgrades = promoted_data["upgrades"]
-        self.player_crew = normalise_ship_crew(self.current_ship, promoted_data["crew"])
-        for key in ("cannons", "hull", "rigging", "rudder", "cargo"):
-            self.upgrades[key] = max(0, int(self.upgrades.get(key, 0)))
-        self.cannon_loadout = normalise_cannon_loadout(
-            promoted_data["cannon_loadout"], self.current_ship,
-            self.ship_customisation.get("cannon_type", "Standard Culverins"), self.upgrades["cannons"],
-        )
-        self.player_max_hull = self.player_ship_stats()["hull"]
-        self.player_hull = max(1, min(self.player_max_hull, int(round(self.player_max_hull * promoted_data["hull_ratio"]))))
+        old_flagship = self.flagship_as_escort() if demote_old else None
         self.fleet.pop(int(escort_index))
+        self.take_command_of(promoted)
         if old_flagship is not None:
             self.fleet.insert(min(int(escort_index), len(self.fleet)), old_flagship)
-        self.cannon_held = {-1: False, 1: False}
-        self.cannon_first_volley_fired = {-1: False, 1: False}
-        self.cannon_battery_timers = {-1: [], 1: []}
-        self.cannon_battery_rates = {-1: [], 1: []}
-        self.chaser_cooldowns = {"bow": 0.0, "stern": 0.0}
-        self.chaser_held = {"bow": False, "stern": False}
-        self.port_menu_ship_selection = -1
-        self.port_menu_selected_ship_keys = {("flagship", -1)}
-        self.port_menu_ship_selection_anchor = 0
         self.port_menu_fleet_scroll = 0
-        self.add_journal(f"Promoted {promoted_data['name']} to flagship at {self.docked_port}; {old_flagship_name} joined the personal fleet.")
-        self.toast_message(f"{promoted_data['name']} is now your flagship. {old_flagship_name} has joined your escorts.", 4.2)
+        self.add_journal(f"Promoted {promoted.name} to flagship at {self.docked_port}; {old_flagship_name} joined the personal fleet.")
+        self.toast_message(f"{promoted.name} is now your flagship. {old_flagship_name} has joined your escorts.", 4.2)
         return True
 
     def port_menu_set_selected_as_flagship(self):
@@ -1090,7 +1052,7 @@ class PortMenuMixin:
         if target_index == 0:
             self.port_menu_promote_escort_to_flagship(records[source_index]["index"], demote_old=True)
             return
-        personal_slots = [index for index, _ in self.personal_fleet_entries()]
+        personal_slots = [record["index"] for record in records if record["kind"] == "escort"]
         personal_ships = [self.fleet[index] for index in personal_slots]
         source_rank = source_index - 1
         target_rank = target_index - 1
@@ -1213,6 +1175,9 @@ class PortMenuMixin:
             self.toast_message(f"Sold {escort.name} for {value:,} gold.", 3.4)
             self.add_journal(f"Sold escort {escort.name} at {self.docked_port} for {value} gold.")
             return
+        if self.in_boat():
+            self.toast_message("You'd be standing in the harbour. Take command of a ship first.", 3.5)
+            return
         personal_fleet = self.personal_fleet_entries()
         if not personal_fleet:
             self.toast_message("You cannot sell your only ship. Commission a replacement or add an escort first.", 3.5)
@@ -1232,31 +1197,8 @@ class PortMenuMixin:
         self.ship_vy = 0.0
         base = int(SHIP_CLASSES[self.current_ship]["cost"])
         value = max(90, int(base * 0.56 * max(0.25, self.player_hull / max(1, self.player_max_hull))))
-        self.current_ship = promoted.ship_type
-        self.player_ship_name = promoted.name[:24]
-        self.ship_customisation = normalise_ship_customisation(getattr(promoted, "customisation", None))
-        self.upgrades = {key: int(value) for key, value in getattr(promoted, "upgrades", {}).items()
-                         if key in {"cannons", "hull", "rigging", "rudder", "cargo"}}
-        self.player_crew = normalise_ship_crew(self.current_ship, getattr(promoted, "crew", None))
-        for key in ("cannons", "hull", "rigging", "rudder", "cargo"):
-            self.upgrades[key] = max(0, int(self.upgrades.get(key, 0)))
-        self.cannon_loadout = normalise_cannon_loadout(
-            getattr(promoted, "cannon_loadout", None), self.current_ship,
-            self.ship_customisation.get("cannon_type", "Standard Culverins"), self.upgrades["cannons"],
-        )
-        hull_ratio = max(0.0, min(1.0, promoted.hull / max(1, promoted.max_hull)))
-        self.player_max_hull = self.player_ship_stats()["hull"]
-        self.player_hull = max(1, min(self.player_max_hull, int(self.player_max_hull * hull_ratio)))
-        self.cannon_held = {-1: False, 1: False}
-        self.cannon_first_volley_fired = {-1: False, 1: False}
-        self.cannon_battery_timers = {-1: [], 1: []}
-        self.cannon_battery_rates = {-1: [], 1: []}
-        self.chaser_cooldowns = {"bow": 0.0, "stern": 0.0}
-        self.chaser_held = {"bow": False, "stern": False}
+        self.take_command_of(promoted)
         self.gold += value
-        self.port_menu_ship_selection = -1
-        self.port_menu_selected_ship_keys = {("flagship", -1)}
-        self.port_menu_ship_selection_anchor = 0
         self.toast_message(f"Sold {old_name}; {promoted.name} has taken the flagship's place. Received {value:,} gold.", 4.5)
         self.add_journal(f"Sold flagship {old_name} for {value} gold and promoted {promoted.name} to flagship.")
 

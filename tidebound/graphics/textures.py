@@ -94,21 +94,27 @@ class TextureLibrary:
 class DriftingVeil:
     """A soft overlay painted small, enlarged, then slid along with the camera until it goes stale."""
 
-    MARGIN_CELLS = 5
-
-    def __init__(self, cell, lifetime):
+    def __init__(self, cell, lifetime=math.inf, margin_cells=5):
         self.cell = cell
         self.lifetime = lifetime
+        self.margin_cells = margin_cells
         self.surface = self.key = self.fresh = None
         self.origin = (0.0, 0.0)
         self.expires = 0.0
 
+    def spoil(self):
+        """Have it painted again at the next chance."""
+        self.expires = -math.inf
+
     def draw(self, screen, camera_x, camera_y, zoom, seconds, paint, special_flags=0):
-        """paint(world_x, world_y, world_width, world_height, grid) returns a surface of grid size."""
-        width, height = screen.get_size()
+        screen.blit(*self.prepare(screen.get_size(), camera_x, camera_y, zoom, seconds, paint), special_flags=special_flags)
+
+    def prepare(self, view_size, camera_x, camera_y, zoom, seconds, paint):
+        """The surface and where it goes. paint(world_x, world_y, world_width, world_height, grid) returns a surface of grid size."""
+        width, height = view_size
         left, top = camera_x - width / (2 * zoom), camera_y - height / (2 * zoom)
         key = (zoom, width, height)
-        margin = self.MARGIN_CELLS * self.cell
+        margin = self.margin_cells * self.cell
         corner = ((self.origin[0] - left) * zoom, (self.origin[1] - top) * zoom)
         if key != self.key or not all(-2 * margin <= side <= 0 for side in corner):
             self.key = key
@@ -124,12 +130,12 @@ class DriftingVeil:
             self.expires = seconds + self.lifetime
         elif seconds >= self.expires:
             self.fresh = self.paint(left, top, width, height, zoom, paint)
-        screen.blit(self.surface, (round((self.origin[0] - left) * zoom), round((self.origin[1] - top) * zoom)), special_flags=special_flags)
+        return self.surface, (round((self.origin[0] - left) * zoom), round((self.origin[1] - top) * zoom))
 
     def paint(self, left, top, width, height, zoom, paint):
         cell = self.cell / zoom
-        grid = tuple(extent // self.cell + 2 + self.MARGIN_CELLS * 2 for extent in (width, height))
-        origin = tuple((math.floor(edge / cell) - self.MARGIN_CELLS) * cell for edge in (left, top))
+        grid = tuple(extent // self.cell + 2 + self.margin_cells * 2 for extent in (width, height))
+        origin = tuple((math.floor(edge / cell) - self.margin_cells) * cell for edge in (left, top))
         return paint(*origin, grid[0] * cell, grid[1] * cell, grid), origin
 
 

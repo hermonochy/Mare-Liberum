@@ -5,7 +5,7 @@ mission "A Passage in Broken Seas"
     destination "Stormhaven"
     reward 700
     objective kills 1
-    enemy "The Hungry Ghost" "Brig"
+    enemy "The Hungry Ghost" "Brig" aggressive guarding stubborn
     battlefield "the waters off Saint Brigid" 11553 4399
     support_ship "Constance" "Corvette"
     to offer
@@ -24,6 +24,9 @@ mission "A Passage in Broken Seas"
     on victory
         conversation
             `The *Hungry Ghost* goes down among the shoals where she'd waited for so many others. You look back. It's raining, and very dark, and miles off there's a small yellow light, not moving any faster or any slower than it was before.`
+    on capture
+        conversation
+            `The *Hungry Ghost* hauls down her flag among the shoals where she'd waited for so many others. There's a row of ship's lanterns in her cabin. You count them, because somebody will ask. Then you look back. It's raining, and very dark, and miles off there's a small yellow light, not moving any faster or any slower than it was before.`
     on visit
         conversation
             `Nine ships and thirty-one boats come in past the breakwater at Stormhaven, one after another, out of the rain. The commodore's is the last. He stays outside until he's counted them all.`

@@ -40,8 +40,9 @@ def load_ship_classes(directory=SHIP_DATA_DIRECTORY):
             raise ValueError(f"Ship class {name!r} in {path} has invalid numeric capacity or running-cost values.")
         stats["costs"] = running_cost
         loaded[name] = stats
+    boats = sorted((name for name in loaded if name not in SHIP_CLASS_ORDER and "stowed_space" in loaded[name]), key=lambda name: loaded[name]["cost"])
     missing = [name for name in SHIP_CLASS_ORDER if name not in loaded]
-    unexpected = sorted(set(loaded).difference(SHIP_CLASS_ORDER))
+    unexpected = sorted(set(loaded).difference(SHIP_CLASS_ORDER, boats))
     if missing or unexpected:
         parts = []
         if missing:
@@ -49,7 +50,7 @@ def load_ship_classes(directory=SHIP_DATA_DIRECTORY):
         if unexpected:
             parts.append(f"unlisted ship classes: {', '.join(unexpected)}")
         raise ValueError(f"Invalid ship catalogue in {directory}: {'; '.join(parts)}.")
-    return {name: loaded[name] for name in SHIP_CLASS_ORDER}
+    return {name: loaded[name] for name in (*SHIP_CLASS_ORDER, *boats)}
 
 
 SHIP_CLASSES = load_ship_classes()
@@ -60,6 +61,23 @@ SHIP_NAME_COMBINATIONS = tuple(dict.fromkeys(
     for prefix, suffix in itertools.product(SHIP_NAME_PREFIXES, SHIP_NAME_SUFFIXES)
     if len(name := f"The {prefix} {suffix}") <= 24
 ))
+FITS_ABOARD = 0.62
+
+
+def is_ships_boat(ship_type):
+    """Whether this class is carried by other ships. stowed_space is the outfit room one takes up on deck."""
+    return "stowed_space" in SHIP_CLASSES.get(ship_type, {})
+
+
+def can_carry_boat(ship_type, boat):
+    return not is_ships_boat(ship_type) and SHIP_CLASSES[boat]["length"] <= SHIP_CLASSES[ship_type]["length"] * FITS_ABOARD
+
+
+def pulls_oars(ship_type, rowers):
+    """A ship wants eight at the sweeps before she'll move. A boat goes with whoever is in it."""
+    return rowers >= (1 if is_ships_boat(ship_type) else 8)
+
+
 def ship_crew_limits(ship_type):
     stats = SHIP_CLASSES.get(ship_type, SHIP_CLASSES[DEFAULT_SHIP_CLASS])
     minimum = max(1, int(stats.get("min_crew", 1)))
@@ -89,7 +107,7 @@ def ship_rower_count(ship_type, crew):
 
 def max_broadside_guns(ship_type):
     stats = SHIP_CLASSES.get(ship_type, SHIP_CLASSES[DEFAULT_SHIP_CLASS])
-    return max(1, int(stats["max_cannons"]) // 2)
+    return max(0 if is_ships_boat(ship_type) else 1, int(stats["max_cannons"]) // 2)
 
 
 def ship_outfit_capacity(ship_type):

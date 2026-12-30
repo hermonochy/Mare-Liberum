@@ -4,16 +4,18 @@ from .atmosphere import Atmosphere
 from .ocean import OceanRenderer
 from .terrain import TerrainRenderer
 from .textures import SurfaceCache
+from .waters import Waters
 from .wakes import WakeRenderer
 
 
 class Scene:
     """The renderers and painted surfaces for one world. Rebuilt whenever a world is opened."""
 
-    def __init__(self, textures, sea_colour):
+    def __init__(self, textures, sea_colour, world_size, land):
         self.textures = textures
-        self.ocean = OceanRenderer(textures, sea_colour)
-        self.terrain = TerrainRenderer(textures)
+        waters = Waters(textures, sea_colour, *world_size, land)
+        self.ocean = OceanRenderer(textures, waters)
+        self.terrain = TerrainRenderer(textures, waters)
         self.atmosphere = Atmosphere(textures)
         self.wakes = WakeRenderer(textures)
         self.pictures = SurfaceCache(260, megabytes=50)

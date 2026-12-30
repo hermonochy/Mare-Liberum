@@ -5,6 +5,7 @@ import shlex
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .ship_attributes import DEFAULT_CONDUCT, SHIP_ATTRIBUTES, parse_attributes
 from .world_data import MISSION_SUPPORT_CONFIG, SHIP_CLASS_ORDER, FACTION_SETTINGS, VOYAGE_CALENDAR
 
 
@@ -99,6 +100,7 @@ class Mission:
     script_reward_mode: bool = False
     enemy_faction: str = FACTION_SETTINGS["PIRATE_FACTION"]
     enemy_classes: dict = field(default_factory=dict)
+    ship_attributes: dict = field(default_factory=dict)
     illustration: str = ""
 
 
@@ -140,6 +142,7 @@ class MissionParser:
         battlefield_y = None
         enemy_names = []
         enemy_classes = {}
+        ship_attributes = {}
         illustration = ""
         enemy_faction = FACTION_SETTINGS["PIRATE_FACTION"]
         speaker = "Harbourmaster"
@@ -316,6 +319,7 @@ class MissionParser:
                     raise ValueError(f"support_ship requires a ship name and class in {self.path.name}")
                 self.require_ship_class(values[1])
                 directives.setdefault("support_roster", []).append((values[0], values[1]))
+                self.read_ship_attributes(text, values[0], ship_attributes)
             elif text.startswith("speaker "):
                 parts = text.split(None, 2)
                 if len(parts) == 3 and (parts[1] in {"offer", "accept", "visit", "complete", "fail"} or parts[1].startswith("waypoint_")):
@@ -348,6 +352,7 @@ class MissionParser:
                 if len(values) > 1:
                     self.require_ship_class(values[1])
                     enemy_classes[values[0]] = values[1]
+                self.read_ship_attributes(text, values[0], ship_attributes)
             elif text.startswith("illustration "):
                 illustration = self.quoted(text)
             elif text in {"to offer", "to fail", "to start", "to complete", "to show", "to display", "to accept"}:
@@ -450,12 +455,23 @@ class MissionParser:
             script_reward_mode=script_reward_mode,
             enemy_faction=enemy_faction,
             enemy_classes=enemy_classes,
+            ship_attributes=ship_attributes,
             illustration=illustration,
         )
 
     @staticmethod
     def quoted_values(text):
         return re.findall(r'"([^"\n]*)"', text)
+
+    def read_ship_attributes(self, text, ship_name, ship_attributes):
+        """Any words after the quoted name and class say what the ship is like."""
+        words = text.rpartition('"')[2].split()
+        if not words:
+            return
+        try:
+            ship_attributes[ship_name] = parse_attributes(words, (DEFAULT_CONDUCT,))
+        except ValueError as error:
+            raise ValueError(f"{ship_name}: {error} in {self.path.name}") from error
 
     def require_ship_class(self, ship_class):
         if ship_class not in SHIP_CLASS_ORDER:
@@ -514,10 +530,13 @@ class MissionParser:
                 raise ValueError("spawn_fleet requires name, commander, minimum, maximum, hard maximum, strength ratio and spawn distance")
             options = {}
             ship_types = []
+            attributes = []
             for value in args[7:]:
                 if "=" in value:
                     key, option_value = value.split("=", 1)
                     options[key.strip().lower()] = option_value.strip()
+                elif value in SHIP_ATTRIBUTES:
+                    attributes.append(value)
                 elif value:
                     ship_types.append(value)
             action = {
@@ -532,13 +551,11 @@ class MissionParser:
                 "ship_types": ship_types or list(MISSION_SUPPORT_CONFIG["event_default_ship_types"]),
             }
             action["attitude"] = options.get("attitude", "").lower()
-            action["behavior"] = options.get("behavior", options.get("behaviour", "standard")).lower()
+            action["attributes"] = parse_attributes(attributes, (DEFAULT_CONDUCT,)) if attributes else []
             action["target"] = options.get("target", "")
             action["bounty"] = float(options.get("bounty", 0))
             action["temporary"] = float(options.get("temporary", options.get("escort", 0)))
             action["faction"] = options.get("faction", "")
-            action["aggressive"] = options.get("aggressive", "false").lower() in {"true", "yes", "1"}
-            action["cowardly"] = options.get("cowardly", "false").lower() in {"true", "yes", "1"}
             numeric_values = (
                 action["minimum_ships"], action["maximum_ships"], action["hard_maximum_ships"],
                 action["strength_ratio"], action["spawn_distance"], action["bounty"], action["temporary"],
@@ -547,15 +564,16 @@ class MissionParser:
                 raise ValueError("spawn_fleet values must be finite numbers")
             if action["attitude"] and action["attitude"] not in {"hostile", "friendly", "neutral"}:
                 raise ValueError("spawn_fleet attitude must be hostile, friendly or neutral")
-            if action["behavior"] not in {"standard", "aggressive", "cowardly", "escort", "bounty"}:
-                raise ValueError("spawn_fleet behavior must be standard, aggressive, cowardly, escort or bounty")
+            unknown = set(options).difference({"attitude", "target", "bounty", "temporary", "escort", "faction"})
+            if unknown:
+                raise ValueError(f"spawn_fleet does not understand {', '.join(sorted(unknown))}")
             return action
         if kind in {"toast", "journal"}:
             action = {"type": kind, "text": required(0)}
             if kind == "toast" and len(args) > 1:
                 action["seconds"] = float(args[1])
             return action
-        if kind in {"give_gold", "set_gold"}:
+        if kind in {"give_gold", "set_gold", "crew_morale", "add_crew"}:
             return {"type": kind, "amount": amount(0)}
         if kind == "set_flag":
             value = required(1) if len(args) > 1 else "true"

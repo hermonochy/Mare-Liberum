@@ -1,8 +1,8 @@
 from ..common import *
+from .conduct import CHASE_SPEED, FLIGHT_SPEED
 
 
 class TrafficMixin:
-
 
     def initialise_traffic_ships(self, count=6):
         self.traffic_ships = []
@@ -134,6 +134,7 @@ class TrafficMixin:
             cannon_type=roll_npc_cannon_type(self.rng, ship_type, role),
             quality=quality,
         )
+        ship.give_attributes(attributes_for_role(self.rng, role))
         if role == "merchant":
             ship.route_kind = "merchant"
             self.build_merchant_route(ship, destination)
@@ -420,7 +421,7 @@ class TrafficMixin:
                     continue
                 member.fleet_morale = strength
                 if should_retreat:
-                    member.retreating = True
+                    member.retreating = not member.has("stubborn")
                 elif strength > 0.78:
                     member.retreating = False
                     if state:
@@ -441,167 +442,9 @@ class TrafficMixin:
                     else:
                         away = leader.heading
                 for member in living:
-                    if self.ship_is_disabled(member):
+                    if self.ship_is_disabled(member) or not member.retreating:
                         continue
                     member.heading = (member.heading + clamp(angle_difference(away, member.heading), -30*dt, 30*dt)) % 360
-
-    def assign_npc_battle_targets(self):
-        living_pirates = [pirate for pirate in self.pirates if not pirate.dead and pirate.hull > 0 and not self.ship_is_disabled(pirate)]
-        battle_vessels = [
-            ship for ship in self.traffic_ships
-            if ship.hull > 0 and not self.ship_is_disabled(ship) and ship.role in {"merchant", "naval patrol"}
-        ]
-        living_escorts = [escort for escort in self.fleet
-                          if escort.hull > 0 and not self.ship_is_disabled(escort) and not getattr(escort, "sinking", False)
-                          and not getattr(escort, "parked_port", "")]
-        player_targets = []
-        if not self.docked_port and not getattr(self, "player_sinking_active", False) and not getattr(self, "player_lost", False) and not self.ship_is_disabled(self):
-            player_targets.append(("__player__", self, self.ship_x, self.ship_y))
-            player_targets.extend((escort.name, escort, escort.x, escort.y) for escort in living_escorts)
-
-        target_load = {}
-        fleet_targets = {}
-        player_relation = self.faction_standing(FACTION_SETTINGS["PIRATE_FACTION"])
-        active_mission_id = getattr(self, "active_mission_id", "")
-        active_bounty_ids = {
-            getattr(job, "target_event_id", "")
-            for job in getattr(self, "active_day_jobs", [])
-            if getattr(job, "kind", "") == "bounty" and getattr(job, "target_event_id", "")
-        }
-        for pirate in living_pirates:
-            pirate.npc_target_name = ""
-            if pirate.retreating:
-                continue
-
-            friendly_to_player = str(getattr(pirate, "player_attitude", "neutral")).lower() == "friendly"
-            forced_player_engagement = bool(
-                not friendly_to_player and (
-                    (pirate.player_attitude == "hostile" and not pirate.objective_target)
-                    or pirate.player_provoked
-                    or player_relation <= -30
-                )
-            )
-            candidates = []
-            explicit_target = str(getattr(pirate, "mission_target", "")).strip().lower()
-            nearby_entries = self.nearby_npc_spatial_entries(pirate.x, pirate.y, 1450.0)
-            candidate_vessels = battle_vessels if nearby_entries is None else (
-                vessel for group_name, vessel in nearby_entries if group_name == "traffic"
-            )
-            for ship in candidate_vessels:
-                if ship.hull <= 0 or self.ship_is_disabled(ship) or ship.role not in {"merchant", "naval patrol"}:
-                    continue
-                ship_is_hostile = bool(getattr(ship, "hostile_to_player", False))
-                target_match = explicit_target in {
-                    str(getattr(ship, "name", "")).lower(),
-                    str(getattr(ship, "faction", "")).lower(),
-                    str(getattr(ship, "role", "")).lower(),
-                    str(getattr(ship, "fleet_id", "")).lower(),
-                    "hostile" if ship_is_hostile else "friendly",
-                } or (explicit_target == "enemy" and ship_is_hostile)
-                if friendly_to_player and not (getattr(ship, "hostile_to_player", False) or target_match):
-                    continue
-                distance = math.hypot(ship.x - pirate.x, ship.y - pirate.y)
-                limit = 1450.0 if ship.role == "naval patrol" else 1120.0
-                if distance <= limit and not forced_player_engagement:
-                    score = distance * (0.78 if ship.role == "naval patrol" else 1.0)
-                    if target_match:
-                        score -= 220.0
-                    candidates.append((score, distance, ship.name))
-
-            can_attack_player = (
-                (not friendly_to_player or pirate.player_provoked)
-                and (player_relation < 30 or pirate.player_provoked or pirate.objective_target)
-            )
-            player_range = 1700.0 if forced_player_engagement or player_relation <= -30 else 1160.0
-            if can_attack_player:
-                preferred_fleet_target = fleet_targets.get(pirate.fleet_id) if pirate.fleet_id else None
-                for target_name, target, x, y in player_targets:
-                    support_mission_id = getattr(target, "mission_support_for", "")
-                    if support_mission_id and not (
-                        pirate.objective_target and pirate.mission_id == support_mission_id
-                    ):
-                        continue
-                    distance = math.hypot(x - pirate.x, y - pirate.y)
-                    if distance > player_range:
-                        continue
-                    load = target_load.get(target_name, 0)
-                    score = distance + load * 460.0
-                    if target_name == "__player__":
-                        score += 115.0
-                    if forced_player_engagement:
-                        score -= 420.0
-                    if preferred_fleet_target == target_name:
-                        score -= 160.0
-                    candidates.append((score, distance, target_name))
-
-            if getattr(pirate, "event_id", "") or getattr(pirate, "mission_behavior", "standard") != "standard":
-                for other in living_pirates:
-                    if other is pirate or other.fleet_id == pirate.fleet_id or other.retreating:
-                        continue
-                    other_attitude = str(getattr(other, "player_attitude", "neutral")).lower()
-                    if other_attitude == str(getattr(pirate, "player_attitude", "neutral")).lower():
-                        continue
-                    target_match = explicit_target in {
-                        str(getattr(other, "name", "")).lower(),
-                        str(getattr(other, "faction", "")).lower(),
-                        str(getattr(other, "fleet_id", "")).lower(),
-                        "enemy",
-                        "hostile" if other_attitude == "hostile" else "friendly",
-                    }
-                    opposing_mission_fleet = bool(
-                        getattr(other, "event_id", "")
-                        and getattr(pirate, "event_id", "")
-                        and other_attitude != str(getattr(pirate, "player_attitude", "neutral")).lower()
-                    )
-                    aggressive = getattr(pirate, "mission_behavior", "") in {"aggressive", "escort", "bounty"}
-                    if not (target_match or opposing_mission_fleet or aggressive):
-                        continue
-                    distance = math.hypot(other.x - pirate.x, other.y - pirate.y)
-                    if distance <= 1450.0:
-                        score = distance - (220.0 if target_match else 0.0)
-                        candidates.append((score, distance, other.name))
-            if not candidates:
-                continue
-            _, _, target_name = min(candidates, key=lambda item: item[0])
-            pirate.npc_target_name = target_name
-            if target_name == "__player__" or any(escort.name == target_name for escort in living_escorts):
-                target_load[target_name] = target_load.get(target_name, 0) + 1
-                if pirate.fleet_id:
-                    fleet_targets.setdefault(pirate.fleet_id, target_name)
-
-        for ship in self.traffic_ships:
-            ship.combat_target_name = ""
-            ship.under_attack = False
-            if ship.hostile_to_player and ship.hull > 0 and not ship.retreating and not self.ship_is_disabled(self):
-                ship.combat_target_name = "__player__"
-                ship.under_attack = True
-                continue
-            if ship.hull <= 0 or self.ship_is_disabled(ship) or ship.retreating or ship.role not in {"merchant", "naval patrol"}:
-                continue
-            candidates = []
-            nearby_entries = self.nearby_npc_spatial_entries(ship.x, ship.y, 1650.0)
-            candidate_pirates = living_pirates if nearby_entries is None else (
-                vessel for group_name, vessel in nearby_entries if group_name == "pirate"
-            )
-            for pirate in candidate_pirates:
-                if pirate.dead or pirate.hull <= 0 or self.ship_is_disabled(pirate):
-                    continue
-                if getattr(pirate, "player_attitude", "neutral") == "friendly" and not pirate.player_provoked:
-                    continue
-                if pirate.objective_target:
-                    mission_target = bool(active_mission_id and pirate.mission_id == active_mission_id)
-                    event_id = getattr(pirate, "event_id", "")
-                    bounty_target = bool(event_id and event_id in active_bounty_ids)
-                    if not (mission_target or bounty_target):
-                        continue
-                distance = math.hypot(pirate.x - ship.x, pirate.y - ship.y)
-                limit = 1650.0 if ship.role == "naval patrol" else 760.0
-                if distance <= limit:
-                    candidates.append((distance, pirate))
-            if candidates:
-                distance, target = min(candidates, key=lambda item: item[0])
-                ship.combat_target_name = target.name
-                ship.under_attack = distance <= 500.0
 
     def rebuild_npc_target_lookup(self, force=False):
         signature = (
@@ -645,10 +488,9 @@ class TrafficMixin:
         if not pirate.npc_target_name:
             return None
         target = getattr(self, "_npc_fleet_target_lookup", {}).get(pirate.npc_target_name)
-        if target is not None and getattr(target, "hull", 0) > 0 and not self.ship_is_disabled(target):
-            return target
-        target = getattr(self, "_npc_traffic_target_lookup", {}).get(pirate.npc_target_name)
-        return target if target is not None and getattr(target, "hull", 0) > 0 and not self.ship_is_disabled(target) else None
+        if target is None:
+            target = self._npc_traffic_target_lookup.get(pirate.npc_target_name) or self._npc_pirate_target_lookup.get(pirate.npc_target_name)
+        return target if target is not None and target.hull > 0 and not self.ship_is_disabled(target) else None
 
     @staticmethod
     def _broadside_course(bearing, current_heading, distance):
@@ -716,8 +558,7 @@ class TrafficMixin:
             ))
             self.spawn_cannon_smoke(muzzle_x, muzzle_y, math.cos(broadside), math.sin(broadside), amount=1)
         self.apply_cannon_recoil(attacker, math.cos(broadside), math.sin(broadside), 8.5)
-        distance_to_player = math.hypot(attacker.x - self.ship_x, attacker.y - self.ship_y)
-        self.audio.play("cannon_fire", volume=max(0.03, 0.24 * (1.0 - distance_to_player / 3200.0)))
+        self.hear_guns(attacker.x, attacker.y, shot_count)
         return True
 
     def update_npc_battles(self, dt):
@@ -755,15 +596,13 @@ class TrafficMixin:
                 continue
             if self._npc_boarding_target_for(ship) is not None or self._npc_rescue_target_for(ship) is not None:
                 continue
-            if ship.role not in {"merchant", "naval patrol"} and not ship.hostile_to_player:
-                continue
             target = self._combat_target_for_traffic(ship)
             if target is None:
                 continue
             target_x, target_y = self._battle_target_position(target)
             distance = math.hypot(target_x - ship.x, target_y - ship.y)
             bearing = math.degrees(math.atan2(target_y - ship.y, target_x - ship.x))
-            desired = self._broadside_course(bearing, ship.heading, distance)
+            desired = self.flight_course(ship) if ship.running_from else self._broadside_course(bearing, ship.heading, distance)
             ship_stats = SHIP_CLASSES.get(ship.ship_type, SHIP_CLASSES["Sloop"])
             speed = math.hypot(ship.vx, ship.vy)
             turn_rate = (7.0 + min(speed, 170.0) * 0.19) * float(ship_stats.get("turn", 1.0))
@@ -812,9 +651,7 @@ class TrafficMixin:
             if ship.hull <= 0 or self.ship_is_disabled(ship):
                 continue
             self.ensure_traffic_route(ship)
-            boarding_target = self._npc_boarding_target_for(ship)
-            rescue_target = self._npc_rescue_target_for(ship) if boarding_target is None else None
-            approach_target = boarding_target or rescue_target
+            approach_target = self.ship_to_come_alongside(ship)
             combat_target = None if ship.retreating else (approach_target or self._combat_target_for_traffic(ship))
 
             if ship.port_queue_wait > 0.0 and combat_target is None and not ship.retreating:
@@ -846,7 +683,8 @@ class TrafficMixin:
                         ship.x, ship.y = self.harbour_berth_position(berth, ship.berth_slot)
                         ship.vx = ship.vy = 0.0
                         ship.heading = berth.exit_heading
-                        if ship.port_dwell > 0.0:
+                        if ship.port_dwell > 0.0 or ship.running_from:
+                            ship.port_dwell = max(ship.port_dwell, 0.5)
                             continue
                     current_port = self.ports_by_name.get(ship.berth_port)
                     ship.berth_port = ""
@@ -873,6 +711,9 @@ class TrafficMixin:
                         continue
                     ship.destination = destination.name
                 target_x, target_y, target_port = destination.x, destination.y, destination
+            searching = bool(ship.search_point) and combat_target is None and not ship.running_from and not ship.retreating
+            if searching:
+                (target_x, target_y), target_port = ship.search_point, None
 
             dx = target_x - ship.x
             dy = target_y - ship.y
@@ -901,7 +742,7 @@ class TrafficMixin:
                 ship.port_queue_wait = self.rng.uniform(4.0, 7.5)
                 continue
 
-            if (combat_target is None and not ship.retreating and target_port is None
+            if (combat_target is None and not searching and not ship.retreating and target_port is None
                     and ship.route_kind == "naval patrol" and distance < 145.0):
                 ship.x, ship.y = target_x, target_y
                 ship.vx = ship.vy = 0.0
@@ -911,6 +752,8 @@ class TrafficMixin:
             navigation_target = (target_x, target_y)
             if ship.retreating:
                 desired = ship.heading
+            elif ship.running_from:
+                desired = self.flight_course(ship)
             elif approach_target is not None:
                 battle_target_x, battle_target_y = self._npc_approach_target_position(approach_target)
                 navigation_target = (battle_target_x, battle_target_y)
@@ -937,7 +780,7 @@ class TrafficMixin:
                         desired = math.degrees(math.atan2(point[1] - ship.y, point[0] - ship.x))
 
             ship_clearance_radius = SHIP_COLLISION_RADII.get(ship.ship_type, 32.0)
-            if combat_target is None and not ship.retreating:
+            if combat_target is None and not ship.retreating and not ship.running_from:
                 route_distance = math.hypot(navigation_target[0] - ship.x, navigation_target[1] - ship.y)
                 turn_margin = 18.0 if route_distance < 480.0 else 42.0 + min(55.0, route_distance * 0.028)
                 desired = self.navigation_heading_for_vessel(
@@ -965,13 +808,17 @@ class TrafficMixin:
             heading = math.radians(ship.heading)
             forward_x, forward_y = math.cos(heading), math.sin(heading)
             side_x, side_y = -forward_y, forward_x
-            profile = TRAFFIC_ROLES[ship.role]
+            pace = TRAFFIC_ROLES[ship.role]["speed"]
+            if ship.running_from:
+                pace *= FLIGHT_SPEED
+            elif ship.has("aggressive") and (searching or combat_target is not None):
+                pace *= CHASE_SPEED
             if approach_target is not None:
                 approach_distance = math.hypot(navigation_target[0] - ship.x, navigation_target[1] - ship.y)
                 approach_thrust = 48.0 if approach_distance > 420.0 else (24.0 if approach_distance > 185.0 else 7.0)
                 thrust = self.npc_propulsion_thrust(ship, approach_thrust)
             else:
-                thrust = self.npc_propulsion_thrust(ship, profile["speed"] * 0.62)
+                thrust = self.npc_propulsion_thrust(ship, pace * 0.62)
             ship.vx += forward_x * thrust * dt
             ship.vy += forward_y * thrust * dt
             forward_speed = ship.vx * forward_x + ship.vy * forward_y
@@ -982,7 +829,9 @@ class TrafficMixin:
             ship.vx = forward_x * forward_speed + side_x * lateral_speed
             ship.vy = forward_y * forward_speed + side_y * lateral_speed
             speed = math.hypot(ship.vx, ship.vy)
-            maximum = profile["speed"] * self.vessel_crew_efficiency(ship, "movement")
+            maximum = min(pace * self.vessel_crew_efficiency(ship, "movement"), self.quarry_speed_limit(ship))
+            if approach_target is not None:
+                maximum = min(maximum, self.closing_speed_limit(ship, approach_target))
             if speed > maximum:
                 ship.vx *= maximum / speed
                 ship.vy *= maximum / speed
@@ -1006,7 +855,7 @@ class TrafficMixin:
             "entity": self,
             "x_key": "ship_x", "y_key": "ship_y", "vx_key": "ship_vx", "vy_key": "ship_vy",
             "radius": SHIP_COLLISION_RADII.get(self.current_ship, 34.0) + 3.0,
-            "mass": max(1.0, self.player_max_hull / 95.0), "player": True,
+            "mass": max(1.0, self.player_max_hull / 95.0), "player": not self.in_boat(),
             "static": bool(self.docked_port),
         })
         for ship in self.fleet:
@@ -1014,7 +863,7 @@ class TrafficMixin:
                 bodies.append({
                     "entity": ship, "x_key": "x", "y_key": "y", "vx_key": "vx", "vy_key": "vy",
                     "radius": SHIP_COLLISION_RADII.get(ship.ship_type, 32.0),
-                    "mass": max(0.9, ship.max_hull / 100.0), "player": False, "static": False,
+                    "mass": max(0.9, ship.max_hull / 100.0), "player": False, "static": ship.left_at_anchor,
                 })
         for ship in self.pirates:
             if not ship.dead:

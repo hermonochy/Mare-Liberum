@@ -5,7 +5,7 @@ mission "The Rescue Mark"
     destination "Free Sailors' Haven"
     reward 660
     objective kills 1
-    enemy "The Pursuer" "Brig"
+    enemy "The Pursuer" "Brig" aggressive hunting stubborn
     battlefield "the waters off Port Royal" 4219 2257
     passengers 1
     to offer
@@ -26,9 +26,13 @@ mission "The Rescue Mark"
         conversation
             `The *Pursuer* is going down. Elena Marr is already in the boat, with her sleeves rolled up. "Well, come *on*," she shouts. "There's people in the water!"`
             `She brings in twenty-six of them. Hask is the ninth. She stitches him up like all the others.`
+    on capture
+        conversation
+            `The *Pursuer*'s flag is hardly down before Elena Marr's over the rail, with her sleeves rolled up. "Well, come *on*," she shouts. "There's people bleeding!"`
+            `She sees to twenty-six of them. Hask is the ninth. She stitches him up like all the others.`
     on visit
         conversation
             `There's a green light at the masthead before the anchor's down. All along the quay people have put lamps in their windows, and there isn't one of them that isn't green.`
             `"Somebody'll have to pay for all that glass," says Captain Marr. She's turned her back, so that you can't see her face.`
     on complete
-        log "Captain Marr's home, with her green lantern lit. She pulled Hask out of the water with her own hands, and I'm told that she didn't use the good thread."
+        log "Captain Marr's home, with her green lantern lit. She stitched Hask up with her own hands, and I'm told that she didn't use the good thread."

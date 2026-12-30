@@ -5,7 +5,7 @@ mission "A Truce at Red Knife"
     destination "Red Knife Anchorage"
     reward 680
     objective kills 1
-    enemy "Fair Shares" "Brig"
+    enemy "Fair Shares" "Brig" aggressive yielding
     battlefield "the waters off San Telmo" 11037 13256
     passengers 1
     to offer
@@ -23,6 +23,9 @@ mission "A Truce at Red Knife"
     on victory
         conversation
             `You're between the two of them when the *Fair Shares* goes down. Kate's on one side of you with her ports open, and Jack's on the other. Nobody's fired. They're all looking at the girl on your bowsprit, with the red hair. She's got her hand up to shade her eyes.`
+    on capture
+        conversation
+            `You're between the two of them when the *Fair Shares* hauls down her flag. Kate's on one side of you with her ports open, and Jack's on the other. Nobody's fired. They're all looking at the girl on your bowsprit, with the red hair. She's got her hand up to shade her eyes.`
     on visit
         conversation
             `There's a chalk line down the middle of the tavern. There's a table standing across it, with one knife in it.`

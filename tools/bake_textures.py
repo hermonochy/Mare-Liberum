@@ -119,11 +119,16 @@ def bake_water():
     light = (light - light.mean()) / light.std()
     save("water.png", np.repeat((126 + np.clip(light, -2.4, 3.0) * 17)[..., None], 3, -1))
 
+    crossing = np.clip(light[::-1], -2.4, 3.0)
     chop = wind_waves(TILE, 21, (0.7, 0.72), 0.04, 5.0, 2.4)
     facing = relief(chop, 1.3, (-0.45, -0.75, 0.5))
     facing = (facing - facing.mean()) / facing.std()
     patches = np.clip(fractal_noise(TILE, 4, 4, 22) * 2.4 - 0.9, 0, 1)
-    save("glints.png", np.full((TILE, TILE, 3), (232, 246, 240), float), np.clip(facing - 1.25, 0, 1) * (0.25 + 0.75 * patches) * 235)
+    glints = np.clip(facing - 1.25, 0, 1) * (0.25 + 0.75 * patches) * 0.92
+    shading = np.abs(crossing) * np.where(crossing > 0, 0.030, 0.065)
+    crests = np.where((crossing > 0)[..., None], (150, 200, 208), (2, 14, 26)) * ((1 - glints) * shading)[..., None]
+    cover = glints + (1 - glints) * shading
+    save("crests.png", (crests + np.array((232, 246, 240)) * glints[..., None]) / np.maximum(cover, 1e-6)[..., None], cover * 255)
 
     warp = fractal_noise(TILE, 6, 4, 23)
     caustics = ridges(np.roll(fractal_noise(TILE, 9, 3, 24, 0.45), 5, 1) * 0.72 + warp * 0.28, 15)
@@ -131,6 +136,8 @@ def bake_water():
 
     patches = fractal_noise(TILE, 3, 5, 31, 0.55)
     save("depths.png", np.repeat((172 + patches * 83)[..., None], 3, -1))
+
+    save("currents.png", np.full((256, 256, 3), 255.0), cover_mask(fractal_noise(256, 3, 5, 32, 0.5), 0.36, 0.72) * 255)
 
     lace = ridges(fractal_noise(TILE, 14, 4, 41, 0.6), 9)
     body = np.clip(fractal_noise(TILE, 10, 5, 42, 0.6) * 1.9 - 0.62, 0, 1)

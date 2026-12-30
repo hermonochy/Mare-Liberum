@@ -5,9 +5,9 @@ mission "The Gunner's Daughter"
     destination "Port Royal"
     reward 760
     objective kills 1
-    enemy "Old Grudge" "Corvette"
+    enemy "Old Grudge" "Corvette" aggressive stubborn veteran
     battlefield "the waters off Lantern Bay" 2018 10158
-    support_ship "Peggy" "Gunboat"
+    support_ship "Peggy" "Gunboat" fighting
     to show
         expression time >= 2200 and jobs >= 4
     on offer
@@ -24,6 +24,10 @@ mission "The Gunner's Daughter"
         conversation
             `You leave the last shot for him. He takes his time. He licks his thumb and holds it up, and says something to the gun. There's a *thump*. You can see it all the way, going up, and hanging there, and coming down, as neat as posting a letter.`
             `"There," says Gunner Tobit. He looks about ten years old.`
+    on capture
+        conversation
+            `She's yours, and there isn't a shot left in her. There's still one in Gunner Tobit's handcart. "I'd only the one," he says. He looks so sad about it that the other captain gets up, and walks right to the far end of the deck, and holds a bucket out over the side.`
+            `He licks his thumb and holds it up, and says something to the gun. There's a *thump*. "There," says Gunner Tobit. He looks about ten years old.`
     on visit
         conversation
             `He's very quiet, going up the harbour. The handcart's empty.`
@@ -32,4 +36,4 @@ mission "The Gunner's Daughter"
             `His daughter has climbed up on the quay with a bundle in a shawl. She's been meaning to tell him, she says, but he's always been so *busy*. She looks at the handcart. She puts the bundle in it. It just fits.`
             `"Oh," says Gunner Tobit. "Well. I'll need some *polish*."`
     on complete
-        log "The Old Grudge is sunk, and Gunner Tobit's handcart's been filled. It's a girl. She weighs about the same as a twelve-pounder."
+        log "That's the Old Grudge settled, and Gunner Tobit's handcart's been filled. It's a girl. She weighs about the same as a twelve-pounder."

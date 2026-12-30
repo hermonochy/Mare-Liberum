@@ -1,6 +1,6 @@
 mission "Three White Crosses"
     category "main"
-    description "Two ships flying Captain Vane's black crosses are stopping every sloop off the Cutlass Shoals and asking for the Gull by name. Sink them, then return to Nell Pike in Tortuga."
+    description "Two ships flying Captain Vane's black crosses are stopping every sloop off the Cutlass Shoals and asking for the Gull by name. Stop them, then return to Nell Pike in Tortuga."
     source "Tortuga"
     destination "Tortuga"
     reward 420
@@ -9,8 +9,8 @@ mission "Three White Crosses"
     support_ship "Nancy" "Brig"
     support_ship "Honest Penny" "Schooner"
     battlefield "the Cutlass Shoals" 1860 760
-    enemy "Red Gull" "Schooner"
-    enemy "Sea Viper" "Brigantine"
+    enemy "Red Gull" "Schooner" aggressive hunting
+    enemy "Sea Viper" "Brigantine" aggressive
     to offer
         has "The Paper, Not the Ink: done"
     on offer
@@ -64,4 +64,4 @@ mission "Three White Crosses"
             `"They might have stolen it," you say. Somebody has to.`
             `"The dish, yes," says Mara. "You might steal a dish. You don't steal the salt beef in the right rations, on the right day, and have it signed for."`
             `Ward has not said a word. He has taken out his watch and is holding it shut in his fist. "You'll want somebody inside," he says at last. "A Company man who'd rather be ashamed than comfortable. There's one in Havana. Rafael Ibarra, Captain of the Watch." He gets up. "Don't tell him I sent you. He wouldn't know the name."`
-        log "Sank the Red Gull and the Sea Viper. They carried a purser's book: pirates, fed Company rations and paid on the first of the month, eating off dishes stamped with the Meridian Company's mark. Ward says the one honest man to show it to is Don Rafael Ibarra, Captain of the Watch in Havana."
+        log "Stopped the Red Gull and the Sea Viper. They carried a purser's book: pirates, fed Company rations and paid on the first of the month, eating off dishes stamped with the Meridian Company's mark. Ward says the one honest man to show it to is Don Rafael Ibarra, Captain of the Watch in Havana."

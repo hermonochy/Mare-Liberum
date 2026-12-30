@@ -5,8 +5,8 @@ mission "The Narrows Watch"
     destination "Mariner's Rest"
     reward 420
     objective kills 2
-    enemy "The Toll" "Cutter"
-    enemy "The Other Toll" "Cutter"
+    enemy "The Toll" "Cutter" fighting guarding
+    enemy "The Other Toll" "Cutter" fighting guarding yielding
     battlefield "the waters off Redoubt" 23177 10720
     to show
         expression time >= 1200 and jobs >= 2
@@ -23,6 +23,9 @@ mission "The Narrows Watch"
     on victory
         conversation
             `There's a tin box floating in the wreckage. There's a good deal of money in it, and a ledger, and a very fair set of receipts.`
+    on capture
+        conversation
+            `There's a small table on the deck, with a chair, and a tin box with a good deal of money in it. The bookkeeper gets up when you come aboard. He asks if you'd like a receipt.`
     on visit
         conversation
             `The guildmaster at Mariner's Rest goes through the ledger with rising emotion.`

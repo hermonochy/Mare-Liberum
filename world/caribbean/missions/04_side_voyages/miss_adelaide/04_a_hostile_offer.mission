@@ -5,7 +5,7 @@ mission "A Hostile Offer"
     destination "Rookery Cove"
     reward 780
     objective kills 1
-    enemy "Prudence" "Corvette"
+    enemy "Prudence" "Corvette" fighting fleeing veteran
     battlefield "the waters off Belle Rive" 9797 1359
     to offer
         has "Pomfret and Daughter: done"
@@ -22,6 +22,9 @@ mission "A Hostile Offer"
     on victory
         conversation
             `"That'll be on the *insurance*," says a voice through a speaking trumpet, with grim satisfaction. The pirates are fishing the brothers out. There are three of them, all exactly alike. Each one's being handed a card.`
+    on capture
+        conversation
+            `"That'll be on the *insurance*," says a voice from the cabin, with grim satisfaction. The pirates are bringing the brothers up on deck. There are three of them, all exactly alike. Each one's being handed a card.`
     on visit
         conversation
             `The brothers are sitting in a row, in blankets.`
@@ -30,4 +33,4 @@ mission "A Hostile Offer"
             `"We *know*," says the youngest one. "You used to do it."`
             `There's a bit of a silence. Somebody gives him a biscuit.`
     on complete
-        log "We sank Pomfret and Sons' corvette, and Miss Pomfret gave her brothers a biscuit. It turns out that she used to do all the work."
+        log "We beat Pomfret and Sons' corvette, and Miss Pomfret gave her brothers a biscuit. It turns out that she used to do all the work."

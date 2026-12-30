@@ -6,7 +6,7 @@ mission "A Notary at Sea"
     reward 540
     passengers 2
     objective kills 1
-    enemy "Family Feeling" "Cutter"
+    enemy "Family Feeling" "Cutter" aggressive hunting
     battlefield "the waters off Crown's Fall" 21615 5936
     to offer
         has "The Crew's Claim: done"
@@ -24,6 +24,9 @@ mission "A Notary at Sea"
     on victory
         conversation
             `The *Family Feeling* goes down in a strong smell of lemon. The notary had been throwing them. "It isn't in the statutes," she says, "but I felt better."`
+    on capture
+        conversation
+            `You have to be careful how you walk. The *Family Feeling*'s decks are all over lemons. The notary had been throwing them. "It isn't in the statutes," she says, "but I felt better."`
     on visit
         conversation
             `The judge at San Telmo hears the family's lawyer for two hours. Then he hears the notary, who reads one line from the fat book and sits down.`

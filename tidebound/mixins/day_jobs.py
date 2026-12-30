@@ -445,7 +445,8 @@ class DayJobsMixin:
             quality=quality,
             faction=FACTION_SETTINGS["PIRATE_FACTION"],
         )
-        target.player_attitude = "hostile"
+        target.give_attributes(attributes_for_role(self.rng, "wanted"))
+        target.post = [x, y]
         self.pirates.append(target)
         job.target_x = x
         job.target_y = y
@@ -567,7 +568,7 @@ class DayJobsMixin:
         else:
             self.toast_message(f"{heading}: contract closed without payment.", 8.0)
 
-    def settle_day_job_bounty(self, pirate, by_player):
+    def settle_day_job_bounty(self, pirate, by_player, fate="sunk"):
         matched = next((job for job in self.active_day_jobs if job.kind == "bounty" and job.target_event_id and job.target_event_id == getattr(pirate, "event_id", "")), None)
         if matched is None:
             return False
@@ -576,13 +577,13 @@ class DayJobsMixin:
         self.completed_day_jobs += 1
         self.gold += reward
         if by_player:
-            outcome = f"{matched.target_name} was sunk by your forces. The contract is complete and the bounty has been paid."
+            outcome = f"{matched.target_name} was {fate} by your forces. The contract is complete and the bounty has been paid."
             self.add_journal(f"Completed bounty: {matched.target_name}. Earned {reward} gold.")
-            self.toast_message(f"{matched.target_name} is sunk, and {reward:,} gold is yours.", 6.0)
+            self.toast_message(f"{matched.target_name} is {fate}, and {reward:,} gold is yours.", 6.0)
         else:
-            outcome = f"{matched.target_name} was destroyed by another force. The contract is complete and the posted bounty has been paid."
-            self.add_journal(f"Completed bounty: {matched.target_name} was sunk by another force. Earned {reward} gold.")
-            self.toast_message(f"Somebody else sank {matched.target_name}. The {reward:,} gold is still yours.", 6.0)
+            outcome = f"{matched.target_name} was {fate} by another force. The contract is complete and the posted bounty has been paid."
+            self.add_journal(f"Completed bounty: {matched.target_name} was {fate} by another force. Earned {reward} gold.")
+            self.toast_message(f"{matched.target_name} was {fate} by somebody else. The {reward:,} gold is still yours.", 6.0)
         self.show_day_job_results([{"title": matched.title, "reward": reward, "detail": outcome}], reward, "Open sea", "Bounty settled")
         return True
 

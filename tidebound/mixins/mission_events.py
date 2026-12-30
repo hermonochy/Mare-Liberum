@@ -265,7 +265,7 @@ class MissionEventsMixin:
                 "x", "y", "heading", "hull", "max_hull", "ship_type", "faction", "player_attitude",
                 "player_provoked", "disabled", "crew", "crew_morale", "crew_loyalty", "fleet_id",
                 "commander_name", "gun_count", "reload_seconds", "cannon_type", "quality", "mission_id",
-                "objective_target", "mission_behavior", "mission_target", "bounty_reward", "temporary_seconds",
+                "objective_target", "attributes", "mission_target", "bounty_reward", "temporary_seconds",
                 "temporary_owner", "destination", "role", "upgrades", "customisation", "cannon_loadout", "fleet_order",
             )
             result = {}
@@ -578,7 +578,7 @@ class MissionEventsMixin:
                     entity.disabled = bool(values.get("disabled", False))
                     entity.mission_id = str(values.get("mission_id", ""))
                     entity.objective_target = bool(values.get("objective_target", False))
-                    entity.mission_behavior = str(values.get("mission_behavior", "standard"))
+                    entity.give_attributes(parse_attributes(values.get("attributes") or attributes_for_role(self.rng, "pirate")))
                     entity.mission_target = str(values.get("mission_target", ""))
                     entity.bounty_reward = max(0, int(values.get("bounty_reward", 0)))
                     entity.temporary_seconds = max(0.0, float(values.get("temporary_seconds", 0.0)))
@@ -597,6 +597,7 @@ class MissionEventsMixin:
                         cannon_type=cannon_type, quality=quality,
                     )
                     entity.disabled = bool(values.get("disabled", False))
+                    entity.give_attributes(parse_attributes(values.get("attributes") or attributes_for_role(self.rng, entity.role)))
                     self.traffic_ships.append(entity)
                 self.used_ship_names.add(entity.name)
             elif kind == "fleet":
@@ -1654,6 +1655,14 @@ class MissionEventsMixin:
     def event_ship_power(self, ship):
         return self.vessel_combat_power(ship.max_hull, ship.gun_count)
 
+    def attributes_for_event_ship(self, action, attitude):
+        attributes = action.get("attributes")
+        if not attributes:
+            attributes = ["fighting", "escort"] if attitude == "friendly" and float(action.get("temporary", 0)) > 0 else ["aggressive", "hunting"] if attitude == "hostile" else ["fighting"]
+        if float(action.get("bounty", 0)) > 0 and "bounty" not in attributes:
+            attributes = [*attributes, "bounty"]
+        return attributes
+
     def spawn_event_fleet(self, action, event_id, trigger_count, action_index, fleet_serial):
         ship_types = [
             str(ship_type) for ship_type in action.get("ship_types", ["Schooner", "Brigantine", "Brig", "Corvette", "Frigate", "Ship of the Line"])
@@ -1739,15 +1748,12 @@ class MissionEventsMixin:
                 quality=quality,
             )
             pirate.faction = faction
-            pirate.mission_behavior = str(action.get("behavior", "standard")).lower()
+            pirate.give_attributes(self.attributes_for_event_ship(action, attitude))
+            pirate.post = [x, y]
             pirate.mission_target = str(action.get("target", ""))
             pirate.bounty_reward = max(0, int(float(action.get("bounty", 0))))
             pirate.temporary_seconds = max(0.0, float(action.get("temporary", 0)))
             pirate.temporary_owner = str(action.get("temporary_owner", ""))
-            if action.get("aggressive"):
-                pirate.mission_behavior = "aggressive"
-            if action.get("cowardly"):
-                pirate.mission_behavior = "cowardly"
             self.pirates.append(pirate)
             occupied.append(pirate)
             spawned.append(pirate)
@@ -1906,8 +1912,6 @@ class MissionEventsMixin:
             self.mission_fleet_action_serial = serial
             if not action.get("faction"):
                 action["faction"] = FACTION_SETTINGS["DEFAULT_FACTION"]
-            if action.get("attitude") == "friendly" and action.get("temporary", 0) > 0 and action.get("behavior") == "standard":
-                action["behavior"] = "escort"
             fleet_id = self.spawn_event_fleet(
                 action,
                 f"mission-{mission.mission_id if mission else 'script'}",
@@ -1983,6 +1987,16 @@ class MissionEventsMixin:
                 if change:
                     label = "Received" if change > 0 else "Paid"
                     self.toast_message(f"{label} {abs(change)} gold.", 3.5)
+            elif kind == "crew_morale":
+                amount = float(action.get("amount", 0))
+                self.adjust_crew_state(amount, amount / 4)
+                self.toast_message("The crew are the better for it." if amount > 0 else "The crew take it hard.", 3.5)
+            elif kind == "add_crew":
+                places = ship_crew_limits(self.current_ship)[1] - self.player_crew
+                joining = max(0, min(places, int(action.get("amount", 0))))
+                self.player_crew += joining
+                if joining:
+                    self.toast_message(f"{joining} joined the crew.", 3.5)
             elif kind == "set_gold":
                 self.gold = max(0, int(action.get("amount", 0)))
             elif kind == "set_flag":

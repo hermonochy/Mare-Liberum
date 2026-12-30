@@ -9,8 +9,8 @@ mission "The Fleet at the Gate"
     offer_expression "flag('ember_revised_10') and not flag('ember_revised_11')"
     objective kills 2
     battlefield "Eastern approach" 11600 2700
-    enemy "Rusk’s Fortune"
-    enemy "The Coal Knife"
+    enemy "Rusk’s Fortune" aggressive stubborn
+    enemy "The Coal Knife" aggressive hunting
     enemy_faction "Ashen Compact"
     support_ship "Cinder Guard" "Brigantine"
     on offer

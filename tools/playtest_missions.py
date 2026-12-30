@@ -119,7 +119,7 @@ class Playtest:
             if mission.objective_type == "kills" and not game.mission_returning:
                 for pirate in [ship for ship in game.pirates if ship.objective_target and ship.mission_id == mission.mission_id]:
                     pirate.hull, pirate.dead = 0, True
-                    game.register_pirate_sunk(pirate, by_player=True)
+                    game.register_pirate_beaten(pirate, by_player=True)
                 game.mission_returning = True
                 self.talk()
             elif mission.objective_type in {"salvage", "discover_wreck", "explore", "event"}:

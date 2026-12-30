@@ -5,8 +5,8 @@ mission "The Black Tide Ambush"
     destination "Mariner's Rest"
     reward 900
     objective kills 2
-    enemy "Proof Spirit" "Corvette"
-    enemy "Angel's Share" "Cutter"
+    enemy "Proof Spirit" "Corvette" aggressive hunting
+    enemy "Angel's Share" "Cutter" fighting fleeing laden
     battlefield "the waters off San Telmo" 10317 11906
     passengers 1
     to offer
@@ -25,9 +25,12 @@ mission "The Black Tide Ambush"
     on victory
         conversation
             `*Angel's Share* is burning with a beautiful clear flame. The smell's superb. One of her people is hanging on to a grating, and you bring him in. He's a boy of nineteen, he tells you. He looks thirty.`
+    on capture
+        conversation
+            `There's nothing in her hold but brandy. The smell's superb. One of her people is sitting on a cask in the corner with his arms round his knees. He's a boy of nineteen, he tells you. He looks thirty.`
     on visit
         conversation
             `There's a letter waiting for you at Mariner's Rest, on good paper.`
             `*My dear Captain,* it says. *That was eleven thousand gallons. I am not angry. I would only ask you to think what it is that you're protecting. Nobody owns the place. It is simply time, lying about, going to waste. Come and see me when you are tired. B. Quint.*`
     on complete
-        log "We sank two of Quint's ships. He wrote to me about it, and was perfectly civil. He says that time over there is just lying about, going to waste."
+        log "That's two of Quint's ships gone. He wrote to me about it, and was perfectly civil. He says that time over there is just lying about, going to waste."

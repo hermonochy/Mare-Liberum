@@ -5,10 +5,10 @@ mission "The Third and the Fourth"
     destination "Santa Isabela"
     reward 980
     objective kills 2
-    enemy "Little Mercy" "Cutter"
-    enemy "Less Mercy" "Cutter"
+    enemy "Little Mercy" "Cutter" aggressive hunting yielding bounty
+    enemy "Less Mercy" "Cutter" aggressive yielding bounty
     battlefield "the waters off Havana" 6548 2451
-    support_ship "Sparrowhawk" "Corvette"
+    support_ship "Sparrowhawk" "Corvette" aggressive veteran
     to offer
         has "The Second Name: done"
         expression since_mission("The Second Name") >= 300
@@ -26,10 +26,14 @@ mission "The Third and the Fourth"
         conversation
             `"HELP!" they're shouting, from the water. "HELP!"`
             `Nan looks at them for a good long while. Then she throws them a rope. "I'm trying to be *better*," she says, to nobody in particular.`
+    on capture
+        conversation
+            `"MERCY!" they're shouting, from behind the mizzen. "MERCY!"`
+            `Nan looks at them for a good long while. Then she puts her pistol away. "I'm trying to be *better*," she says, to nobody in particular.`
     on visit
         conversation
             `There are two left on the list. You've noticed something. There's a line drawn under the fifth one. The sixth isn't written in the same ink. It's been there for longer. It's been folded over.`
             `"Who's the last?" you ask her.`
             `Nan Kestrel puts the list back in her hat. "Somebody I've been putting off," she says.`
     on complete
-        log "That's both of the brothers. She threw them a rope. There are two names left on her list. She wouldn't tell me what the last one is."
+        log "That's both of the brothers. She let them live. There are two names left on her list. She wouldn't tell me what the last one is."

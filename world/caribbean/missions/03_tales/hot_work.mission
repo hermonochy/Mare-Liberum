@@ -5,8 +5,8 @@ mission "Hot Work"
     destination "Crown's Fall"
     reward 700
     objective kills 2
-    enemy "Cinder" "Brig"
-    enemy "Tinder" "Cutter"
+    enemy "Cinder" "Brig" fighting guarding stubborn
+    enemy "Tinder" "Cutter" fleeing
     battlefield "the waters off Redoubt" 23676 10276
     to show
         expression time >= 2000 and jobs >= 3
@@ -23,6 +23,9 @@ mission "Hot Work"
     on victory
         conversation
             `The *Cinder*'s carrying forty barrels of her own pitch. It only takes the one shot. You feel the heat of it on your face from a quarter of a mile off.`
+    on capture
+        conversation
+            `There are forty barrels of pitch in the *Cinder*'s hold, and a man sitting on top of them with a lit candle. He looks at your boarders. He looks at the candle. Then he blows it out, very carefully, and hands it to you.`
     on visit
         conversation
             `At Crown's Fall there's a yard that they'd done last month, black from end to end. There's a green shoot coming up in the middle of it. A boy's put a little fence round it, out of burned bits.`

@@ -1,7 +1,10 @@
 import pygame
 import shlex
 
+from .mission_events import ACTION_TYPES
 from .mission_system import BranchNode, ChoiceNode, CommandNode, GotoNode, LabelNode, OptionNode, TextNode
+
+ACTION_ALIASES = {"spawn_entity", "set_entity_property", "remove_entity"}
 
 
 class Conversation:
@@ -251,17 +254,7 @@ class Conversation:
                 }
                 self.game.set_world_flag("sea_state", state_name)
             return False
-        if node.command in {
-            "spawn_fleet", "add_cargo", "remove_cargo", "repair_ship",
-            "grant_item", "grant_upgrade", "set_bounty", "set_gold",
-            "add_flag", "remove_flag", "set_mission_state", "enable_event",
-            "disable_event", "retreat_fleet", "spawn_island", "set_port_faction",
-            "reveal_island", "reveal_wreck", "set_wind", "set_sea_state",
-            "create_entity", "spawn_entity", "modify_entity", "set_entity_property",
-            "delete_entity", "remove_entity", "move_entity", "add_port_service",
-            "remove_port_service", "add_shipyard_ship", "remove_shipyard_ship",
-            "set_variable", "add_variable", "remove_variable", "schedule_action", "emit_event",
-        }:
+        if node.command in ACTION_TYPES or node.command in ACTION_ALIASES:
             self.game.execute_mission_script_action(node.command, node.value, self.mission)
             return False
         if node.command == "mission_offer":

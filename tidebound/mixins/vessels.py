@@ -6,12 +6,20 @@ from ..ship_rendering import ship_hull_world_polygon
 PLAYER_PROJECTILE_OWNERS = frozenset({"player", "fleet"})
 PIRATE_TARGET_PROJECTILE_OWNERS = frozenset({"player", "fleet", "mission_support", "port", "npc_navy", "npc_merchant", "event_friendly"})
 TRAFFIC_TARGET_PROJECTILE_OWNERS = frozenset({"player", "fleet", "npc_pirate", "event_pirate", "event_friendly"})
-ENEMY_PROJECTILE_OWNERS = frozenset({"enemy", "npc_pirate", "event_pirate", "npc_traffic_hostile", "npc_navy", "npc_merchant", "hostile_port"})
+ENEMY_PROJECTILE_OWNERS = frozenset({"npc_pirate", "event_pirate", "npc_traffic_hostile", "npc_navy", "npc_merchant", "hostile_port"})
 NPC_PIRATE_PROJECTILE_OWNERS = frozenset({"npc_pirate", "event_pirate", "event_friendly"})
+
+
+BOAT_TURNS_ON_THE_SPOT = 26.0
+MOST_PIRATES = 24
+MOST_PIRATES_NEARBY = 10
+PIRATE_FORGOTTEN_AT = 5000.0
 
 
 class VesselsMixin:
     DISABLED_HULL_THRESHOLD = 0.15
+    CRIPPLED_GRACE = 1.5
+    JURY_RIG_SECONDS = 75.0
 
     def vessel_hull_polygon(self, vessel):
         if vessel is self:
@@ -30,9 +38,33 @@ class VesselsMixin:
         polygon = self.vessel_hull_polygon(vessel)
         return segment_intersects_polygon_with_radius(start, end, polygon, projectile_radius)
 
+    def crippled_hull(self, maximum):
+        """The hull at which a ship stops answering her helm: the last sixth of it, or the last point in a small one."""
+        return max(maximum * self.DISABLED_HULL_THRESHOLD, min(1.0, maximum * 0.5))
+
+    def hull_after_shot(self, hull, maximum, damage):
+        """(hull left, whether this shot crippled her). No single broadside takes a ship from fighting to sunk."""
+        limit = self.crippled_hull(maximum)
+        if hull > limit >= hull - damage:
+            return limit, True
+        return max(0.0, hull - damage), False
+
+    def land_shot(self, vessel, ball, scale=1.0):
+        """Everything a ball does to the ship it strikes, short of sending her down."""
+        damage = max(0.25, float(ball.damage)) * scale
+        if vessel.crippled_grace <= 0.0:
+            vessel.hull, crippled = self.hull_after_shot(vessel.hull, vessel.max_hull, damage)
+            if crippled:
+                vessel.crippled_grace = self.CRIPPLED_GRACE
+            self.record_crew_casualties(vessel, damage)
+        self.update_ship_disabled_state(vessel)
+        vessel.hit_flash = 0.34
+        self.record_ship_damage_mark(vessel, ball.x, ball.y)
+        self.spawn_cannon_impact(ball.x, ball.y, "ship")
+
     def ship_is_disabled(self, vessel):
         if vessel is self:
-            disabled = bool(getattr(self, "player_disabled", False) or self.player_hull / max(1.0, self.player_max_hull) <= self.DISABLED_HULL_THRESHOLD)
+            disabled = bool(getattr(self, "player_disabled", False) or self.player_hull <= self.crippled_hull(self.player_max_hull))
             if disabled and self.player_hull > 0:
                 if getattr(self, "player_disabled_heading", None) is None:
                     self.player_disabled_heading = float(self.ship_heading)
@@ -47,7 +79,7 @@ class VesselsMixin:
             return disabled
         if getattr(vessel, "hull", 0) <= 0:
             return False
-        disabled = bool(getattr(vessel, "disabled", False) or vessel.hull / max(1.0, float(getattr(vessel, "max_hull", 1))) <= self.DISABLED_HULL_THRESHOLD)
+        disabled = bool(vessel.disabled or vessel.hull <= self.crippled_hull(vessel.max_hull))
         if disabled:
             if getattr(vessel, "disabled_heading", None) is None:
                 vessel.disabled_heading = float(vessel.heading)
@@ -57,9 +89,21 @@ class VesselsMixin:
             vessel.npc_oars_deployed = False
         return disabled
 
+    def report_crippled_ship(self, vessel):
+        if any(escort is vessel for escort in self.fleet):
+            self.toast_message(f"{vessel.name} is crippled and drifting. Another of your ships must come alongside her.", 4.5)
+        elif math.hypot(vessel.x - self.ship_x, vessel.y - self.ship_y) > 2200.0:
+            return
+        elif self.vessel_is_non_hostile_to_player(vessel):
+            self.toast_message(f"{vessel.name} is crippled and drifting.", 3.4)
+        elif vessel.has("yielding"):
+            self.toast_message(f"{vessel.name} has struck her colours. Double-click her to take possession.", 5.5)
+        else:
+            self.toast_message(f"{vessel.name} is crippled. Double-click her to board, or finish her with your guns.", 5.5)
+
     def update_ship_disabled_state(self, vessel):
         if vessel is self:
-            if self.player_hull > 0 and self.player_hull / max(1.0, self.player_max_hull) <= self.DISABLED_HULL_THRESHOLD:
+            if 0 < self.player_hull <= self.crippled_hull(self.player_max_hull):
                 newly_disabled = not bool(getattr(self, "player_disabled", False))
                 if newly_disabled:
                     self.player_disabled_heading = float(self.ship_heading)
@@ -71,7 +115,7 @@ class VesselsMixin:
                 if self.autopilot_active():
                     self.cancel_port_autopilot(show_message=False, restore_oars=False)
                 if newly_disabled:
-                    self.toast_message("Your ship is disabled. She can't steer or fire until a friend comes alongside to help.", 5.0)
+                    self.toast_message("Your ship is crippled. She can't steer or fire. A friend alongside could help her, or the crew will, if they're left in peace.", 5.0)
                     self.dispatch_mission_trigger("disabled", {
                         "name": "Player Flagship",
                         "ship_class": self.current_ship,
@@ -81,7 +125,7 @@ class VesselsMixin:
                     })
                 self.cannon_held[-1] = self.cannon_held[1] = False
             return bool(getattr(self, "player_disabled", False))
-        if vessel.hull > 0 and vessel.hull / max(1.0, float(vessel.max_hull)) <= self.DISABLED_HULL_THRESHOLD:
+        if 0 < vessel.hull <= self.crippled_hull(vessel.max_hull):
             newly_disabled = not bool(getattr(vessel, "disabled", False))
             if newly_disabled:
                 vessel.disabled_heading = float(vessel.heading)
@@ -90,7 +134,7 @@ class VesselsMixin:
             vessel.vx = vessel.vy = 0.0
             vessel.npc_oars_deployed = False
             if newly_disabled:
-                self.toast_message(f"{vessel.name} is disabled and drifting helplessly.", 3.8)
+                self.report_crippled_ship(vessel)
                 self.dispatch_mission_trigger("vessel_disabled", {
                     "name": getattr(vessel, "name", "Unknown vessel"),
                     "ship_class": getattr(vessel, "ship_type", ""),
@@ -99,6 +143,20 @@ class VesselsMixin:
                     "by_player": False,
                 })
         return bool(getattr(vessel, "disabled", False))
+
+    def work_on_jury_rig(self, dt):
+        """Left in peace, a crippled crew will get some sail on her in the end, so that no ship drifts for ever."""
+        beset = any(ship.npc_boarding_target_name == "__player__" for ship in (*self.pirates, *self.traffic_ships))
+        if beset or not self.ship_is_disabled(self):
+            self.jury_rig_progress = 0.0
+            return
+        self.jury_rig_progress += dt
+        if self.jury_rig_progress >= self.JURY_RIG_SECONDS:
+            self.jury_rig_progress = 0.0
+            self.player_hull = max(self.player_hull, math.ceil(self.crippled_hull(self.player_max_hull) * 1.2))
+            self.player_disabled = False
+            self.player_disabled_heading = None
+            self.toast_message("The crew have rigged a spar and a spare topsail. She'll steer, after a fashion. Get her to a harbour.", 6.0)
 
     def cannon_volley_error_radians(self, dispersion):
         return math.radians(self.rng.gauss(0.0, float(dispersion) * 0.40))
@@ -225,6 +283,9 @@ class VesselsMixin:
 
     def set_cannon_held(self, side, held):
         if held:
+            if self.in_boat():
+                self.toast_message("There isn't a gun in the boat. There's a boathook.", 2.6)
+                return
             if self.ship_is_disabled(self):
                 return
             if self.docked_port or self.conversation or self.page_is_open():
@@ -309,7 +370,7 @@ class VesselsMixin:
         self.projectiles.append(Cannonball(x, y, vx, vy, cannon_profile["life"], "player", damage=damage, friendly_target=self.selected_friendly_fire_target()))
         self.apply_cannon_recoil(self, firing_direction[0], firing_direction[1], 12.0 / max(1, gun_count))
         self.spawn_cannon_smoke(x, y, firing_direction[0], firing_direction[1], amount=1)
-        self.audio.play("cannon_fire", volume=0.30)
+        self.hear_guns(x, y)
         if show_effect:
             self.toast_message("The broadside fires.", 1.2)
 
@@ -353,7 +414,7 @@ class VesselsMixin:
         self.projectiles.append(Cannonball(x, y, vx, vy, cannon_profile["life"], "player", damage=damage, friendly_target=self.selected_friendly_fire_target()))
         self.apply_cannon_recoil(self, direction[0], direction[1], 8.0)
         self.spawn_cannon_smoke(x, y, direction[0], direction[1], amount=1)
-        self.audio.play("cannon_fire", volume=0.30)
+        self.hear_guns(x, y)
         reload_multiplier = float(mount_profile.get("reload_time_multiplier", 1.0))
         self.chaser_cooldowns[end] = max(
             float(mount_profile.get("minimum_reload_time", 0.65)),
@@ -420,6 +481,11 @@ class VesselsMixin:
         speed = math.hypot(self.ship_vx, self.ship_vy)
         stats = self.player_ship_stats()
         turn_rate = (7.0 + min(speed, 170.0) * 0.19) * stats["turn"] * (1.0 + self.upgrades["rudder"] * 0.12) * self.weather_turn_factor()
+        if self.in_boat():
+            turn_rate += BOAT_TURNS_ON_THE_SPOT
+        oars_only = stats.get("base_sail_force", 1.0) <= 0.0
+        if oars_only:
+            self.oars_deployed = self.sail_setting > 0.02
         self.ship_heading = (self.ship_heading + rudder * turn_rate * dt) % 360.0
         angle = math.radians(self.ship_heading)
         forward = (math.cos(angle), math.sin(angle))
@@ -434,6 +500,8 @@ class VesselsMixin:
             stats.get("oar_power", 34.0),
             self.world_time,
         )
+        if oars_only:
+            oar_thrust *= self.sail_setting
         thrust = oar_thrust + sail_thrust * stats.get("sail_force", 1.0) * self.weather_sailing_factor()
         self.ship_vx += forward[0] * thrust * dt
         self.ship_vy += forward[1] * thrust * dt
@@ -471,10 +539,12 @@ class VesselsMixin:
             self.ship_vy *= 0.72
         if collided and not getattr(self, "shore_warning", False):
             self.toast_message("You are scraping the shallows.", 1.7)
+            self.hear_grounding(0.4)
             self.shore_warning = True
         if not collided:
             self.shore_warning = False
         self.apply_reef_damage(self, dt, kind="player", ship_radius=ship_radius)
+        self.note_loss_of_anchored_ship()
         self.near_port = None
         nearest_distance = 185.0
         for port in self.ports:
@@ -530,9 +600,19 @@ class VesselsMixin:
             return 0
         return 1 + int(attraction >= 22.0) + int(attraction >= 58.0)
 
+    def thin_out_pirates(self):
+        """Let ordinary pirates the player has long since left behind sail off the chart."""
+        ordinary = [ship for ship in self.pirates if not ship.mission_id and not ship.event_id and not ship.sinking]
+        surplus = sorted(ordinary, key=lambda ship: -self.distance_between(ship, self))[:max(0, len(ordinary) - MOST_PIRATES)]
+        gone = {id(ship) for ship in surplus if self.distance_between(ship, self) > PIRATE_FORGOTTEN_AT}
+        if gone:
+            self.pirates = [ship for ship in self.pirates if id(ship) not in gone]
+
     def spawn_pirate_reinforcement(self):
+        self.thin_out_pirates()
+        close_by = sum(1 for ship in self.pirates if not ship.dead and self.distance_between(ship, self) < PIRATE_FORGOTTEN_AT)
         spawned = 0
-        group_size = self.pirate_reinforcement_group_size()
+        group_size = min(self.pirate_reinforcement_group_size(), MOST_PIRATES_NEARBY - close_by)
         land_polygons = self.collision_land_polygons()
         for group_index in range(group_size):
             position = None
@@ -583,6 +663,7 @@ class VesselsMixin:
                 quality=quality,
                 faction=FACTION_SETTINGS["PIRATE_FACTION"],
             )
+            new_pirate.give_attributes(attributes_for_role(self.rng, "pirate"))
             new_pirate.player_attitude = self.npc_relation_label(new_pirate).lower()
             self.pirates.append(new_pirate)
             self.reinforcement_number += 1
@@ -639,80 +720,8 @@ class VesselsMixin:
                 if pirate.temporary_seconds <= 0.0:
                     pirate.temporary_seconds = -1.0
                     pirate.retreating = True
-                    pirate.mission_behavior = "retreat"
-            if (getattr(pirate, "mission_behavior", "") == "cowardly"
-                    and pirate.hull > 0 and pirate.hull / max(1, pirate.max_hull) <= 0.48):
-                pirate.retreating = True
-            npc_target = self._combat_target_for_pirate(pirate)
-            boarding_target = self._npc_boarding_target_for(pirate)
-            rescue_target = self._npc_rescue_target_for(pirate) if boarding_target is None else None
-            approach_target = boarding_target or rescue_target
-            if pirate.retreating:
-                distance = 9999.0
-                bearing = pirate.heading
-                desired = pirate.heading
-                thrust = 43.0
-            elif approach_target is not None:
-                target_x, target_y = self._npc_approach_target_position(approach_target)
-                dx = target_x - pirate.x
-                dy = target_y - pirate.y
-                distance = math.hypot(dx, dy)
-                bearing = math.degrees(math.atan2(dy, dx))
-                desired = bearing
-                thrust = 48.0 if distance > 420.0 else (26.0 if distance > 190.0 else 8.0)
-            elif npc_target is not None:
-                target_x, target_y = self._battle_target_position(npc_target)
-                dx = target_x - pirate.x
-                dy = target_y - pirate.y
-                distance = math.hypot(dx, dy)
-                bearing = math.degrees(math.atan2(dy, dx))
-                desired = self._broadside_course(bearing, pirate.heading, distance)
-                thrust = 46.0 if distance > 760.0 else (34.0 if distance > 480.0 else (22.0 if distance > 235.0 else 26.0))
-            else:
-                distance = math.hypot(self.ship_x - pirate.x, self.ship_y - pirate.y)
-                dx = self.ship_x - pirate.x
-                dy = self.ship_y - pirate.y
-                bearing = math.degrees(math.atan2(dy, dx))
-            if (not pirate.retreating and npc_target is None
-                    and getattr(pirate, "player_attitude", "neutral") == "friendly"
-                    and getattr(pirate, "mission_behavior", "") == "escort"):
-                distance = math.hypot(self.ship_x - pirate.x, self.ship_y - pirate.y)
-                bearing = math.degrees(math.atan2(self.ship_y - pirate.y, self.ship_x - pirate.x))
-                desired = bearing if distance > 650.0 else (bearing + 125.0 * pirate.side_choice)
-                thrust = 38.0 if distance > 900.0 else 15.0
-            elif not pirate.retreating and npc_target is None and not pirate.objective_target and getattr(pirate, "player_attitude", "neutral") != "hostile":
-                pirate.wander += dt * 0.22
-                desired = pirate.heading + math.sin(pirate.wander) * 17.0
-                thrust = 18.0
-            elif not pirate.retreating and npc_target is None and pirate.objective_target:
-                if distance > 430:
-                    desired = bearing
-                else:
-                    side_a = bearing - 90
-                    side_b = bearing + 90
-                    current_a = abs(angle_difference(side_a, pirate.heading))
-                    current_b = abs(angle_difference(side_b, pirate.heading))
-                    desired = side_a if current_a <= current_b else side_b
-                thrust = 48.0 if distance < 1500 else 31.0
-            elif not pirate.retreating and npc_target is None and distance < 1100:
-                if distance > 430:
-                    desired = bearing
-                else:
-                    side_a = bearing - 90
-                    side_b = bearing + 90
-                    current_a = abs(angle_difference(side_a, pirate.heading))
-                    current_b = abs(angle_difference(side_b, pirate.heading))
-                    desired = side_a if current_a <= current_b else side_b
-                thrust = 36.0
-            elif not pirate.retreating and npc_target is None:
-                pirate.wander += dt * 0.22
-                desired = pirate.heading + math.sin(pirate.wander) * 17.0
-                thrust = 18.0
-            hostile_to_player = bool(
-                pirate.objective_target or pirate.player_provoked
-                or getattr(pirate, "player_attitude", "neutral") == "hostile"
-            )
-            desired = self.npc_yielding_heading(pirate, desired, target_player=(npc_target is self or hostile_to_player))
+            desired, thrust = self.pirate_course(pirate, dt)
+            desired = self.npc_yielding_heading(pirate, desired, target_player=pirate.npc_target_name == "__player__")
             desired = self.navigation_heading_for_course(
                 pirate, desired, dt,
                 clearance=SHIP_COLLISION_RADII.get(getattr(pirate, "ship_type", "Sloop"), 21.0) + 120.0,
@@ -741,7 +750,10 @@ class VesselsMixin:
             pirate.vx *= math.exp(-drag * dt)
             pirate.vy *= math.exp(-drag * dt)
             speed = math.hypot(pirate.vx, pirate.vy)
-            maximum_speed = 135.0 * self.vessel_crew_efficiency(pirate, "movement")
+            maximum_speed = min(135.0 * self.vessel_crew_efficiency(pirate, "movement"), self.quarry_speed_limit(pirate))
+            approach = self.ship_to_come_alongside(pirate)
+            if approach is not None:
+                maximum_speed = min(maximum_speed, self.closing_speed_limit(pirate, approach))
             if speed > maximum_speed:
                 pirate.vx *= maximum_speed / speed
                 pirate.vy *= maximum_speed / speed
@@ -755,12 +767,6 @@ class VesselsMixin:
                 self.invalidate_navigation_route(pirate)
                 setattr(pirate, "_navigation_course_heading", None)
             self.apply_reef_damage(pirate, dt, kind="npc", ship_radius=SHIP_COLLISION_RADII.get(getattr(pirate, "ship_type", "Sloop"), 21.0))
-            if pirate.dead:
-                continue
-            if (npc_target is None and approach_target is None and not self.ship_is_disabled(self) and not pirate.retreating and not self.docked_port
-                    and 160 < distance < 560 and pirate.cooldown <= 0
-                    and (pirate.objective_target or getattr(pirate, "player_attitude", "neutral") == "hostile")):
-                self.enemy_fire_if_aligned(pirate, bearing, distance)
 
     def update_port_defences(self, dt):
         """Harbour guns defend against pirates and captains who have made an enemy of the port."""
@@ -828,9 +834,7 @@ class VesselsMixin:
                 self.projectiles.append(Cannonball(muzzle_x, muzzle_y, vx, vy, 1.45, owner))
                 self.spawn_cannon_smoke(muzzle_x, muzzle_y, math.cos(angle), math.sin(angle), amount=1)
             cooldowns[port.name] = reload_seconds
-            port_distance = math.hypot(self.ship_x - port.x, self.ship_y - port.y)
-            if port_distance < 2400.0:
-                self.audio.play("cannon_fire", volume=max(0.05, 0.22 * (1.0 - port_distance / 2800.0)))
+            self.hear_guns(port.x, port.y, gun_count)
             if self.port_defence_notice_timer <= 0.0 and (port.name == self.docked_port or owner == "hostile_port"):
                 if owner == "hostile_port":
                     self.toast_message(f"The guns of {port.name} warn you off.", 2.7)
@@ -838,16 +842,8 @@ class VesselsMixin:
                     self.toast_message(f"The guns of {port.name} fire on {target.name}.", 2.2)
                 self.port_defence_notice_timer = 4.0
 
-    def enemy_fire_if_aligned(self, pirate, bearing, distance):
-        fire_efficiency = self.vessel_crew_efficiency(pirate, "fire")
-        shot_count = max(1, int(round(getattr(pirate, "gun_count", 3) * fire_efficiency)))
-        if not self.fire_npc_broadside(pirate, self, "enemy", shot_count=shot_count):
-            return
-        profile = CANNON_TYPES.get(getattr(pirate, "cannon_type", "Standard Culverins"), CANNON_TYPES["Standard Culverins"])
-        quality = normalise_ship_quality(getattr(pirate, "quality", None))
-        pirate.cooldown = max(0.95, float(getattr(pirate, "reload_seconds", 2.8)) * profile["reload"] * ship_reload_quality(quality) / max(0.20, fire_efficiency)) + self.rng.uniform(0.08, 0.28)
-
     def spawn_cannon_impact(self, x, y, kind="ground", building=None):
+        self.hear({"ship": "hull_hit", "splash": "splash"}.get(kind, "ground_hit"), x, y, 0.6 if kind == "ship" else 0.42, 2400.0)
         life = 0.72 if kind == "ship" else 1.05
         self.cannon_impacts.append({
             "x": float(x), "y": float(y), "kind": kind,
@@ -913,6 +909,7 @@ class VesselsMixin:
             "x": float(getattr(vessel, "x", 0.0)),
             "y": float(getattr(vessel, "y", 0.0)),
         })
+        self.hear("ship_sinking", vessel.x, vessel.y, 0.7)
         vessel.hull = 0
         vessel.sinking = True
         vessel.sink_elapsed = 0.0
@@ -984,9 +981,11 @@ class VesselsMixin:
         self.floating_debris = remaining
 
     def update_sinking_visuals(self, dt):
+        self.player_crippled_grace = max(0.0, self.player_crippled_grace - dt)
         for collection in (self.pirates, self.traffic_ships, self.fleet):
             expired_indices = []
             for index, vessel in enumerate(collection):
+                vessel.crippled_grace = max(0.0, vessel.crippled_grace - dt)
                 if not getattr(vessel, "sinking", False):
                     vessel.hit_flash = max(0.0, float(getattr(vessel, "hit_flash", 0.0)) - dt)
                     continue
@@ -1016,17 +1015,10 @@ class VesselsMixin:
                 )
                 self.player_sink_debris_spawned = True
             if self.player_sink_elapsed + 1e-6 >= PLAYER_SINK_DURATION:
-                self.player_sinking_active = False
-                self.player_lost = True
-                self.docked_port = None
-                self.near_port = None
-                self.menu_mode = "game_over"
-                self.menu_selection = 0
-                self.menu_scroll = 0
-                self.cannon_held[-1] = False
-                self.cannon_held[1] = False
-                self.toast_message("Your flagship has gone beneath the waves. The last saved voyage remains untouched.", 8.0)
-                self.add_journal("The flagship was lost at sea. This voyage ended; only a previous saved log can restore it.")
+                self.end_voyage(
+                    "The flagship was lost at sea. This voyage ended; only a previous saved log can restore it.",
+                    "Your flagship has gone beneath the waves. The last saved voyage remains untouched.",
+                )
 
     def apply_enemy_projectile_to_player_fleet(self, ball, previous_position=None):
         if self.docked_port or self.player_sinking_active or self.player_lost:
@@ -1034,10 +1026,12 @@ class VesselsMixin:
         previous_x, previous_y = previous_position if previous_position is not None else (ball.x, ball.y)
         if self.projectile_intersects_vessel_hull(
                 (previous_x, previous_y), (ball.x, ball.y), self):
-            self.audio.play("cannon_impact", volume=0.36)
-            damage = max(0.25, float(getattr(ball, "damage", 1.0))) * NPC_TO_PLAYER_DAMAGE_SCALE
-            self.player_hull = max(0.0, self.player_hull - damage)
-            self.record_crew_casualties(None, damage, flagship=True)
+            damage = max(0.25, float(ball.damage)) * NPC_TO_PLAYER_DAMAGE_SCALE
+            if self.player_crippled_grace <= 0.0:
+                self.player_hull, crippled = self.hull_after_shot(self.player_hull, self.player_max_hull, damage)
+                if crippled:
+                    self.player_crippled_grace = self.CRIPPLED_GRACE
+                self.record_crew_casualties(None, damage, flagship=True)
             self.update_ship_disabled_state(self)
             self.player_recent_damage_timer = 4.0
             self.trigger_combat_speed_override(4.0)
@@ -1053,14 +1047,7 @@ class VesselsMixin:
                            and self.projectile_intersects_vessel_hull(
                                (previous_x, previous_y), (ball.x, ball.y), escort)), None)
         if escort_hit:
-            self.audio.play("cannon_impact", volume=0.28)
-            damage = max(0.25, float(getattr(ball, "damage", 1.0))) * NPC_TO_PLAYER_DAMAGE_SCALE
-            escort_hit.hull = max(0.0, escort_hit.hull - damage)
-            self.record_crew_casualties(escort_hit, damage)
-            self.update_ship_disabled_state(escort_hit)
-            escort_hit.hit_flash = 0.34
-            self.record_ship_damage_mark(escort_hit, ball.x, ball.y)
-            self.spawn_cannon_impact(ball.x, ball.y, "ship")
+            self.land_shot(escort_hit, ball, NPC_TO_PLAYER_DAMAGE_SCALE)
             if escort_hit.hull == 0:
                 self.start_ship_sinking(escort_hit, "enemy cannon fire")
                 self.toast_message(f"{escort_hit.name} is holed below the waterline and going down.", 3.2)
@@ -1087,7 +1074,6 @@ class VesselsMixin:
         if not self.projectile_intersects_vessel_hull(
                 (previous_x, previous_y), (ball.x, ball.y), target):
             return False
-        self.audio.play("cannon_impact", volume=0.28)
         source = "Your broadside" if ball.owner == "player" else "Your escort fleet"
         if is_traffic_ship:
             self.provoke_traffic_ship(target, source)
@@ -1100,19 +1086,13 @@ class VesselsMixin:
                 escort.crew_loyalty = max(0.0, float(getattr(escort, "crew_loyalty", 65.0)) - 7.0)
             source_name = "flagship" if ball.owner == "player" else "escort fleet"
             self.add_journal(f"Your fleet is angered after the {source_name} guns strike your own escort {target.name}.")
-        damage = max(0.25, float(getattr(ball, "damage", 1.0)))
-        target.hull = max(0.0, target.hull - damage)
-        self.record_crew_casualties(target, damage)
-        self.update_ship_disabled_state(target)
-        target.hit_flash = 0.34
-        self.record_ship_damage_mark(target, ball.x, ball.y)
-        self.spawn_cannon_impact(ball.x, ball.y, "ship")
+        self.land_shot(target, ball)
         if target.hull <= 0:
             if is_pirate_ship:
                 source_name = "the captain's guns" if ball.owner == "player" else "the escort fleet's guns"
                 self.record_commander_ship_loss(target, source_name)
                 self.start_ship_sinking(target, source_name, by_player=True)
-                self.register_pirate_sunk(target, by_player=True)
+                self.register_pirate_beaten(target, by_player=True)
                 self.toast_message(f"{target.name} is going down.", 3.0)
             elif is_traffic_ship:
                 self.combat_kills = max(0, int(getattr(self, "combat_kills", 0))) + 1
@@ -1192,17 +1172,14 @@ class VesselsMixin:
                             and self.vessel_is_non_hostile_to_player(pirate)
                             and getattr(ball, "friendly_target", None) is not pirate):
                         continue
+                    if ball.owner == "event_friendly" and pirate.player_attitude == "friendly" and not pirate.player_provoked:
+                        continue
                     if self.projectile_intersects_vessel_hull(
                             (previous_x, previous_y), (ball.x, ball.y), pirate):
                         if ball.owner in PLAYER_PROJECTILE_OWNERS:
                             source = "your flagship" if ball.owner == "player" else "your escort fleet"
                             self.record_player_attack_on_pirate(pirate, source)
-                        pirate.hull = max(0.0, pirate.hull - max(0.25, float(getattr(ball, "damage", 1.0))))
-                        self.update_ship_disabled_state(pirate)
-                        pirate.hit_flash = 0.34
-                        self.record_ship_damage_mark(pirate, ball.x, ball.y)
-                        self.spawn_cannon_impact(ball.x, ball.y, "ship")
-                        self.audio.play("cannon_impact", volume=0.25)
+                        self.land_shot(pirate, ball)
                         hit = True
                         if pirate.hull <= 0:
                             self.start_ship_sinking(pirate, "cannon fire", by_player=ball.owner in PLAYER_PROJECTILE_OWNERS)
@@ -1223,7 +1200,7 @@ class VesselsMixin:
                             else:
                                 source_name = "the escort fleet's guns" if ball.owner == "fleet" else "the captain's guns"
                                 self.record_commander_ship_loss(pirate, source_name)
-                            self.register_pirate_sunk(pirate, by_player=ball.owner in PLAYER_PROJECTILE_OWNERS)
+                            self.register_pirate_beaten(pirate, by_player=ball.owner in PLAYER_PROJECTILE_OWNERS)
                         elif ball.owner not in {"port", "npc_navy", "npc_merchant", "mission_support"}:
                             self.toast_message(f"You hit {pirate.name}. Her hull is at {int(100 * pirate.hull / max(1, pirate.max_hull))}%.", 1.3)
                         break
@@ -1238,14 +1215,9 @@ class VesselsMixin:
                                         and self.projectile_intersects_vessel_hull(
                                             (previous_x, previous_y), (ball.x, ball.y), ship)), None)
                     if traffic_hit:
-                        self.audio.play("cannon_impact", volume=0.26)
                         source = "Your broadside" if ball.owner == "player" else "Your escort fleet"
                         self.provoke_traffic_ship(traffic_hit, source)
-                        traffic_hit.hull = max(0.0, traffic_hit.hull - max(0.25, float(getattr(ball, "damage", 1.0))))
-                        self.update_ship_disabled_state(traffic_hit)
-                        traffic_hit.hit_flash = 0.34
-                        self.record_ship_damage_mark(traffic_hit, ball.x, ball.y)
-                        self.spawn_cannon_impact(ball.x, ball.y, "ship")
+                        self.land_shot(traffic_hit, ball)
                         if traffic_hit.hull <= 0:
                             self.combat_kills = max(0, int(getattr(self, "combat_kills", 0))) + 1
                             self.increase_combat_rating(2.5)
@@ -1262,12 +1234,7 @@ class VesselsMixin:
                                     and self.projectile_intersects_vessel_hull(
                                         (previous_x, previous_y), (ball.x, ball.y), ship)), None)
                 if traffic_hit:
-                    self.audio.play("cannon_impact", volume=0.24)
-                    traffic_hit.hull = max(0.0, traffic_hit.hull - max(0.25, float(getattr(ball, "damage", 1.0))))
-                    self.update_ship_disabled_state(traffic_hit)
-                    traffic_hit.hit_flash = 0.34
-                    self.record_ship_damage_mark(traffic_hit, ball.x, ball.y)
-                    self.spawn_cannon_impact(ball.x, ball.y, "ship")
+                    self.land_shot(traffic_hit, ball)
                     if traffic_hit.hull <= 0:
                         self.record_commander_ship_loss(traffic_hit, "pirate guns", ball)
                         self.start_ship_sinking(traffic_hit, "pirate guns")
@@ -1286,8 +1253,9 @@ class VesselsMixin:
         self.projectiles = remaining
 
     def player_sunk(self):
-        if self.player_sinking_active or self.player_lost:
+        if self.player_sinking_active or self.player_lost or self.take_to_the_boat():
             return
+        self.audio.play("ship_sinking", 0.85)
         self.player_hull = 0
         self.player_sinking_active = True
         self.player_sink_elapsed = 0.0
@@ -1339,6 +1307,8 @@ class VesselsMixin:
             self.adjust_crew_state(-min(12.0, 2.0 + casualties * 1.5), -min(8.0, 1.0 + casualties), reason=f"{casualties} hands were lost in the fighting.")
         else:
             vessel.crew = max(1, crew - casualties)
+            if not any(vessel is escort for escort in self.fleet):
+                return casualties
             self.adjust_crew_state(-min(12.0, 2.0 + casualties * 1.5), -min(8.0, 1.0 + casualties), vessel=vessel, reason=f"{casualties} hands were lost in the fighting.")
         self.toast_message(f"{casualties} lost aboard {getattr(vessel, 'name', self.player_ship_name)}.", 3.5)
         return casualties
@@ -1572,6 +1542,10 @@ class VesselsMixin:
             self._npc_target_elapsed = 0.0
             self.assign_npc_battle_targets()
             self.assign_npc_boarding_and_rescue_targets()
+        self._npc_search_elapsed = getattr(self, "_npc_search_elapsed", 0.0) + dt
+        if self._npc_search_elapsed >= 6.0:
+            self._npc_search_elapsed = 0.0
+            self.send_out_searchers()
 
         self.rebuild_npc_target_lookup()
         self.update_pirates(dt)
@@ -1596,6 +1570,7 @@ class VesselsMixin:
         if not self.player_sinking_active and not self.player_lost:
             self.update_player_cannons(dt)
             self.update_player_sailing(dt)
+            self.work_on_jury_rig(dt)
         else:
             self.cannon_held[-1] = False
             self.cannon_held[1] = False

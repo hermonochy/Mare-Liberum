@@ -22,6 +22,14 @@ def ship_statistics(ship_type, compared_with):
     return rows
 
 
+def boat_qualities(boat):
+    stats = SHIP_CLASSES[boat]
+    return [
+        f"Room for {stats['max_crew']}", f"Speed {stats['speed']:.0f}",
+        "Sails and oars" if stats["masts"] else "Oars only", f"Hold {stats['cargo']:.0f}",
+    ]
+
+
 def fitting_effects(category, fitting, fitted_now):
     """(words, whether it is an improvement) for each way a fitting differs from the one it would replace."""
     effects = []

@@ -1,5 +1,5 @@
 from .ship_fittings import default_ship_customisation
-from .ship_quality import default_ship_quality
+from .ship_quality import default_ship_quality, veteran_ship_quality
 from .port_services import default_local_prosperity, default_service_profile, port_profile_for, normalise_services, normalise_ship_stock
 
 from dataclasses import dataclass, field
@@ -88,8 +88,28 @@ class Reef:
     bounds: tuple
 
 
+class Vessel:
+    """What every ship other than the flagship has in common."""
+
+    def __post_init__(self):
+        self.crew = _normalise_model_crew(self.ship_type, self.crew)
+        self.crew_morale = max(0.0, min(100.0, float(self.crew_morale)))
+        self.crew_loyalty = max(0.0, min(100.0, float(self.crew_loyalty)))
+
+    def has(self, attribute):
+        return attribute in self.attributes
+
+    def give_attributes(self, attributes):
+        self.attributes = list(attributes)
+        if self.has("veteran"):
+            self.quality = veteran_ship_quality(self.quality)
+            self.crew_morale = max(self.crew_morale, 88.0)
+            self.crew_loyalty = max(self.crew_loyalty, 85.0)
+        return self
+
+
 @dataclass
-class PirateShip:
+class PirateShip(Vessel):
     name: str
     x: float
     y: float
@@ -127,7 +147,6 @@ class PirateShip:
     quality: dict = field(default_factory=default_ship_quality)
     faction: str = ""
     scripted_mission_target: bool = False
-    mission_behavior: str = "standard"
     mission_target: str = ""
     bounty_reward: int = 0
     temporary_seconds: float = 0.0
@@ -142,15 +161,15 @@ class PirateShip:
     npc_boarding_target_name: str = ""
     npc_boarding_timer: float = 0.0
     npc_rescue_target_name: str = ""
-
-    def __post_init__(self):
-        self.crew = _normalise_model_crew(self.ship_type, self.crew)
-        self.crew_morale = max(0.0, min(100.0, float(self.crew_morale)))
-        self.crew_loyalty = max(0.0, min(100.0, float(self.crew_loyalty)))
+    attributes: list = field(default_factory=list)
+    running_from: str = ""
+    search_point: list = field(default_factory=list)
+    post: list = field(default_factory=list)
+    crippled_grace: float = 0.0
 
 
 @dataclass
-class FleetShip:
+class FleetShip(Vessel):
     name: str
     ship_type: str
     x: float
@@ -173,6 +192,7 @@ class FleetShip:
     cannon_loadout: dict = field(default_factory=dict)
     quality: dict = field(default_factory=default_ship_quality)
     mission_support_for: str = ""
+    left_at_anchor: bool = False
     parked_port: str = ""
     disabled: bool = False
     crew: int | None = None
@@ -182,15 +202,12 @@ class FleetShip:
     player_incident_recorded: bool = False
     boarding_loot: list = field(default_factory=list)
     boarding_loot_generated: bool = False
-
-    def __post_init__(self):
-        self.crew = _normalise_model_crew(self.ship_type, self.crew)
-        self.crew_morale = max(0.0, min(100.0, float(self.crew_morale)))
-        self.crew_loyalty = max(0.0, min(100.0, float(self.crew_loyalty)))
+    attributes: list = field(default_factory=list)
+    crippled_grace: float = 0.0
 
 
 @dataclass
-class TrafficShip:
+class TrafficShip(Vessel):
     name: str
     role: str
     ship_type: str
@@ -206,7 +223,6 @@ class TrafficShip:
     collision_bump_cooldown: float = 0.0
     combat_target_name: str = ""
     combat_cooldown: float = 0.0
-    under_attack: bool = False
     fleet_id: str = ""
     commander_name: str = ""
     formation_slot: int = 0
@@ -245,11 +261,10 @@ class TrafficShip:
     npc_boarding_target_name: str = ""
     npc_boarding_timer: float = 0.0
     npc_rescue_target_name: str = ""
-
-    def __post_init__(self):
-        self.crew = _normalise_model_crew(self.ship_type, self.crew)
-        self.crew_morale = max(0.0, min(100.0, float(self.crew_morale)))
-        self.crew_loyalty = max(0.0, min(100.0, float(self.crew_loyalty)))
+    attributes: list = field(default_factory=list)
+    running_from: str = ""
+    search_point: list = field(default_factory=list)
+    crippled_grace: float = 0.0
 
 
 @dataclass

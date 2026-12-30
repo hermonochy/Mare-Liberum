@@ -11,7 +11,7 @@ from .textures import SurfaceCache, tile_across
 TILE = 256
 LEVELS = (0.0625, 0.25, 0.5, 1.0, 2.0, 4.0)
 SHALLOWS_REACH = 330.0
-PAINTING_SECONDS = 0.002
+PAINTING_SECONDS = 0.001
 HURRIED_PAINTING_SECONDS = 0.009
 WORKING_FRAME_SECONDS = 0.013
 TREE_SPACING = 27.0
@@ -20,17 +20,16 @@ HILL_TILE_WORLD_SIZE = 2600.0
 GLADE_TILE_WORLD_SIZE = 4300.0
 CRAG_TILE_WORLD_SIZE = 7400.0
 
-DEEP_SHALLOW = (34, 132, 142)
-BRIGHT_SHALLOW = (92, 196, 184)
 WET_SAND = (150, 126, 84)
 CORAL_SAND = (206, 178, 136)
 CORAL = ((150, 74, 58), (176, 104, 72), (122, 84, 74), (196, 138, 88), (112, 104, 70))
 
 
 class Island:
-    def __init__(self, polygon, seed, harbours, clearings):
+    def __init__(self, polygon, seed, harbours, clearings, waters):
         self.coast = Coastline(polygon, seed, harbours)
         self.seed = seed
+        self.deep_shallow, self.bright_shallow = waters.shallows_beside(*polygon[0])
         breadth = self.coast.breadth
         self.beach = min(58.0, breadth * 0.10)
         self.outline = Contour(self.coast.outline)
@@ -55,8 +54,9 @@ class Island:
 class Shoal:
     """A reef just under the surface."""
 
-    def __init__(self, polygon, seed):
+    def __init__(self, polygon, seed, waters):
         chance = random.Random(seed)
+        _, self.bright_shallow = waters.shallows_beside(*polygon[0])
         outline = [tuple(point) for point in polygon]
         self.outline = Contour(outline)
         self.seed = seed
@@ -95,8 +95,9 @@ class TerrainRenderer:
     camera whenever there is nothing better to do.
     """
 
-    def __init__(self, textures):
+    def __init__(self, textures, waters):
         self.textures = textures
+        self.waters = waters
         self.surveyed = None
         self.islands = {}
         self.shoals = {}
@@ -126,10 +127,10 @@ class TerrainRenderer:
             if any(town.touches(*island.bounds) for town in changed_towns):
                 del self.islands[key]
         changed = changed_towns + self.replace(self.islands, {
-            id(polygon): lambda polygon=polygon: Island(polygon, int(abs(polygon[0][0] * 7 + polygon[0][1] * 13)), harbours, clearings)
+            id(polygon): lambda polygon=polygon: Island(polygon, int(abs(polygon[0][0] * 7 + polygon[0][1] * 13)), harbours, clearings, self.waters)
             for polygon in polygons
         }) + self.replace(self.shoals, {
-            id(reef): lambda reef=reef: Shoal(reef, int(abs(reef[0][0] * 5 + reef[0][1] * 11))) for reef in reefs
+            id(reef): lambda reef=reef: Shoal(reef, int(abs(reef[0][0] * 5 + reef[0][1] * 11)), self.waters) for reef in reefs
         })
         self.surf.forget()
         for key in [*self.tiles.entries, *self.coarse, *self.jobs]:
@@ -344,10 +345,10 @@ class TerrainRenderer:
 
     def paint_shallows(self, surface, island, left, top, scale):
         coast = island.shore
-        self.wash(surface, self.mask(coast, left, top, scale, 120.0, 110.0), DEEP_SHALLOW, 0.62)
+        self.wash(surface, self.mask(coast, left, top, scale, 120.0, 110.0), island.deep_shallow, 0.62)
         yield
         bright = self.mask(coast, left, top, scale, 46.0, 52.0)
-        self.wash(surface, bright, BRIGHT_SHALLOW, 0.66)
+        self.wash(surface, bright, island.bright_shallow, 0.66)
         yield
         if scale == LEVELS[0]:
             return
@@ -357,7 +358,7 @@ class TerrainRenderer:
         self.texture_layer(surface, "foam", self.mask(coast, left, top, scale, 6.0, 9.0), left, top, scale)
 
     def paint_shoal(self, surface, shoal, left, top, scale):
-        self.wash(surface, self.mask(shoal.outline, left, top, scale, 26.0, 8.0), BRIGHT_SHALLOW, 0.60)
+        self.wash(surface, self.mask(shoal.outline, left, top, scale, 26.0, 8.0), shoal.bright_shallow, 0.60)
         self.wash(surface, self.mask(shoal.crest, left, top, scale, 12.0), CORAL_SAND, 0.46)
         heads = pygame.Surface((TILE, TILE), pygame.SRCALPHA)
         for x, y, radius, colour in shoal.heads:

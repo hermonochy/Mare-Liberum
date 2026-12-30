@@ -28,7 +28,13 @@ GUIDE_PAGES = (
         "Long Nines reach furthest, Demi-cannons hit hardest, Carronades are murderous close to, and Swivel Guns reload fastest.",
         "Your escorts answer F to fight, H to hold fire, G to gather and V to follow. Click a ship to see who she is.",
         f"The {FACTION_SETTINGS['PIRATE_FACTION']} fight for one another: strike one and her consorts will turn on you. A stray ball can make an enemy of a friend, so look before you fire.",
-        "Watch the hull gauge. A disabled ship can be boarded, or sunk, or left to her luck. So can you.",
+        "Watch the hull gauge. A crippled ship can be boarded with a double-click, or sunk, or left to her luck. So can you. A ship with a gold piece over her has a price on her head.",
+    )),
+    ("The ship's boat", (
+        "Any outfitter will sell you a boat, and she rides on the deck of the ship you bought her for. B lowers her once you have taken in sail. B again, close to your ship, and she is hoisted back in.",
+        "A boat goes over reefs unharmed, and up beaches where there is no harbour. Row in close and press L to go ashore. In a boat without a sail, Up and Down set how hard the crew pull.",
+        "If your ship goes down with a boat on her deck, you leave in it with your gold and as many hands as will fit. Nothing else comes with you.",
+        "Bring the boat alongside one of your escorts and press B, and she is your flagship. Without an escort, make for a harbour and begin again.",
     )),
     ("Charts and discoveries", (
         "M opens the full chart. The wheel zooms, dragging moves it, Home resets it. Gold marks where your voyage or the story wants you.",
@@ -37,7 +43,7 @@ GUIDE_PAGES = (
         "Bottles hold treasure charts. T reads them, and R digs once you are at the right beach.",
     )),
     ("Harbours, trade and the log", (
-        "B opens the shipyard, Y the market and Q the special jobs. Several day jobs can be carried at once. The story is kept apart from them.",
+        "In harbour, B opens the shipyard, Y the market and Q the special jobs. Several day jobs can be carried at once. The story is kept apart from them.",
         "Prices move with what a harbour lacks. Your hold has a fixed size, which a cargo refit improves.",
         "I shows how you stand with each faction, and N follows the captains whose names are known.",
         "F5 saves the voyage at your last berth, even from the open sea. P or Escape opens the pause menu.",
@@ -287,7 +293,7 @@ class MenusMixin:
             "load": ("Captain's Logs", "Choose a voyage to take up again." if self.load_menu_saves else "No voyages have been saved here yet.", keys),
             "pause": ("Hove To", "The sea can wait a moment, captain.", "Esc returns to the deck"),
             "settings": ("Settings", "Changes are kept as you make them.", "Left and Right adjust  ·  Esc goes back"),
-            "game_over": ("Lost With Her Colours Up", "Your flagship is on the bottom. The last log you wrote is still dry.", "Up and Down choose  ·  Enter selects"),
+            "game_over": ("Lost With Her Colours Up", "Your flagship is lost. The last log you wrote is still dry.", "Up and Down choose  ·  Enter selects"),
         }[self.menu_mode]
 
     def draw_title_art(self, dimming=0):

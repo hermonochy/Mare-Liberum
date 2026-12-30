@@ -1,0 +1,40 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Longboat",
+  "stats": {
+    "cost": 160,
+    "costs": 0,
+    "hull": 34,
+    "speed": 118.0,
+    "turn": 1.25,
+    "guns": 0,
+    "max_cannons": 0,
+    "reload": 1.0,
+    "base_sail_force": 0.0,
+    "oar_power": 27.0,
+    "cargo": 8.0,
+    "length": 58,
+    "beam": 22,
+    "hull_profile": [
+      0.26,
+      0.44,
+      0.5,
+      0.4,
+      0.13
+    ],
+    "collision_radius": 22.0,
+    "rig": "open boat",
+    "masts": [],
+    "sail_span": 0,
+    "outfitting": [],
+    "description": "A proper ship's boat, with eight oars and a coxswain who shouts. She'll go up any beach, and over any reef, and a good crew can make her fly. There's a locker in the stern for the biscuit. There's no biscuit in it. There never is.",
+    "min_crew": 2,
+    "max_crew": 12,
+    "minimum_rowers": 2,
+    "maximum_rowers": 8,
+    "outfit_capacity": 1,
+    "standard_outfit_space": 0,
+    "stowed_space": 8.0
+  }
+}

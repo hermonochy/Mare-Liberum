@@ -50,7 +50,27 @@ class MissionChecker:
             if flag not in self.flags_written:
                 self.report(mission, f"reads flag '{flag}', which nothing sets")
         self.check_titles()
+        self.check_ship_attributes()
+        self.check_landfalls()
         return self.problems
+
+    def check_ship_attributes(self):
+        from tidebound.ship_attributes import parse_attributes
+        for role, choices in world_data.SHIP_ATTRIBUTES.items():
+            for _, words in choices:
+                try:
+                    parse_attributes(words)
+                except ValueError as error:
+                    self.problems.append(f"{self.world_id}/world.mare: SHIP_ATTRIBUTES for '{role}': {error}")
+
+    def check_landfalls(self):
+        for scene in world_data.LANDFALLS:
+            commands = [*scene.get("do", ()), *(command for option in scene.get("options", ()) for command in option.get("do", ()))]
+            for command in commands:
+                try:
+                    self.nodes.MissionParser.parse_event_action(command)
+                except ValueError as error:
+                    self.problems.append(f"{self.world_id}/world.mare: beach '{scene['text'][0][:40]}...': {error}")
 
     def check_titles(self):
         seen = {}

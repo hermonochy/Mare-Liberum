@@ -6,8 +6,9 @@ from .canvas import smooth_path
 
 SURF_WAVES = 3
 REFRESH_FRAMES = 6
+CLOSE_REFRESH_FRAMES = 2
+CLOSE_ZOOM = 1.8
 MARGIN = 220.0
-SHALLOW_WATER = (92, 196, 184)
 FOAM = (240, 250, 244)
 
 
@@ -32,12 +33,13 @@ class Surf:
         self.frame += 1
         left, top, right, bottom = view
         fine = zoom > 0.8
+        refresh = CLOSE_REFRESH_FRAMES if zoom > CLOSE_ZOOM else REFRESH_FRAMES
         shapes = [(shoal, 0, self.trace_breakers) for shoal in shoals if shoal.touches(*view)]
         shapes += [(island, wave, self.trace_wave) for island in islands if island.touches(*view) for wave in range(SURF_WAVES)]
         for order, (shape, wave, trace) in enumerate(shapes):
             key = (id(shape), wave)
             window, detailed, runs = self.runs.get(key, (None, None, ()))
-            if (window is None or detailed != fine or (self.frame + order) % REFRESH_FRAMES == 0
+            if (window is None or detailed != fine or (self.frame + order) % refresh == 0
                     or left < window[0] or top < window[1] or right > window[2] or bottom > window[3]):
                 window = (left - MARGIN, top - MARGIN, right + MARGIN, bottom + MARGIN)
                 runs = trace(shape, wave, window, fine, seconds)
@@ -56,7 +58,7 @@ class Surf:
         if strength <= 0.12:
             return []
         reach = 34.0 * (1.0 - progress) + 1.0
-        shade = between(SHALLOW_WATER, FOAM, strength)
+        shade = between(island.bright_shallow, FOAM, strength)
         left, top, right, bottom = window
         shore, normals = island.coast.shore, island.coast.normals
         count = len(shore)
@@ -86,5 +88,5 @@ class Surf:
             swell = math.sin(seconds * 1.3 + index * 0.83 + shoal.seed) * 0.5 + 0.5
             if swell >= 0.35:
                 run = [crest[(index + step) % count] for step in range(5)]
-                runs.append((smooth_path(run, 4) if fine else run, between(SHALLOW_WATER, FOAM, swell), swell))
+                runs.append((smooth_path(run, 4) if fine else run, between(shoal.bright_shallow, FOAM, swell), swell))
         return runs

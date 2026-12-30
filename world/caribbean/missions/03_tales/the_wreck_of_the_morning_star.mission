@@ -5,8 +5,8 @@ mission "The Wreck of the Morning Star"
     destination "Sugarhook"
     reward 560
     objective kills 2
-    enemy "Finders" "Cutter"
-    enemy "Keepers" "Cutter"
+    enemy "Finders" "Cutter" fighting guarding
+    enemy "Keepers" "Cutter" fighting guarding fleeing
     battlefield "the waters off Sugarhook" 22264 3634
     to show
         expression time >= 1500 and jobs >= 3

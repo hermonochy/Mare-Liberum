@@ -1,6 +1,6 @@
 from ..common import *
 from ..graphics.wares import paint_ware
-from ..port_menu_helpers import REFIT_EFFECTS, fitting_effects, ship_statistics
+from ..port_menu_helpers import REFIT_EFFECTS, boat_qualities, fitting_effects, ship_statistics
 from ..port_services import PORT_FACILITY_KEYS, PORT_SERVICE_LABELS
 from ..rich_text import curl_quotes
 from ..voyage_calendar import SIMULATION_SECONDS_PER_GAME_DAY
@@ -267,9 +267,10 @@ class PortMenuRenderingMixin:
 
     def draw_item_picture(self, frame, item):
         """Whatever a row on the shipyard or outfitter page is selling, fitted to a frame."""
-        if item["kind"] == "ship":
+        afloat = item["key"] if item["kind"] == "ship" else item["option"] if item.get("category") == "ships_boat" else None
+        if afloat:
             self.ui.draw_water(self.screen, frame)
-            self.draw_ship_portrait(frame.inflate(-10, -10), self.ship_look(item["key"], allied=True))
+            self.draw_ship_portrait(frame.inflate(-10, -10), self.ship_look(afloat, allied=True))
             return
         kind, name, details = item["kind"], item.get("key", ""), None
         if kind == "cannon_pair":
@@ -310,7 +311,9 @@ class PortMenuRenderingMixin:
             options = next(options for key, _, options in CUSTOMISATION_CATEGORIES if key == item["category"])
             chips = fitting_effects(item["category"], options[item["option"]], options[fittings[item["category"]]])
             look["customisation"] = {**fittings, item["category"]: item["option"]}
-            if not chips:
+            if item["category"] == "ships_boat":
+                chips = [(text, True) for text in boat_qualities(item["option"])]
+            elif not chips:
                 chips = [("Fitted now" if item["installed"] else "Changes her looks only" if item["category"] != "cannon_mount" else "Guns fore and aft", None)]
         elif item["kind"] == "cannon_pair":
             replaced = CANNON_TYPES[item["source_type"] or fittings["cannon_type"]]

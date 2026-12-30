@@ -11,8 +11,10 @@ from .mixins import (
     AtlasMixin,
     AutopilotMixin,
     BoardingMixin,
+    BoatsMixin,
     CameraMixin,
     ChartsMixin,
+    ConductMixin,
     ControlsMixin,
     DayJobsMixin,
     DialogueRenderingMixin,
@@ -31,6 +33,7 @@ from .mixins import (
     SaveLoadMixin,
     ShipwreckMixin,
     ShipyardFleetMixin,
+    SoundMixin,
     TradeMixin,
     TrafficMixin,
     TrafficRoutesMixin,
@@ -46,8 +49,10 @@ class Game(
     AtlasMixin,
     AutopilotMixin,
     BoardingMixin,
+    BoatsMixin,
     CameraMixin,
     ChartsMixin,
+    ConductMixin,
     ControlsMixin,
     DayJobsMixin,
     DialogueRenderingMixin,
@@ -66,6 +71,7 @@ class Game(
     SaveLoadMixin,
     ShipwreckMixin,
     ShipyardFleetMixin,
+    SoundMixin,
     TradeMixin,
     TrafficMixin,
     TrafficRoutesMixin,
@@ -280,6 +286,8 @@ class Game(
             self.autopilot_repair_target = None
             self.autopilot_boarding_target = None
             self.player_hit_flash = 0.0
+            self.player_crippled_grace = 0.0
+            self.jury_rig_progress = 0.0
             self.player_damage_marks = []
             self.player_sinking_active = False
             self.player_sink_elapsed = 0.0
@@ -405,7 +413,11 @@ class Game(
             self._startup_status = "Stocking the harbours and preparing the ledgers..."
             self.initialise_trade_economy()
             self.initialise_boarding()
+            self.hold_left_aboard = None
+            self.landfalls = {}
+            self.landfalls_seen = []
             self.initialise_port_menu()
+            self.initialise_sound()
 
         except BaseException as error:
             self._startup_error = error
@@ -746,19 +758,6 @@ class Game(
     def resolve_ship_land_collision(self, x, y, vx, vy, radius):
         return resolve_land_collision(x, y, vx, vy, radius, self.collision_land_candidates(x, y, radius))
 
-    def update_audio_frame(self, frame_dt):
-        if getattr(self, "menu_mode", None) == "game_over":
-            docked = False
-            speed = 0.0
-        else:
-            docked = bool(self.docked_port)
-            speed = math.hypot(self.ship_vx, self.ship_vy)
-        nearest_harbour = min((math.hypot(self.ship_x - port.x, self.ship_y - port.y) for port in self.ports), default=None)
-        self.audio.update(
-            max(0.0, float(frame_dt)), docked=docked, near_port_distance=nearest_harbour,
-            speed=speed, wind_strength=self.wind_strength,
-        )
-
     def advance_simulation(self, frame_dt):
         if not getattr(self, "_world_state_ready", False):
             self._wake_simulation_dt = 0.0
@@ -814,7 +813,7 @@ class Game(
         self._wake_simulation_dt = simulation_elapsed
         if not self.docked_port and not self.menu_mode and not self.conversation:
             self.process_navigation_tasks()
-        self.update_audio_frame(frame_dt)
+        self.update_soundscape(frame_dt)
 
     def run(self):
         while self.running:

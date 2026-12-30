@@ -174,6 +174,8 @@ class ChartsMixin:
             for vessel in vessels:
                 if vessel.hull > 0 and not getattr(vessel, "sinking", False):
                     pygame.draw.circle(self.screen, colour, place(vessel.x, vessel.y), 3 if getattr(vessel, "objective_target", False) else 2)
+                    if vessel.has("bounty"):
+                        pygame.draw.circle(self.screen, self.ui.GOLD, place(vessel.x, vessel.y), 5, 1)
         for x, y, colour in self.chart_waypoints():
             self.draw_mini_map_bearing(view, place(x, y), colour)
         self.draw_chart_ship(view.center, self.ship_heading, 6)

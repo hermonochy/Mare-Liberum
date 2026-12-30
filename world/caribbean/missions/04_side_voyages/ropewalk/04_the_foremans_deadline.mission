@@ -5,7 +5,7 @@ mission "The Foreman's Deadline"
     destination "San Telmo"
     reward 640
     objective kills 1
-    enemy "The Yard Dog" "Cutter"
+    enemy "The Yard Dog" "Cutter" aggressive hunting
     battlefield "the waters off Port de Lune" 17482 5887
     passengers 1
     to offer

@@ -5,8 +5,8 @@ mission "An Escort Under Oath"
     destination "Saint Brigid"
     reward 720
     objective kills 2
-    enemy "The Heron" "Corvette"
-    enemy "The Long Bill" "Cutter"
+    enemy "The Heron" "Corvette" aggressive veteran
+    enemy "The Long Bill" "Cutter" fighting fleeing
     battlefield "the waters off Blackwater Reach" 10300 11011
     support_ship "Good Behaviour" "Brig"
     to offer
@@ -25,6 +25,9 @@ mission "An Escort Under Oath"
     on victory
         conversation
             `The last of Crane's raiders goes down by the head. Tolliver's crew are already picking men out of the water. You can hear him from here. "Mind the gentleman's arm! Has everybody got a blanket?"`
+    on capture
+        conversation
+            `The last of Crane's raiders hauls down her flag. Tolliver's crew are already going aboard her with bandages. You can hear him from here. "Mind the gentleman's arm! Has everybody got a blanket?"`
     on visit
         conversation
             `Three old ships come in to Saint Brigid under tow, with sixty people at the rails. Tolliver goes along the quay with his hat in his hands, asking each of them if they've lost anything.`

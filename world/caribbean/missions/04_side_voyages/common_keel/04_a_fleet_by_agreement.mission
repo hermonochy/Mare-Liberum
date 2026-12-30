@@ -5,8 +5,8 @@ mission "A Fleet by Agreement"
     destination "Tortuga"
     reward 760
     objective kills 2
-    enemy "The Iron Rule" "Brig"
-    enemy "The Due Share" "Corvette"
+    enemy "The Iron Rule" "Brig" aggressive stubborn
+    enemy "The Due Share" "Corvette" fighting fleeing laden
     battlefield "the waters off Havana" 5398 1941
     support_ship "Dinner Bell" "Corvette"
     passengers 1
@@ -34,4 +34,4 @@ mission "A Fleet by Agreement"
             `Nobody dares to say.`
             `"I am," says Mrs Gammon. "For a month. And then I'm going home."`
     on complete
-        log "We sank both of the raiders. Mrs Gammon has taken command of the squadron, for a month only. Everybody's very relieved."
+        log "That's both of the raiders. Mrs Gammon has taken command of the squadron, for a month only. Everybody's very relieved."

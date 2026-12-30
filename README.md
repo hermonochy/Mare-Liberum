@@ -20,11 +20,11 @@ In the Caribbean you begin with a second-hand sloop and a chart hidden in her st
 
 ### Naval Combat
 
-Engage hostile vessels in real-time naval battles where positioning, manoeuvrability, wind conditions and armament influence the outcome. Bring your broadsides to bear, pursue fleeing opponents or use your vessel's strengths to escape unfavourable engagements. Ships can be disabled before being destroyed, creating opportunities for assistance and recovery. Different vessels and weapons support a variety of combat styles, from agile raiders to heavily armed warships.
+Engage hostile vessels in real-time naval battles where positioning, manoeuvrability, wind conditions and armament influence the outcome. Bring your broadsides to bear, pursue fleeing opponents or use your vessel's strengths to escape unfavourable engagements. Ships can be disabled before being destroyed, creating opportunities for assistance and recovery. Different vessels and weapons support a variety of combat styles, from agile raiders to heavily armed warships. Every captain has a character of their own: patrols go hunting for pirates, some merchants fight and some run, and a few would sooner sink than strike.
 
 ### Ships and Customisation
 
-Acquire vessels ranging from modest sloops and merchant ships to powerful frigates, galleys and enormous warships. Each ship has its own characteristics, including speed, manoeuvrability, durability, cargo capacity, crew complement and armament. Customise your vessels with cannons, sails, oars and specialist outfits to suit your preferred activities. Different shipyards and outfitters offer distinct selections, rewarding exploration and visits to unfamiliar settlements.
+Acquire vessels ranging from modest sloops and merchant ships to powerful frigates, galleys and enormous warships. Each ship has its own characteristics, including speed, manoeuvrability, durability, cargo capacity, crew complement and armament. Customise your vessels with cannons, sails, oars and specialist outfits to suit your preferred activities. Different shipyards and outfitters offer distinct selections, rewarding exploration and visits to unfamiliar settlements. Carry a raft, a longboat or a pinnace on deck, to land where there is no harbour, to cross a reef, or to get away in when all else is lost.
 
 ### Fleet Management
 
@@ -82,20 +82,25 @@ Start a new game, select a world and begin your career as an independent captain
 | Path | Contents |
 | --- | --- |
 | `tidebound/game.py`, `tidebound/mixins/` | The game: one mixin for each area of play or screen |
+| `tidebound/ship_attributes.py`, `mixins/conduct.py` | What ships are like, and what they do about it |
+| `tidebound/audio.py`, `mixins/sound.py` | The mixer, and what the captain hears |
 | `tidebound/graphics/` | Sea, islands, towns, light, wakes and the interface kit, independent of the rules |
 | `tidebound/mission_system.py`, `dialogue.py` | The mission language and conversations |
 | `world/<id>/` | A world: `world.mare` for its data and `missions/` for its stories |
-| `ships/`, `outfits/` | Ship classes and fittings |
+| `ships/`, `outfits/` | Ship classes and fittings. A ship with a `stowed_space` can be carried by others, and is sold by outfitters |
 | `assets/` | Textures, illustrations, fonts and sound |
-| `tools/` | Mission checks and playtests, and the scripts that paint the textures and illustrations |
+| `tools/` | Mission checks and playtests, and the scripts that make the textures, illustrations and sounds |
 | `docs/` | The captain's guide, [mission scripting](./docs/mission_scripting.md) and the Caribbean's [story bible](./docs/story_bible.md), which gives away the plot |
 
-The images in `assets/textures` and most of those in `assets/dialogue/illustrations` are generated. To change them, edit the recipe and run it again (this needs `numpy`, which the game does not):
+The images in `assets/textures`, most of those in `assets/dialogue/illustrations` and the sounds in `assets/audio` are generated. To change them, edit the recipe and run it again. This needs `numpy`, and `soundfile` for the sounds. The game itself needs neither.
 
 ```bash
 python tools/bake_textures.py
 python tools/bake_illustrations.py
+python tools/bake_sounds.py
 ```
+
+The creaking of the hull comes from a recording, `tools/recordings/wooden_hull_creak.mp3`. To use a recording for any other sound, put it in `assets/audio` under the same name, as `.ogg` or `.wav`. A name can have several takes, numbered `_1`, `_2` and so on.
 
 ## Inspiration
 

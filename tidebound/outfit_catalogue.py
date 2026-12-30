@@ -2,8 +2,21 @@ import json
 import math
 from pathlib import Path
 
+from .ships import SHIP_CLASSES, is_ships_boat
 
 OUTFIT_DATA_DIRECTORY = Path(__file__).resolve().parent.parent / "outfits"
+
+
+def ships_boat_outfits():
+    """Every ship class small enough to be carried is also a fitting that a bigger one can buy."""
+    return {
+        f"boat_{name.lower().replace(' ', '_')}": {
+            "id": f"boat_{name.lower().replace(' ', '_')}", "name": name, "category": "ships_boat", "group": "Ship's Boats",
+            "space": float(stats["stowed_space"]), "costs": 0.0, "price": int(stats["cost"]), "detail": stats["description"],
+            "properties": {"price": int(stats["cost"]), "detail": stats["description"]}, "install_limit": 1, "resale_fraction": 0.5,
+        }
+        for name, stats in SHIP_CLASSES.items() if is_ships_boat(name)
+    }
 
 
 def load_outfit_catalogue(directory=OUTFIT_DATA_DIRECTORY):
@@ -72,6 +85,7 @@ def load_outfit_catalogue(directory=OUTFIT_DATA_DIRECTORY):
         record["resale_fraction"] = resale_fraction
         record["install_limit"] = None if install_limit is None else int(install_limit)
         outfits[outfit_id] = record
+    outfits.update(ships_boat_outfits())
     declared_refits = list(catalogue.get("refits", []))
     if len(declared_refits) != len(set(declared_refits)):
         raise ValueError("The outfit catalogue contains duplicate refit identifiers.")
@@ -95,7 +109,7 @@ def load_outfit_catalogue(directory=OUTFIT_DATA_DIRECTORY):
     option_names = {"hull_form": "HULL_FORMS", "hull_finish": "HULL_FINISHES",
                     "sail_design": "SAIL_DESIGNS", "sail_type": "SAIL_TYPES",
                     "flag_design": "FLAG_DESIGNS", "cannon_type": "CANNON_TYPES",
-                    "cannon_mount": "CANNON_MOUNTS", "visual_upgrade": "VISUAL_UPGRADES"}
+                    "cannon_mount": "CANNON_MOUNTS", "ships_boat": "SHIPS_BOATS", "visual_upgrade": "VISUAL_UPGRADES"}
     data = {"DEFAULT_SHIP_CUSTOMISATION": dict(catalogue["default_ship_customisation"]),
             "CUSTOMISATION_CATEGORIES": list(catalogue["customisation_categories"])}
     for category, dictionary_name in option_names.items():

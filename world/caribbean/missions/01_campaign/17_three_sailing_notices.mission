@@ -1,14 +1,14 @@
 mission "Three Sailing Notices"
     category "main"
-    description "You have told each suspect a different lie about where you are going. Vane's ships have turned up at Dead Man's Cay. Sink them, then go to Port Royal and see the harbourmaster."
+    description "You have told each suspect a different lie about where you are going. Vane's ships have turned up at Dead Man's Cay. Deal with them, then go to Port Royal and see the harbourmaster."
     source "Tortuga"
     destination "Port Royal"
     reward 460
     objective kills 2
     support_ship "Nancy" "Brig"
     battlefield "Dead Man's Cay" 5110 4350
-    enemy "Gallows Jack" "Brig"
-    enemy "Vulture" "Brigantine"
+    enemy "Gallows Jack" "Brig" aggressive guarding
+    enemy "Vulture" "Brigantine" fighting fleeing
     to offer
         has "Somebody Talked: done"
     on offer

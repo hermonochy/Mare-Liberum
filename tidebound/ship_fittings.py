@@ -1,6 +1,6 @@
 from .outfit_catalogue import (SHIP_FITTING_DATA, OUTFIT_DEFINITIONS, OUTFIT_UPGRADES,
                                outfit_option, outfit_upgrade, outfit_upgrade_cost, outfit_upgrade_space)
-
+from .ships import SHIP_CLASSES, can_carry_boat
 
 
 DEFAULT_SHIP_CUSTOMISATION = dict(SHIP_FITTING_DATA["DEFAULT_SHIP_CUSTOMISATION"])
@@ -22,6 +22,8 @@ FLAG_DESIGNS = {
 CANNON_TYPES = dict(SHIP_FITTING_DATA["CANNON_TYPES"])
 CANNON_MOUNTS = dict(SHIP_FITTING_DATA["CANNON_MOUNTS"])
 VISUAL_UPGRADES = dict(SHIP_FITTING_DATA["VISUAL_UPGRADES"])
+SHIPS_BOATS = dict(SHIP_FITTING_DATA["SHIPS_BOATS"])
+NO_BOAT = DEFAULT_SHIP_CUSTOMISATION["ships_boat"]
 CUSTOMISATION_CATEGORIES = tuple(
     (key, label, globals()[catalogue_name])
     for key, label, catalogue_name in SHIP_FITTING_DATA["CUSTOMISATION_CATEGORIES"]
@@ -58,12 +60,12 @@ def ship_customisation_price(category, option):
 
 
 def ship_fitting_available(ship_type, category, option):
-    from .config import SHIP_CLASSES
-
     stats = SHIP_CLASSES.get(ship_type)
     catalogues = {key: options for key, _, options in CUSTOMISATION_CATEGORIES}
     if stats is None or category not in catalogues or option not in catalogues[category]:
         return False
+    if category == "ships_boat":
+        return option == NO_BOAT or can_carry_boat(ship_type, option)
     if category == "cannon_mount":
         mode = CANNON_MOUNTS[option]["mode"]
         cannon_limit = int(stats["max_cannons"])

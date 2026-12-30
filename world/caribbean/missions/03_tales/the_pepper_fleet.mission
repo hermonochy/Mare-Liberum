@@ -5,7 +5,7 @@ mission "The Pepper Fleet"
     destination "Northwatch"
     reward 640
     objective kills 1
-    enemy "Black Sneeze" "Brig"
+    enemy "Black Sneeze" "Brig" fighting fleeing laden
     battlefield "the waters off Belle Rive" 9756 1261
     support_ship "Clove" "Sloop"
     to show
@@ -29,4 +29,4 @@ mission "The Pepper Fleet"
             `"He put up a fight," you say.`
             `"He *whad?*" says the pirate captain.`
     on complete
-        log "Sank the Black Sneeze. The whole of the crew's still finding pepper in things."
+        log "That's the end of the Black Sneeze. The whole of the crew's still finding pepper in things."

@@ -56,9 +56,30 @@ Open the shipyard while docked. Select a vessel in Your Ships to inspect it, ren
 
 In the harbour ship list, click a vessel to select it. Use Set as Flagship to transfer command to an escort; dragging an escort to the top of the list is an alternative. Rename using the on-screen action, type the new name, use Backspace to correct it, Enter to confirm or Esc to cancel. Selling the flagship promotes a surviving escort; you cannot sell your only ship.
 
-The outfitter offers hull, weapons, sails and rigging, cargo and handling, flags and colours, and deck appearance options. Select the ship and fitting, check cost, compatibility and remaining outfit space, then use the install action. Gunport limits restrict the number of cannons; cannon pairs can be mixed.
+The outfitter offers hull, weapons, sails and rigging, cargo and handling, ship's boats, flags and colours, and deck appearance options. Select the ship and fitting, check cost, compatibility and remaining outfit space, then use the install action. Gunport limits restrict the number of cannons; cannon pairs can be mixed.
 
 Use the Repairs page to repair selected vessels or the fleet, and Crew Management to hire or manage sailors. Crew complements affect ship operation and rowing; wages are an ongoing expense.
+
+## The ship's boat
+
+Any outfitter will sell you a boat. It's carried on the deck of the ship you buy it for, one to a ship, and takes up outfit space. Bigger boats need bigger ships.
+
+| Boat | Goes by | Room for | Good for |
+| --- | --- | --- | --- |
+| Raft | Paddles | 6 | Getting away with your life, and not much else |
+| Longboat | Eight oars | 12 | Beaches, reefs, and getting there before the tide |
+| Pinnace | A sail and six oars | 14 | Crossing open water. She sails better than she rows |
+
+Press **B** at sea to lower the boat, once you've taken the way off your ship. She drops anchor and waits, and any escorts wait with her. Come back within hail and press **B** again to be hoisted in. In a boat with no sails, **Up** and **Down** set how hard the crew pull. A boat has no guns, and pirates don't think it worth their powder.
+
+A boat floats over reefs without a scratch. It can also be run up any beach that hasn't got a harbour: row in close and press **L** to go ashore. There's usually something there. Whatever you find has to fit in the boat until you're back aboard.
+
+If your ship goes down and there's a boat on her deck, you'll find yourself in it, with your gold and as many of the crew as would fit. Everything else is lost with the ship. From there:
+
+- If you have an escort afloat, bring the boat alongside her and press **B**. She's your flagship now.
+- If you haven't, make for a harbour. You can dock in a boat, and buy a ship if you've the money. If you haven't got that either, talk to the harbourmaster.
+
+The same goes for a ship that's taken. And you don't have to wait for either: when your ship is crippled and somebody is coming alongside, **B** will get you off. Without a boat, losing your ship ends the voyage, and you'll need a saved one to go on.
 
 ## Naval combat and fleet orders
 
@@ -66,7 +87,13 @@ Hold **A** to fire the port (left) broadside or **D** for starboard (right). Can
 
 Use **F** to order escorts to fight, **H** to hold fire, **G** to gather close to the flagship and **V** to follow in formation. Select an individual escort at sea to apply the order to that ship alone, or click its order buttons in the selected-ship panel. Other escorts keep their existing orders. Select a non-escort NPC vessel and press **F** to make your personal escorts focus their fire on that specific target. When no personal escort is selected, **H**, **G** and **V** set orders for the whole personal fleet; **F** does the same unless a non-escort NPC target is selected. This allows part of the fleet to engage while the rest follows. Fight encourages pursuit and engagement; Gather prioritises threats close to the fleet; Follow maintains formation while allowing defensive action. Use Fleet Orders at a port to park selected escorts or recommission ships parked at that port. Parked ships do not participate in active fleet simulation.
 
-Disabled vessels cannot operate normally. Double-click a disabled friendly vessel while your own flagship is operational and at sea to instruct the first mate to approach and assist it. Double-click a disabled enemy instead and he will lay you alongside to board her: take her cargo, or send your people over the rail for the whole ship. If your flagship sinks, load a saved voyage to continue.
+Disabled vessels cannot operate normally. Double-click a disabled friendly vessel while your own flagship is operational and at sea to instruct the first mate to approach and assist it. Double-click a disabled enemy instead and he will lay you alongside to board her: take her cargo, or send your people over the rail for the whole ship. That goes for the ships a mission sends you after as well, and taking one counts just as much as sinking her.
+
+No ship goes from fighting to sunk in one broadside. She's crippled first, and what happens next is up to you. Your escorts leave a crippled ship alone.
+
+It can happen to you as well. A crippled flagship can't steer or fire, and any enemy near enough will come alongside to take her. Your crew fight them on your own deck, round by round. If they win, she's still yours. An escort or a friendly ship can get you moving again by coming alongside, and if nobody comes at all, the crew will rig something in about a day. After that, find a harbour.
+
+Select a ship to see what she's like as well as who she is. Some captains go looking for a fight and some run from one; some will never give in, and some haul down their colours the moment you're aboard. A ship with a gold piece over her has a price on her head.
 
 ## Diplomacy and records
 
@@ -107,6 +134,8 @@ Press **F1** during sailing to show or hide the list of keys. Press **F5** to op
 | Depart from port services screen | **L** or choose **Depart** |
 | See who wants a captain | Choose **Special Jobs** (or **Q** when the port screen is closed) |
 | Skip to the next decision / leave an offer | **Esc** during a conversation |
+| Lower the ship's boat / come back aboard | **B** at sea |
+| Run a boat up a beach | **L** close to a shore with no harbour |
 | Open shipyard / trading | Choose **Shipyard** / **Trade & Cargo** (or **B / Y** when the port screen is closed) |
 | Close port services screen | **Esc** |
 | Inspect a vessel / select an escort | Single-click the ship in the sailing view |

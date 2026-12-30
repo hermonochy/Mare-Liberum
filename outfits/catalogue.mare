@@ -9,7 +9,8 @@
     "flag_design": "Captain's Pennant",
     "cannon_type": "Standard Culverins",
     "cannon_mount": "Broadside Batteries",
-    "visual_upgrade": "Plain Finish"
+    "visual_upgrade": "Plain Finish",
+    "ships_boat": "No Boat"
   },
   "customisation_categories": [
     [
@@ -51,6 +52,11 @@
       "visual_upgrade",
       "Visual Upgrade",
       "VISUAL_UPGRADES"
+    ],
+    [
+      "ships_boat",
+      "Ship's Boat",
+      "SHIPS_BOATS"
     ]
   ],
   "outfitter_categories": [
@@ -90,6 +96,12 @@
       ]
     ],
     [
+      "Ship's Boats",
+      [
+        "ships_boat"
+      ]
+    ],
+    [
       "Flags & Colours",
       [
         "flag_design"
@@ -103,6 +115,7 @@
     ]
   ],
   "outfits": [
+    "boat_none",
     "hull_form_balanced_keel",
     "hull_form_racing_keel",
     "hull_form_armoured_keel",

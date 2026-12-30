@@ -11,7 +11,7 @@ class WorldRenderingMixin:
     """The sea and everything standing in it."""
 
     def open_scene(self):
-        self.scene = Scene(self.textures, SEA_COLOUR)
+        self.scene = Scene(self.textures, SEA_COLOUR, (WORLD_WIDTH, WORLD_HEIGHT), self.land)
         self.ship_sprites = ShipSprites()
         self.survey_terrain()
 

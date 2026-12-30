@@ -1,0 +1,19 @@
+{
+  "format": "MARE_OUTFIT",
+  "version": 1,
+  "id": "boat_none",
+  "name": "No Boat",
+  "category": "ships_boat",
+  "group": "Ship's Boats",
+  "space": 0.0,
+  "costs": 0,
+  "price": 0,
+  "detail": "Nothing on the chocks.",
+  "properties": {
+    "price": 0
+  },
+  "install_limit": 1,
+  "exclusive_group": "ships_boat",
+  "capacity_exempt": false,
+  "resale_fraction": 0.0
+}

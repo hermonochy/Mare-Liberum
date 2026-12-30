@@ -5,7 +5,7 @@ mission "A Man from the Agency"
     destination "The Broken Mast"
     reward 760
     objective kills 1
-    enemy "Diligence" "Brig"
+    enemy "Diligence" "Brig" aggressive yielding
     battlefield "the waters off Port Azure" 10251 6476
     to offer
         has "The Raid for the Alphabet: done"
@@ -22,6 +22,10 @@ mission "A Man from the Agency"
     on victory
         conversation
             `You show him the way. It goes straight down. The agent's sitting on a hencoop, still holding his paper above the water. A longboat pulls past him, with eleven very clean pirates in it. Gorse leans out and takes the paper.`
+            `"*In-den-ture*," he reads slowly. He's moving his lips. "*Prop-er-ty of.*" He reads it right through to the end, all by himself. Then he eats it.`
+    on capture
+        conversation
+            `You show him the way out. The agent's up against the mast, still holding his paper above his head. There are eleven very clean pirates standing round him. Gorse climbs on a gun, and leans over, and takes it.`
             `"*In-den-ture*," he reads slowly. He's moving his lips. "*Prop-er-ty of.*" He reads it right through to the end, all by himself. Then he eats it.`
     on visit
         conversation

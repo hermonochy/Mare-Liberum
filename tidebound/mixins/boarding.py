@@ -3,6 +3,8 @@ import random
 
 from ..common import *
 
+LADEN_CARGO = 3
+
 
 class BoardingMixin:
     def initialise_boarding(self):
@@ -10,6 +12,7 @@ class BoardingMixin:
         self.boarding_mode = "choice"
         self.boarding_target = None
         self.boarding_captured = False
+        self.boarding_prize = None
         self.boarding_selected_loot = 0
         self.boarding_loot_scroll = 0
         self.boarding_battle_timer = 0.0
@@ -189,6 +192,10 @@ class BoardingMixin:
                 "quantity": cannon_units,
                 "space": max(0.0, float(settings.get("cannon_space_per_unit", 0.55))),
             })
+        if target.has("laden"):
+            for item in manifest:
+                if item["kind"] == "commodity":
+                    item["quantity"] *= LADEN_CARGO
         customisation = normalise_ship_customisation(getattr(target, "customisation", None))
         sail_type = customisation.get("sail_type", DEFAULT_SHIP_CUSTOMISATION.get("sail_type", "Trade Canvas"))
         if sail_type not in SAIL_TYPES:
@@ -237,6 +244,7 @@ class BoardingMixin:
 
     def close_boarding_screen(self, retreat=False):
         target = getattr(self, "boarding_target", None)
+        prize, self.boarding_prize = self.boarding_prize, None
         self.boarding_open = False
         self.boarding_mode = "choice"
         self.boarding_target = None
@@ -257,6 +265,8 @@ class BoardingMixin:
                 self.toast_message("The boarding party has pulled back. Both crews remain aboard their ships.", 4.0)
             else:
                 self.toast_message("The ships part company. The first mate awaits your next command.", 3.2)
+        if prize is not None:
+            self.register_pirate_beaten(prize, by_player=True, captured=True)
 
     def boarding_available_loot_entries(self, target=None):
         target = target or getattr(self, "boarding_target", None)
@@ -323,7 +333,8 @@ class BoardingMixin:
         })
         if self.conversation is not None:
             return True
-        if max(0, int(getattr(target, "crew", 0))) <= 0:
+        if target.crew <= 0 or target.has("yielding"):
+            target.crew = 0
             self.capture_boarded_ship(target)
             return True
         if self.player_crew <= 0:
@@ -343,14 +354,11 @@ class BoardingMixin:
         player_count = max(0, int(self.player_crew))
         enemy_count = max(0, int(getattr(target, "crew", 0)))
         if player_count <= 0:
-            self.player_lost = True
-            self.player_sinking_active = False
-            self.docked_port = None
-            self.menu_mode = "game_over"
-            self.menu_selection = 0
             self.boarding_open = False
-            self.add_journal(f"Your crew was wiped out while attempting to board {getattr(target, 'name', 'the enemy vessel')}. The enemy has taken your flagship.")
-            self.toast_message("Your boarding party has been defeated. You have been captured.", 8.0)
+            self.end_voyage(
+                f"Your crew was wiped out while attempting to board {getattr(target, 'name', 'the enemy vessel')}. The enemy has taken your flagship.",
+                "Your boarding party has been defeated. You have been captured.",
+            )
             return
         if enemy_count <= 0:
             self.capture_boarded_ship(target)
@@ -376,6 +384,8 @@ class BoardingMixin:
         else:
             player_losses = min(player_count, max(1, int(math.ceil(enemy_count * player_rate * enemy_quality / max(0.35, player_quality) * defender_advantage))))
             enemy_losses = min(enemy_count, max(1, int(math.ceil(player_count * enemy_rate * player_quality / max(0.35, enemy_quality) / defender_advantage))))
+        self.audio.play("swordplay", 0.6, -0.25)
+        self.audio.play("swordplay", 0.5, 0.35, 0.7)
         self.player_crew = max(0, player_count - player_losses)
         target.crew = max(0, enemy_count - enemy_losses)
         self.adjust_crew_state(-min(10.0, 1.0 + player_losses * 0.9), -min(7.0, 0.8 + player_losses * 0.5), reason="The boarding action has cost the crew dearly.")
@@ -395,14 +405,11 @@ class BoardingMixin:
         )
         self.boarding_battle_log = self.boarding_battle_log[-7:]
         if self.player_crew <= 0:
-            self.player_lost = True
-            self.player_sinking_active = False
-            self.docked_port = None
-            self.menu_mode = "game_over"
-            self.menu_selection = 0
             self.boarding_open = False
-            self.add_journal(f"Your crew was wiped out aboard {self.player_ship_name} during the boarding action against {target.name}.")
-            self.toast_message("Your crew has been defeated. The enemy has captured your flagship.", 8.0)
+            self.end_voyage(
+                f"Your crew was wiped out aboard {self.player_ship_name} during the boarding action against {target.name}.",
+                "Your crew has been defeated. The enemy has captured your flagship.",
+            )
             return
         if target.crew <= 0:
             self.capture_boarded_ship(target)
@@ -549,6 +556,7 @@ class BoardingMixin:
         self.fleet_focus_target = None
         self.boarding_target = captured
         self.boarding_captured = True
+        self.boarding_prize = target if isinstance(target, PirateShip) else None
         assigned = self._boarding_auto_allocate_crew(captured)
         self.boarding_mode = "loot" if any(int(item.get("quantity", 0)) > 0 for item in loot) else "choice"
         self.boarding_selected_loot = 0
@@ -569,42 +577,19 @@ class BoardingMixin:
         self.toast_message(f"{captured.name} has struck her colours. She sails with you now.", 5.0)
         return True
 
-    def _npc_boarding_actor_is_hostile_to_player(self, actor):
-        if any(ship is actor for ship in getattr(self, "pirates", ())):
-            attitude = str(getattr(actor, "player_attitude", "neutral")).lower()
-            return bool(attitude == "hostile" or getattr(actor, "player_provoked", False)
-                        or getattr(actor, "objective_target", False))
-        return bool(getattr(actor, "hostile_to_player", False)
-                    or str(getattr(actor, "player_attitude", "neutral")).lower() == "hostile")
-
     def _npc_can_board_vessel(self, attacker, target):
-        if target is attacker or target is None:
+        if target is attacker or attacker.running_from:
             return False
-        if target is self or any(member is target for member in getattr(self, "fleet", ())):
-            return self._npc_boarding_actor_is_hostile_to_player(attacker)
-        attacker_is_pirate = any(ship is attacker for ship in getattr(self, "pirates", ()))
-        target_is_pirate = any(ship is target for ship in getattr(self, "pirates", ()))
-        attacker_is_traffic = any(ship is attacker for ship in getattr(self, "traffic_ships", ()))
-        target_is_traffic = any(ship is target for ship in getattr(self, "traffic_ships", ()))
-        if attacker_is_pirate and target_is_traffic:
-            return str(getattr(attacker, "player_attitude", "neutral")).lower() != "friendly"
-        if attacker_is_traffic and target_is_pirate:
-            return (
-                getattr(attacker, "role", "") in {"merchant", "naval patrol"}
-                and (str(getattr(target, "player_attitude", "neutral")).lower() != "friendly"
-                     or getattr(target, "player_provoked", False)
-                     or getattr(target, "objective_target", False))
-            )
-        if attacker_is_pirate and target_is_pirate:
-            return bool(
-                getattr(attacker, "fleet_id", "") != getattr(target, "fleet_id", "")
-                and str(getattr(attacker, "player_attitude", "neutral")).lower()
-                != str(getattr(target, "player_attitude", "neutral")).lower()
-                and (getattr(attacker, "event_id", "") or getattr(attacker, "mission_behavior", "standard") != "standard")
-            )
-        if attacker_is_traffic and target_is_traffic:
-            return bool(getattr(attacker, "hostile_to_player", False) != getattr(target, "hostile_to_player", False))
-        return False
+        if not (attacker.has("aggressive") or attacker.has("fighting")):
+            return False
+        if target is self or isinstance(target, FleetShip):
+            if isinstance(attacker, TrafficShip):
+                return attacker.hostile_to_player
+            friendly = attacker.player_attitude == "friendly" and not attacker.player_provoked
+            return not friendly and (attacker.has("aggressive") or not self.vessel_is_non_hostile_to_player(attacker))
+        if isinstance(attacker, PirateShip):
+            return self.pirate_is_against(attacker, target)
+        return isinstance(target, PirateShip) and self.traffic_is_against(attacker, target)
 
     def _npc_rescue_can_help(self, helper, target):
         if target is self or any(member is target for member in getattr(self, "fleet", ())):
@@ -626,23 +611,44 @@ class BoardingMixin:
         return None
 
     def _npc_boarding_target_for(self, attacker):
-        name = str(getattr(attacker, "npc_boarding_target_name", "") or "")
-        target = self._npc_vessel_by_name(name) if name else None
-        if target is None or getattr(target, "hull", 0) <= 0 or not self.ship_is_disabled(target):
-            return None
-        return target
+        return self.crippled_ship_named(attacker.npc_boarding_target_name)
 
     def _npc_rescue_target_for(self, helper):
-        name = str(getattr(helper, "npc_rescue_target_name", "") or "")
-        target = self._npc_vessel_by_name(name) if name else None
-        if target is None or getattr(target, "hull", 0) <= 0 or not self.ship_is_disabled(target):
+        return self.crippled_ship_named(helper.npc_rescue_target_name)
+
+    def crippled_ship_named(self, name):
+        ship = self._npc_vessel_by_name(name) if name else None
+        if ship is None or (self.player_lost or self.player_sinking_active if ship is self else ship.hull <= 0):
             return None
-        return target
+        return ship if self.ship_is_disabled(ship) else None
+
+    def ship_to_come_alongside(self, vessel):
+        """The crippled ship she is steering for, whether to take her or to help her."""
+        return self._npc_boarding_target_for(vessel) or self._npc_rescue_target_for(vessel)
+
+    def lay_alongside(self, vessel, target, berths):
+        """Make her fast to the nearer free side of the target. False if there is no room, or she isn't there yet."""
+        x, y = self._npc_approach_target_position(target)
+        target_vx, target_vy = (self.ship_vx, self.ship_vy) if target is self else (target.vx, target.vy)
+        target_heading, target_type = (self.ship_heading, self.current_ship) if target is self else (target.heading, target.ship_type)
+        if (self.distance_between(vessel, target) > self._npc_dock_distance(vessel, target)
+                or math.hypot(vessel.vx - target_vx, vessel.vy - target_vy) > self.boarding_settings().get("npc_boarding_dock_speed_limit", 58.0)):
+            return False
+        beam = math.radians(target_heading + 90.0)
+        nearer = 1 if (vessel.x - x) * math.cos(beam) + (vessel.y - y) * math.sin(beam) >= 0.0 else -1
+        side = next((side for side in (nearer, -nearer) if (id(target), side) not in berths), None)
+        if side is None:
+            return False
+        berths.add((id(target), side))
+        gap = SHIP_COLLISION_RADII[vessel.ship_type] + SHIP_COLLISION_RADII[target_type] + 4.0
+        vessel.x, vessel.y = x + math.cos(beam) * gap * side, y + math.sin(beam) * gap * side
+        vessel.vx, vessel.vy = target_vx, target_vy
+        vessel.heading = target_heading % 360.0
+        return True
 
     def assign_npc_boarding_and_rescue_targets(self):
         attackers = [ship for ship in getattr(self, "pirates", ()) if not ship.dead]
         attackers.extend(ship for ship in getattr(self, "traffic_ships", ()) if ship.hull > 0)
-        attackers.extend(ship for ship in getattr(self, "fleet", ()) if ship.hull > 0 and not getattr(ship, "parked_port", ""))
         disabled_targets = []
         if not self.player_lost and self.ship_is_disabled(self):
             disabled_targets.append(self)
@@ -684,6 +690,9 @@ class BoardingMixin:
                 new_name = "__player__" if target is self else (getattr(target, "name", "") if target else "")
                 if old_name != new_name:
                     attacker.npc_boarding_timer = max(0.0, float(self.boarding_settings().get("npc_boarding_round_seconds", 3.4)))
+                    if target is self and not any(ship.npc_boarding_target_name == "__player__" for ship in attackers):
+                        escape = " Take to the boat, or fight her off." if self.boat_on_deck() else " Stand by to fight her off."
+                        self.toast_message(f"{attacker.name} is coming alongside to take your ship.{escape}", 5.0)
                     if target is not None:
                         self.dispatch_mission_trigger("boarding", {
                             "name": "Player Flagship" if target is self else getattr(target, "name", "Unknown vessel"),
@@ -729,6 +738,8 @@ class BoardingMixin:
     def _npc_boarding_round(self, attacker, target):
         attacker_count = max(0, int(getattr(attacker, "crew", 0) or 0))
         defender_count = max(0, int(self.player_crew if target is self else getattr(target, "crew", 0) or 0))
+        if target is not self and target.has("yielding"):
+            target.crew = defender_count = 0
         if attacker_count <= 0 or defender_count <= 0:
             if defender_count <= 0:
                 self._npc_capture_disabled_vessel(attacker, target)
@@ -744,6 +755,7 @@ class BoardingMixin:
         defender_advantage = max(1.0, float(settings.get("defender_advantage_multiplier", 1.18)))
         attacker_losses = min(attacker_count, max(1, int(math.ceil(defender_count * player_rate * defender_quality / attacker_quality * defender_advantage))))
         defender_losses = min(defender_count, max(1, int(math.ceil(attacker_count * enemy_rate * attacker_quality / defender_quality / defender_advantage))))
+        self.hear("swordplay", *self._battle_target_position(target), 0.5, 1400.0)
         attacker.crew = attacker_count - attacker_losses
         if target is self:
             self.player_crew = defender_count - defender_losses
@@ -768,17 +780,24 @@ class BoardingMixin:
             attacker.npc_rescue_target_name = ""
             attacker.retreating = True
             self.add_journal(f"{attacker.name}'s boarding party was wiped out while attacking {target_name}.")
-            if target is self and defender_remaining <= 0:
-                self.player_lost = True
-                self.player_sinking_active = False
-                self.docked_port = None
-                self.menu_mode = "game_over"
-                self.menu_selection = 0
-                self.add_journal("The attackers were also wiped out, but no crew remained aboard the flagship to save her.")
-                self.toast_message("Your crew has been lost. The flagship is abandoned.", 8.0)
+            if target is self and defender_remaining <= 0 and not self.take_to_the_boat():
+                self.end_voyage(
+                    "The attackers were also wiped out, but no crew remained aboard the flagship to save her.",
+                    "Your crew has been lost. The flagship is abandoned.",
+                )
             return
         if defender_remaining <= 0:
             self._npc_capture_disabled_vessel(attacker, target)
+
+    def end_voyage(self, journal, message):
+        self.player_lost = True
+        self.player_sinking_active = False
+        self.docked_port = self.near_port = None
+        self.menu_mode = "game_over"
+        self.menu_selection = self.menu_scroll = 0
+        self.cannon_held[-1] = self.cannon_held[1] = False
+        self.add_journal(journal)
+        self.toast_message(message, 8.0)
 
     def _npc_capture_disabled_vessel(self, attacker, target):
         if max(0, int(getattr(attacker, "crew", 0) or 0)) <= 0:
@@ -786,25 +805,22 @@ class BoardingMixin:
             attacker.npc_rescue_target_name = ""
             return
         if target is self:
-            self.player_crew = 0
-            self.player_lost = True
-            self.player_sinking_active = False
-            self.docked_port = None
-            self.menu_mode = "game_over"
-            self.menu_selection = 0
             attacker.npc_boarding_target_name = ""
             self.dispatch_mission_trigger("boarding_captured", {
                 "name": "Player Flagship", "ship_class": self.current_ship,
                 "attacker": getattr(attacker, "name", "Unknown vessel"),
                 "attacker_faction": getattr(attacker, "faction", ""), "by_player": False,
             })
-            self.add_journal(f"Enemy boarders from {attacker.name} overwhelmed the flagship and captured her.")
-            self.toast_message("Your crew has been defeated. The flagship has been captured.", 8.0)
+            if not self.slip_away_from_boarders(attacker):
+                self.player_crew = 0
+                self.end_voyage(
+                    f"Enemy boarders from {attacker.name} overwhelmed the flagship and captured her.",
+                    "Your crew has been defeated. The flagship has been captured.",
+                )
             return
         attacker_is_pirate = any(ship is attacker for ship in getattr(self, "pirates", ()))
         target_is_pirate = any(ship is target for ship in getattr(self, "pirates", ()))
         target_is_traffic = any(ship is target for ship in getattr(self, "traffic_ships", ()))
-        target_is_fleet = any(ship is target for ship in getattr(self, "fleet", ()))
         target_is_native_to_attacker = (attacker_is_pirate and target_is_pirate) or (not attacker_is_pirate and target_is_traffic)
         attacker.npc_boarding_target_name = ""
         if target_is_native_to_attacker:
@@ -881,6 +897,8 @@ class BoardingMixin:
             "by_player": False,
         })
         self.add_journal(f"{attacker.name} defeated the crew of {target.name} and captured the disabled vessel.")
+        if target_is_pirate and prize is not target:
+            self.register_pirate_beaten(target, captured=True)
         self.toast_message(f"{attacker.name} has captured {target.name} after defeating its crew.", 5.0)
         if hasattr(self, "rebuild_npc_target_lookup"):
             self.rebuild_npc_target_lookup(force=True)
@@ -893,34 +911,18 @@ class BoardingMixin:
         self._last_npc_boarding_notice = max(0.0, float(getattr(self, "_last_npc_boarding_notice", 0.0)) - max(0.0, float(dt)))
         actors = [ship for ship in getattr(self, "pirates", ()) if not ship.dead and ship.hull > 0]
         actors.extend(ship for ship in getattr(self, "traffic_ships", ()) if ship.hull > 0)
-        actors.extend(ship for ship in getattr(self, "fleet", ()) if ship.hull > 0 and not getattr(ship, "parked_port", ""))
+        berths = set()
         for actor in actors:
             target = self._npc_boarding_target_for(actor)
             if target is not None:
-                tx, ty = self._npc_approach_target_position(target)
-                distance = math.hypot(tx - actor.x, ty - actor.y)
-                target_vx = self.ship_vx if target is self else float(getattr(target, "vx", 0.0))
-                target_vy = self.ship_vy if target is self else float(getattr(target, "vy", 0.0))
-                relative_speed = math.hypot(actor.vx - target_vx, actor.vy - target_vy)
-                if distance <= self._npc_dock_distance(actor, target) and relative_speed <= 58.0:
-                    actor.x = tx + math.cos(math.radians((getattr(target, "heading", self.ship_heading) + 90.0))) * 66.0
-                    actor.y = ty + math.sin(math.radians((getattr(target, "heading", self.ship_heading) + 90.0))) * 66.0
-                    actor.vx, actor.vy = target_vx, target_vy
-                    actor.heading = float(getattr(target, "heading", self.ship_heading)) % 360.0
-                    actor.npc_boarding_timer = max(0.0, float(getattr(actor, "npc_boarding_timer", 0.0)) - dt)
+                if self.lay_alongside(actor, target, berths):
+                    actor.npc_boarding_timer = max(0.0, actor.npc_boarding_timer - dt)
                     if actor.npc_boarding_timer <= 0.0:
                         self._npc_boarding_round(actor, target)
                         actor.npc_boarding_timer = max(0.8, float(self.boarding_settings().get("npc_boarding_round_seconds", 3.4)))
                 continue
             rescue = self._npc_rescue_target_for(actor)
-            if rescue is None:
-                continue
-            tx, ty = self._npc_approach_target_position(rescue)
-            distance = math.hypot(tx - actor.x, ty - actor.y)
-            target_vx = self.ship_vx if rescue is self else float(getattr(rescue, "vx", 0.0))
-            target_vy = self.ship_vy if rescue is self else float(getattr(rescue, "vy", 0.0))
-            relative_speed = math.hypot(actor.vx - target_vx, actor.vy - target_vy)
-            if distance <= self._npc_dock_distance(actor, rescue) and relative_speed <= 58.0:
+            if rescue is not None and self.lay_alongside(actor, rescue, berths):
                 if rescue is self:
                     restored = max(1, int(math.ceil(self.player_max_hull * float(self.boarding_settings().get("npc_rescue_hull_fraction", 0.20)))))
                     self.player_hull = min(self.player_max_hull, max(self.player_hull, restored))
@@ -952,7 +954,7 @@ class BoardingMixin:
             self.player_crew = flagship_minimum
             replenished.append(f"{missing} hands aboard {self.player_ship_name}")
         for _, escort in self.personal_fleet_entries():
-            if getattr(escort, "hull", 0) <= 0 or getattr(escort, "sinking", False):
+            if escort.hull <= 0 or escort.sinking or escort.left_at_anchor:
                 continue
             parked_port = str(getattr(escort, "parked_port", "") or "")
             if parked_port and parked_port != port_name:

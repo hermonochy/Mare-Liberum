@@ -2,56 +2,70 @@ import math
 
 import pygame
 
-from .textures import tile_across
+from .textures import DriftingVeil, tile_across
 
 TILE_WORLD_SIZE = 1024.0
 SMALLEST_TILE = 720.0
-TILE_STEP = 16
-STRIPS = 5
-CROSS_SWELL_ALPHA = 118
+BRIGHTNESS = 1.42
+STORM_GREY = (44, 62, 68)
+ZOOM_STEP = 2.0 ** (1 / 3)
+BAND = 64
 
 
-class SeaTile:
-    """One repeating square of sea, blended from its layers a strip at a time."""
+def brighten(surface):
+    """The waves average half brightness, so they and the colour that multiplies them are both lifted by this much."""
+    gain = round(255 * (BRIGHTNESS - 1.0))
+    extra = surface.copy()
+    extra.fill((gain, gain, gain), special_flags=pygame.BLEND_RGB_MULT)
+    surface.blit(extra, (0, 0), special_flags=pygame.BLEND_RGB_ADD)
+    return surface
 
-    def __init__(self, size, world_size, swell, spare=None):
-        self.surface = spare if spare is not None and spare.get_width() == size else pygame.Surface((size, size))
-        self.size = size
-        self.world_size = world_size
-        self.swell = swell
-        self.layers = []
-        self.strips = 0
 
-    def paint_strip(self):
-        height = -(-self.size // STRIPS)
-        self.surface.set_clip((0, self.strips * height, self.size, height))
-        for layer, offset_x, offset_y in self.layers:
-            tile_across(self.surface, layer, offset_x, offset_y)
-        self.surface.set_clip(None)
-        self.strips += 1
+class WaveSheets:
+    """The wave textures scaled to one zoom level."""
+
+    LAYERS = ("swell", "crests")
+
+    def __init__(self, textures, zoom):
+        self.textures = textures
+        self.zoom = zoom
+        self.world_size = TILE_WORLD_SIZE * 2.0 ** math.ceil(math.log2(SMALLEST_TILE / (TILE_WORLD_SIZE * zoom)))
+        self.size = round(self.world_size * zoom)
+        self.scale = self.size / self.world_size
+        self.surfaces = {}
 
     @property
-    def finished(self):
-        return self.strips == STRIPS
+    def ready(self):
+        return len(self.surfaces) == len(self.LAYERS)
+
+    def prepare_layer(self):
+        layer = self.LAYERS[len(self.surfaces)]
+        self.surfaces[layer] = self.textures.variants.get((layer, self.size), getattr(self, layer))
+
+    def swell(self):
+        return brighten(pygame.transform.smoothscale(self.textures.image("water"), (self.size, self.size)))
+
+    def crests(self):
+        return pygame.transform.smoothscale(self.textures.image("crests"), (self.size, self.size))
 
 
 class OceanRenderer:
-    """Two crossing layers of waves, with sunlight glinting off the chop.
+    """A swell in the colour of the water below, crossed by smaller waves that catch the light.
 
-    The layers are blended into a single repeating tile, a little each frame, so that the whole sea
-    costs one opaque blit. While the zoom is changing the last tile is stretched to fit.
+    Each layer slides on its own every frame. While the zoom is changing they are drawn at the nearest of a few
+    fixed zooms and stretched to fit, and a set for the exact zoom is prepared once it settles.
     """
 
-    def __init__(self, textures, sea_colour):
+    def __init__(self, textures, waters):
         self.textures = textures
-        self.sea_colour = tuple(sea_colour)
+        self.waters = waters
         self.roughness = None
-        self.swell = [0.0, 0.0]
-        self.cross_swell = [0.0, 0.0]
-        self.shown = self.painting = self.spare = None
+        self.drifts = {layer: [0.0, 0.0] for layer in WaveSheets.LAYERS}
+        self.sheets = self.preparing = None
         self.zoom = None
-        self.stretched = None
-        self.pending = []
+        self.canvas = self.reach = None
+        self.colour = DriftingVeil(16, margin_cells=10)
+        self.storminess = 0
 
     def advance(self, elapsed, wind_angle, roughness):
         if self.roughness is None:
@@ -59,75 +73,74 @@ class OceanRenderer:
         self.roughness += (roughness - self.roughness) * min(1.0, elapsed * 0.4)
         wind = math.radians(wind_angle)
         pace = (9.0 + self.roughness * 26.0) * elapsed
-        self.swell[0] += math.cos(wind) * pace
-        self.swell[1] += math.sin(wind) * pace
-        self.cross_swell[0] -= math.sin(wind) * pace * 0.62
-        self.cross_swell[1] += math.cos(wind) * pace * 0.62
+        along, across = math.cos(wind) * pace, math.sin(wind) * pace
+        for layer, east, south in (("swell", along, across), ("crests", along * 0.4 - across * 0.62, across * 0.4 + along * 0.62)):
+            drift = self.drifts[layer]
+            drift[0] += east
+            drift[1] += south
 
     def draw(self, screen, camera_x, camera_y, zoom):
         zooming, self.zoom = self.zoom not in (None, zoom), zoom
-        world_size = TILE_WORLD_SIZE * 2.0 ** math.ceil(math.log2(SMALLEST_TILE / (TILE_WORLD_SIZE * zoom)))
-        size = round(world_size * zoom / TILE_STEP) * TILE_STEP
-        if self.shown is None:
-            self.begin_tile(size, world_size)
-            while not self.painting.finished:
-                self.paint()
-        elif not zooming:
-            if self.painting is None or self.painting.size != size:
-                self.begin_tile(size, world_size)
-            self.paint()
-        if self.painting is not None and self.painting.finished:
-            self.spare = self.shown.surface if self.shown else None
-            self.shown, self.painting, self.stretched = self.painting, None, None
+        self.choose_sheets(zoom, zooming)
+        stretch = zoom / self.sheets.zoom
+        target = screen if stretch == 1.0 else self.stretching_canvas(screen, stretch)
+        width, height = target.get_size()
+        scale = self.sheets.scale
+        (swell_x, swell_y), (crests_x, crests_y) = (
+            ((camera_x - east) * scale - width / 2, (camera_y - south) * scale - height / 2) for east, south in self.drifts.values()
+        )
+        colour, (colour_x, colour_y) = self.colour_of_the_deep(screen, camera_x, camera_y)
+        colour_x, colour_y = colour_x + (width - self.reach[0]) // 2, colour_y + (height - self.reach[1]) // 2
+        for top in range(0, height, BAND):
+            band = target.subsurface((0, top, width, min(BAND, height - top)))
+            tile_across(band, self.sheets.surfaces["swell"], swell_x, swell_y + top)
+            band.blit(colour, (colour_x, colour_y - top), special_flags=pygame.BLEND_RGB_MULT)
+            tile_across(band, self.sheets.surfaces["crests"], crests_x, crests_y + top)
+        if target is not screen:
+            pygame.transform.scale(target, screen.get_size(), screen)
 
-        tile, pixels = self.shown, self.shown.size
-        surface = tile.surface
-        if abs(tile.world_size * zoom - tile.size) > TILE_STEP:
-            pixels = round(tile.world_size * zoom)
-            if self.stretched is None or self.stretched.get_width() != pixels:
-                self.stretched = pygame.transform.scale(tile.surface, (pixels, pixels))
-            surface = self.stretched
-        scale = pixels / tile.world_size
-        drift = [now - then for now, then in zip(self.swell, tile.swell)]
-        tile_across(screen, surface, (camera_x - drift[0]) * scale - screen.get_width() / 2,
-                    (camera_y - drift[1]) * scale - screen.get_height() / 2)
-
-    def begin_tile(self, size, world_size):
-        scale, tint = size / world_size, self.water_tint(self.roughness)
-        swell, cross_swell = tuple(self.swell), tuple(self.cross_swell)
-        self.painting = SeaTile(size, world_size, swell, self.spare)
-        self.spare = None
-        self.pending = [
-            (lambda: self.water(size // 2, tint, False), swell),
-            (lambda: self.water(size, tint, True), cross_swell),
-            (lambda: self.textures.scaled("glints", size // 2), (swell[0] * 1.7, swell[1] * 1.2)),
-        ]
-        self.pending = [(layer, -drift_x * scale, -drift_y * scale) for layer, (drift_x, drift_y) in self.pending]
-        if self.shown is not None and self.shown.size == size:
-            while self.pending:
-                self.prepare_layer()
-
-    def prepare_layer(self):
-        layer, offset_x, offset_y = self.pending.pop(0)
-        self.painting.layers.append((layer(), offset_x, offset_y))
-
-    def paint(self):
-        if self.pending:
-            self.prepare_layer()
+    def choose_sheets(self, zoom, zooming):
+        if self.sheets is None:
+            self.sheets = self.finished_sheets(zoom)
+        elif self.sheets.zoom == zoom:
+            self.preparing = None
+        elif zooming:
+            self.preparing = None
+            step = ZOOM_STEP ** round(math.log(zoom, ZOOM_STEP))
+            if self.sheets.zoom != step:
+                self.sheets = self.finished_sheets(step)
         else:
-            self.painting.paint_strip()
+            if self.preparing is None or self.preparing.zoom != zoom:
+                self.preparing = WaveSheets(self.textures, zoom)
+            self.preparing.prepare_layer()
+            if self.preparing.ready:
+                self.sheets, self.preparing = self.preparing, None
 
-    def water_tint(self, roughness):
-        step = round(max(0.0, min(1.0, roughness)) * 12) / 12
-        storm = (34, 74, 86)
-        return tuple(round(sea + (grey - sea) * step * 0.7) for sea, grey in zip(self.sea_colour, storm))
+    def finished_sheets(self, zoom):
+        sheets = WaveSheets(self.textures, zoom)
+        while not sheets.ready:
+            sheets.prepare_layer()
+        return sheets
 
-    def water(self, size, tint, crossing):
-        def build():
-            tile = self.textures.scaled("water", size).copy()
-            tile.fill(tuple(min(255, round(value * 2.3)) for value in tint), special_flags=pygame.BLEND_RGB_MULT)
-            if crossing:
-                tile = pygame.transform.flip(tile, True, False).convert_alpha()
-                tile.fill((255, 255, 255, CROSS_SWELL_ALPHA), special_flags=pygame.BLEND_RGBA_MULT)
-            return tile
-        return self.textures.variants.get(("water", size, tint, crossing), build)
+    def stretching_canvas(self, screen, stretch):
+        size = [math.ceil(side / stretch) for side in screen.get_size()]
+        if self.canvas is None or any(side < needed for side, needed in zip(self.canvas.get_size(), size)):
+            self.canvas = pygame.Surface([round(side * ZOOM_STEP) for side in size]).convert()
+        return self.canvas.subsurface((0, 0, *size))
+
+    def colour_of_the_deep(self, screen, camera_x, camera_y):
+        """The water's colour, painted wide enough to stay useful while the zoom moves from one step to the next."""
+        storm = max(0.0, min(1.0, self.roughness)) ** 1.5 * 0.55
+        if round(storm * 60) != self.storminess:
+            self.storminess = round(storm * 60)
+            self.colour.spoil()
+
+        def paint(x, y, width, height, grid):
+            veil = pygame.Surface(grid)
+            veil.fill(STORM_GREY)
+            colour = self.waters.region(x, y, width, height, grid)
+            colour.set_alpha(round(255 * (1.0 - storm)))
+            veil.blit(colour, (0, 0))
+            return brighten(veil)
+        self.reach = [math.ceil(side * ZOOM_STEP ** 0.5) + 2 for side in screen.get_size()]
+        return self.colour.prepare(self.reach, camera_x, camera_y, self.sheets.zoom, 0.0, paint)

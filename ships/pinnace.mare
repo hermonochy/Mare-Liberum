@@ -1,0 +1,41 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Pinnace",
+  "stats": {
+    "cost": 340,
+    "costs": 0,
+    "hull": 52,
+    "speed": 172.0,
+    "turn": 1.45,
+    "guns": 0,
+    "max_cannons": 0,
+    "reload": 1.0,
+    "oar_power": 22.0,
+    "cargo": 14.0,
+    "length": 68,
+    "beam": 25,
+    "hull_profile": [
+      0.2,
+      0.38,
+      0.46,
+      0.34,
+      0.11
+    ],
+    "collision_radius": 27.0,
+    "rig": "gaff",
+    "masts": [
+      0.6
+    ],
+    "sail_span": 20,
+    "outfitting": [],
+    "description": "A whole ship, only small. She has a mast, and a sail, and six oars for when the wind goes. She'll cross the Caribbean if you ask her nicely, and she takes up a good deal of the deck while she waits to be asked.",
+    "min_crew": 2,
+    "max_crew": 14,
+    "minimum_rowers": 2,
+    "maximum_rowers": 6,
+    "outfit_capacity": 1,
+    "standard_outfit_space": 0,
+    "stowed_space": 13.0
+  }
+}

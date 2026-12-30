@@ -133,13 +133,20 @@ class WakeRenderer:
             ])
 
     def draw(self, screen, camera_x, camera_y, zoom):
-        """All the foam goes on one small layer, the strongest last, and is enlarged over the sea where there is any."""
+        """All the foam goes on one small layer, the strongest last, and is enlarged over the sea where there is any.
+
+        The layer is laid out from a fixed grid on the sea, so foam keeps its shape while the camera slides over it.
+        """
         width, height = screen.get_size()
         reduction = 2 if zoom < CLOSE_ZOOM else 3
         scale = zoom / reduction
-        size = (width // reduction + 1, height // reduction + 1)
-        left, top = camera_x - width / (2 * zoom), camera_y - height / (2 * zoom)
+        size = (width // reduction + SOFTNESS + 2, height // reduction + SOFTNESS + 2)
+        corner = [middle * scale - side / (2 * reduction) for middle, side in ((camera_x, width), (camera_y, height))]
+        column, row = (math.floor(edge / SOFTNESS) * SOFTNESS for edge in corner)
+        slide_x, slide_y = round((column - corner[0]) * reduction), round((row - corner[1]) * reduction)
+        left, top = column / scale, row / scale
         window = pygame.Rect((0, 0), size)
+        collars = []
         water, froth, areas = [], [], []
         for hull in self.hulls:
             foam = Foam(hull, self.trails[hull.key], left, top, scale)
@@ -147,6 +154,7 @@ class WakeRenderer:
             if area.width > 1 and area.height > 1:
                 foam.gather(water, froth)
                 areas.append(area)
+                collars.append(foam)
         if not areas:
             return
         self.fit_layers(size, reduction)
@@ -156,15 +164,34 @@ class WakeRenderer:
         lather = self.lather(scale)
         for area in areas:
             froth_part = self.froth.subsurface(area)
-            tile_across(froth_part, lather, left * scale + area.x, top * scale + area.y, pygame.BLEND_RGBA_SUB)
+            tile_across(froth_part, lather, column + area.x, row + area.y, pygame.BLEND_RGBA_SUB)
             soft = self.coarser(area)
             foam = pygame.transform.smoothscale(self.water.subsurface(soft), (soft.width * SOFTNESS, soft.height * SOFTNESS))
             foam.blit(froth_part, (area.x - soft.x * SOFTNESS, area.y - soft.y * SOFTNESS))
-            if zoom >= CLOSE_ZOOM:
+            if self.foam_is_close(reduction):
                 foam = pygame.transform.box_blur(foam, 1)
             full_size = (foam.get_width() * reduction, foam.get_height() * reduction)
             enlarged = pygame.transform.smoothscale(foam, full_size, self.canvas.subsurface((0, 0), full_size))
-            screen.blit(enlarged, (soft.x * SOFTNESS * reduction, soft.y * SOFTNESS * reduction))
+            screen.blit(enlarged, (soft.x * SOFTNESS * reduction + slide_x, soft.y * SOFTNESS * reduction + slide_y))
+        for foam in collars:
+            self.draw_collar(screen, foam, lather, (column, row), (slide_x, slide_y), reduction)
+
+    @staticmethod
+    def foam_is_close(reduction):
+        """Close to, the edges of the small layer would show if they were not blurred."""
+        return reduction > 2
+
+    def draw_collar(self, screen, foam, lather, corner, slide, reduction):
+        """The foam that a hull carries along with her, painted apart so that it never slips against her sides."""
+        reach = math.ceil(foam.reach) + 1
+        area = self.froth.subsurface((0, 0, min(self.froth.get_width(), reach * 2), min(self.froth.get_height(), reach * 2)))
+        shapes = [(strength, colour, [(x - foam.x + reach, y - foam.y + reach) for x, y in points]) for strength, colour, points in foam.collar()]
+        self.paint_shapes(area, FROTH, shapes, [area.get_rect()], 1.0)
+        tile_across(area, lather, corner[0] + foam.x - reach, corner[1] + foam.y - reach, pygame.BLEND_RGBA_SUB)
+        softened = pygame.transform.box_blur(area, 1) if self.foam_is_close(reduction) else area
+        size = [side * reduction for side in area.get_size()]
+        enlarged = pygame.transform.smoothscale(softened, size, self.canvas.subsurface((0, 0), size))
+        screen.blit(enlarged, [round((place - reach) * reduction + shift) for place, shift in zip((foam.x, foam.y), slide)])
 
     def fit_layers(self, size, reduction):
         """The froth keeps its detail. The stirred water under it is painted smaller still, to blur its edges."""
@@ -256,7 +283,7 @@ class Foam:
             travelled += math.dist(point, previous)
             previous = point
             self.lane.append((point, (wash.side_x, wash.side_y), travelled, (trail.clock - wash.laid) / LIFETIME, wash.effort, wash.laid))
-        reach = self.length * 0.56 + self.beam * 0.6
+        reach = self.reach = self.length * 0.56 + self.beam * 0.6
         xs, ys = [self.x - reach, self.x + reach], [self.y - reach, self.y + reach]
         for (x, y), _, distance, *_ in self.lane:
             spread = self.wave_spread(distance) + self.beam
@@ -280,9 +307,13 @@ class Foam:
             self.gather_lane(froth, 0.58, 0.50, 165, FROTH)
             self.gather_lane(froth, 0.40, 0.30, 215, FROTH)
             self.gather_lane(froth, 0.20, 0.08, 290, FROTH)
-        self.gather_waterline(froth)
+
+    def collar(self):
+        shapes = []
+        self.gather_waterline(shapes)
         if self.effort > 0.0:
-            self.gather_bow_curl(froth)
+            self.gather_bow_curl(shapes)
+        return shapes
 
     def gather_lane(self, shapes, breadth, spreading, density, colour):
         """The churned lane astern."""
@@ -292,7 +323,8 @@ class Foam:
         starboard, port, strength = (x + across_x, y + across_y), (x - across_x, y - across_y), self.effort
         for (x, y), (side_x, side_y), _, age, effort, laid in self.lane:
             half = self.beam * (breadth + spreading * age) * (0.6 + 0.4 * effort)
-            out, back = half * (1.0 + 0.20 * math.sin(laid * 23.0)), half * (1.0 + 0.20 * math.sin(laid * 17.0 + 2.0))
+            ragged = 0.20 * min(1.0, age * 6.0)
+            out, back = half * (1.0 + ragged * math.sin(laid * 23.0)), half * (1.0 + ragged * math.sin(laid * 17.0 + 2.0))
             older_starboard, older_port = (x + side_x * out, y + side_y * out), (x - side_x * back, y - side_y * back)
             if density * strength >= 1.0:
                 shapes.append((density * strength, colour, (starboard, port, older_port, older_starboard)))
@@ -337,7 +369,7 @@ class Foam:
         """Froth where the sides meet the sea. Even a ship at anchor has a little."""
         swell = 0.5 + 0.5 * math.sin(self.pitch)
         grow = 1.05 + 0.05 * swell + 0.04 * self.effort
-        sides = [(0.51, 0.02), (0.40, 0.33), (0.10, 0.50), (-0.24, 0.49), (-0.45, 0.36)]
+        sides = [(0.51, 0.02), (0.40, 0.33), (0.10, 0.50), (-0.24, 0.49), (-0.46, 0.30)]
         outline = [self.beside(along * (0.6 + grow * 0.4), across * grow) for along, across in sides]
         outline += [self.beside(along * (0.6 + grow * 0.4), -across * grow) for along, across in reversed(sides)]
         froth.append((120 + 34 * swell + 90 * self.effort, FROTH, outline))

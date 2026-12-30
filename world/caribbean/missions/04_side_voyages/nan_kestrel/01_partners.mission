@@ -5,9 +5,9 @@ mission "Partners"
     destination "Port Royal"
     reward 700
     objective kills 1
-    enemy "The Grinning Jack" "Cutter"
+    enemy "The Grinning Jack" "Cutter" fleeing laden bounty
     battlefield "the waters off Gallows Key" 22468 10772
-    support_ship "Sparrowhawk" "Corvette"
+    support_ship "Sparrowhawk" "Corvette" aggressive veteran
     to show
         expression time >= 2000 and jobs >= 3
     on offer
@@ -36,4 +36,4 @@ mission "Partners"
             `She counts it out on the bar at Port Royal, half and half. She crosses out a name on the list. There are five left.`
             `"You kept your station," she says. She thinks. "It's not common." And she buys you a drink, which by the look on the landlord's face has never happened before.`
     on complete
-        log "We sank the Grinning Jack. Nan Kestrel bought me a drink. The landlord had to go and tell his wife."
+        log "That's the Grinning Jack. Nan Kestrel bought me a drink. The landlord had to go and tell his wife."

@@ -1,5 +1,8 @@
 from ..common import *
 
+SUPPORT_REACH = {"aggressive": 4200.0, "escort": 1100.0}
+SUPPORT_SHIES_AT = 1100.0
+
 
 class ShipyardFleetMixin:
     def personal_fleet_entries(self):
@@ -36,6 +39,50 @@ class ShipyardFleetMixin:
         stats["oar_power"] *= math.sqrt(max(0.0, stats["rowers"]) / base_rowers) * effectiveness * crew_efficiency
         self.player_max_hull = stats["hull"]
         return stats
+
+    def flagship_as_escort(self):
+        """The ship the player is standing on, written down as one of the fleet."""
+        ship = FleetShip(
+            self.player_ship_name, self.current_ship, self.ship_x, self.ship_y, self.ship_heading,
+            max(1, int(self.player_hull)), max(1, int(self.player_max_hull)), vx=self.ship_vx, vy=self.ship_vy,
+            quality=normalise_ship_quality(self.ship_quality), crew=int(self.player_crew),
+            crew_morale=self.player_crew_morale, crew_loyalty=self.player_crew_loyalty,
+        )
+        ship.upgrades = {key: int(value) for key, value in self.upgrades.items()}
+        ship.customisation = normalise_ship_customisation(self.ship_customisation)
+        ship.cannon_loadout = dict(self.cannon_loadout)
+        ship.damage_marks = list(self.player_damage_marks)
+        ship.disabled = bool(self.player_disabled)
+        ship.anchor_x, ship.anchor_y = ship.x, ship.y
+        return ship
+
+    def take_command_of(self, ship):
+        """Make this ship the flagship. Whoever calls this has already dealt with the old one."""
+        hull = max(0.0, min(1.0, ship.hull / max(1, ship.max_hull)))
+        self.current_ship = ship.ship_type
+        self.player_ship_name = ship.name[:24]
+        self.ship_quality = normalise_ship_quality(ship.quality)
+        self.ship_customisation = normalise_ship_customisation(ship.customisation)
+        self.upgrades = {key: max(0, int(ship.upgrades.get(key, 0))) for key in ("cannons", "hull", "rigging", "rudder", "cargo")}
+        self.player_crew = normalise_ship_crew(ship.ship_type, ship.crew)
+        self.player_crew_morale, self.player_crew_loyalty = ship.crew_morale, ship.crew_loyalty
+        self.cannon_loadout = normalise_cannon_loadout(
+            ship.cannon_loadout, ship.ship_type, self.ship_customisation["cannon_type"], self.upgrades["cannons"]
+        )
+        self.player_max_hull = self.player_ship_stats()["hull"]
+        self.player_hull = max(1, min(self.player_max_hull, int(round(self.player_max_hull * hull))))
+        self.player_disabled = bool(ship.disabled)
+        self.player_disabled_heading = None
+        self.player_damage_marks = list(ship.damage_marks)
+        self.release_guns()
+        self.cannon_first_volley_fired = {-1: False, 1: False}
+        self.cannon_battery_timers = {-1: [], 1: []}
+        self.cannon_battery_rates = {-1: [], 1: []}
+        self.chaser_cooldowns = {"bow": 0.0, "stern": 0.0}
+        self.oars_deployed = False
+        self.port_menu_ship_selection = -1
+        self.port_menu_selected_ship_keys = {("flagship", -1)}
+        self.port_menu_ship_selection_anchor = 0
 
     def install_cannon_pair(self, ship_record, cannon_type, cost):
         if cannon_type not in CANNON_TYPES:
@@ -340,7 +387,10 @@ class ShipyardFleetMixin:
 
     def escort_order(self, escort):
         order = str(getattr(escort, "fleet_order", "") or "")
-        return order if order in {"fight", "hold_fire", "gather", "follow"} else self.fleet_order
+        order = order if order in {"fight", "hold_fire", "gather", "follow"} else self.fleet_order
+        if escort.left_at_anchor or (order in {"gather", "follow"} and self.ship_left_at_anchor() is not None):
+            return "anchor"
+        return order
 
     def set_selected_escort_order(self, order):
         if order not in {"fight", "hold_fire", "gather", "follow"}:
@@ -519,12 +569,17 @@ class ShipyardFleetMixin:
             escort_order = self.escort_order(escort)
             target_pirate = None
             target_score = float("inf")
-            engage_radius = 2300.0 if mission_support else (1600.0 if escort_order == "fight" else (980.0 if escort_order == "follow" else 660.0))
+            danger = None
+            engage_radius = next((reach for attribute, reach in SUPPORT_REACH.items() if escort.has(attribute)), 2300.0) if mission_support else (1600.0 if escort_order == "fight" else (980.0 if escort_order == "follow" else 660.0))
             if mission_support:
                 mission_targets = [
                     pirate for pirate in nearby_pirates
                     if pirate.objective_target and pirate.mission_id == support_mission_id
                 ]
+                if escort.has("fleeing"):
+                    danger = min(mission_targets, key=lambda pirate: self.distance_between(escort, pirate), default=None)
+                    danger = danger if danger is not None and self.distance_between(escort, danger) <= SUPPORT_SHIES_AT else None
+                    mission_targets = []
                 for pirate in mission_targets:
                     distance = math.hypot(pirate.x - escort.x, pirate.y - escort.y)
                     if distance > engage_radius:
@@ -555,7 +610,14 @@ class ShipyardFleetMixin:
                 target_load[target_pirate.name] = target_load.get(target_pirate.name, 0) + 1
 
             escort_rudder = (getattr(escort, "upgrades", {}) or {}).get("rudder", 0)
-            if (mission_support or escort_order == "fight") and target_pirate:
+            if danger is not None:
+                self.steer_escort_toward(escort, 2 * escort.x - danger.x, 2 * escort.y - danger.y, dt, 54.0, 62.0)
+            elif escort_order == "anchor" and not mission_support:
+                escort.vx *= math.exp(-1.6 * dt)
+                escort.vy *= math.exp(-1.6 * dt)
+                if target_pirate and 105.0 < enemy_distance < 920.0:
+                    self.aim_and_fire_fleet_broadside(escort, target_pirate, dt)
+            elif (mission_support or escort_order == "fight") and target_pirate:
                 if enemy_distance > 455.0:
                     self.steer_escort_toward(
                         escort, target_pirate.x, target_pirate.y, dt,
@@ -702,8 +764,7 @@ class ShipyardFleetMixin:
             self.apply_cannon_recoil(escort, broadside[0], broadside[1], 8.0)
         if not fired_profiles:
             return
-        distance_to_player = math.hypot(escort.x - self.ship_x, escort.y - self.ship_y)
-        self.audio.play("cannon_fire", volume=max(0.04, 0.25 * (1.0 - distance_to_player / 2700.0)))
+        self.hear_guns(escort.x, escort.y, len(fired_profiles))
         reload_base = SHIP_CLASSES[escort.ship_type]["reload"]
         reload_factor = sum(profile["reload"] for profile in fired_profiles) / len(fired_profiles)
         escort.cooldown = reload_base * reload_factor * ship_reload_quality(quality) * max(0.72, 1.0 - escort_upgrades.get("cannons", 0) * ESCORT_CANNON_RELOAD_PER_LEVEL) / max(0.20, crew_fire_efficiency) * self.rng.uniform(0.92, 1.10) + 0.18

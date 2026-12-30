@@ -5,9 +5,9 @@ mission "The Fifth Name"
     destination "Black Gull Haven"
     reward 1050
     objective kills 1
-    enemy "The Collector" "Brig"
+    enemy "The Collector" "Brig" aggressive stubborn veteran bounty
     battlefield "the waters off Santa Isabela" 21158 7085
-    support_ship "Sparrowhawk" "Corvette"
+    support_ship "Sparrowhawk" "Corvette" aggressive veteran
     to offer
         has "The Third and the Fourth: done"
         expression since_mission("The Third and the Fourth") >= 400
@@ -24,6 +24,10 @@ mission "The Fifth Name"
     on victory
         conversation
             `They pull him up on to her deck. He's a little old man in a wet nightcap. "Nan?" he says. "Is that my *girl*?"`
+            `She doesn't say anything. She hands him his spectacles, and she puts the irons on him herself. She does them up so that they won't pinch.`
+    on capture
+        conversation
+            `They bring him up out of the cabin. He's a little old man in a nightcap. "Nan?" he says. "Is that my *girl*?"`
             `She doesn't say anything. She hands him his spectacles, and she puts the irons on him herself. She does them up so that they won't pinch.`
     on visit
         conversation

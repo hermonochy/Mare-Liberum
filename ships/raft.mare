@@ -1,0 +1,40 @@
+{
+  "format": "MARE_SHIP_CLASS",
+  "version": 1,
+  "name": "Raft",
+  "stats": {
+    "cost": 45,
+    "costs": 0,
+    "hull": 18,
+    "speed": 66.0,
+    "turn": 1.0,
+    "guns": 0,
+    "max_cannons": 0,
+    "reload": 1.0,
+    "base_sail_force": 0.0,
+    "oar_power": 15.0,
+    "cargo": 2.0,
+    "length": 44,
+    "beam": 30,
+    "hull_profile": [
+      0.47,
+      0.5,
+      0.5,
+      0.5,
+      0.47
+    ],
+    "collision_radius": 20.0,
+    "rig": "raft",
+    "masts": [],
+    "sail_span": 0,
+    "outfitting": [],
+    "description": "Six logs, three planks and some rope. The outfitter says that it has never lost a customer. He says that they don't usually come back to complain. It takes up hardly any room, it floats, and there are four paddles.",
+    "min_crew": 1,
+    "max_crew": 6,
+    "minimum_rowers": 1,
+    "maximum_rowers": 4,
+    "outfit_capacity": 1,
+    "standard_outfit_space": 0,
+    "stowed_space": 3.0
+  }
+}

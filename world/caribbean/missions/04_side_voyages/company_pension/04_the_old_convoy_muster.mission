@@ -5,7 +5,7 @@ mission "The Old Convoy Muster"
     destination "Saint Brigid"
     reward 640
     objective kills 1
-    enemy "The Unpaid Share" "Brig"
+    enemy "The Unpaid Share" "Brig" fighting fleeing laden
     battlefield "the waters off La Compagnie" 5579 8079
     to offer
         has "The Clerk's Copy: done"

@@ -1,6 +1,6 @@
 mission "The Night Vane Came"
     category "main"
-    description "Captain Vane's ships are falling on Saint Brigid, which has no garrison and no guns. Sink the raiders, then put in at Saint Brigid."
+    description "Captain Vane's ships are falling on Saint Brigid, which has no garrison and no guns. Drive off the raiders, then put in at Saint Brigid."
     source "Northwatch"
     destination "Saint Brigid"
     reward 520
@@ -9,9 +9,9 @@ mission "The Night Vane Came"
     support_ship "Santa Marta Patrol" "Corvette"
     support_ship "Nancy" "Brig"
     battlefield "the waters off Saint Brigid" 9700 3700
-    enemy "Chainbreaker" "Brig"
-    enemy "Black Shackle" "Brigantine"
-    enemy "Salt Widow" "Schooner"
+    enemy "Chainbreaker" "Brig" aggressive stubborn
+    enemy "Black Shackle" "Brigantine" aggressive hunting
+    enemy "Salt Widow" "Schooner" aggressive
     to offer
         has "With the Director's Compliments: done"
     on offer
@@ -41,7 +41,7 @@ mission "The Night Vane Came"
         log "Saint Brigid is burning. It turned down the Company's Protection last month, and now Vane has come for it. Don Rafael has been ordered home and has decided that it is too dark to read the order. We are going in together."
     on visit
         conversation
-            `The last raider goes down stern first, hissing, and in the quiet that comes after it you see the fourth ship.`
+            `The last of the raiders is finished with. In the quiet that comes after it, you see the fourth ship.`
             `She is enormous, and black from her waterline to her trucks, and she has not fired a gun all night. There is a lantern on her quarterdeck. Under it stands a man in a long coat, with a forked black beard, quite still, with one hand on the rail. When he speaks it is through a trumpet, and it comes rolling over the water like something from underneath it.`
             `"SAINT BRIGID. I AM SILAS VANE. I HAVE BEEN DEAD, AND I DID NOT CARE FOR IT. I TOOK THE OTHERS IN AN EVENING. YOU I SHALL TAKE AT MY LEISURE. LOOK FOR ME."`
             `On the quay, a child begins to scream. The black ship puts up her helm and is gone, as if the dark had closed a hand on her.`

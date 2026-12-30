@@ -1,7 +1,7 @@
 import json
 import os
 import re
-from dataclasses import asdict
+from dataclasses import asdict, fields
 from datetime import datetime
 from pathlib import Path
 
@@ -9,6 +9,18 @@ from .. import world_data
 from ..common import *
 from ..port_services import DERELICT_FACTION, is_derelict_name
 from ..user_paths import legacy_save_files_for_world, legacy_settings_path, user_saves_root, user_settings_path
+
+
+# Saves made before ships had attributes described mission ships in these words instead.
+OLD_BEHAVIOURS = {
+    "aggressive": ["aggressive", "hunting"], "cowardly": ["fighting", "fleeing"],
+    "escort": ["fighting", "escort"], "bounty": ["aggressive", "bounty"],
+}
+
+
+def known_fields(kind, entry):
+    names = {item.name for item in fields(kind)}
+    return {key: value for key, value in entry.items() if key in names}
 
 
 class SaveLoadMixin:
@@ -205,6 +217,8 @@ class SaveLoadMixin:
                 "fleet_order": self.fleet_order,
                 "fleet_serial": self.fleet_serial,
                 "used_names": sorted(getattr(self, "used_ship_names", set())),
+                "hold_left_aboard": self.hold_left_aboard,
+                "in_harbour": bool(self.docked_port),
             },
             "last_berth": {
                 "port": port.name,
@@ -214,6 +228,8 @@ class SaveLoadMixin:
                 "note": "Loading this save places the flagship in its last occupied harbour slot, even if it was saved while sailing.",
             },
             "story": {
+                "landfalls": dict(self.landfalls),
+                "landfalls_seen": list(self.landfalls_seen),
                 "mission_states": dict(self.mission_states),
                 "active_mission_id": self.active_mission_id,
                 "mission_origin_port": getattr(self, "mission_origin_port", ""),
@@ -438,6 +454,8 @@ class SaveLoadMixin:
                 port = self.ports_by_name[port_name]
                 port.faction = DERELICT_FACTION if is_derelict_name(port.name) else self.migrate_saved_faction(faction)
                 port.refresh_service_profile()
+        self.landfalls = dict(story.get("landfalls", {}))
+        self.landfalls_seen = [int(index) for index in story.get("landfalls_seen", [])]
         self.mission_result_timer = 0.0
         self.mission_result_open = False
         if hasattr(self, "restore_mission_event_state"):
@@ -536,7 +554,7 @@ class SaveLoadMixin:
                 entry["customisation"].get("cannon_type", "Standard Culverins"),
                 (entry.get("upgrades") or {}).get("cannons", 0),
             )
-            fleet_entries.append(FleetShip(**entry))
+            fleet_entries.append(FleetShip(**known_fields(FleetShip, entry)))
         self.fleet = fleet_entries
         self.selected_vessel = None
         self.fleet_focus_target = None
@@ -550,6 +568,8 @@ class SaveLoadMixin:
         formation = "gather" if self.fleet_order == "gather" else "follow"
         active_entries = self.active_fleet_entries()
         for index, escort in enumerate(self.fleet):
+            if escort.left_at_anchor:
+                continue
             if getattr(escort, "parked_port", ""):
                 parked = self.ports_by_name.get(escort.parked_port)
                 if parked is not None:
@@ -573,7 +593,8 @@ class SaveLoadMixin:
                 "scripted_mission_target",
                 bool(entry.get("mission_id") and entry.get("objective_target") and not entry.get("event_id")),
             )
-            pirate = PirateShip(**entry)
+            entry.setdefault("attributes", OLD_BEHAVIOURS.get(entry.get("mission_behavior")) or attributes_for_role(self.rng, "mission enemy" if entry.get("objective_target") else "pirate"))
+            pirate = PirateShip(**known_fields(PirateShip, entry))
             if not pirate.faction:
                 pirate.faction = FACTION_SETTINGS["PIRATE_FACTION"]
             self.pirates.append(pirate)
@@ -585,7 +606,8 @@ class SaveLoadMixin:
             entry["quality"] = normalise_ship_quality(entry.get("quality"))
             if entry.get("cannon_type") not in CANNON_TYPES:
                 entry["cannon_type"] = "Standard Culverins"
-            self.traffic_ships.append(TrafficShip(**entry))
+            entry.setdefault("attributes", attributes_for_role(self.rng, entry.get("role")))
+            self.traffic_ships.append(TrafficShip(**known_fields(TrafficShip, entry)))
         if hasattr(self, "restore_scripted_ship_metadata"):
             self.restore_scripted_ship_metadata(story.get("script_entities", {}))
         self.used_ship_names.update(ship.name for ship in self.pirates)
@@ -700,6 +722,10 @@ class SaveLoadMixin:
             return value
         self.rng.setstate(restore_tuple(world["random_state"]))
         self.refresh_npc_attitudes()
+        self.hold_left_aboard = ship.get("hold_left_aboard")
+        waiting = self.ship_left_at_anchor()
+        if waiting is not None and not ship.get("in_harbour", True):
+            self.board_from_boat(waiting)
 
         self.projectiles = []
         self.cannon_smoke = []
