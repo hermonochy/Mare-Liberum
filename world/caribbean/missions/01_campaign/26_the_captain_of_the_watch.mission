@@ -9,8 +9,8 @@ mission "The Captain of the Watch"
         has "Three White Crosses: done"
     on offer
         conversation
-            `Nell makes a fair copy of the purser's book before she lets it out of her sight. Then she makes a copy of the copy.`
-            `"Here's what we've got," she says. "One: somebody sat down in 1704 and planned seven dead harbours. Two: a pirate who's meant to be dead goes about frightening the live ones. Three: the pirate eats off Company plates. I can feel the front page coming, and I can't print it. Not one word. The Company would say it was forged, and hang us for the forging."`
+            `Before letting the purser's book out of her sight, Nell makes two fair copies.`
+            `"Here's what we've got," she says. "One: somebody planned the destruction of seven harbours in 1704. Two: a pirate who's meant to be dead goes about frightening the live ones. Three: the pirate eats off Company plates. I can feel the front page coming, and I can't print it. Not one word. The Company would say it was forged, and hang us for the forging."`
             `"So we need somebody they can't call a liar," says Mara.`
             choice
                 `"I know Ibarra. I'll take it to him."`
@@ -34,8 +34,8 @@ mission "The Captain of the Watch"
         log "Taking the purser's book to Don Rafael Ibarra in Havana. Nell is keeping the chart hidden in her shop, and we've agreed not to mention it to anybody in a blue coat, not even him. There may be an explanation. I'd like there to be."
     on visit
         conversation
-            `There's a cot in Don Rafael's office now. He has been sleeping there since the Windward Passage. He gets up when he sees you, and for a moment he looks glad, and then he sees your face.`
-            `He reads the purser's book from the first page to the last, without comment, while you stand there.`
+            `There's a cot in Don Rafael's office now. He has been sleeping there since the Windward Passage. He rises to greet you, but his smile fades when he sees your expression.`
+            `You wait while he reads the purser's book from cover to cover without comment.`
             `"The quantities are correct," he says. "The form is correct. I know the hand of the clerk who countersigns." He closes it. "Stores go missing, Captain. Every quartermaster in the world is a thief. That is one explanation, and I would like very much for it to be true."`
             choice
                 `"Do you believe it?"`
@@ -47,25 +47,25 @@ mission "The Captain of the Watch"
                 goto killed
             label killed
                 `He squares the book in front of him. "I was at Blackwater," he says. "I was a lieutenant, and I held the glass. The first gun was at ten minutes past four in the afternoon. It is in the log. I wrote the log. I saw the Revenant burn, with Silas Vane on her quarterdeck." He stops. "I have seen his flag eleven times since. You were there for the last. There is always a signal, recalling me. I had put that down to bad luck."`
-                `He gets up and locks the book in his own sea chest, not in the Company's cupboard. "I shall count some barrels," says Don Rafael. "Quietly. I will write to you."`
+                `He rises and locks the book in his private sea chest rather than the Company cupboard. "I shall count some barrels," says Don Rafael. "Quietly. I will write to you."`
                 goto ashcombe
             label ashcombe
                 `You are nearly out through the gate when a voice says, "Captain! I've been composing a letter to you, and it's very bad."`
-                `Lucian Ashcombe has got up out of his carriage in order to speak to you, which plainly hurts him. He looks pleased to see you. That's the worst of it. "I wanted to beg your pardon," he says.`
+                `Lucian Ashcombe climbs painfully out of his carriage to greet you. He seems as pleased to see you as ever. "I wanted to beg your pardon," he says.`
                 choice
                     `"For what?"`
                         goto pardon
                     `"For the crowbars?"`
                         goto pardon
             label pardon
-                `"For Mr Pell. He's one of ours, I'm sorry to say. He was told to buy a ship, and seems to have decided to dismantle one. The Gull once carried some survey papers, and I'm afraid that the surveyor wasn't well. I'd hoped to have them back without a fuss." He smiles, ruefully. It is still a very good smile. "I made a fuss. If you do find anything, I should be grateful."`
+                `"For Mr Pell. He's one of ours, I'm sorry to say. He was told to buy a ship, and seems to have decided to dismantle one. The Gull once carried some survey papers, and I'm afraid that the surveyor wasn't well. I'd hoped to have them back without a fuss." He gives you a familiar, rueful smile. "I made a fuss. If you do find anything, I should be grateful."`
                 choice
                     `"There was a spy on the convoy who asked for Mr Pell."`
                         goto spy
                     `"I'll keep my eyes open."`
                         goto lamp
             label spy
-                `"Was there?" There is a very small pause. "Yes, I dare say. Pell pays for gossip in every harbour from here to the Main. Half the rogues in the Caribbean must know his name." It is a perfectly good answer. You find that you're looking at it to see whether it's tidy.`
+                `"Was there?" He hesitates. "Yes, I dare say. Pell pays for gossip in every harbour from here to the Main. Half the rogues in the Caribbean must know his name." It is a perfectly reasonable answer, perhaps a little too tidy.`
                 goto lamp
             label lamp
                 `He leans on his cane. "I heard that you've been to see Doña Rosario. Thank you. I'd like you to do something easy for a change. Ansa wants oil at Northwatch, and her wages. Would you? You'd be doing me a kindness, and I think that it might do you good to see the place again. It always does me."`

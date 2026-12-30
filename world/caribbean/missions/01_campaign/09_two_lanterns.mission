@@ -25,15 +25,15 @@ mission "Two Lanterns"
     on depart
         conversation
             set_sea_state storm 150
-            `It catches you a little after noon.`
-            `By four o'clock you've lost sight of the Nancy twice, and you've stopped looking at the waves, because it isn't doing you any good. Each time she comes up again there's a small upright figure at her wheel, with its collar turned up, for all the world like a man waiting for a coach.`
+            `The storm catches you shortly after noon.`
+            `By four o'clock the Nancy has twice vanished behind the waves. Whenever she comes into view again, Ward is standing at her wheel with his collar turned up, looking for all the world like a man waiting for a coach.`
     on visit
         conversation
-            `Wreckers' Moon is a crescent of rock with one way in. There's a tower on the point to show you where it is. It's dark, it's blowing harder than ever, and there isn't a light in the tower.`
-            `You both get in by the last grey scrap of day. There's a woman on the quay in a leather apron with a coil of rope over her shoulder. "Marda Quill," she shouts. "I break ships! The glass has blown in! Jonas has cut his hands to ribbons trying to keep it lit!"`
-            `Then, out in the black, a gun goes off. After a minute it goes again. There's somebody out there, a big ship, and she's looking for the way in.`
+            `Wreckers' Moon is a crescent of rock with a single navigable entrance. A lighthouse stands on the point, but as darkness closes in and the wind strengthens, its lamp is nowhere to be seen.`
+            `Both ships reach the quay in the last of the daylight. A woman in a leather apron hurries towards you, carrying a coil of rope. "Marda Quill," she shouts. "I break ships! The glass has blown in! Jonas has cut his hands to ribbons trying to keep it lit!"`
+            `A gun sounds out at sea. A minute later it fires again: a large ship is searching for the harbour entrance.`
             `"In my grandmother's time," says Marda Quill, "we'd have called that a stroke of luck." She's already running for the boats. "She'll be on the Teeth inside the hour!"`
-            `"How wide's the gap?" Ward asks her. He hardly seems to raise his voice, and you hear every word.`
+            `"How wide's the gap?" Ward asks her. His voice carries clearly above the wind.`
             `"Two ships. If they're friends."`
             `"Then we'll want two ships," says Ward, and looks at you.`
             choice
@@ -41,25 +41,25 @@ mission "Two Lanterns"
                     `"Right up against the rocks," he says. "I'll take the other side. Hang a lantern as high as it'll go. She only has to steer in between us."`
                 `"You want us to anchor in *that*?"`
                     `"I don't *want* to," says Ward. "I'd like some soup. Hang a lantern as high as it'll go. I'll take the other side, and she only has to steer in between us."`
-            `Marda has the whole village dragging timber on to the beach behind. She has a shed full of old figureheads, and she's been meaning to get rid of them. By the time that you're out in the gap with two anchors down, there are eleven painted ladies burning on the sand.`
-            `"That's three," Ward's voice says across the water, in a lull. "One light's only a guess. Two lights'll lie to you, they'll line up from anywhere. But if you see three, one behind the other, that's a road." The next sea goes right over him. When it's drained away he's still there, and he's still talking. "I knew a bar once with three white posts on it. You kept them in a row, and you were home."`
+            `Marda sets the whole village to work dragging timber onto the beach. She has a shed full of old figureheads she's been meaning to get rid of. By the time you've dropped both anchors at the harbour entrance, eleven painted ladies are burning on the sand.`
+            `"That's three," Ward's voice says across the water, in a lull. "One light's only a guess. Two lights'll lie to you, they'll line up from anywhere. But if you see three, one behind the other, that's a road." A wave breaks over the Nancy's deck. Ward emerges from the spray without losing his train of thought. "I knew a bar once with three white posts on it. You kept them in a row, and you were home."`
             `"Where was that?"`
             `"It's gone," says Ward.`
-            `You've never been so cold. The cable groans like a cow. Around two in the morning one of the anchors starts to walk, and your bosun looks at you with the axe in his hand, and the rocks are close enough to spit on.`
+            `By two in the morning you're chilled to the bone. The anchor cable groans under the strain as one of the anchors begins to drag. Your bosun waits with an axe in his hand, ready to cut the cable. The rocks are close enough to spit on.`
             choice
                 `"Leave it. We stay."`
                     `He puts down the axe. He spits on the rocks, to see. "Aye," he says. "Well, it passes the time."`
                 `"What does the crew say?"`
                     `They hold a vote on it, hanging on to the pump. It takes about four seconds. "They say it'd be a pity to stop now," shouts the bosun.`
-            `And then she's *there*, enormous, coming down on you out of the dark with everything blown to rags. You can hear a woman's voice laughing. She goes between the two lanterns with a yard to spare on either side, and through, and in.`
+            `An enormous ship bears down on you out of the darkness, her sails in tatters. You can hear a woman's voice laughing. She passes between the lanterns with a yard to spare on either side and enters the harbour.`
     on complete
         conversation
-            `In the morning you can see what you've caught. She's a corvette, with a hull of clean dark blue, and the Meridian Company's flag. Her name's the *Santa Marta*.`
-            `Ward is looking at that flag as if it were a bill for something.`
+            `Morning reveals the ship you brought in: a dark blue corvette flying the Meridian Company's flag. Her name is the *Santa Marta*.`
+            `Ward regards the Company flag with considerably less enthusiasm.`
             `"Did you know that she was Company?" you ask him.`
             `"I knew that she was a ship," says Ward. He's gone an hour later. He leaves you the ten casks to sell, and says that the salt air has got into his chest.`
             `So he misses the captain of the *Santa Marta*, who comes along the quay with her hat on the back of her head and both arms wide. "Which of you two lunatics was on the *left*?" she roars. "Was that you? Come here!" She kisses you on both cheeks. "Leonor Vidal. I bet Tomás an orange that you'd drag your anchor and drown. Tomás! I owe you an orange! I've never been so happy to lose in my life!"`
-            `Tomás is her lieutenant. He is twenty-two, and is a delicate shade of green, and he's writing in a notebook that has clearly been under water. "Storm petrels," he says to you. His eyes are shining. "There were *eleven*. They came in to your lantern. Did you see them? Lieutenant Arana, at your service. I'm sorry, I was sick on the chart."`
+            `Her twenty-two-year-old lieutenant, Tomás, is a delicate shade of green. He's writing in a notebook that has clearly been underwater. "Storm petrels," he says to you. His eyes are shining. "There were *eleven*. They came in to your lantern. Did you see them? Lieutenant Arana, at your service. I'm sorry, I was sick on the chart."`
             `"There's a man in Havana who is going to want to shake your hand," says Captain Vidal, and shakes it again herself in the meantime. "Come and be thanked, Gull. It'll be dreadful. There'll be speeches."`
         log "The lamp at Wreckers' Moon blew out in a storm, with a ship outside looking for the way in. The Nancy and I anchored on each side of the gap with a lantern apiece, and stayed there until morning. She came in between us. She was the Company's corvette Santa Marta."
         log "Ward says that one light is a guess, and two will lie to you, but three in a row are a road. He used to know a bar with three white posts on it."

@@ -10,7 +10,7 @@ mission "Every Chimney You Can Find"
         has "Toby's Last Signals: done"
     on offer
         conversation
-            `You hold the council of war in the Gull's cabin, with soot coming in at the skylight. It was not built for eight.`
+            `Back at King's Sounding, Toby's warning leaves you with a problem: the Commissioner must see an inhabited harbour before Lisle can destroy the evidence. You invite your allies aboard the Gull to decide how to protect the returning families. Eight people crowd into a cabin built for considerably fewer, with soot drifting through the skylight.`
             `"The Commissioner will visit one harbour," says Isabel. "Just one. Lisle knows it, and in a week he'll be back from the Far Shoals in a filthy temper. He'll burn every hearth he finds before the old man gets there."`
             `"Then give him too many to burn," says Nell, who is sitting on the chart table. "Light the lot! Send somebody to every dead harbour there is, and get smoke up."`
             `"They have to belong there," Isabel says. "A stranger's fire doesn't count."`
@@ -33,7 +33,7 @@ mission "Every Chimney You Can Find"
         log "The plan: put smoke over every dead harbour, so Lisle's nine ships can't tell which matters. The real stand will be at Hollow Harbour, with its own people at their own hearths. First I have to call in every friend we've got."
     on waypoint_1
         conversation
-            `It is the shortest meeting in the history of the free captains. Flint tells them what the Closing is. She does it in five sentences.`
+            `At Free Sailors' Haven you explain the plan to Flint, who summons the captains to their usual meeting place. She explains the Closing in five sentences. It is the shortest meeting in the history of the free captains.`
             `"All in favour?" she says, and there is a noise like a wall falling down.`
             branch has_resolute
                 has "hearth_fort_resolute"
@@ -51,7 +51,7 @@ mission "Every Chimney You Can Find"
                 has "hearth_mercys_end"
             goto after_mercy
             label has_mercy
-                `Ruth Ames has come from Mercy's End. She does not make a speech. She just goes round putting bread in people's hands.`
+                `Ruth Ames has come from Mercy's End. Rather than making a speech, she quietly distributes bread.`
             label after_mercy
             branch has_ashen
                 has "hearth_ashen_bay"
@@ -68,8 +68,8 @@ mission "Every Chimney You Can Find"
         log "The free captains voted to fight, unanimously, which I am told has never happened before. Flint said something odd when they had gone, about what it would be to have a friend at every hearth in the ring."
     on waypoint_2
         conversation
-            `Cobb has cleared a space on the wall of the net store. Your four sheets of paper go up on it side by side, with tacks. Men drift over from the taverns to see what the old fool is up to. They stay.`
-            `Nobody talks. Then one of them comes up close. It is Enoch Pardoe, on his shore leave, with the thin boy behind him. He runs his big finger down the marks, along, and down. He stops at a small anchor. One of the flukes is crooked.`
+            `At Gallows Key you take the rubbings from Blackwater's cistern to Cobb. He clears a space on the net store wall and pins your four sheets side by side. Men drift over from the taverns to see what the old fool is up to. They stay.`
+            `Nobody speaks until Enoch Pardoe, ashore on leave, steps forward with the thin boy behind him. He traces the marks with his finger, stopping at a small anchor with a crooked fluke.`
             `He lays his arm against the paper, next to it. "That's my dad," he says.`
             `"Read them the ninth," Cobb tells you.`
             `You read it. *The bar is free. No man here owns the water, and none shall pay to come in.* By the end there are forty voices saying it with you, very low.`
@@ -91,7 +91,7 @@ mission "Every Chimney You Can Find"
                 `You can see it go in, a piece at a time.`
                 `"I said I'd only want five minutes," says Enoch Pardoe.`
                 `"You can have them."`
-                `He sits down on a fish box, and puts his face in those hands, and he cries like a child that's got lost in a crowd. Nobody goes near him. Then Wick does. He doesn't say anything. He sits down by him, and starts peeling an orange.`
+                `He sits on a fish box and buries his face in his hands, sobbing. The others give him room. Wick alone sits beside him and begins peeling an orange without a word.`
                 `"There's three hundred of us still on those ships that don't know," says Pardoe, when he can. "Somebody had better tell them loud."`
                 `"I'll go back," says Wick. He's gone white, but he goes on peeling. "I'm no use at scarphs. But somebody ought to be there when they hear it. Captain Vane told me *courage*, once. Whoever he is. He'd no call to be nice to me."`
         log "Showed the rubbing from Blackwater to the pirates at Gallows Key. Enoch Pardoe found his father's. I told him who I was. He'd wanted five minutes with me, and he spent them crying. The Black Fleet's own crews are beginning to understand whose flag they've been flying, but most are still at sea under Lisle, and don't know."
@@ -99,8 +99,8 @@ mission "Every Chimney You Can Find"
         log "People" "Wick" "Has gone back aboard the King's Ruin, on purpose, by himself."
     on visit
         conversation
-            `Clonk, goes the school bell at Freehaven, as you come up the hill. Clonk.`
-            `Tabitha Orme has them all in the schoolyard. She has heard the news already; old women do. She lets you say it anyway. You tell them that there will probably be a fight. You tell them that they might light their fires and lose everything again by the end of the week. It is not much of a speech.`
+            `With the captains pledged to help, you sail to Freehaven to ask the displaced families whether they are willing to return. As you climb the hill, the school bell sounds: clonk, clonk.`
+            `Tabitha Orme has them all in the schoolyard. She has heard the news already; old women do. She lets you say it anyway. You warn them that there will probably be a fight, and that they might light their fires only to lose everything again by the end of the week. It is not much of a speech.`
             `When you have finished there is a long silence. Then a boy of about ten puts up his hand.`
             `"Is there really a beach?" he says. "Gran says there's a beach."`
             choice
@@ -115,7 +115,7 @@ mission "Every Chimney You Can Find"
                 `At the back a young woman of seventeen or so claps both hands over her mouth.`
                 goto end
             label end
-                `Tabitha Orme unhooks the bunch of keys from her belt, and holds it up, and shakes it.`
+                `Tabitha Orme unhooks the bunch of keys from her belt and holds them up, giving them a shake.`
     on complete
         conversation
             `They do not vote on it. They just start to pack. Somebody has brought a stepladder to the school porch, and four men are trying to get an anvil out of a bell.`

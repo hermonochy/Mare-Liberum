@@ -12,8 +12,8 @@ mission "About Three Weeks Without Pay"
         has "Pistols for Mr Thrale: done"
     on offer
         conversation
-            `There's a bill nailed up on the Havana quay. *PIRACY*, it says. *The sloop THIN LUCK, for the robbery of four fishing boats on the Port Royal road. Twenty gold a head at any harbour office.* Under it somebody has added in pencil: *they took my dinner.*`
-            `"I'm going that way," says a voice. Ward is behind you. He's reading the bill with his hands behind his back, and there's nothing the matter with his jaw. "I'd be glad of the company. It'll be the first time that anybody's been robbed of a dinner by somebody who needed it less."`
+            `A wanted notice is nailed to a post on the Havana quay. *PIRACY*, it says. *The sloop THIN LUCK, for the robbery of four fishing boats on the Port Royal road. Twenty gold a head at any harbour office.* Under it somebody has added in pencil: *they took my dinner.*`
+            `"I'm going that way," says a voice. Ward stands behind you, reading the notice with his hands clasped behind his back. His jaw appears to be in excellent health. "I'd be glad of the company. It'll be the first time that anybody's been robbed of a dinner by somebody who needed it less."`
             goto questions
             label questions
                 choice
@@ -29,8 +29,8 @@ mission "About Three Weeks Without Pay"
     on victory
         conversation
             `The *Thin Luck* has got eleven men, two onions, and a black flag that was somebody's Sunday coat. The pistols won't fire. Half of them are holding boathooks. They put up their hands before they are asked, except for one.`
-            `He's a boy of about seventeen, as thin as a rope's end. He's sitting on a powder keg on the foredeck with a lit match in his hand. "I'll do it!" he says. His voice goes up in the middle. "I'll blow the lot of us! I will!"`
-            `Nobody moves. Then Ward steps across from the Nancy's rail, without hurrying at all. He walks up the deck. He sits down on the keg beside him.`
+            `A boy of about seventeen, thin as a rope's end, sits on a powder keg on the foredeck, holding a lit match. "I'll do it!" he says. His voice goes up in the middle. "I'll blow the lot of us! I will!"`
+            `Nobody moves until Ward steps across from the Nancy. He walks unhurriedly along the deck and sits beside the boy on the keg.`
             `"What's your name?" says Ward.`
             `"Wick," says the boy.`
             `"Why's that?"`
@@ -40,21 +40,21 @@ mission "About Three Weeks Without Pay"
             `"It's empty, too," says Ward gently. "I watched it roll." He holds out his hand, palm up, and waits. After a while the boy puts the match in it.`
     on visit
         conversation
-            `They were hands on a sugar ship. It comes out bit by bit, over all the biscuit that you've got. The owners went broke, and the ship was sold from under them at Port Azure, and nobody paid them off.`
+            `Over the last of your ship's biscuit, the men gradually tell their story. They had served aboard a sugar ship until its owners went bankrupt. The vessel was sold at Port Azure without anyone paying the crew.`
             `"We were going to give it *back*," says one of them.`
             `"Do you know the difference between a sailor and a pirate?" Ward says to you that evening. He's looking at the wake, not at you. "I had a long time to work it out, once. It's about three weeks without pay."`
-            `At Port Royal, Josiah Briggs has his ledger open and his smallest pen ready. "Eleven," he says. "At twenty gold a head. That's, ah." He looks at the eleven of them, lined up on his clean floor. The law's quite clear about pirates, and so is the thing with the beam and the trapdoor at the end of the mole. "How shall I put them down, Captain?"`
+            `At Port Royal, Josiah Briggs has his ledger open and his smallest pen ready. "Eleven," he says. "At twenty gold a head. That's, ah." He looks at the eleven of them, lined up on his clean floor. The law is quite clear about piracy. So is the gallows at the end of the mole. "How shall I put them down, Captain?"`
             `Ward is studying the tide table on the wall. He doesn't say a word.`
             choice
                 `"Shipwrecked sailors, Mr Briggs. Eleven of them."`
                     `Briggs looks at the flag that's been cut out of a coat. "And this?" he says.`
                     `"Laundry."`
-                    `He dips his pen, and he writes *laundry*. He has lovely writing. It might be the first untrue thing that he's ever put in that book, and you watch him blot it, and square it up, and take a lozenge for his nerves.`
-                    `That night there's a bottle on your cabin table with no note. It's good brandy. It's about the age of Captain Ward.`
+                    `He dips his pen and writes *laundry* in his beautiful handwriting. Judging by the care with which he blots the entry and straightens the book, it may be the first lie he has ever committed to paper. He takes a lozenge for his nerves.`
+                    `That night there's a bottle on your cabin table with no note. It is excellent brandy, roughly the age of Captain Ward.`
                     set spared_wick true
                 `"Pirates. That's what the bill says."`
                     `Briggs writes it down eleven times. He counts out the money. Wick looks back over his shoulder at you, once, on the way to the cells.`
-                    `Two days later the cells are empty. "Somebody paid their fines," says Briggs. "The lot. In silver. He wouldn't give a name." You think no more about it, until you see Ward on the quay in the wind, holding his coat shut with one hand. It used to have silver buttons.`
+                    `Two days later the cells are empty. "Somebody paid their fines," says Briggs. "The lot. In silver. He wouldn't give a name." You think no more of it until you see Ward on the windy quay, holding his coat shut with one hand. It used to have silver buttons.`
                     set spared_wick false
                     give_gold 220
     on complete

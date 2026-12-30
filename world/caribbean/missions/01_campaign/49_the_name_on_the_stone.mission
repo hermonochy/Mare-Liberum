@@ -10,7 +10,7 @@ mission "The Name on the Stone"
     on offer
         conversation
             `Silas Vane has got a nose like a boiled plum, and he looks ten years younger.`
-            `"It isn't far, now," he says. "Puerto Cielo. I've not been back. I send money for flowers, and I don't put a name on it." He is looking at the hills. "I can't ask men to swear I'm Silas Vane, if there's a stone in a churchyard says that Silas Vane is dead. And it's not right. He's had my name long enough."`
+            `"It isn't far now," he says, looking towards the hills. "Puerto Cielo. I've not been back. I send money for flowers, but I don't put a name on it. I can't ask men to swear I'm Silas Vane if there's a stone in a churchyard saying Silas Vane is dead. And it's not right. He's had my name long enough."`
             choice
                 `"Then we'll go and put it straight."`
                     accept
@@ -20,8 +20,8 @@ mission "The Name on the Stone"
         log "Taking Silas Vane to Puerto Cielo to put the right name on a grave."
     on visit
         conversation
-            `The grave is on the hill, under a low tree, away from all the marble. It has a small plain stone with two letters on it. S.V. Somebody has weeded it this week.`
-            `She is sitting on the wall with a basket, a woman of thirty or so. She watches the old man come up the path, stopping for breath, with a mason's chisel in his hand. She does not seem surprised.`
+            `The grave lies beneath a low tree on the hillside, away from the marble monuments. Its plain little stone bears two letters: S.V. Somebody has weeded around it this week.`
+            `A woman of about thirty sits on the wall with a basket. She watches Vane climb the path, pausing for breath, a mason's chisel in his hand. She seems to have been expecting him.`
             `"Are you the one who pays for the flowers?" she asks.`
             `Vane takes off his hat. You remember him with it in his hands at another gate, on another hill. *You'll want his name put right on the stone, señora. People get it wrong, and then it's years.*`
             `"Luz Lucena," she says. "I was eight. I held the lamp. My mother nursed him. He had nice manners, he kept on asking whether he was in the way." She gets down off the wall. "She told me that somebody would come one day and put the right name on it. I said, how shall I know him? And she said, he'll be the one who paid for the wrong one."`
@@ -29,14 +29,14 @@ mission "The Name on the Stone"
                 `Hold the stone steady while he works.`
                     goto stone
             label stone
-                `He does it himself. It takes most of the afternoon. His hands are not what they were, but the letters come out deep and square. You have seen that lettering before. LIEUT. ELIAS WARD. And underneath, smaller, after he has thought about it for a while: WOULD NOT.`
+                `Vane does the work himself, taking most of the afternoon. Despite his ageing hands, the letters emerge deep and square. You recognise the lettering from the cistern. LIEUT. ELIAS WARD. After some thought he adds two smaller words beneath: WOULD NOT.`
                 `"Would not what?" asks Luz.`
                 `"That was all he said," says Vane. "When they gave him the order. He was a very polite young man."`
     on complete
         conversation
-            `Luz goes into the house and comes back with a prayer book. She opens it and takes out a folded paper, soft as cloth, with a brown stain down one side.`
+            `Luz returns from the house with a prayer book. Between its pages is a folded sheet of paper, soft as cloth, with a brown stain down one side.`
             `"This was in his coat. He made my mother swear not to give it to anyone in uniform, or anyone who asked for it. You didn't ask."`
-            `It is an order. It is quite short. "To Lieut. Ward, second division. You will open fire upon the town at ten minutes past four, upon my signal, the flag notwithstanding." Below it is a signature that you have last seen on a visiting card. Lucian Ashcombe.`
+            `The paper contains a short order. "To Lieut. Ward, second division. You will open fire upon the town at ten minutes past four, upon my signal, the flag notwithstanding." Beneath it is the signature you recognise from the visiting card: Lucian Ashcombe.`
             `*The flag notwithstanding.*`
             `Vane reads it, and holds it out to you, because his hand has begun to shake. "Ten years," he says. "I've been sending money for flowers for ten years. She'd have given it to me the first time I came, if I'd had the courage to come."`
             grant_item "Lieutenant Ward's Order" "The written order to fire on Blackwater Haven under a flag of truce, signed by Lucian Ashcombe."

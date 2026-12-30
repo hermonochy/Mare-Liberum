@@ -9,11 +9,11 @@ mission "Two Seals"
         has "The Last Performance of Captain Vane: done"
     on offer
         conversation
-            `Three days later a hired fishing boat puts in, and a very old man in a very large hat is handed out of it, green to the ears.`
+            `With the Black Fleet defeated, you remain at Hollow Harbour to await the Commissioner. His inspection will determine whether the Company can claim the supposedly abandoned settlements. Three days later a hired fishing boat puts in, and a very old man in a very large hat is helped ashore, green to the ears.`
             `"I chose this one by sticking a pin in the list," says Commissioner Penhallow. He looks round at the chimneys and the washing, at two hundred people pretending not to stare at him. He sniffs. "Is that stew?"`
-            `He sits down at Tabitha Orme's table. He asks her where she was born, and she tells him: upstairs. He asks to see the hearth, and puts his own hand on the stones. He has two helpings. Then he takes a pencil out of his hat, unfolds the list, and draws a line through Hollow Harbour.`
-            `You find that you have stopped breathing.`
-            `"There," he says. "No ring." And he turns over the page, because he reads everything twice, and his face falls. "Oh dear," says the Commissioner. "Oh, my dear Mrs Orme. It says here that you're dead."`
+            `Tabitha Orme invites him to her table. Asked where she was born, she points upstairs. He examines the hearth, laying his hand on the stones, and has two helpings of stew. Finally, he takes a pencil from his hat and crosses Hollow Harbour off the list.`
+            `For a moment, it seems that the battle has settled everything.`
+            `"There," he says. "No ring." As usual, he checks the other page before putting the list away. His face falls. "Oh dear," says the Commissioner. "Oh, my dear Mrs Orme. It says here that you're dead."`
             choice
                 `"She's standing right there!"`
                     goto dead
@@ -45,7 +45,7 @@ mission "Two Seals"
             label awake
     on visit
         conversation
-            `The great hall of the Residency is full to the doors. There are free captains along one wall, and the Watch along the other, and neither has been searched, because each has offered to search the other. The Commissioner sits up at a high desk with a cushion behind him and a bucket beside him, from habit.`
+            `In Havana, you join the witnesses summoned to the hearing at the Residency. The great hall is full to the doors. There are free captains along one wall, and the Watch along the other, and neither has been searched, because each has offered to search the other. The Commissioner sits up at a high desk with a cushion behind him and a bucket beside him, from habit.`
             `Ashcombe is alone at his table. He gets up when you come in.`
             `It takes all morning. Nell shows them the watermark. Isabel shows them the plate. Toby Briggs, scrubbed pink, reads from his copybook in a small clear voice, while his father sits behind him and does not hide his face. Don Rafael gives the count of the barrels. Mr Dobbin puts in both sets of books, and asks if somebody would sign for them. Leonor Vidal recites the signal that she hadn't been able to read.`
             `Cobb brings the rubbing. Silas Vane says his own name, for the record, and lays an order on the desk with a brown stain down one side. Ezekiel Gowan swears that this is the man who robbed him, and wants to know if he can have that in writing, for the wall.`
@@ -55,13 +55,13 @@ mission "Two Seals"
                 has "briggs_double_agent"
             goto notebook
             label confessed
-                `Josiah Briggs gets up without being called. He goes grey, and he takes hold of the rail, and he says all of it again, in front of people. He tells them that he spelled a word wrong. When he has finished he looks round for his son, and Toby has moved up to make room for him.`
+                `Josiah Briggs gets up without being called. Pale and gripping the rail, he repeats his confession before the assembled crowd. He tells them that he spelled a word wrong. When he has finished he looks round for his son, and Toby has moved up to make room for him.`
                 goto notebook
             label misled
                 `Josiah Briggs puts in nineteen sailing notices, all of them false, and all in the most beautiful handwriting. He reads out every one. He's so proud of them that nobody has the heart to stop him.`
                 goto notebook
             label notebook
-            `Then a small, straight woman gets up near the front. Nobody knows who she is. She opens a notebook that has been under water, and puts on her spectacles.`
+            `A small woman with remarkably straight posture rises near the front. Few in the hall recognise her. She puts on her spectacles and opens a water-damaged notebook.`
             `"*Black above*," reads Doña Rosario Arana. "*Blue beneath. Very large.*" She gives the day, and the hour. She closes it again, and keeps both her hands on top of it. "My son was a careful boy," she says. "If he wrote down that he saw it, then he saw it." She doesn't look at Ashcombe. He is looking at her. You don't think that he hears anything else for some time.`
             `Last comes Barnaby Thrale, with his throat bandaged. He can only whisper. The whole hall has to lean forward to catch it, four hundred people holding their breath, and he tells them everything. "It was," he said later, "the best house I ever held."`
             `When it is over the Commissioner takes off his spectacles. "I have never in my life heard anything so terrible," he says. "Mr Ashcombe, you will answer for Blackwater in London. But it does not touch the Return." He looks a hundred years old.`
@@ -98,13 +98,13 @@ mission "Two Seals"
             label brigid
                 `He looks down. He runs his pencil along the lines, moving his lips. "Ashen Bay. Blackwater Haven. Forgotten Grace. Fort Resolute. Golden Promise. Hollow Harbour. Last Lantern. Mercy's End. Port Folly." The pencil stops.`
                 `It is so quiet that you can hear the flag outside.`
-                `"Saint Brigid," reads the Commissioner. "Vacant. *Certified by inspection.* All souls departed." He puts down the paper. He picks up his own notebook, and turns back to a page with crumbs on it. When he looks up again he is not vague at all, and he doesn't seem ill, and he is absolutely furious. "Mr Ashcombe," he says. "I had a *fish pie* at Saint Brigid."`
+                `"Saint Brigid," reads the Commissioner. "Vacant. *Certified by inspection.* All souls departed." He sets the paper aside and turns to a crumb-covered page in his own notebook. When he looks up, his vagueness has vanished. He is absolutely furious. "Mr Ashcombe," he says. "I had a *fish pie* at Saint Brigid."`
     on complete
         conversation
-            `Ashcombe does not say anything. He has sat down.`
-            `You can see him work it out. They had written up the list in advance, because they always did. Saint Brigid was to be the last of them. And then you had turned up in the middle of the night, and it hadn't burned; it had signed instead, and that did just as well. Nobody had thought to look at a list which was already in a cupboard.`
+            `Ashcombe sinks into his chair without a word.`
+            `You can see him work it out. The Company had prepared the list in advance, as it always did. Saint Brigid was to be the final harbour destroyed. Your intervention saved it from burning, but its inhabitants signed for Company protection instead. Either outcome suited Ashcombe. Nobody thought to correct the document already filed away.`
             `"Sixty-one hearths!" the Commissioner is saying. "Sixty-one! I counted them! And here's an inspector who swears that he's walked through the place and found it empty!" He has got hold of the certificate, and he's shaking it. It's still damp. "He never got out of the *boat!* There's no inspection. There never was. If it's false for one of them, then it's false for them all." He takes hold of the Return of Vacant Harbours by its two seals, the blue and the red, and tears it across.`
-            `The noise breaks over you like a sea. Somebody is ringing something. Isabel is hitting Nell on the back with both fists. In the middle of it Lucian Ashcombe gets up, with some trouble, and comes over to you on his cane, between two men of the Watch.`
+            `Cheers erupt throughout the hall. Somewhere a bell begins to ring. Isabel is hitting Nell on the back with both fists. In the middle of it Lucian Ashcombe gets up, with some trouble, and comes over to you on his cane, between two men of the Watch.`
             `"It was you," he says. "It was just some captain. We picked you because you wouldn't read it. That was before I knew you." He doesn't seem angry. He seems nearly glad. "I shall sleep tonight, I think. It'll be the first time in ten years. I do hope you'll look after the lamps."`
             give_gold 1200
         log "I carried the paper. Out of the whole Caribbean they gave it to me, because I didn't look like anybody. The Return listed twelve dead harbours, and the twelfth was Saint Brigid, which they meant to burn and never did, because we stopped them. The Commissioner had eaten a fish pie there. He tore the Return in half. The Closing is finished."

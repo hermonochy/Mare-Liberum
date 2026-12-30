@@ -25,15 +25,15 @@ mission "Leave to Float"
         log "Marda Quill has written to me from Wreckers' Moon. She wants me to see what became of the Protection."
     on visit
         conversation
-            `There's a new pier at Wreckers' Moon. There are new houses, with paint on them. The lamp's lit, though it's the middle of the day. Everything that they were promised is there, and nobody's on the beach.`
-            `There's a board. *NO KEEL TO BE AFLOAT WITHOUT A NUMBER*, it says. *THREE SHILLINGS. By order.* It used to be two. The other one's for looking into the complaint.`
-            `Sergeant Oates is sitting on the end of the pier with his nose streaming. He's got a child's raft across his knees. It's two planks and a shirt. There's a brass tag nailed to it. "I had to put a number on it," he says. "He cried. Then I did." He shows it to you as if you might be able to take it back. "I've read the order right through, twice. It says *afloat*."`
+            `Wreckers' Moon has a new pier, freshly painted houses and a lighthouse burning even at midday. Everything the Company promised is there, yet the beach is deserted.`
+            `A notice reads: *NO KEEL TO BE AFLOAT WITHOUT A NUMBER*. *THREE SHILLINGS. By order.* It used to be two. The other one's for looking into the complaint.`
+            `Sergeant Oates is sitting on the end of the pier with his nose streaming. Across his knees lies a child's raft made from two planks and a shirt, with a brass tag nailed to it. "I had to put a number on it," he says. "He cried. Then I did." He shows it to you as if you might be able to take it back. "I've read the order right through, twice. It says *afloat*."`
             `Then somebody drops a fish head on his hat, and you look up.`
             `The trees are full of boats.`
-            `There are nineteen of them. They're slung up between the palms on Marda's best tackle, stem to stern, right along the beach. There's washing hung out on the oars. There's a family having its dinner. An old man in the nearest one is fishing off the side, with a very long line. "*That* isn't afloat!" Marda Quill bawls down at you. She's in the biggest, forty feet up, with her boots on the rail. "It says *AFLOAT!* You ask him! He's *read* it!"`
-            `And from one end of the beach to the other, up in the leaves, all of Wreckers' Moon begins to sing. It's a song about the Company, and a pig.`
+            `Nineteen boats hang between the palms on Marda's best tackle, stem to stern along the beach. Washing dries on the oars, and one family is eating dinner aboard. An old man in the nearest one is fishing off the side, with a very long line. "*That* isn't afloat!" Marda Quill bawls down at you. She's in the biggest, forty feet up, with her boots on the rail. "It says *AFLOAT!* You ask him! He's *read* it!"`
+            `From one end of the beach to the other, the inhabitants of Wreckers' Moon begin singing among the leaves. It's a song about the Company, and a pig.`
             `You laugh until your ribs hurt. So does Sergeant Oates. You're both still at it when the launch comes in.`
-            `It's the clerk, the nice boy with the inkwell. He has got twenty soldiers behind him whom nobody here has met, and they've brought saws.`
+            `The young clerk with the inkwell steps ashore, followed by twenty unfamiliar soldiers carrying saws.`
             choice
                 `"On whose order?"`
                     `He won't look at you. He holds out the paper. There's a line written at the bottom, in a neat sloping hand. *I have looked into it. I'm so sorry. I am afraid it will have to be done. L.A.*`
@@ -44,14 +44,14 @@ mission "Leave to Float"
     on complete
         conversation
             `"Marda Quill," reads the clerk. His voice wobbles. "To be taken into custody. As an example."`
-            `She's come down by herself. She's standing there with sawdust in her hair and her hands held out in front of her. Sergeant Oates puts the irons on. He does it as if she were made of glass. Then he turns round, and marches her straight up to you, and comes to attention.`
+            `Marda has climbed down of her own accord. She stands with sawdust in her hair and her hands held out. Sergeant Oates puts the irons on. He does it as if she were made of glass. Then he turns round, and marches her straight up to you, and comes to attention.`
             `"Prisoner and escort, for the senior officer present," says Crispin Oates. "You've got a commission, sir. You outrank me. You outrank *him*." He sneezes. He's looking a foot above your head. "Will you take charge of the prisoner? Only I've got this cold, and I can't see a blind thing. She might go *anywhere*."`
             choice
                 `Sign for her.`
                     `You sign for her. It's the best use that anybody's ever made of that commission.`
                 `"You'll get into trouble for this, Sergeant."`
                     `"I expect that I'll get sent somewhere damp," says Oates. You sign for her.`
-            `She doesn't speak until she's in your cabin, with the door shut. She's got a brass tag in her hand. It has a *31* on it. She's turning it over.`
+            `She doesn't speak until she's in your cabin, with the door shut. She turns a brass tag over in her hand. It bears the number *31*.`
             branch pledged
                 expression flag('spoke_for_protection')
             `"You said that it wasn't for you to say," says Marda. She isn't angry. You wish that she were. "Well, it isn't for me to say either, now."`

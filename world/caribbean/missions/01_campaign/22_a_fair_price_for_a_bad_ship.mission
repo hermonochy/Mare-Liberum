@@ -9,10 +9,10 @@ mission "A Fair Price for a Bad Ship"
         has "Absent Friends: done"
     on offer
         conversation
-            `Josiah Briggs has squared up his ledgers twice since you came in, and he hasn't offered you a lozenge.`
-            `"This is Mr Pell," he says. "He's, ah. He's here about your ship."`
+            `Josiah Briggs has straightened his ledgers twice since you came in. He hasn't even offered you a lozenge.`
+            `"This is Mr Pell," he says. "He's, ah, here about your ship."`
             `You have heard that name before. A man in irons was shouting it on the quay at Port Azure. *You just ask them for Mr Pell!*`
-            `Mr Pell is a mild man in a good grey coat. You have an idea that you've seen the coat before, somewhere, standing next to a carriage. He has the auction papers for the Wayward Gull open in front of him. "You paid two hundred and ten for her, I see. I should like to offer you two thousand."`
+            `Mr Pell is a mild-looking man in a fine grey coat. Something about him reminds you of a man standing beside a carriage. He has the auction papers for the Wayward Gull open in front of him. "You paid two hundred and ten for her, I see. I should like to offer you two thousand."`
             choice
                 `"Two thousand *what?*"`
                     goto gold
@@ -22,7 +22,7 @@ mission "A Fair Price for a Bad Ship"
                     goto gold
             label gold
                 `"Gold, Captain. Today, if convenient. I act for a gentleman who has a sentimental attachment." He says "sentimental" as if he had looked it up that morning.`
-                `The Company gave you two thousand for winning a war. You think about the Gull. You think about the pump, which sings. You think about the mainsail, which is mostly other sails. Briggs is lining up a pen that is already straight.`
+                `The Company paid you two thousand for winning a war. The Gull, with her singing pump and a mainsail patched with pieces of other sails, hardly seems worth the same sum. Briggs is lining up a pen that is already straight.`
                 goto ask
             label ask
                 choice
@@ -43,26 +43,26 @@ mission "A Fair Price for a Bad Ship"
                 `"I don't believe that I do," says Mr Pell. He doesn't blink. "Is he well?" It's the sort of thing that one says about a stranger's aunt.`
                 goto ask
             label briggs
-                `Briggs opens his mouth, takes a lozenge, and appears to be grateful for the time it needs. "The papers are in order," he says at last, to the desk.`
+                `Briggs buys himself a little time with a lozenge. "The papers are in order," he says at last, addressing the desk.`
                 goto ask
             label refuse
-                `Mr Pell does not argue. "That's a pity," he says, and squares the papers, and stands. "The offer will stand until it doesn't."`
+                `"That's a pity," says Mr Pell. He gathers his papers and rises without argument. "The offer will stand until it doesn't."`
                 goto night
             label sleep
                 `"Of course." Mr Pell squares the papers and stands. "Do be sure to sleep somewhere comfortable. Not aboard, I should think. She must be damp."`
                 goto night
             label night
                 `You sleep aboard. At four in the morning you wake to the sound of a crowbar.`
-                `There are three of them in the hold, with a dark lantern and sacking round their boots. Your cook gets to them first, with a pan. By the time you have your trousers on they are over the side and rowing. They have taken nothing. They have pulled up eleven feet of ceiling plank, and stacked it neatly against the bulkhead.`
+                `Three men are in the hold with a shuttered lantern and sacking wrapped around their boots. Your cook reaches them first, armed with a pan. By the time you have your trousers on, the intruders are rowing away. Nothing is missing, but eleven feet of ceiling planking have been prised up and stacked neatly against the bulkhead.`
                 `They were not stealing the ship. They were looking inside her.`
                 goto advice
             label advice
                 branch ward_said
                     has "ward_gave_advice"
-                `Hobb comes aboard in the morning to see to the planks, and he is thoughtful. "Mara Bell, over in Tortuga," he says. "She'd never call this ship the Gull. It was always 'Crowe's boat'. If you want to know what your last captain left behind, I'd ask the woman who sold her the string."`
+                `Hobb examines the damaged planking the following morning. "Mara Bell, over in Tortuga," he suggests. "She'd never call this ship the Gull. It was always ‘Crowe's boat'. If you want to know what your last captain left behind, I'd ask the woman who sold her the string."`
                 goto go
                 label ward_said
-                    `You remember what Ward told you, holding on to your hand. If somebody makes you an offer that's too good, go to Mara Bell before you go to anyone in an office.`
+                    `You remember Ward taking your hand as he gave you his advice: if somebody makes you an offer that's too good, go to Mara Bell before you go to anyone in an office.`
                 label go
                 choice
                     `Sail for Tortuga.`
@@ -75,12 +75,12 @@ mission "A Fair Price for a Bad Ship"
     on visit
         conversation
             `Everything in Mara Bell's chandlery has a price written on it, including the stool. She lets you sit down on it anyway. She listens to the whole story while she measures out a length of rope. When you get to the two thousand she stops measuring.`
-            `"Isabel Crowe," she says. "That's who had her before you. Surveyor. She drew charts for the Company once, and then she stopped, all at once, and nobody could get her to say why. Used to come in here every quarter-day and buy stores. Paid in full. Never chatted. I liked her enormously."`
+            `"Isabel Crowe," she says. "That's who had her before you. A surveyor. She used to draw charts for the Company, then stopped quite suddenly. Nobody could get her to say why. She came in every quarter-day for stores, paid in full and never chatted. I liked her enormously."`
             `"What happened to her?"`
             `"She sailed out in another boat with one sail and a compass, in November, and she told me she'd be a fortnight." Mara cuts the rope. "She left the Gull behind on purpose. I thought that was odd. She'd have left her own leg behind first."`
     on complete
         conversation
-            `Mara goes to a shelf and takes down a ledger as thick as a doorstep. "Now, I don't gossip," she says, and opens it flat on the counter, turned to face you. "But I can't stop a customer from looking at my counter."`
+            `Mara takes a ledger as thick as a doorstep from the shelf. "Now, I don't gossip," she says, opening it on the counter so that you can read it. "But I can't stop a customer from looking at my counter."`
             `She gives you sixty gold for the passage as well. When you ask what for, she says, "Rope," and will not discuss it.`
         log "The Gull's last captain was Isabel Crowe, a surveyor who used to draw charts for the Meridian Company and then stopped. She left Port Royal in November in a small boat, said she would be a fortnight, and has not been seen since. She left the Gull behind on purpose."
         log "People" "Isabel Crowe" "A surveyor. Once drew charts for the Meridian Company. Owned the Wayward Gull before I did, left her in Port Royal in November, and vanished."

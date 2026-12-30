@@ -9,14 +9,14 @@ mission "The Bell Without a Tongue"
         has "Not There at Sunset: done"
     on offer
         conversation
-            `You climb the tower. The bell is still there, a big green bronze thing with HOLLOW HARBOUR 1671 cast round the lip. It must be worth more than your ship. You reach up inside it, where the clapper ought to be, and find an iron hook, and nothing on it.`
+            `You climb the tower. The great bronze bell still hangs there, green with age, with HOLLOW HARBOUR 1671 cast around its lip. It must be worth more than your ship. Reaching inside, you find only the empty iron hook from which the clapper once hung.`
             `The hook has been oiled.`
             choice
                 `"Thieves would have taken the bell."`
                     `"And left the clapper," says your bosun. "It's only iron. Who'd want one without the other?"`
                 `"Somebody took the voice and left the body."`
                     `"I do wish you wouldn't say things like that in here, Captain," says your bosun.`
-            `One of your hands was raised on Bellweather Cay. The observatory keeper there, he says, is mad about bells. Writes down every one he hears. Can tell you what ship is coming in before she's over the horizon, by the watch bell. If there's a tongue wagging somewhere that belongs to this one, old Orlan will have noticed.`
+            `One of your hands was raised on Bellweather Cay. He says the observatory keeper there is mad about bells. He records every one he hears and can recognise an approaching ship by its watch bell before he sees her. If there's a tongue wagging somewhere that belongs to this one, old Orlan will have noticed.`
             choice
                 `Sail for Bellweather Cay.`
                     accept
@@ -27,7 +27,7 @@ mission "The Bell Without a Tongue"
     on waypoint_1
         conversation
             `There is a blue flag over the observatory at Bellweather Cay these days, and a soldier sitting under it with wool in his ears. The Company has asked the keeper to stop writing down its ships. He has told them that he only writes down their bells.`
-            `Keeper Orlan is seventy, thin as a heron, and is lying flat on his back on the observatory floor with his eyes shut.`
+            `Keeper Orlan, seventy years old and thin as a heron, lies flat on the observatory floor with his eyes shut.`
             `"Merchantman," he says. "League-built. Her bell's cracked. Don't speak for a moment." You wait. "There. Now you may."`
             `You explain. He gets up at once and pulls down a notebook, one of about a hundred. "Hollow Harbour. E flat, a little under. A lovely thing, I heard it in 'ninety-eight. The clapper was too heavy for it. The founder was a pessimist." He turns pages. "Now, if one were to take that clapper and hang it in some other bell, some little bell, it would sound absurd. It would sound like a man shouting in a cupboard."`
             `He stops turning.`
@@ -43,10 +43,10 @@ mission "The Bell Without a Tongue"
     on visit
         conversation
             `You can hear it from the anchorage. Clonk. Clonk. Clonk. It is quite the ugliest bell in the Caribbean.`
-            `Freehaven is a scatter of clean houses on a hill, with gardens. You walk up to the school just as the children are coming out, thirty or so, shouting. They are wearing good stout shoes. They see you and stop, all at once.`
+            `Freehaven is a scatter of clean houses on a hill, with gardens. You reach the school as thirty or so children spill out, shouting, all wearing good stout shoes. They fall silent when they see you.`
             `You look up at the bell. Its clapper is as thick as your arm, hung on a chain in place of a hook. There are letters cast into it. You do not have to get very close to read them.`
             `HOLLOW HARBOUR 1671.`
-            `When you turn round there are people standing in the road. They are not threatening. There are just a great many of them, with hoes, and aprons, and flour on their hands, and nobody is saying anything. An old woman comes through the middle of them. She has a back like a mast and a bunch of keys on her belt that must weigh four pounds.`
+            `When you turn, the road is crowded with silent villagers. Some carry hoes; others are still wearing aprons or have flour on their hands. Nobody threatens you. An old woman comes through the middle of them. She has a back like a mast and a bunch of keys on her belt that must weigh four pounds.`
             `She looks you over. She looks at your bosun, who has gone the colour of tallow. "They're not ghosts, young man," she tells him. "You can stop doing that with your fingers."`
     on complete
         conversation

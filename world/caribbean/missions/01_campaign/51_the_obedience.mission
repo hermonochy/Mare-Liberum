@@ -13,7 +13,7 @@ mission "The Obedience"
         has "The Director Explains: done"
     on offer
         conversation
-            `Your safe conduct is good until you clear the harbour mouth. You notice that nobody in the Watch has thought to write down which way the Obedience went, until an old sergeant, stooping to tie his boot, remarks to the cobbles that south by west is a fine heading at this time of year.`
+            `Your safe conduct expires as soon as you clear the harbour mouth. Nobody in the Watch seems to have recorded which way the Obedience went. An old sergeant stoops to tie his boot and remarks to the cobbles that south by west is a fine heading at this time of year.`
             choice
                 `Go after him.`
                     accept
@@ -25,19 +25,19 @@ mission "The Obedience"
     on visit
         conversation
             `The Obedience struck her colours before you had finished asking. Her master met you at the rail with the keys already in his hand. "Never saw you," he said. "Take him. He's been inspecting us."`
-            `Don Rafael has lost his sword, his coat, and one of his front teeth. He is standing on your deck in his shirt, with a straight back, writing something on the inside of a biscuit wrapper.`
+            `Don Rafael has lost his sword, his coat and one of his front teeth. Standing stiffly on your deck in his shirtsleeves, he writes on the inside of a biscuit wrapper.`
             `"I went to his office," he says. "I put my resignation on the desk. I told him what I had seen, in order, with dates. He listened to all of it. Then he said, 'Thank you, Rafael, that's very clear,' and rang the bell." He folds up the wrapper. "I believe I called him a coward. I am told that it echoed. Captain Vidal was on the stairs. I don't think that she could hear what it was about. I don't know what they will have told her."`
             choice
                 `"There's somebody you ought to meet."`
                     goto meet
             label meet
-                `Vane has come over from the Nancy. The two of them look at each other across six feet of deck: the man who held the spyglass, and the man he watched burn.`
+                `Vane comes aboard from the Nancy. Across six feet of deck stand the man who held the spyglass and the man he watched burn.`
                 `"Ten minutes past four," says Don Rafael eventually. "I wrote it in the log. I wrote, 'a white flag was observed'. In the fair copy that line had been left out. I noticed it was gone. I was thirty-five, and I noticed, and I said nothing." He is standing at attention. "I have wanted to tell somebody that for ten years. I did not expect it to be you."`
                 `Vane thinks about it.`
                 `"You've a tooth missing," he says. "Mara's got oil of cloves. Come and sit down, man, before you fall down."`
     on complete
         conversation
-            `So now you have a chart, a plate, a copybook, an order, a wall, a wrapper, and Don Rafael Ibarra. In the back of Briggs's office you lay it all out on the floor.`
+            `In the back of Briggs's office you assemble your evidence: the chart, the plate, the copybook, the order, the account of the wall and Rafael's biscuit wrapper. You also have Don Rafael himself.`
             `"It's enough," says Isabel. "It's more than enough. All we need now is somebody to show it to."`
             `Briggs coughs. "There was a letter," he says. "From St Anne's Exchange. A Mrs Holt, of the Merchant League. She says to tell you that she has a Crown Commissioner in her spare bedroom, and he's been sick in a vase."`
         log "Took Don Rafael off the transport Obedience. He resigned to Ashcombe's face. He also told Silas Vane that he had seen the white flag at Blackwater, had seen the line about it struck out of the log, and had said nothing for ten years. Vane made him sit down and have his tooth seen to."

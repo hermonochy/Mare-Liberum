@@ -25,7 +25,7 @@ mission "The Robbed Man"
         log "Taking Silas Vane to San Telmo, to see a man called Ezekiel Gowan. He robbed him in 'ninety-four, before there was a town at Blackwater. He says that I've only met the better half of him."
     on depart
         conversation
-            `You've known him for months now, and you find that you don't know anything about him at all. He's sitting on the hatch where he sat when you went after the treasure. "Go on, then," he says. "You won one question off me, for the ham. You may as well have the rest."`
+            `For months you have known him as Ward. Now you have a chance to ask about the man behind that name. He sits on the hatch where he sat during the treasure hunt. "Go on, then," he says. "You won one question off me, for the ham. You may as well have the rest."`
             goto ask
             label ask
                 choice
@@ -46,7 +46,7 @@ mission "The Robbed Man"
                     `"I think that's all I wanted to ask."`
                         goto enough
             label notebook
-                `He doesn't answer. For a time you think that he isn't going to.`
+                `For a while it seems he will not answer.`
                 `"Not all of it," says Silas Vane. "I'd seen that ship, in 'seven. I thought, that boy has looked at her from underneath. I thought that it might be paint." He makes himself look at you. "I ought to have said so. You'd have asked me how I knew. So I wound my watch, and I went up and mended a roof." The water goes by. "That's the one I can't put right."`
                 goto ask
             label enough
@@ -55,22 +55,22 @@ mission "The Robbed Man"
                 `"I was a *pilot*," says Silas Vane. "Before any of it. That was me."`
     on visit
         conversation
-            `There's a tavern on the front at San Telmo. It has a painted sign, ten feet high, with a monster on it, one-eyed and spouting smoke, and a very small fat man on his knees. *THE ROBBED MAN*, it says. *Prop. E. Gowan. HEAR THE TALE. Nightly.*`
-            `It's full. You have to stand. Ezekiel Gowan is seventy, and as round as a cheese, and he's up on a table with a mug in his hand.`
+            `A tavern on the San Telmo waterfront bears a ten-foot painted sign depicting a one-eyed, smoke-spouting monster towering over a small, plump man on his knees. *THE ROBBED MAN*, it reads. *Prop. E. Gowan. HEAR THE TALE. Nightly.*`
+            `The tavern is so full that you have to stand. Ezekiel Gowan, seventy years old and as round as a cheese, stands on a table with a mug in his hand.`
             `"He was *eight foot tall!*" he's bawling. "He came over the side with a knife between his teeth and a candle in his hat! He looked me in the eye, and he *roared*, and every glass on that ship went off like a gun!"`
             `"Eight foot," murmurs Silas Vane. He's found a stool in the corner. "I must have stooped."`
-            `It goes on for an hour. There's a sea serpent in it. By the end of it they're all standing on the benches, and a man goes round with a hat, and you can buy a piece of the actual rope.`
-            `They go home. Gowan's by himself, wiping down the counter. "We're shut," he says cheerfully.`
+            `The performance lasts an hour and somehow involves a sea serpent. By the end, the audience is standing on the benches. A man passes a hat around, and you can even buy a piece of the actual rope.`
+            `Once the customers have gone, Gowan wipes down the counter. "We're shut," he says cheerfully.`
             `"You tell that well," says Vane. "You left somebody out, though. There was a boy."`
             `The cloth stops.`
             `"I don't tell that bit," says Ezekiel Gowan. All the air's gone out of him. "It spoils it."`
             `"Peter Hallam. He was twelve," says Vane. "I'd told them to look sharp with the boats, there was a sail coming. One of them went over. We looked for him until dark." He has his hat in his hands. "I've not left him out. I wanted you to know that. Not once."`
-            `Gowan's looking at him. He's looking at him very hard. "He never shouted," he says, very slowly. "That's what I could never get anybody to take. I tried it that way, at first. They didn't like it. He came aboard, and he wished me good morning. He said that he was sorry about this." His mouth's trembling. "He had the quietest voice that I ever..."`
-            `And then he comes round the end of that counter, seventy years old, as round as a cheese, and he hits Captain Vane on the nose.`
+            `Gowan studies him. "He never shouted," he says slowly. "That's what I could never get anybody to take. I tried it that way, at first. They didn't like it. He came aboard, and he wished me good morning. He said that he was sorry about this." His mouth trembles. "He had the quietest voice that I ever..."`
+            `Seventy years old and as round as a cheese, he marches around the counter and hits Captain Vane on the nose.`
     on complete
         conversation
             `He fetches him a wet cloth afterwards. He gets down the good bottle. "One-and-twenty years I've been waiting to do that," says Gowan, and he bursts into tears. "I've dined out on you! I bought this *place* with you! I had his mother living upstairs until she died, and she never paid a penny, and I couldn't ever tell her why I was so *good* to her!"`
-            `They sit there with it until three in the morning. You go and look at the sea.`
+            `They talk until three in the morning. You leave them to it and go down to the waterfront.`
             `"What did you take off him, in the end?" you ask, when he comes out. His nose is a remarkable size.`
             `"Three hundred and forty in silver, and a clock," says Silas Vane. "He won't have it back. He says I'd ruin him. He *will* swear to me, though, he says, to anyone who asks. He says there isn't another man alive who's been properly robbed by me." He sits down next to you on the step, carefully. "Well. That was the other half. I'd sooner that you'd met him, before you made up your mind."`
             choice
@@ -78,10 +78,10 @@ mission "The Robbed Man"
                     `He looks at you for some time over the wet cloth. "You're a very odd person," says Silas Vane. But he sits up a little straighter.`
                     set vane_forgiven true
                 `"I don't know what to say about Peter Hallam."`
-                    `"No," he says. "I never have, either." You sit there together, not saying it, until the sun comes up. It seems to be the right thing.`
+                    `"No," he says. "I never have, either." You sit together in silence until sunrise.`
                     set vane_forgiven true
                 `"You should have told me about the notebook."`
-                    `"Yes," says Silas Vane. He doesn't say anything else. He doesn't ask you to say anything else. You think that you'll probably get over it. You aren't going to tell him so today.`
+                    `"Yes," says Silas Vane. He offers no excuse and asks for no forgiveness.`
                     set vane_forgiven false
         log "Silas Vane robbed Ezekiel Gowan in 1694. Gowan has been telling the story ever since, with more teeth in it every year. A boy called Peter Hallam was drowned that day, and Gowan always leaves him out. Vane never has. He went there to say so, and got hit on the nose."
         log "He thought that he knew what Tomás had seen in the mist. He didn't tell me, because I would have asked him how he knew."

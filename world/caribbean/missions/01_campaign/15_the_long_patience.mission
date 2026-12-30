@@ -12,8 +12,8 @@ mission "The Long Patience"
         has "The Ghosts of San Aurelio: done"
     on offer
         conversation
-            `A cutter comes in from Havana with orders, while Vidal's still telling the story of the ghost to people who were there.`
-            `She reads them, and she's all business. "*The brig LONG PATIENCE. Carrying powder for Vane, bound south from Port de Lune. To be stopped.*" She taps it. "Signed and sealed. That's more like it. An orange that she runs as soon as she sees us."`
+            `A cutter arrives from Havana with new orders while Vidal is still telling the ghost story to people who were there.`
+            `Her amusement vanishes as she reads the orders. "*The brig LONG PATIENCE. Carrying powder for Vane, bound south from Port de Lune. To be stopped.*" She taps it. "Signed and sealed. That's more like it. An orange that she runs as soon as she sees us."`
             goto questions
             label questions
                 choice
@@ -29,18 +29,18 @@ mission "The Long Patience"
     on depart
         conversation
             `"They always run," says Vidal across the water, as you clear the point. "You'll see. She'll have black paint under her white paint, and she'll run like a hare."`
-            `Arana has his glass up, and is watching some gulls.`
+            `Arana is watching a flock of gulls through his glass.`
     on victory
         conversation
-            `She never did run. She didn't fly any black flag, either. All through it there was the same string of signals at her yardarm. Your bosun had to look it up. *WHAT DO YOU WANT*, it said.`
-            `Now there's soap. It's coming up out of her in cases, and the cases have broken, and the whole sea has started to lather. It's up to the gunports. A bubble the size of a man's head comes drifting along your deck, very slowly, and nobody likes to pop it.`
-            `"Soap," says Leonor Vidal. She has gone through what you've fished out. "Slates. Seed corn. Forty copies of *A First Reader*." She turns over a slate, as if the powder might be on the back. "They'll have landed it already. They'll have met somebody in the night."`
+            `The brig neither tried to escape nor hoisted a black flag. Throughout the engagement she flew the same string of signals at her yardarm. Your bosun had to look up their meaning. *WHAT DO YOU WANT*, it said.`
+            `Broken cases of soap float alongside the brig, their contents churning into foam around her gunports. A bubble the size of a man's head drifts slowly across your deck. Nobody has the heart to pop it.`
+            `"Soap," says Leonor Vidal. Vidal examines the cargo you have recovered. "Slates. Seed corn. Forty copies of *A First Reader*." She turns over a slate, as if the powder might be on the back. "They'll have landed it already. They'll have met somebody in the night."`
             `"Seed corn?" says Tomás Arana.`
             `Nobody answers him. He writes it down.`
     on visit
         conversation
-            `There's an old hulk moored in the harbour at Santa Isabela, with bars on her ports. Nineteen men go down into it. They go quietly. They keep looking back at the person at the end of the line.`
-            `She's a short, wide woman in an apron and spectacles. She was the captain. She talks so slowly that everybody finishes her sentences for her, and they all get them wrong.`
+            `An old prison hulk lies moored in Santa Isabela, iron bars across her ports. Nineteen men descend into her without protest, repeatedly glancing back at the last person in the line.`
+            `Their captain is a short, broad woman wearing an apron and spectacles. She speaks so slowly that people finish her sentences for her, invariably getting them wrong.`
             `"You'll be," she says to you, "the one."`
             `"The one who caught you?" says the commandant.`
             `"The one," says the captain of the *Long Patience*, "who I asked." She looks at you through the spectacles for a good long time. One of the glasses is cracked. "I asked you what you wanted. You never. Said."`
@@ -52,7 +52,7 @@ mission "The Long Patience"
             `"I'm Zillah Crabbe. I'd like you to. Remember it," she says. "I'll remember you. I've a very good memory. It's about. All I've got, now." Then she goes down the ladder after her crew.`
     on complete
         conversation
-            `The commandant counts out your money. He's delighted. He says that it's a great blow against piracy.`
+            `The delighted commandant counts out your reward, congratulating you on a great blow against piracy.`
             `You eat with Vidal and Arana that night, in a good inn, with a view of the hulk. Nobody bets on anything.`
             `"It was *signed*," says Leonor Vidal at last, to her soup.`
             `"Yes," you say. And that's quite true. It was signed.`

@@ -10,11 +10,11 @@ mission "A Boom Made of Pews"
         has "Carry Them Home: done"
     on offer
         conversation
-            `You hold the council in Tabitha Orme's kitchen, because it's got the fire. She's washing up. It's seven years' worth, and she won't be helped.`
+            `Toby's reading of the enemy signals has made it clear that the Black Fleet is coming to Hollow Harbour. You gather the captains in Tabitha Orme's kitchen to work out how to defend the settlement. Tabitha is washing up: seven years' worth, and she won't be helped.`
             `"They've been all the way to the Far Shoals, and they'll be *cross*," says Leonor Vidal. "Call it four days."`
             `"What have we got?" says Silas Vane.`
             `Don Rafael has it written down. "Two hundred and twenty-six persons," he says. "Forty-one of them are under ten years old. Eleven muskets. One cannon, which has a bird in it."`
-            `There's a silence. The very old man at the end of the table, the one who thought of the supper, coughs. "You could have the pews," he says. "Out of the church. You could chain 'em up in a row, across the mouth. They're good oak. They were never *comfortable*."`
+            `In the silence that follows, the elderly man who devised the abandoned supper clears his throat. "You could have the pews," he says. "Out of the church. You could chain 'em up in a row, across the mouth. They're good oak. They were never *comfortable*."`
             choice
                 `"Start with the pews. I'll fetch the rest."`
                     `"Fetch Flint," says Vane. "And fetch her guns. And somebody had better see to that bird."`
@@ -25,7 +25,7 @@ mission "A Boom Made of Pews"
         log "The Black Fleet will be at Hollow Harbour in four days. We've got two hundred villagers, eleven muskets, and a cannon with a bird's nest in it. They're building a boom across the harbour out of the church pews. I'm going to Free Sailors' Haven to fetch everybody else."
     on waypoint_1
         conversation
-            `They've packed already. It's all standing on the beach at Free Sailors' Haven: the powder, and the shot, and nineteen guns off things that Marda Quill has decided don't need them.`
+            `You arrive at Free Sailors' Haven to find Flint's people already packed. Powder, shot and nineteen guns stand on the beach, removed from things Marda Quill has decided don't need them.`
             `"I'd like it minuted," says Captain Dalby, sitting on his sea chest at the front of the queue, "that I'm against this."`
             `There have been two letters. The one from Belle Rive is in verse. It seems that a Monsieur de Brissac, who was thought to be dead, has come home, and read the whole of his ode to the garrison. They held out until the eleventh canto. The other one's from Isla Verde, and it's only a line. "*We have taken down their flag,*" it says. "*It was keeping the sun off my lemons. R. Arana.*"`
             modify_entity port "Belle Rive" faction "Independent"
@@ -34,14 +34,14 @@ mission "A Boom Made of Pews"
             `"You never know," says the Commodore.`
     on visit
         conversation
-            `You wouldn't know the place. There's a line of pews right across the harbour mouth, chained end to end. They've still got the hymn numbers on. Don Rafael has sixty people drawn up on the green with broom handles, and he's teaching them to load. He counts it out for them. They've begun doing it in their sleep.`
+            `By the time you return with the free captains, Hollow Harbour is scarcely recognisable. Church pews stretch across the harbour mouth, chained end to end. They still bear their hymn numbers. Don Rafael has sixty people drawn up on the green with broom handles, and he's teaching them to load. He counts it out for them. They've begun doing it in their sleep.`
             `Lady Honoria Thripp has come ashore to look at the defences. She meets Tabitha Orme in the middle of the street. One has a telescope, and the other has four pounds of keys. They take each other in, from the bonnet down.`
             `"Your chimneys," says Lady Honoria finally, "are a *credit* to you."`
             `"You'll have some stew," says Tabitha Orme. You have a feeling that if the Black Fleet had seen that, it would have gone home.`
             `Isabel has measured the whole bay again. She doesn't trust the chart. "I *drew* that chart," she says. "I was upset at the time."`
     on complete
         conversation
-            `And then there isn't anything left to do. It's the last night. All the windows are lit, right up the hill. They've put out two hundred bowls, and pulled out every chair.`
+            `On the last night, with the preparations finished, every window is lit right up the hill. Two hundred bowls have been laid out and every chair brought into use.`
             `You can't sit still. You go for a walk.`
             goto walk
             label walk
@@ -70,12 +70,12 @@ mission "A Boom Made of Pews"
                     `There's a light down at the end of the beach.`
                         goto beach
             label beach
-                `It's Vane, and Mara Bell. They've got a very small fire. They aren't talking. They're sitting on the same log with about a foot of space between them, and you'd say that the foot of space was ten years old.`
+                `Vane and Mara Bell sit silently beside a small fire, sharing a log with a foot of space between them. Ten years seem to lie in that gap.`
                 `You've turned round to go when he says, "We'd hung out the washing."`
                 `"I know," says Mara. "It was mine."`
                 `He pokes the fire. "I keep on listening for the clock," he says. "I keep thinking that it'll be ten past four." And after a bit he says, "I never asked you what you'd have done. If I'd come in, any time. If I'd just come in at that door and *said*."`
                 `"I'd have charged you for the stool," says Mara Bell.`
-                `It's not a big noise that he makes. It might have been a laugh. When you look back from the top of the beach, there isn't any space on the log at all.`
+                `A faint chuckle escapes him. When you look back from the top of the beach, there isn't any space on the log at all.`
         modify_entity port "Belle Rive" news "The garrison went home after the eleventh canto. The remaining eight will be read on the quay on Sunday. There will be wine, which is thought to help."
         modify_entity port "Isla Verde" news "There is no flag on the hill. The lemons are doing very well. An old man here is having a very fine crate made, to put nothing in."
         modify_entity port "Hollow Harbour" news "There are nineteen guns along the front, between the washing lines. There's a boom across the harbour, which is numbered for hymns. Supper is at six. Everybody is to pull out their chairs."

@@ -16,7 +16,7 @@ mission "Lamp-black and Biscuit"
     on offer
         conversation
             `Now that Wreckers' Moon has a garrison, the Company can use its anchorage. There are four fat storeships in the lagoon, all bound for the naval station at King's Sounding: salt beef, pease, butter, biscuit, powder and shot.`
-            `Your cook has been along the quay tasting the biscuit. He comes back a changed man. "It's *good*," he says. "It's *navy* biscuit, and it's got nothing living in it." He's so moved that he has borrowed a brush, and painted a face on the end of one of the casks. It has got a cocked hat, and side-whiskers, and an expression of great nobility. He calls it Admiral Biscuit.`
+            `Your cook returns from sampling the biscuit on the quay a changed man. "It's *good*," he says. "It's *navy* biscuit, and it's got nothing living in it." In his enthusiasm he has borrowed a brush and painted a face on one of the casks, complete with cocked hat, side-whiskers and an expression of great nobility. He calls it Admiral Biscuit.`
             `You've got the manifest. Near the bottom it says: *Lamp-black, forty barrels.*`
             goto questions
             label questions
@@ -37,19 +37,19 @@ mission "Lamp-black and Biscuit"
         log "Escorting four storeships south to the naval station at King's Sounding, with the Santa Marta and the Punctual. They're carrying beef, biscuit, powder, and forty barrels of lamp-black. The cook has painted a face on one of the casks and we've all become rather fond of it."
     on victory
         conversation
-            `These ones weren't Vane's. They hadn't got the crosses. It was plain black, and home-made, and one of them had it upside down.`
+            `These pirates were not Vane's men. Their flags bore no crosses, only plain black cloth, crudely sewn. One of the flags was even upside down.`
             `Your men pull the captain of the *Second Helping* out of the water. He's extremely annoyed. "You weren't supposed to be so *many!*" he says. "Nobody bothers the stores road! It's well known. Vane never touches a ship that's going south to the Sounding, he never has. So we thought, well, there'd be nobody else after it."`
             `"Never?" says Leonor Vidal.`
             `"Not in years. Everyone in the trade knows that." He wrings out his hat. "It's *professional*."`
             `"He's scared of the Sounding," says Vidal to you, with satisfaction. "It's got forty guns."`
-            `It hadn't, out there. There'd been nothing out there but beef. But it's hot, and you've won, and Admiral Biscuit has come through without a scratch.`
+            `There had been no forty guns out at sea, only a cargo of beef. Still, the battle is won, the sun is hot and Admiral Biscuit has come through without a scratch.`
     on visit
         conversation
-            `King's Sounding has a boom right across the mouth of it, and a great many guns. It's a tidy sort of place, the tidiest you've ever seen. The commandant is very polite. You're to stay on the outer mole, if you don't mind. Nobody goes up the hill. It's the powder.`
-            `They unload the storeships with handcarts. You stand with the cook, and watch the Admiral go away up the road, bumping, with his noble face to the rear. He goes over the top of the hill and down the other side.`
+            `A boom stretches across the entrance to King's Sounding, guarded by a formidable battery of guns. You have never seen a tidier naval station. The commandant politely asks you to remain on the outer mole. Nobody is permitted up the hill, he explains, on account of the powder.`
+            `As the storeships are unloaded, you and the cook watch the Admiral bump up the road on a handcart, his noble face looking back towards you. He disappears over the crest of the hill.`
             `"I thought that the storehouse was down *here*," says the cook.`
-            `There's a signal tower at the end of the mole. A boy's sitting at the top of it with his legs through the rails. You can't have anything to do all day but look at the sea, up there. You wave to him.`
-            `He looks behind him, to see who you mean. Then, very carefully, he waves back.`
+            `A boy sits high in the signal tower at the end of the mole, his legs dangling through the rails. He must spend most of his day watching the sea. You wave to him.`
+            `He checks behind him before returning your wave with great care.`
     on complete
         conversation
             `You've cast off your stern line when four flags go up on the tower, one after another.`

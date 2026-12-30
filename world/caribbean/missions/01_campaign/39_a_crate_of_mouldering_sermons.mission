@@ -8,9 +8,9 @@ mission "A Crate of Mouldering Sermons"
         has "Two Hundred Ghosts: done"
     on offer
         conversation
-            `The plan is that Brother Mateo will condemn six crates of sermons as rotten, and that you will be a man who buys rotten paper for cartridge wads, and that the fourth crate will not have any sermons in it.`
+            `Brother Mateo will declare six crates of sermons unfit for use. You will buy the spoiled paper for cartridge wads. The fourth crate will contain no sermons.`
             `It goes wrong at once, because Isabel Crowe will not get into the crate.`
-            `She is thirty-three, brown and thin, with ink on her cuffs, and she looks at you across a crypt full of stolen maps as though you were an error in the tenth place. "I know that voice," she says. "You're one of the people who *laughed*."`
+            `She is thirty-three, brown and thin, with ink on her cuffs. Across the crypt full of stolen maps, she regards you as though you were an error in the tenth decimal place. "I know that voice," she says. "You're one of the people who *laughed*."`
             choice
                 `"I'm sorry. I didn't know. I've got your ship."`
                     goto ship
@@ -23,7 +23,7 @@ mission "A Crate of Mouldering Sermons"
                 `"Not without the plate."`
                 goto plate
             label plate
-                `"The chart is only paper. They'll say it was forged. But a chart's printed from a plate, and the plate is copper, and it has the engraver's name on it and the date he cut it. I came for the plate. I have been in this room since November, and yesterday I finally worked out where they keep it." She points. "It's up there. They're using it as a shelf."`
+                `"The chart is only paper. They'll say it was forged. But the chart was printed from a copper plate bearing the engraver's name and the date he cut it. I came for the plate. I have been in this room since November, and yesterday I finally worked out where they keep it." She points. "It's up there. They're using it as a shelf."`
                 `They are using it as a shelf. There is a row of hymnals on it.`
                 `Overhead, boots cross the cloister. Brother Mateo makes a small noise like a kettle.`
                 choice
@@ -34,7 +34,7 @@ mission "A Crate of Mouldering Sermons"
                     `"There isn't time for this!" (Go, and come back with a better plan.)`
                         defer
             label hymnals
-                `It weighs about as much as a dog. She climbs into the crate, holds up her arms for it, and hugs it to her chest. "Did you change the mainsail?" she whispers, as you lower the lid. "I'd been meaning to change the mainsail."`
+                `It weighs about as much as a dog. She climbs into the crate and reaches up for the plate, hugging it to her chest. "Did you change the mainsail?" she whispers, as you lower the lid. "I'd been meaning to change the mainsail."`
                 accept
     on accept
         log "Isabel Crowe is aboard, in a crate marked SERMONS (SPOILED), along with the copper plate that the Company's chart was printed from. She refused to be rescued without it. The Company had been using it as a shelf."
@@ -48,7 +48,7 @@ mission "A Crate of Mouldering Sermons"
                 `"Long ones."`
                     `He considers the crates with sympathy. "I was at school with the friars," he says. He raps on the nearest one with his knuckles. It is the fourth. From inside it, faint, muffled, and icily correct, comes a sneeze.`
                 `"Against curiosity."`
-                    `He gives you a sour look, and raps on the nearest crate with his knuckles to show that he is not to be laughed at. It is the fourth. From inside it, faint, muffled, and icily correct, comes a sneeze.`
+                    `He gives you a sour look and raps sharply on the nearest crate. It is the fourth. From inside it, faint, muffled, and icily correct, comes a sneeze.`
             `Nobody moves.`
             `"Rats," says your cook. "Big ones. Religious."`
             `The lieutenant looks at the cook. The cook looks at the lieutenant. It is a hot day, the lieutenant is nineteen, and his dinner is waiting for him ashore. "Carry on," he says.`
@@ -66,10 +66,10 @@ mission "A Crate of Mouldering Sermons"
                 `"It's a law about *a water*," she says. "It doesn't say how big."`
                 goto close_it
             label close_it
-                `She puts her finger on the plate and moves it from circle to circle. Widow's Harbour. Forgotten Grace. Blackwater. Port Folly, Ashen Bay, Last Lantern, all the way up the east side to Golden Promise, and back along the north. It makes a ring. It goes right round the Caribbean.`
+                `Her finger traces the circles on the plate: Widow's Harbour, Forgotten Grace, Blackwater, Port Folly, Ashen Bay and Last Lantern, then up the eastern side to Golden Promise and back along the north. Together they form a ring around the Caribbean.`
                 `"Four of them were dead already," says Isabel. "That's what gave him the idea. He only needed seven more. So he had this made, with a year against each, and he set about it."`
                 `"And when the ring's finished?"`
-                `"Then there's a water, with one man on every bank. And he may close it. Every ship, every fishing boat, every raft with a rag on it. You'd pay the Company for leave to be afloat, or you wouldn't float." She takes her finger away. "They call it the Closing. The last harbour was emptied in 1712. The three years run out this year."`
+                `"Then the Company owns every shore of a single body of water. Under Article Nine, it may close that water to anyone it chooses. Every ship, every fishing boat, every raft with a rag on it. You'd pay the Company for leave to be afloat, or you wouldn't float." She takes her finger away. "They call it the Closing. The last harbour was emptied in 1712. The three years run out this year."`
     on complete
         conversation
             `Nobody says anything for a while. The fire settles.`

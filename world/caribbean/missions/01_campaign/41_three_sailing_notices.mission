@@ -13,12 +13,12 @@ mission "Three Sailing Notices"
         has "Somebody Talked: done"
     on offer
         conversation
-            `It is Isabel's idea, and she explains it with a pencil.`
-            `"We tell four people that Captain Whoever-you-are is carrying the plate to a secret meeting. We tell each of them a different place. Then we go and look at the places."`
+            `Isabel sketches out her plan with a pencil.`
+            `"We tell four people that our captain is carrying the plate to a secret meeting. We tell each of them a different place. Then we go and look at the places."`
             `Letters go out. Commodore Flint hears that you will be at Gannet Cay. Don Rafael hears Widow's Key. At Port Royal you file your sailing notice in the ordinary way, for Dead Man's Cay. Ward is told Cormorant Quay, to his face, with everybody watching.`
             `"I'm honoured," he says drily.`
-            `Mara sends out fishing boats. Then there is nothing to do but wait. You learn that Nell cheats at cards, and that Isabel can't bear it.`
-            `On the third evening a boy runs in from the beach. Gannet Cay: nothing. Widow's Key: nothing. Cormorant Quay: some Company clerks and a cat. At Dead Man's Cay, where there wasn't any treasure, there are two ships with black flags. They're lying behind the point with their gunports open.`
+            `Mara sends fishing boats to watch the four destinations. While you wait, you discover that Nell cheats at cards and Isabel cannot abide it.`
+            `On the third evening a boy runs in from the beach. Gannet Cay: nothing. Widow's Key: nothing. Cormorant Quay: some Company clerks and a cat. Two ships flying black flags are waiting behind the point at Dead Man's Cay, their gunports open. There is no meeting there, of course.`
             choice
                 `"Briggs."`
                     goto briggs
@@ -27,10 +27,10 @@ mission "Three Sailing Notices"
             label briggs
                 branch noticed
                     has "noticed_briggs"
-                `Pens laid out by size. Ledgers squared to the edge. *Look for the thing that's been put straight.* You look at Ward, and he looks back at you, and he nods. He takes no pleasure in it at all.`
+                `Pens laid out by size. Ledgers squared to the edge. *Look for the thing that's been put straight.* Ward meets your eye and nods grimly.`
                 goto nobody
             label noticed
-                `Pens laid out by size. Ledgers squared to the edge. You had said it yourself, on a bench at Lantern Bay. *Mr Briggs is tidy.* Ward is looking at you, and you can see that he's remembering it too. Neither of you had wanted to be right.`
+                `Pens laid out by size. Ledgers squared to the edge. You had said it yourself, on a bench at Lantern Bay. *Mr Briggs is tidy.* Ward catches your eye; he remembers it too. Neither of you had wanted to be right.`
                 goto nobody
             label nobody
                 `Nobody looks pleased to have been right. "Well," says Ward, and gets up. "They've come all that way to meet you. It'd be rude not to go."`
@@ -43,7 +43,7 @@ mission "Three Sailing Notices"
         log "We told each of the four suspects a different destination. Vane's ships turned up at Dead Man's Cay, which I had mentioned to exactly one person: Harbourmaster Briggs at Port Royal, on my sailing notice. We'll deal with the ships, and then I'm going to have a word with him."
     on visit
         conversation
-            `The pens are laid out by size. The ledgers are squared to the edge of the desk. Josiah Briggs looks up as you come in, and he does not reach for the lozenges.`
+            `The pens are laid out by size. The ledgers are squared to the edge of the desk. Josiah Briggs looks up as you enter. For once, he does not offer you a lozenge.`
             `"You're alive," he says. And then, before you have said a word, he puts both hands over his face. "Oh, thank God. Thank God. You're alive."`
             choice
                 `"No thanks to you."`
@@ -56,7 +56,7 @@ mission "Three Sailing Notices"
                 `"No," he says. "No thanks to me at all."`
                 goto why
             label why
-                `He unlocks a drawer, which is as neat as everything else, and takes out a bundle of letters tied up in blue tape. The writing on them is round and careful and gets better as they go on. "My son. Toby. He's fourteen. They made him an apprentice at King's Sounding, the naval station. It was a great honour. I was so proud. Mr Pell brought me the news himself." He tries to straighten the bundle, and can't. "Then he asked for a copy of the sailing notices. It was only paper. He said that it would be a pity if the boy were given dangerous work."`
+                `From an immaculate drawer he takes a bundle of letters tied with blue tape. The round, careful handwriting improves noticeably from one letter to the next. "My son. Toby. He's fourteen. They made him an apprentice at King's Sounding, the naval station. It was a great honour. I was so proud. Mr Pell brought me the news himself." He tries to straighten the bundle, and can't. "Then he asked for a copy of the sailing notices. It was only paper. He said that it would be a pity if the boy were given dangerous work."`
                 `"I sold them Miss Crowe. In November. I wrote down the name of her boat and which way she went, and he thanked me, and I came back in here and I ruled a line under it." He finally looks at you. "I sent her sailing papers with her name spelled wrong. I thought, perhaps they won't be sure. That's the bravest thing I've ever done, Captain. I spelled a word wrong."`
                 choice
                     `"You could have come to me."`
@@ -69,10 +69,10 @@ mission "Three Sailing Notices"
                 `"I could have," he agrees wretchedly. "I'd have had to be somebody else."`
                 goto toby
             label quay
-                `"Yes," he says. He seems to find it quite a restful idea. "Only, would you get him out first?"`
+                `"Yes," he says. He sounds almost relieved. "Only, would you get him out first?"`
                 goto toby
             label toby
-                `"The signal tower. He runs the flags up." Something almost like life comes into his face. "He says he's very good at it."`
+                `"The signal tower. He runs the flags up." His face brightens a little. "He says he's very good at it."`
     on complete
         conversation
             `What do you do with a man like that?`

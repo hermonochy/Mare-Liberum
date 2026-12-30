@@ -20,10 +20,10 @@ mission "The Windward Passage"
         has "How to Tell When a Harbour Is Lying: done"
     on offer
         conversation
-            `There's a chart on Don Rafael's desk, and there are five black pins in it.`
-            `"Firstly," he says. "They're in the Windward Passage. Secondly, they are at anchor. I don't know why. The Director had it from a fisherman." He has on his best coat. It's the first time that you've ever seen his hands not quite still. "Thirdly. I have sighted Captain Vane's flag ten times, and ten times I've been called away. I'm taking the *Steadfast* out myself. I should like to see somebody call me away from *this*."`
+            `Five black pins mark a chart spread across Don Rafael's desk.`
+            `"Firstly," he says, "they're in the Windward Passage. Secondly, they are at anchor. I don't know why. The Director had it from a fisherman." Rafael is wearing his best coat; for once, his hands are trembling slightly. "Thirdly, I have sighted Captain Vane's flag ten times, and ten times I've been called away. I'm taking the *Steadfast* out myself. I should like to see somebody call me away from *this*."`
             `"A crate," says Leonor Vidal. "A whole crate of oranges, Gull, says I'm alongside before you."`
-            `Tomás Arana walks with you as far as the boats. He's got a letter to his mother to post. He's got the notebook, too. "Two hundred and eleven," he says. "I've never seen an albatross. They don't come here." He turns it over. "Would you think that I was very silly, if I asked you to look after it? Only it does get wet." And then he shakes his head, and puts it back in his coat. "No. I'd better hang on to it. There might be something."`
+            `Tomás Arana accompanies you to the boats, carrying a letter for his mother and his familiar notebook. "Two hundred and eleven," he says. "I've never seen an albatross. They don't come here." He turns the notebook over. "Would you think me very silly if I asked you to look after it? Only it does get wet." After a moment he slips it back into his coat. "No. I'd better hang on to it. There might be something."`
             choice
                 `"There might. Keep your head down, Tomás."`
                     `"I'll be up in the top," he says. "You see more."`
@@ -34,32 +34,32 @@ mission "The Windward Passage"
         log "The whole of Vane's squadron is lying in the Windward Passage, and we're going out to finish it: Don Rafael in the Steadfast, Captain Vidal in the Santa Marta, and me. There's a crate of oranges on who gets there first."
     on victory
         conversation
-            `It's over. You can't hear anything. Then you find that you *can*, and it's cheering. It's going from ship to ship, over the water, on and on. Leonor Vidal is dancing on her own quarterdeck with a gunner twice her size.`
-            `It had seemed a hard fight while it lasted. Now that you've got time to think about it, they had been so *slow*. You'd get off three broadsides to their one.`
-            `"Captain," says your bosun. He has a powder keg that they've pulled out of the water. He tips it up, and what comes out isn't powder. It's sand. It's black sand, all the way down. "They're all like it. There's an inch of powder on the top. Somebody's *cheated* them."`
-            `North of you there's a bank of mist lying on the sea. Up in the foretop of the *Santa Marta*, Tomás Arana is leaning right out with his glass on it, and one arm round the shroud. "There's something in there!" he shouts down. "She's huge! She's black, but she's... wait, I can see underneath..." He lets go of the glass. He's scribbling.`
-            `There's one gun. It's a long way off, and a very heavy one.`
+            `For a moment after the battle, the ringing in your ears drowns out everything else. Then you hear cheering spreading from ship to ship. On the quarterdeck of the *Santa Marta*, Leonor Vidal is dancing with a gunner twice her size.`
+            `The fight seemed hard enough at the time, but in retrospect the enemy gunners were remarkably slow. Your crew managed three broadsides to their one.`
+            `"Captain," says your bosun, holding a powder keg recovered from the water. He tips it over. Black sand pours onto the deck. "They're all like it. An inch of powder on top, then sand. Somebody's *cheated* them."`
+            `A bank of mist lies to the north. In the foretop of the *Santa Marta*, Tomás Arana leans out with his telescope, one arm hooked around a shroud. "There's something in there!" he shouts. "She's huge! She's black, but she's... wait, I can see underneath..." He lowers the glass and begins scribbling in his notebook.`
+            `A single heavy gun fires somewhere in the distance.`
             `You see the splinters before you hear it.`
-            `The *Santa Marta* goes straight for that mist by herself, with every stitch she's got. And up on the *Steadfast*, behind you, there goes a string of flags. Your bosun knows it by heart. Everybody does. *RETURN TO STATION. ALL SHIPS.*`
+            `The *Santa Marta* heads straight for the mist under full sail. Behind you, a string of flags rises aboard the *Steadfast*. Your bosun recognises the signal immediately: *RETURN TO STATION. ALL SHIPS.*`
             `You've never before heard anybody scream at a flag.`
     on visit
         conversation
-            `All the bells in Havana are ringing. There are flowers coming down off the roofs. Five black ships! They've heard about it already, they've been dancing since noon. A band on the mole strikes up as you come in, and then the *Santa Marta* comes in behind you, very slowly, with a flag laid over something on her deck.`
+            `Every bell in Havana is ringing as flowers rain from the rooftops. Five black ships! Word of the victory has arrived ahead of you, and the town has been dancing since noon. A band strikes up on the mole as you enter the harbour. The *Santa Marta* follows slowly, carrying something beneath a flag on her deck.`
             `The noise goes out of that crowd like a tide. The band stops, one instrument after another.`
-            `There's a man coming down the steps on a stick, without a hat. "Stop those bells," says Lucian Ashcombe. "Stop them. *Stop* them." He gets as far as the edge of the quay. "Who is it?"`
+            `Lucian Ashcombe comes down the steps leaning on a stick, without his hat. "Stop those bells," he says. "Stop them. *Stop* them." At the edge of the quay he asks, "Who is it?"`
             `Somebody tells him.`
-            `"He wrote to me for a grant," says Ashcombe. "To count gulls." You wouldn't have thought that a face so tired could get any older. "How old was he?"`
+            `"He wrote to me for a grant," says Ashcombe. "To count gulls." He looks suddenly older. "How old was he?"`
             `"Twenty-two," you say.`
             `He stands there bareheaded until they've carried him past.`
     on complete
         conversation
-            `They're in Don Rafael's office, with the door open. She isn't shouting. You wish that she would.`
+            `Later, you find Vidal in Don Rafael's office. The door is open. She speaks in a low, controlled voice.`
             `"You had him," says Leonor Vidal. "He was *there*. He'd fired once. He couldn't have loaded again in under two minutes. And you turned us round."`
             `"There was a signal," says Don Rafael. His lips have gone white. "From the fort. To all ships."`
             `"There's *always* a signal!"`
             `"Yes," says Don Rafael. He's looking at a place on the wall. "That's eleven. I obeyed it. I've always obeyed it."`
             `She goes by you in the doorway as if you were a chair.`
-            `That evening there's a crate on your deck. It's full of oranges. You weren't first alongside, or else you were, you can't even remember. There isn't a note. You count them, because it's something to do, and she has got it exactly right, to the last one she ever owed you. And there's one more, off by itself in the corner. It's wrapped up in a twist of paper, and on the paper it says *Tomás*.`
+            `That evening a crate of oranges arrives on your deck. You can no longer remember which ship reached the harbour first. There is no note, but the number is exactly right, down to the last orange Vidal ever owed you. One extra lies in the corner, wrapped in paper marked *Tomás*.`
         modify_entity port "Havana" news "They say that the war is won. There were five black ships in the Windward Passage, and now there aren't any. The band has been paid for a full day, and has gone home. Nobody has taken the flowers down."
         modify_entity port "Port Royal" news "Five of Vane's ships are at the bottom of the Windward Passage. People are leaving their doors unlocked again. A fisherman says that the biggest one wasn't among them, and has been asked to stop saying so."
         log "We destroyed Vane's squadron in the Windward Passage. All five of them. The bells were ringing when we got back to Havana."

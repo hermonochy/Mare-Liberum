@@ -16,9 +16,9 @@ mission "Toby's Last Signals"
         has "The Tide Comes In: done"
     on offer
         conversation
-            `"We're going to need a week," says Isabel Crowe. She has a list. She has headed it *A Week*. "The Commissioner will visit one of the eleven harbours, and there has to be a fire in it with somebody beside it. So we've got to bring people home. And we can't do that with the entire Black Fleet sitting at King's Sounding with nothing to do."`
+            `"We're going to need a week," says Isabel Crowe, producing a list headed *A Week*. "The Commissioner will visit one of the eleven harbours. We need a fire burning there, with somebody beside it. So we've got to bring people home, and we can't do that with the entire Black Fleet sitting at King's Sounding with nothing to do."`
             `"I could send them somewhere," says Toby Briggs.`
-            `Everybody looks at him. He's turning red from the neck up. "It's only flags," he says. "They won't have changed the code. It's a form. It takes four signatures." He's got a piece of paper. It's in his father's writing, and is very neat. *I give permission for my son to attend one (1) raid. He is to wear his muffler. J. Briggs.*`
+            `Everybody turns towards him. Toby blushes. "It's only flags," he says. "They won't have changed the code. It's a form. It takes four signatures." He produces a note in his father's immaculate handwriting: *I give permission for my son to attend one (1) raid. He is to wear his muffler. J. Briggs.*`
             choice
                 `"Fetch your muffler."`
                     accept
@@ -28,7 +28,7 @@ mission "Toby's Last Signals"
         log "Toby Briggs is going to climb his old signal tower at King's Sounding, and send the Black Fleet away for a week. His father has written him a note."
     on victory
         conversation
-            `That's the last of the guard ships. It's a dark night, and there's a wind getting up from the land, and the guns on the point haven't said a word. They must be wondering who won.`
+            `The last guard ship is out of action. A wind is rising from the land in the darkness, but the guns on the point remain silent. Their crews must still be wondering who won.`
             `"Now," says Don Rafael. He's had them make him a hat. "Take her in slowly, if you please. I've been working on this."`
     on visit
         conversation
@@ -37,17 +37,17 @@ mission "Toby's Last Signals"
             `"*FISH!*" roars Don Rafael Ibarra, in a voice that you've never heard before. "Eighteen hundredweight of snapper, for the commandant's table! It was ordered for Tuesday, and I've had two of your blasted guard ships asking me for a receipt, and it's *on the turn!* You can smell it if you like! You can come down here and put your *head* in it!"`
             `There's a pause.`
             `"Pass, fish," says the boom, hastily.`
-            `He's holding on to the rail. He's lit up like a girl at her first dance. "I thought of *snapper*," he says to you. "It came to me in the *bath*."`
-            `There's another boy asleep at the top of the tower. He's about twelve. Toby puts the muffler round him. Then he goes along the pigeonholes, and he takes out the flags, one after another, without needing to look. He bends them on. He has a last glance at his copybook, and shuts it.`
+            `Rafael grips the rail, beaming. "I thought of *snapper*," he says to you. "It came to me in the *bath*."`
+            `At the top of the tower, another boy, perhaps twelve, lies asleep. Toby wraps his muffler around him before selecting the flags from their pigeonholes without consulting the code. He fastens them to the line, checks his copybook once more and shuts it.`
             `"*To squadron*," he says under his breath, hauling. "*All ships. Convoy of sixty sail, off the FAR SHOALS. Laden. No escort. AT ONCE.*"`
             `Nothing happens. It goes on happening for a very long time. Then, behind the hill, somebody blows a whistle.`
-            `They come out at first light. They pass right underneath you, with their black sides still wet, one after another in a perfect line: eight of them, and the *King's Ruin* last of all, as high as a church. Each of them dips her flag to the tower as she goes by. It's regulations. Toby stands up straight and answers every one.`
-            `"That's the best I've ever done it," he says, when they've got small. His chin has started to go. "I got it *exactly right*."`
+            `At first light eight black ships file past the tower, their paint still wet. The *King's Ruin*, as high as a church, brings up the rear. Each ship dips her flag in accordance with regulations. Toby stands straight and returns every salute.`
+            `"That's the best I've ever done it," he says as the ships recede. His chin trembles. "I got it *exactly right*."`
             `You find him a lozenge.`
     on complete
         conversation
             `The cook has asked for ten minutes, a crowbar and a match.`
-            `It's the shed at the end of the quay. There are still twenty barrels of it in there. You're halfway back down the hill when it goes up, and you'd thought that there would be a bang, but it's more of a *cough*. An enormous soft black cloud stands up over King's Sounding, and leans, and comes gently down again. It gets on the whitewashed walls, and the whitewashed stones. It gets on the washing, and the brass, and the notices about not touching the brass. It comes down over the tidiest place that you have ever seen, like snow.`
+            `Twenty barrels remain in the shed at the end of the quay. You are halfway down the hill when it goes up, not with a bang but with something more like a *cough*. A vast black cloud rises over King's Sounding, drifts sideways and settles on the whitewashed walls, the washing, the polished brass and the notices about not touching the brass. It falls like snow over the tidiest place you have ever seen.`
             `"It'll be a year," says Don Rafael, holding out his hand to it, "before anything here is clean enough to lie."`
             `The commandant's on the steps in his nightshirt. He's black from his nightcap to his slippers, with two white eyes. "I only did what it said," he tells you. "I only ever did what the *signals* said."`
             `"So did I, sir," says Toby Briggs.`

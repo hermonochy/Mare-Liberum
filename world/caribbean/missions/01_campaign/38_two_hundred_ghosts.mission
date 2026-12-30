@@ -33,11 +33,11 @@ mission "Two Hundred Ghosts"
                 goto isabel
             label isabel
                 `"Where is she now?" you ask.`
-                `Nobody answers for a while.`
+                `Tabitha sets down her spoon.`
                 `"She came in November and told us it was coming to a head, and she was going to get something that would finish it," says Tabitha. "A copper plate, she said. She went to San Aurelio, to the archive in the old monastery. We had one letter, from a monk. Brother Mateo. He says they've got her there, that she's alive, and that she's being extremely rude to everybody."`
                 `You have stopped eating.`
                 `*That takes the ablative.*`
-                `You sat in that cloister, with Tomás Arana and Leonor Vidal and some cheese. You laughed until none of you could stand up. She had been right underneath you, under the floor, in the dark, and she must have heard every bit of it.`
+                `You remember sitting in the cloister with Tomás Arana and Leonor Vidal, sharing cheese and laughing helplessly. Isabel had been imprisoned beneath the floor the whole time. She must have heard every word.`
                 `*I should think it's lonely,* Arana had said. He had written it down.`
                 choice
                     `"Then I'll go and fetch her."`
@@ -52,8 +52,8 @@ mission "Two Hundred Ghosts"
         log "Isabel is alive. The Company is holding her in the archive at San Aurelio, where she went to steal a copper plate. A Brother Mateo wrote to say so. He mentioned that she was being rude."
     on visit
         conversation
-            `Something screams in the bell tower at San Aurelio, falling and falling, and nobody so much as looks up. They are used to the bird. But there's a new soldier on the door of the crypt, one who never takes his eyes off you, and it's the only door that there is. Beside him is a small round monk, eating an orange.`
-            `He knows you at once. You see him think of about nine things to say. "You will have come about the *damp*," says Brother Mateo loudly.`
+            `Something screams in the bell tower at San Aurelio, falling and falling, and nobody so much as looks up. The monks are used to the bird. A new soldier guards the crypt's only entrance and watches you closely. Beside him is a small round monk, eating an orange.`
+            `He recognises you at once and opens his mouth, then thinks better of whatever he was about to say. "You will have come about the *damp*," says Brother Mateo loudly.`
             choice
                 `"Yes. The damp. It's terrible."`
                     `"Terrible!" He takes your arm.`

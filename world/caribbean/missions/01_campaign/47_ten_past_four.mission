@@ -9,7 +9,7 @@ mission "Ten Past Four"
         has "The Ninth Article: done"
     on offer
         conversation
-            `Ward brings nothing aboard with him this time. No chest. Just the coat he has on.`
+            `This time Ward brings neither luggage nor sea chest, only the coat he is wearing.`
             `"It's a long run south," he says. "There's nothing at the end of it but stones."`
             choice
                 `"Is there something you want to tell me, Ward?"`
@@ -25,7 +25,7 @@ mission "Ten Past Four"
     on depart
         conversation
             `He stands every middle watch. Your crew, who used to grumble at him, have started taking off their hats.`
-            `On the last night you come up at four and find him at the wheel. There is a hard line of breakers ahead, and no light, and no mark. He is not looking at the chart. He is not looking at the compass either.`
+            `On the last night you come up at four to find him at the wheel. A line of breakers lies ahead, with neither light nor seamark to guide him. Ward consults neither chart nor compass.`
             `"There used to be three posts on the bar," says Ward, "painted white. Three crosses in a row. That meant three fathoms at low water. If you kept them in line, you were home." He moves the wheel a spoke. The surf roars down both sides of the ship, close enough to wet you, and under the keel there is nothing but deep, quiet water. "I know every rock on this bar," says Ward. You wait for the rest of the joke. It doesn't come. "They stack them now, on that flag. Like Calvary. Whoever made it had never had to steer by it."`
             `*That isn't how he flew it.*`
             branch asked
@@ -36,12 +36,12 @@ mission "Ten Past Four"
             label steered
     on visit
         conversation
-            `Blackwater Haven was a town once. You can see where the street went. There are guns lying about in the grass, red with rust, still pointing at the sea.`
-            `Ward walks up from the landing like a man in his own house in the dark. He steps over a doorsill that isn't there any more. At the head of the street he stops, and puts a hand out to one side, and finds the well-curb without looking.`
-            `There is one roof left in Blackwater. It's on a long low building at the top of the street, and it's slate, and there isn't a single one missing. You have stopped walking. *Received of S.V., for one roof, delivered to the school.*`
+            `The course of Blackwater Haven's old street is still visible. Rust-red guns lie in the grass, pointing out to sea.`
+            `Ward walks up from the landing with the familiarity of a man finding his way through his own house in the dark. He steps over a vanished doorsill. At the head of the street he reaches sideways and finds the well-curb without looking.`
+            `Only one building in Blackwater still has a roof: a long, low house at the top of the street. Not a single slate is missing. You stop. *Received of S.V., for one roof, delivered to the school.*`
             `"Four hundred," says Ward, a little way ahead of you. He doesn't turn round. "It's a good roof, though."`
             `He puts his foot on a stair that goes down into the dark. "Forty-one steps," he says. "Mind the ninth. It was always loose."`
-            `It is cold in the cistern and very quiet. You hold the lantern up. The whole of the far wall is writing. There are ten articles, cut deep and square by somebody who took his time, and under them, all the way down to the floor, are the marks. Initials, anchors, fish. A tiny handprint, in lime. There must be three hundred.`
+            `The cistern is cold and quiet. You raise the lantern to illuminate ten articles, each cut deep and square into the far wall. Beneath them, marks cover the stone right down to the floor: initials, anchors, fish and a tiny handprint in lime. There must be three hundred.`
             choice
                 `Read the ninth article aloud.`
                     goto ninth
@@ -54,7 +54,7 @@ mission "Ten Past Four"
                 `"The bar is free," says the wall. "No man here owns the water, and none shall pay to come in."`
                 `"Article Nine," you say. "Theirs is Article Nine as well."`
                 `"Yes," says Ward. "I thought that was funny, when I heard. For about a minute."`
-                `He has taken out his watch. He opens it, and for the first time he turns it round, so that you can see the face. It is a handsome old silver thing, with a dent in it the size of a thumb. The hands stand at ten past four.`
+                `Ward takes out his watch and, for the first time, turns the open face towards you. It is a handsome silver watch with a thumb-sized dent. The hands stand at ten past four.`
                 goto knew
             label knew
                 choice
@@ -68,7 +68,7 @@ mission "Ten Past Four"
                 `"I nearly laughed, when they read it out," he says. "I nearly did."`
                 goto tells
             label waits
-                `It takes him a long time. "My name isn't Elias Ward," he says.`
+                `After a long silence he speaks. "My name isn't Elias Ward."`
                 goto tells
             label said
                 `He doesn't start, or look round. He lets out a breath that he seems to have been holding for ten years. "I was," says the old man.`
@@ -107,7 +107,7 @@ mission "Ten Past Four"
                     `You remember a closed cabin door, and a touch of the old fever. You remember a tooth.`
                 goto judge
             label judge
-                `He looks at you then. He looks like exactly what he is: an old man in a cellar. "Well," says Silas Vane. "You've every right to put me ashore."`
+                `He finally meets your eyes. Here, in the cold cistern, the notorious pirate looks no more formidable than any other old man. "Well," says Silas Vane. "You've every right to put me ashore."`
                 choice
                     `"You've had my back since Wreckers' Moon. Get your coat, Captain."`
                         set vane_forgiven true
@@ -120,8 +120,8 @@ mission "Ten Past Four"
                         `It is plainly not a question he expected. "I'd like my name back," he says slowly. "And I'd like him to have his."`
     on complete
         conversation
-            `You make the rubbing together, on four sheets of Nell's best paper, with a lump of cobbler's wax. He holds the lantern. Every so often he puts a finger on one of the marks and says who it was.`
-            `Before you go up, he takes something from his pocket and hangs it on an old nail by the door. Then he strikes a light, and gets down on his knees, stiffly, in what used to be the harbour kitchen, and makes a very small fire out of driftwood.`
+            `Together you make a rubbing of the wall on four sheets of Nell's best paper, using a lump of cobbler's wax. Vane holds the lantern, occasionally pointing out a mark and telling you who made it.`
+            `Before leaving, he takes something from his pocket and hangs it on an old nail by the door. In what used to be the harbour kitchen, he kneels stiffly and lights a small driftwood fire.`
             `"There," he says, when it has caught. "Somebody who belongs here."`
             set hearth_blackwater_haven true
             modify_entity port "Blackwater Haven" description "A ruined free harbour behind a dangerous bar. The Company bombarded it under a flag of truce in 1705. Its articles are still cut into the wall of the cistern, and somebody has put three white posts back on the bar."

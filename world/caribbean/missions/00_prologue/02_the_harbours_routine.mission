@@ -7,8 +7,8 @@ mission "The Harbour's Routine"
     on accept
         set tutorial_port_basics_done true
         conversation
-            `"Harbours," says Ward, leaning on the rail and watching Tortuga go about its business. "They all look different and they all work the same. Press E and somebody will come out and tell you what they've got."`
-            `"The Job Board is ordinary work: cargo, letters, people who want to be somewhere else. Take that when you're hungry. Special Jobs is for the odd ones, where somebody has a reason they'd rather not put on a noticeboard. Trade is buying a thing where it's common and selling it where it isn't. Whole empires have been built on that and nobody's added a second idea."`
+            `"Harbours," says Ward, leaning on the rail and watching Tortuga go about its business. "They all look different and they all work the same. Press E to see what services the harbour offers."`
+            `"The Job Board is ordinary work: cargo, letters, people who want to be somewhere else. That will keep you fed. Look under Special Jobs for the more unusual commissions, the sort people would rather discuss in person. As for trade, buy where goods are plentiful and sell where they are scarce. Whole empires have been built on that and nobody's added a second idea."`
             `"You needn't take everything you're offered," he adds. "I've known captains sunk by weather, and by guns, but mostly by saying yes."`
     to complete
         expression (flag('tutorial_port_basics_done'))

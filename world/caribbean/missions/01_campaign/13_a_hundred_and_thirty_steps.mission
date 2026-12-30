@@ -10,7 +10,7 @@ mission "A Hundred and Thirty Steps"
         has "Six Sheep and a Wolf: done"
     on offer
         conversation
-            `"I'm going to see a lighthouse," says Ashcombe. He has a little more colour today. "It's up at Northwatch. I go once a year. The yacht's at Wreckers' Moon, carrying timber, so I'm begging lifts." He smiles. It's a rueful sort of smile, and you find yourself doing it back. "I'd like you to see it too. You've been asked to fight for us, and nobody has told you what for."`
+            `"I'm going to see a lighthouse," says Ashcombe. He has a little more colour today. "It's up at Northwatch. I go once a year. The yacht's at Wreckers' Moon, carrying timber, so I'm begging lifts." He gives you a rueful smile, which you return. "I'd like you to see it too. You've been asked to fight for us, and nobody has told you what for."`
             goto questions
             label questions
                 choice
@@ -26,32 +26,32 @@ mission "A Hundred and Thirty Steps"
     on depart
         conversation
             `He's no trouble at all. He eats what the crew eat. In the evening he asks them, one at a time, if they've ever lost anybody at sea. Every hand on the ship goes up.`
-            `He doesn't say anything about it. He gets out a little black book, and he asks for the names, and he writes them down.`
-            `You come up on deck at four in the morning, and he's at the rail. "I don't sleep at four," says Ashcombe. "I've never got the hang of it."`
+            `Without comment, he takes out a small black book and asks for the names, recording each one carefully.`
+            `When you come on deck at four in the morning, you find him standing at the rail. "I don't sleep at four," says Ashcombe. "I've never got the hang of it."`
             `"Is it the leg?"`
             `He looks down at it, as if somebody else had left it there. "It was a splinter," he says. "Quite a small one. I did something in a hurry once, a long time ago." You wait, but that seems to be all of it.`
     on visit
         conversation
-            `The light at Northwatch stands on a rock with the sea boiling white all round it. There are a hundred and thirty steps. You offer him an arm at the bottom, and he thanks you, and doesn't take it. It takes him half an hour. You can hear him counting.`
-            `The keeper's a big slow woman called Ansa Dorn. She comes down past the two of you with nothing in her hands, and goes back up with a cask of oil under each arm. "My mother kept a bonfire here, before the Company," she tells you, on the way. "When she had wood. We'd bury a crew every winter. One year it was eight. You get so you know a drowned man's boots."`
-            `"How many since?" asks Ashcombe, from below. He knows the answer. You can tell that he likes to hear it.`
+            `The light at Northwatch stands on a rock with the sea boiling white all round it. There are a hundred and thirty steps. At the foot of the stairs you offer him an arm. He thanks you but insists on climbing unaided. It takes him half an hour, and you can hear him counting the steps.`
+            `The keeper, Ansa Dorn, is a large woman who moves at an unhurried pace. She passes you on the stairs and returns carrying a cask of oil under each arm. "My mother kept a bonfire here, before the Company," she tells you, on the way. "When she had wood. We'd bury a crew every winter. One year it was eight. You get so you know a drowned man's boots."`
+            `"How many since?" asks Ashcombe, from below. He evidently knows the answer already, but takes pleasure in hearing it.`
             `"Two, sir," says Ansa Dorn. "Two men, in nine years."`
-            `It gets dark. It begins to blow. She trims the wick, and she lights it, and that great white arm swings out over the water, and goes round, and round. For an hour there's nothing in it but rain.`
+            `As darkness falls, the wind picks up. Ansa trims and lights the wick. A great white beam sweeps repeatedly across the water, illuminating nothing but rain for the first hour.`
             `Then there's a ship.`
-            `She's only a coaster, half under, going straight for the rocks with her decks full of people. You see the light go over her. You see the faces, all at once, turned up and white like plates. She staggers. She comes round. She goes by so close under the tower that you can hear someone aboard her sobbing out loud, and then she's past, and in the lee, and they're *alive*.`
+            `A half-submerged coaster, her decks crowded with passengers, is heading straight for the rocks. The beam sweeps across her, illuminating a crowd of pale, upturned faces. She lurches and turns. As she passes beneath the tower, you can hear someone sobbing aboard. A few seconds later she reaches sheltered water. They have made it.`
             `Ansa wipes the glass where her breath has fogged it. "That's Peter Dunn," she says. "He never could judge that corner."`
     on complete
         conversation
-            `Lucian Ashcombe has got both hands flat on the window. He's laughing. You hadn't known that he could. He looks about twenty.`
+            `Lucian Ashcombe stands with both palms pressed against the window, laughing with a boyish delight you have never seen in him before.`
             `"How many, Ansa? Did you see how many?"`
             `"Nineteen, sir. And a pig."`
-            `"*Nineteen*," he says. He gets out the little black book, and turns to the back of it, and writes that down as well. His hand's shaking so much that he has to do it twice. "I'll tell you what it's for," says the Director of the Meridian Company. "It's for that. All the rest's just paper."`
+            `"*Nineteen*," he says. He opens his little black book at the back to record the number. His hand is trembling so badly that he has to write it twice. "I'll tell you what it's for," says the Director of the Meridian Company. "It's for that. All the rest's just paper."`
             choice
                 `"I think I understand."`
                     `"I rather thought that you would," he says.`
                 `"What about the places that can't afford a lamp?"`
-                    `It takes the laugh out of his face, though he's still looking at the sea. "Yes," says Ashcombe. "I think about them all the time."`
-            `Ansa gives you both some soup. It's still blowing. You sit there on an oil cask with your boots steaming, next to him, watching the light go round, and you think that you would follow this man a very long way.`
+                    `His smile fades, though he keeps his eyes on the sea. "Yes," says Ashcombe. "I think about them all the time."`
+            `Ansa brings you both some soup. With the wind still howling outside, you sit beside Ashcombe on an oil cask, your boots steaming in the warmth, and watch the beam sweep across the sea.`
         modify_entity port "Northwatch" news "The keeper's lamp has not missed a night in nine years. A coaster with nineteen aboard came in on it last week. Her master has been up all hundred and thirty steps to say thank you, and has been told off for whistling."
         log "Took Lucian Ashcombe to the light at Northwatch. He climbed all hundred and thirty steps on that leg. While we were up there, the lamp saved a ship with nineteen people in her. Before there was a light, they used to bury a crew there every winter."
         log "I like him enormously."

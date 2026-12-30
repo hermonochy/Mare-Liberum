@@ -13,10 +13,10 @@ mission "The Ox, the Angel and the Storm"
         conversation
             `Briggs has a letter for you at Port Royal. It smells of greasepaint, and there is only one person that it could be from.`
             `"*My dear Captain,*" it says. "*Rejoice! My patron has shut up his house for painting. They're ALWAYS painting it. I am at liberty for a fortnight, and I've promised a nun a play. It was for the feast of Saint Brigid, LAST February, but it's been put off three times, for the rain, and the baker's back, and an ox. I am at Port Azure with my trunks. I can offer recitation. Your obliged and unpaid servant, B. Thrale.*"`
-            `Ward has come in out of the sun, and is facing the street as usual. "Saint Brigid?" he says. "They do a very good pie. I might come along with you for that."`
+            `Ward joins you in the shade, taking his usual seat facing the street. "Saint Brigid?" he says. "They do a very good pie. I might come along with you for that."`
             choice
                 `"Good. You can meet Mr Thrale."`
-                    `There is a short silence. Ward puts a hand up to his jaw. "Do you know," he says, "I've a tooth that's been threatening all morning. I think that it's just gone." He's halfway to the Nancy before you've worked out which side it was on.`
+                    `Ward abruptly puts a hand to his jaw. "Do you know," he says, "I've a tooth that's been threatening all morning. I think that it's just gone." He's halfway to the Nancy before you've worked out which side it was on.`
                     accept
                 `"Mr Thrale will have to wait."`
                     defer
@@ -24,29 +24,29 @@ mission "The Ox, the Angel and the Storm"
         log "Barnaby Thrale has leave from his patron and wants a passage from Port Azure to Saint Brigid, where he has promised to put on a play. Ward was going to come, and then had a toothache."
     on waypoint_1
         conversation
-            `"Captain!" Everyone on the quay at Port Azure turns round. Barnaby Thrale has all three trunks with him, and both arms out.`
-            `He's thinner than he was. There are smudges under his eyes that aren't greasepaint. When you ask after the engagement he says that the notices are extraordinary. "People *scream*," he tells you. "I'm told that they scream. I'm kept rather a long way back." He watches his king go up the gangway. "It's all night work. One sleeps in the day, with the shutters closed. I sometimes think I'd give the whole forty pounds a month to look out of the window."`
+            `"Captain!" Everyone on the quay at Port Azure turns round. Barnaby Thrale stands beside his three trunks, greeting you with outstretched arms.`
+            `He has lost weight since you last saw him, and the dark circles beneath his eyes are not greasepaint. When you ask after the engagement he says that the notices are extraordinary. "People *scream*," he tells you. "I'm told that they scream. I'm kept rather a long way back." He watches his king go up the gangway. "It's all night work. One sleeps in the day, with the shutters closed. I sometimes think I'd give the whole forty pounds a month to look out of the window."`
             `Then he claps his hands together. "But this one's got an *ox* in it!"`
     on visit
         conversation
-            `The play is about some fishermen and a storm. The baker is Saint Peter. Your bosun has been talked into being a palm tree. The ox is played by an ox, and has views. There's one angel. Her name is Paloma, she's seven, and she has a pair of paper wings and one line, which is "*Be not afraid.*" She's been saying it to people since Tuesday.`
-            `Thrale is the Storm. At the rehearsal he puts on a wig of seaweed, and walks up the aisle of the chapel, and opens his mouth.`
-            `You had forgotten about the voice. It comes up through the floor. The candles lean over. All round the chapel big men with nets on their shoulders take one step back, and laugh, and don't quite meet each other's eyes.`
-            `There's a small thud. Paloma's wings are lying on the floor, and she's gone. You can see the altar cloth shaking.`
-            `Thrale shuts his mouth in the middle of a word. You've never seen a man look so stricken. He gets down on his hands and knees, in the seaweed, and he crawls up the steps, and he talks to the altar cloth.`
+            `The play is about some fishermen and a storm. The baker is Saint Peter. Your bosun has been talked into being a palm tree. The ox is played by an ox, and has views. Seven-year-old Paloma plays the angel, equipped with paper wings and a single line: "*Be not afraid.*" She's been saying it to people since Tuesday.`
+            `Thrale is the Storm. At rehearsal he dons a wig of seaweed and strides up the chapel aisle.`
+            `You had forgotten the power of his voice. It seems to rise through the floorboards. Even the burly fishermen in the chapel step back, laughing rather nervously at their own surprise.`
+            `Something falls with a soft thud. Paloma has abandoned her wings on the floor and vanished behind the altar. Its cloth is trembling.`
+            `Thrale stops mid-word, horrified. Still wearing his seaweed wig, he gets down on all fours and crawls up the steps to speak to Paloma behind the cloth.`
             `"It's only breath," says Barnaby Thrale. "Shall I show you how it's done? It's a trick. You breathe in first, right down to your boots, before the loud bit. You *have* to, or there isn't any loud bit. So if you listen, you can always hear it coming. And once you've heard a man breathe, there's nothing to be scared of. It's only some fellow with his mouth open."`
-            `Nothing happens for a bit. Then a small voice behind the cloth takes an enormous breath.`
+            `For a moment the chapel is silent. Then you hear Paloma draw an enormous breath.`
             `The roar that comes out of there sets the ox off.`
             `"Oh, that's *good*," says Thrale. He's quite pink. "That's very good indeed. More from the boots."`
     on complete
         conversation
             `On the night, all of Saint Brigid comes, and brings its own chairs. The palm tree forgets that it's a tree and joins in with a hymn. In the second act the ox leaves, and takes Galilee with it.`
-            `But then the lamps go down, and the Storm walks up the aisle, and nobody's laughing. It howls round Saint Peter in his little boat. It tells him that it has drowned better men. It fills its chest, for the last terrible verse, and in the hush before it comes, somebody says, quite clearly:`
+            `When the lamps are lowered and the Storm strides up the aisle, the laughter ceases. It howls around Saint Peter in his little boat, boasting that it has drowned better men. As Thrale draws breath for his final terrible verse, a small voice rings out:`
             `"I heard you breathe!"`
-            `The angel has walked out to the front with her wings on crooked. It isn't her line at all. She's got her hands on her hips.`
-            `The Storm looks down at her. It lets all of the breath out again, very slowly, like a bagpipe. And then it lies down at her feet and goes to sleep.`
+            `The angel stands at the front, her wings crooked and her hands on her hips. It is not her line at all.`
+            `The Storm looks down at her. It deflates like a bagpipe, lies down at her feet and goes to sleep.`
             `They can hear the applause at Port Azure. Sister Paz, who runs the chapel, cries so hard that she has to be lent the palm tree's handkerchief. An old woman puts a fish pie into Thrale's hands and won't take it back.`
-            `Later you find him sitting on the steps by himself in the dark. He's got one of the paper feathers. "I could *see* them, Captain," he says. "All their faces." He puts it away inside his coat, as carefully as if it were money.`
+            `Later you find him alone on the chapel steps, holding one of Paloma's paper feathers. "I could *see* them, Captain," he says. "All their faces." He puts it away inside his coat, as carefully as if it were money.`
         log "Barnaby Thrale put on a play at Saint Brigid. The ox walked off with the scenery. He frightened a little girl called Paloma by accident, and spent an hour teaching her how the voice is done: you breathe in before the loud bit, and if you listen, you can hear it coming."
         log "People" "Barnaby Thrale" "On leave from his patron, who is always having his house painted. He's never allowed to see his audience. He kept a paper feather from Paloma's wings."
         log "People" "Paloma" "Seven years old, of Saint Brigid. Played the angel. Not afraid of storms any more, since she found out that they have to breathe in."

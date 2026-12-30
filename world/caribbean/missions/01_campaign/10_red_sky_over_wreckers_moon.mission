@@ -15,12 +15,12 @@ mission "Red Sky over Wreckers' Moon"
         has "Two Lanterns: done"
     on offer
         conversation
-            `There are speeches. Don Rafael Ibarra, Captain of the Watch at Havana, has written his down, and it's in numbered parts.`
-            `"Firstly," he says. He is about forty-five, and so upright that his chair seems to be leaning on him. "Firstly, the *Santa Marta* has a hundred and nine hands. Secondly, they are all alive. Thirdly, and here I depart from my text, thank you." He sits down. It's very quick. You think that he has probably been worrying about it all week.`
-            `"That's the most he's said since Easter," Captain Vidal tells you behind her hand. Across the table, Lieutenant Arana is putting bread in his pocket for the gulls. It's a good dinner, and they're good company. It has been a while since anybody was so simply pleased that you'd turned up.`
+            `As promised, there are speeches. Don Rafael Ibarra, Captain of the Watch at Havana, has written his out in numbered paragraphs.`
+            `"Firstly," he says. He is about forty-five, and so upright that his chair seems to be leaning on him. "Firstly, the *Santa Marta* has a hundred and nine hands. Secondly, they are all alive. Thirdly, and here I depart from my text, thank you." He sits down immediately, looking relieved. He's probably been worrying about the speech all week.`
+            `"That's the most he's said since Easter," Captain Vidal tells you behind her hand. Across the table, Lieutenant Arana is putting bread in his pocket for the gulls. The dinner is excellent. For once, you're someone's guest rather than a captain hired to do a job.`
             `"What a beautiful sunset," says the treasurer's wife.`
-            `Arana has gone to the window, with his mouth full. He stops chewing. "That's south," he says.`
-            `Nobody speaks. Don Rafael lays his knife and fork together, exactly parallel. "Wreckers' Moon," he says. "It has no guns." Then he says one more word, very quietly, and you see the treasurer's wife put a hand to her throat. "Vane."`
+            `Arana goes to the window, still chewing, then stops. "That's south," he says.`
+            `Nobody speaks. Don Rafael lays his knife and fork together, exactly parallel. "Wreckers' Moon," he says. "It has no guns." At his next word, the treasurer's wife puts a hand to her throat. "Vane."`
             choice
                 `"I've got friends there. Let's go."`
                     `"I have no ship ready," says Don Rafael, "except for one that is drunk."`
@@ -33,22 +33,22 @@ mission "Red Sky over Wreckers' Moon"
         log "People" "Rafael Ibarra" "Captain of the Watch at Havana. Upright, exact, and bad at speeches. Said thank you as if nobody had ever told him that he was allowed to."
     on victory
         conversation
-            `The last of them is done for. In the light from the shore, you see that there's another ship.`
-            `She's lying a mile out, beyond the reef. She's so big that you had taken her for part of the island. She is black from the waterline to the masthead, and she hasn't fired a gun. There's one lantern on her quarterdeck. Somebody is standing next to it.`
-            `The *Santa Marta* is already going round to get at her. Then the lantern goes out, and there's only the dark, and a noise of water.`
+            `As the last attacker falls silent, the fires ashore illuminate another ship beyond the reef.`
+            `A mile offshore lies a vessel so large you had mistaken her silhouette for part of the island. Black from waterline to masthead, she hasn't fired a single gun. A solitary figure stands beside a lantern on her quarterdeck.`
+            `The *Santa Marta* turns to intercept her. Before Vidal can close the distance, the lantern goes out. You hear water moving in the darkness, but can no longer make out the ship.`
     on visit
         conversation
-            `They burned the boats first. You step over the ribs of them, coming up the beach. After that they burned the breaking yard, and then the houses, one after another, as if they were working down a list.`
-            `There's one light in Wreckers' Moon that isn't a fire. You climb the tower to it. Jonas Dorritt is sitting against the wall, with his bandaged hands in his lap. The lamp's trimmed. It's burning beautifully. There would have been boats out, you see. He wouldn't have wanted them to come home to the dark.`
-            `You sit down next to him for a bit. It seems rude not to.`
+            `They burned the boats first. You step over the ribs of them, coming up the beach. Next came the breaking yard, followed by the houses, one after another, as though the attackers were working down a list.`
+            `One light in Wreckers' Moon still serves its proper purpose. At the top of the lighthouse you find Jonas Dorritt slumped against the wall, his bandaged hands resting in his lap. He is dead. The lamp is freshly trimmed and burning steadily; he must have kept it going for any boats still out at sea.`
+            `You sit beside him for a while.`
             `When you come out, Leonor Vidal is in the line for the buckets, with her fine coat on the ground. She isn't laughing. Arana has given his own coat to a little girl. She has found the bread in the pocket.`
     on complete
         conversation
-            `"Three white crosses," says Marda Quill. Her face is black, and there's a clean line down each side of it. She's sitting on an anchor, because the bench has gone. "Him. It was *him*. I'd always thought that he was for frightening children."`
+            `"Three white crosses," says Marda Quill. Tears have left two clean tracks through the soot on her face. With the bench gone, she's sitting on an anchor. "Him. It was *him*. I'd always thought that he was for frightening children."`
             `"What did they take?"`
-            `She opens her mouth to tell you, and then she stops, and looks round at it all.`
+            `She starts to answer, but the sight of the ruins silences her.`
             `"Nothing," says Marda, slowly. "They never took a thing. They burned forty boats. You'd *sell* a boat." She wipes her nose on her wrist. "What sort of pirate doesn't take anything?"`
-            `You haven't got an answer to that. You've got two dozen hurt people, and no doctor, and your own two hands. In the morning you'll have some more of an answer, or you'll have more guns.`
+            `You have no answer. For now there are dozens of injured people, no doctor and more work than the survivors can manage. The questions will have to wait until morning.`
         modify_entity port "Wreckers' Moon" prosperity 18
         modify_entity port "Wreckers' Moon" description "A crescent island of wreckers and salvagers with one safe way in. Captain Vane's ships burned the boats, the breaking yard and most of the houses. The lamp in the tower is still lit."
         modify_entity port "Wreckers' Moon" news "There isn't any talk on the quay. There isn't much of a quay. Somebody has chalked eleven names on the tower door, and underneath them, in another hand: he kept it lit."

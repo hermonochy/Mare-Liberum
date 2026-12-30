@@ -20,8 +20,8 @@ mission "How to Tell When a Harbour Is Lying"
         log "Ward is at Lantern Bay, west of King's Sounding. The harbour office has fined him for being a brig. He doesn't sound as sorry about it as you'd expect."
     on visit
         conversation
-            `You're fined twice before you have tied up. It's four gold for mooring on the left. It's another three for a receipt.`
-            `The harbour office at Lantern Bay is spotless. There are two clerks. There's a rope to stand behind, and a man who gives you a ticket. You're number sixty-three. On a bench at the back, facing the door, with his hands folded on his hat, is Elias Ward. He looks like a man at a very good concert.`
+            `Before you have even tied up, you incur two fines: four gold for mooring on the left and another three for the receipt.`
+            `The harbour office at Lantern Bay is spotless. Two clerks sit behind a counter, separated from the public by a rope. An attendant hands you ticket number sixty-three. Elias Ward sits on a bench at the back, facing the door with his hands folded over his hat. He looks like a man at a very good concert.`
             `"Sit down," he murmurs. "I'm forty-one. I've been here since yesterday. They've fined me for carrying molasses without a molasses licence. I had to buy a licence to *apply* for one."`
             `"Isn't there a harbourmaster?"`
             `"That's him. Mr Septimus Gale. That's the deputy, Mrs Gale." He nods at the counter. "You asked me something once, or if you didn't, you ought to have. How do you tell when a harbour's lying to you? Well, there it is. Take a good look. What do you see?"`
@@ -34,11 +34,11 @@ mission "How to Tell When a Harbour Is Lying"
             `"No blots," says Ward happily. "They opened at eight. There's sixty people been through. There isn't a blot, there isn't a ring where somebody's put a cup down, there isn't a dead fly. That isn't an office. That's a picture of an office." He leans over until his shoulder's against yours. "Nobody's tidy when they're telling the truth, Captain. They haven't got the *time*. If a place is lying to you, it'll be tidy. Look for the thing that's been put straight."`
             choice
                 `"Mr Briggs is tidy."`
-                    `He doesn't answer straight away. The humour goes out of his face and leaves it just thoughtful. "Yes," says Ward. "I've noticed that."`
+                    `Ward's smile fades. "Yes," he says. "I've noticed that."`
                     set noticed_briggs true
                 `"So where's the real harbourmaster?"`
                     `"I'd wondered that," says Ward.`
-            `"Listen," he says. You listen. Under the scratching of the pens, a long way off and above you, there's somebody singing *Rock of Ages*.`
+            `"Listen," he says. Beneath the scratching of pens you hear someone singing *Rock of Ages*, somewhere high above the office.`
             `"He's been at it for two days," says Ward. "He's in the lantern tower. They've locked him in."`
             choice
                 `"Let's throw them in the harbour."`
@@ -47,13 +47,13 @@ mission "How to Tell When a Harbour Is Lying"
                     `"You don't fight a thing like that," says Ward. "You *feed* it."`
     on complete
         conversation
-            `He goes out and has a word with the Nancy's crew. You have a word with yours. Between you, you have a word with every fisherman, porter and pie-seller in Lantern Bay.`
+            `Ward recruits the Nancy's crew while you enlist your own. Before long, every fisherman, porter and pie-seller in Lantern Bay has heard the plan.`
             `By noon there's a queue down to the water. They've all come to apply for something. They want a licence for a dog. They want a licence to be left-handed. Your cook would like to register his grandmother as a harbour. Every one of them has the right fee, in farthings, and every one of them wants a receipt.`
             `Mr Septimus Gale writes faster and faster. By two o'clock there's ink on his cuffs. By three there are blots. By half past, Mrs Gale has upset the inkwell into the tea. When the bosun gets to the front, and asks for a permit to be a palm tree, Mr Gale puts his head down on the desk.`
             `"We only meant to do it for the *weekend*," he says. They used to be in wine.`
-            `The harbourmaster of Lantern Bay comes down from his tower, enormous and completely hoarse, and kisses Ward on the forehead. He gets out his own ledger from behind a cupboard. It has soup on it. It's got a dead fly at every other page.`
+            `The harbourmaster emerges from the tower, an enormous man now almost completely hoarse. He kisses Ward on the forehead before retrieving his own ledger from behind a cupboard. Its pages are stained with soup, with a dead fly at every other page.`
             `"Now *that*," says Ward, "is an honest book."`
-            `You sit on the quay with him that evening, eating a pineapple with a knife. He asks how the war's going. You tell him about the convoy, and the light, and Arana's bird. He listens to every word.`
+            `That evening you share a pineapple with Ward on the quay. He asks about the war and listens as you describe the convoy, the lighthouse and Arana's bird.`
             `"You like them," he says at the end.`
             `"Yes," you say. "I do."`
             `"I'm glad," says Ward, and he sounds it. He cuts you another piece. "Did I ever tell you about the pilot? There was a captain going into a strange harbour, and he says to the pilot, 'Are you sure that you know where all the rocks are?' And the pilot says, 'Every one of them.' And there's this terrible *crunch*. And the pilot says..." He's already started to laugh. He has to put down the knife. "'That's the first.'"`

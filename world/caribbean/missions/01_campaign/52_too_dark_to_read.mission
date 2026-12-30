@@ -15,35 +15,35 @@ mission "Too Dark to Read"
         has "The Obedience: done"
     on offer
         conversation
-            `The *Santa Marta* is lying across the harbour mouth. All her guns are run out, and they're pointing at Port Royal.`
-            `A boat puts off from her. There's only one person in it. She has on her good coat, and she comes up your side without being asked, and she doesn't call you Gull.`
+            `The *Santa Marta* lies across the harbour mouth, her guns run out and trained on Port Royal.`
+            `A boat puts off from her carrying a single passenger. Vidal climbs aboard in her dress coat without waiting for an invitation. She doesn't call you Gull.`
             `"I have a warrant," says Leonor Vidal. She's looking at a place just over your shoulder. "It's for the murder of Captain Rafael Ibarra."`
             choice
                 `"You'd better come below."`
-                    `"I'd better *not*," says Vidal. And then there's somebody on the companion ladder behind you.`
+                    `"I'd better *not*," says Vidal. Someone appears on the companion ladder behind you.`
                     goto come
                 `"Leonor. Sit down a minute."`
-                    `"Don't you dare to call me that," says Vidal. And then there's somebody on the companion ladder behind you.`
+                    `"Don't you dare to call me that," says Vidal. Someone appears on the companion ladder behind you.`
                     goto come
                 `"Give me an hour. Please."`
                     `"I'll give you that," she says. She goes and stands at the rail with her back to you.`
                     defer
             label come
-                `Don Rafael has a cloth tied round his jaw, and he smells of oil of cloves. He comes to attention.`
+                `Don Rafael comes to attention, a cloth tied round his jaw and the smell of oil of cloves about him.`
                 `"Captain Vidal," he says indistinctly. "I have resigned."`
-                `You've seen her laugh in a hurricane. You have never seen her with nothing on her face at all. She walks across to him, and she takes hold of his ear, and she pinches it, hard.`
+                `For once, Vidal seems utterly lost for words. She crosses the deck, takes hold of Rafael's ear and pinches it hard.`
                 `"*Ow*," says Don Rafael.`
                 `"They gave me a flag to put on your *coffin*," says Leonor Vidal.`
-                `Toby Briggs has got the copybook open. He's holding it out to her with both hands. He doesn't read this one aloud. She has to do it for herself. *Windward Passage. To King's Ruin. SANTA MARTA TO BE DISCOURAGED.*`
+                `Toby Briggs holds out the open copybook with both hands. This time he lets her read the entry herself: *Windward Passage. To King's Ruin. SANTA MARTA TO BE DISCOURAGED.*`
                 `It takes her a long time, for such a short line.`
                 `"He saw her," you say. "He was looking at her from underneath. He wrote it down, Leonor. *Black above, blue beneath. Very large.* We thought that it was a bird."`
                 `"He always said..." She stops. She tries again. "He said people only ever look at the top."`
-                `There's a shout from the deck. The two ships behind the *Santa Marta* are hoisting flags. They're Company ships, and they've been sent to see that she does as she's told. Toby knows it without looking it up. "*To SANTA MARTA*," he says, and his voice has gone very small. "*TAKE THEM OR FIRE ON THE TOWN.*"`
-                `Nobody says a word. It's noon. There isn't a cloud from one side of the sky to the other. There are people out on the quays with their hands up to their eyes, trying to see what's the matter.`
+                `A shout from the deck draws your attention to the two Company ships behind the *Santa Marta*. They are hoisting flags to ensure Vidal obeys her orders. Toby reads the signal without consulting his book. His voice drops to a whisper. "*To SANTA MARTA. TAKE THEM OR FIRE ON THE TOWN.*"`
+                `Nobody speaks. It is noon beneath a cloudless sky. On the quays, people shield their eyes from the sun as they try to see what is happening.`
                 `Leonor Vidal looks at that signal for some time.`
                 `"Rafael," she says. "Can you make that out?"`
                 `He looks up at the flags. He looks at the great blazing sun. "It's very dark," says Don Rafael.`
-                `"It's *terribly* dark," says Leonor Vidal. And then she starts to run.`
+                `"It's *terribly* dark," says Leonor Vidal. She breaks into a run.`
                 choice
                     `"All hands!"`
                         accept
@@ -53,15 +53,15 @@ mission "Too Dark to Read"
         log "Captain Vidal was sent to arrest me for the murder of Don Rafael, who was having his tooth seen to at the time. Then she was ordered to fire on Port Royal. She says that it's too dark to read the signal. It's noon."
     on victory
         conversation
-            `It has gone quiet. The *Santa Marta* comes down past you with her rigging hanging off her, and you can see right up into her tops. There's nothing there. She's hauled down the blue flag. She's folded it up, very exactly, and has given it to Don Rafael to put in his pocket.`
+            `The guns fall silent. The *Santa Marta* passes with much of her rigging hanging loose and her mastheads bare. Vidal has hauled down the blue flag, folded it neatly and entrusted it to Don Rafael.`
             `"I haven't got another one," shouts Leonor Vidal. "I'll think of something!"`
-            `All along the harbour wall at Port Royal they're standing on one another's shoulders. Hobb has got his hat on the end of a boathook. Next to him, clinging on to a crane, Josiah Briggs is cheering, in front of people, with his mouth wide open.`
+            `Spectators clamber onto one another's shoulders along the harbour wall. Hobb waves his hat from the end of a boathook. Beside him, Josiah Briggs clings to a crane, cheering openly in front of the crowd.`
     on visit
         conversation
             `You make for St Anne's Exchange with the *Santa Marta* on your beam. On the second morning she sends you across a note.`
             `"*I asked them*," it says. "*I said that I was going to be hanged and they needn't be. A hundred and seven are staying. Two wanted to go home to their mothers, so I gave them an orange each. I bet you a crate that we lose. L.*"`
             `You think about it for a bit. Then you have them hoist the one for *FOG*.`
-            `A great yell of laughter comes back to you over the water. It goes on for longer than it ought to. It stops, and has a rest, and starts again.`
+            `A roar of laughter carries across the water, subsides for a moment and erupts again.`
     on complete
         conversation
             `"Well, that's all very fine," says Mara Bell, who has come along to hold the oil of cloves. She's leaning on the rail next to Silas Vane. "Here's another one."`

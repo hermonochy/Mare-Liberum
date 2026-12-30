@@ -6,13 +6,13 @@ mission "A Gunner's Lesson"
         expression (at_sea and flag('tutorial_oars_practised') and mission("The Oars") == 'done')
     on accept
         conversation
-            `You had expected the lesson on guns to be exciting. Ward runs it like a man teaching somebody to use a stove.`
-            `"A fires to port. D fires to starboard. W and S are for chasers, bow and stern, if you ever buy any. Guns point sideways, so to shoot a man you must first show him your whole ship. That's the entire art of it. Everything else is geometry."`
-            `He puts his palm flat on the nearest gun, just for a second, the way you would touch a dog you were not sure of. Then he steps back. "Let one go at the horizon. It won't mind."`
+            `You had expected the lesson on guns to be exciting. Ward approaches it with all the excitement of a man explaining how to light a stove.`
+            `"A fires to port. D fires to starboard. W fires the bow chasers and S the stern chasers, if you ever buy any. Your broadside guns point sideways, so before you can fire on an enemy, you must turn your ship to face him broadside-on. That's the entire art of it. Everything else is geometry."`
+            `He rests a hand on the nearest cannon before stepping clear. "Let one go at the horizon. It won't mind."`
     to complete
         expression (flag('tutorial_combat_practised'))
     on complete
         conversation
-            `The broadside goes off like a door slamming in heaven. Smoke rolls over the deck and everyone cheers, because everyone always does the first time.`
+            `The broadside goes off like a door slamming in heaven. Smoke rolls across the deck to a cheer from the crew.`
             `Ward has his head on one side, listening to the echo. "Number three's slow," he says. "Damp vent. Have somebody see to it."`
-            `Number three turns out to have a damp vent. You are still wondering how a merchant captain hears that when he changes the subject.`
+            `Number three turns out to have a damp vent. Before you can ask how a merchant captain learnt to recognise that particular fault by ear, Ward changes the subject.`

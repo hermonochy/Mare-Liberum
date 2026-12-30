@@ -10,13 +10,13 @@ mission "Captain Vane's Treasure"
         has "Once Round for the Ham: done"
     on offer
         conversation
-            `The painter's name is Mr Fitch, and he hasn't any money. He feels badly about it. He has gone through all his pockets twice, and has come up with a map.`
-            `"A sailor gave me it, for his likeness," he says. "It's Captain Vane's treasure." And your whole crew, who had been pretending to coil rope, stop pretending.`
+            `The painter introduces himself as Mr Fitch. Embarrassed that he cannot pay you for rescuing him, he searches his pockets twice before producing a map.`
+            `"A sailor gave me it for his likeness," he says. "It's Captain Vane's treasure." Your crew abandon all pretence of coiling ropes.`
             goto questions
             label questions
                 choice
                     `"Who's Captain Vane?"`
-                        `They all tell you at once. "Silas Vane!" says the bosun. "He had a town of his own, down south. Blackwater Haven. The Company shelled it flat in the year five, and killed him, and it didn't *take*. He was burning towns again inside a twelvemonth. He's got a black ship as big as a church. Three white crosses on the flag." "He came to Mercy's End," says the cook, "and there isn't a Mercy's End." They touch the rail, one after another, all the way along.`
+                        `They all tell you at once. "Silas Vane!" says the bosun. "He had a town of his own, down south. Blackwater Haven. The Company shelled it flat in the year five, and killed him, and it didn't *take*. He was burning towns again inside a twelvemonth. He's got a black ship as big as a church. Three white crosses on the flag." "He came to Mercy's End," says the cook, "and there isn't a Mercy's End." One by one, the sailors touch the wooden rail for luck.`
                         goto questions
                     `"We sail for Dead Man's Cay."`
                         accept
@@ -33,12 +33,12 @@ mission "Captain Vane's Treasure"
             `"He never struck me as a saver."`
             `"Did you *know* him?"`
             `"By reputation," says Ward.`
-            `They spend the afternoon deciding what to do with it all. The cook wants a stove with two ovens. The bosun would like a house so far inland that people ask him what the sea is like. Somebody asks Ward what he'd have.`
+            `Your crew spend the afternoon deciding how to spend their imaginary fortune. The cook wants a stove with two ovens. The bosun would like a house so far inland that people ask him what the sea is like. Somebody asks Ward what he'd have.`
             `He gives it some thought. "A roof," he says. "A really good roof."`
     on complete
         conversation
             `There are fourteen holes in the beach at Dead Man's Cay already, and nine people standing in them.`
-            `There's a professor from Bristol with a brass instrument. There are two brothers who aren't speaking. There's a whole family from Belle Rive, with a picnic, and a small boy who has dug a better hole than anyone. Every one of them has a map in his hand, and it is the same map.`
+            `Among the treasure hunters are a professor from Bristol with a brass instrument, two brothers who refuse to speak to each other, and a family from Belle Rive enjoying a picnic. A small boy has dug a better hole than anyone. They all have copies of your map.`
             `"How much did *you* pay?" says the professor, after a while.`
             `"I had it for pulling a man out of the sea."`
             `"Then you've done rather well," he says, and climbs back into his hole.`
@@ -48,14 +48,14 @@ mission "Captain Vane's Treasure"
                     `There is only one flat stone on the hill, and the small boy gets there first.`
                 `"Where would you have put it, then?"`
                     `"I'd have spent it," says Ward. But the small boy has already set off up the hill. There's only one flat stone on it.`
-            `It comes up with a noise like a kiss. Under it is a tin box, and there isn't a man on that island who's breathing. The professor holds your hat for you.`
-            `There's no gold. It is full of paper, wrapped up in oilcloth, and as dry as the day it went in. You take out the top sheet, and read it to all of them.`
+            `The stone comes loose with a soft sucking sound, exposing a tin box. Everyone crowds around in silence. The professor holds your hat while you lift it out.`
+            `Instead of gold, the box contains papers wrapped in oilcloth, perfectly dry despite their years underground. You read the top sheet aloud.`
             `"*Received of S.V., for one roof, Welsh slate, delivered to the school at Blackwater Haven. Four hundred pieces of eight. Paid in full.*"`
-            `You turn over the next. *Slates and chalk, three dozen. Paid in full.* And the next. *One bell, small. Paid in full.*`
+            `The next receipt reads: *Slates and chalk, three dozen. Paid in full.* Beneath it is another: *One bell, small. Paid in full.*`
             `"What kind of a pirate," says the cook, and has to stop and start again, "keeps *receipts?*"`
             `"It's a code," says the professor. "It must be! Give me a hundred gold for— no. *I'll* give *you* a hundred gold." He has it out of your hand before you can think of a reason why not. He goes off down the hill with the whole box under his arm, reading aloud.`
-            `"He spent it on a school?" says the small boy. He looks as if somebody had taken something away from him, and then, slowly, as if they'd given him something else.`
-            `One sheet has fallen out. Ward picks it up by the edges. It is the one about the roof. "May I keep this?" he asks you. "Nobody'll want it. There's no treasure on it."`
+            `"He spent it on a school?" says the small boy. The boy looks disappointed at first, but gradually warms to the idea.`
+            `Ward retrieves a sheet that has slipped from the box, handling it carefully by the edges. It is the receipt for the roof. "May I keep this?" he asks you. "Nobody'll want it. There's no treasure on it."`
             `He reads it several times on the way home. "Four hundred," you hear him say. "For *slate*. I'd say that he was robbed."`
         log "Dug up Captain Vane's treasure. It was a box of receipts, for a roof, some slates and a bell, all paid in full. A professor bought it for a hundred gold, because he thinks it's a code. Ward kept the one about the roof."
         log "People" "Elias Ward" "Told us from the first that there was no treasure on Dead Man's Cay, and came along to watch us dig. When everybody was choosing what they'd buy, he said that he would like a really good roof."

@@ -7,8 +7,8 @@ mission "The Shipwright's Hand"
     on accept
         set tutorial_shipwright_done true
         conversation
-            `Havana is white stone, straight lines, and soldiers in Meridian Company blue. Ward has turned his collar up, although it is not cold.`
-            `"Repairs mends your hull. Do it before you need to, not after. The Shipyard sells ships, the Outfitter sells everything you bolt to them. When you've money enough for a second hull, the Fleet page is where you tell her what to do."`
-            `"And look at Diplomacy now and then. It tells you who's cross with you. Every flag in these waters keeps a list, and it's no good finding out you're on one when you're already in the harbour."`
+            `Havana greets you with white stone buildings, orderly streets and soldiers in Meridian Company blue. Ward has turned his collar up, although it is not cold.`
+            `"Use Repairs to mend your hull. Don't wait until the damage leaves you stranded. The Shipyard sells vessels; the Outfitter sells everything you bolt to them. Once you can afford a second ship, use the Fleet page to give her orders."`
+            `"And look at Diplomacy now and then. It tells you who's cross with you. Every faction in these waters keeps a list of its enemies. Best not to discover you're on one after you've sailed into its harbour."`
     to complete
         expression (flag('tutorial_shipwright_done'))

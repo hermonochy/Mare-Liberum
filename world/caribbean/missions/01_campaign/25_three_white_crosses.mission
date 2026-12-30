@@ -15,8 +15,8 @@ mission "Three White Crosses"
         has "The Paper, Not the Ink: done"
     on offer
         conversation
-            `You are still standing over the chart when the door bangs open. It is Mara Bell, out of breath, and you have not known her long but you would have said she was not a woman who ran.`
-            `"There's a fisherman on my floor with a hole in his boat," she says. "Two ships off the Cutlass Shoals. They're stopping every sloop that comes by, putting men aboard, and going through the bilges. They let him go when they'd read his name-board. They told him who they were looking for, so he could pass it along."`
+            `You are still examining the chart when Mara Bell bursts through the door, out of breath. You had not imagined anything could make her run.`
+            `"There's a fisherman in my shop with a hole in his boat," she says. "Two ships off the Cutlass Shoals are stopping every passing sloop, sending men aboard and searching the bilges. They let him go after reading his name-board. Told him to spread the word about who they're looking for."`
             `Nell has already rolled up the chart. "The Gull."`
             `"The Gull. And they're flying black, with three crosses." Mara looks at you to see whether you understand. "It's Vane. You didn't get them all."`
             choice
@@ -27,13 +27,13 @@ mission "Three White Crosses"
                 `"Then I suppose I'd better go and introduce myself."`
                     goto plan
             label vane
-                `"You sank *a* squadron," says Nell. She counts on her inky fingers. "Mercy's End. Free port, no garrison, plundered to the floorboards. That was 'six. Since then he's come out of nowhere four, five times a year, always on some harbour that hasn't got a protector. The Company killed him once already, at Blackwater, and that didn't take either. I've stopped putting it on the front page."`
+                `"You sank *a* squadron," says Nell. She counts on her inky fingers. "Mercy's End, a free port without a garrison, plundered to the floorboards in 'six. Since then he's appeared four or five times a year, always attacking harbours without protection. The Company killed him once already, at Blackwater. That didn't take either. I've stopped putting it on the front page."`
                 goto plan
             label how
                 `"That," says Nell, "is a very good question, and I'd like to be alive to print the answer."`
                 goto plan
             label plan
-                `"You can't outrun two of them for ever," says Mara. "And you needn't go alone. The Honest Penny's skipper owes me for a mainsail. And the Nancy's in the roads." She says the last part while looking at something else. "He says he was passing."`
+                `"You can't outrun two of them for ever," says Mara. "Nor do you have to go alone. The Honest Penny's skipper owes me for a mainsail. The Nancy's in the roads, too." She glances towards the window. "He says he was passing."`
                 choice
                     `"Tell them I'll lead."`
                         accept
@@ -44,8 +44,8 @@ mission "Three White Crosses"
     on depart
         conversation
             `The Nancy comes up on your beam. For a respectable merchant brig she has a surprising number of gunports.`
-            `You have fought Captain Vane all over this sea, on the Company's behalf, and Ward never came to any of it. There was always his rigging, or his chest, or a cargo of molasses. He has come to this one. You notice that nobody asked him to.`
-            `Ward is at her rail with a glass to his eye, trained on the smudge of sail to the west. When the black flag shakes out you hear him say something, not loudly, and not to you.`
+            `Throughout the Company's campaign against Vane, Ward always found a reason to stay away: his rigging, his chest, a cargo of molasses. This time he has come without even being asked.`
+            `Ward stands at the rail with his glass trained on a smudge of sail to the west. As the black flag unfurls, you hear him mutter something to himself.`
             `"That isn't how he flew it."`
             choice
                 `"How who flew it?"`
@@ -55,13 +55,13 @@ mission "Three White Crosses"
     on visit
         conversation
             `Nell has the kettle on and a loaded pistol beside it. Ward has come in with you. He takes the chair in the corner, where he can see the door.`
-            `You put down what your boarding party brought off the Sea Viper. A tin dish. A blanket. A book, soaked through, that turns out to be the purser's.`
+            `You lay out the things your boarding party recovered from the Sea Viper: a tin dish, a blanket and a waterlogged purser's book.`
             `"Pirates," says Nell, turning a wet page, "with a purser."`
-            `"They ate well," says Mara. "Salt beef, eight pounds a man. Pease. Butter. They were paid on the first of the month." She stops. She tilts the page to the light, and then she turns the tin dish over. Stamped in the metal is a small circle with a line through it, like a globe cut in half.`
-            `Everyone in the room knows it. It is on every warehouse in Havana. It is on the back of your medal. It is the mark of the Meridian Company.`
+            `"They ate well," says Mara. "Salt beef, eight pounds a man. Pease. Butter. They were paid on the first of the month." She holds the page towards the light before turning over the tin dish. Stamped in the metal is a small circle with a line through it, like a globe cut in half.`
+            `Everyone recognises the symbol. It adorns every Company warehouse in Havana and the back of your own medal: the mark of the Meridian Company.`
     on complete
         conversation
-            `"They might have stolen it," you say. You can hear how it sounds. You have eaten at that table. You held the lamp for that man all night.`
+            `"They might have stolen it," you suggest. Even to you, the explanation sounds weak. You remember eating at the Company's table and holding the lamp for Ashcombe all night.`
             `"The dish, yes," says Mara. "You might steal a dish. You don't steal the salt beef in the right rations, on the right day, and have it signed for."`
-            `Ward has not said a word. He has taken out his watch and is holding it shut in his fist. "You'll want somebody inside," he says at last, and he says it kindly. "A Company man who'd rather be ashamed than comfortable. I think you know one." He gets up. "Don't tell Ibarra I said so. He wouldn't know the name."`
+            `Ward has been silent, his closed watch clasped in one hand. "You'll want somebody inside," he says gently. "A Company man who'd rather be ashamed than comfortable. I think you know one." He rises. "Don't tell Ibarra I said so. He wouldn't know the name."`
         log "Stopped the Red Gull and the Sea Viper. They carried a purser's book: pirates, fed Company rations and paid on the first of the month, eating off dishes stamped with the Meridian Company's mark. I have been working for the Company all this time. Ward says that I ought to show it to an honest man, and that I know one: Don Rafael Ibarra, in Havana."

@@ -16,12 +16,12 @@ mission "The Night Vane Came"
         has "With the Director's Compliments: done"
     on offer
         conversation
-            `You are still on the gallery when Ansa grips your arm. She has better eyes than you. It takes you a moment to find it, a long way south: a red smear on the underside of the clouds.`
+            `You are still on the gallery when Ansa grips your arm. She has better eyes than you. It takes you a moment to spot the red glow beneath the clouds far to the south.`
             `"That's Saint Brigid," she says.`
-            `A chapel, and sixty houses, and a palm tree that joined in with the hymns. Last month, she tells you, talking fast, the Company sent a man there to offer them the Protection. Saint Brigid said thank you, but they had managed so far.`
+            `You remember the chapel, the sixty houses and the palm tree that joined in with the hymns. Ansa hurriedly explains that a Company representative offered the town Protection last month. Saint Brigid said thank you, but they had managed so far.`
             `Down at the landing a signal gun goes off. The *Santa Marta* is there. Leonor Vidal is standing on the jetty with her back turned to Don Rafael Ibarra. They haven't spoken to each other since the Windward Passage. You can hear his voice from here, as cold as a key.`
             `"I have received a signal recalling both ships to Havana," Don Rafael is saying. "I am holding it up. You will all witness that it is too dark to read."`
-            `She turns round. She looks at the paper, and she looks at him, for a good long time. "It's *terribly* dark," says Captain Vidal.`
+            `She turns, studies the paper, then looks at him. "It's *terribly* dark," says Captain Vidal.`
             choice
                 `"Then let's go before anyone brings a lamp."`
                     goto go
@@ -37,25 +37,25 @@ mission "The Night Vane Came"
                     `"Not tonight."`
                         defer
             label go
-                `He folds the signal up small and puts it in his pocket. You have never seen him look so frightened, or so well. "Eleven times," he says. "I should like to catch him once."`
+                `He folds the signal into a small square and pockets it. His hands are trembling, but his voice is firm. "Eleven times," he says. "I should like to catch him once."`
                 accept
     on accept
         log "Saint Brigid is burning. It turned down the Company's Protection last month, and now Vane has come for it. Don Rafael has been ordered home, and has decided that it is too dark to read the order. He and Captain Vidal and I are going in together."
     on visit
         conversation
-            `The last of the raiders is finished with. In the quiet that comes after it, you see the fourth ship.`
-            `You know her. She is enormous, and black from her waterline to her trucks, and she has not fired a gun all night. There is a lantern on her quarterdeck. You have never been so close to it before. Under it stands a man in a long coat, with a forked black beard, quite still, with one hand on the rail. When he speaks it is through a trumpet, and it comes rolling over the water like something from underneath it.`
+            `As the guns fall silent, you catch sight of the fourth ship.`
+            `You recognise the enormous ship, black from waterline to masthead. She has not fired a gun all night. There is a lantern on her quarterdeck. You have never been so close to it before. Under it stands a man in a long coat, with a forked black beard, quite still, with one hand on the rail. When he speaks it is through a trumpet, and it comes rolling over the water like something from underneath it.`
             `"SAINT BRIGID. I AM SILAS VANE. I HAVE BEEN DEAD, AND I DID NOT CARE FOR IT. I TOOK THE OTHERS IN AN EVENING. YOU I SHALL TAKE AT MY LEISURE. LOOK FOR ME."`
-            `On the quay, a child begins to scream. The black ship puts up her helm and is gone, as if the dark had closed a hand on her.`
+            `On the quay, a child begins to scream. The black ship turns away and disappears into the darkness.`
             `You ought to be frightened, and you are. But there is something else as well, small and nagging, like a tune. You have the strangest feeling that you ought to clap.`
     on complete
         conversation
-            `Saint Brigid is singed, but standing. The fish market still has its roof. The old woman with the pies puts one into your hands, and will not take it back, and goes off to give one to every man on the *Santa Marta*.`
+            `Saint Brigid is singed, but standing. The fish market still has its roof. The old woman presses a pie into your hands, refuses to take it back and sets off to feed every man aboard the *Santa Marta*.`
             `Paloma is sitting on a barrel with a blanket round her. That was her, on the quay. She has stopped now. She is frowning, the way that she used to frown at the ox.`
             `"I heard him breathe," she says to you.`
             `"She's had a fright," says her mother. "Don't mind her."`
             `"He *did*," says Paloma. "Before the loud bit."`
-            `None of it does any good. By noon the Company's man is on the quay with a paper, and nobody argues with him this time. Sixty families have heard that voice. They sign the Protection one after another, on the lid of a fish barrel, and the blue flag goes up over the chapel.`
+            `By noon, despite your victory, the Company representative is on the quay with his agreement. Nobody argues with him this time. Sixty families have heard that voice. They sign the Protection one after another, on the lid of a fish barrel, and the blue flag goes up over the chapel.`
             `"We won," you say to Don Rafael. "Didn't we?"`
             `He is watching the flag. "He told them that he would come back," he says slowly. "Why would a pirate give notice?"`
             modify_entity port "Saint Brigid" faction "Meridian Company"

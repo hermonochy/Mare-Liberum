@@ -10,8 +10,8 @@ mission "The Sack of Saint's Refuge"
     on offer
         conversation
             `"You'll go in ahead of us, as a trader," says Lisle. "You'll count the guns. At midnight Captain Vane will address them, and then we'll land and burn it. All of it." He might be talking about a delivery of coal. "Go and see him. He wants to give you your orders himself. He's insisted. He has been getting *particular*."`
-            `It's dark in the great cabin. The beard's facing the window. "WHEN THEY SCREAM," says the end of the world, "LET IT BE LOUD." And then a hand comes round behind its back, trembling like a leaf, and pushes a wad of paper into yours.`
-            `You don't dare to look at it until you're back aboard. It's nine pages long. It's in green ink.`
+            `In the darkened great cabin, the magnificent beard is turned towards the window. "WHEN THEY SCREAM," says the end of the world, "LET IT BE LOUD." Behind the imposing figure, a trembling hand presses a wad of paper into yours.`
+            `Only when you return to your own ship do you dare unfold the nine pages, all written in green ink.`
             `"*THE SACK OF SAINT'S REFUGE*," it says. "*A Spectacle in Three Acts. Directed by B. Thrale.*"`
             `And underneath: "*I looked out of the window once, and I didn't do anything. I can't do that twice. CAN YOU FIND ME A TOWN THAT KNOWS HOW TO DIE?*"`
             choice
@@ -24,10 +24,10 @@ mission "The Sack of Saint's Refuge"
         log "Lisle is going to burn Saint's Refuge on Thursday night. Thrale has written nine pages of stage directions. The idea is that by the time the Black Fleet gets there, it'll already have been burned, and everybody in it will be dead, and nobody will have been hurt."
     on visit
         conversation
-            `You've got two days. You read all of it out to them, in the big room at the Refuge, and there's a silence at the end.`
+            `With two days to prepare, you gather the residents in the Refuge's large meeting room and read the entire script aloud. Silence follows.`
             `"Who gets to be dragged by the hair?" says an old lady at the front, with a rug on her knees.`
             `It nearly comes to blows. Everybody wants to die on the church steps, because of the acoustics. There's a man with a wooden leg who's willing to lose it. There are six different schools of thought about how to scream. All these years they've sat here in the sun telling one another lies, and at last somebody has come and asked them for some.`
-            `"*Act One*," you read. "*Smoke. They've got some old sheds, I hope? Upwind. Nothing with a roof that anybody's fond of.*" They've got sheds. They have a barn full of wet hay. They bury the spoons. They make four gallons of blood, out of beetroot, and the children paint each other with it, and then get shut up in the cellar with a cake, because they can't stop giggling.`
+            `"*Act One*," you read. "*Smoke. They've got some old sheds, I hope? Upwind. Nothing with a roof that anybody's fond of.*" They've got sheds. There is a barn full of wet hay, and the spoons are buried for safekeeping. Four gallons of theatrical blood are made from beetroot. The children paint each other with it until their giggling earns them confinement in the cellar with a cake.`
             `"*Act Two. Persons lying about. Remember that you're HEAVY. NOT THE KNEES FIRST. Everyone does the knees.*"`
             `"I've *seen* men die," says a bald man, offended. "They do go down on their knees."`
             `"It doesn't matter," you tell him. "He's very firm about it."`
@@ -36,14 +36,14 @@ mission "The Sack of Saint's Refuge"
             `It's midnight, and there's a lantern on the water.`
             `"SAINT'S REFUGE," says the voice. It rolls up over the harbour, and every hair on your arms gets up. You listen for the breath. There it is. "I AM SILAS VANE. YOU THOUGHT THAT YOU WERE FORGOTTEN. I FORGET *NOBODY*."`
             `"Oh, he's *good*," whispers the old lady with the rug, from underneath a cart.`
-            `The boats come in, four of them, full of cutlasses. And there's nothing left for them to do. There's fire behind the roofs. There are people lying all the way up the street. There's a woman wailing on a doorstep, who has been told that she's overdoing it. Forty pirates stand about on the beach with their mouths open.`
+            `Four boats arrive, bristling with cutlasses, only to find their work apparently done. Flames rise behind the roofs and bodies litter the street. A woman wails on a doorstep despite being told she is overdoing it. Forty pirates stand open-mouthed on the beach.`
             `"My lot got in first," you tell them, wiping your sword. It's beetroot.`
             `They don't seem to be sorry. Enoch Pardoe comes up the street, stepping round people, with his big face as white as a plate. Somebody gets hold of his ankle. It's the old lady. "Spare my *chickens!*" she cries. He gets down on one knee. He gives her a handkerchief. "I'm sorry, missus," he says. "I'm sorry. I'm sorry." You have to look the other way.`
-            `Then you see the boots. Captain Lisle has got his own lantern. He walks up through the middle of it all, not fast. He looks at each of them as he goes by. He stops for some time at the church steps. When he has gone past, the man with the wooden leg gets up, and hops round the back, and lies down again further on, because he hadn't been happy with the first one.`
+            `Then you recognise the boots. Carrying his own lantern, Captain Lisle walks slowly up the street, inspecting each body in turn. He lingers at the church steps. Once Lisle passes, the man with the wooden leg gets up, hops around the back and lies down further along the street, dissatisfied with his first performance.`
             `"How many?" says Lisle, on the beach.`
             `"Forty-one."`
             `"I made it forty-three." He puts out one finger, and touches your sleeve, and looks at what's on it. He smells it. "I have counted one of them twice," says Captain Lisle. He looks out at the lantern on the flagship, and you can feel the cold coming off him. "He was in excellent voice tonight. I shall have to have a talk with him about it."`
-            `They've been gone for a quarter of an hour before anybody moves. Then the dead get up, all down the street, and join hands, and bow.`
+            `Nobody moves until the pirates have been gone for a quarter of an hour. Then, all along the street, the dead rise, join hands and bow.`
             `"How *was* it?" says the old lady with the rug.`
         modify_entity port "Saint's Refuge" description "A haven for shipwreck survivors, retired corsairs, and anyone who has earned a second chance. Officially, Captain Vane burned it to the ground. Visitors are asked to look sorry."
         modify_entity port "Saint's Refuge" news "The town has been destroyed, and everybody in it is dead. They'd be obliged if you'd mention it elsewhere. There is to be a second performance on Saturday, for those who had to be in the cellar."

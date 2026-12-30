@@ -24,7 +24,7 @@ mission "The Commissioner Is Unwell"
                 `"Elderly," says Mrs Holt, "and he reads everything twice."`
                 goto meet
             label meet
-                `Augustus Penhallow, Commissioner of the Crown, is sitting up in bed in a nightcap. He is about eighty, the colour of candle wax, and has a very large book open on his knees. He puts a hand behind one ear.`
+                `Augustus Penhallow, Commissioner of the Crown, sits propped up in bed in his nightcap, a large book open on his knees. He looks about eighty and has the complexion of candle wax. He cups a hand behind one ear.`
                 `"I'm told that you're the captain! Speak to this side, the other one's ornamental. I am sent out here to put my seal on a paper. I am told there is no need to go and look at anything. In fifty-one years at the bar, whenever anyone has told me that there was no need to go and look at a thing, I have gone and looked at it."`
                 choice
                     `"Sir, the Company is trying to steal the sea."`
@@ -48,20 +48,20 @@ mission "The Commissioner Is Unwell"
         log "People" "Sabine Holt" "Auditor for the Merchant League at St Anne's Exchange. Helps us because it is good business, and also because it is right. Mentions the reasons in that order."
     on waypoint_1
         conversation
-            `The Commissioner's colour improves with every step he takes away from your ship. By the time he reaches the fish market at Saint Brigid he has a stick in one hand and a notebook in the other, and is counting chimneys.`
+            `The farther the Commissioner gets from your ship, the healthier he looks. By the time he reaches the fish market at Saint Brigid, he is counting chimneys with a stick in one hand and a notebook in the other.`
             `"Sixty-one!" he announces. "Sixty-one hearths. Now, what's this?"`
             `It is the old woman with the pies. She looks him up and down, decides that somebody ought to have done something about him years ago, and hands him one.`
-            `He has never had a fish pie before. He tells you so. He tells you so again, during the second. He sits on an upturned barrel in the sun with crumbs all down his waistcoat, asking her how she does the crust, and she tells him, on his good side, at length. He writes it down. It takes up two pages, and he puts the date at the top.`
+            `He tells you he has never had a fish pie before, then tells you again during his second. Sitting on an upturned barrel with crumbs down his waistcoat, he asks the woman how she makes the crust. She explains at length into his good ear. The recipe fills two pages of his notebook, which he carefully dates.`
             `"Now *that*," says the Commissioner as you help him back aboard, "is a living harbour. I'd know one again anywhere. I shall think about that pie on my deathbed, Captain, which with your permission I'm now going to go and lie on."`
         log "The Commissioner counted sixty-one hearths at Saint Brigid and ate two fish pies. He wrote the recipe down in his notebook, with the date. I haven't seen a man so happy in weeks."
     on visit
         conversation
             `Commissioner Penhallow stands on the good solid quay at Mariner's Rest and breathes in and out.`
-            `"Here's what will happen," he says. "I shall stop here until my legs are my own. Then I will visit one of these eleven harbours. I'll choose which, and I won't tell a soul. If I find it empty I shall sign for the lot, because I must take the rest on oath. But if I find a fire lit in it, Captain, and beside the fire a person who belongs there, then I shall be obliged to sit down, have my supper, and strike it off the list. And then there's no ring." He pats your arm. "The Company will be told exactly the same. That's only fair."`
+            `"Here's what will happen," he says. "I shall stop here until my legs are my own. Then I will visit one of these eleven harbours. I'll choose which, and I won't tell a soul. If I find it empty, I shall certify the lot on the strength of the sworn statements. But if I find a fire lit in it, Captain, with one of its own people beside it, I shall have to sit down, have my supper and strike that harbour off the list. Without it, the Company hasn't got its ring." He pats your arm. "The Company will be told exactly the same. That's only fair."`
             choice
                 `"Which harbour will you visit, sir?"`
                     `"If I told you that," he says severely, "it wouldn't be a surprise."`
                 `"The Company won't leave a fire burning if it knows about one."`
-                    `He looks at you for a moment, and he is not vague at all. "I am not permitted to know that," says the Commissioner. "But I should think that a sensible person would light more than one."`
+                    `He fixes you with a remarkably sharp look. "I am not permitted to know that," says the Commissioner. "But I should think that a sensible person would light more than one."`
     on complete
         log "The Commissioner will visit one of the eleven harbours without warning. If he finds a lit hearth with one of its own people beside it, the ring is broken. If he finds it empty, he will certify them all. He won't say which harbour he'll choose, and the Company knows it as well."

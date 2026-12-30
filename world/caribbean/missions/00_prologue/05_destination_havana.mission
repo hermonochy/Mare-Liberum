@@ -7,5 +7,5 @@ mission "Destination: Havana"
         expression (at_sea and flag('tutorial_combat_practised') and mission("A Gunner's Lesson") == 'done')
     on accept
         conversation
-            `"That's all I can teach you out here," says Ward. "The rest is ashore, and costs money. Lay a course for Havana. Press M for the chart, and if you double-click a port's name she'll find her own way there, more or less."`
-            `He does not sound as if he likes Havana. You ask. "It's very clean," he says.`
+            `"That's all I can teach you out here," says Ward. "The rest is ashore, and costs money. Lay a course for Havana. Press M to open the chart. Double-click a port's name to set a course automatically. She'll find her own way there, more or less."`
+            `You ask whether he likes Havana. His reply is less than enthusiastic. "It's very clean," he says.`

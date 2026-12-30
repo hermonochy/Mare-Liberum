@@ -19,38 +19,38 @@ mission "Not There at Sunset"
         log "The crew would like it recorded that we left Hollow Harbour at four in the afternoon, in good time."
     on depart
         conversation
-            `You get as far as the harbour mouth. Then the wind drops, all at once, as if somebody had shut a door on it. After that comes the fog.`
-            `Nobody says a word. The Gull turns round by herself, very slowly, until she's facing the way that she came. There's a green shoal on one side, and there's a green shoal on the other. You can't see either.`
+            `You get as far as the harbour mouth. The wind drops as abruptly as if somebody had shut a door on it. Then comes the fog.`
+            `Nobody says a word. The Gull slowly swings round until her bow faces the harbour again. Green shoals flank the entrance, but neither is visible.`
             `"Well," says the bosun, in a small high voice. "We'd have wanted to be here at *some* point."`
             `You'll have to take her back in, and wait for morning.`
     on visit
         conversation
-            `You light a fire in the last house before the church. It has been lit before. Eleven of your crew sit round it with their backs together, and the cook has got the pan.`
-            `It's a long time until morning. You take a lantern, and the bosun, who says that he'd rather be frightened in company, and you go to see what else there is.`
+            `You light a fire in the last house before the church. It has been lit before. Eleven of your crew sit around it, back to back. The cook is armed with his pan.`
+            `It's a long time until morning. You take a lantern and set out to explore with the bosun, who says he would rather be frightened in company.`
             goto town
             label town
                 choice
                     `The harbour office.`
-                        `There's a ledger on the desk, squared to the edge of it. You turn to the last page. *All boats in. All persons accounted for. T. Orme.* It's dated on the day that they vanished, and under it somebody has ruled a line.`
+                        `A ledger lies neatly aligned with the edge of the desk. You turn to the last page. *All boats in. All persons accounted for. T. Orme.* It's dated on the day that they vanished, and under it somebody has ruled a line.`
                         `"That's a cool one," says the bosun. "I'd have put *HELP*."`
-                        `There's a board on the wall with sixty hooks, one for every house in the town. There isn't a key on it. You've been in and out of those houses all day, and not one door was locked. You think about that. They'd left everything open, and taken all the keys.`
+                        `A board on the wall holds sixty empty hooks, one for every house in town. Not a single door you tried today was locked. The inhabitants left their houses open but took their keys.`
                         `You don't take your key, do you, unless you're coming back?`
                         goto town
                     `The school.`
-                        `The chairs are very small, and they're all pushed in. There's a row of pegs, with a name over each, and no coats. The slates have gone as well.`
+                        `All the little chairs are tucked under their desks. Each peg bears a child's name, but there are no coats. The slates have gone as well.`
                         `On the frame of the door somebody has marked how tall they all were, year after year, in pencil. It stops at 1708. The lowest mark's about the height of your knee. She'd be eight or so by now.`
                         `Then you remember a page in a ledger, in Tortuga. *Slates and chalk, two dozen. Children's shoes, assorted, nineteen pairs.*`
                         `You sit down rather suddenly on a very small chair. "Bosun," you say. "Would you buy *shoes* for a ghost?"`
                         goto town
                     `The beach.`
                         `The fishing boats are all here. You can see why it frightened people. If nobody had taken a boat, then where did they go?`
-                        `But the bosun has got down on his knees with the lantern. There's a groove in the shingle, a long one, right up above the tide. There's grass growing in it. "Something came ashore here," he says. "Something a good bit bigger than any of these. She sat here for a tide, and then she went off again *heavy*." He holds the light up, and looks at you. He's forgotten to be scared. "Somebody came and *fetched* them."`
+                        `But the bosun has got down on his knees with the lantern. A long groove runs through the shingle, well above the high-water mark. Grass has grown in it. "Something came ashore here," he says. "Something a good bit bigger than any of these. She sat here for a tide, and then she went off again *heavy*." He raises the lantern, his excitement overcoming his fear. "Somebody came and *fetched* them."`
                         goto town
                     `Go back to the fire.`
                         goto night
             label night
                 `It's a little after two when you hear the oars.`
-                `There's a boat coming up the harbour through the fog. It's got a blue lamp. You put out the fire with your coat, and you all get down below the windowsill, in the dark, in a row.`
+                `A blue lamp emerges from the fog as a boat approaches. You smother the fire with your coat and everyone crouches beneath the windowsill.`
                 `It stops well short of the quay. There are two clerks in it, with a rug over their knees.`
                 `"You go," says one of them.`
                 `"I went *last* year."`
@@ -62,13 +62,13 @@ mission "Not There at Sunset"
                         `It isn't a loud sneeze. It goes all the way round the harbour, and comes back.`
                         `"What was *that?*" says the boat.`
                     `"Bosun. How would you like to be a ghost?"`
-                        `You feel him turn his head to look at you. He has been terrified for fourteen hours. A slow, beautiful smile comes up over his face like the moon.`
-                `Nobody ever says afterwards whose idea it was. One candle goes on, in the window of the end house. Then it's the next house, and then the next, all up the street, one after another. Somebody opens a door, and it creaks like a soul in torment. The bosun has gone up the church tower with a boathook, and he hits the bell with it, and it goes *dunk*.`
+                        `You feel him turn his head to look at you. He has been terrified for fourteen hours. At last, a delighted grin spreads across his face.`
+                `Nobody ever says afterwards whose idea it was. A candle appears in the window of the end house. More lights follow until the whole street is illuminated. Somebody opens a door, and it creaks like a soul in torment. From the church tower, the bosun strikes the bell with a boathook. It goes *dunk*.`
                 `Then you put the doll in the window of the fifth house. You make her wave.`
                 `The scream sets off every gull for a mile. You wouldn't think that a rug and two clerks could go through a fog so fast.`
     on complete
         conversation
-            `In the morning it's as clear as glass. They're all rather pink, your crew, and they aren't meeting each other's eyes. But they're walking about in the middle of the street.`
+            `In the morning it's as clear as glass. Your crew look rather sheepish and avoid one another's eyes, but at least they are walking openly through the streets.`
             `"It's a lovely bit of work, you know," says the bosun. He's looking at the doll with real respect. "Whoever did it. The candles, and that crust. It's *art*, that is."`
             `There's something floating by the steps. It's a sheet of the Company's best paper. *No living soul. Certified by inspection, on foot.* The two of them had signed it. The ink has run a bit, because they'd dropped it in the water, sixty yards from the shore.`
             `You dry it out over the fire, and put it away carefully. Then you go up to have a look at that bell.`

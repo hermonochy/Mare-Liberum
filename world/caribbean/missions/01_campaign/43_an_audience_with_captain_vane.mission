@@ -10,8 +10,8 @@ mission "An Audience with Captain Vane"
         has "The Harbourmaster's Son: done"
     on offer
         conversation
-            `Josiah Briggs is on the end of the quay in the rain without a hat. He has been there, somebody tells you, since he heard your topsails were in sight.`
-            `He straightens Toby's collar. Then he tries to say something, and doesn't manage it, and straightens it again. "I kept a copy of the signals, Dad," says Toby. "In case." And that does it. You go and take an interest in some rope.`
+            `Josiah Briggs waits at the end of the quay, bareheaded in the rain. Someone tells you he has been there since your topsails were sighted.`
+            `He straightens Toby's collar. Unable to find the words, he straightens it again. "I kept a copy of the signals, Dad," says Toby. "In case." And that does it. You go and take an interest in some rope.`
             `When you come back, Commodore Flint is in the harbour office with her boots on the ledgers, reading Toby's copybook and making little pleased noises.`
             `"This is better than a battle," she says. "Look here. The King's Ruin, that's his flagship. She's lying at Black Flag Anchorage this month, taking on hands. Every pirate who signs his articles gets one minute alone with the great man. He looks in your eyes, they say. Big men come out shaking."`
             choice
@@ -21,7 +21,7 @@ mission "An Audience with Captain Vane"
                     goto voice
             label voice
                 `"Whose, Vane's? Everybody thinks that," says Flint. "It's in people's dreams."`
-                `It is not that. You heard it at Saint Brigid, and you wanted to clap. You have been turning it over ever since. It is like having a seed stuck in your teeth. And there was that child on the barrel, with a blanket round her. *I heard him breathe.*`
+                `But that is not what troubles you. At Saint Brigid, the voice made you want to applaud. You have been trying to place it ever since. And there was that child on the barrel, with a blanket round her. *I heard him breathe.*`
                 goto join
             label join
                 `"I want you to walk in there and look at him from a yard away, and tell me what he is," Flint says. "Is he a man they've bought? A man they've made? Or is he really Silas Vane, and we're all in more trouble than I thought?"`
@@ -40,12 +40,12 @@ mission "An Audience with Captain Vane"
         log "Toby is home with his father. According to his copybook, Vane's flagship King's Ruin is recruiting at Black Flag Anchorage, and every new hand gets a minute alone with the captain. Commodore Flint wants me to sign on and get a good look at him."
     on visit
         conversation
-            `The King's Ruin is even bigger close to. The line of men waiting to sign on goes all down her starboard gangway, and it gets quieter the nearer it is to the cabin door.`
+            `The King's Ruin looks even more imposing at close quarters. Recruits queue along her starboard gangway, their conversation dying away as they approach the cabin door.`
             `A cold, neat man in a plain black coat takes your mark. His boots are very good. "Captain Lisle," he says. You have seen that name before. It was in gold, on a wall in Havana. *Detached.* "You'll go in. You won't speak. He'll look at you, and you'll come out, and after that you'll do as I say." Somehow it is he who frightens you, rather than the door.`
-            `Then the door closes behind you, and it is dark. There is one lantern, low down, so that it throws the shadow of the beard right up the bulkhead. A shape turns round from the stern window. Two eyes catch the light.`
+            `The door closes behind you. A single lantern burns low in the cabin, casting the enormous shadow of a beard across the bulkhead. A figure turns from the stern window, its eyes catching the light.`
             `It breathes in. You hear it go all the way down to its boots.`
             `"SO," says the end of the world. "YOU WOULD SAIL WITH A DEAD MAN."`
-            `And in that instant you have it. The tune, the seed, the itch in your palms. A magnificent false beard, being combed on a ship's rail at sunset. A man in a seaweed wig, on his hands and knees, talking to an altar cloth. *Before the loud bit. You have to, or there isn't any loud bit.*`
+            `Suddenly you recognise him. A magnificent false beard, being combed on a ship's rail at sunset. A man in a seaweed wig, on his hands and knees, talking to an altar cloth. *Before the loud bit. You have to, or there isn't any loud bit.*`
             choice
                 `"Mr Thrale?"`
                     goto thrale
@@ -55,13 +55,13 @@ mission "An Audience with Captain Vane"
                 `You bring your hands together, twice, very softly.`
                 goto thrale
             label thrale
-                `The shape stops. It leans forward into the lantern light. Above the beard, a pair of kind, exhausted, terrified eyes look at you, and look at your hat, and go very wide.`
+                `The figure falls silent and leans into the lantern light. Above the beard, familiar, exhausted eyes widen as he recognises you.`
                 `"Captain?" whispers Barnaby Thrale. "Oh, thank God. Thank God. Have you any idea how long I've been trying to *resign*?"`
                 goto truth
             label truth
-                `It comes out of him in a flood, in a whisper, with one eye on the door. "They said it was to frighten smugglers. A bit of theatre! A beard and a trumpet, a few speeches, one patron. And I was good, I was really very good. They kept me in this cabin with the shutters down. I could hear the guns, but Lisle always told me it was only powder, for effect. For *effect*! And then at Saint Brigid somebody had left a shutter open, and I looked out."`
+                `Keeping an eye on the door, he pours out his story in a hurried whisper. "They said it was to frighten smugglers. A bit of theatre! A beard and a trumpet, a few speeches, one patron. And I was good, I was really very good. They kept me in this cabin with the shutters down. I could hear the guns, but Lisle always told me it was only powder, for effect. For *effect*! And then at Saint Brigid somebody had left a shutter open, and I looked out."`
                 `He puts his hand over his mouth. "It was *Paloma*," he says. "She was on the quay. I'd shown her how it was done, so that she'd never have to be... And she looked straight at me, and she *screamed*, Captain. And it was me."`
-                `He has got a paper feather pinned inside the coat, where nobody would see it.`
+                `A paper feather is pinned inside his coat, hidden from view.`
                 choice
                     `"Come with me. Now. Out of the window."`
                         goto now
@@ -71,16 +71,16 @@ mission "An Audience with Captain Vane"
                 `"Corwin Hale. He drank. He's buried off Ashen Bay in his own costume." Thrale tugs at the beard. "I'm the understudy, you see. That's the thing. If I go, Lisle will find another man this size. There's always another man."`
                 goto stay
             label now
-                `He actually takes a step. Then he stops. You watch him think of it. "If I go, they'll only cast somebody else. I'm the second. There was a man called Hale before me, he drank. There's always another man this size, Captain. Out-of-work actors aren't scarce."`
+                `He takes a step towards the window before reconsidering. "If I go, they'll only cast somebody else. I'm the second. There was a man called Hale before me, he drank. There's always another man this size, Captain. Out-of-work actors aren't scarce."`
                 goto stay
             label stay
-                `He looks at the door. He is shaking. He takes hold of the beard in both hands, as if to pull it off, and then, slowly, he smooths it flat.`
+                `Glancing at the door, he grips the beard with trembling hands as though about to tear it off. Instead, he carefully smooths it flat.`
                 `"I'm a coward, you know," says Barnaby Thrale. "I've made a study of it. But if I stayed, I'd *hear* things."`
     on complete
         conversation
             `"You don't have to do that," you tell him.`
             `"No," he says. "It'll be the best thing I ever do, and nobody will know." He tries to laugh. "Isn't that always the way? Listen, there's an old gunner aboard called Cobb, who sailed with the real Vane. He doesn't believe in me. He's gone ashore at Gallows Key and he's telling the others. Most of these men are real pirates, Captain. They think that I'm *him*. If they ever found out who pays me, they'd burn this ship to the keel. Find Cobb."`
-            `The latch moves. Thrale draws himself up, and up, and it is like watching a fire catch. By the time the door opens there is nobody in that cabin except Captain Silas Vane.`
+            `The latch moves. Thrale straightens, squares his shoulders and assumes his commanding expression. By the time the door opens there is nobody in that cabin except Captain Silas Vane.`
             `"HE WILL DO," says the voice. "TAKE HIM OUT. HE HAS BEEN WEEPING."`
             `You stagger past Lisle with your hat pulled down. It is not entirely an act.`
         log "Captain Vane is Barnaby Thrale. The Company hired him to play Vane and told him it was theatre. He is the second to play the part. I offered to take him out, and he chose to stay aboard and be our ears, though he is scared half to death."

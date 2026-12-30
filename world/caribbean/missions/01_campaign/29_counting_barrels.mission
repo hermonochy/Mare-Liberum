@@ -10,7 +10,7 @@ mission "Counting Barrels"
         has "The Night Vane Came: done"
     on offer
         conversation
-            `Don Rafael Ibarra has been put on leave. It's for his health. He's sitting on the chapel steps at Saint Brigid, in his uniform, with his hands on his knees, looking like a man who has been left behind by a coach.`
+            `Don Rafael Ibarra has been put on leave, ostensibly for his health. You find him on the chapel steps at Saint Brigid, still in uniform, looking like a man who has missed his coach.`
             `"I need to get into the magazine at Havana," he says. "I have to know how much is there, and then I'll know how much isn't. But there's a book at the door. If I sign the book, then I'll have been there." He clears his throat. "I believe that the word is *burglary*. I have never done one. I'd wondered if you would know how."`
             goto questions
             label questions
@@ -33,11 +33,11 @@ mission "Counting Barrels"
             `"Halt! Who goes there?"`
             `"I am," says Don Rafael, with a terrible effort, "a fishmonger."`
             `"What sort of fish?"`
-            `There's a very long silence. You can see him looking for one. "Rectangular," says Don Rafael.`
+            `He searches his memory for a fish. There is a long silence. "Rectangular," says Don Rafael.`
             `"We'll put you in a barrel, sir," says the cook.`
     on visit
         conversation
-            `So at midnight there are two casks on a handcart, going up the hill to the magazine at Havana. You're in one. Your cook is pushing, and whistling, and doing it much too well.`
+            `At midnight a handcart carrying two casks rattles up the hill to the Havana magazine. You are inside one of them. Your cook pushes the cart, whistling with rather more confidence than the occasion warrants.`
             `"Halt!" says somebody. "Who goes there?"`
             `"Captain Rafael Ibarra," says the other cask, loudly and clearly, "of the Watch."`
             `The cart stops. You can hear a moth going round the lantern. You shut your eyes, in the dark, in the smell of pickled herring.`
@@ -46,9 +46,9 @@ mission "Counting Barrels"
             `"So I'll put down that it was biscuit."`
             `"I should be *extremely* obliged to you," says Don Rafael.`
             `"There's a good few of us been wondering when you'd come and take a look, sir," says the watchman. You hear a key go round. "Mind the dog. He's called Admiral."`
-            `Once he's inside he's a different man. He takes off his fishmonger's hat. He goes up and down those rows with a candle and a bit of chalk, with his lips moving, and there isn't a sound but the tap of his knuckle on the staves. You realise that you've never before seen him happy.`
-            `Then you see it go.`
-            `"One in six," he says. He does it again. "One barrel in every six. For nine years. It comes in, and I countersign for it, and it goes out again. There's my name." He has got the ledger open on a cask of pease. "All of it to the same place. King's Sounding. There aren't the *ships* at King's Sounding. There aren't four hundred men on the whole of that station." His finger goes down the page, and stops, and he doesn't say anything.`
+            `Once inside, Rafael discards his fishmonger's hat and sets to work. With a candle and a piece of chalk he moves along the rows, counting silently and tapping the barrel staves. For once he looks thoroughly content.`
+            `His expression changes as he checks his tally.`
+            `"One in six," he says. He does it again. "One barrel in every six. For nine years. It comes in, and I countersign for it, and it goes out again. There's my name." He has got the ledger open on a cask of pease. "All of it to the same place. King's Sounding. There aren't the *ships* at King's Sounding. There aren't four hundred men on the whole of that station." He runs a finger down the page until something stops him.`
             `You hold the candle nearer. It's only from this year. *Beef, pease, biscuit, powder. Lamp-black, forty barrels. By convoy to King's Sounding. Escorted and delivered in good order by the Wayward Gull.*`
             choice
                 `"I fought three ships to get it there."`
@@ -57,17 +57,17 @@ mission "Counting Barrels"
                     `"What's over the hill?"`
                     `"They wouldn't say. They told us that it was the powder."`
                     `"They told me that, too," says Don Rafael.`
-            `There's a noise behind you. It's the cook. He's sitting down on an upturned bucket. "That was my *Admiral*," he says. "I painted a face on him. I sent him off to feed *them?*"`
+            `Behind you, the cook sinks onto an upturned bucket. "That was my *Admiral*," he says. "I painted a face on him. I sent him off to feed *them?*"`
     on complete
         conversation
             `You sit in the dark, the three of you and the dog.`
-            `"It's a thief," says Don Rafael. "It'll be somebody at King's Sounding. The commandant, perhaps. It'll be several people. The Director can't possibly know." He's folding up his figures, smaller and smaller. "He would have told me. I'll write and ask him."`
+            `"It's a thief," says Don Rafael. "It'll be somebody at King's Sounding. The commandant, perhaps. It'll be several people. The Director can't possibly know." He folds his sheet of figures into an increasingly small square. "He would have told me. I'll write and ask him."`
             choice
                 `"And if he does know?"`
-                    `He gets the hat, and puts it back on, and does it up under the chin. "Then I've been twenty years in the wrong trade," says Don Rafael, "and I'd have done better in fish."`
+                    `He retrieves his hat and ties it beneath his chin. "Then I've been twenty years in the wrong trade," says Don Rafael, "and I'd have done better in fish."`
                 `"Be careful how you ask."`
                     `"I don't know how to do that," he says. "I'd only get it wrong. I shall just ask."`
-            `On the way out he stops at the door. He takes the pen, and he looks at the book there for a long time. And then he signs it. You can't stop him. *R. Ibarra*, it says. *Biscuit.*`
+            `At the door he picks up the pen. After studying the book for a long time, he signs it. You can't stop him. *R. Ibarra*, it says. *Biscuit.*`
         log "Got Don Rafael into the magazine at Havana in a barrel. One cask in every six goes to King's Sounding, and never comes back, and there aren't the ships there to eat it. It's been going on for nine years."
         log "I took some of it there myself. I fought three ships for it, and I was proud of it. It's in the ledger, with my ship's name. I think that I've been feeding the Black Fleet."
         log "People" "Rafael Ibarra" "Broke into his own storehouse, disguised as a fishmonger, and signed for it on the way out. He still thinks that it must be somebody at King's Sounding. He's going to write to the Director and ask."

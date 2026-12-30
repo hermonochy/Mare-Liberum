@@ -13,8 +13,8 @@ mission "Once Round for the Ham"
     on offer
         conversation
             `There is bunting on the crane at Port Royal, and a ham on a velvet cushion in the window of the harbour office.`
-            `The man behind the desk has his ledgers squared to the edge of it and his pens laid out by size. There is a tin of ginger lozenges at his elbow, which he offers to everybody and nobody takes twice. "Josiah Briggs," he says. "Harbourmaster. It's the Race. Once round the mark at Tortuga, and home. The first ship in gets the ham, and is, ah, insufferable until next year. That part isn't in the rules, but it's what happens."`
-            `He turns a ledger round for you to sign. "Captain Rudge has won it nine times running," he says, and drops his voice. "We'd be so very grateful for anybody else."`
+            `Behind the desk, a man has arranged his ledgers in perfect alignment and sorted his pens by size. At his elbow sits a tin of ginger lozenges. He offers them to everybody; nobody takes a second. "Josiah Briggs," he says. "Harbourmaster. It's the Race. Once round the mark at Tortuga, and home. The first ship in gets the ham, and is, ah, insufferable until next year. That part isn't in the rules, but it's what happens."`
+            `He turns a ledger round for you to sign. "Captain Rudge has won it nine times running," he says, lowering his voice. "We'd be so very grateful for anybody else."`
             `You can see Captain Percival Rudge through the window. He is standing in front of his ship, which is called the *Percival's Pride*, having his portrait painted with one hand on his hip. The painter has already put in the ham.`
             branch sailed
                 expression flag('ward_gave_advice')
@@ -43,26 +43,26 @@ mission "Once Round for the Ham"
     on depart
         conversation
             `Eleven ships cross the line together, if you can call it a line. The *Percival's Pride* goes by close to windward. As she passes, somebody on her deck tips two buckets of fish guts over your bows, and every gull in Jamaica comes to see about it.`
-            `You can hear all the other captains. They're bellowing at their crews, and their crews are bellowing back. Then the Nancy slides up on your other side, and it's as if somebody had shut a window.`
-            `Ward is standing at her rail with his hands behind him. Now and then he says something, in the voice of a man asking for the salt, and twenty hands go and do it.`
+            `Captains bellow orders across the water, their crews shouting back. The Nancy slips alongside amid the uproar, remarkably quiet.`
+            `Ward is standing at her rail with his hands behind him. Every so often he gives an order in the tone of a man asking for the salt. Twenty hands promptly set to work.`
     on waypoint_1
         conversation
             `The mark at Tortuga is a rowing boat with a square grey woman sitting in it, under an umbrella. She has a pencil behind each ear. Every ship that goes round her has to put in at the south pier and get its ticket stamped, and she charges a penny for the stamp.`
             `"Mara Bell," she says. "Chandler. You're third." She stamps it. "Rudge came by an hour since. He paid me with a button."`
             `"And the Nancy?"`
-            `"Ten minutes." She looks out past you, at the brig going away under all the sail she has. It isn't quite a smile, but it's in the same street. "Look at the old fool," says Mara. "He's *enjoying* himself."`
+            `"Ten minutes." She watches the brig disappearing under full sail, the corners of her mouth beginning to lift. "Look at the old fool," says Mara. "He's *enjoying* himself."`
     on visit
         conversation
             `Two miles from the line, there are three of you left in it. The *Percival's Pride* is ahead by a length. You're level with the Nancy, near enough to throw a biscuit aboard her, and on every roof in Port Royal people are jumping up and down.`
-            `Then somebody falls off the *Percival's Pride*. It is the painter. Rudge had brought him along to do the finish.`
-            `He goes in backwards with his easel. He comes up once. You see Captain Rudge look round. You see him look at the painter, and look at the line, and turn his face to the front again.`
-            `The Nancy's helm is over before the man has finished falling.`
+            `A figure topples over the rail of the *Percival's Pride*: the painter, whom Rudge had brought aboard to capture his triumphant finish.`
+            `The painter hits the water backwards, still clutching his easel. He surfaces once. Rudge glances at him, judges the distance to the finish and turns back to his course.`
+            `Ward has already put the Nancy's helm over.`
             choice
                 `Put about, and go back for him.`
-                    `You get there together, one on each side. Ward has him by the collar and you have him by the easel. He's a very small painter, and he has swallowed a good deal of the bay. He won't let go of his brush.`
+                    `You reach him alongside the Nancy. Ward catches the painter by his collar while you pull the easel clear. He's a very small painter, and he has swallowed a good deal of the bay. He won't let go of his brush.`
                     set stopped_for_painter true
                 `The Nancy's nearer. Go for the line.`
-                    `The Nancy *is* nearer. You tell yourself so all the way in. You go past Rudge in the last fifty yards, and take the race by the length of your bowsprit, and it's a very fine piece of sailing. It takes you a moment to notice that nobody on the quay is looking at you. They're all looking over your shoulder, at an old man in a blue coat, hanging off the side of a brig by one hand.`
+                    `The Nancy *is* nearer. You tell yourself so all the way in. You overtake Rudge in the last fifty yards and win by the length of your bowsprit. It is a fine piece of sailing. It takes you a moment to notice that nobody on the quay is looking at you. They're all looking over your shoulder, at an old man in a blue coat, hanging off the side of a brig by one hand.`
                     set stopped_for_painter false
     on complete
         conversation
@@ -75,7 +75,7 @@ mission "Once Round for the Ham"
                 `"Rule six," reads the harbourmaster, and his voice shakes. "*A ship shall finish with everyone she started with.* In eleven years, Captain Rudge, I've never had occasion to read that out." He puts the ham into your arms. "They crossed the line together, gentlemen, but the Nancy hung back. I saw her do it."`
                 `"New foremast," says Ward. "It drags."`
             label question
-                `You eat it that night in the Nancy's cabin, all of you, with the painter in a blanket. Ward sits on the far side of the table, with his back in the corner and his eye on the door. He has a silver watch in his hand, and he winds it, and holds it to his ear. You can see from here that it isn't going.`
+                `You eat it that night in the Nancy's cabin, all of you, with the painter in a blanket. Ward sits on the far side of the table, with his back in the corner and his eye on the door. He winds a silver watch and holds it to his ear. From across the table you can see that its hands have not moved.`
                 `"Go on, then," he says. "One question."`
                 choice
                     `"Why do you wind a watch that doesn't work?"`
@@ -83,7 +83,7 @@ mission "Once Round for the Ham"
                     `"How do you get them to do it, without shouting?"`
                         `"If you shout, they only hear the shouting," says Ward. He passes the painter some more ham. "Besides. If you're quiet, they have to come closer. It's hard to be frightened of a man when you're leaning over to hear him." He frowns. "I had that the wrong way round for years."`
                     `"Why do you always sit facing the door?"`
-                        `"In case it's somebody I know," says Ward. It takes you until the pudding to see that this isn't an answer.`
+                        `"In case it's somebody I know," says Ward. By the time pudding arrives, you realise he has told you almost nothing.`
         log "Won the Port Royal ham. Captain Rudge sailed on and left a man in the water, a yard from the finish, for the sake of it. The Nancy went about without waiting to be asked."
         log "People" "Elias Ward" "Never raises his voice. He'll give up a race to fish out a painter, and then make out that his foremast drags. Winds a silver watch that doesn't go."
         log "People" "Percival Rudge" "Captain of the Percival's Pride, and proud of it. Left his own portrait painter to drown."

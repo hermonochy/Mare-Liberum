@@ -10,8 +10,8 @@ mission "The Paper, Not the Ink"
     on offer
         conversation
             `You spread the chart on your cabin table and spend the evening being disappointed by it.`
-            `It is a list of old misfortunes. Fever here, a fire there, a hurricane, a failed gold mine. Any schoolmaster could have drawn it up. Nobody breaks into a ship for a list of things that everyone already knows.`
-            `Unless there is something about it you cannot see. "Show her the paper, not the ink." You hold it up to the lamp. It is paper. It has the usual faint marks in it. You put it down again.`
+            `It catalogues familiar disasters: an outbreak of fever, a fire, a hurricane, a failed gold mine. Any schoolmaster could have drawn it up. Nobody breaks into a ship for a list of things that everyone already knows.`
+            `Perhaps the secret is in the paper itself. You remember Isabel's instruction and hold the chart up to the lamp, but the faint marks in the sheet mean nothing to you.`
             choice
                 `Take it to Nell Pike in Tortuga.`
                     accept
@@ -21,7 +21,7 @@ mission "The Paper, Not the Ink"
         log "I can't see anything in the chart worth hiding. Isabel Crowe thought a Tortuga printer called Nell Pike would. Taking it to her."
     on visit
         conversation
-            `Nell Pike's print shop is a shed behind the net-makers, and Nell Pike is up a ladder in it, swearing at a roller. She is not yet thirty, with ink to the elbows and one smear of it across her forehead like a second pair of eyebrows.`
+            `Nell Pike's print shop occupies a shed behind the net-makers. You find her up a ladder, swearing at a roller. She is not yet thirty, with ink up to her elbows and a streak across her forehead like an extra eyebrow.`
             `"If it's a wedding, I'm full till Thursday. If it's a hanging, I need the name spelled."`
             `You tell her who sent you. She comes down the ladder without using the last four rungs.`
             `"Isabel's dead?"`
@@ -30,18 +30,18 @@ mission "The Paper, Not the Ink"
                     `"Then she's not dead. She'd have left a note. She'd have left a note with footnotes." But her hands are not quite steady when she takes the chart.`
                 `"I was hoping you could tell me."`
                     `She shakes her head. Her hands are not quite steady when she takes the chart.`
-            `She reads the ink first and shrugs. "The dead harbours. So?" Then you give her the message, and her face changes. She carries the sheet to the window, holds it flat against the glass with the sun behind it, and goes very quiet.`
-            `"Come and look," she says. "See the lines, like ribs? And there, in the corner. That's a watermark. The mill puts it in when the paper's still wet, you can't add it after and you can't take it out. A crown over a fish, that's Harmsworth's mill, in Kent. I buy from them. And under the fish they put the year."`
-            `Under the fish, pale as breath, are four figures. 1704.`
+            `She scans the chart and shrugs. "The dead harbours. So?" When you repeat Isabel's message, she takes the sheet to the window and holds it against the sunlit glass. Her expression becomes serious.`
+            `"Come and look," she says. "See those lines, like ribs? Look in the corner. That's a watermark. The mill puts it there while the paper's still wet; you can't add it afterwards or take it out. A crown over a fish means Harmsworth's mill in Kent. I buy from them. They put the year beneath the fish."`
+            `Four faint figures are visible beneath the fish: 1704.`
     on complete
         conversation
             `"All right," you say. "So it's old paper."`
-            `"Look at the edge. The plate-mark, where the press bit it. That was printed on damp new paper, and it was printed once, ink and all, circles and dates and everything. I'd swear to it in court. This was made in 1704." Nell puts one black fingertip beside the first circle. "Now read me the dates."`
+            `"Look at the edge, where the printing plate left its impression. This was printed on damp, newly made paper, all in one impression: the chart, the circles, the dates. I'd swear to it in court. This was made in 1704." Nell points to the first circle with an ink-blackened finger. "Now read me the dates."`
             `"Widow's Harbour, 1699," you read. "Saint Edmund's Rest, 1701. Port Folly, 1702. Fort Resolute, 1703."`
             `"Fine. All dead before this was printed. Go on."`
             `Blackwater Haven, 1705. Mercy's End, 1706. Ashen Bay, 1707.`
             `Hollow Harbour, 1708. Last Lantern, 1709. Golden Promise, 1711.`
-            `You stop reading. Outside, the net-makers are laughing about something. It seems to be coming from a long way off.`
+            `You stop reading. Outside, the net-makers are still laughing, oblivious to what you have just discovered.`
             `"This isn't a record," says Nell Pike. "It's a timetable."`
         log "The chart was printed in 1704. Nell Pike proved it from the watermark in the paper. Four of the harbours on it were already dead by then. The other seven died in 1705, 1706, 1707 and after. Somebody decided which towns would be abandoned, and when, before it happened. It isn't a record. It's a timetable. Captain Vane burned some of these towns, but I never heard of a pirate who had his plans engraved."
         log "People" "Nell Pike" "Printer in Tortuga and a friend of Isabel Crowe. Reads paper the way other people read faces. Proved the chart was made years before the disasters it lists."

@@ -10,7 +10,7 @@ mission "Carry Them Home"
         has "Every Chimney You Can Find: done"
     on offer
         conversation
-            `Every boat in Freehaven is in the water, and some that you would not have called boats. There are goats. There is a dresser. Tabitha Orme is standing in your bows with the clapper of the church bell wrapped up in a blanket, like an infant.`
+            `The families have agreed to return to Hollow Harbour, and you have offered to lead their little convoy home. By the time you reach the quay, every boat in Freehaven is afloat, including some you would hesitate to call boats. Among the cargo are goats and a dresser. Tabitha Orme stands in your bows, cradling the church bell's clapper in a blanket like an infant.`
             `"There's weather coming," says your bosun, squinting south.`
             choice
                 `"Then we'd better get ahead of it."`
@@ -23,18 +23,18 @@ mission "Carry Them Home"
         set_sea_state storm 150
         conversation
             `You do not get ahead of it.`
-            `It comes up from the south like a wall being built. By dark the little boats are strung out behind you on one long line, going up and down like beads. The Gull takes it green over the bow. Her pump, which has always sung, sings.`
+            `The storm rises from the south like a wall. By dark the little boats pitch in a long line behind you. Green water pours over the Gull's bow, and her familiar pump sings as the crew work it.`
             `Someone begins it in the third boat back: a dreary old hymn, much too slow. It comes to you in scraps between the seas. The next boat takes it up. When there is a gap in the noise you can count them by it, voice by voice, all the way down the line in the dark, and know that they are still there.`
             `Isabel is at your elbow, soaked to the bone. "The mainsail," she shouts in your ear, "is *holding!*" She sounds furious about it. She is crying.`
     on visit
         conversation
-            `The morning is as clean as a plate. Hollow Harbour lies there in it, with its green boats and its shut doors.`
-            `Nobody seems to want to be the first off. So Tabitha Orme goes, seventy years old, down the ladder and through the shallows with her skirts in one hand and her keys in the other. She walks up the beach, along the street with grass in it, to the third house on the left. She finds the key. It takes her two tries.`
+            `Morning brings a clear sky. Ahead lies Hollow Harbour, its green boats still on the beach and its doors shut.`
+            `Nobody seems willing to be the first ashore. At seventy, Tabitha Orme climbs down the ladder and wades through the shallows, skirts in one hand and keys in the other. She follows the overgrown street to the third house on the left and finds the right key. It takes her two attempts to open the door.`
             `You see her stand there in the doorway and look at the table laid for five.`
             `Then she says, loud enough for the whole harbour to hear, "Well! *Somebody's* got some washing up to do." And everybody comes ashore at once.`
     on complete
         conversation
-            `By noon there is smoke. First one chimney, then four, and then so many that you lose count. Somebody has hung the clapper on its hook. They have left the rope for Tabitha.`
+            `By noon, smoke rises from one chimney, then four, then too many to count. Somebody has hung the clapper on its hook. They have left the rope for Tabitha.`
             `You have heard so much about the bell of Hollow Harbour. E flat, a little under. When it comes it goes right through you and out over the water, one huge, sad, golden note, and it does not stop for a long time. Up on the hill, Isabel Crowe sits down suddenly in the grass.`
             `And far out on the edge of the sea to the north, somebody who has been watching for smoke puts up a string of flags. Toby Briggs, who has insisted on coming, already has his copybook out. He finds the page. His voice is quite steady.`
             `"To squadron," he reads. "All ships. Hollow Harbour."`

@@ -4,13 +4,13 @@ mission "The Two-Seal Packet"
     source "Havana"
     destination "Cormorant Quay"
     waypoint "Northwatch" "Have the return read, witnessed and sealed a second time."
-    lead "The Meridian Company's shipping office in Havana pays strangers to carry paper from one desk to another. It is dull, and it is money."
+    lead "The Meridian Company's shipping office in Havana pays strangers to carry paper from one desk to another. Dull work, but it pays."
     reward 160
     to offer
         expression (flag('tutorial_complete'))
     on offer
         conversation
-            `The Meridian Company shipping office in Havana has a long counter, a longer queue, and one clerk. When you finally reach him he pushes a flat leather packet across the counter without looking up. It is tied with cord and closed with blue wax.`
+            `The Meridian Company shipping office in Havana has a long counter, a longer queue, and one clerk. When you finally reach him, he pushes a flat leather packet across the counter without looking up. It is tied with cord and closed with blue wax.`
             `"Return of Vacant Harbours, in duplicate. Northwatch to be read against the copy and witnessed, red seal. Then the registrar at Cormorant Quay, who will put it in a cupboard. A hundred and sixty on delivery. Do not get it wet."`
             choice
                 `"What's a Return of Vacant Harbours?"`
@@ -20,7 +20,7 @@ mission "The Two-Seal Packet"
                 `"Not today."`
                     defer
             label what
-                `He does look up at that. It is possible that nobody has ever asked. "It is a list," he says slowly, "of harbours. Which are vacant." He waits to see whether you need this explained further.`
+                `For the first time, the clerk looks up. "It is a list," he says slowly, "of harbours. Which are vacant." He waits to see whether you need this explained further.`
                 choice
                     `"Say no more. I'll take it."`
                         goto take
@@ -32,13 +32,13 @@ mission "The Two-Seal Packet"
                 `You sign for it in three places. It is the least interesting thing that anyone has ever paid you to do.`
                 accept
                 label with_ward
-                    `When you bring it aboard, Ward turns the packet over twice and holds it by the edges. "Dead harbours," he says. "Now what would a trading company want with those?" He gives it back. "Well. It's paid work."`
+                    `Aboard ship, Ward examines both sides of the packet, careful not to touch the seal. "Dead harbours," he says. "Now what would a trading company want with those?" He gives it back. "Still, it's paid work."`
                     accept
     on accept
         log "Carrying a sealed Company packet, a Return of Vacant Harbours, from Havana to Northwatch for a second seal, and then to the registrar at Cormorant Quay. A list of places where nobody lives. The Company pays for some strange things."
     on waypoint_1
         conversation
-            `The witnessing clerk at Northwatch is a young man with a cold. He breaks the cord, unfolds the original and the copy side by side, and reads each line aloud, because the regulations say aloud.`
+            `The witnessing clerk at Northwatch is a young man with a cold. He unties the packet and lays the two sheets side by side. The regulations require him to read every entry aloud, cold or no cold.`
             `"Vacant harbours, certified by inspection. Ashen Bay. Blackwater Haven. Forgotten Grace. Fort Resolute. Golden Promise. Hollow Harbour." He sneezes. "Last Lantern. Mercy's End. Port Folly. Saint Brigid. Saint Edmund's Rest. Widow's Harbour. Twelve. Copy agrees with original."`
             choice
                 `"Saint Brigid isn't vacant. People live there."`
@@ -46,9 +46,9 @@ mission "The Two-Seal Packet"
                 `"Is that everything?"`
                     goto stamp
             label brigid
-                `The clerk looks at the page, and then at the other page. "It says Saint Brigid on both," he points out.`
+                `The clerk compares the two pages. "It says Saint Brigid on both," he points out.`
                 `"I've bought fish there."`
-                `"I witness the copy, Captain. I don't witness the fish." He says it without malice. He melts the red wax, stamps it, and writes the date beneath in a very neat hand. "Somebody in Havana will have it in hand, I'm sure."`
+                `"I witness the copy, Captain. I don't witness the fish." He sounds more apologetic than annoyed. He presses his stamp into a pool of red wax and dates the seal in a remarkably neat hand. "Somebody in Havana will have it in hand, I'm sure."`
                 set noticed_saint_brigid true
                 goto done
             label stamp
@@ -59,5 +59,5 @@ mission "The Two-Seal Packet"
         log "The clerk at Northwatch read the Return aloud and sealed it. Twelve vacant harbours, the tenth of them Saint Brigid, which I am fairly sure still has people in it."
     on visit
         conversation
-            `The registrar at Cormorant Quay checks the blue seal, checks the red one, enters the packet in a book, and puts it in a cupboard. The cupboard is very full. He counts out a hundred and sixty gold and wishes you a good afternoon.`
-            `That is all. It takes under four minutes. Of everything you will do this year, you would have bet on this being the first you forgot.`
+            `At Cormorant Quay, the registrar examines both seals, records the delivery in his ledger and squeezes the packet into an already crowded cupboard. He counts out a hundred and sixty gold and wishes you a good afternoon.`
+            `The whole business takes less than four minutes. Nobody even opens the packet.`

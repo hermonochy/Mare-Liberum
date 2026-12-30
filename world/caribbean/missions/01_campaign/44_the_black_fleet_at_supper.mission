@@ -11,14 +11,14 @@ mission "The Black Fleet at Supper"
     on offer
         conversation
             `You had meant to be gone by morning. Captain Lisle has other ideas.`
-            `He has come aboard without being piped. He walks right round your deck in those very good boots, and he doesn't touch anything. "She's small," he says. "She's shabby. Nobody would look at her twice. That's useful." He takes out a watch, and checks it against something in his head. "The men at Rookery Cove are to be paid. You'll carry the purser there, and the chest. Two of my people will go with you, to see how you do."`
+            `He has come aboard without being piped. In his immaculate boots, he makes a circuit of your deck without touching a thing. "She's small," he says. "She's shabby. Nobody would look at her twice. That's useful." He consults his watch, evidently checking it against some private schedule. "The men at Rookery Cove are to be paid. You'll carry the purser there, and the chest. Two of my people will go with you, to see how you do."`
             `He stops in front of you. "What did you say to him?" he asks. "In there. You were in there for nearly four minutes."`
             choice
                 `"He did all the talking."`
                     `"Yes," says Lisle, after a moment. "He does."`
                     accept
                 `"I don't remember. I was too frightened."`
-                    `It's the right answer. You see something behind his eyes put down its pen.`
+                    `Lisle seems satisfied with that answer.`
                     accept
                 `"I need to get some stores aboard first."`
                     defer
@@ -27,11 +27,11 @@ mission "The Black Fleet at Supper"
     on depart
         conversation
             `The purser of the Black Fleet is a thin man called Dobbin, with sleeve garters. He'd like you to sign for the biscuit. "I'm supposed to be in insurance," he tells you, at supper. "It's what my aunt thinks."`
-            `Next to him, taking up most of the bench, is Enoch Pardoe. He has a scar from his hair to his chin, and hands like shovels, and he's cutting up the purser's meat for him, because Mr Dobbin gets sick if he looks down. There's an anchor on his forearm. One of the flukes is crooked.`
+            `Enoch Pardoe occupies most of the bench beside him. With a scar from hairline to chin and hands like shovels, he is gently cutting up the purser's meat because Mr Dobbin feels sick whenever he looks down. An anchor is tattooed on Pardoe's forearm, one fluke crooked.`
             `"My dad drew it like that," says Pardoe, when he sees you looking. "He put it at the bottom of all his letters. He never could do that side." He goes on cutting. "He was at Blackwater. I was at my gran's, with the measles. So when they said that Captain Vane had come back, well. I'd have *swum*."`
             `"What's he like?" you ask.`
             `"He gave me his handkerchief, once," says Pardoe. He's gone rather shy. "He said, *COURAGE.*"`
-            `Then the door opens, and somebody comes in backwards with the soup. He's as thin as a rope's end. He turns round and sees you, and the pot goes all over the floor.`
+            `A man as thin as a rope's end backs through the door carrying the soup. When he turns and sees you, the pot crashes to the floor.`
             `"Do you two know each other?" says Mr Dobbin, with his feet up on the bench.`
             branch spared
                 expression flag('spared_wick')
@@ -48,11 +48,11 @@ mission "The Black Fleet at Supper"
                 `Then he offers you half of his orange.`
     on visit
         conversation
-            `Rookery Cove has a pay parade. There are two hundred pirates in it, in a line, with their hats off. Mr Dobbin has got a folding table.`
+            `At Rookery Cove, two hundred pirates queue bareheaded for their pay in front of Mr Dobbin's folding table.`
             `"Next," says Mr Dobbin. "Is that an *X* or a *Y?*"`
             `"It's a cutlass," says the pirate.`
             `"It has to be inside the *box*."`
-            `There's a one-eyed man who'd like to know about his pension. It's form six. There's a woman with knives in her hair who has been underpaid by fourpence since Michaelmas, and she's right, and Mr Dobbin finds it, and they're both so pleased that they shake hands. You'd come here to look at monsters. There are some. There's one who laughs when he talks about Mercy's End, and you notice that people don't sit near him. But most of them only look tired. They show each other pictures of their children. They say that Captain Vane will see them right.`
+            `A one-eyed man enquires about his pension. Form six. A woman with knives in her hair claims she has been underpaid by fourpence since Michaelmas. Mr Dobbin finds the discrepancy, and the two shake hands in mutual delight. You'd come here to look at monsters. There are some. There's one who laughs when he talks about Mercy's End, and you notice that people don't sit near him. But most of them only look tired. They show each other pictures of their children. They say that Captain Vane will see them right.`
     on complete
         conversation
             `"I do two sets of books," says Mr Dobbin that evening. He's had some rum. He has had to sign for it. "There's one for here. And there's one for..." He waves a hand to the west. "They'd *kill* me, you know. If they knew. I lie there at night and I listen to them being nice to me."`

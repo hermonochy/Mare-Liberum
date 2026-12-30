@@ -6,11 +6,11 @@ mission "The Oars"
         expression (at_sea and flag('tutorial_port_basics_done') and mission("The Harbour's Routine") == 'done')
     on accept
         conversation
-            `The wind dies to nothing half a mile out. The Gull sits on the water like a hen. Your crew look at the sails, and then at you, and then, without enthusiasm, at the long shapes lashed along the deck.`
-            `"Go on," says Ward. "Press O. They won't thank you, but it'll get you off a reef or out of a calm, and one day it'll get you away from somebody. Press O again to bring them in."`
+            `Half a mile out, the sails hang slack and the Gull barely moves. Your crew glance at you before turning, with considerably less enthusiasm, towards the oars lashed along the deck.`
+            `"Go on," says Ward. "Press O. The crew won't thank you, but oars are useful in a calm or when manoeuvring near a reef. One day they might even save you from a pirate. Press O again to bring them in."`
     to complete
         expression (flag('tutorial_oars_practised'))
     on complete
         conversation
-            `The oars come in, dripping. Somebody forward says a thing about captains that you decide not to hear. The breeze, having had its joke, picks up again.`
+            `The oars come in, dripping. From the bow comes an unflattering remark about captains which you choose to ignore. The breeze, having had its joke, picks up again.`
             `"Wind always comes back once you've done the work," Ward says. "I've never known why."`

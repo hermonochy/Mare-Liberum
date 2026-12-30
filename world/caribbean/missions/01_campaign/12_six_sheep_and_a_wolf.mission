@@ -15,7 +15,7 @@ mission "Six Sheep and a Wolf"
         has "Thirty-One Wounded: done"
     on offer
         conversation
-            `Nobody has brought a convoy through since Vane came back. There are six ships waiting in Havana roads, with six captains, and you've got them all in one room.`
+            `Nobody has brought a convoy through since Vane came back. Six merchant ships are waiting in Havana roads. You've managed to gather all their captains in one room.`
             `"I don't take orders," says Mrs Halloran of the *Good Example*. She's got her knitting with her. Captain Tibbs of the *Modesty* wants to know which side is port. The brothers who own the *Cain* and the *Abel* will only speak to each other through you. The master of the *Little Sister* says that she's bigger than she looks, and she'd have to be.`
             `"I'm sure that we'll be in very good hands," says Captain Meekly of the *Virtuous Amy*, and he thanks you twice. He's the only one who does.`
             `"An orange says you'll lose one of them before we've cleared the harbour," says Leonor Vidal cheerfully.`
@@ -33,26 +33,26 @@ mission "Six Sheep and a Wolf"
         log "Taking a convoy of six merchant ships to Port Azure with the Santa Marta. It's like trying to carry six cats. I've bet Captain Vidal an orange that I won't lose any."
     on depart
         conversation
-            `You haven't lost any. You went round twice, and got Tibbs back out of the dry dock.`
-            `At two in the morning Tomás Arana is sitting on your rail in a blanket. He has rowed over to be sick on somebody else's ship for a change. He's listening. "Black-capped petrels," he whispers. "They fly at night. You hear them more often than you see them. I've been trying to..." He stops. He doesn't move at all. "What star is that?"`
-            `It's very low down. It's yellow. As you look at it, it goes out, and comes back. Long, short, short.`
+            `All six ships eventually clear the harbour, though you have to turn back twice to retrieve Tibbs from the dry dock.`
+            `At two in the morning Tomás Arana is sitting on your rail in a blanket. He has rowed over to be sick on somebody else's ship for a change. He tilts his head towards the sea. "Black-capped petrels," he whispers. "They fly at night. You hear them more often than you see them. I've been trying to..." He breaks off, staring into the darkness. "What star is that?"`
+            `A yellow light hangs low over the water. As you watch, it flashes: long, short, short.`
             `"That isn't a star," says Arana.`
-            `It's a lantern, hung over the stern of the *Virtuous Amy*, on the side where nobody in the convoy would see it. Somebody out there in the dark is being told exactly where you are.`
+            `A lantern hangs over the stern of the *Virtuous Amy*, shielded from the rest of the convoy. Someone out at sea is receiving a signal.`
             choice
                 `"Then he's told them. Let's not be here."`
                     `"All six of them?" says Arana. "Turn them all, in the dark, with no lights? *Those* captains?"`
-                    `You send the boats round. Mrs Halloran leans over her rail in a nightcap, and hears you out. "Well," she says. "I wondered if anybody was ever going to ask us to do something *interesting*."`
-                    `They do it without a light or a sound. It's the most beautiful thing. Even Tibbs turns the right way. By dawn there's nobody on the old course but you, and the *Santa Marta*, and Mrs Halloran, who wouldn't be told.`
+                    `You send the boats round. Mrs Halloran listens from her rail, wearing a nightcap. "Well," she says. "I wondered if anybody was ever going to ask us to do something *interesting*."`
+                    `The merchantmen change course without showing a light or making an audible signal. Even Tibbs turns the right way. By dawn there's nobody on the old course but you, and the *Santa Marta*, and Mrs Halloran, who wouldn't be told.`
                 `"Take Meekly quietly, and then turn the convoy."`
                     `Your bosun goes aboard the *Virtuous Amy* with six men in their socks. Captain Meekly says thank you, from habit.`
-                    `Then you turn the other five, in the dark, without a light or a sound. It's the most beautiful thing. Even Tibbs goes the right way. By dawn there's nobody on the old course but you, and the *Santa Marta*, and Mrs Halloran, who wouldn't be told.`
+                    `The other five merchantmen alter course in darkness, without an audible signal. Even Tibbs goes the right way. By dawn there's nobody on the old course but you, and the *Santa Marta*, and Mrs Halloran, who wouldn't be told.`
     on victory
         conversation
             `"They had their guns run out on the wrong side," says Leonor Vidal, hanging over her rail with soot all over her face. "Did you see it? They were *so sure* where we'd be!"`
             `Behind her, on the *Good Example*, Mrs Halloran has put down a smoking blunderbuss, and is counting her stitches.`
     on visit
         conversation
-            `All six of them come into Port Azure. People have come down to the quay to look. There hasn't been a full convoy in since the spring, and there are women up on the bollards with children on their shoulders, reading out the names.`
+            `All six merchantmen reach Port Azure. The quay is crowded: no complete convoy has arrived since spring. Women stand on the bollards with children on their shoulders, calling out the ships' names as they recognise them.`
             `Tibbs hits the pier. He's so happy about it that nobody minds.`
             `Captain Meekly goes ashore in irons. He isn't polite any more. "It's a mistake!" he's saying to the guard. "You're making a mistake, I'm on your *side!* You ask Mr Pell! You just ask them for *Mr Pell!*"`
             `"They always say that they're on our side," says Leonor Vidal. "Who's Mr Pell?"`
@@ -60,7 +60,7 @@ mission "Six Sheep and a Wolf"
     on complete
         conversation
             `Mrs Halloran presents you with a pair of socks. The brothers shake hands, first with you and then, by accident, with each other. Vidal pays up her orange as if it was costing her blood.`
-            `Last of all, a passenger climbs out of the *Little Sister*, by stages, with a stick. He's been very sick, and he has been sharing a berth with a crate of ducks.`
+            `Last off the *Little Sister* is a seasick passenger who negotiates the gangplank with a walking stick. He has spent the voyage sharing a berth with a crate of ducks.`
             `"Good morning, Captain," says Lucian Ashcombe. "I thought that if I was going to ask people to sail in a convoy, I'd better find out what it was like." He leans on the bollard until the pier stops moving. "I thought it was magnificent. Are you doing anything tomorrow?"`
         modify_entity port "Port Azure" news "A convoy has come in from Havana with nobody missing. The baker has made a cake in the shape of it. Captain Tibbs has been asked to stop ramming the pier."
         log "Brought six ships to Port Azure and didn't lose one, although Captain Tibbs of the Modesty did what he could. A seventh thing came with us: Captain Meekly of the Virtuous Amy was signalling to Vane's ships at night. Arana saw it, because he was up listening for petrels."

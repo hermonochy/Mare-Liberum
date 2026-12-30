@@ -16,8 +16,8 @@ mission "Somebody Talked"
         has "A Crate of Mouldering Sermons: done"
     on offer
         conversation
-            `The tavern keeper at Pelican's Rest knows every vessel that has crossed the Reach. She comes in at first light, and she has not brought breakfast.`
-            `"Three ships in the Blue Channel," she says. "Black flags. They came in last night, and they've dropped anchor. They're not hunting. They're waiting."`
+            `The tavern keeper at Pelican's Rest knows every vessel that crosses the Reach. She arrives at first light without the usual breakfast.`
+            `"Three ships in the Blue Channel," she says. "Black flags. They came in last night and dropped anchor. They're not hunting. They're waiting."`
             `Isabel is already on her feet, wrapping the plate in a tablecloth. "That's the direct course to Tortuga."`
             `"We only decided on Tortuga at supper," you say.`
             choice
@@ -29,7 +29,7 @@ mission "Somebody Talked"
                 `"There are eleven ways round this island," says Isabel. "It is one chance in eleven. And before that they knew to look for the Gull. And before that they knew which berth she was in." She ties a knot. "I don't believe in one-in-eleven three times over."`
                 goto talked
             label talked
-                `You think about who has known your course. It is a short list, and you like everyone on it.`
+                `You run through the few people who knew your course. You like every one of them.`
                 `Through the window you can see the Nancy coming to anchor, and behind her a brigantine flying Flint's colours. Help, and suspects, arriving on the same tide.`
                 choice
                     `"One thing at a time. We break through first."`
@@ -41,15 +41,15 @@ mission "Somebody Talked"
     on visit
         conversation
             `Nell Pike hears the door and says, without turning round, "If it's a wedding," and then she does turn round.`
-            `Nobody hugs. They stand there at opposite ends of a wet proof sheet and look at each other.`
+            `For a moment neither moves. They stare at each other across a freshly printed proof sheet.`
             `"You misspelled 'hydrography' in the spring almanac," says Isabel.`
             `"You were dead," says Nell. "I was upset." Then she comes round the press, and there is a certain amount of ink on everybody after that.`
-            `When it is over, Nell puts the copper plate on the bed of the press and runs one finger over the corner. "Cut by J. Aldous, Cheapside. The ninth of March, 1704. Oh, you beauty." She inks it and pulls a sheet. She lays the sheet beside the chart from your hull, and there is not a hair's difference between them. "That's not a story any more," she says. "That's evidence."`
+            `When it is over, Nell puts the copper plate on the bed of the press and runs one finger over the corner. "Cut by J. Aldous, Cheapside. The ninth of March, 1704. Oh, you beauty." She inks the plate, pulls a proof and lays it beside the chart recovered from your hull. The two match perfectly. "That's not a story any more," she says. "That's evidence."`
     on complete
         conversation
             `Ward has gone to stand by the window. "It's no use having evidence," he says, "if there's a hole in the boat." He counts on his fingers, quite gently. "Four people have known where you were bound each time. Myself. The Commodore's office, because we send her word. Ibarra, because you wrote to him. And the harbourmaster at Port Royal, because you're a law-abiding captain, and you file your sailing notice."`
             `You notice that he has put himself first on the list.`
-            `Mara Bell comes in with her shawl over her head, and shuts the door behind her. "They've put soldiers into Pelican's Rest," she says. "It was this morning. Nobody voted on it. It's for *harbouring*." She sits down. "That tavern keeper gave you two suppers and a back room. They've nailed a blue flag to her sign."`
+            `Mara Bell enters with her shawl pulled over her head and closes the door behind her. "They've put soldiers into Pelican's Rest," she says. "It was this morning. Nobody voted on it. It's for *harbouring*." She sits down. "That tavern keeper gave you two suppers and a back room. They've nailed a blue flag to her sign."`
             modify_entity port "Pelican's Rest" faction "Meridian Company"
             modify_entity port "Pelican's Rest" description "A quiet fishing haven, and a good deal quieter since the Meridian Company put a garrison into it for harbouring a fugitive. The tavern keeper has a blue flag nailed to her sign, and has hung a dishcloth over it."
             modify_entity port "Pelican's Rest" news "There is a curfew. The harbourmaster has eaten the notice about it. Nobody was asked to sign anything this time."

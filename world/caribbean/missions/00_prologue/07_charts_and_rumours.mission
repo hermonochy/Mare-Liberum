@@ -9,8 +9,8 @@ mission "Charts and Rumours"
         set tutorial_complete true
         conversation
             `"Last lesson," says Ward. "Write things down."`
-            `"J is your journal. It keeps your voyages, the people you've met, and any thread you've left hanging, so if you lose track of what you were about, look there. M is the chart. T is for treasure maps, if you're fool enough to buy one. If you see a wreck or a bottle floating, come up slow and press R."`
-            `He straightens, winds his watch, listens to it do nothing, and puts it away. "And that's the lot. From here you find your own work. I'll be in my berth, getting in the way."`
+            `"J is your journal. It records your voyages, the people you've met and any unfinished business. If you forget what brought you to a harbour, look there. M is the chart. T is for treasure maps, if you're fool enough to buy one. If you spot a wreck or a floating bottle, approach slowly and press R to investigate."`
+            `Ward winds his watch, holds it to his ear and returns it to his pocket without a word. "And that's the lot. From here you find your own work. I'll be in my berth, getting in the way."`
         log "Captain Ward says he has no more lessons. The Meridian Company's shipping office here in Havana is said to pay well for carrying papers."
     to complete
         expression (flag('tutorial_charts_done'))

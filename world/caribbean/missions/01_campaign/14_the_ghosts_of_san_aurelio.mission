@@ -26,14 +26,14 @@ mission "The Ghosts of San Aurelio"
         log "Going to San Aurelio with Captain Vidal and Lieutenant Arana, to look into some ghosts. There are three oranges on it. Arana has a theory and won't tell us."
     on visit
         conversation
-            `The sergeant at San Aurelio hasn't slept for three nights, and he has a string of garlic round his neck, in case it's that sort. "You'll hear it at midnight," he tells you. "It comes from the bell tower. We don't look at the bell tower."`
-            `There's a small round monk who keeps the archive. His name is Brother Mateo, and he's peeling an orange, which Vidal watches with deep attention. "I'm sure that it's nothing," he says. "It's an old building." He says it four times.`
-            `So at midnight you're sitting in the cloister, the three of you in a row, with a blunderbuss and some cheese. The moon comes out. A hen says something in its sleep.`
-            `Then you hear it. It begins high up, and it falls, and falls, wailing, and doesn't stop. All your hair stands up. Leonor Vidal, who laughs in hurricanes, has got hold of your sleeve.`
+            `The sergeant at San Aurelio has not slept for three nights. He wears a string of garlic round his neck, in case it's that sort of ghost. "You'll hear it at midnight," he tells you. "It comes from the bell tower. We don't look at the bell tower."`
+            `Brother Mateo, the small, round monk who keeps the archive, is peeling an orange under Vidal's attentive gaze. "I'm sure that it's nothing," he says. "It's an old building." He says it four times.`
+            `At midnight the three of you sit in a row in the cloister, armed with a blunderbuss and some cheese. The moon comes out. A hen says something in its sleep.`
+            `A piercing wail descends from the tower, falling in pitch without seeming to end. The hair on your neck stands up. Leonor Vidal, who laughs in hurricanes, grips your sleeve.`
             `Tomás Arana's face is shining like a child's at a window. "Oh," he breathes. "Oh, it *is*."`
-            `He's afraid of heights. You hadn't known that. He tells you while he's tying the rope round himself. Then he goes up the outside of that broken tower in the dark, saying a prayer at every ledge, and puts his arm into a hole in the wall up to the shoulder. There's a scuffle. "*Ow!*" says Lieutenant Arana, from the sky.`
-            `He comes down with something in his hat. It's about the size of a pigeon. It has a hooked beak and bright furious eyes, and it's bitten him to the bone.`
-            `"*Diablotin*," he says. The tears are running down his face. "The little devil. The black-capped petrel. Nobody knew where they *nested*, Captain, nobody has ever known." He's got the notebook out, and he's dripping blood on it. He reads aloud as he writes. "*Black above. White beneath. Small. Cross.*"`
+            `As Arana ties a rope round his waist, he admits that he is afraid of heights. Nevertheless, he climbs the outside of the ruined tower in the dark, saying a prayer at every ledge. Near the top, he reaches shoulder-deep into a hole in the wall. There's a scuffle. "*Ow!*" says Lieutenant Arana, from the sky.`
+            `He comes down carrying a pigeon-sized creature in his hat. It has a hooked beak and bright, furious eyes. His hand is bleeding from a deep bite.`
+            `"*Diablotin*," he says. The tears are running down his face. "The little devil. The black-capped petrel. Nobody knew where they *nested*, Captain, nobody has ever known." He opens his notebook, heedless of the blood dripping onto its pages. He reads aloud as he writes. "*Black above. White beneath. Small. Cross.*"`
             choice
                 `"Is that how you write them all down?"`
                     `"Every one. The colour on top, and then underneath. You mostly see them from one side or the other, you see, so it's best to have both." He holds the hat up to the moon. "People only ever look at the top."`
@@ -47,7 +47,7 @@ mission "The Ghosts of San Aurelio"
             `"The one under the floor," says the sergeant. "By the crypt. I was saying my prayers on Tuesday, on duty, and a voice came up through the stones, and it said, *that takes the ablative.*"`
             `There's a small wet thud. Brother Mateo has dropped his orange.`
             `"Damp," he says. "It's the damp! It gets into the limestone, and the limestone, ah. *Mutters*. It's very well known."`
-            `It's Vidal who goes first. She sits down on the edge of the well and howls. "A ghost," she says, when she can say anything, "that does *grammar!*" And then you've gone as well, and the sergeant, and it's a good five minutes before anybody can stand up straight.`
+            `Vidal is the first to lose her composure. She sits on the edge of the well and howls with laughter. "A ghost," she says, when she can say anything, "that does *grammar!*" You and the sergeant succumb too. It takes a good five minutes before anybody can stand up straight.`
             `Only Arana doesn't quite join in. He's looking at the floor. "I should think it's lonely," he says. He turns over a page, because he's thorough. "*Voice, female. Beneath floor. Not seen.*"`
         log "The ghost of San Aurelio is a bird. It's a black-capped petrel, which they call the diablotin, and nobody had ever found out where it nests. Arana climbed the tower to get it, although he's afraid of heights. He wrote it down the way that he writes them all: black above, white beneath. Small. Cross."
         log "There's another ghost in the crypt, which corrects the sergeant's Latin. Brother Mateo says that it's the damp. I haven't laughed so much in a year."

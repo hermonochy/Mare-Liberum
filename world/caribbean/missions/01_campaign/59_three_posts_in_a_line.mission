@@ -17,7 +17,7 @@ mission "Three Posts in a Line"
         has "A Boom Made of Pews: done"
     on offer
         conversation
-            `It's past midnight when Vane shakes you by the shoulder.`
+            `You have retired for the night at Hollow Harbour, expecting the Black Fleet to arrive the following evening. Past midnight, Vane wakes you with a hand on your shoulder. The lookout has spotted an advance squadron.`
             `"There's five of them," he says. "They're standing in from the north, without lights. He's sent them on ahead, to see what we've got. He's called in everything from Rookery Cove as well, and he'll be behind them with the rest by tomorrow night." He's got a pot in his other hand. It's whitewash. "If those five come in with the tide, we'll have nothing left for the others. There's a thing that we could do. I've never done it. I swore that I never would."`
             choice
                 `"Tell me."`
@@ -36,26 +36,26 @@ mission "Three Posts in a Line"
         log "Lisle has sent five ships ahead of the rest. Vane is going to put up three white posts, all in a line, like the ones at Blackwater. They'll lead straight on to the shoal. He says that it's the only promise he ever made that he never broke."
     on depart
         conversation
-            `You put them in yourselves, the two of you, up to your chests in the surf. Isabel holds the lantern, and calls the line. The posts are out of Tabitha's fence.`
+            `You and Vane set the posts yourselves, chest-deep in the surf. Isabel holds the lantern and calls out corrections to their alignment. The timber comes from Tabitha's fence.`
             `He paints them in the dark, by feel. He does it properly. He goes round the back. "They were the first thing we ever built," he says. "Before the houses. We all of us came in off the sea there, one time or another, with somebody after us. And there'd be those three posts." The next wave goes over his head. When he comes up he's still got the brush. "I always thought that if I'd left just *one* honest thing..."`
             `He doesn't finish it. You hang a lantern on each of them, and go to your ships.`
     on victory
         conversation
             `"*Two* of them," says your bosun. He can hardly get it out. "They've gone up it like a *slipway!*"`
-            `There are two black ships standing bolt upright on the shoal, high and dry, side by side, with all their sails set. Their crews are sitting along the rails with their legs hanging down. They saw the posts. They'd come round to them all together, as sweet as a flock of birds, and you could hear somebody cheering.`
+            `Two black ships stand upright on the shoal, side by side with their sails still set. Their crews sit along the rails, legs dangling. Both vessels had turned towards the posts as neatly as a flock of birds; you had even heard somebody cheering.`
             `The other three came on, and they aren't going to go anywhere else.`
             `It's getting light. Over on the *Nancy*, there's an old man at the rail, looking at what he's done. He takes off his hat to them.`
     on visit
         conversation
-            `There's some difference of opinion about the prisoners. Then Tabitha Orme goes out over the sand with a pot, and a ladle, and forty spoons.`
+            `Back ashore, an argument begins over what to do with the stranded crews. Tabitha Orme settles it by marching across the sand with a pot, a ladle and forty spoons.`
             `"They'll be hungry," she says. "They've been up all night."`
-            `So the Black Fleet has soup. It's very embarrassed about it. There's a man with one eye, who you've met before, in a queue. He looks at you, and he looks at his bowl. "Is this going to come off my pension?" he says.`
+            `So the Black Fleet has soup. It's very embarrassed about it. The one-eyed man you met in the pay queue glances from you to his bowl. "Is this going to come off my pension?" he says.`
             `"He's got Captain Vane locked in," one of them tells you. He's young, and he can't stop staring at the smoke, and the washing, and the children on the wall. "Him. Lisle. He's got a guard on the cabin door. He's to say his piece tomorrow, and not one word more than what's written down. I *heard* him say it." He swallows. "They told us there wasn't anybody here. They told us that it was only *ghosts*."`
             `"There's a beach," says a boy of ten, leaning over the wall to see him better. "Do you want to see?"`
     on complete
         conversation
             `You can't find Vane anywhere. In the end you go and look over the shoal.`
-            `He's out there by himself, in the sea, with his coat off. The tide's coming in. He has got both his arms round the last of the posts, and he's working it backwards and forwards, a little at a time, like a tooth.`
+            `He's out there by himself, in the sea, with his coat off. The tide's coming in. With both arms around the last post, he works it loose like a stubborn tooth.`
             `"It did what we wanted," you tell him, when you've waded out.`
             `"Yes," says Silas Vane. "It did." It comes up all at once, and he nearly goes under with it. He stands there with the water running off him, seventy pounds of wet timber in his arms, holding it like a child that's fallen asleep. "I'll not leave it standing," he says. "Somebody might believe it."`
             `You take the other end.`

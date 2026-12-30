@@ -10,7 +10,7 @@ mission "The Frigate Contentment"
         has "What You Owe Captain Crabbe: done"
     on offer
         conversation
-            `"I've nine ships," says Hester Flint. She's got them laid out on the table, in the form of nine spoons. "One of them leaks, and one's a ferry. Captain Crabbe hasn't got one at all, thanks to somebody." She has a look at you. "There's a frigate at Saint's Refuge. Thirty-two guns. She's called the *Contentment*. She belongs to an admiral's widow, and nobody has ever got her to sell. She keeps hens in it."`
+            `"I've nine ships," says Hester Flint, arranging nine spoons on the table. "One leaks, one's a ferry. Captain Crabbe hasn't got one at all, thanks to somebody." She gives you a look. "There's a frigate at Saint's Refuge. Thirty-two guns. She's called the *Contentment*. She belongs to an admiral's widow, and nobody has ever got her to sell. She keeps hens in it."`
             `"How many hens?"`
             `"I'm told," says the Commodore, "that it's all hens."`
             choice
@@ -23,33 +23,33 @@ mission "The Frigate Contentment"
         log "Taking Zillah Crabbe to Saint's Refuge, to see about a frigate. The owner's an admiral's widow, and has turned it into a hen house."
     on visit
         conversation
-            `The *Contentment* has been moored in the same place for so long that there's a lemon tree growing out of her poop. As you come up the side, somebody rings eight bells. There's a long, low, thoughtful noise from below.`
+            `The *Contentment* has been moored so long that a lemon tree grows on her poop deck. As you climb aboard, somebody rings eight bells. A long, low, thoughtful noise comes from below.`
             `"You're standing on the *Second Lieutenant*," says a voice like a rapier.`
             `You move your foot. It's a speckled hen.`
-            `Lady Honoria Thripp is seventy-eight. She has on her husband's coat, with the epaulettes, and there's a telescope under her arm. "Two hundred," she says. "Three watches. We muster at dawn and we lay by six bells. The large brown one's the Purser, and I don't trust her." She looks you up and down. "If you've come to buy my ship, the ladder's behind you. The Navy left me a frigate, and no pension. I have lived on eggs for twenty years. I'm not going to sell the *premises*."`
+            `Lady Honoria Thripp is seventy-eight. She wears her husband's coat, epaulettes and all, with a telescope tucked under her arm. "Two hundred," she says. "Three watches. We muster at dawn and we lay by six bells. The large brown one's the Purser, and I don't trust her." She looks you up and down. "If you've come to buy my ship, the ladder's behind you. The Navy left me a frigate, and no pension. I have lived on eggs for twenty years. I'm not going to sell the *premises*."`
             `"She's got dry rot," says Zillah Crabbe. "In the. Knees."`
             `"She has *character*."`
             `"I've had ships. With character," says Crabbe. "They sank."`
-            `The two of them regard each other. It's like watching two cats on a wall. There's an ancient butler, called Perkins, going round with a basket behind them, and you can see him trying not to breathe.`
+            `The two women regard each other like cats on a wall. An elderly butler named Perkins moves behind them with a basket, scarcely daring to breathe.`
             choice
                 `"How long is it since she was at sea?"`
                     `"Twenty years, four months and nine days," says Lady Honoria. She hadn't needed to think about it.`
                 `"How do you get them to muster?"`
                     `"I *expect* it of them," says Lady Honoria.`
-            `"They all come here to ask me for the ship," she says. She has turned to look out through the gunport. There's a hen in it. "Every one of them. Eleven captains. There was a duke. They all said that it was such a *pity*. A fine ship like that, just rotting, and nobody to sail her." She has very upright shoulders. "I went round the Horn with him, you know. Twice. I took the wheel for nine hours in a gale of wind when the helmsman broke his arm. Not one of them ever thought to..." And then she stops.`
+            `"They all come here to ask me for the ship," she says, turning towards a gunport occupied by a hen. "Every one of them. Eleven captains. There was a duke. They all said that it was such a *pity*. A fine ship like that, just rotting, and nobody to sail her." She straightens her shoulders. "I went round the Horn with him, you know. Twice. I took the wheel for nine hours in a gale of wind when the helmsman broke his arm. Not one of them ever thought to..." She cannot finish.`
             choice
                 `"Lady Honoria. We don't want your ship. We want *you*."`
                     `It goes extremely quiet. Even the hens leave off.`
                 `"Would you like to come with us?"`
                     `It goes extremely quiet. Even the hens leave off.`
-            `"Perkins," says Lady Honoria Thripp. Her voice cracks right across. She gets hold of it. "Perkins. Beat to *quarters*."`
-            `You wouldn't believe it if you hadn't been there. The butler picks up a drum. Two hundred hens get up, and shake themselves, and go to their stations. There are four to a gun.`
+            `"Perkins," says Lady Honoria Thripp, her voice cracking. She clears her throat. "Perkins. Beat to *quarters*."`
+            `The butler picks up a drum. Two hundred hens rise, shake themselves and go to their stations. There are four to a gun.`
     on complete
         conversation
-            `It takes a day to cut her loose. There's twenty years of weed on that cable. All of Saint's Refuge has come down to watch, and it's a town of retired corsairs, and they stand about for an hour telling one another that it can't be done. By noon there are sixty of them aboard. They've brought their own cutlasses, and in one case his own leg.`
+            `It takes a day to cut her loose; twenty years of weed have accumulated on the cable. The retired corsairs of Saint's Refuge gather to watch, spending the first hour assuring one another that it cannot be done. By noon sixty of them are aboard. They've brought their own cutlasses, and in one case his own leg.`
             `"She'll need a first lieutenant," says Lady Honoria. She doesn't look at anybody in particular. "Somebody who doesn't *chatter*."`
             `"I'll think. About it," says Zillah Crabbe. It's nearly dark by the time that she says yes.`
-            `And the *Contentment* goes out through the heads at Saint's Refuge, with her sails like lace and a lemon tree on her stern. All along the harbour wall there are old men crying their eyes out. There's a hen at the masthead. She's looking at the horizon.`
+            `The *Contentment* sails out through the heads at Saint's Refuge, her sails like lace and a lemon tree on her stern. Old men along the harbour wall weep openly. At the masthead a hen looks out towards the horizon.`
         log "The free captains have got a frigate, the Contentment. She comes with Lady Honoria Thripp, aged seventy-eight, and two hundred hens, who know their stations. Eleven people had tried to buy that ship. Nobody had ever asked Lady Honoria if she'd like to come."
         log "Zillah Crabbe is her first lieutenant. She thought about it for nine hours."
         log "People" "Honoria Thripp" "Admiral's widow, and commander of the frigate Contentment. Twenty years, four months and nine days ashore. Doesn't trust the Purser, who is a hen."
