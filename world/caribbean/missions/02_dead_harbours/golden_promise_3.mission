@@ -1,0 +1,44 @@
+mission "An Honest Swindle"
+    category "side"
+    description "Follow Lord Strake to Golden Promise, and be there when he buys the mine."
+    source "San Gabriel del Este"
+    destination "Golden Promise"
+    lead "Lord Strake has left San Gabriel in a great hurry. You wouldn't want to miss what comes next at Golden Promise."
+    reward 600
+    to offer
+        has "The Captain Who Talked Too Much: done"
+    on offer
+        conversation
+            `Your head hurts. Your crew are lined up at the rail and grinning. They seem to have heard all about it. "You did it lovely, Captain," says the cook. "I nearly cried myself."`
+            choice
+                `"Make sail for Golden Promise. Quietly."`
+                    accept
+                `"Not until the room stops moving."`
+                    defer
+    on accept
+        log "Following Lord Strake to Golden Promise. I believe he's bringing money."
+    on visit
+        conversation
+            `There must be sixty people in the opera house. They've come from all over the Caribbean: shopkeepers and widows, and a man with one arm who had put his pension in. They are doing their very best to look poor and stupid. The widow Dacre has blacked out a tooth.`
+            `"We *might* sell," Tully is saying. He twists his hat. "But it's got sentimental value, my lord. We couldn't take less than eight thousand."`
+            `Strake has been down the mine. He has seen the walls. They glitter, all right. Tully put it on himself last night: forty pounds of brass filings, from the opera house doorknobs, out of a shotgun.`
+            `"Eight thousand," says Lord Strake, sweating. "For the sake of old friendship." He signs. He counts it out. He all but snatches the deed. It's done.`
+            choice
+                `"Congratulations, my lord. It's all yours."`
+                    goto all_yours
+                `Keep quiet, and let Tully have this one.`
+                    goto tully
+            label all_yours
+                `"Yes!" he says. "*Yes!* It is! Oh, you poor, sweet, trusting..." And he starts to laugh.`
+                goto tully
+            label tully
+                `Tully puts on his hat. He is standing up extremely straight. "There's something that I ought to tell you, my lord," he says, "as a geologist. There's no gold in that mine." He takes a small, very heavy bag out of his pocket and puts it down on the table. "Not any longer. There were eleven pounds in the walls. We had to use toothbrushes."`
+                `It takes a while to reach him. You can watch it go in, like rain getting through a roof. He'd bought the gold. He had shot it into the rock himself. And now he's bought the rock.`
+    on complete
+        conversation
+            `They share it out that night in the bakery, by candlelight, with the widow Dacre reading off the walls. It doesn't make anybody rich. It comes to about nine shillings in the pound. But there's an old man there who holds his share in his cap, and keeps on looking into it and shaking his head.`
+            `"Three thousand, one hundred and twelve loaves," says Hepzibah Dacre. She rules a line across the ceiling. "Paid." She wipes her eyes and leaves flour all over them. "Now then. Who's staying for breakfast?"`
+            `A surprising number of hands go up.`
+            set hearth_golden_promise true
+            modify_entity port "Golden Promise" description "Seven taverns, an opera house, one very good bakery, and a gold mine belonging to a Lord Strake, who is welcome to it. Some of the settlers have come back. Mr Tully is teaching the children geology, and is firm about evidence."
+        log "The people of Golden Promise brushed eleven pounds of gold off the walls of the mine, and then sold the mine back to Lord Strake for eight thousand. It was his gold. He'd put it there himself. He has now paid for it twice. The bakery is open."

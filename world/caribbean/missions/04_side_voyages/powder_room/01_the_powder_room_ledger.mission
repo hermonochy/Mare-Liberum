@@ -1,0 +1,31 @@
+mission "The Powder Room Ledger"
+    category "side"
+    description "A powder room at Redoubt blew up, and the inspection book is wrong. Take it to the ordnance board at Port Royal."
+    source "Redoubt"
+    destination "Port Royal"
+    reward 330
+    to show
+        expression time >= 1100 and jobs >= 2
+    on offer
+        conversation
+            `Gunner Abel Crouch has no eyebrows. He's bandaged to the elbows, and is holding a book between his forearms.`
+            `"It was the damp kegs," he says. "They were stacked up against the magazine. There's an inspection every Monday, and it's signed for every Monday, and nobody looked." He won't meet your eye. "I want the Board to see this. You take it. Don't let anyone here have it off you."`
+            choice
+                `"I'll take it to the Board."`
+                    accept
+                `"Who signed it?"`
+                    `"Take it to the Board," says Crouch.`
+                    choice
+                        `"I'll take it to the Board."`
+                            accept
+                        `"Get some rest first."`
+                            defer
+                `"Get some rest first."`
+                    defer
+    on accept
+        log "Taking the powder room's inspection book to the ordnance board at Port Royal. Gunner Crouch was burned, and there's something he isn't saying."
+    on visit
+        conversation
+            `The Board's examiner is a small woman with an enormous magnifying glass. "The ink's wrong," she says. "This last Monday was signed on a Wednesday. The room went up on the Tuesday." She tilts the page. "He's signed for an inspection the day after there was anything left to inspect. That's a very bad hand. I'd say that he'd hurt his fingers."`
+    on complete
+        log "The last inspection was signed for after the explosion, by somebody with injured hands."

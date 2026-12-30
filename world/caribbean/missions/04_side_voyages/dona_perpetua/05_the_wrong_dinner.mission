@@ -1,0 +1,29 @@
+mission "The Wrong Dinner"
+    category "side"
+    description "Doña Perpetua isn't satisfied. Somebody else in that house had really meant to kill him. Take her to San Gabriel del Este."
+    source "Santa Isabela"
+    destination "San Gabriel del Este"
+    reward 540
+    passengers 2
+    to offer
+        has "A Fly on His Nose: done"
+    on offer
+        conversation
+            `Everybody's shouting. Nobody's looking at Doña Perpetua. She's still got one eye on the parlour.`
+            `"The *dinner*," she says to you. "The cook gave him fish. She put the doctor's stuff in that. But the doctor saw him eating *beef*. So where did he get beef? Somebody'd given him a second dinner. He's a greedy man. He never could say no." She rolls up her wool. "I had the dog look at the plate. The dog's not well. If he'd not been full of fish already, he'd have been as dead as he looked. The nephew's taken the packet to San Gabriel."`
+            choice
+                `"The one who laughed."`
+                    accept
+                `"I've had enough of this family."`
+                    defer
+    on accept
+        log "Somebody really did try to poison Don Evaristo, on the same night that he was pretending to be poisoned. The nephew laughed at the will, and he's run away to San Gabriel del Este."
+    on visit
+        conversation
+            `He's in an inn at San Gabriel, and he's packing. He's quite charming about it.`
+            `"You can't prove anything, Señora," he says. "He isn't even *dead*."`
+            `"No," says Perpetua. "It's a pity. He'll have to live with it. He was fond of you." She's put something down on the table. It's a dish, with a cover on it. "I had the inn send up some supper. It's the end of that beef. I saved it. You must be hungry, after your journey."`
+            `He looks at the dish. He looks at her. She's knitting.`
+            `He doesn't touch it. He goes on not touching it for so long that the officer behind the door gets tired of waiting, and comes in.`
+    on complete
+        log "The nephew wouldn't eat the beef. It was perfectly good beef. Doña Perpetua had it sent up from the kitchen. The officer said that he'd seen enough."

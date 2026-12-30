@@ -1,0 +1,25 @@
+mission "The Committee for the Dockyard"
+    category "side"
+    description "The dockyard committee is going to come and look for the island anyway. Find out what it would take to put them off."
+    source "Gannet's Reach"
+    destination "San Gabriel del Este"
+    reward 440
+    to offer
+        has "Beg to Report No Island: done"
+        expression since_mission("Beg to Report No Island") >= 500
+    on offer
+        conversation
+            `"It's gone off the chart," says Mrs Isbister. "But there's a committee, at San Gabriel. They've bought the *timber*. They say they'll come and find us themselves." She has got a pencil behind her ear, and the clerk's old hat on. He's still here. He says that he hasn't finished looking. "We've talked it over. We don't want to hurt anybody. We just want to be *disappointing*."`
+            choice
+                `"I'll see what would disappoint them."`
+                    accept
+                `"Try charging admission."`
+                    defer
+    on accept
+        log "Going to San Gabriel del Este to find out what would put a dockyard committee off an island."
+    on visit
+        conversation
+            `The chairman has a model of it, with little ships.`
+            `"Deep water," he says, "good timber, willing hands. It's *ideal*. There's only two things that would make us think again. One's shipworm. It would have a dockyard down in a year." He moves one of the little ships. "The other's a rival committee. One can't build on a site that's already being *consulted* about."`
+    on complete
+        log "There are two things that would stop the dockyard. One's shipworm, and the other's another committee."

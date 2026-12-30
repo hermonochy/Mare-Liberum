@@ -1,0 +1,32 @@
+mission "The Sand Beneath the Ink"
+    category "side"
+    description "Take Kit, a pupil of the closed pilots' school, to sound the shoals off Dead Man's Cay, where the red sand comes from."
+    source "San Telmo"
+    destination "Port Royal"
+    reward 380
+    objective explore "Dead Man's Cay"
+    to offer
+        has "A School for Soundings: done"
+    on offer
+        conversation
+            `The survey party that San Telmo sends you is one girl of thirteen with a lead line. Her name is Kit, and she has written to the authority as well, separately, and got there first.`
+            `"The sand's red because it's from Dead Man's Cay," she says. "So if there's more of it in the channel, there must be less of it there. It's *arithmetic*. Nobody ever goes and looks at the other end."`
+            choice
+                `"Get aboard. Let's look at the other end."`
+                    accept
+                `"Does Miss Quill know that you're here?"`
+                    `Kit takes a sudden interest in her lead line. "She will," she says.`
+                    choice
+                        `"Get aboard. Let's look at the other end."`
+                            accept
+                        `"I'm not a school ship."`
+                            defer
+                `"I'm not a school ship."`
+                    defer
+    on accept
+        log "Kit, aged thirteen, thinks the red sand is moving from Dead Man's Cay into the channel. We're going to Dead Man's Cay to see what's missing."
+    on complete
+        conversation
+            `Kit stands in the chains off Dead Man's Cay and calls the depths in a loud flat voice until it's too dark to see the marks. The chart shows a beach here a quarter of a mile wide. You've sailed over most of it.`
+            `"I *said* so," says Kit. She sounds less pleased than you would expect. "I said so in February. I put it in my exercise book, and she gave me two out of ten."`
+        log "A quarter of a mile of beach has gone from Dead Man's Cay, and it's lying in the channel. Kit told Miss Quill so in February, and was marked down for it."

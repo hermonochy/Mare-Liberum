@@ -1,0 +1,28 @@
+mission "The Home for Retired Seamen"
+    category "side"
+    description "Take Doña Perpetua to Isla Verde to look for a seamen's home that doesn't exist."
+    source "Nueva Esperanza"
+    destination "Isla Verde"
+    reward 460
+    passengers 2
+    to offer
+        has "Five People Who Loved Him: done"
+    on offer
+        conversation
+            `"So it's *money*," you say.`
+            `"It's always money, or it's love," says Perpetua. "I had a feeling that this one was both. You look at the brother, when we get back. He's the only one that I believed."`
+            choice
+                `"Isla Verde."`
+                    accept
+                `"I need to think it through."`
+                    defer
+    on accept
+        log "Going to Isla Verde with Doña Perpetua, to look at a seamen's home that isn't there."
+    on visit
+        conversation
+            `There is one, though. It's a pink cottage with a new sign, and a garden. There's a table laid for two. There's a woman putting flowers on it.`
+            `It's Don Evaristo's cook.`
+            `"I left on the packet," she says. "I'm visiting my—" She sees Perpetua. She sees the lamp boy, who's gone round to the back. She sits down among the flowers.`
+            `"He'll be here on Thursday," says the cook. She's half crying. "He's not a *bad* man. He only wanted to stop being Don Evaristo."`
+    on complete
+        log "The cook's laid a table for two, in a pink cottage on Isla Verde. She's expecting Don Evaristo on Thursday. He's looking well for a dead man, as Doña Perpetua said."

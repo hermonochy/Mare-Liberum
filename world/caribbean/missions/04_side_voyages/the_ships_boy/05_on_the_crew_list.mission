@@ -1,0 +1,29 @@
+mission "On the Crew List"
+    category "side"
+    description "Take Will home to his mother at Stormhaven."
+    source "Puerto Cielo"
+    destination "Stormhaven"
+    reward 480
+    passengers 1
+    to offer
+        has "A Boy with a Mark on His Ear: done"
+    on offer
+        conversation
+            `Pip's shown Will the whole of the ship. He's shown him the anchor cable, and the best place to hide, and the halfpenny over your door. "That's *mine*," he's saying, as you go by. "It's for a yard. I live here."`
+            choice
+                `"All aboard, the pair of you."`
+                    accept
+                `"Let them have the day ashore."`
+                    defer
+    on accept
+        log "Taking Will home to his mother. Pip has shown him round."
+    on visit
+        conversation
+            `You don't watch it all. It isn't yours to watch. You look at some rope.`
+            `When you turn round, Pip isn't there. You go below. He's not in the cable tier. He isn't at the masthead. His bundle's gone. The bosun has started to shout.`
+            `Then you see him. He's coming back along the breakwater, with a parcel under his arm. He's walking slowly, so as not to drop it.`
+            `"She did me a *pie*," says Pip. "She says that I'm to come on Sundays, when we're in." He sees all of your faces. The whole crew has got its boots on. "What?" he says. "I only went for a *pie*."`
+            `Nobody seems to have anything to say. The bosun blows his nose.`
+            `"I was coming back," says Pip, very patiently. "I'm on the *list*."`
+    on complete
+        log "Will's home. Pip went for a pie. We'd put our boots on to go and look for him, all of us, and he couldn't understand why."

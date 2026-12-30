@@ -1,0 +1,27 @@
+mission "The Sailor's Pension Letter"
+    category "side"
+    description "The Company has declared a living sailor dead. Take his proof of life from La Compagnie to Tortuga."
+    source "La Compagnie"
+    destination "Tortuga"
+    reward 300
+    to show
+        expression time >= 1500 and jobs >= 2
+    on offer
+        conversation
+            `"I'm dead," says the old man, outside the paymaster's office at La Compagnie. "They've got a form. It says that I passed away in February. I told them that I hadn't. They said they'd need that in *writing*, from two people who knew me." He's got a letter ready. "There's my sister at Tortuga, and there's the man who owes me money. If they'd both sign this, I could have my pension."`
+            choice
+                `"I'll get them to sign."`
+                    accept
+                `"You do look pale."`
+                    defer
+    on accept
+        log "Taking a form to Tortuga, for two people to sign to say that an old sailor isn't dead."
+    on visit
+        conversation
+            `The sister signs it straight away. "He *would* be," she says. "Alive. He owes me a goose."`
+            `The man who owes him money reads it twice. He looks at the pen. He looks out of the window. You can see him working it out: a dead man can't ask for forty gold.`
+            `"I did hear that he'd died," he says.`
+            `You don't say anything. The sister doesn't say anything either. She has put her hand down flat on the table. It's a big hand.`
+            `"But I must have been thinking of someone else," he says, and signs.`
+    on complete
+        log "The old sailor's officially alive. He's got his pension, his forty gold, and a goose to find."

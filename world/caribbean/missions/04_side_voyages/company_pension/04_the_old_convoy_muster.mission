@@ -1,0 +1,33 @@
+mission "The Old Convoy Muster"
+    category "side"
+    description "The Company has sent a collector to take back eleven years of pensions from the widows. Meet his ship before he reaches Saint Brigid."
+    source "La Compagnie"
+    destination "Saint Brigid"
+    reward 640
+    objective kills 1
+    enemy "The Unpaid Share" "Brig"
+    battlefield "the waters off La Compagnie" 5579 8079
+    to offer
+        has "The Clerk's Copy: done"
+    on offer
+        conversation
+            `"I've been a fool," says Shaw. "I asked at the office, and I put it as if it was a question. Now they've worked it out. They've sold the debt." He's got his old convoy coat on. It doesn't do up. "There's a collector gone after the widows. He's got a brig, the *Unpaid Share*, and a paper that says they owe eleven years. Most of them are at Saint Brigid. He'll be there by the end of the week."`
+            `"I know what a convoy's for," he says. "It's so that nobody has to face it on their own. Will you take me?"`
+            choice
+                `"Get aboard, bosun."`
+                    accept
+                `"He's got a paper. It's the law."`
+                    defer
+    on accept
+        log "The Company has sold the widows' debt to a collector in a brig called the Unpaid Share. Shaw and I are going to meet him before he reaches Saint Brigid."
+    on victory
+        conversation
+            `The collector goes over the side with his papers in his teeth. When they fish him out he's still got them, but the sea has been at the ink. Shaw spreads them on the deck and looks. "Can't make out a word," he says. "Can you, captain?"`
+    on visit
+        conversation
+            `There are nineteen women on the quay at Saint Brigid. Somebody's told them. They've got shawls on, and one of them has a rolling pin.`
+            `Shaw takes off his hat and tells them about Mr Lovelace. He isn't good at it. He keeps having to stop.`
+            `"He used to bring it himself," says Peg Oakes, when he's finished. "Every quarter day. I'd ask him in, and he never would. He said he had to get on." She looks at the rolling pin. "I thought he was a *clerk*."`
+    on complete
+        log "The collector's papers got wet. We told the widows of Saint Brigid where the money had really come from."
+        log "People" "Edmund Shaw" "Retired convoy bosun at La Compagnie. His coat doesn't do up."

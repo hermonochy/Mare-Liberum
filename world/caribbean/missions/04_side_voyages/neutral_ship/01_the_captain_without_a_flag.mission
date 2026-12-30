@@ -1,0 +1,25 @@
+mission "The Captain Without a Flag"
+    category "side"
+    description "A rescue ship that picks up the wounded from both sides has been seized by the patrol. Take her surgeon's appeal to Port Azure."
+    source "Free Sailors' Haven"
+    destination "Port Azure"
+    reward 350
+    to show
+        expression time >= 1700 and jobs >= 3
+    on offer
+        conversation
+            `"We've got a lantern," says the surgeon. "It's a green one. It means that we'll pick up anybody. There's been a fight going on round Redoubt for a year, privateers from two sides of some quarrel, and we pull them out and stitch them up. We don't ask." He's got blood on his cuffs, and it isn't his. "Now the patrol's taken her. They have got Captain Marr in a cell at Port Azure. She won't tell them what they want to know."`
+            choice
+                `"I'll go and see her."`
+                    accept
+                `"It's a matter for the patrol."`
+                    defer
+    on accept
+        log "Going to Port Azure, where the patrol is holding Captain Elena Marr. Her ship rescues the wounded from both sides of a fight."
+    on visit
+        conversation
+            `Elena Marr is sitting on the floor of her cell, mending a stocking.`
+            `"One of the men we pulled out had a dispatch on him," she says. "It's sealed. The patrol wants it. I've told them, I don't read people's letters, and I don't give them to other people either." She bites off the thread. "He died, poor boy. He asked me to see that it got to Redoubt. He said that it was *urgent*. That was two months ago, and they've had me in here for all of it."`
+            `She looks at you for a while. Then she rolls the stocking up. It crackles.`
+    on complete
+        log "Captain Marr won't tell the patrol about a dead man's dispatch. She's given it to me, in a stocking. It was meant to go to Redoubt two months ago."

@@ -1,0 +1,25 @@
+mission "A Ship Without a Bell"
+    category "side"
+    description "The merchantman Charity has lost her bell, and her crew won't sail without one. Take their case to the ship-breaker at Port Royal."
+    source "Port Azure"
+    destination "Port Royal"
+    reward 260
+    to show
+        expression time >= 900 and jobs >= 1
+    on offer
+        conversation
+            `"It's bad luck," says the master of the *Charity*. "They won't go without a bell. It fell off in a blow. I tried a saucepan, and there was nearly a riot." He's got a cutting from a newspaper. "There's a breaker at Port Royal who has dozens. Get me a good one. Get me one from a ship that never had any trouble."`
+            choice
+                `"A lucky one. I'll see what there is."`
+                    accept
+                `"What was wrong with the saucepan?"`
+                    defer
+    on accept
+        log "Buying a ship's bell at Port Royal for the Charity, whose crew won't sail without one. It has to be from a lucky ship."
+    on visit
+        conversation
+            `"Lucky?" says the breaker. He waves his arm round the yard. There must be a hundred bells in it. "They're *all* off ships that got broken up, captain. That's how I come by them." He scratches his chin. "Mind you. That means they all got *home*."`
+            `You look at them. *Hopewell*, 1688. *Two Brothers*, 1702. *Good Intent.* Not one of them ever went down.`
+            `You take the *Good Intent*. The saucepan's on the bill as well. The breaker wanted to know the whole story.`
+    on complete
+        log "I bought the Good Intent's bell for the Charity. The breaker says that every bell in his yard is a lucky one. The unlucky ones are all at the bottom."

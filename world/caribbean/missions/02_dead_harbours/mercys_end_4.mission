@@ -1,0 +1,32 @@
+mission "Let No Stranger Depart"
+    category "side"
+    description "Take Ruth Ames home to Mercy's End, with everything she needs to open the doors again. Will Carrow is coming to dig the well."
+    source "Gallows Key"
+    destination "Mercy's End"
+    lead "Ruth Ames is closing up the kitchen at the Open Hand in Gallows Key. She has bought eleven hundred gold's worth of flour, nails and blankets."
+    reward 300
+    to offer
+        has "What the Cup Was For: done"
+    on offer
+        conversation
+            `"I haven't forgiven him," says Ruth. "I want that understood. I may never." She is checking off sacks. "But there's a well wants digging, and he's got the shoulders for it."`
+            `Will Carrow is sitting on the end of the quay with a spade across his knees, not presuming to come any closer until he's told.`
+            choice
+                `"Bring him along, then."`
+                    accept
+                `"I'll be back for you both."`
+                    defer
+    on accept
+        log "Taking Ruth Ames home to Mercy's End, and Will Carrow, who is going to dig a well. She hasn't forgiven him. She wants that understood."
+    on visit
+        conversation
+            `He digs for three days. She doesn't speak to him, except to say "Deeper." On the fourth day the water comes in, brown and then clear, and Ruth lets down the silver cup on a string and drinks from it. She thinks for a moment. She fills it again, and passes it to him down the shaft.`
+            `"There's a sail out there," says your bosun.`
+            `It is a scruffy little boat. The people in it look worn out. There is a man, and a woman, and a boy with a bandage round his head. They have obviously seen the smoke, and they obviously don't know if it is safe to land.`
+            `Ruth wipes her hands on her apron and goes down to the water.`
+    on complete
+        conversation
+            `You can't hear what she says to them. You see the woman begin to cry, and Ruth put an arm round her and turn her to look up the hill, to where the stone is, with a line of new mortar across the middle.`
+            set hearth_mercys_end true
+            modify_entity port "Mercy's End" description "A few mended houses round a mended stone. Ruth Ames bakes, Will Carrow digs, and anybody who lands here is given soup in a silver cup. They are not friends, exactly."
+        log "There is a well at Mercy's End, and an oven, and a door that isn't locked. The first strangers came in on the fourth day. Ruth still hasn't forgiven Will. She has let him build the chicken house."

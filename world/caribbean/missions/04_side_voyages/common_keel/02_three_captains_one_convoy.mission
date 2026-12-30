@@ -1,0 +1,28 @@
+mission "Three Captains, One Convoy"
+    category "side"
+    description "The three captains have agreed that somebody else should decide. Take their letter to the League at Port Azure."
+    source "Tortuga"
+    destination "Port Azure"
+    reward 360
+    to offer
+        has "The Common Keel: done"
+    on offer
+        conversation
+            `They're all on the quay, wet. They've written a letter. All three of them have signed it, in a circle, so that nobody would be first.`
+            `"We'll serve under a commodore," says the oldest. "On one condition. It can't be any of us. And it can't be somebody who *wants* it."`
+            `"That rules out everybody," says the second.`
+            `"There must be somebody," says the third one, "that people just *do* what they're told by."`
+            choice
+                `"I'll take it to the League."`
+                    accept
+                `"Dry off first."`
+                    defer
+    on accept
+        log "The three captains will accept a commander, if it isn't one of them, and it isn't somebody who wants it."
+    on visit
+        conversation
+            `The League's secretary reads the circle, turning the page as he goes. "Somebody that people simply obey," he says. "Well, there's only Mrs Gammon."`
+            `"Who's Mrs Gammon?"`
+            `"She runs the ferry at Havana," says the secretary. He's sat up straight, without seeming to notice that he's done it.`
+    on complete
+        log "The League thinks that the only person all three captains would obey is a Mrs Gammon, who runs the ferry at Havana."

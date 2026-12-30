@@ -1,7 +1,7 @@
 import math
 import random
 
-from .geometry import point_in_polygon, nearest_polygon_edge
+from .geometry import is_near_polygon_edge, nearest_polygon_edge, point_in_polygon
 
 
 from .world_data import SETTLEMENT_PROFILES as FACTION_SETTLEMENT_PROFILES, PORT_SETTLEMENT_PROFILES, FACTION_SETTINGS, SETTLEMENT_GENERATION
@@ -55,7 +55,7 @@ def _footprint_is_buildable(points, polygon, coastal_setback):
     for point in points:
         if not point_in_polygon(point, polygon):
             return False
-        if nearest_polygon_edge(point[0], point[1], polygon)[1] < coastal_setback:
+        if is_near_polygon_edge(point[0], point[1], polygon, coastal_setback):
             return False
     return True
 
@@ -147,7 +147,7 @@ def _town_center_candidates(center, along, across, polygon, coastal_setback, occ
         )
         if not point_in_polygon(candidate, polygon):
             continue
-        if nearest_polygon_edge(candidate[0], candidate[1], polygon)[1] < coastal_setback:
+        if is_near_polygon_edge(candidate[0], candidate[1], polygon, coastal_setback):
             continue
         if any(math.hypot(candidate[0] - town[0], candidate[1] - town[1]) < radius + town[2] + settings["spacing_margin"]
                for town in occupied_towns):
@@ -225,7 +225,7 @@ def build_port_settlements(ports, land_polygons, seed=None):
             if candidate is None:
                 continue
             (bx, by), road_angle = candidate
-            if nearest_polygon_edge(bx, by, polygon)[1] < coastal_setback:
+            if is_near_polygon_edge(bx, by, polygon, coastal_setback):
                 continue
             delta_x, delta_y = bx - center[0], by - center[1]
             local_a = delta_x * along[0] + delta_y * along[1]
@@ -254,15 +254,15 @@ def build_port_settlements(ports, land_polygons, seed=None):
             rotation = road_angle + rng.uniform(-PORT_GENERATION["building_rotation_variance"], PORT_GENERATION["building_rotation_variance"])
             rotated_along = (math.cos(rotation), math.sin(rotation))
             rotated_across = (-rotated_along[1], rotated_along[0])
-            footprint = _rotated_rectangle(bx, by, rotated_along, rotated_across, length, width)
-            if not _footprint_is_buildable(footprint, polygon, coastal_setback):
-                continue
             radius = math.hypot(length, width) * 0.55
             if any(math.hypot(bx - item[0], by - item[1]) < radius + item[2] + PORT_GENERATION["building_separation_margin"]
                    for item in occupied_buildings):
                 continue
             if any(math.hypot(bx - item["center"][0], by - item["center"][1]) < radius + item["radius"] + PORT_GENERATION["building_separation_margin"]
                    for item in buildings):
+                continue
+            footprint = _rotated_rectangle(bx, by, rotated_along, rotated_across, length, width)
+            if not _footprint_is_buildable(footprint, polygon, coastal_setback):
                 continue
             buildings.append({
                 "center": (bx, by),

@@ -1,0 +1,42 @@
+mission "The Worth of a Soul"
+    category "side"
+    description "Sister Grace won't run away. Take her account book to Sabine Holt at St Anne's Exchange, the most frightening auditor in the Caribbean."
+    source "Blackwater Reach"
+    destination "St Anne's Exchange"
+    lead "Sister Grace at Blackwater Reach has thirteen people left to free, and has asked you for some help with arithmetic."
+    reward 90
+    to offer
+        has "The Empty Infirmary: done"
+    on offer
+        conversation
+            `"No, thank you," says Sister Grace when you offer to break the door down. "It's kind of you. But whoever's left would be charged for the door."`
+            `She reaches underneath a mattress and brings out a book. It's made of tar-paper, sewn up with bandage thread. "I'm not a woman of business," she says. "But I've been keeping a note of what I do. I just wondered if anybody ought to look at it."`
+            `You open it. It has three years in it. *Set leg, J. Coates. Pulled tooth, Factor Crale. Fever, eleven nights. Fever, nineteen nights. Delivered twins. Pulled tooth, Factor Crale.*`
+            choice
+                `"You never charged him?"`
+                    goto charged
+                `"I know just the person to show this to."`
+                    goto person
+            label charged
+                `"He never asked for a bill," says Sister Grace. She looks at you quite blandly. It comes to you that this may be the cleverest person you have ever met.`
+                goto person
+            label person
+                `The kilns sell through the Merchant League. And the League has an auditor.`
+                choice
+                    `"I'll take it to Sabine Holt."`
+                        accept
+                    `"I'll come back for it."`
+                        defer
+    on accept
+        log "Sister Grace has a book listing every bone she has set at Blackwater Reach in three years, and what it was for. She never sent anybody a bill. I'm taking it to Sabine Holt, the League's auditor, at St Anne's Exchange."
+    on visit
+        conversation
+            `Sabine Holt reads it straight through, standing up, without taking her hat off. When she reaches the end she takes out a fresh pencil and sharpens it. It is a small, cold, dreadful sound.`
+            `"They were charged for their passage," she says. "On a ship that they had been tricked into boarding. Did any of them sign anything?"`
+            `"They had been told that there was nothing to pay."`
+            `"Then there isn't a debt. There never was." She writes something down. "Now. *This*. Medical attendance, three years, on an average of ninety hands. Unpaid. No agreement as to fee. In that case League rates apply." She adds it up. She does it again, from the bottom. "Oh," says Sabine Holt. It is the first time that you have ever seen her look happy. "Oh, *my*."`
+    on complete
+        conversation
+            `She shuts the tar-paper book, puts it into her bag, and gets down her umbrella.`
+            `"I shall need a passage to Blackwater Reach," she says. "I'm going to do an *audit*."`
+        log "Mrs Holt has done the sums. None of the people of Forgotten Grace ever owed the kilns a penny. And the kilns owe Sister Grace for three years of doctoring. She wouldn't tell me the total. She was smiling."

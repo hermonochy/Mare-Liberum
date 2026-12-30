@@ -1,0 +1,31 @@
+mission "When the Wheel Turns"
+    category "side"
+    description "Get a new agreement drawn up in Santa Isabela, then order a small bronze gate from the foundry at Nueva Esperanza."
+    source "Puerto Cielo"
+    destination "Nueva Esperanza"
+    reward 480
+    waypoint "Santa Isabela" "Have the lawyer draw up new terms for the mill, the villages and the eel"
+    objective route
+    to offer
+        has "The Measure of Water: done"
+    on offer
+        conversation
+            `"It needs a second gate," says Mateo. "A little one, at the bottom, that he can use when he likes. Then the big one can stay shut, and I can grind corn." He has drawn it on the back of a flour sack. He's drawn the eel in as well, for scale.`
+            `"The lawyer will want to put it in writing. Then there's a foundry at Nueva Esperanza that does good hinges."`
+            choice
+                `"One eel gate. Very well."`
+                    accept
+                `"I'm going to need a day or two to get used to this."`
+                    defer
+    on accept
+        log "The mill needs a small gate for the Bishop. First the lawyer at Santa Isabela, then the foundry at Nueva Esperanza."
+    on waypoint_1
+        conversation
+            `The lawyer has cleared her whole morning. She has three clauses about water, two about flour, and eleven about the eel. "He'll need somebody to represent him," she says, not very hopefully. "In case of a dispute."`
+    on visit
+        conversation
+            `The foundryman studies the flour sack. "What's it for?" he says.`
+            `You tell him.`
+            `He measures the drawing with his thumb. "I'll use the good bronze," he says.`
+    on complete
+        log "The foundry at Nueva Esperanza has cast a gate for the Bishop. The founder used the good bronze and wouldn't say why."

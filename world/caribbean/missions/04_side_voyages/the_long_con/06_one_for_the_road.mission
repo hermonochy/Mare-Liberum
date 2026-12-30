@@ -1,0 +1,28 @@
+mission "One for the Road"
+    category "side"
+    description "The sugar works belongs to the people who work there. Madame Zéphirine wants to go back to Port de Lune."
+    source "Sugarhook"
+    destination "Port de Lune"
+    reward 640
+    passengers 1
+    to offer
+        has "Four Hundred Names: done"
+        expression since_mission("Four Hundred Names") >= 500
+    on offer
+        conversation
+            `"They've asked me to run it," says Madame Zéphirine. "Can you imagine? I'd have to be the same person every *day*." They've given her a loaf of sugar, in blue paper. She's holding it like a baby. Basil's staying on. He's going to do the books. It turns out that a footman notices everything.`
+            choice
+                `"Where to, madame?"`
+                    accept
+                `"Stay for the harvest."`
+                    defer
+    on accept
+        log "Taking Madame Zéphirine back to Port de Lune. The sugar works belongs to the people who work in it."
+    on visit
+        conversation
+            `You put her ashore. She kisses you on both cheeks. She tells you that you were wonderful, and goes off up the street, under that hat, and people turn round to look at her.`
+            `It's an hour before you find that your watch is gone.`
+            `There's something in the pocket where it was. It's a sugar lump, in a twist of blue paper. *To keep my hand in,* says the note. *It's at the pawnbroker's by the church. I've paid the ticket. F.*`
+    on complete
+        log "Madame Zéphirine stole my watch. She'd already paid to have it back."
+        log "People" "Madame Zéphirine" "Has a system. Used to be called Fifine. Keeps her hand in."

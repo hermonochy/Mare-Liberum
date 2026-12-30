@@ -1,0 +1,24 @@
+mission "The Mark Beside the Wage"
+    category "side"
+    description "Find out from the agent at Port Azure who writes Captain Bullen's contracts."
+    source "Port Royal"
+    destination "Port Azure"
+    reward 330
+    to offer
+        has "The Shipboard School: done"
+    on offer
+        conversation
+            `"There's an agent who draws them up," says the lawyer. "Sallow. He's at Port Azure. He sends them on to the captains, ready written. You might ask him whether Bullen's ever mentioned the back."`
+            choice
+                `"I'll ask."`
+                    accept
+                `"I'm behind with my own letters."`
+                    defer
+    on accept
+        log "Asking an agent called Sallow, at Port Azure, about the contracts that he writes for Captain Bullen."
+    on visit
+        conversation
+            `Mr Sallow is a soft-spoken man in a warm office. "Captain Bullen's never complained," he says. "I sent him the first one, four years ago, with a note, asking him to read it carefully. He sent it back signed." He shows you. He's quite proud of it. "Most of them don't trouble to read the back. It takes two sides, after all, to make a contract."`
+            `Bullen's signature is at the bottom. It's a cross, with a bit of a flourish.`
+    on complete
+        log "Captain Bullen signs with a cross. He's been reading contracts aloud to his crew for four years, and he can't read. He only ever knew what was on the front because the agent told him."

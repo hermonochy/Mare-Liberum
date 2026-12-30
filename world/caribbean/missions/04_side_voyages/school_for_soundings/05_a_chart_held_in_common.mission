@@ -1,0 +1,27 @@
+mission "A Chart Held in Common"
+    category "side"
+    description "Bring Mr Sandys and his printing plate to Bellweather Cay, where the school is opening again on a different plan."
+    source "King's Sounding"
+    destination "Bellweather Cay"
+    reward 540
+    to offer
+        has "The Channel Moves: done"
+    on offer
+        conversation
+            `Mr Sandys is on the quay with a trunk and a heavy flat thing wrapped in felt.`
+            `"It's the plate for the chart," he says. "I engraved it when I was thirty. It's the best work I've ever done, and it is wrong. I find that I'd like to be there when they fix it." He clears his throat. "I've also written to say that a chart should have a date on it. I'm told that was a boy called Wilfred's idea."`
+            choice
+                `"Mind the step, Mr Sandys."`
+                    accept
+                `"Another day, sir."`
+                    defer
+    on accept
+        log "Taking Mr Sandys and his copper plate to Bellweather Cay."
+    on visit
+        conversation
+            `The school has its desks out on the beach. Miss Quill has made a book with a page for every channel in the islands, and every page is ruled for the date, the depth, and the name of whoever held the line.`
+            `"Anyone can write in it," she tells the pupils. "Nobody can rub anything out."`
+            `Kit has the first page. She writes it up in ink, with her tongue between her teeth. Mr Sandys watches over her shoulder and holds the blotter.`
+            `Miss Quill calls you to one side. She has the old exercise book. She has crossed out the two, and written ten, and signed it, and put the date.`
+    on complete
+        log "The pilots' school is open. Any sailor can write a depth in the common sounding book, so long as they sign it. Kit got ten out of ten."

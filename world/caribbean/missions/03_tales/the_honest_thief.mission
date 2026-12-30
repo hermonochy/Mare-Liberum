@@ -1,0 +1,25 @@
+mission "The Honest Thief"
+    category "side"
+    description "A retired burglar wants to put everything back. Take him to Santa Isabela, and don't ask what is in the sack."
+    source "Tortuga"
+    destination "Santa Isabela"
+    reward 320
+    passengers 1
+    to show
+        expression time >= 1000 and jobs >= 2
+    on offer
+        conversation
+            `"I've got a bad heart," says Feliciano. He's very small, and he comes into your cabin through the window, from habit. "I want to go straight before I go *altogether*. But I can't knock on the door, can I? They'd have me up." He's got a sack. It clinks. "So I'll just have to break in again."`
+            choice
+                `"I'll wait at the end of the street."`
+                    accept
+                `"You could leave it on the step."`
+                    defer
+    on accept
+        log "Taking a burglar to Santa Isabela so that he can put things back."
+    on visit
+        conversation
+            `He's gone for the whole of the night. You wait at the end of the street, and count the clock.`
+            `He's back just before dawn, with his sack empty, and his hat full of cake. "She was *up*," he says. He seems dazed. "The old lady at number nine. I'd got one leg over the sill. She said, *You're the one who took my clock. It never went. I'd been meaning to thank you.*" He sits down on the kerb. "She'd kept my *crowbar*."`
+    on complete
+        log "Feliciano has put back eleven years of burglary. He's been asked to tea at number nine. He's going to use the door."

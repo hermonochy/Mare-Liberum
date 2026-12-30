@@ -1,0 +1,26 @@
+mission "The Honest Trade of Hob Gorse"
+    category "side"
+    description "Captain Gorse is worried about what the children will put down for their father's trade. Take his letter to Sister Paz."
+    source "The Broken Mast"
+    destination "Saint Brigid"
+    reward 560
+    to offer
+        has "A Man from the Agency: done"
+        expression since_mission("A Man from the Agency") >= 800
+    on offer
+        conversation
+            `"It's the christening," says Gorse. "For the baby. There's a form. It wants to know what I *do*." He's written it out, and he's crossed it out. *Pirate.* *Sailor.* *Pirate (retired).* "Bet says that I've got to put the truth. I had a think about it. I've not robbed anybody since May. There hasn't been *time*. There's the washing." He gives you a page, and it's folded very small. It's his own writing. The letters are all different sizes. "See if that'll do. Don't read it out."`
+            choice
+                `"I won't."`
+                    accept
+                `"She'll have a view on it."`
+                    defer
+    on accept
+        log "Taking Captain Gorse's form to Sister Paz. He's written it himself."
+    on visit
+        conversation
+            `She reads it, and passes it over to you, since you'd given your word that you wouldn't read it *out*.`
+            `*Name of father: Hobart Gorse. Trade:* and there he's stopped, for quite some time. You can see the marks where the pen's been resting. *Trade: them.*`
+            `"I think that'll do very well," says Sister Paz. She stamps it.`
+    on complete
+        log "Hob Gorse has put down his trade for the register. The baby's been christened Clover, after the cow."

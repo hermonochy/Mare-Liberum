@@ -1,0 +1,26 @@
+mission "A Table for Three"
+    category "side"
+    description "Berthe Marchand wants a kitchen table big enough for herself and both her sons. Order it from a joiner at Redoubt."
+    source "Ashen Bay"
+    destination "Redoubt"
+    reward 260
+    to show
+        expression mission("One Memorial") == "done" and since_mission("One Memorial") >= 600
+    on offer
+        conversation
+            `There's a roof on at Ashen Bay. There's one door in the wall now, and smoke coming out of a chimney, and somebody shouting. It's Berthe.`
+            `"They won't sit *down*," she says. "Luc eats standing up on his side, and Étienne eats standing up on his. They say that it's because there isn't room." She shows you a piece of string, with a knot in it. "That's how long I want it. It's got to be a *round* one. I won't have anybody sitting at the end."`
+            choice
+                `"I'll order it."`
+                    accept
+                `"Try stools."`
+                    defer
+    on accept
+        log "Ordering a round table for the Marchands from a joiner at Redoubt. Berthe has sent the measurements on a string."
+    on visit
+        conversation
+            `The joiner measures the string twice. "That's not for three," he says. "You could get ten round that."`
+            `"She's an optimist," you say.`
+            `He's an old garrison man. He stood guard on one side of that wall himself. He won't take the money. He says that he'd like to come and see it put in, if she's got the room.`
+    on complete
+        log "Berthe's table seats ten. The joiner used to be a guard on the wall at Ashen Bay. He's going to deliver it himself, and I think he's hoping to be asked to stay for supper."

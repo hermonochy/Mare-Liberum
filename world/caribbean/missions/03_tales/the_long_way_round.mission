@@ -1,0 +1,26 @@
+mission "The Long Way Round"
+    category "side"
+    description "A man has been trying to run away to sea for thirty years. He has finally done it. Take him from Gannet's Reach to Havana."
+    source "Gannet's Reach"
+    destination "Havana"
+    reward 340
+    passengers 1
+    to show
+        expression time >= 1500 and jobs >= 2
+    on offer
+        conversation
+            `"I'm fifty-one," says Mr Alfred Dunnock. He has a pack on his back, and is out of breath. "I meant to go when I was twenty-one. I had the bag ready. Then there was Mother. Then there was the shop. Then the roof went." He looks behind him. "I've left a note. I want to see Havana. I've got a *picture* of it. I'd like to get there before I think of something else."`
+            choice
+                `"Quick, then. Over the side."`
+                    accept
+                `"What did you say in the note?"`
+                    defer
+    on accept
+        log "Helping Mr Dunnock run away to sea. He's fifty-one. It's taken him thirty years to get as far as the jetty."
+    on visit
+        conversation
+            `He stands on the mole at Havana, with his picture. He holds it up beside the real one. He looks from the one to the other. There's a tower in the wrong place. It's a good deal bigger, and it smells of oranges.`
+            `He stays there for a whole day. You've begun to be worried about him.`
+            `"Right," says Mr Dunnock. He folds up the picture. "I've seen it. That was very nice." He's looking past it, though. There's a ship that's just making sail, with her bows to the east. "What's *that* way?" he says.`
+    on complete
+        log "Mr Dunnock got to Havana, and stayed for a day. He's gone on to see what's round the corner. He's sent his mother a card."

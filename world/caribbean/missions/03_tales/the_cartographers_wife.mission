@@ -1,0 +1,26 @@
+mission "The Cartographer's Wife"
+    category "side"
+    description "Take a map to Crown's Fall for a woman whose husband drew it. She has asked him for directions, for once."
+    source "Port de Lune"
+    destination "Crown's Fall"
+    reward 300
+    to show
+        expression time >= 1200 and jobs >= 2
+    on offer
+        conversation
+            `"He's never been lost in his life," says Mrs Ozanne. "He can find his way across an ocean. He's been trying to come home from Crown's Fall for two *months*." She's holding a letter. "He says that the road isn't where it used to be. He says that he's met such nice people, and they all seem to know him." She's drawn him a map. It's of a house. There's an arrow, and it says *You*. "He's seventy-four. He'll follow a map. Would you give him that?"`
+            choice
+                `"I'll bring him myself, if you like."`
+                    accept
+                `"Give him time."`
+                    defer
+    on accept
+        log "Taking a map of his own house to an old mapmaker at Crown's Fall. He's having trouble finding his way home."
+    on visit
+        conversation
+            `He's in the garden of an inn, being looked after by everybody. He's neat and polite. He asks if you've come about the coast.`
+            `You give him the map. He holds it out at arm's length, and then he brings it up close. His finger goes along it. "That's good work," he says. "That's a very fair hand. There's the gate. It sticks." The finger stops. "I know who drew this," he says slowly. "She never can do *north*."`
+            `He folds it in three, the way that they do, so the part you need is on the outside. He puts on his hat. He offers you his arm.`
+            `"This way," says the old man.`
+    on complete
+        log "I've taken the old mapmaker home. He had the map, so it was he who took me, really. He only asked me who I was four times."

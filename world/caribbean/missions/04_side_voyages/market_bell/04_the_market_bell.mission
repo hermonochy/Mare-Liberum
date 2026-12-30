@@ -1,0 +1,27 @@
+mission "The Market Bell"
+    category "side"
+    description "Pargeter's have gone to law about the noise. Take Pablo's answer to the court in Havana."
+    source "Mariner's Rest"
+    destination "Havana"
+    reward 440
+    to offer
+        has "A Lease in Three Hands: done"
+        expression since_mission("A Lease in Three Hands") >= 300
+    on offer
+        conversation
+            `It's been three weeks. The bell has been rung at first light on every one of them, by forty people with a good deal on their minds. Pargeter's factor has a twitch.`
+            `"He's asked for an injunction," says Pablo. "He says that it's a nuisance. I've written an answer. The judge is at Havana." He's selling candles from a stall now, with an awning. "He wants us to ring it at *nine*."`
+            choice
+                `"I'll see what the judge says."`
+                    accept
+                `"He's got a point."`
+                    defer
+    on accept
+        log "Pargeter's want the market bell silenced. Taking the traders' answer to the judge at Havana."
+    on visit
+        conversation
+            `The judge has read the charter. He's also read the lease.`
+            `"The bell can't be stopped," he says. "It's older than the Crown, let alone Pargeter's. It can't be moved, either, or muffled. However." He looks at the factor, who has fallen asleep standing up. "There's nothing in here to say that the traders *have* to ring it. If the stalls were to be let to them, say, at a fair rent, then I don't see why anybody would want to get up so early."`
+            `The factor opens one eye. "How much?" he says.`
+    on complete
+        log "The judge says that the bell can't be stopped, but nobody will need to ring it if the traders can rent the stalls. The factor hasn't slept for three weeks. He gave in."

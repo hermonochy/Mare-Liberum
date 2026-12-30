@@ -14,7 +14,9 @@ Explore a continuous ocean populated by islands, bustling harbours, independent 
 
 ### Stories and Adventures
 
-Discover extensive storylines through conversations, encounters at sea and visits to ports. Become involved in political conflicts, scientific expeditions, personal adventures and mysterious discoveries. Missions range from short independent encounters to substantial interconnected campaigns, with dialogue choices allowing you to influence events and determine your involvement. An illustrated parchment-style dialogue interface preserves conversation history, allowing you to experience stories at your own pace.
+Discover extensive storylines through conversations, encounters at sea and visits to ports. Become involved in political conflicts, scientific expeditions, personal adventures and mysterious discoveries. Missions range from short independent encounters to substantial interconnected campaigns, with dialogue choices allowing you to influence events and determine your involvement. An illustrated parchment-style dialogue interface preserves conversation history, and the captain's log keeps your next lead, your loose threads and everyone you have met.
+
+In the Caribbean you begin with a second-hand sloop and a chart hidden in her stern: a list of harbours, each with the year it died. Some of the years have not happened yet.
 
 ### Naval Combat
 
@@ -75,6 +77,26 @@ python main.py
 
 Start a new game, select a world and begin your career as an independent captain. The game provides introductory guidance and an accessible controls reference to help new players become familiar with its mechanics.
 
+## Project Layout
+
+| Path | Contents |
+| --- | --- |
+| `tidebound/game.py`, `tidebound/mixins/` | The game: one mixin for each area of play or screen |
+| `tidebound/graphics/` | Sea, islands, towns, light, wakes and the interface kit, independent of the rules |
+| `tidebound/mission_system.py`, `dialogue.py` | The mission language and conversations |
+| `world/<id>/` | A world: `world.mare` for its data and `missions/` for its stories |
+| `ships/`, `outfits/` | Ship classes and fittings |
+| `assets/` | Textures, illustrations, fonts and sound |
+| `tools/` | Mission checks and playtests, and the scripts that paint the textures and illustrations |
+| `docs/` | The captain's guide, [mission scripting](./docs/mission_scripting.md) and the Caribbean's [story bible](./docs/story_bible.md), which gives away the plot |
+
+The images in `assets/textures` and most of those in `assets/dialogue/illustrations` are generated. To change them, edit the recipe and run it again (this needs `numpy`, which the game does not):
+
+```bash
+python tools/bake_textures.py
+python tools/bake_illustrations.py
+```
+
 ## Inspiration
 
 Mare Liberum is inspired in part by [Endless Sky](https://endless-sky.github.io/). Mare Liberum develops these ideas within its own Age of Sail setting, with distinct sailing mechanics, naval combat, maritime economies and original worlds and storylines.
@@ -85,4 +107,8 @@ Mare Liberum is currently in active development. Its gameplay mechanics, narrati
 
 The project aims to combine the freedom of an open-world maritime sandbox with the depth of a narrative role-playing game, placing particular emphasis on exploration, meaningful progression and memorable adventures.
 
-Bug reports, constructive feedback and suggestions are welcome. 
+Bug reports, constructive feedback and suggestions are welcome.
+
+## Credits
+
+Pirata One, IM Fell English and Alegreya are used under the SIL Open Font License. See `assets/fonts/LICENSES.txt`. 

@@ -1,0 +1,33 @@
+mission "The Winter Convoy"
+    category "side"
+    description "The storm season has come early, and the outer ports haven't had their stores. Take Miriam Stroud's appeal to the convoy waiting at Saint Brigid."
+    source "Stormhaven"
+    destination "Saint Brigid"
+    reward 340
+    to show
+        expression time >= 1800 and jobs >= 3
+    on offer
+        conversation
+            `You can hear the breakwater at Stormhaven from inside the harbour office. Miriam Stroud has to raise her voice.`
+            `"There's four ports out here with nothing in the storehouse," she says. "The stores are bought. They're loaded. They're sitting in nine ships off Saint Brigid, and the commodore won't bring them." She gives you a letter. The corner of it's wet. "He's the best there is. Commodore Lyle. He's crossed that water sixty times. I don't know what's the matter with him. Ask him nicely, and if that doesn't work, then ask him some other way."`
+            choice
+                `"I'll ask him."`
+                    accept
+                `"What happens if he doesn't come?"`
+                    `"People eat the seed," says Miriam. "Then the goats. After that it's a hard thing to talk about."`
+                    choice
+                        `"I'll ask him."`
+                            accept
+                        `"If he won't sail in it, then I won't either."`
+                            defer
+                `"If he won't sail in it, then I won't either."`
+                    defer
+    on accept
+        log "Taking Miriam Stroud's letter to Commodore Lyle at Saint Brigid. The outer ports have no stores, and he won't bring them."
+    on visit
+        conversation
+            `Commodore Lyle has a good face and very clean hands, and he doesn't ask you to sit down.`
+            `"I require a full escort," he says. "I require settled weather. When I have both, I shall sail." Behind him there's a chart of the passage. Somebody has made a mark on it in pencil, and rubbed it out, and made it again, until the paper has gone into a hole.`
+            `His flag lieutenant sees you to the boat. "It was the last convoy," he says quietly. "He lost a ship. The *Kittiwake*. She was his son's."`
+    on complete
+        log "Commodore Lyle lost his son in the last convoy. He's asking for an escort and good weather, and he'll go on asking for things for as long as he can."

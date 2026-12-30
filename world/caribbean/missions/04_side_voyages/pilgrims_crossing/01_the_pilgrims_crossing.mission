@@ -1,0 +1,32 @@
+mission "The Pilgrim's Crossing"
+    category "side"
+    description "Two congregations are quarrelling over a chapel on an island near Mermaid's Rest, and the pilgrimage has been stopped. Take Sister Paz's letter to the bishop at Santa Isabela."
+    source "Saint Brigid"
+    destination "Santa Isabela"
+    reward 330
+    to show
+        expression time >= 1100 and jobs >= 2
+    on offer
+        conversation
+            `"It's a very *small* chapel," says Sister Paz. "It holds thirty, if they like each other. The same week every year, people have gone there from Saint Brigid and from Santa Isabela, for longer than anybody can remember. And this year each of them has found out that it belongs to *them*." She has a letter for the bishop at Santa Isabela. "The guard's closed it. There were words, last time. There was a candlestick."`
+            choice
+                `"I'll take it to the bishop."`
+                    accept
+                `"What's the pilgrimage for?"`
+                    `Sister Paz opens her mouth and shuts it again. "Do you know," she says, "I've never been told."`
+                    choice
+                        `"I'll take it to the bishop."`
+                            accept
+                        `"I keep out of religion."`
+                            defer
+                `"I keep out of religion."`
+                    defer
+    on accept
+        log "Taking Sister Paz's letter to the bishop at Santa Isabela. Two congregations are fighting over a small chapel near Mermaid's Rest."
+    on visit
+        conversation
+            `The bishop of Santa Isabela has a deed. It says that the chapel was given to his church by a rich widow in 1660.`
+            `"And before that?" you ask.`
+            `"Before that," says the bishop, "I imagine that there was a beach."`
+    on complete
+        log "The bishop at Santa Isabela has a deed to the chapel from 1660. Nobody can tell me what the pilgrimage is for."

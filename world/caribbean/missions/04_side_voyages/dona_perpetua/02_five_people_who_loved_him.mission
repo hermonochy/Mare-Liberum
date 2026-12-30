@@ -1,0 +1,27 @@
+mission "Five People Who Loved Him"
+    category "side"
+    description "Don Evaristo's will is with a lawyer at Nueva Esperanza. Take Doña Perpetua to read it."
+    source "Santa Isabela"
+    destination "Nueva Esperanza"
+    reward 460
+    passengers 2
+    to offer
+        has "A Death in the Family: done"
+    on offer
+        conversation
+            `"His wife gets the house," says Perpetua. "His brother gets the ships. The doctor gets his fee. The nephew's left the debts, and he laughed. So he's either a fool, or he knew it already." The needles go in and out. "And the cook said to me that he'd had fish. Then the doctor said that he'd had *beef*. I don't like it when people get the dinner wrong. We want to see the lawyer."`
+            choice
+                `"Nueva Esperanza, then."`
+                    accept
+                `"I'd leave it to the magistrate."`
+                    defer
+    on accept
+        log "Taking Doña Perpetua to a lawyer at Nueva Esperanza. The cook says that Don Evaristo ate fish, and the doctor says that it was beef."
+    on visit
+        conversation
+            `The will's six weeks old. He'd made it the day before he insured his life, for nine thousand gold.`
+            `"Who gets the insurance?" says Perpetua.`
+            `"It goes to a charity," says the lawyer. "It's a home for retired seamen at Isla Verde. I'd never heard of it."`
+            `Perpetua puts down her knitting. It's the first time that you've seen her do it. "Neither have I," she says, "and I was *born* there."`
+    on complete
+        log "Don Evaristo insured his life for nine thousand, six weeks before he died. It all goes to a seamen's home at Isla Verde. Doña Perpetua comes from there, and there isn't one."

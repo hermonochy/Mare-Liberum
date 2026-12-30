@@ -1,0 +1,26 @@
+mission "Pomfret and Daughter"
+    category "side"
+    description "The pirates of Rookery Cove are going into trade. Take their first cargo to Belle Rive."
+    source "Rookery Cove"
+    destination "Belle Rive"
+    reward 480
+    to offer
+        has "An Unsatisfactory Reply: done"
+        expression since_mission("An Unsatisfactory Reply") >= 700
+    on offer
+        conversation
+            `The first thing that you see is a sign. The second is a *crane*. There are pirates going up and down a plank with sacks on their backs, at a trot. There's a clock.`
+            `"They were taking things without paying for them, and then selling them for almost nothing, to people who cheated them," says Adelaide Pomfret. "I've never seen such a waste of *talent*. They know every channel. They're never late. Nobody dares to rob them." She has a list. "It's nutmegs, for Belle Rive. My father quoted them sixteen weeks. I've said ten days."`
+            choice
+                `"Ten days it is."`
+                    accept
+                `"I'll have to look at my charts."`
+                    defer
+    on accept
+        log "Taking nutmegs to Belle Rive for a firm called Pomfret and Daughter. It's staffed by pirates. There's a clock."
+    on visit
+        conversation
+            `The merchant at Belle Rive checks the weight, and it's right. He checks the date, and it's early. He's nearly crying. "I've been buying from Pomfret and Sons for eleven years," he says. "It's always late, and it's always wet. Who *are* these people?"`
+            `You give him a card. There's a small skull on it, very tasteful, wearing a hat.`
+    on complete
+        log "Pomfret and Daughter delivered six days early, and the weight was right. The merchant at Belle Rive has cancelled his order with Pomfret and Sons."

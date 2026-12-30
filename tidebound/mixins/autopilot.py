@@ -59,22 +59,6 @@ class AutopilotMixin:
         self.autopilot_last_port_click = (target_key, source, tuple(position), now)
         return False
 
-    def register_port_double_click(self, port, position, source):
-        return self.register_autopilot_double_click(position, source)
-
-    def disabled_ship_at_screen(self, position):
-        candidates = []
-        for vessel in (*getattr(self, "pirates", ()), *getattr(self, "traffic_ships", ()), *getattr(self, "fleet", ())):
-            if getattr(vessel, "hull", 0) <= 0 or getattr(vessel, "sinking", False):
-                continue
-            if not self.ship_is_disabled(vessel):
-                continue
-            point = self.world_to_screen(vessel.x, vessel.y)
-            distance = math.hypot(position[0] - point[0], position[1] - point[1])
-            if distance <= max(19.0, min(34.0, 15.0 + self.camera_zoom * 13.0)):
-                candidates.append((distance, vessel))
-        return min(candidates, key=lambda item: item[0])[1] if candidates else None
-
     def vessel_is_friendly_to_player(self, vessel):
         if vessel is None:
             return False
@@ -480,4 +464,3 @@ class AutopilotMixin:
             self.sail_setting += clamp(sail_target - self.sail_setting, -sail_rate * dt, sail_rate * dt)
 
         return {"rudder": rudder, "target_speed": target_speed, "extra_drag": extra_drag}
-

@@ -1,0 +1,34 @@
+mission "The Free Captains' Vote"
+    category "side"
+    description "Hester Flint's year as commodore is up, and she has asked you to carry the ballot box to Port Royal."
+    source "Free Sailors' Haven"
+    destination "Port Royal"
+    reward 480
+    to show
+        expression flag("campaign_complete") and since_mission("A Last Passage") >= 2000
+    on offer
+        conversation
+            `There's a wooden box on the table at Free Sailors' Haven, with a slot in it. Hester Flint has sat on it, to get the lid down.`
+            `"It's been a year," she says. "It says so in the articles, *one year, and then ask again*. I'd forgotten that I wrote that. Thirty-one captains. They've all put one in." She gets off it. "It's got to be opened at Port Royal, in front of a harbourmaster. I'd carry it myself, only then I'd know how much it *weighed*." She has a look at you. "What do you think? Should I have stood down?"`
+            choice
+                `"I think you're the best they'll ever have."`
+                    goto stay
+                `"I think you should have, before somebody had to ask."`
+                    goto go
+                `"I'd like to stay out of this one."`
+                    defer
+            label stay
+                `"That's what I was afraid of," says Hester Flint. "It's what they said about *him*, you know. At Blackwater." She pushes the box across to you. "Well, go on. Before I open it."`
+                accept
+            label go
+                `She laughs, though it takes her a moment to. "There's not three people in the world who'd say that to me," she says. "You've got it from *him*." She pushes the box across. "Go on, then. Get it out of my sight."`
+                accept
+    on accept
+        log "Taking the free captains' ballot box to Port Royal. Hester Flint's year is up."
+    on visit
+        conversation
+            `Josiah Briggs tips it out on his desk, and counts it. He counts it again. He offers you a lozenge, and has one himself.`
+            `It's thirty votes for Hester Flint. It's one vote for *somebody else, please, she's got to be tired*. That one's in her own handwriting.`
+            `He writes to tell her so. When the answer comes, it's only a line. *One more year,* it says. *And I want it put in the articles that I complained.*`
+    on complete
+        log "Hester Flint has been elected for another year, by thirty votes to one. The one was hers."

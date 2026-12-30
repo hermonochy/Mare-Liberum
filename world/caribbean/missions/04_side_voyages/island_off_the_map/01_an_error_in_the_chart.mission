@@ -1,0 +1,30 @@
+mission "An Error in the Chart"
+    category "side"
+    description "The people of Gannet's Reach want to be taken off the map. Take their request to the chart office at Port Royal."
+    source "Gannet's Reach"
+    destination "Port Royal"
+    reward 380
+    to show
+        expression time >= 1100 and jobs >= 2
+    on offer
+        conversation
+            `"We'd like to be a mistake," says the elder of Gannet's Reach. She's called Mrs Isbister. The whole village has come down to the landing to watch her say it. "On the chart. If you could tell them that somebody put us in by accident. There's only fifty-two of us. I don't think that we'd be *missed*."`
+            choice
+                `"I'll ask them."`
+                    accept
+                `"Is somebody after you?"`
+                    `"In a way," says Mrs Isbister. "They keep on being *helpful*."`
+                    choice
+                        `"I'll ask them."`
+                            accept
+                        `"It's very hard to hide an island."`
+                            defer
+                `"It's very hard to hide an island."`
+                    defer
+    on accept
+        log "The people of Gannet's Reach would like to be taken off the map. Going to Port Royal to ask if that's possible."
+    on visit
+        conversation
+            `"We get people who want to be put *on*," says the chart clerk. "It's generally kings." He looks it up. He whistles. "I see what they mean, though. They got charted in the year ten. Since then they've been *annexed*, twice. They've been surveyed, taxed, and re-taxed. They've been visited by three missions and a governor's wife. And here's one from last month. Somebody wants to put a *naval dockyard* on it."`
+    on complete
+        log "Gannet's Reach was put on the chart five years ago. It's been annexed twice since then, and now somebody wants to build a dockyard on it."

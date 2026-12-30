@@ -1,0 +1,27 @@
+mission "The Powder Master's Apprentice"
+    category "side"
+    description "Take a nervous apprentice from Redoubt to Havana for his examination as a powder master."
+    source "Redoubt"
+    destination "Havana"
+    reward 290
+    passengers 1
+    to show
+        expression time >= 1400 and jobs >= 2
+    on offer
+        conversation
+            `"He's the best I've had," says the powder master at Redoubt. "He's got the hands for it. He's just got the *nerves*." The apprentice, who's called Ned, drops his hat. Everyone in the room flinches. "His examination's at Havana. He has to stand in front of three masters and set off a rocket. Would you try and keep him calm?"`
+            choice
+                `"Welcome aboard, Ned. Mind the step."`
+                    accept
+                `"Is he bringing any with him?"`
+                    defer
+    on accept
+        log "Taking Ned, a powder master's apprentice, to his examination at Havana. I'm to keep him calm."
+    on visit
+        conversation
+            `He doesn't sleep. He's sick twice. On the morning of the examination he goes up in front of the three masters the colour of candle wax, picks up the slow match, and stops.`
+            `He stands there. He's looking at the rocket. "It's damp," he says. "It's been left in the wet. It'll go sideways." He puts the match out in a bucket, and he folds his arms. "I'm sorry, sirs. I won't do it."`
+            `The masters look at one another. The oldest puts away his pencil.`
+            `"We've been leaving that rocket out in the rain for thirty years," he says. "You'd be surprised how many people will light it, just because they've been asked."`
+    on complete
+        log "Ned passed. The examination was a damp rocket, and the right answer was no."

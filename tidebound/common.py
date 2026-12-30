@@ -1,6 +1,7 @@
 import math
 import random
 import sys
+from functools import lru_cache
 
 import pygame
 
@@ -25,11 +26,19 @@ from .ship_quality import NPC_TO_PLAYER_DAMAGE_SCALE, default_ship_quality, norm
 from .dialogue import Conversation
 
 
+def load_font(name, scale=1.0):
+    face, size = FONT_FACES[name]
+    return pygame.font.Font(str(FONT_DIRECTORY / face), max(MINIMUM_FONT_SIZE, round(size * scale)))
+
+
 def fit_text_surface(font, value, color, max_width, max_height):
-    """Render a single-line label scaled down just enough to stay in its UI area."""
-    rendered = font.render(str(value), True, color)
-    max_width = max(1, int(max_width))
-    max_height = max(1, int(max_height))
+    """Render a single-line label scaled down just enough to stay in its UI area. The surface is shared: do not draw on it."""
+    return _fitted_text(font, str(value), tuple(color), max(1, int(max_width)), max(1, int(max_height)))
+
+
+@lru_cache(maxsize=600)
+def _fitted_text(font, value, color, max_width, max_height):
+    rendered = font.render(value, True, color)
     if rendered.get_width() <= max_width and rendered.get_height() <= max_height:
         return rendered
     ratio = min(max_width / max(1, rendered.get_width()), max_height / max(1, rendered.get_height()), 1.0)

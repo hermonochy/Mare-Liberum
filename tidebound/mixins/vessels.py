@@ -71,7 +71,7 @@ class VesselsMixin:
                 if self.autopilot_active():
                     self.cancel_port_autopilot(show_message=False, restore_oars=False)
                 if newly_disabled:
-                    self.toast_message("Your flagship is disabled! It cannot manoeuvre or fire. A friendly vessel must come alongside to restore it.", 5.0)
+                    self.toast_message("Your ship is disabled. She can't steer or fire until a friend comes alongside to help.", 5.0)
                     self.dispatch_mission_trigger("disabled", {
                         "name": "Player Flagship",
                         "ship_class": self.current_ship,
@@ -185,7 +185,6 @@ class VesselsMixin:
         return False
 
     def spawn_cannon_smoke(self, x, y, direction_x, direction_y, amount=1):
-        """Spawn a brief, tight powder puff at one gun muzzle."""
         if not hasattr(self, "cannon_smoke"):
             self.cannon_smoke = []
         for _ in range(max(1, int(amount))):
@@ -228,7 +227,7 @@ class VesselsMixin:
         if held:
             if self.ship_is_disabled(self):
                 return
-            if self.docked_port or self.conversation or self.journal_open or self.shipyard_open or self.job_board_open or self.world_map_open or getattr(self, "market_open", False) or getattr(self, "diplomacy_open", False):
+            if self.docked_port or self.conversation or self.page_is_open():
                 return
             if not self.cannon_held[side]:
                 self.cannon_held[side] = True
@@ -281,13 +280,6 @@ class VesselsMixin:
         )
         return self.cannon_loadout
 
-    def player_cannon_profile(self):
-        selected = normalise_ship_customisation(getattr(self, "ship_customisation", None))
-        sequence = cannon_loadout_sequence(
-            self.player_cannon_loadout(), self.current_ship,
-            selected["cannon_type"], self.upgrades.get("cannons", 0),
-        )
-        return CANNON_TYPES[sequence[0]], CANNON_MOUNTS[selected["cannon_mount"]]["mode"]
 
     def fire_single_cannon(self, side, gun_index, gun_count, show_effect=False):
         if self.ship_is_disabled(self) or self.vessel_crew_misfires(self):
@@ -319,12 +311,12 @@ class VesselsMixin:
         self.spawn_cannon_smoke(x, y, firing_direction[0], firing_direction[1], amount=1)
         self.audio.play("cannon_fire", volume=0.30)
         if show_effect:
-            self.toast_message("The broadside fires!", 1.2)
+            self.toast_message("The broadside fires.", 1.2)
 
     def fire_chaser_battery(self, end):
         if self.ship_is_disabled(self):
             return
-        if self.docked_port or self.player_sinking_active or self.player_lost or self.conversation or self.journal_open or self.shipyard_open or self.job_board_open or self.world_map_open or getattr(self, "market_open", False) or getattr(self, "diplomacy_open", False):
+        if self.docked_port or self.player_sinking_active or self.player_lost or self.conversation or self.page_is_open():
             return
         if self.vessel_crew_misfires(self):
             return
@@ -367,19 +359,19 @@ class VesselsMixin:
             float(mount_profile.get("minimum_reload_time", 0.65)),
             stats["reload"] * cannon_profile["reload"] * ship_reload_quality(getattr(self, "ship_quality", None)) * reload_multiplier / max(0.20, fire_efficiency),
         )
-        self.toast_message("Bow chaser fired!" if end == "bow" else "Stern chaser fired!", 1.4)
+        self.toast_message("The bow chaser fires." if end == "bow" else "The stern chaser fires.", 1.4)
 
     def fire_broadside(self, side):
         if self.ship_is_disabled(self):
             return
-        if self.docked_port or self.conversation or self.journal_open or self.shipyard_open or self.job_board_open or self.world_map_open or getattr(self, "market_open", False) or getattr(self, "diplomacy_open", False):
+        if self.docked_port or self.conversation or self.page_is_open():
             return
         gun_count = self.ensure_cannon_battery(side)
         for index in range(gun_count):
             self.fire_single_cannon(side, index, gun_count, show_effect=False)
             self.cannon_battery_timers[side][index] = self.cannon_battery_rates[side][index] * self.rng.uniform(0.72, 1.28)
         self.cannon_first_volley_fired[side] = True
-        self.toast_message("BOOM! The whole port battery fires!" if side < 0 else "BOOM! The whole starboard battery fires!", 1.3)
+        self.toast_message("The whole port battery fires." if side < 0 else "The whole starboard battery fires.", 1.3)
 
     def update_player_cannons(self, dt):
         if self.player_sinking_active or self.player_lost or self.ship_is_disabled(self):
@@ -478,7 +470,7 @@ class VesselsMixin:
             self.ship_vx *= 0.72
             self.ship_vy *= 0.72
         if collided and not getattr(self, "shore_warning", False):
-            self.toast_message("Shore! The hull scrapes the shallows.", 1.7)
+            self.toast_message("You are scraping the shallows.", 1.7)
             self.shore_warning = True
         if not collided:
             self.shore_warning = False
@@ -656,8 +648,6 @@ class VesselsMixin:
             rescue_target = self._npc_rescue_target_for(pirate) if boarding_target is None else None
             approach_target = boarding_target or rescue_target
             if pirate.retreating:
-                # Fleet-command logic has already pointed this vessel toward
-                # a withdrawal course; preserve it and make way from the fight.
                 distance = 9999.0
                 bearing = pirate.heading
                 desired = pirate.heading
@@ -790,9 +780,6 @@ class VesselsMixin:
             cooldowns[port.name] = cooldown
             if cooldown > 0.0:
                 continue
-            # A harbour battery normally engages pirate ships first. Pirate ports
-            # protect their own waters, but will still fire on a player who is
-            # hostile to the Brotherhood.
             target = None
             target_x = target_y = None
             owner = "port"
@@ -846,9 +833,9 @@ class VesselsMixin:
                 self.audio.play("cannon_fire", volume=max(0.05, 0.22 * (1.0 - port_distance / 2800.0)))
             if self.port_defence_notice_timer <= 0.0 and (port.name == self.docked_port or owner == "hostile_port"):
                 if owner == "hostile_port":
-                    self.toast_message(f"The guns of {port.name} warn you away!", 2.7)
+                    self.toast_message(f"The guns of {port.name} warn you off.", 2.7)
                 else:
-                    self.toast_message(f"The guns of {port.name} fire on {target.name}!", 2.2)
+                    self.toast_message(f"The guns of {port.name} fire on {target.name}.", 2.2)
                 self.port_defence_notice_timer = 4.0
 
     def enemy_fire_if_aligned(self, pirate, bearing, distance):
@@ -861,8 +848,6 @@ class VesselsMixin:
         pirate.cooldown = max(0.95, float(getattr(pirate, "reload_seconds", 2.8)) * profile["reload"] * ship_reload_quality(quality) / max(0.20, fire_efficiency)) + self.rng.uniform(0.08, 0.28)
 
     def spawn_cannon_impact(self, x, y, kind="ground", building=None):
-        if not hasattr(self, "cannon_impacts"):
-            self.cannon_impacts = []
         life = 0.72 if kind == "ship" else 1.05
         self.cannon_impacts.append({
             "x": float(x), "y": float(y), "kind": kind,
@@ -875,16 +860,12 @@ class VesselsMixin:
             marks.append({"x": float(x), "y": float(y), "angle": self.rng.uniform(-math.pi, math.pi)})
             del marks[:-8]
         elif kind == "ground":
-            marks = getattr(self, "ground_damage_marks", None)
-            if marks is None:
-                marks = []
-                self.ground_damage_marks = marks
-            marks.append({"x": float(x), "y": float(y), "size": self.rng.uniform(5.0, 10.0)})
-            del marks[:-80]
+            self.ground_damage_marks.append({"x": float(x), "y": float(y), "size": self.rng.uniform(5.0, 10.0)})
+            del self.ground_damage_marks[:-80]
 
     def update_cannon_impacts(self, dt):
         remaining = []
-        for impact in getattr(self, "cannon_impacts", []):
+        for impact in self.cannon_impacts:
             impact["life"] -= dt
             impact["radius"] += (24.0 if impact["kind"] == "ground" else 17.0) * dt
             if impact["life"] > 0.0:
@@ -892,7 +873,6 @@ class VesselsMixin:
         self.cannon_impacts = remaining[-100:]
 
     def record_ship_damage_mark(self, vessel, hit_x, hit_y, player=False):
-        """Keep a small, persistent splinter/scorch mark at every cannon impact."""
         if player:
             ship_x, ship_y, heading = self.ship_x, self.ship_y, self.ship_heading
             marks = self.player_damage_marks
@@ -950,8 +930,6 @@ class VesselsMixin:
         return True
 
     def spawn_floating_debris(self, x, y, heading=0.0, vx=0.0, vy=0.0, ship_type="Sloop"):
-        if not hasattr(self, "floating_debris"):
-            self.floating_debris = []
         count = self.rng.randint(13, 18)
         ship_length = SHIP_CLASSES.get(ship_type, SHIP_CLASSES["Sloop"]).get("length", 90.0) * WORLD_SHIP_RENDER_SCALE
         for index in range(count):
@@ -991,7 +969,7 @@ class VesselsMixin:
 
     def update_floating_debris(self, dt):
         remaining = []
-        for piece in getattr(self, "floating_debris", []):
+        for piece in self.floating_debris:
             piece["life"] = max(0.0, float(piece.get("life", 0.0)) - dt)
             if piece["life"] <= 0.0:
                 continue
@@ -1066,7 +1044,7 @@ class VesselsMixin:
             self.player_hit_flash = 0.38
             self.record_ship_damage_mark(None, ball.x, ball.y, player=True)
             self.spawn_cannon_impact(ball.x, ball.y, "ship")
-            self.toast_message(f"Enemy broadside hit! Hull: {int(100 * self.player_hull / max(1, self.player_max_hull))}%", 1.4)
+            self.toast_message(f"You are hit. Hull at {int(100 * self.player_hull / max(1, self.player_max_hull))}%.", 1.4)
             if self.player_hull <= 0:
                 self.player_sunk()
             return True
@@ -1085,7 +1063,7 @@ class VesselsMixin:
             self.spawn_cannon_impact(ball.x, ball.y, "ship")
             if escort_hit.hull == 0:
                 self.start_ship_sinking(escort_hit, "enemy cannon fire")
-                self.toast_message(f"{escort_hit.name} has been struck below the waterline and is sinking!", 3.2)
+                self.toast_message(f"{escort_hit.name} is holed below the waterline and going down.", 3.2)
             else:
                 self.toast_message(f"{escort_hit.name} takes a hit. Hull: {int(round(escort_hit.hull))}/{int(round(escort_hit.max_hull))}.", 2.0)
             return True
@@ -1135,7 +1113,7 @@ class VesselsMixin:
                 self.record_commander_ship_loss(target, source_name)
                 self.start_ship_sinking(target, source_name, by_player=True)
                 self.register_pirate_sunk(target, by_player=True)
-                self.toast_message(f"{target.name} is sinking after {source_name} fire!", 3.0)
+                self.toast_message(f"{target.name} is going down.", 3.0)
             elif is_traffic_ship:
                 self.combat_kills = max(0, int(getattr(self, "combat_kills", 0))) + 1
                 self.increase_combat_rating(2.5)
@@ -1143,11 +1121,11 @@ class VesselsMixin:
                 source_name = "the player's guns" if ball.owner == "player" else "the player's escort fleet"
                 self.record_commander_ship_loss(target, source_name)
                 self.start_ship_sinking(target, source_name, by_player=True)
-                self.toast_message(f"The {target.role} ship {target.name} is going down under {source_name} fire!", 3.2)
+                self.toast_message(f"{target.name} is going down.", 3.2)
             else:
                 source_name = "the flagship" if ball.owner == "player" else "the escort fleet"
                 self.start_ship_sinking(target, f"friendly fire from {source_name}", by_player=True)
-                self.toast_message(f"Your escort {target.name} is sinking after friendly fire from {source_name}!", 3.2)
+                self.toast_message(f"{target.name} is going down. She was one of yours, and so were the guns.", 3.2)
         else:
             source_name = "Your broadside" if ball.owner == "player" else "Your escort fleet"
             self.toast_message(f"{source_name} struck {target.name}. Hull: {int(round(target.hull))}/{int(round(target.max_hull))}.", 2.2)
@@ -1155,12 +1133,14 @@ class VesselsMixin:
 
     def update_projectiles(self, dt):
         remaining = []
+        wall_ids = {id(polygon) for polygon in self.harbour_wall_polygons} if self.projectiles else ()
         for ball in self.projectiles:
             previous_x, previous_y = ball.x, ball.y
             ball.x += ball.vx * dt
             ball.y += ball.vy * dt
             ball.life -= dt
             if ball.life <= 0:
+                self.spawn_cannon_impact(ball.x, ball.y, "splash")
                 continue
             check_pirates = ball.owner in PIRATE_TARGET_PROJECTILE_OWNERS
             check_traffic = ball.owner in TRAFFIC_TARGET_PROJECTILE_OWNERS
@@ -1174,7 +1154,6 @@ class VesselsMixin:
             middle_x = (previous_x + ball.x) * 0.5
             middle_y = (previous_y + ball.y) * 0.5
             land_radius = math.hypot(ball.x - previous_x, ball.y - previous_y) * 0.5 + 24.0
-            wall_ids = {id(polygon) for polygon in getattr(self, "harbour_wall_polygons", [])}
             land_candidates = [
                 entry for entry in self.collision_land_candidates(middle_x, middle_y, land_radius)
                 if id(entry[0]) not in wall_ids
@@ -1231,7 +1210,7 @@ class VesselsMixin:
                                 self.record_commander_ship_loss(pirate, "harbour guns")
                                 self.add_journal(f"{pirate.name} was sunk by the harbour guns.")
                                 if pirate.name and self.port_defence_notice_timer <= 0.0:
-                                    self.toast_message(f"The harbour guns sink {pirate.name}!", 3.0)
+                                    self.toast_message(f"The harbour guns sink {pirate.name}.", 3.0)
                                     self.port_defence_notice_timer = 2.5
                             elif ball.owner in {"npc_navy", "npc_merchant"}:
                                 source = "a naval patrol" if ball.owner == "npc_navy" else "an armed merchant"
@@ -1246,7 +1225,7 @@ class VesselsMixin:
                                 self.record_commander_ship_loss(pirate, source_name)
                             self.register_pirate_sunk(pirate, by_player=ball.owner in PLAYER_PROJECTILE_OWNERS)
                         elif ball.owner not in {"port", "npc_navy", "npc_merchant", "mission_support"}:
-                            self.toast_message(f"Hit {pirate.name}! Hull remaining: {int(round(pirate.hull))}.", 1.3)
+                            self.toast_message(f"You hit {pirate.name}. Her hull is at {int(100 * pirate.hull / max(1, pirate.max_hull))}%.", 1.3)
                         break
                 if hit:
                     continue
@@ -1274,9 +1253,9 @@ class VesselsMixin:
                             source_name = "the player's guns" if ball.owner == "player" else "the player's escort fleet"
                             self.record_commander_ship_loss(traffic_hit, source_name)
                             self.start_ship_sinking(traffic_hit, source_name, by_player=True)
-                            self.toast_message(f"The {traffic_hit.role} ship {traffic_hit.name} is going down under {source_name} fire!", 3.2)
+                            self.toast_message(f"{traffic_hit.name} is going down.", 3.2)
                         elif ball.owner != "player":
-                            self.toast_message(f"A ball strikes {traffic_hit.name}!", 1.3)
+                            self.toast_message(f"{traffic_hit.name} is hit.", 1.3)
                         continue
             elif ball.owner in NPC_PIRATE_PROJECTILE_OWNERS:
                 traffic_hit = next((ship for ship in traffic_candidates if ship.hull > 0 and not ship.sinking
@@ -1294,7 +1273,7 @@ class VesselsMixin:
                         self.start_ship_sinking(traffic_hit, "pirate guns")
                         self.add_journal(f"{traffic_hit.name} is sinking after being struck by pirate guns in open water.")
                         if self.npc_battle_notice_timer <= 0.0:
-                            self.toast_message(f"{traffic_hit.name} is going down under pirate fire!", 3.0)
+                            self.toast_message(f"Pirates have sunk {traffic_hit.name}.", 3.0)
                             self.npc_battle_notice_timer = 3.0
                     continue
                 if self.apply_enemy_projectile_to_player_fleet(ball, (previous_x, previous_y)):
@@ -1307,7 +1286,6 @@ class VesselsMixin:
         self.projectiles = remaining
 
     def player_sunk(self):
-        """Fatal loss: animate the flagship going under; never teleport or auto-repair it."""
         if self.player_sinking_active or self.player_lost:
             return
         self.player_hull = 0
@@ -1327,7 +1305,7 @@ class VesselsMixin:
         self.cannon_held[1] = False
         self.projectiles = [ball for ball in self.projectiles if ball.owner in PLAYER_PROJECTILE_OWNERS]
         self.add_journal("The flagship has taken fatal damage. The crew abandon ship as the hull begins to settle beneath the waves.")
-        self.toast_message("HULL BREACHED! Your ship is sinking. The last save will be your only way back.", 6.0)
+        self.toast_message("The sea is coming in faster than the pumps can answer. She is going down.", 6.0)
 
     def crew_state_for(self, vessel=None):
         if vessel is None:
@@ -1362,7 +1340,7 @@ class VesselsMixin:
         else:
             vessel.crew = max(1, crew - casualties)
             self.adjust_crew_state(-min(12.0, 2.0 + casualties * 1.5), -min(8.0, 1.0 + casualties), vessel=vessel, reason=f"{casualties} hands were lost in the fighting.")
-        self.toast_message(f"CREW CASUALTIES: {casualties} lost aboard {getattr(vessel, 'name', self.player_ship_name)}.", 3.5)
+        self.toast_message(f"{casualties} lost aboard {getattr(vessel, 'name', self.player_ship_name)}.", 3.5)
         return casualties
 
     def reward_crew_for_successful_voyage(self, mission):
@@ -1402,7 +1380,7 @@ class VesselsMixin:
             income = -net_due
             self.gold += income
             self.outfit_cost_debt = 0
-            self.toast_message(f"FITTING INCOME: Your ships and installed outfits earned {income:,} gold this week.", 4.0)
+            self.toast_message(f"Your ships earned {income:,} gold this week.", 4.0)
             self.add_journal(f"Ship and outfit operating income: {income:,} gold this week.")
             return
         if net_due == 0:
@@ -1413,14 +1391,14 @@ class VesselsMixin:
         self.outfit_cost_debt = net_due - paid
         if self.outfit_cost_debt:
             self.toast_message(
-                f"SHIP & OUTFIT COSTS: {paid:,} gold paid; {self.outfit_cost_debt:,} gold remains owed.", 4.5
+                f"Paid {paid:,} gold towards the upkeep of your ships. You still owe {self.outfit_cost_debt:,}.", 4.5
             )
             self.add_journal(
                 f"Weekly ship and outfit costs of {weekly_costs:,} gold fell due. "
                 f"{paid:,} gold was paid and {self.outfit_cost_debt:,} gold remains owed."
             )
         elif weekly_costs > 0 or previous_debt > 0:
-            self.toast_message(f"SHIP & OUTFIT COSTS: {net_due:,} gold paid this week.", 3.5)
+            self.toast_message(f"Paid {net_due:,} gold for the upkeep of your ships.", 3.5)
             self.add_journal(f"Paid {net_due:,} gold in weekly ship and outfit costs, including arrears.")
 
     def process_crew_weekly_wages(self):
@@ -1434,7 +1412,7 @@ class VesselsMixin:
             for _, escort in self.personal_fleet_entries():
                 self.adjust_crew_state(-5.0, -3.0, vessel=escort, reason="Wages have gone unpaid.")
             self.toast_message(
-                f"CREW WAGES IN ARREARS: {self.crew_wage_debt:,} gold outstanding; {paid:,} gold paid this week.", 4.5
+                f"You could pay only {paid:,} gold in wages. The crew are owed {self.crew_wage_debt:,}.", 4.5
             )
             self.add_journal(
                 f"Crew wages of {weekly_wages:,} gold fell due this week. {paid:,} gold was paid and {self.crew_wage_debt:,} gold remains owed."
@@ -1443,7 +1421,7 @@ class VesselsMixin:
             self.adjust_crew_state(1.5, 1.0, reason="The weekly wages were paid in full.")
             for _, escort in self.personal_fleet_entries():
                 self.adjust_crew_state(1.0, 0.5, vessel=escort, reason="The weekly wages were paid in full.")
-            self.toast_message(f"CREW PAID: {due:,} gold in weekly wages and arrears cleared.", 3.2)
+            self.toast_message(f"Paid the crew {due:,} gold. Nobody is owed anything.", 3.2)
             self.add_journal(f"Paid {due:,} gold in crew wages and outstanding arrears.")
 
     @staticmethod
@@ -1490,11 +1468,11 @@ class VesselsMixin:
                 summary += " Arrangements: " + "; ".join(entries) + "."
             self.add_journal(summary)
             if unpaid_total:
-                self.toast_message(f"SALARY PAYMENTS: {paid_total:,} gold paid; {unpaid_total:,} gold remains owed.", 4.5)
+                self.toast_message(f"Paid {paid_total:,} gold in salaries. You still owe {unpaid_total:,}.", 4.5)
             elif total_due:
-                self.toast_message(f"MONTHLY SALARIES: {income:,} received; {paid_total:,} paid out.", 4.0)
+                self.toast_message(f"Salaries this month: {income:,} gold in, {paid_total:,} out.", 4.0)
             elif income:
-                self.toast_message(f"MONTHLY SALARY: Received {income:,} gold.", 4.0)
+                self.toast_message(f"Your salary has come: {income:,} gold.", 4.0)
         self.last_salary_month = month_index if month_index is not None else self.salary_month_index(self.world_time)
 
     def update(self, dt):
@@ -1611,9 +1589,7 @@ class VesselsMixin:
         self.update_cannon_smoke(dt)
         self.update_cannon_impacts(dt)
 
-        # Modal harbour/captain interfaces pause player input and fleet orders,
-        # not the living sea outside the quay.
-        if self.conversation or self.journal_open or getattr(self, "commander_ledger_open", False) or getattr(self, "diplomacy_open", False) or self.treasure_chart_open or self.shipyard_open or self.job_board_open or self.world_map_open or getattr(self, "market_open", False) or getattr(self, "diplomacy_open", False):
+        if self.conversation or self.page_is_open():
             self.cannon_held[-1] = False
             self.cannon_held[1] = False
             return

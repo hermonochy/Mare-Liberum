@@ -1,0 +1,28 @@
+mission "A Harbour for the Unclaimed"
+    category "side"
+    description "Five dogs were left behind on the quay at Stormhaven by ships that never came back. Take them to Saint's Refuge."
+    source "Stormhaven"
+    destination "Saint's Refuge"
+    reward 270
+    passengers 5
+    to show
+        expression time >= 1300 and jobs >= 2
+    on offer
+        conversation
+            `They sit in a row at the end of the breakwater at Stormhaven, looking at the sea. There are five of them. They've been there for a year, some of them for two.`
+            `"Ships' dogs," says the harbour boy. "They were ashore when it blew up. The ships weren't." He's sharing his dinner with them. "They won't come away. I thought, if they were on a *deck*, they might feel better about it. There's a lady at Saint's Refuge who says that she'll have them."`
+            choice
+                `"Come on, then. All of you."`
+                    accept
+                `"I've got a cat."`
+                    defer
+    on accept
+        log "Taking five dogs from Stormhaven to Saint's Refuge. Their ships were lost, and they've been waiting for them on the breakwater."
+    on visit
+        conversation
+            `They stood watches the whole way, one at a time, up in the bow. Nobody had taught them to, or not lately.`
+            `There's an old man fishing off the mole at Saint's Refuge. He was picked up in the year thirteen, the only one off the *Swallow*, and he hasn't said very much since. The smallest dog looks at him. She looks again. Then she goes down that gangway like a shot from a gun.`
+            `"*Biscuit*," says the old man. He's on his knees. "Oh, Biscuit. I *told* them that you could swim."`
+            `The other four sit down politely to wait their turn. There are quite a few people about, and they've all got someone they're missing.`
+    on complete
+        log "The dogs are all placed at Saint's Refuge. Biscuit found her own man. The others are getting used to theirs."

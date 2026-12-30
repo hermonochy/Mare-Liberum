@@ -1,0 +1,25 @@
+mission "The Governor's Portrait"
+    category "side"
+    description "Take a portrait of the Governor of Belle Rive to be hung in his own hall. The painter asks that you leave harbour before it's unveiled."
+    source "Havana"
+    destination "Belle Rive"
+    reward 300
+    to show
+        expression time >= 900 and jobs >= 2
+    on offer
+        conversation
+            `"He wanted it to be *truthful*," says the painter. She's packing her brushes at some speed. "He said so. He said, *Madame, spare me nothing*." She nails down the lid herself. "I'd like it to be on the wall before he sees it. And I'd like to be in Mexico."`
+            choice
+                `"I'll be quick about it."`
+                    accept
+                `"I'd rather not be there."`
+                    defer
+    on accept
+        log "Taking a truthful portrait to the Governor of Belle Rive. The painter's going to Mexico."
+    on visit
+        conversation
+            `They pull off the cloth. There's a hush. It's him, all right. It's every chin, and every bit of gravy. He looks like a man who's afraid that he may be dull, and hopes that somebody will stay and talk to him anyway.`
+            `The Governor looks at it for a very long time. "I hadn't known that it showed," he says.`
+            `Then his wife, who hasn't spoken to him at dinner for four years, gets up and goes across, and takes his arm.`
+    on complete
+        log "The Governor's portrait has been hung over the stairs. He's very proud of it. He's having all the others taken down."

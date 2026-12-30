@@ -1,0 +1,26 @@
+mission "The Last Pilot of the Old Crown"
+    category "side"
+    description "The pilot who drew the Saint Oria's course is still alive at Crown's Fall. His brother commanded her."
+    source "Gallows Key"
+    destination "Crown's Fall"
+    reward 580
+    to offer
+        has "A Convenient Forgery: done"
+    on offer
+        conversation
+            `"If you want to get there ahead of Quint, then you want the man who set her course," says Gideon. "That's Tomás Vale. He's at Crown's Fall. He was pilot to the old Crown, and he'd drawn the course for her, and then he was ill, and she went without him. His brother was captain." He swirls his glass, and doesn't drink it. "He doesn't like visitors."`
+            choice
+                `"I'll be civil."`
+                    accept
+                `"Let the old man be."`
+                    defer
+    on accept
+        log "Going to Crown's Fall to find Tomás Vale, who drew the course for the Saint Oria. His brother Esteban was her captain."
+    on visit
+        conversation
+            `Tomás Vale looks at the bell through a crack in the door, and lets you in.`
+            `"I get letters," he says. He's shaking. "They come in bottles. The tide brings them to the end of my garden. I thought that it was somebody's idea of a joke." He's got a drawer full of them. They're written on something that isn't paper. The Spanish in them is odd. It's Spanish that's been left alone too long.`
+            `*To the honoured brother of our Founder,* says the top one. *I am Oria Vale, of the tenth generation. We have your name in the song. If you are living, will you say so? It is three hundred years, and some of the children do not believe in you.*`
+    on complete
+        log "There are people living on the other side of the door. They're descended from the Saint Oria's crew. It's been three hundred years for them. They've been writing to Tomás Vale to ask if he's real."
+        log "People" "Tomás Vale" "The last pilot of the old Crown. Three hundred years of nephews and nieces have his name in a song."

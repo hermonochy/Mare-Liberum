@@ -1,0 +1,34 @@
+mission "The Rescue Mark"
+    category "side"
+    description "Captain Marr has been released. Take her back to Free Sailors' Haven, past a privateer who hasn't heard, and doesn't want to."
+    source "Port Royal"
+    destination "Free Sailors' Haven"
+    reward 660
+    objective kills 1
+    enemy "The Pursuer" "Brig"
+    battlefield "the waters off Port Royal" 4219 2257
+    passengers 1
+    to offer
+        has "The Sealed Dispatch: done"
+    on offer
+        conversation
+            `They've let her out. She comes down the steps at Port Royal with her mending under her arm.`
+            `"One of them won't stop," she says. "His name's Hask. He's got a brig called the *Pursuer*, and he was paid by the day." She looks tired. "He'll be waiting for my ship. He says that I've been *prolonging the war*. I'd like to go home, please. I'd like to light my lantern. I won't fight him. It's the whole point of me."`
+            `"I didn't say anything about you," she adds.`
+            choice
+                `"I haven't got a lantern."`
+                    accept
+                `"Wait until he's run out of money."`
+                    defer
+    on accept
+        log "Taking Elena Marr home to Free Sailors' Haven. A privateer called Hask, in the Pursuer, doesn't want the fighting to be over."
+    on victory
+        conversation
+            `The *Pursuer* is going down. Elena Marr is already in the boat, with her sleeves rolled up. "Well, come *on*," she shouts. "There's people in the water!"`
+            `She brings in twenty-six of them. Hask is the ninth. She stitches him up like all the others.`
+    on visit
+        conversation
+            `There's a green light at the masthead before the anchor's down. All along the quay people have put lamps in their windows, and there isn't one of them that isn't green.`
+            `"Somebody'll have to pay for all that glass," says Captain Marr. She's turned her back, so that you can't see her face.`
+    on complete
+        log "Captain Marr's home, with her green lantern lit. She pulled Hask out of the water with her own hands, and I'm told that she didn't use the good thread."

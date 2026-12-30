@@ -1,0 +1,49 @@
+mission "Carry Them Home"
+    category "main"
+    description "Lead the people of Hollow Harbour home from Freehaven, through whatever weather there is."
+    source "Freehaven"
+    destination "Hollow Harbour"
+    passengers 200
+    reward 0
+    illustration "storm"
+    to offer
+        has "Every Chimney You Can Find: done"
+    on offer
+        conversation
+            `Every boat in Freehaven is in the water, and some that you would not have called boats. There are goats. There is a dresser. Tabitha Orme is standing in your bows with the clapper of the church bell wrapped up in a blanket, like an infant.`
+            `"There's weather coming," says your bosun, squinting south.`
+            choice
+                `"Then we'd better get ahead of it."`
+                    accept
+                `"We'll wait a tide."`
+                    defer
+    on accept
+        log "Sailing for Hollow Harbour with two hundred people, nineteen boats, some goats and the tongue of a church bell."
+    on depart
+        set_sea_state storm 150
+        conversation
+            `You do not get ahead of it.`
+            `It comes up from the south like a wall being built. By dark the little boats are strung out behind you on one long line, going up and down like beads. The Gull takes it green over the bow. Her pump, which has always sung, sings.`
+            `Someone begins it in the third boat back: a dreary old hymn, much too slow. It comes to you in scraps between the seas. The next boat takes it up. When there is a gap in the noise you can count them by it, voice by voice, all the way down the line in the dark, and know that they are still there.`
+            `Isabel is at your elbow, soaked to the bone. "The mainsail," she shouts in your ear, "is *holding!*" She sounds furious about it. She is crying.`
+    on visit
+        conversation
+            `The morning is as clean as a plate. Hollow Harbour lies there in it, with its green boats and its shut doors.`
+            `Nobody seems to want to be the first off. So Tabitha Orme goes, seventy years old, down the ladder and through the shallows with her skirts in one hand and her keys in the other. She walks up the beach, along the street with grass in it, to the third house on the left. She finds the key. It takes her two tries.`
+            `You see her stand there in the doorway and look at the table laid for five.`
+            `Then she says, loud enough for the whole harbour to hear, "Well! *Somebody's* got some washing up to do." And everybody comes ashore at once.`
+    on complete
+        conversation
+            `By noon there is smoke. First one chimney, then four, and then so many that you lose count. Somebody has hung the clapper on its hook. They have left the rope for Tabitha.`
+            `You have heard so much about the bell of Hollow Harbour. E flat, a little under. When it comes it goes right through you and out over the water, one huge, sad, golden note, and it does not stop for a long time. Up on the hill, Isabel Crowe sits down suddenly in the grass.`
+            `And far out on the edge of the sea to the north, somebody who has been watching for smoke puts up a string of flags. Toby Briggs, who has insisted on coming, already has his copybook out. He finds the page. His voice is quite steady.`
+            `"To squadron," he reads. "All ships. Hollow Harbour."`
+            set hearth_hollow_harbour true
+            modify_entity port "Hollow Harbour" faction "Independent"
+            modify_entity port "Hollow Harbour" prosperity 35
+            modify_entity port "Hollow Harbour" description "The town that vanished, back at its own tables. There is smoke from every chimney and washing on every line. If you ask nicely they will show you the fifth house, where the doll waited."
+            add_port_service "Hollow Harbour" trade
+            add_port_service "Hollow Harbour" job_board
+            add_port_service "Hollow Harbour" repairs
+            add_port_service "Hollow Harbour" harbour_news
+        log "Brought the people of Hollow Harbour home through a storm. They have lit their fires, and the bell has its tongue back. The Company's lookouts have seen the smoke, and the whole Black Fleet is on its way."

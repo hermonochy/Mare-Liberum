@@ -1,0 +1,31 @@
+mission "The Narrows Watch"
+    category "side"
+    description "Two cutters are charging every ship a toll to pass the narrows below Redoubt. Clear them out, then report to Mariner's Rest."
+    source "Redoubt"
+    destination "Mariner's Rest"
+    reward 420
+    objective kills 2
+    enemy "The Toll" "Cutter"
+    enemy "The Other Toll" "Cutter"
+    battlefield "the waters off Redoubt" 23177 10720
+    to show
+        expression time >= 1200 and jobs >= 2
+    on offer
+        conversation
+            `"There's a pair of cutters in the narrows," says the watch officer at Redoubt. "They charge you to go through. They've got a *table of rates*. They've given me a copy, for my wall." He has crumpled it, and then smoothed it out again. "It's ten per cent off if you pay by the quarter. I want them gone. The chandlers' guild at Mariner's Rest will pay, they've lost the most by it."`
+            choice
+                `"What's the rate for cannon balls?"`
+                    accept
+                `"Ten per cent off isn't bad."`
+                    defer
+    on accept
+        log "Two pirate cutters are charging a toll in the narrows below Redoubt. They have a table of rates. I'm going to clear them out, and collect from the chandlers' guild at Mariner's Rest."
+    on victory
+        conversation
+            `There's a tin box floating in the wreckage. There's a good deal of money in it, and a ledger, and a very fair set of receipts.`
+    on visit
+        conversation
+            `The guildmaster at Mariner's Rest goes through the ledger with rising emotion.`
+            `"They've got everybody down," he says. "Every ship, what she carried, and the date. It's *beautiful*. We've been trying to get figures like this for years." He shuts it, and holds it to his chest. "They didn't leave an address, did they? For the clerk?"`
+    on complete
+        log "The toll in the narrows is closed. The chandlers' guild would like to offer the pirates' bookkeeper a job, if he can swim."

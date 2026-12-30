@@ -1,0 +1,34 @@
+mission "Eleven Prisoners"
+    category "side"
+    description "The pirates of The Broken Mast have captured something by mistake, and they need advice. Take their question to Saint Brigid."
+    source "The Broken Mast"
+    destination "Saint Brigid"
+    reward 420
+    to show
+        expression time >= 1600 and jobs >= 3
+    on offer
+        conversation
+            `Captain Hob Gorse has got a hook, an eyepatch, and a baby.`
+            `"We took a ship," he says. "She'd been cast off, there wasn't a soul in her. We thought, that's handy. We'd got her all the way back here before we opened the hold." Behind him ten small children are sitting on a yard, swinging their legs. "They don't belong to *nobody*. They were being sent out for servants. The crew'd took the boats and left them." He shifts the baby on to the other arm, carefully, away from the hook. "There's a nun at Saint Brigid. Ask her what they eat."`
+            choice
+                `"I'll ask her."`
+                    accept
+                `"How long have you had them?"`
+                    `"Nine days," says Gorse. His eye's red. "They don't *sleep*, Captain. How do they not sleep?"`
+                    choice
+                        `"I'll ask her."`
+                            accept
+                        `"Good luck to you."`
+                            defer
+                `"Good luck to you."`
+                    defer
+    on accept
+        log "The pirates of The Broken Mast have captured eleven orphans by accident. Going to Saint Brigid to ask a nun what they eat."
+    on visit
+        conversation
+            `Sister Paz writes it all down. It's four pages long. There's a part about milk, and a part about baths.`
+            `"And you're sure that they're quite safe there?" she says. "With *pirates*?"`
+            `You tell her what you'd seen as you left. The biggest man you've ever laid eyes on had been lying on the beach, in the full sun, perfectly still. He'd had a child asleep on him, and he'd been there for three hours, and hadn't liked to move.`
+            `Sister Paz puts down her pen. "I see," she says. "In that case I'd better add something about bedtime."`
+    on complete
+        log "Sister Paz has written out four pages of instructions for the pirates of The Broken Mast. There's a part about baths."

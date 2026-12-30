@@ -1,0 +1,27 @@
+mission "The Last Net"
+    category "side"
+    description "An old net-maker at Pelican's Rest has finished her last net. Take it to a young fisherman at Blackwater Reach."
+    source "Pelican's Rest"
+    destination "Blackwater Reach"
+    reward 240
+    to show
+        expression time >= 500 and jobs >= 1
+    on offer
+        conversation
+            `It took her two years, because of her hands. It's small, and as fine as lace, and she's put one red knot in the corner.`
+            `"I've done four hundred," she says. "I always put in a red one. If a net's lost, and I find it on a beach somewhere, then I'll know whose it was." She looks at the sea. "That's for my great-nephew. He's no good at fishing. Tell him that it isn't his fault. It runs in the family."`
+            choice
+                `"I'll tell him kindly."`
+                    accept
+                `"I'll be back this way in a month."`
+                    defer
+    on accept
+        log "Taking the last net of a net-maker from Pelican's Rest to her great-nephew at Blackwater Reach. He's no good at fishing."
+    on visit
+        conversation
+            `He isn't. He lets it out off the end of the quay at Blackwater Reach while you watch, and it takes him an hour to pull it in. There are no fish in it. There's a boot, and a bottle, and a tangle of old brown netting.`
+            `He starts to pick it apart. There's a red knot in the corner.`
+            `He pulls it all in then, armful after armful of it. There must be forty old nets down there, that have been caught on each other for years, from all over the islands. He finds another red knot, and another.`
+            `"I'll take them back to her," says the boy. "She'll know who they all belong to."`
+    on complete
+        log "The net-maker's great-nephew caught no fish, but he's found eleven of her old nets. He's taking them home. They're going to mend them together."

@@ -1,0 +1,49 @@
+mission "Two Sides of One Wall"
+    category "side"
+    description "Ashen Bay has two memorials, each blaming the other side for burning the town. Ask Luc Marchand at Redoubt, who fought there, which of them is lying."
+    source "Ashen Bay"
+    destination "Redoubt"
+    reward 90
+    illustration "dead_harbour"
+    to offer
+        expression (docked)
+    on offer
+        conversation
+            `Ashen Bay changed hands five times in the last war. Then somebody burned it to the ground, and after that nobody wanted it.`
+            `One wall is still standing. There is a marble tablet on the near side. "To the people of Ashen Bay, whose homes were burned on 4 October 1707 by the cruelty of the FRENCH." It is a handsome piece of work. You walk round the wall. There is a marble tablet on the far side as well. "To the people of Ashen Bay, whose homes were burned on 4 October 1707 by the cruelty of the ENGLISH."`
+            `They seem to have been made by the same mason.`
+            choice
+                `"They can't both be right."`
+                    goto both
+                `Look about in the ruins.`
+                    goto both
+            label both
+                `In what was once the English guardroom you find an iron box, half melted. Most of what was in it is ash. One corner of a page has survived. *...enemy will fire the town at dawn. Burn it first, and leave them noth...*`
+                `Somebody has scratched a name inside the lid. Sgt. L. Marchand. There is a cooper of that name at Redoubt. You have bought barrels from him.`
+                choice
+                    `Take the scrap to Redoubt.`
+                        accept
+                    `Leave it be for now.`
+                        defer
+    on accept
+        log "Ashen Bay was burned in 1707. There are two memorials on the two sides of one wall. Each of them blames the other army. In the ruins I found part of an English order: the enemy will burn the town at dawn; burn it first. It belonged to a Sergeant L. Marchand, who may be the cooper at Redoubt."
+    on visit
+        conversation
+            `Luc Marchand reads the scrap, and goes on holding it after he has finished. He has forearms like bollards. He hasn't got any eyelashes.`
+            `"I lit the warehouse," he says. "Myself. We'd had the order at midnight. The French were going to burn it all in the morning, so we had to do it first, to spoil it for them. I was born in that town. I got everyone out of our end that I could." He folds the paper up very small. "My brother was with the French. Étienne. We were always on opposite sides, it was a sort of joke. It was him that burned our mother's house."`
+            choice
+                `"You saw him do it?"`
+                    goto saw
+                `"What happened to your mother?"`
+                    goto mother
+            label saw
+                `"I saw it go up. It was at their end." He picks up his mallet. "He's in Puerto Escondido, I'm told. He has a tobacco shop. I haven't spoken to him in eight years. I hope that it's a bad one."`
+                goto socks
+            label mother
+                `"We never found her." He picks up his mallet, and looks at it. "Étienne's at Puerto Escondido. He's got a tobacco shop. I haven't spoken to him in eight years."`
+                goto socks
+            label socks
+                `It is cold in the cooperage. He has taken his boots off, and put his feet up near the stove. They are in very thick grey socks, with a red stripe round the top. "They come every Christmas," he says, when he sees you looking. "There's no name on them. I expect it's the church."`
+    on complete
+        log "Luc Marchand burned the English half of Ashen Bay, on orders, because he had been told that the French were about to do it. His brother Étienne, on the French side, burned the other half. Their mother was never found. They haven't spoken for eight years. Étienne has a tobacco shop at Puerto Escondido."
+        log "People" "Luc Marchand" "Cooper at Redoubt, once a sergeant. Set fire to the town he was born in, because he was ordered to. Somebody sends him socks."

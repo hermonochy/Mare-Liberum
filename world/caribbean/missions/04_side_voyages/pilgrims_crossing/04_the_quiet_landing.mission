@@ -1,0 +1,36 @@
+mission "The Quiet Landing"
+    category "side"
+    description "Collect the pilgrims from Saint Brigid and Santa Isabela, and land all of them at the chapel for one night, in silence."
+    source "Port Royal"
+    destination "Mermaid's Rest"
+    reward 540
+    waypoint "Saint Brigid" "Embark Sister Paz and her pilgrims"
+    waypoint "Santa Isabela" "Embark the bishop and his"
+    passengers 30
+    deadline_days 30
+    objective route
+    to offer
+        has "A Boat for the Procession: done"
+    on offer
+        conversation
+            `Both sides, one ship, no light and no talking. You read the permit over again, in case it has changed.`
+            choice
+                `Tell the crew to muffle the oars.`
+                    accept
+                `Put it off a day.`
+                    defer
+    on accept
+        log "Collecting pilgrims from Saint Brigid and Santa Isabela, for one silent night on the chapel beach. We have thirty days."
+    on waypoint_1
+        conversation
+            `Fifteen pilgrims come aboard at Saint Brigid. They want to know if they're going to have to share with the others. Sister Paz tells them that it's a big ship. It isn't.`
+    on waypoint_2
+        conversation
+            `The bishop comes up the side with fifteen more. He and Sister Paz bow to each other, very correctly. Everyone stays at their own end of the deck.`
+    on visit
+        conversation
+            `They sit on the sand in the dark in two rows, not speaking. It gets to be midnight. It gets to be one o'clock.`
+            `Then something heaves itself out of the sea and comes up the beach, slowly, breathing like an old man on the stairs. And another one comes, and another. One of them goes straight over the bishop's foot. He doesn't move. There are tears on his face.`
+            `By three o'clock nobody is sitting in rows. Sister Paz's holding up her fingers to the bishop, *seventy-two*, and he shakes his head, and points, and holds up *seventy-three*.`
+    on complete
+        log "Seventy-three turtles came ashore. The bishop and Sister Paz counted them together, in the dark, on their fingers. Nobody has said another word about the deed."

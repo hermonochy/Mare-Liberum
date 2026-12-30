@@ -1,0 +1,26 @@
+mission "Return to Sender"
+    category "side"
+    description "The governor has suggested that the elephant would suit Madame Delacroix, of Port de Lune, who gives parties."
+    source "Santa Isabela"
+    destination "Port de Lune"
+    reward 440
+    passengers 1
+    to offer
+        has "One Item, Grey: done"
+    on offer
+        conversation
+            `"She'd be the talk of the season," says the governor, from an upstairs window. "I'll give you a letter. I'll give you some *money*. Take it away."`
+            choice
+                `"Come on, Begum."`
+                    accept
+                `"She'll only follow me home."`
+                    defer
+    on accept
+        log "Taking Begum to Port de Lune, to a lady who gives parties. The bosun says he won't have her sent anywhere she isn't wanted."
+    on visit
+        conversation
+            `Madame Delacroix is enchanted. She has Begum in to dinner. She puts a ribbon on her. There are sixty guests.`
+            `There's a mouse. It's a very small one.`
+            `You find Begum down on the beach later on, sitting in the sea, with a chandelier round her neck. Ravi's singing to her. Madame Delacroix is quite good about it. She says that it was the best party she's ever given, and that she hasn't got a dining room.`
+    on complete
+        log "Begum met a mouse at a dinner party. We've been asked to leave Port de Lune."

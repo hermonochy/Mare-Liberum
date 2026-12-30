@@ -1,0 +1,25 @@
+mission "Lessons After Watch"
+    category "side"
+    description "Tell Clara Wren at Tortuga about Captain Bullen."
+    source "Port Azure"
+    destination "Tortuga"
+    reward 340
+    to offer
+        has "The Mark Beside the Wage: done"
+    on offer
+        conversation
+            `He'd have had to learn it by heart. The front of a contract, a line at a time, so that he could stand up in front of a boy and pretend.`
+            choice
+                `Go back and tell Clara.`
+                    accept
+                `Keep it to yourself for a bit.`
+                    defer
+    on accept
+        log "Going back to Tortuga to tell Clara Wren that Captain Bullen can't read, either."
+    on visit
+        conversation
+            `Clara listens. Some of the neatness goes out of her.`
+            `"Four years," she says. "And he never told anyone. He's fifty." She looks at the benches, and at the slates, and the little row of hats on the wall. "I've got my evening class tomorrow. It's mainly stevedores." She takes a clean slate off the pile and writes a word on it, very large and plain. It's *BULLEN*.`
+            `"Leave this on his cabin table, would you?" she says. "Don't say that it's from me. He'll know what it is. Everyone knows their own name."`
+    on complete
+        log "I left a slate with his name on it in Captain Bullen's cabin."

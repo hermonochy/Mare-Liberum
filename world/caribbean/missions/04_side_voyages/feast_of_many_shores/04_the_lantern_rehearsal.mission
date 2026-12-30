@@ -1,0 +1,36 @@
+mission "The Lantern Rehearsal"
+    category "side"
+    description "Collect singers from Port de Lune and Belle Rive, and bring them to Santa Isabela. Then somebody has to tell the guilds what the song means."
+    source "Havana"
+    destination "Santa Isabela"
+    reward 540
+    waypoint "Port de Lune" "Collect the mourners' choir"
+    waypoint "Belle Rive" "Collect the nurses and their lullaby"
+    passengers 12
+    objective route
+    to offer
+        has "A Song Without a Name: done"
+    on offer
+        conversation
+            `There's a note from Marisa. The guilds have agreed to share the song, if it can be proved that all of the islands honour it equally. *Bring a choir from each,* she says. *Bring anybody. Do you have the words? Are they beautiful?*`
+            `You read that part several times.`
+            choice
+                `Say nothing, and fetch the singers.`
+                    accept
+                `Put it off a little longer.`
+                    defer
+    on accept
+        log "Collecting singers at Port de Lune and Belle Rive for the festival at Santa Isabela. I haven't told Marisa what the song means."
+    on waypoint_1
+        conversation
+            `The mourners' choir of Port de Lune comes aboard in black, with their own candles. They practise on the way out. Two of your crew have to be excused, as they're so moved.`
+    on waypoint_2
+        conversation
+            `The nurses of Belle Rive sing it very softly, rocking. They say that it has never failed to send a baby to sleep. "It must be something about the words," says one of them.`
+    on visit
+        conversation
+            `You tell Marisa on the quay. You do it quickly. She goes red, and then white, and then she sits down on a bollard and puts her apron over her head, and it's some time before you're sure that she's laughing.`
+            `"The *pelican*," she says, from inside.`
+            `Behind her, the mourners and the nurses have found out that they know the same tune, and are trying it together.`
+    on complete
+        log "Marisa knows what The Boat Song is about. Now she has to tell the fishermen, the coopers, a funeral choir and nine nurses."

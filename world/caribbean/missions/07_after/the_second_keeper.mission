@@ -1,0 +1,28 @@
+mission "The Second Keeper"
+    category "side"
+    description "Wenna Tregallen has asked for an assistant at Last Lantern. Take one from Mermaid's Rest. It's harder than it sounds."
+    source "Mermaid's Rest"
+    destination "Last Lantern"
+    reward 300
+    passengers 1
+    to show
+        expression mission("Black Dulcie's Reputation") == "done" and since_mission("Black Dulcie's Reputation") >= 500
+    on offer
+        conversation
+            `"There were nine of them who wanted it," says the harbour clerk at Mermaid's Rest. "Then I read them the bit about the smugglers, and it was three. I read them the bit about the *stairs*, and I've got one." The one's called Perran. He's a large, shy young man. He's brought his own duster. "He's afraid of the dark," says the clerk. "I did mention that it was mostly dark."`
+            `"I thought that it'd be all right," says Perran, "with a big enough lamp."`
+            choice
+                `"It's a very big lamp."`
+                    accept
+                `"Let's find somebody braver."`
+                    defer
+    on accept
+        log "Taking Perran to be the second keeper at Last Lantern. He's afraid of the dark, and has brought his own duster."
+    on visit
+        conversation
+            `Wenna takes him up. There are two hundred and four stairs. You go up behind him, and he counts them, in a small voice, all the way.`
+            `She puts the taper in his hand. He lights it. It goes out across the water for eighteen miles, and all the dark for eighteen miles gets up and moves back.`
+            `"Oh," says Perran.`
+            `"I was, too," says Wenna. "Afraid of it. When I was little. My father said that was what made a good keeper. He said that it's no use asking somebody who doesn't *mind*."`
+    on complete
+        log "Perran's settled in as second keeper at Last Lantern. He hasn't let the lamp go out once. He says that he wouldn't dare."

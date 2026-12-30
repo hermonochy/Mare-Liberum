@@ -1,0 +1,27 @@
+mission "The Man Who Was Cleverer"
+    category "side"
+    description "Vaughan thinks that the crate has a machine in it for making sugar without cane. Take it to La Compagnie, and let him steal it from you."
+    source "Belle Rive"
+    destination "La Compagnie"
+    reward 620
+    passengers 3
+    to offer
+        has "Something He Mustn't Tell: done"
+        expression since_mission("Something He Mustn't Tell") >= 200
+    on offer
+        conversation
+            `"I didn't tell him that," says Madame Zéphirine. "You didn't, either. He worked it out by *himself*." She's in excellent spirits. "It's a machine that makes sugar out of sea water. It belongs to a duke who's too stupid to know what he's got. If Mr Vaughan can only buy it before the duke finds out, then he can ruin every planter in the islands. He's asked you to lose the crate. He's offering you a hundred. Do *haggle*. He'll be hurt if you don't."`
+            choice
+                `"I'll lose it for two hundred."`
+                    accept
+                `"Sea water?"`
+                    defer
+    on accept
+        log "Crispin Vaughan thinks that we've got a machine that makes sugar out of the sea. He's paying me to lose it at La Compagnie. The duke's to sell him the papers for it."
+    on visit
+        conversation
+            `You lose the crate. Two of his men find it. The Duke, who's drunk, and wants his supper, is persuaded to sign over a lot of old papers that he hasn't read. Mr Vaughan hasn't got the money with him. He can hardly breathe. So he signs over some papers of his own.`
+            `"He never read them," says Tuppence. She's got them inside her coat, and is holding them there with both arms. "He was *laughing*. He told the Duke that he'd remember this day."`
+            `Basil takes off his wig. "He will," says Basil.`
+    on complete
+        log "Vaughan has bought an empty crate from a duke. He paid for it with the sugar works, and everything in it, and every debt that's owed to him. He didn't read what he was signing."

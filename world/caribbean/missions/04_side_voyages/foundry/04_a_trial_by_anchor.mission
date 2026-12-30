@@ -1,0 +1,31 @@
+mission "A Trial by Anchor"
+    category "side"
+    description "Try Belloc's new anchor off Tortuga, with an independent witness from Port de Lune."
+    source "Port Azure"
+    destination "Tortuga"
+    reward 560
+    waypoint "Port de Lune" "Embark an independent witness"
+    passengers 2
+    objective route
+    to offer
+        has "The Pattern Book: done"
+    on offer
+        conversation
+            `"The guild wants it tried in deep water, in front of a witness who isn't a friend of mine," says Belloc. "Somebody with no reason to be kind." He's wearing a clean shirt. "I've written to ask for Madame Garance. I don't suppose that she'll come."`
+            choice
+                `"I'll fetch her."`
+                    accept
+                `"Mend the roof first."`
+                    defer
+    on accept
+        log "Collecting Madame Garance at Port de Lune to witness the trial of Belloc's anchor off Tortuga."
+    on waypoint_1
+        conversation
+            `"It's purely professional," says Madame Garance. She's brought the book, a plumb line, and a hat that you'd swear was new.`
+            `They shake hands on your quarterdeck. "You're thin," she says. "You've put a *skylight* in, I hear."`
+    on visit
+        conversation
+            `Off Tortuga it comes on to blow. You let go the anchor. It's so small that the hands laugh at it. It takes hold, and your ship comes up all standing like a dog on a chain. Four minutes go by. Then an hour does. It's still blowing at dawn, and you haven't moved a yard.`
+            `They've been up all night at the rail with a lamp, checking the shackle. That's what they say that they were doing.`
+    on complete
+        log "Belloc's anchor held us all night in a gale off Tortuga. He and Madame Garance were up until dawn, checking it."

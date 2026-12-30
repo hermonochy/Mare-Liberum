@@ -1,0 +1,32 @@
+mission "Double or Quits"
+    category "side"
+    description "Creech wants the yacht and not the money. He has sent a cutter after Lord Tansy. Sail with him to Santa Isabela."
+    source "Nueva Esperanza"
+    destination "Santa Isabela"
+    reward 640
+    objective kills 1
+    enemy "Foreclosure" "Cutter"
+    battlefield "the waters off Nueva Esperanza" 17830 3844
+    support_ship "Dandelion" "Schooner"
+    to offer
+        has "What Lord Tansy Didn't Say: done"
+    on offer
+        conversation
+            `Lord Tansy's waiting for you on the quay. The white suit's gone. He's in his shirtsleeves, and he's got tar on him.`
+            `"You had a *mile*," he says. "I'm not an ass. I know what a topsail looks like." His ears are red. "I paid Creech. I counted it out. And he laughed, and he said that it's the *Dandelion* that he wants. There's a cutter waiting. My father taught me to sail in her. It's all that I've got that was *his*, and not just what he owed." He stops, and swallows. "I'm not betting you anything. I'm asking."`
+            choice
+                `"That's the best thing you've ever said."`
+                    accept
+                `"Pay him again."`
+                    defer
+    on accept
+        log "Creech means to have Lord Tansy's yacht, whether he's been paid or not. We're sailing with the Dandelion to Santa Isabela."
+    on victory
+        conversation
+            `He goes in like a wasp. He can't have more than four guns on that thing. He's standing up on the rail with his hair in his eyes, yelling something in Latin.`
+    on visit
+        conversation
+            `There's a magistrate at Santa Isabela who's been wanting to have a talk with Mr Creech. It seems that he keeps very interesting books.`
+            `"I threw the piano overboard for the *money*, you know," says Lord Tansy. You're sitting on the mole, sharing the last of the ham. "I sold the hampers. I've been living on ship's biscuit since March. I just didn't want anybody to be sorry for me." He looks sideways at you. "It's rather a relief, actually. Is that what it's *like*, for everyone?"`
+    on complete
+        log "Lord Tansy's kept his father's yacht. He's been living on ship's biscuit since March. He asked me for help. I think it was the first time that he'd ever tried it."

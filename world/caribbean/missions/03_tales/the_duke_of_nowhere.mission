@@ -1,0 +1,27 @@
+mission "The Duke of Nowhere"
+    category "side"
+    description "A deposed duke wants a passage to Port de Lune, where he means to raise an army. He has asked if there will be soup."
+    source "Nueva Esperanza"
+    destination "Port de Lune"
+    reward 330
+    passengers 1
+    to show
+        expression time >= 1300 and jobs >= 2
+    on offer
+        conversation
+            `He's got a crown in a hatbox. His country's about the size of a tablecloth, as far as you can make out, and there's been a revolution in it.`
+            `"I shall raise ten thousand men," says the Duke. He's a round, mild person in a threadbare coat. "I'll march on the capital. I'll hang the lot of them. Will there be soup?"`
+            choice
+                `"There's always soup, your Grace."`
+                    accept
+                `"I don't carry armies."`
+                    defer
+    on accept
+        log "Taking a deposed duke to Port de Lune, where he's going to raise an army. He likes soup."
+    on visit
+        conversation
+            `There's a letter waiting for him. It's from the revolution. He opens it with his chin up. Then he sits down on the hatbox.`
+            `"They want me back," he says. "They've been trying to do the *accounts*." He turns over the page. "It isn't to be Duke. They've thought of a job. They want to know if I'd like to be the *postman*." His eyes have gone very round. "I'd know everyone. I'd have a *hat*."`
+            `He gives you the crown. It's brass, it turns out. He says that you'd be doing him a favour. It was always too tight.`
+    on complete
+        log "The Duke's gone home to be the postman. I've got a crown. The cook's using it for eggs."

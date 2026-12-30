@@ -1,0 +1,28 @@
+mission "The Old Sailor's Compass"
+    category "side"
+    description "A dying sailor's compass doesn't point north. Take it from Tortuga to Port Royal, and find out why."
+    source "Tortuga"
+    destination "Port Royal"
+    reward 340
+    to show
+        expression time >= 1200 and jobs >= 2
+    on offer
+        conversation
+            `Old Hannah at the Crooked Anchor has a compass on a string round her neck. She takes it off and puts it in your hand. The needle swings round, and settles, and it isn't pointing north, or anywhere near it.`
+            `"It was my Jack's," she says. "He gave me it when he went. He said, *That'll show you where I am.* I'm ninety, captain. I can't go and look." She folds your fingers over it. "It's always pointed the same way. It's toward Port Royal, I think."`
+            choice
+                `"I'll follow it."`
+                    accept
+                `"Compasses go wrong, Hannah."`
+                    defer
+    on accept
+        log "Following Hannah's compass to Port Royal. It doesn't point north. Her Jack said it would show her where he was."
+    on visit
+        conversation
+            `You carry it up through the streets of Port Royal, and people get out of your way. It takes you to a lane behind the ropewalk, and to an old man asleep in the sun, on a bench. It isn't pointing at him. It's pointing at his leg.`
+            `"It's got a bit of grapeshot in it," he says, when he wakes up. "It was too near the bone to come out. It's a lodestone, near enough." He sees what you've got in your hand. "I thought she'd have thrown that away. I wrote to her. I wrote for years. They always came back."`
+            `"She moved," you tell him. "It's only round the corner."`
+            `He's looking at the needle. It's trembling, a little.`
+            `"Sixty years," says Jack. "Has she still got a temper?"`
+    on complete
+        log "Hannah's compass pointed to a piece of grapeshot in Jack's leg. He's gone to Tortuga. I'm told that she threw a mug at him, and then kissed him."

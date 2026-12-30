@@ -1,0 +1,27 @@
+mission "The Trouble with Knots"
+    category "side"
+    description "Pip has let go the wrong rope. Put in to Saint Brigid for repairs, and see what has become of him."
+    source "Port Azure"
+    destination "Saint Brigid"
+    reward 280
+    to offer
+        has "One Too Many for Breakfast: done"
+        expression since_mission("One Too Many for Breakfast") >= 400
+    on offer
+        conversation
+            `There's a crash, just as you're casting off. The main yard's on the deck. It's missed the bosun by about a foot. Everybody's looking up. Everybody's looking at Pip. He's holding a rope's end, and has gone green.`
+            `"It was a slip knot," says the bosun. He's still breathing hard. "I showed him. I *showed* him—" He stops. "Where's he gone?"`
+            choice
+                `"Get her tidied up. We'll put in to Saint Brigid."`
+                    accept
+                `"Mend it here."`
+                    defer
+    on accept
+        log "Pip let go the wrong rope, and the main yard came down. Putting in to Saint Brigid to have it seen to. Nobody can find him."
+    on visit
+        conversation
+            `He's in the cable tier. He's got his bundle. He's put a halfpenny on top of it.`
+            `"That's for the yard," says Pip. He's looking at the wall. "I thought I'd get off here. So you'd not have to say it."`
+            `It's the bosun who gets down there first. He's a big man, and it's a small place. He's got a bit of string. "I dropped an anchor through a boat, when I was eleven," says the bosun. "It'd got my *uncle* in it." He holds out the string. "Now. The rabbit comes out of the hole."`
+    on complete
+        log "Pip tried to pay for the main yard with a halfpenny. The bosun's teaching him his knots again. I'm having the halfpenny nailed up over my door."

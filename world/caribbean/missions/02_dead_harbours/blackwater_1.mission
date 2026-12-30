@@ -1,0 +1,31 @@
+mission "Return What Can Be Returned"
+    category "side"
+    description "Silas Vane has asked you to fetch something from under the ninth step at Blackwater Haven."
+    source "Tortuga"
+    destination "Blackwater Haven"
+    lead "Silas Vane would like a word when you are next in Tortuga. He's in the good chair."
+    reward 120
+    to offer
+        has "A Last Passage: done"
+        expression (since_mission('a_last_passage') >= 180)
+    on offer
+        conversation
+            `"There's a treasure," says Silas Vane.`
+            `Behind the counter Mara Bell puts down her pencil.`
+            `"I never mentioned it," he says to her, not to you, "because you'd have wanted it spent on something sensible. We had a town chest. It was for the school, and the seawall. And it was for giving things back. I took a good deal off people, before Blackwater. I had a list. I was going to work my way down it." He rubs his knee. "It's under the ninth step. I did *tell* you to mind the ninth."`
+            choice
+                `"You let me walk over it?"`
+                    `"You were having a difficult afternoon," says Vane.`
+                    accept
+                `"I'll go and get it."`
+                    accept
+                `"I'll go when I'm next down that way."`
+                    defer
+    on accept
+        log "Vane has told me about the town chest at Blackwater. It's under the loose step in the cistern. He'd meant to use it to give back what he stole as a young man. He had a list."
+    on visit
+        conversation
+            `There are some people living at Blackwater Haven. It's only three or four families, in tents. A boy is painting the white posts. Cobb comes up the street to meet you with a hammer in his hand, looking about sixty.`
+            `The step comes up with one good heave. Underneath is a chest, not very large, and in it are some gold, a bag of silver spoons, a child's money-box in the shape of a pig, and a list. It has eleven names on it. Against each he's written down what he took, and the date, and sometimes a note. *She was crying.* *He laughed at me.* *Didn't need it. Just wanted it.*`
+    on complete
+        log "Found the town chest at Blackwater, and Vane's list: eleven people he robbed before 1699, and what he took from them. Three of them are still alive."

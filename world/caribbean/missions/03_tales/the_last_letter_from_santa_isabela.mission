@@ -1,0 +1,27 @@
+mission "The Last Letter from Santa Isabela"
+    category "side"
+    description "A letter has been going round the islands for nine years. Take it from Santa Isabela to its last possible address, at Nueva Esperanza."
+    source "Santa Isabela"
+    destination "Nueva Esperanza"
+    reward 290
+    to show
+        expression time >= 1000 and jobs >= 1
+    on offer
+        conversation
+            `The postmistress at Santa Isabela uses both hands to lift it. It's a letter, or it was once. It's got so many addresses written on it, and crossed out, and stuck over, that it's as thick as a brick.`
+            `"It came through here in the year six," she says. "It's to a Señor Bravo. He's always just left. It's been to eleven ports. I've started to take it *personally*." She puts it down in front of you. "He's at Nueva Esperanza. He's in bed with his foot up. He can't get away."`
+            choice
+                `"I'll run him down."`
+                    accept
+                `"Perhaps he doesn't want it."`
+                    defer
+    on accept
+        log "Taking a letter to Señor Bravo at Nueva Esperanza. It has been after him for nine years. He has gout, so there's hope."
+    on visit
+        conversation
+            `Señor Bravo looks at it in horror. "It's from my tailor," he says. "I've been running away from that bill since 1706."`
+            `There's no way out. You're between him and the window. He breaks the seal.`
+            `He reads it, and turns the colour of milk. "*Dear sir,*" he says. "*I find that you have paid me twice. I enclose the difference.*"`
+            `He looks up. "I moved house," says Señor Bravo. "*Eleven times.*"`
+    on complete
+        log "The letter wasn't a bill. It was a refund. Señor Bravo has been running from it for nine years, in eleven ports."

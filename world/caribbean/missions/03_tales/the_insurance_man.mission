@@ -1,0 +1,40 @@
+mission "A Man from the Insurers"
+    category "side"
+    description "Carry Mr Lugg, a marine insurance assessor, from St Anne's Exchange to Tortuga. He'll be making notes."
+    source "St Anne's Exchange"
+    destination "Tortuga"
+    reward 290
+    to show
+        expression (jobs >= 3)
+    on offer
+        conversation
+            `"I've never actually been on a ship," says Mr Lugg. He is thin and pale, with an umbrella, and has sixteen years behind a desk. "I calculate the *rates*. One reads the claims. One begins to wonder. I've asked head office if I might go and see one."`
+            `He looks up at the Gull as though she were a tiger. "Is it true," he says, "about ropes?"`
+            choice
+                `"What about ropes?"`
+                    `He opens his notebook at a page headed ROPES. It's quite full.`
+                    goto go
+                `"Everything you've heard is true, Mr Lugg."`
+                    `He makes a note of that.`
+                    goto go
+            label go
+                choice
+                    `"Mind the gap."`
+                        accept
+                    `"You'd be happier ashore."`
+                        defer
+    on accept
+        log "Carrying Mr Lugg, who works out what it costs to insure a ship. He's never been aboard one before. He asked if the sea was always this near."
+    on depart
+        conversation
+            `Mr Lugg makes notes. By the second day he's listed two hundred and fourteen things aboard that could kill him. He reads them out to you at breakfast, in order of likelihood. The biscuit is number nine.`
+            `On the third night you find him on deck in his nightshirt. There's no moon. The wake is burning green behind you, right down deep, and there are dolphins in it, drawn in fire. Mr Lugg is holding on to a rope with one hand. He's forgotten his notebook.`
+            `"Nobody ever puts this in the *claims*," he says.`
+    on visit
+        conversation
+            `He is brown when he comes ashore, and he's lost the umbrella. He shakes hands with every one of the crew.`
+            `"I've been considering your premium, Captain," he says. "By any reasonable standard this vessel is an outrage. I counted eleven buckets in the hold, and I think that one of them's structural. I ought to treble it." He tears a page out of the book and gives it to you. "On the other hand, I have found a column that we'd been leaving out."`
+    on complete
+        conversation
+            `The page is headed REASONS TO DO IT ANYWAY. There's only one entry, and he hasn't been able to put a figure on it.`
+        log "Mr Lugg found two hundred and fourteen ways to die aboard my ship, and one reason to go to sea. He has lowered my premium."

@@ -1,0 +1,24 @@
+mission "The Empty Stall"
+    category "side"
+    description "The market bell of Mariner's Rest was sold for scrap years ago. Look for it at Port Royal."
+    source "Tortuga"
+    destination "Port Royal"
+    reward 330
+    to offer
+        has "The Market at Mariner's Rest: done"
+    on offer
+        conversation
+            `"There's one difficulty," says the man in Tortuga. "It has to be *the* bell. There's a description. *Cracked, and having upon it a pig.*" He finishes the pint. "I know that bell, as it happens. It went to a scrap man at Port Royal, about ten years back. I shouldn't think that anyone's melted it. It'd be like melting a pig."`
+            choice
+                `"I'll look for a pig."`
+                    accept
+                `"This is getting silly."`
+                    defer
+    on accept
+        log "Looking for a cracked bell with a pig on it, at Port Royal."
+    on visit
+        conversation
+            `It's in the taproom of the Spyglass. They ring it when somebody buys a round, so it's nearly as good as new. It has a crack, and the pig is smiling.`
+            `"I couldn't sell it," says the landlady. "It's got sentimental value." You tell her about Pargeter's. She unhooks it herself, and gives it a wipe. "You can *borrow* it," she says.`
+    on complete
+        log "I've borrowed the market bell from the Spyglass at Port Royal. It has a pig on it."

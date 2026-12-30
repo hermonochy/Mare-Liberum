@@ -1,0 +1,26 @@
+mission "The Quarrel of the Clocks"
+    category "side"
+    description "The clocks of Port Azure and Santa Isabela disagree by nine minutes, and the two towns have stopped speaking. Take a watch from one to the other."
+    source "Port Azure"
+    destination "Santa Isabela"
+    reward 300
+    to show
+        expression time >= 1000 and jobs >= 2
+    on offer
+        conversation
+            `"It's *us* that's right," says the clock-keeper of Port Azure. He's had a letter. It's a stiff one. "They say that we're nine minutes slow. There's been a *lawsuit*. A man was married at Santa Isabela at noon, and died here at five to twelve, and nobody knows if she's a widow." He winds up a very good watch, and hangs it round your neck. "That's the right time. Show it to them. Don't let it stop."`
+            choice
+                `"I'll keep it wound."`
+                    accept
+                `"Split the difference."`
+                    defer
+    on accept
+        log "Taking the right time from Port Azure to Santa Isabela. They've been nine minutes apart for years, and aren't speaking."
+    on visit
+        conversation
+            `The clock-keeper of Santa Isabela holds his own watch next to yours. It's nine minutes out. He's triumphant. He shows you a letter from an astronomer.`
+            `"You came *east*," says the astronomer's letter. "The sun gets to Santa Isabela before it gets to Port Azure. It has to walk. It takes it about nine minutes."`
+            `You all read it over again. The clock-keeper goes and stands in the doorway, and looks up.`
+            `"We've been right," he says slowly. "And they've been right. The whole *time*." You've never seen anybody take it so hard.`
+    on complete
+        log "Both of the clocks were right. The sun takes nine minutes to get from the one to the other. The two towns are speaking again, but neither of them's enjoying it as much."

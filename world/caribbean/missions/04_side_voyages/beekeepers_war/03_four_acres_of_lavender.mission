@@ -1,0 +1,25 @@
+mission "Four Acres of Lavender"
+    category "side"
+    description "Madame Perrin has found out about the lavender. Take her answer to a perfumer at Port de Lune."
+    source "Belle Rive"
+    destination "Port de Lune"
+    reward 320
+    to offer
+        has "A Writ for Forty Thousand: done"
+        expression since_mission("A Writ for Forty Thousand") >= 300
+    on offer
+        conversation
+            `"Four *acres*," says Madame Perrin. She's got her veil up. She's younger without it. "I thought he was just a bad gardener." There's a cup of tea in her hand. She doesn't seem to have noticed. "It's going to waste, over there. He hasn't the least idea what to do with it. There's a perfumer at Port de Lune who'd buy it, if it was cut this week. Would you ask her? And you might get a *second* smoker. He's been going about without one. He'll get stung."`
+            choice
+                `"I'll see to it."`
+                    accept
+                `"Drink your tea, madame."`
+                    defer
+    on accept
+        log "Asking a perfumer at Port de Lune to buy four acres of lavender. I'm also to get a second smoker."
+    on visit
+        conversation
+            `The perfumer puts her nose into the sack. She stays there for some time.`
+            `"This was planted by somebody who's in love," she says. "You can always tell. It's far too much." She writes a figure down. "I'll take the lot. I'll take the *honey*, too, if there's ever any."`
+    on complete
+        log "The perfumer has bought the whole field, and has asked for the honey. She said that you can always tell."

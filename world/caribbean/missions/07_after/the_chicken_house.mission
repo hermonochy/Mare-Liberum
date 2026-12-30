@@ -1,0 +1,26 @@
+mission "The Chicken House"
+    category "side"
+    description "Will Carrow has built a chicken house at Mercy's End. Fetch the chickens from Gallows Key."
+    source "Mercy's End"
+    destination "Gallows Key"
+    reward 280
+    to show
+        expression mission("Let No Stranger Depart") == "done" and since_mission("Let No Stranger Depart") >= 500
+    on offer
+        conversation
+            `It's the finest chicken house in the Caribbean. It has got a porch.`
+            `"He won't stop," says Ruth Ames. She's watching him put up a weathercock. "He's done the roof. He's done everybody's roof. I told him he could build a chicken house, and that was *it*, and he's been at it for five weeks, because when it's finished he'll have to ask me what's next." She folds her arms. "I haven't got any chickens. Get me some, would you? I want to see what he does."`
+            choice
+                `"I'll get you some chickens."`
+                    accept
+                `"You could just talk to him."`
+                    defer
+    on accept
+        log "Fetching chickens from Gallows Key for the finest chicken house in the Caribbean."
+    on visit
+        conversation
+            `You've got the use of the Open Hand's back yard for an hour, and there are eleven chickens in it. You get nine.`
+            `There's a queue at the front. It's a Thursday. The girl who runs it now says that she's never missed one. She used to come here for the soup herself, she says, before Will gave her the apron. She throws in a cockerel.`
+            `"Tell him that it's still his," she says. "The scar and all. We all knew. Did he think that we *couldn't see it*?"`
+    on complete
+        log "I've got nine chickens and a cockerel. Everybody at the Open Hand had always known about Will Carrow's scar."

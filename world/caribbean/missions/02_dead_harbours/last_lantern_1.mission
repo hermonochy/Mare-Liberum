@@ -1,0 +1,48 @@
+mission "The Dark Lighthouse"
+    category "side"
+    description "The keeper of Last Lantern died six years ago, but somebody has been lighting the lamp. Find his daughter Wenna at Mermaid's Rest."
+    source "Last Lantern"
+    destination "Mermaid's Rest"
+    reward 80
+    illustration "lighthouse"
+    to offer
+        expression (docked)
+    on offer
+        conversation
+            `The light at Last Lantern went out in 1709, when the keeper died. The oil had stopped coming years before. Everyone knows that. So it is odd, when you climb up to the top, to find that the brass has been polished.`
+            `The glass is clean. The wick has been trimmed. There is a third of a tank of oil, and it is fresh. Outside, next to the wall, there's a grave with white pebbles round it. JORY TREGALLEN. HE LIT THE LAMP.`
+            `The log is on its stand. Jory's own hand goes on down the pages, small and steady, for twenty-six years. The last entry reads: "14 Nov. 1709. Heavy sea. One cask left. Will light her." After that there is a gap. And then, in what must be the worst handwriting you have ever seen, it begins again.`
+            `"STORME. LIT HER. PUT HER OUT AFTER. D."`
+            `There are thirty-one of them.`
+            choice
+                `"Who's D?"`
+                    goto who
+                `Turn back to the first pages.`
+                    goto who
+            label who
+                `There isn't an answer in the book. But Jory has written on the inside of the cover, "If found, to my daughter Wenna, at Mermaid's Rest." She ought to have it, whoever has been writing in it.`
+                choice
+                    `Take the log to Mermaid's Rest.`
+                        accept
+                    `Leave it on its stand.`
+                        defer
+    on accept
+        log "The keeper of Last Lantern died in 1709. Since then somebody who signs themselves D has lit the lamp in every bad storm, thirty-one times, and put it out again afterwards. I'm taking the log to the keeper's daughter Wenna, at Mermaid's Rest."
+    on visit
+        conversation
+            `Wenna Tregallen sells candles and lamp oil in a shop the size of a cupboard. She is about thirty, with her sleeves rolled up. She gets as far as the first page in her father's hand, and has to go and stand in the back for a minute.`
+            `"I wasn't there," she says when she comes out. "He sent me away, that last summer. He said there was no living in it. I'd have stayed. I'd have carried the oil up for him." She turns to the end. Her eyebrows go up. "Who in God's name is this? 'STORME'?"`
+            choice
+                `"Somebody's been buying oil. A cask or two, every autumn."`
+                    goto oil
+                `"Do you know anybody whose name starts with D?"`
+                    goto oil
+            label oil
+                `Wenna starts to say something, and then doesn't. She pulls out her own ledger and runs her finger down it.`
+                `"Two casks every October," she says slowly. "Best whale. She always pays in cash. She told me that it was for her *hair*."`
+    on complete
+        conversation
+            `"Who did?"`
+            `"Dulcie Rourke," says Wenna Tregallen. "Black Dulcie. She's the worst smuggler on this coast."`
+        log "Wenna Tregallen sells two casks of the best oil every October to Black Dulcie Rourke, a notorious smuggler, who claims that it's for her hair."
+        log "People" "Wenna Tregallen" "Daughter of the last keeper at Last Lantern. Sells candles at Mermaid's Rest. Never forgave herself for not being there."

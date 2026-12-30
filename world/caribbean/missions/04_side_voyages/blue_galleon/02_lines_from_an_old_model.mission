@@ -1,0 +1,23 @@
+mission "Lines from an Old Model"
+    category "side"
+    description "The paper is from a stationer in Havana who sells it to only a few customers. Find out who bought it."
+    source "Port Azure"
+    destination "Havana"
+    reward 340
+    to offer
+        has "The Blue Galleon: done"
+    on offer
+        conversation
+            `"Look at the watermark," says the guildmaster. "That's from Ybarra's in Havana. It's dear stuff. It's ladies' notepaper. He'll have kept a list."`
+            choice
+                `"I'll ask at Ybarra's."`
+                    accept
+                `"The trail's cold."`
+                    defer
+    on accept
+        log "Asking at Ybarra's, the stationer in Havana, who bought the paper that the Blue Galleon is drawn on."
+    on visit
+        conversation
+            `"Port de Lune? I send one parcel a year there," says Ybarra. "To Garnier's yard. A dozen sheets, and a blue pencil. It's always paid for in coppers." He looks it up. "A *Madame Thibault*. She sends me a pie with the money. I've been looking forward to that pie for eleven years."`
+    on complete
+        log "The paper went to Garnier's yard, to a Madame Thibault, who pays in coppers and pies."

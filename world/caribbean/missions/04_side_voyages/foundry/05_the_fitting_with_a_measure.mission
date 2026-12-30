@@ -1,0 +1,30 @@
+mission "The Fitting with a Measure"
+    category "side"
+    description "Take the inventors home to Port Azure, and the guild's approval with them."
+    source "Tortuga"
+    destination "Port Azure"
+    reward 540
+    to offer
+        has "A Trial by Anchor: done"
+    on offer
+        conversation
+            `The guild has passed it. It'll be on every fishing boat in the islands by the new year. It only needs a name.`
+            `"The Belloc," says Madame Garance.`
+            `"The *Garance*," says Belloc.`
+            `"It's the first thing we've disagreed about since Tuesday," she tells you.`
+            choice
+                `"Come on. Home."`
+                    accept
+                `"I'll leave you to discuss it."`
+                    defer
+    on accept
+        log "Taking Belloc and Madame Garance to Port Azure. They can't agree on what to call the anchor."
+    on visit
+        conversation
+            `There's a glazier at the foundry. They're keeping the hole. It'll be a skylight, just the shape of an anchor, and at noon it puts one on the floor.`
+            `The first of the new anchors is hanging over the door. On the shank it says how big a ship it's for, and how many bolts, and *SEE PAGE 400*.`
+            `They've called it the Assayer.`
+    on complete
+        log "The new anchor's called the Assayer. The foundry has two names over the door now, and there's always pie."
+        log "People" "Étienne Belloc" "Inventor at Port Azure. Feels things in his soul, and they come through the roof."
+        log "People" "Madame Garance" "Engineer. Reads the back of the book."

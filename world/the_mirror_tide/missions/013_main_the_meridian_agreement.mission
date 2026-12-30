@@ -26,8 +26,6 @@ mission "The Meridian Agreement"
         modify_entity port "Pearlward" description "The harbour clock overlooks the quay where the Court, Concord and Iri signed their joint pilotage agreement."
         set mirror_revised_13 true
         conversation
-            branch consent
-                expression flag('mirror_consent')
             branch consent_kept
                 expression flag('mirror_consent')
             `Kesh asks you to witness the clause protecting Iri designs. "You brought the timber first. Now help us keep our word."`
@@ -37,11 +35,6 @@ mission "The Meridian Agreement"
                 adjust_relation "Iri" 5
             label consent_end
                 `Seris signs as witness. The Iri retain the right to decide what knowledge they share.`
-            goto consent_end
-            label consent
-                `Kesh recalls your insistence on permission before publication. The council incorporates that principle into the agreement.`
-            label consent_end
-                `Both delegations sign the clause.`
             `Kesh gives you a small ceramic tile bearing the old harbour symbol. Seris adds a new mark to her chart, then leaves the rest of the eastern shore blank. "We have enough discoveries for one year," she says. "Next year, perhaps you will take me farther."`
             `The harbour clock strikes again as Kesh leaves the council chamber. Seris does not check her watch. She is too busy asking him about the next voyage.`
         log "Completed The Meridian Agreement."

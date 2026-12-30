@@ -1,0 +1,30 @@
+mission "A Doctor's Passage"
+    category "side"
+    description "Get a doctor from San Telmo to a birth at Stormhaven within twelve days."
+    source "San Telmo"
+    destination "Stormhaven"
+    reward 280
+    passengers 1
+    deadline_days 12
+    to show
+        expression time >= 800 and jobs >= 1
+    on offer
+        conversation
+            `"It's twins," says the doctor. "It might be three. The midwife's never done three." She's already throwing her bags down into your boat. "I've got about twelve days, if they're polite. They're never polite."`
+            choice
+                `"Cast off."`
+                    accept
+                `"I'm in the middle of loading."`
+                    defer
+    on accept
+        log "Taking a doctor to Stormhaven, where a woman's having twins, or possibly three. We have twelve days."
+    on visit
+        conversation
+            `You come round the breakwater at Stormhaven with everything set. There's a man on the end of the mole, jumping up and down.`
+            `"*It's started!*" he shouts.`
+            `The doctor doesn't wait for the gangway. You hear her boots going up the hill. You find that you've got nothing to do, and that you can't sit down. The whole crew has come ashore, and is standing about in the lane with its hats in its hands.`
+            `A window goes up. "*One!*" shouts the doctor. Everybody cheers. The window goes down. After a while, it goes up again.`
+            `"*Two!*"`
+            `They're just putting their hats on when it goes up a third time.`
+    on complete
+        log "It was three. They're all well. One of them has been named after the ship, which I hope she'll forgive."

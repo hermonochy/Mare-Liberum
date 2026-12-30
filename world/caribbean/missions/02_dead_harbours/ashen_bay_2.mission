@@ -1,0 +1,43 @@
+mission "The Other Half"
+    category "side"
+    description "Find Luc's brother Étienne Marchand at Puerto Escondido, and hear what orders the French were given."
+    source "Redoubt"
+    destination "Puerto Escondido"
+    lead "Luc Marchand, the cooper at Redoubt, has given you something to show his brother. He says it's not a letter."
+    reward 130
+    to offer
+        has "Two Sides of One Wall: done"
+    on offer
+        conversation
+            `"It's not a letter," says Luc. It is a barrel stave. He has burned some words into it with a hot iron. *YOU BURNED HER HOUSE.* "You can give him that. I'm not going to say please."`
+            choice
+                `"I'll take it to him."`
+                    accept
+                `"I'll come back when you've thought of something nicer."`
+                    defer
+    on accept
+        log "Taking a barrel stave to Étienne Marchand at Puerto Escondido. It isn't friendly."
+    on visit
+        conversation
+            `Étienne Marchand reads the stave. He is thinner than his brother, and has a clerk's stoop, but he too has got no eyelashes.`
+            `"*I* burned her house," he says. "I? He was the one who burned it! I saw the fire start at his end!" He is so angry that he has to walk round the shop. "We'd had an order. It came at midnight. The English were going to burn the town in the morning, and so we..." He stops walking.`
+            `"So you were to burn it first," you say.`
+            `Étienne goes into the back and comes out again with a paper pressed flat between two sheets of glass. He has kept all of it. You lay Luc's charred corner down on top.`
+            `*...enemy will fire the town at dawn. Burn it first, and leave them noth...*`
+            `It fits. It isn't just that the words are the same. The ink is the same. The hand is the same, with the same little hook on the *d*. And in the same place on each, there is the same blot.`
+            choice
+                `"One person wrote both of these."`
+                    goto one
+                `"Somebody wanted the town gone, and got you two to do it."`
+                    goto one
+            label one
+                `Étienne sits down behind his counter. He looks at the two papers for a very long time.`
+                `"Eight years," he says. "I've been hating him for eight years. I was so *good* at it."`
+                `He puts his feet up on a box, wearily, as if they were hurting him. You see his socks. They are thick and grey, with a red stripe round the top.`
+    on complete
+        conversation
+            `"Monsieur Marchand," you say, very carefully. "Where did you get those?"`
+            `"These? They come every Christmas. There's never any name. I'd always supposed that it was the church." He looks down at them. He looks up at you, and sees your face. "What?" he says. "*What?*"`
+        log "The English and the French at Ashen Bay were both sent the same order on the same night, in the same handwriting, each saying that the other side was about to burn the town. The brothers burned it from both ends. Somebody else entirely wanted it gone."
+        log "Each of the Marchand brothers gets a pair of grey socks with a red stripe every Christmas, from nobody. They both think that it's the church. I don't think it's the church."
+        log "People" "Étienne Marchand" "Tobacconist at Puerto Escondido, once a corporal on the French side. Hasn't spoken to his brother for eight years. Has the same socks."

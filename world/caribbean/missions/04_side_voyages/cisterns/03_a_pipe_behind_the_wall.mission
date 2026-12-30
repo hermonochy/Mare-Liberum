@@ -1,0 +1,26 @@
+mission "A Pipe Behind the Wall"
+    category "side"
+    description "Go back to Puerto Cielo and find Doña Elena."
+    source "Santa Isabela"
+    destination "Puerto Cielo"
+    reward 340
+    to offer
+        has "The Dry Upper Street: done"
+    on offer
+        conversation
+            `A pipe as thin as your finger, and thirty years of water going through it. By now it's probably as thick as your leg.`
+            choice
+                `Go and look behind the wall.`
+                    accept
+                `Leave the lady alone for now.`
+                    defer
+    on accept
+        log "Going back to Puerto Cielo to find Doña Elena, and whatever is behind her wall."
+    on visit
+        conversation
+            `Ortiz has climbed past that wall every day for twenty years. He's never seen the door open.`
+            `It opens. Doña Elena is seventy-five. She has on a black dress and gardening gloves, and behind her is the greenest place that you've seen in all the islands. There are lemon trees and ferns, and herons, and in the middle there's a stone fountain, taller than you are, roaring.`
+            `"My husband promised me that it would never stop," she says. "Nor has it. Every year it's got a little stronger." She looks at Ortiz, and at the blisters, and at the two empty buckets.`
+            `"Oh," says Doña Elena. "Oh, my dear. Where does it *come* from?"`
+    on complete
+        log "Doña Elena's fountain has been taking the upper town's water for thirty years, more every year. Her husband told her that it would never stop. She had no idea."

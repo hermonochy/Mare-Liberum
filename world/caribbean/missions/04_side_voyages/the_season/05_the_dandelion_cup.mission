@@ -1,0 +1,29 @@
+mission "The Dandelion Cup"
+    category "side"
+    description "Lord Tansy has started a regatta for working boats. Race him to Port Azure for the cup."
+    source "Santa Isabela"
+    destination "Port Azure"
+    reward 720
+    deadline_days 34
+    to offer
+        has "Double or Quits: done"
+        expression since_mission("Double or Quits") >= 600
+    on offer
+        conversation
+            `It's a pewter mug. He's had it engraved. THE DANDELION CUP, it says. *Open To Anybody Who Works For A Living.*`
+            `"I carry the mail now," says Lord Tansy. He's as brown as a boot. "I'm frightfully quick. They pay you! Every *month*!" There are thirty boats lined up behind him, with bumboats and fishermen, and a barge. "It's to Port Azure. I shall very likely win. But I say. If you have any trouble with your topsail, then I'll never speak to you again."`
+            choice
+                `"It's been seen to."`
+                    accept
+                `"I'll hold your hat."`
+                    defer
+    on accept
+        log "Racing for the Dandelion Cup, to Port Azure, in thirty-four days. There are thirty boats. There's nothing the matter with my topsail."
+    on visit
+        conversation
+            `You do it fairly. You do it with everything set, and the lee rail under, and your heart in your mouth, and him two lengths behind you the entire way, shouting encouragement.`
+            `He gives you the mug in front of everyone. He drops it on his foot. "Oh, *well* sailed," says Lord Tansy. He's hopping. "Oh, I did hate that! Same time next year?"`
+            `The barge gets in on the Friday. They'd kept a ham for her.`
+    on complete
+        log "I won the Dandelion Cup. Lord Tansy came second, and said that he hated it, and he wants to know if I'm free next year."
+        log "People" "Lord Tansy" "Carries the mail in the Dandelion. Frightfully quick."

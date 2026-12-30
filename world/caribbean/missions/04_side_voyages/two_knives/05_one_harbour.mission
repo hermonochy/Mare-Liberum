@@ -1,0 +1,30 @@
+mission "One Harbour"
+    category "side"
+    description "Take Annie to San Telmo for the summer."
+    source "Red Knife Anchorage"
+    destination "San Telmo"
+    reward 540
+    to offer
+        has "A Truce at Red Knife: done"
+        expression since_mission("A Truce at Red Knife") >= 600
+    on offer
+        conversation
+            `They've rubbed out the line. You can still see where it was, because the floor's cleaner on her side.`
+            `"She's going to have the winters here, and the summers with the old man," says Red Kate. "He came and asked us. He'd got his hat in his hands. I said to him, you *kept* her." She clears her throat, violently. "Jack's going to lay off the raiding. He says that it's his eyes. He's never been able to see a thing, you know. I ought to have thought of that. In the *smoke*." She looks across at him. He's trying to thread a needle. "I only ever asked him what he'd done with her. I never thought to ask if he was all right."`
+            choice
+                `"I'll get her to San Telmo."`
+                    accept
+                `"I'll wait until you've had dinner."`
+                    defer
+    on accept
+        log "Taking Annie Marrable to San Telmo for the summer. The line on the tavern floor's been rubbed out."
+    on visit
+        conversation
+            `The old pilot's out on the end of the mole, and has been since it got light. Annie's over the side before you've got a line ashore.`
+            `"What are they like?" he asks you later on, when she's asleep.`
+            `"Loud," you say, "and quiet."`
+            `"Ah," says the pilot, and looks at the post, with all the little cuts in it. "I did wonder where she got the *two* of them from."`
+    on complete
+        log "Annie's at San Telmo for the summer. She's got three parents now, and more knives than she needs."
+        log "People" "Red Kate Marrable" "Half of Red Knife Anchorage. Has never missed."
+        log "People" "Jack Marrable" "The other half. Can't see a thing without his spectacles."

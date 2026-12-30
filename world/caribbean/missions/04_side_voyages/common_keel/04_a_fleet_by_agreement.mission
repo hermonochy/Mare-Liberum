@@ -1,0 +1,37 @@
+mission "A Fleet by Agreement"
+    category "side"
+    description "Two raiders are lying off Tortuga, laughing at the squadron. Mrs Gammon has agreed to come and look."
+    source "Havana"
+    destination "Tortuga"
+    reward 760
+    objective kills 2
+    enemy "The Iron Rule" "Brig"
+    enemy "The Due Share" "Corvette"
+    battlefield "the waters off Havana" 5398 1941
+    support_ship "Dinner Bell" "Corvette"
+    passengers 1
+    to offer
+        has "The Order in the Squall: done"
+    on offer
+        conversation
+            `There's a boy on the quay with a message. Two raiders have come right up to the mouth of Tortuga harbour, and are flying red flags, for a joke. The squadron went out to meet them, and hit each other.`
+            `Mrs Gammon reads it. She takes off her apron, and folds it.`
+            `"I'm only going to *look*," she says.`
+            choice
+                `"Of course, ma'am."`
+                    accept
+                `"Let them sort it out."`
+                    defer
+    on accept
+        log "Taking Mrs Gammon to look at the squadron. There are two raiders off Tortuga. She's only going to look."
+    on victory
+        conversation
+            `You hear it across the water when the second raider strikes. "THAT'S ENOUGH," says Mrs Gammon, and all the firing stops. It stops on both sides.`
+    on visit
+        conversation
+            `The three captains are lined up along the quay with their hats in their hands.`
+            `"A red flag's for danger," says Mrs Gammon. "It always has been. Blue's left. Yellow's right. If you don't know, then *follow the one in front*. Who's in front?"`
+            `Nobody dares to say.`
+            `"I am," says Mrs Gammon. "For a month. And then I'm going home."`
+    on complete
+        log "We sank both of the raiders. Mrs Gammon has taken command of the squadron, for a month only. Everybody's very relieved."

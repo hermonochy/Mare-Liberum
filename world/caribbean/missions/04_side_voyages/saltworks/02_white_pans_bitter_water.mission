@@ -1,0 +1,25 @@
+mission "White Pans, Bitter Water"
+    category "side"
+    description "The factor sends copies of his accounts to the owners' agent at Port de Lune. Find out what is in them."
+    source "Saint Brigid"
+    destination "Port de Lune"
+    reward 330
+    to offer
+        has "The Saltworks Compact: done"
+    on offer
+        conversation
+            `"The owners have an agent at Port de Lune," says Father Doyle. "The factor's accounts go there every quarter. I can't ask to see them. I'm supposed to be impartial." He pours you some tea. "A captain, though, might be collecting a receipt. A captain might be left alone with a shelf while someone went to look for a pen."`
+            choice
+                `"I'm always losing receipts."`
+                    accept
+                `"Father, that's a sin."`
+                    defer
+    on accept
+        log "Going to Port de Lune for a look at the salt factor's accounts. Father Doyle did not suggest it."
+    on visit
+        conversation
+            `The agent goes to look for a pen. You have about a minute and a half.`
+            `The embankment money is there: a penny in six, every week for two years. It goes to the owners, and it's entered as *savings*. There's a note from them pinned to the page. *Continue. Destroy the workers' tally, and send no more letters about it.*`
+            `Behind that, there are the letters. There are nine of them, all in Prewett's writing. All of them say that it isn't right.`
+    on complete
+        log "The owners take the embankment money themselves. Prewett the factor wrote to them nine times to say that it was wrong, and he's been ordered to burn the workers' tally."

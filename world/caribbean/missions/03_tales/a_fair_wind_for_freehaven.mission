@@ -1,0 +1,26 @@
+mission "A Fair Wind for Freehaven"
+    category "side"
+    description "The children of Freehaven have made a kite that's too big. Get it to a widow at Puerto Escondido, who makes sails."
+    source "Freehaven"
+    destination "Puerto Escondido"
+    reward 300
+    to show
+        expression time >= 1500 and flag("campaign_complete")
+    on offer
+        conversation
+            `It's forty feet across. It's got a face on it. It took eleven children to hold it, and on the Thursday it took *them*. They were gone for about a minute and a half. They came down in the sea, screaming with joy.`
+            `"We're not allowed to fly it any more," says the biggest girl. She's got a plaster on her chin. "But it's a *good* one. There's a lady at Puerto Escondido that does sails. We thought that she might know what it's *for*."`
+            choice
+                `"I'll ask her."`
+                    accept
+                `"It's for keeping on the ground."`
+                    defer
+    on accept
+        log "Taking a forty-foot kite with a face on it to a sailmaker at Puerto Escondido, to find out what it's for."
+    on visit
+        conversation
+            `She spreads it out in the loft, and goes round it on her knees. "The *stitching*," she says. "Oh, bless them." She looks at how it's cut, though, and she stops talking. She pulls at a corner. She fetches a piece of string.`
+            `You set it from the bowsprit, going home. You don't expect anything. It goes up like a bird, a good hundred feet, where there's a wind that you've never been able to reach before. It takes hold of the ship by the nose. It's *grinning*.`
+            `You make eleven knots, in a flat calm, with every soul aboard hanging on to something and shouting.`
+    on complete
+        log "The children's kite pulls a ship along when there's no wind on the water. The sailmaker's making three. She's putting faces on them."

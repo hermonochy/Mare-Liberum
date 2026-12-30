@@ -1,0 +1,30 @@
+mission "The Launch of the Contrary"
+    category "side"
+    description "Isabel Crowe's new ship is finished. Sail with her to Bellweather Cay on her first voyage."
+    source "Port Royal"
+    destination "Bellweather Cay"
+    reward 480
+    support_ship "Contrary" "Schooner"
+    to show
+        expression flag("campaign_complete") and jobs >= 4
+    on offer
+        conversation
+            `You can hear them from the other end of the harbour.`
+            `"It's a perfectly good scarph!" shouts Hobb.`
+            `"It's a perfectly good scarph in the wrong *place*!" shouts Isabel Crowe.`
+            `She's called the *Contrary*, and she's down to her marks, with her sails bent on, as neat as a new knife. Neither of them has slept. "She's ready," says Isabel when she sees you. "I'm taking her to Bellweather Cay. I want to run a line of soundings, all the way there. I'm going to do the whole sea again, from the beginning, with *dates* on it." She hesitates. She isn't good at this part. "I thought that you might like to come, too. In case I need something to measure against."`
+            choice
+                `"Try to keep up, Isabel."`
+                    accept
+                `"Next time, Isabel."`
+                    defer
+    on accept
+        log "Sailing with Isabel Crowe's new schooner, the Contrary, to Bellweather Cay. She's charting the whole sea again from the beginning."
+    on visit
+        conversation
+            `She beats you by four hours. She's sitting on the rail when you come in, eating an apple.`
+            `"You're carrying too much weather helm," she says. "You always have. It's the *mizzen*. I left you a note about it, the first year. It was behind the pump." She throws the core at a gull. "I sold her to pay for paper, you know. I cried, all down the south pier. I thought whoever got her would only want her for a boat."`
+            `She looks across at the old Gull, or at whatever it is that you're sailing these days, for some time.`
+            `"Well," says Isabel Crowe, "I was wrong about that. You can write it down. I don't suppose that I'll say it again."`
+    on complete
+        log "Isabel Crowe has begun a new chart of the whole sea, with dates on it. The Contrary beat me by four hours. She says that she was wrong about something, and I'm to write it down."

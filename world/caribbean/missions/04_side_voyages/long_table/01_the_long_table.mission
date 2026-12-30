@@ -1,0 +1,31 @@
+mission "The Long Table"
+    category "side"
+    description "Bread has doubled in price at Nueva Esperanza while the town granary stays locked. Take a petition to the granary's trustees at Puerto Cielo."
+    source "Nueva Esperanza"
+    destination "Puerto Cielo"
+    reward 330
+    to show
+        expression time >= 800 and jobs >= 2
+    on offer
+        conversation
+            `There's a crowd outside the granary at Nueva Esperanza, and a very thin man standing in front of the door.`
+            `"He's got four hundred sacks in there," says Eliseo Mendez, who bakes when there's something to bake. "Old Quiroga. He's the keeper. He says that it's seed for next year, and he won't open up. He won't let anyone even *look*." He holds out a petition. "The trustees are at Puerto Cielo. They can make him."`
+            choice
+                `"I'll take it to the trustees."`
+                    accept
+                `"Has anybody asked him nicely?"`
+                    `"He says to come back at harvest," says Eliseo. "He says it very nicely. That's what's so maddening."`
+                    choice
+                        `"I'll take it to the trustees."`
+                            accept
+                        `"It's not my quarrel."`
+                            defer
+                `"It's not my quarrel."`
+                    defer
+    on accept
+        log "Taking a petition about the locked granary at Nueva Esperanza to the trustees at Puerto Cielo."
+    on visit
+        conversation
+            `The trustees are puzzled. "Quiroga writes to us every month," says one. "The seed's safe, the door's locked, all's well. He's been keeper for thirty years. He's never been a sack out." She hesitates. "He does always end the same way, though. *I beg that nobody will come to inspect.* We thought he was shy."`
+    on complete
+        log "The granary keeper, Quiroga, writes every month to say that all's well, and begs that nobody will come and look."

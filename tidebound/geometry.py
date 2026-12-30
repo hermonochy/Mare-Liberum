@@ -1,4 +1,5 @@
 import math
+from functools import lru_cache
 
 
 _POLYGON_BOUNDS_CACHE = {}
@@ -131,28 +132,39 @@ def segment_intersects_polygon_with_radius(start, end, polygon, radius=0.0):
     return False
 
 
-def closest_point_on_segment(px, py, ax, ay, bx, by):
-    dx = bx - ax
-    dy = by - ay
-    length_sq = dx * dx + dy * dy
-    if length_sq == 0:
-        return ax, ay
-    amount = clamp(((px - ax) * dx + (py - ay) * dy) / length_sq, 0.0, 1.0)
-    return ax + dx * amount, ay + dy * amount
-
-
 def nearest_polygon_edge(x, y, polygon):
     best_point = None
     best_distance = float("inf")
-    for index in range(len(polygon)):
-        ax, ay = polygon[index]
-        bx, by = polygon[(index + 1) % len(polygon)]
-        point = closest_point_on_segment(x, y, ax, ay, bx, by)
-        distance = math.hypot(x - point[0], y - point[1])
+    hypot = math.hypot
+    ax, ay = polygon[0] if polygon else (0.0, 0.0)
+    for bx, by in (*polygon[1:], *polygon[:1]):
+        dx, dy = bx - ax, by - ay
+        length_sq = dx * dx + dy * dy
+        amount = ((x - ax) * dx + (y - ay) * dy) / length_sq if length_sq else 0.0
+        amount = 0.0 if amount < 0.0 else 1.0 if amount > 1.0 else amount
+        near_x, near_y = ax + dx * amount, ay + dy * amount
+        distance = hypot(x - near_x, y - near_y)
         if distance < best_distance:
-            best_point = point
+            best_point = near_x, near_y
             best_distance = distance
+        ax, ay = bx, by
     return best_point, best_distance
+
+
+def is_near_polygon_edge(x, y, polygon, reach):
+    """The same answer as nearest_polygon_edge(...)[1] < reach, without measuring edges that are plainly too far away."""
+    left, right, top, bottom = x - reach, x + reach, y - reach, y + reach
+    ax, ay = polygon[-1]
+    for bx, by in polygon:
+        if not ((ax < left and bx < left) or (ax > right and bx > right) or (ay < top and by < top) or (ay > bottom and by > bottom)):
+            dx, dy = bx - ax, by - ay
+            length_sq = dx * dx + dy * dy
+            amount = ((x - ax) * dx + (y - ay) * dy) / length_sq if length_sq else 0.0
+            amount = 0.0 if amount < 0.0 else 1.0 if amount > 1.0 else amount
+            if math.hypot(x - (ax + dx * amount), y - (ay + dy * amount)) < reach:
+                return True
+        ax, ay = bx, by
+    return False
 
 
 def resolve_land_collision(x, y, vx, vy, radius, polygons):
@@ -192,6 +204,11 @@ def resolve_land_collision(x, y, vx, vy, radius, polygons):
 
 
 def wrap_text(font, value, width):
+    return list(_wrapped_text(font, value, width))
+
+
+@lru_cache(maxsize=2000)
+def _wrapped_text(font, value, width):
     words = value.split()
     lines = []
     current = ""
@@ -205,7 +222,7 @@ def wrap_text(font, value, width):
             current = word
     if current:
         lines.append(current)
-    return lines
+    return tuple(lines)
 
 
 def calculate_propulsion(heading_degrees, wind_degrees, sail_setting, wind_strength, rigging_level, oars_deployed, oar_power, time_seconds):

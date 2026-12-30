@@ -1,0 +1,38 @@
+mission "Nothing, Carefully Packed"
+    category "side"
+    description "Deliver a sealed crate from Isla Verde to San Telmo. The sender swears that there is nothing in it, and wants it handled gently."
+    source "Isla Verde"
+    destination "San Telmo"
+    reward 310
+    to show
+        expression (jobs >= 1)
+    on offer
+        conversation
+            `The crate is three feet square, beautifully made, and stamped FRAGILE on all six sides. The old man who's sending it has his hand on the lid, as if it might get up.`
+            `"What's inside it?" you ask.`
+            `"Nothing," he says.`
+            choice
+                `"I've heard that before. Is it contraband?"`
+                    goto contraband
+                `"Nothing at all?"`
+                    goto contraband
+            label contraband
+                `"You can weigh it, if you like." You do. It weighs exactly as much as an empty crate. You knock on it. It sounds like an empty crate. "It must on no account be opened," says the old man. "My sister is at San Telmo. She's not well. She'll know what it is."`
+                choice
+                    `"I'll carry your nothing."`
+                        accept
+                    `"I don't carry what I don't understand."`
+                        defer
+    on accept
+        log "Carrying a crate of nothing to San Telmo, for an old man at Isla Verde. It's to be kept upright. The crew have a sweepstake going on what it really is."
+    on visit
+        conversation
+            `The house in San Telmo is on a street with high walls and no trees. The sister is in a chair by the window. She's very old, and quite blind, and she puts both her hands flat on the crate and starts to smile.`
+            `"Is the seal good?" she says. "Bring it close. Closer. Now, everybody be quiet."`
+            `Her nurse cuts the wax, and levers up one edge.`
+            `It comes out like a sigh. Warm rock. Wet ferns. Orange blossom, and woodsmoke, and rain coming. Everyone in that room turns round, as though somebody had walked in.`
+            `"Oh," says the old woman. "He did it at *four o'clock*. When Mother had the bread out." She's leaning right down, with her face in the empty crate, and breathing. "That's our hill," she says.`
+    on complete
+        conversation
+            `The nurse sees you out. "She can't travel," she says. "He sends one every spring." She has a jar in her other hand, tightly corked. "She's sending one back. It's only this street. But he likes to know."`
+        log "There was nothing in the crate except air. It was from the hill where they grew up, at four in the afternoon, when the bread was out. Nobody in the crew has won the sweepstake. They gave the money to the nurse."

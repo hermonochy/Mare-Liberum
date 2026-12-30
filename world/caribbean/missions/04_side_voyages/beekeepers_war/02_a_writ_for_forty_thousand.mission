@@ -1,0 +1,25 @@
+mission "A Writ for Forty Thousand"
+    category "side"
+    description "Take the magistrate's ruling to Belle Rive."
+    source "Isla Verde"
+    destination "Belle Rive"
+    reward 300
+    to offer
+        has "The Beekeeper's War: done"
+    on offer
+        conversation
+            `It's a very handsome document. It orders the respondent to deliver up the bees. There's a space for him to say how many.`
+            choice
+                `Serve the writ.`
+                    accept
+                `Wait for cold weather.`
+                    defer
+    on accept
+        log "Taking a writ to Belle Rive for the return of forty thousand bees."
+    on visit
+        conversation
+            `The neighbour's called Monsieur Achille. He reads it, nodding. "It's quite right," he says. "They're hers. I never said that they weren't." He's got a cup of tea in his other hand, and a second cup next to it, on the wall, that hasn't been touched. "I put it there every morning. She's not taken it once in twenty years. Then on Tuesday the bees came, and she was over that wall in a *moment*." He looks at the greenhouse. "She stood just here. She talked to me for an *hour*. Some of it wasn't very polite."`
+            `"How did you get them to come?" you say.`
+            `Monsieur Achille looks guilty. "I planted some lavender," he says. "Four acres."`
+    on complete
+        log "Monsieur Achille planted four acres of lavender so that Madame Perrin's bees would come over the wall, and she'd come after them. It's taken him twenty years to think of it."

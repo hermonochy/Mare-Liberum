@@ -1,0 +1,26 @@
+mission "Two Towns, One Bell"
+    category "side"
+    description "Half of the town has stayed at Freehaven, and half has gone home to Hollow Harbour. They have only got one bell. Take the proposal to Freehaven."
+    source "Hollow Harbour"
+    destination "Freehaven"
+    reward 340
+    to show
+        expression mission("Supper, Continued") == "done" and since_mission("Supper, Continued") >= 600
+    on offer
+        conversation
+            `"The young ones don't want to come back," says Tabitha Orme. "They've got gardens. They were *born* there, some of them. They don't remember this place, except as a story." She doesn't sound angry about it. "So there's going to be two of us. That's all right. You can have two of a thing. But there's only the one bell, and it's ugly, and it's ours, and I'm not cutting it in half." She gives you a bit of paper. "That's what I thought we could do."`
+            choice
+                `"I'll take it to them."`
+                    accept
+                `"Cast another."`
+                    defer
+    on accept
+        log "Taking Tabitha Orme's proposal about the bell to Freehaven."
+    on visit
+        conversation
+            `The schoolmistress at Freehaven reads it aloud to all of the children, under the bell. It really is astonishingly ugly.`
+            `"*Six months each,*" she reads. "*It is to go across at midsummer and at Christmas, with everybody who can fit in the boat. That way we shall have to see each other twice a year, whether we like it or not. T.O.*"`
+            `There's a pause while they think about it.`
+            `"Does it have to be *us* that fetches it?" says a boy. "In a *boat*?" You can see it going round the room like a lit match.`
+    on complete
+        log "Hollow Harbour and Freehaven are going to share the bell, for six months each. It'll have to be fetched, twice a year, by everybody who can fit in a boat."

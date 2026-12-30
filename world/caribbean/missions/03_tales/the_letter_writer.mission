@@ -1,0 +1,48 @@
+mission "Dear Mrs Oakley"
+    category "side"
+    description "Your bosun can't write. Help him with a letter, and then deliver it to Mrs Oakley in Cormorant Quay."
+    destination "Cormorant Quay"
+    offer_at "sea"
+    reward 0
+    to offer
+        expression (at_sea and time >= 1800 and jobs >= 2 and speed > 4)
+    on offer
+        conversation
+            `Your bosun has been standing outside your cabin door for some time. You can see his boots.`
+            `"It's about a letter, Captain," he says when you open it. He has got his hat in his hands, and has turned it round about nine times. "I can't write. I thought that you might. It's to a Mrs Oakley at Cormorant Quay. She keeps a pie shop. She's a widow." He turns the hat round again. "I'd want it to be dignified."`
+            choice
+                `"Sit down. What would you like to say?"`
+                    goto say
+                `"Another time, Bosun. I'm busy."`
+                    defer
+            label say
+                `"'Dear Mrs Oakley,'" says the bosun, and stops. Sweat breaks out on his forehead. "'I have eaten your pies.'"`
+                `You write that down.`
+                `"Is that too *forward?*" he says.`
+                choice
+                    `"Perhaps say something about her, and not the pies."`
+                        `He thinks so hard that you can hear it. "'You've got flour on your ear,'" he says. "'Always the same one. I look out for it.'" He goes scarlet. "Cross that out."`
+                        `You don't cross it out.`
+                        set letter_true true
+                        accept
+                    `"No, that's strong. Go on."`
+                        `"'They're very good,'" says the bosun. He considers whether there is anything to add. "'Yours faithfully.'"`
+                        set letter_true false
+                        accept
+    on accept
+        log "Wrote a letter to a Mrs Oakley at Cormorant Quay, on behalf of the bosun. I've promised to hand it over myself, as he says that he'll be busy with the anchor."
+    on visit
+        conversation
+            branch true_letter
+                has "letter_true"
+            `Mrs Oakley is a round, brisk woman, and she has flour on her ear. She reads the letter. "'I have eaten your pies,'" she reads aloud. "'They're very good. Yours faithfully.'" She turns it over, to see whether there is any more. Then she looks past you, at the harbour, where a large man is pretending to be busy with an anchor. "Is that *it?*" says Mrs Oakley. "He's been coming in here for six years. He's had a hundred and fifty pies. I'd worked out that he must have a tapeworm."`
+            goto end
+            label true_letter
+                `Mrs Oakley is a round, brisk woman. She reads the letter. Then, very slowly, she lifts up one hand and touches her ear, and looks at the flour on her finger.`
+                `"Six years," says Mrs Oakley. "I'd worked out that he must have a tapeworm." She looks past you, at the harbour, where a large man is pretending to be busy with an anchor. She doesn't wipe off the flour.`
+            label end
+                `She takes a pie out of the window, wraps it in a cloth, and unties her apron. "You mind the shop," she tells you.`
+    on complete
+        conversation
+            `You sell eleven pies and give wrong change for nine of them. From the doorway you can see the two of them sitting on the anchor. Nobody seems to be saying anything. The pie is between them. Then the bosun puts out one enormous hand, very carefully, as if there were a bird there, and brushes at her ear.`
+        log "The bosun and Mrs Oakley have an understanding. He's asked if we could possibly call at Cormorant Quay more often. I've said that I'll look at the chart."

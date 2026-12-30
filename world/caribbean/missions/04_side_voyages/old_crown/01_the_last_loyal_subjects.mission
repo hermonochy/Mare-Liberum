@@ -1,0 +1,32 @@
+mission "The Last Loyal Subjects"
+    category "side"
+    description "An old lady on Crownward Cay is still governing in the name of a king who has been dead for thirteen years. Take her annual report to King's Sounding."
+    source "Crownward Cay"
+    destination "King's Sounding"
+    reward 380
+    to show
+        expression time >= 1000 and jobs >= 2
+    on offer
+        conversation
+            `There's a Company fort on Crownward Cay. Up behind it, at the end of a lane, there's a white house with a different flag. It's very faded, and it's flying from a clothes prop.`
+            `"I am the Governor's widow," says Lady Augusta Fane. She's eighty-four, and upright. "Nobody ever sent a *replacement*. So I've carried on." She has the report ready, tied up with ribbon. "It's for His Majesty. It goes by King's Sounding. I do wish that he'd write. It's been some time."`
+            `Behind her, the maid catches your eye, and shakes her head, very slightly.`
+            choice
+                `"I'll see that it goes, ma'am."`
+                    accept
+                `"Which king, ma'am?"`
+                    `"*William*, of course," says Lady Augusta. The maid shuts her eyes.`
+                    choice
+                        `"I'll see that it goes, ma'am."`
+                            accept
+                        `"I'm not going that way."`
+                            defer
+                `"I'm not going that way."`
+                    defer
+    on accept
+        log "Taking Lady Augusta Fane's annual report to King's Sounding. It's addressed to King William, who's been dead for thirteen years. Nobody's told her."
+    on visit
+        conversation
+            `"Oh, Lord," says the Company officer at King's Sounding. "Is it that time again?" He opens a cupboard. There are twelve more in there, tied up with ribbon. "We were going to tell her. The first year, it seemed a bit sudden. And after that it seemed a bit *late*." He takes the new one out of its ribbon and starts to read, and then he sits down. "You know, she's got the drains right," he says. "She's been telling us about those drains since 1703."`
+    on complete
+        log "Lady Augusta has been reporting to a dead king for thirteen years. The officer at King's Sounding has kept all of them. She was right about the drains."

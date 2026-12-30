@@ -1,0 +1,28 @@
+mission "The Ransom Note"
+    category "side"
+    description "The pirates of Rookery Cove have kidnapped an heiress, and they need somebody to deliver the ransom note. She has corrected it."
+    source "Rookery Cove"
+    destination "St Anne's Exchange"
+    reward 480
+    to show
+        expression time >= 1500 and jobs >= 3
+    on offer
+        conversation
+            `"We've got a Miss Adelaide Pomfret," says the pirate captain. His name's Scully. He looks as if he hasn't been sleeping. "Of Pomfret and Sons. Her father owns half of St Anne's Exchange. We want two thousand for her." He gives you a letter. There's red ink all over it. *Ransom* has been spelt right. *Two thousand* has been struck out, and *five* put in.`
+            `"She said that it was an insult," says Scully.`
+            `From somewhere behind him a clear voice says, "Has that gone *yet*, Mr Scully?" He flinches.`
+            choice
+                `"I'll see that her father gets it."`
+                    accept
+                `"I wouldn't touch that."`
+                    defer
+    on accept
+        log "Taking a ransom note to a Mr Pomfret at St Anne's Exchange. His daughter has corrected the spelling and put the price up."
+    on visit
+        conversation
+            `Mr Pomfret reads it, and gives it back.`
+            `"No," he says.`
+            `"No?" you say.`
+            `"She's got three brothers," says Mr Pomfret. "They're all in the firm. She was sent out here to be *married*. If the pirates want her, then I'm sure that they'll find her very capable." He's gone back to his accounts. "I always did say that she had too many opinions."`
+    on complete
+        log "Mr Pomfret won't pay a penny for his daughter. He says that she has too many opinions."

@@ -1,0 +1,49 @@
+mission "The Broken Inscription"
+    category "side"
+    description "Take Ruth Ames from Mercy's End to Gallows Key, where she hopes to find the man who robbed her mother."
+    source "Mercy's End"
+    destination "Gallows Key"
+    reward 60
+    illustration "dead_harbour"
+    to offer
+        expression (docked)
+    on offer
+        conversation
+            `The stone at Mercy's End has been broken in two, and somebody has carefully mended it. You can still read what it says. LET NO STRANGER DEPART UNLOVED.`
+            `A young woman is kneeling in front of it with a trowel and a bucket of lime. She has a pack beside her, and a bread knife stuck through her belt.`
+            `"They took in anyone," she says, without turning round. "That was the whole idea of the place. If you were sick, or lost, or running away, you could come here. In 1706 there was a fleet put in with fever. Sixty men. We nursed them for a month. When they were well they went down to their ships and got their guns."`
+            choice
+                `"I'm sorry."`
+                    goto who
+                `"You were there?"`
+                    goto who
+            label who
+                `"I was thirteen. Ruth Ames. I was in the flour bin." She smooths the lime with her thumb. "There was one that my mother liked. He wasn't much older than me. He'd got a scar through one eyebrow. She sat up with him for nine nights. We had a silver cup for the communion, it was the only good thing that we'd got, and he took it off the table while she was asking him not to." She gets up. "They had a black flag with crosses on. I don't care about the flag. I want him."`
+                `She says that raiders who live long enough go to Gallows Key to be old. She has eleven gold. She wants to know if that is enough.`
+                choice
+                    `"What will you do when you find him?"`
+                        `She looks at the stone. "I'll know when I see him," says Ruth.`
+                        goto terms
+                    `"Keep your money."`
+                        goto terms
+            label terms
+                choice
+                    `"Come aboard."`
+                        accept
+                    `"I can't take you just now."`
+                        defer
+    on accept
+        log "Mercy's End took in a fleet that was sick with fever in 1706, nursed it for a month, and was robbed and burned for it. Ruth Ames was thirteen, and hid in a flour bin. She is looking for a young raider with a scar through his eyebrow, whom her mother had nursed. I'm taking her to Gallows Key. She has a bread knife."
+        log "People" "Ruth Ames" "The last of Mercy's End, twenty-two years old. Mends things. Carries a bread knife, and hasn't said why."
+    on visit
+        conversation
+            `There is a tavern on the front at Gallows Key that is called the Open Hand. It is a Thursday, and there is a queue outside. It's beggars mostly, and old sailors, and some children.`
+            `"Thursdays is free," the man behind you explains. "Anybody who's hungry. Will's done it for years. Nobody knows what he gets out of it."`
+            `Will Carrow is thirty or so, and big and quiet. He wears a kerchief tied low across his forehead. He looks at Ruth, who is thin and tired and has walked a long way, and he does what he evidently does with everybody. He gives her a bowl of soup. Then he asks her if she knows how to bake.`
+            `She does. By evening she has got a job, and a bed in the attic. "It's a good place to watch from," she tells you. "Everyone comes in here."`
+    on complete
+        conversation
+            `You are the last to leave. Will reaches up to snuff out the lamp over the bar, and his kerchief slips.`
+            `There is a white scar right through his left eyebrow.`
+            `He doesn't notice you looking. You look up at the shelf where the lamp was. High up at the back of it, where nobody would ever see it unless they were as tall as he is, there is something wrapped in a clean cloth, about the size of a cup.`
+        log "Ruth has taken a job baking at the Open Hand in Gallows Key, where the owner, Will Carrow, feeds anyone who is hungry for nothing on Thursdays. Will Carrow has a scar through his eyebrow, which he covers up. She hasn't seen it. I have."

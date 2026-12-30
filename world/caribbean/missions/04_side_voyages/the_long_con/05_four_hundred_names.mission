@@ -1,0 +1,35 @@
+mission "Four Hundred Names"
+    category "side"
+    description "Vaughan has opened the crate. Get to the sugar works at Sugarhook with the papers before he does."
+    source "La Compagnie"
+    destination "Sugarhook"
+    reward 840
+    objective kills 1
+    enemy "Sweet Reason" "Brig"
+    battlefield "the waters off La Compagnie" 5587 8022
+    passengers 3
+    to offer
+        has "The Man Who Was Cleverer: done"
+    on offer
+        conversation
+            `You can hear the scream from the quay. Zéphirine takes out a small watch. "Eleven minutes," she says. "He must've looked *under* it."`
+            `"There's his brig," says Tuppence. "It's faster than us."`
+            `"Then it's a good thing," says Madame Zéphirine, "that we've such an honest captain." She isn't smiling now. She's got a paper in her hand, and it's four hundred names long. "I want to be there when they read it out. I've waited for nineteen *years*. You will get me there, won't you?"`
+            choice
+                `"Hold on to your hat."`
+                    accept
+                `"I'd call it a day, madame."`
+                    defer
+    on accept
+        log "Vaughan's opened the crate. We've got to be at Sugarhook with the papers before his brig is."
+    on victory
+        conversation
+            `Vaughan's in the water, in his white coat. He's shouting that he'll have the law on you.`
+            `"Which law?" calls Madame Zéphirine, over the rail. "The one about reading things before you sign them?"`
+    on visit
+        conversation
+            `She doesn't make a speech. She walks up to the bell in the yard, that they used to ring for the shifts. She rings it. They come out and stand in rows, out of habit.`
+            `She reads out the names. After each one, she says, "*Paid.*" It takes an hour and a half. Tuppence is holding the ink. She gets to *Mary Penny*, and a woman puts down her bucket and comes out of the row, and Tuppence spills it.`
+            `The last one's *Fifine*. She reads it in just the same voice as the others. Then she tears it all across.`
+    on complete
+        log "There were four hundred names. Madame Zéphirine read out all of them, and said Paid after each. Tuppence has found her mother. The last name on the list was Fifine."

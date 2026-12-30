@@ -1,0 +1,26 @@
+mission "The Raid for the Alphabet"
+    category "side"
+    description "Captain Gorse needs school books, and doesn't know how you get them without robbing somebody. Buy some at Port Azure."
+    source "The Broken Mast"
+    destination "Port Azure"
+    reward 420
+    to offer
+        has "Instructions for the Care of Prisoners: done"
+        expression since_mission("Instructions for the Care of Prisoners") >= 600
+    on offer
+        conversation
+            `"Bet can't read," says Gorse. "She asked me what it said on the flag. I said, *It doesn't say anything, it's a skull*. And she said, *But how would you know?*" He's been brooding on it. "None of us can. We thought that we'd raid a school. Only then you'd have to do it in the daytime, and they'd all *look* at you." He gives you a purse. He's washed it. "How do honest people do it?"`
+            choice
+                `"They pay, generally."`
+                    accept
+                `"You could ask Sister Paz."`
+                    defer
+    on accept
+        log "Buying school books at Port Azure for The Broken Mast. Captain Gorse wants to try paying for them."
+    on visit
+        conversation
+            `The bookseller counts out twelve spellers, twelve slates, and a map. "Twelve?" he says. "It's a small school."`
+            `"There are eleven children," you say, "and forty-three pirates."`
+            `"Ah," says the bookseller. He isn't sure that he's heard you right. He puts in some more chalk.`
+    on complete
+        log "I've bought twelve spelling books for eleven children and forty-three pirates. They'll have to share."

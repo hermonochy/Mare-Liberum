@@ -22,7 +22,6 @@ class WeatherMixin:
         self.weather_gust = 0.0
         self.weather_damage_timer = self.rng.uniform(25.0, 55.0)
         self.weather_visual_elapsed = 0.0
-        self._weather_rain_surface = None
         self._weather_base_wind = 1.0
         self.weather_lightning_timer = self.rng.uniform(4.0, 12.0)
         self.weather_lightning_flash = 0.0
@@ -68,7 +67,7 @@ class WeatherMixin:
             if self.player_hull <= 0.0:
                 self.player_sunk()
                 return
-            self.toast_message("A heavy sea strikes the hull!", 2.5)
+            self.toast_message("A heavy sea strikes the hull.", 2.5)
 
     def weather_sailing_factor(self):
         return {"Clear": 1.0, "Cloudy": 0.99, "Rain": 0.95, "Squall": 0.84, "Storm": 0.72, "Fog": 0.97}.get(self.weather_name, 1.0)
@@ -79,33 +78,15 @@ class WeatherMixin:
     def weather_cannon_factor(self):
         return {"Clear": 1.0, "Cloudy": 1.02, "Rain": 1.10, "Squall": 1.28, "Storm": 1.55, "Fog": 1.20}.get(self.weather_name, 1.0)
 
-    def draw_weather_effects(self):
-        width, height = self.screen.get_size()
-        profile = self.WEATHER_PROFILES[self.weather_name]
-        elapsed = self.weather_visual_elapsed
-        if profile["rain"] > 0.0:
-            rain_layer = getattr(self, "_weather_rain_surface", None)
-            if rain_layer is None or rain_layer.get_size() != (width, height):
-                rain_layer = pygame.Surface((width, height), pygame.SRCALPHA)
-                self._weather_rain_surface = rain_layer
-            rain_layer.fill((0, 0, 0, 0))
-            count = int(45 + profile["rain"] * 145)
-            seed = int(elapsed * (70 if self.weather_name == "Storm" else 42))
-            rain_color = (145, 178, 197, 110 if self.weather_name != "Storm" else 155)
-            for i in range(count):
-                x = (i * 137 + seed * 13) % max(1, width)
-                y = (i * 83 + seed * 19) % max(1, height)
-                length = 8 + int(profile["rain"] * (24 if self.weather_name == "Storm" else 16))
-                pygame.draw.line(rain_layer, rain_color, (x, y), (x - 5, y + length), 1)
-            self.screen.blit(rain_layer, (0, 0))
-        flash = getattr(self, "weather_lightning_flash", 0.0)
-        if flash > 0.0:
-            lightning = pygame.Surface((width, height), pygame.SRCALPHA)
-            lightning.fill((225, 232, 245, int(145 * flash)))
-            self.screen.blit(lightning, (0, 0))
-        label = f"{self.weather_name.upper()}  |  SEA: {self.sea_state.upper()}  |  WIND: {int(self.wind_strength * 100)}%"
-        surface = fit_text_surface(self.small_font, label, (236, 229, 207), width - 24, 24)
-        panel = surface.get_rect(bottomright=(width - 12, height - 12)).inflate(16, 10)
-        pygame.draw.rect(self.screen, (35, 27, 20, 230), panel)
-        pygame.draw.rect(self.screen, (151, 113, 70), panel, 1)
-        self.screen.blit(surface, surface.get_rect(center=panel.center))
+    def hour_of_day(self):
+        return (DAYLIGHT_START_HOUR + self.world_time / DAYLIGHT_PERIOD_SECONDS * 24.0) % 24.0
+
+    def draw_weather_effects(self, seconds):
+        rain = self.WEATHER_PROFILES[self.weather_name]["rain"]
+        if rain:
+            self.scene.atmosphere.draw_rain(self.screen, seconds, rain, self.wind_angle)
+        if self.weather_name == "Fog":
+            self.scene.atmosphere.draw_mist(self.screen, self.camera_x, self.camera_y, self.camera_zoom, seconds, 0.75)
+        if self.weather_lightning_flash > 0.0:
+            glare = round(150 * min(1.0, self.weather_lightning_flash))
+            self.screen.fill((glare, glare, min(255, glare + 14)), special_flags=pygame.BLEND_RGB_ADD)

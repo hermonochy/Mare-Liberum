@@ -1,0 +1,27 @@
+mission "The Honey Treaty"
+    category "side"
+    description "Take the perfumer's contract back to Belle Rive. It needs two signatures."
+    source "Port de Lune"
+    destination "Belle Rive"
+    reward 360
+    to offer
+        has "Four Acres of Lavender: done"
+    on offer
+        conversation
+            `The contract's for lavender honey, so much every year. *The parties of the first part*, it says, and there are two dotted lines, one under the other.`
+            choice
+                `Take it to them.`
+                    accept
+                `Leave them to it.`
+                    defer
+    on accept
+        log "Taking a contract for lavender honey back to Belle Rive. It needs two signatures."
+    on visit
+        conversation
+            `The wall's gone. There's a gap, at any rate, with a gate in it, and there are hives on both sides. They're working along the rows together in two veils. You can't tell which is which until one of them starts to argue.`
+            `They sign it, on the back of a hive.`
+            `"That writ of yours," says Madame Perrin. "It says that he's got to give me back my bees. I've been thinking about it. I shouldn't like to move them. They've *settled*." She's looking very hard at the honey. "I think that it'd be easier if I went to the bees."`
+            `Monsieur Achille has taken off his hat. A bee gets up from it and goes to have a look at her veil.`
+            `"There's tea," he says.`
+    on complete
+        log "Madame Perrin and Monsieur Achille have signed a treaty about the honey. She's going to move in with her bees."

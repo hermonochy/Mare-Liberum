@@ -1,0 +1,26 @@
+mission "The Reef Kept in Trust"
+    category "side"
+    description "Take the thirty channel floats to Mermaid's Rest."
+    source "Port Royal"
+    destination "Mermaid's Rest"
+    reward 520
+    to offer
+        has "A Line of Floating Marks: done"
+        expression since_mission("A Line of Floating Marks") >= 300
+    on offer
+        conversation
+            `The floats are painted red. The company has had something lettered on each of them, small, where you'd have to be close to read it. *Vega's Channel. Please Do Not Anchor.*`
+            choice
+                `"Swing them aboard."`
+                    accept
+                `"Next trip."`
+                    defer
+    on accept
+        log "Taking the channel floats to Mermaid's Rest."
+    on visit
+        conversation
+            `It takes a day to lay them. By evening the first ship comes in by the new way, a big Company trader, and her pilot takes off his hat to somebody as he goes by.`
+            `Doña Remedios is sitting in the bow of your boat with her bucket. The reef is below you in the last of the light, round and round, purple and gold, with ten thousand small fish going in and out of it.`
+            `"There's a gap," she says, leaning over. "Just there. Hold this, would you?" And she hands you the bucket, and gets in.`
+    on complete
+        log "Ships go round the reef now, by Vega's Channel. Doña Remedios found a gap in it, and she's gone in to see to that."

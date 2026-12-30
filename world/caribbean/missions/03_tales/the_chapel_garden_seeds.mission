@@ -1,0 +1,26 @@
+mission "The Chapel Garden Seeds"
+    category "side"
+    description "Take a packet of seeds from the chapel garden at Saint Brigid to a grave at Puerto Cielo."
+    source "Saint Brigid"
+    destination "Puerto Cielo"
+    reward 270
+    to show
+        expression time >= 900 and jobs >= 1 and mission("The Name on the Stone") != "done"
+    on offer
+        conversation
+            `The old gardener at Saint Brigid gives you a twist of paper, with seeds in it, as fine as pepper.`
+            `"There's a grave at Puerto Cielo," he says. "It's up on the hill. It's got two letters on it, and nothing else. Somebody sends me money every year to put flowers on it. I don't know who. I don't know who's *in* it." He folds the paper over again. "I can't get up there any more. But if you were to sow these, they'd come up by themselves."`
+            choice
+                `"I'll sow them for you."`
+                    accept
+                `"I'm no gardener."`
+                    defer
+    on accept
+        log "Taking some seeds from Saint Brigid to sow on a grave at Puerto Cielo. It has two letters on it, and nobody knows whose it is."
+    on visit
+        conversation
+            `It's a plain stone, and it looks out over the sea. *S.V.* There isn't a date.`
+            `You make a line in the earth with your finger and put in the seeds. They'll be blue, he said. A goat watches you do it.`
+            `It's a good place, high up, with the wind in it. Whoever paid for this wanted him to have a view. There are some marks in the grass, where somebody has come here often, and sat down.`
+    on complete
+        log "I've sown blue flowers on a grave at Puerto Cielo that's marked S.V. Somebody comes and sits there."

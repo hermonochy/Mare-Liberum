@@ -1,0 +1,54 @@
+mission "The Colour of the Water"
+    category "side"
+    description "Take a girl who has never seen the sea from Nueva Esperanza to Mermaid's Rest. She has questions."
+    source "Nueva Esperanza"
+    destination "Mermaid's Rest"
+    passengers 2
+    reward 190
+    to show
+        expression (jobs >= 2)
+    on offer
+        conversation
+            `"She was born blind," says the father. "There's a surgeon at Mermaid's Rest. He thinks that he can do something. He isn't sure." He has his hands on the shoulders of a girl of about eleven. She has got her face turned up, and she's listening to the harbour with her whole body.`
+            `"Is it *big?*" she says to you. "Everyone tells me that it's big, but nobody will say how."`
+            choice
+                `"Shout something."`
+                    goto shout
+                `"It's the biggest thing there is."`
+                    goto biggest
+            label biggest
+                `"That's what they *all* say," she tells you, politely, but you can see that she's marked you down.`
+                goto shout
+            label shout
+                `You turn her round to face the open water, and tell her to shout. She fills up her lungs. "*HELLO!*" It goes out, and out, and out. She waits for it to come back. You see her understand that it isn't going to.`
+                `"*Oh*," says the girl.`
+                choice
+                    `"Come aboard. What's your name?"`
+                        `"Lucía," she says. "Does it do that *everywhere?*"`
+                        accept
+                    `"I can't take you this time, I'm afraid."`
+                        defer
+    on accept
+        log "Taking a girl named Lucía to a surgeon at Mermaid's Rest. She's blind, and she has never been to sea. She's asked forty questions since breakfast."
+    on depart
+        conversation
+            `"What colour is it?" she asks the cook.`
+            `"Blue," says the cook.`
+            `"What's blue *like?*"`
+            `It goes all round the ship. For three days nobody does any work. The cook says that it's like the first mouthful of cold water. The bosun, after a great struggle, says that it's like when somebody's just stopped singing. The boy at the masthead shouts down that it's like being let off. She collects them all. She makes them say it slowly, so she'll remember.`
+            choice
+                `"It's like before you've decided anything."`
+                    `She turns that over. "That one's good," says Lucía. "I'll put that one at the front."`
+                `"I don't know. I've stopped noticing."`
+                    `"You should have a look," says Lucía, severely. You go up on deck and have a look. You are there for some time.`
+    on visit
+        conversation
+            `The surgeon is a tired, honest man. It takes two hours. They have to keep the bandages on for nine days, so you find some reason why the ship can't sail.`
+            `On the ninth day her father takes her down to the end of the jetty. Your entire crew are standing on the beach, and nobody's talking. He unwinds the last of the linen. She has her eyes screwed shut.`
+            `"What if they were all wrong?" says Lucía.`
+            `She opens them.`
+    on complete
+        conversation
+            `She stands there. It's early, and there isn't any wind, and the whole thing's lying there in front of her with the light on it. She doesn't say a word for a very long time. At last she turns round. She is looking for you, and she doesn't know which of you is you, until you wave.`
+            `"You were *all* right," Lucía says.`
+        log "It worked. Lucía can see. The first thing she looked at was the sea, and she said that all of us had been right about it."

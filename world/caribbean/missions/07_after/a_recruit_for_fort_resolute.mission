@@ -1,0 +1,28 @@
+mission "A Recruit for Fort Resolute"
+    category "side"
+    description "A boy at Gannet's Reach has run away to join the garrison of Fort Resolute. Take him."
+    source "Gannet's Reach"
+    destination "Fort Resolute"
+    reward 300
+    passengers 1
+    to show
+        expression mission("An Inspection in Force") == "done" and since_mission("An Inspection in Force") >= 500
+    on offer
+        conversation
+            `He's sitting on your mooring post. He's about eleven. He's got a wooden sword, and all of his clothes on.`
+            `"I'm going to join the fort," he says. "I've seen the light. It goes every night. My aunt used to talk to it." He gets it all out in one breath. "There's only me and my uncle, and he doesn't. He doesn't mind if I go. He said so. He said it quite a lot."`
+            choice
+                `"Fall in, then."`
+                    accept
+                `"Go home, lad."`
+                    defer
+    on accept
+        log "Taking a boy of eleven to Fort Resolute to enlist. His uncle doesn't mind. He's said so quite a lot."
+    on visit
+        conversation
+            `Sergeant Pym gets out the book. He's very serious about it.`
+            `"Name?" he says. "Age? Any previous service?" He looks at the wooden sword. "Regiment of foot, I see. Good. There's reveille at six. There's drill, and there's cleaning, and there's *lessons*, because I can't do fractions, and it's a disgrace." He turns the book round for him to sign.`
+            `"Is there a uniform?" says the boy.`
+            `Dorcas has already got a coat of the Sergeant's over her knee and is taking in the sleeves. She's got pins in her mouth. She can't say anything, and it's just as well.`
+    on complete
+        log "The garrison of Fort Resolute now stands at three. There's reveille at six, and there are fractions at nine."

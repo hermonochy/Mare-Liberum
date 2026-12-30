@@ -31,8 +31,6 @@ class AudioEngine:
             for index, name in enumerate(AUDIO_LOOP_CHANNELS):
                 self.loop_channels[name] = pygame.mixer.Channel(index)
             directory = Path(audio_directory)
-            # These four sound categories are intentionally excluded from
-            # this release following player feedback.
             for name in AUDIO_SOUND_NAMES:
                 path = directory / f"{name}.wav"
                 if path.is_file():

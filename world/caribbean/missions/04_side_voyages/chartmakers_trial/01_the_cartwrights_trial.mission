@@ -1,0 +1,33 @@
+mission "The Cartwright's Trial"
+    category "side"
+    description "A chartmaker is on trial because a ship struck a rock that his chart doesn't show. Fetch the proof that he reported it from the harbour office at Port Royal."
+    source "San Telmo"
+    destination "Port Royal"
+    reward 350
+    to show
+        expression time >= 1400 and jobs >= 3
+    on offer
+        conversation
+            `Adrian Cartwright is in the lock-up at San Telmo. He's asked for a pen, and has drawn the lock-up. It's very accurate.`
+            `"I found that rock two years ago," he says. "I sent in a correction the same week. *One rock, seven feet, two cables south-east of the point.* If they'd put it on the chart, then nobody would have hit it. They say that they never got it." He looks up. "It'll be at Port Royal. The office there keeps everything."`
+            choice
+                `"I'll find your letter."`
+                    accept
+                `"Are you any good?"`
+                    `"Yes," says Cartwright. "It's the only thing that I'm any good at. That's rather why I mind."`
+                    choice
+                        `"I'll find your letter."`
+                            accept
+                        `"It's in the hands of the court."`
+                            defer
+                `"It's in the hands of the court."`
+                    defer
+    on accept
+        log "Looking in the harbour office at Port Royal for a correction that the chartmaker Adrian Cartwright sent two years ago."
+    on visit
+        conversation
+            `"Corrections," says the clerk, "come in every Tuesday. We enter them in the book." He shows you the book. It's a very handsome book. The last entry was two years and one month ago.`
+            `"Then what happens to them?" you ask.`
+            `"I couldn't tell you," he says. "Mr Fisk used to do it. He retired."`
+    on complete
+        log "The harbour office at Port Royal stopped entering chart corrections two years ago, when a Mr Fisk retired. Nobody noticed."

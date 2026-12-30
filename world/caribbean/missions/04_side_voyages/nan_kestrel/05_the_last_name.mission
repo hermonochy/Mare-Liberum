@@ -1,0 +1,29 @@
+mission "The Last Name"
+    category "side"
+    description "Nan Kestrel has asked you to bring her in. The court is at Port Royal."
+    source "Black Gull Haven"
+    destination "Port Royal"
+    reward 800
+    passengers 1
+    to offer
+        has "The Fifth Name: done"
+        expression since_mission("The Fifth Name") >= 200
+    on offer
+        conversation
+            `"It's got to be done by somebody who kept their station," says Nan. She's unbuckled her sword. "You'll get two hundred for me. It ought to be more. I put it up myself." She's quite calm. "I said that I'd get the others first. Then I'd have to go. I always knew it was only a *list*. You get to the end."`
+            choice
+                `"I'll take you to Port Royal. I'm not taking the money."`
+                    accept
+                `"You've done enough, Nan."`
+                    defer
+    on accept
+        log "Taking Nan Kestrel to Port Royal, because she's asked me to. She wants to be tried for something that she did in 1686."
+    on visit
+        conversation
+            `She pleads guilty before they've asked her. She tells them all of it, standing up straight. It's very quiet.`
+            `"Is there anybody," says the judge, "who'll speak for the prisoner?"`
+            `"No," says Nan.`
+            `Then a bench scrapes, at the back. A woman stands up. You've seen her before. She had been carried up out of the hold of the *Tithe*, with one shoe on. There's a man next to her, and he stands up too. And there's another. They go on getting up. It goes all the way back to the doors, and out into the street. There are a great many of them. It's a good deal more than forty.`
+            `Nan Kestrel has turned round. She's holding on to the rail. You see her lips begin to move. She's *counting*.`
+    on complete
+        log "They wouldn't hang her. There were two hundred and eleven people who stood up for Nan Kestrel. She counted them."

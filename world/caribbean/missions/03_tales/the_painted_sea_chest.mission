@@ -1,0 +1,27 @@
+mission "The Painted Sea Chest"
+    category "side"
+    description "Take a painted sea chest from Santa Isabela to its owner's family in Havana. Nobody can get it open."
+    source "Santa Isabela"
+    destination "Havana"
+    reward 300
+    to show
+        expression time >= 1200 and jobs >= 2
+    on offer
+        conversation
+            `It's a sailor's chest, painted all over: whales, palm trees, a lady with a parasol, a house with a red door. The lodging-house keeper at Santa Isabela wants it out of the way.`
+            `"He left it in payment," she says. "Old Matías. He said that everything he had in the world was in there. He's got a son at Havana. I couldn't find any lock on it."`
+            choice
+                `"I'll take it to his son."`
+                    accept
+                `"I've got enough chests."`
+                    defer
+    on accept
+        log "Taking a painted sea chest to Matías's son at Havana. There's no lock on it, and it doesn't open."
+    on visit
+        conversation
+            `The son's a customs man. He's seen a good many chests. He runs his hands along the edges, and frowns, and raps on it.`
+            `"It's *solid*," he says. "It's one block. It was never a chest at all." He sits back on his heels. "That's just like him. Everything he had in the world."`
+            `His little girl has got down on the floor next to it. She puts her finger on the painted house. "That's our door," she says. It is. It's red. There's somebody in the window, and it's taken a very small brush. "And that's Papa. And that's the whale. And he's coming *back*, look."`
+            `They follow it all the way round. It takes them the rest of the day.`
+    on complete
+        log "The painted chest doesn't open, because it isn't a chest. Old Matías had painted everywhere that he'd ever been on it, and every line of it leads back to his son's front door."

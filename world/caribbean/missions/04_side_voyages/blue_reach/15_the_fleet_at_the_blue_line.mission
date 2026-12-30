@@ -1,0 +1,37 @@
+mission "The Fleet at the Blue Line"
+    category "side"
+    description "Go through again, bring out Quint's forty-four men, and get them past his ships to Last Light."
+    source "Sugarhook"
+    destination "Last Light"
+    reward 1100
+    objective kills 2
+    enemy "Old Reserve" "Brig"
+    enemy "Double Pay" "Corvette"
+    battlefield "the waters off Sugarhook" 22477 4160
+    support_ship "Orlan's Folly" "Brig"
+    passengers 1
+    illustration "storm"
+    to offer
+        has "The Company Beneath the Sand: done"
+    on offer
+        conversation
+            `Doctor Salvatierra's been to see the three captains again. She's got one ship out of them. It's the observatory's survey brig, and Keeper Orlan is standing on her deck in a boat cloak, holding on to his hat.`
+            `"I've been *looking* at the thing for twenty-seven years," he says. "I'm not going to miss it."`
+            `"He will be there," says the shell. Sael's throat is flickering. "Mr Quint. He'll have heard the bell. We'll have half a day on the far side, before he shuts it."`
+            choice
+                `"Then we'd better not waste it."`
+                    accept
+                `"We need more guns."`
+                    defer
+    on accept
+        log "Going through the door to fetch Quint's forty-four men out. His ships will be waiting for us when we come back."
+    on victory
+        conversation
+            `The last of Quint's ships goes down where the sea's still flat and blue. For a moment you can see her, a long way under, and she's lit up from below. She lands quite gently on somebody else's beach.`
+    on visit
+        conversation
+            `Agnes Calder has got every blanket in Last Light down on the quay.`
+            `Forty-four men come ashore. They've got long hair, and beards, and they stand very close together. One of them wants to know what day it is. Agnes tells him. He's been away for sixteen days. He's had a birthday.`
+            `"There's soup," says Agnes. She has the boy by the arm, the one who signs with a horse. "There's soup, and then there's bed, and in the morning, it'll be *tomorrow*. Just the one. I promise."`
+    on complete
+        log "All forty-four of Quint's men are out. They've been gone for sixteen days, or half a year, depending on who you ask. Agnes gave them soup."

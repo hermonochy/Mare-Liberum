@@ -1,0 +1,30 @@
+mission "The Winter Account"
+    category "side"
+    description "Take the convoy's account to the commissioners at Port Royal, and the commodore's lantern to Saint Brigid."
+    source "Stormhaven"
+    destination "Saint Brigid"
+    reward 580
+    waypoint "Port Royal" "Tell the commissioners how it was done"
+    objective route
+    to offer
+        has "A Passage in Broken Seas: done"
+    on offer
+        conversation
+            `"It's for the commissioners," says Miriam. "What it cost, and what it saved. I've put in the bumboats. I've put them down as *Third Division, Light Craft*." She hands you something wrapped in a blanket, too. It's the lantern from the *Constance*. "And that's for the church at Saint Brigid. He says that they're to light it whenever there's a ship out."`
+            choice
+                `"I'll take them both."`
+                    accept
+                `"I want one dry night first."`
+                    defer
+    on accept
+        log "Taking the convoy's account to Port Royal, and Commodore Lyle's lantern to Saint Brigid."
+    on waypoint_1
+        conversation
+            `The commissioners read about the Third Division, Light Craft. They ask how many guns it carries. You tell them two, and a pew.`
+    on visit
+        conversation
+            `They hang it in the porch at Saint Brigid, where it can be seen from the sea. It's got a small brass plate. *Constance*, it says. *Kittiwake.* And under that, in smaller letters: *All in.*`
+    on complete
+        log "Commodore Lyle's lantern hangs at Saint Brigid. It's lit whenever there's a ship out, so it's always lit."
+        log "People" "Miriam Stroud" "Harbour office, Stormhaven. Not a gentle person."
+        log "People" "Commodore Lyle" "Leads the winter convoy. Counts them in."

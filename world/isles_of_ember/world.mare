@@ -3166,6 +3166,27 @@
       "merchant_cargo_fraction": 0.35,
       "departure_separation_speed": 12.0,
       "retreat_separation_speed": 22.0
+    },
+    "PORT_VISTAS": {
+      "default": "harbour_dawn"
+    },
+    "PORT_CURIOSITIES": {
+      "default": {
+        "speaker": "A familiar face at the quay",
+        "intro": "A sailor at the quay lowers their voice, and offers a little local knowledge.",
+        "offers": [
+          {
+            "text": "Ask for a rumour worth remembering.",
+            "command": "learn_secret",
+            "payload": "{port}|Buy where it's common and sell where it's scarce. The sailor admits that this is not much of a secret, but says that you would be surprised."
+          },
+          {
+            "text": "Ask what to watch out for.",
+            "command": "learn_secret",
+            "payload": "{port}|Reef early, dock slowly, and never fire on anything until you have read its flag."
+          }
+        ]
+      }
     }
   },
   "BOARDING_CONFIG": {

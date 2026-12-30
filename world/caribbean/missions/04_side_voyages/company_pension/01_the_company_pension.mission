@@ -1,0 +1,32 @@
+mission "The Company Pension"
+    category "side"
+    description "Forty-one old convoy sailors have stopped getting their pensions. Take the Company's receipts from La Compagnie to Port Royal and find out where the money went."
+    source "La Compagnie"
+    destination "Port Royal"
+    reward 340
+    to show
+        expression time >= 1600 and jobs >= 3
+    on offer
+        conversation
+            `"The Company has paid," says Edmund Shaw. He was forty years a convoy bosun, and he says it as if it tasted of something. "Here's the receipts. Forty-one pensions, every quarter, signed for by a Mr Lovelace at Port Royal, who hands it out. He's handed it out for eleven years, and never been a day late. Since March there's been nothing."`
+            `He scratches his ear. "It's not for me. I've got my fishing. But there's some of them that hasn't got anything else."`
+            choice
+                `"I'll find Mr Lovelace."`
+                    accept
+                `"Forty-one? I'd have thought there'd be fewer by now."`
+                    `"So would I," says Shaw. "I only know of twelve."`
+                    choice
+                        `"I'll find Mr Lovelace."`
+                            accept
+                        `"The Company can chase its own money."`
+                            defer
+                `"The Company can chase its own money."`
+                    defer
+    on accept
+        log "Looking for a Mr Lovelace at Port Royal. He has given out the convoy sailors' pensions for eleven years, and in March he stopped."
+    on visit
+        conversation
+            `Mr Lovelace's office is one room over a chandler's. It's very neat. There's a green lamp, a stool, and a black ribbon on the door.`
+            `"He went in March," says the chandler. "It was his chest. He was a lovely man. He had the most beautiful handwriting. Well," she adds, "he had several."`
+    on complete
+        log "Mr Lovelace died in March. His landlady says that he had beautiful handwriting, and several kinds of it."

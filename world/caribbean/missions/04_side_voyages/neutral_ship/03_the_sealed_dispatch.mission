@@ -1,0 +1,24 @@
+mission "The Sealed Dispatch"
+    category "side"
+    description "Take the commander's copy to the other side, whose agent is at Port Royal."
+    source "Redoubt"
+    destination "Port Royal"
+    reward 380
+    to offer
+        has "A Lantern for Both Sides: done"
+    on offer
+        conversation
+            `"Ours didn't come. So theirs can't have, either," says the commander. He's writing with his left hand, and it's hard to read. "They'd have sent the two on the same day. There'll have been another boat." He signs it. "I lost eleven men last month, captain. I'd like someone to tell them before breakfast."`
+            choice
+                `"I'll go tonight."`
+                    accept
+                `"Send a boat with a white flag."`
+                    defer
+    on accept
+        log "Taking the news to the other side's agent at Port Royal. Nobody told them, either."
+    on visit
+        conversation
+            `The agent at Port Royal reads it, and goes white, and unlocks a drawer. There's a letter in it, with the same big seal.`
+            `"It came in June," he says. "It was marked *urgent*. I thought that it ought to be handed over by someone of proper rank." He's sweating. "I've been waiting for a suitable officer."`
+    on complete
+        log "The other side's copy has been in a drawer at Port Royal for two months, while the agent waited for somebody important enough to deliver it."

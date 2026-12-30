@@ -1,0 +1,24 @@
+mission "The Grain Behind the Lock"
+    category "side"
+    description "Find out from the grain merchants of Havana what was last delivered to Nueva Esperanza."
+    source "Puerto Cielo"
+    destination "Havana"
+    reward 340
+    to offer
+        has "The Long Table: done"
+    on offer
+        conversation
+            `"There's one way to know what's in a granary without opening it," says the trustee. "Ask who filled it. It's the corn exchange at Havana. They'll have it to the pound."`
+            choice
+                `"I'll ask at Havana."`
+                    accept
+                `"I'm not a bailiff."`
+                    defer
+    on accept
+        log "Asking at the corn exchange in Havana what was last put into the granary."
+    on visit
+        conversation
+            `"Nueva Esperanza," says the clerk. "Four hundred sacks, paid for, last September. It went down off the Windward point in the gale. We wrote to the keeper." He finds the copy. "He wrote back, too. *Please say nothing. If they know that there's no seed, they will leave, and if they leave, there will be no town. I will think of something.*"`
+            `He looks up. "Did he think of something?"`
+    on complete
+        log "The granary's empty. The seed corn went down in a gale last September, and Quiroga has been standing guard over nothing, so that nobody will find out."

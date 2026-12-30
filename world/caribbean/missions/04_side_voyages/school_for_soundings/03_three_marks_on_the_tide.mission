@@ -1,0 +1,34 @@
+mission "Three Marks on the Tide"
+    category "side"
+    description "Carry Kit's exercise book from Port Royal to Tortuga, where the masters of the two grounded ships are waiting to give evidence against the school."
+    source "Port Royal"
+    destination "Tortuga"
+    reward 310
+    to offer
+        has "The Sand Beneath the Ink: done"
+    on offer
+        conversation
+            `Dorothy Quill has come to Port Royal by packet, to fetch Kit. She has the exercise book in her hands.`
+            `"I failed her," she says. "I don't mean as a teacher, though I did that too. I mean that I took a red pencil and wrote: *This does not agree with the chart.* As if that was her mistake."`
+            `She gives the book to you. "The two masters are at Tortuga, telling everyone the school is to blame. They ought to see this before anyone else does. I'd like it to go before I lose my nerve."`
+            choice
+                `"I'll see that they read it."`
+                    accept
+                `"This could finish you."`
+                    `"Yes," she says. "It could also finish that chart."`
+                    choice
+                        `"I'll see that they read it."`
+                            accept
+                        `"Keep it. Say nothing."`
+                            defer
+                `"Keep it. Say nothing."`
+                    defer
+    on accept
+        log "Taking Kit's exercise book to the masters of the two grounded ships at Tortuga. Miss Quill had marked the right answer wrong."
+    on visit
+        conversation
+            `The two masters are sharing a table and a grievance. You put the book down between them, open at the page.`
+            `They read it. One of them follows the figures with his finger. "Nine feet," he says. "I draw eleven." He looks at the red writing under it, and then at the other man, and neither of them seems to want to speak first.`
+            `"The thing is," says the second one at last, "my boy's in that class. He told me as well."`
+    on complete
+        log "The masters of both grounded ships have dropped their complaint against the school. One of them has a son there. The boy had told him, too."

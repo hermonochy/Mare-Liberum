@@ -1,0 +1,34 @@
+mission "An Escort Under Oath"
+    category "side"
+    description "Mr Crane has sent out three loaded ships and hired somebody new to take them. Join Tolliver, stop the raiders, and bring the merchantmen safely to Saint Brigid."
+    source "Blackwater Reach"
+    destination "Saint Brigid"
+    reward 720
+    objective kills 2
+    enemy "The Heron" "Corvette"
+    enemy "The Long Bill" "Cutter"
+    battlefield "the waters off Blackwater Reach" 10300 11011
+    support_ship "Good Behaviour" "Brig"
+    to offer
+        has "The Names in the Prize Book: done"
+    on offer
+        conversation
+            `Tolliver is waiting on the quay at Blackwater Reach without his cravat.`
+            `"He's done it again," he says. "Three ships went out on Tuesday, old hulls, insured to the masthead, and he's hired another crew to meet them. There's sixty people aboard those ships who think they're going to Saint Brigid." He puts his hat on. "I haven't got a licence. I've got a *Good Behaviour*, twelve guns. Will you come?"`
+            choice
+                `"Let's go and be polite."`
+                    accept
+                `"This is a matter for the patrol."`
+                    defer
+    on accept
+        log "Mr Crane has hired raiders to take his own insured ships. Tolliver and I are going to stop them, and take the merchantmen to Saint Brigid."
+    on victory
+        conversation
+            `The last of Crane's raiders goes down by the head. Tolliver's crew are already picking men out of the water. You can hear him from here. "Mind the gentleman's arm! Has everybody got a blanket?"`
+    on visit
+        conversation
+            `Three old ships come in to Saint Brigid under tow, with sixty people at the rails. Tolliver goes along the quay with his hat in his hands, asking each of them if they've lost anything.`
+            `One old lady looks at the scar, and the beard, and the powder burns. "Young man," she says, "are you a pirate?"`
+            `"No, ma'am," says Tolliver. It takes him two tries.`
+    on complete
+        log "We saved Mr Crane's three ships from Mr Crane. The passengers came into Saint Brigid under Tolliver's escort. He asked each of them if they'd lost anything."

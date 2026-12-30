@@ -1,0 +1,26 @@
+mission "A Lease in Three Hands"
+    category "side"
+    description "Take the bell back to Mariner's Rest."
+    source "Port Royal"
+    destination "Mariner's Rest"
+    reward 340
+    to offer
+        has "The Empty Stall: done"
+    on offer
+        conversation
+            `It weighs two hundredweight, and there's no way of carrying it that keeps it quiet. The crew have started buying each other rounds.`
+            choice
+                `Take it to Mariner's Rest.`
+                    accept
+                `Muffle it first.`
+                    defer
+    on accept
+        log "Taking the market bell to Mariner's Rest. The pig keeps smiling."
+    on visit
+        conversation
+            `They hang it in the old bell-house after dark. Pargeter's factor lives right across from it, in the best house in the square. He's asleep with his window open.`
+            `"First light, it says," says Pablo. All the small traders are there, forty of them, in their stockings. "It doesn't say how *hard* we can ring it."`
+            `At ten past four in the morning they find out.`
+            `Every dog in Mariner's Rest joins in.`
+    on complete
+        log "The small traders rang the market bell at first light, and each of them now has a free stall until sundown. Pargeter's factor was asleep across the square."

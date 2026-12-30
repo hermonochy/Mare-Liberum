@@ -1,0 +1,30 @@
+mission "No More Names"
+    category "side"
+    description "The judge has given Nan Kestrel a sentence. Take her to Saint's Refuge, to begin it."
+    source "Port Royal"
+    destination "Saint's Refuge"
+    reward 620
+    passengers 1
+    support_ship "Sparrowhawk" "Corvette"
+    to offer
+        has "The Last Name: done"
+        expression since_mission("The Last Name") >= 700
+    on offer
+        conversation
+            `"*Life*," says Nan. "That's what I got. Of service. I'm to go where there's people cast away, and fetch them in. He says that I've already got the ship." There's no list in her hatband. She keeps putting up a hand to where it was. "It's at Saint's Refuge. They've got somebody there called Biscuit. I think that it's a *dog*."`
+            choice
+                `"It's a very good dog. Come on."`
+                    accept
+                `"Take a bit of time first."`
+                    defer
+    on accept
+        log "Taking Nan Kestrel to Saint's Refuge. She's been sentenced to a lifetime of getting people out of the water."
+    on visit
+        conversation
+            `The woman with the list meets you at the landing. She asks what the new hand's good at.`
+            `"Finding people," says Nan. "I don't chat."`
+            `"You'll be next to Mr Pocock," says the woman. "He does nothing *but*."`
+            `You look back, as you pull away. She's on the mole already, with a glass to her eye, looking for somebody. There's a small dog sitting on her foot. She's pretending that she hasn't noticed.`
+    on complete
+        log "Nan Kestrel's at Saint's Refuge. She's still finding people. She's got a dog, though she says that it isn't hers."
+        log "People" "Nan Kestrel" "Was a bounty hunter. Finds people. Doesn't chat."

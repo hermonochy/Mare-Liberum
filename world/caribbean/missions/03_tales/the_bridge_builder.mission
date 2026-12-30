@@ -1,0 +1,28 @@
+mission "The Bridge Builder"
+    category "side"
+    description "An engineer has been asked to build a bridge at San Telmo. Take her there to see what is on the other side."
+    source "Free Sailors' Haven"
+    destination "San Telmo"
+    reward 320
+    passengers 1
+    to show
+        expression time >= 1300 and jobs >= 2
+    on offer
+        conversation
+            `Vasilia Horn doesn't trust boats. She sits in the exact middle of yours, and holds on to the mast.`
+            `"Two villages," she says. "There's a gorge in between. They've written to me every year for ten years, to ask for a bridge. Both of them, separately. They've got the money. And each time I've gone there, they've sent me away again, and told me that they had *changed their minds*."`
+            choice
+                `"Perhaps this time they mean it."`
+                    accept
+                `"Perhaps they like the gorge."`
+                    defer
+    on accept
+        log "Taking an engineer to San Telmo to build a bridge. They've asked her for one every year for ten years, and sent her away every time."
+    on visit
+        conversation
+            `You go up with her. It's a deep gorge, and you can see both of the villages. It's evening. On either side there's somebody sitting out on the edge, with their legs hanging down. They're shouting across. They're telling each other what they'd had for dinner.`
+            `More people come out. There's a joke going over, and you hear the laugh come back a second later. Somebody's playing a fiddle on this side, and on that side they're dancing to it.`
+            `Vasilia listens for a while. She rolls up her plans.`
+            `"If I build it," she says, "they'll be able to go and *visit*. And then they'll never talk to one another again." She draws them a railing instead.`
+    on complete
+        log "They didn't want a bridge at San Telmo, only to keep on asking for one. She's put in a nice strong railing, and a bench on each side."

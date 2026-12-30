@@ -1,0 +1,29 @@
+mission "An Unsatisfactory Reply"
+    category "side"
+    description "Take Mr Pomfret's answer back to Rookery Cove."
+    source "St Anne's Exchange"
+    destination "Rookery Cove"
+    reward 460
+    to offer
+        has "The Ransom Note: done"
+    on offer
+        conversation
+            `You've delivered bad news before. You've never had to deliver news like that.`
+            choice
+                `Go and tell her.`
+                    accept
+                `Give him one more chance.`
+                    defer
+    on accept
+        log "Going back to Rookery Cove to tell Miss Pomfret that her father won't pay."
+    on visit
+        conversation
+            `She's sitting at Scully's desk. She's about twenty-six, with very straight eyebrows, and a pencil through her hair. She listens to all of it.`
+            `"He said *capable*?" says Adelaide Pomfret.`
+            `"Yes, miss."`
+            `She gets up and goes to the window, and stands with her back to you. Nobody breathes. Scully's twisting his hat. "You can stay *here*, miss," he blurts out. "If you want. It'd be free."`
+            `When she turns round, her eyes are quite dry. They're also rather bright. "Mr Scully," she says, "what did you make last year? As a *business*?"`
+            `"Sixty gold," says Scully. "And a parrot."`
+            `"I see," says Miss Pomfret, and takes the pencil out of her hair.`
+    on complete
+        log "Miss Pomfret took it very well. She's asked to see the pirates' accounts. There aren't any. There will be."

@@ -1,0 +1,26 @@
+mission "The Opera House at Golden Promise"
+    category "side"
+    description "Golden Promise has an opera house that has never been used. Hire a company of singers at Port de Lune."
+    source "Golden Promise"
+    destination "Port de Lune"
+    reward 330
+    to show
+        expression mission("An Honest Swindle") == "done" and since_mission("An Honest Swindle") >= 600
+    on offer
+        conversation
+            `"We've got seven taverns, a bakery and an opera house," says Ambrose Tully. "Four hundred seats. Red plush. It was finished on the Monday, and somebody looked in the mine on the Tuesday." He's got a mouthful of pins, and is doing something to a curtain. "The curtain's never gone *up*. We've eight thousand gold of Lord Strake's, and people keep on asking me what we should do with it. I'd like to hear somebody sing in there. Just once. I don't mind who."`
+            choice
+                `"I'll see who's at liberty."`
+                    accept
+                `"I'd mend the roof."`
+                    defer
+    on accept
+        log "Hiring singers at Port de Lune for the opera house at Golden Promise. The curtain has never gone up."
+    on visit
+        conversation
+            `There's a company of singers at Port de Lune. There are seven of them. They've been thrown out of their lodgings, and are sitting on their trunks.`
+            `"What are the acoustics like?" says the soprano.`
+            `"Nobody knows," you tell her. "Nobody's ever made a noise in it."`
+            `They all look at one another. You didn't think that people really clutched at their hearts, but there you are.`
+    on complete
+        log "I've engaged seven singers for Golden Promise. They'll be the first people ever to make a noise in the opera house."

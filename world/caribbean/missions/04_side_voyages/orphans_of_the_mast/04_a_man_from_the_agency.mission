@@ -1,0 +1,32 @@
+mission "A Man from the Agency"
+    category "side"
+    description "The agent who shipped the children wants his property back, and has hired a brig to fetch it. Get back to The Broken Mast before he does."
+    source "Port Azure"
+    destination "The Broken Mast"
+    reward 760
+    objective kills 1
+    enemy "Diligence" "Brig"
+    battlefield "the waters off Port Azure" 10251 6476
+    to offer
+        has "The Raid for the Alphabet: done"
+    on offer
+        conversation
+            `There's a man in the bookshop doorway, with a paper in his hand. "The Broken Mast?" he says. "You're going there? I act for the owners of a certain cargo. Eleven, bound till they're twenty-one. They're *worth* something." He folds the paper up. "They were mislaid. I've got a brig fitting out to go and collect them. I thought perhaps you could tell me about the channel."`
+            choice
+                `"I'd be glad to show you myself."`
+                    accept
+                `"I've never heard of it."`
+                    defer
+    on accept
+        log "The agent who shipped the orphans has a brig called the Diligence, and he's going to The Broken Mast to take them back. I offered to show him the way."
+    on victory
+        conversation
+            `You show him the way. It goes straight down. The agent's sitting on a hencoop, still holding his paper above the water. A longboat pulls past him, with eleven very clean pirates in it. Gorse leans out and takes the paper.`
+            `"*In-den-ture*," he reads slowly. He's moving his lips. "*Prop-er-ty of.*" He reads it right through to the end, all by himself. Then he eats it.`
+    on visit
+        conversation
+            `They're having lessons on the beach when you come in. Gorse is at the back, with his knees up. Bet's teaching.`
+            `"What's it say?" she asks, pointing at the flag. There's something new on it. It's been stitched on under the skull, in red wool, by a lot of different people.`
+            `"*OURS*," says the whole class.`
+    on complete
+        log "The agent's paper has been eaten. The Broken Mast has a new word on its flag."

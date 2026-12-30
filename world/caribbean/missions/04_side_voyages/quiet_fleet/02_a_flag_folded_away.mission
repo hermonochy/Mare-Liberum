@@ -1,0 +1,25 @@
+mission "A Flag Folded Away"
+    category "side"
+    description "Deliver the four black flags of Tolliver's fleet to the magistrate at Port Royal, as proof that he means it."
+    source "Tortuga"
+    destination "Port Royal"
+    reward 340
+    to offer
+        has "The Quiet Fleet: done"
+    on offer
+        conversation
+            `Tolliver takes the news well. He goes for a short walk, and comes back.`
+            `"They want proof. That's fair," he says. He's brought four flags, washed and ironed, with lavender in the folds. "I'd like these to go to the magistrate at Port Royal. Tell him that he can burn them." He smooths the top one. "Not where I can see it."`
+            choice
+                `"I'll take care of them."`
+                    accept
+                `"Keep them a bit longer."`
+                    defer
+    on accept
+        log "Taking four black flags to the magistrate at Port Royal. They've been ironed."
+    on visit
+        conversation
+            `The magistrate has been sent threats, bribes and once an ear, but he has never been sent laundry. He unfolds a corner and looks at the stitching.`
+            `"I'll need to know who they robbed," he says. "All of it, and who's been paid. If they'll give me their prize book, then I'll think about a licence." He sniffs. "Is that lavender?"`
+    on complete
+        log "The Port Royal magistrate will consider a licence for Tolliver's fleet, if they hand over an honest prize book."

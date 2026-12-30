@@ -1,0 +1,50 @@
+mission "A Captain's Own"
+    category "main"
+    description "Take Captain Ward back to Port Royal, where the Nancy finally has her foremast."
+    source "Havana"
+    destination "Port Royal"
+    reward 200
+    to offer
+        has "A Passenger for Havana: done"
+        has "ward_aboard"
+    on offer
+        conversation
+            `Ward comes up on deck an hour after Thrale's carriage has gone. For a man with a fever he looks remarkably well. He watches the hill for a while.`
+            `"The Nancy's done," he says, and shows you a letter from the yard. "New foremast, and a bill that made my eyes water. I'd take it kindly if you'd run me home to Port Royal. Two hundred, and I'll carry my own chest."`
+            choice
+                `"You could have stayed below another week. I was getting used to the quiet."`
+                    goto quiet
+                `"Home it is."`
+                    accept
+                `"Give me a day or two. I've business here."`
+                    defer
+            label quiet
+                `"I'll try to be ill more often," says Ward.`
+                accept
+    on accept
+        log "The Nancy is repaired. Taking Captain Ward home to Port Royal."
+    on depart
+        conversation
+            `You wake in the night to a light moving under the deck. When you go down with a lantern, Ward is in the hold in his shirtsleeves, with the ballast shifted and his ear against the planking. He is knocking on the hull with one knuckle, a hand's breadth at a time.`
+            `"Checking for rot," he says, without turning round.`
+            choice
+                `"Did you find any?"`
+                    `"No." He knocks once more, and listens, and sits back on his heels. He looks disappointed, which is a strange thing to be about a sound hull. "No, she's tight as a drum. Whoever had her before you looked after her." He puts the ballast back himself, every stone.`
+                `"At two in the morning?"`
+                    `"It's when you can hear it best." He knocks once more, listens, and sits back on his heels. He looks, if anything, disappointed. "She's sound, Captain. Go back to bed." He puts the ballast back himself, every stone.`
+                    set caught_ward_searching true
+    on visit
+        conversation
+            `The Nancy is lying off the yard with a clean new spar, looking as respectable as a church. Two of her hands row in for Ward's chest. They call him sir, and then grin at him as if it is an old joke.`
+            `Ward counts out your two hundred. Then he holds on to your hand a moment longer than the shake requires.`
+            `"You'll do," he says. "I didn't expect to say so. If somebody makes you an offer that's too good, Captain, go to Mara Bell before you go to anyone in an office. Will you remember that?"`
+            choice
+                `"That's oddly particular."`
+                    `"I'm an oddly particular man."`
+                `"I'll remember."`
+                    `"Good."`
+            `He goes down into the boat and sits, you notice, facing the shore.`
+    on complete
+        set ward_aboard false
+        set ward_gave_advice true
+        log "Captain Ward has gone back to the Nancy. His parting advice was that if anybody makes me an offer that is too good, I should go to Mara Bell in Tortuga before I go to anyone in an office."

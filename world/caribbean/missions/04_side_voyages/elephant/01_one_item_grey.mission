@@ -1,0 +1,27 @@
+mission "One Item, Grey"
+    category "side"
+    description "Take a present from the Viceroy's agent at San Gabriel del Este to the governor of Santa Isabela. The form says ONE ITEM, GREY."
+    source "San Gabriel del Este"
+    destination "Santa Isabela"
+    reward 460
+    passengers 1
+    to show
+        expression time >= 1300 and jobs >= 3
+    on offer
+        conversation
+            `"It's a gift, for the governor of Santa Isabela," says the agent. He's got the form ready, and he's holding it so that you can't see all of it. "It's one item. It's grey. It's quite good-natured. There's a boy who comes with it." He's edging towards the door. "It's paid for. You just have to sign."`
+            `You sign. Outside, something large breathes out.`
+            choice
+                `Go and look.`
+                    accept
+                `Tear up the form.`
+                    defer
+    on accept
+        log "I've signed for an elephant."
+    on visit
+        conversation
+            `Her name's Begum. She's five, the boy says. That's *young*. She likes sugar, singing and sitting on things. The boy's called Ravi, and he's about eleven, and he's the only person aboard who isn't frightened of her. By the second day that isn't true any more. By the third the bosun's teaching her to work the capstan.`
+            `The governor of Santa Isabela comes down to receive his present. He looks at it. He looks at his garden, which has just been done.`
+            `"No," says the governor.`
+    on complete
+        log "The governor of Santa Isabela won't have the elephant. She'd eaten his hat, but he'd already said no."

@@ -1,0 +1,26 @@
+mission "Reward Offered"
+    category "side"
+    description "A pirate at Red Knife Anchorage has lost his wooden leg at cards. Win it back from a man in Tortuga."
+    source "Red Knife Anchorage"
+    destination "Tortuga"
+    reward 330
+    to show
+        expression time >= 1500 and jobs >= 2
+    on offer
+        conversation
+            `"It was a *good hand*," says the pirate. He's propped up against a wall. "I'd got three queens. I'd have sworn he'd nothing. He's gone to Tortuga with it. It's teak. My mother gave me that." He gives you a purse. "He's called Slim. He always scratches his nose when he's bluffing."`
+            choice
+                `"Three queens, and a nose. All right."`
+                    accept
+                `"I don't gamble."`
+                    defer
+    on accept
+        log "Going to Tortuga to win a wooden leg off a man called Slim. He scratches his nose when he's bluffing."
+    on visit
+        conversation
+            `Slim has the leg on the table, next to his glass. It's very nicely turned. You play for an hour. He raises you. He scratches his nose.`
+            `You put in everything that you've got. He turns over four kings.`
+            `"That's hay fever," says Slim. He rakes it in. Then he looks at your face, and at the leg, and he sighs. He pushes it over the table. "Go on," he says. "I can't get *rid* of it. I've lost it on purpose three times. It keeps on coming back." He lowers his voice. "It *walks about*."`
+            `On the way home, you put it in a locker, and lock it. In the morning it's standing by the door.`
+    on complete
+        log "Got the leg back. It was glad to see him."

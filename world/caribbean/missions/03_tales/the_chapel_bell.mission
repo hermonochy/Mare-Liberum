@@ -1,0 +1,26 @@
+mission "The Chapel Bell"
+    category "side"
+    description "Take a new bell from the founder at Isla Verde to the chapel at Saint Brigid."
+    source "Isla Verde"
+    destination "Saint Brigid"
+    reward 250
+    to show
+        expression time >= 600 and jobs >= 1
+    on offer
+        conversation
+            `"It's a good bell," says the founder. "There's only one thing the matter with it." He hits it with a mallet. It doesn't go *bong*. It makes a noise like somebody laughing. "I've cast it three times. I don't know what it is. They've paid for it, so I've got to send it. Would you say that I'm sorry?"`
+            choice
+                `"I'll break it to them."`
+                    accept
+                `"Melt it down again."`
+                    defer
+    on accept
+        log "Taking a bell to the chapel at Saint Brigid. There's something the matter with it. It laughs."
+    on visit
+        conversation
+            `The priest hears it rung. He's an old man and he's buried a good many people. He asks them to ring it again.`
+            `"I'd ordered a solemn one," he says.`
+            `Outside in the lane, somebody has started to giggle. Somebody else has caught it. The priest's mouth is twitching.`
+            `"We'll use the old one for funerals," he says. "That's for the *rest* of the time. Good heavens, I'd never thought of it. We've only ever had the one."`
+    on complete
+        log "Saint Brigid has two bells now. There's a solemn one, and one that laughs. They use it for weddings, christenings and the end of the sermon."

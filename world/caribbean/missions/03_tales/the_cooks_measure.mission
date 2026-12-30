@@ -1,0 +1,35 @@
+mission "The Cook's Measure"
+    category "side"
+    description "Take a jar of a famous cook's secret ingredient from Tortuga to the governor's kitchen at Havana."
+    source "Tortuga"
+    destination "Havana"
+    reward 270
+    to show
+        expression time >= 900 and jobs >= 1
+    on offer
+        conversation
+            `There's a cook in Tortuga whose fish stew has been known to stop fights. The governor of Havana has offered her forty gold for the secret of it.`
+            `"It's *that*," she says, putting down a jar the size of your thumb. It's sealed with wax. "One pinch. It's got to be a pinch from somebody that doesn't know what it is, or else it won't work."`
+            choice
+                `"I don't want to know."`
+                    accept
+                `"What is it?"`
+                    `"There," she says. "You nearly spoiled it."`
+                    choice
+                        `"I don't want to know."`
+                            accept
+                        `"I couldn't keep that kind of secret."`
+                            defer
+                `"I couldn't keep that kind of secret."`
+                    defer
+    on accept
+        log "Taking a very small jar to the governor's cook at Havana. It's the secret of the best fish stew in the islands, and I'm not to know what it is."
+    on visit
+        conversation
+            `The governor's cook makes the stew three times, with a pinch each time. The governor cries, with his napkin over his face. "That's it," he says. "That's *it*."`
+            `The cook is a careful man, and he's kept a bit back. He takes you into the pantry and tips it out on a plate. He tastes it, and then he tastes it again.`
+            `"It's salt," he says.`
+            `You both think it over.`
+            `"He's been told by his doctors not to have any," says the cook, slowly. "He's not had any for six *years*."`
+    on complete
+        log "The secret of the stew was salt. The governor has been doing without it for six years. The cook and I have agreed not to say."

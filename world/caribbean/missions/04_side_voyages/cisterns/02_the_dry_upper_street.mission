@@ -1,0 +1,24 @@
+mission "The Dry Upper Street"
+    category "side"
+    description "The only plumber who worked on the pipes has retired to Santa Isabela. Ask him about the red flower."
+    source "Nueva Esperanza"
+    destination "Santa Isabela"
+    reward 330
+    to offer
+        has "The Cisterns of Puerto Cielo: done"
+    on offer
+        conversation
+            `"There was a man called Gaspar, who did all the lead work," says the archivist. "He'll be at Santa Isabela now, if he's living. He used to talk to the pipes."`
+            choice
+                `"I'll find him."`
+                    accept
+                `"Not today."`
+                    defer
+    on accept
+        log "Looking for Gaspar, an old plumber, at Santa Isabela."
+    on visit
+        conversation
+            `Gaspar looks at the flower and smiles all over his face.`
+            `"Don Ignacio," he says. "He came to see me at night. He wanted a little branch off the main, as thin as your finger, and I wasn't to tell a soul. He was dying, you know. He said, *It's for Elena, so that she'll think of me.*" He sighs. "I did it for nothing. I was young. It was only supposed to be a *trickle*." He looks at the plan again. "That's thirty years. I suppose that it'll have worn."`
+    on complete
+        log "Gaspar laid a secret pipe for a dying man, thirty years ago, as a present for his wife. It was only meant to be a trickle."

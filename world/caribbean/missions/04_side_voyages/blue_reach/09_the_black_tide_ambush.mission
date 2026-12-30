@@ -1,0 +1,33 @@
+mission "The Black Tide Ambush"
+    category "side"
+    description "Get Doctor Salvatierra and the bell away from San Telmo. Quint's ships are outside."
+    source "San Telmo"
+    destination "Mariner's Rest"
+    reward 900
+    objective kills 2
+    enemy "Proof Spirit" "Corvette"
+    enemy "Angel's Share" "Cutter"
+    battlefield "the waters off San Telmo" 10317 11906
+    passengers 1
+    to offer
+        has "Three Flags at Dusk: done"
+    on offer
+        conversation
+            `"There's a gentleman wants to buy that bell," says the harbourmaster. "He was very polite. He says that he'll wait." Out beyond the mole two ships are standing off and on, with their ports open. They're painted a nice glossy brown, like a bottle.`
+            `"He's not polite," says Doctor Salvatierra. "He's *patient*. He can afford to be. He's got eleven times as long as anybody else."`
+            choice
+                `"Get below, and hold on to it."`
+                    accept
+                `"Let him wait a bit longer."`
+                    defer
+    on accept
+        log "Getting Doctor Salvatierra and the bell to Mariner's Rest. Two of Quint's ships are waiting for us outside San Telmo."
+    on victory
+        conversation
+            `*Angel's Share* is burning with a beautiful clear flame. The smell's superb. One of her people is hanging on to a grating, and you bring him in. He's a boy of nineteen, he tells you. He looks thirty.`
+    on visit
+        conversation
+            `There's a letter waiting for you at Mariner's Rest, on good paper.`
+            `*My dear Captain,* it says. *That was eleven thousand gallons. I am not angry. I would only ask you to think what it is that you're protecting. Nobody owns the place. It is simply time, lying about, going to waste. Come and see me when you are tired. B. Quint.*`
+    on complete
+        log "We sank two of Quint's ships. He wrote to me about it, and was perfectly civil. He says that time over there is just lying about, going to waste."

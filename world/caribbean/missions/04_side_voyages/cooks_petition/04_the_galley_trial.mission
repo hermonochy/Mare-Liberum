@@ -1,0 +1,30 @@
+mission "The Galley Trial"
+    category "side"
+    description "The port captain wants proof that good food costs less. Load fresh stores at Havana and race the victuallers' ship to Tortuga, with Marta in the galley."
+    source "Port Royal"
+    destination "Tortuga"
+    reward 500
+    waypoint "Havana" "Load fresh limes, onions and hard biscuit for the trial"
+    deadline_days 22
+    objective route
+    to offer
+        has "A Measure of Salt Meat: done"
+    on offer
+        conversation
+            `"He'll give us the contract if I can prove it," says Marta. "Two ships, the same crew, the same distance. One eats theirs, and the other one eats mine. Whoever's fit for work at the end has won." She's rolling up her sleeves. "I'll need your galley. And whatever your cook tells you, I didn't make him cry."`
+            choice
+                `"The galley's yours."`
+                    accept
+                `"My cook's a sensitive man."`
+                    defer
+    on accept
+        log "Marta's taking over the galley for a trial against the victuallers' ship. Limes and onions from Havana, and then on to Tortuga inside twenty-two days."
+    on waypoint_1
+        conversation
+            `Marta goes through the market at Havana like a boarding party. She smells everything. She sends back a cheese. Your cook walks behind her with a basket and an expression of dawning love.`
+    on visit
+        conversation
+            `You're lying at Tortuga for two days before the other ship comes in. She's being steered by the captain, since he's the only one who can stand.`
+            `Your own crew have been painting the upper works, for something to do. Several of them have put on weight. They've asked, as a body, whether she could stay.`
+    on complete
+        log "We beat the victuallers' ship to Tortuga by two days. The crew want to keep Marta. So does the cook."

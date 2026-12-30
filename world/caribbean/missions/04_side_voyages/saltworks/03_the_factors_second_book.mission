@@ -1,0 +1,26 @@
+mission "The Factor's Second Book"
+    category "side"
+    description "Go back to Sugarhook and ask Mr Prewett about his second book."
+    source "Port de Lune"
+    destination "Sugarhook"
+    reward 350
+    to offer
+        has "White Pans, Bitter Water: done"
+    on offer
+        conversation
+            `So the priest was right. There are two books. You would like to know what a man writes in the second one when the first is already a lie.`
+            choice
+                `Go and ask him.`
+                    accept
+                `Let it lie for now.`
+                    defer
+    on accept
+        log "Going back to Sugarhook to talk to Prewett."
+    on visit
+        conversation
+            `Mr Prewett sees your face and shuts the office door. Then he takes up a floorboard.`
+            `"I couldn't burn it," he says. "They said to burn it, and I said that I had." The book is wrapped in a shirt. It has every name, every week, and every penny that was ever held back, ruled in red, to the farthing. On the last page he's worked out the interest.`
+            `"I kept thinking that somebody would come and ask me," he says. "I'm not brave, captain. I thought that if I couldn't be brave, then I could at least be *accurate*."`
+    on complete
+        log "Prewett's second book is a record of every penny owed to the salt workers, with interest. He's been hiding it from the owners for two years."
+        log "People" "Mr Prewett" "Salt factor at Sugarhook. Not brave, but accurate."

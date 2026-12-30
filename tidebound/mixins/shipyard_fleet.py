@@ -78,9 +78,6 @@ class ShipyardFleetMixin:
         else:
             escort.cannon_loadout = fitted
             escort.cooldown = 0.0
-        self.ship_surface_cache = {}
-        if hasattr(self, "port_menu_thumbnail_cache"):
-            self.port_menu_thumbnail_cache.clear()
         battery = ", ".join(f"{name} × {count}" for name, count in fitted.items())
         self.add_journal(f"Refitted one pair of {cannon_type} aboard {ship_record['name']} at {self.docked_port} for {cost:,} gold.")
         self.toast_message(f"Fitted a pair of {cannon_type} aboard {ship_record['name']}. Battery: {battery}.", 4.0)
@@ -138,9 +135,6 @@ class ShipyardFleetMixin:
             hull_upgrade = int((getattr(escort, "upgrades", {}) or {}).get("hull", 0)) * ESCORT_HULL_UPGRADE_AMOUNT
             escort.max_hull = max(1, int(round(base_hull * effects["hull"])) + hull_upgrade)
             escort.hull = max(1, min(escort.max_hull, int(round(escort.max_hull * old_ratio))))
-        self.ship_surface_cache = {}
-        if hasattr(self, "port_menu_thumbnail_cache"):
-            self.port_menu_thumbnail_cache.clear()
         self.cannon_battery_timers = {-1: [], 1: []}
         self.cannon_battery_rates = {-1: [], 1: []}
         self.cannon_first_volley_fired = {-1: False, 1: False}
@@ -153,126 +147,7 @@ class ShipyardFleetMixin:
         if not self.docked_port:
             self.toast_message("The shipwright works in port. Come alongside first.", 3.0)
             return
-        if hasattr(self, "open_port_menu"):
-            self.open_port_menu("shipyard")
-            return
-        self.shipyard_open = True
-        self.shipyard_tab = 0
-        self.shipyard_selection = 0
-        self.ship_rename_mode = False
-        self.toast_message(f"The shipwright at {self.docked_port} is ready to do business.", 2.5)
-
-    def shipyard_items(self):
-        items = []
-        if self.shipyard_tab == 0:
-            available = set(self.port_shipyard_stock()) if self.docked_port and hasattr(self, "port_shipyard_stock") else set(SHIP_CLASSES)
-            for ship_name, stats in SHIP_CLASSES.items():
-                if ship_name not in available:
-                    continue
-                cost = max(240, int(stats["cost"] * 0.62))
-                outfit_capacity = float(stats["outfit_capacity"])
-                standard_space = float(stats["standard_outfit_space"])
-                weekly_cost = int(round(float(stats.get("costs", 0.0))))
-                items.append({
-                    "label": f"Buy a {ship_name} escort  —  {cost:,} gold",
-                    "detail": f"{stats['description']} Hull {stats['hull']}, crew {stats['min_crew']:,}–{stats['max_crew']:,}, {stats['guns'] * 2} fitted cannons / {stats['max_cannons']} maximum, top way {int(stats['speed'])} kn. Outfit capacity: {outfit_capacity:.1f}; standard fit uses {standard_space:.1f}, leaving {outfit_capacity - standard_space:.1f} for refits. Weekly ship running cost: {weekly_cost:+,} gold.",
-                    "action": "hire", "key": ship_name, "cost": cost,
-                })
-        elif self.shipyard_tab == 1:
-            stats = SHIP_CLASSES[self.current_ship]
-            for key in stats["outfitting"]:
-                definition = outfit_upgrade(key)
-                if not definition:
-                    continue
-                title = definition["name"]
-                detail = definition["detail"]
-                level = self.upgrades.get(key, 0)
-                space = outfit_upgrade_space(key)
-                remaining = ship_outfit_space_remaining(self.current_ship, self.upgrades, self.ship_customisation, self.cannon_loadout)
-                available_count = ship_outfit_max_additional_upgrade_count(
-                    self.current_ship, self.upgrades, self.ship_customisation, self.cannon_loadout, key
-                )
-                cost = self.upgrade_cost(key)
-                action = "upgrade" if available_count > 0 else "none"
-                label = f"Fit {title}  —  {cost:,} gold" if action == "upgrade" else f"{title}  —  insufficient outfit space"
-                items.append({"label": label, "detail": f"{detail} Installed: {level}; outfit space per fitting: {space:.1f}; {available_count} more fit; {remaining:.1f} total space remains.", "action": action, "key": key})
-        elif self.shipyard_tab == 2:
-            order_info = [
-                ("fight", "Fight (F)", "Hunt nearby pirate ships and attack with your broadsides."),
-                ("hold_fire", "Hold fire (H)", "Keep station in formation, but never fire or pursue enemies."),
-                ("gather", "Gather around flagship (G)", "Regroup in a close protective formation around your ship."),
-                ("follow", "Follow in formation (V)", "Sail in a wider formation and defend the fleet when threatened."),
-            ]
-            for order, label, detail in order_info:
-                active = "  [ACTIVE]" if self.fleet_order == order else ""
-                items.append({
-                    "label": f"Order fleet: {label}{active}",
-                    "detail": detail,
-                    "action": "set_order", "key": order,
-                })
-        elif self.shipyard_tab == 3:
-            for escort_index, escort in self.personal_fleet_entries():
-                levels = dict(getattr(escort, "upgrades", {}) or {})
-                for upgrade_name in ("hull", "cannons", "rigging", "rudder", "cargo"):
-                    levels[upgrade_name] = max(0, int(levels.get(upgrade_name, 0)))
-                escort.upgrades = levels
-                for upgrade_key in SHIP_CLASSES[escort.ship_type]["outfitting"]:
-                    definition = outfit_upgrade(upgrade_key)
-                    if not definition:
-                        continue
-                    title = definition["name"]
-                    detail = definition["detail"]
-                    level = int(levels.get(upgrade_key, 0))
-                    cost = outfit_upgrade_cost(upgrade_key, level)
-                    space = outfit_upgrade_space(upgrade_key)
-                    remaining = ship_outfit_space_remaining(escort.ship_type, levels, escort.customisation, escort.cannon_loadout)
-                    available_count = ship_outfit_max_additional_upgrade_count(
-                        escort.ship_type, levels, escort.customisation, escort.cannon_loadout, upgrade_key
-                    )
-                    action = "upgrade_escort" if available_count > 0 else "none"
-                    label = (f"{escort.name}: fit {title} — {cost:,} gold" if action == "upgrade_escort"
-                             else f"{escort.name}: {title} — insufficient outfit space")
-                    items.append({"label": label, "detail": f"{detail} Installed: {level}; space per fitting: {space:.1f}; {available_count} more fit; {remaining:.1f} total space remains.",
-                                  "action": action, "key": f"{escort_index}:{upgrade_key}", "cost": cost})
-            if not self.personal_fleet_entries():
-                items.append({"label": "No personal escorts in your fleet", "detail": "Hire ships on the Fleet page before fitting them. Allied mission vessels cannot be refitted.", "action": "none", "key": ""})
-        elif self.shipyard_tab == 4:
-            flagship_missing = max(0, self.player_max_hull - self.player_hull)
-            flagship_cost = flagship_missing * 2
-            items.append({
-                "label": f"Repair flagship  —  {flagship_cost} gold",
-                "detail": f"Restore your flagship to full hull. Current condition: {self.player_hull:.0f}/{self.player_max_hull:.0f}.",
-                "action": "repair_flagship", "key": "",
-            })
-            fleet_missing = sum(max(0, escort.max_hull - escort.hull) for _, escort in self.personal_fleet_entries())
-            fleet_cost = fleet_missing * 2
-            items.append({
-                "label": f"Repair all escorts  —  {fleet_cost} gold",
-                "detail": f"Restore all surviving fleet ships. Combined missing hull: {fleet_missing:.0f}.",
-                "action": "repair_fleet", "key": "",
-            })
-        else:
-            items.append({
-                "label": f"Rename flagship: {self.player_ship_name}",
-                "detail": "Give your vessel a name worthy of the legend. Select this and type a new name.",
-                "action": "rename", "key": "",
-            })
-            livery_name = SHIP_LIVERIES[self.player_livery][0]
-            items.append({
-                "label": f"Change paint and sails: {livery_name}",
-                "detail": "Cycle through five hull, trim, and sail colour schemes.",
-                "action": "livery", "key": "",
-            })
-        return items
-
-    def upgrade_cost(self, key):
-        return outfit_upgrade_cost(key, self.upgrades.get(key, 0))
-
-    def execute_shipyard_selection(self):
-        items = self.shipyard_items()
-        if not items:
-            return
-        self.execute_shipyard_item(items[self.shipyard_selection % len(items)])
+        self.open_port_menu("shipyard")
 
     def execute_shipyard_item(self, item):
         action = item["action"]
@@ -293,7 +168,7 @@ class ShipyardFleetMixin:
                 self.toast_message("This harbour has no outfitter.", 3.2)
                 return
         if action == "upgrade":
-            cost = self.upgrade_cost(key)
+            cost = outfit_upgrade_cost(key, int(self.upgrades.get(key, 0)))
             space = outfit_upgrade_space(key)
             remaining = ship_outfit_space_remaining(self.current_ship, self.upgrades, self.ship_customisation, self.cannon_loadout)
             available_count = ship_outfit_max_additional_upgrade_count(
@@ -434,7 +309,6 @@ class ShipyardFleetMixin:
         elif action == "livery":
             self.player_livery = (self.player_livery + 1) % len(SHIP_LIVERIES)
             self.toast_message(f"New livery: {SHIP_LIVERIES[self.player_livery][0]}.", 2.5)
-        self.shipyard_selection = min(self.shipyard_selection, max(0, len(self.shipyard_items()) - 1))
 
     def set_fleet_order(self, order):
         order_names = {
@@ -591,7 +465,7 @@ class ShipyardFleetMixin:
             self.fire_fleet_broadside(escort, target)
 
     def update_fleet(self, dt):
-        if self.docked_port or self.conversation or self.shipyard_open:
+        if self.docked_port or self.conversation:
             return
         nearby_pirates = [pirate for pirate in self.pirates if not pirate.dead and pirate.hull > 0 and not self.ship_is_disabled(pirate) and not pirate.sinking and not pirate.retreating]
         active_entries = self.active_fleet_entries()
@@ -833,65 +707,3 @@ class ShipyardFleetMixin:
         reload_base = SHIP_CLASSES[escort.ship_type]["reload"]
         reload_factor = sum(profile["reload"] for profile in fired_profiles) / len(fired_profiles)
         escort.cooldown = reload_base * reload_factor * ship_reload_quality(quality) * max(0.72, 1.0 - escort_upgrades.get("cannons", 0) * ESCORT_CANNON_RELOAD_PER_LEVEL) / max(0.20, crew_fire_efficiency) * self.rng.uniform(0.92, 1.10) + 0.18
-
-    def draw_shipyard(self):
-        width, height = self.screen.get_size()
-        overlay = pygame.Surface((width, height), pygame.SRCALPHA)
-        overlay.fill((9, 15, 16, 205))
-        self.screen.blit(overlay, (0, 0))
-        box_width = min(1120, width - 42)
-        box_height = min(700, height - 36)
-        box = pygame.Rect(width // 2 - box_width // 2, height // 2 - box_height // 2, box_width, box_height)
-        pygame.draw.rect(self.screen, (35, 22, 16), box.inflate(12, 12), border_radius=9)
-        pygame.draw.rect(self.screen, (222, 203, 159), box, border_radius=7)
-        pygame.draw.rect(self.screen, (142, 98, 60), box, 3, border_radius=7)
-        previous_clip = self.screen.get_clip()
-        self.screen.set_clip(box.inflate(-8, -8))
-        title = fit_text_surface(self.big_font, "THE SHIPWRIGHT'S YARD", (77, 43, 25), box.width - 50, 42)
-        self.screen.blit(title, title.get_rect(midtop=(box.centerx, box.y + 13)))
-        sub = fit_text_surface(self.small_font, f"{self.docked_port}  |  Pieces of eight: {format_gold(self.gold)} g  |  Flagship: {self.player_ship_name}", (87, 60, 38), box.width - 54, 25)
-        self.screen.blit(sub, sub.get_rect(midtop=(box.centerx, box.y + 67)))
-        tab_y = box.y + 111
-        tab_width = (box.width - 42) // len(self.shipyard_tabs)
-        for index, tab in enumerate(self.shipyard_tabs):
-            tab_rect = pygame.Rect(box.x + 21 + index * tab_width, tab_y, tab_width - 5, 44)
-            selected = index == self.shipyard_tab
-            pygame.draw.rect(self.screen, (130, 78, 43) if selected else (193, 171, 130), tab_rect, border_radius=4)
-            color = (255, 231, 184) if selected else (75, 51, 34)
-            label = fit_text_surface(self.small_font, tab, color, tab_rect.width - 12, tab_rect.height - 8)
-            self.screen.blit(label, label.get_rect(center=tab_rect.center))
-        items = self.shipyard_items()
-        start_y = tab_y + 56
-        available_rows_height = max(1, box.bottom - start_y - 54)
-        visible_rows = max(3, min(5, available_rows_height // 72))
-        row_height = min(88, available_rows_height // visible_rows)
-        if self.ship_rename_mode:
-            prompt = fit_text_surface(self.title_font, "Name your flagship", (77, 43, 25), box.width - 84, 38)
-            self.screen.blit(prompt, (box.x + 42, start_y + 18))
-            input_box = pygame.Rect(box.x + 40, start_y + 82, box.width - 80, 58)
-            pygame.draw.rect(self.screen, (246, 235, 210), input_box, border_radius=5)
-            pygame.draw.rect(self.screen, (142, 98, 60), input_box, 2, border_radius=5)
-            text = fit_text_surface(self.font, self.ship_name_input + "▏", (54, 43, 30), input_box.width - 30, input_box.height - 14)
-            self.screen.blit(text, (input_box.x + 15, input_box.y + (input_box.height - text.get_height()) // 2))
-            hint = fit_text_surface(self.small_font, "Type a name, then press Enter. Esc cancels.", (87, 60, 38), box.width - 84, 25)
-            self.screen.blit(hint, (input_box.x, input_box.bottom + 16))
-        elif not items:
-            message = fit_text_surface(self.font, "Nothing needs doing on this page, captain.", (77, 54, 36), box.width - 84, 32)
-            self.screen.blit(message, (box.x + 42, start_y + 30))
-        else:
-            visible_start = max(0, min(self.shipyard_selection - visible_rows + 1, len(items) - visible_rows))
-            for visible_index, item in enumerate(items[visible_start:visible_start + visible_rows]):
-                index = visible_start + visible_index
-                row = pygame.Rect(box.x + 24, start_y + visible_index * row_height, box.width - 48, row_height - 7)
-                selected = index == self.shipyard_selection
-                pygame.draw.rect(self.screen, (196, 173, 132) if selected else (211, 195, 161), row, border_radius=5)
-                if selected:
-                    pygame.draw.rect(self.screen, (117, 69, 38), row, 3, border_radius=5)
-                label = fit_text_surface(self.font, item["label"], (73, 43, 27), row.width - 30, 25)
-                self.screen.blit(label, (row.x + 15, row.y + 6))
-                for line_index, line in enumerate(wrap_text(self.small_font, item["detail"], row.width - 30)[:2]):
-                    fitted_line = fit_text_surface(self.small_font, line, (94, 68, 43), row.width - 30, 17)
-                    self.screen.blit(fitted_line, (row.x + 15, row.y + min(34, row.height - 39) + line_index * 18))
-        footer = fit_text_surface(self.small_font, "Up / Down: choose   Enter: confirm   Left / Right: pages   B / Esc: leave the yard", (91, 62, 40), box.width - 48, 22)
-        self.screen.blit(footer, footer.get_rect(midbottom=(box.centerx, box.bottom - 12)))
-        self.screen.set_clip(previous_clip)

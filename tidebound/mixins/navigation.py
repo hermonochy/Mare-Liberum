@@ -638,12 +638,8 @@ class NavigationMixin:
         min_y = int((y - radius) // cell_size)
         max_y = int((y + radius) // cell_size)
 
-        def entries():
-            for cell_x in range(min_x, max_x + 1):
-                for cell_y in range(min_y, max_y + 1):
-                    yield from cells.get((cell_x, cell_y), ())
-
-        return entries()
+        occupied = sorted(cell for cell in cells if min_x <= cell[0] <= max_x and min_y <= cell[1] <= max_y)
+        return (entry for cell in occupied for entry in cells[cell])
 
     def nearby_npc_projectile_targets(self, start_x, start_y, end_x, end_y, padding=128.0,
                                       include_pirates=True, include_traffic=True):

@@ -1,0 +1,32 @@
+mission "A Crate of Healthy Roots"
+    category "side"
+    description "Take two hundred Penitente cuttings to be passed at Nueva Esperanza, and then to the hill growers of Puerto Cielo."
+    source "Santa Isabela"
+    destination "Puerto Cielo"
+    reward 500
+    waypoint "Nueva Esperanza" "Have the botanist pass the young trees as clean"
+    objective route
+    to offer
+        has "The Nursery at Santa Isabela: done"
+    on offer
+        conversation
+            `Catalina and the nurseryman are working at the same bench. They don't talk. He cuts, and she binds. There are two hundred little bitter orange trees along the wall in wet sand.`
+            `"You put the sweet on top of the bitter," says Catalina. "Then it'll grow. That's all that grafting is." She ties a knot, and bites the string. "The blight's gone over to Puerto Cielo. These have to go today. He says he'll pay for the passage."`
+            `"I'll be paying for a long time," says the nurseryman.`
+            `"Yes," says Catalina, but she passes him the string.`
+            choice
+                `"Two hundred trees. Mind the paintwork."`
+                    accept
+                `"Let them root a little longer."`
+                    defer
+    on accept
+        log "Taking two hundred bitter orange cuttings to Puerto Cielo, by way of the botanist at Nueva Esperanza. The deck looks like a garden."
+    on waypoint_1
+        conversation
+            `The botanist checks every root. It takes him all day. At the end he picks one of the blue fruit, and looks at it, and nobody can stop him in time.`
+            `"Ah," he says presently, with tears running down his face. "Yes. That's the one."`
+    on visit
+        conversation
+            `The growers of Puerto Cielo are waiting on the quay with handcarts, all the way up the hill. They've brought names with them. It seems that everyone there does it, too.`
+    on complete
+        log "Two hundred bitter orange cuttings have gone to the hill farms of Puerto Cielo. They'll have sweet ones grafted on top of them."

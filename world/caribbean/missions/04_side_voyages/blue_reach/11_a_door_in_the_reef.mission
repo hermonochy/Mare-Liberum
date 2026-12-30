@@ -1,0 +1,31 @@
+mission "A Door in the Reef"
+    category "side"
+    description "Take Doctor Salvatierra and Tomás Vale west from Last Light, along the Saint Oria's course, and ring the bell."
+    source "Last Light"
+    destination "Mermaid's Rest"
+    reward 900
+    illustration "storm"
+    passengers 2
+    to offer
+        has "The Chartless Light: done"
+    on offer
+        conversation
+            `Tomás Vale has come. He's got his best coat on, and he's brought a present. He won't tell you what's in it.`
+            `"I'm sixty-one," he says. "I was ill for a week, and I missed the boat. I've got a chance to catch it." He goes and stands by the wheel, where a pilot stands.`
+            `Doctor Salvatierra has a clock round her neck, and is holding the bell with both hands. "We go in on the top of the tide," she says. "We come out on the next one. It'll be twelve hours. It'll be five and a half days. Oh, I've been *longing* to say that."`
+            choice
+                `"West, Mr Vale."`
+                    accept
+                `"One more night ashore."`
+                    defer
+    on accept
+        log "Sailing west from Last Light on the Saint Oria's course, to ring the bell at the top of the tide."
+    on visit
+        conversation
+            `She rings it. The sea goes flat, and blue, and the ship slides *down*, though nothing has moved. And then there's a sky.`
+            `It's violet, and there are too many stars in it. There's a warm wind, that smells of rain and something like cinnamon. There's an island ahead, all terraces, with a town on it the colour of shells, and a tower with a blue light. There are hundreds of people on the quay, and among them there are others, tall, and thin, and as grey as herons, with a slow light coming and going in their throats.`
+            `Nobody makes a sound. You take her in. Tomás goes to the rail and holds on to it.`
+            `A little girl on the quay is staring at him. Then she turns round to an old man behind her.`
+            `"I *told* you that he was real," she says.`
+    on complete
+        log "We rang the bell to the west of Last Light, and went through. There's another sea on the far side, and a town called Oria. They all know a song about Tomás Vale. They sang it to him."

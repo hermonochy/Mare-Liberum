@@ -1,0 +1,27 @@
+mission "The Barrel Beneath the Galley"
+    category "side"
+    description "Take a barrel of the victuallers' beef to Havana, where a retired cooper can read the marks."
+    source "Port de Lune"
+    destination "Havana"
+    reward 330
+    to offer
+        has "The Cooks' Petition: done"
+    on offer
+        conversation
+            `The chief victualler lets you have a barrel, to prove his point. It has the date burned into it, this year, quite fresh. It has been burned in rather deep.`
+            `There's an old cooper at Havana who made barrels for the last three wars.`
+            choice
+                `Take him the barrel.`
+                    accept
+                `Leave it. Upwind.`
+                    defer
+    on accept
+        log "Taking a barrel of beef to a cooper at Havana. The date on it looks very new."
+    on visit
+        conversation
+            `The cooper planes off a shaving, just where the date is. There's another date underneath. He planes off that one.`
+            `"They've got clever with an iron, haven't they?" he says. He gets down to the wood, and wipes it with his thumb, and holds up the lamp. The first mark is quite clear.`
+            `*1694*.`
+            `"I made this," says the cooper. "I was *courting*."`
+    on complete
+        log "The barrel of beef has been re-dated four times. It's twenty-one years old. The cooper who made it was courting."

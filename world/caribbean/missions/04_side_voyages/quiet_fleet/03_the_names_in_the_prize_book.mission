@@ -1,0 +1,26 @@
+mission "The Names in the Prize Book"
+    category "side"
+    description "Tolliver's old quartermaster keeps the fleet's prize book at Blackwater Reach. Go and ask her for it."
+    source "Port Royal"
+    destination "Blackwater Reach"
+    reward 350
+    to offer
+        has "A Flag Folded Away: done"
+    on offer
+        conversation
+            `"The book? Hetty's got it," says Tolliver, who has followed you to Port Royal and is trying to look like a man admiring the custom house. "She was quartermaster to all four ships. She's at Blackwater Reach now. She sells eggs." He lowers his voice. "Don't mention the *Providence*. She feels that we undercharged."`
+            choice
+                `"Eggs. Very well."`
+                    accept
+                `"I'm not robbing an egg-seller."`
+                    defer
+    on accept
+        log "Going to Blackwater Reach for the prize book of Tolliver's fleet. The old quartermaster sells eggs now."
+    on visit
+        conversation
+            `Hetty hands you the book over a tray of eggs. "It's all there. Ship, cargo, date, and what we've given back. I've also put in who told us where to find them."`
+            `She turns to a page for you. Beside nine different ships, over three years, there's the same small drawing of a bird with long legs.`
+            `"We never knew his name," she says. "He'd send us a note with the route on it. The ships were always his, and they were always insured. I used to think, now there's a careful man."`
+            `The bird is a crane.`
+    on complete
+        log "Somebody used to tell Tolliver's fleet where to find well-insured ships. He signed with a drawing of a crane. A Mr Crane at Tortuga was asking me how many guns they have."

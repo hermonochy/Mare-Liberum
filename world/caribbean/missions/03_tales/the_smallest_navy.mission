@@ -1,0 +1,39 @@
+mission "The Pelican Fleet"
+    category "side"
+    description "Freehaven wishes to conclude a treaty with a foreign power. Carry its ambassador, aged nine, to Gannet's Reach."
+    source "Freehaven"
+    destination "Gannet's Reach"
+    reward 210
+    to show
+        expression (mission('Carry Them Home') == 'done')
+    on offer
+        conversation
+            `The children who were born at Freehaven have been thinking. If Hollow Harbour can stop being abandoned just because somebody lives there, then they would like to know how you start a country.`
+            `"You need a flag," says a girl named Pip, who's nine. She has one. It has got an octopus on it. "And a navy." There's a rowing boat. "And somebody has to sign a treaty with you. Mr Penhallow told us. If another country signs a treaty with you, then you're *real*."`
+            choice
+                `"Who were you thinking of?"`
+                    goto who
+                `"Does your mother know about this?"`
+                    goto mother
+            label mother
+                `"She's the Minister for War," says Pip.`
+                goto who
+            label who
+                `"Gannet's Reach," says Pip. "They haven't got anyone to be friends with either. We looked on the map."`
+                choice
+                    `"I'd be honoured, Your Excellency."`
+                        accept
+                    `"I'm engaged on other diplomacy just now."`
+                        defer
+    on accept
+        log "Taking the ambassador from the Republic of the Octopus to Gannet's Reach. She's nine. She has drafted a treaty. It's better than most that I've seen."
+    on visit
+        conversation
+            `The people of Gannet's Reach are hardy, suspicious, and not used to visitors. They come down to the landing with boathooks. Then they see the flag.`
+            `Pip unrolls the treaty and reads it out. Her voice only wobbles once. "*One. If you are sunk, we will come. Two. If we are sunk, you will come. Three. Nobody has to eat anything they don't like at the other one's house.*"`
+            `Nobody says anything. An old fisherman with a face like a cliff takes off his cap. "Nobody's ever said they'd come," he says. "In all the time I've been here."`
+            choice
+                `Offer him your pen.`
+                    `He can't write. He draws a gannet. It's a good one.`
+    on complete
+        log "The Treaty of Gannet's Reach has been signed with an octopus and a gannet. It's one page long, and I would trust it with my life."

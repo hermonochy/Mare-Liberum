@@ -3,7 +3,6 @@ from ..common import *
 
 class ShipwreckMixin:
     # Wreck locations use the chart's design coordinate grid and are scaled at creation.
-    # Every site is checked against land, reefs, ports and other wrecks.
 
     def create_shipwreck_sites(self):
         sites = []
@@ -13,11 +12,8 @@ class ShipwreckMixin:
             wx, wy = x * WORLD_SCALE, y * WORLD_SCALE
             if any(point_in_polygon((wx, wy), polygon) for polygon in self.land):
                 raise ValueError(f"Shipwreck {name} was placed on land.")
-            nearest_coast = min(nearest_polygon_edge(wx, wy, polygon)[1] for polygon in self.land)
-            #if not (350.0 * WORLD_SCALE <= nearest_coast <= 200.0 * WORLD_SCALE):
-            #    raise ValueError(f"Shipwreck {name} is not at a sensible distance from the coast.")
             if any(point_in_polygon((wx, wy), site.polygon)
-                   or nearest_polygon_edge(wx, wy, site.polygon)[1] < 250.0 * WORLD_SCALE
+                   or is_near_polygon_edge(wx, wy, site.polygon, 250.0 * WORLD_SCALE)
                    for site in self.treasure_sites):
                 raise ValueError(f"Shipwreck {name} is too close to a treasure cay.")
             if not self.reef_clear_at(wx, wy, 250.0 * WORLD_SCALE):
@@ -52,7 +48,7 @@ class ShipwreckMixin:
             if distance <= 1850.0:
                 site.discovered = True
                 self.add_journal(f"The crew spotted {site.name}, {site.age_description[0].lower() + site.age_description[1:]}.")
-                self.toast_message(f"WRECK SIGHTED: {site.name}. Close carefully and press R to investigate.", 5.0)
+                self.toast_message(f"There is a wreck here: {site.name}. Lie alongside and press R to look her over.", 5.0)
 
     def interact_shipwreck(self):
         if self.docked_port or self.conversation or self.journal_open or self.treasure_chart_open:
@@ -112,7 +108,7 @@ class ShipwreckMixin:
         incident = self.rng.choice(incidents)
         nodes = [
             TextNode(
-                f"DISASTER BELOW. {site.hazard_description} {incident} "
+                f"{site.hazard_description} {incident} "
                 "Your people are shouting through the water. There is time for one more decision, not a second attempt."
             ),
             ChoiceNode([
@@ -144,7 +140,7 @@ class ShipwreckMixin:
         risk = max(1, min(3, int(site.risk_level)))
         if command == "wreck_abandon":
             self.add_journal(f"The crew cut the lines at {site.name} and surfaced safely. The deep cargo was abandoned.")
-            self.toast_message(f"SALVAGE ABANDONED: The crew escaped {site.name}; no deep cargo recovered.", 4.5)
+            self.toast_message(f"Everyone is out of {site.name}. The deep cargo stays where it is.", 4.5)
             return
         if command == "wreck_haul":
             success_chance = {1: 0.78, 2: 0.65, 3: 0.52}[risk]
@@ -157,7 +153,7 @@ class ShipwreckMixin:
                 self.update_ship_disabled_state(self)
                 self.player_hit_flash = max(getattr(self, "player_hit_flash", 0.0), 0.22)
                 self.add_journal(f"The hauling line parted at {site.name}. The coffer was lost, and the flagship was scraped against the wreck for {int(round(damage))} hull damage. The crew got clear without the deep cargo.")
-                self.toast_message(f"THE LINE PARTED: No deep cargo recovered; hull -{int(round(damage))}.", 4.5)
+                self.toast_message(f"The line parted. Nothing came up, and the hull took {int(round(damage))}.", 4.5)
                 if self.player_hull <= 0:
                     self.player_sunk()
             return
@@ -395,7 +391,7 @@ class ShipwreckMixin:
             self.award_wreck_deep_salvage(site, gold_fraction, rare_fraction)
         else:
             self.add_journal(f"At {site.name}, {description}")
-            self.toast_message(f"DIVE ABORTED: You escaped {site.name} without the deep cargo.", 4.5)
+            self.toast_message(f"You came up out of {site.name} with nothing but breath.", 4.5)
 
     def damage_player_from_wreck(self, site, damage, description):
         self.player_hull = max(0.0, self.player_hull - damage)
@@ -403,13 +399,13 @@ class ShipwreckMixin:
         self.update_ship_disabled_state(self)
         self.player_hit_flash = max(getattr(self, "player_hit_flash", 0.0), 0.35)
         self.add_journal(f"At {site.name}, {description} Hull damage: {int(round(damage))}.")
-        self.toast_message(f"WRECK ESCAPE: No deep cargo recovered; hull -{int(round(damage))}.", 5.0)
+        self.toast_message(f"You got out. The cargo did not, and the hull took {int(round(damage))}.", 5.0)
         if self.player_hull <= 0.0:
             self.player_sunk()
 
     def kill_player_in_wreck(self, site, description):
         self.add_journal(f"At {site.name}, {description}")
-        self.toast_message("THE WRECK TAKES YOU: Your crew cannot reach you in time.", 6.0)
+        self.toast_message("Your crew cannot reach you in time.", 6.0)
         self.player_sunk()
 
     def award_wreck_deep_salvage(self, site, gold_fraction=1.0, rare_fraction=1.0):
@@ -421,5 +417,5 @@ class ShipwreckMixin:
         if self.rng.random() < rare_chance and site.rare_discovery not in self.unique_items:
             site.rare_found = True
             self.unique_items.append(site.rare_discovery)
-            self.add_journal(f"RARE DISCOVERY: Recovered {site.rare_discovery} from {site.name}.")
-            self.toast_message(f"RARE DISCOVERY! {site.rare_discovery}", 5.5)
+            self.add_journal(f"Found something out of the common way in {site.name}: {site.rare_discovery}.")
+            self.toast_message(f"Something out of the common way: {site.rare_discovery}.", 5.5)

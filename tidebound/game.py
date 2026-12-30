@@ -1,19 +1,79 @@
+import gc
 import threading
 
 from .common import *
 from .audio import AudioEngine
 from .harbour_geometry import harbour_layout, position_port_anchor
 from .settlements import build_port_settlements
+from .graphics import Interface, TextureLibrary
 from .island_features import build_island_features
 from .mixins import (
-    BoardingMixin, AutopilotMixin, NavigationMixin, TreasureMixin, MissionMixin, MissionEventsMixin, DayJobsMixin, ShipyardFleetMixin, ControlsMixin,
-    VesselsMixin, CameraMixin, RenderingMixin, TrafficRoutesMixin, TrafficMixin, SaveLoadMixin, DiplomacyMixin, ReefsMixin, ShipwreckMixin, TradeMixin, PortMenuMixin, WeatherMixin,
+    AtlasMixin,
+    AutopilotMixin,
+    BoardingMixin,
+    CameraMixin,
+    ChartsMixin,
+    ControlsMixin,
+    DayJobsMixin,
+    DialogueRenderingMixin,
+    DiplomacyMixin,
+    HudMixin,
+    LedgersMixin,
+    LogbookMixin,
+    MenusMixin,
+    MissionEventsMixin,
+    MissionMixin,
+    NavigationMixin,
+    PortMenuMixin,
+    PortMenuRenderingMixin,
+    ReefsMixin,
+    RenderingMixin,
+    SaveLoadMixin,
+    ShipwreckMixin,
+    ShipyardFleetMixin,
+    TradeMixin,
+    TrafficMixin,
+    TrafficRoutesMixin,
+    TreasureMixin,
+    VesselRenderingMixin,
+    VesselsMixin,
+    WeatherMixin,
+    WorldRenderingMixin,
 )
 
 
 class Game(
-    BoardingMixin, AutopilotMixin, NavigationMixin, TreasureMixin, MissionMixin, MissionEventsMixin, DayJobsMixin, ShipyardFleetMixin, ControlsMixin,
-    VesselsMixin, CameraMixin, RenderingMixin, TrafficRoutesMixin, TrafficMixin, SaveLoadMixin, DiplomacyMixin, ReefsMixin, ShipwreckMixin, TradeMixin, PortMenuMixin, WeatherMixin,
+    AtlasMixin,
+    AutopilotMixin,
+    BoardingMixin,
+    CameraMixin,
+    ChartsMixin,
+    ControlsMixin,
+    DayJobsMixin,
+    DialogueRenderingMixin,
+    DiplomacyMixin,
+    HudMixin,
+    LedgersMixin,
+    LogbookMixin,
+    MenusMixin,
+    MissionEventsMixin,
+    MissionMixin,
+    NavigationMixin,
+    PortMenuMixin,
+    PortMenuRenderingMixin,
+    ReefsMixin,
+    RenderingMixin,
+    SaveLoadMixin,
+    ShipwreckMixin,
+    ShipyardFleetMixin,
+    TradeMixin,
+    TrafficMixin,
+    TrafficRoutesMixin,
+    TreasureMixin,
+    VesselRenderingMixin,
+    VesselsMixin,
+    WeatherMixin,
+    WorldRenderingMixin,
 ):
     @property
     def gold(self):
@@ -26,56 +86,20 @@ class Game(
         except (TypeError, ValueError, OverflowError):
             self._gold = 0
 
-    def _draw_loading_screen(self):
+    def draw_loading_screen(self):
+        """Shown while a world is being prepared on another thread."""
+        self.draw_title_art(40)
         width, height = self.screen.get_size()
-        size = (width, height)
-        if getattr(self, "_loading_background_source", None) is not None:
-            if getattr(self, "_loading_background_size", None) != size:
-                self._loading_background_scaled = pygame.transform.smoothscale(self._loading_background_source, size)
-                self._loading_background_size = size
-            self.screen.blit(self._loading_background_scaled, (0, 0))
-            if getattr(self, "_loading_overlay_size", None) != size:
-                self._loading_overlay = pygame.Surface(size, pygame.SRCALPHA)
-                self._loading_overlay.fill((5, 20, 27, 112))
-                self._loading_overlay_size = size
-            self.screen.blit(self._loading_overlay, (0, 0))
-        else:
-            self.screen.fill(SEA_COLOUR)
-        panel_width = min(760, max(300, width - 44))
-        panel_height = min(286, max(220, height - 44))
-        panel = pygame.Rect((width - panel_width) // 2, (height - panel_height) // 2,
-                            panel_width, panel_height)
-        frame = panel.inflate(16, 16)
-        pygame.draw.rect(self.screen, (25, 20, 16), frame, border_radius=10)
-        pygame.draw.rect(self.screen, (76, 49, 29), frame, 3, border_radius=10)
-        pygame.draw.rect(self.screen, (224, 207, 163), panel, border_radius=7)
-        pygame.draw.rect(self.screen, (145, 104, 66), panel, 3, border_radius=7)
-        inset = panel.inflate(-12, -12)
-        pygame.draw.rect(self.screen, (239, 224, 188), inset, 1, border_radius=5)
-        heading = fit_text_surface(self.big_font, "MARE LIBERUM", (75, 43, 27), panel.width - 50, 60)
-        self.screen.blit(heading, heading.get_rect(center=(panel.centerx, panel.y + 62)))
-        motto = fit_text_surface(self.small_font, f"A CAPTAIN'S CHRONICLE OF {getattr(self, 'world_name', '') or ACTIVE_WORLD_NAME}".upper(),
-                                 (111, 77, 47), panel.width - 70, 25)
-        self.screen.blit(motto, motto.get_rect(center=(panel.centerx, panel.y + 99)))
-        pygame.draw.line(self.screen, (154, 116, 74), (panel.x + 34, panel.y + 124),
-                         (panel.right - 34, panel.y + 124), 2)
-        status_text = getattr(self, "_startup_status", "Preparing your voyage...")
-        status = fit_text_surface(self.small_font, status_text, (72, 53, 36), panel.width - 70, 30)
-        self.screen.blit(status, status.get_rect(center=(panel.centerx, panel.y + 157)))
-        bar_width = min(480, panel.width - 86)
-        bar_rect = pygame.Rect(panel.centerx - bar_width // 2, panel.y + 197, bar_width, 12)
-        pygame.draw.rect(self.screen, (190, 171, 134), bar_rect, border_radius=6)
-        pygame.draw.rect(self.screen, (139, 102, 66), bar_rect, 1, border_radius=6)
-        segment_width = max(48, bar_width // 4)
-        travel = bar_width + segment_width
-        offset = (pygame.time.get_ticks() // 9) % travel - segment_width
-        segment = pygame.Rect(bar_rect.x + offset, bar_rect.y + 2,
-                              segment_width, bar_rect.height - 4).clip(bar_rect)
-        if segment.width > 0:
-            pygame.draw.rect(self.screen, (116, 75, 43), segment, border_radius=4)
-        footer = fit_text_surface(self.tiny_font, "THE CHARTS ARE BEING LAID AND THE FLEET MUSTERED",
-                                  (117, 88, 57), panel.width - 70, 20)
-        self.screen.blit(footer, footer.get_rect(center=(panel.centerx, panel.bottom - 27)))
+        panel = pygame.Rect(0, 0, min(620, width - 44), 214)
+        panel.center = (width // 2, round(height * 0.62))
+        self.ui.draw_parchment(self.screen, panel)
+        self.ui.draw_line(self.screen, self.world_name or ACTIVE_WORLD_NAME, self.title_font, self.ui.RUBRIC, (panel.centerx, panel.y + 28), panel.width - 80, "midtop")
+        self.ui.draw_rule(self.screen, panel.x + 60, panel.right - 60, panel.y + 92)
+        self.ui.draw_line(self.screen, self._startup_status, self.dialogue_italic_font, self.ui.INK, (panel.centerx, panel.y + 104), panel.width - 80, "midtop")
+        track = pygame.Rect(panel.x + 90, panel.y + 158, panel.width - 180, 14)
+        self.ui.draw_gauge(self.screen, track, 0.0, self.ui.GOLD)
+        swing = 0.5 - 0.5 * math.cos(pygame.time.get_ticks() / 900.0)
+        self.ui.draw_compass(self.screen, (round(track.x + track.width * swing), track.centery), 20, pygame.time.get_ticks() / 6.0)
         pygame.display.flip()
 
     def __init__(self):
@@ -89,19 +113,16 @@ class Game(
             self.screen = display_surface
         self.clock = getattr(self, "clock", None) or pygame.time.Clock()
         self.audio = getattr(self, "audio", None)
-        self._loading_background_source = None
-        self._loading_background_scaled = None
-        self._loading_background_size = None
-        self._loading_overlay = None
-        self._loading_overlay_size = None
-        self._menu_overlay = None
-        self._menu_overlay_size = None
-        menu_art = PROJECT_ROOT / "assets" / "loading_caribbean.jpg"
-        if menu_art.exists():
-            try:
-                self._loading_background_source = pygame.image.load(str(menu_art)).convert()
-            except pygame.error:
-                self._loading_background_source = None
+        self._title_art = None
+        self._title_art_fitted = None
+        title_art = PROJECT_ROOT / "assets" / "loading_caribbean.jpg"
+        if title_art.exists():
+            self._title_art = pygame.image.load(str(title_art)).convert()
+        self.textures = TextureLibrary(PROJECT_ROOT / "assets" / "textures")
+        self.ui = Interface(self.textures, FONT_DIRECTORY / FONT_FACES["title_font"][0])
+        self._hud_kit = None
+        self._seconds_since_draw = 0.0
+        self._notices, self._notices_expire = [], 0
         self.load_user_settings()
         self.apply_text_scale()
         self.running = True
@@ -122,22 +143,18 @@ class Game(
         self.world_selection_action = "new"
         self.pending_load_world_record = None
         self.load_return_selection = 0
+        self.load_menu_saves = []
         self.menu_error = ""
         self.settings_return_mode = "main"
         self.guide_return_mode = "main"
         self.guide_page_index = 0
-        self.guide_scroll = 0
 
     def _initialise_selected_world(self):
         self._world_state_ready = False
         self._startup_error = None
         self.menu_error = ""
         self._startup_status = "Opening the admiralty charts..."
-        self._loading_background_scaled = None
-        self._loading_background_size = None
-        self._loading_overlay = None
-        self._loading_overlay_size = None
-        self._draw_loading_screen()
+        self.draw_loading_screen()
         worker = threading.Thread(target=self._initialise_world_state, name="MareLiberumInitialisation", daemon=True)
         worker.start()
         while worker.is_alive():
@@ -149,8 +166,8 @@ class Game(
                     if current_surface is not None:
                         self.screen = current_surface
             if self.running:
-                self._draw_loading_screen()
-            self.clock.tick(GAME_TARGET_FPS)
+                self.draw_loading_screen()
+            self.clock.tick(LOADING_SCREEN_FPS)
         worker.join()
         pygame.event.pump()
         if self._startup_error is not None:
@@ -160,25 +177,12 @@ class Game(
             self._world_state_ready = False
             self._new_voyage_preinitialised = False
             return False
+        self.open_scene()
+        gc.collect()
+        gc.freeze()
         self._world_state_ready = True
         self._new_voyage_preinitialised = True
         return self.running
-
-    def _draw_menu_background(self):
-        width, height = self.screen.get_size()
-        if self._loading_background_source is not None:
-            size = (width, height)
-            if self._loading_background_size != size:
-                self._loading_background_scaled = pygame.transform.smoothscale(self._loading_background_source, size)
-                self._loading_background_size = size
-            self.screen.blit(self._loading_background_scaled, (0, 0))
-            if self._menu_overlay_size != size:
-                self._menu_overlay = pygame.Surface(size, pygame.SRCALPHA)
-                self._menu_overlay.fill((5, 18, 23, 135))
-                self._menu_overlay_size = size
-            self.screen.blit(self._menu_overlay, (0, 0))
-        else:
-            self.screen.fill((28, 48, 55))
 
     def _initialise_world_state(self):
         try:
@@ -186,6 +190,7 @@ class Game(
                 self.audio = AudioEngine(PROJECT_ROOT / "assets" / "audio")
             self.apply_audio_settings()
             self._startup_status = "Preparing the winds and fitting out your ship..."
+            self._wake_simulation_dt = 0.0
             self.rng = random.Random(STARTING_RANDOM_SEED)
             self.initialise_weather()
             self.world_time = 0.0
@@ -210,6 +215,8 @@ class Game(
             self.world_map_sort_option_rects = {}
             self.world_map_sort_menu_rect = None
             self.world_map_port_list_rects = {}
+            self.world_map_port_colours = {}
+            self.world_map_port_details = {}
             self.camera_dragging = False
             self.camera_drag_last = (0, 0)
             self.autopilot_port_name = None
@@ -236,6 +243,7 @@ class Game(
             self.relics = []
             self.unique_items = []
             self.conversation = None
+            self.illustrations = {}
             self.dialogue_speaker = "Harbourmaster"
             self.docked_port = STARTING_PORT_NAME
             self.player_berth_slot = PORT_BERTH_CENTER_SLOT
@@ -263,7 +271,6 @@ class Game(
             self.used_ship_names = {STARTING_SHIP_NAME}
             self.player_livery = STARTING_SHIP_LIVERY
             self.ship_customisation = default_ship_customisation()
-            self.ship_surface_cache = {}
             self.upgrades = dict(STARTING_SHIP_UPGRADES)
             self.cannon_loadout = default_cannon_loadout(self.current_ship, self.ship_customisation["cannon_type"], self.upgrades["cannons"])
             self.player_max_hull = self.player_ship_stats()["hull"]
@@ -278,17 +285,15 @@ class Game(
             self.player_sink_elapsed = 0.0
             self.player_lost = False
             self.floating_debris = []
+            self.cannon_impacts = []
+            self.ground_damage_marks = []
             self.fleet = []
             self.selected_vessel = None
             self.fleet_serial = 1
             self.fleet_order = STARTING_FLEET_ORDER
             self.fleet_focus_target = None
-            self.shipyard_open = False
-            self.shipyard_tab = 0
-            self.shipyard_selection = 0
             self.ship_rename_mode = False
             self.ship_name_input = ""
-            self.shipyard_tabs = list(SHIPYARD_TABS)
             self.gold = STARTING_GOLD
             self.combat_kills = 0
             self.combat_rating = 0.0
@@ -301,6 +306,9 @@ class Game(
             self.projectiles = []
             self.cannon_smoke = []
             self.journal = list(STARTING_JOURNAL)
+            self.people_notes = {}
+            self.logbook_page = "voyage"
+            self.logbook_scroll = 0
             self._startup_status = f"Charting {ACTIVE_WORLD_NAME} coastlines..."
             self.land = [list(map(tuple, polygon)) for polygon in BASE_LAND_POLYGONS]
             self.ports = [Port(*data) for data in STARTING_PORT_DATA]
@@ -511,7 +519,6 @@ class Game(
         return shoreline[0], shoreline[1], dx, dy
 
     def add_regional_islands_and_ports(self):
-        """Create a varied archipelago: giant, medium and substantial single-port islands."""
         regional_rows = {row[0]: row for row in REGIONAL_PORT_DATA}
         faction_rows = {row[0]: row for row in FACTION_PORT_DATA}
         grouped_names = set()
@@ -573,7 +580,6 @@ class Game(
         return points
 
     def add_faction_ports(self):
-        """Place extra faction strongholds without obstructing existing port approaches."""
         anchor_offset = float(HARBOUR_GEOMETRY["HARBOUR_BERTH_ANCHOR_DISTANCE"]) / WORLD_SCALE
         anchor_clearance = 35.0
         generation = WORLD_GENERATION["faction_ports"]
@@ -599,11 +605,11 @@ class Game(
                 if not (350.0 < cx < base_width - 350.0 and 350.0 < cy < base_height - 350.0):
                     continue
                 polygon = self.make_regional_island_polygon(cx, cy, 100 + index)
-                if any(point_in_polygon((cx, cy), existing) or nearest_polygon_edge(cx, cy, existing)[1] < 520.0 for existing in self.land):
+                if any(point_in_polygon((cx, cy), existing) or is_near_polygon_edge(cx, cy, existing, 520.0) for existing in self.land):
                     continue
                 if any(math.hypot(cx - port.x, cy - port.y) < 900.0 for port in self.ports):
                     continue
-                if any(point_in_polygon((cx, cy), site.polygon) or nearest_polygon_edge(cx, cy, site.polygon)[1] < 420.0 for site in self.treasure_sites):
+                if any(point_in_polygon((cx, cy), site.polygon) or is_near_polygon_edge(cx, cy, site.polygon, 420.0) for site in self.treasure_sites):
                     continue
                 obstructs_existing_port = False
                 for port in self.ports:
@@ -615,7 +621,7 @@ class Game(
                         float(port.shore_y) + dy / length * anchor_offset,
                     )
                     if (point_in_polygon(anchor, polygon)
-                            or nearest_polygon_edge(anchor[0], anchor[1], polygon)[1] < anchor_clearance):
+                            or is_near_polygon_edge(anchor[0], anchor[1], polygon, anchor_clearance)):
                         obstructs_existing_port = True
                         break
                 if obstructs_existing_port:
@@ -624,12 +630,12 @@ class Game(
                 new_anchor = (shore_x + dx * anchor_offset, shore_y + dy * anchor_offset)
                 if any(
                     point_in_polygon(new_anchor, existing)
-                    or nearest_polygon_edge(new_anchor[0], new_anchor[1], existing)[1] < anchor_clearance
+                    or is_near_polygon_edge(new_anchor[0], new_anchor[1], existing, anchor_clearance)
                     for existing in self.land
                 ):
                     continue
                 if (point_in_polygon(new_anchor, polygon)
-                        or nearest_polygon_edge(new_anchor[0], new_anchor[1], polygon)[1] < anchor_clearance):
+                        or is_near_polygon_edge(new_anchor[0], new_anchor[1], polygon, anchor_clearance)):
                     continue
                 accepted = (polygon, cx, cy, shore_x, shore_y, dx, dy)
                 break
@@ -672,7 +678,7 @@ class Game(
                     continue
                 if any(math.hypot(cx - port.x, cy - port.y) < 720.0 for port in self.ports):
                     continue
-                if any(point_in_polygon((cx, cy), site.polygon) or nearest_polygon_edge(cx, cy, site.polygon)[1] < 340.0 for site in self.treasure_sites):
+                if any(point_in_polygon((cx, cy), site.polygon) or is_near_polygon_edge(cx, cy, site.polygon, 340.0) for site in self.treasure_sites):
                     continue
                 accepted = polygon
                 break
@@ -813,10 +819,11 @@ class Game(
     def run(self):
         while self.running:
             dt = min(self.clock.tick(GAME_TARGET_FPS) / 1000.0, GAME_FRAME_TIME_LIMIT)
-            for event in pygame.event.get():
+            events = pygame.event.get()
+            for event in events:
                 self.handle_event(event)
             self.advance_simulation(dt)
-            self.draw()
+            self.draw_if_needed(bool(events), dt)
         if self.audio is not None:
             self.audio.close()
         pygame.quit()

@@ -1,0 +1,48 @@
+mission "The Town Built on Gold"
+    category "side"
+    description "Golden Promise was ruined by a fraudulent gold mine. Find the geologist who vouched for it, Ambrose Tully, who is pulling teeth in Sugarhook."
+    source "Golden Promise"
+    destination "Sugarhook"
+    reward 70
+    to offer
+        expression (docked)
+    on offer
+        conversation
+            `Golden Promise has seven taverns, an opera house with no roof, and a population of one. You find her by following the smell of bread.`
+            `"Three thousand, one hundred and twelve," says the widow Dacre, taking a loaf out of the oven. She is thin and floury, with a pencil on a string round her neck. "That's how many loaves I'm owed for. They all ate on credit, on account of the gold. I've got it written up on the wall." She has. It covers all four walls, and part of the ceiling. "I said to myself, Hepzibah, somebody will come back one day, and I'd better be open."`
+            choice
+                `"What happened to the gold?"`
+                    goto gold
+                `"I'll take a loaf. I'll even pay for it."`
+                    goto pay
+            label pay
+                `You put a coin on the counter. She looks at it as though it might fly away.`
+                goto gold
+            label gold
+                `"There wasn't any. There was a Lord Strake, with lovely teeth. He'd got a mine to sell shares in, and he had it tested by a proper geologist. A Mr Tully. Gold all through it, says Mr Tully. So they built all this. And then the day after the last share was sold, his lordship went off for some champagne." She slices the end off the loaf for you. "I heard last month that he's at San Gabriel, selling shares again. In the very same mine."`
+                `"And Tully?"`
+                `"He pulls teeth in Sugarhook now. I hope he's bad at it. No, I don't." She sighs. "He used to come in for a currant bun. He always looked so *worried*."`
+                choice
+                    `"I think I'll go and have a word with Mr Tully."`
+                        accept
+                    `"That's a sad story. Good bread, though."`
+                        defer
+    on accept
+        log "Golden Promise was sold to its settlers on the strength of a gold mine that had no gold in it. The seller was a Lord Strake, and he's at it again. The geologist who tested the mine, Ambrose Tully, is a tooth-puller in Sugarhook now. The widow Dacre is owed for 3,112 loaves of bread."
+        log "People" "Hepzibah Dacre" "Baker, and the whole population of Golden Promise. Is owed for 3,112 loaves, and has the walls to prove it."
+    on visit
+        conversation
+            `Ambrose Tully is a long, stooping, unhappy man, and he has a foot on a sailor's chest when you come in. The tooth gives up. So does the sailor.`
+            `"Golden Promise," he says, when you tell him. He washes his hands for much longer than he needs to. "I tested that rock myself. I tested it eleven times. There was gold in it, Captain! Good gold! I put my name to it. And two months later I went forty feet further in, and there was nothing. There was just rock. I've never understood it."`
+            choice
+                `"Perhaps somebody put it there."`
+                    goto salted
+                `"What did the gold look like?"`
+                    goto salted
+            label salted
+                `"Dust," says Tully. "Very fine. Right on the surface, in little sprays, as if..." He stops, with his hands dripping. He is looking at a wall that isn't there. "As if somebody had loaded it into a shotgun," he says slowly. "And fired it at the walls. Oh, my God. I'm an *idiot*."`
+                `He sits down in his own chair.`
+                `"But that means it was real," says Ambrose Tully. "To fool eleven tests? He'd have had to use pounds of it. Real gold dust. And he wouldn't have been able to get it out again." He looks up. "Captain. It'll all still be *in* there."`
+    on complete
+        log "Lord Strake salted the mine at Golden Promise by firing real gold dust at the walls out of a shotgun. Tully says that he must have used pounds of it. It's still there."
+        log "People" "Ambrose Tully" "A geologist who was fooled, and has been pulling teeth ever since as a penance. Good with small brushes."

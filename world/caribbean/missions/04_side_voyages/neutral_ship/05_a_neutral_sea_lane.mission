@@ -1,0 +1,27 @@
+mission "A Neutral Sea Lane"
+    category "side"
+    description "Take a treaty to Port Azure that will make the green lantern law."
+    source "Free Sailors' Haven"
+    destination "Port Azure"
+    reward 580
+    to offer
+        has "The Rescue Mark: done"
+    on offer
+        conversation
+            `It's one page. It has been signed by the commander at Redoubt, with his left hand, and by the other side's captain, and by eleven widows. *Any ship that shows a green lantern shall not be stopped, searched, or fired on, and shall be given any letters marked URGENT, since she'll be going that way in any case.*`
+            `"I didn't write that last bit," says Elena Marr. "The surgeon did. But he's right."`
+            choice
+                `"I'll have it stamped."`
+                    accept
+                `"I'll take it on the next run."`
+                    defer
+    on accept
+        log "Taking the Green Lantern treaty to Port Azure to be sealed."
+    on visit
+        conversation
+            `The League's secretary at Port Azure is about to put it in a tray.`
+            `"What's in the tray?" you ask.`
+            `"Papers awaiting the attention of—" He stops. He looks at the tray. He looks at the eleven signatures. Then he gets his hat and takes the thing across the square himself, at a run.`
+    on complete
+        log "It's law. Nobody may stop a ship with a green lantern. The secretary at Port Azure ran across the square with it."
+        log "People" "Elena Marr" "Captain of the green-lantern ship. Doesn't read other people's letters. Doesn't fight."

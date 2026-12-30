@@ -1,0 +1,29 @@
+mission "Supper, Continued"
+    category "side"
+    description "The people of Hollow Harbour want to finish their supper. Take the first of them home from Freehaven."
+    source "Freehaven"
+    destination "Hollow Harbour"
+    reward 360
+    passengers 8
+    to show
+        expression flag("hearth_hollow_harbour") and flag("campaign_complete")
+    on offer
+        conversation
+            `"There were two hundred plates," says Tabitha Orme. "I laid some of them myself. It was mutton." She's got a basket with a cloth over it, and there are seven other people behind her with seven other baskets. "We got up in the middle of it, in the year eight, and went down to the boats, and not one of us looked round. Seven years. It's been on my *mind*." She jingles. She's got every key in the town on that ring. "I don't like to leave a thing half eaten."`
+            choice
+                `"Let's get you home before it's cold."`
+                    accept
+                `"I'll come for you soon."`
+                    defer
+    on accept
+        log "Taking Tabitha Orme and seven others to Hollow Harbour, to finish a supper they began in 1708."
+    on visit
+        conversation
+            `She goes along the street, unlocking. She doesn't have to look for the keys. In every house the chairs are still pushed back.`
+            `They wash two hundred plates in the sea. They put the tables end to end, down the middle of the street, and the baskets get unpacked. It's mutton.`
+            `Nobody quite likes to be the first. So they all stand there, behind their own chairs, in the dusk.`
+            `"Where were we?" says Tabitha Orme.`
+            `"You were telling the one about the vicar," says an old man, "and the ladder."`
+            `"So I was," she says, and she sits down, and tells it.`
+    on complete
+        log "They've finished their supper at Hollow Harbour. It took seven years. Tabitha got to the end of the story about the vicar and the ladder, and it wasn't worth waiting for, and they laughed till they cried."

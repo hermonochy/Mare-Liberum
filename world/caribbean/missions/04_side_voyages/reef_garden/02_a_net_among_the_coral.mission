@@ -1,0 +1,24 @@
+mission "A Net Among the Coral"
+    category "side"
+    description "A diver at San Telmo has worked every reef in the islands. Ask her what makes one grow in a spiral."
+    source "Bellweather Cay"
+    destination "San Telmo"
+    reward 340
+    to offer
+        has "The Reef Garden: done"
+    on offer
+        conversation
+            `"I know about stars," says Orlan. "For anything wet, you want Old Tino's daughter, at San Telmo. She dives for lost anchors. She's been down there more than the fish have."`
+            choice
+                `"I'll find her."`
+                    accept
+                `"Let me finish what I'm doing."`
+                    defer
+    on accept
+        log "Looking for a diver at San Telmo who knows about reefs."
+    on visit
+        conversation
+            `The diver looks at the chart and laughs until she coughs.`
+            `"That's Doña Remedios," she says. "She lives out on Widow's Key. She must be ninety. When I was a girl, I used to see her out there in a bathing hat, with a bucket. She'd break off a bit of live coral from where the anchors had smashed it, and she'd wedge it in somewhere else, with a stone. One bit every day." She rubs her eyes. "I thought she was mad. I never thought to go and see if it was *working*."`
+    on complete
+        log "An old woman on Widow's Key has been planting the reef by hand, a piece a day, for longer than anyone knew."

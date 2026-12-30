@@ -1,0 +1,31 @@
+mission "The Feast of Many Shores"
+    category "side"
+    description "Two guilds each say that the festival song belongs to them. Take the festival's papers to the archive at Port de Lune."
+    source "Santa Isabela"
+    destination "Port de Lune"
+    reward 330
+    to show
+        expression time >= 900 and jobs >= 2
+    on offer
+        conversation
+            `The square at Santa Isabela has been hung with lanterns for a festival that isn't happening. Marisa Duarte is sitting under them with a box of papers on her knees.`
+            `"We've had it for sixty years," she says. "It ends with *The Boat Song*. Everybody sings it, and everybody cries. This year the fishermen's guild said that it was theirs. Then the coopers said it was theirs. Now they say that it's sacred, both of them, and nobody can sing it at all." She pushes the box at you. "There's an archive at Port de Lune. Please, just find out who wrote it."`
+            choice
+                `"I'll find out whose song it is."`
+                    accept
+                `"How does it go?"`
+                    `She hums it. It's slow and sad and lovely. "Nobody knows what the words mean," she says. "They're very old."`
+                    choice
+                        `"I'll find out whose song it is."`
+                            accept
+                        `"I'd leave them to it."`
+                            defer
+                `"I'd leave them to it."`
+                    defer
+    on accept
+        log "The festival at Santa Isabela is cancelled, as two guilds are fighting over The Boat Song. Taking the papers to the archive at Port de Lune."
+    on visit
+        conversation
+            `The archivist knows the tune before you've finished the first line. "That's *ours*," she says. "They sing it at Port de Lune for funerals." She looks through the box, and goes to a drawer, and then to another one. She begins to look worried. "They also sing it at Isla Verde. And, oh dear, at Belle Rive. As a *lullaby*."`
+    on complete
+        log "At least four islands have The Boat Song. It's a hymn, a dirge and a lullaby, and each of them says it's theirs."

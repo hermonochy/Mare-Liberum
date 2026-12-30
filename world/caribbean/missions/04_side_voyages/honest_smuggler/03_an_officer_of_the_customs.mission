@@ -1,0 +1,25 @@
+mission "An Officer of the Customs"
+    category "side"
+    description "The notes have stopped. Miss Tarn wants to know why, and she can't ask."
+    source "Black Gull Haven"
+    destination "Mermaid's Rest"
+    reward 480
+    to offer
+        has "Not Seen By Me: done"
+        expression since_mission("Not Seen By Me") >= 700
+    on offer
+        conversation
+            `"There's been nothing for a month," says Miss Tarn. "I left him the brandy. I left it out in plain *sight*. He didn't confiscate it." She's rearranging her receipts. "He'll have been transferred. I expect that he's met somebody. It's none of my business. I just thought that, since you'd be passing."`
+            choice
+                `"I might be passing."`
+                    accept
+                `"Give it another month."`
+                    defer
+    on accept
+        log "Finding out what has happened to the customs officer at Mermaid's Rest. He's stopped confiscating things."
+    on visit
+        conversation
+            `There's a new man in the customs house, and he has his feet up on the desk.`
+            `"Lovell? He's been dismissed," he says. "Somebody went through his books. It was all in there. *Sixty pounds of bark, not seen by me.* He wrote it down! He wrote down every single one! They asked him why he'd let it by, and he said that people were ill. And they asked him why he'd put it in the *book*, and he said, *Well, it was true.*" He shakes his head. "He's in the lock-up. There's a hearing at San Gabriel. He'll be lucky if it's only a fine."`
+    on complete
+        log "Lovell's in gaol. He'd written down everything that he'd let through, because it was true. There's to be a hearing at San Gabriel del Este."

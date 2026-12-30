@@ -1,0 +1,29 @@
+mission "The Understudy"
+    category "side"
+    description "Take a famous singer from Belle Rive to Nueva Esperanza. Her dresser asks you, privately, to be slow."
+    source "Belle Rive"
+    destination "Nueva Esperanza"
+    reward 300
+    passengers 2
+    to show
+        expression time >= 1200 and jobs >= 2
+    on offer
+        conversation
+            `La Magnifica needs three cabins. She doesn't speak to you. She speaks to her dresser, and the dresser speaks to you. The dresser's a plain, tidy woman called Joan.`
+            `"She'd like the sea to stop," says Joan. When the door's shut, she lets out her breath. "Could you possibly take your time, Captain? She hasn't been able to reach the top note since Easter. She's terrified. I've been telling her that it's the *climate*."`
+            choice
+                `"It's a very slow ship."`
+                    accept
+                `"We'll be there on Tuesday."`
+                    defer
+    on accept
+        log "Taking La Magnifica to Nueva Esperanza as slowly as possible. She can't reach the top note."
+    on visit
+        conversation
+            `You're in the wings, holding a shawl. La Magnifica's on the stage. The note's coming. You can see it coming, in her eyes. She opens her mouth, and lifts up her arms.`
+            `The note's perfect. It goes up to the roof, and hangs there. The whole house rises. You look at the singer's throat. It isn't moving.`
+            `Beside you, in the dark, Joan shuts her mouth. She takes the shawl out of your hand.`
+            `"I used to do the breathing exercises with her," she says. "For company."`
+            `La Magnifica comes off, with flowers up to her chin. She drops all of them, right there, and takes hold of Joan's face, in front of everybody. "*Tomorrow*," she says, "you will stand where they can *see* you."`
+    on complete
+        log "La Magnifica's top note was her dresser. She made her come out and take a bow."

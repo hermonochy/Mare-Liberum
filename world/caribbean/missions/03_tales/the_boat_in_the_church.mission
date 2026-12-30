@@ -1,0 +1,25 @@
+mission "The Boat in the Church"
+    category "side"
+    description "A carpenter at Saint's Refuge has built a boat inside a church. It won't go through the door. Take the measurements to an architect at San Aurelio."
+    source "Saint's Refuge"
+    destination "San Aurelio"
+    reward 300
+    to show
+        expression time >= 1400 and jobs >= 2
+    on offer
+        conversation
+            `"I measured the *boat*," says the carpenter. He's been saying it for a week. It's a beautiful boat. It's thirty feet long, and it's in the nave. "It was dry in there. I'd got it all worked out. I never thought to measure the *door*." The priest's been stepping over it. "There's a lady at San Aurelio who does buildings."`
+            choice
+                `"I'll ask her. How wide's the door?"`
+                    accept
+                `"Take the boat apart."`
+                    defer
+    on accept
+        log "A carpenter at Saint's Refuge has built a thirty-foot boat in a church, and it won't go through the door. Going to ask an architect at San Aurelio."
+    on visit
+        conversation
+            `The architect looks at both of the drawings, one on top of the other. She turns the church upside down.`
+            `"There's nothing the matter with the boat," she says. "Look at the *roof*. It's got ribs, and a keel, and planking. Whoever built that was a shipwright. He'd just got it the wrong way up." She taps the paper. "I should think he'd had the same trouble with his own front door."`
+            `They've left it where it is. They ring the bell from the bow. In hot weather you can go and lie down in the one boat, and look up into the other.`
+    on complete
+        log "The boat's staying in the church at Saint's Refuge. The roof turns out to be another one, upside down. People like to lie in it, and look up."

@@ -1,0 +1,34 @@
+mission "A Truce at Red Knife"
+    category "side"
+    description "Take Annie to Red Knife Anchorage. A third captain has heard that the Marrables are fighting, and has come for whatever's left."
+    source "San Telmo"
+    destination "Red Knife Anchorage"
+    reward 680
+    objective kills 1
+    enemy "Fair Shares" "Brig"
+    battlefield "the waters off San Telmo" 11037 13256
+    passengers 1
+    to offer
+        has "A Girl Called Naif: done"
+    on offer
+        conversation
+            `"There's a brig gone up there," says the old pilot, with his arm round her. "She's called the *Fair Shares*. Word is that the Marrables are going to finish it, once and for all, and he means to have the pieces." He's been a father to her for ten years. He's trying very hard to be fair. "You'd better get a move on, if there's to be any of them left to meet."`
+            choice
+                `"Get aboard, Annie. Bring the knife."`
+                    accept
+                `"They'd better calm down first."`
+                    defer
+    on accept
+        log "Taking Annie Marrable to Red Knife Anchorage before her parents sink each other. There's a brig called the Fair Shares, waiting to rob whichever's left."
+    on victory
+        conversation
+            `You're between the two of them when the *Fair Shares* goes down. Kate's on one side of you with her ports open, and Jack's on the other. Nobody's fired. They're all looking at the girl on your bowsprit, with the red hair. She's got her hand up to shade her eyes.`
+    on visit
+        conversation
+            `There's a chalk line down the middle of the tavern. There's a table standing across it, with one knife in it.`
+            `Nobody's said anything yet. Kate's face is like a wall. Jack's crying, without making any noise about it. He takes the other knife out of his belt, and he puts it in the table, next to hers. It goes into the same old hole.`
+            `Annie comes up to the table. She's too big to need lifting. She puts out a finger.`
+            `*Ping*, goes one. *Ping*, goes the other one, a little lower.`
+            `"There it *is*," says Annie.`
+    on complete
+        log "Annie Marrable's home. Both of the knives are back in the table. I went out and sat on the step."

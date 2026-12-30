@@ -1,0 +1,29 @@
+mission "What Lord Tansy Didn't Say"
+    category "side"
+    description "There's a third race, to Nueva Esperanza, for a very large sum. Lord Tansy isn't laughing."
+    source "Port Royal"
+    destination "Nueva Esperanza"
+    reward 560
+    deadline_days 30
+    to offer
+        has "The Triangle: done"
+        expression since_mission("The Triangle") >= 400
+    on offer
+        conversation
+            `"It's a thousand, this time," says Lord Tansy. "It's Nueva Esperanza, in thirty days." He's still got the white suit on. There's a button off it. He hasn't mentioned lunch.`
+            `"He's in debt," says his old bosun, out of the corner of his mouth, while his lordship is looking at the wind. "It's his father's. The old Earl borrowed on everything. There's a man called Creech at Nueva Esperanza who holds the paper. He gets the yacht, if he's not paid in thirty days. So the lad's been betting. He's not got a thousand. He hasn't got *ten*." He scratches his ear. "He'd die, before he told you."`
+            choice
+                `"Then I'd better race him."`
+                    accept
+                `"I can't take his money."`
+                    defer
+    on accept
+        log "Racing Lord Tansy to Nueva Esperanza, for a thousand. His bosun says that he hasn't got it, and he's going to lose the yacht. He'd never tell me."
+    on visit
+        conversation
+            `You're a mile ahead of him, with the harbour in sight. The hands are all looking at you. Nobody says a word.`
+            `There's some trouble with the main topsail. It's nothing that anyone could put a name to. You all have to stop, and have a good look at it.`
+            `He goes past you like a swallow. His whole crew's cheering. He isn't. He's standing at the wheel, looking across at your topsail, and his face is quite still.`
+            `He's never been stupid, you realise. It was only the suit.`
+    on complete
+        log "We lost to Lord Tansy by half a mile. There was some trouble with the topsail. He's won his thousand, and he can keep his yacht. I don't think that he was fooled."

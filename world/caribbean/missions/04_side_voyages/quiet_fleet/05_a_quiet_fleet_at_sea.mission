@@ -1,0 +1,26 @@
+mission "A Quiet Fleet at Sea"
+    category "side"
+    description "Take the magistrate's licence from Saint Brigid to Tolliver at Black Flag Anchorage."
+    source "Saint Brigid"
+    destination "Black Flag Anchorage"
+    reward 580
+    to offer
+        has "An Escort Under Oath: done"
+    on offer
+        conversation
+            `The magistrate has sent the licence by express, with a covering note. *Mr Crane is in my cellar. The prize book was most helpful. I enclose something of the captain's, which I found that I was not able to burn.*`
+            `Under the licence there's a black flag, folded very small, with fresh lavender in it.`
+            choice
+                `"He'll want this."`
+                    accept
+                `"I'll bring it later on."`
+                    defer
+    on accept
+        log "Taking the licence to Captain Tolliver at Black Flag Anchorage."
+    on visit
+        conversation
+            `Tolliver reads the licence aloud to all four crews, including the stamp. A very large man at the back begins to cry, and is hit gently by his friends.`
+            `There's work waiting already. The old merchant from Tortuga has written to ask for terms. He wants the same captain who took his *Providence*, because, he says, he knows what he's getting.`
+            `Tolliver puts the black flag away in a drawer. Then he gets out his pen and a new card, and thinks for a long time. *TOLLIVER & COMPANY,* he writes. *WE HAVE SEEN THE ERROR.*`
+    on complete
+        log "Tolliver's fleet has a licence and its first customer, a man whom they once robbed. He asked for them by name."

@@ -1,0 +1,38 @@
+mission "A Chart Beneath the Bell"
+    category "side"
+    description "Marda Quill has dredged up a small bronze bell that rings by itself. Take it to Keeper Orlan at Bellweather Cay."
+    source "Wreckers' Moon"
+    destination "Bellweather Cay"
+    reward 520
+    illustration "chart_table"
+    to show
+        expression time >= 3000 and jobs >= 5 and mission("The Last Chartmaker's Errand") == "done"
+    on offer
+        conversation
+            `Marda Quill has got something in a bucket, with a plank over it, and a stone on top of the plank.`
+            `"It's a hand bell," she says. "It came up on a grapnel. It's off the *Saint Oria*, and it says so. She went missing in '88, with ninety hands. I was at school." She takes off the stone. "I've been pulling up wrecks for thirty years, captain. I can tell you to a month how long a thing's been down. This has got *three hundred years* of coral on it."`
+            `In the bucket, with nobody touching it, something goes *ting*.`
+            `"It does that," says Marda. "Please take it away."`
+            choice
+                `"I'll take it to Orlan."`
+                    accept
+                `"What makes it ring?"`
+                    `"It's the top of the tide," she says. "To the minute. It doesn't matter whether it's in the water. It did it in my *kitchen*."`
+                    choice
+                        `"I'll take it to Orlan."`
+                            accept
+                        `"I'd put the stone back."`
+                            defer
+                `"I'd put the stone back."`
+                    defer
+    on accept
+        log "Taking a bell from the Saint Oria to Keeper Orlan. She was lost twenty-seven years ago, but there's three hundred years of coral on it. It rings at high tide, by itself."
+    on visit
+        conversation
+            `Orlan puts the bell on his bench, and he sits and looks at it until the tide turns.`
+            `*Ting.*`
+            `All down the stairs of the observatory the lamps burn blue, every one of them, for as long as it takes you to breathe in. Then they're yellow again.`
+            `"Twenty-seven years," says Orlan at last, "I've been writing down blue lights to the west. I thought that it was my *eyes*."`
+    on complete
+        log "The Saint Oria's bell rings at high tide, and when it does, every flame near it burns blue. Keeper Orlan has been seeing blue lights in the west ever since the ship was lost."
+        log "People" "Marda Quill" "Salvager at Wreckers' Moon. Would like the bell kept out of her kitchen."

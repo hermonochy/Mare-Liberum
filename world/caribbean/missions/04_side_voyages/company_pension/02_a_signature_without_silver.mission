@@ -1,0 +1,26 @@
+mission "A Signature Without Silver"
+    category "side"
+    description "Mr Lovelace's desk was full of practice signatures. Take them to Nell Pike at Tortuga, who knows about such things."
+    source "Port Royal"
+    destination "Tortuga"
+    reward 350
+    to offer
+        has "The Company Pension: done"
+    on offer
+        conversation
+            `There's a drawer in the desk that nobody has opened. It's full of paper, and the paper's covered with names. *Jos. Tarrant. Jos. Tarrant. Jos. Tarrant.* The same name forty times, each one slightly better than the last.`
+            `"Tarrant died in the year four," says the chandler, reading over your arm. "I went to the funeral."`
+            choice
+                `Take the papers to Nell Pike.`
+                    accept
+                `Shut the drawer.`
+                    defer
+    on accept
+        log "Mr Lovelace had been practising other people's signatures, and some of the people are dead. Taking them to Nell Pike at Tortuga."
+    on visit
+        conversation
+            `Nell holds each sheet up to the window. She does it with respect.`
+            `"This is the best forger I've ever seen," she says. "Look, he's got Tarrant's *arthritis*." She counts on her fingers. "Forty-one names, and twenty-nine of them dead. He's been signing for them. That's twenty-nine pensions a quarter, for eleven years. Captain, this man ought to have been rich."`
+            `You think about the room over the chandler's. There had been a patch on the stool.`
+    on complete
+        log "Mr Lovelace forged the signatures of twenty-nine dead sailors to go on drawing their pensions. He ought to have been rich, and he wasn't."

@@ -1,0 +1,27 @@
+mission "A Gentleman's Wager"
+    category "side"
+    description "Lord Tansy says that nobody has ever beaten him in a race. Beat his time to Bellweather Cay."
+    source "Port Azure"
+    destination "Bellweather Cay"
+    reward 420
+    deadline_days 14
+    to show
+        expression time >= 1400 and jobs >= 2
+    on offer
+        conversation
+            `He's about twenty-five. He's got a yacht like a needle, and a white suit, and the most cheerful face you've ever wanted to push into a harbour.`
+            `"*There* you are!" says Lord Tansy. "I'm told that you're frightfully good. I've beaten everyone else. It's getting awfully dull. I did Bellweather Cay in fourteen days, and I stopped for lunch. I'll bet you four hundred that you can't." He holds out his hand. It isn't a mean face, that's the trouble. "I do so hope that you can."`
+            choice
+                `"You're on."`
+                    accept
+                `"I've got real work to do."`
+                    defer
+    on accept
+        log "Lord Tansy's bet me four hundred that I can't get to Bellweather Cay in fourteen days. He did it with a stop for lunch."
+    on visit
+        conversation
+            `Keeper Orlan's on the jetty with a watch and a flag. He's enjoying himself. "Thirteen and a bit!" he shouts.`
+            `There's a hamper on the end of the jetty, with a note pinned to it. *I KNEW it!* it says. *Well DONE! Now do let me have my revenge. T.*`
+            `There's a whole ham in it.`
+    on complete
+        log "I've beaten Lord Tansy's time to Bellweather Cay. He's sent me a ham."

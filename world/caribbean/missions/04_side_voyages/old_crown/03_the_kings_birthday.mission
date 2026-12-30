@@ -1,0 +1,26 @@
+mission "The King's Birthday"
+    category "side"
+    description "Lady Augusta means to hold one last ball for the King's birthday. Fetch a fiddler from Belle Rive."
+    source "Crownward Cay"
+    destination "Belle Rive"
+    reward 400
+    to offer
+        has "By Order of the King: done"
+        expression since_mission("By Order of the King") >= 400
+    on offer
+        conversation
+            `"There's no sense in being miserable about it," says Lady Augusta. She and Hannah are sitting on the same side of the table now, shelling peas. "We've decided that he's to have a proper *send-off*. I want the whole of the fort. I want music. There used to be a fiddler at Belle Rive called Old Remy, who was so good that he was banned. Tell him that I've forgiven him for the business with the Bishop."`
+            choice
+                `"I'll bring him."`
+                    accept
+                `"Will there be peas?"`
+                    defer
+    on accept
+        log "Fetching a fiddler from Belle Rive for Lady Augusta's ball. He was once banned for being too good."
+    on visit
+        conversation
+            `Old Remy's hands shake too much to thread a needle. "I can't, any more," he says. "Look at them." Then you mention who's asking.`
+            `He goes and gets it down from over the door. He tucks it in under his chin. The hands stop.`
+            `"She danced for six hours," says Remy. "It was in the year '79. She wore through her *shoes*. Fane never danced. He used to stand by the wall, and look at her as though he'd found some money." He's putting on his coat. "What Bishop?" he says. "There were *two*."`
+    on complete
+        log "Old Remy's hands don't shake when he's got a fiddle in them. He's coming to the ball."

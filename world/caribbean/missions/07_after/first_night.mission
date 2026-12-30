@@ -1,0 +1,27 @@
+mission "First Night"
+    category "side"
+    description "Take the singers to Golden Promise for the opening night."
+    source "Port de Lune"
+    destination "Golden Promise"
+    reward 420
+    passengers 7
+    to show
+        expression mission("The Opera House at Golden Promise") == "done"
+    on offer
+        conversation
+            `Seven singers, eleven trunks and a stuffed bear. They practise their scales as you load. A gull falls off the yardarm.`
+            choice
+                `"All aboard for Golden Promise."`
+                    accept
+                `"Does the bear need a cabin?"`
+                    defer
+    on accept
+        log "Taking an opera company to Golden Promise."
+    on visit
+        conversation
+            `All of them have come. There are miners, and bakers, and people who left four years ago and have walked over from the next bay in their good shoes. Nobody's sure when you're supposed to clap, so they've been clapping since six o'clock.`
+            `The curtain sticks. Tully goes up a ladder in front of everybody, and hits it, and up it goes, in a great cloud of dust. The dust's gold. It must have drifted over from the mine, years ago, and settled. It comes down through the lamplight on to all those upturned faces, very slowly.`
+            `The soprano's supposed to begin. She can't. She's just standing there, looking up, with her mouth open.`
+            `"I expect that we ought to brush that up," says Ambrose Tully, from the ladder. But nobody moves.`
+    on complete
+        log "The opera house at Golden Promise has had its first night. It snowed gold dust. They got the soprano started again in the end."

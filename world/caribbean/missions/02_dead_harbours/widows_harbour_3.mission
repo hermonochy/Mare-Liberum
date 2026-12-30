@@ -1,0 +1,35 @@
+mission "The Twenty-Third Stone"
+    category "side"
+    description "Take Tom Penrose to Widow's Harbour, to see to the spelling on his grave. His mother will be there."
+    source "Tortuga"
+    destination "Widow's Harbour"
+    lead "Tom Penrose has packed his net-maker's tools in Tortuga, and unpacked them again, and packed them."
+    reward 260
+    to offer
+        has "A Left-Handed Knot: done"
+    on offer
+        conversation
+            `He's been sitting on the end of the jetty since dawn, with his bag beside him. "I nearly went twice," he says. "While you weren't looking."`
+            choice
+                `"You're still here."`
+                    `"I got as far as the bakery," says Tom.`
+                    accept
+                `"Another day won't hurt. But only one."`
+                    defer
+    on accept
+        log "Taking Tom Penrose home. I've asked the bosun to keep between him and the rail."
+    on visit
+        conversation
+            `She's standing at the end of the row, next to the last stone, with a shawl on. She's very small. She has brought a mallet and a chisel.`
+            `Tom Penrose walks down the beach. It's about eighty yards. He passes twenty-two stones, and he stops at every one of them and says the name out loud. It takes a long time. When he gets to the end he can't look at her.`
+            `"You've put one N in Penrose, Mam," he says.`
+            `"There *is* only one N in Penrose," says Hannah.`
+            `"I know," says Tom. "I know there is." And his whole face comes apart, and she reaches up, she has to reach up a good way, and takes hold of him by both ears, and pulls his head down on her shoulder.`
+    on complete
+        conversation
+            `They turn the stone round together. He cuts the back. He works left-handed, and she doesn't say a word about it. DAVY COLE. HE DID MY NIGHT.`
+            `There is an old shack still standing at the top of the beach. In the evening you see some smoke from it. The parcels have gone from the sand. "It'll do for a roof," Hannah had said, looking into one of them at last. "I dare say that some of the others might come back, if there was a roof."`
+            `It was just a storm. You find yourself thinking that as you put out past the stones. Nobody planned it, and nobody was to blame. It took him sixteen years to believe it.`
+            set hearth_widows_harbour true
+            modify_entity port "Widow's Harbour" description "Twenty-three stones on a beach, facing the sea, and behind them one new roof. Tom Penrose mends nets there, left-handed. His mother has stopped mentioning it."
+        log "Tom Penrose walked down the beach. There's a light at Widow's Harbour. The last stone has got Davy Cole's name on it now."

@@ -1,0 +1,27 @@
+mission "A School Under Sail"
+    category "side"
+    description "Take Clara's class home to Tortuga."
+    source "Havana"
+    destination "Tortuga"
+    reward 520
+    to offer
+        has "The Contract Read Aloud: done"
+    on offer
+        conversation
+            `"I've been thinking about it," says Clara. "They can't come to school. They're never here. But they've got four hours below in every watch, and nothing to do but play cards." She has a list. It's of ships. There are nineteen. "Captain Bullen's told the others. He told them *how he knew*, in front of everybody, in the Crooked Anchor. I don't think that I've ever seen anyone do anything so brave."`
+            choice
+                `"Let's get you home."`
+                    accept
+                `"One more day in Havana."`
+                    defer
+    on accept
+        log "Taking Clara Wren and her class home to Tortuga. Nineteen ships have asked for a schoolroom."
+    on visit
+        conversation
+            `Danny has gone back to sea with Captain Bullen, as schoolmaster. There's a slate on the foremast, and the watch below sits round it. You can hear them all the way across the harbour.`
+            `"*Motive power*," says Danny's voice.`
+            `"*Motive power*," says everyone, the captain loudest.`
+    on complete
+        log "There are schoolrooms aboard nineteen ships. No contract is good unless the sailor has read it out himself, both sides."
+        log "People" "Clara Wren" "Teaches sailors to read, over the bakery in Tortuga."
+        log "People" "Captain Bullen" "Has got as far as the back."

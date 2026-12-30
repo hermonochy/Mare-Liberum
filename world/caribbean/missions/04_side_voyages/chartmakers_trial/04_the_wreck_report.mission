@@ -1,0 +1,32 @@
+mission "The Wreck Report"
+    category "side"
+    description "The judge in Cartwright's case is sailing to the trial by the old chart. Meet him at Havana before he sails, and carry him to San Telmo yourself."
+    source "Port Royal"
+    destination "San Telmo"
+    reward 540
+    deadline_days 14
+    waypoint "Havana" "Warn the harbour office, and collect the judge"
+    objective route
+    to offer
+        has "The Copy in the Drawer: done"
+    on offer
+        conversation
+            `Mr Fisk has been writing for two days. He's holding up one letter, and he's gone grey.`
+            `"This is a sandbar," he says. "It's off San Telmo. It's four feet deep, and it's come up right across the usual channel. This says so, from last winter." He looks at you. "The judge is going to San Telmo for the trial, isn't he? He's going from Havana. What chart will he have?"`
+            choice
+                `"I'll stop him."`
+                    accept
+                `"He'll have a pilot."`
+                    defer
+    on accept
+        log "There's an uncharted sandbar across the channel at San Telmo, and Cartwright's judge is about to sail for it with an old chart. Going to Havana to stop him. We have fourteen days."
+    on waypoint_1
+        conversation
+            `The judge is on the quay with his trunk and a brand-new chart. He's bought it specially. "I like to follow along," he says.`
+            `You show him the letter. He finds the place on his chart with his finger. It says *six fathoms, good holding*. He's quiet for a while. "I'll come with you," he says. "If I may."`
+    on visit
+        conversation
+            `You take the judge in past the bar by the lead, with the hands calling the depth, and he leans over the side and sees the sand go by, close enough to touch.`
+            `The trial takes nine minutes. "I have been shown the evidence," says the judge. "I was very nearly buried in it."`
+    on complete
+        log "Cartwright's been acquitted. The judge saw for himself what happens when nobody opens the letters."

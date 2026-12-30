@@ -1,0 +1,28 @@
+mission "The Measure of Water"
+    category "side"
+    description "Go back to Puerto Cielo and tell Mateo Cordero about the eel."
+    source "Havana"
+    destination "Puerto Cielo"
+    reward 330
+    to offer
+        has "A Gate Above the Village: done"
+    on offer
+        conversation
+            `You've got a hundred and thirty miles in which to think how you are going to put this to a miller.`
+            choice
+                `Copy out Father Benito's letter and take it back.`
+                    accept
+                `Leave it a while.`
+                    defer
+    on accept
+        log "Taking Father Benito's letter about the eel to Mateo at Puerto Cielo."
+    on visit
+        conversation
+            `Mateo reads it. He puts it down. He picks up a lamp and walks out to the millrace without saying anything, and you go after him.`
+            `It's dusk. A man from Arriba is kneeling by the sluice with a fish head in a cloth. Kneeling on the other side of it is a woman from Abajo, with a bowl of tripe. They look at you, and at each other, like two people who have met on the way out of the same confessional.`
+            `"He gets stuck behind the gate when the tide drops," says the man. "He's old. You can't just leave him."`
+            `"I thought that it was only us," says the woman.`
+            `Something as thick as your leg turns over in the black water, and takes the fish head, and then the tripe.`
+    on complete
+        log "Both villages have been opening the sluice at night to let the Bishop out, each believing that nobody else knew about him. He's as thick as my leg."
+        log "People" "Mateo Cordero" "Keeps the tide mill below Puerto Cielo. Shares it with an eel."

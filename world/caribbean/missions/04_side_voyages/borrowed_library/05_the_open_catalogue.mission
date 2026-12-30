@@ -1,0 +1,28 @@
+mission "The Open Catalogue"
+    category "side"
+    description "Take the second volume to Magistrate Hargreaves, and see the library open."
+    source "Tortuga"
+    destination "Saint Brigid"
+    reward 520
+    to offer
+        has "A Reading Room at Sea: done"
+    on offer
+        conversation
+            `You could read it on the way. Nell says that everybody does.`
+            choice
+                `Set out for Saint Brigid.`
+                    accept
+                `Not just yet.`
+                    defer
+    on accept
+        log "Taking volume two to the magistrate at Saint Brigid. I haven't looked at it. I've only looked at the first chapter."
+    on visit
+        conversation
+            `There's a queue outside the courthouse at Saint Brigid. The shelves are up in the public gallery, and there's a desk, and behind the desk there's Mr Hargreaves, with a brass stamp and a scarf that somebody has knitted for him.`
+            `"This one's quite safe," he's telling a small boy. "But you'll want to have a lamp for chapter nine."`
+            `You put the parcel down in front of him. He knows what it is. His hands go still.`
+            `"Did she get off the ledge?" he says, very low.`
+            `"I couldn't say, sir," you tell him. "It's under seal."`
+    on complete
+        log "The library is open again, in the courthouse. Magistrate Hargreaves recommends things. Araminta got off the ledge."
+        log "People" "Magistrate Hargreaves" "Of Saint Brigid. Examines every new book for sedition. Hasn't found any yet, and won't stop."

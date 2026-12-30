@@ -1,0 +1,27 @@
+mission "The Price of a Full Bowl"
+    category "side"
+    description "Get the seed corn to the granary at Nueva Esperanza before planting time, and before the crowd breaks the door down."
+    source "Sugarhook"
+    destination "Nueva Esperanza"
+    reward 480
+    deadline_days 30
+    to offer
+        has "Seed for Another Season: done"
+    on offer
+        conversation
+            `"Go in at night," says the old planter. "If I were him, I wouldn't want them to see it going *in*."`
+            choice
+                `"At night, then."`
+                    accept
+                `"Not until I've slept."`
+                    defer
+    on accept
+        log "Taking four hundred sacks of seed to Nueva Esperanza. We're to go in after dark. We have thirty days."
+    on visit
+        conversation
+            `It's two in the morning. Quiroga opens the back door with a pitchfork in his hands, and he sees the cart, and the sacks on it, and then you.`
+            `He doesn't ask. He puts down the pitchfork and gets his shoulder under the first sack. He's so thin that you can see the sack moving him. He's been giving away his own rations, it turns out, through the window, to the ones who shouted loudest.`
+            `By dawn it's full. He sits on the floor with his back against four hundred sacks of corn. "I'd got it down to two plans," he says. "One of them was praying. The other one was *sawdust*."`
+    on complete
+        log "The granary's full. Quiroga had been guarding it empty for eight months, and giving his own food away through the window."
+        log "People" "Quiroga" "Keeper of the granary at Nueva Esperanza. Stood in front of an empty building for eight months to save a town."

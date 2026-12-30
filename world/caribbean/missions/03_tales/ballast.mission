@@ -1,0 +1,28 @@
+mission "Ballast"
+    category "side"
+    description "Take forty tons of plain stones from Wreckers' Moon to Lantern Bay. That's all. They're just stones."
+    source "Wreckers' Moon"
+    destination "Lantern Bay"
+    reward 260
+    to show
+        expression time >= 600 and jobs >= 1
+    on offer
+        conversation
+            `"It's *stones*," says the quarryman. "It's for a wall. There's nothing funny about it." He's had to say this to eleven captains. "They're not hollow. There isn't a map on any of them. There's no curse. I just need somebody to take some stones."`
+            `You look at them. They do look like stones.`
+            choice
+                `"That's what they'd *want* me to think."`
+                    accept
+                `"I'm on to you."`
+                    defer
+    on accept
+        log "Taking forty tons of stones to Lantern Bay. He says that there's nothing funny about them."
+    on visit
+        conversation
+            `You've had the whole crew tapping on them. You've held them up to the light. The bosun's licked one. You sat up for two nights with a lantern.`
+            `They build the wall. It's a good one. It's round the churchyard. You watch until they put in the very last stone.`
+            `"Is that it?" you say to the mason.`
+            `"That's it," says the mason. He looks at you, not unkindly. "Were you expecting something?"`
+            `You go and sit on it. The sun's been on it all day. It's warm. You can see right over the bay.`
+    on complete
+        log "They were stones."

@@ -22,6 +22,7 @@ MAX_PLAYER_SPEED = 205.0
 PLAYER_HULL = 100
 GAME_WINDOW_SIZE = (1280, 800)
 GAME_TARGET_FPS = 60
+LOADING_SCREEN_FPS = 20
 GAME_FRAME_TIME_LIMIT = 0.04
 SAVE_FILE_EXTENSION = ".mare"
 SAVE_FORMAT_IDENTIFIER = "MARE_LIBERUM"
@@ -30,18 +31,31 @@ DEFAULT_TEXT_SCALE = 1.0
 MIN_TEXT_SCALE = 0.75
 MAX_TEXT_SCALE = 1.5
 TEXT_SCALE_STEP = 0.05
-FONT_FAMILY = "georgia"
-FONT_BASE_SIZES = {
-    "normal": 30, "small": 25, "tiny": 21,
-    "title": 42, "big": 52, "map": 16, "map_heading": 18,
+FONT_DIRECTORY = PROJECT_ROOT / "assets" / "fonts"
+FONT_FACES = {
+    "font": ("Alegreya-Bold.ttf", 28),
+    "small_font": ("Alegreya-Medium.ttf", 24),
+    "tiny_font": ("Alegreya-Medium.ttf", 20),
+    "italic_font": ("Alegreya-MediumItalic.ttf", 20),
+    "heading_font": ("IMFellEnglishSC-Regular.ttf", 28),
+    "label_font": ("IMFellEnglishSC-Regular.ttf", 21),
+    "title_font": ("PirataOne-Regular.ttf", 44),
+    "big_font": ("PirataOne-Regular.ttf", 62),
+    "map_font": ("Alegreya-Medium.ttf", 17),
+    "map_heading_font": ("IMFellEnglishSC-Regular.ttf", 19),
+    "dialogue_font": ("IMFellEnglish-Regular.ttf", 25),
+    "dialogue_italic_font": ("IMFellEnglish-Italic.ttf", 25),
 }
-FONT_MIN_SIZES = {
-    "normal": 12, "small": 11, "tiny": 10,
-    "title": 16, "big": 20, "map": 9, "map_heading": 10,
-}
+MINIMUM_FONT_SIZE = 10
+READING_FONTS = {"font", "small_font", "dialogue_font", "dialogue_italic_font"}
+# Every other font labels something in a frame of fixed size, so it follows the text size only this far.
+MAX_LABEL_SCALE = 1.15
+DAYLIGHT_PERIOD_SECONDS = 540.0
+DAYLIGHT_START_HOUR = 8.0
 DEFAULT_EFFECTS_VOLUME = 1.0
 DEFAULT_AMBIENCE_VOLUME = 1.0
 DEFAULT_SHOW_HELP = True
+DEFAULT_DAYLIGHT_CYCLE = True
 VOLUME_STEP = 0.05
 AUDIO_MIXER_OPTIONS = {"frequency": 22050, "size": -16, "channels": 2, "buffer": 512}
 AUDIO_CHANNEL_COUNT = 24
@@ -61,7 +75,6 @@ AUDIO_HARBOUR_AUDIBLE_DISTANCE = 1800.0
 AUDIO_HARBOUR_MAX_VOLUME = 0.31
 AUDIO_SAIL_SPEED_THRESHOLD = 8.0
 AUDIO_SAIL_WIND_THRESHOLD = 0.45
-SHIPYARD_TABS = ("Buy Ships", "Refits", "Fleet", "Escort Refits", "Repairs", "Name & Colours")
 DAY_JOB_BOARD_MIN_SIZE = int(ECONOMY_SETTINGS["DAY_JOB_BOARD_MIN_SIZE"])
 DAY_JOB_BOARD_MAX_SIZE = int(ECONOMY_SETTINGS["DAY_JOB_BOARD_MAX_SIZE"])
 CARGO_CAPACITY_BY_SHIP = {name: stats["cargo"] for name, stats in SHIP_CLASSES.items()}

@@ -1,0 +1,28 @@
+mission "The Ship Comes Home"
+    category "side"
+    description "Take Hepzibah to Mermaid's Rest, where there's a hot spring and an offer of business."
+    source "Saint Brigid"
+    destination "Mermaid's Rest"
+    reward 520
+    to offer
+        has "A Berth After Fever: done"
+        expression since_mission("A Berth After Fever") >= 400
+    on offer
+        conversation
+            `The hulk has been warped in to the quay. She's got a sign. *THE FOURTEEN. Shirts.* The town laundresses have the lower deck, and they're learning how to do the crease.`
+            `"They came out and waved to us," says Hepzibah. "When she came in. We've been looking at that quay for eight years." She's got her best hat on, and a letter. "There's a place at Mermaid's Rest where the water comes out of the ground *hot*. They want to know if we'd open another. I said that I'd go and look. I've not been anywhere since the year seven."`
+            choice
+                `"Then let's make it a good trip."`
+                    accept
+                `"Next week, perhaps."`
+                    defer
+    on accept
+        log "Taking Hepzibah to Mermaid's Rest to look at a hot spring. She hasn't been anywhere for eight years."
+    on visit
+        conversation
+            `She takes her shoes off and stands in it. The steam goes up all round her, and she shuts her eyes.`
+            `She stays like that for some time.`
+            `"It'd do for the whites," she says.`
+    on complete
+        log "Hepzibah's going to open a second laundry at Mermaid's Rest. The hulk is tied up to the quay at Saint Brigid, and nobody has to wave from the gunports any more."
+        log "People" "Hepzibah" "Of The Fourteen, laundry, Saint Brigid. Can keep a secret, and a crease."

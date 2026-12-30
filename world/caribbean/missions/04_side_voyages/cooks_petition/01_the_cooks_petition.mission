@@ -1,0 +1,33 @@
+mission "The Cooks' Petition"
+    category "side"
+    description "The sea cooks have gone on strike. Take their petition from Tortuga to the victuallers at Port de Lune."
+    source "Tortuga"
+    destination "Port de Lune"
+    reward 320
+    to show
+        expression time >= 700 and jobs >= 2
+    on offer
+        conversation
+            `The Crooked Anchor is full of large men with burns on their forearms. They're all cooks. They're not cooking.`
+            `"We've had enough of it," says Marta Reyes. She's the smallest person there, and the others keep a little way back from her. "Four ships have gone down with the flux since spring, and who's blamed? The cook. And who sold us the beef?" She slaps a paper down in front of you. "This goes to the victuallers at Port de Lune. It's polite. I took out the drawings."`
+            choice
+                `"I'll take it to them."`
+                    accept
+                `"Who's cooking, if you're all here?"`
+                    `There's an awful silence. "Nobody," says Marta. "In *any* ship. Think about that."`
+                    choice
+                        `"I'll take it to them."`
+                            accept
+                        `"I haven't eaten yet."`
+                            defer
+                `"I haven't eaten yet."`
+                    defer
+    on accept
+        log "The sea cooks are on strike over bad provisions. Taking their petition to the victuallers at Port de Lune."
+    on visit
+        conversation
+            `The chief victualler reads it with a clove pinned to his collar. "Our beef is inspected," he says. "Every barrel is stamped with the date. I would eat it myself."`
+            `"Would you?" you say.`
+            `"In principle," says the chief victualler.`
+    on complete
+        log "The chief victualler at Port de Lune says that all his beef is dated and inspected, and that he'd eat it himself, in principle."

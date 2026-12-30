@@ -1,0 +1,35 @@
+mission "The Gunner's Daughter"
+    category "side"
+    description "A retired gunner has one shot left that he has been saving. Take him to find the Old Grudge, then on to Port Royal."
+    source "Lantern Bay"
+    destination "Port Royal"
+    reward 760
+    objective kills 1
+    enemy "Old Grudge" "Corvette"
+    battlefield "the waters off Lantern Bay" 2018 10158
+    support_ship "Peggy" "Gunboat"
+    to show
+        expression time >= 2200 and jobs >= 4
+    on offer
+        conversation
+            `"I've got one round," says Gunner Tobit. He's eighty, and he's got it in a handcart, with a blanket. It's polished. "I made it in the year '99. It's for the *Old Grudge*. She came in under a friendly flag and shot my gun out from under me, and I never got to fire back." He tucks in the blanket. "My daughter's got a gunboat. She says that I can have the bow chaser. But I'd want somebody big alongside."`
+            choice
+                `"Let's see if it still flies."`
+                    accept
+                `"Let it go, Gunner."`
+                    defer
+    on accept
+        log "Taking Gunner Tobit after the Old Grudge. He has one cannonball, and he's been saving it for sixteen years."
+    on victory
+        conversation
+            `You leave the last shot for him. He takes his time. He licks his thumb and holds it up, and says something to the gun. There's a *thump*. You can see it all the way, going up, and hanging there, and coming down, as neat as posting a letter.`
+            `"There," says Gunner Tobit. He looks about ten years old.`
+    on visit
+        conversation
+            `He's very quiet, going up the harbour. The handcart's empty.`
+            `"I thought that I'd feel different," he says. "It's sixteen years. I used to polish it of a Sunday."`
+            `"What'll you do now?" you ask.`
+            `His daughter has climbed up on the quay with a bundle in a shawl. She's been meaning to tell him, she says, but he's always been so *busy*. She looks at the handcart. She puts the bundle in it. It just fits.`
+            `"Oh," says Gunner Tobit. "Well. I'll need some *polish*."`
+    on complete
+        log "The Old Grudge is sunk, and Gunner Tobit's handcart's been filled. It's a girl. She weighs about the same as a twelve-pounder."

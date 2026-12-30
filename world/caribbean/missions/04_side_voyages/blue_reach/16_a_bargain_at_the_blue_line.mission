@@ -1,0 +1,38 @@
+mission "A Bargain at the Blue Line"
+    category "side"
+    description "Quint wants to talk. He is at Santa Isabela, and he has asked for you by name."
+    source "Last Light"
+    destination "Santa Isabela"
+    reward 700
+    to offer
+        has "The Fleet at the Blue Line: done"
+    on offer
+        conversation
+            `*You've taken my ships and my men,* says the letter. *I still have the machine. I'd rather not use it. I think that you should know why I began. Santa Isabela, the white house. Bring the bell or don't. B.Q.*`
+            choice
+                `Go and hear what he has to say.`
+                    accept
+                `Let him stew.`
+                    defer
+    on accept
+        log "Going to see Baltasar Quint at Santa Isabela. He says that I should know why he began."
+    on visit
+        conversation
+            `It's a big, white, quiet house. Quint's about forty, tired, with a nice voice. He takes you upstairs. There's a child asleep in a bed. She's six or so. She's very thin, and you can count her breathing.`
+            `"The doctors say that somebody will find a cure," says Quint. "In ten years, or twenty. They're quite sure of it. She has perhaps one." He straightens the blanket. "So I thought, what if there was a place where you could put *twenty years of doctors*? I'd have an answer by the summer after next. But it's a great deal of money, a hospital. You'd have to sell something first."`
+            `He looks at you across the bed.`
+            `"It was only going to be the rum," he says. "Then it was only going to be a few men. I know what I am, captain. I'd do it all again. What would you have done?"`
+            choice
+                `"I'd have asked them for help."`
+                    goto asked
+                `"I don't know."`
+                    goto unsure
+            label asked
+                `Quint opens his mouth to answer. He doesn't seem to have anything to put in it. "Asked whom?" he says at last.`
+                goto end
+            label unsure
+                `"No," says Quint. "Nobody ever does. They all look at the bed, and then they look at the door."`
+            label end
+                `Neither of you says anything else. She breathes in, and you both wait, and she breathes out.`
+    on complete
+        log "Quint has a sick daughter. He wanted to put a hospital on the other side, so that twenty years of doctors could find a cure by next summer. The rum was to pay for it, and then the men were to pay for the rum."

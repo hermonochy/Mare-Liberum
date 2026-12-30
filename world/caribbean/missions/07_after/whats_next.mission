@@ -1,0 +1,28 @@
+mission "What's Next"
+    category "side"
+    description "Take the chickens to Mercy's End."
+    source "Gallows Key"
+    destination "Mercy's End"
+    reward 300
+    passengers 1
+    to show
+        expression mission("The Chicken House") == "done"
+    on offer
+        conversation
+            `They've found out how to open the crate. The mate's asked for a transfer.`
+            choice
+                `Get under way, quickly.`
+                    accept
+                `Count them first.`
+                    defer
+    on accept
+        log "Taking nine chickens and a cockerel to Mercy's End. They're loose."
+    on visit
+        conversation
+            `They go into the chicken house in a line, like ladies going in to church. The cockerel gets up on the porch and crows.`
+            `Will Carrow looks at it. He puts away his hammer, and folds up his ruler. He stands there with his arms hanging down.`
+            `"Well," he says. "That's that done." He doesn't look round. "I'd better be getting along, I suppose. Unless there's anything else?"`
+            `Ruth has come out with a bucket of corn. She doesn't say anything for so long that the chickens have started on her shoelaces.`
+            `"There's no *table* in the kitchen," she says. "I've been eating off a barrel." She gives him the bucket. "It'd want to be a two-person one."`
+    on complete
+        log "Will Carrow has finished the chicken house at Mercy's End, and he's been asked to build a table for two. He dropped the bucket."

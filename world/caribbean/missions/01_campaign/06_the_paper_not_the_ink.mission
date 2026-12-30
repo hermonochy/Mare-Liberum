@@ -1,0 +1,47 @@
+mission "The Paper, Not the Ink"
+    category "main"
+    description "Take Isabel Crowe's chart to Nell Pike, a printer in Tortuga, and show her the paper."
+    source "Port Royal"
+    destination "Tortuga"
+    reward 100
+    illustration "chart_table"
+    to offer
+        has "What Isabel Crowe Bought: done"
+    on offer
+        conversation
+            `You spread the chart on your cabin table and spend the evening being disappointed by it.`
+            `It is a list of old misfortunes. Fever here, a fire there, a hurricane, a failed gold mine. Any schoolmaster could have drawn it up. Nobody breaks into a ship for a list of things that everyone already knows.`
+            `Unless there is something about it you cannot see. "Show her the paper, not the ink." You hold it up to the lamp. It is paper. It has the usual faint marks in it. You put it down again.`
+            choice
+                `Take it to Nell Pike in Tortuga.`
+                    accept
+                `Leave it for the moment.`
+                    defer
+    on accept
+        log "I can't see anything in the chart worth hiding. Isabel Crowe thought a Tortuga printer called Nell Pike would. Taking it to her."
+    on visit
+        conversation
+            `Nell Pike's print shop is a shed behind the net-makers, and Nell Pike is up a ladder in it, swearing at a roller. She is not yet thirty, with ink to the elbows and one smear of it across her forehead like a second pair of eyebrows.`
+            `"If it's a wedding, I'm full till Thursday. If it's a hanging, I need the name spelled."`
+            `You tell her who sent you. She comes down the ladder without using the last four rungs.`
+            `"Isabel's dead?"`
+            choice
+                `"Missing. Nobody knows more than that."`
+                    `"Then she's not dead. She'd have left a note. She'd have left a note with footnotes." But her hands are not quite steady when she takes the chart.`
+                `"I was hoping you could tell me."`
+                    `She shakes her head. Her hands are not quite steady when she takes the chart.`
+            `She reads the ink first and shrugs. "The dead harbours. So?" Then you give her the message, and her face changes. She carries the sheet to the window, holds it flat against the glass with the sun behind it, and goes very quiet.`
+            `"Come and look," she says. "See the lines, like ribs? And there, in the corner. That's a watermark. The mill puts it in when the paper's still wet, you can't add it after and you can't take it out. A crown over a fish, that's Harmsworth's mill, in Kent. I buy from them. And under the fish they put the year."`
+            `Under the fish, pale as breath, are four figures. 1704.`
+    on complete
+        conversation
+            `"All right," you say. "So it's old paper."`
+            `"Look at the edge. The plate-mark, where the press bit it. That was printed on damp new paper, and it was printed once, ink and all, circles and dates and everything. I'd swear to it in court. This was made in 1704." Nell puts one black fingertip beside the first circle. "Now read me the dates."`
+            `"Widow's Harbour, 1699," you read. "Saint Edmund's Rest, 1701. Port Folly, 1702. Fort Resolute, 1703."`
+            `"Fine. All dead before this was printed. Go on."`
+            `Blackwater Haven, 1705. Mercy's End, 1706. Ashen Bay, 1707.`
+            `Hollow Harbour, 1708. Last Lantern, 1709. Golden Promise, 1711.`
+            `You stop reading. Outside, the net-makers are laughing about something. It seems to be coming from a long way off.`
+            `"This isn't a record," says Nell Pike. "It's a timetable."`
+        log "The chart was printed in 1704. Nell Pike proved it from the watermark in the paper. Four of the harbours on it were already dead by then. The other seven died in 1705, 1706, 1707 and after. Somebody decided which towns would be abandoned, and when, before it happened. It isn't a record. It's a timetable."
+        log "People" "Nell Pike" "Printer in Tortuga and a friend of Isabel Crowe. Reads paper the way other people read faces. Proved the chart was made years before the disasters it lists."

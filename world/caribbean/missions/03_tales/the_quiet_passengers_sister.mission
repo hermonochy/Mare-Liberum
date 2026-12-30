@@ -1,0 +1,35 @@
+mission "The Quiet Passenger's Sister"
+    category "side"
+    description "Miss Amelia Pratt, who never stops talking, is looking for her sister, who never speaks. Take her from Port Royal to Tortuga."
+    source "Port Royal"
+    destination "Tortuga"
+    reward 280
+    passengers 1
+    to show
+        expression time >= 1100 and jobs >= 2
+    on offer
+        conversation
+            `"She was always the quiet one," says Miss Amelia Pratt, sitting down on your best chair. "I said to Mother, I said, she'll never manage, and then she went off to Tortuga and never wrote *once*, and I've asked everyone, I've asked the harbourmaster, and the harbourmaster's wife, who has a leg—"`
+            `It's forty minutes before you find the place to say yes.`
+            choice
+                `"Yes."`
+                    accept
+                `"What does your sister—"`
+                    `"—and I said to her, a leg like that wants *goose fat*," says Miss Pratt.`
+                    choice
+                        `"Yes."`
+                            accept
+                        `"I'm afraid that I'm full."`
+                            defer
+                `"I'm afraid that I'm full."`
+                    defer
+    on accept
+        log "Taking Miss Amelia Pratt to Tortuga to look for her sister, who is quiet. Miss Pratt isn't."
+    on visit
+        conversation
+            `The sister has a little shop in Tortuga. It sells clocks. She looks up when the bell goes, and puts down her screwdriver, very carefully.`
+            `"*There* you are," says Miss Pratt, and doesn't stop for an hour and a half. The sister makes tea. She nods from time to time. All round the walls the clocks tick.`
+            `When Miss Pratt has gone out to look at hats, the sister turns to you. It's a pretty voice, a little rusty.`
+            `"I left the address off on purpose," she says. "I missed her in about a week. I didn't know how to say so." She smiles. "It turns out that you don't have to."`
+    on complete
+        log "I found Miss Pratt's sister, who mends clocks. They're going to share the house. The sister says that she'd been finding it a bit too quiet."

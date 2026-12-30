@@ -1,0 +1,28 @@
+mission "A Boy with a Mark on His Ear"
+    category "side"
+    description "Pip has been asking in every port for the laundress's son. He thinks that he has found him, at Puerto Cielo."
+    source "Stormhaven"
+    destination "Puerto Cielo"
+    reward 420
+    to offer
+        has "The Eleventh Ship: done"
+        expression since_mission("The Eleventh Ship") >= 900
+    on offer
+        conversation
+            `"I've got a *system*," says Pip. He has a notebook. He's written it all up in it, in terrible spelling. He's asked every ship's boy in every harbour that you've been to, since Stormhaven. "There's hundreds of us," he says. "We all know each other. Nobody ever thinks of asking *us*. There's one called Will, who's with a sawmaker at Puerto Cielo. He's got a mark on his ear. He says that he's always had it."`
+            choice
+                `"Good work, Pip. Puerto Cielo."`
+                    accept
+                `"Write to him first."`
+                    defer
+    on accept
+        log "Pip's found a boy with a mark on his ear. He asked every ship's boy in the islands. He says that nobody ever thinks of it."
+    on visit
+        conversation
+            `He's eleven, and he's covered with sawdust. He has red hands already. He listens to Pip with his mouth open.`
+            `"She does your *buttons* up," Pip's telling him. "She's got a sort of a soft voice. She runs." He's holding out the notebook. "She's been looking for you for six years. I wrote down her address."`
+            `The sawmaker's wiping his eyes on his apron. He'll fetch the boy's things, he says. Will hasn't got any things. He's got a small saw.`
+            `Pip watches him pack it. He's got both his hands in his pockets, and he's standing very straight.`
+            `"I expect she'll have dinner ready," says Pip.`
+    on complete
+        log "Pip's found the laundress's son. He gave him the address, and told him about the buttons."

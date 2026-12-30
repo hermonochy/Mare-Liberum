@@ -1,0 +1,24 @@
+mission "A Damp Keg"
+    category "side"
+    description "Trace the damp powder to the merchant in Havana who sold it."
+    source "Port Royal"
+    destination "Havana"
+    reward 330
+    to offer
+        has "The Powder Room Ledger: done"
+    on offer
+        conversation
+            `"I don't care about signatures," says the examiner. "I care about *kegs*. I want to know who sends wet powder to a fort. There's a merchant's mark here, and he's at Havana. Go and buy some of his powder, and don't smoke."`
+            choice
+                `"I'll buy a keg."`
+                    accept
+                `"I like my eyebrows."`
+                    defer
+    on accept
+        log "Going to Havana to buy a keg of powder from the merchant who supplied Redoubt."
+    on visit
+        conversation
+            `The powder is perfectly good. You try a pinch of it on the mole, and it goes off like a door slamming.`
+            `"I sell it dry," says the merchant. He's hurt. "I *told* them. I sent it with a boy of theirs, and I said, keep it off the deck. It was raining. He said that he'd see to it." He shakes his head. "A nice boy. Fifteen or so. He called me sir."`
+    on complete
+        log "The powder was dry when it left Havana. It was fetched by a boy from the fort, on a wet day, on an open deck."

@@ -1,0 +1,27 @@
+mission "The Company Beneath the Sand"
+    category "side"
+    description "Quint signs on his men at Sugarhook. Find out how many of them are still on the other side."
+    source "Crown's Fall"
+    destination "Sugarhook"
+    reward 720
+    to offer
+        has "The Captain's Other Journal: done"
+        expression since_mission("The Captain's Other Journal") >= 200
+    on offer
+        conversation
+            `Sael is waiting by the boat, with its hood up. People have been taking it for a very tall nun.`
+            `"There's a small island, on our side," says the shell. "Mr Quint has a house on it, that makes the drink. He opens the door with a machine. It *tears*. Each time that he does it, the edges don't quite meet." It thinks. "There are men there. They light a fire on the beach. We take them food. They keep asking us what day it is, and it's so hard to know what to say."`
+            choice
+                `"I'll find out where he gets them."`
+                    accept
+                `"Give me a day to think."`
+                    defer
+    on accept
+        log "Going to Sugarhook, where Quint signs on his workers. Sael says that he forces the door open with a machine, and it's tearing."
+    on visit
+        conversation
+            `There's a table outside a tavern at Sugarhook, and a man with a pen. *A month's work. Double pay.* You ask to see the book.`
+            `"Debtors, mostly," he says, turning it round for you. He thinks that you're buying. "They don't ask any questions. Forty-four of them out there just now." He licks his thumb. "The last lot aren't due back till he's got the Christmas order in. That's, what, nine weeks?"`
+            `You do the sum. It's nearly two years. There's a boy in there who signed with a drawing of a horse.`
+    on complete
+        log "There are forty-four men in Quint's distillery, on the other side. He's going to leave them there for nine weeks. For them it'll be two years."

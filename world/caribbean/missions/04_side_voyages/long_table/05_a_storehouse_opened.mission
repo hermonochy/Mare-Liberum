@@ -1,0 +1,27 @@
+mission "A Storehouse Opened"
+    category "side"
+    description "The harvest is in. Take the trustees at Puerto Cielo an invitation from Nueva Esperanza."
+    source "Nueva Esperanza"
+    destination "Puerto Cielo"
+    reward 540
+    to offer
+        has "The Price of a Full Bowl: done"
+        expression since_mission("The Price of a Full Bowl") >= 700
+    on offer
+        conversation
+            `There's a table in the main street of Nueva Esperanza. It goes from the church to the quay, and there's bread all the way along it.`
+            `Somebody told them. It wasn't you. Eliseo thinks that it was the thin sacks, since every one had SUGARHOOK stencilled on the bottom. "We shouted at that man for eight months," he says. "I called him a *rat*." He gives you a letter for the trustees. "It's to say that they can inspect whenever they like. And that there's a place laid."`
+            choice
+                `"I'll bring them the news."`
+                    accept
+                `"I'll have some of that bread first."`
+                    defer
+    on accept
+        log "The harvest's in at Nueva Esperanza. Taking the trustees an invitation to dinner."
+    on visit
+        conversation
+            `You tell the trustees over the tide wall, and the oldest of them has to look at the sea for a bit.`
+            `"What did they do?" she asks. "When they knew?"`
+            `You tell her that nobody could think what to say to him. So they put him at the head of the table, and everyone who passed him put something on his plate. By sunset you couldn't see him.`
+    on complete
+        log "They held the harvest dinner at one table, from the church to the quay. Quiroga was at the head of it, behind a very large plate."

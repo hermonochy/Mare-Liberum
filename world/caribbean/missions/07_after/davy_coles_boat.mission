@@ -1,0 +1,27 @@
+mission "Davy Cole's Boat"
+    category "side"
+    description "Tom Penrose has built a boat at Widow's Harbour, and wants Davy Cole's mother to name her. She lives at Lantern Bay."
+    source "Widow's Harbour"
+    destination "Lantern Bay"
+    reward 280
+    to show
+        expression mission("The Twenty-Third Stone") == "done" and since_mission("The Twenty-Third Stone") >= 500
+    on offer
+        conversation
+            `She's a pretty little thing, clinker-built, and there's nothing painted on her stern.`
+            `"It's the first boat that's been built here since," says Tom Penrose. He's got his mother's eyes and her way of folding her arms. "I'd like it to be for Davy. But I can't just *do* it. I'd have to ask his mum. She's at Lantern Bay. I've never been to see her." He swallows. "I had his place on the beach for sixteen years. I had his *name*, near enough. How do you say that to anyone?"`
+            choice
+                `"I'll ask her for you."`
+                    accept
+                `"You ought to go yourself."`
+                    defer
+    on accept
+        log "Asking Davy Cole's mother, at Lantern Bay, if Tom Penrose can name a boat after her son."
+    on visit
+        conversation
+            `Mrs Cole is very old and very small, and she hears you right through to the end.`
+            `"I always knew that it was the wrong stone," she says. "I went there. I said to Hannah, *That's got your Tom's name on it*, and she said, *I know what it's got on it.* So we both knew. We never said." She's looking for something in a drawer. "He was going to see a girl, wasn't he? Tom. Davy told me. He was so pleased with himself. He thought that it was the best joke. He said, *Mum, I'm going to catch Tom's fish for him.*"`
+            `She's found it. It's a little brush, for lettering. It was his.`
+            `"You tell that boy to spell it *right*," says Mrs Cole.`
+    on complete
+        log "Davy Cole's mother has known the truth for sixteen years. She's sent Tom a paintbrush."

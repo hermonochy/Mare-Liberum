@@ -1,0 +1,31 @@
+mission "The Mutiny of the Good Intent"
+    category "side"
+    description "A crew has mutinied, politely, and wants to apologise to somebody. Their old captain is hunting them. Stop him, and then see them right at Free Sailors' Haven."
+    source "Black Flag Anchorage"
+    destination "Free Sailors' Haven"
+    reward 620
+    objective kills 1
+    enemy "Discipline" "Brig"
+    battlefield "the waters off Black Flag Anchorage" 26266 12154
+    to show
+        expression time >= 1500 and jobs >= 3
+    on offer
+        conversation
+            `"We've never done one before," says the leader of the mutineers. He's holding his cap. "He was flogging the boy for *whistling*. We just sort of all stood up. Then we didn't know what to do, so we gave him a boat, and a compass, and sandwiches." He looks wretched. "He's got a brig now. The *Discipline*. He says that he'll hang the lot of us. Is there somebody that we can say sorry to?"`
+            choice
+                `"Not to him. Stay behind me."`
+                    accept
+                `"You'll have to face it."`
+                    defer
+    on accept
+        log "Protecting some very polite mutineers from their old captain, in the Discipline. They'd given him sandwiches."
+    on victory
+        conversation
+            `There's a man in the water, giving orders to it. Nothing's happening. The mutineers throw him a line. Somebody asks him if he'd like a sandwich.`
+    on visit
+        conversation
+            `There are proper forms, at Free Sailors' Haven. *Reason for mutiny*, it says, and there's a space. They pass it round. They can't decide how to put it.`
+            `The boy takes the pen in the end. He writes *Whistling*. He looks up at Hester Flint's clerk, to see if that'll do.`
+            `"It's the best that I've had this year," says the clerk, and stamps it.`
+    on complete
+        log "The mutineers have been let off. The boy hasn't stopped whistling since. There's been some talk of another mutiny."

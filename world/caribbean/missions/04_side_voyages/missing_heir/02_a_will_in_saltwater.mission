@@ -1,0 +1,26 @@
+mission "A Will in Saltwater"
+    category "side"
+    description "Search the harbour records at Port Royal for anything that Captain Sarmiento signed about Paloma."
+    source "Tortuga"
+    destination "Port Royal"
+    reward 350
+    to offer
+        has "The Missing Heir of Crown's Fall: done"
+    on offer
+        conversation
+            `"We'd all swear to it," says the bosun. "That she's his niece, I mean. We talked it over. Forty of us would swear. On anything you like."`
+            `"Nobody is swearing *anything*," says Paloma. "I won't be a niece for money."`
+            `"He was in and out of Port Royal for twenty years," says the bosun, to you, in a low voice. "He signed things there. There might be something. Could you have a look? Before she does something honest."`
+            choice
+                `"I'll have a look."`
+                    accept
+                `"She sounds as though she's made up her mind."`
+                    defer
+    on accept
+        log "Looking in the Port Royal records for anything that Captain Sarmiento signed about Paloma. Forty sailors are ready to perjure themselves, and she won't let them."
+    on visit
+        conversation
+            `There's no will, and no adoption. What there is, in the *Dulcinea*'s crew list from fifteen years ago, is a line in Sarmiento's own handwriting: *Paloma. Aged five. Ship's boy. To be paid as such, when she asks for it.*`
+            `It's there the next year, too, and the one after that. He made her up to seaman at fourteen, and to mate at eighteen. There's a column for wages drawn. It's empty all the way down.`
+    on complete
+        log "Captain Sarmiento never made a will, but he had Paloma on the books as crew for fifteen years, and paid. She's never drawn a penny of it."

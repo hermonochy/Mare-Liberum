@@ -1,0 +1,32 @@
+mission "The Miscounted Crates"
+    category "side"
+    description "Take twelve crates from Sugarhook to Port de Lune, dropping four of them at Saint Brigid. The clerk is sure that there are twelve."
+    source "Sugarhook"
+    destination "Port de Lune"
+    reward 330
+    waypoint "Saint Brigid" "Deliver the crates marked TOOLS"
+    objective route
+    to show
+        expression time >= 1000 and jobs >= 1
+    on offer
+        conversation
+            `"It's twelve," says the clerk at Sugarhook. "Four for Saint Brigid, and eight for Port de Lune."`
+            `You count them. You make it thirteen. He counts them, and he makes it twelve. The bosun counts them, and it's thirteen again.`
+            `"It's *twelve* on the form," says the clerk, with an edge in his voice.`
+            choice
+                `"Then it's twelve."`
+                    accept
+                `"Count them again without me."`
+                    defer
+    on accept
+        log "Taking twelve crates to Port de Lune, by way of Saint Brigid. There are thirteen."
+    on waypoint_1
+        conversation
+            `You unload four at Saint Brigid. There are nine left. The bosun goes and looks at the ninth, and he comes back with an odd expression. "It's got air holes, captain," he says. "And it says *please*."`
+    on visit
+        conversation
+            `You open the ninth at Port de Lune. There's a boy in it of about twelve, a blanket, half a loaf, and a book of sums.`
+            `"I'm bound to the clerk at Sugarhook," he says. "He makes me do all the counting, because he can't. I thought if I wasn't there, then he'd get it wrong." He climbs out and dusts off his knees. "I'm looking for a post. I'm *very* accurate."`
+            `There's a chandler at Port de Lune who needs a boy like that. He asks if you'd care to give him a character. You say that he counts.`
+    on complete
+        log "The thirteenth crate had a boy in it. He used to do the clerk's counting. He's working for a chandler at Port de Lune now, and gets paid for it."

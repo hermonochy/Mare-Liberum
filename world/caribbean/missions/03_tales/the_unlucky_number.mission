@@ -1,0 +1,27 @@
+mission "The Unlucky Number"
+    category "side"
+    description "Nobody will sail with Zachary Odd, who was born on a Friday the thirteenth under a ladder. Take him to Last Light."
+    source "Stormhaven"
+    destination "Last Light"
+    reward 300
+    passengers 1
+    to show
+        expression time >= 1000 and jobs >= 1
+    on offer
+        conversation
+            `"There's thirteen of us to dinner, if he comes," says the cook.`
+            `"I'll eat in the boat," says Zachary Odd. He's used to it. He's a tall, stooping, gentle young man, and there's a black cat following him. "I broke a mirror this morning. It wasn't mine. I'm generally all right. It's just the people who're *next* to me."`
+            choice
+                `"Sit next to me."`
+                    accept
+                `"Better not."`
+                    defer
+    on accept
+        log "Taking Zachary Odd to Last Light. He's the unluckiest man in the islands, or it may be the people next to him."
+    on visit
+        conversation
+            `The wind drops, so you miss the squall. The main halliard parts, and brings down the rotten block that you'd have hung a man from on the Thursday. The cook burns the soup, and it's what stops you all from eating the mushrooms.`
+            `By the time you raise Last Light the bosun's worked it out. He's gone thoughtful. "It's not bad luck, is it?" he says to you. "It's just good luck, with a rotten way of *putting* it."`
+            `Zachary walks into the lantern room. He trips on the cat, and falls against the lens, and it turns by an inch. Agnes Calder's about to say something sharp. Then she looks out of the window. "Well, I'm blowed," she says. "I've been trying to get that straight since *May*."`
+    on complete
+        log "Zachary Odd's working at Last Light. The bosun would like him back."

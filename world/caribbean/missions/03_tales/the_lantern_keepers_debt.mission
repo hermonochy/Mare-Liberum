@@ -1,0 +1,26 @@
+mission "The Lantern Keeper's Debt"
+    category "side"
+    description "The lantern keeper of Lantern Bay owes a barrel of oil to the keeper at Last Light. Take it to her."
+    source "Lantern Bay"
+    destination "Last Light"
+    reward 290
+    to show
+        expression time >= 800 and jobs >= 2
+    on offer
+        conversation
+            `"It was in the year nine," says the keeper of Lantern Bay. "We'd run out, and there was a blow coming. I'd never met Agnes Calder. I put up a signal, and she sent me a barrel. It got here at midnight. It must have been *her* last one." He knocks on the side of the one that he's got waiting. "I've been trying to pay it back ever since. Something always turns up."`
+            choice
+                `"Nothing's going to turn up this time."`
+                    accept
+                `"She'll have forgotten."`
+                    defer
+    on accept
+        log "Taking a barrel of lamp oil to Agnes Calder at Last Light. She lent it six years ago, on a bad night."
+    on visit
+        conversation
+            `Agnes Calder looks at the barrel, and she looks at the mark on the end. She starts to laugh.`
+            `"That's not his," she says. "That's from the light on Gannet's Reach. They lent it to *me*. I couldn't use it, there wasn't time, so I sent it on." She wipes her eyes. "And I know for a fact that they'd had it from Lantern Bay."`
+            `You both look at the barrel. It's been round the whole sea. Nobody has ever opened it.`
+            `"Would you mind?" says Agnes. "There's a new man at Northwatch. He might be glad to have it."`
+    on complete
+        log "The barrel of oil has been lent from one lighthouse to another since the year nine. It started from Lantern Bay. Nobody's ever had to open it. Agnes is lending it to Northwatch."

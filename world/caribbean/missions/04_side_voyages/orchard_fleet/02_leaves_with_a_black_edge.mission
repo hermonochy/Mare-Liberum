@@ -1,0 +1,25 @@
+mission "Leaves with a Black Edge"
+    category "side"
+    description "Ask at the Havana market whether anybody still sells the old bitter orange."
+    source "Nueva Esperanza"
+    destination "Havana"
+    reward 340
+    to offer
+        has "The Orchard Fleet: done"
+    on offer
+        conversation
+            `"It was called the Penitente," says the botanist. "The monks grew it. I believe they ate it in Lent." He shudders. "Try the market at Havana. There'll be some old woman. There always is."`
+            choice
+                `"I'll look for an old woman."`
+                    accept
+                `"After I've aired my coat."`
+                    defer
+    on accept
+        log "Looking in Havana for the Penitente, an orange that only monks would eat."
+    on visit
+        conversation
+            `There is an old woman. She has a basket with nine oranges in it, small and hard and slightly blue.`
+            `"I've had these since Tuesday," she says. "They're for cleaning brass." You ask her where they come from. She points a thumb over her shoulder. "Up at the old nursery, at Santa Isabela. There's one tree left. He's always telling me that he'll cut it down."`
+            `You came from Santa Isabela.`
+    on complete
+        log "There's one Penitente tree left. It's at the old nursery in Santa Isabela, which is where I started."

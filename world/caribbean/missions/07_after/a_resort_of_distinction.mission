@@ -1,0 +1,26 @@
+mission "A Resort of Distinction"
+    category "side"
+    description "Take eleven tired merchants to Port Folly."
+    source "St Anne's Exchange"
+    destination "Port Folly"
+    reward 480
+    passengers 11
+    to show
+        expression mission("Forty Rooms") == "done" and since_mission("Forty Rooms") >= 200
+    on offer
+        conversation
+            `They come aboard with their hats pulled down. Each of them has brought a trunk full of papers, just in case. Mrs Holt's one of them. She looks at you as if she'd like to see you prove it.`
+            choice
+                `"Nothing to report, ma'am."`
+                    accept
+                `"We'd better go in two trips."`
+                    defer
+    on accept
+        log "Taking eleven merchants to Port Folly for a holiday. Mrs Holt isn't here."
+    on visit
+        conversation
+            `By the second day nobody has opened a trunk. By the third the wool factor has named his lizard. There are eleven of the richest people in the Caribbean sitting along the harbour wall with their trousers rolled up, seeing who can throw a stone into a chamber pot. Mrs Holt's keeping the score.`
+            `"I've been trying to work out how he makes it pay," she says to you. "He's got no costs. He's got nothing for them to break. He charges them for *rain*." She has a rare look on her face, and it takes you a moment to recognise it as awe. "Thirteen years I've been telling people that share was worthless," says Sabine Holt. "I'd like to buy one."`
+            `Sir Peregrine takes the frame down from over his bed. He tears it carefully in half.`
+    on complete
+        log "Port Folly is a success. Mrs Holt owns half of the last share. Sir Peregrine says that he never doubted it for a moment, and it's true."

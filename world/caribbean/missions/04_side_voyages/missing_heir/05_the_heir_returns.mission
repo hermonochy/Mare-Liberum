@@ -1,0 +1,27 @@
+mission "The Heir Returns"
+    category "side"
+    description "Take Paloma back to Crown's Fall to sign for the ship. There's one more thing in the captain's desk."
+    source "San Telmo"
+    destination "Crown's Fall"
+    reward 560
+    to offer
+        has "A Notary at Sea: done"
+    on offer
+        conversation
+            `"I've only one difficulty," says Paloma, on the quay. "The crew haven't been paid, either. Not since he got ill. So I've got a ship, and I owe forty people for it." She squares her shoulders. "I thought that I might ask them if they'd like to own it with me. It's what he'd have done. He'd just never have told anyone."`
+            choice
+                `"Let's go and get it signed."`
+                    accept
+                `"Give me a day."`
+                    defer
+    on accept
+        log "Taking Paloma to Crown's Fall to sign for the Dulcinea. She means to share the ship with the crew."
+    on visit
+        conversation
+            `The notary has the desk open. In the bottom drawer there's a basket, the kind that you carry fish in, very old and much mended. Somebody has lined it with a piece of good blue cloth.`
+            `There's a paper in it. It's a bill, in Sarmiento's hand. *To P. Sarmiento, from her uncle. One fish basket. No charge.*`
+            `Paloma reads it, and turns it over, and reads it again. "He's put *Sarmiento*," she says.`
+            `"So he has," says the notary. "It's a signed document. I think I ought to file it."`
+    on complete
+        log "The Dulcinea belongs to Paloma and her crew, in equal shares. The notary has filed Captain Sarmiento's last paper, which calls Paloma by his name."
+        log "People" "Paloma Sarmiento" "Master of the Dulcinea. Found in a fish basket. Nobody's niece, until she asked."

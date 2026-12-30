@@ -5,7 +5,7 @@ import shlex
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .world_data import MISSION_SUPPORT_CONFIG, SHIP_CLASS_ORDER, FACTION_SETTINGS
+from .world_data import MISSION_SUPPORT_CONFIG, SHIP_CLASS_ORDER, FACTION_SETTINGS, VOYAGE_CALENDAR
 
 
 @dataclass
@@ -98,6 +98,8 @@ class Mission:
     objective_target: str = ""
     script_reward_mode: bool = False
     enemy_faction: str = FACTION_SETTINGS["PIRATE_FACTION"]
+    enemy_classes: dict = field(default_factory=dict)
+    illustration: str = ""
 
 
 class MissionParser:
@@ -137,6 +139,8 @@ class MissionParser:
         battlefield_x = None
         battlefield_y = None
         enemy_names = []
+        enemy_classes = {}
+        illustration = ""
         enemy_faction = FACTION_SETTINGS["PIRATE_FACTION"]
         speaker = "Harbourmaster"
         category = "main"
@@ -268,7 +272,7 @@ class MissionParser:
             elif text.startswith("max_triggers "):
                 max_triggers = max(0, int(text.split(None, 1)[1]))
             elif text.startswith("deadline_days "):
-                deadline_seconds = max(0.0, float(text.split(None, 1)[1]) * 86400.0)
+                deadline_seconds = max(0.0, float(text.split(None, 1)[1]) * float(VOYAGE_CALENDAR["SIMULATION_SECONDS_PER_GAME_DAY"]))
             elif text.startswith("deadline_hours "):
                 deadline_seconds = max(0.0, float(text.split(None, 1)[1]) * 3600.0)
             elif text.startswith("deadline_minutes "):
@@ -307,11 +311,10 @@ class MissionParser:
             elif text.startswith("passengers "):
                 directives["passengers"] = max(0, int(text.split(None, 1)[1]))
             elif text.startswith("support_ship "):
-                values = re.findall(r'"([^"\n]*)"', text)
+                values = self.quoted_values(text)
                 if len(values) < 2:
                     raise ValueError(f"support_ship requires a ship name and class in {self.path.name}")
-                if values[1] not in SHIP_CLASS_ORDER:
-                    raise ValueError(f"support_ship contains unknown ship class {values[1]!r} in {self.path.name}")
+                self.require_ship_class(values[1])
                 directives.setdefault("support_roster", []).append((values[0], values[1]))
             elif text.startswith("speaker "):
                 parts = text.split(None, 2)
@@ -338,7 +341,15 @@ class MissionParser:
             elif text.startswith("enemy_faction "):
                 enemy_faction = self.quoted(text)
             elif text.startswith("enemy "):
-                enemy_names.append(self.quoted(text))
+                values = self.quoted_values(text)
+                if not values:
+                    raise ValueError(f"enemy requires a ship name in {self.path.name}")
+                enemy_names.append(values[0])
+                if len(values) > 1:
+                    self.require_ship_class(values[1])
+                    enemy_classes[values[0]] = values[1]
+            elif text.startswith("illustration "):
+                illustration = self.quoted(text)
             elif text in {"to offer", "to fail", "to start", "to complete", "to show", "to display", "to accept"}:
                 condition_lines = []
                 while self.index < len(self.lines) and self.lines[self.index][0] > 4:
@@ -438,7 +449,17 @@ class MissionParser:
             objective_target=objective_target,
             script_reward_mode=script_reward_mode,
             enemy_faction=enemy_faction,
+            enemy_classes=enemy_classes,
+            illustration=illustration,
         )
+
+    @staticmethod
+    def quoted_values(text):
+        return re.findall(r'"([^"\n]*)"', text)
+
+    def require_ship_class(self, ship_class):
+        if ship_class not in SHIP_CLASS_ORDER:
+            raise ValueError(f"Unknown ship class {ship_class!r} in {self.path.name}")
 
     @staticmethod
     def nodes_contain_reward(nodes):
@@ -706,14 +727,13 @@ class MissionParser:
                 nodes.append(TextNode(text[1:-1]))
             elif text in {
                 "accept", "decline", "defer", "close", "launch", "depart", "flee",
-                "offers", "intro_mission", "day_jobs", "accept_day_job", "decline_day_job",
-                "news", "shipyard", "curiosities",
+                "day_jobs", "shipyard", "curiosities",
             }:
                 nodes.append(CommandNode(text))
             elif text.startswith("mission_offer "):
                 nodes.append(CommandNode("mission_offer", self.quoted(text)))
             elif text.startswith("log "):
-                nodes.append(CommandNode("log", self.quoted(text)))
+                nodes.append(self.parse_log(text))
             elif text.startswith("reward "):
                 payload = text.partition(" ")[2].strip()
                 try:
@@ -755,7 +775,15 @@ class MissionParser:
                 payload = payload.strip()
                 self.parse_event_action(f"{command} {payload}".strip())
                 nodes.append(CommandNode(command, payload))
+            else:
+                raise ValueError(f"Unknown dialogue instruction in {self.path.name}: {text[:80]}")
         return nodes
+
+    def parse_log(self, text):
+        person = re.match(r'log "People" "([^"]+)" (".*")$', text)
+        if person:
+            return CommandNode("log_person", f"{person.group(1)}\n{self.quoted(person.group(2))}")
+        return CommandNode("log", self.quoted(text))
 
     def parse_choice(self, choice_indent):
         options = []
@@ -777,7 +805,7 @@ class MissionParser:
 
 
 def load_missions(directory):
-    missions = [MissionParser(path).parse() for path in sorted(Path(directory).glob("*.mission"))]
+    missions = [MissionParser(path).parse() for path in sorted(Path(directory).rglob("*.mission"))]
     used_ids = set()
     for mission in missions:
         base_id = mission.mission_id

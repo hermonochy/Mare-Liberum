@@ -1,0 +1,41 @@
+mission "Twenty Casks of Hair Oil"
+    category "side"
+    description "Fetch twenty casks of oil from Mermaid's Rest, so that Last Lantern can burn every night again."
+    source "Last Lantern"
+    destination "Last Lantern"
+    waypoint "Mermaid's Rest" "Collect twenty casks of lamp oil from Wenna's shop."
+    reward 340
+    to offer
+        has "Black Dulcie's Hair: done"
+    on offer
+        conversation
+            `The morning is washed clean. Wenna has been through every cupboard. She has found her own old boots, and they still fit.`
+            `"I'm staying," she says. "I don't mean for the storms. I mean every night, the way he did. There's twenty casks in my shop." She looks sideways. "Of course, somebody will have to pay for the next twenty."`
+            `Dulcie looks out of the window. "I might know a man who's got some oil," she says to the horizon. "I might not know where it came from."`
+            choice
+                `"I'll fetch the first twenty."`
+                    accept
+                `"I'll be back for them soon."`
+                    defer
+    on accept
+        log "Fetching twenty casks of oil from Mermaid's Rest. Wenna Tregallen is going to keep the light at Last Lantern every night. Dulcie will see that she doesn't run short, provided that nobody asks how."
+    on waypoint_1
+        conversation
+            `You load the casks. There's a small crowd watching. "That's a lot of oil," somebody says.`
+            choice
+                `"It's for Captain Rourke's hair."`
+                    `There is a thoughtful pause. "She *has* got lovely hair," says an old man, and several people nod.`
+                `"It's for ballast."`
+                    `Nobody believes you, but nobody can think of anything better.`
+    on visit
+        conversation
+            `They carry it up between them, a hundred and twelve steps, twenty times. Dulcie takes two casks at once and complains every step of the way. At sunset Wenna strikes the match, and holds it out to her.`
+            `"I only do the bad ones," says Dulcie.`
+            `"I know," says Wenna. "Do this one."`
+    on complete
+        conversation
+            `You're nine miles out when it comes round. It touches your sails, and turns them gold, and goes on over the sea to look for somebody else.`
+            `Officially, a passing sea captain is responsible. Dulcie has put it about in every tavern on the coast. Your name is mud among smugglers from here to Freehaven. Every so often one of them stands you a drink, and won't tell you why.`
+            set hearth_last_lantern true
+            modify_entity port "Last Lantern" description "The light burns every night again, and Wenna Tregallen keeps it. Its oil arrives by moonlight, in unmarked casks. A certain smuggler is said to be furious about the whole thing."
+        log "Last Lantern is lit again. Wenna has the lamp and Dulcie has her reputation. I've been given the blame, and am dining out on it."

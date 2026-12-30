@@ -1,0 +1,29 @@
+mission "A Magazine with Two Keys"
+    category "side"
+    description "Take Gunner Crouch and his mate Will to Port Azure to give evidence to the ordnance board."
+    source "Redoubt"
+    destination "Port Azure"
+    reward 440
+    passengers 2
+    to offer
+        has "The Inspection After the Fire: done"
+    on offer
+        conversation
+            `Will comes out from behind the door. He's fifteen, and it looks as if he's been up all night deciding to be thirty.`
+            `"I'm going to tell them," he says. "He can't stop me. He can't even do up his own buttons."`
+            `"The Board's sitting at Port Azure," says Crouch, after a silence. "I suppose we'd both better go."`
+            choice
+                `"I'll take you both."`
+                    accept
+                `"Give it another day."`
+                    defer
+    on accept
+        log "Taking Gunner Crouch and Will to Port Azure. Each of them means to take the blame."
+    on visit
+        conversation
+            `They both confess at the same time. The Board has to ask them to go one after the other.`
+            `The examiner puts down her magnifying glass. "I have been doing this for twenty years," she says, "and I've never before had two people *fight* over it." She turns to the rest of the Board. "One man had a cold, and one boy had a lamp. It shouldn't take only that. If a fort can blow up because somebody has a cold, then it isn't the cold that's wrong."`
+            `"What would you do about it?" says the chairman, not to her. He's asking Will.`
+            `"Two locks," says Will. "Two keys. And two people. So that nobody ever has to go in there on his own."`
+    on complete
+        log "Neither of them was punished. The Board asked Will what he'd do, and he said two locks, two keys and two people, so that nobody ever has to go in alone."

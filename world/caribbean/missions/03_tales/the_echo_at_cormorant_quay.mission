@@ -1,0 +1,27 @@
+mission "The Echo at Cormorant Quay"
+    category "side"
+    description "There is an echo at Cormorant Quay that answers back. Ask an expert at San Aurelio."
+    source "Cormorant Quay"
+    destination "San Aurelio"
+    reward 290
+    to show
+        expression time >= 900 and jobs >= 1
+    on offer
+        conversation
+            `"Shout something," says the harbourmaster at Cormorant Quay. You're under the cliff. You shout, "Hello!"`
+            `"*Hello!*" says the cliff. "*Who's that?*"`
+            `"It started in the spring," says the harbourmaster. He's rather pale. "There's nothing up there. There's a monk at San Aurelio who writes about echoes. Would you ask him if they do that?"`
+            choice
+                `"I'd like to know, too."`
+                    accept
+                `"Ask it what it wants."`
+                    defer
+    on accept
+        log "There's an echo at Cormorant Quay that asks questions. Going to ask a monk at San Aurelio about it."
+    on visit
+        conversation
+            `The monk listens with his eyes shut. "There are three sorts of echo," he says. "There's the single, and there's the multiple. And there's the one where somebody's *stuck*."`
+            `You think about that. You think about it all of the way back to the cliff, a good deal faster than you came.`
+            `There's a cave half way up, and a goatherd in it, who's called Benno. His rope had broken. He'd been living on eggs. "I did *say*," says Benno. "I shouted *Help* for a week. You all just shouted it back."`
+    on complete
+        log "The echo at Cormorant Quay was a goatherd. He'd been up there since the spring. He said that people had been very friendly, but not much use."

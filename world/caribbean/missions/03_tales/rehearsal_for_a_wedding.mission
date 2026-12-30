@@ -1,0 +1,30 @@
+mission "Rehearsal for a Wedding"
+    category "side"
+    description "Take a bride, her mother and two aunts from Puerto Cielo to Sugarhook. The bride hasn't met him yet."
+    source "Puerto Cielo"
+    destination "Sugarhook"
+    reward 340
+    passengers 4
+    to show
+        expression time >= 1100 and jobs >= 2
+    on offer
+        conversation
+            `"He's very well spoken of," says the mother.`
+            `"He's got his own mule," says the first aunt.`
+            `"I've had a letter," says the bride. Her name's Rufina. She's perfectly calm. "It's got a lot of *hoping* in it. He hopes that I'm well. He hopes that I don't mind the rain. I'm going to look at his hands. You can tell from the hands. If I don't like them, then I'll cough, and I'd be obliged if you'd have the boat ready."`
+            choice
+                `"I'll keep the oars out."`
+                    accept
+                `"I'd want to meet him first."`
+                    defer
+    on accept
+        log "Taking Rufina to Sugarhook, to be married to a man she's never met. If she coughs, then we're leaving."
+    on visit
+        conversation
+            `You've got the boat ready. You've got four men with their oars up.`
+            `He's standing on the end of the jetty with a mule. He's about as handsome as the mule is. He's scrubbed his hands so hard that they're raw, and they're shaking. He's got a bit of paper with what he was going to say, and he's dropped it in the sea.`
+            `Rufina looks at his hands. She draws a breath. Everyone in the boat leans forward.`
+            `She hiccups.`
+            `"That wasn't it," she says quickly, over her shoulder. "That *doesn't count*."`
+    on complete
+        log "Rufina didn't cough. We had the boat out for an hour, to be sure. We were asked to stay for the cake."

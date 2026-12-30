@@ -1,0 +1,25 @@
+mission "The Undertaker's Mistake"
+    category "side"
+    description "Take a coffin from San Aurelio to Gallows Key. The undertaker wants you to know that he's very sorry."
+    source "San Aurelio"
+    destination "Gallows Key"
+    reward 310
+    to show
+        expression time >= 1200 and jobs >= 2
+    on offer
+        conversation
+            `"It's a mix-up," says the undertaker. "There were two. There was Mr Amos Judd, a very respected deacon, who was to be buried here. And there was Bad Harry Judd, who was a pirate, and was to go to Gallows Key." He mops his face. "I've buried Harry. In the *cathedral*. The Bishop spoke for an hour. He said that he'd never raised his voice to a living soul. There were lilies." He looks at the coffin. "So that's the deacon."`
+            choice
+                `"I'll take him. I'll explain when I get there."`
+                    accept
+                `"You've got to tell them."`
+                    defer
+    on accept
+        log "Taking a respectable deacon to a pirate's funeral at Gallows Key. Somebody's mixed up the coffins."
+    on visit
+        conversation
+            `You meant to explain. But they've been waiting for three days, and they're quite drunk already. There are a hundred of them. They fire off all their guns. They sing the one about the bosun's wife. A woman with one eye climbs up on the coffin, and kisses it, and says that he was the wickedest, bravest, best-hearted devil that ever lived.`
+            `There's a thin, pale lady in black, right at the back, in a bonnet. She came on the packet. She's found out as well.`
+            `"I'm Mrs Judd," she says. "The deacon's wife." Her eyes are very bright. "Don't you dare to stop them. He'd have *loved* it."`
+    on complete
+        log "The deacon's had a pirate's funeral, and the pirate's in the cathedral. Neither of the widows wants it changed."

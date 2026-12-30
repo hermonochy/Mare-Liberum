@@ -1,0 +1,32 @@
+mission "The Fever Line"
+    category "side"
+    description "Three ships off Saint Brigid have fever aboard and the harbour is closed. Take Doctor Sol's notes to the physicians at Havana."
+    source "Saint Brigid"
+    destination "Havana"
+    reward 340
+    to show
+        expression time >= 1500 and jobs >= 3
+    on offer
+        conversation
+            `There's a rope across the harbour mouth with yellow rags tied along it. Doctor Amara Sol meets you at the rope, in a rowing boat. She has been awake for two days and it has made her very polite.`
+            `"I have nineteen sick, on three ships. Everyone ashore will tell you that it came from the fishing village, because everyone ashore dislikes the fishing village." She passes up a packet on the end of a boathook. "It didn't. Nobody from the village is ill. I'd like someone at Havana to look at my notes and tell me what I'm not seeing."`
+            choice
+                `"I'll go now."`
+                    accept
+                `"Is it safe to touch this?"`
+                    `"I've baked it," she says. "It may smell of bread."`
+                    choice
+                        `"I'll go now."`
+                            accept
+                        `"I can't risk it."`
+                            defer
+                `"I can't risk it."`
+                    defer
+    on accept
+        log "Taking Doctor Sol's notes to Havana. There's fever on three ships at Saint Brigid, and the fishing village is being blamed for it."
+    on visit
+        conversation
+            `The physicians at Havana lay the notes out on a long table. They argue for an hour, and then a very old one, who hasn't spoken, puts his finger on three lines.`
+            `"These ships came from different places. They carried different things. They never met. But look here. All of them bought *water*."`
+    on complete
+        log "The three fever ships had nothing in common, except that all of them bought water."

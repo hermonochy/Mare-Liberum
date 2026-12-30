@@ -1,0 +1,25 @@
+mission "A Good Name for a Bad Ship"
+    category "side"
+    description "The Calamity has the worst name at sea, and nobody will insure her. Take her papers from Crown's Fall to be changed at Port de Lune."
+    source "Crown's Fall"
+    destination "Port de Lune"
+    reward 320
+    to show
+        expression time >= 1100 and jobs >= 2
+    on offer
+        conversation
+            `She's a sweet little brig, and there's nobody on the quay within thirty feet of her. "Three owners, all drowned," says her fourth. "In their *baths*, one of them. It's nothing to do with her. But who'll sail in the *Calamity*?" He's got the forms. "I want to change it. It has to be done at the registry in Port de Lune. I've put down *Felicity*."`
+            choice
+                `"I'll have it changed."`
+                    accept
+                `"I'm not sure that she'd like that."`
+                    defer
+    on accept
+        log "Taking the Calamity's papers to Port de Lune, so that she can be called the Felicity."
+    on visit
+        conversation
+            `The registrar's looking through the old papers. "She's been changed before," he says. "She was the *Prosperity*. That one drowned. Before that, she was the *Good Fortune*. So did he." He goes back another page. "The name she was launched with was *Calamity Jane Tucker*. She was the builder's aunt."`
+            `He looks at the form for a while. Then he picks up his pen. "I wonder," he says, "if she's just been trying to tell people."`
+            `*Jane Tucker* came home from her first voyage eleven days early. She's never so much as lost a bucket since.`
+    on complete
+        log "The Calamity is called the Jane Tucker again, which was the name she was launched with. She's behaving beautifully."

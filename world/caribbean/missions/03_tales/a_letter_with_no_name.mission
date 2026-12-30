@@ -1,0 +1,26 @@
+mission "A Letter with No Name"
+    category "side"
+    description "A love letter has been found in a bottle. It was thrown into the sea at Port Azure. Find out who wrote it."
+    source "Tortuga"
+    destination "Port Azure"
+    reward 320
+    to show
+        expression time >= 900 and jobs >= 1
+    on offer
+        conversation
+            `The girl at the Crooked Anchor has been keeping it behind the bar. It's a love letter. It washed up in a bottle, with no name on it at either end.`
+            `"It's the loveliest thing I ever read," she says. "*I have looked for you in every ship.* I've read it to everyone who comes in, and there's a cooper who can't get through it. It was written on the back of a bill from a hatter in Port Azure." She gives it to you with both hands. "Somebody there must know."`
+            choice
+                `"I'll ask the hatter."`
+                    accept
+                `"Let the sea keep its secrets."`
+                    defer
+    on accept
+        log "Looking for whoever wrote a love letter that was found in a bottle. It's on the back of a hatter's bill from Port Azure."
+    on visit
+        conversation
+            `"That's my hand," says the hatter. He's a small bald man, and he goes pink all the way up. "I throw one in every Sunday. I've not got anybody, you see. I just thought that *somebody* ought to have it."`
+            `You tell him that they've read it out loud in the Crooked Anchor every night for a month. You tell him about the cooper. And then, since he's still standing there, you tell him about the girl, and the way she held it.`
+            `"Does she wear hats?" says the hatter.`
+    on complete
+        log "The love letter was by a hatter in Port Azure, who'd written it to nobody in particular. He's taken a passage to Tortuga, with a hatbox."

@@ -1,0 +1,30 @@
+mission "The Seed Boats"
+    category "side"
+    description "Take the first graft that has flowered at Puerto Cielo home to Catalina Velez."
+    source "Puerto Cielo"
+    destination "Santa Isabela"
+    reward 540
+    to offer
+        has "A Crate of Healthy Roots: done"
+        expression since_mission("A Crate of Healthy Roots") >= 900
+    on offer
+        conversation
+            `It's a very small tree, in a very big pot. It has four leaves and one flower. The whole of the hill has come down to see it off.`
+            `"It's the first," says the grower. "It's from a cutting of hers. We thought that she ought to have it back." He puts his hand round the flower, against the wind. "Don't let it get salt on it."`
+            choice
+                `"It can have my cabin."`
+                    accept
+                `"Let it get stronger first."`
+                    defer
+    on accept
+        log "Taking a very small orange tree to Catalina at Santa Isabela. It has my cabin."
+    on visit
+        conversation
+            `The hillside is brown and bare, except that when you look along it there are sticks, row after row of them, and every stick has got a leaf on it.`
+            `Catalina takes the pot from you. She puts her face into the flower and stays there.`
+            `"What will you call it?" you ask.`
+            `She looks along the row. The nurseryman's at the end of it, on his knees, watering. He's done that every day, she says, before it gets light. He thinks that she doesn't know.`
+            `"I'll ask him," says Catalina.`
+    on complete
+        log "The groves are growing back, sweet on top of bitter. Catalina asked the nurseryman to name the first tree. He called it Perdón."
+        log "People" "Catalina Velez" "Orange grower at Santa Isabela. Her trees have names."

@@ -1,0 +1,27 @@
+mission "The Lamplighter's Holiday"
+    category "side"
+    description "The lamplighter of Port de Lune is having his first holiday in forty years. Take him to Pelican's Rest."
+    source "Port de Lune"
+    destination "Pelican's Rest"
+    reward 270
+    passengers 1
+    to show
+        expression time >= 700 and jobs >= 1
+    on offer
+        conversation
+            `"I've lit those lamps every night for forty years," says the lamplighter. "I've never seen what happens to the dark, if you leave it alone." He's got a very small bag. "Somebody told me that at Pelican's Rest they haven't got any lamps at all."`
+            choice
+                `"They haven't. They've got a goat. Come aboard."`
+                    accept
+                `"You'll trip over things."`
+                    defer
+    on accept
+        log "Taking the lamplighter of Port de Lune to Pelican's Rest for a holiday. He wants to see the dark."
+    on visit
+        conversation
+            `You find him on the beach at midnight, lying flat on his back. There isn't a light anywhere. The whole sky's come down to about ten feet above his nose.`
+            `"There's *hundreds*," he says, in a whisper. "Who does them?"`
+            `You lie down as well. It seems the natural thing to do. After a while something warm and smelly comes and lies down on the other side of him. It's wearing a chain of office.`
+            `"I'll have to go back on the Friday," says the lamplighter. "But I might leave one of them out. Just the one, at the end. So that people can see."`
+    on complete
+        log "There's one lamp in Port de Lune that's never lit any more, at the end of the mole. People go and stand there."

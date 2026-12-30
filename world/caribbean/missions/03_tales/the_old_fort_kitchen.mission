@@ -1,0 +1,26 @@
+mission "The Old Fort Kitchen"
+    category "side"
+    description "Workmen at Redoubt have found a sealed kitchen under the fort, with the table laid. Take what was on it to an antiquary at Port Royal."
+    source "Redoubt"
+    destination "Port Royal"
+    reward 280
+    to show
+        expression time >= 1300 and jobs >= 2
+    on offer
+        conversation
+            `They were digging a drain, and the floor fell in. There's a kitchen down there. It's been bricked up for a hundred years. There's a long table, laid for twenty, and in the middle, under a cover, there's a pie.`
+            `"Nobody's going to touch it," says the foreman. "There'll be a reason that they bricked it up." He's put it in a box, with straw. "There's a gentleman at Port Royal who writes books about this. He can have it."`
+            choice
+                `"I'll carry the pie."`
+                    accept
+                `"Put it back."`
+                    defer
+    on accept
+        log "Taking a pie to an antiquary at Port Royal. It was found in a bricked-up kitchen under the fort at Redoubt, and it's a hundred years old."
+    on visit
+        conversation
+            `The antiquary's so excited that he has to be given a chair. He's got gloves on. He lifts the crust with a paper knife. You all lean in.`
+            `It's empty. There's a slip of paper in it, folded up small.`
+            `He puts on another pair of spectacles. "It's Spanish," he says. "It's the cook. *You said that you would be back by eight.*"`
+    on complete
+        log "The pie from Redoubt had nothing in it but a note from the cook. The garrison had been late for dinner. She'd bricked up the kitchen and gone home."

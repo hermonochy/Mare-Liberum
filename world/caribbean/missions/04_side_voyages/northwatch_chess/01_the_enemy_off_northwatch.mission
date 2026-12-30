@@ -1,0 +1,32 @@
+mission "The Enemy Off Northwatch"
+    category "side"
+    description "The signalman at Northwatch says that an enemy ship has been signalling to him every night for a year. Take his log to the Watch at Havana."
+    source "Northwatch"
+    destination "Havana"
+    reward 330
+    to show
+        expression time >= 900 and jobs >= 2
+    on offer
+        conversation
+            `There's one man at Northwatch at night. His name's Edwin Moss, and he hasn't had a proper conversation since March.`
+            `"There's a light out to sea," he says. "It flashes, every night at ten. It's not in any code that we've got. I've written it all down. It goes: *four and four. Two and six. Four and five.* I think that it's *gun positions*." He gives you a book. "Would you take it to Havana? I haven't been sleeping."`
+            choice
+                `"I'll take it to the Watch."`
+                    accept
+                `"What do you do when it flashes?"`
+                    `He goes pink. "I flash back," he says. "It seemed rude not to."`
+                    choice
+                        `"I'll take it to the Watch."`
+                            accept
+                        `"Get a dog, Edwin."`
+                            defer
+                `"Get a dog, Edwin."`
+                    defer
+    on accept
+        log "Taking a book of mysterious signals from Northwatch to the Watch at Havana. The signalman thinks they're gun positions."
+    on visit
+        conversation
+            `The code officer has had it for two hours. Then there's a shout of laughter from behind the door.`
+            `"It isn't guns," he says. He's got a chessboard out. "*Pawn to the king's fourth.* It's an *opening*. And your man Moss sent back *four and four*. He's playing the other side, and he doesn't know it." He moves another piece. "It's been going on for a year. He's lost eleven games." He frowns at the board. "He's not bad, mind you."`
+    on complete
+        log "The enemy off Northwatch is playing chess. Edwin Moss has been answering at random for a year, and has lost eleven games without knowing that there was one."

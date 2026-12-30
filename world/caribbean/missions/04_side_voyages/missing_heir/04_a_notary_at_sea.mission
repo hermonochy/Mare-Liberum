@@ -1,0 +1,33 @@
+mission "A Notary at Sea"
+    category "side"
+    description "Take the notary and her papers to the hearing at San Telmo. Sarmiento's family have hired a cutter to see that she doesn't arrive."
+    source "Crown's Fall"
+    destination "San Telmo"
+    reward 540
+    passengers 2
+    objective kills 1
+    enemy "Family Feeling" "Cutter"
+    battlefield "the waters off Crown's Fall" 21615 5936
+    to offer
+        has "The Crew's Claim: done"
+    on offer
+        conversation
+            `Beatriz de la Cruz has never been to sea. She has brought her fat book, a stool, and a bag of lemons.`
+            `"I should mention that the family know about the hearing," she says. "They've asked me to reconsider. They did it through the window, with a brick." She sits down on the stool. "One of the cousins has a fast cutter. I believe she's called *Family Feeling*."`
+            choice
+                `"Sit somewhere low, and hold on to your book."`
+                    accept
+                `"I'd let the brick have it."`
+                    defer
+    on accept
+        log "Taking the notary Beatriz de la Cruz to a hearing at San Telmo. The Sarmiento cousins have a cutter out looking for us."
+    on victory
+        conversation
+            `The *Family Feeling* goes down in a strong smell of lemon. The notary had been throwing them. "It isn't in the statutes," she says, "but I felt better."`
+    on visit
+        conversation
+            `The judge at San Telmo hears the family's lawyer for two hours. Then he hears the notary, who reads one line from the fat book and sits down.`
+            `"Is the young woman here?" says the judge. "Does she want the ship?"`
+            `"No, sir," says Paloma. "I want what I'm owed. He always said that I had to ask for it." She swallows. "I didn't know that he meant it. I'm asking."`
+    on complete
+        log "The judge has found for Paloma. The Dulcinea's hers, in place of fifteen years of wages. Captain Sarmiento told her she'd have to ask."

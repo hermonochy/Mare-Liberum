@@ -1,0 +1,34 @@
+mission "The Last Investor"
+    category "side"
+    description "Take Sir Peregrine Wix to inspect his island at Port Folly, and be ready to catch him."
+    source "St Anne's Exchange"
+    destination "Port Folly"
+    lead "Sir Peregrine Wix is waiting on the quay at St Anne's Exchange with a rolled umbrella and a picnic."
+    reward 120
+    to offer
+        has "The Magnificent Ruin: done"
+    on offer
+        conversation
+            `He has a rolled umbrella, a picnic, and all he owns in a very small bag. The cheesemonger has come out to wave. "He's three months behind on the rent," she tells you quietly. "I never liked to say. He bows to me every morning."`
+            choice
+                `"All aboard for Port Folly, Sir Peregrine."`
+                    accept
+                `"I'm not quite ready to sail."`
+                    defer
+    on accept
+        log "Taking Sir Peregrine Wix to see Port Folly. I have warned him twice more. He has brought a picnic."
+    on visit
+        conversation
+            `You follow him round with your arms half out. He goes up the marble staircase to the floor that isn't there, and admires the view from it. He walks through forty empty rooms and says "Oh, I say!" in every one. In the ballroom he stops under the hole in the roof, where the light comes down on the lizards, and does not say anything at all.`
+            `This is it, you think. You get ready.`
+            `"It's perfect," says Sir Peregrine Wix, in a very small voice. "It's just as I imagined it." He blows his nose. "I shall live in the east wing."`
+            choice
+                `"There's no water, Sir Peregrine."`
+                    `"Isn't there? How very dry." He looks about him. "One will simply have to buy some. What have we got to sell?"`
+                `"There's nothing here to live on."`
+                    `"Nonsense!" he says. "We've got four thousand of *those*."`
+    on complete
+        conversation
+            `He holds a chamber pot up to the sun and turns it round by the handle. You can almost see him thinking. It is like watching somebody move a wardrobe.`
+            `"Captain," he says slowly, "if you'd never met one of these before. If you were, let us say, very rich, and rather new to it. What would you suppose that it was *for*?"`
+        log "Sir Peregrine loves Port Folly. He has moved into the east wing with the lizards. He has no water and no money, but he has four thousand chamber pots, and I think that he has just had an idea. I'm worried."

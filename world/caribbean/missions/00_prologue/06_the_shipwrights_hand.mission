@@ -1,0 +1,14 @@
+mission "The Shipwright's Hand"
+    category "intro"
+    description "Learn where to repair and refit your ship, buy vessels and manage escorts."
+    reward 0
+    to start
+        expression (docked and mission("Destination: Havana") == 'done')
+    on accept
+        set tutorial_shipwright_done true
+        conversation
+            `Havana is white stone, straight lines, and soldiers in Meridian Company blue. Ward has turned his collar up, although it is not cold.`
+            `"Repairs mends your hull. Do it before you need to, not after. The Shipyard sells ships, the Outfitter sells everything you bolt to them. When you've money enough for a second hull, the Fleet page is where you tell her what to do."`
+            `"And look at Diplomacy now and then. It tells you who's cross with you. Every flag in these waters keeps a list, and it's no good finding out you're on one when you're already in the harbour."`
+    to complete
+        expression (flag('tutorial_shipwright_done'))

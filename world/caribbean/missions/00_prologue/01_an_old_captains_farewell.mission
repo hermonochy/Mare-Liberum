@@ -1,0 +1,92 @@
+mission "An Old Captain's Farewell"
+    category "intro"
+    name "A First Passage"
+    description "Carry Captain Elias Ward and his sea chest from Port Royal to Mara Bell in Tortuga. LEFT and RIGHT steer the ship; UP and DOWN set the sails."
+    source "Port Royal"
+    destination "Tortuga"
+    reward 120
+    illustration "harbour_dawn"
+    on offer
+        conversation
+            `Yesterday you bought a ship.`
+            `She is called the Wayward Gull, and nobody at the Port Royal harbour auction could tell you much more about her than that. Her last captain sailed for the eastern cays and did not come back for her. The harbourmaster wanted his berth. You had been saving for four years, there were no other bidders, and Hobb at the shipyard gave her hull a kick and said she would probably float.`
+            `She floats. You have a patched mainsail, eight crew who have agreed to be paid later, and 175 gold in the world.`
+            `You are wiping tar off the rail when a man in a faded blue coat stops on the quay. He is sixty or thereabouts, with a sea chest on his shoulder that he does not seem to find heavy. He reads the name on your stern, and then looks along the whole length of her, slowly, the way people look at a house they used to live in.`
+            `"She's yours, then?"`
+            choice
+                `"Since yesterday. I keep coming up on deck to check she hasn't changed her mind."`
+                    goto first_ship
+                `"She is. Mind the paint, it's the only thing holding the paint on."`
+                    goto first_ship
+                `"Depends. Does she owe you money?"`
+                    goto owes
+            label owes
+                `He laughs, which seems to surprise him. "No. Nothing like that."`
+                goto first_ship
+            label first_ship
+                `"Elias Ward," he says, and offers a hand like a piece of old rope. "I have the brig Nancy, over there in the yard with no foremast. The yard says three weeks. A yard always says three weeks. In the meantime I've a letter to deliver in Tortuga and nobody to deliver it but me."`
+                `He sets the chest down. "So here's a proposal. A hundred and twenty gold to carry me and this across. It's a short run, and I'll teach you what I know on the way. You've bought a ship, Captain. It isn't the same as having one."`
+                goto questions
+            label questions
+                choice
+                    `"What's in the chest?"`
+                        goto chest
+                    `"Why my ship? There are a dozen in this harbour that don't leak."`
+                        goto why
+                    `"What sort of things would you teach me?"`
+                        goto advice
+                    `"Come aboard, Captain Ward. Tortuga it is."`
+                        accept
+                    `"I'd rather learn on my own, if it's all the same." (Skip the lessons.)`
+                        goto alone
+            label chest
+                `"Shirts. Some charts I'm fond of. A letter for Mara Bell, who keeps a chandlery there. We sailed together a long time ago, and she'll skin me if I send it by the packet boat."`
+                goto questions
+            label why
+                `"Because you're cheap," he says at once. Then he glances at the Gull's side again, down where the planking meets the water. "And I knew her before. By sight. I'd like to see her with somebody aboard who gives a damn about her."`
+                goto questions
+            label advice
+                `"How to turn her without swearing. When to reef, which is always sooner than you'd like. How to use the guns, and how to arrange matters so you don't have to." He considers. "How to tell when a harbour is lying to you. That one takes longer."`
+                goto questions
+            label alone
+                `Ward nods as if you have passed something. "Fair. I'd have said the same at your age, and been wrong, but I'd have said it." He lifts the chest. "If you change your mind about old men, the Nancy will be in the yard until doomsday."`
+                `He is halfway down the quay when he turns round. "There's money in Havana, if you want some. The Company's shipping office pays strangers to carry paper. Dull as ditchwater. It'll keep you fed."`
+                log "People" "Elias Ward" "An old merchant captain, master of the brig Nancy, which is in the Port Royal yard waiting for a new foremast. Offered to teach me the ropes on my first morning. I told him I would manage."
+                set_mission_state "An Old Captain's Farewell" done
+                set_mission_state "The Harbour's Routine" done
+                set_mission_state "The Oars" done
+                set_mission_state "A Gunner's Lesson" done
+                set_mission_state "Destination: Havana" done
+                set_mission_state "The Shipwright's Hand" done
+                set_mission_state "Charts and Rumours" done
+                set_mission_state "A Captain's Own" done
+                set tutorial_complete true
+                set ward_aboard false
+                close
+    on accept
+        set ward_aboard true
+        conversation
+            `Ward carries his own chest aboard and stows it in the spare berth before anyone can offer. When you look in on him he is sitting on the bunk, winding a silver watch and holding it to his ear.`
+            `He sees you see it. "Stopped years ago," he says. "Habit."`
+            `Mara Bell's chandlery is by the south pier in Tortuga. Press L to cast off when you are ready.`
+        log "Captain Elias Ward has hired us to carry him and his sea chest from Port Royal to Mara Bell in Tortuga. He has offered to teach me the ropes on the way. I have not admitted that I need him to."
+        log "People" "Elias Ward" "An old merchant captain, master of the brig Nancy, which is in the Port Royal yard waiting for a new foremast. Patient, dry, and exact. Carries a silver watch that does not work and winds it anyway."
+    on depart
+        conversation
+            `The harbour slides astern. Ward comes and stands by the wheel with his hands behind his back.`
+            `"UP gives her more canvas, DOWN takes it in. More sail, more speed, less say in where you end up. LEFT and RIGHT are the helm. She'll think about it before she answers, so ask early."`
+            `A gust leans on the Gull and she staggers a point off course. You fetch her back. Ward has not moved. "There," he says. "You've had your first argument. She won't always let you win."`
+    on visit
+        conversation
+            `Mara Bell's chandlery smells of tar and candle wax, and everything in it has a price written on it, including the stool. Mara herself is a square, grey woman with a pencil behind each ear. She looks up, sees Ward, and does not smile so much as stop frowning.`
+            `"You're late," she says.`
+            `"I'm not expected."`
+            `"You've been not expected since March." She takes the letter, checks the seal, and puts it inside her apron unread. Then she looks at you, and past you through the window to where the Gull is tied up. For just a moment her face does something complicated.`
+            `"That's Crowe's boat," she says.`
+            `"It was," says Ward. "It's the captain's now." Neither of them adds anything to that.`
+    on complete
+        conversation
+            `Ward counts a hundred and twenty gold onto the counter. Mara moves the pile two inches so that it is no longer on her newspaper.`
+            `"The yard's written," Ward tells you, folding up a note. "It's now five weeks. If you can stand the company I'll keep the berth a while. You steer like somebody trying to put out a fire, but it's coming along."`
+        log "Delivered Captain Ward and his letter to Mara Bell in Tortuga. He is staying aboard until his own ship is repaired."
+        log "People" "Mara Bell" "Runs the chandlery by the south pier in Tortuga. Sailed with Ward years ago; neither of them says on what. She knew the Wayward Gull's last captain, whose name was Crowe."

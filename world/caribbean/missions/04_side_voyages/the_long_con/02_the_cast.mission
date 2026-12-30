@@ -1,0 +1,24 @@
+mission "The Cast"
+    category "side"
+    description "Madame Zéphirine needs a forger, a duke and a very large box. Fetch them from Tortuga."
+    source "Port de Lune"
+    destination "Tortuga"
+    reward 500
+    to offer
+        has "Madame Zéphirine: done"
+    on offer
+        conversation
+            `"There's three parts to it," says Madame Zéphirine. She's drawing on a napkin. "There's something he wants. There's a reason he mustn't tell anybody. And there's somebody that he can *look down* on. If he thinks he's cleverer than you are, then he'll never count his change." She folds the napkin. "I'll want a man called Basil. He does dukes. There's a girl named Tuppence, who does paper. And get me a crate, six feet by six. It doesn't matter what's in it."`
+            choice
+                `"I'll fetch them. What are we selling?"`
+                    accept
+                `"I've changed my mind."`
+                    defer
+    on accept
+        log "Collecting a duke, a forger and an empty crate from Tortuga, for Madame Zéphirine."
+    on visit
+        conversation
+            `Basil's a duke down to the fingernails. He was a footman, he says, and had plenty of time to look. Tuppence is fifteen. She's got ink on her tongue. "Is it Vaughan?" she says. "It's *Vaughan*, isn't it? He's got my mum." She has the letters of credit done before you've left the harbour, and they're better than the real ones.`
+            `The crate's got FRAGILE on it. You keep walking round it. It's empty, and you've packed it yourself, and you still want to know what's inside.`
+    on complete
+        log "We've got Basil, who's a duke, and Tuppence, who's a forger. Her mother's one of the four hundred. The crate's empty. It's surprisingly hard to believe it."

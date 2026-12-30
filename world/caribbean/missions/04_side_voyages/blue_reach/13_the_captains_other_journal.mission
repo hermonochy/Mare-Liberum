@@ -1,0 +1,29 @@
+mission "The Captain's Other Journal"
+    category "side"
+    description "Take Tomás Vale home to Crown's Fall, with the journal that his brother left for him."
+    source "San Telmo"
+    destination "Crown's Fall"
+    reward 640
+    passengers 1
+    to offer
+        has "The Kingdom Below: done"
+    on offer
+        conversation
+            `Tomás has got a book in his lap. He hasn't opened it.`
+            `"They'd kept it for me," he says. "It's Esteban's. It's his *other* one. There's the ship's log, and then there's this. They've been handing it down. They wouldn't let anybody read it. It says on the front, *For my brother, when he comes.*" He rubs the cover with his thumb. "He lived till he was eighty, over there. That's four years, here. I was *thirty-eight*. I was mending the roof."`
+            choice
+                `"Let's get you home. You can read it there."`
+                    accept
+                `"Take all the time you need."`
+                    defer
+    on accept
+        log "Taking Tomás Vale home, with a journal that his brother left for him three hundred years ago."
+    on visit
+        conversation
+            `You're almost at the gangway when he calls you back.`
+            `"He wrote in it every year, on my birthday," says Tomás. "He used to tell me what the weather was like. He'd got a house. He'd got *nine children*. He says here that he's forgotten what my voice sounds like, but he does remember that I couldn't whistle." He turns to the end. "He was sorry about the wine. I don't know what he means about the wine." He stops for a bit.`
+            `"The last one just says, *Thomasito. Nice day. Wish you had come.*"`
+            `He shuts the book, and he looks out at the end of the garden, where the tide comes in.`
+            `"Well," says Tomás, "I did."`
+    on complete
+        log "Esteban Vale wrote to his brother every year on his birthday, until he was eighty. He'd remembered that Tomás couldn't whistle."

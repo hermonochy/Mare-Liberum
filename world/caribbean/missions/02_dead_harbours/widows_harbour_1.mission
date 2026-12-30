@@ -1,0 +1,46 @@
+mission "The Stones Facing the Sea"
+    category "side"
+    description "Somebody has left an unopened parcel at a memorial stone in Widow's Harbour. Take it to Hannah Penrose at Lantern Bay."
+    source "Widow's Harbour"
+    destination "Lantern Bay"
+    reward 60
+    illustration "grave"
+    to offer
+        expression (docked)
+    on offer
+        conversation
+            `On one night in 1699 a hurricane took every boat in Widow's Harbour. There are twenty-three stones, in a line along the beach, facing out. The names have been worn nearly smooth.`
+            `All but one. It is at the very end, and it's been cut again, not long ago, by somebody with more anger than skill. THOMAS PENROSE. At the foot of it lies a little pile of parcels. They are done up in sailcloth. Not one of them has been opened.`
+            `They are all addressed in the same writing: Mrs H. Penrose, Lantern Bay. They have all been tied with the same odd-looking knot.`
+            choice
+                `"Why would she bring them here, and leave them?"`
+                    goto why
+                `Pick up the newest one.`
+                    goto why
+            label why
+                `The newest one clinks. It's money. There must be about twenty years' savings lying there in the sand, and nobody has touched it.`
+                `"Sailors won't," says your bosun. "Not off a grave. But somebody's put it on one."`
+                choice
+                    `Take a parcel to Mrs Penrose, and ask her.`
+                        accept
+                    `Leave them where they are.`
+                        defer
+    on accept
+        log "A hurricane killed twenty-three men from Widow's Harbour in 1699. Somebody sends money to the mother of one of them, Thomas Penrose, and she carries it to his stone and leaves it there unopened. I'm taking a parcel back to her at Lantern Bay to find out why."
+    on visit
+        conversation
+            `Hannah Penrose is seventy-two and lives in one room at Lantern Bay, with nothing in it that she doesn't need. She looks at the parcel and doesn't take it.`
+            `"You can put that back where you got it," she says.`
+            choice
+                `"Who sends them, Mrs Penrose?"`
+                    goto who
+                `"It's a lot of money to leave on a grave."`
+                    goto who
+            label who
+                `"He does." She picks up the parcel by its string and holds it out for you to look at. "Do you see that knot? It's a sheet bend, tied backwards. I taught him that knot. He was left-handed, and I never could cure him of it. There's only ever been one person in the world that tied it like that." She drops it on the table. "I'm sent one every Christmas. I'm not *stupid*. I know my own son's knots."`
+    on complete
+        conversation
+            `"He's alive," you say.`
+            `"He's been alive for sixteen years," says Hannah Penrose. "And he's never had the common courage to come and tell me so. So I thought, very well, my lad. If you'd like to be dead then you can have a stone. I cut it myself."`
+        log "Thomas Penrose never drowned. His mother has known it all along, from the way he ties his parcels. She's so angry that he won't come and tell her himself that she carved him a gravestone, and leaves his money on it."
+        log "People" "Hannah Penrose" "Seventy-two, of Widow's Harbour and Lantern Bay. Knows her own son's knots."

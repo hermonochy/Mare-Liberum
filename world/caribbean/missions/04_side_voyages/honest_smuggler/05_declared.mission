@@ -1,0 +1,33 @@
+mission "Declared"
+    category "side"
+    description "Take Miss Tarn and Mr Lovell home to Black Gull Haven."
+    source "San Gabriel del Este"
+    destination "Black Gull Haven"
+    reward 560
+    passengers 2
+    to offer
+        has "In Plain Sight: done"
+        expression since_mission("In Plain Sight") >= 200
+    on offer
+        conversation
+            `They're standing on the quay about a yard apart. They've been writing to each other for six years, and it's the first time that either of them has had to talk.`
+            `"It's going to blow from the north," says Lovell finally.`
+            `"Then we ought to wait until Thursday," says Miss Tarn.`
+            `Neither of them seems to mind.`
+            choice
+                `"I'll sail on Thursday, then."`
+                    accept
+                `"I'll leave you two alone."`
+                    defer
+    on accept
+        log "Taking Miss Tarn and Mr Lovell to Black Gull Haven, on Thursday."
+    on visit
+        conversation
+            `She's painted out *TARN* on the boathouse. It says *TARN AND LOVELL, Importers*. They pay all their duty. He insists on it. He fills in the forms himself, of an evening, with enormous pleasure, and she checks them.`
+            `You leave them to it. There's a lantern on the step, so that you won't trip. There's a note under it.`
+            `*One captain,* it says. *Seen by us.*`
+            `It's in two different hands.`
+    on complete
+        log "Tarn and Lovell pay their duty on everything now, except for the bark. They left a lantern out for me."
+        log "People" "Wilhelmina Tarn" "Importer at Black Gull Haven. Keeps receipts."
+        log "People" "James Lovell" "Was a customs officer. Writes things down because they're true."

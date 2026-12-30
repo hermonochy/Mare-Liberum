@@ -1,0 +1,32 @@
+mission "Soundings at Saint Elmo Cay"
+    category "side"
+    description "Sail round the new island, Saint Elmo Cay, and take soundings for the charts."
+    offer_at "anywhere"
+    objective explore "Saint Elmo Cay"
+    reward 260
+    to offer
+        expression island_known('Saint Elmo Cay')
+    on offer
+        conversation
+            `There is a survey boat lying to, across your bow. A wet young man in it is holding up a speaking trumpet and a sandwich.`
+            `"I'm told that there's a new island!" he shouts. "I've got to go and put it on the chart! Only I've been round it twice, and I keep getting *different answers*! Would you do it? You've got a bigger ship!"`
+            choice
+                `"I'll take your soundings."`
+                    accept
+                `"What sort of different answers?"`
+                    `He looks at his notebook. "It was a hundred yards longer after lunch," he says.`
+                    choice
+                        `"I'll take your soundings."`
+                            accept
+                        `"I'd leave it until it's finished."`
+                            defer
+                `"I'm busy."`
+                    defer
+    on accept
+        log "Taking soundings round Saint Elmo Cay for a surveyor who keeps getting different answers. He says that it was longer after lunch."
+    on complete
+        conversation
+            `You go round it with the lead going, calling the depths. The sand steams a little. There is a crab on it already, walking up and down as if it had paid a deposit.`
+            `By the time that you're back where you started, the first sounding is wrong. You have to go round again. It's still coming up.`
+            `"I'll put *about*," says the surveyor, when you hand over the figures. He writes it in, with the date, and after some thought he adds the time.`
+        log "Saint Elmo Cay is on the chart, more or less. It's still growing. The surveyor has put down the date, and the time of day."

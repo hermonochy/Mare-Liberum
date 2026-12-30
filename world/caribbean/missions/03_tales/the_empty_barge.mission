@@ -1,0 +1,40 @@
+mission "The Empty Barge"
+    category "side"
+    description "A barge has drifted into Port Royal with nobody aboard. Find out what became of her crew at Isla Verde, and then take the barge home to her owner in Havana."
+    source "Port Royal"
+    destination "Havana"
+    reward 300
+    waypoint "Isla Verde" "Look for the crew of the empty barge"
+    objective route
+    to show
+        expression time >= 700 and jobs >= 1
+    on offer
+        conversation
+            `Lena Ward (no relation to anybody, she says, before you can ask) has a barge tied up behind the custom house. It drifted in on the tide. The hatches are open, there's a kettle on the stove, and there's nobody in it.`
+            `"The kettle was *warm*," says Lena. "It's registered at Havana. But the last port in the book is Isla Verde. I'd go that way, if I were you, and I'd keep an eye on the water."`
+            choice
+                `"I'll find out where they went."`
+                    accept
+                `"Pirates?"`
+                    `"They left the rum," says Lena.`
+                    choice
+                        `"I'll find out where they went."`
+                            accept
+                        `"I don't like a warm kettle."`
+                            defer
+                `"I don't like a warm kettle."`
+                    defer
+    on accept
+        log "Taking an empty barge back to Havana by way of Isla Verde, where somebody may know what happened to her crew. The kettle was warm."
+    on waypoint_1
+        conversation
+            `The crew are on the beach at Isla Verde. There are two of them, brothers, and they're sitting at opposite ends of it.`
+            `"I said *he* could sail her, if he was so clever," says the first one. "So I got off."`
+            `"I said the same," says the second. "I got off the other side."`
+            `It was dark. Neither of them had noticed, until she was a mile out.`
+    on visit
+        conversation
+            `The owner at Havana looks at his barge, his two sons, and the kettle. "Which of you was at the helm?" he says.`
+            `They tell him, both at once.`
+    on complete
+        log "The barge's crew were two brothers, who had each got off in a temper and left it to the other. Their father has put them both to scraping the hull, one on each side."

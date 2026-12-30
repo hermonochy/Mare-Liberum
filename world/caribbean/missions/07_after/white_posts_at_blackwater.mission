@@ -1,0 +1,28 @@
+mission "White Posts at Blackwater"
+    category "side"
+    description "There are people at Blackwater Haven again, and no marks on the bar. Ask Silas Vane where the posts went."
+    source "Blackwater Haven"
+    destination "Tortuga"
+    reward 340
+    to show
+        expression mission("Three Names on a List") == "done" and since_mission("Three Names on a List") >= 500
+    on offer
+        conversation
+            `There are four tents at Blackwater Haven, and a cow. A woman comes down to the water with her skirt tucked up, waving both her arms.`
+            `"*Mind the bar!*" she shouts, a good deal too late.`
+            `"We've lost two boats on that," she says, when you've got yourself off it. "We're from the Reach. We heard that it was free here. We heard that there used to be *posts*. Does anybody know where they went?"`
+            choice
+                `"I know someone who might."`
+                    accept
+                `"Keep left, and pray."`
+                    defer
+    on accept
+        log "There are settlers at Blackwater Haven, and nothing to mark the bar. Going to Tortuga to ask Silas Vane where the posts were."
+    on visit
+        conversation
+            `Silas Vane is up a ladder in the chandlery, counting lamp glasses. He stops when you say *cow*.`
+            `"What sort of a cow?" he says.`
+            `He gets down. He takes a flat pencil, and draws it for you on the counter: the bar, the rocks, three white posts, one behind the other. He doesn't have to think about it. His hand goes on a bit after that, by itself, and puts in a street, and a school, and somebody's gate.`
+            `"It was here," he says. "That was the school." Mara Bell looks at it over his shoulder. She doesn't tell him that he's written on the counter. She goes to get him some more paper.`
+    on complete
+        log "Silas Vane has drawn me the whole of Blackwater Haven from memory, post by post and door by door. I've told him about the cow."

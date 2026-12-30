@@ -1,0 +1,27 @@
+mission "A Berth After Fever"
+    category "side"
+    description "Bring the tank to Saint Brigid before the council votes."
+    source "Havana"
+    destination "Saint Brigid"
+    reward 480
+    deadline_days 14
+    to offer
+        has "The Water in the Tanks: done"
+    on offer
+        conversation
+            `There are three more parcels by the time you're ready to sail. One is from the governor.`
+            choice
+                `Make sail.`
+                    accept
+                `Wait for a fair wind.`
+                    defer
+    on accept
+        log "Taking the tank, and several confidential parcels, to Saint Brigid. The council votes in fourteen days."
+    on visit
+        conversation
+            `The council meets at ten o'clock. All seven of them are there on time, and every one is wearing his overcoat. It's a very hot day.`
+            `"I move that the hulk be broken up," says the chairman. There's a trickle of sweat going down his nose. "Those in favour?"`
+            `Nobody's hand goes up. You can hear the flies.`
+            `"The laundry's on strike," says Doctor Drake pleasantly, from the back. "It's a fortnight now. I wonder if anybody would like to take off his *coat*."`
+    on complete
+        log "The council has voted to keep the hulk, seven to none. They all kept their overcoats on."

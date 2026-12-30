@@ -1,0 +1,25 @@
+mission "The Hemp from the Hill"
+    category "side"
+    description "Find out who ordered the rope in such a hurry. The buyer was a chandler at Tortuga."
+    source "Port Royal"
+    destination "Tortuga"
+    reward 340
+    to offer
+        has "The Ropewalk Agreement: done"
+    on offer
+        conversation
+            `"It'll be on the order," says the tester. He wipes his hands. "There's a chandler at Tortuga that has all the big cable. It isn't Mrs Bell. It's the other one."`
+            choice
+                `"I'll go and see the other one."`
+                    accept
+                `"It's gone cold."`
+                    defer
+    on accept
+        log "Looking for the chandler at Tortuga who ordered the cable. It wasn't Mara Bell."
+    on visit
+        conversation
+            `The other one is called Slater. He's got a new shop, and new boots.`
+            `"Hurry? I told them to take their time," he says. He's very easy about it. Over his shoulder there are thirty coils of new cable, from a different ropewalk, and each of them has a ticket with a price on it that's twice what Pike used to charge.`
+            `Mara Bell is standing across the street with her arms folded. "He bought those *before* the rope broke," she says as you go by. "I thought that was forward-looking of him."`
+    on complete
+        log "A chandler called Slater ordered the rope in a hurry, and had bought thirty coils from somebody else before it broke. Mara Bell noticed."

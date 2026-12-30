@@ -1,0 +1,29 @@
+mission "On the Non-Existence of the Sea Serpent"
+    category "side"
+    description "The learned society at St Anne's Exchange has offered Professor Clamp a prize for a sea serpent. Take her there to explain."
+    source "Sugarhook"
+    destination "St Anne's Exchange"
+    reward 520
+    passengers 1
+    to offer
+        has "The Capture of the Serpent: done"
+        expression since_mission("The Capture of the Serpent") >= 300
+    on offer
+        conversation
+            `"They're offering five hundred, if there is one," says the Professor. "If I tell them that it's a cow, then they'll laugh. If I tell them where she *lives*, then every fool with a harpoon is going to go and look." She has two papers in her bag. She's been weighing them in her hands. "I've never told a lie in a footnote in my life."`
+            choice
+                `"You'll know when you get there."`
+                    accept
+                `"The truth's the truth."`
+                    defer
+    on accept
+        log "Taking Professor Clamp to the learned society at St Anne's Exchange. She's written two papers about the sea serpent, and she hasn't decided which to read."
+    on visit
+        conversation
+            `"Gentlemen," says Professor Clamp. "I have seen it. It's a hundred feet long. It has got *teeth*. It ate a boat." There's a rustling. Somebody at the back's put away his harpoon. "It lives off the Black Gull reefs, in very cold water, and it hates to be disturbed. I beg you all, for your own safety, never to go anywhere near Widow's Key."`
+            `"You said the Black Gull reefs," says a sharp young man.`
+            `"Did I?" says the Professor. She writes something down. "Then I'd stay away from *both*."`
+            `They give her the five hundred. She spends it on a buoy. It says *DANGER, SERPENT*, and it's moored off the grass at Widow's Key, where nobody ever anchors now.`
+    on complete
+        log "Professor Clamp has proved that there's a sea serpent. It's a hundred feet long, and it's got teeth. Nobody goes near Widow's Key. Maud's got a new calf."
+        log "People" "Ignatia Clamp" "Professor. The world's leading authority on the sea serpent. Told one lie, in a footnote."

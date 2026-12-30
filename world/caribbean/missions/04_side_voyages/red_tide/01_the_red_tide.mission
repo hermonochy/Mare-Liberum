@@ -1,0 +1,33 @@
+mission "The Red Tide"
+    category "side"
+    description "The bay at Mermaid's Rest has turned red and the fish are dying. Take a jar of it to be looked at in Havana."
+    source "Mermaid's Rest"
+    destination "Havana"
+    reward 330
+    to show
+        expression time >= 1300 and jobs >= 2
+    on offer
+        conversation
+            `The water's the colour of brick. There are dead fish along the whole of the beach, and a crowd outside the dye works, and some of the crowd have got torches.`
+            `"It's *him*," says Tomás Alvar, who speaks for the fishermen. "He makes red. The sea's red. I don't need a scholar to tell me." All the same, he's filled a jar with it. "My wife says I do. So there's a scholar at Havana. Tell her to hurry, or they'll burn him out."`
+            choice
+                `"Keep them talking until I'm back."`
+                    accept
+                `"What does the dye master say?"`
+                    `"He says that it isn't even the same red," says Tomás bitterly.`
+                    choice
+                        `"Keep them talking until I'm back."`
+                            accept
+                        `"I'd stay off the fish."`
+                            defer
+                `"I'd stay off the fish."`
+                    defer
+    on accept
+        log "Taking a jar of red water from Mermaid's Rest to Havana. The fishermen want to burn down the dye works."
+    on visit
+        conversation
+            `The scholar puts a drop under her glass. She doesn't say anything. Then she moves over so that you can look.`
+            `It's alive. There are thousands of them, tiny and red and spinning, like something at a fair.`
+            `"They've always been in the sea," she says. "Some years there are a great many of them. It isn't dye." She frowns. "But I've never seen them so thick. Something has been *feeding* them."`
+    on complete
+        log "The red in the bay is a natural bloom. It isn't dye, but something has made it much worse."

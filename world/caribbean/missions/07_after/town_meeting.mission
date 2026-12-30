@@ -1,0 +1,31 @@
+mission "Town Meeting"
+    category "side"
+    description "Silas Vane has made three white posts. Take him, and them, to Blackwater Haven."
+    source "Tortuga"
+    destination "Blackwater Haven"
+    reward 420
+    passengers 1
+    to show
+        expression mission("White Posts at Blackwater") == "done" and since_mission("White Posts at Blackwater") >= 300
+    on offer
+        conversation
+            `The posts are out on the chandlery steps. He's painted them himself, and there's a certain amount of it in his beard.`
+            `"I thought that I'd just show them where to dig," says Vane. "I shan't stay. I don't want them to know who I am. It'd only be awkward."`
+            `"He's ironed a shirt," says Mara.`
+            choice
+                `"I won't say a word."`
+                    accept
+                `"Let the paint dry, Captain."`
+                    defer
+    on accept
+        log "Taking Silas Vane to Blackwater Haven, to put up three white posts. Nobody's to know who he is."
+    on visit
+        conversation
+            `He puts them in himself, up to his chest in water, and he won't be helped. When he wades out again there are sixty people sitting on the grass.`
+            `"We're having a meeting," says the woman with the cow. "Everyone gets a vote. We want to choose somebody to look after the place. Only we've none of us ever done it before. Have you, sir?"`
+            `"A bit," says Silas Vane. The water's running out of his boots. "I wasn't very good. I got to like it too much."`
+            `They talk it over. "What should we do about that, then?" says the woman.`
+            `"Have a *short term*," says Vane. "And make sure that there's somebody whose job it is to argue."`
+            `They put it to the vote. He gets the arguing.`
+    on complete
+        log "The posts are up at Blackwater Haven. The people there have elected the woman with the cow. Silas Vane goes down once a month to argue with her, by popular demand."

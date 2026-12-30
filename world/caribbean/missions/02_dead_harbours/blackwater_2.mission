@@ -1,0 +1,49 @@
+mission "Three Names on a List"
+    category "side"
+    description "Return what Silas Vane stole to the three people on his list who are still alive: at Belle Rive, Mariner's Rest and Stormhaven. Then tell him how it went."
+    source "Blackwater Haven"
+    destination "Tortuga"
+    waypoint "Stormhaven" "Return a bag of silver spoons to the widow Aldous."
+    waypoint "Mariner's Rest" "Return a pig to Mr Joseph Teague."
+    waypoint "Belle Rive" "Return four hundred gold to Monsieur Lacombe."
+    lead "The chest from under the ninth step is aboard, at Blackwater Haven, with three names still to be crossed off."
+    reward 700
+    to offer
+        has "Return What Can Be Returned: done"
+    on offer
+        conversation
+            `You read down the list again. Eight of the names have been struck through, in ink that has gone brown. He had got to those before 1705.`
+            choice
+                `Finish it for him.`
+                    accept
+                `Another day.`
+                    defer
+    on accept
+        log "Returning the last of what Vane stole, to a widow at Stormhaven, a Mr Teague at Mariner's Rest, and a Monsieur Lacombe at Belle Rive."
+    on waypoint_1
+        conversation
+            `The widow Aldous of Stormhaven tips the spoons out on the table and counts them. Then she gets up, opens a drawer, and takes out another dozen, exactly the same.`
+            `"I told the insurance that there were twenty-four," she says. "I bought a cow. I've been meaning to feel bad about it for twenty years." She gives you back the bag. "You had better tell him that we're square."`
+    on waypoint_2
+        conversation
+            `Mr Joseph Teague of Mariner's Rest is a big solemn man of about thirty-two, with a shop and three children. You feel rather a fool holding out the pig.`
+            `He doesn't say anything. He takes it over to the window, and turns it upside down, and looks underneath. There's a J on it, in wobbly red paint.`
+            `"I was six," he says. "He came into the kitchen. He'd got a sword. He picked this up, and it rattled, and he looked at me. And he said, 'What are you saving for?' and I said, 'A dog.'" Mr Teague clears his throat. "He put it in his coat. And then about a week later there was a dog. On the step, in a basket. There wasn't any note. We had him for fourteen years." He gives the pig a shake. It still rattles. "I never knew that they went *together*," he says.`
+    on waypoint_3
+        conversation
+            `"Four hundred!" cries Monsieur Lacombe of Belle Rive. He is eighty, round, and appalled. "But it was *four thousand!* I've told everyone! I was robbed of four thousand in gold by Captain Vane himself, after a fight that went on for an hour. I have a *scar*. I've dined on it since 1697!" He looks at the bag, and then over his shoulder, and lowers his voice. "Captain, I beg of you. If he starts to give it *back*, then I'm just some fat man who was robbed on a Tuesday."`
+            choice
+                `"I never found you, Monsieur."`
+                    `He clasps both your hands. "Tell him that he's a *monster*," he whispers, with tears in his eyes. "Tell him that he was *magnificent*."`
+                `"It was four thousand, then. The rest must have been spent."`
+                    `He thinks about it, and slowly begins to glow. "On *vice*," he suggests.`
+    on visit
+        conversation
+            `Silas Vane listens to all of it with his chin sunk on his chest. When you come to the dog he looks out of the window.`
+            `"It bit me," he says. "The whole way there."`
+    on complete
+        conversation
+            `He takes the list, and Mara gives him the pencil from behind her ear. He crosses out the last three names. He sits and looks at the paper. It's just a page of lines now.`
+            `"Well," says the most feared pirate in the Caribbean. "What do I do on Thursdays?"`
+            `"You could do the stocktaking," says Mara Bell.`
+        log "All eleven names are crossed off. The widow Aldous had already defrauded her insurers. Mr Teague got a dog out of it. Monsieur Lacombe begged me not to spoil the best story of his life. Vane is learning to do the stocktaking."

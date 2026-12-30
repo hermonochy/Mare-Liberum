@@ -1,0 +1,32 @@
+mission "The Blue Galleon"
+    category "side"
+    description "Two shipwrights both claim the design of a fast new hull. Take the drawing to the guild at Port Azure to be judged."
+    source "Port de Lune"
+    destination "Port Azure"
+    reward 340
+    to show
+        expression time >= 1300 and jobs >= 3
+    on offer
+        conversation
+            `Lucien Moreau spreads out a drawing on the slip at Port de Lune, and his whole face softens. It's a ship's hull drawn in blue pencil, and even on paper she looks as though she's moving.`
+            `"I found this in old Garnier's yard, after he died," he says. "He was my master. It's my inheritance. Now Bastien Roche says that *he* was his master too, which is true, and so it's *his* inheritance, which is ridiculous. We've stopped speaking. We share a wall." He rolls it up with great care. "The guild can decide."`
+            choice
+                `"I'll see her safe to Port Azure."`
+                    accept
+                `"She's beautiful."`
+                    `"Yes," he says. "That's what I don't understand. Garnier only ever built *barges*."`
+                    choice
+                        `"I'll see her safe to Port Azure."`
+                            accept
+                        `"Settle it between yourselves."`
+                            defer
+                `"Settle it between yourselves."`
+                    defer
+    on accept
+        log "Taking the drawing of the Blue Galleon to the shipwrights' guild at Port Azure. Two men claim it from the same dead master, who only built barges."
+    on visit
+        conversation
+            `The guild hangs the drawing up in the hall. By noon there are thirty shipwrights in front of it, and none of them is saying anything.`
+            `"It isn't Garnier's," says the guildmaster at last. "He couldn't draw a curve to save his life. It isn't Moreau's, and it isn't Roche's. I've seen their work. They're good." He turns back to it. "This is something else."`
+    on complete
+        log "The guild says that the Blue Galleon isn't by Garnier, or by either of the men who claim her. Nobody knows who drew her."

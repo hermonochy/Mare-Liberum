@@ -1,0 +1,42 @@
+mission "The Harbourmaster Is a Goat"
+    category "side"
+    description "Carry the lawfully elected harbourmaster of Pelican's Rest to St Anne's Exchange to renew the town's charter. The harbourmaster is a goat."
+    source "Pelican's Rest"
+    destination "St Anne's Exchange"
+    reward 260
+    to show
+        expression (jobs >= 1)
+    on offer
+        conversation
+            `"It was a protest," says the tavern keeper at Pelican's Rest. "There were only two people standing for harbourmaster, and nobody could abide either of them. So somebody wrote in Gerald."`
+            `Gerald looks at you. He has yellow eyes and a chain of office, some of which he has eaten.`
+            `"He got sixty-four votes. We thought that it was funny. And then we found out that it was *legal*. He's got to go to St Anne's Exchange in person to have the charter renewed, or we lose the fishing rights." She lowers her voice. "The awful thing is that he's been very good at it."`
+            choice
+                `"Welcome aboard, sir."`
+                    accept
+                `"How is he good at it?"`
+                    `"He's always there," she says. "He can't be bribed, or not with money. And he's bitten the tax collector."`
+                    choice
+                        `"Welcome aboard, sir."`
+                            accept
+                        `"I've got a strict rule about livestock."`
+                            defer
+                `"I've got a strict rule about livestock."`
+                    defer
+    on accept
+        log "Taking the harbourmaster of Pelican's Rest to renew his charter. He's a goat. His name is Gerald. He was elected fairly."
+    on visit
+        conversation
+            `The charter clerk at St Anne's Exchange has forms for a harbourmaster who is a woman, a minor, a foreigner, or deceased. He goes through them all. He goes through them all again.`
+            `"It doesn't actually say," he admits.`
+            `"Does he understand his duties?" asks somebody at the back.`
+            `Gerald leans over the desk and eats the objection.`
+            choice
+                `"I believe that's a yes."`
+                    goto done
+                `"He'd like it noted that he was provoked."`
+                    goto done
+            label done
+                `The clerk stamps the charter. He holds it out. Gerald, with great dignity, eats that as well. They have to do another one.`
+    on complete
+        log "Gerald's charter has been renewed for seven years. He ate the first copy. The clerk said that it was the most straightforward interview he'd had all week."

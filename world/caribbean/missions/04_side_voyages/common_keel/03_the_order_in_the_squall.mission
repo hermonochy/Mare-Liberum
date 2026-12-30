@@ -1,0 +1,25 @@
+mission "The Order in the Squall"
+    category "side"
+    description "Go to Havana and ask Mrs Gammon."
+    source "Port Azure"
+    destination "Havana"
+    reward 370
+    to offer
+        has "Three Captains, One Convoy: done"
+    on offer
+        conversation
+            `You find that you've wiped your boots.`
+            choice
+                `Go and find her.`
+                    accept
+                `Brush your coat as well.`
+                    defer
+    on accept
+        log "Going to Havana to ask Mrs Gammon to command a squadron."
+    on visit
+        conversation
+            `The ferry's crossing the harbour with ninety people aboard when the squall hits it. You're one of them.`
+            `"SIT," says a voice from the stern. Ninety people sit. So do two dogs. "You, on the left, lean. You, with the goat, *don't*." The ferry comes up out of the trough, shakes itself, and goes on. She hasn't raised her voice. She's short, about sixty, and is peeling a potato.`
+            `"A squadron?" says Mrs Gammon, when you've put it to her. "Three men, and they can't agree on what a flag's for?" She finishes the potato. "No, thank you. I've got a job."`
+    on complete
+        log "I've met Mrs Gammon. She brought ninety people and a goat through a squall, while she was peeling a potato. She doesn't want to command a squadron. So she's perfect."

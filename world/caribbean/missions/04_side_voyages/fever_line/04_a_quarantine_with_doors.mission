@@ -1,0 +1,28 @@
+mission "A Quarantine with Doors"
+    category "side"
+    description "Bring clean casks and the dyer's statement back to Doctor Sol at Saint Brigid, as fast as you can."
+    source "Port Royal"
+    destination "Saint Brigid"
+    reward 420
+    deadline_days 16
+    to offer
+        has "The Water Barge: done"
+    on offer
+        conversation
+            `You've got the dyer's statement, sixty clean casks, and a doctor waiting on the end of a rope. It would be a good idea to hurry.`
+            choice
+                `Load the casks and go.`
+                    accept
+                `Wait for a better wind.`
+                    defer
+    on accept
+        log "Taking clean casks and the truth about the blue ones to Doctor Sol at Saint Brigid. We have sixteen days."
+    on visit
+        conversation
+            `Doctor Sol reads the statement in her boat. Then she rows, quite calmly, to the council steps, and you go with her, since she hasn't told you not to.`
+            `The chairman of the council is in bed. He's been there for a week. He has told nobody, and beside him is a jug, and beside the jug is a small, neat, blue cask.`
+            `"I kept one back," he whispers. "It seemed a shame to waste it."`
+            `"How much did you make on the others?" asks Doctor Sol, taking his pulse.`
+            `"Eleven shillings," says the chairman, and shuts his eyes.`
+    on complete
+        log "The council chairman sold the bad casks to save eleven shillings. He'd kept one for himself, and he has the fever, too."

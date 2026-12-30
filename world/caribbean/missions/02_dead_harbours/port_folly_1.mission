@@ -1,0 +1,49 @@
+mission "The Magnificent Ruin"
+    category "side"
+    description "Take a sample of Port Folly's only asset to its last surviving investor, Sir Peregrine Wix, at St Anne's Exchange."
+    source "Port Folly"
+    destination "St Anne's Exchange"
+    reward 80
+    illustration "folly"
+    to offer
+        expression (docked)
+    on offer
+        conversation
+            `Port Folly has no fresh water, no soil, and a harbour that you can wade across. It also has a governor's residence with forty rooms, a ballroom, and a marble staircase that goes up to a floor which was never built. It lasted for less than three years. Lizards have the use of it now.`
+            `In the warehouse you find what finished it. There are crates stacked right up to the roof. You lever one open. It is packed with straw, and nested in the straw, gleaming, hand-painted with a border of gold and forget-me-nots, is a chamber pot.`
+            `You open another. Then you find the ledger. The founder of Port Folly had bought four thousand of them.`
+            choice
+                `"Why?"`
+                    goto why
+                `Read the rest of the ledger.`
+                    goto rest
+            label why
+                `Your bosun gives it some thought. "Perhaps he'd been promised a very big crowd," he says.`
+                goto rest
+            label rest
+                `There were thirty shareholders. Twenty-nine of the names have been struck out, and noted *ruined* or *deceased*, or in several cases *both*. One hasn't. Sir Peregrine Wix, Bt., St Anne's Exchange. One share, fully paid.`
+                `It seems only right that he should know.`
+                choice
+                    `Wrap one up and take it to him.`
+                        accept
+                    `Leave them to the lizards.`
+                        defer
+    on accept
+        log "Port Folly was founded by a man who bought four thousand hand-painted chamber pots. One of his investors is still alive. I'm taking him one, in a hatbox."
+    on visit
+        conversation
+            `Sir Peregrine Wix lives in one room over a cheesemonger's at St Anne's Exchange. He is over seventy, pink and beautifully brushed, and has holes in both his shoes. Over the bed, in a gilt frame, hangs his share certificate.`
+            `You had been planning to break it to him gently.`
+            `"Port Folly!" he cries. "You've *been* there? My dear fellow! Sit down, sit down, not on that, it's broken. Tell me everything. Is the ballroom finished?"`
+            choice
+                `"Sir Peregrine, it's a ruin."`
+                    `"Bound to need a lick of paint," he agrees warmly.`
+                `"The ballroom is quite something."`
+                    `"I knew it! Everyone laughed at me, you know. My wife laughed. Then she left."`
+            `You give him the hatbox. He lifts out the chamber pot and holds it up to the light in both hands, and his eyes fill with tears. "The *workmanship*," says Sir Peregrine Wix.`
+    on complete
+        conversation
+            `He takes the certificate down off its nail and tucks it under his arm.`
+            `"Captain," he says, "I believe that I should like to visit my property."`
+        log "Sir Peregrine Wix has kept his share in Port Folly framed over his bed for thirteen years. He took the news of its ruin very well, in that he did not appear to hear it. He'd like to go there."
+        log "People" "Peregrine Wix" "Baronet, about seventy, last surviving shareholder of Port Folly. Incapable of being discouraged. I've tried."

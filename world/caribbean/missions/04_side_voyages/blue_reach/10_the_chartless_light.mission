@@ -1,0 +1,27 @@
+mission "The Chartless Light"
+    category "side"
+    description "Tomás Vale's old course runs west from Last Light. Ask Agnes Calder what she has seen out there."
+    source "Mariner's Rest"
+    destination "Last Light"
+    reward 620
+    illustration "lighthouse"
+    to offer
+        has "The Black Tide Ambush: done"
+    on offer
+        conversation
+            `Tomás Vale has sent the course. He'd kept it for twenty-seven years, folded up in his hat. It goes out past Last Light, straight into the empty part of the chart.`
+            `"The keeper there will have seen something," says Doctor Salvatierra. "If it's as close as that. She must have."`
+            choice
+                `"Let's ask Agnes."`
+                    accept
+                `"She's got enough to do."`
+                    defer
+    on accept
+        log "Going to Last Light to ask the keeper, Agnes Calder, what she's seen in the empty sea to the west."
+    on visit
+        conversation
+            `"Oh, *that*," says Agnes Calder. "The other light."`
+            `She takes you up. It's a clear night. A long way out, where there's nothing at all, there's a small blue star, just on the water. It goes out. It comes back. You count.`
+            `"It's been there for longer than I have," says Agnes. "It isn't on any list. I put it in the log the first time, and they told me to get some sleep. But I know a lighthouse when I see one. Somebody keeps that. They've never missed a night." She pulls her shawl round her. "And I'll tell you something else. That isn't the way you'd light a harbour. Two short, and a long. That's the way you would light a *rock*. They're not saying *come in*."`
+    on complete
+        log "There's a blue light on the sea to the west of Last Light, with nobody to keep it. Agnes says that it's a warning. Somebody on the other side has been telling ships to stay away."

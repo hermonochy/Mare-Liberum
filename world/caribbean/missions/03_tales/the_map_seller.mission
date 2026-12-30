@@ -1,0 +1,51 @@
+mission "One Previous Owner"
+    category "side"
+    description "A man at Port de Lune has sold you a genuine map of Captain Vane's treasure, buried on Bellweather Cay. Go and dig it up."
+    source "Port de Lune"
+    destination "Bellweather Cay"
+    reward 150
+    to show
+        expression (gold >= 60)
+    on offer
+        conversation
+            `"I shouldn't be selling this," says the man at the end of the bar. He looks behind him. He takes out a piece of parchment that has been very carefully burned round the edges. "It was my grandfather's. Captain Vane's own hand. *Look* at that X."`
+            `It is a good X.`
+            choice
+                `"How much?"`
+                    goto price
+                `"How many of these have you sold?"`
+                    goto many
+            label many
+                `He puts his hand on his heart. "One previous owner," he says. "He died."`
+                goto price
+            label price
+                `"To you? Forty gold."`
+                choice
+                    `Buy the map.`
+                        give_gold -40
+                        accept
+                    `"No, thank you."`
+                        defer
+    on accept
+        log "Bought a map to Captain Vane's treasure for forty gold. It's on Bellweather Cay, under a leaning palm, twenty paces from a black rock. I'm nearly certain that it's genuine."
+    on visit
+        conversation
+            `There's a leaning palm. There's a black rock. There is also a man with a spade, up to his waist in a hole.`
+            `"Oh, hello," he says. "You'll be forty-one."`
+            choice
+                `"Forty-one what?"`
+                    goto forty
+                `Look at the map again.`
+                    goto forty
+            label forty
+                `You come round the rock, and you see the beach. There are tents on it. There's washing. There are holes as far as the eye can see, some of them with little fences round. Somebody is frying fish. There's a hand-painted sign: *VANE'S REST. POP. 40. NEW ARRIVALS SEE DORIS.*`
+                `"We were all very cross at first," says the man in the hole. "But then you've come all this way. And Doris had brought a tin whistle. I've been here since August. I met my wife over by hole nineteen." He leans on his spade. "It's lovely soil, once you've turned it over. We've got beans in."`
+                choice
+                    `"Hasn't anybody found anything?"`
+                        `He looks round, at the tents, and the washing, and the children running about between the holes. "Funny you should say that," he says.`
+                    `"I'm going to kill that map seller."`
+                        `"We're sending him a Christmas card," says the man in the hole.`
+    on complete
+        conversation
+            `You stay for supper. It would be rude not to. They've got a fund to buy maps back off new arrivals, to save them being embarrassed, and Doris won't take no for an answer. She gives you a hundred and fifty gold and a marrow.`
+        log "The treasure map was one of at least forty-one. The other forty owners have started a village. I came out of it a hundred and ten gold ahead, and with a marrow."

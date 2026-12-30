@@ -1,0 +1,26 @@
+mission "The Complaint Book"
+    category "side"
+    description "The Company's complaint book at La Compagnie is full. Take it to Port Royal, where there's supposed to be somebody who answers."
+    source "La Compagnie"
+    destination "Port Royal"
+    reward 290
+    to show
+        expression time >= 1100 and jobs >= 2
+    on offer
+        conversation
+            `"It's full," says the clerk. "It's the first one. It goes back to the year two. It says on the cover that they'll all be *answered*." He's never thought about it before today, you can tell. "There's an address."`
+            choice
+                `"I'll find out who lives there."`
+                    accept
+                `"Start another one."`
+                    defer
+    on accept
+        log "Taking a very full complaint book to Port Royal. There's meant to be somebody who answers them."
+    on visit
+        conversation
+            `It's an attic. There's one old lady in it, with a pen, and a kettle. She holds out both of her hands for the book.`
+            `"I'd nearly run *out*," says Miss Eulalie Trimble. There are thirteen years of letters along the wall. She's answered every complaint that's ever come in, from any port. The Company forgot her in the year three. They've never stopped sending the ink. "*Dear Mr Hobday,*" she reads. "*I am so sorry to hear about your barrel.*"`
+            `"Does it do any good?" you say.`
+            `She gives it some thought. "I've had eleven proposals," says Miss Trimble. "And a ham."`
+    on complete
+        log "Miss Trimble answers all of the complaints. The Company forgot about her twelve years ago. If you write to say that you're unhappy then somebody does write back."

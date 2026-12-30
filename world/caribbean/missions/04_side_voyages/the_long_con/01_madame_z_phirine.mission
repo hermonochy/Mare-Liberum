@@ -1,0 +1,25 @@
+mission "Madame Zéphirine"
+    category "side"
+    description "A very elegant woman wants a passage from La Compagnie to Port de Lune. She has just sold somebody the harbour."
+    source "La Compagnie"
+    destination "Port de Lune"
+    reward 520
+    passengers 1
+    to show
+        expression time >= 2300 and jobs >= 4
+    on offer
+        conversation
+            `There's shouting from the customs house. A woman comes out of the side door, not hurrying. She's got a very good hat. She steps on to your ship as if it was a carriage.`
+            `"Madame Zéphirine de Montclair," she says. "I'd be grateful if we could leave. I've sold a gentleman this harbour, and he's going to ask for the key." She settles her skirts. "He was charging people to *sleep* in it. In the doorways. I don't take money from anybody who can't afford it, Captain. I've got a system."`
+            choice
+                `"I like your system. Cast off."`
+                    accept
+                `"I don't carry harbour thieves."`
+                    defer
+    on accept
+        log "Taking Madame Zéphirine de Montclair to Port de Lune. She's sold somebody the harbour at La Compagnie."
+    on visit
+        conversation
+            `"There's a man called Crispin Vaughan," she says, when you're nearly in. She's stopped smiling. "He's got a sugar works, and four hundred people who never get to the end of what they owe him. I was one. I was *Fifine*, and I washed bottles. I've been working my way up to him for nineteen years." She puts up her parasol. "I don't want to rob him. I want him to *hand* it to me, and say thank you. I'd need a captain. You've got such an honest face. It's a gift."`
+    on complete
+        log "Madame Zéphirine used to be called Fifine, and washed bottles for a man called Crispin Vaughan. She's going to take everything that he's got, and she'd like me to help. She says that I've got an honest face."

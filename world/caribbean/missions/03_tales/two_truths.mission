@@ -1,0 +1,31 @@
+mission "Two Truths"
+    category "side"
+    description "Two men from Gallows Key both confess to the same murder. Take them to Port Royal and find out why."
+    source "Gallows Key"
+    destination "Port Royal"
+    reward 290
+    passengers 2
+    to show
+        expression time >= 900 and jobs >= 2
+    on offer
+        conversation
+            `"I did it," says Abe Lark.`
+            `"*I* did it," says Joss Lark.`
+            `"They're brothers," says the harbour watch. "There's a moneylender been found in the dock. They've each been to see me. It's twice a day. I've got nowhere to *put* them. The magistrate at Port Royal can have them."`
+            choice
+                `"One at a time, please."`
+                    accept
+                `"Hang them both, or neither."`
+                    defer
+    on accept
+        log "Taking two brothers to Port Royal. They've both confessed to the same murder."
+    on visit
+        conversation
+            `The magistrate has them in separately. Abe says that he did it, because he thinks it was Joss. Joss says that he did it. He thinks that it was Abe. They've each been awake for a week.`
+            `"So neither of you did it," says the magistrate.`
+            `There's a tap at the door. It's the moneylender. He's got a cold. "I *fell in*," he says. "I've been in bed. Whose body have you got?"`
+            `They go to have a look. It's a bolster, with a coat on.`
+            `"I couldn't find the money," says Abe, very red, "and I thought, if he was *dead*—"`
+            `"So did I," says Joss. "I thought that it was a bit light."`
+    on complete
+        log "Nobody's been murdered at Gallows Key. Both of the brothers had tried to do it, on the same night, to a bolster. They're paying the moneylender by instalments."

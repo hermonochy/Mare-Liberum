@@ -1,0 +1,38 @@
+mission "Letters Across the Sea"
+    category "side"
+    description "Something has come for you in a bottle. Agnes Calder has it, at Last Light."
+    source "Port Royal"
+    destination "Last Light"
+    reward 640
+    to offer
+        has "A Sea Worth Keeping: done"
+        expression since_mission("A Sea Worth Keeping") >= 3000
+    on offer
+        conversation
+            `There's a note from Agnes. *There's a parcel for you. It came to the end of my jetty. It's been addressed very nicely. I haven't opened it, and I have only shaken it once.*`
+            choice
+                `Go and see what it is.`
+                    accept
+                `Go when there's a fair wind.`
+                    defer
+    on accept
+        log "Agnes has a parcel for me at Last Light. It came in on the tide."
+    on visit
+        conversation
+            `There's a bottle of rum, with a hand-written label: *Quint's Eleven. Not for sale.* He's working there, it says, at the mending house. He sweeps the floors. He's asked if he can stay. There's a drawing with it, by somebody who has just learned to hold a pencil. It's of a girl on a beach, running.`
+            `There's a letter as well. The writing's got a bit shaky.`
+            `*Captain. It's a nice day here. They have made me teach the children navigation. I have been on a hill and I've had an argument about bees. I'm sixty-three, would you believe it? The little one who said I was real has lost her front teeth, and got them back.*`
+            `*I can whistle now. T.V.*`
+            `Agnes has put the kettle on. Out in the west, just on the water, there's a small blue light. You count it, from habit.`
+            branch shut
+                expression flag("blue_reach_choice") == "shut"
+            `It's changed. It's one long, and two short.`
+            `"That's a *harbour*," says Agnes Calder. "They're saying come in."`
+            goto end
+            label shut
+                `It's changed. It's one long, over and over, very slow.`
+                `"That's not a rock," says Agnes Calder. "Nor a harbour. I had to look it up." She pours the tea. "It just means *still here*."`
+            label end
+                `You stay up there with her until the tide turns.`
+    on complete
+        log "Tomás Vale is sixty-three, and can whistle. Quint's daughter can run. The blue light in the west has changed. It used to say keep off. It doesn't any more."

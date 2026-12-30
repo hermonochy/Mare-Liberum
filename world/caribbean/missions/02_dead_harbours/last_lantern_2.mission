@@ -1,0 +1,48 @@
+mission "Black Dulcie's Hair"
+    category "side"
+    description "There is a storm coming. Take Wenna Tregallen to Last Lantern, and see who lights the lamp."
+    source "Mermaid's Rest"
+    destination "Last Lantern"
+    lead "Wenna Tregallen is watching the barometer at Mermaid's Rest. It is going down."
+    reward 160
+    illustration "storm"
+    to offer
+        has "The Dark Lighthouse: done"
+    on offer
+        conversation
+            `"Glass is dropping," says Wenna. She has got her coat on, and is holding her father's log wrapped up in an oilskin. "There'll be a proper blow by tonight. If somebody's going to light that lamp, they'll do it now. I want to be there. I want to see it lit."`
+            `Your bosun looks at the barometer. He looks at you. He looks like a man who has remembered something he had to do ashore.`
+            choice
+                `"Cast off."`
+                    accept
+                `"Not in this. We'll catch the next one."`
+                    defer
+    on accept
+        log "Sailing for Last Lantern in the teeth of a storm, because it's the only time that the light is ever lit."
+    on depart
+        set_sea_state storm 130
+        conversation
+            `By nightfall you can't tell the sea from the sky. There's a reef somewhere to leeward. The bosun has stopped shouting soundings, because nobody can hear them. Wenna has both arms wrapped round a stay, and is staring into the dark until the water runs out of her eyes.`
+            `"There!" she screams.`
+            `One spark. It gutters, and steadies, and swells, and then it swings out right over your heads, a great gold bar across the whole roaring night. And you see the reef, white as teeth, half a cable off your bow.`
+            `You have never put a helm down so fast in your life.`
+    on visit
+        conversation
+            `The door at the top of the tower is not locked. Wenna goes in first.`
+            `A huge woman in a man's coat is standing at the lamp with an oil can. She has gold in her ears and a cutlass on her belt, and she's singing to it. When she sees the two of you in the doorway she goes a deep, slow scarlet, all the way from her collar to her hat.`
+            `"It isn't what it looks like," says Black Dulcie Rourke.`
+            choice
+                `"It looks as if you're lighting a lighthouse."`
+                    goto looks
+                `"How's your hair?"`
+                    goto looks
+            label looks
+                `"You keep your voice down!" She actually looks behind her. "If that got about, I'd be *finished*."`
+                `Wenna hasn't said a word. She holds out the book, open at the page. *Will light her.* The big woman looks at it, and all the bluster goes out of her.`
+                `"I was out there that night," says Dulcie. "In 'nine. Running brandy, with nineteen hands. We were on the reef, we were dead. And up she came. She burned till morning. And when I climbed up here to say thank you, he was sitting there, just there, with his back against the warm side. He'd carried the last cask up all by himself. He was cold." She turns the can round in her hands. "Somebody'd got to do it. I'm not *soft*. I only do the bad ones."`
+    on complete
+        conversation
+            `Wenna Tregallen walks across the lamp room and puts her arms round as much of Black Dulcie as she can reach.`
+            `"There, now," says Dulcie, in agony, patting her. "There, now. Mind the wick."`
+        log "The night that the keeper of Last Lantern died, his light saved Black Dulcie Rourke and her crew. She has rowed out to light it in every big storm since. She's begged me not to tell anyone. Her light saved the ship tonight, by about eighty yards."
+        log "People" "Dulcie Rourke" "The worst smuggler on the coast. Has lit the lamp at Last Lantern in thirty-two storms. Says that she isn't soft."

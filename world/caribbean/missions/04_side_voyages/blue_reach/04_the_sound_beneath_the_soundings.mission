@@ -1,0 +1,28 @@
+mission "The Sound Beneath the Soundings"
+    category "side"
+    description "Take Doctor Salvatierra and two matched clocks to Bellweather Cay, to try something with Orlan at the top of the tide."
+    source "Port de Lune"
+    destination "Bellweather Cay"
+    reward 600
+    passengers 1
+    to offer
+        has "A Scholar Without a Flag: done"
+    on offer
+        conversation
+            `She's got two clocks in one box. They've been ticking together for a week, and there isn't a hair between them.`
+            `"One of them stays with you," she says. "The other one goes over the side, in a jar, with that bell, at high water. If I'm wrong, then I've drowned a good clock. If I'm right—" She thinks about that. "I haven't got any further than that. I'm usually wrong."`
+            choice
+                `"Bring both of them."`
+                    accept
+                `"I'm fond of clocks."`
+                    defer
+    on accept
+        log "Taking Doctor Salvatierra to Bellweather Cay, to lower a clock into the sea with the bell."
+    on visit
+        conversation
+            `You do it off the cay, at dusk, at the top of the tide. The jar goes down on forty fathoms of line. The bell rings. A ring of blue goes out from the boat, quite slowly, under the water, as far as you can see, and where it's passed, the sea is perfectly flat.`
+            `Somebody counts to sixty. You haul it in.`
+            `The jar's covered in weed. The clock's still going. It says that it's eleven minutes past, and yours says one. Doctor Salvatierra looks from one to the other of them, and then she laughs, or something like it.`
+            `There's a new knot in the line. It's just above the jar. It's a neat one. Nobody in your boat had tied it.`
+    on complete
+        log "The clock spent a minute under the sea, and came up having counted eleven. Somebody had tied a knot in the line while it was down there."

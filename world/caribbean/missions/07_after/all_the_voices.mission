@@ -1,0 +1,29 @@
+mission "All the Voices"
+    category "side"
+    description "Take Dan Rudd home to Saint Edmund's Rest."
+    source "Cormorant Quay"
+    destination "Saint Edmund's Rest"
+    reward 300
+    passengers 1
+    to show
+        expression mission("The Cookery Book") == "done"
+    on offer
+        conversation
+            `He's got one bag and the book. "I've been there every Sunday for fourteen years," he says. "With the flowers. I've never once gone *inside*."`
+            choice
+                `"Come on. They're waiting."`
+                    accept
+                `"Take your time, Dan."`
+                    defer
+    on accept
+        log "Taking Dan Rudd to Saint Edmund's Rest to open the school."
+    on visit
+        conversation
+            `He stops at the schoolhouse door. It's where he lay for eleven days when he was twelve. Somebody has whitewashed it. There are nine children on the floor, looking at him as if he'd come to pull their teeth.`
+            `He sits down, not at the desk. He sits on the floor, with his back against the wall. You think that it's probably the same bit of wall.`
+            `He opens the book. For a moment there isn't a sound, and you see his throat move.`
+            `"*To Dress a Calf's Head,*" says Dan Rudd, through his nose.`
+            `There's a silence. Then somebody very small, right at the back, starts to laugh.`
+            `Eleanor is outside with a basket. She's stopped on the path. "Oh," she says. "I'd *forgotten* that one."`
+    on complete
+        log "The school's open at Saint Edmund's Rest. Dan Rudd sits on the floor. You can hear the fishwife from the harbour."

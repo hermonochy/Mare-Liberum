@@ -1,0 +1,25 @@
+mission "A Convenient Forgery"
+    category "side"
+    description "Somebody has been selling copies of the Saint Oria's bell. Gideon Rook at Gallows Key will know who."
+    source "Bellweather Cay"
+    destination "Gallows Key"
+    reward 560
+    to offer
+        has "The Sound Beneath the Soundings: done"
+    on offer
+        conversation
+            `"There's another one," says Orlan. He's got a hand bell. It says *SAINT ORIA* on it. It doesn't ring. "A sailor sold me this. It's a fake, and it's this year's. So somebody has *seen* the real one, or a drawing of it. Somebody else is looking for that door." He puts it down with distaste. "Gideon Rook knows every forger there is. He used to be about half of them."`
+            choice
+                `"I'll ask Gideon."`
+                    accept
+                `"We'd better lie low."`
+                    defer
+    on accept
+        log "Going to Gallows Key to ask Gideon Rook who's making copies of the Saint Oria's bell."
+    on visit
+        conversation
+            `"I made them," says Gideon Rook. "Forty. They were on commission. I thought it was for the theatre." He pours himself a drink. "He wanted every wrecker in the islands to know what to look for. He's a Mr Quint. Baltasar Quint. He's in rum. You'll have drunk it. *Quint's Eleven*. It's eleven years in the cask, smooth as a lie, and it's three shillings a bottle. Nobody can work out how he does it for the money."`
+            `He holds the glass up to the light, and you watch him hear what he's just said.`
+            `"He's only been in business for *two years*," says Gideon Rook.`
+    on complete
+        log "A rum merchant called Baltasar Quint is looking for the bell. His rum is eleven years old, and he's been in business for two. I think he's already found the door."

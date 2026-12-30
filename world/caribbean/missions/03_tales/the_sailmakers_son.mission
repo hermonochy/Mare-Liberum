@@ -1,0 +1,28 @@
+mission "The Sailmaker's Son"
+    category "side"
+    description "Take a sailmaker's son from Tortuga to Port Azure, where he's to learn a trade that he hates."
+    source "Tortuga"
+    destination "Port Azure"
+    reward 290
+    passengers 1
+    to show
+        expression time >= 700 and jobs >= 1
+    on offer
+        conversation
+            `"He's going to be a sailmaker," says the father. "Like me, and like my father." The boy's sixteen, and doesn't look up. "I've got him a place at Port Azure. It's seven years. He'll thank me."`
+            `Once you've cleared the harbour, the boy unrolls something. It's a gown. It's made out of an old topsail, and it hangs like water. "I can sew," he says. "I like to *sew*. It's just that I don't care about boats."`
+            choice
+                `"Let's see what they say at Port Azure."`
+                    accept
+                `"That's between you and your father."`
+                    defer
+    on accept
+        log "Taking a sailmaker's son to his apprenticeship at Port Azure. He'd rather make gowns."
+    on visit
+        conversation
+            `The master sailmaker at Port Azure has an order from the League's ladies for a set of ball dresses, which he took by mistake, when he was drunk. It's due on Thursday. He's trying to do it in number two canvas.`
+            `The boy walks round what he's made. He's very quiet. He takes the pins out of the master's mouth, one at a time.`
+            `"It's only a topsail," he says, "that wants to go *dancing*."`
+            `You write to his father. You say that he's settled in, and that there's a great demand for his work. It's true, as far as it goes.`
+    on complete
+        log "The sailmaker's son has his own bench at Port Azure. He's making gowns. His father has been told that he's in light canvas."

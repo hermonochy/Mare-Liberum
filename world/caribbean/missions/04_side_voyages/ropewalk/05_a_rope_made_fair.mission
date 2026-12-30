@@ -1,0 +1,28 @@
+mission "A Rope Made Fair"
+    category "side"
+    description "Take Leon home to Port de Lune."
+    source "San Telmo"
+    destination "Port de Lune"
+    reward 540
+    passengers 1
+    to offer
+        has "The Foreman's Deadline: done"
+    on offer
+        conversation
+            `Leon has been sitting on the mole at San Telmo since the verdict. "I can't go back," he says. "A man went over with that mast. He broke his leg. Sixty families had nothing for a month. How do I go in at the door?"`
+            choice
+                `"The usual way. I'll come with you."`
+                    accept
+                `"Give yourself a day."`
+                    defer
+    on accept
+        log "Taking Leon home to the ropewalk. He isn't sure that he can go in at the door."
+    on visit
+        conversation
+            `It's noisy when you get there. All sixty of them are walking backwards down that long shed with hemp round their waists, and nobody stops when he comes in.`
+            `Pike's got a slate. He's chalked on it, *LAID*, and under that, *HUNG*, and under that, *SAYS WHO*. It's hanging by the door on a nail. There's a piece of chalk on a string.`
+            `"Somebody's got to keep that," says Pike. "It ought to be someone who knows what happens if you don't."`
+            `Leon looks at it for a while. Then he takes the chalk.`
+    on complete
+        log "Leon's back at the ropewalk. He keeps the slate that says when each rope was hung up to dry, and nothing leaves until he's signed for it."
+        log "People" "Jonas Pike" "Ropemaker at Port de Lune. No relation to the printer."

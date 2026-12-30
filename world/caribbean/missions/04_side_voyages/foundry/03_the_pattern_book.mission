@@ -1,0 +1,29 @@
+mission "The Pattern Book"
+    category "side"
+    description "Take the right figures to Belloc at Port Azure, and don't say who they're from."
+    source "Port de Lune"
+    destination "Port Azure"
+    reward 440
+    to offer
+        has "A Bolt Out of Place: done"
+    on offer
+        conversation
+            `"He won't use them if he knows," says Madame Garance. "Say that it was the assayer." She's put in a pie, wrapped up in a cloth. "Say that it was his pie, too."`
+            choice
+                `"It's a gifted assayer."`
+                    accept
+                `"I'm no good at lying."`
+                    defer
+    on accept
+        log "Taking figures and a pie to Belloc. I'm to say that they're both from the assayer."
+    on visit
+        conversation
+            `Belloc reads the figures. He reads them again, and gets very quiet.`
+            `"Two bolts," he says. "Well, of course. It's so *simple*. It's beautiful. Who is this man?"`
+            `"An assayer," you tell him. "In Havana."`
+            `Belloc has a bite of the pie. He puts down his fork. He chews for a long time, looking out through the hole in the roof.`
+            `"He puts nutmeg in it," he says at last.`
+            `"It's a very good assayer," you say.`
+            `"Yes," says Belloc. "I always thought so."`
+    on complete
+        log "Belloc has the figures, and is making a new shackle. I told him that they were from the assayer. I don't think that he believed me about the pie."

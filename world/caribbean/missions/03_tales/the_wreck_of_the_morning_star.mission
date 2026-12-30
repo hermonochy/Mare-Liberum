@@ -1,0 +1,32 @@
+mission "The Wreck of the Morning Star"
+    category "side"
+    description "Two salvage pirates are firing on a wreck to stop its owner reaching it. Drive them off, and come back to Sugarhook."
+    source "Sugarhook"
+    destination "Sugarhook"
+    reward 560
+    objective kills 2
+    enemy "Finders" "Cutter"
+    enemy "Keepers" "Cutter"
+    battlefield "the waters off Sugarhook" 22264 3634
+    to show
+        expression time >= 1500 and jobs >= 3
+    on offer
+        conversation
+            `"It's the *Morning Star*," says Mrs Tamar Dacre. "She's off the point. She was mine, and she was my father's. There's two cutters out there, the *Finders* and the *Keepers*. They fire at anybody who goes near." She's got her arms folded so tight that her knuckles have gone white. "I'm not after the cargo. They can have the cargo. There's something nailed up over the galley door."`
+            choice
+                `"I'll clear them off for you."`
+                    accept
+                `"Let them have it."`
+                    defer
+    on accept
+        log "Two cutters called Finders and Keepers won't let Mrs Dacre near the wreck of her father's ship. She says that she doesn't want the cargo."
+    on victory
+        conversation
+            `You go in and get it yourself, since you're passing. It's up over the galley door, just where she'd said. It's only a bit of board.`
+    on visit
+        conversation
+            `It's got lines cut into it, one above another, and dates. *Tamar, 4. Tamar, 5. Tamar, 5 and a half.* They go up as high as your chest.`
+            `Mrs Dacre stands it up against the harbour wall. She takes off her shoes. She backs up to it, very straight, with her chin up, and puts a hand flat on top of her own head.`
+            `"He'd always say that I was cheating," she says. "He said that I was on my *toes*."`
+    on complete
+        log "Mrs Dacre has got her father's board back, from the galley of the Morning Star. She's six inches taller than the last mark. She wasn't on her toes."

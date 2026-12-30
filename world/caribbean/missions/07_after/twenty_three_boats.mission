@@ -1,0 +1,27 @@
+mission "Twenty-Three Boats"
+    category "side"
+    description "Take Mrs Cole to Widow's Harbour to see the boat launched."
+    source "Lantern Bay"
+    destination "Widow's Harbour"
+    reward 340
+    passengers 1
+    to show
+        expression mission("Davy Cole's Boat") == "done"
+    on offer
+        conversation
+            `She's on the quay with her hat pinned on. "I thought that I'd better come and see what he's done," she says. "I might be needed. Hannah never could hold a grudge *properly*."`
+            choice
+                `"Take my arm, Mrs Cole."`
+                    accept
+                `"It'll be a rough crossing."`
+                    defer
+    on accept
+        log "Taking Mrs Cole to Widow's Harbour to see the Davy Cole go into the water."
+    on visit
+        conversation
+            `There's only the one boat on the slip, but there are twenty-two pieces of wood laid out on the shingle beside her, with a name chalked on each. They're keels.`
+            `"One a year," says Tom. "I'm forty-one. I worked it out. I'll be sixty-three." He can't look at her. "I took his place, Mrs Cole."`
+            `"Yes," says Mrs Cole, "you did." She reaches up, and she has to stand on her toes for it, and takes him by the ear. "So you'd better come to supper on Sundays. He *always* came to supper on Sundays."`
+            `The *Davy Cole* goes down into the water. She floats like a leaf. Two old women stand at the edge of it with their arms folded, exactly alike.`
+    on complete
+        log "The Davy Cole's afloat, the first boat from Widow's Harbour in sixteen years. Tom Penrose has laid down twenty-two more keels, and is expected for supper on Sundays."

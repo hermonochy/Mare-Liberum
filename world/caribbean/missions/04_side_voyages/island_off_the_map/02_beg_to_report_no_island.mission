@@ -1,0 +1,26 @@
+mission "Beg to Report No Island"
+    category "side"
+    description "The law says that a chart can only be changed by a survey. Take the official surveyor to Gannet's Reach."
+    source "Port Royal"
+    destination "Gannet's Reach"
+    reward 420
+    to offer
+        has "An Error in the Chart: done"
+    on offer
+        conversation
+            `"It'd have to be surveyed," says the clerk. "If a sworn surveyor goes out there, and there isn't an island, then we'd strike it off. That's the rule." He looks round for his hat. "I'm a sworn surveyor. I've never seen anything but this *room*. I don't suppose that I'd be very good at spotting one."`
+            choice
+                `"I expect that it'll be foggy."`
+                    accept
+                `"I can't be a party to that."`
+                    defer
+    on accept
+        log "Taking a surveyor to Gannet's Reach, to see whether it's there. He has never been out of the office. I'm hoping for fog."
+    on visit
+        conversation
+            `It isn't foggy. It's the clearest day you've ever seen. You can see the island from thirty miles off. It's got a mountain on it.`
+            `"I can't quite make it out," says the clerk. He's got his spectacles in his pocket. "Is that a cloud?"`
+            `All fifty-two of them are standing on the beach, behind some *branches*. Somebody has painted a cow green.`
+            `"It's definitely a cloud," says the clerk. He's holding on to the rail. The water's bright blue, and there are children waving at him from behind a bush. You've never seen anybody look so happy. "Oh, dear me. What a *pity*. I'll have to go and check it from closer to."`
+    on complete
+        log "The surveyor couldn't find Gannet's Reach. He was standing on it at the time. They'd painted a cow green."

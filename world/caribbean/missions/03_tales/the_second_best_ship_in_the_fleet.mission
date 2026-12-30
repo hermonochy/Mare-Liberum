@@ -1,0 +1,34 @@
+mission "The Second Best Ship in the Fleet"
+    category "side"
+    description "A pirate captain is tired of being second. Help the Second Best against The Best, then stand her crew a drink at Rookery Cove."
+    source "Black Gull Haven"
+    destination "Rookery Cove"
+    reward 720
+    objective kills 1
+    enemy "The Best" "Corvette"
+    battlefield "the waters off Black Gull Haven" 29792 20148
+    to show
+        expression time >= 2400 and jobs >= 4
+    on offer
+        conversation
+            `"She's called the *Second Best*," says Captain Mo Tarrant. She pats the rail. "I thought it was modest. Then *he* went and bought a corvette, and called it *The Best*. He sails by. Every day. He waves. He's robbed four hospitals, by the way. I ought to have led with that."`
+            choice
+                `"You should have led with that. I'm in."`
+                    accept
+                `"Change the name."`
+                    defer
+    on accept
+        log "Going after a pirate corvette called The Best. He's robbed four hospitals. He also waves."
+    on victory
+        conversation
+            `*The Best* goes down by the stern. Her captain's holding on to a spar. He isn't waving. Mo Tarrant sails past, quite slowly. She doesn't either. She thinks about it, though. You can see her hand.`
+    on visit
+        conversation
+            `They've been at it all night at Rookery Cove. Somebody has got a pot of paint out.`
+            `"I could be the *Best* now," says Mo. "There's a vacancy." She looks at the stern of her old ship for a time. She's got the brush in her hand. She's had her for nineteen years.`
+            `She paints in one more word, very small, at the end, and stands back.`
+            `*Second Best Thing*, it says.`
+            `"What's the first?" you ask.`
+            `"Haven't decided," says Mo. She's looking at the sea.`
+    on complete
+        log "The Best is sunk. The Second Best has a new name, or nearly. Mo Tarrant hasn't decided what the first one is."

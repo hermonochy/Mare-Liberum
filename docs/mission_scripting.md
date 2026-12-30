@@ -2,6 +2,59 @@
 
 Mission logic is authored in `.mission` files. World definitions and default data remain in the world's `world.mare` file; Python supplies the generic runtime only. Scripted world changes are stored in the save, so a mission can create or alter the world at any point in a conversation and the result survives a save/load cycle.
 
+## Where missions live
+
+Mission files are read from every folder under `world/<id>/missions`, in path order. The Caribbean groups them by the part they play:
+
+| Folder | What goes in it |
+| --- | --- |
+| `00_prologue` | The opening scene and the sailing lessons |
+| `01_campaign` | The main story, numbered in the order it is played |
+| `02_dead_harbours` | One short story for each dead harbour on the 1704 chart |
+| `03_tales` | Side stories complete in themselves, one file each |
+| `04_side_voyages` | Longer side stories, one folder each, numbered in order |
+| `05_ambient`, `06_events` | Encounters and world events that start by themselves |
+| `07_after` | What becomes of the harbours and the people once their own stories are over |
+
+`to offer` starts a mission by itself when its conditions are met, usually as the ship docks. `to show` only lists it under Special Jobs in its harbour. The first mission of a side story uses `to show`, so that it waits to be found, and the ones after it use `to offer` with `has "Previous Title: done"`, so that the story carries straight on. An offer that the player puts off moves to the Special Jobs list. Main missions also ask again at the next landing.
+
+[story_bible.md](story_bible.md) says who knows what and when. Read it before changing the Caribbean's story.
+
+The parser is strict. An unknown instruction or a jump to a missing label stops the world from loading, with the file and the reason. Two tools catch the rest:
+
+```bash
+python tools/check_missions.py              # ports, labels, flags, pictures and titles, in every world
+python tools/playtest_missions.py caribbean # plays the story through with random choices
+```
+
+`playtest_missions.py` takes `--seed` to repeat a run and `--transcript FILE` to write out every line that was shown, which is the quickest way to proofread.
+
+## Telling the player where to go
+
+| Directive | Effect |
+| --- | --- |
+| `lead "..."` | The sentence shown when this mission is the next one available: in the log, on the slip at the bottom right, and when the mission before it ends. Name the harbour. |
+| `illustration "harbour_dawn"` | A picture from `assets/dialogue/illustrations`, by file name without its extension. |
+| `deadline_days 12` | Game days allowed. One day is 60 seconds of sailing at normal speed. |
+| `enemy "The Kestrel" "Corvette"` | A named target for a battle. The class is optional. |
+| `battlefield "the waters off Redoubt" 23178 10720` | Where the battle is, in the same units as `world.mare`. Every battle needs one. |
+| `support_ship "Nancy" "Brig"` | A ship that sails with the player for this mission. |
+| `log "text"` | Adds a line to the Voyage page. |
+| `log "People" "Mara Bell" "text"` | Adds a note about somebody to the People page. |
+
+In dialogue, `<ship>` becomes the name of the player's ship and `*asterisks*` set italics. An option can hold text and commands before it jumps elsewhere:
+
+```text
+choice
+    `"Who are you?"`
+        `She does not look up. "Busy," she says.`
+        goto asked
+    `Say nothing.`
+        goto quiet
+```
+
+Conversations belong to a stage of the mission: `on offer`, `on accept`, `on depart`, `on waypoint_1`, `on visit` at the destination and `on complete`. A battle can also have `on kill`, after each ship, and `on victory`, which takes its place after the last one. Missions that end at sea, such as `objective explore`, go straight to `on complete`.
+
 ## Starting missions from conditions or events
 
 A mission can start when an event occurs:

@@ -1,0 +1,26 @@
+mission "The Three Who Didn't Come"
+    category "side"
+    description "Seventy-one came home to Forgotten Grace. Find out where the other three are buried at Blackwater Reach."
+    source "Forgotten Grace"
+    destination "Blackwater Reach"
+    reward 280
+    to show
+        expression mission("The House Above the Sea") == "done" and since_mission("The House Above the Sea") >= 500
+    on offer
+        conversation
+            `Sister Grace has seventy-four pegs beside the door, with a name over each one. Seventy-one of them have got a coat on.`
+            `"There's three that never got out of the kilns," she says. "I sat with all of them. But I was still *owned*, then. I wasn't let go to the burying." She's got a trowel in her hand, and clean aprons over her arm. "I'd like to know where. I'd like to be able to say it to their people."`
+            choice
+                `"I'll find them for you."`
+                    accept
+                `"It might be kinder not to know."`
+                    defer
+    on accept
+        log "Looking at Blackwater Reach for the graves of the three from Forgotten Grace who died in the kilns."
+    on visit
+        conversation
+            `There's a corner behind the tar sheds, with a fence round it. You'd been expecting nettles. The grass has been cut, and there are three boards, freshly lettered.`
+            `The man with the scythe straightens up. He's thin, and he has a blister. You know him. He used to be the Factor.`
+            `"She told me to make myself useful," he says. "I didn't know how. I thought that I'd begin with the ones who couldn't tell me to go away." He wipes his forehead with his sleeve. "I had the names. I've always had the names. They were in the *ledger*." He looks at the boards. "I'd never read them out loud before."`
+    on complete
+        log "The three from Forgotten Grace are buried behind the tar sheds. The Factor who sold them has been looking after their graves. He'd had their names in his ledger the whole time."

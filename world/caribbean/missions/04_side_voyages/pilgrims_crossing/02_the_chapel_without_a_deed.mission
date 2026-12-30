@@ -1,0 +1,24 @@
+mission "The Chapel Without a Deed"
+    category "side"
+    description "Ask the caretaker of the chapel, near Mermaid's Rest, how old it is."
+    source "Santa Isabela"
+    destination "Mermaid's Rest"
+    reward 340
+    to offer
+        has "The Pilgrim's Crossing: done"
+    on offer
+        conversation
+            `"There's a caretaker," says the bishop. "He's called Zeno. He isn't one of ours, and he isn't one of theirs. I've written to him about the candlestick. He sent me back a drawing of a *turtle*."`
+            choice
+                `"I'll speak to Zeno."`
+                    accept
+                `"I'm sure that he had his reasons."`
+                    defer
+    on accept
+        log "Looking for Zeno, the chapel's caretaker, near Mermaid's Rest. He sent the bishop a drawing of a turtle."
+    on visit
+        conversation
+            `Zeno lives in a boat behind the chapel. He takes you round to the back wall and scrapes the moss off. The oldest stones have marks cut into them. They're strokes, in fives, hundreds of them.`
+            `"Forty-one," he reads. "Sixty. Fifty-eight. That's a good year." He moves along. "It's how many came. It isn't how many *people*." He looks at you to see if you've got there yet. "It's the same week, every year. They come up the beach at night. They've been coming since before there was a chapel, or a saint, or a bishop. Somebody just built a roof, so as to have somewhere to sit and count."`
+    on complete
+        log "The chapel was built by people who came each year to count the turtles that come ashore. The pilgrimage is older than either church."

@@ -1,0 +1,29 @@
+mission "When the Water Clears"
+    category "side"
+    description "Bring the scholar's last letter to Mermaid's Rest and see whether the fish have come back."
+    source "San Telmo"
+    destination "Mermaid's Rest"
+    reward 520
+    to offer
+        has "A Sample in Glass: done"
+        expression since_mission("A Sample in Glass") >= 600
+    on offer
+        conversation
+            `The scholar's letter is a short one. *It's finished. It would have taken twice as long with the hot water in it. Tell them both that I said so.*`
+            choice
+                `Take it to Tomás and Oriol.`
+                    accept
+                `Leave it for a few days.`
+                    defer
+    on accept
+        log "Taking the good news to Mermaid's Rest."
+    on visit
+        conversation
+            `The water's green. The boats are out. The works is smoking again, and behind it there are three square ponds, cooling, with a rail round them.`
+            `Tomás and Oriol are sitting on the rail. There's a slate between them, and a rule: *Nothing goes out until Tomás has put his hand in it.*`
+            `"It's a bit warm," says Tomás.`
+            `"It's *cold*," says Oriol.`
+            `"I'm the one with the hand," says Tomás. He seems to be enjoying it. On the washing line behind them there are forty new nets, dyed red, and paid for.`
+    on complete
+        log "The bay's clear and the fish are back. Nothing leaves the dye works until a fisherman has put his hand in it."
+        log "People" "Tomás Alvar" "Fisherman at Mermaid's Rest. Tests the water by hand."

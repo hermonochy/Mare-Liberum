@@ -1,4 +1,6 @@
 from ..common import *
+from .charts import JOB_COLOURS
+from ..voyage_calendar import SIMULATION_SECONDS_PER_GAME_DAY
 
 
 class DayJobsMixin:
@@ -8,23 +10,17 @@ class DayJobsMixin:
         self.active_day_jobs = []
         self.day_job_serial = 1
         self.completed_day_jobs = 0
-        self.job_board_open = False
-        self.job_board_selected_index = 0
         self.job_board_selected_ids = set()
         self.day_job_result_open = False
         self.day_job_result_jobs = []
         self.day_job_result_total = 0
         self.day_job_result_port = ""
-        self.day_job_result_heading = "DAY WORK COMPLETE"
+        self.day_job_result_heading = "Work done"
         self.day_job_refresh_timer = self.rng.uniform(30.0, 48.0)
         self.day_job_pending_changes = {port.name: 0 for port in self.ports}
         for port in self.ports:
             if self.port_service_available("job_board", port):
                 self.ensure_day_job_board(port.name)
-
-    @property
-    def active_day_job(self):
-        return self.active_day_jobs[0] if self.active_day_jobs else None
 
     def day_job_expiry(self):
         return self.world_time + self.rng.uniform(180.0, 360.0)
@@ -48,13 +44,10 @@ class DayJobsMixin:
             return max(45.0, sailing_time * 1.28 + 12.0)
         return max(75.0, sailing_time * 2.05 + 35.0)
 
-    def day_job_clock(self, seconds):
-        seconds = max(0, int(math.ceil(seconds)))
-        minutes = seconds // 60
-        hours, minutes = divmod(minutes, 60)
-        if hours:
-            return f"{hours}h {minutes:02d}m"
-        return f"{max(1, minutes)}m"
+    @staticmethod
+    def day_job_clock(seconds):
+        days = max(1, math.ceil(seconds / SIMULATION_SECONDS_PER_GAME_DAY))
+        return f"{days} day{'s' if days != 1 else ''}"
 
     def update_active_day_job_deadlines(self):
         expired = [job for job in self.active_day_jobs if float(getattr(job, "deadline_at", 0.0) or 0.0) > 0.0 and self.world_time >= job.deadline_at]
@@ -66,7 +59,7 @@ class DayJobsMixin:
             if job.target_event_id:
                 self.pirates = [pirate for pirate in self.pirates if getattr(pirate, "event_id", "") != job.target_event_id]
             self.add_journal(f"Failed day work: {job.title}. The agreed delivery time was missed.")
-            self.toast_message(f"CONTRACT EXPIRED: {job.title}. No payment was made.", 6.0)
+            self.toast_message(f"Too late: {job.title}. There will be no payment.", 6.0)
 
 
     def make_day_job(self, source_name, kind=None, exclude_destinations=None):
@@ -353,7 +346,6 @@ class DayJobsMixin:
         self.day_job_pending_changes[source_name] = 0
         valid_ids = {job.job_id for job in offers}
         self.job_board_selected_ids.intersection_update(valid_ids)
-        self.job_board_selected_index = min(self.job_board_selected_index, max(0, len(offers) - 1))
         if getattr(self, "port_menu_page", None) == "jobs":
             self.port_menu_selection = min(self.port_menu_selection, max(0, len(offers) - 1))
         return offers
@@ -402,47 +394,9 @@ class DayJobsMixin:
             self.toast_message(f"There is no job board at {self.docked_port}.", 3.2)
             return
         offers = self.ensure_day_job_board(self.docked_port)
-        if hasattr(self, "open_port_menu"):
-            self.job_board_selected_ids.clear()
-            self.open_port_menu("jobs")
-            self.toast_message(f"{len(offers)} harbour jobs are currently posted at {self.docked_port}.", 3.0)
-            return
         self.job_board_selected_ids.clear()
-        self.job_board_selected_index = 0
-        self.job_board_open = True
-        self.toast_message(f"{len(offers)} harbour jobs are currently posted at {self.docked_port}. Select any number to take aboard.", 4.0)
-
-    def job_board_layout(self):
-        width, height = self.screen.get_size()
-        panel_width = min(930, width - 48)
-        panel_height = min(660, height - 40)
-        panel = pygame.Rect((width - panel_width) // 2, (height - panel_height) // 2, panel_width, panel_height)
-        offers = self.day_job_offers.get(self.docked_port, [])
-        visible_count = max(1, min(DAY_JOB_BOARD_MAX_SIZE, len(offers)))
-        row_stride = min(58, max(24, (panel_height - 247) // visible_count))
-        row_height = max(20, row_stride - 4)
-        rows_top = panel.y + 122
-        rows = [pygame.Rect(panel.x + 28, rows_top + index * row_stride, panel.width - 56, row_height) for index in range(visible_count)]
-        button_y = panel.bottom - 66
-        accept = pygame.Rect(panel.right - 260, button_y, 224, 42)
-        close = pygame.Rect(panel.x + 36, button_y, 170, 42)
-        return panel, rows, accept, close
-
-    def handle_day_job_board_click(self, position):
-        offers = self.day_job_offers.get(self.docked_port, [])
-        panel, rows, accept_rect, close_rect = self.job_board_layout()
-        if accept_rect.collidepoint(position):
-            self.accept_selected_day_jobs()
-            return True
-        if close_rect.collidepoint(position) or not panel.collidepoint(position):
-            self.close_day_job_board()
-            return True
-        for index, row in enumerate(rows[:len(offers)]):
-            if row.collidepoint(position):
-                self.job_board_selected_index = index
-                self.toggle_day_job_selection(index)
-                return True
-        return True
+        self.open_port_menu("jobs")
+        self.toast_message(f"{len(offers)} jobs posted at {self.docked_port}.", 3.0)
 
     def toggle_day_job_selection(self, index):
         offers = self.day_job_offers.get(self.docked_port, [])
@@ -454,9 +408,6 @@ class DayJobsMixin:
         else:
             self.job_board_selected_ids.add(job_id)
 
-    def close_day_job_board(self):
-        self.job_board_open = False
-        self.job_board_selected_ids.clear()
 
     def spawn_day_job_bounty_target(self, job):
         if not job.target_event_id or any(getattr(pirate, "event_id", "") == job.target_event_id and not pirate.dead for pirate in self.pirates):
@@ -499,12 +450,11 @@ class DayJobsMixin:
         job.target_x = x
         job.target_y = y
         self.add_journal(f"Bounty accepted: find and sink {job.target_name}. The target is believed to be operating between {job.source} and {job.destination}.")
-        self.toast_message(f"BOUNTY TARGET SIGHTED ON THE CHART: {job.target_name} is somewhere at sea.", 5.0)
+        self.toast_message(f"{job.target_name} is marked on the chart.", 5.0)
 
     def accept_selected_day_jobs(self):
         if not self.docked_port or not self.port_service_available("job_board"):
-            self.close_day_job_board()
-            return
+                return
         offers = self.day_job_offers.get(self.docked_port, [])
         selected = [job for job in offers if job.job_id in self.job_board_selected_ids]
         if not selected:
@@ -528,19 +478,9 @@ class DayJobsMixin:
         titles = ", ".join(job.title for job in selected[:3])
         if len(selected) > 3:
             titles += f", and {len(selected) - 3} more"
-        self.close_day_job_board()
         self.toast_message(f"Accepted {len(selected)} job(s): {titles}.", 5.0)
 
-    def accept_day_job(self):
-        offers = self.day_job_offers.get(self.docked_port, []) if self.docked_port else []
-        if offers and not self.job_board_selected_ids:
-            self.job_board_selected_ids.add(offers[0].job_id)
-        self.accept_selected_day_jobs()
-
-    def day_job_objective(self, job=None):
-        job = job or self.active_day_job
-        if not job:
-            return "No day work accepted."
+    def day_job_objective(self, job):
         if job.kind == "rescue" and not job.rescued:
             return f"Find the stranded survivors; press R nearby, then sail to {job.destination}."
         if job.kind == "survey" and job.stage == "survey":
@@ -596,37 +536,27 @@ class DayJobsMixin:
                 self.toast_message(f"The survivors for {job.destination} are aboard. Deliver them safely.", 4.2)
             elif job.kind == "survey":
                 self.add_journal(f"Completed the soundings at {job.target_name}. Deliver the chart to {job.destination}.")
-                self.toast_message(f"SURVEY COMPLETE: readings secured. Return to {job.destination}.", 4.5)
+                self.toast_message(f"You have the soundings. They are wanted at {job.destination}.", 4.5)
             else:
                 self.add_journal(f"Recovered {job.payload}. Deliver the dispatch case to {job.destination}.")
-                self.toast_message(f"SALVAGE RECOVERED: dispatch case secured. Return to {job.destination}.", 4.5)
+                self.toast_message(f"You have the dispatch case. It is wanted at {job.destination}.", 4.5)
             return True
         return False
 
     def draw_day_job_target(self):
         for job in self.active_day_jobs:
-            target_position = self.day_job_target_position(job) if job.kind in {"rescue", "bounty", "survey", "salvage"} else None
-            if target_position and job.stage in {"rescue", "hunt", "survey", "salvage"}:
-                center = self.world_to_screen(*target_position)
-                colour = {"rescue": (244, 211, 142), "bounty": (231, 100, 78), "survey": (105, 193, 211), "salvage": (196, 167, 118)}[job.kind]
-                pygame.draw.circle(self.screen, colour, center, max(12, int(18 * self.camera_zoom)), 2)
-                pygame.draw.line(self.screen, (246, 224, 180), (center[0] - 18, center[1] + 5), (center[0] + 18, center[1] + 5), max(2, int(3 * self.camera_zoom)))
-                pygame.draw.line(self.screen, (225, 235, 226), (center[0], center[1] + 4), (center[0], center[1] - 19), max(2, int(2 * self.camera_zoom)))
-                pygame.draw.polygon(self.screen, (173, 57, 42), [center, (center[0] + 15, center[1] - 15), (center[0], center[1] - 12)])
-                if self.camera_zoom > 0.55:
-                    marker_name = "RESCUE" if job.kind == "rescue" else "BOUNTY"
-                    label = fit_text_surface(self.tiny_font, f"{marker_name}: {job.target_name or job.destination.upper()}", (255, 235, 191), 260, 20)
-                    rect = label.get_rect(center=(center[0], center[1] - 34)).clamp(self.screen.get_rect())
-                    pygame.draw.rect(self.screen, (40, 30, 22), rect.inflate(10, 5), border_radius=3)
-                    self.screen.blit(label, rect)
-            elif job.stage == "deliver":
-                port = self.ports_by_name.get(job.destination)
-                if port:
-                    sx, sy = self.world_to_screen(port.x, port.y)
-                    if -45 <= sx <= self.screen.get_width() + 45 and -45 <= sy <= self.screen.get_height() + 45:
-                        pygame.draw.circle(self.screen, (238, 197, 119), (sx, sy), max(8, int(12 * self.camera_zoom)), 2)
+            target = self.day_job_target_position(job) if job.kind in JOB_COLOURS else None
+            if not target or job.stage not in {"rescue", "hunt", "survey", "salvage"} or not self.world_point_visible(*target, 40.0):
+                continue
+            x, y = self.world_to_screen(*target)
+            y += round(math.sin(pygame.time.get_ticks() / 420.0) * 3)
+            colour = JOB_COLOURS[job.kind]
+            pygame.draw.circle(self.screen, colour, (x, y), max(14, round(20 * self.camera_zoom)), 2)
+            pygame.draw.line(self.screen, (60, 40, 24), (x, y + 6), (x, y - 24), 3)
+            pygame.draw.polygon(self.screen, colour, [(x + 1, y - 24), (x + 20, y - 17), (x + 1, y - 10)])
+            self.draw_world_label(f"{job.kind.title()}: {job.target_name or job.destination}", (x, y - 44), text_color=(255, 230, 180), max_width=280, priority=0)
 
-    def show_day_job_results(self, results, total, location, heading="DAY WORK COMPLETE"):
+    def show_day_job_results(self, results, total, location, heading="Work done"):
         self.day_job_result_jobs = list(results)
         self.day_job_result_total = int(total)
         self.day_job_result_port = str(location)
@@ -648,12 +578,12 @@ class DayJobsMixin:
         if by_player:
             outcome = f"{matched.target_name} was sunk by your forces. The contract is complete and the bounty has been paid."
             self.add_journal(f"Completed bounty: {matched.target_name}. Earned {reward} gold.")
-            self.toast_message(f"BOUNTY PAID: {matched.target_name}  ·  +{reward:,} gold", 6.0)
+            self.toast_message(f"{matched.target_name} is sunk, and {reward:,} gold is yours.", 6.0)
         else:
             outcome = f"{matched.target_name} was destroyed by another force. The contract is complete and the posted bounty has been paid."
             self.add_journal(f"Completed bounty: {matched.target_name} was sunk by another force. Earned {reward} gold.")
-            self.toast_message(f"BOUNTY COMPLETE: {matched.target_name} destroyed  ·  +{reward:,} gold", 6.0)
-        self.show_day_job_results([{"title": matched.title, "reward": reward, "detail": outcome}], reward, "Open sea", "BOUNTY SETTLED")
+            self.toast_message(f"Somebody else sank {matched.target_name}. The {reward:,} gold is still yours.", 6.0)
+        self.show_day_job_results([{"title": matched.title, "reward": reward, "detail": outcome}], reward, "Open sea", "Bounty settled")
         return True
 
     def complete_day_job_at_port(self, port):
@@ -685,38 +615,24 @@ class DayJobsMixin:
             total_reward += reward
             results.append({"title": job.title, "reward": reward, "detail": detail})
         self.gold += total_reward
-        heading = "DAY WORK SETTLED" if any(result["reward"] <= 0 for result in results) else "DAY WORK COMPLETE"
+        heading = "Work settled" if any(result["reward"] <= 0 for result in results) else "Work done"
         self.show_day_job_results(results, total_reward, port.name, heading)
 
-    def day_job_hud_texts(self):
-        lines = []
+    def day_job_notices(self):
+        """(what is to be done, how long is left) for each job in hand."""
+        notices = []
         for job in self.active_day_jobs[:3]:
-            deadline_at = float(getattr(job, "deadline_at", 0.0) or 0.0)
-            remaining = max(0.0, deadline_at - self.world_time) if deadline_at > 0.0 else 0.0
-            deadline = self.day_job_clock(remaining) if deadline_at > 0.0 else ""
             if job.kind == "rescue" and job.stage == "rescue":
-                label = f"RESCUE: FIND SURVIVORS → {job.destination.upper()}"
+                label = f"Survivors, for {job.destination}"
             elif job.kind == "bounty" and job.stage == "hunt":
-                label = f"BOUNTY: {job.target_name.upper()}  |  {job.reward}g"
-            elif job.kind == "survey" and job.stage == "survey":
-                label = f"SURVEY: {job.target_name.upper()}  |  PRESS R NEARBY"
-            elif job.kind == "salvage" and job.stage == "salvage":
-                label = f"SALVAGE: {job.target_name.upper()}  |  PRESS R NEARBY"
+                label = f"Bounty on {job.target_name}"
+            elif job.kind in {"survey", "salvage"} and job.stage == job.kind:
+                label = f"{'Sound' if job.kind == 'survey' else 'Salvage'} {job.target_name}"
             else:
-                kind = {
-                    "cargo": "CARGO", "letter": "LETTER", "passenger": "PASSENGER",
-                    "rescue": "RESCUED CREW", "smuggling": "SMUGGLING",
-                    "survey": "SURVEY CHART", "salvage": "SALVAGE CASE",
-                }.get(job.kind, "DELIVERY")
-                label = f"{kind} → {job.destination.upper()}  |  {job.reward}g"
-            if deadline:
-                urgency = "EXPRESS · " if getattr(job, "express", False) else ""
-                label += f"  |  {urgency}{deadline} LEFT"
-            lines.append(label)
+                label = f"{job.payload} for {job.destination}"
+            deadline_at = float(job.deadline_at or 0.0)
+            left = f"{self.day_job_clock(max(0.0, deadline_at - self.world_time))} left" if deadline_at > 0.0 else ""
+            notices.append((label, left))
         if len(self.active_day_jobs) > 3:
-            lines.append(f"...and {len(self.active_day_jobs) - 3} more active jobs")
-        return lines
-
-    def day_job_hud_text(self):
-        lines = self.day_job_hud_texts()
-        return "  •  ".join(lines[:2]) if lines else None
+            notices.append((f"{len(self.active_day_jobs) - 3} more in the log", ""))
+        return notices

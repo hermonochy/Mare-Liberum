@@ -1,0 +1,44 @@
+mission "The Only Witness"
+    category "side"
+    description "Take a parrot from Port Royal to Puerto Escondido, where he is to give evidence in a trial for murder."
+    source "Port Royal"
+    destination "Puerto Escondido"
+    reward 520
+    to show
+        expression (jobs >= 3)
+    on offer
+        conversation
+            `"He was the only one in the room," says the constable. He's holding a cage with a cloth on it, at arm's length. "When old Captain Gorringe was done in. The magistrate down at Puerto Escondido says that he's got to be heard. Name of Admiral."`
+            `"*SHOW US YER BLOOMERS*," says the cage.`
+            `"He's got a wide vocabulary," the constable says wearily. "But there's one thing he says that we don't understand. He just does it at night. It's a sort of a sneeze."`
+            choice
+                `"A sneeze?"`
+                    goto sneeze
+                `"I'm not sure he'll impress a jury."`
+                    goto sneeze
+            label sneeze
+                `Out of the cage comes a very odd noise indeed: three little sniffs, a whistle, and a high-pitched, ladylike *a-choo*. Then there is a crash. Then nothing at all.`
+                `The constable shivers. "That's it," he says. "That's how it always ends."`
+                choice
+                    `"I'll get him there."`
+                        accept
+                    `"I don't think my crew should hear any more words."`
+                        defer
+    on accept
+        log "Taking a parrot called Admiral to give evidence at a murder trial in Puerto Escondido. He saw it all. What he mostly says isn't fit to be written down, but at night he does somebody's sneeze."
+    on depart
+        conversation
+            `By the end of the week your crew have learned nine new words, and the cook has given notice twice. Admiral rides on the binnacle and insults the weather. But every night, in the dark, he does the sneeze. Three sniffs, a whistle, *a-choo*. *Crash*. You lie there in your bunk, waiting for it.`
+    on visit
+        conversation
+            `The court at Puerto Escondido is packed. In the dock there's a frightened cabin boy. The magistrate asks the witness if he understands the oath. The witness tells him what to do with it.`
+            `It's a disaster. It goes on for an hour. The jury are crying with laughter, and the boy is just crying. And you look up at the gallery, where the dead man's nephew is sitting, with his mother, in black. There are lilies on every windowsill. It's a warm day.`
+            `Three little sniffs. You feel the hair stand up on the back of your neck.`
+            `A whistle.`
+            `"*A-choo*," goes the nephew's mother, into her handkerchief.`
+            `The parrot goes rigid. Every feather on him stands straight out. "*CRASH!*" screams Admiral, at the top of his voice. "*CRASH! PUT IT DOWN, MAUD! PUT IT DOWN!*"`
+    on complete
+        conversation
+            `You could have heard a pin drop. You could certainly hear Maud.`
+            `The boy is released before supper. He has nowhere to go, so they give him the parrot. You see the two of them on the quay as you're getting ready to sail. "What's your name, then?" the boy is saying. Admiral puts his head on one side, and says something so gentle that you can't quite catch it.`
+        log "The parrot solved the murder. It was the victim's sister-in-law, Maud, who's allergic to lilies. The cabin boy has been let off, and has inherited the parrot."

@@ -1,0 +1,27 @@
+mission "Eighty Feet of Something"
+    category "side"
+    description "Look for the serpent off Dead Man's Cay."
+    source "San Telmo"
+    destination "Stormhaven"
+    reward 440
+    objective explore "Dead Man's Cay"
+    passengers 1
+    to offer
+        has "The Serpent of Sugarhook: done"
+    on offer
+        conversation
+            `"South!" says the Professor. "It's gone to the shallows. It'll be the weed." She gives you a very big telescope. It's got the lens cap on. "You're looking for *humps*."`
+            choice
+                `"Humps. Right."`
+                    accept
+                `"I see humps every morning."`
+                    defer
+    on accept
+        log "Looking for humps, off Dead Man's Cay."
+    on complete
+        conversation
+            `It's nearly dark. There's a noise, off the bow. It's a long wet breath.`
+            `Then it goes by. There's one hump, and then another, and another. There's something trailing along behind it, like a mane. You stop counting at nine. It must be a hundred feet long. It slides along the ship's side so close that you could put out your hand, and it's *singing*, very softly, under the water. It turns over one great dark eye, and looks up at you all, and sighs.`
+            `Nobody moves for quite some time after it's gone.`
+            `"I forgot to measure it," says Professor Clamp.`
+        log "We've seen the sea serpent. There are at least nine humps. It sang to us. The Professor forgot to measure it."

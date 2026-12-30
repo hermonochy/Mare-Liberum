@@ -1,0 +1,26 @@
+mission "Ice"
+    category "side"
+    description "A block of ice has come all the way from the north, and there's twelve days left in it. Get it to a hospital at San Telmo."
+    source "Port Azure"
+    destination "San Telmo"
+    reward 420
+    deadline_days 12
+    to show
+        expression time >= 1200 and jobs >= 2
+    on offer
+        conversation
+            `It's as big as a cow, and it's sitting on the quay at Port Azure, packed in sawdust. People are queuing up to touch it. It came in a whaler, from somewhere where the sea goes *hard*.`
+            `"It's for the fever ward, at San Telmo," says the agent. "It was as big as a house when it set out. I make it about twelve days." He holds up a finger, and listens. *Drip*, it goes. "Eleven and a half."`
+            choice
+                `"Get it below. Run."`
+                    accept
+                `"It'd be quicker to send water."`
+                    defer
+    on accept
+        log "Taking a block of ice to the hospital at San Telmo. It's got about twelve days left in it."
+    on visit
+        conversation
+            `There's a piece left as big as a loaf. The doctor takes it out of your hands and actually runs. You hear them breaking it up. After a time you hear somebody laugh, a cracked, surprised, dry sort of noise.`
+            `The doctor comes out again with a bit in a spoon. "For the captain," she says. You've never had any before. It burns, and then it's gone, and you stand there on the hospital steps, with your mouth open, like a boy.`
+    on complete
+        log "Got the ice to San Telmo, or a loaf of it, at any rate. It was enough. I had a spoonful."

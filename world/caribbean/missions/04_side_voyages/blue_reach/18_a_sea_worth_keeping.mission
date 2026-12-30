@@ -1,0 +1,39 @@
+mission "A Sea Worth Keeping"
+    category "side"
+    description "The people of Oria have to decide whether the door should stay open. Take Doctor Salvatierra and Tomás Vale to Port Royal, where the two sides will meet."
+    source "San Aurelio"
+    destination "Port Royal"
+    reward 1200
+    illustration "harbour_dawn"
+    passengers 2
+    to offer
+        has "The Crown's True Owner: done"
+    on offer
+        conversation
+            `The tear has closed. There's still a door, and now it's got a proper latch. It'll open when somebody on each side sings.`
+            `"So now we've got to decide," says Doctor Salvatierra. "The free captains want it shut. The League wants it *licensed*. Oria's sending somebody. It's been a fortnight, so that's five months. They'll have had time for several committees." She's fidgeting with her clock. "They've asked for you. They say that you're the only one of us who's never tried to sell them anything."`
+            choice
+                `"Port Royal, then."`
+                    accept
+                `"I'd like to think about what I'll say."`
+                    defer
+    on accept
+        log "Taking Doctor Salvatierra and Tomás Vale to Port Royal. Oria and the Aruun want to know what I think ought to be done about the door."
+    on visit
+        conversation
+            `Oria Vale is a small brown woman of fifty, with Tomás's nose. She speaks for the town, and Sael speaks for the Aruun. There's a very large crowd, trying not to be loud.`
+            `"We've been arguing for five months," says Oria Vale. "Half of us want to come home, and we've never *been* here. Half of us think that you'll be the end of us. So we thought that we'd ask the postman." She means you. "Do we shut it? Or do we put a light on it?"`
+            choice
+                `"Put a light on it. A real one, that says how to come in."`
+                    `"And what if they come in with a pen, and a table?" says Sael.`
+                    `"Then you'll see them coming," you say. "That's what a light is for."`
+                    set_flag blue_reach_choice open
+                `"Shut it. Come and visit us in a hundred years, when we've learned to be quieter."`
+                    `"That's nine of yours," says Oria Vale. She isn't angry. She writes it down. "We'll set a clock."`
+                    `"There ought to be letters, though," says Tomás.`
+                    set_flag blue_reach_choice shut
+            `They go away and talk about it, and you sit on the harbour wall. The sun gets lower. After a time, Tomás comes and sits down beside you. He has got his coat on, and a bag.`
+            `"I'm going with them," he says. "I've thought it over. I'm sixty-one. If I live till I'm eighty, then that's less than two years, for you. You'll hardly have noticed." He gives you something. It's the present. He never did hand it over. It's a tin whistle. "It was for Esteban," he says. "I'd been practising."`
+            `Out past the point, the sea has gone flat and blue. You can hear him all the way out. He's terrible at it.`
+    on complete
+        log "Tomás Vale has gone to live in Oria, with three hundred years of nephews and nieces. He'll write on my birthday. For him it'll be every eleven years."

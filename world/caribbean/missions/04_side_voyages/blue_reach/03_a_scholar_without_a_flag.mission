@@ -1,0 +1,27 @@
+mission "A Scholar Without a Flag"
+    category "side"
+    description "Somebody at Port de Lune is buying every chart of the western shoals. Find out who it is, and why."
+    source "San Aurelio"
+    destination "Port de Lune"
+    reward 540
+    to offer
+        has "The Monk Who Burned His Maps: done"
+    on offer
+        conversation
+            `"I've had letters," says Mateo. "They're from a scholar at Port de Lune. A Doctor Salvatierra. She wants to buy my charts of the west, and I've told her that there aren't any, and then she writes and asks me *why* there aren't any." He sighs. "She's rather good. I think that somebody should speak to her before she works it out."`
+            choice
+                `"I'll speak to her."`
+                    accept
+                `"It might be better if she did."`
+                    defer
+    on accept
+        log "Going to see a Doctor Salvatierra at Port de Lune. She's buying up every chart of the western sea."
+    on visit
+        conversation
+            `Doctor Inez Salvatierra has a room full of clocks. There's a chart on every wall, and over them all, in chalk, there's a number: *11*.`
+            `"You've got something of theirs," she says. She hasn't turned round. "It just rang. All my clocks jumped." She does turn round then. "I've got a bottle that was thrown in at Last Light one Monday. It was picked up the next day, *nine days* old. I have a plank from a ship that was lost for a month. It's rotted for a year. It's always the same. For every day that goes by here, there are eleven gone by *there*."`
+            `"Where's there?" you ask.`
+            `"That's the only thing I don't know," says Doctor Salvatierra. "I thought that you were going to tell me."`
+    on complete
+        log "There's somewhere in the western sea where time runs eleven times as fast. For every day here, eleven go by there. Doctor Salvatierra has worked it out from bottles and planks."
+        log "People" "Inez Salvatierra" "Scholar at Port de Lune. Has a room full of clocks and one number."

@@ -1,0 +1,28 @@
+mission "The Escort Price"
+    category "side"
+    description "Lead the escort back to Saint Brigid."
+    source "Port Royal"
+    destination "Saint Brigid"
+    reward 420
+    support_ship "Orange Peg" "Yawl"
+    to offer
+        has "Stores Beyond the Weather: done"
+    on offer
+        conversation
+            `There are a few of them. There are thirty-one. There are bumboats and wherries, a shrimper, two pilot cutters, and a thing with a mast made out of a church pew. Every one of them has got somebody in it who came home once behind Lyle's stern lantern.`
+            `"We don't charge," says the old woman. "We've been *paid*."`
+            choice
+                `"Form line, more or less."`
+                    accept
+                `"Those boats won't last a day out there."`
+                    defer
+    on accept
+        log "Leading thirty-one small boats to Saint Brigid. They're the escort."
+    on visit
+        conversation
+            `They come round the point at Saint Brigid in the evening, all over the sea, singing.`
+            `Commodore Lyle comes out on his quarterdeck. He looks at them through his glass for a very long time. He counts them. You can see his lips move. A boy in the shrimper stands up and salutes, and falls over.`
+            `"Mr Hobbs," he says to the flag lieutenant. "Those people will be drowned."`
+            `"Yes, sir," says Mr Hobbs. "They say that they're going anyway. They said that they'd follow your light, if you were to put one up."`
+    on complete
+        log "The commodore has his escort. They're going with or without him. They'd rather go with him."

@@ -1,0 +1,25 @@
+mission "The Inspection After the Fire"
+    category "side"
+    description "Go back to Redoubt and ask Gunner Crouch about the boy."
+    source "Havana"
+    destination "Redoubt"
+    reward 340
+    to offer
+        has "A Damp Keg: done"
+    on offer
+        conversation
+            `So a boy let the powder get wet, and somebody with burned hands has signed a book to say that it was looked at. You think you know what Crouch wasn't saying.`
+            choice
+                `Go and hear him say it.`
+                    accept
+                `Leave him in peace for a while.`
+                    defer
+    on accept
+        log "Going back to Redoubt to ask Gunner Crouch about a boy."
+    on visit
+        conversation
+            `Crouch hears you out. "His name's Will," he says. "He's my mate. He stacked them wrong, and he was going to tell me on the Monday, but I'd skipped the Monday, because I had a cold. He went in on the Tuesday to put it right on his own. I heard him drop the lamp."`
+            `He looks at his hands. "I got him out. There's not a mark on him. And then I thought, they'll hang it on the lad. So I signed for it, and made it mine. It *was* mine. I should have been there on the Monday."`
+            `From behind the door comes the sound of somebody trying to be quiet.`
+    on complete
+        log "Crouch pulled his mate Will out of the fire, and then forged the inspection book so that he'd be blamed and not the boy."

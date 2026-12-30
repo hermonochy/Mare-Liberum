@@ -1,0 +1,29 @@
+mission "The Powder Room Rule"
+    category "side"
+    description "Take the first two-key lock to Redoubt."
+    source "Port Azure"
+    destination "Redoubt"
+    reward 520
+    to offer
+        has "A Magazine with Two Keys: done"
+        expression since_mission("A Magazine with Two Keys") >= 300
+    on offer
+        conversation
+            `The Board has had the lock made. It takes two keys, set so far apart that no one person can turn them both. The examiner has tried it herself, with her foot.`
+            `"It goes to every fort and every ship in the islands," she says. "We're calling it the Redoubt Lock. The boy wanted it to be the Crouch, and Crouch wanted it to be the boy, and I got tired of it."`
+            choice
+                `"I'll take them the first one."`
+                    accept
+                `"Send it by the next packet."`
+                    defer
+    on accept
+        log "Taking the first Redoubt Lock to the fort it's named for."
+    on visit
+        conversation
+            `Crouch's bandages are off. His eyebrows have come back in white, and they make him look astonished.`
+            `They go down to the new magazine together. Will puts his key in one side, and Crouch puts his in the other. They look across at each other, and count, and turn.`
+            `"Monday," says Crouch.`
+            `"Monday," says Will, and writes it in the book.`
+    on complete
+        log "The powder room at Redoubt has two locks. Crouch and Will hold a key each. They inspect it every Monday, colds or no colds."
+        log "People" "Abel Crouch" "Gunner at Redoubt. Lost his eyebrows, but not his mate."

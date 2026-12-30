@@ -1,0 +1,34 @@
+mission "The Fifth Name"
+    category "side"
+    description "The fifth name is Captain Maddox, who owned the ship that Nan Kestrel once served in."
+    source "Santa Isabela"
+    destination "Black Gull Haven"
+    reward 1050
+    objective kills 1
+    enemy "The Collector" "Brig"
+    battlefield "the waters off Santa Isabela" 21158 7085
+    support_ship "Sparrowhawk" "Corvette"
+    to offer
+        has "The Third and the Fourth: done"
+        expression since_mission("The Third and the Fourth") >= 400
+    on offer
+        conversation
+            `"Maddox," says Nan. "He'll be off Black Gull Haven. He's got old. He's got a brig called the *Collector*, and he still does it." She's cleaned her pistols three times. "He was the captain. He was good to me. I'd never had anybody be good to me. That was how he *did* it."`
+            choice
+                `"You don't have to do it alone."`
+                    accept
+                `"Let someone else have this one."`
+                    defer
+    on accept
+        log "Going after Captain Maddox, with Nan Kestrel. He was good to her once. She says that was how he did it."
+    on victory
+        conversation
+            `They pull him up on to her deck. He's a little old man in a wet nightcap. "Nan?" he says. "Is that my *girl*?"`
+            `She doesn't say anything. She hands him his spectacles, and she puts the irons on him herself. She does them up so that they won't pinch.`
+    on visit
+        conversation
+            `They take him away. Nan Kestrel sits on a crate. She takes out the list, and crosses off the fifth name, and then goes on sitting there with the pencil.`
+            `"There was forty of them, that last trip," she says. "In the *Charity*. It was the year '86. We were being chased. He gave the order to lighten ship." She stops. "I did the *hatch*. I'm the only one who's left who was there."`
+            `She unfolds the bottom of the paper, and holds it out for you to read. It says, *N. Kestrel. 40.*`
+    on complete
+        log "Captain Maddox is in irons. The last name on Nan Kestrel's list is Nan Kestrel."

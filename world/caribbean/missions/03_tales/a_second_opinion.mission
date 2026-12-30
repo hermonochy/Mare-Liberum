@@ -1,0 +1,27 @@
+mission "A Second Opinion"
+    category "side"
+    description "A fortune teller has seen her own death, on a ship called the same as yours. She'd like to get it over with. Take her to Havana."
+    source "Mermaid's Rest"
+    destination "Havana"
+    reward 320
+    passengers 1
+    to show
+        expression time >= 1200 and jobs >= 2
+    on offer
+        conversation
+            `"I've been doing this for fifty years," says Madame Orsolya. "I'm generally right. I saw it quite clearly. It's a Tuesday. I'm in my own bed, in Havana. I'm ninety-one. There's a cat. And there's a letter on the table, from a captain, to say thank you for something." She's looking you up and down. "So I've got to go to Havana some time. And I've got to know a captain. It might as well be *you*. How old do I look?"`
+            choice
+                `"Seventy, at the most."`
+                    accept
+                `"I don't write letters."`
+                    defer
+    on accept
+        log "Taking a fortune teller to Havana, where she's going to die in bed at ninety-one. I've got to write her a thank-you letter at some point."
+    on visit
+        conversation
+            `There's a storm on the way. There's a moment in the worst of it when the ship lies down, and doesn't get up, and every man aboard thinks the same thing.`
+            `"Oh, do get *on*," says Madame Orsolya, from the cabin door. She's got a cup of tea. "I'm only sixty-eight!"`
+            `You never knew a thing to put such heart into a crew. She comes up like a cork.`
+            `You see her to her lodgings. She hasn't got a cat, but there's one on the step.`
+    on complete
+        log "We came through a bad one, on the way to Havana. We knew that we would, because Madame Orsolya isn't ninety-one yet. I ought to write and thank her."

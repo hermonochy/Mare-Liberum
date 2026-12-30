@@ -1,0 +1,24 @@
+mission "The Programme in Blue Ink"
+    category "side"
+    description "The oldest copy of the song was sold to a collector in Tortuga. See if he'll let you read it."
+    source "Port de Lune"
+    destination "Tortuga"
+    reward 340
+    to offer
+        has "The Feast of Many Shores: done"
+    on offer
+        conversation
+            `"There's an old one, with all the words written out, and notes in blue ink," says the archivist. "We sold it. I don't like to talk about it. A man in Tortuga has it, who collects sea songs. He lives over the Crooked Anchor."`
+            choice
+                `"I'll call on him."`
+                    accept
+                `"Another time."`
+                    defer
+    on accept
+        log "Looking for a song collector who lives over the Crooked Anchor in Tortuga, and has the oldest copy of The Boat Song."
+    on visit
+        conversation
+            `The collector is eighty, and he's been waiting for somebody to ask him this for about forty years.`
+            `"The words aren't *old*," he says. "They're four languages at once, badly spelt. It's about seventy years since some sailors made it up, one verse each, on a wet Tuesday." He looks at you over his glasses. His shoulders have started to shake. "Would you like to know what it's about?"`
+    on complete
+        log "The Boat Song isn't ancient. Four sailors made it up about seventy years ago, with a verse each in their own language. The collector wouldn't stop laughing."

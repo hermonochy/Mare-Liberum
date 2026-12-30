@@ -1,0 +1,33 @@
+mission "A Harbour for All"
+    category "side"
+    description "A hurricane has emptied three cays into Stormhaven. Take the first families, and the relief list, to Saint's Refuge."
+    source "Stormhaven"
+    destination "Saint's Refuge"
+    reward 330
+    passengers 6
+    to show
+        expression time >= 1000 and jobs >= 2
+    on offer
+        conversation
+            `They're sleeping in the sail lofts at Stormhaven, and in the church, and under the upturned boats. Nerea Solano came from one of the cays herself, a week ago, in a wash-house door.`
+            `"The council counted us," she says. "They make it sixty-two. Sixty-two rations, sixty-two blankets." She looks at the beach, where there must be three hundred people. "It's an old form. It asks for *men*."`
+            choice
+                `"I'll take as many as I can."`
+                    accept
+                `"A wash-house door?"`
+                    `"It floated," says Nerea. "The house didn't."`
+                    choice
+                        `"I'll take as many as I can."`
+                            accept
+                        `"I haven't the room."`
+                            defer
+                `"I haven't the room."`
+                    defer
+    on accept
+        log "Taking the first storm families from Stormhaven to Saint's Refuge. The council counted sixty-two people, as the form only has room for men."
+    on visit
+        conversation
+            `Saint's Refuge has been giving people second chances for so long that it has a system for it. There's a pot on, and a dry room, and a woman with a list.`
+            `"We can take sixty-two," she says, reading it. She looks past you at your deck. A baby looks back. "That isn't sixty-two," she says.`
+    on complete
+        log "The relief list has sixty-two names, and there are more than three hundred people. The rest are women and children, and there's no line for them on the form."

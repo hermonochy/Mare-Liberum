@@ -1,0 +1,26 @@
+mission "By Order of the King"
+    category "side"
+    description "The officer at King's Sounding has written an answer from the King. Take it to Crownward Cay."
+    source "King's Sounding"
+    destination "Crownward Cay"
+    reward 380
+    to offer
+        has "The Last Loyal Subjects: done"
+    on offer
+        conversation
+            `He's been at it all night. There's red wax on his nose.`
+            `"I had to," he says. "It's thirteen *years*. I had an aunt like that." He gives it to you. It has got a very large seal, made with the bottom of an inkwell. "I've thanked her for the drains. I've said that she's to carry on. I didn't know how he'd sign it, so I just put *Wm.* Do you think it's treason?"`
+            choice
+                `"I think it's manners."`
+                    accept
+                `"I think it might be, actually."`
+                    defer
+    on accept
+        log "Taking a letter from the late King William to Lady Augusta Fane. It's signed with an inkwell."
+    on visit
+        conversation
+            `She reads it in the garden, with a glass. She reads it all through twice. She puts it down in her lap.`
+            `"This is a very kind letter," says Lady Augusta Fane. "It's a kinder one than William would ever have written. He was a dreadful *stick*." She's quiet for a while. "I've known since the year three, Captain. It was in a newspaper round some fish. But Hannah was being so careful about it. And the young men at the fort always stood up for the flag. It gave them all something to look after. I hadn't the heart."`
+            `Behind you the maid has dropped a tray.`
+    on complete
+        log "Lady Augusta has known that the King was dead since 1703. She didn't like to say, because everybody was being so careful."

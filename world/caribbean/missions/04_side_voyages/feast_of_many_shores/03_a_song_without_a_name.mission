@@ -1,0 +1,26 @@
+mission "A Song Without a Name"
+    category "side"
+    description "Have the four verses translated in Havana, where somebody is bound to speak all of them."
+    source "Tortuga"
+    destination "Havana"
+    reward 350
+    to offer
+        has "The Programme in Blue Ink: done"
+    on offer
+        conversation
+            `"I won't tell you," says the collector, wiping his eyes. "I couldn't do it justice. Take it to the customs house at Havana. There's an interpreter there. She'll do it straight. She does everything straight."`
+            choice
+                `"Now I have to know."`
+                    accept
+                `"It can keep."`
+                    defer
+    on accept
+        log "Taking the words of The Boat Song to an interpreter at the customs house in Havana."
+    on visit
+        conversation
+            `The interpreter reads it through without any expression at all.`
+            `"It concerns a customs officer," she says. "In the first verse he falls in the harbour. In the second he falls in the harbour again. In the third verse his trousers are taken by a pelican." She turns it over. "In the fourth verse he marries the pelican. It's quite affectionate."`
+            `"They sing this at funerals," you tell her.`
+            `She thinks about it. "Yes," she says. "I should like it at mine."`
+    on complete
+        log "The Boat Song is about a customs officer who loses his trousers to a pelican, and marries it. It's sung at weddings, christenings and funerals on four islands."

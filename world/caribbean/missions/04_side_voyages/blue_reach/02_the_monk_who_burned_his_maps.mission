@@ -1,0 +1,26 @@
+mission "The Monk Who Burned His Maps"
+    category "side"
+    description "Brother Mateo at San Aurelio once burned a cupboard full of charts, and would never say why. Ask him about the Saint Oria."
+    source "Bellweather Cay"
+    destination "San Aurelio"
+    reward 520
+    to offer
+        has "A Chart Beneath the Bell: done"
+    on offer
+        conversation
+            `"There's a man who ought to know," says Orlan. "Mateo keeps the archive at San Aurelio, and he'd sooner lose a hand than a book. But in the year '95 he burned nine charts in the monastery garden. They were all of the same piece of sea." He wraps the bell up in a stocking. "I've never liked to ask him. Take that, and put it on the table."`
+            choice
+                `"I'll ask him."`
+                    accept
+                `"Let him keep his secrets."`
+                    defer
+    on accept
+        log "Taking the bell to Brother Mateo at San Aurelio. Twenty years ago he burned all his charts of the western sea, and he wouldn't say why."
+    on visit
+        conversation
+            `Mateo looks at the bell, and he sits down on the crypt steps.`
+            `"There was a boy who was in the *Saint Oria*," he says. "Luis. I taught him his letters. He was twelve, and he ran off to sea. She sailed in '88, after a light that somebody had seen. Seven years later a boat came in to the landing here, with an old man in it. He must have been ninety. He was nearly gone. He looked at me, and he said, *Brother Mateo. You haven't changed at all.*"`
+            `He turns the bell round, very gently, by its handle.`
+            `"He knew what we'd called the goat. He knew where I'd hidden the wine. He'd been gone for seven years, captain, and it had taken him his whole life. So I burned the charts. I didn't want anybody else to find it."`
+    on complete
+        log "Luis went into the light with the Saint Oria when he was twelve. Seven years later he came back, and he was ninety. Brother Mateo burned the charts so that nobody would follow."

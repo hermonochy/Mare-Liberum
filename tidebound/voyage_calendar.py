@@ -6,7 +6,6 @@ from .world_data import VOYAGE_CALENDAR
 
 VOYAGE_EPOCH = datetime(*VOYAGE_CALENDAR["EPOCH"])
 SIMULATION_SECONDS_PER_GAME_DAY = float(VOYAGE_CALENDAR["SIMULATION_SECONDS_PER_GAME_DAY"])
-MONTH_ABBREVIATIONS = tuple(VOYAGE_CALENDAR["MONTH_ABBREVIATIONS"])
 
 
 def voyage_datetime(world_time):
@@ -20,7 +19,15 @@ def voyage_datetime(world_time):
     return VOYAGE_EPOCH + timedelta(days=elapsed / SIMULATION_SECONDS_PER_GAME_DAY)
 
 
-def format_voyage_datetime(world_time):
-    current = voyage_datetime(world_time)
-    month = MONTH_ABBREVIATIONS[current.month - 1]
-    return f"{current.day:02d} {month} {current.year:04d}  ·  {current.hour:02d}:{current.minute:02d}"
+WATCHES = ("middle watch", "morning watch", "forenoon watch", "afternoon watch", "dog watch", "first watch")
+
+
+def format_voyage_day(world_time):
+    """The date written out in full, such as 1 January 1715."""
+    return f"{voyage_datetime(world_time):%d %B %Y}".lstrip("0")
+
+
+def format_watch(hour):
+    """The hour to the nearest ten minutes, and the watch that is on deck."""
+    tens = int(hour % 24.0 * 6)
+    return f"{tens // 6}:{tens % 6}0, {WATCHES[tens // 24]}"

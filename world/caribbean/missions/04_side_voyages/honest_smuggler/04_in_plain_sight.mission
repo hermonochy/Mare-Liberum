@@ -1,0 +1,35 @@
+mission "In Plain Sight"
+    category "side"
+    description "Tell Miss Tarn what has happened to Lovell, and get to the hearing at San Gabriel del Este."
+    source "Mermaid's Rest"
+    destination "San Gabriel del Este"
+    reward 640
+    waypoint "Black Gull Haven" "Tell Miss Tarn"
+    deadline_days 40
+    objective route
+    to offer
+        has "An Officer of the Customs: done"
+    on offer
+        conversation
+            `You go to see him. He's a tall, untidy man, with ink on his ear. He asks if you're warm enough.`
+            `"I'd be obliged if you wouldn't mention it to her," says Lovell. "She'd think that it was her fault. It isn't. I've had six very good years." He looks at his hands. "I did always wonder what she looked like. I had an idea about the eyebrows."`
+            choice
+                `"I won't mention it."`
+                    accept
+                `"I ought to stay out of this."`
+                    defer
+    on accept
+        log "Lovell asked me not to tell Miss Tarn that he's in gaol. I'm going straight to Black Gull Haven to tell her."
+    on waypoint_1
+        conversation
+            `She doesn't say anything at all. She puts on her hat. She takes the drawer out of the desk, the whole of it, and gets it under her arm, and goes and stands by your gangway.`
+            `"It's a *hanging* matter, for me," she says when you're out at sea. "I know that. Can't this thing go any faster?"`
+    on visit
+        conversation
+            `"Is there anybody," says the magistrate at San Gabriel, "who can say what became of these goods?"`
+            `"I can," says Wilhelmina Tarn. She walks right up through the middle of the court. She tips out the drawer. There are six years of notes in it, and six years of receipts, and every one matches. "There's four hundred pounds of bark. It's what I paid, and it's what I sold it for. Not a penny over. You can ask any doctor. You can ask anyone who's still *alive*."`
+            `Lovell has stood up. He's looking at her eyebrows.`
+            `"I was right," he says.`
+            `The magistrate goes through the notes. He gets to *Happy birthday*, and has to have some water. He finds that no duty ought to be charged on medicine. He finds that it never should've been. He's got a daughter who had the fever, he says, and he'd often wondered.`
+    on complete
+        log "The magistrate has taken the duty off fever bark. Miss Tarn and Lovell have met. He'd been right about her eyebrows."

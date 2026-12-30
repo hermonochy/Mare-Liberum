@@ -1,0 +1,26 @@
+mission "The Serpent of Sugarhook"
+    category "side"
+    description "Professor Ignatia Clamp is looking for a sea serpent. Take her to interview a witness at San Telmo."
+    source "Sugarhook"
+    destination "San Telmo"
+    reward 360
+    passengers 1
+    to show
+        expression time >= 1000 and jobs >= 2
+    on offer
+        conversation
+            `"It's eighty feet long," says Professor Ignatia Clamp. "It's got a mane. It has been seen by eleven people, of whom four were *sober*." She has a harpoon with a tape measure on it. "I've been laughed at by three universities, Captain. I should like to be laughed at by some fish for a change. There's a turtle-fisher at San Telmo who saw it on the Sunday."`
+            choice
+                `"I've never seen a sea serpent. Come aboard."`
+                    accept
+                `"I'd like to keep it that way."`
+                    defer
+    on accept
+        log "Taking Professor Ignatia Clamp to San Telmo, to talk to a man who's seen a sea serpent. She has a harpoon with a tape measure on it."
+    on visit
+        conversation
+            `"It looked at me," says the turtle-fisher. He was one of the sober ones. "It put its head up, right by the boat. It had these big sad eyes. And it *sighed*."`
+            `"Sighed?" says the Professor. She's writing.`
+            `"Like my mother-in-law," says the turtle-fisher. "And it went off south."`
+    on complete
+        log "The witness at San Telmo says that the serpent has big sad eyes, and sighs. It went south."

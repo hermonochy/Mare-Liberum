@@ -1,0 +1,27 @@
+mission "The Dye Works at Low Tide"
+    category "side"
+    description "Go back to Mermaid's Rest and talk to the dye master before the crowd does."
+    source "Port Azure"
+    destination "Mermaid's Rest"
+    reward 350
+    to offer
+        has "Fish Beneath Red Water: done"
+    on offer
+        conversation
+            `Fifty families work at that dye works. Forty more fish the bay. You go over it all the way there, and it doesn't get any easier.`
+            choice
+                `Go and see him.`
+                    accept
+                `Think a bit longer.`
+                    defer
+    on accept
+        log "Going to see the dye master at Mermaid's Rest. He isn't guilty of what they think, but he's guilty of something."
+    on visit
+        conversation
+            `His name's Oriol. He's up to the elbows in a cold vat, and he goes on stirring while you tell him.`
+            `"It's only water," he says.`
+            `Then he stops. He walks out of the back gate, down to the outfall, and stands there looking at it. When he comes back in he takes the key of the works down off its hook, and goes and opens the *front* gate, and there's the crowd.`
+            `"I didn't make it red," says Oriol. "But I made it worse. I've shut the works. I don't know how you put it right." He holds out the key to Tomás. "Do you?"`
+            `Tomás has a torch in his hand. He seems to have forgotten what it's for.`
+    on complete
+        log "Oriol told the fishermen what he'd done, and he's shut the dye works. He gave Tomás the key. Tomás didn't know what to say."

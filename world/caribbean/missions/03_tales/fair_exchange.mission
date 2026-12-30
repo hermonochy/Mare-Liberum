@@ -1,0 +1,24 @@
+mission "Fair Exchange"
+    category "side"
+    description "The pirates of Rookery Cove have a prisoner who won't stop giving them advice. Take him to Port Azure and swap him for anyone."
+    source "Rookery Cove"
+    destination "Port Azure"
+    reward 380
+    passengers 1
+    to show
+        expression time >= 1600 and jobs >= 2
+    on offer
+        conversation
+            `"He's a *dentist*," says the pirate with the keys. His hand's clapped to his jaw. All of them have a hand clapped to their jaw. "He's told us we've got to give up toffee. He *looks* at you. We don't want any money. We'd just like to swap him. They've got our cook in gaol, at Port Azure. We'd take the cook. We'd take the gaol *cat*."`
+            choice
+                `"I'll see what I can get for him."`
+                    accept
+                `"When did you last see one?"`
+                    defer
+    on accept
+        log "Taking a dentist to Port Azure, to exchange him for a pirates' cook, or failing that, a cat."
+    on visit
+        conversation
+            `"We'll keep the cook," says the gaoler at Port Azure. "He's marvellous. He does a thing with plums." He looks at the dentist. The dentist looks at his teeth. "Oh, no, you don't," says the gaoler. "You can have the *cat*."`
+    on complete
+        log "The dentist's staying at Port Azure. I took the pirates the cat. They seemed to think that they'd done rather well."

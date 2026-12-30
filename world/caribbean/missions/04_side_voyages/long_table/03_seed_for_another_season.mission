@@ -1,0 +1,25 @@
+mission "Seed for Another Season"
+    category "side"
+    description "Look for seed corn at Sugarhook, where the planters owe Nueva Esperanza an old favour."
+    source "Havana"
+    destination "Sugarhook"
+    reward 350
+    to offer
+        has "The Grain Behind the Lock: done"
+    on offer
+        conversation
+            `He's been standing in front of an empty building for eight months, being hated. And planting time is five weeks off.`
+            `"There isn't any seed here," says the clerk. "But Sugarhook had a hurricane, back in the year three, and it was Nueva Esperanza who sent them seed that spring. It's in the ledger. *Not to be repaid*, it says." He turns the book round so that you can see it. "It's a pity, really. It'd be handy if somebody just happened to mention it."`
+            choice
+                `"I might mention it."`
+                    accept
+                `"I'll think about it."`
+                    defer
+    on accept
+        log "Going to Sugarhook, which Nueva Esperanza helped with seed after a hurricane, years ago."
+    on visit
+        conversation
+            `The planters of Sugarhook aren't sentimental people. They listen with their arms folded.`
+            `"My father used to talk about that," says the oldest. "He said it was the only thing that anybody ever gave this island that didn't have a bill in it." He goes out. When he comes back he's got his whole family with him, and they're all carrying sacks.`
+    on complete
+        log "Sugarhook remembered. We've got four hundred sacks of seed corn, and nobody will take a penny for them."

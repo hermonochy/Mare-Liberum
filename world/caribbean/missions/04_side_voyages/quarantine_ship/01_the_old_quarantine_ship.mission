@@ -1,0 +1,31 @@
+mission "The Old Quarantine Ship"
+    category "side"
+    description "An old hospital hulk at Saint Brigid is to be broken up, and fourteen people live in her. Take their doctor's letter to the health board at Port Royal."
+    source "Saint Brigid"
+    destination "Port Royal"
+    reward 340
+    to show
+        expression time >= 2200 and jobs >= 3 and mission("The Fever Line Holds") == "done"
+    on offer
+        conversation
+            `There's a hulk moored off Saint Brigid, a long way out. She has no masts. She has got geraniums.`
+            `"She was for the fever before last," says Doctor Imani Drake. "They all got well, years ago. Everybody went home who had one." She's rowing you round her, slowly. Somebody waves from a gunport. "There are fourteen left. The council wants her broken up by the end of the season. They say that it's *unhealthy* for people to live like that." She rests on her oars. "I've written to the board at Port Royal. I'd like somebody to put it into their hands."`
+            choice
+                `"I'll see that they get it."`
+                    accept
+                `"What do they do all day?"`
+                    `"They keep themselves busy," says Doctor Drake. She seems to be thinking about something else. "Very busy, now that you ask."`
+                    choice
+                        `"I'll see that they get it."`
+                            accept
+                        `"She does look past it."`
+                            defer
+                `"She does look past it."`
+                    defer
+    on accept
+        log "Taking Doctor Drake's letter to the health board at Port Royal. Fourteen people live in an old quarantine hulk, and the council wants to break her up."
+    on visit
+        conversation
+            `"Saint Brigid?" says the chairman of the board. "There's a complaint about that ship already." It's an odd sort of complaint. It's from the laundresses of Saint Brigid, and it says that they've got no work. Nobody sends them any shirts. They don't know where the shirts have *gone*.`
+    on complete
+        log "The health board has had another complaint from Saint Brigid. The laundresses have no shirts to wash, and can't find out where they're going."

@@ -1,0 +1,67 @@
+mission "A Passenger for Havana"
+    category "main"
+    description "Carry Mr Barnaby Thrale, a travelling player, from Port Azure to Havana with three trunks of costumes."
+    source "Port Azure"
+    destination "Havana"
+    lead "The registrar mentions that a gentleman at Port Azure, just round the island, has been asking every captain on the quay for a passage to Havana. He has a great deal of luggage and he tips."
+    reward 150
+    illustration "harbour_day"
+    to offer
+        has "The Two-Seal Packet: done"
+    on offer
+        conversation
+            `You hear him before you see him. "Three trunks! And I'll thank you to carry that one upright, my good man, there's a king in it!"`
+            `The man on the Port Azure quay is about forty, broad, handsome in a slightly used way, and dressed for a warmer reception than he is getting. When he sees you looking he takes off his hat and bows from the waist with one leg extended.`
+            `"Barnaby Thrale. Late of Drury Lane, later of Bristol, and at present of nowhere at all, because the packet boat has gone without me. I must be in Havana by the week's end. I have an engagement. I can offer a hundred and fifty in gold, and recitation."`
+            choice
+                `"The gold will be plenty."`
+                    goto fare
+                `"What kind of engagement?"`
+                    goto engagement
+                `"I don't carry actors. It's in the ship's articles."`
+                    goto articles
+            label engagement
+                `"Ah!" He lowers his voice, so that only half the quay can hear. "A private patron. One patron, a very long run, and the same part every night. It isn't Shakespeare. But they pay on time, Captain, and you'd be astonished how rarely Shakespeare did."`
+                choice
+                    `"Bring your king aboard, Mr Thrale."`
+                        goto fare
+                    `"Another time, perhaps."`
+                        defer
+            label articles
+                `"Is it?" he says, with real interest. "It usually is. I was once put off a ship for doing the storm from Lear in an actual storm. The bosun said I was encouraging it."`
+                choice
+                    `"All right. But no storms."`
+                        goto fare
+                    `"I'm sorry, Mr Thrale. No."`
+                        defer
+            label fare
+                branch with_ward
+                    has "ward_aboard"
+                `He has made friends with half your crew before the trunks are stowed.`
+                accept
+                label with_ward
+                    `He has made friends with half your crew before the trunks are stowed. When you go to tell Ward you have a passenger, his door is shut. "Touch of the old fever," he says through it. "I'll keep below this trip. Who is it you're carrying?"`
+                    `You tell him. There is quite a long silence. "Never heard of him," says Ward.`
+                    accept
+    on accept
+        log "Taking a travelling actor called Barnaby Thrale from Port Azure to Havana, where he has an engagement. He has three trunks. One of them has a king in it."
+        log "People" "Barnaby Thrale" "An actor, handsome, loud and kind, with a voice you could moor a ship to. He is going to Havana to play one part every night for a single private patron. He would not say what part."
+    on depart
+        conversation
+            `Thrale is a good passenger. He plays cards badly and pays up cheerfully. On the second evening he does the whole of a sword fight by himself, playing both men and a horse, and the cook laughs so hard he has to be helped below.`
+            `Later you find him alone at the rail with a false beard in his hands, combing it with his fingers. It is a magnificent thing, black and forked.`
+            `"It's a villain I'm playing," he says. "People think villains are easy. Any fool can shout. The trick is to be so frightening that you never have to do anything." He turns the beard over. "I'm told I'm very good. I do sometimes wish I could see the audience's faces. My patron prefers to keep me at a distance from the house."`
+            choice
+                `"Doesn't that seem odd to you?"`
+                    `"Captain, I was once paid forty pounds to be a bear at a wedding." He tucks the beard inside his coat. "If I'd stopped to ask what was odd, I'd have starved in Bristol."`
+                `"There are worse ways to earn a living."`
+                    `"There are! I've done most of them." He tucks the beard inside his coat. But he stays at the rail for some time after you have gone.`
+    on visit
+        conversation
+            `A closed carriage is waiting on the Havana quay, with a man in a good grey coat standing beside it. He does not introduce himself. Thrale's three trunks go up on the roof.`
+            `Thrale pauses with one foot on the step. For a moment he looks less like a man arriving than a man being collected. Then he sees you watching, and it is gone, and he sweeps off the hat.`
+            `"If you hear of me, Captain, applaud! And if you don't, applaud anyway. It never does any harm."`
+    on complete
+        conversation
+            `The carriage goes up the hill towards the Residency at a brisk trot. The man in grey has left a purse with your hundred and fifty gold, counted exactly, and no message.`
+        log "Set Barnaby Thrale down in Havana. A closed carriage took him up the hill towards the Company Residency. An odd place to put on a play."

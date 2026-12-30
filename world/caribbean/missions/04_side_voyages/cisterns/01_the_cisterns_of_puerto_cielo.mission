@@ -1,0 +1,31 @@
+mission "The Cisterns of Puerto Cielo"
+    category "side"
+    description "The cisterns at Puerto Cielo are full, but the upper town has no water. Fetch the old plan of the pipes from Nueva Esperanza."
+    source "Puerto Cielo"
+    destination "Nueva Esperanza"
+    reward 320
+    to show
+        expression time >= 900 and jobs >= 2
+    on offer
+        conversation
+            `"The top's full. The bottom's full. The middle has been dry since Easter," says Rafael Ortiz. He's the water-carrier. He has two buckets and four hundred steps, and there are blisters on his neck. "The upper street blames the lower street for washing too much. The lower street has stopped washing, out of spite. You can tell when the wind drops." He puts down the buckets. "The engineer's plan is at Nueva Esperanza. If I could see where the pipes *go*, I'd know where they stop."`
+            choice
+                `"I'll get you the plan."`
+                    accept
+                `"Four hundred steps?"`
+                    `"Four hundred and eleven," says Ortiz. "You start to have favourites."`
+                    choice
+                        `"I'll get you the plan."`
+                            accept
+                        `"Dig a well."`
+                            defer
+                `"Dig a well."`
+                    defer
+    on accept
+        log "The upper town at Puerto Cielo is dry, and nobody knows why. Fetching the plan of the pipes from Nueva Esperanza."
+    on visit
+        conversation
+            `The archivist unrolls it. The main pipe comes down the hill, neat as a ruler. Halfway along there's a small red cross, and no explanation.`
+            `"That's not the engineer's," she says. "That's been put in afterwards. It's quite a nice little cross. It's almost a *flower*."`
+    on complete
+        log "Somebody has marked a flower on the plan of the water pipes, halfway down the hill at Puerto Cielo."

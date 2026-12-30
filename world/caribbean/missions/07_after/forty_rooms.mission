@@ -1,0 +1,32 @@
+mission "Forty Rooms"
+    category "side"
+    description "Sir Peregrine Wix is opening Port Folly as a hotel. Take his advertisement to St Anne's Exchange."
+    source "Port Folly"
+    destination "St Anne's Exchange"
+    reward 330
+    to show
+        expression mission("Rain") == "done" and since_mission("Rain") >= 500
+    on offer
+        conversation
+            `"It came to me in the bath," says Sir Peregrine Wix. "Forty rooms, four thousand chamber pots. What does one do with that? *Guests!*" He's got a tray of cards. They say *PORT FOLLY. A Resort of Distinction. Every Room With Lizard.* "People will pay anything to go somewhere with no reason to go to it. I should know. Would you take these to St Anne's Exchange? They've all got far too much money there, and none of them has had a *holiday* in his life."`
+            choice
+                `"I'll hand them round."`
+                    accept
+                `"Is there anything to do there?"`
+                    `"Nothing whatsoever!" says Sir Peregrine, in triumph.`
+                    choice
+                        `"I'll hand them round."`
+                            accept
+                        `"I'd leave out the lizard."`
+                            defer
+                `"I'd leave out the lizard."`
+                    defer
+    on accept
+        log "Taking the advertisements for Sir Peregrine's hotel to St Anne's Exchange. Every room has a lizard."
+    on visit
+        conversation
+            `You leave the cards at the coffee house. The merchants laugh at them. They read bits out to each other. "*Nothing whatsoever to do,*" reads one, and wipes his eyes, and then he stops. He looks at the ink on his cuffs. He looks at the clock, and at a heap of papers as high as his chin.`
+            `"Nothing?" he says. "What, nothing at *all*?"`
+            `It's gone very quiet. Eleven of them come up to you afterwards, one at a time, and ask you not to tell the others.`
+    on complete
+        log "Eleven merchants of St Anne's Exchange have booked rooms at Port Folly, and none of them has told the others. There's nothing whatsoever to do there. It's full until March."

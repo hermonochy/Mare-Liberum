@@ -1,0 +1,28 @@
+mission "Six Words"
+    category "side"
+    description "A monk with six words left wants to go from Bellweather Cay to Nueva Esperanza. Find out what he's saving them for."
+    source "Bellweather Cay"
+    destination "Nueva Esperanza"
+    reward 300
+    passengers 1
+    to show
+        expression time >= 900 and jobs >= 1
+    on offer
+        conversation
+            `It's a very strict order. They're each allowed so many words in a lifetime, and he's been careless. He gives you a card. *I have six words left. I should like to go to Nueva Esperanza. Please do not ask me anything interesting.*`
+            choice
+                `Bow, and show him his cabin.`
+                    accept
+                `Give him back his card.`
+                    defer
+    on accept
+        log "Taking a monk to Nueva Esperanza. He's got six words left for the rest of his life."
+    on visit
+        conversation
+            `You've had nine days of the most peaceful company that you've ever known. On the seventh the bosun hit his thumb with a mallet. You saw the monk open his mouth, and struggle, and shut it.`
+            `There's an old woman waiting on the quay at Nueva Esperanza. She has got the same nose as he does. She looks worried to death.`
+            `He takes hold of both her hands.`
+            `"Hello, Mother," he says. "Sorry I'm late."`
+            `He holds up his fingers to show you. *That was all of them.* He looks as if he'd got a bargain.`
+    on complete
+        log "The monk had six words left, and used them all at once."

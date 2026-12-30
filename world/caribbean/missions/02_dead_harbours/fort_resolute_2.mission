@@ -1,0 +1,44 @@
+mission "Signal Observed"
+    category "side"
+    description "Somebody at Gannet's Reach has been exchanging signals with Fort Resolute every night for twelve years. Find out who."
+    source "Redoubt"
+    destination "Gannet's Reach"
+    lead "Finch, the clerk at Redoubt, is drawing up Sergeant Pym's relief, and would very much like you to find out who has been signalling him from Gannet's Reach."
+    reward 110
+    to offer
+        has "An Impregnable Position: done"
+    on offer
+        conversation
+            `Finch has stopped being frightened and has become efficient. He has worked out the back pay. He turns the paper round to show you the total, and then turns it back again quickly, in case it goes off.`
+            `"I can relieve him," he says. "I've found the form. But then he'll have to go somewhere, won't he? He's seventy. I don't think that he's got anybody." He fiddles with his pen. "Only, twelve years. *Somebody's* been answering him. I just thought that they ought to know who he is."`
+            choice
+                `"I'll go to Gannet's Reach and ask."`
+                    accept
+                `"Give me a few days."`
+                    defer
+    on accept
+        log "Going to Gannet's Reach to find out who has been signalling to Sergeant Pym."
+    on visit
+        conversation
+            `At the top of Gannet's Reach is a net loft, with a lantern in the gable that has a hinged shutter on it. Below, a big handsome woman of sixty or so is gutting fish, very fast. Her name is Dorcas Yeo.`
+            `"That's just my evening's nonsense," she says, and goes pink. "I was up there one night after I'd buried my husband. I'd lit the lamp, and I saw a light over on the fort. So I gave it a wink. And it winked back." She slits a mackerel. "Well, you know how soldiers are. We made up a bit of a code. They've been good company, those boys."`
+            `"Boys?"`
+            `"The garrison! There must be forty of them. They take it in turns. There's one who's very correct. There's one that knows about birds. There's one who tells jokes, terrible jokes, I've fallen off this stool." She stops cutting. "There's one that I like the best. He's a bit shy. He doesn't come on very often, and it's always late, and he never says much. He asked me once what colour my eyes were."`
+            choice
+                `"Mrs Yeo, there's only one of him."`
+                    goto one
+                `"What did you tell him?"`
+                    goto told
+            label told
+                `"I told him grey," says Dorcas. "I was up till dawn."`
+                `"Mrs Yeo," you say. "There's only one of him."`
+                goto one
+            label one
+                `The knife stops moving. She looks out of the window to the south-west for a good long time.`
+                `"All of them?" she says at last. "Even the one who does the jokes?"`
+    on complete
+        conversation
+            `She takes off her apron, and puts it on again, and takes it off.`
+            `"He'll have run out of socks," says Dorcas Yeo. "Give me an hour."`
+        log "Dorcas Yeo, a widow at Gannet's Reach, has been signalling to Fort Resolute every night for twelve years. She thought that she was talking to forty gallant soldiers. She is packing."
+        log "People" "Dorcas Yeo" "A widow at Gannet's Reach with grey eyes and a signal lantern. Has been in love with an entire garrison for twelve years, and has just found out that it is one man."

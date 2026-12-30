@@ -1,0 +1,27 @@
+mission "The Blue Galleon Launched"
+    category "side"
+    description "Bring the guild's certificate from Tortuga to Port de Lune for the launch of the full-sized ship."
+    source "Tortuga"
+    destination "Port de Lune"
+    reward 620
+    to offer
+        has "A Trial in Open Water: done"
+        expression since_mission("A Trial in Open Water") >= 800
+    on offer
+        conversation
+            `The guildmaster has come all the way to Tortuga to find you. He has a certificate with a ribbon on it. The guild has had to strike out *his* and write *her*, and you can see that they did it with a ruler.`
+            `"The big one's going down the slip this week," he says. "She ought to have this before then. We'd like to pretend that we thought of it earlier."`
+            choice
+                `"I'll get it there."`
+                    accept
+                `"In a day or two."`
+                    defer
+    on accept
+        log "Taking Madame Thibault's master's certificate to Port de Lune, for the launch."
+    on visit
+        conversation
+            `The Blue Galleon goes down the slip like something being let off a lead. The noise that the crowd makes is hardly a cheer at all.`
+            `There's a brass plate on her stern. *Drawn by M. Thibault. Built by L. Moreau and B. Roche.* Dinner's late, since nobody has remembered to cook it. Moreau has a try. It's very bad, and Madame Thibault eats all of hers.`
+            `"A little full in the shoulder," she says, kindly, about the dumplings.`
+    on complete
+        log "The Blue Galleon is afloat. Madame Thibault is a master shipwright. Moreau and Roche are learning to cook, and I had some of it."

@@ -1,0 +1,30 @@
+mission "A Wage in Every Sack"
+    category "side"
+    description "Take a copy of the second book to the owners' agent at Port de Lune, and another to Nell Pike's press at Tortuga, before the owners can send someone for the original."
+    source "Sugarhook"
+    destination "Tortuga"
+    reward 520
+    waypoint "Port de Lune" "Let the owners' agent know that the second book exists"
+    deadline_days 24
+    objective route
+    to offer
+        has "The Factor's Second Book: done"
+    on offer
+        conversation
+            `Rosa has read the whole book, slowly, with her finger. She read her own page twice. Then she went across the yard and shook hands with Mr Prewett, who had to sit down.`
+            `"He's made two copies," she says. "He was up all night. One goes to the agent, so they'll know that we've got it. The other one goes to a printer, so they'll know that everybody has. You'll have to be quick. They'll send somebody."`
+            choice
+                `"First the agent, then the press."`
+                    accept
+                `"This is a bigger wind than I like."`
+                    defer
+    on accept
+        log "One copy of the second book goes to the owners' agent at Port de Lune, and the other to Nell Pike at Tortuga. We have twenty-four days."
+    on waypoint_1
+        conversation
+            `This time the agent doesn't go to look for a pen. He reads the copy to the end. "Where's the other one going?" he says, and then, "No. Don't tell me. I shall need an hour. I have to write some letters, and then I think I have to resign."`
+    on visit
+        conversation
+            `"Double-entry," says Nell Pike, with real warmth. "Red ruling. Who *is* this man?" She's already reaching for her type. "I can have it on every quay in the islands by Sunday. I won't change a word. You can't improve on a man who has worked out the interest."`
+    on complete
+        log "Nell Pike has printed Prewett's second book. By Sunday it was on every quay in the islands, with the interest."

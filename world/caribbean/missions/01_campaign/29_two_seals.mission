@@ -1,0 +1,88 @@
+mission "Two Seals"
+    category "main"
+    description "Commissioner Penhallow has eaten his supper at Hollow Harbour. Carry him to Havana, where Ashcombe has one last paper to put in front of him."
+    source "Hollow Harbour"
+    destination "Havana"
+    reward 0
+    illustration "hearing"
+    to offer
+        has "The Last Performance of Captain Vane: done"
+    on offer
+        conversation
+            `Three days later a hired fishing boat puts in, and a very old man in a very large hat is handed out of it, green to the ears.`
+            `"I chose this one by sticking a pin in the list," says Commissioner Penhallow. He looks round at the chimneys and the washing, at two hundred people pretending not to stare at him. He sniffs. "Is that stew?"`
+            `He sits down at Tabitha Orme's table. He asks her where she was born, and she tells him: upstairs. He asks to see the hearth, and puts his own hand on the stones. He has two helpings. Then he takes a pencil out of his hat, unfolds the list, and draws a line through Hollow Harbour.`
+            `You find that you have stopped breathing.`
+            `"There," he says. "No ring." And he turns over the page, because he reads everything twice, and his face falls. "Oh dear," says the Commissioner. "Oh, my dear Mrs Orme. It says here that you're dead."`
+            choice
+                `"She's standing right there!"`
+                    goto dead
+                `"What does it say, exactly?"`
+                    goto dead
+            label dead
+                `"The Return of Vacant Harbours. Mr Ashcombe sent me his copy. It's a sworn instrument, under two seals, and it certifies that the entire population of Hollow Harbour perished in 1708. All two hundred and six." He is truly distressed. "I believe my own eyes, of course I do! But I can't put my eyes in evidence against a seal. In law these people are deceased. And the dead, I'm afraid, can't keep a hearth."`
+                `Isabel has gone white. "He knew," she says. "He'd thought of it already. That's why he wasn't worried."`
+                `"I must hear it argued in Havana. That's where the instrument was sworn," says the Commissioner. "Bring everyone. Bring everything. If there's a single thing false on the face of that paper, then the whole of it falls. But it will have to be on the face of it."`
+                choice
+                    `"Then let's go to Havana."`
+                        accept
+                    `"Give us a little time to prepare."`
+                        defer
+    on accept
+        log "Commissioner Penhallow found the hearths lit at Hollow Harbour and struck it off his list. But Ashcombe had one more card: the Return of Vacant Harbours, a sworn paper under two seals, says the people of Hollow Harbour all died in 1708. In law the dead can't keep a hearth. Unless something in the Return is false on its face, it stands. There is to be a hearing in Havana."
+        log "The Return of Vacant Harbours. I know that name. I carried it."
+    on depart
+        conversation
+            `You lie awake all the way there. Something is bothering you. It has been bothering you ever since the old man turned the page.`
+            `A long counter. A clerk with a cold. *It is a list. Of harbours. Which are vacant.*`
+            `You carried it. You signed for it in three places. You stood in a draughty room in Northwatch while somebody read the whole thing out loud, because the regulations say aloud. What was it that he read?`
+    on visit
+        conversation
+            `The great hall of the Residency is full to the doors. There are free captains along one wall, and the Watch along the other, and neither has been searched, because each has offered to search the other. The Commissioner sits up at a high desk with a cushion behind him and a bucket beside him, from habit.`
+            `Ashcombe is alone at his table. He gets up when you come in.`
+            `It takes all morning. Nell shows them the watermark. Isabel shows them the plate. Toby Briggs, scrubbed pink, reads from his copybook in a small clear voice, while his father sits behind him and does not hide his face. Don Rafael gives the count of the barrels. Cobb brings the rubbing. Silas Vane says his own name, for the record, and lays an order on the desk with a brown stain down one side.`
+            `Last comes Barnaby Thrale, with his throat bandaged. He can only whisper. The whole hall has to lean forward to catch it, four hundred people holding their breath, and he tells them everything. "It was," he said later, "the best house I ever held."`
+            `When it is over the Commissioner takes off his spectacles. "I have never in my life heard anything so terrible," he says. "Mr Ashcombe, you will answer for Blackwater in London. But it does not touch the Return." He looks a hundred years old. "It's a sworn instrument. Has anybody anything to say against the paper itself?"`
+            `Ashcombe says, very quietly, "It is in order, sir."`
+            goto floor
+            label floor
+                choice
+                    `"I carried it, sir. I heard it read."`
+                        goto carried
+                    `"It's a wicked piece of paper."`
+                        goto wicked
+                    `"The people of Hollow Harbour are standing in this room."`
+                        goto standing
+            label wicked
+                `"I dare say," says the Commissioner unhappily. "But wicked isn't a point of law."`
+                goto floor
+            label standing
+                `"So I see," he says. "And if I could take notice of it, I would. I need something false on its *face*, Captain. Something that nobody could swear to."`
+                goto floor
+            label carried
+                `Everybody turns to look at you. Ashcombe's head comes up.`
+                `"I was the courier," you say. "It went from here to Northwatch, for the red seal. The clerk read out all the names. There weren't eleven."`
+                `"I beg your pardon?" says the Commissioner, and brings his good ear round.`
+                goto twelve
+            label twelve
+                choice
+                    `"There were twelve."`
+                        goto brigid
+                    `"Would you read me the tenth name, sir?"`
+                        goto brigid
+            label brigid
+                `He looks down. He runs his pencil along the lines, moving his lips. "Ashen Bay. Blackwater Haven. Forgotten Grace. Fort Resolute. Golden Promise. Hollow Harbour. Last Lantern. Mercy's End. Port Folly." The pencil stops.`
+                `It is so quiet that you can hear the flag outside.`
+                `"Saint Brigid," reads the Commissioner. "Vacant. *Certified by inspection.* All souls departed." He puts down the paper. He picks up his own notebook, and turns back to a page with crumbs on it. When he looks up again he is not vague at all, and he doesn't seem ill, and he is absolutely furious. "Mr Ashcombe," he says. "I had a *fish pie* at Saint Brigid."`
+    on complete
+        conversation
+            `Ashcombe does not say anything. He has sat down.`
+            `You can see him work it out. They had written up the list in advance, because they always did. Saint Brigid was to be the last of them. And then you had turned up in the middle of the night, and it hadn't burned; it had signed instead, and that did just as well. Nobody had thought to look at a list which was already in a cupboard.`
+            `"Sixty-one hearths!" the Commissioner is saying. "Sixty-one! I counted them! And here's an inspector who swears that he's walked through the place and found it empty! That man never left his desk. There's no inspection. There never was. If it's false for one of them, then it's false for them all." He takes hold of the Return of Vacant Harbours by its two seals, the blue and the red, and tears it across.`
+            `The noise breaks over you like a sea. Somebody is ringing something. Isabel is hitting Nell on the back with both fists. In the middle of it Lucian Ashcombe gets up, with some trouble, and comes over to you on his cane, between two men of the Watch.`
+            `"It was you," he says. "It was just some captain. We picked you because you wouldn't read it." He doesn't seem angry. He seems nearly glad. "I shall sleep tonight, I think. It'll be the first time in ten years. I do hope you'll look after the lamps."`
+            give_gold 1200
+        log "I carried the paper. Out of the whole Caribbean they gave it to me, because I didn't look like anybody. The Return listed twelve dead harbours, and the twelfth was Saint Brigid, which they meant to burn and never did, because we stopped them. The Commissioner had eaten a fish pie there. He tore the Return in half. The Closing is finished."
+        log "Lucian Ashcombe is going to London to answer for Blackwater. He asked me to look after the lamps."
+        log "People" "Lucian Ashcombe" "Going home in irons, and says that he'll sleep. Killed four hundred and twelve people to save more, and kept the figures in his own hand. The last thing he talked to me about was lighthouses."
+        log "People" "Augustus Penhallow" "Destroyed the greatest theft in history on the evidence of a pie."

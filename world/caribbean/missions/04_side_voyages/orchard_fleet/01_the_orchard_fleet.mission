@@ -1,0 +1,34 @@
+mission "The Orchard Fleet"
+    category "side"
+    description "A blight is killing the orange groves at Santa Isabela. Take a sick branch to a botanist at Nueva Esperanza."
+    source "Santa Isabela"
+    destination "Nueva Esperanza"
+    reward 330
+    to show
+        expression time >= 1000 and jobs >= 2
+    on offer
+        conversation
+            `The leaves are black at the edges, as though somebody had held each one over a candle. Catalina Velez breaks off a branch and wraps it in wet sacking.`
+            `"It started in one row," she says. "That was in March. Now it's on both sides of the valley. My grandmother planted these. I know them by *name*." She holds out the parcel, and doesn't quite let go. "There's a botanist at Nueva Esperanza. Be quick. And don't let it touch anything green."`
+            choice
+                `"I'll be quick."`
+                    accept
+                `"What are their names?"`
+                    `"That's Concha," says Catalina. "That one's the Bishop's Wife. This was Little Rosa."`
+                    choice
+                        `"I'll be quick."`
+                            accept
+                        `"I carry oranges, not trees."`
+                            defer
+                `"I carry oranges, not trees."`
+                    defer
+    on accept
+        log "Taking a blighted orange branch to a botanist at Nueva Esperanza. Catalina Velez at Santa Isabela knows all her trees by name."
+    on visit
+        conversation
+            `The botanist looks at it through a glass, and swears in Latin.`
+            `"It's in the root," he says. "It came in with new stock. Somebody's been buying cheap grafts." He burns the branch while you're standing there, and the sacking too, and then he looks thoughtfully at your sleeves. "Every one of the sweet oranges will take it. If you want one that won't, then you'll need the old rootstock. I doubt there's any left. It had one great drawback."`
+            `"What was that?"`
+            `"Nobody could bear to eat them," says the botanist.`
+    on complete
+        log "The blight came in with cheap new trees. Only an old kind of orange can resist it, and nobody has grown that for years, because it tastes horrible."

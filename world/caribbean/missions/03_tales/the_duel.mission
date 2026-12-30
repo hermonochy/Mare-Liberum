@@ -1,0 +1,62 @@
+mission "Satisfaction"
+    category "side"
+    description "Carry two gentlemen, their pistols and their seconds from Sugarhook to San Gabriel del Este so that they can kill one another legally."
+    source "Sugarhook"
+    destination "San Gabriel del Este"
+    passengers 4
+    reward 400
+    to show
+        expression (jobs >= 2)
+    on offer
+        conversation
+            `"Duelling is against the law in Sugarhook," explains the thin gentleman.`
+            `"But not in San Gabriel," says the stout gentleman.`
+            `They are standing back to back, so as not to have to look at one another. Both of them have pistol cases. Two miserable young men are carrying the luggage.`
+            choice
+                `"What's the quarrel?"`
+                    goto quarrel
+                `"Payment in advance, I think."`
+                    goto advance
+            label quarrel
+                `"He knows," says the thin one.`
+                `"*He* knows," says the stout one.`
+                `Neither of the young men will meet your eye.`
+                goto advance
+            label advance
+                `Each of them pays you two hundred gold on the spot, for a single fare.`
+                choice
+                    `"All aboard."`
+                        accept
+                    `"Settle it without my help, gentlemen."`
+                        defer
+    on accept
+        log "Taking two gentlemen of Sugarhook to San Gabriel, where they're going to shoot each other. Both of them have paid for a single."
+    on depart
+        conversation
+            `The young men get you alone behind the chart-house. "Nobody can remember what it's *about*," whispers the thin one's second.`
+            `"They were best friends," whispers the other one. "For thirty years. Then there was a dinner. We've been trying to go slowly ever since. We were hoping there'd be a hurricane." He looks up at the bright, blue, useless sky. "Captain, couldn't you get *lost?*"`
+            choice
+                `"I've a terrible sense of direction. Everyone says so."`
+                    set duel_delayed true
+                    `You sail in a circle for three days. On the first they glare at each other across the deck. On the second it's flat calm and there is only one chessboard. On the third you hear the stout one say, "You always *do* that with your bishop," and the thin one say, "I *know* I do."`
+                `"I was paid to go to San Gabriel."`
+                    set duel_delayed false
+                    `You hold your course. It's a silent passage. On the last night you see the thin one standing outside the other's cabin door, with one hand raised to knock. He stands there for a good minute. Then he goes to bed.`
+    on visit
+        conversation
+            branch delayed
+                has "duel_delayed"
+            `It is a grey dawn on the beach at San Gabriel. They stand back to back. They walk ten paces and turn. Nobody breathes. They lift their pistols, and look at one another properly for the first time in a month.`
+            `"Was it the *trifle?*" says the stout one suddenly.`
+            `There's a long pause. "You said that it was bought," says the thin one, and his voice cracks. "My mother *made* that trifle, Arthur."`
+            `The stout one puts down his pistol in the sand. "Oh, George," he says.`
+            goto end
+            label delayed
+                `They come down the gangway at San Gabriel arm in arm, arguing about bishops. They've got as far as the beach before either of them remembers what they are there for. They look at the pistols.`
+                `"It seems a pity to have brought them all this way," says the thin one.`
+                `They shoot a coconut.`
+            label end
+    on complete
+        conversation
+            `They'll want a passage home, of course. You charge them the full fare.`
+        log "The duel was about a trifle. Literally: a pudding. Nobody was shot. They're going home together."

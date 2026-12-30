@@ -1,0 +1,24 @@
+mission "A Gate Above the Village"
+    category "side"
+    description "Ask the diocesan registry in Havana which bishop was once allowed to open a mill sluice."
+    source "Santa Isabela"
+    destination "Havana"
+    reward 340
+    to offer
+        has "The Tide Mill Agreement: done"
+    on offer
+        conversation
+            `"If there's a bishop with a right to that water, then he can have the bill for the wheel as well," says the lawyer. She's enjoying herself. "The registry in Havana has every visitation back to the Conquest. Would you ask?"`
+            choice
+                `"I'll ask."`
+                    accept
+                `"I'd rather ask the miller."`
+                    defer
+    on accept
+        log "Asking at the registry in Havana about a bishop who had the use of a mill sluice near Puerto Cielo."
+    on visit
+        conversation
+            `The registrar at Havana can find no visit, no blessing, and no bishop. What he does find is a complaint, dated 1641.`
+            `"It's from the first miller. He asks the Church for help, because the people of both villages go down to the millrace after dark with food, for *el Obispo*. He fears that it's idolatry." The registrar turns the page. "And here's the answer. Father Benito went to see for himself. He writes: *It is not idolatry. It is an eel.*"`
+    on complete
+        log "The Bishop who has a right to the mill sluice is an eel. He was already large in 1641."

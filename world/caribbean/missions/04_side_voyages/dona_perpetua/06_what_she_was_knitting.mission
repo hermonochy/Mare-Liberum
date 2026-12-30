@@ -1,0 +1,28 @@
+mission "What She Was Knitting"
+    category "side"
+    description "Take Doña Perpetua and her lamp boy home to Puerto Escondido."
+    source "San Gabriel del Este"
+    destination "Puerto Escondido"
+    reward 520
+    passengers 2
+    to offer
+        has "The Wrong Dinner: done"
+    on offer
+        conversation
+            `"There were five people who said they loved him," says Doña Perpetua. "The wife was lying. So was the doctor. The nephew was lying, and the cook wasn't. And the *brother* wasn't. That's two. I've known a lot of men with less than that." She looks tired. She's got to the end of the wool. "Take me home, Captain. I've had enough of people for a bit."`
+            choice
+                `"Home it is."`
+                    accept
+                `"One more night ashore."`
+                    defer
+    on accept
+        log "Taking Doña Perpetua home to Puerto Escondido. She's had enough of people for a bit."
+    on visit
+        conversation
+            `The lamp boy carries the bags. He's never said one word to you. At the door she puts something in his arms, and he puts down the lamp and unfolds it. It's a jersey. It's just his size.`
+            `"His father was one of mine," she says to you. "I got him right. It was a good, clean piece of work, and they hanged him. There was nobody at home but this one. I'd found out *everything*, you see, except for that." She pulls the jersey straight across his shoulders. "So I always look now. To see who's going to be left."`
+            `The boy's rubbing the wool between his fingers. "It's warm," he says.`
+            `She drops a stitch, and there isn't even anything on the needles.`
+    on complete
+        log "Doña Perpetua was knitting a jersey for the lamp boy. She'd got his father hanged, and been quite right to. He spoke today. I think it was the first time."
+        log "People" "Doña Perpetua Salas" "Of Puerto Escondido. Finds out who did it, and then looks to see who's going to be left."

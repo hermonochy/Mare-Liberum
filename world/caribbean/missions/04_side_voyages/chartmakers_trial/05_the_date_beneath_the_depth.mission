@@ -1,0 +1,28 @@
+mission "The Date Beneath the Depth"
+    category "side"
+    description "Take Adrian Cartwright to Port Royal, where Mr Fisk has four hundred and five more corrections and only one pair of hands."
+    source "San Telmo"
+    destination "Port Royal"
+    reward 560
+    passengers 1
+    to offer
+        has "The Wreck Report: done"
+    on offer
+        conversation
+            `"I've been offered compensation," says Cartwright. "I said that I'd rather have the drawer." He's got his instruments under his arm. "Four hundred and five of them. Do you know what that is? That's everyone who ever took the trouble to write in and say, *mind out, there's something here*." He gets into the boat. "I should like to put them all on one sheet."`
+            choice
+                `"Mr Fisk will be glad of you."`
+                    accept
+                `"Rest a day. You've been in gaol."`
+                    defer
+    on accept
+        log "Taking Adrian Cartwright to Port Royal to help Mr Fisk with the drawer."
+    on visit
+        conversation
+            `They look at each other over the desk. Mr Fisk moves his ink across, so that it's in the middle.`
+            `There's a new rule on the wall already, in his copperplate. *Every sounding shall bear its date, and the name of the person who will come and look if you write to them.* The drawer's been taken out. They've put a letterbox there instead, a wide one, with a basket under it.`
+            `As you go down the stairs, you hear something drop into it.`
+    on complete
+        log "Mr Fisk and Adrian Cartwright are putting two years of warnings on one chart. The drawer that stuck is gone. There's a letterbox."
+        log "People" "Mr Fisk" "Enters the chart corrections at Port Royal. For two years nobody noticed that he'd gone."
+        log "People" "Adrian Cartwright" "Chartmaker. Drew the inside of his own cell to scale."

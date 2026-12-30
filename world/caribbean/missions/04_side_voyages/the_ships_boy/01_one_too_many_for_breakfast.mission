@@ -1,0 +1,29 @@
+mission "One Too Many for Breakfast"
+    category "side"
+    description "There is somebody aboard who isn't on the crew list. The cook has noticed. You are bound for Port Azure."
+    source "Port Royal"
+    destination "Port Azure"
+    reward 240
+    to show
+        expression time >= 600 and jobs >= 1
+    on offer
+        conversation
+            `"There's one too many for breakfast," says the cook. "I've counted them twice. There's an extra *bowl*."`
+            `You find him in the cable tier. He's about ten. He's coiled up in the anchor rope, and he's got a spoon.`
+            `"I'm not stowed away," he says. "I'm *early*. I heard that you'd be wanting a boy." He sizes you up. "I'm Pip. I can climb anything. I don't eat much." The cook, behind you, makes a noise.`
+            choice
+                `"You'd better have some porridge, Pip."`
+                    accept
+                `"Ashore with you."`
+                    defer
+    on accept
+        log "We've got a ship's boy. His name's Pip. He says that he doesn't eat much."
+    on visit
+        conversation
+            `You've got as far as the harbour office at Port Azure, to ask whose he is. Nobody knows. He's been in eleven ships. He always leaves before anyone can put him off.`
+            `When you come back he's up at the masthead, with his bundle beside him, all ready to go. He's looking down to see what you're going to say.`
+            `You don't say anything. You get out the crew list, and a pen, and you hold it up so that he can see.`
+            `He slides down a backstay so fast that he burns his hands. "Is that how you *spell* it?" says Pip.`
+    on complete
+        log "Pip's on the crew list. He asked if he could look at it again before he went to bed."
+        log "People" "Pip" "Ship's boy, about ten. Was early."

@@ -1,0 +1,27 @@
+mission "Something He Mustn't Tell"
+    category "side"
+    description "Take the company to Belle Rive, where Crispin Vaughan is spending the season. You are to let something slip."
+    source "Tortuga"
+    destination "Belle Rive"
+    reward 540
+    passengers 3
+    to offer
+        has "The Cast: done"
+    on offer
+        conversation
+            `"You're the captain who carried it," says Madame Zéphirine. "You don't know what it is. You're not *supposed* to know. You're worried about it. Have two drinks at the Assembly Rooms, and say that you wish you'd never seen the thing. That's all. You mustn't say it to him. Say it to the person *next* to him."`
+            choice
+                `"I can look worried. I am worried."`
+                    accept
+                `"I'm a terrible actor."`
+                    defer
+    on accept
+        log "Going to Belle Rive to have two drinks and look worried, next to a man called Crispin Vaughan."
+    on visit
+        conversation
+            `You have two drinks. You say to a wine merchant that you wish you'd never seen the thing, and you mean it. You haven't slept properly since you nailed down the lid.`
+            `There's a handsome man in a white coat, a bit further along. He's got small, tidy ears. He doesn't look round. But he's stopped turning his glass.`
+            `At midnight there's a card at your inn. *Mr Vaughan would be so glad of ten minutes.*`
+            `"You're a natural," says Basil, sadly. "It took me *years*."`
+    on complete
+        log "I had two drinks and looked worried. It worked. Crispin Vaughan has asked to see me."

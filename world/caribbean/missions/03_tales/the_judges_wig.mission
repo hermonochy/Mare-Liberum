@@ -1,0 +1,27 @@
+mission "The Judge's Wig"
+    category "side"
+    description "A judge has left his wig at Havana, and he can't sentence anybody without it. Take it to Port Royal, but not too fast."
+    source "Havana"
+    destination "Port Royal"
+    reward 270
+    to show
+        expression time >= 800 and jobs >= 1
+    on offer
+        conversation
+            `It's in a box, on a stand. "He's a terror," says the clerk. "They call him Old Rope. But he won't pass sentence if he hasn't got that on. He says that it wouldn't be *him*. He left it here a fortnight ago." He holds on to the box a moment longer. "There's nine people in the cells at Port Royal. He's had to *talk* to them."`
+            choice
+                `"I'll take it to him."`
+                    accept
+                `"I'd leave it here."`
+                    defer
+    on accept
+        log "Taking a wig to a judge at Port Royal. He can't sentence anyone without it. They call him Old Rope."
+    on visit
+        conversation
+            `He comes to the door himself. He's quite bald. He's got a kind, tired, freckled sort of a head. There's a boy in the room behind him, eating toast.`
+            `"That's Samuel," says the judge. "He stole a goose. I've been asking him why." He sees the box. His face goes a bit stiff. It's as though someone had called him in from the garden. "Ah," he says. "Yes. I suppose that I'd better."`
+            `He opens the lid. He looks at it on its stand.`
+            `There's a cat asleep in it. She must've got in at Havana. She's got four kittens.`
+            `"Oh, dear," says the judge. He shuts it very, very softly. "Well, *that's* no good."`
+    on complete
+        log "The judge's wig's in use. He's let off eight of them, and found Samuel a job, with geese."

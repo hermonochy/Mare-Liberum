@@ -1,5 +1,6 @@
 import ast
 import operator
+from functools import lru_cache
 
 
 _BINARY_OPERATORS = {
@@ -24,6 +25,11 @@ _COMPARE_OPERATORS = {
 
 class MissionExpressionError(ValueError):
     pass
+
+
+@lru_cache(maxsize=2000)
+def compiled_expression(text):
+    return MissionExpression(text)
 
 
 class MissionExpression:
@@ -126,7 +132,9 @@ def legacy_condition_to_expression(lines):
         if lowered in {"never", "always"}:
             return "false" if lowered == "never" else "true"
         if lowered.startswith("expression "):
-            return value.split(None, 1)[1].strip().strip("\"'")
+            expression = value.split(None, 1)[1].strip()
+            wrapped = len(expression) >= 2 and expression[0] == expression[-1] and expression[0] in "\"'"
+            return expression[1:-1] if wrapped else expression
         if lowered.startswith("has ") or lowered.startswith("not "):
             negate = lowered.startswith("not ")
             payload = value.split(None, 1)[1].strip()

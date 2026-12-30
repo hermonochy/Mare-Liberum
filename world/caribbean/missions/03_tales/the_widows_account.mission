@@ -1,0 +1,27 @@
+mission "The Widow's Account"
+    category "side"
+    description "Take a widow's account book from Port Royal to her husband's business partner at Nueva Esperanza."
+    source "Port Royal"
+    destination "Nueva Esperanza"
+    reward 300
+    to show
+        expression time >= 900 and jobs >= 2
+    on offer
+        conversation
+            `Mrs Amparo Lunt is dressed in black, and there's ink on her thumb.`
+            `"My husband did the talking, and I did the books," she says. "He's dead, and his partner has written to tell me that there's nothing left. He says that he doesn't suppose I'd understand it." She hands you a ledger. It's very neat. "It's not a threat. I'd just like you to put this down in front of him, open at the page with the ribbon, and don't say anything. Then I'd like you to wait."`
+            choice
+                `"I can wait."`
+                    accept
+                `"Send a lawyer."`
+                    defer
+    on accept
+        log "Taking Mrs Lunt's account book to her late husband's partner at Nueva Esperanza. I'm to open it at the ribbon, say nothing, and wait."
+    on visit
+        conversation
+            `You put it down. You open it at the ribbon. You sit.`
+            `The partner reads the page. He gives a little laugh, and starts to explain something. You go on sitting. He turns back a page, and then two. He goes and shuts the door. He opens a cupboard, and starts putting money on the desk, in piles. After every pile he looks at you.`
+            `You've got a bit of a cold coming on. You reach for your handkerchief.`
+            `"*All right!*" says the partner, and he puts down two more.`
+    on complete
+        log "I sat in a chair at Nueva Esperanza until Mrs Lunt's partner had paid back everything he'd stolen. I didn't say a word. It was all in the book."

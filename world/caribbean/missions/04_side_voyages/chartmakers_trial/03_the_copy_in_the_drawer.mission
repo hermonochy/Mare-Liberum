@@ -1,0 +1,27 @@
+mission "The Copy in the Drawer"
+    category "side"
+    description "Take Mr Fisk back to Port Royal to open the drawer."
+    source "King's Sounding"
+    destination "Port Royal"
+    reward 360
+    passengers 1
+    to offer
+        has "A Mark That Moved: done"
+    on offer
+        conversation
+            `"You have to lift it," says Mr Fisk, "and then you sort of *lean*." He has got his hat. "It'd be quicker if I showed you."`
+            choice
+                `"Come aboard, Mr Fisk."`
+                    accept
+                `"I'll fetch you on the way back."`
+                    defer
+    on accept
+        log "Taking Mr Fisk to Port Royal, to lean on a drawer."
+    on visit
+        conversation
+            `He lifts, and he leans. The drawer opens with a noise like a gull.`
+            `There are four hundred and six letters in it.`
+            `Cartwright's is near the bottom. *One rock, seven feet.* On top of it there are two years of other rocks, and shoals, and a sandbank, a wreck, a whole island that isn't where it's supposed to be. Nobody says anything. Mr Fisk takes off his coat, and hangs it on the hook where it always used to go, and sits down.`
+            `"I shall want some more ink," he says.`
+    on complete
+        log "There were four hundred and six unopened chart corrections in the drawer. Cartwright's was one of them. Every chart in the islands is wrong."

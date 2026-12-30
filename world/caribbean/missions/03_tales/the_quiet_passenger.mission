@@ -1,0 +1,28 @@
+mission "The Quiet Passenger"
+    category "side"
+    description "A man who will not say a word wants to go from Santa Isabela to Saint's Refuge. He has paid in advance."
+    source "Santa Isabela"
+    destination "Saint's Refuge"
+    reward 300
+    passengers 1
+    to show
+        expression time >= 1000 and jobs >= 2
+    on offer
+        conversation
+            `He's a big man, with a shaved head and a scar across his throat. He gives you a purse, and points to Saint's Refuge on your chart. When you ask him his name, he shakes his head.`
+            `"I don't like it," says the bosun. "Someone's cut his throat. There's always a reason."`
+            choice
+                `Take him aboard.`
+                    accept
+                `Give back the purse.`
+                    defer
+    on accept
+        log "Taking a silent man with a scar on his throat to Saint's Refuge. The bosun doesn't like it."
+    on visit
+        conversation
+            `He helps with the ropes. He's good. At night the watch hears something from the bow that makes their hair stand up, very low, like a voice that's got no words in it. The bosun loads a pistol.`
+            `At Saint's Refuge there's a choir practising in the chapel. He stops in the doorway. He listens. Then he opens his mouth, scar and all, and what comes out is ruined, and rough, and exactly on the note. It's the lowest note that you've ever felt. It comes up through your boots.`
+            `The choirmaster has turned round. He's been looking for a bass for six years.`
+            `"He used to be in the opera," says the bosun, who has been going through the man's coat, and is ashamed of himself. He's got a playbill in his hand. "It was an *operation*. It was only his tonsils."`
+    on complete
+        log "The silent passenger was an opera singer who'd lost his voice. He's found some of it. He sings bass at Saint's Refuge, and the bosun has apologised."

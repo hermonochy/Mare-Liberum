@@ -1,0 +1,28 @@
+mission "The Last Performance of Rollo the Bear"
+    category "side"
+    description "An old dancing bear is retiring to Pelican's Rest. His keeper is retiring, too."
+    source "Port Azure"
+    destination "Pelican's Rest"
+    reward 310
+    passengers 2
+    to show
+        expression time >= 900 and jobs >= 2
+    on offer
+        conversation
+            `"He's thirty," says the keeper. "It's old for a bear. I'm seventy. We've been on the road for twenty-six years. He doesn't *like* dancing. He never has. He told me so the first day. But he saw that I was hungry, so he did it anyway." The bear's sitting on a barrel with his paws in his lap. He's got a small ruff on. "There's an orchard at Pelican's Rest. I promised him."`
+            choice
+                `"There's room for both of you."`
+                    accept
+                `"I've had enough of large animals."`
+                    defer
+    on accept
+        log "Taking a dancing bear and his keeper to Pelican's Rest, to retire. The bear's never liked dancing."
+    on visit
+        conversation
+            `He walks out into the orchard, and stops. There isn't a chain. He looks round at the old man, to see what he's supposed to do.`
+            `"Nothing," says the keeper. "That's it. You don't have to do *anything*." He undoes the little ruff, and puts it in his pocket.`
+            `Rollo thinks about this. He goes a bit further, and he sniffs a tree. The harbourmaster comes up, and looks him over, and butts him, and is satisfied.`
+            `The old man has sat down in the grass with his back to a trunk. He's got a tin whistle out. He isn't playing it to anybody. It's just for something to do.`
+            `There's a rustle. You look up. He's in among the trees, where he thinks that nobody can see. He's standing on his hind legs.`
+    on complete
+        log "Rollo the bear's retired. He never did like dancing, he only liked the tune."

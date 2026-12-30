@@ -1,0 +1,33 @@
+mission "The Ransom Paid"
+    category "side"
+    description "Take Adelaide Pomfret, and Captain Scully in a tie, to a meeting with her father at St Anne's Exchange."
+    source "Rookery Cove"
+    destination "St Anne's Exchange"
+    reward 620
+    passengers 2
+    to offer
+        has "A Hostile Offer: done"
+        expression since_mission("A Hostile Offer") >= 700
+    on offer
+        conversation
+            `"I've bought the debt," says Adelaide. "He borrowed against the warehouses. I don't suppose that he thought anyone would ever *read* it." She's wearing grey, and there's a pencil in her hat. "Mr Scully's coming with me, as my head of transport. Hold still, Mr Scully."`
+            `"It's choking me, miss," says Scully.`
+            `"That's how you know that it's on," she says.`
+            choice
+                `"Your ship, miss."`
+                    accept
+                `"I'd like to sell tickets."`
+                    defer
+    on accept
+        log "Taking Adelaide Pomfret to see her father. She owns his warehouses now. Captain Scully's wearing a tie."
+    on visit
+        conversation
+            `Mr Pomfret looks at the paper for quite some time. He takes off his glasses. Without them he looks a good deal older.`
+            `"I suppose that you'll turn me out," he says.`
+            `"No," says his daughter. "I want an office. That one, with the window. The boys can do the packing, *dry*. And I want it put up on the sign." She puts something down on the desk in front of him. It's the ransom note, with the red ink on it. "And I'd like that paid, please. *Five* thousand. I'm not going to say that I was worth less."`
+            `He looks at it. He gets out his pen, and very slowly he starts to write.`
+            `"You've spelt *immediately* wrong," says Mr Pomfret, after a bit.`
+            `She snatches it back. She looks. There's the beginning of something at the corner of her mouth. "So I have," says Adelaide.`
+    on complete
+        log "Mr Pomfret has paid the ransom. The sign says Pomfret and Daughter. Captain Scully is head of transport, and is allowed to take the tie off at sea."
+        log "People" "Adelaide Pomfret" "Of Pomfret and Daughter. Was kidnapped, and made the most of it."

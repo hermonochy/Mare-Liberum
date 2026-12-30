@@ -1,0 +1,47 @@
+mission "A Man Who Asked the Date"
+    category "side"
+    description "A fisherman hailed you at night and asked you to take a message to his wife in Belle Rive."
+    destination "Belle Rive"
+    offer_at "sea"
+    reward 0
+    to offer
+        expression (at_sea and time >= 3000 and jobs >= 3 and speed > 6)
+    on offer
+        conversation
+            `You're alone on deck, a little before dawn, and there's mist on the water. "Ahoy there," says somebody, quite close by.`
+            `It's a small boat with one man in it. He has a lantern and an old-fashioned hat. He's hauling in a net, hand over hand, and there does not seem to be anything in it.`
+            `"Beg pardon, Captain," he says. "What's the date?"`
+            choice
+                `Tell him.`
+                    goto date
+                `"Are you in any trouble?"`
+                    goto trouble
+            label trouble
+                `"No, no. Just a slow night." He goes on hauling. "What's the date, though?"`
+                goto date
+            label date
+                `You tell him. He stops, with the wet net in his hands, and his lips move as if he was doing a sum.`
+                `"Is it as late as that?" he says. He doesn't seem upset. He looks like a man who's been kept at work. "She'll have given up on the supper. If you're going by Belle Rive, would you tell Jeanne that I haven't forgotten about the gate? I'm Pascal. Say that I'll see to it directly."`
+                choice
+                    `"I'll tell her."`
+                        accept
+                    `"Tell her yourself. It's only a few hours' sail."`
+                        `"I keep on meaning to," he says. The mist moves between you. When it's gone by there isn't any boat.`
+                        accept
+    on accept
+        log "Spoke to a fisherman called Pascal, a little before dawn. He asked me the date. He'd like his wife Jeanne, at Belle Rive, to know that he hasn't forgotten about the gate."
+    on visit
+        conversation
+            `There is a Jeanne at Belle Rive. She's a great-grandmother. She lives in a yellow house at the end of the lane, with a garden, and there's a gate on it that's hanging by one hinge. It's been propped up with a stone. The stone has moss on it.`
+            `You very nearly don't say anything.`
+            choice
+                `Give her the message.`
+                    goto message
+            label message
+                `She listens, with her head on one side. She asks you what sort of hat he had on.`
+                `"Fifty-one years," says Jeanne. "He went out on a Tuesday. We'd had words about that gate." She looks at it for a bit. "'*Directly*,'" she says. She begins to laugh, helplessly, with her hand over her mouth. "Oh, that man. '*Directly.*'"`
+    on complete
+        conversation
+            `You offer to mend it for her. It would only take ten minutes.`
+            `"Don't you dare," says Jeanne.`
+        log "Gave Jeanne the message. Her husband went out fishing fifty-one years ago. She wouldn't let me fix the gate."

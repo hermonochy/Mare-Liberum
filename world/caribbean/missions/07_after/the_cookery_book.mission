@@ -1,0 +1,27 @@
+mission "The Cookery Book"
+    category "side"
+    description "Eleanor Whitmore wants a schoolmaster for Saint Edmund's Rest. She only wants to ask one person."
+    source "Saint Edmund's Rest"
+    destination "Cormorant Quay"
+    reward 280
+    to show
+        expression mission("The Bells of Saint Edmund") == "done" and since_mission("The Bells of Saint Edmund") >= 500
+    on offer
+        conversation
+            `There's washing on the line at Saint Edmund's Rest, and nine children sitting on the church steps. They've got nothing to do, and are doing it loudly.`
+            `"I'm an apothecary," says Eleanor. "I can do scalds, and I can do croup. I can't do *long division*." She's holding a very old cookery book. There are candle burns on the cover. "I found it in the schoolhouse. It was under the desk. I think that somebody ought to have it who can do the voices."`
+            choice
+                `"I know who you mean."`
+                    accept
+                `"Boil it first."`
+                    defer
+    on accept
+        log "Taking Dr Whitmore's cookery book to Dan Rudd at Cormorant Quay. Eleanor needs a schoolmaster."
+    on visit
+        conversation
+            `Dan Rudd holds it for a while without opening it. He doesn't need to. "*To Dress a Calf's Head,*" he says. It's a pompous sort of voice, with a cold in its nose. Then he does a squeaky one. "*Take the brains out first, sir!* There was a fishwife. She was the best. He did her till he hadn't got any breath left." He turns back the cover.`
+            `"I'm a cooper," he says. "I'm not a teacher. I only know the one book."`
+            `"There are nine of them," you tell him, "on the steps."`
+            `He looks at the hoop he was making. He puts it down very quietly, as though he didn't want to wake it.`
+    on complete
+        log "Dan Rudd is going back to Saint Edmund's Rest, to be the schoolmaster. He only knows the one book, but he does all the voices."

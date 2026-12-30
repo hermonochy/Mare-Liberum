@@ -1,0 +1,27 @@
+mission "The Forty-First Thief"
+    category "side"
+    description "A thief wants to be let into the archive at San Aurelio, to put something in."
+    source "Blackwater Reach"
+    destination "San Aurelio"
+    reward 360
+    passengers 1
+    to show
+        expression time >= 1400 and jobs >= 2
+    on offer
+        conversation
+            `"I've broken into everything," says a woman in grey. She gives her name as Ada, after a pause. "I've done the Governor's safe. I did the mint. But I've never got into San Aurelio. There's only the one door, and there's a monk who sits in front of it, eating an orange." She's got a flat packet under her arm. "I don't want to *take* anything. I've written a book. It's a good one. It's all of the ways in to everywhere. I'd like for it to be kept."`
+            choice
+                `"You could just give it to him. But come aboard."`
+                    accept
+                `"I don't like the sound of that book."`
+                    defer
+    on accept
+        log "Taking a burglar called Ada to San Aurelio. She's written a book, and wants to break in and leave it there."
+    on visit
+        conversation
+            `She's up on the roof for two nights. She comes down a chimney at last, as black as a boot, into the crypt. Brother Mateo's sitting there with a lamp and two cups.`
+            `"I thought that you'd use the *drain*," he says.`
+            `"There's a drain?" says Ada.`
+            `He takes the packet from her. He reads the title, and turns over a page or two, and his eyebrows go up, and stay up. "I shall put it on the top shelf," says Brother Mateo, "under *Locks*. Nobody'll be able to get at it." He pours. "I don't suppose that you'd care to stop on for a bit? I think that I've got a few holes."`
+    on complete
+        log "Ada's book is in the archive at San Aurelio. She's staying for the winter, to stop anybody from getting in. She's bricked up the drain."

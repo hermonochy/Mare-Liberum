@@ -1,0 +1,23 @@
+mission "A Mark That Moved"
+    category "side"
+    description "Find Mr Fisk, who used to enter the corrections. He has retired to King's Sounding."
+    source "Port Royal"
+    destination "King's Sounding"
+    reward 350
+    to offer
+        has "The Cartwright's Trial: done"
+    on offer
+        conversation
+            `"He'd come in at seven," says the clerk. "He'd leave at seven. He never took a holiday. I don't think that anyone knew what it was he *did*." He looks at the handsome book as if he were seeing it for the first time. "He went to live near King's Sounding. He said he wanted to look at some water."`
+            choice
+                `"I'll go and ask him."`
+                    accept
+                `"It'll have to wait."`
+                    defer
+    on accept
+        log "Going to King's Sounding to look for Mr Fisk, who used to enter the chart corrections."
+    on visit
+        conversation
+            `Mr Fisk is sitting on a bench facing the sea. "Two years," he says. "Every week I thought, they'll write and ask me how it's done. I'd made some notes for them." He shakes his head. "Where did they go, the letters? Did they put them in the drawer? There was a drawer that stuck. I always meant to have it seen to."`
+    on complete
+        log "Mr Fisk waited two years for somebody to write and ask how his job was done. He thinks that the letters may be in a drawer that sticks."

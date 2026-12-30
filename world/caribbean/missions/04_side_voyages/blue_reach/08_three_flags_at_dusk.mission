@@ -1,0 +1,29 @@
+mission "Three Flags at Dusk"
+    category "side"
+    description "Doctor Salvatierra is to put the evidence before the captains of three flags at San Telmo. Bring her the button."
+    source "Nueva Esperanza"
+    destination "San Telmo"
+    reward 560
+    to offer
+        has "A Name Scratched in Brass: done"
+    on offer
+        conversation
+            `Doctor Salvatierra's written to everybody. A Company captain, a League captain and one of the free captains have agreed to meet her at San Telmo, on neutral ground, at sunset. *They think I'm mad,* she says. *Please bring the button.*`
+            choice
+                `Take her the button.`
+                    accept
+                `Wait until there's better proof.`
+                    defer
+    on accept
+        log "Taking the button to San Telmo, where Doctor Salvatierra is trying to convince three captains that there's a door in the sea."
+    on visit
+        conversation
+            `They listen. They look at the clock, and the plank, and the button. They're not stupid.`
+            `"If it's true," says the Company captain, "then you could put a dockyard there. You could lay down a ship on a Monday, and have her on the Friday week."`
+            `"You could put a *farm* there," says the one from the League. "Eleven harvests a year."`
+            `"You could put a prison there," says the third. Then he hears himself, and stops, and looks as if he'd like to wash his mouth out.`
+            `Nobody says anything after that. It's nearly dark. They've all seen the same thing, and it isn't a wonder any more. It's a *mill*, with people going into it.`
+            `"Nobody else," says the free captain slowly, "ought to hear about this at all."`
+            `There's a noise outside the window. When you get there, it's only the marks of somebody's boots.`
+    on complete
+        log "The three captains believed Doctor Salvatierra. All of them saw at once what the door could be used for, and it frightened them. Somebody was listening at the window."

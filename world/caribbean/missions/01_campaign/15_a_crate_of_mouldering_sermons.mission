@@ -1,0 +1,80 @@
+mission "A Crate of Mouldering Sermons"
+    category "main"
+    description "Smuggle Isabel Crowe out of San Aurelio in a crate, and get her to the quiet fishing harbour at Pelican's Rest."
+    source "San Aurelio"
+    destination "Pelican's Rest"
+    reward 300
+    to offer
+        has "Two Hundred Ghosts: done"
+    on offer
+        conversation
+            `The plan is that Brother Mateo will condemn six crates of sermons as rotten, and that you will be a man who buys rotten paper for cartridge wads, and that the fourth crate will not have any sermons in it.`
+            `It goes wrong at once, because Isabel Crowe will not get into the crate.`
+            `She is thirty-three, brown and thin, with ink on her cuffs, and she looks at you across a crypt full of stolen maps as though you were an error in the tenth place. "Who are you?"`
+            choice
+                `"I've got your ship."`
+                    goto ship
+                `"I'm rescuing you. Please get in the box."`
+                    goto box
+            label ship
+                `"You've got the Gull?" For a moment she is an entirely different person. "Is she all right? Did they hurt her? You found it, didn't you? You found the chart, or you wouldn't be here. Did you show Nell the paper?"`
+                goto plate
+            label box
+                `"Not without the plate."`
+                goto plate
+            label plate
+                `"The chart is only paper. They'll say it was forged. But a chart's printed from a plate, and the plate is copper, and it has the engraver's name on it and the date he cut it. I came for the plate. I have been in this room for four months, and yesterday I finally worked out where they keep it." She points. "It's up there. They're using it as a shelf."`
+                `They are using it as a shelf. There is a row of hymnals on it.`
+                `Overhead, boots cross the cloister. Brother Mateo makes a small noise like a kettle.`
+                choice
+                    `Lift down the hymnals. Quickly.`
+                        goto hymnals
+                    `"Get in the box, I'll get the plate."`
+                        goto hymnals
+                    `"There isn't time for this!" (Go, and come back with a better plan.)`
+                        defer
+            label hymnals
+                `It weighs about as much as a dog. She climbs into the crate, holds up her arms for it, and hugs it to her chest. "Did you change the mainsail?" she whispers, as you lower the lid. "I'd been meaning to change the mainsail."`
+                accept
+    on accept
+        log "Isabel Crowe is aboard, in a crate marked SERMONS (SPOILED), along with the copper plate that the Company's chart was printed from. She refused to be rescued without it. The Company had been using it as a shelf."
+        log "People" "Isabel Crowe" "Alive. Thirty-three, precise, tactless and very brave. Asked about the mainsail before she asked my name."
+    on depart
+        conversation
+            `The guard boat stops you at the harbour mouth. A lieutenant climbs aboard and looks over your six crates.`
+            `"Sermons," you tell him.`
+            `"What sort?"`
+            choice
+                `"Long ones."`
+                    `He considers the crates with sympathy. "I was at school with the friars," he says. He raps on the nearest one with his knuckles. It is the fourth. From inside it, faint, muffled, and icily correct, comes a sneeze.`
+                `"Against curiosity."`
+                    `He gives you a sour look, and raps on the nearest crate with his knuckles to show that he is not to be laughed at. It is the fourth. From inside it, faint, muffled, and icily correct, comes a sneeze.`
+            `Nobody moves.`
+            `"Rats," says your cook. "Big ones. Religious."`
+            `The lieutenant looks at the cook. The cook looks at the lieutenant. It is a hot day, the lieutenant is nineteen, and his dinner is waiting for him ashore. "Carry on," he says.`
+    on visit
+        conversation
+            `The tavern at Pelican's Rest has a back room with one window and a good fire. Isabel Crowe has eaten two suppers. She has also been over every inch of the Gull and given you a list.`
+            `"Now," she says, and props the copper plate up against the wall. It glows in the firelight, with the whole sea running backwards across it. "I'll tell it to you once, in order. Please don't interrupt."`
+            `"When the Company got its charter, some clerk in London was paid by the page. He padded it out with bits of old law. Article Nine comes from a grant for a salmon weir on a river in Scotland. It says: a harbour with no hearth for three years goes to whoever holds the charter. And it says: whoever holds both banks of a water, with no living harbour between, may close that water."`
+            choice
+                `"Close it?"`
+                    goto close_it
+                `"That's a law about fish."`
+                    goto fish
+            label fish
+                `"It's a law about *a water*," she says. "It doesn't say how big."`
+                goto close_it
+            label close_it
+                `She puts her finger on the plate and moves it from circle to circle. Widow's Harbour. Forgotten Grace. Blackwater. Port Folly, Ashen Bay, Last Lantern, all the way up the east side to Golden Promise, and back along the north. It makes a ring. It goes right round the Caribbean.`
+                `"Four of them were dead already," says Isabel. "That's what gave him the idea. He only needed seven more. So he had this made, with a year against each, and he set about it."`
+                `"And when the ring's finished?"`
+                `"Then there's a water, with one man on every bank. And he may close it. Every ship, every fishing boat, every raft with a rag on it. You'd pay the Company for leave to be afloat, or you wouldn't float." She takes her finger away. "They call it the Closing. The last harbour was emptied in 1712. The three years run out this year."`
+    on complete
+        conversation
+            `Nobody says anything for a while. The fire settles.`
+            `"So that's what the surveyor's signature is for," you say.`
+            `"They have to swear that nobody lives in any of them. A Crown Commissioner's on his way out from London to put his seal to it. And there's only one thing that can stop him." She looks up. "Tabitha's kept the count? She's lit the fire every year?"`
+            `You give her the little key, and tell her about the cat. It is the first time that Isabel Crowe is lost for a word.`
+        log "What it is all for. The Company's charter contains an old clause: a harbour with no hearth for three years belongs to the Company, and whoever owns every bank of a water may close it. The eleven dead harbours make a ring around the whole Caribbean. When the ring is complete the Company can close the sea and charge every vessel in it for leave to float. They call it the Closing."
+        log "Forgotten Grace, the last of the eleven, was emptied in 1712, so the three years are nearly up. A Crown Commissioner is coming from London to certify that all eleven harbours are dead. One living hearth would break the ring, and Hollow Harbour has had one all along."

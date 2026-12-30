@@ -1,0 +1,25 @@
+mission "What Jack Lost"
+    category "side"
+    description "Jack has been paying somebody at Saint's Refuge for ten years. He wants you to take this year's money."
+    source "Black Flag Anchorage"
+    destination "Saint's Refuge"
+    reward 440
+    to offer
+        has "The Other Knife: done"
+    on offer
+        conversation
+            `"There was a boat," says Jack. He's talking to the spectacles. "It was in a fight. We had a little girl. She was three. Kate was on the one ship, and I'd got Annie on the other, and I put her in the boat, to be out of the way, and there was *smoke*." He stops. "I told Kate that I'd sent her to my sister. I kept thinking I'd find her. I told her that for a *year*. Then she found out I haven't got a sister."`
+            `He puts a purse on the table. "I pay a woman at Saint's Refuge. She keeps a lamp in the window, in case. Would you take that to her?"`
+            choice
+                `"Of course I will."`
+                    accept
+                `"You ought to tell Kate."`
+                    defer
+    on accept
+        log "Jack and Kate lost their daughter, Annie, in the smoke of a fight, ten years ago. He's been paying for a lamp in a window at Saint's Refuge, in case she comes."
+    on visit
+        conversation
+            `The lamp's in the window. The woman who keeps it takes the purse, and doesn't open it.`
+            `"It's funny that you should bring it today," she says. "I'd a letter about this. It's from the midwife who had this house before me. She'd gone through her book." She has it in her apron. "There *was* a child. She came in on a hatch cover, ten years ago, in March. She couldn't say what her name was. She'd only say one thing. She kept saying *Knife*. So they thought that it was her name. They wrote it down as *Naif*. She was fostered out to a pilot at San Telmo."`
+    on complete
+        log "A child was washed up at Saint's Refuge ten years ago. All she'd say was knife. She was sent to live with a pilot at San Telmo."

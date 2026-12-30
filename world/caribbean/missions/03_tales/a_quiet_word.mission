@@ -1,0 +1,27 @@
+mission "A Quiet Word"
+    category "side"
+    description "Take a champion town crier from Lantern Bay to Tortuga. He has lost his voice."
+    source "Lantern Bay"
+    destination "Tortuga"
+    reward 320
+    passengers 1
+    to show
+        expression time >= 1000 and jobs >= 2
+    on offer
+        conversation
+            `He's eighteen stone, with a bell. He opens his mouth, and there's a tiny squeak, like a mouse on a hinge. He writes it down for you. *OVERDID IT. CORONATION. Specialist at Tortuga.*`
+            `"He could be heard in *Havana*," says his wife. She's got a peaceful look. "It's been three weeks." She leans in. "There's no hurry," she says.`
+            choice
+                `"I'll go by the long way."`
+                    accept
+                `"Poor man."`
+                    defer
+    on accept
+        log "Taking the town crier of Lantern Bay to a throat doctor at Tortuga. His wife says that there's no hurry."
+    on visit
+        conversation
+            `The doctor looks down his throat and gives him some honey. On the third day it comes back. It comes back in the middle of the Crooked Anchor, all of it at once. It breaks a window.`
+            `There's a ringing silence. He has gone scarlet. He looks round at all of the people with their hands over their ears.`
+            `He gets out his pencil. *DON'T TELL HER*, he writes. *I've had three weeks of her talking to me. I'd no idea that she was so FUNNY.*`
+    on complete
+        log "The town crier's cured, and he's not going to tell his wife. He says that he'd never once heard her finish a sentence before."

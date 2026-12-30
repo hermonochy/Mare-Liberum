@@ -1,0 +1,28 @@
+mission "The Fever Line Holds"
+    category "side"
+    description "The fever at Saint Brigid is over. Take Doctor Sol's new rules to the bargeman at Mermaid's Rest."
+    source "Saint Brigid"
+    destination "Mermaid's Rest"
+    reward 460
+    to offer
+        has "A Quarantine with Doors: done"
+        expression since_mission("A Quarantine with Doors") >= 600
+    on offer
+        conversation
+            `The yellow rags are gone. Doctor Sol is sitting on the harbour steps in the sun with her shoes off.`
+            `"Nineteen sick," she says. "And nineteen well. I counted them twice, because I wanted to." She has made some rules for next time: a proper station ashore, a fair price for stores, and a day on which it ends. "People will stand a locked door," she says, "if you tell them when you're going to open it."`
+            `She holds out a second paper. "This is for the bargeman. It's a job. He's the only person in these islands who will never sell bad water again as long as he lives."`
+            choice
+                `"I'll tell him so."`
+                    accept
+                `"Let me rest, too, for a bit."`
+                    defer
+    on accept
+        log "The fever's over. Taking a job offer to the water bargeman at Mermaid's Rest."
+    on visit
+        conversation
+            `The bargeman reads it to the end. He goes below, and you hear him moving about.`
+            `When he comes up he has the bell. He unties the cloth from it, slowly, like someone taking off a bandage. He gives it one small ring, to see.`
+    on complete
+        log "Everyone at Saint Brigid got well, the chairman included. The bargeman carries the harbour's water now, in clean casks, and he's ringing his bell again."
+        log "People" "Amara Sol" "Physician at Saint Brigid. Very polite when she's tired."

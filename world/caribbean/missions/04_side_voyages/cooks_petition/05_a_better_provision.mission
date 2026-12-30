@@ -1,0 +1,27 @@
+mission "A Better Provision"
+    category "side"
+    description "Take the cooks' new scale of provisions to be posted at the victualling yard in Port de Lune."
+    source "Tortuga"
+    destination "Port de Lune"
+    reward 520
+    to offer
+        has "The Galley Trial: done"
+    on offer
+        conversation
+            `The cooks have written it on the back of a sail. *Limes. Onions. Bread made this year. No barrel older than the youngest hand aboard.* Under this they've all put their thumbs, in gravy.`
+            `"It's a contract," says Marta. "It's got to be nailed up in the yard. Use big nails."`
+            choice
+                `"I'll bring a hammer."`
+                    accept
+                `"After dinner."`
+                    defer
+    on accept
+        log "Taking the cooks' scale of provisions to be nailed up at Port de Lune."
+    on visit
+        conversation
+            `You nail it up. There's a new chief victualler. The old one has left for his health.`
+            `"I've only got one question," says the new man, reading it. "How are we supposed to know how old the youngest hand is?"`
+            `The cooper's grandson has the answer to that. He's burned it into the lid of every barrel in the yard: a date, and a blank, and under the blank it says, *ASK THE COOK.*`
+    on complete
+        log "No ship in the islands may carry a barrel that's older than its youngest hand. The cooks have gone back to work. We had onions."
+        log "People" "Marta Reyes" "Sea cook, and leader of the sea cooks. The others keep a little way back from her."

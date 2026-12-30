@@ -1,0 +1,29 @@
+mission "A Reading Room at Sea"
+    category "side"
+    description "Take Father Anselm's letter to the magistrate at Saint Brigid, and then fetch the second volume from Nell Pike at Tortuga."
+    source "Port Azure"
+    destination "Tortuga"
+    reward 480
+    waypoint "Saint Brigid" "Deliver Father Anselm's letter to the magistrate, and see what he says"
+    objective route
+    to offer
+        has "The Librarian's Inventory: done"
+    on offer
+        conversation
+            `"It's an official letter," says Father Anselm. "I'm asking him for help. I say that I'm only a simple priest, and I can't tell what's seditious and what isn't. I need somebody to read everything *before* I lend it out. It would have to be a man of learning. It'd be a permanent post, I'm afraid." He seals it. "And unpaid."`
+            `"There's a second volume," he adds. "Nell Pike printed it. If he says yes, then would you go on to Tortuga and get it?"`
+            choice
+                `"You're a wicked man, Father."`
+                    accept
+                `"I'll take it another day."`
+                    defer
+    on accept
+        log "Taking Father Anselm's official letter to the magistrate at Saint Brigid, and then going to Tortuga for the second volume."
+    on waypoint_1
+        conversation
+            `The magistrate reads the letter twice. He takes off his spectacles. "It's a heavy responsibility," he says. "I'd have to see everything. *Every* new book. Before anybody else." He puts out a hand to the shelf, to steady himself. "I believe that it's my duty," he says.`
+    on visit
+        conversation
+            `"Volume two?" says Nell Pike. "I've got two left. It's my best seller. I've had to fight people." She wraps it in brown paper. "The third one's going to press next month. There's a *duel*."`
+    on complete
+        log "The magistrate has agreed to read every book in the library before anybody else does, as a public duty. I've got the second volume for him."

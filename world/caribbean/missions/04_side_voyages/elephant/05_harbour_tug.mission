@@ -1,0 +1,30 @@
+mission "Harbour Tug"
+    category "side"
+    description "Begum is settled at Mariner's Rest. Take the receipt back to the agent at San Gabriel del Este."
+    source "Mariner's Rest"
+    destination "San Gabriel del Este"
+    reward 560
+    to offer
+        has "Eleven Hundredweight of Sugar Cane: done"
+        expression since_mission("Eleven Hundredweight of Sugar Cane") >= 700
+    on offer
+        conversation
+            `She's got a shed, right on the water. It has *TUG* painted over the door. Ravi's got a cap with a badge on it. He's paid a shilling a ship, and she's paid in cane. There hasn't been anything stuck on that bar for a month. People have started to run aground on *purpose*.`
+            `You've still got the form. It wants a signature, to say that the item's been received.`
+            choice
+                `"Sign here, Begum."`
+                    accept
+                `"I'll do the paperwork later."`
+                    defer
+    on accept
+        log "Taking the receipt for the elephant back to San Gabriel del Este. She's signed for herself."
+    on visit
+        conversation
+            `The agent unrolls it. There's a very large grey footprint, taking up most of the page.`
+            `"Who's that?" says the agent.`
+            `"That's the harbour tug at Mariner's Rest," you say.`
+            `He files it. He seems relieved. "It's just that there was another one," he says, "on the same boat. It's been out at the back." He has got the form ready, and he's holding it so that you can't see all of it. "It's one item," says the agent. "It's *stripey*."`
+            `You leave by the window.`
+    on complete
+        log "Begum's the harbour tug at Mariner's Rest. The bosun has asked if we could call in there now and then, for water. We've got plenty of water."
+        log "People" "Begum" "Harbour tug at Mariner's Rest. Likes sugar, singing and leaning on things."

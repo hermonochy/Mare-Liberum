@@ -1,0 +1,29 @@
+mission "God Save Everybody"
+    category "side"
+    description "Take Old Remy to Crownward Cay for the ball."
+    source "Belle Rive"
+    destination "Crownward Cay"
+    reward 460
+    passengers 1
+    illustration "havana"
+    to offer
+        has "The King's Birthday: done"
+    on offer
+        conversation
+            `He's played for the crew every night. The bosun has had to be asked to sit down.`
+            choice
+                `Take him to the ball.`
+                    accept
+                `One more tune.`
+                    defer
+    on accept
+        log "Taking Old Remy to Lady Augusta's ball on Crownward Cay."
+    on visit
+        conversation
+            `There are lanterns down the whole of the lane. The Company garrison has come, in its best coats, and so has the village. The officer has come from King's Sounding with some very clean wax on his cuff, and Lady Augusta's told him that he has a *lovely* hand.`
+            `At midnight she has the flag brought down. She folds it, and gives it to Hannah. "Well, that's done," she says. "Now what do we put up?"`
+            `They think about it. In the end somebody runs up the tablecloth. There's a wine stain on it, and some peas.`
+            `Then Remy starts to play something fast, and she puts down her stick. She's eighty-four. The Captain of the garrison comes over and bows. She wears through her shoes.`
+    on complete
+        log "Lady Augusta Fane has given up the governorship of Crownward Cay. She danced till three. The King's been dead for thirteen years, and I've never seen anyone given a better birthday."
+        log "People" "Lady Augusta Fane" "Of Crownward Cay. Governed it for thirteen years after everybody else had stopped."

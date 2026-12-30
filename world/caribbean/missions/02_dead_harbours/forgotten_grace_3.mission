@@ -1,0 +1,40 @@
+mission "An Audit of Blackwater Reach"
+    category "side"
+    description "Take Sabine Holt to Blackwater Reach. She is going to audit the tar kilns."
+    source "St Anne's Exchange"
+    destination "Blackwater Reach"
+    lead "Sabine Holt is on the quay at St Anne's Exchange with her umbrella and four sharpened pencils."
+    reward 200
+    to offer
+        has "The Worth of a Soul: done"
+    on offer
+        conversation
+            `She has brought her umbrella, four pencils, and a folding stool. "I'd like to arrive while he's at lunch," she says. "It puts them off."`
+            choice
+                `"Yes, ma'am."`
+                    accept
+                `"I need a day or so first, Mrs Holt."`
+                    defer
+    on accept
+        log "Taking Sabine Holt to Blackwater Reach. I almost feel sorry for the man."
+    on visit
+        conversation
+            `Factor Crale is at lunch. She sets up her stool across the table from him, and moves his soup.`
+            `It takes an hour and a half. She never once raises her voice. She asks to see a signature, and there isn't one. She asks to see another. She asks for seventy-four signatures, one by one, by name, waiting politely after each. By the time she's got to the end, the kiln hands have come up from the yard, and are standing at the windows.`
+            `"So these debts are void," says Mrs Holt, and turns a page. "Which brings me to the other matter. You had a tooth pulled in March 1713, Mr Crale. Did you pay for that?"`
+            `"I... it was only a *tooth*."`
+            `"There were nine of them. I've got them written down here. Also two hundred and six fevers, forty-one fractures, and a set of twins." She turns the book round so that he can see the figure at the foot of the page. "That comes to six thousand, three hundred and forty. It's payable at once. Can you pay it?"`
+            `He can't. His mouth opens and shuts.`
+            choice
+                `"What happens if a man can't pay his debts, Mrs Holt?"`
+                    goto debts
+                `Look at the kilns, and then look at him.`
+                    goto debts
+            label debts
+                `"At Blackwater Reach?" says Sabine Holt. "I believe that he works them off." She puts the cap back on her pencil. "I'm so sorry, Mr Crale. It would appear that you belong to Sister Grace."`
+    on complete
+        conversation
+            `The noise that goes up from the yard brings the gulls off every roof in town.`
+            `Sister Grace comes in, drying her hands. Somebody tells her. She has to have it explained to her twice. She looks at Factor Crale for quite a long time, and he shrinks in his chair until he's very nearly under the table.`
+            `"Oh, get up, you silly man," she says. "I don't want to *own* you. Give those people some lunch."`
+        log "Mrs Holt audited Blackwater Reach. All of the debts were void. The Factor, on the other hand, owed Sister Grace 6,340 gold for medical attendance, and couldn't pay it, and so by his own rules became her property. She set him free at once, and told him to make lunch. The kilns will have to pay wages from now on. All thirteen of them are going home."

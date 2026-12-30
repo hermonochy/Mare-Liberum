@@ -1,0 +1,29 @@
+mission "A Pilgrim's Oath"
+    category "side"
+    description "An old sailor has sworn never to set foot on a ship again. Get him from Saint Brigid to Mermaid's Rest."
+    source "Saint Brigid"
+    destination "Mermaid's Rest"
+    reward 280
+    passengers 1
+    to show
+        expression time >= 900 and jobs >= 1
+    on offer
+        conversation
+            `"I made a vow," says the old man. "I was on a spar, in the year of the great storm, and I said that if I ever saw land then I'd never set foot in a ship again. And I haven't, not for thirty years." He looks at you, and at the water, and at you. "My daughter's having a baby at Mermaid's Rest. It's an *island*."`
+            `"I see," you say.`
+            `"I asked the priest. He says that a vow's a vow." He pauses. "It was only my *feet* that I mentioned."`
+            choice
+                `Have him carried aboard.`
+                    accept
+                `"God's probably forgotten."`
+                    defer
+    on accept
+        log "Taking an old sailor to Mermaid's Rest. He has vowed never to set foot in a ship, so four of the crew are carrying him."
+    on visit
+        conversation
+            `He's been in a hammock, a wheelbarrow, and the bosun's arms. He's steered an hour of the middle watch, sitting on a barrel with his feet in the air. He looks ten years younger.`
+            `They carry him up the beach at Mermaid's Rest, and put him down. He stands there in the sand, wriggling his toes.`
+            `A young woman's coming down the path with something in a shawl.`
+            `"I kept it, Lord," says the old man, hurriedly, looking up. "You can ask any of them."`
+    on complete
+        log "The old sailor got to Mermaid's Rest without setting foot in the ship. He's a grandfather. The bosun has hurt his back."

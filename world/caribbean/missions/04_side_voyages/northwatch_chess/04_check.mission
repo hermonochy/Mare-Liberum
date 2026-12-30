@@ -1,0 +1,30 @@
+mission "Check"
+    category "side"
+    description "Take Blind Anselm, a wanted pirate, to the Company's watch station at Northwatch, to finish a game."
+    source "Rookery Cove"
+    destination "Northwatch"
+    reward 460
+    passengers 1
+    to offer
+        has "A Draw by Moonlight: done"
+    on offer
+        conversation
+            `"They'll hang me," says Anselm, as they carry him up the side. "Course they will. It's a watch station. It's the *Company*." He's got the board on his chest, with every piece stuck down with candle wax. "He's got a mate in four, and I don't think he's seen it. I can't leave it like that. It'd be cruelty."`
+            choice
+                `"Mind his hip, there."`
+                    accept
+                `"Let's wait until dark."`
+                    defer
+    on accept
+        log "Taking a wanted pirate to a Company watch station to finish a game of chess."
+    on visit
+        conversation
+            `Edwin comes down to the landing with his lamp. He looks at the beard, the earring and the tattoo of a gallows.`
+            `"You're the Dread Anselm," he says. "You're on the wall. You're *number four*."`
+            `"You left your knight hanging in July," says the Dread Anselm.`
+            `Nobody moves. Edwin's hand is on the alarm bell. You can see him going over it. Then you see him realise something, and look down at the board.`
+            `"It's mate in *four*," he says.`
+            `"Took you long enough," says the pirate.`
+            `There's a chair up there now, next to the stove. If anybody asks, it's for the cat. There's still a wanted poster on the wall for number four, but Edwin's hung a coat over it.`
+    on complete
+        log "Edwin Moss won. There's an old gentleman staying at Northwatch who doesn't go out by day. At ten o'clock every night they both still go up and look at the sea, from habit."

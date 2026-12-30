@@ -1,0 +1,27 @@
+mission "The Smell of Burning"
+    category "side"
+    description "The Marchand brothers have opened a bakery at Ashen Bay. Take their first bread to the other French families, who left for Puerto Escondido."
+    source "Ashen Bay"
+    destination "Puerto Escondido"
+    reward 320
+    to show
+        expression mission("A Table for Three") == "done" and since_mission("A Table for Three") >= 700
+    on offer
+        conversation
+            `Luc does the ovens, and Étienne does the flour. They've got it down to about four words an hour, and one of those is generally *idiot*.`
+            `"The first morning, the smoke went up," says Berthe, "and everybody in the street came running out with a bucket. All of them. English and French. They'd filled them before they'd *thought*." She wraps up a loaf that's still warm. "Then they smelled that it was bread. Well. There were some people who had to sit down." She gives it to you, and eleven more like it. "There's a lot of us at Puerto Escondido. They won't come back for a letter. I'd like them to smell that."`
+            choice
+                `"I'll keep it dry."`
+                    accept
+                `"It'll be stale by then."`
+                    defer
+    on accept
+        log "Taking twelve loaves from Ashen Bay to the French families at Puerto Escondido. Berthe says that they won't come back for a letter."
+    on visit
+        conversation
+            `You put the basket down in the square at Puerto Escondido, and take off the cloth. You don't have to say where it's from.`
+            `An old man breaks a loaf in half and holds it to his face. "That's from the brick oven," he says. "The one by the wall. It always did catch the crust, on the one side." He's got his eyes shut. "I thought it was *burned*."`
+            `"It was," you tell him. "They've rebuilt it."`
+            `They finish the loaves standing up. By the time you're ready to cast off, there are four families on the quay with their beds.`
+    on complete
+        log "Four families went home to Ashen Bay on the strength of twelve loaves. The Marchands bake for both sides of the wall, and mostly through the door in the middle of it."

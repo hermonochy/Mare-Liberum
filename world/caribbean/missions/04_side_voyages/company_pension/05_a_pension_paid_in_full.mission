@@ -1,0 +1,27 @@
+mission "A Pension Paid in Full"
+    category "side"
+    description "Shaw and the widows have written a new pension register. Take it to the paymaster at La Compagnie."
+    source "Saint Brigid"
+    destination "La Compagnie"
+    reward 580
+    to offer
+        has "The Old Convoy Muster: done"
+        expression since_mission("The Old Convoy Muster") >= 500
+    on offer
+        conversation
+            `They've written it at Peg Oakes's kitchen table. It has twelve sailors in it, and twenty-nine widows, under their own names.`
+            `"There's to be no forging," says Peg. "We're going to ask for it. And if the Company says no, then we've got Mr Lovelace's receipts, eleven years of them, with the Company's own stamp on every one. It'd have to tell people that it had been paying dead men since 1704." She pours the tea. "It's Nell Pike's idea. She's offered to do the printing."`
+            choice
+                `"I'd hate to be that paymaster."`
+                    accept
+                `"Finish the pot first."`
+                    defer
+    on accept
+        log "Taking the new pension register to the paymaster at La Compagnie. It has the widows in it."
+    on visit
+        conversation
+            `The paymaster reads the register, and then he reads the receipts, and then the note from Nell Pike. He goes a poor colour.`
+            `"I see," he says. "Widows. I think that you'll find it was always the Company's *intention* to include widows." He looks at the signatures again. "Who did you say this Lovelace was?"`
+            `"The Company's representative," says Shaw. "He was very decent about it."`
+    on complete
+        log "The widows are on the pension register, under their own names. There's a brass plate over the chandler's at Port Royal now. It says that Mr Lovelace was very decent about it."

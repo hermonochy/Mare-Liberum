@@ -1,0 +1,24 @@
+mission "The Librarian's Inventory"
+    category "side"
+    description "Take the news to Father Anselm at Port Azure."
+    source "Havana"
+    destination "Port Azure"
+    reward 340
+    to offer
+        has "A Book Under Seal: done"
+    on offer
+        conversation
+            `The censor has given the book back to you. She has written *PASSED* on it, and underneath, in pencil, *It gets even better.*`
+            choice
+                `Take it to Father Anselm.`
+                    accept
+                `Read a chapter first.`
+                    defer
+    on accept
+        log "Taking the news to Father Anselm. His library hasn't been banned. It's been discovered."
+    on visit
+        conversation
+            `Father Anselm starts to laugh, and then he stops. "Oh, the poor man," he says. "He's sixty. He'll never have had one before. He'll have read law, and then more law." He sits down on the empty boat. "He can't give them back, or he'd have to stop. And he can't ask to borrow them, because he's told everybody that they're wicked."`
+            `He gets out his catalogue and turns to a clean page. "I shall have to be very careful about this," he says.`
+    on complete
+        log "Father Anselm isn't angry any more. He thinks that the magistrate can't admit that he likes the books, and he's making a plan."

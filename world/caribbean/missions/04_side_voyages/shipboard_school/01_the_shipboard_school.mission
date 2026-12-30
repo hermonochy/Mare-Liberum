@@ -1,0 +1,32 @@
+mission "The Shipboard School"
+    category "side"
+    description "A young sailor has been put off his ship because of a contract that he couldn't read. Take a copy to be looked at in Port Royal."
+    source "Tortuga"
+    destination "Port Royal"
+    reward 310
+    to show
+        expression time >= 600 and jobs >= 2
+    on offer
+        conversation
+            `Danny is seventeen, and he's sitting on his sea chest outside the Crooked Anchor with a paper in his hand. He's holding it upside down.`
+            `"He signed it with a cross," says Clara Wren. She teaches letters, to whoever will sit still, in the room over the bakery. "He was told that it said four shillings a month. So it does. On the *back* it says that he pays for his food, his hammock, his share of the ship, and the wind. He's worked a year for Captain Bullen, and he owes him nine pounds." She's angry in a very neat way. "There's a sailors' lawyer at Port Royal. I'd like him to see this."`
+            choice
+                `"I'll show it to him."`
+                    accept
+                `"He's charged for the wind?"`
+                    `"It's down as *motive power*," says Clara.`
+                    choice
+                        `"I'll show it to him."`
+                            accept
+                        `"He should've asked."`
+                            defer
+                `"He should've asked."`
+                    defer
+    on accept
+        log "Taking Danny's contract to a lawyer at Port Royal. He couldn't read it, and there was a good deal on the back."
+    on visit
+        conversation
+            `The lawyer has seen it before. He's seen it a great many times. He gets out a box of them.`
+            `"It's quite legal if it was read aloud to him, before a witness," he says. "It'll have been read. Bullen always reads them himself. But I've spoken to eleven of these lads now, and they all say the same. He read them out the *front*." He taps the paper on his teeth. "I can't make it out. Bullen's a hard man, but he isn't a crook."`
+    on complete
+        log "Captain Bullen has read the same contract to eleven sailors, and he always leaves out the back. The lawyer doesn't think that he's a crook. He can't explain it."

@@ -1,0 +1,29 @@
+mission "The Seventy-Fifth Peg"
+    category "side"
+    description "The old Factor wants to tell Sister Grace in person where her three are buried. Take him to Forgotten Grace."
+    source "Blackwater Reach"
+    destination "Forgotten Grace"
+    reward 340
+    passengers 1
+    to show
+        expression mission("The Three Who Didn't Come") == "done"
+    on offer
+        conversation
+            `"She freed me," says the Factor. "She said, *Go and be useful*, and she shut the door. I never thanked her. I thought that it was a sort of punishment." He's got a small bag. There's a ledger in it, and a razor. "I don't expect that she'll let me in."`
+            choice
+                `"There's only one way to find out."`
+                    accept
+                `"I don't think that I could stand it."`
+                    defer
+    on accept
+        log "Taking the man who used to own Sister Grace to see her."
+    on visit
+        conversation
+            `He tells her on the step. He tells her where, and how deep, and which way they face, and what he's planted. He keeps his eyes on the ledger. Then he runs out of things to say.`
+            `There's a cart coming up the hill behind you. It's someone with a broken leg, making a good deal of noise about it. Sister Grace is already rolling up her sleeves.`
+            `"Can you carry?" she says to the Factor.`
+            `"I—yes."`
+            `"Then take the *feet*," says Sister Grace.`
+            `When you come down in the morning, there's another nail beside the door. Nobody's put a name over it. But there's a coat on it.`
+    on complete
+        log "The Factor told Sister Grace where her people were buried. She gave him the feet end of a stretcher. There are seventy-five pegs by the door."

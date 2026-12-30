@@ -1,0 +1,33 @@
+mission "A Hostile Offer"
+    category "side"
+    description "Pomfret and Sons have hired a warship to put their rival out of business. Get back to Rookery Cove."
+    source "Belle Rive"
+    destination "Rookery Cove"
+    reward 780
+    objective kills 1
+    enemy "Prudence" "Corvette"
+    battlefield "the waters off Belle Rive" 9797 1359
+    to offer
+        has "Pomfret and Daughter: done"
+    on offer
+        conversation
+            `There's a letter waiting for you, and it's in a hurry. *My brothers have lost nine customers,* writes Miss Pomfret. *They have sent a Corvette. It's called the PRUDENCE, which is just like them. I have told the men not to swear. Please come at once. A.P.*`
+            choice
+                `Set every sail.`
+                    accept
+                `Leave it to the family.`
+                    defer
+    on accept
+        log "Pomfret and Sons have sent a corvette to shut down Pomfret and Daughter. Going back to Rookery Cove."
+    on victory
+        conversation
+            `"That'll be on the *insurance*," says a voice through a speaking trumpet, with grim satisfaction. The pirates are fishing the brothers out. There are three of them, all exactly alike. Each one's being handed a card.`
+    on visit
+        conversation
+            `The brothers are sitting in a row, in blankets.`
+            `"It's the third-quarter figures," says the eldest. His teeth are chattering. "Father says that it's a phase. We've lost *Belle Rive*, Addie. We've lost the nutmegs."`
+            `"You always packed them wet," says Adelaide.`
+            `"We *know*," says the youngest one. "You used to do it."`
+            `There's a bit of a silence. Somebody gives him a biscuit.`
+    on complete
+        log "We sank Pomfret and Sons' corvette, and Miss Pomfret gave her brothers a biscuit. It turns out that she used to do all the work."

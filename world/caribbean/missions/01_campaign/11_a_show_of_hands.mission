@@ -1,0 +1,46 @@
+mission "A Show of Hands"
+    category "main"
+    description "Find Commodore Hester Flint of the free captains at Free Sailors' Haven, and ask if she knows where Isabel Crowe went."
+    source "Saint Brigid"
+    destination "Free Sailors' Haven"
+    reward 240
+    to offer
+        has "The Night Vane Came: done"
+    on offer
+        conversation
+            `Ward finds you sitting on the chapel steps under the new flag, finishing the pie.`
+            `"You'll want to go and see the Commodore," he says. "Hester Flint. The free captains voted her in, down at Free Sailors' Haven. If Isabel Crowe wanted something hidden from the Company, Hester's who she'd ask. And you've three wrecks to your name now, so they'll let you in the door."`
+            choice
+                `"You seem to know everyone, for a man who hauls molasses."`
+                    `"I've hauled a great deal of molasses." He looks up at the flag, and away. "I'll follow when I've seen to my rigging. Mind how you go."`
+                    accept
+                `"Free Sailors' Haven. What should I expect?"`
+                    `"Voting," says Ward.`
+                    accept
+                `"I want to rest here a while first."`
+                    defer
+    on accept
+        log "Ward says Commodore Hester Flint, who leads the free captains from Free Sailors' Haven, may know what became of Isabel Crowe."
+    on visit
+        conversation
+            `The free captains of the Caribbean are meeting in a sail loft, and they are voting on soup.`
+            `It takes you a while to be sure of this. There are thirty of them, armed to the teeth, and the question before the assembly is whether the kitchen fund should run to mutton. A tall woman in shirtsleeves is presiding from an upturned boat with a cold pipe in her mouth. When she says "Order" it is not loud, and thirty murderers shut up.`
+            `"Fish has it, nineteen to eleven. Dalby, if you sulk I'll have you do the washing up." Her eyes come round to you. "You're the one with Crowe's boat. I heard about Saint Brigid. That was well done and it didn't work. Come and sit down."`
+            `Hester Flint was a midwife for twenty years before the Company hanged her husband. "I've brought more souls into the Caribbean than I've sent out of it," she tells you, lighting the pipe. "It's closer than it used to be."`
+            choice
+                `"The Company is feeding Vane's fleet. I can prove it."`
+                    goto prove
+                `"I'm looking for Isabel Crowe."`
+                    goto crowe
+            label prove
+                `You tell her about the purser's book. She takes the pipe out of her mouth. "I knew it," she says. "I've known it for three years and I'd have given a finger for a piece of paper." Then, being fair: "Somebody's finger."`
+                goto crowe
+            label crowe
+                `"Isabel. She drew us a chart of the southern shoals once, and corrected the spelling on my commission. She wouldn't join. She said there was something she had to finish first, and that it would be safer for us not to know." Flint blows smoke at the rafters. "One of my skippers saw her in November. She was in a one-sail boat, on her own, standing in to Hollow Harbour."`
+                `The captain nearest to you touches the wood of his bench.`
+                `"Nobody goes to Hollow Harbour," he says.`
+    on complete
+        conversation
+            `"It's half a day north-west of here," says Flint, ignoring him. "Two hundred people lived there. Seven years ago they all sat down to supper, and in the morning a ship put in and there wasn't one of them left. No blood. No boats gone. Food on the plates." She knocks out the pipe. "I don't believe in ghosts. But I'll be honest with you, I've never put it to a vote."`
+        log "Commodore Flint has suspected the Company for years. One of her captains saw Isabel Crowe in November sailing alone into Hollow Harbour, where two hundred people vanished from their supper tables seven years ago. It is one of the eleven on the chart."
+        log "People" "Hester Flint" "Elected commodore of the free captains at Free Sailors' Haven. Was a midwife until the Company hanged her husband. Runs thirty armed captains the way you would run a difficult birth."

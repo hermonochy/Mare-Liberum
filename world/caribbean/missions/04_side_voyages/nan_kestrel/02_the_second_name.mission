@@ -1,0 +1,33 @@
+mission "The Second Name"
+    category "side"
+    description "Nan Kestrel is after a slaver called the Tithe. Hunt it down with her, and collect at Havana."
+    source "Port Royal"
+    destination "Havana"
+    reward 760
+    objective kills 1
+    enemy "The Tithe" "Brig"
+    battlefield "the waters off Port Royal" 4161 1931
+    support_ship "Sparrowhawk" "Corvette"
+    to offer
+        has "Partners: done"
+        expression since_mission("Partners") >= 200
+    on offer
+        conversation
+            `"The *Tithe*," says Nan. "He sells people. He goes past that point on Tuesdays." She's sharpening something. "It's eight hundred. It'd be a pleasure if it was eight."`
+            choice
+                `"I'll take the weather side."`
+                    accept
+                `"Not on a Tuesday."`
+                    defer
+    on accept
+        log "Going after a slaver called the Tithe with Nan Kestrel. She says that it would be a pleasure at a hundredth of the price."
+    on victory
+        conversation
+            `You get the hold open before she goes. Nan passes them up to you one at a time, and she's counting under her breath. She goes back in, when it's awash, for a shoe. It had seemed to matter to somebody.`
+    on visit
+        conversation
+            `"I had a list before this one," says Nan Kestrel. It comes out of nowhere. You're half way along the mole at Havana. "I was on the wrong *side* of it. I was in a ship that did what he did. I was mate." She doesn't look round. "I was twenty. I'd like to say that I didn't know what was in the hold."`
+            `She crosses off the name. There are four.`
+            `"That's enough chat," she says.`
+    on complete
+        log "We sank the Tithe, and got everybody out of her. Nan Kestrel used to be the mate of a ship like that. She says that she'd like to be able to say she hadn't known."

@@ -1,0 +1,23 @@
+mission "Fish Beneath Red Water"
+    category "side"
+    description "Ask the dyers of Port Azure what a dye works throws away."
+    source "Havana"
+    destination "Port Azure"
+    reward 340
+    to offer
+        has "The Red Tide: done"
+    on offer
+        conversation
+            `"Warm water would do it," says the scholar. "Warm water in a small bay. Who in Mermaid's Rest would have a lot of hot water to get rid of?" She looks unhappy. "I'd like to be wrong. Would you ask another dyer? One who hasn't got a crowd outside?"`
+            choice
+                `"I'll ask at Port Azure."`
+                    accept
+                `"I need some sea air first."`
+                    defer
+    on accept
+        log "Asking the dyers at Port Azure what they do with their hot water."
+    on visit
+        conversation
+            `"You let it stand," says the old dyer. "You let it stand for three days, till it's cold, and then you let it go on the ebb. Any prentice knows that." She counts on her fingers. "But a man who had too many orders and only the one tank wouldn't wait three days. He'd let it go at night. He'd think, it's only water."`
+    on complete
+        log "Hot rinsing water has to stand for three days. The dye master at Mermaid's Rest has probably been letting it go at night."

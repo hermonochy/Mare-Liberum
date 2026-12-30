@@ -1,0 +1,24 @@
+mission "The Crew's Claim"
+    category "side"
+    description "Take a copy of the crew list to the notary at Crown's Fall."
+    source "Port Royal"
+    destination "Crown's Fall"
+    reward 360
+    to offer
+        has "A Will in Saltwater: done"
+    on offer
+        conversation
+            `Fifteen years of wages, unpaid, with nobody ever having mentioned it to her. You wonder if he was waiting for the right moment. You wonder if he knew that he wasn't going to have one.`
+            choice
+                `Take the list to the notary.`
+                    accept
+                `Think it over for a while.`
+                    defer
+    on accept
+        log "Taking the Dulcinea's crew list to Beatriz de la Cruz at Crown's Fall."
+    on visit
+        conversation
+            `The notary reads the column and starts to smile. It's not an expression that her face is used to.`
+            `"The family gets what's left when the debts are paid," she says. "That's the law. Mortgages are a debt. The chandler's bill is a debt." She takes down a very fat book and opens it without looking. "But *seamen's wages come first*. Before the chandler, before the Crown, before God. Fifteen years of them, with interest." She does the sum. She does it again. "She doesn't inherit the ship, captain. The ship *owes* her."`
+    on complete
+        log "The law pays sailors' wages before any other debt. With fifteen years owing to Paloma, the estate owes her more than the ship is worth."

@@ -1,0 +1,31 @@
+mission "A Fly on His Nose"
+    category "side"
+    description "Don Evaristo is to be buried in sixteen days. His wife has sworn out a warrant against the cook. Get back to Santa Isabela."
+    source "Isla Verde"
+    destination "Santa Isabela"
+    reward 520
+    passengers 2
+    deadline_days 16
+    to offer
+        has "The Home for Retired Seamen: done"
+    on offer
+        conversation
+            `"He'd have done it with a drug," says Perpetua. "It makes you cold, and slow. The *doctor's* in it, for a share. They nail him down, and dig him up again the same night. It's been done." She's walking up and down your deck. "But I told you that I believed the brother. He's grieving. He loved him, and nobody told him. And he's a very *thorough* man. He's ordered a stone vault. With a lock."`
+            `You both think about that.`
+            `"Oh, dear," says Doña Perpetua. "Could you put up some more of those sails?"`
+            choice
+                `"All of them."`
+                    accept
+                `"He's made his bed."`
+                    defer
+    on accept
+        log "Don Evaristo isn't dead, he's drugged. The doctor means to dig him up. But his brother has ordered a stone vault with a lock on it. We've sixteen days."
+    on visit
+        conversation
+            `You get there in the middle of the service. The vault's open. The brother's holding the key, with his face all swollen. The doctor's as white as the marble. He's trying to say something and can't.`
+            `Doña Perpetua goes up the aisle with her knitting. She stops by the coffin, and picks out the longest of the needles.`
+            `"He won't mind," she says, "if he's *dead*."`
+            `She sticks it into the end of his nose.`
+            `The yell brings down plaster.`
+    on complete
+        log "Don Evaristo sat up at his own funeral. His brother hit him, and then hugged him, and then hit him again."

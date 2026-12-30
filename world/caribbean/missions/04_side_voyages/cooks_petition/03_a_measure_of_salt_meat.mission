@@ -1,0 +1,26 @@
+mission "A Measure of Salt Meat"
+    category "side"
+    description "Take the barrel and the cooper's word to the port captain at Port Royal, who buys for the patrol."
+    source "Havana"
+    destination "Port Royal"
+    reward 340
+    to offer
+        has "The Barrel Beneath the Galley: done"
+    on offer
+        conversation
+            `"There's a dinner at Port Royal on Friday," says the cooper. "The victuallers give it for the port captain, to keep the contract. It's six courses." He taps the lid back on. "I'd say that they're one short."`
+            choice
+                `"Seven courses, then."`
+                    accept
+                `"I couldn't do that to anyone."`
+                    defer
+    on accept
+        log "Taking the 1694 beef to a dinner at Port Royal, where the victuallers are entertaining the port captain."
+    on visit
+        conversation
+            `Marta Reyes serves it herself, in a white apron, under a silver cover. You can hear the forks go down all along the table.`
+            `"It's the victuallers' best," she says. "It's this year's. It says so on the barrel." She stands beside the chief victualler's chair, and folds her hands. "You did say you'd eat it, sir."`
+            `The chief victualler looks at the port captain. The port captain looks at the beef. It has a sort of shine.`
+            `"In principle," says the chief victualler, faintly.`
+    on complete
+        log "Marta served the 1694 beef to the chief victualler, in front of the port captain. He only had to eat one mouthful. I don't think that he'll forget it."

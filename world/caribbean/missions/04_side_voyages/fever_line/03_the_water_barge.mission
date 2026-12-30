@@ -1,0 +1,25 @@
+mission "The Water Barge"
+    category "side"
+    description "Take one of the blue casks to a dyer at Port Royal and find out what was in it."
+    source "Mermaid's Rest"
+    destination "Port Royal"
+    reward 350
+    to offer
+        has "A Bell at the Outer Anchorage: done"
+    on offer
+        conversation
+            `The bargeman rolls a cask out for you. "Take it," he says. "Take them all. I can't look at them."`
+            `A dyer would know. There's a good one at Port Royal.`
+            choice
+                `Take the cask to Port Royal.`
+                    accept
+                `Leave it for now.`
+                    defer
+    on accept
+        log "Taking a blue cask to a dyer in Port Royal."
+    on visit
+        conversation
+            `The dyer puts her head in the cask and takes it out again at once.`
+            `"Indigo vat," she says. "It's what's left when you've rotted it. Leaf, lime, and I won't tell you what else. Nobody should put *water* in that." She looks at the stamp on the head. "That's an official stamp. These should've been burned. Somebody's sold them instead, and put the money in the council box, I expect, and thought himself clever."`
+    on complete
+        log "The fever casks were old indigo vats. Somebody on the council at Saint Brigid sold them when they ought to have been burned."

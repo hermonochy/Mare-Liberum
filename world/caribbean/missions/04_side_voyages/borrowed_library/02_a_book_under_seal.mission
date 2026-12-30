@@ -1,0 +1,25 @@
+mission "A Book Under Seal"
+    category "side"
+    description "The magistrate has asked for a second opinion on one dangerous book. Take it, sealed, to the censor at Havana."
+    source "Saint Brigid"
+    destination "Havana"
+    reward 330
+    to offer
+        has "The Borrowed Library: done"
+    on offer
+        conversation
+            `Mr Hargreaves sends for you at eleven o'clock at night. There's a parcel, with four seals on it.`
+            `"This is the most dangerous of them," he says. "It must go to the censor at Havana. I need to know—" He stops. "The authorities need to know whether there is a *second volume*."`
+            choice
+                `"For the authorities."`
+                    accept
+                `"In the morning, sir."`
+                    defer
+    on accept
+        log "Taking a sealed book to the censor at Havana. The magistrate needs to know whether there's a second volume."
+    on visit
+        conversation
+            `The censor breaks the seals. It's a novel. It has a shipwreck in it, and two brothers, and a lady called Araminta. It stops in the middle of a sentence, with Araminta on a ledge.`
+            `"Oh, *that*," says the censor. "Yes, there's a second volume. I had to take a day off." She sees your face. "It isn't seditious. It's just that you can't put it down."`
+    on complete
+        log "The dangerous book is a novel, which stops with a lady on a ledge. The magistrate isn't examining the library. He's reading it."

@@ -1,0 +1,27 @@
+mission "Pie Day"
+    category "side"
+    description "Saint Brigid is holding its first Pie Day. Take one to the Crown Commissioner, who has not gone home."
+    source "Saint Brigid"
+    destination "Havana"
+    reward 380
+    to show
+        expression flag("campaign_complete") and since_mission("A Last Passage") >= 1500
+    on offer
+        conversation
+            `There's bunting up in the fish market. There's a brass plate, on a barrel. There's a queue.`
+            `"It's the anniversary," says the woman who made it. "We were *vacant*. It said so, in writing, with two seals on it. So every year, on the day, we're all going to come out and stand here and eat a pie, just to make the point." She gives you one with a cloth round it. It's got a ship on the crust, in pastry, and a very small Commissioner. "That's for him. He's still at Havana. He says that he's waiting for the weather."`
+            choice
+                `"He'll be touched."`
+                    accept
+                `"I'll have to stay and guard this one."`
+                    defer
+    on accept
+        log "Taking a pie from Saint Brigid to the Crown Commissioner at Havana. He says that he's waiting for the weather."
+    on visit
+        conversation
+            `Augustus Penhallow has got a small house with a fig tree. He's got a boat, too, tied up to the bottom of the garden, and he sits in it. It doesn't go anywhere. He's hardly sick at all.`
+            `"I ought to go home," he says, looking at the pastry Commissioner. "They write to me. I've put it all in a report. But do you know, I'm eighty. I have been signing things since I was twenty-one. And I believe this place is the only thing I ever *read*." He picks up his fork. He offers you the ship. "Will you take the vote of the committee? I propose that we say it's still blowing."`
+            `It's a flat calm. There isn't a leaf moving on the fig tree.`
+            `"It's shocking weather, sir," you say.`
+    on complete
+        log "The Crown Commissioner isn't going home. It's still blowing. Saint Brigid is going to have Pie Day every year, to make the point that it's there."

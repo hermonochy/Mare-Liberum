@@ -1,0 +1,29 @@
+mission "The Crown's True Owner"
+    category "side"
+    description "Take Sael to San Aurelio, where Brother Mateo is going to help return what was stolen."
+    source "Santa Isabela"
+    destination "San Aurelio"
+    reward 760
+    passengers 2
+    to offer
+        has "A Bargain at the Blue Line: done"
+    on offer
+        conversation
+            `You told Sael about the child, on the way down to the boat. It didn't say anything. Then it turned round and went back up the hill, with its hood off, and people got out of its way.`
+            `It was in there for an hour. When it comes out it's carrying her. Quint's behind it, with his hat in his hand. He looks like somebody who has been leaning on a door and had it opened.`
+            `"We've got people who mend things," says the shell. "We have had them for a very long time. He only had to *ask* us." Its throat's the colour of a coal. "It didn't occur to him. That's what I can't get used to, about you."`
+            choice
+                `"Nor can I. Come aboard, all of you."`
+                    accept
+                `"Give me a moment."`
+                    defer
+    on accept
+        log "Sael's taking Quint's daughter to the Aruun, who mend things. He'd never thought of asking them. We're going to San Aurelio first, to give Talar's voice back."
+    on visit
+        conversation
+            `They do it in the monastery garden, where Mateo burned his maps. He's asked if he can be the one. He holds out the bell in both hands. He was the last person here who knew Luis.`
+            `Sael takes it. It opens its throat, and it doesn't use the shell this time. It just sings, very low, one long note.`
+            `And the thing in its hands answers. It isn't a *ting* at all, when you hear it properly. It's a voice, saying hello. It was saying hello the whole time.`
+            `Every candle in the crypt burns blue, and goes on doing it till morning.`
+    on complete
+        log "We gave Talar's voice back to the Aruun. It had never been a bell. It was saying hello."

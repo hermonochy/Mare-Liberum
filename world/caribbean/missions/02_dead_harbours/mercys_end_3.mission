@@ -1,0 +1,48 @@
+mission "What the Cup Was For"
+    category "side"
+    description "Return to Gallows Key with nine years of Will Carrow's money, and decide what to say to Ruth Ames."
+    source "Saint Brigid"
+    destination "Gallows Key"
+    lead "You have a box of eleven hundred gold at Saint Brigid that belongs to Ruth Ames, from the man she means to kill."
+    reward 0
+    to offer
+        has "Thursdays: done"
+    on offer
+        conversation
+            `You have had a good many cargoes. This is the first one that kept you awake.`
+            choice
+                `Sail for Gallows Key.`
+                    accept
+                `Wait a little.`
+                    defer
+    on accept
+        log "Going back to Gallows Key with the box. I still don't know what I'm going to say."
+    on visit
+        conversation
+            `It's a Thursday. The queue goes round the corner. Ruth is in the kitchen with flour up to her elbows, and Will is carving, and the bread knife is on the table halfway between them.`
+            `You put the box down next to it.`
+            choice
+                `"Ruth. There's something that you need to know about Will."`
+                    goto tell
+                `"Will. There's something that you need to tell Ruth."`
+                    goto make_him
+                `Put the key on top of the box, and wait.`
+                    goto make_him
+            label tell
+                `"I know," says Ruth.`
+                goto knew
+            label make_him
+                `Will looks at the box. He knows it straight away. He puts down what he is holding, and takes hold of the kerchief, and pulls it off. His hands are shaking badly. "Ruth," he says, "I was at Mercy's End. It was me who..."`
+                `"I know," says Ruth.`
+                goto knew
+            label knew
+                `She goes on kneading.`
+                `"I've known since the second day. You reached up to get the salt." *Thump.* "I've been in this kitchen for five weeks with a man who sleeps like a log and never locks his door. I'd got it all worked out." *Thump.* "And then it was Thursday. So I thought, I'll do it on Friday. And there was a lad with a cough, and you sat up with him. So I thought, well, Saturday."`
+                `She stops, and leans on her hands, and doesn't look up.`
+                `"I wanted to see if you'd tell me," she says. "That's all. I wanted to find out if you ever would."`
+    on complete
+        conversation
+            `Will gets down the thing from the high shelf, and takes off the cloth. It has been polished so often that the pattern has nearly gone. He holds it out to her on the flat of both hands.`
+            `Ruth looks at it for a long time. Then she takes it from him, goes over to the big pot, dips it in, and carries it out, brim full of soup, to the first person in the queue.`
+            `"It's what it's *for*," she says to him over her shoulder. "You great fool."`
+        log "Ruth had known all along. She recognised Will on her second day there, and spent five weeks deciding every night to do it tomorrow. She wanted to see if he would tell her. He gave back the cup. She filled it with soup and gave it to a beggar."

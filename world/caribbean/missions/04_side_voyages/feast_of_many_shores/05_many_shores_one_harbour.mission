@@ -1,0 +1,27 @@
+mission "Many Shores, One Harbour"
+    category "side"
+    description "The festival is on. Afterwards, take the new song sheet back to the archive at Port de Lune."
+    source "Santa Isabela"
+    destination "Port de Lune"
+    reward 540
+    to offer
+        has "The Lantern Rehearsal: done"
+        expression since_mission("The Lantern Rehearsal") >= 200
+    on offer
+        conversation
+            `She told them all at once, from the fountain steps, with the interpreter's translation in her hand. There was a dreadful silence. Then the master of the fishermen's guild, who is seventy-eight and has never been seen to smile, said: "My grandfather was a customs officer."`
+            `And then he said, "*He couldn't swim.*"`
+            `They sang it four times that night. Nobody cried, or anyway not in the usual way. Marisa gives you a fair copy for the archive. It has all four verses on it, and for the first time it has a title.`
+            choice
+                `"I'll take it to the archive."`
+                    accept
+                `"I'll fetch it later."`
+                    defer
+    on accept
+        log "The festival was held after all. Taking the first complete copy of The Boat Song to Port de Lune."
+    on visit
+        conversation
+            `The archivist reads the title aloud. "*The Pelican's Husband*." She gets out a new folder. "I should put this under Hymns," she says. "It's where people will look."`
+    on complete
+        log "The song is in the archive at Port de Lune under its proper name, The Pelican's Husband. It's filed with the hymns."
+        log "People" "Marisa Duarte" "Runs the festival at Santa Isabela. Can be made to laugh under an apron."

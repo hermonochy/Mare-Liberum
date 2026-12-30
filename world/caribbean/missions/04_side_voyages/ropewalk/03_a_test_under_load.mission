@@ -1,0 +1,24 @@
+mission "A Test Under Load"
+    category "side"
+    description "Go back to the ropewalk at Port de Lune, and ask who laid the rope wet."
+    source "Tortuga"
+    destination "Port de Lune"
+    reward 350
+    to offer
+        has "The Hemp from the Hill: done"
+    on offer
+        conversation
+            `He knew that it was going to break. So he knew that it was wet. So somebody at the ropewalk has told him, or been told.`
+            choice
+                `Ask Jonas Pike.`
+                    accept
+                `Sleep on it.`
+                    defer
+    on accept
+        log "Going back to Port de Lune to ask Pike who laid the rope wet."
+    on visit
+        conversation
+            `Pike takes you down the ropewalk. It's a quarter of a mile long, and there's nobody in it. He doesn't talk until you're at the far end.`
+            `"It was Leon," he says. "He's my foreman. I asked him last night. Slater told him that it was wanted by the Friday, or the contract would go. He never said what it was *for*. So Leon took it down wet, and he didn't tell me, because he knew what I'd say." He runs a hand along the rail. "He thought he was saving sixty jobs. He hasn't been home since."`
+    on complete
+        log "Slater told the foreman, Leon, that the ropewalk would lose the contract if the cable was late. So Leon laid it wet. He thought that he was saving everybody's job."

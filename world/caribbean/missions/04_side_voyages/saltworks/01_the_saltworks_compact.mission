@@ -1,0 +1,32 @@
+mission "The Saltworks Compact"
+    category "side"
+    description "The salt workers of Sugarhook have stopped loading over a new charge on their wages. Take their complaint to the arbitrator at Saint Brigid."
+    source "Sugarhook"
+    destination "Saint Brigid"
+    reward 320
+    to show
+        expression time >= 900 and jobs >= 2
+    on offer
+        conversation
+            `The salt pans at Sugarhook are white and flat and perfectly quiet. Two hundred people are sitting on the bank with their rakes across their knees.`
+            `"A penny in every six," says Rosa Benítez. "Taken before we see it, for *embankments*. I've worked these pans for thirty years. There's no embankment. There's a goat standing on a heap." She gives you a paper with two hundred crosses on it and four signatures. "There's a priest at Saint Brigid who settles these things. Would you take it to him?"`
+            choice
+                `"He'll have it by the end of the week."`
+                    accept
+                `"What does the factor say?"`
+                    `"Mr Prewett? He says that it's in hand. He says it to the floor." She frowns. "He used to be a decent sort of man. Frightened, but decent."`
+                    choice
+                        `"He'll have it by the end of the week."`
+                            accept
+                        `"I only carry salt when somebody's loading it."`
+                            defer
+                `"I only carry salt when somebody's loading it."`
+                    defer
+    on accept
+        log "Taking the salt workers' complaint to the arbitrator at Saint Brigid. They're charged for embankments that don't exist."
+    on visit
+        conversation
+            `Father Doyle counts the crosses. "Has the factor shown them his book?" he asks. "He's bound to show it. If he won't, there are two books, and there's only ever one reason for having two books."`
+            `He says this kindly. He doesn't look as if he's often wrong about it.`
+    on complete
+        log "Father Doyle thinks that Prewett, the salt factor at Sugarhook, is keeping two sets of books."

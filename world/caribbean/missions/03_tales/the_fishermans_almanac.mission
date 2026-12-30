@@ -1,0 +1,28 @@
+mission "The Fisherman's Almanac"
+    category "side"
+    description "A fisherman at Mermaid's Rest has predicted the weather for forty years and has never been wrong. Take his almanac to the observatory at Bellweather Cay."
+    source "Mermaid's Rest"
+    destination "Bellweather Cay"
+    reward 280
+    to show
+        expression time >= 1000 and jobs >= 1
+    on offer
+        conversation
+            `"He's never been out," says his wife. "Not once. If Tino says that there's rain on the Tuesday, then you take in your washing on the Monday." Tino himself doesn't say anything. He's looking at his boots. "The keeper at Bellweather Cay wants to see his book. It's forty years. He's put it all down."`
+            `"She doesn't need to send it," says Tino.`
+            `"I'm *proud* of you," says his wife.`
+            choice
+                `"I'll take good care of it."`
+                    accept
+                `"I'd rather be surprised."`
+                    defer
+    on accept
+        log "Taking forty years of a fisherman's weather predictions to Keeper Orlan. They're said never to have been wrong. The fisherman didn't seem happy about it."
+    on visit
+        conversation
+            `Keeper Orlan reads it all afternoon. He begins with his hat on, and he ends with it off.`
+            `"It's perfect," he says. "It's forty years, and there's not one mistake. It's the finest weather record I have ever seen." He turns to the last page. "It's because he wrote it *afterwards*. Look at the ink. He's filled in each day when it was over." He shuts the book. "His wife must have found it, once. And he's never had the heart to tell her."`
+            `"What'll you say?"`
+            `"I'll say that it's the finest record that I've ever seen," says Orlan. "I'll ask him if he'd be good enough to go on."`
+    on complete
+        log "Tino's almanac is perfect, because he writes it up the day after. Keeper Orlan has asked him to send it in every month, and won't be telling his wife."

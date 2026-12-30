@@ -1,0 +1,25 @@
+mission "The Gardener of San Gabriel"
+    category "side"
+    description "Take a cutting from a famous rose at San Gabriel del Este to somebody at Saint's Refuge. The gardener isn't supposed to."
+    source "San Gabriel del Este"
+    destination "Saint's Refuge"
+    reward 300
+    to show
+        expression time >= 1000 and jobs >= 2
+    on offer
+        conversation
+            `"It's the only one in the world," says the gardener. The rose is in a cage. There's a guard. "It's the Marquesa's. Nobody else is allowed it. I bred it. It took me nineteen years. It isn't called after *me*." He's got his hand behind his back. He holds it out to you. There's a twig in it, wrapped in moss. "There's a man at Saint's Refuge called Quill. He's blind. He told me once what a rose ought to smell like."`
+            choice
+                `"I never saw it."`
+                    accept
+                `"There's a guard, you know."`
+                    defer
+    on accept
+        log "Taking a stolen twig to a blind man at Saint's Refuge. It's off the only rose of its kind in the world."
+    on visit
+        conversation
+            `Old Quill has you plant it by the door. It'd take a year, you'd thought. But there's a bud on it already, that you hadn't noticed. It's come open in your pocket.`
+            `He puts down his face to it. He's so still that a bee comes.`
+            `"He's got it," says Quill. "He's *got* it. Oh, the clever devil. I only said it to annoy him." He's laughing, and the tears are running into his beard. "I said, *It ought to smell of the morning that you stopped being ill.*"`
+    on complete
+        log "There are two of them in the world now. One's in a cage. The other's by a door at Saint's Refuge, where people can walk past it."

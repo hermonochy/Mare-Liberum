@@ -1,0 +1,36 @@
+mission "A Trial in Open Water"
+    category "side"
+    description "The first ship built to Madame Thibault's lines is ready. Sail with her to Bellweather Cay to be timed, and on to Tortuga for the regatta."
+    source "Port de Lune"
+    destination "Tortuga"
+    reward 560
+    waypoint "Bellweather Cay" "Have the new hull timed over the observatory's measured mile"
+    support_ship "Garnier's Window" "Windrunner"
+    objective route
+    to offer
+        has "The Master's Missing Pages: done"
+        expression since_mission("The Master's Missing Pages") >= 600
+    on offer
+        conversation
+            `Moreau and Roche have knocked a hole in the wall between their yards. They needed the room. They've built her small, to see, and she's lying at the quay with wet blue paint on her and *Garnier's Window* across the stern.`
+            `"Neither of us could wait," says Moreau.`
+            `"He couldn't wait," says Roche.`
+            `Madame Thibault is wearing a hat. She has never been on a ship. "I've only seen them from the side," she says.`
+            choice
+                `"Come and see one from on top."`
+                    accept
+                `"Let the paint dry."`
+                    defer
+    on accept
+        log "Sailing with Garnier's Window to Bellweather Cay to be timed, then to the regatta at Tortuga. Madame Thibault has never been aboard a ship before."
+    on waypoint_1
+        conversation
+            `Keeper Orlan times her over the measured mile, and then taps his watch, and asks if she'd mind doing it again. She does it again. "There's nothing the matter with the watch," he says.`
+            `Madame Thibault has been at the rail the whole time. "Oh," she keeps saying. "Oh, *that's* what it's for."`
+    on visit
+        conversation
+            `Nobody at Tortuga remembers who came second.`
+            `The other captains crowd round the blue hull and ask Moreau and Roche who drew her. The two men look at each other. It's the first thing you've ever seen them do together without arguing.`
+            `"Ask the lady," says Roche.`
+    on complete
+        log "Garnier's Window won the regatta at Tortuga by so much that they had to send a boat out to look for the rest. Madame Thibault has been asked for her next design. She has a flour bin full of them."

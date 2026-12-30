@@ -1,0 +1,31 @@
+mission "The Kingdom Below"
+    category "side"
+    description "One of the Aruun has come back with you. Take the envoy, Sael, to Doctor Salvatierra's three captains at San Telmo."
+    source "Mermaid's Rest"
+    destination "San Telmo"
+    reward 760
+    passengers 1
+    to offer
+        has "A Door in the Reef: done"
+    on offer
+        conversation
+            `You were there for five and a half days, and when you came out it was the same evening. There was one more of you than when you'd gone in.`
+            `Its name is Sael, or that's the part of it that you can say. The rest is a sort of chord. It's sitting in your cabin with its knees up, being careful of the furniture. It doesn't speak. It holds a shell, and the shell speaks, and you can feel it in the deck.`
+            `"We are not your dead," says the shell. "That was the first thing they asked us. We are your neighbours." Its throat dims and brightens. "I have looked at your ship. It has a bell for the time, and a bell for the food, and a bell for the fog. You are a *loud* people. We've had three hundred years to get used to it."`
+            `The corners of its eyes have folded up. After a moment, you realise that you've been teased.`
+            choice
+                `"You're welcome aboard."`
+                    accept
+                `"I need to sit down for a bit."`
+                    defer
+    on accept
+        log "Taking Sael, of the Aruun, to the three captains at San Telmo. The Aruun have lived beside the people of Oria for three hundred years. They think that we're loud."
+    on visit
+        conversation
+            `Sael tells it to the three captains without any anger.`
+            `"A ship came. We'd never seen one. Talar went out to it with open hands, and sang to it, which is what we do. There were soldiers. I think that they were frightened. They made a noise." The light has gone right down in its throat. "It was the first loud sound in our world. When the sailors saw what they'd done, they broke their guns, and threw them in the sea, and asked if they might stay and be ashamed. We said yes. They were very good at it. After a hundred years or so, we asked them to stop."`
+            `It puts out one long finger, and points at the bell.`
+            `"But somebody took Talar's voice," says Sael. "You've been knocking at our door with it."`
+    on complete
+        log "The Saint Oria's marines killed an Aruun called Talar, who'd come to greet them. The sailors broke their guns and stayed. The bell we've been carrying isn't a bell. It's Talar's voice, and it was stolen."
+        log "People" "Sael" "Of the Aruun. Speaks through a shell. Has a sense of humour, and folds up its eyes."

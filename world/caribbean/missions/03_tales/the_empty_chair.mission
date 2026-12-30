@@ -1,0 +1,26 @@
+mission "The Empty Chair"
+    category "side"
+    description "Every year six friends from the same crew have dinner. This year there's one left. Take her to the table at Stormhaven."
+    source "Free Sailors' Haven"
+    destination "Stormhaven"
+    reward 280
+    to show
+        expression time >= 1000 and jobs >= 2
+    on offer
+        conversation
+            `"There were six of us, in the *Halcyon*," says Bridie Marsh. She's seventy, and in her best. "We said that we'd always have dinner. The third of the month, at Stormhaven, the corner table. We never missed. It was five, and then it was four." She does up her glove. "It'll only be me, this year. I thought that I'd better go. Somebody's got to order the *pudding*."`
+            choice
+                `"I'll get you there by the third."`
+                    accept
+                `"Must you?"`
+                    defer
+    on accept
+        log "Taking Bridie Marsh to Stormhaven, for a dinner. There used to be six of them."
+    on visit
+        conversation
+            `They've laid six places. They always do. Bridie sits down with her back to the wall and looks at five chairs.`
+            `You'd been going to leave her to it. You find that you've sat down. The bosun, who only came to carry her bag, has taken off his hat. The boy's in the doorway, looking at the bread.`
+            `"That was Mack's," says Bridie to the bosun. "He used to sing." She turns to you. "And that's Lil's. You'd better watch it, she always took other people's potatoes."`
+            `There are two more chairs. She looks at the boy for a bit. "You can be the Captain," she says. "*Sit up.*"`
+    on complete
+        log "There were four of us to dinner at the corner table in Stormhaven. I was Lil. We've promised to do it next year. I took the bosun's potatoes."

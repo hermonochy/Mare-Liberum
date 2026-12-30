@@ -1,0 +1,29 @@
+mission "The Assistant Harbourmaster"
+    category "side"
+    description "Toby Briggs wants to be a signalman. Take him from Port Royal to Don Rafael at Havana, and don't tell his father until he's ready to."
+    source "Port Royal"
+    destination "Havana"
+    reward 360
+    passengers 1
+    to show
+        expression flag("campaign_complete") and time >= 3000
+    on offer
+        conversation
+            `"I've written him a letter," says Toby Briggs. He's fifteen now, and his wrists have come out of his cuffs. "He'll be all right about it. He just wouldn't be all right about it to my *face*. He counts me, you know. When I go out, and when I come in again. He doesn't know that he's doing it."`
+            `He's got his copybook with him. It has every signal that the Black Fleet ever made in it, in a very neat hand.`
+            `"Don Rafael says that I can learn to do it for people who aren't murderers," says Toby.`
+            choice
+                `"He'll find out soon enough. Come on."`
+                    accept
+                `"Talk to him first."`
+                    defer
+    on accept
+        log "Taking Toby Briggs to Havana, to learn signalling from Don Rafael. His father doesn't know yet."
+    on visit
+        conversation
+            `There's somebody on the mole at Havana when you get in. He's come by the packet. He's been there since six o'clock. He's got a bag of lozenges, and his hat's on crooked.`
+            `"I went to wake you," says Josiah Briggs to his son, "and I counted." He's trying hard to be stern, and it isn't going well. "You left your *muffler*."`
+            `Toby looks at the muffler. He looks at his father, and he goes and puts his arms round him, in front of the whole of the Watch.`
+            `Don Rafael has turned his back, and he's examining a flagpole. "One boy," he says to it, after a while. "Received in good order. I shall want him home on alternate Sundays, Señor Briggs. With his *own* laundry."`
+    on complete
+        log "Toby Briggs is learning to be a signalman at Havana. His father brought him his muffler. He's to go home on alternate Sundays, and there'll be somebody there to count him."

@@ -1,0 +1,27 @@
+mission "Knight to the Third"
+    category "side"
+    description "Take a chessboard, a book of rules and some good news to Edwin Moss at Northwatch."
+    source "Havana"
+    destination "Northwatch"
+    reward 320
+    to offer
+        has "The Enemy Off Northwatch: done"
+    on offer
+        conversation
+            `"Take him these," says the code officer. "It's the least that we can do. And here. I shouldn't, but he's got a chance in this one, if he moves his bishop."`
+            choice
+                `"I'll tell him about the bishop."`
+                    accept
+                `"I'll be a day or two."`
+                    defer
+    on accept
+        log "Taking Edwin Moss a chessboard. If he moves his bishop, he's got a chance."
+    on visit
+        conversation
+            `Edwin sets it up by the lamp. He reads the rules, twice. He goes back through his own logbook and plays out all eleven games, and you watch his ears go red.`
+            `"I gave him my queen," he says. "I gave him my queen on *Christmas Eve*. He must have thought that it was a present."`
+            `At ten o'clock the light comes. *Three and five.* Edwin looks at the board. For the first time in a year he doesn't answer straight away. He thinks about it. He thinks for an hour and ten minutes.`
+            `Then he moves the bishop.`
+            `Out at sea there's a very long pause.`
+    on complete
+        log "Edwin Moss has moved his bishop. There was nothing from the light for twenty minutes. Then it flashed a lot of things that aren't in the rules."

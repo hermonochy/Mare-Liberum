@@ -1,0 +1,26 @@
+mission "A Map Seller's Debt"
+    category "side"
+    description "The Company's hydrographer at King's Sounding owes a map seller in Tortuga eleven shillings. Take it to him."
+    source "King's Sounding"
+    destination "Tortuga"
+    reward 300
+    to show
+        expression time >= 1400 and jobs >= 2
+    on offer
+        conversation
+            `"I've owed it for twenty-six years," says the old officer. "I bought a map from him, when I was a midshipman. It was a treasure map. I told him that I'd pay him when I'd found it." He counts out eleven shillings on the table. "Well, I never did. But it was that map that made me want to learn to draw proper ones. I've been to every sea there is. It's time that I settled up."`
+            choice
+                `"I'll see that he gets it."`
+                    accept
+                `"I expect he's forgotten."`
+                    defer
+    on accept
+        log "Taking eleven shillings to a map seller in Tortuga, for a treasure map bought twenty-six years ago."
+    on visit
+        conversation
+            `The map seller's very old, and he's nearly blind. He feels each of the shillings.`
+            `"A midshipman," he says. "With ears. I remember. I felt bad about that one. I'd only drawn it that morning." He thinks about it. "Did he say what he did with himself?"`
+            `You tell him. You tell him about all of the seas.`
+            `"And he still thinks that he *didn't* find it?" says the map seller. He gives you back a shilling. "Take him that. Tell him that he overpaid."`
+    on complete
+        log "The treasure map was a fake. It made a midshipman into a hydrographer. The map seller says that he overpaid by a shilling."

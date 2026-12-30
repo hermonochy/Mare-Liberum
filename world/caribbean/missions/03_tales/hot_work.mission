@@ -1,0 +1,31 @@
+mission "Hot Work"
+    category "side"
+    description "Two fire-raisers are burning the timber coast. Stop them, and report to Crown's Fall."
+    source "Redoubt"
+    destination "Crown's Fall"
+    reward 700
+    objective kills 2
+    enemy "Cinder" "Brig"
+    enemy "Tinder" "Cutter"
+    battlefield "the waters off Redoubt" 23676 10276
+    to show
+        expression time >= 2000 and jobs >= 3
+    on offer
+        conversation
+            `"They burn it, and then they sell it," says the timber agent. There's soot in the creases of his face. "They burn my yard, and they go and buy up the next one, for nothing, because he's frightened. It's the *Cinder*, and it's the *Tinder*. They think that they're funny. There was a watchman."`
+            choice
+                `"They'll find that I'm not."`
+                    accept
+                `"Get a fire bucket."`
+                    defer
+    on accept
+        log "Going after the Cinder and the Tinder, who've been burning timber yards. There was a watchman."
+    on victory
+        conversation
+            `The *Cinder*'s carrying forty barrels of her own pitch. It only takes the one shot. You feel the heat of it on your face from a quarter of a mile off.`
+    on visit
+        conversation
+            `At Crown's Fall there's a yard that they'd done last month, black from end to end. There's a green shoot coming up in the middle of it. A boy's put a little fence round it, out of burned bits.`
+            `"That's my dad's," he says. "He was the watchman. He always had an *apple*. He used to chuck the core over there."`
+    on complete
+        log "The Cinder and the Tinder won't be burning anything else. There's an apple tree coming up in the yard at Crown's Fall."

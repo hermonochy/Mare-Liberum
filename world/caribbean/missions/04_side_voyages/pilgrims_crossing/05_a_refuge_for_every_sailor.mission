@@ -1,0 +1,27 @@
+mission "A Refuge for Every Sailor"
+    category "side"
+    description "Take Sister Paz and her pilgrims home, with a stone from the chapel."
+    source "Mermaid's Rest"
+    destination "Saint Brigid"
+    reward 520
+    to offer
+        has "The Quiet Landing: done"
+    on offer
+        conversation
+            `In the morning Zeno hands the chisel to the bishop, and the bishop hands it to Sister Paz, and they both hold it. They cut seventy-three strokes.`
+            `There's a loose stone at the end of the old wall, with only five marks on it, worn nearly smooth. "That's from the first one, I think," says Zeno. "Somebody saw five, and thought that it was worth putting down." He gives it to Sister Paz. "You asked what it was for."`
+            choice
+                `"Let's get you all home."`
+                    accept
+                `"Stay another day. It's a good beach."`
+                    defer
+    on accept
+        log "Taking Sister Paz and her pilgrims home to Saint Brigid, with a stone that has five marks on it."
+    on visit
+        conversation
+            `She puts the stone on the altar step at Saint Brigid. Next Sunday there'll be a reading from the Bishop of Santa Isabela, by invitation. He has written to say that he'd like to bring his own chair.`
+            `"What shall I tell people?" says Sister Paz. "When they ask?"`
+            `She thinks about it, and turns the stone so that the marks catch the light. "I'll say that we go to see if they've come back," she says. "And that they have."`
+    on complete
+        log "The pilgrimage is going to be held every year, by everybody, in the dark. Sister Paz says that it's to see if they've come back."
+        log "People" "Zeno" "Caretaker of the turtle chapel, near Mermaid's Rest. Has only the one way of putting things."

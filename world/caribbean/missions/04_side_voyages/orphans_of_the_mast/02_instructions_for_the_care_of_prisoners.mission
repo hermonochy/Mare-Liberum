@@ -1,0 +1,27 @@
+mission "Instructions for the Care of Prisoners"
+    category "side"
+    description "Take the instructions, a cow and some small shoes to The Broken Mast."
+    source "Saint Brigid"
+    destination "The Broken Mast"
+    reward 440
+    to offer
+        has "Eleven Prisoners: done"
+    on offer
+        conversation
+            `"They'll need shoes," says Sister Paz. "I've had a collection. And that's Clover. She's very good-natured."`
+            `Clover looks at your ship. She's thinking of something else.`
+            choice
+                `Get the cow aboard.`
+                    accept
+                `Come back with a bigger ship.`
+                    defer
+    on accept
+        log "Taking eleven pairs of shoes and a cow to some pirates."
+    on visit
+        conversation
+            `The whole crew is sitting in rows. Gorse reads the instructions out loud. "*Every child must be washed on a Saturday,*" he reads. There's a moan from the children. "*All* over."`
+            `"What's sauce for the goose," says the smallest girl loudly. Her name's Bet. She's looking at the crew.`
+            `There's a thoughtful silence. You wouldn't have said there were that many colours of water. When it's over, several of the pirates turn out to be quite young. One's got freckles. His own brother doesn't recognise him.`
+    on complete
+        log "Everyone at The Broken Mast has had a bath. The cow's settled in. Two of the crew turned out to have freckles."
+        log "People" "Hob Gorse" "Pirate captain at The Broken Mast. Has a hook, an eyepatch and eleven children."

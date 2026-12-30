@@ -1,0 +1,49 @@
+mission "One Memorial"
+    category "side"
+    description "Take both Marchand brothers to Last Light, where the socks were posted, and then to Ashen Bay."
+    source "Puerto Escondido"
+    destination "Ashen Bay"
+    waypoint "Last Light" "Find out who has been knitting."
+    lead "Étienne Marchand has sent for his brother. Both of them are waiting for you at Puerto Escondido, at opposite ends of the quay."
+    reward 380
+    to offer
+        has "The Other Half: done"
+    on offer
+        conversation
+            `Luc has come. He is standing at one end of the quay, with his arms folded. Étienne is standing at the other end, with his arms folded. They have the same scowl. You walk back and forth between them for a quarter of an hour.`
+            `The carrier who brings the parcels says that they are always posted in the same place, at Last Light, by an old lady. "She never leaves her name," he says. "She does complain about the postage."`
+            choice
+                `"Gentlemen. Get on the boat."`
+                    accept
+                `"I need a day before I can face this."`
+                    defer
+    on accept
+        log "Taking both of the Marchand brothers to Last Light, where somebody posts socks. They won't talk to each other. They'll talk to me."
+    on depart
+        conversation
+            `"Tell him that he's in my light," says Luc.`
+            `"Tell him that the soup is cold," says Étienne.`
+            `"Tell him it's not my fault if he eats like a heron."`
+            `This goes on for two days. On the second night you come up on deck and find them sitting side by side on the hatch, with their backs to one another, not talking. They have only got one blanket. Each of them has hold of a corner of it.`
+    on waypoint_1
+        conversation
+            `The house is at the very end of the street. There is a line of washing in front of it: grey wool, with a red stripe.`
+            `The door is open. A tiny old woman is sitting inside it, knitting, at tremendous speed. She does not get up. She looks at the two huge men in her front garden, over the top of her spectacles, and goes on to the end of the row.`
+            `"Well," says Berthe Marchand. "*Which one of you burned down my kitchen?*"`
+            `Neither of them can speak. They have both taken off their hats.`
+            `"We both did, Maman," says Étienne, very low.`
+            `"I started at the back," says Luc.`
+            `"I know that. I was going out of the *side*," says their mother. "I'd come home for the good scissors. I thought, very well. If the two of them can't be in one town without setting fire to it, then I'll wait until they come and say sorry, *together*. I thought that it'd be a week." She snaps off the wool. Her chin has started to tremble. "*Eight years!* You're as stubborn as your father. Come in. Wipe your feet."`
+    on visit
+        conversation
+            `She stands on the black ground at Ashen Bay, with one of them on each arm, and reads both sides of the wall.`
+            `"That's nonsense," says Berthe. "Take it down."`
+            `The brothers get a crowbar behind the English one, and then behind the French one. They lay them down flat, side by side, face to the ground. It turns out that together they make a very good hearthstone.`
+    on complete
+        conversation
+            `The new one is only wood. Luc cut it and Étienne did the letters. There was a certain amount of shouting about the spacing. TO ASHEN BAY, it says. BURNED ON 4 OCTOBER 1707 BY ITS OWN SONS, WHO WERE LIED TO.`
+            `"It wants a comma," says Berthe, after a while. She is looking at the kitchen fire through the open door. It's behaving itself for once.`
+            set hearth_ashen_bay true
+            modify_entity port "Ashen Bay" description "One black wall, one new house, and a wooden sign in two men's lettering. Berthe Marchand lives here with both her sons. They are building her a kitchen. She won't let either of them light the stove."
+        log "Berthe Marchand is alive. She was getting her good scissors out of the house when her sons set fire to both ends of it. She'd been waiting for eight years at Last Light for them to come and apologise together, and had sent them socks in the meantime. They've all gone home."
+        log "Both the orders that burned Ashen Bay were written by the same hand. I have kept copies."

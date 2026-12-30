@@ -1,0 +1,28 @@
+mission "The Cistern Charter"
+    category "side"
+    description "Take the pump to Puerto Cielo and see Doña Elena's wall come down."
+    source "Port Royal"
+    destination "Puerto Cielo"
+    reward 520
+    to offer
+        has "The Water Measure: done"
+    on offer
+        conversation
+            `It's a good pump. You can see your face in it.`
+            choice
+                `Load it.`
+                    accept
+                `Wait for the tide.`
+                    defer
+    on accept
+        log "Taking the pump to Puerto Cielo."
+    on visit
+        conversation
+            `It isn't so much a door as a gap. Once they'd started on that wall, people didn't want to stop.`
+            `There are eight brass taps round the foot of the fountain, and there's a queue at each of them, and children in the basin. The upper street and the lower street are washing their sheets side by side.`
+            `Doña Elena's in a chair under the lemon trees. She's been in there on her own for thirty years, and now she can't hear herself speak. Ortiz has brought her a drink of water. He carried it eleven steps.`
+            `"He'd be furious," she says happily. "He never could stand *noise*."`
+    on complete
+        log "Doña Elena's garden is open to everyone at Puerto Cielo. The upper town has its water. Rafael Ortiz has retired from the steps, and he misses number two hundred and six."
+        log "People" "Doña Elena" "Of Puerto Cielo. Has the greenest garden in the islands, and has knocked down the wall."
+        log "People" "Rafael Ortiz" "Was the water-carrier at Puerto Cielo. Four hundred and eleven steps."

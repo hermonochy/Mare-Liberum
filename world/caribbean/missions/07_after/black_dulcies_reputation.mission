@@ -1,0 +1,32 @@
+mission "Black Dulcie's Reputation"
+    category "side"
+    description "People have started to say that Black Dulcie Rourke is kind. She wants something done about it. Take her wanted poster to Nell Pike's agent at Port Royal, to be made worse."
+    source "Last Lantern"
+    destination "Port Royal"
+    reward 320
+    to show
+        expression mission("Twenty Casks of Hair Oil") == "done" and since_mission("Twenty Casks of Hair Oil") >= 500
+    on offer
+        conversation
+            `"A woman *smiled* at me," says Dulcie Rourke. She's sitting at Wenna's table at Last Lantern, with her boots on it. "On the quay. She'd got a baby. She held it *up*." She spits, and then sees Wenna looking, and wipes it with her foot. "It's got to stop. I've got a business to think of. Look at this poster. *Forty gold.* Is that what I'm worth? I want another one done. I've written down some crimes."`
+            choice
+                `"I'll see that they're put in."`
+                    accept
+                `"Are any of these true?"`
+                    `"I *thought* about them all," says Dulcie.`
+                    choice
+                        `"I'll see that they're put in."`
+                            accept
+                        `"I think it suits you."`
+                            defer
+                `"I think it suits you."`
+                    defer
+    on accept
+        log "Getting Black Dulcie Rourke's wanted poster made worse, at Port Royal. She's written down some extra crimes."
+    on visit
+        conversation
+            `The bill-sticker reads the list with his eyebrows going up. "*Poisoned a well,*" he says. "*Stole a bishop.* Whose bishop?"`
+            `"She was vague about that," you tell him.`
+            `He puts the reward up to two hundred. He's got a sister who sails past Last Lantern every week. "It was a dirty night, last month," he says, choosing his type. "She'd have been on those rocks, but for the light." He sets *MONSTER*, and then he reaches up for the bigger letters. "You tell that lady that I've made it as bad as I know how."`
+    on complete
+        log "There's a new poster out for Black Dulcie Rourke. It says that she's a monster, and she's worth two hundred gold. The printer did it as a kindness."

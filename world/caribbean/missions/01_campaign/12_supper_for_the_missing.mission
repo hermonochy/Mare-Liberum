@@ -1,0 +1,60 @@
+mission "Supper for the Missing"
+    category "main"
+    description "Go to Hollow Harbour, where two hundred people vanished from their supper tables, and look for traces of Isabel Crowe."
+    source "Free Sailors' Haven"
+    destination "Hollow Harbour"
+    reward 120
+    illustration "dead_harbour"
+    to offer
+        has "A Show of Hands: done"
+    on offer
+        conversation
+            `Your crew have heard where Isabel Crowe was last seen, because the captain who touched wood has told them, with gestures. By the time you come aboard they have elected the cook to speak for them.`
+            `"It's not that we're afraid," says the cook.`
+            choice
+                `"Of course not."`
+                    goto afraid
+                `"I am, a bit."`
+                    goto honest
+                `"Then we'll go another day."`
+                    defer
+            label afraid
+                `"It's that we'd like to be there at noon," says the cook, "and not be there at sunset."`
+                goto end
+            label honest
+                `This goes down very well. "We thought noon, sir," says the cook, relieved. "In and out by daylight. And nobody eats anything."`
+                goto end
+            label end
+                `That seems reasonable.`
+                accept
+    on accept
+        log "Sailing to Hollow Harbour, where Isabel Crowe was last seen. The crew would like it recorded that they are not afraid, and that we are arriving at noon."
+    on visit
+        conversation
+            `You arrive at noon. It does not help.`
+            `The fishing boats are still at their moorings, green to the gunwales. You walk up a street with grass in it. The first door you try is not locked.`
+            `The table is laid for five. There are bowls, spoons, a jug, and in each bowl a hard black crust that was once stew. A candle has burned down to nothing in its dish. A knife is lying across a loaf that has turned to something like slate. You stand and look at it for quite some time, because something is wrong with it, and you cannot think what.`
+            choice
+                `Look at the chairs.`
+                    goto chairs
+                `Look at the hearth.`
+                    goto hearth
+                `Go and look at the next house.`
+                    goto next
+            label chairs
+                `They are pushed in.`
+                `All five of them, neatly, up against the table's edge. You try to imagine the terror that could sweep two hundred people out of their homes in the middle of a mouthful, and then you try to imagine one of them stopping to push in his chair.`
+                goto next
+            label hearth
+                `It is swept. There is seven years of dust on the mantelpiece, and none in the grate. You put your hand flat on the stones at the back. You take it away again quickly. They are not warm, not exactly. But they are not as cold as the room.`
+                goto next
+            label next
+                `The next house is the same, and the next. In every one the table is laid and the chairs are pushed in. In the fifth, somebody has left a child's doll sitting up at the table, facing the door. It gives your bosun such a turn that he apologises to it.`
+                `"Captain," he says, when he has recovered. "There's no shoes. I've looked in every house. They left the plates and the pots and the good candlesticks. But there isn't a shoe in the place. Nor a blanket. Nor one Bible."`
+                `This was not a disappearance. Somebody has set a stage.`
+    on complete
+        conversation
+            `In the last house before the church there has been a fire in the grate, and not seven years ago either. The ash is still soft. Scratched in the chimney-stone beside it are seven short lines, side by side, like a prisoner counting. The seventh is fresh and white.`
+            `Somebody comes here once a year, lights a fire, and goes away again.`
+            `Under the lines, in pencil, in a very precise hand that you would know anywhere by now, are the words: "The bell has no tongue. I.C."`
+        log "Hollow Harbour is not haunted. The supper tables are laid, but the chairs are pushed in, and there isn't a shoe or a blanket left in the town. The people packed and left, and somebody arranged it to look as if they had vanished. Somebody still comes back once a year to light a single fire. Isabel Crowe left a note: The bell has no tongue."

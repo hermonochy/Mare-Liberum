@@ -1,0 +1,27 @@
+mission "Nine Tenths of a Whale"
+    category "side"
+    description "Take a whale's skeleton from Cormorant Quay to be put on show at Belle Rive. There's one bone missing."
+    source "Cormorant Quay"
+    destination "Belle Rive"
+    reward 310
+    to show
+        expression time >= 1100 and jobs >= 2
+    on offer
+        conversation
+            `"It's nearly all there," says the collector. It's laid out down the entire length of the quay. "There's a hundred and sixty of them. There's one gone, out of the left flipper. It's about so big." He holds his fingers apart. "I shan't be able to sleep. Would you keep an eye out?"`
+            choice
+                `"For a bone. Certainly."`
+                    accept
+                `"It won't fit."`
+                    defer
+    on accept
+        log "Taking a whale to Belle Rive, in a hundred and sixty pieces. There's one missing."
+    on visit
+        conversation
+            `They put it up in the old market hall. It fills it. The children walk underneath, looking up, with their mouths open. It's as though you could see the shape that the quiet would have, if it had one.`
+            `The collector isn't looking at it. He's looking at the gap in the flipper.`
+            `A very old dog has wandered in off the street. She looks at the whale. She goes away. After about ten minutes, she comes back again. She's got something in her mouth, and she puts it down, right underneath the flipper, and sits, and looks up at him.`
+            `"It's been *chewed*," says the collector.`
+            `Then he sits down on the floor next to her. "You knew where it went, though," he says. "Didn't you?"`
+    on complete
+        log "The whale at Belle Rive's complete. One of the bones has got tooth marks on it. It says on the label that it's on loan."

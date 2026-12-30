@@ -1,0 +1,24 @@
+mission "The Empty House Register"
+    category "side"
+    description "The families need roofs. Fetch the register of empty houses from the land office at Nueva Esperanza."
+    source "Port Azure"
+    destination "Nueva Esperanza"
+    reward 340
+    to offer
+        has "Names Beneath the Sailcloth: done"
+    on offer
+        conversation
+            `"Blankets I can do," says the clerk. "Houses, no. Stormhaven tells me that there isn't an empty house in the place." He leans over the desk. "The register's kept at Nueva Esperanza, though. Nobody ever asks to see it. I have often wondered why nobody asks to see it."`
+            choice
+                `"I'll ask to see it."`
+                    accept
+                `"It's no business of mine."`
+                    defer
+    on accept
+        log "Going to Nueva Esperanza for the register of empty houses at Stormhaven. I'm told there aren't any."
+    on visit
+        conversation
+            `There are thirty-four empty houses at Stormhaven. They're in a row, along the hill, dry and shuttered. They have been empty for six years, waiting for the price to go up.`
+            `They all belong to the same man. He is the chairman of the Stormhaven relief council.`
+    on complete
+        log "There are thirty-four empty houses at Stormhaven. They all belong to the chairman of the relief council, who says that there aren't any."

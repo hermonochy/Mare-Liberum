@@ -1,0 +1,30 @@
+mission "The Wrong Berth"
+    category "side"
+    description "A gentleman has got into the wrong ship, and won't admit it. Take him to Port Azure."
+    source "Port Royal"
+    destination "Port Azure"
+    reward 280
+    passengers 1
+    to show
+        expression time >= 1000 and jobs >= 2
+    on offer
+        conversation
+            `There's a gentleman asleep in your cabin. He's got his boots off. He wakes up and asks what time you expect to reach Bristol.`
+            `"This ship isn't going to Bristol, sir," you say.`
+            `He looks round. He sees that it isn't his cabin, and it isn't his ship. You see him see it. "Of course not," he says stiffly. "I never said that it was. I'm going wherever *you're* going."`
+            `"Port Azure," you say.`
+            `"Just as I thought," says the gentleman, and he lies down again.`
+            choice
+                `Let him sleep.`
+                    accept
+                `Put him ashore with his boots.`
+                    defer
+    on accept
+        log "Taking a gentleman to Port Azure. He thought that this was the ship for Bristol, and would rather go to Port Azure than say so."
+    on visit
+        conversation
+            `He comes up on deck at Port Azure and looks at it: the blue water, the market, the trees with parrots in them. He'd been on his way home, it comes out, to an uncle's counting house, and a high stool, in the rain.`
+            `"It's precisely as I'd planned," he says. He's holding his hat. "I dare say that there's a hotel." He goes down the gangway like somebody walking in his sleep. At the bottom, a parrot sits on him.`
+            `You see him again, months later. He's as brown as a nut, and runs a boatyard. He tells everyone that he'd had it in mind for years.`
+    on complete
+        log "The gentleman for Bristol has settled in Port Azure. He says that he always meant to."

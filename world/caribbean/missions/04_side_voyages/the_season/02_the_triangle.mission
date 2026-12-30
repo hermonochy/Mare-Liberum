@@ -1,0 +1,31 @@
+mission "The Triangle"
+    category "side"
+    description "Lord Tansy wants a second race: from Bellweather Cay, round the mark at Tortuga, and home to Port Royal, in twenty-six days."
+    source "Bellweather Cay"
+    destination "Port Royal"
+    reward 520
+    waypoint "Tortuga" "Round the harbour mark"
+    deadline_days 26
+    objective route
+    to offer
+        has "A Gentleman's Wager: done"
+    on offer
+        conversation
+            `He's lying off the cay when you come down in the morning. "I've had her bottom scraped!" he calls. "I've thrown the *piano* overboard! It's round Tortuga, and home to Port Royal. I've told simply everyone."`
+            choice
+                `"Ready when you are, my lord."`
+                    accept
+                `"Pianos float, you know."`
+                    defer
+    on accept
+        log "Racing Lord Tansy to Port Royal by way of Tortuga. We've twenty-six days. He's thrown his piano overboard."
+    on waypoint_1
+        conversation
+            `You round the mark, with half of Tortuga hanging off the mole. Mara Bell's running the book. "You're at evens," she shouts. "*Don't* look behind you."`
+            `You look behind you. He's right there. He's waving.`
+    on visit
+        conversation
+            `It's by a bowsprit. Nobody can agree on whose it was. There's nearly a fight about it.`
+            `Lord Tansy has climbed out along his, to see better. He's soaking wet, and he looks as if somebody'd given him the moon. "I say!" he shouts across. "I've never been so *worried* in my life!"`
+    on complete
+        log "We raced Lord Tansy round Tortuga to Port Royal, and it was too close to call. He said that he'd never been so worried, and he meant it as a compliment."

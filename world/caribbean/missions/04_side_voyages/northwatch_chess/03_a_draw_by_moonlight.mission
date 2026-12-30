@@ -1,0 +1,27 @@
+mission "A Draw by Moonlight"
+    category "side"
+    description "Edwin wants to know who he has been playing. The light comes from the direction of Rookery Cove."
+    source "Northwatch"
+    destination "Rookery Cove"
+    reward 420
+    to offer
+        has "Knight to the Third: done"
+        expression since_mission("Knight to the Third") >= 600
+    on offer
+        conversation
+            `"I've drawn one," says Edwin. "I've *drawn* one!" He's shaved. He's got a clean shirt on. "I sent him *good game*, and he sent it back. But he's not moved for a week. There's been no light at all." He's trying to be offhand. "I just thought that you might be going past Rookery Cove. I know it's pirates. But he always lets me take back a move if I've done something silly."`
+            choice
+                `"I'll see if he's all right."`
+                    accept
+                `"Perhaps he's sulking."`
+                    defer
+    on accept
+        log "Going to Rookery Cove to look for Edwin's opponent. The light has stopped."
+    on visit
+        conversation
+            `There's a lantern on the point at Rookery Cove, and a chessboard under a bit of canvas. There's also a very old pirate with a broken hip.`
+            `"Fell off me rock," he says. He's called Blind Anselm, though he isn't. "I've been lying here for a week, thinking about his rook. Is he worried?" You tell him that he'd shaved. "Is he a young feller? I'd thought that he was some old admiral. He plays like somebody with nothing to lose." He moves a piece on the board next to him, and winces. "I was in the Company's gaol for nine years. I had it on the wall, scratched. There was a man in the next cell who'd knock. I never saw his face, either."`
+            `"Would you like to?" you say.`
+    on complete
+        log "Edwin's enemy is an old pirate called Blind Anselm, who learned to play in gaol, by knocking on the wall. He's broken his hip."
+        log "People" "Edwin Moss" "Night signalman at Northwatch. Plays chess like somebody with nothing to lose."

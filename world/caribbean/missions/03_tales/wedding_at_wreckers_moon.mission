@@ -1,0 +1,46 @@
+mission "Powder and Roses"
+    category "side"
+    description "Two rival families of wreckers are marrying off their children. Bring the wedding cake from Port Azure to Wreckers' Moon, and make sure that nothing is hidden in it."
+    source "Port Azure"
+    destination "Wreckers' Moon"
+    reward 340
+    to show
+        expression (jobs >= 2 and visited("Wreckers' Moon"))
+    on offer
+        conversation
+            `The baker at Port Azure is wringing his hands. The cake is five feet tall and has a little sugar ship on the top.`
+            `"It's for the Quills and the Dorritts," he says. "At Wreckers' Moon. They've been killing one another for sixty years. And now young Annie Quill's going to marry Jem Dorritt, and it's going to be *peace*. And this morning I had Annie's uncle in here. He gave me ten gold to put a bomb in it."`
+            `"What did you do?"`
+            `"I took it! He'd got a *hook!* And then in the afternoon Jem's grandmother came by. She'd brought her own bomb."`
+            choice
+                `"So there are two bombs in this cake?"`
+                    goto two
+                `"I've suddenly remembered an appointment."`
+                    defer
+            label two
+                `"No!" says the baker, very hurt. "I'm an *artist*. I gave them marzipan. They're both in there. They look just like the real thing, I even did the fuses in liquorice. But somebody's going to have to *be* there, Captain. When they light them."`
+                choice
+                    `"I wouldn't miss this for anything."`
+                        accept
+                    `"I've suddenly remembered an appointment."`
+                        defer
+    on accept
+        log "Delivering a wedding cake to Wreckers' Moon, for two families that have been feuding for sixty years. There are two bombs in it, one from each side. They're made of marzipan. Only the baker and I know."
+    on visit
+        conversation
+            `It is a beautiful wedding. Everyone has been asked to leave their weapons at the door, and the pile is higher than the door.`
+            `Annie Quill and Jem Dorritt cut the cake. In the front row on the left, an uncle with a hook is smiling. In the front row on the right, a tiny grandmother in lace is smiling. They both look at the clock. They both begin, at just the same moment, to edge towards the exit. They meet in the doorway.`
+            `You watch them see each other's faces. You watch them each work it out.`
+            `"You *never*," breathes the uncle.`
+            `"*You* never," says the grandmother.`
+            choice
+                `"Cake?" (Hand each of them a slice with a fuse in it.)`
+                    goto cake
+            label cake
+                `They look down at their plates. There's liquorice, and marzipan, and a perfect little rivet done in silver icing. All round them, people who ought to have been blown to pieces are dancing.`
+                `The old lady takes a bite. She chews for a while. "That's a proper bit of work, that is," she says grudgingly.`
+                `"Better fuse than mine," says the uncle.`
+    on complete
+        conversation
+            `They are the last ones there at the end of the night, the two of them, in a corner, with a bottle, talking about saltpetre.`
+        log "Both sides tried to blow up the wedding. Both of them got marzipan. They've bonded over it."

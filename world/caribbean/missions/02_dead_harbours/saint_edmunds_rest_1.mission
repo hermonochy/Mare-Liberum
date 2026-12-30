@@ -1,0 +1,46 @@
+mission "A Silent Congregation"
+    category "side"
+    description "Take the burial register of Saint Edmund's Rest to Eleanor Whitmore, the doctor's daughter, at Pelican's Rest."
+    source "Saint Edmund's Rest"
+    destination "Pelican's Rest"
+    reward 70
+    illustration "chapel"
+    to offer
+        expression (docked)
+    on offer
+        conversation
+            `There are fresh flowers on the church step at Saint Edmund's Rest.`
+            `That's all that is fresh. The fever took this town in 1701. The doors have swollen up in their frames, and in the churchyard you have to part the grass with your hands to read the dates. They're nearly all the same year.`
+            `Inside, underneath the lectern, is the burial register. It starts out neat, with a little space left between the names. Later on there isn't any space. Against *Thomas Whitmore, aged nine*, somebody has drawn a small sailing boat. The sails are much too big for it.`
+            choice
+                `Turn to the last page.`
+                    goto last
+            label last
+                `The last page isn't a burial. "Eleanor," it says, "forgive me for staying. There are six in the schoolhouse who can't be moved. I'll come after you as soon as I can. Your loving father, Jn. Whitmore." He never sent it. It has been lying here for fourteen years.`
+                `Everybody in these parts knows an Eleanor Whitmore. She's the apothecary at Pelican's Rest. She's said to be extremely good, and quite alarming.`
+                choice
+                    `Take the register to her.`
+                        accept
+                    `Put it back under the lectern.`
+                        defer
+    on accept
+        log "Found an unsent letter in the burial register at Saint Edmund's Rest, from the doctor to his daughter Eleanor. She's the apothecary at Pelican's Rest now. Also, somebody has been leaving fresh flowers at the church."
+    on visit
+        conversation
+            `Eleanor Whitmore is thirty-four, and she looks at you as though she's deciding what's wrong with you. You give her the book. She recognises it before it has left your hands.`
+            `"I was twenty," she says. "He put me on the boat. He said, 'Go on, I'll follow tomorrow.' I waited on that quay for nine days." She doesn't open it. "He preferred them. He always did. There was always somebody sicker than we were."`
+            choice
+                `"There's a letter to you on the last page."`
+                    goto letter
+                `"I think that you should read it."`
+                    goto letter
+            label letter
+                `She reads the letter with no expression at all. "'As soon as I can,'" says Eleanor. "Yes. That's just how he talked." She's about to shut the book, when her eye is caught by something on the page before. She's a careful person, and she reads lists for a living. She goes back up it, slowly, with one finger.`
+                `"This is the sick list," she says. "It's not the dead. It's who he was treating. Mary Rudd. Daniel Rudd. Old Mr Pask." Her finger has stopped. "J. Whitmore," she reads. "Third of June."`
+    on complete
+        conversation
+            `It is very quiet in the shop.`
+            `"He put me on the boat on the *fifth*," says Eleanor.`
+            `She takes off her spectacles. "He had it already. He knew. He stood there on that quay, and he told me that he'd be along tomorrow, and he let me be *angry* with him. So that I'd go." She has to try twice before she can say the next thing. "I've been angry for fourteen years. I expect that he thought it would keep me warm."`
+        log "Dr Whitmore had already caught the fever when he sent his daughter away. He put his own name on the sick list two days before he told her that he'd follow tomorrow. He let her go away hating him, so that she would go."
+        log "People" "Eleanor Whitmore" "Apothecary at Pelican's Rest. Has spent fourteen years being angry with a man who was trying to save her life."

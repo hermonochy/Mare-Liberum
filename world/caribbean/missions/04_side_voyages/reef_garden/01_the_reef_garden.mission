@@ -1,0 +1,31 @@
+mission "The Reef Garden"
+    category "side"
+    description "Fishermen and pilots at Mermaid's Rest are arguing about a reef that keeps growing. Take their charts to Bellweather Cay to be compared."
+    source "Mermaid's Rest"
+    destination "Bellweather Cay"
+    reward 330
+    to show
+        expression time >= 1000 and jobs >= 2
+    on offer
+        conversation
+            `"The pilots say that there's a reef in their channel," says Marisol Vega. "The fishermen say that it has always been there. The pilots say *no*, it hasn't. I speak for the fishermen, so I shouldn't tell you this, but the pilots are right." She gives you two charts, one twenty years older than the other. "Reefs don't walk, captain. Keeper Orlan might know."`
+            choice
+                `"I'll ask the keeper."`
+                    accept
+                `"Is it a problem?"`
+                    `"It's the best fishing we've ever had," says Marisol. "That's the problem."`
+                    choice
+                        `"I'll ask the keeper."`
+                            accept
+                        `"I steer round reefs. I don't collect them."`
+                            defer
+                `"I steer round reefs. I don't collect them."`
+                    defer
+    on accept
+        log "Taking two charts from Mermaid's Rest to Keeper Orlan. There's a reef in the channel that wasn't there twenty years ago."
+    on visit
+        conversation
+            `Orlan lays the one chart over the other and holds them up to the window. The new reef makes a shape. It curves round on itself, and then it curves round again, evenly, like a snail.`
+            `"Nature is very fond of a spiral," he says. "But she isn't usually so careful with the *spacing*."`
+    on complete
+        log "The new reef at Mermaid's Rest is a spiral, evenly spaced. Keeper Orlan doesn't think it's natural."

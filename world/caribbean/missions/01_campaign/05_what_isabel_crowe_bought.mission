@@ -1,0 +1,56 @@
+mission "What Isabel Crowe Bought"
+    category "main"
+    description "Take a list of Isabel Crowe's strange purchases to Hobb the shipwright in Port Royal, and have the Gull searched properly."
+    source "Tortuga"
+    destination "Port Royal"
+    reward 80
+    to offer
+        has "A Fair Price for a Bad Ship: done"
+    on offer
+        conversation
+            `Isabel Crowe's page in Mara's ledger goes back seven years. You read down it once quickly, and then again slowly.`
+            `Seed corn, two hundredweight. Lamp oil. Quinine bark. Slates and chalk, two dozen. Fish hooks, five gross. Children's shoes, assorted, nineteen pairs.`
+            choice
+                `"Did she have children?"`
+                    goto children
+                `"Was she supplying a village?"`
+                    goto village
+                `"What's the last entry?"`
+                    goto last
+            label children
+                `"She had a cat, for a while. It left."`
+                goto last
+            label village
+                `"Which?" says Mara. "I know every village that hasn't got a chandler, and I know who sells to them, and it isn't Isabel Crowe. Wherever that lot went, it isn't on any chart I carry." She sounds annoyed about it. It has clearly been bothering her for seven years.`
+                goto last
+            label last
+                `The last entry is from October, a month before she vanished, and it is not like the others. Forty pounds of beeswax. Sheet lead, one roll. Copper tacks.`
+                `"Now that," says Mara, "I do know. You wrap a thing in waxed cloth, and you solder it into lead, and you tack it where there's water. It's how you hide something you want to stay dry." She closes the ledger. "Outside the hull. Not in. Your friends with the crowbar were on the wrong side of the planks."`
+                branch searched
+                    has "caught_ward_searching"
+                goto hobb
+                label searched
+                    `You think of Ward in the hold at two in the morning with his ear against the planking. You mention it. Mara puts the ledger back on its shelf very carefully, spine out. "Did he," she says. "Well. He worries about rot."`
+                label hobb
+                `"Hobb at Port Royal can careen her. He'll complain. Let him."`
+                choice
+                    `"Back to Port Royal, then."`
+                        accept
+                    `"I'll need a little time first."`
+                        defer
+    on accept
+        log "For seven years Isabel Crowe bought stores fit for a whole village, down to nineteen pairs of children's shoes, and Mara Bell never found out where they went. The last thing she bought was wax, sheet lead and copper tacks: the makings of a watertight case, fixed to the outside of a hull. Taking the Gull to Hobb in Port Royal to be hauled over."
+    on visit
+        conversation
+            `Hobb has the Gull hove down on the hard with her belly in the sun by noon. He walks along her with a lantern and a mallet, tapping, and keeping up a steady commentary on everyone who has ever touched her.`
+            `"Look at that scarph. My mother could cut a better scarph, and she's dead. Company yard, that is. They cut 'em short to save the timber." Tap. "This is nice, though. This is Crowe's own work. Look at that, that's beautiful." Tap. "And what in the name of God is this?"`
+            `It is right down by the keel, painted over, and so well faired in that you could have scraped the hull every spring and missed it. Hobb works a chisel under one edge. Forty copper tacks come out, one at a time. Behind them is a flat case of grey lead, about the size of a tea tray.`
+            `He cuts the seam. Inside is waxed cloth, and inside the cloth is a sheet of paper as crisp as the day it was folded.`
+    on complete
+        conversation
+            `It is a printed chart of the whole Caribbean, finely engraved. There is nothing secret about it that you can see. Eleven harbours have been marked with a small neat circle, and beside each circle is a year.`
+            `You know the names. Everybody does. Blackwater Haven. Hollow Harbour. Mercy's End. They are the dead harbours, the ones sailors touch wood about, and the years are the years they died.`
+            `"Well, that's cheerful," says Hobb. "Somebody's gone and made a map of graveyards."`
+            `You turn it over. On the back, in pencil, in a very precise hand, are two lines. "Nell Pike, Tortuga. Show her the paper, not the ink."`
+        log "Hobb found a lead case nailed under the Gull's keel. In it was a printed chart marking eleven abandoned harbours, each with the year it was abandoned. On the back Isabel Crowe had written: Nell Pike, Tortuga. Show her the paper, not the ink."
+        log "People" "Hobb" "Shipwright at Port Royal. Holds that no other shipwright now living can cut a scarph. Found Isabel Crowe's chart under the Gull's keel."

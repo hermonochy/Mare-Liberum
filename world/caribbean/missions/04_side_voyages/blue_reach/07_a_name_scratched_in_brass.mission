@@ -1,0 +1,25 @@
+mission "A Name Scratched in Brass"
+    category "side"
+    description "Quint's rum comes ashore at Nueva Esperanza. Find out how he gets it."
+    source "Crown's Fall"
+    destination "Nueva Esperanza"
+    reward 580
+    to offer
+        has "The Last Pilot of the Old Crown: done"
+    on offer
+        conversation
+            `Tomás has written an answer. It took him all night, and it's three words long. *I am here.* He threw it off the end of his garden, and he stood there until you couldn't see it any more.`
+            `"There's one of the letters that isn't like the rest," he says. "It's from last week." It's written in charcoal, on a barrel stave. *Tell them to stop sending men,* it says.`
+            choice
+                `"I'll find out what men."`
+                    accept
+                `"I need to think about this."`
+                    defer
+    on accept
+        log "One of the letters says: tell them to stop sending men. Going to Nueva Esperanza, where Quint lands his rum."
+    on visit
+        conversation
+            `Quint's wharf at Nueva Esperanza has high walls. There's a woman outside the gate with a child on her hip.`
+            `"My husband went with them," she says. "It was a month's work, at double pay. He was back on the day they'd said he would be." She looks at the child, who's looking at you. "He's grey. He's lost two teeth. He says that it was a *year*. He won't sleep in the dark." She shows you what he'd brought back, a brass button that he'd worn on a string. There's a tally scratched on it, very small, of days. There are more than three hundred.`
+    on complete
+        log "Quint sends men through the door to make his rum. They sign on for a month, and it takes a year out of their lives. He pays them for a month."

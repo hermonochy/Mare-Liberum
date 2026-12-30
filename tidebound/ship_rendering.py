@@ -1,9 +1,12 @@
 import math
+from typing import NamedTuple
 
 import pygame
 
-from .config import DEFAULT_SHIP_CLASS, SHIP_CLASSES, SHIP_LIVERIES, FACTION_VISUALS, FACTION_SETTINGS
-from .sail_rendering import draw_ship_sails
+from .config import DEFAULT_SHIP_CLASS, FACTION_SETTINGS, FACTION_VISUALS, SHIP_CLASSES, SHIP_LIVERIES
+from .graphics.canvas import Canvas, blend, bow_curve, shade, smooth_loop
+from .graphics.emblems import draw_emblem
+from .sail_rendering import SailPlan
 from .ship_armament import cannon_loadout_sequence
 from .ship_fittings import (
     CANNON_MOUNTS,
@@ -16,133 +19,39 @@ from .ship_fittings import (
     ship_customisation_effects,
 )
 
+SHIP_MARGIN = 30
+DECK = (156, 116, 74)
+IRON = {
+    "Standard Culverins": (44, 40, 36),
+    "Long Nines": (84, 88, 92),
+    "Demi-cannons": (32, 30, 30),
+    "Carronades": (98, 74, 50),
+    "Swivel Guns": (178, 148, 90),
+}
+HULL_PROFILE_SCALES = {
+    "fine": (0.94, 0.94, 0.91, 0.94, 0.92),
+    "armoured": (1.04, 1.06, 1.08, 1.06, 1.04),
+    "broad": (1.08, 1.12, 1.15, 1.12, 1.08),
+    "shallow": (0.91, 0.93, 0.94, 0.93, 0.91),
+}
+CASTLE_RIGS = {"galleon", "carrack", "indiaman"}
 
-def _points(points):
-    return tuple((int(x), int(y)) for x, y in points)
+
+def _valid_colour(colour):
+    return isinstance(colour, (list, tuple)) and len(colour) == 3 and all(isinstance(value, (int, float)) for value in colour)
 
 
-def _polygon(surface, color, points, width=0):
-    pygame.draw.polygon(surface, color, _points(points), width)
-
-
-def _line(surface, color, start, end, width=1):
-    pygame.draw.line(surface, color, (int(start[0]), int(start[1])), (int(end[0]), int(end[1])), max(1, int(width)))
-
-
-def _blend(first, second, amount):
-    amount = max(0.0, min(1.0, amount))
-    return tuple(int(a + (b - a) * amount) for a, b in zip(first, second))
-
-
-def _faction_visual_palette(kind, key, fallback):
+def _faction_palette(kind, key, fallback):
     palettes = FACTION_VISUALS.get(kind, {})
     if not isinstance(palettes, dict):
         return fallback
-    candidates = [palettes.get(key), palettes.get("default"), *palettes.values()]
-    for palette in candidates:
+    for palette in (palettes.get(key), palettes.get("default")):
         if not isinstance(palette, (list, tuple)) or len(palette) != 3:
             continue
-        if kind == "FLAG_PALETTES":
-            first, second, mark = palette
-            if not isinstance(mark, str):
-                continue
-            colours = (first, second)
-        else:
-            colours = palette
-        valid = True
-        normalised = []
-        for colour in colours:
-            if not isinstance(colour, (list, tuple)) or len(colour) != 3:
-                valid = False
-                break
-            try:
-                rgb = tuple(max(0, min(255, int(component))) for component in colour)
-            except (TypeError, ValueError, OverflowError):
-                valid = False
-                break
-            normalised.append(rgb)
-        if valid:
-            return (*normalised, mark) if kind == "FLAG_PALETTES" else tuple(normalised)
+        colours, mark = (palette[:2], palette[2]) if kind == "FLAG_PALETTES" else (palette, None)
+        if all(map(_valid_colour, colours)) and (mark is None or isinstance(mark, str)):
+            return (*map(tuple, colours), mark) if mark else tuple(map(tuple, colours))
     return fallback
-
-
-def _hull_profile(base, profile):
-    bow, fore, middle, aft, stern = base
-    if profile == "fine":
-        return bow * 0.94, fore * 0.94, middle * 0.91, aft * 0.94, stern * 0.92
-    if profile == "armoured":
-        return bow * 1.04, fore * 1.06, middle * 1.08, aft * 1.06, stern * 1.04
-    if profile == "broad":
-        return bow * 1.08, fore * 1.12, middle * 1.15, aft * 1.12, stern * 1.08
-    if profile == "shallow":
-        return bow * 0.91, fore * 0.93, middle * 0.94, aft * 0.93, stern * 0.91
-    return base
-
-
-
-def _draw_flag(surface, mast_x, flag_y, faction, flag_design):
-    design = FLAG_DESIGNS.get(flag_design)
-    if design:
-        field = design["field"]
-        symbol = design["symbol"]
-        mark = design["mark"]
-    else:
-        field, symbol, mark = _faction_visual_palette(
-            "FLAG_PALETTES", faction, ((100, 100, 91), (235, 226, 196), "stripe")
-        )
-        field, symbol = tuple(field), tuple(symbol)
-    if mark == "none":
-        return
-    _line(surface, (48, 34, 24), (mast_x, flag_y + 4), (mast_x, flag_y - 8), 1)
-    flag = [(mast_x, flag_y - 8), (mast_x + 17, flag_y - 5), (mast_x + 14, flag_y + 1), (mast_x, flag_y - 1)]
-    _polygon(surface, field, flag)
-    _polygon(surface, _blend(field, (255, 247, 222), 0.24), flag, 1)
-    center = (mast_x + 7, flag_y - 3)
-    if mark in {"skull", "crossbones"}:
-        pygame.draw.circle(surface, symbol, center, 2)
-        _line(surface, symbol, (center[0] - 3, center[1] + 4), (center[0] + 3, center[1] + 4), 1)
-        if mark == "crossbones":
-            _line(surface, symbol, (center[0] - 4, center[1] - 1), (center[0] + 4, center[1] + 5), 1)
-            _line(surface, symbol, (center[0] + 4, center[1] - 1), (center[0] - 4, center[1] + 5), 1)
-    elif mark == "star":
-        pygame.draw.circle(surface, symbol, center, 2)
-    elif mark == "cross":
-        _line(surface, symbol, (center[0] - 3, center[1]), (center[0] + 3, center[1]), 2)
-        _line(surface, symbol, (center[0], center[1] - 3), (center[0], center[1] + 3), 2)
-    elif mark == "stripe":
-        _line(surface, symbol, (mast_x + 2, flag_y - 4), (mast_x + 12, flag_y - 4), 2)
-    elif mark == "diamond":
-        _polygon(surface, symbol, [(center[0], center[1] - 4), (center[0] + 3, center[1]), (center[0], center[1] + 4), (center[0] - 3, center[1])])
-    elif mark == "anchor":
-        _line(surface, symbol, (center[0], center[1] - 4), (center[0], center[1] + 4), 1)
-        _line(surface, symbol, (center[0] - 3, center[1] + 1), (center[0] + 3, center[1] + 1), 1)
-        pygame.draw.arc(surface, symbol, (center[0] - 4, center[1] + 1, 8, 6), math.pi, math.tau, 1)
-
-
-def _draw_visual_fittings(surface, style, start_x, end_x, center_y, beam, trim_color):
-    if style == "figurehead":
-        point = (end_x + 8, center_y)
-        _polygon(surface, (189, 146, 78), [(end_x - 2, center_y - 5), (end_x + 10, center_y), (end_x - 2, center_y + 5)])
-        pygame.draw.circle(surface, (235, 211, 157), point, max(2, int(beam * 0.045)))
-    elif style == "gilded":
-        _line(surface, (228, 190, 109), (start_x + 8, center_y - beam * 0.28), (end_x - 2, center_y - beam * 0.28), 2)
-        _line(surface, (228, 190, 109), (start_x + 8, center_y + beam * 0.28), (end_x - 2, center_y + beam * 0.28), 2)
-        for x in (start_x + beam * 0.34, end_x - beam * 0.34):
-            pygame.draw.circle(surface, trim_color, (int(x), int(center_y)), max(2, int(beam * 0.045)))
-    elif style == "gallery":
-        gallery = pygame.Rect(int(start_x + 4), int(center_y - beam * 0.30), max(12, int(beam * 0.58)), max(9, int(beam * 0.60)))
-        pygame.draw.rect(surface, (73, 47, 32), gallery, border_radius=3)
-        pygame.draw.rect(surface, trim_color, gallery, 2, border_radius=3)
-        for index in range(3):
-            window_x = gallery.x + 4 + index * max(3, gallery.width // 4)
-            pygame.draw.circle(surface, (229, 194, 126), (window_x, gallery.centery), 1)
-    elif style == "lanterns":
-        for x in (start_x + beam * 0.52, end_x - beam * 0.42):
-            pygame.draw.circle(surface, (242, 199, 105), (int(x), int(center_y - beam * 0.23)), max(2, int(beam * 0.035)))
-            pygame.draw.circle(surface, (242, 199, 105), (int(x), int(center_y + beam * 0.23)), max(2, int(beam * 0.035)))
-    elif style == "bulwarks":
-        _line(surface, (95, 73, 53), (start_x + 10, center_y - beam * 0.39), (end_x - 8, center_y - beam * 0.39), max(2, int(beam * 0.045)))
-        _line(surface, (95, 73, 53), (start_x + 10, center_y + beam * 0.39), (end_x - 8, center_y + beam * 0.39), max(2, int(beam * 0.045)))
 
 
 def ship_hull_geometry(ship_type, customisation=None):
@@ -153,27 +62,20 @@ def ship_hull_geometry(ship_type, customisation=None):
     beam = int(stats["beam"] * effects["beam"]) if effects else int(stats["beam"])
     canvas_width = length + 46
     canvas_height = max(82, beam + 44)
-    center_y = canvas_height // 2
+    centre_y = canvas_height // 2
     start_x = 20
     end_x = start_x + length
-    hull_profile_style = HULL_FORMS[selected["hull_form"]]["profile"] if selected else "balanced"
     half_beam = beam / 2.0
-    bow_shoulder, fore_beam, mid_beam, aft_beam, stern_shoulder = _hull_profile(stats["hull_profile"], hull_profile_style)
+    scales = HULL_PROFILE_SCALES.get(HULL_FORMS[selected["hull_form"]]["profile"], (1.0,) * 5) if selected else (1.0,) * 5
+    breadths = [half_beam * width * scale for width, scale in zip(stats["hull_profile"], scales)]
+    stations = [start_x + length * along for along in (0.10, 0.27, 0.57, 0.84, 0.96)]
     hull = [
-        (start_x + length * 0.035, center_y),
-        (start_x + length * 0.10, center_y - half_beam * bow_shoulder),
-        (start_x + length * 0.27, center_y - half_beam * fore_beam),
-        (start_x + length * 0.57, center_y - half_beam * mid_beam),
-        (start_x + length * 0.84, center_y - half_beam * aft_beam),
-        (start_x + length * 0.96, center_y - half_beam * stern_shoulder),
-        (end_x + 7, center_y),
-        (start_x + length * 0.96, center_y + half_beam * stern_shoulder),
-        (start_x + length * 0.84, center_y + half_beam * aft_beam),
-        (start_x + length * 0.57, center_y + half_beam * mid_beam),
-        (start_x + length * 0.27, center_y + half_beam * fore_beam),
-        (start_x + length * 0.10, center_y + half_beam * bow_shoulder),
+        (start_x + length * 0.035, centre_y),
+        *((x, centre_y - breadth) for x, breadth in zip(stations, breadths)),
+        (end_x + 7, centre_y),
+        *((x, centre_y + breadth) for x, breadth in reversed(list(zip(stations, breadths)))),
     ]
-    return length, beam, canvas_width, canvas_height, center_y, start_x, end_x, hull
+    return length, beam, canvas_width, canvas_height, centre_y, start_x, end_x, hull
 
 
 def ship_hull_world_polygon(ship_type, x, y, heading, customisation=None, scale=0.5):
@@ -192,149 +94,282 @@ def ship_hull_world_polygon(ship_type, x, y, heading, customisation=None, scale=
     )
 
 
-def build_ship_surface(player, allied, rowing, ship_type, faction, player_livery, world_time, customisation=None, sail_setting=1.0, rower_count=None, cannon_loadout=None, cannon_upgrade=0):
-    stats = SHIP_CLASSES.get(ship_type, SHIP_CLASSES[DEFAULT_SHIP_CLASS])
-    selected = normalise_ship_customisation(customisation) if player or allied else None
-    length, beam, canvas_width, canvas_height, center_y, start_x, end_x, hull = ship_hull_geometry(ship_type, selected)
-    surface = pygame.Surface((canvas_width, canvas_height), pygame.SRCALPHA)
+class ShipPainter:
+    """Paints one ship from above, bow towards +x."""
 
-    if player:
-        livery = SHIP_LIVERIES[max(0, min(len(SHIP_LIVERIES) - 1, int(player_livery)))]
-        hull_color, trim_color, sail_color = livery[1], livery[2], livery[3]
-    else:
-        palette_key = "allied" if allied else faction
-        palette = _faction_visual_palette(
-            "SHIP_PALETTES", palette_key, ((69, 39, 34), (165, 92, 65), (201, 188, 158))
-        )
-        hull_color, trim_color, sail_color = tuple(palette[0]), tuple(palette[1]), tuple(palette[2])
+    def __init__(self, ship_type, customisation, detail):
+        self.stats = SHIP_CLASSES.get(ship_type, SHIP_CLASSES[DEFAULT_SHIP_CLASS])
+        self.rig = self.stats["rig"]
+        (self.length, self.beam, width, height, self.centre_y,
+         self.start_x, self.end_x, hull) = ship_hull_geometry(ship_type, customisation)
+        self.half_beam = self.beam / 2.0
+        self.canvas = Canvas(width, height, detail, SHIP_MARGIN)
+        self.hull = smooth_loop(hull)
+        self.masts = [self.start_x + self.length * position for position in self.stats["masts"]]
 
-    sail_pattern = "plain"
-    flag_design = None
-    visual_style = "plain"
-    hull_profile_style = "balanced"
-    if selected:
-        hull_finish = HULL_FINISHES[selected["hull_finish"]]
-        if hull_finish["hull"] is not None:
-            hull_color = hull_finish["hull"]
-            trim_color = hull_finish["trim"]
-        sail_design = SAIL_DESIGNS[selected["sail_design"]]
-        sail_color = sail_design["primary"]
-        sail_pattern = sail_design["pattern"]
-        flag_design = selected["flag_design"]
-        visual_style = VISUAL_UPGRADES[selected["visual_upgrade"]]["style"]
-        hull_profile_style = HULL_FORMS[selected["hull_form"]]["profile"]
-    else:
-        flag_design = None
+    def inset(self, along, across):
+        """The hull outline drawn in towards its centreline."""
+        middle = self.start_x + self.length * 0.52
+        return [(middle + (x - middle) * along, self.centre_y + (y - self.centre_y) * across) for x, y in self.hull]
 
-    half_beam = beam / 2.0
-    hull_shadow = [(x + 1, y + 4) for x, y in hull]
-    center_x = sum(x for x, _ in hull) / len(hull)
-    center_y_hull = sum(y for _, y in hull) / len(hull)
-    hull_inset = [(center_x + (x - center_x) * 0.91, center_y_hull + (y - center_y_hull) * 0.84) for x, y in hull]
-    deck = [(center_x + (x - center_x) * 0.82, center_y_hull + (y - center_y_hull) * 0.70) for x, y in hull]
-    _polygon(surface, (24, 20, 18), hull_shadow)
-    _polygon(surface, (42, 29, 23), hull)
-    _polygon(surface, hull_color, hull_inset)
-    _polygon(surface, (139, 99, 61), deck)
-    pygame.draw.lines(surface, trim_color, True, _points(hull_inset), max(2, int(beam * 0.045)))
+    def breadth_at(self, x):
+        """Half the hull's width at a point along its length."""
+        return max((abs(py - self.centre_y) for px, py in self.hull if abs(px - x) < self.length * 0.06), default=0.0)
 
-    deck_top = center_y - half_beam * 0.34
-    deck_bottom = center_y + half_beam * 0.34
-    plank_start = int(start_x + length * 0.22)
-    plank_end = int(start_x + length * 0.86)
-    plank_step = max(8, int(length / 17))
-    for plank_x in range(plank_start, plank_end, plank_step):
-        _line(surface, (157, 116, 72), (plank_x, deck_top + 3), (plank_x + 3, deck_bottom - 3), 1)
-    _line(surface, (78, 53, 34), (start_x + length * 0.15, center_y), (end_x - length * 0.09, center_y), 2)
+    def at(self, along):
+        return self.start_x + self.length * along
 
-    rig = stats["rig"]
-    castle_rigs = {"galleon", "carrack", "indiaman"}
-    cabin_x = int(start_x + length * (0.12 if rig in castle_rigs else 0.14))
-    cabin_w = max(15, int(length * (0.18 if rig not in castle_rigs else 0.22)))
-    cabin_h = max(10, int(beam * (0.30 if rig not in castle_rigs else 0.39)))
-    cabin_rect = pygame.Rect(cabin_x, int(center_y - cabin_h / 2), cabin_w, cabin_h)
-    pygame.draw.rect(surface, (70, 46, 32), cabin_rect, border_radius=max(2, cabin_h // 5))
-    pygame.draw.rect(surface, trim_color, cabin_rect, max(1, int(beam * 0.025)), border_radius=max(2, cabin_h // 5))
-    _line(surface, (222, 185, 125), (cabin_rect.left + 4, cabin_rect.top + 3), (cabin_rect.right - 4, cabin_rect.top + 3), 1)
-    for window_index in range(3 if cabin_w > 25 else 2):
-        window_x = cabin_rect.left + int((window_index + 1) * cabin_w / (4 if cabin_w > 25 else 3))
-        pygame.draw.circle(surface, (228, 190, 117), (window_x, cabin_rect.centery), max(1, int(beam * 0.025)))
+    def draw_hull(self, colour, trim):
+        canvas = self.canvas
+        canvas.polygon((20, 15, 13), self.inset(1.012, 1.05))
+        canvas.polygon(shade(colour, 0.78), self.hull)
+        canvas.polygon(shade(colour, 1.28), self.inset(0.985, 0.95))
+        canvas.outline(trim, self.inset(0.968, 0.80), max(1.0, self.beam * 0.034))
+        canvas.polygon(shade(colour, 0.46), self.inset(0.955, 0.76))
+        canvas.polygon(DECK, self.inset(0.94, 0.70))
 
-    if rig in castle_rigs:
-        castle_width = max(17, int(length * 0.12))
-        castle_height = max(12, int(beam * 0.53))
-        castle = pygame.Rect(int(start_x + length * 0.055), int(center_y - castle_height / 2), castle_width, castle_height)
-        pygame.draw.rect(surface, (94, 60, 39), castle, border_radius=3)
-        pygame.draw.rect(surface, trim_color, castle, 2, border_radius=3)
-    if rig == "ship_of_line":
-        quarterdeck = pygame.Rect(int(start_x + length * 0.08), int(center_y - beam * 0.31), int(length * 0.21), int(beam * 0.62))
-        pygame.draw.rect(surface, (82, 54, 36), quarterdeck, border_radius=3)
-        pygame.draw.rect(surface, trim_color, quarterdeck, 2, border_radius=3)
-        for gun_deck_y in (center_y - beam * 0.29, center_y + beam * 0.29):
-            _line(surface, (229, 197, 143), (start_x + length * 0.24, gun_deck_y), (end_x - length * 0.10, gun_deck_y), 1)
+    def draw_planking(self):
+        canvas = self.canvas
+        layer = canvas.layer()
+        rows = max(5, round(self.beam / 5.5))
+        for row in range(-rows, rows + 1):
+            y = self.centre_y + row * self.half_beam * 0.70 / rows
+            canvas.line((92, 62, 38, 120), (self.start_x, y), (self.end_x, y), 0.4, layer)
+            for seam in range(6):
+                x = self.at(0.06 + ((seam * 0.17 + (row % 3) * 0.06) % 0.92))
+                canvas.line((92, 62, 38, 150), (x, y), (x, y + self.half_beam * 0.70 / rows), 0.4, layer)
+        canvas.line((96, 66, 40, 200), (self.start_x + self.length * 0.08, self.centre_y), (self.end_x, self.centre_y), 1.1, layer)
+        mask = canvas.layer()
+        canvas.polygon((255, 255, 255, 255), self.inset(0.94, 0.70), mask)
+        layer.blit(mask, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
+        canvas.composite(layer)
+        canvas.outline((78, 52, 33), self.inset(0.94, 0.70), 0.7)
 
-    mast_positions = [start_x + int(length * position) for position in stats["masts"]]
-    sail_type = selected["sail_type"] if selected else "Standard Canvas"
-    flag_mark = FLAG_DESIGNS.get(flag_design, {}).get("mark")
-    pirate_mark = faction in {"pirate", FACTION_SETTINGS["PIRATE_FACTION"]} or flag_mark in {"skull", "crossbones"} or sail_pattern == "corsair"
-    draw_ship_sails(surface, stats, mast_positions, center_y, half_beam, rig, sail_color, sail_pattern, sail_type, pirate_mark, sail_setting, world_time)
-    for mast_x in mast_positions:
-        pygame.draw.circle(surface, (48, 33, 24), (mast_x, center_y), max(3, int(beam * 0.075)))
-        pygame.draw.circle(surface, (192, 160, 111), (mast_x, center_y), max(1, int(beam * 0.035)))
+    def draw_deck_fittings(self):
+        canvas = self.canvas
+        hatch = max(5.0, self.beam * 0.20)
+        for along in (0.44, 0.60) if self.length > 140 else (0.46,):
+            x, y = self.at(along) - hatch * 0.6, self.centre_y - hatch / 2
+            canvas.rect((50, 33, 21), (x, y, hatch * 1.2, hatch), 0.8)
+            for bar in range(1, 4):
+                canvas.line((134, 99, 62), (x + hatch * 0.3 * bar, y + 0.6), (x + hatch * 0.3 * bar, y + hatch - 0.6), 0.6)
+            for bar in range(1, 3):
+                canvas.line((134, 99, 62), (x + 0.6, y + hatch * bar / 3), (x + hatch * 1.2 - 0.6, y + hatch * bar / 3), 0.6)
+        if self.length > 170:
+            x = self.at(0.53)
+            canvas.circle((66, 44, 28), (x, self.centre_y), self.beam * 0.07)
+            canvas.circle((150, 108, 66), (x, self.centre_y), self.beam * 0.045)
+            boat = self.at(0.66)
+            canvas.ellipse((70, 46, 29), (boat, self.centre_y), (self.beam * 0.24, self.beam * 0.085))
+            canvas.ellipse((176, 136, 88), (boat, self.centre_y), (self.beam * 0.20, self.beam * 0.055))
+        canvas.outline((70, 47, 30), bow_curve((self.end_x - self.length * 0.02, self.centre_y),
+                                              (self.end_x + self.length * 0.13, self.centre_y), (0, 0), 2),
+                       max(1.6, self.beam * 0.045), False)
 
-    if mast_positions:
-        _line(surface, (84, 58, 37), (mast_positions[0], center_y), (end_x + 13, center_y), 2)
-        _line(surface, (84, 58, 37), (start_x + 5, center_y), (mast_positions[-1], center_y), 1)
-        for mast_x in mast_positions:
-            _line(surface, (142, 111, 75), (mast_x, center_y - half_beam * 0.31), (mast_positions[-1], center_y), 1)
+    def draw_quarterdeck(self, trim):
+        """Raised decks at the stern, each lighter than the one below it."""
+        castles = [(0.055, 0.30, 0.66)]
+        if self.rig in CASTLE_RIGS or self.rig == "ship_of_line":
+            castles = [(0.05, 0.34, 0.70), (0.05, 0.20, 0.62), (0.86, 0.10, 0.56)]
+        elif self.length < 100:
+            castles = [(0.07, 0.18, 0.60)]
+        for level, (start, extent, across) in enumerate(castles):
+            x0, x1 = self.at(start), self.at(start + extent)
+            edge = [(x, y) for x, y in self.inset(0.945, across) if x0 <= x <= x1]
+            upper = sorted((point for point in edge if point[1] <= self.centre_y), key=lambda point: point[0])
+            lower = sorted((point for point in edge if point[1] > self.centre_y), key=lambda point: -point[0])
+            if len(upper) < 2 or len(lower) < 2:
+                continue
+            forward = max(upper[-1][0], lower[0][0])
+            platform = [*upper, (forward, upper[-1][1]), (forward, lower[0][1]), *lower]
+            self.canvas.polygon((34, 23, 16), [(x + 1.6, y + 0.6) for x, y in platform])
+            self.canvas.polygon(shade(DECK, 1.06 + level * 0.09), platform)
+            for row in range(-3, 4):
+                y = self.centre_y + row * self.half_beam * across / 4.2
+                aft = next((x for x, edge_y in upper if self.centre_y - edge_y > abs(y - self.centre_y)), None)
+                if aft is not None and aft < forward - 2:
+                    self.canvas.line(shade(DECK, 0.84 + level * 0.05), (aft + 0.8, y), (forward - 0.8, y), 0.4)
+            self.canvas.outline(shade(trim, 0.82), platform, max(0.8, self.beam * 0.018))
+            self.canvas.line(trim, (forward, upper[-1][1]), (forward, lower[0][1]), 1.2)
+        wheel = self.at(castles[0][0] + castles[0][1] * 0.78)
+        self.canvas.circle((62, 40, 25), (wheel, self.centre_y), self.beam * 0.055, 0.9)
+        self.canvas.line((62, 40, 25), (wheel, self.centre_y - self.beam * 0.075), (wheel, self.centre_y + self.beam * 0.075), 0.6)
 
-    mount_mode = CANNON_MOUNTS[selected["cannon_mount"]]["mode"] if selected else "broadside"
-    cannon_type = selected["cannon_type"] if selected else "Standard Culverins"
-    cannon_detail = {
-        "Standard Culverins": (48, 39, 29),
-        "Long Nines": (91, 93, 96),
-        "Demi-cannons": (41, 37, 34),
-        "Carronades": (107, 76, 49),
-        "Swivel Guns": (180, 151, 92),
-    }
-    default_cannon_type = selected["cannon_type"] if selected else cannon_type
-    cannon_sequence = cannon_loadout_sequence(cannon_loadout, ship_type, default_cannon_type, cannon_upgrade)
-    gun_count = max(1, len(cannon_sequence) if cannon_sequence else int(stats["guns"]))
-    gun_start = start_x + length * 0.25
-    gun_end = end_x - length * 0.15
-    if mount_mode == "chasers":
-        gun_count = max(1, gun_count - 1)
-    for index in range(gun_count):
-        ratio = index / max(1, gun_count - 1)
-        gun_x = int(gun_start + (gun_end - gun_start) * ratio)
-        cannon_type_for_gun = cannon_sequence[min(index, len(cannon_sequence) - 1)] if cannon_sequence else default_cannon_type
-        cannon_color = cannon_detail.get(cannon_type_for_gun, cannon_detail["Standard Culverins"])
-        for side in (-1, 1):
-            gun_y = int(center_y + side * half_beam * 0.39)
-            pygame.draw.circle(surface, cannon_color, (gun_x, gun_y), max(2, int(beam * 0.052)))
-            pygame.draw.circle(surface, (194, 153, 99), (gun_x, gun_y), max(1, int(beam * 0.026)), 1)
-    if mount_mode == "chasers":
-        for gun_x, direction in ((end_x + 1, 1), (start_x + 2, -1)):
-            selected_type = cannon_sequence[-1] if cannon_sequence else default_cannon_type
-            cannon_color = cannon_detail.get(selected_type, cannon_detail["Standard Culverins"])
-            pygame.draw.circle(surface, (37, 30, 25), (gun_x, center_y), max(3, int(beam * 0.065)))
-            _line(surface, cannon_color, (gun_x, center_y), (gun_x + direction * max(7, int(beam * 0.24)), center_y), 3)
-
-    _draw_visual_fittings(surface, visual_style, start_x, end_x, center_y, beam, trim_color)
-    flag_x = mast_positions[0] if mast_positions else start_x + length * 0.5
-    _draw_flag(surface, int(flag_x), int(center_y - half_beam * 0.54), faction, flag_design)
-
-    visible_rowers = max(0, int(rower_count if rower_count is not None else stats.get("minimum_rowers", 0)))
-    if rowing and visible_rowers >= 8:
-        stroke = math.sin(world_time * 8.0) * 3.5
-        oar_count = max(4, min(24, int(visible_rowers / 3)))
-        for index in range(oar_count):
-            ratio = index / max(1, oar_count - 1)
-            oar_x = int(start_x + length * (0.27 + ratio * 0.52))
+    def draw_guns(self, sequence, default_type, chasers):
+        guns = max(1, len(sequence) if sequence else int(self.stats["guns"]))
+        broadside = min(guns, max(2, int(self.length / 9)))
+        barrel = max(3.6, self.beam * 0.13)
+        for index in range(broadside):
+            x = self.at(0.25) + (self.length * 0.58) * index / max(1, broadside - 1)
+            kind = sequence[min(index, len(sequence) - 1)] if sequence else default_type
+            iron = IRON.get(kind, IRON["Standard Culverins"])
+            reach = self.breadth_at(x)
             for side in (-1, 1):
-                root = (oar_x, int(center_y + side * half_beam * 0.36))
-                tip = (int(oar_x + stroke), int(center_y + side * (half_beam + 12)))
-                _line(surface, (91, 58, 34), root, tip, 2)
-                pygame.draw.ellipse(surface, (156, 116, 68), (tip[0] - 4, tip[1] - 2, 8, 5))
+                breech = (x, self.centre_y + side * (reach * 0.98 - barrel))
+                muzzle = (x, self.centre_y + side * (reach + barrel * 0.42))
+                self.canvas.rect((92, 58, 36), (x - 1.6, breech[1] - 1.3, 3.2, 2.6), 0.5)
+                self.canvas.line((16, 14, 13), breech, muzzle, 2.2)
+                self.canvas.line(iron, breech, muzzle, 1.5)
+                self.canvas.circle((150, 134, 108), muzzle, 0.6)
+        if chasers:
+            kind = sequence[-1] if sequence else default_type
+            for x, facing in ((self.end_x - 4, 1), (self.start_x + 8, -1)):
+                self.canvas.line((16, 14, 13), (x, self.centre_y), (x + facing * barrel * 1.9, self.centre_y), 2.8)
+                self.canvas.line(IRON.get(kind, IRON["Standard Culverins"]), (x, self.centre_y), (x + facing * barrel * 1.9, self.centre_y), 1.8)
 
-    return surface
+    def draw_shrouds(self):
+        layer = self.canvas.layer()
+        for mast in self.masts:
+            for spread in (-0.055, -0.02, 0.015):
+                foot = mast + self.length * spread
+                reach = self.breadth_at(foot) * 0.94
+                for side in (-1, 1):
+                    self.canvas.line((38, 28, 20, 150), (mast, self.centre_y), (foot, self.centre_y + side * reach), 0.4, layer)
+        self.canvas.composite(layer)
+
+    def draw_masts(self):
+        for mast in self.masts:
+            self.canvas.circle((40, 27, 18), (mast, self.centre_y), max(2.2, self.beam * 0.062))
+            self.canvas.circle((134, 98, 62), (mast, self.centre_y), max(1.6, self.beam * 0.042))
+        for mast, following in zip(self.masts, [*self.masts[1:], self.end_x + self.length * 0.12]):
+            self.canvas.line((60, 46, 34), (mast, self.centre_y), (following, self.centre_y), 0.4)
+
+    def draw_oars(self, rowers, stroke):
+        stroke = math.sin(stroke * math.tau) * 5.0
+        count = max(4, min(24, rowers // 3))
+        for index in range(count):
+            x = self.at(0.27 + 0.52 * index / max(1, count - 1))
+            reach = self.breadth_at(x)
+            for side in (-1, 1):
+                blade = (x + stroke, self.centre_y + side * (reach + self.half_beam * 0.5 + 9))
+                self.canvas.line((92, 62, 38), (x, self.centre_y + side * reach * 0.8), blade, 1.1)
+                self.canvas.ellipse((176, 134, 84), blade, (1.6, 3.2))
+
+    def draw_ornament(self, style, trim):
+        canvas = self.canvas
+        gold = (232, 194, 112)
+        if style == "figurehead":
+            canvas.polygon((92, 62, 34), [(self.end_x + 1, self.centre_y - 3.4), (self.end_x + 14, self.centre_y), (self.end_x + 1, self.centre_y + 3.4)])
+            canvas.polygon(gold, [(self.end_x + 2, self.centre_y - 2.4), (self.end_x + 12, self.centre_y), (self.end_x + 2, self.centre_y + 2.4)])
+            canvas.circle((250, 224, 160), (self.end_x + 11, self.centre_y), 2.0)
+        elif style == "gilded":
+            canvas.outline(gold, self.inset(0.975, 0.88), 1.5)
+            canvas.outline(gold, self.inset(1.0, 0.99), 0.7)
+        elif style == "gallery":
+            x = self.at(0.045)
+            canvas.rect((62, 40, 27), (x, self.centre_y - self.beam * 0.24, self.beam * 0.16, self.beam * 0.48), 1.5)
+            canvas.rect(gold, (x, self.centre_y - self.beam * 0.24, self.beam * 0.16, self.beam * 0.48), 1.5, 0.8)
+            for pane in range(-2, 3):
+                canvas.rect((248, 214, 138), (x + 1.4, self.centre_y + pane * self.beam * 0.09 - 1.2, self.beam * 0.09, 2.4), 0.4)
+        elif style == "lanterns":
+            for side in (-1, 1):
+                lamp = (self.at(0.055), self.centre_y + side * self.beam * 0.17)
+                canvas.circle((70, 48, 26), lamp, 2.6)
+                canvas.circle((255, 224, 140), lamp, 1.8)
+        elif style == "bulwarks":
+            canvas.outline(shade(trim, 0.52), self.inset(0.97, 0.84), max(1.6, self.beam * 0.06))
+            canvas.outline((120, 118, 112), self.inset(0.97, 0.84), 0.6)
+
+    def draw_ensign(self, faction, design_name, streaming, phase):
+        """The flag at the stern, blown out along the wind."""
+        design = FLAG_DESIGNS.get(design_name)
+        if design:
+            field, symbol, mark = design["field"], design["symbol"], design["mark"]
+        else:
+            field, symbol, mark = _faction_palette("FLAG_PALETTES", faction, ((100, 100, 91), (235, 226, 196), "stripe"))
+        if mark == "none":
+            return
+        staff = (self.start_x + self.length * 0.05, self.centre_y)
+        reach = max(15.0, self.beam * 0.36)
+        depth = reach * 0.62
+        angle = math.radians(streaming)
+        fly_x, fly_y = math.cos(angle), math.sin(angle)
+
+        def place(along, across):
+            return staff[0] + fly_x * along + fly_y * across, staff[1] + fly_y * along - fly_x * across
+        ripple = [math.sin(phase * 1.3 + step * 1.5) * 1.3 * step / 2 for step in range(4)]
+        top = [place(reach * step / 3, -depth / 2 + ripple[step]) for step in range(4)]
+        bottom = [place(reach * step / 3, depth / 2 + ripple[step]) for step in range(4)]
+        self.canvas.polygon(field, top + bottom[::-1])
+        for step in range(3):
+            if ripple[step + 1] < ripple[step]:
+                self.canvas.polygon(shade(field, 0.80), [top[step], top[step + 1], bottom[step + 1], bottom[step]])
+        draw_emblem(self.canvas, mark, symbol, field, lambda along, across: place(reach / 2 + along, (ripple[1] + ripple[2]) / 2 + across), depth)
+        self.canvas.outline(blend(field, (20, 14, 10), 0.6), top + bottom[::-1], 0.5)
+        self.canvas.circle((224, 186, 108), staff, 1.4)
+
+
+class ShipLook(NamedTuple):
+    """Everything that decides how a ship is painted, apart from the set of her sails."""
+
+    ship_type: str = DEFAULT_SHIP_CLASS
+    faction: str = "player"
+    livery: int = 0
+    customisation: tuple = ()
+    cannon_loadout: tuple = ()
+    cannon_upgrade: int = 0
+
+    @classmethod
+    def of(cls, ship_type, faction, livery=0, customisation=None, cannon_loadout=None, cannon_upgrade=0):
+        return cls(ship_type, faction, livery, tuple(sorted((customisation or {}).items())),
+                   tuple(sorted((cannon_loadout or {}).items())), int(cannon_upgrade))
+
+    @property
+    def fittings(self):
+        """Her chosen fittings, or None for a ship that was never refitted."""
+        return normalise_ship_customisation(dict(self.customisation)) if self.faction in {"player", "allied"} else None
+
+
+def _paintwork(look, fittings):
+    if look.faction == "player":
+        _, hull, trim, sails = SHIP_LIVERIES[max(0, min(len(SHIP_LIVERIES) - 1, int(look.livery)))]
+    else:
+        hull, trim, sails = _faction_palette("SHIP_PALETTES", look.faction, ((69, 39, 34), (165, 92, 65), (201, 188, 158)))
+    if fittings:
+        finish = HULL_FINISHES[fittings["hull_finish"]]
+        if finish["hull"] is not None:
+            hull, trim = finish["hull"], finish["trim"]
+        sails = SAIL_DESIGNS[fittings["sail_design"]]["primary"]
+    return tuple(hull), tuple(trim), tuple(sails)
+
+
+def paint_hull(look, detail, rowers=0, stroke=0.0):
+    """The ship without her canvas, at detail pixels to the design unit. stroke runs 0..1 through one pull of the oars."""
+    fittings = look.fittings
+    painter = ShipPainter(look.ship_type, fittings, detail)
+    colour, trim, _ = _paintwork(look, fittings)
+    if rowers >= 8:
+        painter.draw_oars(rowers, stroke)
+    painter.draw_hull(colour, trim)
+    painter.draw_planking()
+    painter.draw_deck_fittings()
+    painter.draw_quarterdeck(trim)
+    cannon = fittings["cannon_type"] if fittings else "Standard Culverins"
+    sequence = cannon_loadout_sequence(dict(look.cannon_loadout) or None, look.ship_type, cannon, look.cannon_upgrade)
+    painter.draw_guns(sequence, cannon, fittings is not None and CANNON_MOUNTS[fittings["cannon_mount"]]["mode"] != "broadside")
+    if fittings:
+        painter.draw_ornament(VISUAL_UPGRADES[fittings["visual_upgrade"]]["style"], trim)
+    painter.draw_shrouds()
+    painter.draw_masts()
+    return painter.canvas.surface
+
+
+def paint_canvas(look, detail, trim, deployment, flutter=0.0):
+    """The sails and ensign alone, to lay over paint_hull. flutter runs 0..1 through one ripple of the cloth."""
+    fittings = look.fittings
+    painter = ShipPainter(look.ship_type, fittings, detail)
+    _, _, colour = _paintwork(look, fittings)
+    design = SAIL_DESIGNS[fittings["sail_design"]] if fittings else {"pattern": "plain", "secondary": None}
+    pattern = design["pattern"]
+    flag_design = fittings["flag_design"] if fittings else None
+    pirate = (
+        look.faction in {"pirate", FACTION_SETTINGS["PIRATE_FACTION"]}
+        or FLAG_DESIGNS.get(flag_design, {}).get("mark") in {"skull", "crossbones"}
+        or pattern == "corsair"
+    )
+    sail_type = fittings["sail_type"] if fittings else "Standard Canvas"
+    phase = flutter * math.tau
+    SailPlan(painter.canvas, painter.stats, painter.centre_y, painter.half_beam, colour, design["secondary"], pattern, sail_type,
+             pirate, deployment, trim, phase).draw(painter.masts, painter.rig)
+    painter.draw_ensign(look.faction, flag_design, trim.flag, phase)
+    return painter.canvas.surface

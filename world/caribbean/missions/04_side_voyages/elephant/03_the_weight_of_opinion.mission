@@ -1,0 +1,28 @@
+mission "The Weight of Opinion"
+    category "side"
+    description "A timber merchant at Blackwater Reach has work for an elephant. Take Begum there, and see what it is."
+    source "Port de Lune"
+    destination "Blackwater Reach"
+    reward 460
+    passengers 1
+    to offer
+        has "Return to Sender: done"
+        expression since_mission("Return to Sender") >= 200
+    on offer
+        conversation
+            `"There's a man at Blackwater Reach who buys draught animals," says the harbourmaster. He's keeping a wall between himself and Begum. "He pays by the hundredweight. He's not a *nice* man. But he pays."`
+            `The bosun doesn't say anything. He's stopped plaiting the rope that he was plaiting. It's got a bell on it, and it says BEGUM.`
+            choice
+                `"We're only going to look at the place."`
+                    accept
+                `"Not him."`
+                    defer
+    on accept
+        log "Taking Begum to a timber merchant at Blackwater Reach. We're only going to look."
+    on visit
+        conversation
+            `You look. There's a yard full of mud, and some mules. You can count their ribs. The merchant's got a stick, with a nail in the end of it. He walks round Begum once, and he says, "She'll do. She wants *breaking*."`
+            `Nobody gives an order. You could swear to that. It's just that the whole crew seems to have come ashore and is standing between him and her. The cook's got a ladle. Ravi has both arms round her leg.`
+            `Begum thinks about it. She reaches out, over everybody's heads, and takes the stick away from the merchant. She breaks it in half. Then she sits down on his cart.`
+    on complete
+        log "We didn't leave Begum at Blackwater Reach. We took the mules as well."

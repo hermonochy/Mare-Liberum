@@ -1,0 +1,29 @@
+mission "The Weather Merchant"
+    category "side"
+    description "A man who sells weather wants to leave King's Sounding in a hurry. Take him to Mermaid's Rest."
+    source "King's Sounding"
+    destination "Mermaid's Rest"
+    reward 310
+    passengers 1
+    to show
+        expression time >= 1300 and jobs >= 2
+    on offer
+        conversation
+            `"I don't *make* it," says the weather merchant. He's got a case of little bottles, all with labels. *Light Airs. A Good Drying Day. Fog (Small).* "I only sell it. I sold the Commandant a Fair Westerly. He's had nothing but rain for a fortnight. I did say that they were all *sold as seen*."`
+            choice
+                `"Bring your bottles."`
+                    accept
+                `"You've got it coming."`
+                    defer
+    on accept
+        log "Taking a man who sells weather to Mermaid's Rest. The Commandant at King's Sounding wants his money back."
+    on visit
+        conversation
+            `You're becalmed for three days, half way there. The sea's like a plate. Somebody has to say it, and in the end it's the bosun.`
+            `"It couldn't do any *harm*," says the bosun.`
+            `The merchant picks out a bottle. It's a small one. You give him a shilling. He looks a bit embarrassed. He pulls the cork out.`
+            `For a moment there isn't anything. Then you feel it on the back of your neck, like a breath. All the sails lift up their heads at once.`
+            `You all look at him. He's looking at the bottle.`
+            `"It's never done *that* before," he says. He's quite white.`
+    on complete
+        log "The weather merchant at Mermaid's Rest has given up the trade. He's kept all the bottles. He says that he daren't open them."

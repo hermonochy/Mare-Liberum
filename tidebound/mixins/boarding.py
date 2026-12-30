@@ -17,7 +17,6 @@ class BoardingMixin:
         self.boarding_battle_log = []
         self.boarding_round_report = {}
         self.boarding_message = ""
-        self.boarding_crew_assignment = 0
         self.boarding_button_rects = {}
         self.boarding_loot_row_rects = []
         self.boarding_last_target_position = None
@@ -507,8 +506,6 @@ class BoardingMixin:
             )
         return assigned
 
-    def _boarding_available_crew(self):
-        return sum(source["crew"] for source in self._boarding_crew_sources(getattr(self, "boarding_target", None)))
 
     def capture_boarded_ship(self, target):
         if target is None:
@@ -552,7 +549,6 @@ class BoardingMixin:
         self.fleet_focus_target = None
         self.boarding_target = captured
         self.boarding_captured = True
-        self.boarding_crew_assignment = 0
         assigned = self._boarding_auto_allocate_crew(captured)
         self.boarding_mode = "loot" if any(int(item.get("quantity", 0)) > 0 for item in loot) else "choice"
         self.boarding_selected_loot = 0
@@ -570,15 +566,8 @@ class BoardingMixin:
             "by_player": True,
         })
         self.invalidate_navigation_route(captured)
-        self.toast_message(f"SHIP CAPTURED: {captured.name} has struck her colours and joins your fleet.", 5.0)
+        self.toast_message(f"{captured.name} has struck her colours. She sails with you now.", 5.0)
         return True
-
-    def commission_captured_ship(self):
-        target = getattr(self, "boarding_target", None)
-        if target is None or not self.boarding_captured:
-            return
-        self.boarding_mode = "loot" if self.boarding_available_loot_entries(target) else "choice"
-        self.boarding_message = f"{target.name} has {target.crew} hands aboard. Crew allocation was completed automatically."
 
     def _npc_boarding_actor_is_hostile_to_player(self, actor):
         if any(ship is actor for ship in getattr(self, "pirates", ())):
@@ -1035,167 +1024,76 @@ class BoardingMixin:
             elif key in (pygame.K_BACKSPACE, pygame.K_r):
                 self.close_boarding_screen(retreat=True)
             return
-        if self.boarding_mode == "capture":
-            if key in (pygame.K_LEFT, pygame.K_a, pygame.K_MINUS):
-                self.boarding_crew_assignment = max(0, self.boarding_crew_assignment - (5 if pygame.key.get_mods() & pygame.KMOD_SHIFT else 1))
-            elif key in (pygame.K_RIGHT, pygame.K_d, pygame.K_EQUALS, pygame.K_PLUS):
-                self.boarding_crew_assignment = min(self._boarding_available_crew(), ship_crew_limits(target.ship_type)[1], self.boarding_crew_assignment + (5 if pygame.key.get_mods() & pygame.KMOD_SHIFT else 1))
-            elif key == pygame.K_HOME:
-                self.boarding_crew_assignment = 0
-            elif key == pygame.K_END:
-                self.boarding_crew_assignment = min(self._boarding_available_crew(), ship_crew_limits(target.ship_type)[1])
-            elif key in (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE):
-                self.commission_captured_ship()
-            return
 
-    def _boarding_button(self, name, label, rect, active=True):
-        self.boarding_button_rects[name] = rect
-        fill = (132, 83, 48) if active else (155, 145, 126)
-        pygame.draw.rect(self.screen, fill, rect, border_radius=5)
-        pygame.draw.rect(self.screen, (91, 56, 34), rect, 2, border_radius=5)
-        colour = (255, 236, 198) if active else (220, 211, 190)
-        surface = fit_text_surface(self.small_font, label, colour, rect.width - 12, rect.height - 8)
-        self.screen.blit(surface, surface.get_rect(center=rect.center))
+    def draw_boarding_buttons(self, y, buttons):
+        """A centred row of (name, label, width, enabled) buttons."""
+        x = self.screen.get_width() // 2 - (sum(width for _, _, width, _ in buttons) + 12 * (len(buttons) - 1)) // 2
+        for name, label, width, enabled in buttons:
+            rect = pygame.Rect(x, y, width, 46)
+            self.boarding_button_rects[name] = rect
+            self.ui.draw_button(self.screen, rect, label, self.small_font, enabled=enabled)
+            x += width + 12
 
     def draw_boarding_screen(self):
-        width, height = self.screen.get_size()
-        veil = pygame.Surface((width, height), pygame.SRCALPHA)
-        veil.fill((8, 14, 16, 190))
-        self.screen.blit(veil, (0, 0))
-        box_width = min(1040, width - 34)
-        box_height = min(690, height - 34)
-        box = pygame.Rect((width - box_width) // 2, (height - box_height) // 2, box_width, box_height)
-        pygame.draw.rect(self.screen, (37, 23, 16), box.inflate(12, 12), border_radius=9)
-        pygame.draw.rect(self.screen, (226, 208, 168), box, border_radius=7)
-        pygame.draw.rect(self.screen, (145, 104, 66), box, 3, border_radius=7)
-        pygame.draw.rect(self.screen, (241, 226, 192), box.inflate(-12, -12), 1, border_radius=5)
         self.boarding_button_rects = {}
         self.boarding_loot_row_rects = []
         target = self.boarding_target
-        title = "THE PRIZE IS TAKEN" if self.boarding_captured else "BOARDING ACTION"
-        heading = fit_text_surface(self.big_font, title, (74, 43, 27), box.width - 50, 48)
-        self.screen.blit(heading, heading.get_rect(midtop=(box.centerx, box.y + 17)))
-        target_line = f"{getattr(target, 'name', 'Unknown vessel')}  ·  {getattr(target, 'ship_type', 'Unknown class')}  ·  Hull {getattr(target, 'hull', 0)}/{getattr(target, 'max_hull', 0)}"
-        target_surface = fit_text_surface(self.small_font, target_line, (91, 64, 40), box.width - 54, 28)
-        self.screen.blit(target_surface, target_surface.get_rect(midtop=(box.centerx, box.y + 69)))
-        divider_y = box.y + 106
-        pygame.draw.line(self.screen, (166, 126, 78), (box.x + 28, divider_y), (box.right - 28, divider_y), 2)
-        self.boarding_message = str(self.boarding_message or "")
-        message = fit_text_surface(self.small_font, self.boarding_message, (80, 62, 43), box.width - 60, 44)
-        self.screen.blit(message, message.get_rect(midtop=(box.centerx, divider_y + 10)))
-        body_top = divider_y + 62
-        footer_y = box.bottom - 78
-        if self.boarding_mode == "choice":
-            if self.boarding_captured:
-                labels = [("loot", "Recover Remaining Loot"), ("finish", "Finish")]
-            else:
-                labels = [("loot", "Loot the Ship"), ("attack", "Attack the Crew"), ("leave", "Leave")]
-            button_width = min(260, (box.width - 72) // max(1, len(labels)))
-            total_width = button_width * len(labels) + 14 * (len(labels) - 1)
-            x = box.centerx - total_width // 2
-            for name, label in labels:
-                self._boarding_button(name, label, pygame.Rect(x, body_top + 92, button_width, 54))
-                x += button_width + 14
-            description = "Take the stores that will fit aboard your ship, or send your crew across to fight." if not self.boarding_captured else "The vessel is under your command. Recover any remaining stores before returning to sea."
-            desc = fit_text_surface(self.font, description, (88, 65, 42), box.width - 90, 78)
-            self.screen.blit(desc, desc.get_rect(center=(box.centerx, body_top + 42)))
-            footer = "1 / L: loot     2 / A / Enter: attack     Esc: leave" if not self.boarding_captured else "Enter: recover stores     Esc: finish"
-        elif self.boarding_mode == "loot":
-            items = self.boarding_available_loot_entries(target)
-            heading_row = pygame.Rect(box.x + 35, body_top, box.width - 70, 34)
-            pygame.draw.rect(self.screen, (195, 172, 132), heading_row, border_radius=3)
-            columns = (heading_row.x + 14, heading_row.x + int(heading_row.width * 0.55), heading_row.right - 155)
-            for text, x in zip(("STORE / FITTING", "TYPE", "AVAILABLE"), columns):
-                surface = fit_text_surface(self.tiny_font, text, (75, 49, 30), 145, 24)
-                self.screen.blit(surface, (x, heading_row.y + 6))
-            list_top = heading_row.bottom + 7
-            row_height = 39
-            visible_rows = max(1, (footer_y - list_top - 14) // row_height)
-            self.boarding_loot_scroll = max(0, min(self.boarding_loot_scroll, max(0, len(items) - visible_rows)))
-            self.boarding_selected_loot = max(0, min(self.boarding_selected_loot, max(0, len(items) - 1)))
-            clip = pygame.Rect(box.x + 32, list_top, box.width - 64, visible_rows * row_height)
-            previous_clip = self.screen.get_clip()
-            self.screen.set_clip(clip)
-            for row_index, (index, item) in enumerate(items[self.boarding_loot_scroll:self.boarding_loot_scroll + visible_rows]):
-                row = pygame.Rect(clip.x, list_top + row_index * row_height, clip.width, row_height - 3)
-                row_ordinal = self.boarding_loot_scroll + row_index
-                selected = row_ordinal == self.boarding_selected_loot
-                pygame.draw.rect(self.screen, (218, 196, 157) if selected else (235, 220, 188), row, border_radius=3)
-                if selected:
-                    pygame.draw.rect(self.screen, (153, 104, 61), row, 2, border_radius=3)
-                name = fit_text_surface(self.small_font, f"{item.get('name', 'Unknown')}", (74, 49, 31), int(row.width * 0.52), row.height - 6)
-                kind = fit_text_surface(self.tiny_font, "Commodity" if item.get("kind") == "commodity" else str(item.get("category", "Fitting")).replace("_", " ").title(), (99, 72, 47), 155, row.height - 6)
-                count = fit_text_surface(self.small_font, f"× {int(item.get('quantity', 0))}", (74, 49, 31), 100, row.height - 6)
-                self.screen.blit(name, (row.x + 10, row.y + 4))
-                self.screen.blit(kind, (row.x + int(row.width * 0.55), row.y + 6))
-                self.screen.blit(count, (row.right - 105, row.y + 4))
-                self.boarding_loot_row_rects.append((row.copy(), row_ordinal))
-            self.screen.set_clip(previous_clip)
-            button_y = footer_y - 54
-            self._boarding_button("take_one", "Take One", pygame.Rect(box.x + 38, button_y, 160, 44), bool(items))
-            self._boarding_button("take_all", "Take All That Fits", pygame.Rect(box.x + 210, button_y, 205, 44), bool(items))
-            self._boarding_button("loot_done", "Done", pygame.Rect(box.right - 198, button_y, 160, 44))
-            capacity_text = f"Hold space: {self.cargo_load():.1f} / {self.cargo_capacity():.1f}  ·  Free: {self.cargo_free_space():.1f}"
-            capacity = fit_text_surface(self.small_font, capacity_text, (89, 64, 42), box.width - 66, 24)
-            self.screen.blit(capacity, capacity.get_rect(midbottom=(box.centerx, footer_y - 60)))
-            footer = "Up / Down: select     Enter: take one     Right / Shift+Enter: take all that fits     Backspace: return"
-        elif self.boarding_mode in {"battle", "report"}:
-            report = getattr(self, "boarding_round_report", {}) or {}
-            player_line = f"YOUR CREW REMAINING: {self.player_crew}     ENEMY CREW REMAINING: {getattr(target, 'crew', 0)}"
-            line = fit_text_surface(self.title_font, player_line, (81, 49, 29), box.width - 90, 34)
-            self.screen.blit(line, line.get_rect(center=(box.centerx, body_top + 48)))
-            if report:
-                casualties = fit_text_surface(
-                    self.font,
-                    f"{report.get('action', 'ATTACK').upper()}: {report.get('player_losses', 0)} of your crew lost · {report.get('enemy_losses', 0)} enemy crew lost",
-                    (111, 53, 34), box.width - 90, 32,
-                )
-                self.screen.blit(casualties, casualties.get_rect(center=(box.centerx, body_top + 94)))
-                survivors = fit_text_surface(
-                    self.small_font,
-                    f"Your crew: {report.get('player_remaining', self.player_crew)} remaining · {target.name}: {report.get('enemy_remaining', getattr(target, 'crew', 0))} remaining",
-                    (81, 58, 38), box.width - 90, 28,
-                )
-                self.screen.blit(survivors, survivors.get_rect(center=(box.centerx, body_top + 132)))
-            y = body_top + 190
-            for entry in self.boarding_battle_log[-5:]:
-                text = fit_text_surface(self.small_font, entry, (91, 65, 43), box.width - 110, 26)
-                self.screen.blit(text, text.get_rect(center=(box.centerx, y)))
-                y += 32
-            self._boarding_button("continue_attack", "Continue Attack", pygame.Rect(box.centerx - 390, footer_y - 54, 230, 48))
-            self._boarding_button("defend", "Defend", pygame.Rect(box.centerx - 125, footer_y - 54, 150, 48))
-            self._boarding_button("retreat", "Pull Back and Cut Losses", pygame.Rect(box.centerx + 55, footer_y - 54, 270, 48))
-            footer = "A / Enter: attack     D: defend     R / Esc: retreat"
-        elif self.boarding_mode == "capture":
-            available = self._boarding_available_crew()
-            minimum, maximum = ship_crew_limits(target.ship_type)
-            assigned = max(0, min(maximum, available, int(self.boarding_crew_assignment)))
-            self.boarding_crew_assignment = assigned
-            preview = self._boarding_crew_transfer_plan(assigned)
-            shortage_names = [f"{source['name']} ({source['after']}/{source['minimum']})" for source in preview
-                              if source["after"] < source["minimum"]]
-            line = fit_text_surface(self.title_font, f"CREW TO ASSIGN: {assigned}", (81, 49, 29), box.width - 90, 38)
-            self.screen.blit(line, line.get_rect(center=(box.centerx, body_top + 57)))
-            detail_lines = [
-                f"Minimum complement: {minimum}     Maximum complement: {maximum}",
-                f"Crew available to transfer from the flagship and active escorts: {available}",
-                "Surplus hands are used first; further transfers come from the flagship, then active escorts.",
-                ("Below minimum after transfer: " + ", ".join(shortage_names)) if shortage_names else "No other ship will fall below minimum with this allocation.",
-            ]
-            y = body_top + 112
-            for entry in detail_lines:
-                text = fit_text_surface(self.small_font, entry, (91, 65, 43), box.width - 90, 28)
-                self.screen.blit(text, text.get_rect(center=(box.centerx, y)))
-                y += 43
-            controls_y = footer_y - 54
-            self._boarding_button("crew_minus", "− 1", pygame.Rect(box.centerx - 265, controls_y, 90, 44))
-            self._boarding_button("crew_plus", "+ 1", pygame.Rect(box.centerx - 165, controls_y, 90, 44), self.boarding_crew_assignment < min(available, maximum))
-            self._boarding_button("crew_min", "Minimum", pygame.Rect(box.centerx - 65, controls_y, 120, 44))
-            self._boarding_button("crew_max", "Use All", pygame.Rect(box.centerx + 65, controls_y, 120, 44), self.boarding_crew_assignment < min(available, maximum))
-            self._boarding_button("commission", "Commission Ship", pygame.Rect(box.right - 240, controls_y, 200, 44))
-            footer = "Left / Right: change by one     Shift+Left / Right: change by five     Home: none     End: use all"
-        footer_surface = fit_text_surface(self.tiny_font, footer, (100, 76, 51), box.width - 50, 24)
-        self.screen.blit(footer_surface, footer_surface.get_rect(midbottom=(box.centerx, box.bottom - 14)))
+        title = "The Prize Is Taken" if self.boarding_captured else "Alongside"
+        subtitle = f"{target.name}, {target.ship_type.lower()}, hull {target.hull:.0f} of {target.max_hull:.0f}"
+        sheet, area = self.ui.draw_page(self.screen, (1000, 680), title, self.title_font, subtitle, self.italic_font)
+        bottom = self.draw_paragraphs(area, [str(self.boarding_message or "")], self.dialogue_font, self.ui.INK)
+        body = pygame.Rect(area.x, bottom + 8, area.width, area.bottom - bottom - 8)
+        footer = {
+            "choice": self.draw_boarding_choice, "loot": self.draw_boarding_loot,
+            "battle": self.draw_boarding_battle, "report": self.draw_boarding_battle,
+        }[self.boarding_mode](body)
+        self.ui.draw_footer(self.screen, sheet, footer, self.tiny_font)
+
+    def draw_boarding_choice(self, body):
+        if self.boarding_captured:
+            text = "She is yours. There may still be something worth carrying off before you put to sea."
+            buttons = [("loot", "Search her", 200, True), ("finish", "Put to sea", 200, True)]
+            footer = "Enter searches her  ·  Esc puts to sea"
+        else:
+            text = "You can take what will fit in your hold and be gone, or send your people over the rail for the whole ship."
+            buttons = [("loot", "Take her cargo", 220, True), ("attack", "Board her", 220, True), ("leave", "Leave her be", 220, True)]
+            footer = "1 takes her cargo  ·  2 boards her  ·  Esc leaves her be"
+        self.draw_paragraphs(body.move(0, 30), [text], self.dialogue_italic_font, self.ui.INK_FADED)
+        self.draw_boarding_buttons(body.y + 150, buttons)
+        return footer
+
+    def draw_boarding_loot(self, body):
+        items = self.boarding_available_loot_entries(self.boarding_target)
+        shelf = pygame.Rect(body.x, body.y, body.width, body.height - 96)
+        self.ui.draw_well(self.screen, shelf)
+        visible = max(1, (shelf.height - 12) // 38)
+        self.boarding_selected_loot = max(0, min(self.boarding_selected_loot, len(items) - 1))
+        self.boarding_loot_scroll = max(0, min(self.boarding_loot_scroll, len(items) - visible))
+        for index, (_, item) in enumerate(items[self.boarding_loot_scroll:self.boarding_loot_scroll + visible], self.boarding_loot_scroll):
+            row = pygame.Rect(shelf.x + 6, shelf.y + 6 + (index - self.boarding_loot_scroll) * 38, shelf.width - 12, 35)
+            self.ui.draw_row(self.screen, row, selected=index == self.boarding_selected_loot, alternate=index % 2 == 0)
+            kind = "cargo" if item.get("kind") == "commodity" else str(item.get("category", "fitting")).replace("_", " ")
+            self.ui.draw_line(self.screen, item.get("name", "Something"), self.small_font, self.ui.INK, (row.x + 12, row.centery), row.width * 0.5, "midleft")
+            self.ui.draw_line(self.screen, kind, self.tiny_font, self.ui.INK_FADED, (row.x + row.width * 0.58, row.centery), 180, "midleft")
+            self.ui.draw_line(self.screen, f"{int(item.get('quantity', 0))}", self.small_font, self.ui.INK, (row.right - 14, row.centery), 90, "midright")
+            self.boarding_loot_row_rects.append((row, index))
+        self.ui.draw_line(self.screen, f"Your hold has room for {self.cargo_free_space():.0f} more", self.tiny_font, self.ui.INK_FADED, (body.centerx, shelf.bottom + 8), body.width, "midtop")
+        self.draw_boarding_buttons(body.bottom - 54, [("take_one", "Take one", 170, bool(items)), ("take_all", "Take all that fits", 220, bool(items)), ("loot_done", "Done", 150, True)])
+        return "Up and Down choose  ·  Enter takes one  ·  Right takes all that fits  ·  Backspace goes back"
+
+    def draw_boarding_battle(self, body):
+        ui, target = self.ui, self.boarding_target
+        half = body.width // 2
+        for name, crew, x, colour in ((self.player_ship_name, self.player_crew, body.x, ui.INK), (target.name, int(target.crew or 0), body.x + half, ui.RUBRIC)):
+            well = pygame.Rect(x + 6, body.y + 4, half - 12, 92)
+            ui.draw_well(self.screen, well)
+            ui.draw_line(self.screen, name, self.label_font, colour, (well.centerx, well.y + 8), well.width - 20, "midtop")
+            ui.draw_line(self.screen, f"{crew} standing", self.font, ui.INK, (well.centerx, well.y + 42), well.width - 20, "midtop")
+        report = self.boarding_round_report or {}
+        lines = [f"That cost you {report.get('player_losses', 0)}, and them {report.get('enemy_losses', 0)}."] if report else []
+        self.draw_paragraphs(pygame.Rect(body.x, body.y + 114, body.width, 10), lines + self.boarding_battle_log[-4:], self.small_font, ui.INK_FADED)
+        self.draw_boarding_buttons(body.bottom - 54, [("continue_attack", "Press on", 180, True), ("defend", "Hold the rail", 180, True), ("retreat", "Cut loose", 180, True)])
+        return "A presses on  ·  D holds the rail  ·  Esc cuts loose"
 
     def handle_boarding_click(self, position):
         for rect, index in getattr(self, "boarding_loot_row_rects", []):
@@ -1207,14 +1105,10 @@ class BoardingMixin:
             if not rect.collidepoint(position):
                 continue
             if name == "loot":
-                if self.boarding_captured:
-                    self.boarding_mode = "loot"
-                    self.boarding_selected_loot = 0
-                    self.boarding_loot_scroll = 0
-                else:
-                    self.boarding_mode = "loot"
-                    self.boarding_selected_loot = 0
-                    self.boarding_loot_scroll = 0
+                self.boarding_mode = "loot"
+                self.boarding_selected_loot = 0
+                self.boarding_loot_scroll = 0
+                if not self.boarding_captured:
                     self.boarding_message = "Select the stores and fittings you want to recover."
             elif name == "attack":
                 self.start_boarding_attack()
@@ -1237,17 +1131,6 @@ class BoardingMixin:
                 pending = bool(getattr(self, "boarding_enemy_counter_pending", False))
                 self.boarding_enemy_counter_pending = False
                 self._boarding_battle_round("defend", enemy_initiative=pending)
-            elif name == "crew_minus":
-                self.boarding_crew_assignment = max(0, self.boarding_crew_assignment - 1)
-            elif name == "crew_plus":
-                self.boarding_crew_assignment = min(self._boarding_available_crew(), ship_crew_limits(self.boarding_target.ship_type)[1], self.boarding_crew_assignment + 1)
-            elif name == "crew_min":
-                minimum, _ = ship_crew_limits(self.boarding_target.ship_type)
-                self.boarding_crew_assignment = min(minimum, self._boarding_available_crew())
-            elif name == "crew_max":
-                self.boarding_crew_assignment = min(self._boarding_available_crew(), ship_crew_limits(self.boarding_target.ship_type)[1])
-            elif name == "commission":
-                self.commission_captured_ship()
             return
 
     def handle_boarding_wheel(self, amount):

@@ -1,0 +1,31 @@
+mission "The Missing Heir of Crown's Fall"
+    category "side"
+    description "A shipowner has died without a will. Find his niece, who sails aboard his ship, at Tortuga."
+    source "Crown's Fall"
+    destination "Tortuga"
+    reward 340
+    to show
+        expression time >= 1400 and jobs >= 3
+    on offer
+        conversation
+            `"Old Captain Sarmiento owned the *Dulcinea*, and he owned most of this street," says Beatriz de la Cruz, notary. "He's left no will. There's a family ashore, whom he couldn't stand, and there's a niece, whom he raised on board. The niece inherits. It's perfectly simple." She has the look of somebody who has said that before, and lived to regret it. "Would you find her? The *Dulcinea*'s at Tortuga. The girl's called Paloma."`
+            choice
+                `"I'll find Paloma."`
+                    accept
+                `"What's wrong with the family?"`
+                    `"Nothing's been proved," says the notary.`
+                    choice
+                        `"I'll find Paloma."`
+                            accept
+                        `"Families are deep water."`
+                            defer
+                `"Families are deep water."`
+                    defer
+    on accept
+        log "Looking for Paloma Sarmiento, who was raised aboard the Dulcinea and is about to inherit her. The ship's at Tortuga."
+    on visit
+        conversation
+            `Paloma is twenty, and she's upside down over the side with a caulking iron in her teeth. She takes it out to listen.`
+            `"His niece," she says. "Oh, *no*. He put that on a form once. It was for the harbour dues, because children went free if they were family." She climbs back over the rail. Behind her, very casually, the entire crew has stopped work. "He found me in a fish basket, at Havana. I'm not anybody's niece. I thought everyone knew that."`
+    on complete
+        log "Paloma isn't Captain Sarmiento's niece. He found her in a fish basket at Havana, and put her down as family so that she'd go free of harbour dues."

@@ -1,0 +1,27 @@
+mission "The Water Measure"
+    category "side"
+    description "Doña Elena wants the pipe closed. Rafael Ortiz has a different idea, and it needs a pump from Port Royal."
+    source "Puerto Cielo"
+    destination "Port Royal"
+    reward 440
+    to offer
+        has "A Pipe Behind the Wall: done"
+        expression since_mission("A Pipe Behind the Wall") >= 200
+    on offer
+        conversation
+            `"Shut it off," says Doña Elena. She's got her hat on. "I've had thirty years of other people's water. I'll go round and apologise. I've made a list."`
+            `"Señora," says Ortiz. He's looking at the wall. "There's four hundred and eleven steps from the bottom cistern to the top street. But there's only sixty from the top street to *here*."`
+            `Nobody says anything for a moment. You can hear the fountain.`
+            `"It would need some taps," says Ortiz. "And a pump, for the days when it's low. And you'd have to have a door."`
+            choice
+                `"I'll bring you a pump."`
+                    accept
+                `"Talk it over first."`
+                    defer
+    on accept
+        log "Getting a pump from Port Royal, for Doña Elena's fountain. She's going to put a door in the wall."
+    on visit
+        conversation
+            `The pump-maker at Port Royal has it ready in a day. He asks what it's for, and you tell him, and he goes away and polishes it.`
+    on complete
+        log "I've got the pump. The maker polished it."

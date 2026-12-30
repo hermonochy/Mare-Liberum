@@ -1,0 +1,34 @@
+mission "The Quiet Fleet"
+    category "side"
+    description "Four crews of retired pirates want honest work as an escort. Take Captain Tolliver's offer to the merchants of Tortuga."
+    source "Black Flag Anchorage"
+    destination "Tortuga"
+    reward 330
+    to show
+        expression time >= 1200 and jobs >= 2
+    on offer
+        conversation
+            `Captain Bram Tolliver has a scar from his ear to his collar and is wearing a cravat. He keeps touching it.`
+            `"We've given it up," he says. "There's four ships of us. We've paid back what we could, and we thought, who knows more about not being robbed than we do? So we'd like to escort people. In a polite way." He hands you a card. It has been written out by hand, and there are flowers round the edge. *TOLLIVER & COMPANY. YOU WILL NOT BE HURT.*`
+            choice
+                `"I'll show it to the merchants at Tortuga."`
+                    accept
+                `"I'd take out the part about being hurt."`
+                    `He looks at it, stricken. "That's the *guarantee*," he says.`
+                    choice
+                        `"I'll show it to the merchants at Tortuga."`
+                            accept
+                        `"They'll never go for it."`
+                            defer
+                `"They'll never go for it."`
+                    defer
+    on accept
+        log "Taking Captain Tolliver's card to Tortuga. He and three other pirate crews have retired, and want to escort merchantmen politely."
+    on visit
+        conversation
+            `The merchants pass the card round. It comes back to you with a ring on it from somebody's glass.`
+            `"I know him," says the oldest. "He took my *Providence* in the year nine. He gave me a receipt." He thinks about it. "It was the most civil robbery I've ever had. No, captain. Not on your life."`
+            `Only one of them has kept the card. Mr Aldous Crane, a quiet man at the end of the table, asks where Tolliver is lying, and how many guns he's got left. He writes it down.`
+    on complete
+        log "The merchants of Tortuga won't have Tolliver. A Mr Crane was the only one interested, and mainly in where the ships are and how well they're armed."
+        log "People" "Bram Tolliver" "Retired pirate at Black Flag Anchorage. Wears a cravat. Gives receipts."

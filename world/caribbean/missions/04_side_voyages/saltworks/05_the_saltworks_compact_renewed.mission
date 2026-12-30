@@ -1,0 +1,27 @@
+mission "The Saltworks Compact Renewed"
+    category "side"
+    description "Take the owners' answer from Tortuga to the salt workers of Sugarhook."
+    source "Tortuga"
+    destination "Sugarhook"
+    reward 540
+    to offer
+        has "A Wage in Every Sack: done"
+    on offer
+        conversation
+            `There's a letter at Nell Pike's shop, addressed to the workers of the Sugarhook pans. It's from the owners. It's very short, and somebody has leaned hard on the pen.`
+            `"They've lost three buyers since Sunday," says Nell. "I should think it's money. Go on. I want to know how it ends."`
+            choice
+                `"I'll write and tell you."`
+                    accept
+                `"I'll come back for it."`
+                    defer
+    on accept
+        log "Taking the owners' answer to Sugarhook."
+    on visit
+        conversation
+            `Rosa reads it out on the bank. The charge is dropped. The money will be paid back, with the interest. There will be an embankment, a real one, and the pans are not to drain into the lagoon any more, because of the fishing.`
+            `There's one condition. The owners want Mr Prewett dismissed.`
+            `Nobody says anything for a moment. Then Rosa folds up the letter. "All right," she says. "He's dismissed. Now we need someone to look after our money. We'd pay. It'd have to be somebody *accurate*."`
+            `Two hundred people turn round and look at Mr Prewett. He takes off his spectacles and cleans them for quite a long time.`
+    on complete
+        log "The salt workers have their money back, with interest. The owners dismissed Prewett, so the workers hired him."

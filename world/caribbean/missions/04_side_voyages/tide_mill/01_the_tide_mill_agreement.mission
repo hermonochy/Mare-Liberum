@@ -1,0 +1,32 @@
+mission "The Tide Mill Agreement"
+    category "side"
+    description "The tide mill below Puerto Cielo has stopped, and two villages each say that the other is stealing the water. Take the mill's papers to a lawyer in Santa Isabela."
+    source "Puerto Cielo"
+    destination "Santa Isabela"
+    reward 310
+    to show
+        expression time >= 700 and jobs >= 2
+    on offer
+        conversation
+            `Mateo Cordero has kept the tide mill for nineteen years. For the last month it hasn't turned.`
+            `"Every night somebody opens the sluice and lets my water out," he says. "Arriba says it's the people from Abajo. Abajo says it's Arriba. They've each put a guard on the gate, and the guards have each seen the other one do it." He rubs his face. "I've got the old agreement here. A lawyer in Santa Isabela can say who has the right to touch that gate. Then at least I'll know who to shout at."`
+            choice
+                `"I'll take it to your lawyer."`
+                    accept
+                `"What do you think is happening?"`
+                    `"I think that I'm a miller," says Mateo. "I think about flour."`
+                    choice
+                        `"I'll take it to your lawyer."`
+                            accept
+                        `"Try a padlock."`
+                            defer
+                `"Try a padlock."`
+                    defer
+    on accept
+        log "Taking the tide mill agreement to a lawyer in Santa Isabela. Somebody opens the sluice every night, and two villages blame each other."
+    on visit
+        conversation
+            `The lawyer is delighted. It's the oldest contract that she's ever held.`
+            `"Neither village may touch the gate," she says. "That's quite plain. It says that the water belongs to the miller, and the miller belongs to God, and the gate is to be opened only *for the Bishop*." She reads it again. "How odd. There's never been a bishop at Puerto Cielo."`
+    on complete
+        log "Under the old agreement nobody may open the mill sluice except for the Bishop. There has never been a bishop at Puerto Cielo."

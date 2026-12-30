@@ -1,0 +1,26 @@
+mission "The Weight of a Word"
+    category "side"
+    description "A man at San Telmo has invented a word. Take it to Nell Pike in Tortuga to be put in a dictionary."
+    source "San Telmo"
+    destination "Tortuga"
+    reward 300
+    to show
+        expression time >= 1100 and jobs >= 2
+    on offer
+        conversation
+            `"There isn't one for it," says the schoolmaster. "I've looked. It's for when you say goodbye to somebody, and it's a proper goodbye, and then you find out you're *both going the same way*." He's written it on a slip of paper. He's shy about it. "I thought that there should be one. It's quite a short word."`
+            choice
+                `"I'd use it. I'll see that it's printed."`
+                    accept
+                `"Just walk slowly."`
+                    defer
+    on accept
+        log "Taking a new word to Nell Pike in Tortuga. It's for when you've said goodbye to somebody, and then you find out that you're both going the same way."
+    on visit
+        conversation
+            `Nell reads it. She says it over once or twice, moving her lips. She doesn't laugh. "Oh, that's good," says Nell Pike. "I've *needed* that." She sets it, there and then. She pulls a proof, and gives it to you.`
+            `You shake hands. You say a proper goodbye.`
+            `Then you both of you turn, and go out of the door, and down the same street.`
+            `Neither of you says the word. But she's gone pink at the ears.`
+    on complete
+        log "There's a new word in Nell Pike's dictionary. We needed it almost at once."

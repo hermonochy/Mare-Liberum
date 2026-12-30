@@ -1,0 +1,26 @@
+mission "The Common Sluice"
+    category "side"
+    description "Deliver the Bishop's gate to the tide mill at Puerto Cielo."
+    source "Nueva Esperanza"
+    destination "Puerto Cielo"
+    reward 520
+    to offer
+        has "When the Wheel Turns: done"
+    on offer
+        conversation
+            `The gate is two feet across and beautifully made. The founder has cast a very small mitre on top of it, and he watches you to see if you're going to say anything.`
+            choice
+                `"He'll be honoured."`
+                    accept
+                `"I'll come back for it."`
+                    defer
+    on accept
+        log "Taking the Bishop's gate to Puerto Cielo."
+    on visit
+        conversation
+            `Both villages come down to watch it fitted. They stand on their own sides of the race out of habit, and then somebody passes a bottle across, and after that it's hard to say which side anybody is on.`
+            `At high water Mateo lets the wheel go. It groans, and turns, and keeps turning. At the foot of the sluice the little gate swings open, once, and shuts.`
+            `"There," says Mateo. He's holding his hat. "He's gone to supper."`
+            `The new agreement hangs in the mill. Both villages have signed it. At the bottom, for the third party, there's a smear.`
+    on complete
+        log "The tide mill turns again. Arriba and Abajo take turns to feed the Bishop, who has signed for his gate, in a manner of speaking."

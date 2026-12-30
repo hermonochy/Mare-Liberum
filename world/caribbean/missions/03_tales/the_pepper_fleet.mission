@@ -1,0 +1,32 @@
+mission "The Pepper Fleet"
+    category "side"
+    description "Three captains have lost their pepper to the same raider. Get him with the last of it, then report to Northwatch."
+    source "Belle Rive"
+    destination "Northwatch"
+    reward 640
+    objective kills 1
+    enemy "Black Sneeze" "Brig"
+    battlefield "the waters off Belle Rive" 9756 1261
+    support_ship "Clove" "Sloop"
+    to show
+        expression time >= 1800 and jobs >= 3
+    on offer
+        conversation
+            `"He's had three cargoes," says the spice merchant. "He's called the *Black Sneeze*. I don't know if he was called that *before*." He pats a barrel. "This is the last of the pepper. I want you to take the *Clove* along as bait. And if you do happen to be up wind of him, and there was an accident with a barrel—"`
+            choice
+                `"Accidents do happen."`
+                    accept
+                `"I'd need a bigger handkerchief."`
+                    defer
+    on accept
+        log "Going after a pepper thief, called the Black Sneeze. I've been given a barrel, in case of accidents."
+    on victory
+        conversation
+            `There's an accident with the barrel. A great soft grey cloud goes drifting down on the *Black Sneeze*. You hear the first one, and then you hear all of them. Not one of her guns is pointing the right way.`
+    on visit
+        conversation
+            `"What happened?" says the officer at Northwatch. He looks at your prisoners. Their eyes are like tomatoes.`
+            `"He put up a fight," you say.`
+            `"He *whad?*" says the pirate captain.`
+    on complete
+        log "Sank the Black Sneeze. The whole of the crew's still finding pepper in things."

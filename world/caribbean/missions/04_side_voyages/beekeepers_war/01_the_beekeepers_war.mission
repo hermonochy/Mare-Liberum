@@ -1,0 +1,33 @@
+mission "The Beekeeper's War"
+    category "side"
+    description "A beekeeper at Belle Rive says that her neighbour has stolen her bees. Take her complaint to the magistrate at Isla Verde."
+    source "Belle Rive"
+    destination "Isla Verde"
+    reward 300
+    to show
+        expression time >= 700 and jobs >= 1
+    on offer
+        conversation
+            `"Forty thousand of them," says Madame Odile Perrin. She's wearing a veil, and is furious behind it. "They were mine on Monday. On Tuesday they were in *his* hedge. He says that they came of their own accord." She points a smoker over the wall at an old man in a straw hat. He raises the hat. "He's been trying to get those bees for twenty years. There's a magistrate at Isla Verde who does *livestock*."`
+            choice
+                `"I'll put it to him."`
+                    accept
+                `"Can you prove that they're yours?"`
+                    `"They know my *voice*," says Madame Perrin.`
+                    choice
+                        `"I'll put it to him."`
+                            accept
+                        `"I'm staying well back."`
+                            defer
+                `"I'm staying well back."`
+                    defer
+    on accept
+        log "Taking a complaint about forty thousand stolen bees to the magistrate at Isla Verde."
+    on visit
+        conversation
+            `The magistrate looks it up. "A swarm belongs to whoever's land it settles on," he says, "unless the owner has *followed* it, and kept it in sight." He adjusts his glasses. "Did she?"`
+            `You think of Madame Perrin, at sixty-eight, in a veil. You think of the state of the wall.`
+            `"I believe that she did, sir," you say. "Through a greenhouse."`
+            `"Then they're hers," says the magistrate. "But I don't see how he's going to give them *back*."`
+    on complete
+        log "The magistrate says that the bees are still Madame Perrin's, because she chased them through a greenhouse. He doesn't know how you'd serve a writ on them."

@@ -1,0 +1,31 @@
+mission "The Common Keel"
+    category "side"
+    description "Three ports have paid for one escort squadron, and each has sent its own commander. Take their orders to the squadron at Tortuga."
+    source "Port Royal"
+    destination "Tortuga"
+    reward 360
+    to show
+        expression time >= 2600 and jobs >= 4
+    on offer
+        conversation
+            `"We've got three captains," says Commodore Anne Thorley. She's retired, and had meant to stay that way. "Port Royal sent one, Tortuga sent one, and Port Azure sent one, and they're all in *charge*. I've been asked to advise." She shows you three signal books. "In this one, a red flag means *turn left*. In this one it's *turn right*. In this one it means that dinner's ready."`
+            choice
+                `"I'll take them to Tortuga."`
+                    accept
+                `"What do you advise?"`
+                    `"I've advised," says the Commodore. "They each thanked me, and asked me to tell the other two."`
+                    choice
+                        `"I'll take them to Tortuga."`
+                            accept
+                        `"I'd keep well clear."`
+                            defer
+                `"I'd keep well clear."`
+                    defer
+    on accept
+        log "Taking three different signal books to one squadron at Tortuga. A red flag means turn left, or turn right, or dinner."
+    on visit
+        conversation
+            `The three captains receive the three books on three quarterdecks. In the afternoon they put to sea for an exercise, and somebody hoists a red flag.`
+            `You watch it from the mole, with most of Tortuga. It's very quick. One ship turns left, and one turns right, and in the middle, the third heaves to and rings a bell.`
+    on complete
+        log "The three captains tried an exercise. It was over quickly. Nobody was killed, and one of them had dinner."

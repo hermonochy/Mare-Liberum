@@ -1,0 +1,27 @@
+mission "The Whaler's Log"
+    category "side"
+    description "Take an old whaling captain's log to his daughter at Cormorant Quay. She has never forgiven him."
+    source "Mermaid's Rest"
+    destination "Cormorant Quay"
+    reward 280
+    to show
+        expression time >= 900 and jobs >= 1
+    on offer
+        conversation
+            `"He was a hard old man," says the innkeeper at Mermaid's Rest. "He died in the back room. He's got a daughter who keeps the chandler's at Cormorant Quay. She'd not come. She said that he'd cared more about whales than he did about her." She wipes the dust from a logbook. "I thought she ought to have it. I haven't read it. Well, I read a bit."`
+            choice
+                `"I'll take it to her."`
+                    accept
+                `"She's made her feelings clear."`
+                    defer
+    on accept
+        log "Taking a dead whaling captain's log to the daughter who wouldn't come to see him. She lives at Cormorant Quay."
+    on visit
+        conversation
+            `She doesn't open it. She puts it on the counter and goes on weighing nails. "Forty years, he chased them," she says. "What did he get?"`
+            `"None," you tell her. The innkeeper had marked the place. "He never killed one."`
+            `She stops weighing.`
+            `You turn it round. *March 9th. Saw a cow and her calf. Hands ready. Could not. Told the owners it was fog.* The next page is the same, and so is the one after it. There are forty years of fog in there. *April 2nd. Calf asleep on its mother's back. Thought of Bess.*`
+            `"I'm Bess," says the woman. She sits down on the nail barrel.`
+    on complete
+        log "The whaling captain never killed a whale. Whenever he saw a calf, he thought of his daughter, and told the owners that it was foggy."

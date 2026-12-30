@@ -1,0 +1,30 @@
+mission "A Matter of Inches"
+    category "side"
+    description "A very short recruit wants to join the Watch at King's Sounding. The rule is five feet and two inches."
+    source "Port Royal"
+    destination "King's Sounding"
+    reward 280
+    passengers 1
+    to show
+        expression time >= 800 and jobs >= 1
+    on offer
+        conversation
+            `"I'm five feet *one*," says Hattie Budd. She's packed. "I've tried everything. I've been hanging off a door since January. The man at King's Sounding said, come back when you've grown an inch. How long does it take to get there?"`
+            `"Eight days or so," you say.`
+            `"I'll need the use of your rigging," says Hattie Budd.`
+            choice
+                `"Help yourself."`
+                    accept
+                `"Rules are rules."`
+                    defer
+    on accept
+        log "Taking Hattie Budd to King's Sounding to join the Watch. She needs to grow an inch on the way."
+    on visit
+        conversation
+            `She's hung from the yardarm by her hands, and she's hung from it by her feet. The crew have been taking it in turns to pull. The sailmaker's put a bit of felt in her socks.`
+            `The sergeant gets out the measuring stick. "Five foot *one*," he says. He's sorry about it. He's looking out at the anchorage, though. A squall's come through while he wasn't paying attention, and there's a boat gone over with two men in it, and there's nobody at this end of the mole.`
+            `He's looking at where she was standing. There are just the socks.`
+            `She brings in the both of them, one under each arm. The sergeant's lying flat on his stomach, holding out the measuring stick for her to catch hold of.`
+            `"Five foot *two*," he says, hauling. "I'd got it upside down."`
+    on complete
+        log "Hattie Budd's in the Watch. She's five feet one. The sergeant says that he'd got the stick upside down."

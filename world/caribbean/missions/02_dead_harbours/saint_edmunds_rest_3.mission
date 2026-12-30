@@ -1,0 +1,32 @@
+mission "The Bells of Saint Edmund"
+    category "side"
+    description "Take Eleanor Whitmore and Dan Rudd to Saint Edmund's Rest."
+    source "Cormorant Quay"
+    destination "Saint Edmund's Rest"
+    lead "Eleanor Whitmore and Dan Rudd are waiting for you at Cormorant Quay with a boat full of flowers."
+    reward 240
+    to offer
+        has "The Boy in the Schoolhouse: done"
+    on offer
+        conversation
+            `It isn't far. You could nearly swim it. But neither of them seems to want to go in the ferry.`
+            `"We'd like to arrive properly," says Eleanor.`
+            choice
+                `"Then we'll do it properly."`
+                    accept
+                `"I'll take you as soon as I can."`
+                    defer
+    on accept
+        log "Taking Eleanor and Dan to Saint Edmund's Rest. She's bringing her medicine chest. I don't think she means to come back."
+    on visit
+        conversation
+            `There isn't a stone. Dan was twelve, and there had been nobody else to do it, so he had just put a school slate at the head. He's chalked it over again every Sunday, for fourteen years. DR WITMORE. HE STAYD.`
+            `Eleanor reads it. She holds out her hand for the chalk. You suppose that she means to correct the spelling. She puts one line under it, that's all, and gives him back the chalk.`
+            `The church is dim, and smells of rain. The bell rope has rotted through, so Dan goes up into the roof and leans on the bell with his shoulder. It wakes up slowly. It has a cracked, kind sort of voice. It goes out over the swollen doors and the long grass, and nobody comes.`
+            `And then somebody does. An old man in a fishing smock has come up from the shore, and is standing at the gate with his hat off. He's been hauling pots out there for years, he says. He'd thought that he heard a bell.`
+    on complete
+        conversation
+            `By the time you leave, there's a light in the doctor's house. Eleanor has found the cookery book. You can hear her from the path. She's doing the pike.`
+            set hearth_saint_edmunds_rest true
+            modify_entity port "Saint Edmund's Rest" description "The church bell rings on Sundays, and Eleanor Whitmore keeps a dispensary in her father's old house. Fishermen's children go there for their coughs, and stay to be read to out of a cookery book."
+        log "There's a light in the doctor's house at Saint Edmund's Rest. Eleanor has stayed. The fever that killed the town was just a fever. Not everything on that list was somebody's fault."

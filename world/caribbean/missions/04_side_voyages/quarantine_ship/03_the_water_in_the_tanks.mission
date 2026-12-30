@@ -1,0 +1,25 @@
+mission "The Water in the Tanks"
+    category "side"
+    description "The hulk needs a new water tank if she's going to pass an inspection. Order one at Havana."
+    source "Saint Brigid"
+    destination "Havana"
+    reward 420
+    to offer
+        has "Those Who Were Left Aboard: done"
+    on offer
+        conversation
+            `"They're voting on Friday week," says Doctor Drake. "She'll need to be inspected first. She's sound. It's only her tanks. If I could get a new one in, then they'd have nothing to say."`
+            `"They wouldn't have anything to *wear*, either," says Hepzibah.`
+            `Doctor Drake looks at her. It's quite a long look. "No," she says slowly. "They wouldn't, would they?"`
+            choice
+                `"I'll get the tank."`
+                    accept
+                `"I'm staying out of it."`
+                    defer
+    on accept
+        log "Ordering a new water tank at Havana for the quarantine hulk. Hepzibah has given the doctor an idea."
+    on visit
+        conversation
+            `The tinsmith has a tank ready. While he's rolling it out, a servant comes by with a parcel under his arm, looking from side to side. "Is this the ship for Saint Brigid?" he whispers. "It's the archdeacon's. He says to go easy on the starch."`
+    on complete
+        log "I've got the tank. I've also got a parcel from the archdeacon of Havana, about which I'm not supposed to say anything."

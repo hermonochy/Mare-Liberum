@@ -1,0 +1,55 @@
+mission "Unsinkable Sam Tunny"
+    category "side"
+    description "Take Sam Tunny, who has survived seven shipwrecks, from Mariner's Rest to Stormhaven. Nobody else will."
+    source "Mariner's Rest"
+    destination "Stormhaven"
+    reward 480
+    to show
+        expression (jobs >= 2)
+    on offer
+        conversation
+            `You can tell which one he is, because everybody else on the quay has moved away from him.`
+            `"Seven," says Sam Tunny, gloomily, before you can ask. He is a mild little man with a cork waistcoat on. "The Rose. The Two Brothers. The Constant Anne, she was hit by *lightning*. I've been the only survivor of five of them. I can pay four hundred and eighty. I'd be obliged if you didn't tell your crew."`
+            `Your crew are behind you. They heard.`
+            choice
+                `"It isn't bad luck. If anything you're the luckiest man alive."`
+                    `He brightens. "That's what I always say! It's everybody *else* who..." He trails off.`
+                    goto crew
+                `"Seven ships, and you keep on going to sea?"`
+                    `"I'm trying to get home," says Sam Tunny. "I set off in 1706."`
+                    goto crew
+            label crew
+                `There is a brief discussion behind you. Your bosun coughs. "The lads say all right," he reports, "if he's kept tied to something that floats."`
+                choice
+                    `"Done."`
+                        accept
+                    `"I'm sorry, Mr Tunny. I'm fond of this ship."`
+                        defer
+    on accept
+        log "Carrying Sam Tunny to Stormhaven. He's survived seven shipwrecks in nine years, and is trying to get home. The crew have tied him to a hen coop. He says that he's used to it."
+    on depart
+        set_sea_state rough 90
+        conversation
+            `On the second day the main halyard parts. Then the pump jams. Then a waterspout goes by, quite close, as though it was reading the name on the stern.`
+            `"This is generally how it starts," says Sam Tunny, from the hen coop.`
+            choice
+                `"Mr Tunny. Would you like to steer?"`
+                    `Everybody stares at you. "Nobody's ever *asked*," he says. You untie him. He takes the wheel in his two small hands. He turns out to know exactly what he's doing: he's been watching captains do it wrong for nine years. He eases her a point. The waterspout wanders off.`
+                    set tunny_steered true
+                `"More rope."`
+                    `He's tied to a second hen coop. The first one is washed overboard an hour later. He looks after it with a sort of tired recognition.`
+    on visit
+        conversation
+            `Stormhaven comes up out of the haze in one piece, and so, incredibly, do you. Sam Tunny stands at the gangway, looking down at the plank. He puts out one foot, and takes it back.`
+            `On the quay there's a woman with grey in her hair, and she has dropped a whole basket of eggs. "*Sam?*" she says.`
+            `"I was held up," says Sam Tunny.`
+    on complete
+        conversation
+            branch steered
+                has "tunny_steered"
+            `Your crew give three cheers, partly for him and partly for the hen coop.`
+            goto end
+            label steered
+                `"He let me steer, Bess," you can hear him telling her, all the way up the street. "I had her for two whole *days*."`
+            label end
+        log "Sam Tunny is home after nine years and seven shipwrecks. We weren't the eighth. I've had the hull looked at anyway."

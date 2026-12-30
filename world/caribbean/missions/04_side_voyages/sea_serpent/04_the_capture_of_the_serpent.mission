@@ -1,0 +1,29 @@
+mission "The Capture of the Serpent"
+    category "side"
+    description "Find Maud off Widow's Key, and get the net off her."
+    source "Mermaid's Rest"
+    destination "Sugarhook"
+    reward 540
+    objective explore "Widow's Key"
+    passengers 1
+    to offer
+        has "Nine Humps in a Line: done"
+    on offer
+        conversation
+            `The Professor's taken the point off the harpoon. She's put on a bread knife, with a cork on the end.`
+            `"I've been to three universities," she says, "and I've never once been *useful*. She was sighing. I wrote it down as a *characteristic*." She's rolled up her sleeves. "They like the grass off Widow's Key. Somebody will have to hold my feet."`
+            choice
+                `"I'll hold them."`
+                    accept
+                `"Can you swim, Professor?"`
+                    defer
+    on accept
+        log "Going to Widow's Key to cut a net off a sea cow. I'm to hold the Professor's feet."
+    on complete
+        conversation
+            `It takes most of a day. Maud lies alongside like a wet hill, and all the others lie alongside Maud. The net's grown into her. The Professor hangs head down off the side of the boat with the bread knife, talking to her all the while. She's telling her about the universities.`
+            `The last strand goes. It sinks. Maud doesn't seem to know what's happened. She moves her neck, a little, to one side. She moves it to the other.`
+            `Then she goes *down*, and all of them go down after her. There's nothing, for as long as you can hold your breath.`
+            `She comes up right out of the water, a ton and a half of her, turning over in the sun, and she lands on her back like a house falling down.`
+            `"*Now* she's a monster," says Professor Clamp, streaming wet. "Did you *see* that?"`
+        log "We cut the net off Maud. I didn't know that they could jump. I don't think that she did, either."

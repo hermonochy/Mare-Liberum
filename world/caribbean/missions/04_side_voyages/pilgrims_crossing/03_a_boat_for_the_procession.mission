@@ -1,0 +1,24 @@
+mission "A Boat for the Procession"
+    category "side"
+    description "The guard at the chapel answers to the harbour commissioners at Port Royal. Get a permit for one night."
+    source "Mermaid's Rest"
+    destination "Port Royal"
+    reward 350
+    to offer
+        has "The Chapel Without a Deed: done"
+    on offer
+        conversation
+            `"It's next week," says Zeno. "They'll come, chapel or no chapel. But the guard's got lanterns all along that beach, and they won't come up to a light. They'll turn round, and drop their eggs in the sea." He folds his arms, and unfolds them. "I can't write a letter that a commissioner would read. I've only got the one way of putting things."`
+            choice
+                `"You draw it, and I'll take it."`
+                    accept
+                `"I'll be back in good time."`
+                    defer
+    on accept
+        log "Taking a drawing to the harbour commissioners at Port Royal. We need the lanterns put out on the chapel beach for one night."
+    on visit
+        conversation
+            `The commissioners pass the drawing from hand to hand. It's a beach, with lanterns on it, and a turtle in the sea, looking.`
+            `"She does seem disappointed," says the chairman. He signs the permit. "One night. No lights, no guns, no singing. And you'd better have both of those clergymen with you, so that each of them can see that the other one isn't up to anything."`
+    on complete
+        log "We have a permit for one night on the chapel beach, with no lights and no noise. Both sides have to be there."

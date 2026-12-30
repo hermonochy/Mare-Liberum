@@ -1,0 +1,121 @@
+mission "Ten Past Four"
+    category "main"
+    description "Take Captain Ward to Blackwater Haven, far in the south, to copy the articles carved in the cistern wall."
+    source "Gallows Key"
+    destination "Blackwater Haven"
+    reward 150
+    illustration "blackwater"
+    to offer
+        has "The Ninth Article: done"
+    on offer
+        conversation
+            `Ward brings nothing aboard with him this time. No chest. Just the coat he has on.`
+            `"It's a long run south," he says. "There's nothing at the end of it but stones."`
+            choice
+                `"Is there something you want to tell me, Ward?"`
+                    `He gives it honest thought. "Yes," he says. "When we get there."`
+                    accept
+                `"Your old berth's made up."`
+                    `"Is it?" he says. He seems to need a moment. "That's good of you."`
+                    accept
+                `"I'm not ready to go so far south."`
+                    defer
+    on accept
+        log "Sailing for Blackwater Haven with Captain Ward. He doesn't talk much. He has stopped winding his watch."
+    on depart
+        conversation
+            `He stands every middle watch. Your crew, who used to grumble at him, have started taking off their hats.`
+            `On the last night you come up at four and find him at the wheel. There is a hard line of breakers ahead, and no light, and no mark. He is not looking at the chart. He is not looking at the compass either.`
+            `"There used to be three posts on the bar," says Ward, "painted white. Three crosses in a row. That meant three fathoms at low water. If you kept them in line, you were home." He moves the wheel a spoke. The surf roars down both sides of the ship, close enough to wet you, and under the keel there is nothing but deep, quiet water. "They stack them now, on that flag. Like Calvary. Whoever made it had never had to steer by it."`
+            `That isn't how he flew it.`
+    on visit
+        conversation
+            `Blackwater Haven was a town once. You can see where the street went. There are guns lying about in the grass, red with rust, still pointing at the sea.`
+            `Ward walks up from the landing like a man in his own house in the dark. He steps over a doorsill that isn't there any more. At the head of the street he stops, and puts a hand out to one side, and finds the well-curb without looking.`
+            `"Forty-one steps," he says. "Mind the ninth. It was always loose."`
+            `It is cold in the cistern and very quiet. You hold the lantern up. The whole of the far wall is writing. There are ten articles, cut deep and square by somebody who took his time, and under them, all the way down to the floor, are the marks. Initials, anchors, fish. A tiny handprint, in lime. There must be three hundred.`
+            choice
+                `Read the ninth article aloud.`
+                    goto ninth
+                `Look at Ward.`
+                    goto ward
+            label ward
+                `He isn't reading it. His lips are moving. He is saying it.`
+                goto ninth
+            label ninth
+                `"The bar is free," says the wall. "No man here owns the water, and none shall pay to come in."`
+                `"Article Nine," you say. "Theirs is Article Nine as well."`
+                `"Yes," says Ward. "I thought that was funny, when I heard. For about a minute."`
+                `He has taken out his watch. He opens it, and for the first time he turns it round, so that you can see the face. It is a handsome old silver thing, with a dent in it the size of a thumb. The hands stand at ten past four.`
+                goto knew
+            label knew
+                choice
+                    `"You're Silas Vane."`
+                        goto said
+                    `"I think I've known for a while."`
+                        goto known
+                    `Wait for him to say it.`
+                        goto waits
+            label known
+                `"I wondered," he says. "You're quicker than I was."`
+                goto tells
+            label waits
+                `It takes him a long time. "My name isn't Elias Ward," he says.`
+                goto tells
+            label said
+                `He doesn't start, or look round. He lets out a breath that he seems to have been holding for ten years. "I was," says the old man.`
+                goto tells
+            label tells
+                `He tells it to the wall rather than to you.`
+                `"We weren't saints. I took ships, before. But we'd got a town going. There was a school. I had written to the Governor, and we'd nearly settled a pardon: they'd leave us be, and we'd stop. Ashcombe brought his squadron in to sign it. He had a white flag up. So had we. We'd hung out washing. The children were down on the quay, to see the big ships."`
+                `He shuts the watch.`
+                `"There was a lieutenant aboard the second ship who had been told to fire on us, and wouldn't. Ashcombe had him shot for it, and he went over the side. I pulled him out. I don't know why him. There were so many people in the water. He was twenty-eight. He lived for three days, and he kept saying that he was sorry. His name was Elias Ward."`
+                goto name
+            label name
+                `"We buried him at Puerto Cielo. I put my own initials on the stone, so that they'd stop looking for me. And I took his name, and his papers, because..." He considers it. "It was a good name. It seemed to me that somebody ought to be using it."`
+                choice
+                    `"That first morning on the quay. It was the Gull you wanted."`
+                        goto gull
+                    `"And then they made a monster out of yours."`
+                        goto monster
+            label gull
+                `"Yes," he says straight away. "Isabel Crowe had been asking Mara about Blackwater, and then she vanished, and there was her ship with a stranger on it. I wanted whatever she'd hidden. That was the first day." He turns the watch over in his fingers.`
+                branch sailed_together
+                    has "ward_gave_advice"
+                `"You wouldn't have me aboard, and quite right too. So I kept a mile astern of you instead. After Saint Brigid it wasn't for the chart any more. I'm sorry. I ought to have said so sooner."`
+                goto monster
+                label sailed_together
+                    `"By Havana, it wasn't for that any more. I kept telling myself it was. I'm sorry. I ought to have said so sooner."`
+                goto monster
+            label monster
+                `"I was in Ashen Bay, in 'seven, selling molasses," he says. "And I heard a voice come over the water, out of the dark, and it said that it was me. That one drank. After Golden Promise there was a new one, and he was better at it. Every town they burned, they burned in my name."`
+                branch heard_thrale
+                    has "ward_gave_advice"
+                goto judge
+                label heard_thrale
+                    `"And then I heard the new one coming up your companionway," says the old man, "asking for more gravy. I had to go and lie down."`
+                    `You remember the closed cabin door. *Touch of the old fever.*`
+                goto judge
+            label judge
+                `He looks at you then. He looks like exactly what he is: an old man in a cellar. "Well," says Silas Vane. "You've every right to put me ashore."`
+                choice
+                    `"You've had my back since the Cutlass Shoals. Get your coat, Captain."`
+                        set vane_forgiven true
+                        `He looks away quickly, at the wall. "It's dusty down here," he says after a bit.`
+                    `"You should have told me. I'm angry, and I'm going to stay angry for a while."`
+                        set vane_forgiven false
+                        `"That's fair," he says. "I would be." He seems, of all things, relieved. "Take your time over it. I've nowhere to be."`
+                    `"What do you want to do now?"`
+                        set vane_forgiven true
+                        `It is plainly not a question he expected. "I'd like my name back," he says slowly. "And I'd like him to have his."`
+    on complete
+        conversation
+            `You make the rubbing together, on four sheets of Nell's best paper, with a lump of cobbler's wax. He holds the lantern. Every so often he puts a finger on one of the marks and says who it was.`
+            `Before you go up, he takes something from his pocket and hangs it on an old nail by the door. Then he strikes a light, and gets down on his knees, stiffly, in what used to be the harbour kitchen, and makes a very small fire out of driftwood.`
+            `"There," he says, when it has caught. "Somebody who belongs here."`
+            set hearth_blackwater_haven true
+            modify_entity port "Blackwater Haven" description "A ruined free harbour behind a dangerous bar. The Company bombarded it under a flag of truce in 1705. Its articles are still cut into the wall of the cistern, and somebody has put three white posts back on the bar."
+        log "Elias Ward is Silas Vane. The real one. In 1705 he was about to accept a pardon for Blackwater Haven when Lucian Ashcombe opened fire under a white flag, at ten past four. A young Company lieutenant named Elias Ward refused the order, was shot for it, and died three days later. Vane buried him under his own initials and has lived under his name ever since."
+        log "Copied the articles of Blackwater from the cistern wall. The ninth reads: The bar is free. No man here owns the water, and none shall pay to come in."
+        log "People" "Elias Ward" "Is Silas Vane. The real Elias Ward was a lieutenant who would not fire on a white flag. Vane took his name because he thought somebody ought to be using it."
+        log "People" "Captain Vane" "He has been a mile astern of me all year, in a brig full of molasses."

@@ -1,0 +1,32 @@
+mission "The Ropewalk Agreement"
+    category "side"
+    description "The ropewalk at Port de Lune has lost its contract because a rope broke. Take a piece of it to be tested at Port Royal."
+    source "Port de Lune"
+    destination "Port Royal"
+    reward 330
+    to show
+        expression time >= 1200 and jobs >= 2
+    on offer
+        conversation
+            `"Pike," says the man at the ropewalk. "Jonas Pike. No relation to the printer. Everybody asks." He's got a yard of cable in his hands, as thick as your arm, with a frayed end. "This parted, and a mast went over the side. The inspector says that our hemp's rotten. That's sixty people out of work. I've laid rope since I was nine, and there's *nothing wrong with that hemp*."`
+            `He gives it to you, frayed end first. "There's a testing bench at Port Royal. Would you?"`
+            choice
+                `"I'll have it tested."`
+                    accept
+                `"What do you think happened?"`
+                    `"I think I'd like to know that," says Pike, "before I say it."`
+                    choice
+                        `"I'll have it tested."`
+                            accept
+                        `"I'd buy a different rope."`
+                            defer
+                `"I'd buy a different rope."`
+                    defer
+    on accept
+        log "Taking a length of broken cable from the ropewalk at Port de Lune to the testing bench at Port Royal."
+    on visit
+        conversation
+            `The tester unpicks it, strand by strand, and lays them out in a row. Then he smells them.`
+            `"The hemp's good," he says. "It's better than good. But it's been laid wet." He rolls a yarn between his fingers, and it leaves a mark. "It should've hung for three weeks. I don't suppose that it had three days. Somebody was in a hurry."`
+    on complete
+        log "The rope from Port de Lune was good hemp, but it was laid before it was dry. Somebody had been in a hurry."

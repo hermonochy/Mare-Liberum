@@ -1,0 +1,30 @@
+mission "The Market at Mariner's Rest"
+    category "side"
+    description "A shipping house has leased every stall in the market at Mariner's Rest and left them empty. Take the old market charter to a lawyer in Tortuga."
+    source "Mariner's Rest"
+    destination "Tortuga"
+    reward 320
+    to show
+        expression time >= 1000 and jobs >= 2
+    on offer
+        conversation
+            `"It's all locked up," says Pablo Serrat. He sells candles. At the moment he's selling them from his hat. "Pargeter and Company have rented every stall for the year. All forty. They haven't put a thing in them. They want us to buy our candles from *their* warehouse." He takes out a very old piece of parchment. "This was my grandmother's. It's the market charter. Nobody can read it. There's a man in Tortuga who does old writing."`
+            choice
+                `"I'll have it read."`
+                    accept
+                `"Why not just set up in the street?"`
+                    `"It's four pence a day, for obstruction," says Pablo. "I've got a season ticket."`
+                    choice
+                        `"I'll have it read."`
+                            accept
+                        `"Business is business."`
+                            defer
+                `"Business is business."`
+                    defer
+    on accept
+        log "Taking the market charter of Mariner's Rest to be read in Tortuga. A company called Pargeter's has rented all the stalls and is leaving them empty."
+    on visit
+        conversation
+            `The man in Tortuga does it for a pint. "It's a grant for a market," he says. "It's to be held *upon the ringing of the bell*. Whoever rings the bell in the morning opens the market. And whoever opens it can have the first stall *of their choosing, free, until sundown*." He turns it over. "And whoever helps them to ring it has the next. It doesn't say anything about a lease."`
+    on complete
+        log "Under the old charter, whoever rings the market bell gets the first stall of the day, free. Whoever helps gets the next."

@@ -1,0 +1,34 @@
+mission "The Foreman's Deadline"
+    category "side"
+    description "Take Leon and the broken rope to the harbour court at San Telmo. Slater has sent a cutter to make sure that neither of them gets there."
+    source "Port de Lune"
+    destination "San Telmo"
+    reward 640
+    objective kills 1
+    enemy "The Yard Dog" "Cutter"
+    battlefield "the waters off Port de Lune" 17482 5887
+    passengers 1
+    to offer
+        has "A Test Under Load: done"
+    on offer
+        conversation
+            `Leon has been sleeping under the rope. He's got hemp in his hair. "I'll say it," he says. "I'll say all of it. I'd rather."`
+            `"There's a cutter off the point, the *Yard Dog*," says Pike. "She's been there since yesterday. She's Slater's." He gives you a coil of his own cable, tarred and dry. "It hung for five weeks. If you have to pull anything over, you use that."`
+            choice
+                `"Come on, Leon."`
+                    accept
+                `"Let the court come to him."`
+                    defer
+    on accept
+        log "Taking Leon, the foreman, to the harbour court at San Telmo. Slater's cutter, the Yard Dog, is waiting for us."
+    on victory
+        conversation
+            `You put a line on what's left of the *Yard Dog* and tow her in for evidence. She weighs forty tons. Pike's cable doesn't so much as creak.`
+    on visit
+        conversation
+            `Leon tells the court everything, looking at the floor. When he's finished, the judge asks to see the rope that you used for the tow.`
+            `"This came from the same ropewalk?" he says. "How long did it hang?"`
+            `"Five weeks, sir," says Leon. "It's how you're supposed to do it."`
+            `"Then I'd suggest," says the judge, "that everyone goes back to doing it like that."`
+    on complete
+        log "The court has found against Slater. The ropewalk gets its contract back. Pike's own cable towed a forty-ton cutter to San Telmo, and it never creaked."

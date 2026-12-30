@@ -1,0 +1,59 @@
+mission "The Captain Who Talked Too Much"
+    category "side"
+    description "Go to San Gabriel del Este, get visibly drunk near Lord Strake, and let slip that somebody is quietly buying up the mine at Golden Promise."
+    source "Sugarhook"
+    destination "San Gabriel del Este"
+    lead "Ambrose Tully has shut his surgery in Sugarhook, and is on his way to Golden Promise with two hundred toothbrushes. He has a part for you to play."
+    reward 140
+    to offer
+        has "The Town Built on Gold: done"
+    on offer
+        conversation
+            `Tully has got a plan. It has made him stand up straight. He's about six foot four.`
+            `"I'll go and get the dust out," he says. "I've two hundred toothbrushes, and I've written to everybody he ruined. That'll take us about three weeks. And meanwhile, you go to San Gabriel." He looks slightly ashamed of himself. "He's selling forged shares in that mine. He doesn't own it any more, we do. He sold it to us. So I thought, well, suppose that he wanted to *buy it back?*"`
+            choice
+                `"Why on earth would he do that?"`
+                    `"Because you're going to beg him not to find out," says Tully.`
+                    goto plan
+                `"What do I have to do?"`
+                    `"Drink," says Tully.`
+                    goto plan
+            label plan
+                choice
+                    `"I've trained for this my whole life."`
+                        accept
+                    `"I'll need to think about it."`
+                        defer
+    on accept
+        log "The plan is to sell Lord Strake his own mine. I'm to go to San Gabriel, and be indiscreet at him. Meanwhile Tully and the people of Golden Promise will be brushing his gold off the walls."
+    on visit
+        conversation
+            `Lord Strake is holding court in the best tavern in San Gabriel. He does have lovely teeth. You take the next table, and you start to cry.`
+            `It takes him about ten minutes to come over. "My dear fellow," he says. "Whatever is the matter?"`
+            choice
+                `"I'm not allowed to talk about it."`
+                    goto lure
+                `"They're so *thin*. And they won't sell me any shares."`
+                    goto thin
+            label thin
+                `"Who won't?" says Lord Strake.`
+                `"I'm not allowed to talk about it."`
+                goto lure
+            label lure
+                `Nothing else that you could have said would have made him pull up a chair so fast. He orders you a brandy. He orders you another. Between sobs, you let him drag it out of you. You took some people to a dead town called Golden Something. There was a tall one, with instruments. They've been buying up old shares, from widows, for pennies. They made your crew swear on a Bible. And they've been bringing up *sacks*.`
+                choice
+                    `"He said they'd only stopped forty feet short."`
+                        goto hook
+                    `"I found this in my shoe." (Show him a pinch of gold dust.)`
+                        goto shoe
+            label shoe
+                `He wets one finger, and touches it to the dust, and holds it up to the candle. You have never seen a man's face go so still.`
+                goto hook
+            label hook
+                `"How very interesting," says Lord Strake. His voice is as smooth as butter. Only one eyelid is twitching. "And you say they've bought *most* of the shares?"`
+    on complete
+        conversation
+            `He is gone before you have finished the brandy. Through the window you see him running for the harbour with his wig in his hand.`
+            `You finish the brandy.`
+        log "I cried into Lord Strake's best brandy and told him everything I'd been sworn not to. He has chartered the fastest boat in San Gabriel. He's going to Golden Promise to buy up a gold mine before anybody realises what it's worth."
+        log "People" "Lord Strake" "Sold a town a mine with no gold in it. Lovely teeth. Can't bear to think that somebody else may be getting something for nothing."

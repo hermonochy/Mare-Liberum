@@ -1,0 +1,23 @@
+mission "The Clerk's Copy"
+    category "side"
+    description "Ask Edmund Shaw whether any of the dead men left a family."
+    source "Tortuga"
+    destination "La Compagnie"
+    reward 360
+    to offer
+        has "A Signature Without Silver: done"
+    on offer
+        conversation
+            `"If he didn't spend it," says Nell, "then somebody else did. Find the wives."`
+            choice
+                `"Shaw will know."`
+                    accept
+                `"I'll take it up later."`
+                    defer
+    on accept
+        log "Going back to La Compagnie to ask Shaw about the dead men's families."
+    on visit
+        conversation
+            `"The pension stops when a man dies," says Shaw. "It's in the articles. A widow gets nothing. I've seen a woman handed the letter at the graveside." He's looking down the list. "But that's Mary Tarrant's boy's school fees, that is. I always wondered how she did it. And that's Peg Oakes. That's the Dunns." He stops. "I *know* these people. They all said the same thing. They said that the Company had been very decent about it."`
+    on complete
+        log "Mr Lovelace kept the dead men on the books and gave the money to their widows. He told them that it came from the Company. None of them ever knew."

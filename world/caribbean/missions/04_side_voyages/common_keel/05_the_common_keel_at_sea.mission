@@ -1,0 +1,37 @@
+mission "The Common Keel at Sea"
+    category "side"
+    description "Take the squadron's one signal book to Port Azure and Port Royal, and see how the ferry is managing without Mrs Gammon."
+    source "Tortuga"
+    destination "Port Royal"
+    reward 640
+    waypoint "Port Azure" "Deliver the new signal book"
+    waypoint "Havana" "Call at the ferry, and see how it's getting on"
+    objective route
+    to offer
+        has "A Fleet by Agreement: done"
+        expression since_mission("A Fleet by Agreement") >= 900
+    on offer
+        conversation
+            `It's been a good deal more than a month. The squadron comes in to Tortuga in line ahead, all three of them, as if there was a ruler under the water. A blue flag goes up, and they all turn left.`
+            `"I'm just staying until they've got it," says Mrs Gammon. She gives you some books, printed, with one flag on each page. "One for each port. And you could stop at Havana. My sister's minding the ferry. I expect that it's chaos."`
+            choice
+                `"I'll look in on it."`
+                    accept
+                `"Aye, ma'am. Shortly."`
+                    defer
+    on accept
+        log "Taking the new signal book to Port Azure and Port Royal. Mrs Gammon wants me to call at Havana to see how her sister's getting on with the ferry."
+    on waypoint_1
+        conversation
+            `The secretary at Port Azure stands up to take it from you. "Is she pleased with us?" he asks.`
+    on waypoint_2
+        conversation
+            `You take the ferry at Havana. It's raining. Ninety people get on.`
+            `"SIT," says somebody at the stern, who is short, and about fifty-five. She's peeling a carrot.`
+    on visit
+        conversation
+            `Commodore Thorley turns over the pages. There are twelve flags. The last one's plain white, and under it, it says: *WELL DONE.*`
+            `"We had two hundred signals, in my day," she says. "I don't believe that we had that one."`
+    on complete
+        log "The squadron has one signal book and one commander. It has twelve flags, and the last one is for Well Done. The ferry's in good hands."
+        log "People" "Mrs Gammon" "Commands the joint squadron. Is only staying until they've got it."

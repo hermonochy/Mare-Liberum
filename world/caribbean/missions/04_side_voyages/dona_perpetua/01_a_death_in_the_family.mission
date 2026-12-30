@@ -1,0 +1,28 @@
+mission "A Death in the Family"
+    category "side"
+    description "Doña Perpetua Salas solves murders. She needs a ship, somebody to hold the lamp, and a passage to Santa Isabela."
+    source "Puerto Escondido"
+    destination "Santa Isabela"
+    reward 460
+    passengers 2
+    to show
+        expression time >= 1900 and jobs >= 4 and mission("The Only Witness") == "done"
+    on offer
+        conversation
+            `You remember the courtroom at Puerto Escondido, from when you brought the parrot. There was a small, stout old woman in the front row, knitting. She'd looked at the jury, and at the parrot, and at you.`
+            `Now she's sitting on your hatch. She has her knitting with her, and a silent boy with a lamp.`
+            `"I'm Perpetua Salas," she says. "I find out who's done it. I'm not official. They *hate* it." She counts some stitches. "Don Evaristo Lugo has been poisoned, at Santa Isabela. There were five people in the house, and they all say that they loved him. I met him once. I want a captain who can keep quiet. You looked as though you'd noticed the man with the wet boots."`
+            choice
+                `"He'd been standing in the fountain. Come aboard."`
+                    accept
+                `"I'm not much of a noticer."`
+                    defer
+    on accept
+        log "Taking Doña Perpetua Salas to Santa Isabela. A man called Don Evaristo Lugo's been poisoned, and there were five people in the house who all say that they loved him."
+    on visit
+        conversation
+            `Don Evaristo's laid out in the front parlour, with candles. There are his wife, his brother, his doctor, the cook, and a nephew. Nobody's crying. Perpetua goes and stands right next to him, and knits.`
+            `"He looks well," she says presently.`
+            `She lets you in on it outside. "There's no *smell*. And there's a fly, that sat on his nose, and he—never mind. Did you see who was looking at the window?" It had been the cook.`
+    on complete
+        log "All five of the people in Don Evaristo's house say that they loved him. The cook kept looking out of the window. Doña Perpetua's interested in a fly."

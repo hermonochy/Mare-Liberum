@@ -1,0 +1,27 @@
+mission "A Quay for Small Traders"
+    category "side"
+    description "Take the new leases to Mariner's Rest."
+    source "Havana"
+    destination "Mariner's Rest"
+    reward 500
+    to offer
+        has "The Market Bell: done"
+    on offer
+        conversation
+            `There are forty leases, a penny a week. The factor signed them all on the courthouse steps, very fast. He's asked for one thing in return, and it's in writing, and underlined.`
+            choice
+                `"Whatever it is, he can have it."`
+                    accept
+                `"I'll take them when I'm next that way."`
+                    defer
+    on accept
+        log "Taking forty new leases to Mariner's Rest. The factor has asked for one thing in return."
+    on visit
+        conversation
+            `There are forty stalls, and forty awnings. There's cheese, and rope, and somebody with a monkey. The bell-house is quiet. Pablo reads out the condition from the top of a barrel.`
+            `"*That the said bell be rung no more than once in the year.*"`
+            `There's a groan. Then an old woman who sells eggs wants to know if it says *how long for*.`
+            `It doesn't. They're planning a festival.`
+    on complete
+        log "The market's open. By agreement the bell may be rung only once in the year. They've decided that it'll be for three days."
+        log "People" "Pablo Serrat" "Sells candles at Mariner's Rest. Has stopped selling them from his hat."

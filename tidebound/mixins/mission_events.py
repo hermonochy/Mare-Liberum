@@ -3,53 +3,13 @@ import json
 
 from ..common import *
 from ..mission_system import MissionParser
-from ..mission_expression import MissionExpression, MissionExpressionError
+from ..mission_expression import MissionExpressionError, compiled_expression
 from .. import world_data as world_data_module
 from .. import ships as ships_module
 
 
 class MissionEventsMixin:
     EVENT_STATUSES = {"waiting", "scheduled", "active", "cooldown", "completed", "disabled"}
-    REPAIRED_MISSION_FILES = frozenset({
-        "103_a_reef_of_burning_sails.mission",
-        "104_the_mutiny_at_kings_sounding.mission",
-        "105_a_captains_two_oaths.mission",
-        "106_the_black_armadas_wake.mission",
-        "107_the_price_of_the_crown.mission",
-        "108_one_flag_for_the_dead.mission",
-        "109_the_passage_of_no_return.mission",
-        "122_a_governors_safe_conduct.mission",
-        "123_the_crowns_muster.mission",
-        "124_the_fort_of_quiet_guns.mission",
-        "125_a_royal_debt.mission",
-        "126_the_patrols_oath.mission",
-        "127_the_free_captains_assembly.mission",
-        "128_a_vote_in_saltwater.mission",
-        "129_a_powder_kegs_price.mission",
-        "130_no_flag_at_the_quay.mission",
-        "131_a_harbours_word.mission",
-        "132_the_crowns_hidden_squadron.mission",
-        "133_the_garrison_of_the_drowned_key.mission",
-        "134_the_kings_diver.mission",
-        "135_a_war_beneath_the_flags.mission",
-        "136_the_crowns_share.mission",
-        "137_the_free_fleet_musters.mission",
-        "138_the_captains_mutiny.mission",
-        "139_powder_keg_at_crowns_fall.mission",
-        "140_no_captains_chains.mission",
-        "141_the_charter_of_three_harbours.mission",
-        "142_the_kings_last_squadron.mission",
-        "143_a_governors_choice.mission",
-        "144_the_fleet_at_kings_sounding.mission",
-        "145_the_admiraltys_reckoning.mission",
-        "146_the_crowns_price.mission",
-        "147_a_council_of_captains.mission",
-        "148_the_gallows_key_mutiny.mission",
-        "149_the_free_ports_trial.mission",
-        "150_the_last_black_flag.mission",
-        "151_a_fleet_without_masters.mission",
-        "99_the_harbours_last_lantern.mission",
-    })
 
     def initialise_mission_events(self):
         self.world_flags = {}
@@ -123,20 +83,9 @@ class MissionEventsMixin:
                     continue
                 current = self.ambient_mission_states[mission_id]
                 status = str(saved.get("status", "waiting"))
-                current["status"] = status if status in {"waiting", "active", "completed"} else "waiting"
+                current["status"] = status if status in {"waiting", "active", "completed", "put_off"} else "waiting"
                 current["trigger_count"] = max(0, int(saved.get("trigger_count", 0)))
                 current["cooldown_remaining"] = max(0.0, float(saved.get("cooldown_remaining", 0.0)))
-        mission_states = getattr(self, "mission_states", {})
-        for mission in self.missions:
-            state = self.ambient_mission_states.get(mission.mission_id)
-            if (
-                state is not None
-                and state["status"] == "completed"
-                and mission_states.get(mission.mission_id, "available") == "available"
-                and mission.path.name in self.REPAIRED_MISSION_FILES
-            ):
-                state["status"] = "waiting"
-                state["cooldown_remaining"] = 0.0
         if isinstance(saved_islands, list):
             for island in saved_islands:
                 if not isinstance(island, dict) or not isinstance(island.get("polygon"), list):
@@ -674,6 +623,10 @@ class MissionEventsMixin:
                 self.add_journal(f"The world script could not create {kind} '{entity_id}': {error}")
             return False
 
+    @staticmethod
+    def port_geometry(port):
+        return port.x, port.y, port.shore_x, port.shore_y, port.exit_heading
+
     def modify_script_entity(self, kind, entity_id, updates, replace=False, record=True):
         kind = self.script_entity_kind(kind)
         entity_id = str(entity_id)
@@ -709,6 +662,7 @@ class MissionEventsMixin:
                     raise ValueError("Polygon coordinates must be finite pairs")
             if kind == "port":
                 previous_faction = str(entity.faction)
+                previous_geometry = self.port_geometry(entity)
                 requested_faction = str(current.get("faction", entity.faction))
                 if requested_faction not in world_data_module.FACTION_NAMES:
                     raise ValueError(f"Unknown faction {requested_faction!r} for port {entity_id}")
@@ -734,21 +688,18 @@ class MissionEventsMixin:
                 entity.outfitter_categories = list(current.get("outfitter_categories", entity.outfitter_categories or []))
                 entity.services_authored = entity.prosperity_authored = entity.outfitter_categories_authored = True
                 entity.service_profile_faction = entity.faction
-                if hasattr(self, "harbour_layouts"):
+                if self.port_geometry(entity) != previous_geometry:
                     from ..harbour_geometry import harbour_layout
-                    from ..config import PORT_BERTH_COUNT, PORT_BERTH_SPACING
+                    from ..settlements import build_port_settlements
                     self.harbour_layouts[entity.name] = harbour_layout(entity, PORT_BERTH_COUNT, PORT_BERTH_SPACING, self.land)
                     self.harbour_wall_polygons = [poly for layout in self.harbour_layouts.values() for poly in layout["collision_polygons"]]
-                if hasattr(self, "port_greetings"):
-                    self.port_greetings[entity.name] = f"The harbour office at {entity.name} flies the colours of the {entity.faction}."
-                if hasattr(self, "news_by_port"):
-                    if entity.services.get("harbour_news", False):
-                        self.news_by_port[entity.name] = f"News from {entity.region}: reports are available at {entity.name}."
-                    else:
-                        self.news_by_port.pop(entity.name, None)
-                if hasattr(self, "port_settlements"):
-                    from ..settlements import build_port_settlements
                     self.port_settlements = build_port_settlements(self.ports, self.land)
+                if entity.faction != previous_faction:
+                    self.port_greetings[entity.name] = f"The harbour office at {entity.name} flies the colours of the {entity.faction}."
+                if entity.services.get("harbour_news", False):
+                    self.news_by_port.setdefault(entity.name, f"Word at {entity.name} is that things are changing here, and for once nobody minds.")
+                else:
+                    self.news_by_port.pop(entity.name, None)
             elif kind == "island":
                 old_polygon = entity.get("polygon", [])
                 new_polygon = current.get("polygon", old_polygon)
@@ -1354,7 +1305,7 @@ class MissionEventsMixin:
 
     def evaluate_mission_script_expression(self, expression):
         variables, functions = self.mission_expression_context()
-        return bool(MissionExpression(expression).evaluate(variables, functions))
+        return bool(compiled_expression(expression).evaluate(variables, functions))
 
     def update_active_mission_encounters(self):
         if self.conversation is not None:
@@ -1399,6 +1350,8 @@ class MissionEventsMixin:
                 continue
             if state["status"] == "active":
                 state["status"] = "waiting"
+            if state["status"] == "put_off":
+                continue
             if state["cooldown_remaining"] > 0.0:
                 state["cooldown_remaining"] = max(0.0, state["cooldown_remaining"] - dt)
                 continue
@@ -1442,7 +1395,9 @@ class MissionEventsMixin:
             "status": "active", "trigger_count": 0, "cooldown_remaining": 0.0,
         })
         deferred = bool(self.world_flags.pop(f"mission_deferred:{mission.mission_id}", False))
-        if deferred:
+        if deferred and mission.category in {"main", "side"} and mission.source == self.docked_port:
+            current["status"] = "put_off"
+        elif deferred:
             current["status"] = "waiting"
             current["cooldown_remaining"] = max(12.0, min(30.0, float(mission.cooldown_seconds)))
         else:
@@ -1685,7 +1640,7 @@ class MissionEventsMixin:
                 continue
             if any(
                 point_in_polygon((x, y), polygon)
-                or nearest_polygon_edge(x, y, polygon)[1] < 70.0
+                or is_near_polygon_edge(x, y, polygon, 70.0)
                 for polygon in land_polygons
             ):
                 continue
@@ -1864,16 +1819,16 @@ class MissionEventsMixin:
                 return False
             if any(point_in_polygon(point, points) for point in polygon):
                 return False
-            if any(nearest_polygon_edge(point[0], point[1], polygon)[1] < 70.0 for point in points):
+            if any(is_near_polygon_edge(point[0], point[1], polygon, 70.0) for point in points):
                 return False
-            if any(nearest_polygon_edge(point[0], point[1], points)[1] < 70.0 for point in polygon):
+            if any(is_near_polygon_edge(point[0], point[1], points, 70.0) for point in polygon):
                 return False
         record = {"name": name, "polygon": points}
         self.dynamic_islands.append(record)
         self.land.append(points)
         self.set_world_flag(f"island_discovered:{name}", True)
         self.add_journal(f"A previously uncharted island has appeared on the chart: {name}.")
-        self.toast_message(f"UNCHARTED LAND SIGHTED · {name}", 6.0)
+        self.toast_message(f"Land, where the chart has none: {name}.", 6.0)
         return True
 
     def reveal_event_island(self, name):
@@ -1890,7 +1845,7 @@ class MissionEventsMixin:
         if matched:
             self.set_world_flag(f"island_discovered:{name}", True)
             self.add_journal(f"The island of {name} has been marked on your chart.")
-            self.toast_message(f"CHART UPDATED · {name}", 4.0)
+            self.toast_message(f"{name} is on your chart.", 4.0)
         return matched
 
     def format_mission_event_text(self, value, values=None):
@@ -2193,7 +2148,7 @@ class MissionEventsMixin:
                 if wreck:
                     wreck.discovered = True
                     self.add_journal(f"A shipwreck has been marked on the chart: {wreck.name}.")
-                    self.toast_message(f"WRECK LOCATED · {wreck.name}", 4.0)
+                    self.toast_message(f"The wreck of {wreck.name} is on your chart.", 4.0)
             elif kind == "set_port_faction":
                 port = self.ports_by_name.get(str(action.get("port", "")))
                 if port:

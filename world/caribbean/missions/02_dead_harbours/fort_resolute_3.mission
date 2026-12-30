@@ -1,0 +1,40 @@
+mission "The Relief of Fort Resolute"
+    category "side"
+    description "Take Dorcas Yeo to Fort Resolute, along with Sergeant Pym's orders."
+    source "Gannet's Reach"
+    destination "Fort Resolute"
+    lead "Dorcas Yeo is waiting on the jetty at Gannet's Reach with one bag, a ham, and her good hat."
+    reward 420
+    to offer
+        has "Signal Observed: done"
+    on offer
+        conversation
+            `She has a bag, a ham, and her good hat. She has also written out a list of everything that she knows about him, both sides of the paper, in case he turns out not to be the one she thinks.`
+            `Finch's envelope has caught up with you. It has eleven seals on it. He seems to have used every one in the office.`
+            choice
+                `"Shall we, Mrs Yeo?"`
+                    accept
+                `"I need one more day."`
+                    defer
+    on accept
+        log "Taking Dorcas Yeo to Fort Resolute, along with a ham and Sergeant Pym's relief in writing."
+    on visit
+        conversation
+            `"HALT!" says the voice. "Who goes th..."`
+            `He has seen the hat.`
+            `You have watched men under fire. You have never seen one go so completely to pieces. He drops the musket. The bird flies out of it. He tries to salute and to do up a button with the same hand.`
+            `Dorcas climbs the last step, puffing, and looks him up and down, all five feet of him.`
+            `"What colour?" she says sternly.`
+            `"Grey," whispers Sergeant Pym.`
+            `"And why did the bishop take a ladder to the..."`
+            `"Because he'd been promised a *high* mass," says the Sergeant, and she puts down the ham and laughs until she has to hold on to the wall.`
+    on complete
+        conversation
+            `You give him the envelope. He opens it with great care, reads it through twice, and stands up very straight.`
+            `"It says that I'm relieved," he says. He looks round at the guns, and the flagstaff, and the goats. It is terrible to see. "Oh," he says. "I see. Yes. I suppose that's all right, then."`
+            `Dorcas takes the paper out of his hand, and turns it over, and lends him her pencil. "Go on," she says. "Sign yourself up again. I've always wanted to live somewhere with a view."`
+            `You are the witness. Finch's forms turn out to cover it. *Garrison of Fort Resolute,* writes the Sergeant, in his best hand. *Two.* Then he pays you your passage money out of the regimental chest and makes you sign for it.`
+            set hearth_fort_resolute true
+            modify_entity port "Fort Resolute" description "An enormous fortress guarding a strait that nobody uses. Garrisoned by Sergeant Pym and Mrs Pym, who have put up curtains. Visitors are asked for the password, and then given lunch."
+        log "Sergeant Pym was relieved in writing, and re-enlisted straight away. The garrison of Fort Resolute now stands at two. There is a wedding cake made out of ration biscuit."
+        log "Fort Resolute was on the list of dead harbours. It never was. Pym has had the kitchen fire lit for nineteen years."

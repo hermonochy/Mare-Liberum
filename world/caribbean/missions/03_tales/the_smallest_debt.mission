@@ -1,0 +1,26 @@
+mission "The Smallest Debt"
+    category "side"
+    description "A bank at St Anne's Exchange can't close its books because of one farthing. Take a demand for it to an old soldier at Redoubt."
+    source "St Anne's Exchange"
+    destination "Redoubt"
+    reward 300
+    to show
+        expression time >= 1000 and jobs >= 2
+    on offer
+        conversation
+            `"It's *one farthing*," says the banker. His collar's undone. "It's owed by a Corporal Tibbs. The books have been out by a farthing since 1689. Three head clerks have gone mad. We can't write it off. It isn't *right*." He gives you a letter with four seals. "I'll pay you three hundred gold to bring it back."`
+            choice
+                `"I'll get you your farthing."`
+                    accept
+                `"Let it go."`
+                    defer
+    on accept
+        log "Collecting a farthing from a Corporal Tibbs at Redoubt. The bank's paying me three hundred gold to do it."
+    on visit
+        conversation
+            `"I've been wondering when they'd ask," says Corporal Tibbs. He's got it ready, in an egg cup. "I found it in my boot in the year '89. I wrote and told them. They told me that they never made mistakes."`
+            `He turns it over. "It'd be a shame, though, after all this time," he says. "Would they fancy a game for it?"`
+            `You're supposed to say no. But it's been a long trip, and he's got a pack of cards.`
+            `You owe Corporal Tibbs eleven gold. He's put it in the egg cup. He gives you the farthing, and says that he'll wait to hear.`
+    on complete
+        log "The bank's got its farthing. The whole staff stood up when I brought it in. I owe Corporal Tibbs eleven gold."

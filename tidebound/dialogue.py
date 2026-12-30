@@ -24,12 +24,37 @@ class Conversation:
         self.advance()
 
     def flatten(self, nodes):
+        option_bodies = []
+        self.append_nodes(nodes, option_bodies)
+        self.nodes.append(CommandNode("end"))
+        while option_bodies:
+            label, actions, return_label = option_bodies.pop(0)
+            self.labels[label] = len(self.nodes)
+            self.append_nodes(actions, option_bodies)
+            self.nodes.append(GotoNode(return_label))
+
+    def append_nodes(self, nodes, option_bodies):
         for node in nodes:
             if isinstance(node, LabelNode):
                 self.labels[node.name] = len(self.nodes)
-                self.flatten(node.children)
+                self.append_nodes(node.children, option_bodies)
+            elif isinstance(node, TextNode):
+                self.nodes.append(TextNode(self.expand(node.text)))
+            elif isinstance(node, ChoiceNode):
+                position = len(self.nodes)
+                return_label = f"@after_{position}"
+                self.labels[return_label] = position + 1
+                options = []
+                for index, option in enumerate(node.options):
+                    label = f"@option_{position}_{index}"
+                    option_bodies.append((label, option.actions, return_label))
+                    options.append(OptionNode(self.expand(option.text), [GotoNode(label)]))
+                self.nodes.append(ChoiceNode(options))
             else:
                 self.nodes.append(node)
+
+    def expand(self, text):
+        return text.replace("<ship>", str(getattr(self.game, "player_ship_name", "") or "the ship"))
 
     def finish(self):
         if self.ended:
@@ -52,6 +77,14 @@ class Conversation:
             self.game.resume_conversation_continuation(continuation)
         elif callback:
             callback()
+
+    def escape(self):
+        """Leave an offer, or skip ahead to the next decision so no outcome is lost."""
+        if self.mission is None or self.section_name == "offer":
+            self.finish()
+            return
+        while isinstance(self.current, TextNode) and not self.ended:
+            self.advance()
 
     def jump(self, label):
         if label not in self.labels:
@@ -97,8 +130,15 @@ class Conversation:
             if mission is not None and mission.sections.get("abort"):
                 self.game.start_conversation(mission, "abort")
             return True
+        if node.command == "end":
+            self.finish()
+            return True
         if node.command == "log":
             self.game.add_journal(node.value)
+            return False
+        if node.command == "log_person":
+            name, _, note = node.value.partition("\n")
+            self.game.record_person(name, note)
             return False
         if node.command in {"set_flag", "set"}:
             parts = shlex.split(node.value)
@@ -224,33 +264,13 @@ class Conversation:
         }:
             self.game.execute_mission_script_action(node.command, node.value, self.mission)
             return False
-        if node.command == "offers":
-            self.finish()
-            self.game.open_mission_offer()
-            return True
         if node.command == "mission_offer":
             self.finish()
             self.game.show_mission_offer_by_id(node.value)
             return True
-        if node.command == "intro_mission":
-            self.finish()
-            self.game.open_intro_mission_offer()
-            return True
         if node.command == "day_jobs":
             self.finish()
             self.game.open_day_job_board()
-            return True
-        if node.command == "accept_day_job":
-            self.game.accept_day_job()
-            self.finish()
-            return True
-        if node.command == "decline_day_job":
-            self.game.toast_message("You leave the day-work offer on the board.", 3.2)
-            self.finish()
-            return True
-        if node.command == "news":
-            self.finish()
-            self.game.show_port_news()
             return True
         if node.command == "shipyard":
             self.finish()
@@ -393,6 +413,11 @@ class Conversation:
         conversation.game = game
         conversation.mission = mission
         conversation.nodes = [cls.node_from_data(node) for node in data.get("nodes", [])]
+        if any(
+            isinstance(node, ChoiceNode) and any(not isinstance(option.actions[0], GotoNode) for option in node.options)
+            for node in conversation.nodes
+        ):
+            raise ValueError("Saved conversation predates the current format")
         conversation.labels = {
             str(label): max(0, min(len(conversation.nodes), int(index)))
             for label, index in data.get("labels", {}).items()
@@ -425,20 +450,7 @@ class Conversation:
         option = self.current.options[self.selected]
         self.read_history.append(f"› {option.text}")
         self.scroll_offset = 10 ** 9
-        actions = []
-        for action in option.actions:
-            if isinstance(action, GotoNode):
-                self.jump(action.label)
-                return
-            if isinstance(action, CommandNode):
-                if self.run_command(action):
-                    return
-            elif isinstance(action, LabelNode):
-                actions.extend(action.children)
-            else:
-                actions.append(action)
-        self.nodes[self.index:self.index] = actions
-        self.advance()
+        self.jump(option.actions[0].label)
 
     def scroll_by(self, amount):
         if isinstance(self.current, (TextNode, ChoiceNode)):

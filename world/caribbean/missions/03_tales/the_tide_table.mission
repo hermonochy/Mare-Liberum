@@ -1,0 +1,27 @@
+mission "The Tide Table"
+    category "side"
+    description "A beach at Isla Verde keeps getting the tide wrong. Take the figures to Keeper Orlan."
+    source "Isla Verde"
+    destination "Bellweather Cay"
+    reward 280
+    to show
+        expression time >= 700 and jobs >= 1
+    on offer
+        conversation
+            `"It comes in twice," says the shrimper, "and it goes out once. I've sat there and I've *watched* it." He's got it all written down on a shovel. "I'm not saying that it's wrong. I'm only saying, where does the other one go?"`
+            choice
+                `"I'll take him the shovel."`
+                    accept
+                `"Count again."`
+                    defer
+    on accept
+        log "Taking a shovel to Keeper Orlan. It's got a tide table on it, for a beach at Isla Verde where the tide comes in more often than it goes out."
+    on visit
+        conversation
+            `Orlan's covered four sheets. He's got a pencil behind each ear, and one in his mouth. "It isn't possible," he keeps saying. He asks to see the shovel again. He holds it up to the light. There's a line across the middle of it, quite faint, and it's a slightly different colour. It's a *high-water mark*.`
+            `"Where does he sit?" asks Orlan.`
+            `"On the sandbank," you say.`
+            `"And does he ever fall asleep?"`
+            `You both look at the shovel.`
+    on complete
+        log "The tide at Isla Verde is quite normal. The shrimper sleeps through it once a day. It goes right over him. He'd thought that he was having dreams about the sea."

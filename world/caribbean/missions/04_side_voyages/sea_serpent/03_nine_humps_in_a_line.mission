@@ -1,0 +1,27 @@
+mission "Nine Humps in a Line"
+    category "side"
+    description "The Professor has had an idea about the humps, and she doesn't like it. Take her to ask an old turtle woman at Mermaid's Rest."
+    source "Stormhaven"
+    destination "Mermaid's Rest"
+    reward 460
+    passengers 1
+    to offer
+        has "Eighty Feet of Something: done"
+    on offer
+        conversation
+            `The Professor's drawn it, over and over. She's gone quiet.`
+            `"They don't bend," she says. "They ought to go up and down *together*. These took turns." She rubs out a hump. "Captain, I don't think that it's a serpent. I think that it's a *queue*. I need to ask somebody who knows about sea cows. I'd so hoped that I wouldn't have to."`
+            choice
+                `"It's still nine of something."`
+                    accept
+                `"Let's not ask."`
+                    defer
+    on accept
+        log "The Professor thinks that the serpent may be nine sea cows in a line. Going to Mermaid's Rest to ask an old woman who'd know."
+    on visit
+        conversation
+            `"Oh, that's Maud," says the old woman. "And her calves, and *their* calves. They go nose to tail, holding on, so as the little ones won't get lost. She's got net caught round her neck. That'd be your mane. It's been on there for years. She can't get it off." She's looking at the Professor's face. "Did you want it to be a monster, dear?"`
+            `"I did rather," says Professor Clamp.`
+            `"Well," says the old woman. "There's plenty of those. There's only the one *Maud*."`
+    on complete
+        log "The sea serpent's a very old sea cow called Maud, and eight of her family, all holding on to one another. The mane is an old net. She can't get it off."

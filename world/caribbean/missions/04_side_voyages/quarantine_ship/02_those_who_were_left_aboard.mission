@@ -1,0 +1,24 @@
+mission "Those Who Were Left Aboard"
+    category "side"
+    description "Go back to Saint Brigid, and go aboard the hulk."
+    source "Port Royal"
+    destination "Saint Brigid"
+    reward 350
+    to offer
+        has "The Old Quarantine Ship: done"
+    on offer
+        conversation
+            `You look at the chairman's shirt. It's extremely white. It's got a crease in it that you could shave with. He sees you looking, and buttons up his coat.`
+            choice
+                `"I think I'd better go aboard her."`
+                    accept
+                `"It's a very nice shirt, sir."`
+                    defer
+    on accept
+        log "Going to look at the quarantine hulk. The chairman of the health board has a suspiciously clean shirt."
+    on visit
+        conversation
+            `The gun deck's full of steam. There are lines from end to end of it, and there must be four hundred shirts. A very old man is ironing a judge's bands with the tip of his tongue out.`
+            `"We had to boil everything, you see," says a woman called Hepzibah. "In the fever. Everything, twice a day, for two years. So we got *good* at it." She holds up a cuff to the light. "Then one of the council had a wine stain. He sent it over in the night. And he told somebody." She hangs it up. "They all do it. They all swear us to secrecy. There's not one of them knows about the others."`
+    on complete
+        log "The fourteen people in the hulk do the finest laundry in the islands. The whole council uses them, in secret, and each of them thinks that he's the only one."

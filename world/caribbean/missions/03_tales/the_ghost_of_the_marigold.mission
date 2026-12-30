@@ -1,0 +1,55 @@
+mission "The Ghost of the Marigold"
+    category "side"
+    description "The Merchant League can't sell the Marigold, because she's haunted. Sail with her prize crew from Blackwater Reach to Mermaid's Rest, and deal with the ghost."
+    source "Blackwater Reach"
+    destination "Mermaid's Rest"
+    reward 430
+    to show
+        expression (jobs >= 3)
+    on offer
+        conversation
+            `"She's a sound ship," says the League agent. "Six buyers have told me so. And then they sleep aboard her." He passes a hand over his face. "It rattles. It groans. It *cooks*. The last man came up in his nightshirt and swore that he'd smelled onions."`
+            `They want her towed to a buyer at Mermaid's Rest, who's a freethinker. Nobody will go aboard her at night. There's four hundred and thirty gold in it for somebody who will.`
+            choice
+                `"I'm not afraid of onions."`
+                    accept
+                `"I am, a bit."`
+                    defer
+    on accept
+        log "Towing the Marigold to Mermaid's Rest. She's haunted. It smells of onions, apparently."
+    on depart
+        conversation
+            `You take the first night yourself. You sit in the Marigold's galley in the dark, with a pistol and a Bible, feeling stupid.`
+            `At midnight there's a groan. At a quarter past, there's a rattle. At half past twelve a panel slides open, underneath the bread locker, and a thin old man in a nightcap climbs out, lights the stove, and starts to chop an onion.`
+            choice
+                `"Good evening."`
+                    goto evening
+                `Cock the pistol.`
+                    goto evening
+            label evening
+                `He screams. You scream. It takes a while for things to calm down.`
+                `"I'm the *cook*," says the old man, holding on to his heart. "Barnabas Wick. I was the cook. The owners went bust, in 'eleven. They told us that they'd pay our wages when she was sold. So I'm waiting." He turns the onion over in the pan. "Only then I thought, well, once she's *sold* she isn't theirs, is she? And they'll never pay me. So I thought that I'd better see to it that she wasn't."`
+                `"You've been haunting this ship for four years, over your *wages?*"`
+                `"Thirty-one gold," says Barnabas Wick, with dignity. "And sixpence."`
+                choice
+                    `Pay him the thirty-one gold.`
+                        give_gold -31
+                        set wick_paid true
+                        `He counts it. He counts it again. "And sixpence," he says. You find him sixpence. Something goes out of his shoulders that has been in there for four years. "Well," he says. "I don't know what to do with my evenings."`
+                    `"Come and haunt my ship instead. I've a cook who keeps giving notice."`
+                        set wick_hired true
+                        `He looks you up and down. "What are the wages?" says Barnabas Wick.`
+    on visit
+        conversation
+            `The buyer at Mermaid's Rest is a stout lady with a telescope and strong opinions. She spends a night in the Marigold and comes ashore in the morning looking deeply let down.`
+            `"There's nothing there," she says. "There's just some onion skin." She buys the ship. "I had rather *hoped*," you hear her say to herself.`
+    on complete
+        conversation
+            branch hired
+                has "wick_hired"
+            `Barnabas Wick has got himself a room over a bakery. He sleeps there every night, from ten until six. The landlady has started to say that it's haunted.`
+            goto end
+            label hired
+                `The food aboard has got a good deal better. Every so often, about midnight, there's a groan. "Force of habit," says Barnabas Wick.`
+            label end
+        log "The ghost of the Marigold was her cook, who was owed thirty-one gold and sixpence, and had made up his mind to haunt her until he got it."

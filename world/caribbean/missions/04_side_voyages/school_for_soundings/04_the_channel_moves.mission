@@ -1,0 +1,32 @@
+mission "The Channel Moves"
+    category "side"
+    description "Take the whole class from Bellweather Cay to King's Sounding, to show the Company's hydrographer how fast a channel can move."
+    source "Tortuga"
+    destination "King's Sounding"
+    reward 460
+    waypoint "Bellweather Cay" "Collect the eleven pupils and their lead lines"
+    objective route
+    to offer
+        has "Three Marks on the Tide: done"
+    on offer
+        conversation
+            `There's a letter waiting at Tortuga from the hydrographer at King's Sounding, who made the chart. He'll believe that his channel has moved when it's proved to him in his own harbour, by qualified persons.`
+            `Beneath that, in Miss Quill's writing: *There are eleven qualified persons at Bellweather Cay. Please bring all of them. I have told their mothers.*`
+            choice
+                `"Eleven. Well, there's room in the hold."`
+                    accept
+                `"I've met thirteen-year-olds. No."`
+                    defer
+    on accept
+        log "Fetching Miss Quill's eleven pupils from Bellweather Cay. We're going to show the hydrographer at King's Sounding what a moving channel looks like."
+    on waypoint_1
+        conversation
+            `They come aboard in order of height. Inside the hour they have renamed the ship's cat, corrected the sailing master's arithmetic, and found a soft plank in the pump well that he had been hoping to mention to you himself.`
+    on visit
+        conversation
+            `The hydrographer of King's Sounding is a stiff old man named Sandys. He lines the class up on the mole, tells each of them to sound the harbour, and goes in to lunch.`
+            `When he comes out they have not only sounded it, they have drawn it, and it doesn't match his chart. He goes round every sheet, checking. All eleven of them agree with each other.`
+            `"When did you last measure it, sir?" asks the smallest.`
+            `Mr Sandys opens his mouth. He looks at his harbour. "Do you know," he says, "I believe it was before you were born."`
+    on complete
+        log "Eleven children sounded the harbour at King's Sounding and got the same answer, which isn't the one on the chart. Mr Sandys hasn't measured it since before they were born."

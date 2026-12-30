@@ -1,0 +1,54 @@
+mission "The Empty Infirmary"
+    category "side"
+    description "The sisters and patients of Forgotten Grace sailed away three years ago and were never seen again. Ask after the ship that took them, the Charity, at Blackwater Reach."
+    source "Forgotten Grace"
+    destination "Blackwater Reach"
+    reward 100
+    illustration "dead_harbour"
+    to offer
+        expression (docked)
+    on offer
+        conversation
+            `The infirmary at Forgotten Grace has forty beds in it, and every one of them has been made. The sheets are folded down at the corner. On each pillow somebody has left a sprig of rosemary, which has gone to dust.`
+            `They nursed anyone here: drowned sailors, runaway slaves, thieves. Carved in the stone over the door are the words THE WORTH OF A SOUL IS NOT MEASURED IN GOLD. Then in 1712 word came that a fleet was on its way to burn the island. Ships were sent to carry everybody to safety. They all went aboard, seventy-four of them, and nobody ever saw them again.`
+            `The daybook is on the desk. "The ships are here," says the last page. "They have been so kind. They say there's room for all of us, and that there is nothing to pay."`
+            choice
+                `Look at the carving again.`
+                    goto carving
+                `See if the daybook names the ships.`
+                    goto ships
+            label carving
+                `Something has been scratched underneath it, small, with the point of a knife. You have to get close. It is a sum. *74 at 14g = 1,036.*`
+                `You read the words over the door again. Then you read the sum.`
+                goto ships
+            label ships
+                `The daybook gives just one name: the transport Charity. There was a Charity tied up at Blackwater Reach, last time that you were by, unloading barrel staves for the tar kilns.`
+                choice
+                    `Sail for Blackwater Reach.`
+                        accept
+                    `Leave the rosemary where it is, and go.`
+                        defer
+    on accept
+        log "Seventy-four sisters and patients were taken off Forgotten Grace in 1712 by a ship called the Charity, which had promised to save them. Somebody scratched a sum by the door: seventy-four, at fourteen gold each. They weren't rescued. They were sold."
+    on visit
+        conversation
+            `Blackwater Reach is where the tar comes from. The kilns burn day and night, and the smoke lies down over the town like a dog. The hands who work them are debtors, the factor tells you. They're paying off what they owe.`
+            `Factor Crale is a soft, damp man with a big book. You let him think that you're buying. "Sound stock," he says. "I won't pretend that they're cheap. They're very healthy, you see. I've got an exceptional nurse."`
+            choice
+                `"I'd like to meet her."`
+                    goto nurse
+                `"What do they owe, exactly?"`
+                    goto owe
+            label owe
+                `"Their passage here," says Crale, quite seriously. "Fourteen gold a head. Then there's board. And then there's the interest."`
+                `"I'd like to meet your nurse," you say.`
+                goto nurse
+            label nurse
+                `She is in a shed at the back of the kilns, setting a boy's arm. She is about fifty, very black and very upright, in an apron that has been boiled until it's grey. The shed has twelve beds. The sheets are folded down at the corner.`
+                `"Hold this," says Sister Grace Adeyemi. You hold it. "Don't be sick. Thank you. Now, who are you?"`
+    on complete
+        conversation
+            `You ask her how many are left.`
+            `"Thirteen," she says. "There were seventy-four. I've bought the rest." She ties off the bandage. "I mend people, Captain. Every one that I mend is worth more to him alive, so he gives me a little credit, and when I've got enough I buy somebody. I always do the youngest ones first." She pats the boy's good hand. "The trouble is that it puts my own price up. When I came here I was worth fourteen gold. I'm worth nine hundred now." Her mouth twitches. "I find it terribly hard not to be vain about it."`
+        log "Found the people of Forgotten Grace. They were sold as debtors to the tar kilns at Blackwater Reach, and charged for their own kidnapping. Sister Grace Adeyemi has freed sixty-one of the seventy-four, one at a time, out of the credit that she earns by nursing the rest. There are thirteen left. She's one of them, and gets more expensive every year."
+        log "People" "Grace Adeyemi" "Sister in charge of the hospital at Forgotten Grace. Has been buying her own people out of the tar kilns for three years. Worth nine hundred gold, at the last valuation."

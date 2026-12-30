@@ -1,0 +1,26 @@
+mission "A Barrel of Nothing in Particular"
+    category "side"
+    description "Take a barrel of fresh air from Mariner's Rest to an invalid at La Compagnie. The doctor was very firm."
+    source "Mariner's Rest"
+    destination "La Compagnie"
+    reward 280
+    to show
+        expression time >= 800 and jobs >= 1
+    on offer
+        conversation
+            `"*Sea air*," says the note. "*From Mariner's Rest, where the patient was happy as a boy. One barrel. To be taken daily.*" The cooper's put a good tight lid on it. He keeps opening his mouth to say something, and then looking at the money.`
+            choice
+                `"Well, it's light."`
+                    accept
+                `"I can't charge anybody for that."`
+                    defer
+    on accept
+        log "Taking a barrel of air to an invalid at La Compagnie. He was happy at Mariner's Rest when he was a boy."
+    on visit
+        conversation
+            `He's an old, yellow, cross man in a dark room. They stand the barrel by the bed, and knock out the bung.`
+            `You can't really smell anything. Perhaps there's a bit of tar. But the cooper had used an old herring barrel, and there was some wet rope in the bottom of it, and a small green crab.`
+            `The crab looks out. The old man looks at the crab.`
+            `"I used to race those," he says. "I had one called Admiral." He's sitting up. "Open that window, somebody. It's like a *tomb* in here."`
+    on complete
+        log "The invalid at La Compagnie is up and about. The doctor says that it was the air. The crab's called Admiral."

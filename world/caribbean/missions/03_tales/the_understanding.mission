@@ -1,0 +1,26 @@
+mission "The Understanding"
+    category "side"
+    description "A soldier at Crownward Cay hasn't slept since the war. Take him to Sister Grace at Forgotten Grace."
+    source "Crownward Cay"
+    destination "Forgotten Grace"
+    reward 320
+    passengers 1
+    to show
+        expression time >= 1500 and flag("hearth_forgotten_grace") and jobs >= 2
+    on offer
+        conversation
+            `He's twenty-six, and he sits with his back against something. "I'm all right in the day," says Private Ambler. "It's when it's quiet." His sergeant has brought him down, and is standing a little way off, holding his bag, trying to look as though he weren't. "I'm told there's a Sister," says Private Ambler, "who doesn't ask you to *talk* about it."`
+            choice
+                `"She'll probably hand you a mop."`
+                    accept
+                `"Get some rest first, lad."`
+                    defer
+    on accept
+        log "Taking Private Ambler to Sister Grace. He's all right in the day."
+    on visit
+        conversation
+            `Sister Grace hands him a mop.`
+            `He's on nights. There are nineteen beds in the long ward, and somebody's got to stay awake in it. He walks up and down, with a small lamp. If one of them starts up, shouting, he's there. He knows what it is. He doesn't say anything much. He says, "I know," or he says, "It's only the wind."`
+            `You look in, before it's light, on your way down to the boat. It's very quiet. He's sitting at the end, on a stool, with his back to the open door.`
+    on complete
+        log "Private Ambler does the nights at Forgotten Grace. He says that if he's going to be awake, then he might as well be useful. Sister Grace tells me that last week she found him asleep."

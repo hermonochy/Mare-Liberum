@@ -1,0 +1,44 @@
+mission "The Finest Table in Port de Lune"
+    category "side"
+    description "Help Sir Peregrine Wix sell chamber pots to the most fashionable hostess in Port de Lune. Try to keep a straight face."
+    source "Port Folly"
+    destination "Port de Lune"
+    lead "Sir Peregrine Wix is at Port Folly, washing chamber pots in the sea and practising the word 'tureen'."
+    reward 650
+    to offer
+        has "The Last Investor: done"
+    on offer
+        conversation
+            `"The *Pemberton punch bowl*," says Sir Peregrine, trying it out. "One handle, so that the footman has a hand free. Do you think 'punch bowl'? Or 'tureen'?"`
+            choice
+                `"I think that you'll be arrested."`
+                    `"For what?" he asks, and it is a good question. "I shan't tell a single lie. I shall say that they're hand-painted, and French, and that nobody else has one."`
+                `"'Tureen'. Definitely."`
+                    `"You've a feeling for this," he says, delighted.`
+            `The richest harbour within reach, and the newest money, is at Port de Lune. The only table there that matters belongs to a Madame Delacroix. If she takes a thing up, he says, everybody has to have one.`
+            choice
+                `"Load them up."`
+                    accept
+                `"Let me think about whether I can live with this."`
+                    defer
+    on accept
+        log "Carrying four hundred chamber pots to Port de Lune, where Sir Peregrine means to sell them to the best society as soup tureens."
+    on visit
+        conversation
+            `Madame Delacroix is sixty, and dressed in ten yards of silver silk. She receives you in a room full of mirrors. She looks at the object on the cushion. She looks at Sir Peregrine. She picks it up by the handle and walks to the window with it.`
+            `You study the ceiling. It has cherubs on it.`
+            `"But it's *exquisite*," says Madame Delacroix. "I shall take a hundred. The Governor is dining here on Saturday. I shall serve the bisque in them."`
+            `Sir Peregrine kisses her hand. He goes off to arrange about the carts, walking on air. The door closes. Madame Delacroix goes on looking out of the window. Her shoulders are shaking.`
+            choice
+                `"Madame? Are you quite well?"`
+                    goto knows
+                `"You know what it is."`
+                    goto knows
+            label knows
+                `"Captain," says Madame Delacroix, when she can speak, in a quite different accent, "I emptied those things every morning from when I was nine years old until I was twenty-two. In that house across the square. For *that woman's mother*." She points out, with a finger that is all diamonds, a large lady getting out of a carriage. "She's coming on Saturday. They are *all* coming on Saturday." She has to sit down. "I'm going to give them the soup," she says. "And I am going to watch their faces. And I shall never, never tell. I'll pay double."`
+    on complete
+        conversation
+            `By Sunday there isn't a house in Port de Lune that will admit to not having one.`
+            `Sir Peregrine counts his money on the way home, twice, in a daze. "Such a cultivated woman," he says. "One can always tell."`
+        log "Madame Delacroix of Port de Lune, who began life as a scullery maid, knew exactly what they were. She bought a hundred at twice the price and served them to the Governor with bisque in. It was the happiest I have ever seen a person. Every rich family in town has ordered a set."
+        log "People" "Madame Delacroix" "The finest hostess in Port de Lune. Used to empty chamber pots there. Has waited thirty-eight years for this."

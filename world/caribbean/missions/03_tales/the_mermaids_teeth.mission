@@ -1,0 +1,28 @@
+mission "The Mermaid's Teeth"
+    category "side"
+    description "The mermaid from a travelling show has had enough. Take her from Mermaid's Rest to Isla Verde."
+    source "Mermaid's Rest"
+    destination "Isla Verde"
+    reward 300
+    passengers 1
+    to show
+        expression time >= 1000 and jobs >= 2
+    on offer
+        conversation
+            `"I'm not doing it any more," says the mermaid. She's sitting on a barrel, smoking a pipe. The tail's over her shoulder. "It's *eleven shows* a day. It itches. They want you to sigh. I've got a sister at Isla Verde who keeps pigs." Her name's Dot. "Have you any idea how many men have told me that I've got sad eyes? It's the *glue*."`
+            choice
+                `"Mind the tail on the ladder."`
+                    accept
+                `"Give us a sigh."`
+                    defer
+    on accept
+        log "Taking a mermaid to Isla Verde to live with her sister. She's had enough. It itches."
+    on visit
+        conversation
+            `You go by the reef on the way in, in the evening. Dot's at the rail with her pipe.`
+            `There's somebody on the rocks. She's got her back to you. She's combing her hair. The light's going, and it might be a seal. She looks round. She looks at Dot, and at the tail over Dot's arm. It goes on for a good while.`
+            `Dot takes the pipe out of her mouth. She holds up the tail. "*Itches*, doesn't it?" she calls.`
+            `There's a splash. There are rings going out on the water.`
+            `"She *nodded*," says Dot.`
+    on complete
+        log "Dot's gone to live with her sister and the pigs. I'm not going to say what we saw on the reef. It was getting dark."

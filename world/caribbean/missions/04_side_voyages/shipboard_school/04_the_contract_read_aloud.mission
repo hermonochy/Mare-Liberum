@@ -1,0 +1,32 @@
+mission "The Contract Read Aloud"
+    category "side"
+    description "Collect Mr Sallow's contracts from Port Azure, and take Danny, Clara and Captain Bullen to the maritime court at Havana."
+    source "Tortuga"
+    destination "Havana"
+    reward 460
+    waypoint "Port Azure" "Collect the rest of Mr Sallow's contracts, by order of the sailors' lawyer"
+    passengers 3
+    objective route
+    to offer
+        has "Lessons After Watch: done"
+        expression since_mission("Lessons After Watch") >= 300
+    on offer
+        conversation
+            `There's a large man at the back of Clara's class, with his knees up round his ears. He's got a slate. When he sees you, he goes dark red, and then he puts up his hand.`
+            `"Miss," says Captain Bullen. "I'd like to go to Havana, Miss. I've got as far as the *back*." He's holding a contract. His voice shakes, but not because he's nervous. "I've been reading it. I want to read it to a judge."`
+            choice
+                `"I'd like to hear that."`
+                    accept
+                `"Finish the lesson."`
+                    defer
+    on accept
+        log "Taking Captain Bullen, Danny and Clara Wren to the court at Havana. Captain Bullen has read the back of the contract."
+    on waypoint_1
+        conversation
+            `Mr Sallow gives up his files to the lawyer's order with a small smile. The smile goes when he sees who's come to collect them. "Good morning," says Captain Bullen. "I can see what it says on your door."`
+    on visit
+        conversation
+            `He reads it to the court himself. It takes him forty minutes. He goes along it with his finger, and at *motive power* he has to stop and start again, but nobody laughs. Danny's moving his lips.`
+            `"I signed that," says Captain Bullen, at the end. "I had these lads sign it. I'd not have done it to a dog." He folds up the paper. "I'll be paying them. All eleven. And then I'd like a word with Mr Sallow, if the court's got no objection."`
+    on complete
+        log "Captain Bullen read the whole contract to the court at Havana. It took forty minutes. He's paying back all eleven sailors, and Mr Sallow is in gaol, for his own safety."

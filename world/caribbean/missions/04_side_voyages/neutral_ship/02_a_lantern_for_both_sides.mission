@@ -1,0 +1,27 @@
+mission "A Lantern for Both Sides"
+    category "side"
+    description "Deliver the dead man's dispatch to Redoubt, unopened."
+    source "Port Azure"
+    destination "Redoubt"
+    reward 380
+    deadline_days 18
+    to offer
+        has "The Captain Without a Flag: done"
+    on offer
+        conversation
+            `It's a thin letter, with a big seal. It's got a stain on one corner. He said that it was urgent.`
+            choice
+                `Go to Redoubt.`
+                    accept
+                `Not in this weather.`
+                    defer
+    on accept
+        log "Taking a sealed dispatch to Redoubt for a man who died on the way. It's two months late. We have eighteen days."
+    on visit
+        conversation
+            `The commander at Redoubt has one arm in a sling and four empty chairs round his table. He breaks the seal.`
+            `He reads it standing up, and then he sits down.`
+            `"It's from the lawyers," he says. "The quarrel's been settled. It was about a *wharf*. They shook hands on it, and had lunch." He turns the paper over, as if there might be something else. "It's dated two months ago. We're to stop fighting *immediately*."`
+            `From across the water comes the sound of guns.`
+    on complete
+        log "The dispatch was an order to stop. The quarrel was settled two months ago, over lunch, and nobody told the people doing the fighting."

@@ -1,0 +1,24 @@
+mission "Stores Beyond the Weather"
+    category "side"
+    description "Get the escort that the commodore asked for from the harbour commissioners at Port Royal."
+    source "Saint Brigid"
+    destination "Port Royal"
+    reward 350
+    to offer
+        has "The Winter Convoy: done"
+    on offer
+        conversation
+            `"He says that he wants an escort," says the flag lieutenant. "If he got one, then he'd have to think of something else. I don't know that he's got anything else." He looks out at the nine ships. "It's worth a try, sir. The commissioners are at Port Royal."`
+            choice
+                `"Let's see if he runs out of reasons."`
+                    accept
+                `"Give the man some time."`
+                    defer
+    on accept
+        log "Asking the commissioners at Port Royal for an escort, so that Commodore Lyle has one less reason not to sail."
+    on visit
+        conversation
+            `The commissioners have no ships. They're sorry. They've got a form that says so.`
+            `On the way out there's an old woman sitting on the steps, with a net bag of oranges. "You want an escort for Lyle?" she says. "I've a bumboat. It's got a swivel gun. My sister's got another." She sees you looking. "He brought our boys home in the year six. All of them. I expect that there's a few of us."`
+    on complete
+        log "The commissioners have no escort to give us. But an old woman with a bumboat has offered to come, and says that there may be a few more."

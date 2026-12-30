@@ -1,0 +1,46 @@
+mission "A Left-Handed Knot"
+    category "side"
+    description "Find the man who ties his knots backwards. The sailcloth in the parcels comes from the net-makers' sheds in Tortuga."
+    source "Lantern Bay"
+    destination "Tortuga"
+    lead "Hannah Penrose at Lantern Bay has a message for her dead son, if you can find him."
+    reward 80
+    to offer
+        has "The Stones Facing the Sea: done"
+    on offer
+        conversation
+            `"That's Tortuga sailcloth," says Hannah. "They dye the edge." She has worked it all out, you realise, years ago. She just hasn't had anybody to send.`
+            `"You can give him a message. Tell him that I've spelled his name wrong on that stone, and he had better come and see to it."`
+            choice
+                `"Is that all?"`
+                    goto all
+                `"I'll tell him."`
+                    accept
+            label all
+                `She thinks about it. Her hands are folded in her lap, very tight. "Tell him that I'm seventy-two," says Hannah Penrose.`
+                accept
+    on accept
+        log "Hannah Penrose has sent me to find her son in Tortuga. The message is that she has spelled his name wrong on his gravestone, and he'd better come and see to it."
+    on visit
+        conversation
+            `There are eleven men mending nets in the sheds behind Nell Pike's. You walk along the line, looking at their hands.`
+            `The ninth is a grey, quiet man of forty. He makes the bend the wrong way round, and pulls it tight with his left. He has a very careful sort of face, like somebody carrying a full cup.`
+            choice
+                `"Thomas Penrose?"`
+                    goto tom
+                `"Your mother says that she's spelled your name wrong."`
+                    goto spelled
+            label tom
+                `"He's dead," says the man at once. He must have been practising that for sixteen years.`
+                `"Your mother says that she's spelled his name wrong on the stone, and you had better come and see to it."`
+                goto spelled
+            label spelled
+                `He sits there. The net slides off his knee.`
+                `"I wasn't *on* the boat," he says at last. "Davy Cole took my place. I'd got a girl in Lantern Bay, and he said, 'Go on, Tom, I'll do your night.' He'd never been out in October. And in the morning there wasn't any boat. They all supposed that it was me aboard her, and that Davy had run off to sea. I let them. There were twenty-two families there on the beach, and every single one of them had lost somebody. And I'd got *flowers* in my hand." He looks up at you. "How do you walk down that beach? I couldn't do it. I went round by the back road. I thought that I'd go home the next day."`
+    on complete
+        conversation
+            `"She knows?" says Tom Penrose. "The whole time?"`
+            `"You tie your knots left-handed."`
+            `He makes a noise that you think for a moment is a sob. It isn't, quite. "She used to rap my knuckles for that," he says.`
+        log "Tom Penrose let his friend Davy Cole take his place in the boat on the night of the hurricane, so that he could see a girl. Twenty-three men drowned, and he was so ashamed of being alive that he couldn't walk down the beach. He meant to go home the next day. That was sixteen years ago."
+        log "People" "Tom Penrose" "Mends nets in Tortuga. Has been too ashamed to be alive since 1699."

@@ -1,0 +1,34 @@
+mission "The Tide Pool Census"
+    category "side"
+    description "Take a naturalist and eleven buckets from Bellweather Cay to San Telmo. Don't touch the third bucket."
+    source "Bellweather Cay"
+    destination "San Telmo"
+    reward 290
+    passengers 1
+    to show
+        expression time >= 1000 and jobs >= 1
+    on offer
+        conversation
+            `Mr Finnimore is counting everything that lives in the sea. He's done one pool. It's taken him since March.`
+            `"I'm bringing some of it with me," he says, "to be *drawn*." There are eleven buckets on the quay with cloths tied over them. "They're all quite harmless. You mustn't touch the third one. You mustn't touch the third one or look at it, or put it next to the ninth."`
+            choice
+                `"Keep them apart. Got it."`
+                    accept
+                `"What's in the ninth?"`
+                    `"The other half," says Mr Finnimore.`
+                    choice
+                        `"Keep them apart. Got it."`
+                            accept
+                        `"I like my buckets empty."`
+                            defer
+                `"I like my buckets empty."`
+                    defer
+    on accept
+        log "Taking Mr Finnimore and eleven buckets of sea creatures to San Telmo. We're not to touch the third one."
+    on visit
+        conversation
+            `On the second night there's a scream from the galley. On the third, the ninth bucket's empty, and so's the third, and there's a wet track up the companionway and over the side.`
+            `"They've *eloped*," says Mr Finnimore. He leans over the rail with his net hanging down. You expect him to be angry. "They were in the same pool, you know. I separated them, for the drawings. I thought that they looked a bit peaky."`
+            `He gets out his census, and he crosses off two. Then he stops, and rubs it out, and in pencil, very small, he writes, *approximately six hundred*.`
+    on complete
+        log "Two of Mr Finnimore's specimens escaped together. He says that it'll throw out his figures, and he couldn't be more pleased."

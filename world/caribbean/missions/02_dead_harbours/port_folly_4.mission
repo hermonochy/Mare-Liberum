@@ -1,0 +1,43 @@
+mission "Rain"
+    category "side"
+    description "Return to Port Folly with Sir Peregrine Wix, who has money now, and still no water."
+    source "Port de Lune"
+    destination "Port Folly"
+    lead "Sir Peregrine Wix is ready to go home from Port de Lune, with a full purse. A man in a grey coat has been trying to talk to him."
+    reward 500
+    to offer
+        has "The Finest Table in Port de Lune: done"
+    on offer
+        conversation
+            `"A fellow in a grey coat has offered me nine hundred gold for the island," says Sir Peregrine. "All of it, just as it stands. He was very pressing. He said that nobody but a fool would want to live there."`
+            choice
+                `"What did you tell him?"`
+                    goto told
+                `"That's a lot of money, Sir Peregrine."`
+                    goto told
+            label told
+                `"I said, 'Sir, I *am* a fool, and I've got a ballroom.'" He puts up his umbrella, although it is not raining. "I'm not a man of business, but I do know this much. If somebody very clever wants to buy a thing that's worth nothing, then it's worth something."`
+                `It is quite possibly the shrewdest thing that anybody has said all year.`
+                choice
+                    `"Let's get you home."`
+                        accept
+                    `"Shortly."`
+                        defer
+    on accept
+        log "A man in a grey coat tried to buy Port Folly. Sir Peregrine turned him down. We're taking home seed, hens and a cook, but there is still not a drop of fresh water on the island."
+    on visit
+        conversation
+            `You had thought that you would have to be the one to say it. You can't grow beans on a ballroom. You can't keep hens on sea air. You have carried forty casks of water, and they will last him until about the end of the month.`
+            `"Yes," says Sir Peregrine. He is standing on the great marble terrace. For the first time since you met him he looks his age. "Yes, I had rather wondered about that."`
+            `There is a rumble in the south. The sky has gone the colour of slate.`
+            `He looks up at it. He looks down at the terrace, which is an acre and a half of flat stone. Then, slowly, he turns round and looks at the warehouse. And you look at him. And both of you begin to run.`
+            `Every hand in the crew turns out. It takes two hours. The first drops are falling as you set down the last of them, and by then the whole terrace is covered from edge to edge, row on row on row, with three thousand five hundred hand-painted chamber pots.`
+            `It *pours*.`
+    on complete
+        conversation
+            `It makes the most extraordinary noise. It is like being inside a piano. Sir Peregrine Wix stands in the middle of it, soaked to the skin, with his arms spread out and his hat full of water, and laughs, and laughs.`
+            `"He *knew!*" he shouts to you. "Old Pemberton! It was never a mistake! It was the *waterworks!*"`
+            `You are fairly sure that it wasn't. You find you would not say so for a thousand pounds. The cook has got a fire going in the east wing, and somebody is filling a kettle.`
+            set hearth_port_folly true
+            modify_entity port "Port Folly" description "A ruined palace on a dry rock, kept alive by rain, hens, and three and a half thousand chamber pots arranged in rows on the terrace. The proprietor, Sir Peregrine Wix, will show you the ballroom whether you ask him or not."
+        log "It rained at Port Folly. We put out three and a half thousand chamber pots and caught nine tons of water. Sir Peregrine is convinced that this was the founder's plan all along. Port Folly has a hearth, a cook and a waterworks."

@@ -1,0 +1,27 @@
+mission "The Channel and the Nursery"
+    category "side"
+    description "Find Doña Remedios on Widow's Key."
+    source "San Telmo"
+    destination "Mermaid's Rest"
+    reward 440
+    objective explore "Widow's Key"
+    to offer
+        has "A Net Among the Coral: done"
+    on offer
+        conversation
+            `One bit every day. If she's been doing it since the diver was a girl, then that's something like ten thousand of them.`
+            choice
+                `Go and meet her.`
+                    accept
+                `Leave her to her work.`
+                    defer
+    on accept
+        log "Going to Widow's Key to look for Doña Remedios, who plants coral."
+    on complete
+        conversation
+            `She's sitting in the shallows with a bucket, in a bathing hat.`
+            `"Mind where you put your feet," she says. "That one's only a baby." She's as brown and creased as a walnut. "My husband was a pilot. He anchored here every week for thirty years, on top of the best reef in the islands, and he smashed it flat. He never knew. I used to come out and swim when he'd gone, and look at it." She sets a piece of coral into the sand as if she was tucking it in. "So when he died, I thought, well. Somebody had better put it back."`
+            `"It's in the channel now," you tell her.`
+            `"Is it?" says Doña Remedios. She sounds delighted. "Has it got *that* far?"`
+        log "Doña Remedios has been mending the reef that her husband's anchor broke. She was very pleased to hear that it has got as far as the shipping channel."
+        log "People" "Doña Remedios" "Ninety, lives on Widow's Key, and plants one piece of coral every day."

@@ -1,0 +1,27 @@
+mission "A Rival Committee"
+    category "side"
+    description "Take the news back to Gannet's Reach."
+    source "San Gabriel del Este"
+    destination "Gannet's Reach"
+    reward 480
+    to offer
+        has "The Committee for the Dockyard: done"
+    on offer
+        conversation
+            `You don't like to think about shipworm. But a committee ought to be possible. There are fifty-two of them.`
+            choice
+                `Go and tell Mrs Isbister.`
+                    accept
+                `Think of a third thing.`
+                    defer
+    on accept
+        log "Going back to Gannet's Reach, with an idea for a committee."
+    on visit
+        conversation
+            `The dockyard people land on a Monday. They're met by the Committee for the Consideration of Gannet's Reach. It's got fifty-two members, and an agenda. The clerk is the secretary. He's brown, and he's forgotten to put his shoes on, but he hasn't forgotten *anything* else.`
+            `"Item one," says the clerk. "Minutes of the last meeting. They're rather long."`
+            `By Wednesday they've got as far as item four, which is whether item three was in order. By Friday the chairman of the dockyard has started to rock backwards and forwards. On Sunday they're found trying to swim out to their own ship.`
+            `"We never got to the shipworm," says Mrs Isbister, quite wistfully.`
+    on complete
+        log "The dockyard committee has fled. They're going to report that there's no such island. The surveyor's going to stay on, until he's quite sure."
+        log "People" "Mrs Isbister" "Elder of Gannet's Reach, which isn't there."

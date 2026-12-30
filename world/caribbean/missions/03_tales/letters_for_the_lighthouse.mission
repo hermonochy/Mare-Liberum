@@ -1,0 +1,26 @@
+mission "Letters for the Lighthouse"
+    category "side"
+    description "There's a sack of letters at Northwatch, all addressed to The Lighthouse. Take them to the nearest one that isn't already sick of them."
+    source "Northwatch"
+    destination "Last Light"
+    reward 290
+    to show
+        expression time >= 1300 and jobs >= 2
+    on offer
+        conversation
+            `"They come from inland," says the postmaster at Northwatch. "It's from people who've never seen one. They just put *The Lighthouse*. I've had them for years." He opens one. "*Dear Lighthouse, I am eight and I cannot sleep. Is it true that you stay up all night?*"`
+            choice
+                `"I know who should have those."`
+                    accept
+                `"Send them back."`
+                    defer
+    on accept
+        log "Taking a sack of letters to Last Light. They're addressed to The Lighthouse. One of them's from somebody of eight who can't sleep."
+    on visit
+        conversation
+            `Agnes Calder tips them out on the floor of the lantern room. She doesn't say anything. She reads the one on the top.`
+            `"It gets to be about three o'clock," she says after a bit, "and you do start to wonder if there's anybody *out* there."`
+            `It's a clear night. She pulls up a chair, and trims the pen. The beam goes round above her head.`
+            `*Dear Tom,* writes Agnes. *Yes, it is.*`
+    on complete
+        log "Agnes Calder's answering the letters to the Lighthouse, between midnight and four. She says that it's company."

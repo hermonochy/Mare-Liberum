@@ -1,0 +1,25 @@
+mission "A Line of Floating Marks"
+    category "side"
+    description "Marisol wants the channel moved, and not the reef. Take her proposal to the pilots' company at Port Royal."
+    source "Mermaid's Rest"
+    destination "Port Royal"
+    reward 430
+    to offer
+        has "The Channel and the Nursery: done"
+    on offer
+        conversation
+            `Marisol told both sides. The pilots went out in a boat to complain, and came back without having done so. They've all been given a bucket.`
+            `"It'd be a mile longer to go round," she says. "They'd do it, if it was marked. We'd need floats, thirty of them. The pilots' company at Port Royal has the money. Tell them that it's for navigation." She thinks. "Don't tell them that it's for a lady in a bathing hat. Or do. I don't know. Use your judgement."`
+            choice
+                `"I'll make the case."`
+                    accept
+                `"They'll want a better reason."`
+                    defer
+    on accept
+        log "Asking the pilots' company at Port Royal for thirty channel floats, to send the ships round Doña Remedios's reef."
+    on visit
+        conversation
+            `You have your judgement ready, and you don't need it. The chairman of the pilots' company looks at the chart, and then at the name on the key.`
+            `"Remedios," he says. "She married Paco Vega. He taught me the trade. He was the finest pilot in the islands, and he never could find a decent anchorage off that key." He signs the order for the floats. "He always said that the bottom kept *breaking up*," he says, and stops, and puts down the pen.`
+    on complete
+        log "The pilots' company will pay for the floats. The chairman was trained by Doña Remedios's husband."

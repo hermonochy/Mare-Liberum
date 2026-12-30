@@ -26,7 +26,6 @@ class TrafficMixin:
         return port.x + axis_x * 26.0 + perp_x * offset, port.y + axis_y * 26.0 + perp_y * offset
 
     def occupied_harbour_slots(self, port):
-        """Return quay slots occupied by the player and berthed NPC vessels."""
         used = set()
         if self.docked_port == port.name:
             player_slot = int(getattr(self, "player_berth_slot", PORT_BERTH_CENTER_SLOT))
@@ -41,7 +40,6 @@ class TrafficMixin:
         return used
 
     def nearest_available_harbour_slot(self, port, x, y, occupied=None):
-        """Find the free berth closest to an approaching ship's current position."""
         used = self.occupied_harbour_slots(port) if occupied is None else set(occupied)
         available = [slot for slot in range(PORT_BERTH_COUNT) if slot not in used]
         if not available:
@@ -76,7 +74,7 @@ class TrafficMixin:
                 continue
             if not self.reef_clear_at(x, y, 105.0):
                 continue
-            if any(nearest_polygon_edge(x, y, polygon)[1] < 86.0 for polygon in self.land):
+            if any(is_near_polygon_edge(x, y, polygon, 86.0) for polygon in self.land):
                 continue
             if any(math.hypot(x - port.x, y - port.y) < 190.0 for port in self.ports):
                 continue
@@ -148,7 +146,6 @@ class TrafficMixin:
 
 
     def organise_npc_fleets(self):
-        """Occasionally bind nearby ships into named, persistent NPC squadrons."""
         for role in ("merchant", "naval patrol"):
             unassigned = [s for s in self.traffic_ships if s.hull > 0 and s.role == role and not s.fleet_id]
             while len(unassigned) >= 2:
@@ -189,7 +186,6 @@ class TrafficMixin:
                     state["route_origin"] = str(leader.route_plan[0].get("port", ""))
                     state["route_kind"] = leader.route_kind
                     state["route_plan"] = [dict(stop) for stop in leader.route_plan]
-        # Pirate bands form around a nearby uncommitted captain.
         free = [p for p in self.pirates if not p.dead and not p.objective_target and not p.fleet_id]
         while len(free) >= 2:
             leader = free.pop(0)
@@ -233,8 +229,6 @@ class TrafficMixin:
             "retreats": 0,
             "last_event": f"Recently entered the waters of {ACTIVE_WORLD_NAME.removeprefix('The ')}",
         })
-        # Keep a commander's allegiance stable if a similarly named captain is
-        # ever encountered in another context.
         record.setdefault("faction", faction)
         for key, default in (("reputation", 50), ("notoriety", 0), ("victories", 0),
                              ("defeats", 0), ("ships_sunk", 0), ("ships_lost", 0),
@@ -402,8 +396,6 @@ class TrafficMixin:
                 leader.y - math.sin(angle) * (105.0 * row) + math.cos(angle) * side * 82.0)
 
     def update_fleet_commanders(self, dt):
-        # Commanders weigh the squadron's remaining strength and order a withdrawal
-        # when losses make the engagement untenable.
         seen = set()
         for ship in self.traffic_ships + self.pirates:
             fid = getattr(ship, "fleet_id", "")
@@ -434,8 +426,6 @@ class TrafficMixin:
                     if state:
                         state["retreat_recorded"] = False
             if any(getattr(m, "retreating", False) for m in members):
-                # Retreat as a squadron toward the leader's next port, or away
-                # from its pursuer when a pirate band has no port itinerary.
                 leader = min(living, key=lambda m: getattr(m, "formation_slot", 0))
                 if hasattr(leader, "destination") and leader.destination in self.ports_by_name:
                     dest = self.ports_by_name[leader.destination]
@@ -646,7 +636,7 @@ class TrafficMixin:
         self.record_player_attack_on_npc(ship, source)
         if not was_hostile:
             self.add_journal(f"{source} struck {ship.name}. {ship.name} and any surviving ships in its fleet now regard your vessel as hostile.")
-            self.toast_message(f"{ship.name} turns hostile and brings its guns to bear!", 3.2)
+            self.toast_message(f"{ship.name} turns on you and runs out her guns.", 3.2)
             self.start_active_mission_hook("provoke")
 
     def _combat_target_for_pirate(self, pirate):
@@ -1058,6 +1048,7 @@ class TrafficMixin:
         player_bumped = False
         positions_changed = False
         for _ in range(5):
+            touching = False
             buckets = {}
             for index, body in enumerate(bodies):
                 x = self._body_value(body, "x_key")
@@ -1082,6 +1073,7 @@ class TrafficMixin:
                                 minimum = a["radius"] + b["radius"]
                                 if distance >= minimum:
                                     continue
+                                touching = True
                                 if distance < 0.001:
                                     angle = (index_a * 2.399963229728653 + index_b) % math.tau
                                     nx, ny, distance = math.cos(angle), math.sin(angle), 0.001
@@ -1118,11 +1110,13 @@ class TrafficMixin:
                                     self._set_body_value(b, "vy_key", bvy)
                                 if a["player"] or b["player"]:
                                     player_bumped = True
+            if not touching:
+                break
         if positions_changed:
             rebuild_spatial = getattr(self, "rebuild_npc_spatial_index", None)
             if rebuild_spatial is not None:
                 rebuild_spatial()
         if player_bumped and self.ship_collision_notice_timer <= 0.0:
-            self.toast_message("Ships collide! The hulls glance apart and both vessels are knocked off course.", 2.4)
+            self.toast_message("You collide. The hulls grind apart and both ships are knocked off course.", 2.4)
             self.ship_collision_notice_timer = 2.5
         self.ship_collision_notice_timer = max(0.0, self.ship_collision_notice_timer - dt)

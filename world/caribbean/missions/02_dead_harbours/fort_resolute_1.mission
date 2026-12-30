@@ -1,0 +1,54 @@
+mission "An Impregnable Position"
+    category "side"
+    description "Fort Resolute was abandoned twelve years ago, but somebody forgot to tell Sergeant Pym. Take his reports to the district office at Redoubt."
+    source "Fort Resolute"
+    destination "Redoubt"
+    reward 90
+    illustration "fort"
+    to offer
+        expression (docked)
+    on offer
+        conversation
+            `"HALT!" says a voice like a rusty hinge. "Who goes there?"`
+            `Fort Resolute has walls thirty feet thick and nothing in it but goats. You look up. On the rampart is a very small, very old soldier in a red coat that has been darned until it is mostly darning. He is pointing a musket at you. It has a bird's nest in it.`
+            choice
+                `"Friend."`
+                    goto friend
+                `"The fort's closed. It's been closed for twelve years."`
+                    goto closed
+            label friend
+                `"Advance, friend, and give the password!"`
+                choice
+                    `"I haven't got the password."`
+                        `"Nor have I," he admits, after a moment. "Captain Harrow took it with him." He lowers the musket so as not to disturb the bird. "You'd best come up."`
+                        goto up
+                    `"Is it 'password'?"`
+                        `There is a shocked silence. "It *was*," he says. "Until 'ninety-eight." He lowers the musket so as not to disturb the bird. "You'd best come up."`
+                        goto up
+            label closed
+                `"So I've been told," says the old soldier, "but not in writing." He lowers the musket so as not to disturb the bird. "You'd best come up."`
+                goto up
+            label up
+                `"Sergeant Obadiah Pym," he says, and salutes. "Garrison of Fort Resolute."`
+                `"All of it?"`
+                `"All present and correct." He shows you round. The guns are greased. The flagstaff is painted. In the storehouse is a ledger with every nail in it accounted for, and against one line, in red, *Biscuit, one, eaten by goat. Goat admonished.* Nineteen years he has been here. For the last twelve there hasn't been anyone else.`
+                `"I can't leave, you see, until I'm relieved. It has to be in writing. I send in a return every month. I expect they're busy." He hands you a bundle tied up with a bootlace. "You might drop these in, if you're passing Redoubt."`
+                choice
+                    `"Of course, Sergeant."`
+                        accept
+                    `"I'm not going that way, I'm afraid."`
+                        defer
+    on accept
+        log "Fort Resolute isn't deserted. Sergeant Obadiah Pym has been holding it by himself for twelve years, because nobody ever relieved him in writing. I'm taking his monthly returns to the district office at Redoubt."
+        log "People" "Obadiah Pym" "Sergeant, and the entire garrison of Fort Resolute. Has greased every gun, counted every nail and admonished a goat."
+    on visit
+        conversation
+            `The district office at Redoubt is one young clerk named Finch, and a cupboard. When you ask what happens to the returns from Fort Resolute, he goes the colour of a boiled prawn, and opens the cupboard.`
+            `A hundred and forty-four letters slide out over the floor. None of them has been opened.`
+            `"They're addressed to Colonel Marsh," says Finch miserably. "He's dead. He was dead when I came. I didn't know what to do. And then there were so *many*."`
+    on complete
+        conversation
+            `You both sit down on the floor and read them. It takes the rest of the day. The rainfall is noted, and the state of the powder. There are the goats. And at the bottom of every single page, for twelve years, there is the same line.`
+            `"Signal light observed, bearing north-east. Answered."`
+            `"There's nothing to the north-east," says Finch. He looks at the wall map. "Well. There's only Gannet's Reach."`
+        log "Nobody has opened a letter from Fort Resolute in twelve years. Every one of them ends in the same way: Signal light observed, bearing north-east. Answered. The only thing to the north-east is Gannet's Reach."

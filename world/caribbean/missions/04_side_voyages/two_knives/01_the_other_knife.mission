@@ -1,0 +1,34 @@
+mission "The Other Knife"
+    category "side"
+    description "Red Kate wants a message taken to the captain she has been fighting for ten years. She used to be married to him."
+    source "Red Knife Anchorage"
+    destination "Black Flag Anchorage"
+    reward 440
+    to show
+        expression time >= 1800 and jobs >= 3
+    on offer
+        conversation
+            `Half of Red Knife Anchorage belongs to Captain Kate Marrable. The other half belongs to Captain Jack Marrable. There's a line down the middle of the tavern.`
+            `"He's gone off to Black Flag Anchorage, to hire more men," says Red Kate. She's got a knife stuck in the table in front of her. There's a gap next to it, where another one used to be. "You can tell him that if he brings one more gun into this harbour, then I'll sink him. Tell him that I mean it, this time. And tell him he's left his *spectacles*."`
+            choice
+                `"I'll give him both."`
+                    accept
+                `"What happened, between you?"`
+                    `"Ask him," says Kate. "I'd like to know what he says."`
+                    choice
+                        `"I'll give him both."`
+                            accept
+                        `"I don't come between husbands and wives."`
+                            defer
+                `"I don't come between husbands and wives."`
+                    defer
+    on accept
+        log "Taking a threat, and a pair of spectacles, from Red Kate Marrable to her husband at Black Flag Anchorage."
+    on visit
+        conversation
+            `Captain Jack puts on the spectacles. He's a broad, mild man, with a cutlass, and he's got her knife in his belt.`
+            `"Did she say that she'd sink me?" he asks. "Did she sound well?"`
+            `"She sounded angry," you say.`
+            `"That's well," says Jack. He sighs. "I lost something of hers. It was a long time ago. She's never forgiven me. I've never told her what it *was*."`
+    on complete
+        log "Red Kate and Captain Jack have been at war for ten years, and split a harbour in two. He says that he lost something of hers, and never told her what."

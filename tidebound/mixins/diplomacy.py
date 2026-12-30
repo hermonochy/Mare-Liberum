@@ -6,7 +6,6 @@ class DiplomacyMixin:
 
 
     def initialise_diplomacy(self):
-        # Small starting biases give the captain a past without locking any doors.
         self.faction_relations = dict(FACTION_SETTINGS["INITIAL_RELATIONS"])
         self.port_standings = {}
         self.commander_relations = {}
@@ -35,7 +34,18 @@ class DiplomacyMixin:
         return self.relation_label(self.faction_standing(faction))
 
     def port_attitude(self, port):
-        return getattr(self, "port_standings", {}).get(port.name, self.faction_attitude(port.faction))
+        attitude = self.port_standings.get(port.name, self.faction_attitude(port.faction))
+        if attitude == "HOSTILE" and self.port_expects_player(port):
+            return "NEUTRAL"
+        return attitude
+
+    def port_expects_player(self, port):
+        """A harbour the story is sending you to will let you in, whatever it thinks of you."""
+        mission = self.active_mission()
+        if mission is not None:
+            return port.name == mission.destination or any(stop.port == port.name for stop in mission.waypoints)
+        story = self.next_story_mission()
+        return story is not None and story.source == port.name
 
     def refresh_port_standings(self):
         relations = getattr(self, "faction_relations", {})
@@ -230,8 +240,6 @@ class DiplomacyMixin:
             return False
         self.gold -= cost
         self.adjust_faction_relation(faction, required_gain, "You paid reparations and requested safe conduct.")
-        # A costly parley can cool personal grudges among the commanders whose
-        # pennants belong to this faction; it does not erase a captain's history.
         for npc in getattr(self, "traffic_ships", []) + getattr(self, "pirates", []):
             if self.faction_for_npc(npc) == faction and getattr(npc, "commander_name", ""):
                 current = int(self.commander_relations.get(npc.commander_name, 0))

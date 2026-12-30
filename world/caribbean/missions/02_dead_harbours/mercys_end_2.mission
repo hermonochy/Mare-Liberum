@@ -1,0 +1,50 @@
+mission "Thursdays"
+    category "side"
+    description "Will Carrow wants a purse delivered to the chapel at Saint Brigid, no questions asked. You have a question."
+    source "Gallows Key"
+    destination "Saint Brigid"
+    lead "Will Carrow at the Open Hand in Gallows Key has asked if you would carry something for him. Ruth Ames is still baking in his kitchen, and still has her knife."
+    reward 75
+    to offer
+        has "The Broken Inscription: done"
+    on offer
+        conversation
+            `"It's a purse for the chapel at Saint Brigid," says Will Carrow. He has tied his kerchief back on. "I send one every quarter. There's a box there for the people of Mercy's End, for any that are left. You needn't say who it's from."`
+            `Through the kitchen door you can hear Ruth thumping dough.`
+            choice
+                `"How long have you been sending it?"`
+                    goto long
+                `"I saw the scar, Will."`
+                    goto scar
+                `Take the purse and say nothing.`
+                    accept
+            label long
+                `"Nine years." He looks at the kitchen door. "It doesn't do any good. I just can't seem to stop."`
+                goto choose
+            label scar
+                `His hand goes up to it, and stops. It is a while before he can talk. "I was seventeen," he says. "I'd have been dead if it wasn't for her. And there was everybody shouting, and I'd got my hands full, and she just *looked* at me. She said, 'Oh, William.' As if I'd spilled something." He wipes down a bar that is already clean. "I'd give it back to her, if there was anyone to give it to."`
+                `He doesn't know. You realise that he has no idea at all who is making his bread.`
+                set told_will_seen true
+                goto choose
+            label choose
+                choice
+                    `"I'll take the purse."`
+                        accept
+                    `"Find somebody else, Will."`
+                        defer
+    on accept
+        log "Will Carrow has been sending money to a fund for the survivors of Mercy's End every quarter for nine years. He doesn't know that one of them is in his kitchen. She doesn't know that it's him. I'm the only one who knows both halves."
+    on visit
+        conversation
+            `The sexton at Saint Brigid unlocks the box, puts the purse in, and has to lean on the lid to get it shut again.`
+            `"It's never been touched," he says. "Nobody ever came. There's eleven hundred in here, and I daren't spend it, and I daren't move it. I've started having dreams." He looks at you hopefully. "You don't know of anyone from Mercy's End, do you?"`
+            choice
+                `"Yes. I do."`
+                    `He puts the key in your hand so quickly that it is almost rude.`
+                `"Would you let me take it to them?"`
+                    `He puts the key in your hand so quickly that it is almost rude.`
+    on complete
+        conversation
+            `Your bosun carries the box down to the boat. It weighs about as much as a child.`
+            `Somebody is going to have to tell somebody something.`
+        log "The Mercy's End relief box at Saint Brigid had eleven hundred gold in it, all of it from Will Carrow, and nobody had ever claimed a penny. I'm bringing it back to Gallows Key."

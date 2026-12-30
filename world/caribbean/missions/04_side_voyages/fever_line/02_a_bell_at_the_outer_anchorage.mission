@@ -1,0 +1,27 @@
+mission "A Bell at the Outer Anchorage"
+    category "side"
+    description "The three ships filled their casks from the same water barge. She was last seen at Mermaid's Rest. Find her."
+    source "Havana"
+    destination "Mermaid's Rest"
+    reward 340
+    to offer
+        has "The Fever Line: done"
+        expression since_mission("The Fever Line") >= 1
+    on offer
+        conversation
+            `"There's a barge that sells water to ships that don't want to pay harbour dues," says the old physician. "She has a bell. You hear her more often than you see her. She was working off Mermaid's Rest last month."`
+            `He puts on his hat, and then remembers that he's too old to come with you, and takes it off again.`
+            choice
+                `"I'll listen for the bell."`
+                    accept
+                `"I have to see to my own water first."`
+                    defer
+    on accept
+        log "Looking for a water barge that sells to ships in the roads off Mermaid's Rest. She carries a bell."
+    on visit
+        conversation
+            `You find the barge at a mooring off Mermaid's Rest, with her bell tied up in a cloth. The man aboard is thin and yellow, and he's glad to see anyone at all.`
+            `"I've had it, too," he says. "I'm over it. I thought that if I kept away from people, it'd stop." He shows you the casks. They're good casks, newly scrubbed, and under the scrubbing you can still see that every one of them has been blue.`
+            `"They were cheap," he says. "They were *council* casks. From Saint Brigid."`
+    on complete
+        log "The water barge has stopped trading. Her casks had been used for something blue before she had them, and she bought them from the council at Saint Brigid."

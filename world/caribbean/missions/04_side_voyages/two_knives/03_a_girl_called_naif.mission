@@ -1,0 +1,26 @@
+mission "A Girl Called Naif"
+    category "side"
+    description "Find the pilot at San Telmo who took in a little girl ten years ago."
+    source "Saint's Refuge"
+    destination "San Telmo"
+    reward 460
+    to offer
+        has "What Jack Lost: done"
+    on offer
+        conversation
+            `She'd be thirteen. You try to remember being three, and what you'd have said if somebody had asked.`
+            choice
+                `Go to San Telmo.`
+                    accept
+                `Tell her parents first.`
+                    defer
+    on accept
+        log "Looking in San Telmo for a girl of thirteen called Naif."
+    on visit
+        conversation
+            `She's on the pilot's mole, throwing a knife at a post. She doesn't miss. She's got red hair, and somebody's mild brown eyes.`
+            `"I don't remember it," she says, when you've told her as much as you dare to. "I remember a table. There were two knives in it, stuck in, side by side. Somebody used to lift me up so that I could *ping* them." She pulls hers out of the post. "I thought that I'd made it up. What are they like?"`
+            `You think about how to put it.`
+            `"Loud," you say, "and quiet."`
+    on complete
+        log "Annie Marrable's alive. She's a pilot's girl at San Telmo, and she remembers a table with two knives in it."

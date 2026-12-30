@@ -1,0 +1,32 @@
+mission "Black Powder and Blue Ribbons"
+    category "side"
+    description "The winner of last year's Port Royal baking prize is being hunted by the man who came second. Deal with him, and get the trophy to Black Flag Anchorage."
+    source "Port Royal"
+    destination "Black Flag Anchorage"
+    reward 680
+    objective kills 1
+    enemy "Sour Grapes" "Brig"
+    battlefield "the waters off Port Royal" 4281 2143
+    to show
+        expression time >= 1900 and jobs >= 3
+    on offer
+        conversation
+            `"It was a *lardy cake*," says Mrs Dorcas Plumb. "I won it fair and square. He took it very badly." There's a hole in her kitchen wall. It's about the size of a twelve-pound ball. "He's got a brig now. He's called it *Sour Grapes*. I want that cup put somewhere safe, where nobody'd dare to touch it. My cousin's got a place at Black Flag Anchorage."`
+            choice
+                `"He fired on your kitchen? Leave him to me."`
+                    accept
+                `"Offer him the recipe."`
+                    defer
+    on accept
+        log "Protecting a baking trophy from the man who came second. He's got a brig."
+    on victory
+        conversation
+            `He's still arguing when they pull him out. "It was *underdone!*" he's shouting. "In the *middle!*"`
+    on visit
+        conversation
+            `There's a shelf at Black Flag Anchorage where the pirates keep the things they're proudest of. There's a Spanish admiral's sword, and the ear of somebody famous. They clear a space. They put the cup in the middle.`
+            `"What was it for?" says one of them, with respect.`
+            `"Lardy cake," you say.`
+            `There's a hush. Somebody takes off his hat. "My mum used to do that," he says.`
+    on complete
+        log "The Port Royal baking cup's on the pirates' shelf of honour, next to an ear. They've asked if they could enter next year."

@@ -1,0 +1,26 @@
+mission "The Master's Missing Pages"
+    category "side"
+    description "Find Madame Thibault at Garnier's old yard in Port de Lune."
+    source "Havana"
+    destination "Port de Lune"
+    reward 350
+    to offer
+        has "Lines from an Old Model: done"
+    on offer
+        conversation
+            `A dozen sheets a year, for eleven years, makes a hundred and thirty-two. You've seen one of them.`
+            choice
+                `Go and find the rest.`
+                    accept
+                `Let it wait.`
+                    defer
+    on accept
+        log "Going back to Port de Lune to find Madame Thibault."
+    on visit
+        conversation
+            `Madame Thibault is the yard cook. She's sixty. She's cooked dinner for the shipwrights of Port de Lune for thirty years, and in that time she's looked out of the kitchen window at every hull that they've got wrong.`
+            `"I'd listen to them all argue about why she wouldn't point up," she says. "And I'd think, well, she's too full in the *shoulder*, you great fools. So I'd draw it, after the washing up. Only for myself." She takes down a flour bin. It's full of ships.`
+            `"Monsieur Garnier saw one once. He told me it was very nice."`
+    on complete
+        log "Madame Thibault, the yard cook, drew the Blue Galleon. She's got a flour bin with a hundred and thirty-one other ships in it."
+        log "People" "Madame Thibault" "Yard cook at Port de Lune. Keeps the finest ship designs in the islands in a flour bin."

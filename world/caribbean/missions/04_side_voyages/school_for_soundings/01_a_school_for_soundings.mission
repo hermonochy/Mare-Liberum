@@ -1,0 +1,35 @@
+mission "A School for Soundings"
+    category "side"
+    description "The pilots' school on Bellweather Cay has been shut since two ships ran aground in a channel that the chart calls safe. Take the schoolmistress's letter to the harbour authority at San Telmo."
+    source "Bellweather Cay"
+    destination "San Telmo"
+    reward 290
+    to show
+        expression time >= 500 and jobs >= 1
+    on offer
+        conversation
+            `The school at Bellweather Cay has eleven desks, a brass bell and no pupils. Dorothy Quill is sweeping it anyway.`
+            `"Two ships went aground in the red-sand channel in March," she says. "The chart gives four fathoms there. The authority has decided that the chart can't be wrong, so the fault must be with whoever teaches people to read it. That's me."`
+            `She holds out a letter. The seal has been pressed so hard that it has gone through the paper.`
+            choice
+                `"I'll take it to San Telmo."`
+                    accept
+                `"Are you any relation to Marda Quill, at Wreckers' Moon?"`
+                    `"My sister. She takes ships apart and I try to prevent it. We don't discuss work."`
+                    choice
+                        `"I'll take it to San Telmo."`
+                            accept
+                        `"Not on this voyage."`
+                            defer
+                `"Not on this voyage."`
+                    defer
+    on accept
+        log "Taking Dorothy Quill's letter to San Telmo. Her pilots' school was closed after two ships ran aground in a channel that the chart calls four fathoms deep."
+    on visit
+        conversation
+            `The clerk at San Telmo reads the letter standing up. He reads one line of it twice.`
+            `"She says the pupils took their own soundings in February. She says that they found nine feet." He turns the page over, looking for more. "There's nothing here to say what she did about it."`
+            `He thinks for a while, and then he writes a pass for a boat to go and measure it again. He does it quickly, like a man posting a letter that he may regret.`
+    on complete
+        log "San Telmo will allow a fresh survey of the red-sand channel. The pupils had measured nine feet there a month before the ships struck."
+        log "People" "Dorothy Quill" "Schoolmistress to the pilots of Bellweather Cay, and sister to Marda at Wreckers' Moon."

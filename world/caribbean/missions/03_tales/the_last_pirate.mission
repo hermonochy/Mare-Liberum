@@ -1,0 +1,35 @@
+mission "Two Rounds and a Pudding"
+    category "side"
+    description "Take the retired pirate Bloody Meg Tallow from Saint's Refuge to Santa Isabela, for a dinner that she has been invited to by the officer who used to chase her."
+    source "Saint's Refuge"
+    destination "Santa Isabela"
+    reward 270
+    to show
+        expression (jobs >= 4)
+    on offer
+        conversation
+            `Bloody Meg Tallow is eighty-one. She's sitting in the sun at Saint's Refuge with a rug over her knees, and is holding a card with a gold edge.`
+            `"It's from Harry Bartlett," she says. "*Commodore* Bartlett. He chased me for twenty-two years. He's retired. He wants me to come to dinner." She turns it over suspiciously. "It'll be a trap. It was always a trap. He once dressed up a frigate as a *hospital*." She's gone rather pink. "What does one wear?"`
+            choice
+                `"For a trap? Something with pockets."`
+                    `"I like you," says Bloody Meg.`
+                    accept
+                `"Do you want to go?"`
+                    `She looks out at the sea. "There isn't anyone else left who remembers it," she says.`
+                    accept
+                `"I can't take you today, ma'am."`
+                    defer
+    on accept
+        log "Taking Bloody Meg Tallow, who's eighty-one, to dinner with the Commodore who spent his whole career trying to hang her. She's bringing two pistols and a pudding."
+    on visit
+        conversation
+            `The Commodore's house at Santa Isabela has a long lawn and a flagpole. He's waiting for her at the top of the steps. He's very old, and terribly upright, and has one hand behind his back.`
+            `"Tallow," he says.`
+            `"Bartlett," says Meg. She cocks a pistol under her shawl.`
+            `He brings his hand out from behind him. It's a flag. It's black, and has been folded up for a long time, and there's a big neat patch in the middle. "You left this at Cape San Román," says the Commodore. "In 'eighty-nine, when you went out through the window. I had it mended."`
+            `Meg Tallow doesn't say anything at all for a good half-minute. Then she uncocks the pistol. "You *shot* that hole in it," she says, "you old fool."`
+            `"I was aiming at the *rope*," says Commodore Bartlett. "I was always aiming at the rope."`
+    on complete
+        conversation
+            `You'd meant to wait and take her home. After the pudding, she sends the butler out to tell you not to bother. You can hear the two of them, right down on the jetty. They've got all the salt cellars out on the tablecloth, and are doing it again from the beginning.`
+        log "It wasn't a trap. For twenty-two years he'd been aiming at the rope."

@@ -1,0 +1,28 @@
+mission "The Last Cask of Water"
+    category "side"
+    description "Two old enemies were adrift together with one cask of water. Take them to Santa Isabela, where they have a lawsuit against each other."
+    source "Puerto Cielo"
+    destination "Santa Isabela"
+    reward 260
+    passengers 2
+    to show
+        expression time >= 800 and jobs >= 1
+    on offer
+        conversation
+            `They were picked up yesterday, off Puerto Cielo, in a boat that was meant for one. They'd been adrift for nine days. One of them's called Ibáñez, and the other's called Rook, and they've been in court against each other for eleven years, over a hedge.`
+            `"We've got to be in Santa Isabela by the hearing," says Ibáñez. His voice is still a croak. "I'm going to ruin him."`
+            `"He had the last cup of water," says Rook. "On the ninth day. I saw him pour it out, and he said that he'd had his, and it was mine. He was *lying*. I shall tell the judge."`
+            choice
+                `"You'd better both come."`
+                    accept
+                `"Settle it between you."`
+                    defer
+    on accept
+        log "Taking two men to Santa Isabela so that they can sue each other. They were nine days adrift with one cask of water, and each of them says that the other one cheated by not drinking."
+    on visit
+        conversation
+            `They're called before the judge. Each of them swears that the other one gave him the last cup. They get quite heated.`
+            `"What about the hedge?" says the judge.`
+            `They both look at him blankly.`
+    on complete
+        log "The case of Ibáñez and Rook has been dismissed, as neither of them could remember what was wrong with the hedge."

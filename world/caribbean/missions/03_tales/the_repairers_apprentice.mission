@@ -1,0 +1,29 @@
+mission "The Repairer's Apprentice"
+    category "side"
+    description "Take a clockmaker's apprentice from Port de Lune to Port Azure, to confess that she has broken a very important clock."
+    source "Port de Lune"
+    destination "Port Azure"
+    reward 270
+    passengers 1
+    to show
+        expression time >= 1100 and jobs >= 2
+    on offer
+        conversation
+            `Solange is fifteen, and she's got a bag that ticks.`
+            `"It's the town clock of Port Azure," she says. "The works of it. We had it to clean. There was a bit left over, so I put it back together again, and there were *two* bits left over." She opens her hand. There are a cog and a pin in it. "It goes. It just goes *wrong*. Maître Blaise says that I have to take it back myself, and tell them."`
+            choice
+                `"Bring your bag, and your two bits."`
+                    accept
+                `"It'll be right twice a day."`
+                    defer
+    on accept
+        log "Taking Solange to Port Azure with the works of the town clock. She has two bits left over."
+    on visit
+        conversation
+            `The town clock of Port Azure used to say the time. Now it does that, and at noon a small door opens in the front that nobody has ever noticed, and a line of little brass sailors comes out, and they go round. One of them salutes.`
+            `There's a big crowd. Nobody's breathing.`
+            `"It must have been stuck since it was *built*," says the mayor. He turns to Solange, who's behind you. "What did you do?"`
+            `"I left two bits out," says Solange, very faintly.`
+            `"They're what was jamming it," says the mayor. He's nearly in tears. "Good God, girl. Don't put them *back*."`
+    on complete
+        log "Solange left two pieces out of the town clock at Port Azure, and it's working properly for the first time. They'd been put in by mistake eighty years ago."

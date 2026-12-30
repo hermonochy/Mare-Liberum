@@ -1,0 +1,26 @@
+mission "The Nursery at Santa Isabela"
+    category "side"
+    description "Go back to Santa Isabela and find the last Penitente before the nurseryman cuts it down."
+    source "Havana"
+    destination "Santa Isabela"
+    reward 350
+    to offer
+        has "Leaves with a Black Edge: done"
+    on offer
+        conversation
+            `The old woman has given you an orange for the road. Your bosun, who is afraid of nothing, takes one bite of it and has to go and lie down.`
+            choice
+                `Make for Santa Isabela.`
+                    accept
+                `Rinse your mouth out first.`
+                    defer
+    on accept
+        log "Going back to Santa Isabela for the last Penitente tree."
+    on visit
+        conversation
+            `The nurseryman is burning his own trees. He's been doing it since dawn. His face is black.`
+            `"It was me," he says, before you've asked him anything. "I bought the cheap grafts. I sold them to everybody. I sold them to *Catalina*." He throws on another branch. "I'm burning all of it. It's the only thing I can do."`
+            `"Not that one," you say.`
+            `There's one tree left, by the wall, hung all over with small blue oranges. He looks at the axe in his hand. "I only kept it for my father," he says. "He used to say that it was the one tree here that'd never let you down. I thought he was talking about the *taste*."`
+    on complete
+        log "The nurseryman sold the trees that brought the blight, and he's burned his whole nursery to stop it. We got to the last Penitente just in time."

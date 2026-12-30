@@ -1,0 +1,31 @@
+mission "Captain Vane: A Tragedy"
+    category "side"
+    description "Barnaby Thrale has written a play about Captain Vane. Take him to St Anne's Exchange, where there is a theatre."
+    source "Port Royal"
+    destination "St Anne's Exchange"
+    reward 420
+    passengers 1
+    to show
+        expression flag("campaign_complete")
+    on offer
+        conversation
+            `Barnaby Thrale isn't supposed to talk. He's got a slate round his neck. He's been told that he'll have his voice back by the spring, if he's good.`
+            `*FIVE ACTS*, says the slate. He rubs it out with his sleeve. *I PLAY EVERYBODY.*`
+            `"You can't," you tell him. "You can't speak."`
+            `He holds up a finger. He takes a deep breath, puts one hand on his hip, and lowers one eyelid by about the thickness of a coin. It's Captain Lisle. The hairs stand up on your neck. Then he takes a step to the left, and it's you.`
+            choice
+                `"I don't stand like that. Come aboard."`
+                    accept
+                `"Wait until the spring."`
+                    defer
+    on accept
+        log "Taking Barnaby Thrale to St Anne's Exchange, to put on a play about Captain Vane. He can't speak, so he's doing it without."
+    on visit
+        conversation
+            `He plays it to a full house, for two hours, without a word. He plays the Company, and the harbours. He does Ashcombe in one gesture, putting down a pen. People laugh until they're ill at the bit with the pie.`
+            `At the end he comes down to the front and takes off the beard. He folds it up. He puts it on the boards, and steps back, so there's nothing there to look at but that.`
+            `Nobody claps, for quite some time. Then an old man in the gallery stands up. He's got a green coat on. He bows.`
+            `Thrale picks up his slate. He looks at it, and puts it down again.`
+            `"Thank you," he says. It's hardly even a croak. "You've been very patient."`
+    on complete
+        log "Barnaby Thrale's play was a triumph. He did everybody, without a word, including me. Silas Vane was in the gallery. He stood up for it."

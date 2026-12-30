@@ -1,0 +1,87 @@
+mission "A Fair Price for a Bad Ship"
+    category "main"
+    description "A stranger has offered far too much for the Wayward Gull. Ask Mara Bell in Tortuga what is wrong with her."
+    source "Port Royal"
+    destination "Tortuga"
+    lead "Harbourmaster Briggs in Port Royal has sent word that a gentleman wishes to see you about the Wayward Gull. He does not say why."
+    reward 60
+    to offer
+        has "A Passenger for Havana: done"
+        expression (not flag('ward_aboard'))
+    on offer
+        conversation
+            `Harbourmaster Briggs keeps the tidiest office in Port Royal. His ledgers are squared to the edge of the desk, his pens are laid out by size, and there is a tin of ginger lozenges at his elbow which he offers to everyone and nobody takes twice.`
+            `"This is Mr Pell," he says. "He's, ah. He's here about your ship."`
+            `Mr Pell is a mild man in a good grey coat. He has the auction papers for the Wayward Gull open in front of him. "You paid two hundred and ten for her, I see. I should like to offer you two thousand."`
+            choice
+                `"Two thousand what?"`
+                    goto gold
+                `"What's wrong with you?"`
+                    goto gold
+                `"What's right with her?"`
+                    goto gold
+            label gold
+                `"Gold, Captain. Today, if convenient. I act for a gentleman who has a sentimental attachment." He says "sentimental" as if he had looked it up that morning.`
+                `You think about the Gull. You think about the pump, which sings. You think about the mainsail, which is mostly other sails. Briggs is lining up a pen that is already straight.`
+                goto ask
+            label ask
+                choice
+                    `"Who's the gentleman?"`
+                        goto who
+                    `"Mr Briggs, is this honest?"`
+                        goto briggs
+                    `"She isn't for sale."`
+                        goto refuse
+                    `"I'll need to sleep on it."`
+                        goto sleep
+            label who
+                `"He prefers to be sentimental in private."`
+                goto ask
+            label briggs
+                `Briggs opens his mouth, takes a lozenge, and appears to be grateful for the time it needs. "The papers are in order," he says at last, to the desk.`
+                goto ask
+            label refuse
+                `Mr Pell does not argue. "That's a pity," he says, and squares the papers, and stands. "The offer will stand until it doesn't."`
+                goto night
+            label sleep
+                `"Of course." Mr Pell squares the papers and stands. "Do be sure to sleep somewhere comfortable. Not aboard, I should think. She must be damp."`
+                goto night
+            label night
+                `You sleep aboard. At four in the morning you wake to the sound of a crowbar.`
+                `There are three of them in the hold, with a dark lantern and sacking round their boots. Your cook gets to them first, with a pan. By the time you have your trousers on they are over the side and rowing. They have taken nothing. They have pulled up eleven feet of ceiling plank and stacked it neatly against the bulkhead.`
+                `They were not stealing the ship. They were looking inside her.`
+                goto advice
+            label advice
+                branch ward_said
+                    has "ward_gave_advice"
+                `Hobb comes aboard in the morning to see to the planks, and he is thoughtful. "There's a chandler over in Tortuga, by the south pier," he says. "Mara Bell. She'd never call this ship the Gull. It was always 'Crowe's boat'. If you want to know what your last captain left behind, I'd ask the woman who sold her the string."`
+                goto go
+                label ward_said
+                    `You remember what Ward told you, holding on to your hand. If somebody makes you an offer that's too good, go to Mara Bell before you go to anyone in an office.`
+                label go
+                choice
+                    `Sail for Tortuga.`
+                        accept
+                    `Bolt the hatches and think about it for a while.`
+                        defer
+    on accept
+        log "A Mr Pell offered two thousand gold for the Wayward Gull, who is worth perhaps a tenth of it. When I didn't sell, three men broke into the hold by night and started pulling up planks. Something is hidden aboard. Going to Tortuga to ask Mara Bell about the ship's last captain."
+        log "People" "Mr Pell" "A mild man in a good grey coat who acts for somebody else. He wanted the Wayward Gull very badly and was very polite about it."
+        log "People" "Josiah Briggs" "Harbourmaster of Port Royal. Neat, nervous, fond of ginger lozenges. Every ship that leaves files her sailing notice with him."
+    on visit
+        conversation
+            branch met_mara
+                has "ward_gave_advice"
+            `Mara Bell's chandlery smells of tar and candle wax, and everything in it has a price written on it, including the stool. Mara herself is a square, grey woman with a pencil behind each ear.`
+            log "People" "Mara Bell" "Runs the chandlery by the south pier in Tortuga. Knew the Wayward Gull's last captain. Answers questions with prices."
+            label met_mara
+            `Mara Bell listens to the whole story while she measures out a length of rope. When you get to the two thousand she stops measuring.`
+            `"Isabel Crowe," she says. "That's who had her before you. Surveyor. She drew charts for the Company once, and then she stopped, and nobody could get her to say why. Used to come in here every quarter-day and buy stores. Paid in full. Never chatted. I liked her enormously."`
+            `"What happened to her?"`
+            `"She sailed out in another boat with one sail and a compass, in November, and she told me she'd be a fortnight." Mara cuts the rope. "She left the Gull behind on purpose. I thought that was odd. She'd have left her own leg behind first."`
+    on complete
+        conversation
+            `Mara goes to a shelf and takes down a ledger as thick as a doorstep. "Now, I don't gossip," she says, and opens it flat on the counter, turned to face you. "But I can't stop a customer from looking at my counter."`
+            `She gives you sixty gold for the passage as well. When you ask what for, she says, "Rope," and will not discuss it.`
+        log "The Gull's last captain was Isabel Crowe, a surveyor who used to draw charts for the Meridian Company and then stopped. She left Port Royal in November in a small boat, said she would be a fortnight, and has not been seen since. She left the Gull behind on purpose."
+        log "People" "Isabel Crowe" "A surveyor. Once drew charts for the Meridian Company. Owned the Wayward Gull before I did, left her in Port Royal in November, and vanished."

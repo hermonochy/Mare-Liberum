@@ -440,7 +440,7 @@ def parse_event_expression(expression):
 
 def load_mission_events(directory):
     events = []
-    for path in sorted(Path(directory).glob("*.mission")):
+    for path in sorted(Path(directory).rglob("*.mission")):
         mission = MissionParser(path).parse()
         if not mission.event_expression:
             continue

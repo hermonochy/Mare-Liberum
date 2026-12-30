@@ -1,0 +1,29 @@
+mission "A Song for the Missing"
+    category "side"
+    description "Take a ballad singer to Santa Isabela, where she sings the names of ships that didn't come home."
+    source "Port de Lune"
+    destination "Santa Isabela"
+    reward 280
+    passengers 1
+    to show
+        expression time >= 1500 and jobs >= 2
+    on offer
+        conversation
+            `She has a fiddle, and a book with a black cover. "I go round," she says. "I sing the names of the ones that didn't come home. Somebody has to. There's a verse for each of them. It's Santa Isabela next." She has a dry, quick voice, and a cough. "It's not a cheerful trade. But they do feed you."`
+            choice
+                `"Come and be fed."`
+                    accept
+                `"I'm superstitious."`
+                    defer
+    on accept
+        log "Taking a ballad singer to Santa Isabela. She sings the names of lost ships."
+    on visit
+        conversation
+            `She sings from the steps of the custom house, in the evening. There are thirty-one ships. People come to their doors. They don't cry much, but when a certain name goes by, you see a hand go up to a sleeve, or somebody stand a bit straighter.`
+            `"*The* Ana María, *of nine hands*," she sings.`
+            `"*Here!*" says somebody at the back.`
+            `The fiddle stops. A very sunburnt man is standing there with a sack over his shoulder. "We were on a *sandbank*," he says. "We've only just got in."`
+            `She looks at him for a moment. Then she takes the pencil from behind her ear, turns to the page, and strikes it out. She does it with enormous satisfaction.`
+            `"Thirty," says the singer.`
+    on complete
+        log "The ballad singer sang thirty-one lost ships at Santa Isabela. The crew of the Ana María were in the audience, so it's thirty."

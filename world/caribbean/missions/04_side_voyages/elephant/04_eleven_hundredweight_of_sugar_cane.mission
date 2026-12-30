@@ -1,0 +1,34 @@
+mission "Eleven Hundredweight of Sugar Cane"
+    category "side"
+    description "Begum has eaten the ship's stores, and one of the hammocks. Load some sugar cane at Sugarhook, and then ask Andrés Caldera's neighbours at Mariner's Rest whether they know anybody who needs an elephant."
+    source "Blackwater Reach"
+    destination "Mariner's Rest"
+    reward 480
+    passengers 1
+    waypoint "Sugarhook" "Load something for her to eat"
+    objective route
+    to offer
+        has "The Weight of Opinion: done"
+    on offer
+        conversation
+            `"She's *hungry*, sir," says the cook. "She's had the bread. She's had the onions. She's looking at the *sails*."`
+            `You hold a meeting. It isn't really your idea. Everybody's agreed that she can't stay, as it isn't fair to her, and nobody can look at anybody else. Somebody's heard that there's a sandbar at Mariner's Rest, with ships always getting stuck on it. The bosun says, very casually, that it'd want something *strong*.`
+            choice
+                `"We'll try Mariner's Rest."`
+                    accept
+                `"One more week."`
+                    defer
+    on accept
+        log "Begum's eaten everything. We're loading sugar cane at Sugarhook, and then we're trying Mariner's Rest."
+    on waypoint_1
+        conversation
+            `The cane cutters of Sugarhook come down to have a look at her. They've been cutting cane for thirty years and have never seen anybody enjoy it. They bring her some more. They bring their children. Work's stopped. The overseer comes to see why, and she gives him his hat back.`
+    on visit
+        conversation
+            `There's a brig aground on the bar at Mariner's Rest. She's been there since Tuesday. There are forty men on the rope.`
+            `Begum watches them for a while. She wades out. She puts her forehead against the brig's stern, very gently, as if she was listening to it, and she *leans*.`
+            `The brig comes off with a sigh. There's no other word for it. Nobody cheers, they're all too surprised. Begum sprays the harbourmaster.`
+            `"How much do you want for her?" he says.`
+            `"She's not for sale," says the bosun. He's got something in his eye. "But she might take a *job*."`
+    on complete
+        log "Begum pushed a brig off the bar at Mariner's Rest, using her head. She's been offered a position."

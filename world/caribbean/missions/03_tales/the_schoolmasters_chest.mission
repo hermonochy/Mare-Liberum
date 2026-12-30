@@ -1,0 +1,29 @@
+mission "The Schoolmaster's Chest"
+    category "side"
+    description "Take a chest of books, slates and one skeleton from Port Azure to the new schoolmaster at Saint Brigid."
+    source "Port Azure"
+    destination "Saint Brigid"
+    reward 280
+    to show
+        expression time >= 800 and jobs >= 1
+    on offer
+        conversation
+            `The chest is as heavy as a gun, and it's labelled SCHOOL. While they're swinging it aboard, it slips, and the lid comes open, and a hand falls out.`
+            `Everyone looks at it.`
+            `"That's George," says the bookseller. "He's for *anatomy*. He's quite clean."`
+            choice
+                `"Put George back in. Gently."`
+                    accept
+                `"I'm not shipping George."`
+                    defer
+    on accept
+        log "Taking the new school's books to Saint Brigid, along with George, who's a skeleton."
+    on visit
+        conversation
+            `You've had a hard passage. The hands won't go into the hold at night. Two of them have asked for their wages. Somebody has been leaving him tobacco.`
+            `The schoolmaster at Saint Brigid undoes the lid. He lifts out George and hangs him up on a hook by the blackboard. Eighteen children stare at him, and he stares back.`
+            `"Now," says the schoolmaster, "who can tell me what this is?"`
+            `A small girl puts up her hand. "He's *smiling*," she says.`
+            `On the way home the ship feels empty. The bosun says so as well. He wants to know if you think George'll settle in.`
+    on complete
+        log "George has been delivered to the school at Saint Brigid. The crew have signed a card."

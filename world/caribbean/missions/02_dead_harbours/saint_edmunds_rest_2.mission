@@ -1,0 +1,41 @@
+mission "The Boy in the Schoolhouse"
+    category "side"
+    description "Two names on the doctor's sick list were never buried. Eleanor thinks that Daniel Rudd may be the ferryman at Cormorant Quay."
+    source "Pelican's Rest"
+    destination "Cormorant Quay"
+    lead "Eleanor Whitmore at Pelican's Rest has been over the register a second time, with a ruler, and has found something."
+    reward 90
+    to offer
+        has "A Silent Congregation: done"
+    on offer
+        conversation
+            `Eleanor hasn't been to bed. The register is open on the counter, with a ruler lying across it.`
+            `"There were six in the schoolhouse," she says. "I've checked them against the graves. Four of them are here. Two of them aren't. Mary Rudd and Daniel Rudd. He was twelve." She closes the book with a snap. "There's a ferryman at Cormorant Quay called Dan Rudd. I've sold him ointment. I've *sold* him *ointment*, Captain, and he's never once looked me in the eye."`
+            choice
+                `"Get your coat."`
+                    accept
+                `"I'll be back for you tomorrow."`
+                    defer
+    on accept
+        log "Two of the doctor's last six patients lived. One of them, Daniel Rudd, runs the ferry at Cormorant Quay. Eleanor is coming with me to talk to him."
+    on visit
+        conversation
+            `Dan Rudd is about twenty-six, and has a boat full of flowers.`
+            `He sees Eleanor on the quay and goes completely white. "I was going to tell you," he says. "Every single time. I'd come all the way over there to tell you, and then I'd buy ointment."`
+            choice
+                `"You leave the flowers."`
+                    goto flowers
+                `"What happened in the schoolhouse, Dan?"`
+                    goto school
+            label flowers
+                `"On Sundays," he says. "It's not much."`
+                goto school
+            label school
+                `"He was as sick as we were," says Dan. He talks to his boots. "He couldn't hardly stand up by the end. He did it all sitting on the floor. And at night, when it was bad, he read to us. There was only the one book in the place. It was a cookery book. So he did all the voices. There was a pike that was a sort of a duke." He wipes his nose on his sleeve. "Mary and me, we got better. He didn't. He went on the Tuesday. He'd got as far as puddings."`
+                `Eleanor hasn't moved.`
+                `"He talked about you," says Dan Rudd. "He said that you'd be furious. He was so *proud* about it."`
+    on complete
+        conversation
+            `She puts out her hand, after a while, and takes hold of the front of his jacket. She just holds on to it.`
+            `"A pike," says Eleanor Whitmore. "He did that pike for *me*. When I was six." And then, at last, she begins to cry.`
+        log "Dan Rudd was twelve. The doctor nursed him from the floor of the schoolhouse, dying himself, and read to the children out of a cookery book because it was the only one there was. He did all the voices. Dan has put flowers on the step every Sunday for fourteen years, and never had the nerve to tell Eleanor why."

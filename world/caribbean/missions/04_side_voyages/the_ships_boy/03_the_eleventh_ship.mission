@@ -1,0 +1,31 @@
+mission "The Eleventh Ship"
+    category "side"
+    description "Pip says that his mother is a duchess, or possibly a mermaid. Somebody at Stormhaven has asked after a boy of his age."
+    source "Saint Brigid"
+    destination "Stormhaven"
+    reward 340
+    to offer
+        has "The Trouble with Knots: done"
+        expression since_mission("The Trouble with Knots") >= 600
+    on offer
+        conversation
+            `His mother's a duchess, he told the cook. He told the bosun that she was a mermaid. He's told the carpenter that she's a spy, and can't write, as it wouldn't be safe.`
+            `There's a letter for you at Saint Brigid. It's from a harbour office. *We hear that you have a boy aboard, of about ten. A woman at Stormhaven has asked every ship for six years.*`
+            `You look up. He's at the masthead. He's teaching a gull to salute.`
+            choice
+                `Take him to Stormhaven. Tell him on the way.`
+                    accept
+                `Say nothing for now.`
+                    defer
+    on accept
+        log "There's a woman at Stormhaven who's been asking after a boy like Pip for six years. We're going there. I've told him. He's not said anything since."
+    on visit
+        conversation
+            `She's a laundress. She's got red hands and a tired face, and she has run the whole way. She stops in front of him and looks. She looks for a long time.`
+            `"No," she says. You can hardly hear her. "It isn't him. Mine had a mark, there, on his ear."`
+            `Pip feels his ear. He'd washed it specially. "I could *get* one," he says.`
+            `She puts her hand over her mouth. Then she crouches down, and does up the top button of his coat, which was undone. "You're a good boy," she says. "You've got a good coat. Somebody's looking after you."`
+            `He thinks about it all the way back to the ship.`
+            `"She wasn't a duchess," says Pip. "She was nice, though."`
+    on complete
+        log "It wasn't his mother. She did up his button. Pip asked if we could look out for a boy with a mark on his ear."

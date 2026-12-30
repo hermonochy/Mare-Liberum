@@ -1,0 +1,28 @@
+mission "A Letter from London"
+    category "side"
+    description "There is a letter for you at Havana, from Lucian Ashcombe. It asks for one thing."
+    source "Havana"
+    destination "Last Lantern"
+    reward 420
+    to show
+        expression flag("campaign_complete") and since_mission("A Last Passage") >= 3000
+    on offer
+        conversation
+            `Don Rafael has kept it in his own desk. "It came in the bag from London," he says. "I have not opened it. I should like it to be noted that I haven't opened it."`
+            `It's short, in that tidy hand.`
+            `*They have let me live, which was not what I had asked for. I'm to have a room with a window, and it looks at a wall. I think a good deal about the lamps. There were nineteen that the Company never got round to. I enclose a list. I had meant to do them myself, afterwards. One always does think that there'll be an afterwards. I'm not asking to be forgiven. But the third one on the list is a very bad rock. L.A.*`
+            choice
+                `"I'll take the list to Wenna Tregallen."`
+                    accept
+                `"Let me think about it."`
+                    defer
+    on accept
+        log "Lucian Ashcombe has sent me a list of nineteen rocks that ought to have a light. I'm taking it to Wenna Tregallen at Last Lantern."
+    on visit
+        conversation
+            `Wenna reads it at the top of the tower. She knows who it's from. She's got as much reason as anyone to put it in the lamp.`
+            `"He stopped our oil," she says. "He'd have had it down in a column. *One keeper, one lamp, so much.*" She's holding the paper quite close to the flame. "He's right about the third one, though. Dulcie lost a cousin on that."`
+            `You both watch the beam go round.`
+            `She puts it in her pocket. "I'll need nineteen lamps," says Wenna Tregallen. "And I'm not calling any of them after *him*."`
+    on complete
+        log "Wenna Tregallen is going to light all nineteen rocks on Ashcombe's list. She won't be naming any of them after him. I've written back to tell him that the third one's done."

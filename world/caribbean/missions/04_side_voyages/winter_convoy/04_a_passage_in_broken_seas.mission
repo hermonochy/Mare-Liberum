@@ -1,0 +1,32 @@
+mission "A Passage in Broken Seas"
+    category "side"
+    description "Bring the convoy through to Stormhaven. There's a raider out there who has been counting on nobody coming."
+    source "Saint Brigid"
+    destination "Stormhaven"
+    reward 700
+    objective kills 1
+    enemy "The Hungry Ghost" "Brig"
+    battlefield "the waters off Saint Brigid" 11553 4399
+    support_ship "Constance" "Corvette"
+    to offer
+        has "The Escort Price: done"
+    on offer
+        conversation
+            `There's a lantern at the stern of the *Constance*. It went up at four o'clock in the morning. He lit it himself.`
+            `"There's a brig called the *Hungry Ghost*," says Commodore Lyle. He still doesn't look well, but he's looking at *you*. "She lies off the shoals, and takes the stragglers. She took the *Kittiwake*. I was told that it was the weather. I've known for a year that it wasn't." He puts on his hat. "I was afraid that I'd go looking for her, and leave the rest. So I thought it was better not to go at all. Would you do it for me, captain? I have to stay with the light."`
+            choice
+                `"Keep it burning. I'll find her."`
+                    accept
+                `"I'm not ready for this."`
+                    defer
+    on accept
+        log "Commodore Lyle's bringing the convoy to Stormhaven. I'm going ahead for the Hungry Ghost, which sank his son. He has to stay with the light."
+    on victory
+        conversation
+            `The *Hungry Ghost* goes down among the shoals where she'd waited for so many others. You look back. It's raining, and very dark, and miles off there's a small yellow light, not moving any faster or any slower than it was before.`
+    on visit
+        conversation
+            `Nine ships and thirty-one boats come in past the breakwater at Stormhaven, one after another, out of the rain. The commodore's is the last. He stays outside until he's counted them all.`
+            `"Forty," he says, when he steps ashore. "All forty." And he sits down on a bollard, and Miriam Stroud, who isn't a gentle person, puts a blanket round him.`
+    on complete
+        log "The convoy reached Stormhaven with nobody missing. The Hungry Ghost won't take any more stragglers. The commodore counted them in, all forty."

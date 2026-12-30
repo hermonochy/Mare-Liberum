@@ -1,0 +1,11 @@
+mission "Destination: Havana"
+    category "intro"
+    description "Sail to Havana to finish the lessons."
+    reward 0
+    destination "Havana"
+    to start
+        expression (at_sea and flag('tutorial_combat_practised') and mission("A Gunner's Lesson") == 'done')
+    on accept
+        conversation
+            `"That's all I can teach you out here," says Ward. "The rest is ashore, and costs money. Lay a course for Havana. Press M for the chart, and if you double-click a port's name she'll find her own way there, more or less."`
+            `He does not sound as if he likes Havana. You ask. "It's very clean," he says.`

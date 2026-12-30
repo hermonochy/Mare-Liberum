@@ -1,0 +1,39 @@
+mission "Partners"
+    category "side"
+    description "The bounty hunter Nan Kestrel wants a partner to bring in the Grinning Jack. She pays half, and she doesn't chat."
+    source "Gallows Key"
+    destination "Port Royal"
+    reward 700
+    objective kills 1
+    enemy "The Grinning Jack" "Cutter"
+    battlefield "the waters off Gallows Key" 22468 10772
+    support_ship "Sparrowhawk" "Corvette"
+    to show
+        expression time >= 2000 and jobs >= 3
+    on offer
+        conversation
+            `She's leaning on the only wall at Gallows Key that nobody else is. She's lean, about fifty, and there's a list in her hatband.`
+            `"Nan Kestrel," she says. "I bring people in. There's a cutter called the *Grinning Jack*. He burned a mission, with people in it. He's worth seven hundred. I want another ship on his weather side." She looks at yours, stem to stern. "Half each. I don't chat."`
+            choice
+                `"Nor do I."`
+                    accept
+                `"Why me?"`
+                    `"You're here," says Nan Kestrel.`
+                    choice
+                        `"Nor do I."`
+                            accept
+                        `"I work on my own."`
+                            defer
+                `"I work on my own."`
+                    defer
+    on accept
+        log "Going after a pirate called the Grinning Jack with a bounty hunter. Her name's Nan Kestrel. She doesn't chat."
+    on victory
+        conversation
+            `"Good," says Nan Kestrel. You wait to see if there's going to be any more. There isn't.`
+    on visit
+        conversation
+            `She counts it out on the bar at Port Royal, half and half. She crosses out a name on the list. There are five left.`
+            `"You kept your station," she says. She thinks. "It's not common." And she buys you a drink, which by the look on the landlord's face has never happened before.`
+    on complete
+        log "We sank the Grinning Jack. Nan Kestrel bought me a drink. The landlord had to go and tell his wife."

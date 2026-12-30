@@ -42,7 +42,7 @@ class TreasureMixin:
                         for other in blockers:
                             if not other:
                                 continue
-                            if point_in_polygon(point, other) or nearest_polygon_edge(point[0], point[1], other)[1] < 34.0:
+                            if point_in_polygon(point, other) or is_near_polygon_edge(point[0], point[1], other, 34.0):
                                 blocked = True
                                 break
                         if blocked:
@@ -60,7 +60,7 @@ class TreasureMixin:
                         if own_distance < 34.0:
                             continue
                         if any(
-                            point_in_polygon(point, other) or nearest_polygon_edge(point[0], point[1], other)[1] < 34.0
+                            point_in_polygon(point, other) or is_near_polygon_edge(point[0], point[1], other, 34.0)
                             for other in blockers if other
                         ):
                             continue
@@ -201,9 +201,9 @@ class TreasureMixin:
             if edge_distance <= reveal_distance:
                 site.revealed = True
                 if site.map_found:
-                    self.toast_message(f"The chart is true! {site.island_name} lies ahead. Search its beach for the mark.", 5.0)
+                    self.toast_message(f"The chart was honest: {site.island_name} lies ahead. Search its beach for the mark.", 5.0)
                 else:
-                    self.toast_message(f"Land ho! An uncharted island has appeared: {site.island_name}.", 4.5)
+                    self.toast_message(f"There is an island ahead that is on nobody's chart. {site.island_name}, if you like.", 4.5)
                     self.add_journal(f"Discovered {site.island_name}, an uncharted cay hidden among the reefs.")
 
     def interact_treasure(self):
@@ -250,7 +250,7 @@ class TreasureMixin:
         self.gold += site.reward
         self.relics.append(site.relic)
         self.add_journal(f"Unearthed the treasure of {site.island_name}: {site.reward} gold and {site.relic}.")
-        self.toast_message(f"TREASURE FOUND! +{site.reward} gold — {site.relic}", 6.0)
+        self.toast_message(f"{site.reward} gold, and {site.relic}.", 6.0)
 
     def fail_treasure_guess(self, treasure_id):
         site = next((item for item in self.treasure_sites if item.treasure_id == treasure_id), None)

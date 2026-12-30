@@ -1,0 +1,31 @@
+mission "Three Miles of Rope"
+    category "side"
+    description "The fishermen of San Telmo need three miles of rope. The naval stores at Havana have exactly that, and say that it doesn't exist."
+    source "Port de Lune"
+    destination "San Telmo"
+    reward 340
+    waypoint "Havana" "Collect the rope that the navy says it never had"
+    objective route
+    to show
+        expression time >= 1300 and jobs >= 2
+    on offer
+        conversation
+            `"They've got it," says the chandler at Port de Lune. "I sold it to them. Three miles, best quality, in the year eight. It's in the naval store at Havana. It got left off the books, so when I ask to buy it back, they say that there isn't any." He leans on his counter. "The fleet at San Telmo's tied up for want of it. If you were to go in and ask for something that isn't there, I don't see how they could refuse you."`
+            choice
+                `"I'll ask for nothing."`
+                    accept
+                `"I'd sooner buy hemp."`
+                    defer
+    on accept
+        log "Going to the naval store at Havana to collect three miles of rope that doesn't exist, for the fishermen of San Telmo."
+    on waypoint_1
+        conversation
+            `"There's no rope," says the storekeeper. He's sitting on it.`
+            `"Then you won't mind if I take it away," you say.`
+            `He gives this some thought. "I'd need a signature," he says, "to say that you'd received nothing." He holds the door for you. It takes eleven men the whole afternoon to carry it out.`
+    on visit
+        conversation
+            `There's cheering on the mole at San Telmo. By dark there isn't an inch of it left on the reel, and every boat has gone out.`
+            `You find a letter waiting for you. It's from the storekeeper. There's been an audit, he says, and for the first time in seven years, his books balance. He'd like to know if you could use an anchor.`
+    on complete
+        log "The fishing fleet at San Telmo has its rope. I signed for nothing, and received three miles of it."

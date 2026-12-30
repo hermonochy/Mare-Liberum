@@ -1,0 +1,47 @@
+mission "With the Director's Compliments"
+    category "main"
+    description "Carry lamp oil and a keeper's wages from Havana to the Company light at Northwatch, and take a look at the good the Company does."
+    source "Havana"
+    destination "Northwatch"
+    reward 300
+    illustration "lighthouse"
+    to offer
+        has "The Captain of the Watch: done"
+    on offer
+        conversation
+            `Forty casks of lamp oil are waiting on the Havana quay with your name chalked on them. So is a purse for the keeper at Northwatch, and three hundred gold for you, which is generous. A note is pinned to the first cask in a neat sloping hand.`
+            `"No tricks. It really is just a lighthouse. L.A."`
+            choice
+                `Take the oil to Northwatch.`
+                    accept
+                `Sniff the casks first.`
+                    goto sniff
+                `Leave it on the quay for now.`
+                    defer
+            label sniff
+                `Lamp oil. You have three of them opened. Lamp oil, lamp oil, lamp oil. The quayside foreman watches you do it with the expression of a man who is paid by the hour.`
+                choice
+                    `Take the oil to Northwatch.`
+                        accept
+                    `Leave it on the quay for now.`
+                        defer
+    on accept
+        log "Ashcombe has asked me to carry lamp oil to the light at Northwatch and see what the Company is for. I had the casks opened. It really is lamp oil."
+    on visit
+        conversation
+            `The light at Northwatch stands on a rock with the sea boiling white all round it. The keeper is a big slow woman called Ansa Dorn, who carries a cask of oil under each arm up a hundred and thirty steps and talks the whole way.`
+            `"My mother kept a bonfire here, before the Company," she says. "When she had wood. We'd bury a crew every winter. One year it was eight. You get so you know a drowned man's boots." She tops up the great brass lamp and trims the wick, and for a moment forgets that you are there. "Since the light was built, two. Two men, in nine years. I'll not hear a word against them, Captain. I've met the Director. He came up all these steps on that leg."`
+            `She means it. You look out at the white water and find that you are glad the lamp is lit, and glad you brought the oil.`
+            choice
+                `"He asked me to come and see it. I think I understand why."`
+                    `"He's proud of it," says Ansa. "So he should be."`
+                `"What does it cost to keep going?"`
+                    `"More than any village could pay. That's what he told me. It wants somebody big." She wipes her hands. "I don't know that he's wrong."`
+            `She signs for the oil in the lamp-house book. The book is open at the back, where next year's stores are ruled up in advance, and since it is right under your nose, you read it.`
+    on complete
+        conversation
+            `It is a table of every light in the Caribbean, forty or more, with the oil allotted to each. Havana. King's Sounding. Santa Isabela. All the Company harbours have their figures. But down the page, against Saint Brigid and Tortuga, Port Royal and Pelican's Rest and Freehaven, there is no figure. There is a line ruled through, and the same six words, over and over.`
+            `"To be extinguished upon the Closing."`
+            `"Ansa," you say. "What's the Closing?"`
+            `She comes and looks over your shoulder. She reads it twice, moving her lips. The big hands wipe themselves slowly on her apron. "I don't know," she says. "I thought you'd know. You came from him."`
+        log "The light at Northwatch saves lives, and its keeper worships the Company for it. But her book lists the oil for next year. Every harbour that doesn't belong to the Company has been struck out, with the words: To be extinguished upon the Closing. She doesn't know what the Closing is. Neither do I."

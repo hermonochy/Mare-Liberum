@@ -1,0 +1,30 @@
+mission "An Inspection in Force"
+    category "side"
+    description "A general has found Fort Resolute on an old list, and wants to inspect it. Take him there."
+    source "Redoubt"
+    destination "Fort Resolute"
+    reward 360
+    passengers 1
+    to show
+        expression mission("The Relief of Fort Resolute") == "done" and since_mission("The Relief of Fort Resolute") >= 600
+    on offer
+        conversation
+            `General Sir Horace Bland has got a sword, a secretary, and a list.`
+            `"Fort Resolute," he says. "Forty men, eleven guns. I can't find that it's been inspected since the year two. I mean to give them no warning whatever. I shall want everybody on parade." He looks at you closely. "Is it a smart garrison?"`
+            choice
+                `"I've never seen a smarter one, sir."`
+                    accept
+                `"It's closed on Tuesdays."`
+                    defer
+    on accept
+        log "Taking General Sir Horace Bland to inspect Fort Resolute. He's expecting forty men. There's Sergeant Pym, and there's Dorcas."
+    on visit
+        conversation
+            `There's a guard on the gate, who presents arms beautifully. There's a gunner on the battery, with a different hat on. There's a cook, and a trumpeter, and a sentry on the far wall. They all have the same moustache. The one on the far wall has it on slightly crooked, and grey eyes.`
+            `The General walks round the whole of the place. It takes him three hours. You could eat off the guns. He tries the soup.`
+            `"Sergeant," says the General at last. "I have inspected every garrison in these islands. I've not seen *one* as well kept as this." He's a bit short of breath. So's the Sergeant. "How many men did you say you'd got?"`
+            `"All present and correct, sir," says Pym.`
+            `The General looks at him for a time. He looks at the moustache on the far wall.`
+            `"So I see," he says, and signs for forty.`
+    on complete
+        log "Fort Resolute has passed its inspection. The General signed for forty men, and their pay. Pym says that he and Dorcas are going to put a bathroom in."

@@ -1,0 +1,28 @@
+mission "An Heir and a Spare"
+    category "side"
+    description "Two boys were swapped in the cradle, and neither will say which is which. Take them to be judged at Free Sailors' Haven."
+    source "Santa Isabela"
+    destination "Free Sailors' Haven"
+    reward 300
+    passengers 2
+    to show
+        expression time >= 1400 and jobs >= 2
+    on offer
+        conversation
+            `There are two of them. They're both fourteen. One's the heir to a silver mine. The other's the son of the cook.`
+            `"We've known for years," says the first one.`
+            `"We aren't going to tell you, though," says the second. "They'd only make one of us go and live in the *house*."`
+            `"There's a lawyer who's coming to look at our *ears*," says the first.`
+            choice
+                `"Keep your hats on."`
+                    accept
+                `"Your parents must be frantic."`
+                    defer
+    on accept
+        log "Taking two boys to Free Sailors' Haven. One's the heir to a silver mine, and they won't say which."
+    on visit
+        conversation
+            `It's a jury of sailors. They ask a few questions. They ask the boys what they'd do with a silver mine. They'd shut it, says the one. It's horrible down there, says the other one. They've both been.`
+            `"It seems to us," says the foreman, "that whoever owns it, it'll come to the same thing." He's got a big slow smile. "So we find that they're both of them the heir. We find that they're *both* the son of the cook, too. She told us so herself. She's been feeding the two of them for fourteen years, and she says that she never could see any difference."`
+    on complete
+        log "The jury's found that both boys are the heir, and both of them are the cook's. The mine's going to be shut. The lawyer never got to look at their ears."

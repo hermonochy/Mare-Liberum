@@ -1,0 +1,28 @@
+mission "The Merchant Who Waited"
+    category "side"
+    description "A merchant of Havana has waited nineteen years for a cargo. He would like to go to Tortuga and find out what happened to it."
+    source "Havana"
+    destination "Tortuga"
+    reward 310
+    passengers 1
+    to show
+        expression time >= 1600 and jobs >= 3
+    on offer
+        conversation
+            `Señor Olmo has a counting house at Havana with nothing in it but a chair by the window.`
+            `"I put everything I had into one cargo," he says. "It was nutmegs. It was to come from Tortuga in the spring of 1696. I came in every morning to see if it was in sight." He's a cheerful little man, in a coat that was good once. "I met my wife while I was waiting. She used to go past the window. We've got six children. I've been so busy, waiting, that I never went to ask."`
+            choice
+                `"Let's go and ask."`
+                    accept
+                `"After nineteen years, I'd leave it."`
+                    defer
+    on accept
+        log "Taking Señor Olmo to Tortuga to ask what happened to his nutmegs. He's been waiting for them for nineteen years."
+    on visit
+        conversation
+            `The warehouseman goes to the very back with a lamp. "Olmo," he says. "Forty barrels. Here you are. It says on it, *to be called for*." He blows the dust off. "We did think that it was funny you never came."`
+            `A nutmeg will keep for ever, if it's dry. And there's been a war on, and there isn't another barrel to be had between here and Lisbon. You see the warehouseman write down a figure. It has a great many noughts.`
+            `Señor Olmo sits on a barrel. He's opened one and is smelling it.`
+            `"If they'd come," he says, "I would've been rich. I'd have moved to a better office." He thinks. "It didn't have a window."`
+    on complete
+        log "Señor Olmo's nutmegs had been waiting for him at Tortuga for nineteen years. He's a rich man, and he's keeping the office with the window."

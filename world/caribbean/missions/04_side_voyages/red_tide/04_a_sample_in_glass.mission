@@ -1,0 +1,26 @@
+mission "A Sample in Glass"
+    category "side"
+    description "The scholar wants to know how far the red water goes. Take samples as far as Gannet Cay."
+    source "Mermaid's Rest"
+    destination "San Telmo"
+    reward 460
+    objective explore "Gannet Cay"
+    to offer
+        has "The Dye Works at Low Tide: done"
+    on offer
+        conversation
+            `Oriol's fifty and Tomás's forty are digging a settling pond together, behind the works. It isn't friendly, but it's deep.`
+            `There's a letter from the scholar, and a box of little bottles. *One every ten miles,* she writes. *As far as Gannet Cay. And do it by NIGHT. You'll see why.*`
+            choice
+                `"By night, then."`
+                    accept
+                `"She might have said why."`
+                    defer
+    on accept
+        log "Taking samples of the red water by night, as far as Gannet Cay. The scholar says that I'll see why."
+    on complete
+        conversation
+            `You see why at about eleven o'clock. The wake catches fire.`
+            `It's blue. It rolls out from under the bow, cold and bright, and every fish that you scare draws a line of light behind it, down and down. The hands stop talking. Somebody lowers a bucket, and brings up a bucket of stars.`
+            `By Gannet Cay it's thinner. In the last bottle there's only one spark. You hold it up, and it winks.`
+        log "By day the red water kills fish. By night it burns blue. It gets thinner towards Gannet Cay, and the scholar thinks that it's nearly over."
