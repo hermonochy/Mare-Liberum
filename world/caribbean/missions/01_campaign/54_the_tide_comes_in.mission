@@ -1,0 +1,78 @@
+mission "The Tide Comes In"
+    category "main"
+    description "The free fleet is going to Wreckers' Moon. Marda Quill would like to go home."
+    source "Mariner's Rest"
+    destination "Wreckers' Moon"
+    reward 900
+    objective kills 3
+    enemy "Bad Neighbour" "Frigate" aggressive guarding
+    enemy "Tollgate" "Corvette" guarding stubborn
+    enemy "Grey Penitent" "Brig" aggressive
+    support_ship "Contentment" "Frigate"
+    support_ship "Santa Marta" "Corvette"
+    support_ship "Second Motion" "Schooner"
+    battlefield "the waters off Wreckers' Moon" 5900 3650
+    illustration "lighthouse"
+    to offer
+        has "The Commissioner Is Unwell: done"
+    on offer
+        conversation
+            `The Commissioner has gone to bed, on solid ground, with a book. When you come out on the quay at Mariner's Rest, the whole free fleet is lying in the bay, and Marda Quill is sitting on a bollard with an adze across her knees.`
+            `"I've been thinking about what it costs to leave," she says. "Nobody ever told me. So I thought I'd go and see." She gets up. "There's three ships guarding it. Lady Honoria's done a plan. The hens have been *briefed*."`
+            `Zillah Crabbe is with her. She's looking at you through the cracked half of her spectacles. "It's your. Mess," she says. But she says it nearly kindly.`
+            choice
+                `"Yes. It is. Let's go and clear it up."`
+                    accept
+                `"I need to get ready first."`
+                    defer
+    on accept
+        log "The free fleet is going to take Wreckers' Moon back. I helped to put it where it is."
+    on depart
+        conversation
+            `You go in company, the ten of you, and it takes some getting used to. There's a tablecloth at the *Santa Marta*'s masthead. She's boiled it up with the peel of two crates of oranges. It's the colour of a sunset, and you can see it for nine miles.`
+            `"That way we'll know which one's me," says Leonor Vidal.`
+    on victory
+        conversation
+            `You can see the island now that the smoke's blowing off. The light in the tower is burning. It's the middle of the day.`
+            `And all along the beach, there's something moving. For a moment you can't think what it is. Then your bosun starts to laugh. "They haven't waited for us!" he says. "They've cut the chains! Look at them! *Look* at them!"`
+            `It's boats. It's every boat that they've got. It's forty of them, and a raft, all coming down that beach at a run and hitting the water together.`
+    on visit
+        conversation
+            `There's nobody left to fight by the time that you land. The soldiers with the saws are sitting in a row on the new pier with their boots off. They've been given some lemonade.`
+            `There's a noise of knocking. It's coming from the tower. There's an officer in front of the door with a pistol, shouting up at the window.`
+            `"I told him to put out that *lamp!*" he says, when he sees you. "It was so that you wouldn't be able to find your way in! He's been shut in there for two days!"`
+            `"I can't hear you, sir!" shouts Crispin Oates, from the top. "I've got this *cold!*"`
+            `He's barricaded the stairs with the garrison's own beds. When they've finally got the door open, he's sitting against the wall, next to the lamp, in the place where Jonas Dorritt sat. His eyes are streaming. He has burned his sergeant's coat in it, when the oil ran out. "There would have been boats out," says Oates.`
+            `Jonas's daughter gets down on the floor. She puts both her arms round him.`
+            `The nice young clerk is still at his table. He's all alone on the end of the pier. He has got his ledger, with the hundred and six numbers in it, and he's trying to square it to the edge, and his hands won't do it. Marda Quill comes and stands in front of him.`
+            `"What does it cost to *leave?*" says Marda.`
+            `"I don't know," he whispers. "I looked. I looked everywhere, I wrote and asked. There isn't a form."`
+            `She reaches over, and dips his pen for him. She turns to the first page. "It doesn't cost anything," says Marda Quill. "Write it down. Go on. All hundred and six."`
+            `He writes *nothing* in that book a hundred and six times. He's crying by the end of it, and making the most terrible blots. When he's done, she looks it over. "*That's* an honest book," she says. "Have you had your dinner?"`
+    on complete
+        conversation
+            `They've prised off all the brass. There's a heap of it on the sand, with the children sitting round it, and somebody's already gone to see about a mould. It ought to come to one small bell.`
+            `The blue flag comes down. They argue for a bit about what's to go up. Then it gets dark, and that great white arm swings out over the beach, and over forty boats, all afloat, going round and round in the bay for no reason at all except that they can. Nobody mentions the flag again.`
+            `Marda's got something for you. It's a square brass tag, with a nail hole in each corner. *31*.`
+            branch spoke
+                expression flag('spoke_for_protection')
+            `"You said that it wasn't for you to say," says Marda. "I wanted to hit you for that. It's easy to have the right opinion. You came back, though."`
+            goto end
+            label spoke
+                `"You stood in that shed, and told us it'd be all right," says Marda. "You weren't lying. I could see that you weren't. That's what I couldn't get over." She closes your fingers on it. "Well, you came back. Keep it. The next time you feel a speech coming on, you hold on to that."`
+            label end
+                modify_entity port "Wreckers' Moon" faction "Independent"
+        grant_item "Brass Tag, No. 31" "It was nailed to Marda Quill's boat, and cost three shillings a month. She says to hold on to it when you feel a speech coming on."
+        modify_entity port "Wreckers' Moon" prosperity 58
+        add_port_service "Wreckers' Moon" shipyard
+        modify_entity port "Wreckers' Moon" shipyards '["salvage", "basic"]'
+        modify_entity port "Wreckers' Moon" description "A crescent island of wreckers and salvagers with one safe way in, and forty boats that go where they like. There is a small brass bell on the pier. Crispin Oates keeps the lamp."
+        modify_entity port "Wreckers' Moon" news "The bell on the pier is made out of a hundred and six brass numbers. It sounds dreadful. They ring it whenever anybody goes out, and again when they come home."
+        modify_entity port "Lantern Bay" faction "Independent"
+        modify_entity port "Lantern Bay" news "The harbourmaster has heard what it costs to leave the Protection, and so he has left. The letter had soup on it. He is waiting to see if there's a form."
+        modify_entity port "La Compagnie" news "It has been noticed that nobody knows what it costs to leave the Protection. Two harbours have written in to ask. They had the same answer from Wreckers' Moon, in capital letters."
+        log "Wreckers' Moon is free. They'd cut their boats loose before we'd even landed. It turns out that it costs nothing to leave."
+        log "Lantern Bay has left the Protection as well. The harbourmaster wrote to Havana to tell them so. He got soup on it."
+        log "Sergeant Oates was ordered to put out the lamp, so that we wouldn't find the way in. He barricaded himself up there for two days, and burned his own coat to keep it lit."
+        log "People" "Marda Quill" "Home again. Gave me her brass tag to hold on to, for the next time that I feel like making a speech."
+        log "People" "Crispin Oates" "Keeper of the light at Wreckers' Moon. He couldn't hear the order to put it out. He's got this cold."

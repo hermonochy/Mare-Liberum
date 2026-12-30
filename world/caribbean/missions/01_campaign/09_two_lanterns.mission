@@ -1,0 +1,69 @@
+mission "Two Lanterns"
+    category "main"
+    description "Help Ward to carry forty casks of molasses to Wreckers' Moon. There is weather coming."
+    source "Port Royal"
+    destination "Wreckers' Moon"
+    reward 140
+    illustration "lighthouse"
+    to offer
+        has "About Three Weeks Without Pay: done"
+    on offer
+        conversation
+            `"I've sold forty casks of molasses to Wreckers' Moon," says Ward. "It's a good price. I didn't ask why." He's looking at the sky over Port Royal, which is the colour of a bruise. "The Nancy can take thirty of them. If you'd carry the other ten, we might be in before that is."`
+            goto questions
+            label questions
+                choice
+                    `"What's Wreckers' Moon like?"`
+                        `"Honest," says Ward. "Nowadays. They pull ships off the rocks and sell you what's left. Their grandmothers used to put the ships *on* the rocks." He considers this. "They've still got the lamp. They just hang it in the right place."`
+                        goto questions
+                    `"Ten casks. Let's go before it breaks."`
+                        accept
+                    `"I'll wait until that's blown over."`
+                        defer
+    on accept
+        log "Carrying ten casks of Ward's molasses to Wreckers' Moon, in company with the Nancy. There's a storm coming up behind us."
+    on depart
+        conversation
+            set_sea_state storm 150
+            `It catches you a little after noon.`
+            `By four o'clock you've lost sight of the Nancy twice, and you've stopped looking at the waves, because it isn't doing you any good. Each time she comes up again there's a small upright figure at her wheel, with its collar turned up, for all the world like a man waiting for a coach.`
+    on visit
+        conversation
+            `Wreckers' Moon is a crescent of rock with one way in. There's a tower on the point to show you where it is. It's dark, it's blowing harder than ever, and there isn't a light in the tower.`
+            `You both get in by the last grey scrap of day. There's a woman on the quay in a leather apron with a coil of rope over her shoulder. "Marda Quill," she shouts. "I break ships! The glass has blown in! Jonas has cut his hands to ribbons trying to keep it lit!"`
+            `Then, out in the black, a gun goes off. After a minute it goes again. There's somebody out there, a big ship, and she's looking for the way in.`
+            `"In my grandmother's time," says Marda Quill, "we'd have called that a stroke of luck." She's already running for the boats. "She'll be on the Teeth inside the hour!"`
+            `"How wide's the gap?" Ward asks her. He hardly seems to raise his voice, and you hear every word.`
+            `"Two ships. If they're friends."`
+            `"Then we'll want two ships," says Ward, and looks at you.`
+            choice
+                `"Tell me where to put her."`
+                    `"Right up against the rocks," he says. "I'll take the other side. Hang a lantern as high as it'll go. She only has to steer in between us."`
+                `"You want us to anchor in *that*?"`
+                    `"I don't *want* to," says Ward. "I'd like some soup. Hang a lantern as high as it'll go. I'll take the other side, and she only has to steer in between us."`
+            `Marda has the whole village dragging timber on to the beach behind. She has a shed full of old figureheads, and she's been meaning to get rid of them. By the time that you're out in the gap with two anchors down, there are eleven painted ladies burning on the sand.`
+            `"That's three," Ward's voice says across the water, in a lull. "One light's only a guess. Two lights'll lie to you, they'll line up from anywhere. But if you see three, one behind the other, that's a road." The next sea goes right over him. When it's drained away he's still there, and he's still talking. "I knew a bar once with three white posts on it. You kept them in a row, and you were home."`
+            `"Where was that?"`
+            `"It's gone," says Ward.`
+            `You've never been so cold. The cable groans like a cow. Around two in the morning one of the anchors starts to walk, and your bosun looks at you with the axe in his hand, and the rocks are close enough to spit on.`
+            choice
+                `"Leave it. We stay."`
+                    `He puts down the axe. He spits on the rocks, to see. "Aye," he says. "Well, it passes the time."`
+                `"What does the crew say?"`
+                    `They hold a vote on it, hanging on to the pump. It takes about four seconds. "They say it'd be a pity to stop now," shouts the bosun.`
+            `And then she's *there*, enormous, coming down on you out of the dark with everything blown to rags. You can hear a woman's voice laughing. She goes between the two lanterns with a yard to spare on either side, and through, and in.`
+    on complete
+        conversation
+            `In the morning you can see what you've caught. She's a corvette, with a hull of clean dark blue, and the Meridian Company's flag. Her name's the *Santa Marta*.`
+            `Ward is looking at that flag as if it were a bill for something.`
+            `"Did you know that she was Company?" you ask him.`
+            `"I knew that she was a ship," says Ward. He's gone an hour later. He leaves you the ten casks to sell, and says that the salt air has got into his chest.`
+            `So he misses the captain of the *Santa Marta*, who comes along the quay with her hat on the back of her head and both arms wide. "Which of you two lunatics was on the *left*?" she roars. "Was that you? Come here!" She kisses you on both cheeks. "Leonor Vidal. I bet Tomás an orange that you'd drag your anchor and drown. Tomás! I owe you an orange! I've never been so happy to lose in my life!"`
+            `Tomás is her lieutenant. He is twenty-two, and is a delicate shade of green, and he's writing in a notebook that has clearly been under water. "Storm petrels," he says to you. His eyes are shining. "There were *eleven*. They came in to your lantern. Did you see them? Lieutenant Arana, at your service. I'm sorry, I was sick on the chart."`
+            `"There's a man in Havana who is going to want to shake your hand," says Captain Vidal, and shakes it again herself in the meantime. "Come and be thanked, Gull. It'll be dreadful. There'll be speeches."`
+        log "The lamp at Wreckers' Moon blew out in a storm, with a ship outside looking for the way in. The Nancy and I anchored on each side of the gap with a lantern apiece, and stayed there until morning. She came in between us. She was the Company's corvette Santa Marta."
+        log "Ward says that one light is a guess, and two will lie to you, but three in a row are a road. He used to know a bar with three white posts on it."
+        log "People" "Leonor Vidal" "Captain of the Company corvette Santa Marta. Laughs in storms. Bets oranges on everything and always pays. Has decided to call me Gull."
+        log "People" "Tomás Arana" "Lieutenant of the Santa Marta, twenty-two. Seasick every day of his life. Keeps a list of every bird that he has seen, and lights up like a lamp when you ask him about it."
+        log "People" "Marda Quill" "Breaks up wrecks at Wreckers' Moon. Burned eleven figureheads to get a stranger's ship in out of a storm. Says her grandmother would have been ashamed of her."
+        log "People" "Elias Ward" "Stood at his wheel all night on a lee shore, to bring in a ship. Didn't stay to be thanked when he saw whose she was."

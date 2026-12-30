@@ -1,0 +1,11 @@
+mission "A Vote to Sail in Company"
+    category "event"
+    event at_sea and speed > 10 and flag('free_fleet') == true
+    event_delay 80 200
+    event_pause_while_docked true
+    event_repeatable true
+    event_max_triggers 4
+    event_cooldown 600
+    event_action spawn_fleet "The Free Captains" "Captain Dalby" 2 3 3 0.45 900 "Sloop" "Schooner" "Brigantine" escort fighting attitude=friendly faction="Independent" temporary=420
+    event_announcement "Free captains to windward. A string of flags goes up, and then another. They are voting on whether to sail with you. It is carried, with one abstention." 8
+    event_journal_entry "Some of the free captains fell in with us for a while. Captain Dalby would like it minuted that he was against it."

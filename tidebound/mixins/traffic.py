@@ -53,6 +53,17 @@ class TrafficMixin:
         )
 
 
+    def choose_traffic_faction(self, role):
+        """Whose colours a new ship flies: the world's own mixture, with whatever the story has changed laid over it."""
+        shares = {str(faction): float(weight) for faction, weight in TRAFFIC_FACTION_WEIGHTS.get(role, [])}
+        changes = self.script_variables["world"]
+        for faction in FACTION_NAMES:
+            shares[faction] = float(changes.get(f"traffic:{role}:{faction}", shares.get(faction, 0.0)))
+        choices = [faction for faction in FACTION_NAMES if shares[faction] > 0.0]
+        if not choices:
+            return FACTION_SETTINGS["NPC_ROLE_FACTIONS"].get(role, FACTION_SETTINGS["DEFAULT_FACTION"])
+        return self.rng.choices(choices, weights=[shares[faction] for faction in choices], k=1)[0]
+
     def spawn_traffic_ship(self):
         if len(self.traffic_ships) >= 44:
             return False
@@ -96,26 +107,7 @@ class TrafficMixin:
         ship_stats = SHIP_CLASSES[ship_type]
         quality = roll_ship_quality(self.rng)
         ship_hull = max(1, int(round(max(int(profile["hull"]), int(round(ship_stats["hull"] / 35.0))) * ship_hull_quality(quality))))
-        configured_choices = TRAFFIC_FACTION_WEIGHTS.get(role, [])
-        faction_choices = []
-        for entry in configured_choices:
-            if not isinstance(entry, (list, tuple)) or len(entry) != 2:
-                continue
-            faction_name, weight = str(entry[0]), float(entry[1])
-            if faction_name in FACTION_NAMES and math.isfinite(weight) and weight > 0.0:
-                faction_choices.append((faction_name, weight))
-        if not faction_choices:
-            fallback_faction = FACTION_SETTINGS.get("NPC_ROLE_FACTIONS", {}).get(
-                role, FACTION_SETTINGS.get("DEFAULT_FACTION", FACTION_NAMES[0] if FACTION_NAMES else "")
-            )
-            if fallback_faction not in FACTION_NAMES:
-                fallback_faction = FACTION_SETTINGS.get("DEFAULT_FACTION", FACTION_NAMES[0] if FACTION_NAMES else "")
-            faction_choices = [(fallback_faction, 1.0)] if fallback_faction else []
-        ship_faction = self.rng.choices(
-            [item[0] for item in faction_choices],
-            weights=[item[1] for item in faction_choices],
-            k=1,
-        )[0] if faction_choices else FACTION_SETTINGS.get("DEFAULT_FACTION", "")
+        ship_faction = self.choose_traffic_faction(role)
         attitude = self.relation_label(self.faction_standing(ship_faction))
         ship = TrafficShip(
             name=name,

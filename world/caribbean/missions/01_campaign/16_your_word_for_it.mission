@@ -1,0 +1,69 @@
+mission "Your Word for It"
+    category "main"
+    description "Wreckers' Moon is going to vote on whether to accept the Company's Protection. They have asked for you to be there."
+    source "Havana"
+    destination "Wreckers' Moon"
+    lead "Director Ashcombe has sent for you, at Havana. Wreckers' Moon is about to vote on something, and they have asked for you by name."
+    reward 200
+    illustration "supper_table"
+    to offer
+        has "The Long Patience: done"
+    on offer
+        conversation
+            `"They won't believe *me*," says Lucian Ashcombe, "and I don't see why they should. They've asked for you. You anchored in their gap."`
+            `He pushes the paper over to you. It's called the Protection, and it's only one page long. The Company will put a garrison into Wreckers' Moon. It'll rebuild the yard, and keep the lamp. The harbour will fly the blue flag, and pay one part in ten.`
+            goto questions
+            label questions
+                choice
+                    `"Is that a fair price?"`
+                        `"It's a high one," he says at once. "Lamps cost a great deal. So do soldiers. I'd think less of them if they didn't argue."`
+                        goto questions
+                    `"What if they say no?"`
+                        `"Then I'll send them the timber anyway," says Ashcombe. "But I can't leave a garrison where I haven't been asked. And he'll be back, Captain. You've seen him. He'll look for the ones who are by themselves."`
+                        goto questions
+                    `"I'll go. I won't tell them what to do."`
+                        accept
+                    `"I'd like to think about it."`
+                        defer
+    on accept
+        log "Wreckers' Moon is voting on the Company's Protection: a garrison, a new yard and somebody to keep the lamp, in return for the blue flag and a tenth of everything. They asked for me to be there. They trust me, because of the storm."
+    on visit
+        conversation
+            `The only roof left in Wreckers' Moon is over the figurehead shed. A hundred and forty people are sitting in there, among all the painted ladies. Ward is at the back. He's on an upturned tub, where he can see the door.`
+            `"My family's been robbing companies for a hundred years," says Marda Quill. "I'm not about to start *working* for one."`
+            `"Who's going to stop him the next time, then?" says somebody. "You?"`
+            `"There was a black sail off the point on Sunday."`
+            `"I've got *three* left. I had five."`
+            `It goes round and round. The Company has sent a clerk with the paper, a nice boy, very young, who keeps on moving his inkwell. Then it all goes quiet, and you find that a hundred and forty people are looking at you.`
+            `"Ask him what it costs to leave," says a voice from the back.`
+            `He hasn't raised it. Everyone turns round to look. Ward is studying the brim of his hat.`
+            `"To *leave?*" says the clerk. He turns the page over. There's nothing on the other side. "It, er. I don't think that anybody's ever asked."`
+            `"There you are, then," says an old man comfortably. "Nobody's ever wanted to." And they all turn back to you.`
+            choice
+                `"I'd sign it. I've seen what they do. I've seen the light at Northwatch."`
+                    `You tell them about the hospital. You tell them about nineteen people, and a pig. You hadn't known that you could talk like that. When you sit down there's a woman crying, and it's the good kind.`
+                    set spoke_for_protection true
+                `"I can only tell you that they keep their lamps lit."`
+                    `It's not much of a speech. But it's true, and you see them look at one another. The oil ran out in the week after Jonas Dorritt died. They've been sitting in the dark ever since.`
+                    set spoke_for_protection true
+                `"It isn't for me to say."`
+                    `You sit down again. You see what it does to them. They'd asked you for a hand up, and you've given them a very fair and proper answer.`
+                    set spoke_for_protection false
+            `It's eighty-eight to fifty-one. They sign it on a hatch cover.`
+    on complete
+        conversation
+            modify_entity port "Wreckers' Moon" faction "Meridian Company"
+            `You have to say that they keep their word. The blue flag's hardly up before there are boats coming in. There's timber, and blankets, and a cow. The sergeant of the garrison is a large slow man with a cold, whose name is Crispin Oates. The first thing that he does is to climb the tower, and take his hat off, and ask Jonas Dorritt's daughter how the lamp likes to be trimmed.`
+            `That night it's lit. All along the beach they stop what they're doing, and stand, and look up at it. Somebody starts clapping. You feel about nine feet tall.`
+            `Ward has come to stand next to you. He's looking at the people, not the lamp.`
+            `"I did that once," he says. "I stood on a box, and I told a lot of people they'd be safe."`
+            `"And were they?"`
+            `"For six years," says Ward. He seems to have a bit of trouble with his collar. "It's a good lamp. I'm glad to see it lit." And he goes off down the beach, with his hands behind him, stepping round the ribs of the boats.`
+        modify_entity port "Wreckers' Moon" prosperity 46
+        add_port_service "Wreckers' Moon" shipyard
+        modify_entity port "Wreckers' Moon" description "A crescent island of wreckers and salvagers with one safe way in. It burned, and it is being built up again with the Meridian Company's timber, under the Meridian Company's flag."
+        modify_entity port "Wreckers' Moon" news "The new yard has a roof on. Sergeant Oates is trying to learn to make a net, and the children are teaching him wrong on purpose. The lamp is lit every night at dusk, and people still stop to look."
+        log "Wreckers' Moon has signed the Company's Protection, by eighty-eight votes to fifty-one. They have a garrison now, and timber, and a cow, and the lamp is lit again. They asked me what I thought."
+        log "Ward asked what it would cost to leave. Nobody knew. It isn't written down."
+        log "People" "Elias Ward" "He once stood on a box and told people that they'd be safe. He says that they were, for six years. He didn't tell me where."
+        log "People" "Crispin Oates" "Sergeant of the garrison at Wreckers' Moon. Has a permanent cold. Asked how the lamp liked to be trimmed before he asked where he was sleeping."

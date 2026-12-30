@@ -1,0 +1,12 @@
+mission "The Blue Patrol"
+    category "event"
+    event at_sea and speed > 10 and flag('black_fleet_war') == true and mission('Six Sheep and a Wolf') == 'done'
+    event_delay 60 160
+    event_cancel_if flag('black_fleet_war') == false
+    event_pause_while_docked true
+    event_repeatable true
+    event_max_triggers 2
+    event_cooldown 600
+    event_action spawn_fleet "A Company Patrol" "Lieutenant of the Watch" 1 2 2 0.4 900 "Corvette" "Brig" escort fighting attitude=friendly faction="Meridian Company" temporary=360
+    event_announcement "Two blue hulls fall in on your beam. They dip their flags, and somebody aboard shouts that Captain Vidal sends her love, and an orange." 8
+    event_journal_entry "A Company patrol kept us company for some hours. It is a good feeling, to be on the same side as somebody."

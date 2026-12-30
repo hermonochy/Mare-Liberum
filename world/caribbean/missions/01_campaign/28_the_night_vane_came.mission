@@ -1,0 +1,66 @@
+mission "The Night Vane Came"
+    category "main"
+    description "Captain Vane's ships are falling on Saint Brigid, which has no garrison and no guns. Drive off the raiders, then put in at Saint Brigid."
+    source "Northwatch"
+    destination "Saint Brigid"
+    reward 520
+    illustration "black_fleet"
+    objective kills 3
+    support_ship "Santa Marta" "Corvette"
+    support_ship "Nancy" "Brig"
+    battlefield "the waters off Saint Brigid" 9700 3700
+    enemy "Chainbreaker" "Brig" aggressive stubborn
+    enemy "Black Shackle" "Brigantine" aggressive hunting
+    enemy "Salt Widow" "Schooner" aggressive
+    to offer
+        has "With the Director's Compliments: done"
+    on offer
+        conversation
+            `You are still on the gallery when Ansa grips your arm. She has better eyes than you. It takes you a moment to find it, a long way south: a red smear on the underside of the clouds.`
+            `"That's Saint Brigid," she says.`
+            `A chapel, and sixty houses, and a palm tree that joined in with the hymns. Last month, she tells you, talking fast, the Company sent a man there to offer them the Protection. Saint Brigid said thank you, but they had managed so far.`
+            `Down at the landing a signal gun goes off. The *Santa Marta* is there. Leonor Vidal is standing on the jetty with her back turned to Don Rafael Ibarra. They haven't spoken to each other since the Windward Passage. You can hear his voice from here, as cold as a key.`
+            `"I have received a signal recalling both ships to Havana," Don Rafael is saying. "I am holding it up. You will all witness that it is too dark to read."`
+            `She turns round. She looks at the paper, and she looks at him, for a good long time. "It's *terribly* dark," says Captain Vidal.`
+            choice
+                `"Then let's go before anyone brings a lamp."`
+                    goto go
+                `"How many ships?"`
+                    goto many
+                `"I can't fight that fleet. Not tonight."`
+                    defer
+            label many
+                `"Three doing the work," says Don Rafael. "And one more, large, lying off. Watching. You'll remember her."`
+                choice
+                    `"Three I can manage."`
+                        goto go
+                    `"Not tonight."`
+                        defer
+            label go
+                `He folds the signal up small and puts it in his pocket. You have never seen him look so frightened, or so well. "Eleven times," he says. "I should like to catch him once."`
+                accept
+    on accept
+        log "Saint Brigid is burning. It turned down the Company's Protection last month, and now Vane has come for it. Don Rafael has been ordered home, and has decided that it is too dark to read the order. He and Captain Vidal and I are going in together."
+    on visit
+        conversation
+            `The last of the raiders is finished with. In the quiet that comes after it, you see the fourth ship.`
+            `You know her. She is enormous, and black from her waterline to her trucks, and she has not fired a gun all night. There is a lantern on her quarterdeck. You have never been so close to it before. Under it stands a man in a long coat, with a forked black beard, quite still, with one hand on the rail. When he speaks it is through a trumpet, and it comes rolling over the water like something from underneath it.`
+            `"SAINT BRIGID. I AM SILAS VANE. I HAVE BEEN DEAD, AND I DID NOT CARE FOR IT. I TOOK THE OTHERS IN AN EVENING. YOU I SHALL TAKE AT MY LEISURE. LOOK FOR ME."`
+            `On the quay, a child begins to scream. The black ship puts up her helm and is gone, as if the dark had closed a hand on her.`
+            `You ought to be frightened, and you are. But there is something else as well, small and nagging, like a tune. You have the strangest feeling that you ought to clap.`
+    on complete
+        conversation
+            `Saint Brigid is singed, but standing. The fish market still has its roof. The old woman with the pies puts one into your hands, and will not take it back, and goes off to give one to every man on the *Santa Marta*.`
+            `Paloma is sitting on a barrel with a blanket round her. That was her, on the quay. She has stopped now. She is frowning, the way that she used to frown at the ox.`
+            `"I heard him breathe," she says to you.`
+            `"She's had a fright," says her mother. "Don't mind her."`
+            `"He *did*," says Paloma. "Before the loud bit."`
+            `None of it does any good. By noon the Company's man is on the quay with a paper, and nobody argues with him this time. Sixty families have heard that voice. They sign the Protection one after another, on the lid of a fish barrel, and the blue flag goes up over the chapel.`
+            `"We won," you say to Don Rafael. "Didn't we?"`
+            `He is watching the flag. "He told them that he would come back," he says slowly. "Why would a pirate give notice?"`
+            modify_entity port "Saint Brigid" faction "Meridian Company"
+            modify_entity port "Saint Brigid" description "A small chapel town with scorch marks on its fish market and a new blue flag over its chapel. Since the night Vane came, Saint Brigid has paid the Company for protection. The pies are still excellent."
+        log "Drove Vane's raiders off Saint Brigid and saw the man himself: a black beard, a lantern, and a voice like the end of the world. We saved the town. By noon it had signed the Company's Protection out of pure fear. Rafael asked why a pirate would announce he was coming back. The voice reminds me of something."
+        log "People" "Rafael Ibarra" "Disobeyed a recall to save Saint Brigid, by declaring that it was too dark to read. I don't think he has ever done anything like it before."
+        log "People" "Leonor Vidal" "Is speaking to Don Rafael again. She agreed with him that it was terribly dark."
+        log "People" "Paloma" "Says that she heard Captain Vane breathe."

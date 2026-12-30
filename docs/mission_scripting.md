@@ -18,6 +18,8 @@ Mission files are read from every folder under `world/<id>/missions`, in path or
 
 `to offer` starts a mission by itself when its conditions are met, usually as the ship docks. `to show` only lists it under Special Jobs in its harbour. The first mission of a side story uses `to show`, so that it waits to be found, and the ones after it use `to offer` with `has "Previous Title: done"`, so that the story carries straight on. An offer that the player puts off moves to the Special Jobs list. Main missions also ask again at the next landing.
 
+Missions can be put into the middle of a story that people are already playing. When a saved voyage is loaded, whatever comes before a mission that is finished or under way counts as finished too, so nobody is sent back. Anything that a skipped mission would have changed in the world stays as it was, so a later mission that relies on such a change should make it again.
+
 [story_bible.md](story_bible.md) says who knows what and when. Read it before changing the Caribbean's story.
 
 The parser is strict. An unknown instruction or a jump to a missing label stops the world from loading, with the file and the reason. Two tools catch the rest:
@@ -53,7 +55,7 @@ choice
         goto quiet
 ```
 
-Conversations belong to a stage of the mission: `on offer`, `on accept`, `on depart`, `on waypoint_1`, `on visit` at the destination and `on complete`. A battle can also have `on kill`, after each ship, and `on victory`, which takes its place after the last one. If the last ship was boarded and taken rather than sunk, `on capture` plays instead, when there is one. Missions that end at sea, such as `objective explore`, go straight to `on complete`.
+Conversations belong to a stage of the mission: `on offer`, `on accept`, `on depart`, which plays once, the first time the ship casts off, `on waypoint_1`, `on visit` at the destination and `on complete`. A battle can also have `on kill`, after each ship, and `on victory`, which takes its place after the last one. If the last ship was boarded and taken rather than sunk, `on capture` plays instead, when there is one. Missions that end at sea, such as `objective explore`, go straight to `on complete`.
 
 ## Ship attributes
 
@@ -225,6 +227,27 @@ delete_entity shipyard "salt_yard"
 `modify_entity` accepts direct properties and dotted properties such as `services.trade` or `stats.hull`. Nested objects can be supplied as JSON. Ship-class changes update the active class catalogue and its derived cargo/collision values; changing `groups` or `spawn_pools` updates those memberships. `move_entity` supports ports, islands, reefs, wrecks, ships, fleets and generic map entities. Moving a fleet translates all its member ships together. `distance_to_entity` resolves a fleet to the average position of its surviving member ships. Removing the only remaining port or the port where the player is currently docked is refused. A ship class in active use cannot be deleted, and a faction currently used by a port or ship cannot be deleted.
 
 Entity-kind aliases include `harbour`, `harbor`, and `settlement` for `port`; `shipwreck` for `wreck`; `vessel` for `ship`; `class` for `ship_class`; `yard` for `shipyard`; `shoal` for `reef`; and `isle` for `island`.
+
+### The talk on the quay
+
+A harbour's news is a property like any other, so the talk can keep up with the story. It is kept in the save, and lasts until something else is said:
+
+```text
+modify_entity port "Port Royal" news "Five of Vane's ships are at the bottom of the Windward Passage. People are leaving their doors unlocked again."
+```
+
+Some harbours start with news that points to a side story. Leave those alone, or put the hint into the new words.
+
+### Whose ships are about
+
+`traffic_share` changes the mixture of flags among the ships that sail about by themselves. It takes a role from `TRAFFIC_ROLES`, a faction and a weight. The weights start out as the world's `TRAFFIC_FACTION_WEIGHTS`, and only matter next to each other:
+
+```text
+traffic_share "naval patrol" "Independent" 35
+traffic_share "merchant" "Meridian Company" 40
+```
+
+Ships already at sea are left as they are. The mixture shifts as new ones set out.
 
 ### The crew
 

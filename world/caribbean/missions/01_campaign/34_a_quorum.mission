@@ -1,0 +1,70 @@
+mission "A Quorum"
+    category "main"
+    description "Three black ships are making for Free Sailors' Haven. The free captains have come out to stop them, as soon as they have voted on it."
+    source "Saint's Refuge"
+    destination "Free Sailors' Haven"
+    reward 760
+    objective kills 3
+    enemy "Bitter End" "Brig" aggressive
+    enemy "Night Heron" "Corvette" aggressive hunting
+    enemy "Salt Devil" "Brigantine" aggressive
+    support_ship "Contentment" "Frigate" stubborn
+    support_ship "Flint's Regards" "Brigantine" aggressive
+    support_ship "Second Motion" "Schooner"
+    battlefield "the sea road to Free Sailors' Haven" 19300 12000
+    illustration "black_fleet"
+    to offer
+        has "The Frigate Contentment: done"
+    on offer
+        conversation
+            `In the morning the whole of the free fleet is lying off Saint's Refuge, more or less in a line. Hester Flint has had herself rowed ashore. She comes up the steps with her skirts in one fist and a book in the other.`
+            `"There's three black ships standing in to the Haven," she says. "We've come out to meet them. There's only one difficulty." She opens the book. "Article four. *No captain of the free fleet may be ordered into a battle. There's got to be a vote.* And we can't *have* a vote. Old Nathan has gone off to a christening. We're one short of a quorum."`
+            `She gazes at you. So does everybody else on the quay.`
+            choice
+                `"You want to make me a free captain?"`
+                    `"Proposed," says Hester Flint.`
+                    `"Seconded," says Zillah Crabbe. She considers it. "Reluctantly."`
+                    accept
+                `"Will it hurt?"`
+                    `"Only the soup," says Hester Flint. "Proposed."`
+                    `"Seconded," says Zillah Crabbe. She considers it. "Reluctantly."`
+                    accept
+                `"I'll need to see to my ship before I'm anybody's quorum."`
+                    defer
+    on accept
+        log "Three black ships are making for Free Sailors' Haven. I've been voted in as a free captain, on the spot, because otherwise there wouldn't have been enough of us to hold a vote on whether to fight them."
+    on depart
+        conversation
+            `The flags start going up as soon as you're clear of the land. Your bosun reads them off.`
+            `"*MOTION. THAT WE ATTACK THEM.* That's the Commodore. *SECONDED.* *AGAINST.* That's Captain Dalby. *AMENDMENT. THAT WE GO ROUND BY THE LEFT.*" He's keeping a tally on the binnacle in chalk. "Amendment's lost, five to one. *POINT OF ORDER. THEY HAVE SEEN US.*"`
+            `You can see the black ships quite clearly. They've stopped. They've got their glasses up. They must think that it's the most elaborate battle plan in the history of the sea.`
+            `"*THOSE IN FAVOUR*," reads the bosun. "Carried. *I WISH IT TO BE MINUTED*," he adds, "*THAT I WAS AGAINST THIS.* That's Captain Dalby again, and he's gone in *first*."`
+    on victory
+        conversation
+            `There are flags going up everywhere again. "*MOTION*," says your bosun hoarsely. He's lost his hat. "*A VOTE OF THANKS TO THE CONTENTMENT.* Carried. No, hold on. *ABSTENTION.* It's from the *Contentment*."`
+            `She's coming about, enormous and ragged, with a hole in her side and the lemon tree on fire. Lady Honoria Thripp is standing on a gun carriage. "Eleven eggs!" she cries across the water. "We have lost *eleven eggs!* And not one hen left her post!"`
+            `"There's nobody," says Zillah Crabbe beside her, "I'd rather. Have been shot at with."`
+    on visit
+        conversation
+            `The Haven has come down to the beach to count you in. When it gets to nine, there's a silence. Then the *Contentment* comes round the point, and there's a noise that you'll remember when you're old.`
+            `Nobody here has ever beaten them before. Not one time. You can see people telling each other about it, and then stopping, and asking to be told again.`
+            `Marda Quill has taken over the shipyard. Nobody knows who gave it to her. She's got her sleeves rolled up. "All my life I've been taking ships to bits," she says. "It turns out that if you do it *backwards*..." She's looking at the *Contentment* with her head on one side, like a woman who's found out what she's for.`
+            `"That's ten ships, and a yard," says Hester Flint. She's got ten spoons out. She lines them up. "That isn't a sail loft full of murderers any more, that's a *fleet*." She seems a little frightened of it.`
+    on complete
+        conversation
+            `She sits you down that evening on the upturned boat. She fills the pipe.`
+            `"Isabel Crowe," says the Commodore. "I said I'd tell you when I knew whose side you were on. One of my skippers saw her in November. She was in a one-sail boat, on her own, standing in to Hollow Harbour."`
+            `The captain nearest to you touches the wood of his bench. "Nobody goes to Hollow Harbour," he says.`
+            `"It's half a day north-west of here," says Flint, ignoring him. "Two hundred people lived there. Seven years ago they all sat down to supper, and in the morning a ship put in and there wasn't one of them left. No blood. No boats gone. Food on the plates." She strikes a light. "I don't believe in ghosts. But I'll be honest with you, I've never put it to a vote."`
+        create_entity shipyard "quills_yard" '{"name": "Quill and Company", "description": "Marda Quill breaks up ships that deserve it and builds better ones out of what is left.", "ship_classes": ["Brig", "Corvette", "Frigate"]}'
+        modify_entity port "Free Sailors' Haven" shipyards '["basic", "merchant_basic", "merchant_medium", "pirate_basic", "free_snow", "quills_yard"]'
+        modify_entity port "Free Sailors' Haven" prosperity 72
+        modify_entity port "Free Sailors' Haven" description "A self-governing harbour where the free captains vote on everything. There is a new yard on the beach, a frigate in the roads with a lemon tree on her stern, and a good many hens."
+        modify_entity port "Free Sailors' Haven" news "Ten ships are lying in the roads. It has been resolved that this is a fleet. It has been further resolved that the hens may attend, but not vote."
+        modify_entity port "Tortuga" news "The free captains have beaten three of Vane's ships in open water. Everybody in the room was there. If they had all been there, there would have been four hundred of them."
+        traffic_share "naval patrol" "Independent" 35
+        set free_fleet true
+        log "The free captains beat three black ships on the road to the Haven. They voted on it first, by flag, while the enemy watched. I'm a free captain now, seconded reluctantly. There are ten ships in the fleet, and Marda Quill has got a shipyard."
+        log "One of Commodore Flint's captains saw Isabel Crowe in November, sailing alone into Hollow Harbour, where two hundred people vanished from their supper tables seven years ago. It is one of the eleven on the chart."
+        log "People" "Hester Flint" "Has a fleet now. She lined up ten spoons to show me, and looked a little frightened of them."
+        log "People" "Marda Quill" "Has taken over the shipyard at Free Sailors' Haven. It turns out that building ships is only breaking them backwards."

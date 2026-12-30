@@ -37,6 +37,15 @@ class MissionMixin:
             return True
         return False
 
+    def start_departure_scene(self):
+        """The scene on leaving harbour plays once, however many harbours the voyage calls at."""
+        mission = self.active_mission()
+        if mission is None or self.world_flags.get("departed_on") == mission.mission_id:
+            return
+        self.set_world_flag("departed_on", mission.mission_id)
+        if not self.start_active_mission_hook("depart"):
+            self.start_active_mission_hook("leave")
+
     def mission_state(self, mission):
         return self.mission_states.get(mission.mission_id, "available")
 
@@ -49,6 +58,17 @@ class MissionMixin:
         self.mission_states[mission.mission_id] = "declined"
         self.add_journal(f"Declined: {mission.name}. This offer will not be available again.")
         return True
+
+    def credit_earlier_missions(self):
+        """A story that has grown since the voyage was saved carries on from where the captain had got to."""
+        _, by_label = self._mission_lookup_maps()
+        behind = [mission for mission in self.missions if self.mission_state(mission) in {"active", "done"}]
+        while behind:
+            for requirement in behind.pop().requires_done:
+                earlier = by_label.get(requirement.removesuffix(": done").strip())
+                if earlier is not None and self.mission_state(earlier) == "available":
+                    self.mission_states[earlier.mission_id] = "done"
+                    behind.append(earlier)
 
     def intro_mission_record(self):
         self._mission_lookup_maps()
@@ -471,6 +491,7 @@ class MissionMixin:
             self.close_port_menu()
         self.mission_states[mission.mission_id] = "active"
         self.active_mission_id = mission.mission_id
+        self.world_flags.pop("departed_on", None)
         self.mission_origin_port = self.resolve_mission_start_port(mission)
         if getattr(self, "mission_script_reward_mission_id", None) != mission.mission_id:
             self.mission_script_reward_mission_id = mission.mission_id
@@ -1001,6 +1022,5 @@ class MissionMixin:
         if hasattr(self, "close_port_menu"):
             self.close_port_menu()
         self.docked_port = None
-        if not self.start_active_mission_hook("depart"):
-            self.start_active_mission_hook("leave")
+        self.start_departure_scene()
         self.toast_message("You cast off. Keep the wind in your sails and the rocks off your keel.", 3.0)

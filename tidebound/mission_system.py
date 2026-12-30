@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from .ship_attributes import DEFAULT_CONDUCT, SHIP_ATTRIBUTES, parse_attributes
-from .world_data import MISSION_SUPPORT_CONFIG, SHIP_CLASS_ORDER, FACTION_SETTINGS, VOYAGE_CALENDAR
+from .world_data import FACTION_NAMES, FACTION_SETTINGS, MISSION_SUPPORT_CONFIG, SHIP_CLASS_ORDER, TRAFFIC_ROLES, VOYAGE_CALENDAR
 
 
 @dataclass
@@ -649,6 +649,11 @@ class MissionParser:
             return {"type": kind, "port": required(0), "service": required(1)}
         if kind in {"add_shipyard_ship", "remove_shipyard_ship"}:
             return {"type": kind, "shipyard": required(0), "ship_class": required(1)}
+        if kind == "traffic_share":
+            role, faction, weight = required(0), required(1), amount(2)
+            if role not in TRAFFIC_ROLES or faction not in FACTION_NAMES or weight < 0:
+                raise ValueError(f"traffic_share needs a traffic role, a faction and a weight of zero or more, not {text!r}")
+            return {"type": kind, "role": role, "faction": faction, "weight": weight}
         if kind in {"set_variable", "add_variable", "remove_variable"}:
             scope = "world"
             scoped_form = args and args[0].lower() in {"world", "mission", "faction", "port"}
@@ -787,7 +792,7 @@ class MissionParser:
                 "delete_entity ", "remove_entity ", "move_entity ", "add_port_service ",
                 "remove_port_service ", "add_shipyard_ship ", "remove_shipyard_ship ",
                 "set_variable ", "add_variable ", "remove_variable ", "schedule_action ",
-                "emit_event ",
+                "emit_event ", "traffic_share ", "crew_morale ", "add_crew ",
             )):
                 command, _, payload = text.partition(" ")
                 payload = payload.strip()

@@ -1,0 +1,56 @@
+mission "A Show of Hands"
+    category "main"
+    description "Take Marda Quill to Commodore Hester Flint of the free captains, at Free Sailors' Haven, and ask if she knows where Isabel Crowe went."
+    source "Wreckers' Moon"
+    destination "Free Sailors' Haven"
+    reward 240
+    to offer
+        has "Leave to Float: done"
+    on offer
+        conversation
+            `The Nancy is lying in the lee of the point, where nobody at Wreckers' Moon can see her. Ward comes aboard. He looks at the irons on Marda Quill's wrists. He borrows a hairpin from her, and has them off in about four seconds.`
+            `"It's a thing you pick up," says Ward.`
+            `Then he sits down on the hatch, facing you. "You'll want to go and see the Commodore," he says. "Hester Flint. The free captains voted her in, down at Free Sailors' Haven. They'll have Marda and welcome. And if Isabel Crowe wanted something hidden from the Company, then Hester's who she'd have asked."`
+            choice
+                `"You seem to know everyone, for a man who hauls molasses."`
+                    `"I've hauled a great deal of molasses." He looks back at the blue flag on the tower, and away. "You've been winning the Company's war for them," he says. "They mightn't be glad to see you. I'd go in slowly, with your hands out."`
+                    accept
+                `"Free Sailors' Haven. What should I expect?"`
+                    `"Voting," says Ward. He thinks about it. "You've been winning the Company's war for them. I'd go in slowly, with your hands out."`
+                    accept
+                `"I want to rest here a while first."`
+                    defer
+    on accept
+        log "Taking Marda Quill to Free Sailors' Haven, where the free captains live. Ward says that Commodore Hester Flint, who leads them, may know what became of Isabel Crowe. He also says that they mightn't be glad to see me."
+    on visit
+        conversation
+            `The free captains of the Caribbean are meeting in a sail loft, and they are voting on soup.`
+            `It takes you a while to be sure of this. There are thirty of them, armed to the teeth, and the question before the assembly is whether the kitchen fund should run to mutton. A tall woman in shirtsleeves is presiding from an upturned boat with a cold pipe in her mouth. When she says "Order" it is not loud, and thirty murderers shut up.`
+            `"Fish has it, nineteen to eleven. Dalby, if you sulk I'll have you do the washing up." Her eyes come round to you. "You're the one with Crowe's boat. I heard about Saint Brigid. That was well done and it didn't work."`
+            `"That's," says somebody in the third row. "The one."`
+            `She's a short, wide woman in an apron. One of the glasses in her spectacles is cracked. You had thought that Zillah Crabbe was at the bottom of a hulk at Santa Isabela. So had they.`
+            `"That's who sank. The Long Patience," says Captain Crabbe. "I've still. Got soap. In my ears."`
+            `It's a very short debate. A small man called Dalby moves that you be hanged. It's seconded from all over the room. Marda Quill gets up on a bench and tells them about the boats in the trees, at the top of her voice, but you can see that a good few of them have made up their minds.`
+            `"Those in favour," says the Commodore. She counts. "Fourteen. Those against." She counts again, and you're counting with her. "Fourteen." She takes the pipe out. "Captain Crabbe. You haven't got your hand up."`
+            `"I'm thinking," says Zillah Crabbe.`
+            `You've been in storms that were shorter.`
+            `"Against," she says at last. "You can't get any work. Out of them. After."`
+            `"Lost, by one," says Hester Flint. "Dalby, sit down. You, come here."`
+            `She was a midwife for twenty years, before the Company hanged her husband. "I've brought more souls into the Caribbean than I've sent out of it," she tells you, lighting the pipe. "It's closer than it used to be. Say what you came to say."`
+            choice
+                `"The Company is feeding Vane's fleet. I can prove it."`
+                    goto prove
+                `"I'm looking for Isabel Crowe."`
+                    goto crowe
+            label prove
+                `You tell her about the purser's book. You tell her about the barrels, and who carried them. She takes the pipe out of her mouth. "I knew it," she says. "I've known it for three years and I'd have given a finger for a piece of paper." Then, being fair: "Somebody's finger."`
+                goto crowe
+            label crowe
+                `"Isabel. She drew us a chart of the southern shoals once, and corrected the spelling on my commission. She wouldn't join. She said there was something she had to finish first, and that it would be safer for us not to know." Flint blows smoke at the rafters. "I know where she was going. And I'll tell you. But I'm not telling the Company's best captain, just because it's asked me nicely."`
+    on complete
+        conversation
+            `"What would I have to do?" you ask her.`
+            `"That's not for me to say," says Hester Flint. "I didn't lose a ship."`
+            `Zillah Crabbe has got something out of her apron. It's a list.`
+        log "The free captains held a vote on hanging me, and I was let off by one. The one was Zillah Crabbe, whose ship I sank. She says that you can't get any work out of people afterwards. Commodore Flint knows where Isabel Crowe went, but she won't tell me until I have put things right with Captain Crabbe."
+        log "People" "Hester Flint" "Elected commodore of the free captains at Free Sailors' Haven. Was a midwife until the Company hanged her husband. Runs thirty armed captains the way you would run a difficult birth. Has suspected the Company for years."

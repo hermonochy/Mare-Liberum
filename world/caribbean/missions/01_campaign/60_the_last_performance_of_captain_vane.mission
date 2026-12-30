@@ -1,0 +1,82 @@
+mission "The Last Performance of Captain Vane"
+    category "main"
+    description "The Black Fleet is coming to put out the fires at Hollow Harbour. Hold them off, and get back to the harbour."
+    source "Hollow Harbour"
+    destination "Hollow Harbour"
+    reward 1400
+    illustration "vane"
+    objective kills 4
+    support_ship "Nancy" "Brig"
+    support_ship "Flint's Regards" "Frigate"
+    support_ship "Santa Marta" "Corvette"
+    support_ship "Contentment" "Frigate"
+    support_ship "Honest Penny" "Schooner"
+    support_ship "Mrs Holt's Sundries" "Corvette"
+    battlefield "the waters off Hollow Harbour" 15100 9350
+    enemy "Gallows Star" "Frigate" aggressive stubborn
+    enemy "Pale Tempest" "Corvette" aggressive hunting
+    enemy "Iron Duchess" "Corvette" fighting escort
+    enemy "Widow's Due" "Brig" fighting fleeing
+    to offer
+        has "Three Posts in a Line: done"
+    on offer
+        conversation
+            `They come down from the north in the late afternoon: nine black ships in line, with the *King's Ruin* in the middle of them like a cathedral. He has emptied Rookery Cove to do it.`
+            `You have the Gull, and the Nancy. You have Hester Flint with everything she could scrape together. You have the *Santa Marta* under a tablecloth, and a frigate full of hens, and one corvette from the Merchant League, whose name turns out to be *Mrs Holt's Sundries*. On the quay behind you two hundred people have got hold of whatever was nearest.`
+            `Vane is putting on a coat. You have not seen it before. It is dark green, very old, and has been let out and taken in again. "Mara kept it," he says. "In a drawer. She never told me." He looks for something in the pockets, and then remembers that his watch is hanging on a nail in Blackwater. "What time is it?"`
+            choice
+                `"Nearly four."`
+                    goto four
+                `"Are you ready?"`
+                    goto ready
+            label ready
+                `"No," he says cheerfully. "I never was. Is that a help?"`
+                goto four
+            label four
+                `"Then we had better go out and meet them," says Silas Vane. "I won't be late for this one."`
+                choice
+                    `"All hands. Make sail."`
+                        accept
+                    `"Hold on. Give me an hour to get ready."`
+                        defer
+    on accept
+        branch many_friends
+            expression (flag('hearth_fort_resolute') or flag('hearth_mercys_end') or flag('hearth_ashen_bay') or flag('hearth_last_lantern'))
+        goto friends_done
+        label many_friends
+            spawn_fleet "The Hearth Boats" "Sergeant Pym" 2 3 4 0.35 700 Sloop Cutter escort fighting attitude=friendly faction=Independent temporary=600
+        label friends_done
+        log "Nine black ships are off Hollow Harbour. We're going out to meet them. If they put out the fires before the Commissioner comes, there is nothing left to show him."
+    on depart
+        conversation
+            `The King's Ruin does not come on with the others. She lies back, broadside to you, huge and silent. There is a lantern on her quarterdeck in the middle of the afternoon.`
+            `The black beard, the long coat. One hand on the rail. Across half a mile of water all the guns on both sides wait to be told.`
+            `"HOLLOW HARBOUR," says the voice. "I AM SILAS VANE."`
+            `There is a pause. It goes on for much too long. You can see Lisle's neat dark figure step up close beside him, with a sheet of paper. And then you hear a breath go in. It goes all the way down.`
+            `"No," says the voice. It is not rolling now. It is quite an ordinary voice, only very clear, a voice that has been trained to reach the back row. "I'm not. I do beg everyone's pardon. My name is Barnaby Thrale, and I'm an actor, and the Meridian Company pays me forty pounds a month. You men there, you've been had. We all have. Don't fire. For God's sake. There are children on that..."`
+            `You see the flash before you hear the shot. The big figure folds up over the rail. The trumpet falls into the sea.`
+            `You have seen Barnaby Thrale die before. It was in a cane field at Belle Rive, and it took him four minutes, and they clapped. This does not take any time at all.`
+            `And Lisle's flagship opens fire.`
+    on visit
+        conversation
+            `Afterwards everyone tells it differently, but they all agree about this part.`
+            `Four of the black ships fought. The rest had stopped dead in the water with their gunports open. Their crews had heard the end of the world beg their pardon, and they did not know what to do. The King's Ruin was coming round to bring her other side to bear. And the Nancy ran in between them. A respectable merchant brig, all on her own, under her topsails, with an old man in a green coat standing up on her rail and holding on to a stay.`
+            `He had no trumpet. He did not raise his voice. That is what they all say. It just went quiet, one ship after another, until they could hear him.`
+            `"That was a brave man," said Silas Vane. "I'd be proud to think he was me. I expect that some of you had people at Blackwater. I did too. The bar is free. No man here owns the water."`
+            `And from somewhere down on the black ships, out of the smoke, one voice answered him. "And none shall pay to come in." Then there were ten. And then, all round that great dark ring of ships, there were hundreds, saying it like grace.`
+            `The black flags came down like washing. On the *King's Ruin* it took rather less than a minute. A very thin boy went up for that one, with a knife in his teeth. Captain Lisle was brought ashore sitting on a gun-sponge, tied up with his own very good belt.`
+    on complete
+        conversation
+            `Thrale is on Tabitha Orme's kitchen table when you get there. There is a great deal of blood on the beard. Mara Bell and Hester Flint have their sleeves rolled up, and are working over him without a word, like people who have done it before.`
+            `"It went through his neck," says Flint. "Missed everything that kills you, God knows how. I've got the ball." She drops it in a saucer. "But he won't ever shout again. He'll be lucky to have a whisper."`
+            `His eyes are open. He moves his lips, and you bend right down to hear him. It is like dry leaves.`
+            `"How," breathes Barnaby Thrale, "was the house?"`
+            choice
+                `"Packed. You could have heard a pin drop."`
+                    `He shuts his eyes. Under the ruined beard is the start of an enormous smile.`
+                `Applaud.`
+                    `You bring your hands together. Mara takes it up, and then Flint, bloody to the elbows. Then the people in the doorway, and the ones out in the street. It goes all the way down to the harbour, and he lies there with the tears running into his ears, and listens to every bit of it.`
+        log "Barnaby Thrale stopped the Black Fleet in the middle of his own entrance. He told every ship within hearing who he was and who paid him, and Lisle shot him through the throat. Then the real Silas Vane stood up on the Nancy's rail, without a trumpet, and said the ninth article. Hundreds of men said it back to him, and the black flags came down."
+        log "Thrale will live. He'll never have more than a whisper."
+        log "People" "Barnaby Thrale" "Told the truth to nine warships, on purpose, through a speaking trumpet. Lost his voice for it. Best performance I ever saw."
+        log "People" "Captain Lisle" "Locked in a cellar at Hollow Harbour. Asked for his belt back."

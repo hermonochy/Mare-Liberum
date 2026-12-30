@@ -1,0 +1,54 @@
+mission "Absent Friends"
+    category "main"
+    description "The Company is giving a dinner in Havana to celebrate the end of the pirate war. You are the guest of honour."
+    source "Isla Verde"
+    destination "Havana"
+    reward 2000
+    illustration "havana"
+    to offer
+        has "The Last Bird on the List: done"
+    on offer
+        conversation
+            `There's a card waiting for you at Isla Verde. It has gilt round the edge, and a note on the back in a neat sloping hand.`
+            `"*It's a dinner. I'm sorry. The town needs one, and they won't come unless you do. I've asked for a place to be laid for him. L.A.*"`
+            choice
+                `"I suppose that I'd better go."`
+                    accept
+                `"I'm not in the mood for a party."`
+                    defer
+    on accept
+        log "Lucian Ashcombe is giving a dinner in Havana, for the end of the war. I'm the guest of honour. He's having a place laid for Tomás."
+    on visit
+        conversation
+            `Everybody's there. There are candles all the way down the long room at the Residency, and at the far end a great map of the Caribbean, painted on the wall. There's a man on a ladder in front of it with a pot of blue. He's doing Gannet's Reach. Two more harbours have signed the Protection since the battle, and four are asking about it.`
+            `"It's coming on," says the treasurer's wife, "isn't it?"`
+            `You've had some wine. You go up close to look. It's beautifully done. All round the outside, a long way from any of the blue, there are some very small holes in the plaster, as if there had been pins there. Somebody has taken them out before the guests came. You count them, for want of anything better to do. There are eleven.`
+            `There's a board beside it, with the Company's captains on it in gold. *Vidal, L., Santa Marta.* A place has been scraped smooth, lower down. And near the bottom: *Lisle, A. Detached.*`
+            `"Detached from what?" you ask Don Rafael.`
+            `"I've never been told," he says. He's standing to attention, with a full glass. "It's been nine years. I have sent in the form."`
+            `The place next to yours has been laid, and the chair's empty. When Leonor Vidal comes in she's in her sea coat, not her good one. She doesn't sit down. She puts an orange on the plate, and looks at it, and walks out again.`
+    on complete
+        conversation
+            `"I'm not going to make a speech," says Lucian Ashcombe. The whole room gets to its feet. "Absent friends."`
+            `There's a gold medal, and a purse, and people whom you've never met tell you that you've saved them. Afterwards he takes you out on the terrace. You can see six lamps from there, burning all the way down the coast.`
+            `"I would give back the lot of it," he says, "if I could have that boy at the table asking me for money." You think that this is perfectly true. "I'm sixty next year. I shall need somebody. Don't say anything now. I only wanted you to know that there's a chair."`
+            choice
+                `"I'm honoured, sir."`
+                    `"You shouldn't be. It's a very uncomfortable chair," says Ashcombe.`
+                `"I'm a sailor. I'd be no good at it."`
+                    `"That's what I said," says Ashcombe.`
+            `There's a parcel in your cabin when you get back to the ship. It's come from Wreckers' Moon, and it's very small. There's a square brass tag in it, with a nail hole in each corner and a number, *31*. There's a letter as well, in heavy black pencil.`
+            `"*They've nailed one of these to every boat. It's two shillings a month for having a number on. If you haven't got a number then you can't float. Is this the part that you said was all right? M. Quill.*"`
+            `You show it to the Director in the morning. He's quite upset. "But that's absurd," he says. "It'll be some clerk. I'll look into it." And he writes it down. He's very good at writing things down.`
+        modify_entity port "Gannet's Reach" faction "Meridian Company"
+        modify_entity port "Bellweather Cay" faction "Meridian Company"
+        modify_entity port "Havana" news "The new map at the Residency has eleven more blue harbours on it than it had ten years ago. The man with the pot has been kept on by the month."
+        traffic_share "naval patrol" "Meridian Company" 100
+        traffic_share "merchant" "Meridian Company" 40
+        set black_fleet_war false
+        crew_morale 8
+        log "The war is over. There was a dinner. I have a gold medal, and more money than I've ever seen in one place, and Lucian Ashcombe says that there's a chair for me at the Company when he goes."
+        log "Gannet's Reach and Bellweather Cay have signed the Protection. There's a map of it on the wall in Havana. All round the outside there were eleven little holes, where somebody had taken out some pins."
+        log "Marda Quill has sent me a brass tag. They've nailed one to every boat at Wreckers' Moon, and they're charging for it. The Director says that it must be a mistake, and that he'll look into it."
+        log "People" "Leonor Vidal" "Came to the dinner for as long as it takes to put an orange on a plate."
+        log "People" "Captain Lisle" "A name on the board of the Company's captains, with no ship. It only says: detached. Don Rafael has never been told what from."

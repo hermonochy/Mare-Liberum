@@ -1,0 +1,65 @@
+mission "About Three Weeks Without Pay"
+    category "main"
+    description "A pirate sloop called the Thin Luck has been robbing fishing boats between Havana and Port Royal. Stop her, and bring whoever is aboard to Harbourmaster Briggs."
+    source "Havana"
+    destination "Port Royal"
+    reward 260
+    objective kills 1
+    enemy "Thin Luck" "Sloop" fighting yielding
+    support_ship "Nancy" "Brig"
+    battlefield "the water south of the Havana road" 4700 2750
+    to offer
+        has "Pistols for Mr Thrale: done"
+    on offer
+        conversation
+            `There's a bill nailed up on the Havana quay. *PIRACY*, it says. *The sloop THIN LUCK, for the robbery of four fishing boats on the Port Royal road. Twenty gold a head at any harbour office.* Under it somebody has added in pencil: *they took my dinner.*`
+            `"I'm going that way," says a voice. Ward is behind you. He's reading the bill with his hands behind his back, and there's nothing the matter with his jaw. "I'd be glad of the company. It'll be the first time that anybody's been robbed of a dinner by somebody who needed it less."`
+            goto questions
+            label questions
+                choice
+                    `"Is the tooth better?"`
+                        `"What tooth?" says Ward. "Oh. Yes. It went off as soon as your Mr Thrale did."`
+                        goto questions
+                    `"We'll look for her together."`
+                        accept
+                    `"I've got other things to do first."`
+                        defer
+    on accept
+        log "Going after a pirate sloop, the Thin Luck, with Ward and the Nancy. She's been robbing fishing boats on the road between Havana and Port Royal. They take the dinners."
+    on victory
+        conversation
+            `The *Thin Luck* has got eleven men, two onions, and a black flag that was somebody's Sunday coat. The pistols won't fire. Half of them are holding boathooks. They put up their hands before they are asked, except for one.`
+            `He's a boy of about seventeen, as thin as a rope's end. He's sitting on a powder keg on the foredeck with a lit match in his hand. "I'll do it!" he says. His voice goes up in the middle. "I'll blow the lot of us! I will!"`
+            `Nobody moves. Then Ward steps across from the Nancy's rail, without hurrying at all. He walks up the deck. He sits down on the keg beside him.`
+            `"What's your name?" says Ward.`
+            `"Wick," says the boy.`
+            `"Why's that?"`
+            `"'Cause I'm thin. And I get lit."`
+            `"Is it comfortable, sitting on this?"`
+            `Wick thinks about it. "No," he says.`
+            `"It's empty, too," says Ward gently. "I watched it roll." He holds out his hand, palm up, and waits. After a while the boy puts the match in it.`
+    on visit
+        conversation
+            `They were hands on a sugar ship. It comes out bit by bit, over all the biscuit that you've got. The owners went broke, and the ship was sold from under them at Port Azure, and nobody paid them off.`
+            `"We were going to give it *back*," says one of them.`
+            `"Do you know the difference between a sailor and a pirate?" Ward says to you that evening. He's looking at the wake, not at you. "I had a long time to work it out, once. It's about three weeks without pay."`
+            `At Port Royal, Josiah Briggs has his ledger open and his smallest pen ready. "Eleven," he says. "At twenty gold a head. That's, ah." He looks at the eleven of them, lined up on his clean floor. The law's quite clear about pirates, and so is the thing with the beam and the trapdoor at the end of the mole. "How shall I put them down, Captain?"`
+            `Ward is studying the tide table on the wall. He doesn't say a word.`
+            choice
+                `"Shipwrecked sailors, Mr Briggs. Eleven of them."`
+                    `Briggs looks at the flag that's been cut out of a coat. "And this?" he says.`
+                    `"Laundry."`
+                    `He dips his pen, and he writes *laundry*. He has lovely writing. It might be the first untrue thing that he's ever put in that book, and you watch him blot it, and square it up, and take a lozenge for his nerves.`
+                    `That night there's a bottle on your cabin table with no note. It's good brandy. It's about the age of Captain Ward.`
+                    set spared_wick true
+                `"Pirates. That's what the bill says."`
+                    `Briggs writes it down eleven times. He counts out the money. Wick looks back over his shoulder at you, once, on the way to the cells.`
+                    `Two days later the cells are empty. "Somebody paid their fines," says Briggs. "The lot. In silver. He wouldn't give a name." You think no more about it, until you see Ward on the quay in the wind, holding his coat shut with one hand. It used to have silver buttons.`
+                    set spared_wick false
+                    give_gold 220
+    on complete
+        conversation
+            `Hobb at the shipyard has been short of an apprentice since the last one cried. By the end of the week there's a very thin boy up on the staging, being told about scarphs.`
+        log "Took the pirate sloop Thin Luck. There were eleven starving men and two onions aboard her. They were sailors until the owners stopped paying them. Ward says that the difference is about three weeks."
+        log "People" "Wick" "A boy of seventeen off the Thin Luck. Threatened to blow us all up with an empty keg. Is learning to be a shipwright from Hobb, who shouts."
+        log "People" "Elias Ward" "Sat down on a powder keg next to a boy with a lit match, and asked him if it was comfortable."

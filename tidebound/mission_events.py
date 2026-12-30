@@ -95,6 +95,7 @@ ACTION_TYPES = {
     "remove_port_service",
     "add_shipyard_ship",
     "remove_shipyard_ship",
+    "traffic_share",
     "set_variable",
     "add_variable",
     "remove_variable",

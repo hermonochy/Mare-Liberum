@@ -1,0 +1,63 @@
+mission "How to Tell When a Harbour Is Lying"
+    category "main"
+    description "Ward is stuck in Lantern Bay, a little to the west of King's Sounding. The harbour office there has fined him for being a brig."
+    source "King's Sounding"
+    destination "Lantern Bay"
+    reward 150
+    illustration "harbour_day"
+    to offer
+        has "Lamp-black and Biscuit: done"
+    on offer
+        conversation
+            `There's a fisherman on the outer mole with a note for you. It's in a hand that you know.`
+            `"*Stuck at Lantern Bay*," it says. "*They have fined me for being a brig. Bring some money. Or, better, don't. E.W.*"`
+            choice
+                `"We'd better go and see."`
+                    accept
+                `"He can look after himself for a day or two."`
+                    defer
+    on accept
+        log "Ward is at Lantern Bay, west of King's Sounding. The harbour office has fined him for being a brig. He doesn't sound as sorry about it as you'd expect."
+    on visit
+        conversation
+            `You're fined twice before you have tied up. It's four gold for mooring on the left. It's another three for a receipt.`
+            `The harbour office at Lantern Bay is spotless. There are two clerks. There's a rope to stand behind, and a man who gives you a ticket. You're number sixty-three. On a bench at the back, facing the door, with his hands folded on his hat, is Elias Ward. He looks like a man at a very good concert.`
+            `"Sit down," he murmurs. "I'm forty-one. I've been here since yesterday. They've fined me for carrying molasses without a molasses licence. I had to buy a licence to *apply* for one."`
+            `"Isn't there a harbourmaster?"`
+            `"That's him. Mr Septimus Gale. That's the deputy, Mrs Gale." He nods at the counter. "You asked me something once, or if you didn't, you ought to have. How do you tell when a harbour's lying to you? Well, there it is. Take a good look. What do you see?"`
+            choice
+                `"The ledgers. They're all brand new."`
+                    `"That's good," says Ward. "What else?"`
+                `"There's no dust."`
+                    `"That's very good," says Ward. "What else?"`
+            `"No blots," you say, after a while.`
+            `"No blots," says Ward happily. "They opened at eight. There's sixty people been through. There isn't a blot, there isn't a ring where somebody's put a cup down, there isn't a dead fly. That isn't an office. That's a picture of an office." He leans over until his shoulder's against yours. "Nobody's tidy when they're telling the truth, Captain. They haven't got the *time*. If a place is lying to you, it'll be tidy. Look for the thing that's been put straight."`
+            choice
+                `"Mr Briggs is tidy."`
+                    `He doesn't answer straight away. The humour goes out of his face and leaves it just thoughtful. "Yes," says Ward. "I've noticed that."`
+                    set noticed_briggs true
+                `"So where's the real harbourmaster?"`
+                    `"I'd wondered that," says Ward.`
+            `"Listen," he says. You listen. Under the scratching of the pens, a long way off and above you, there's somebody singing *Rock of Ages*.`
+            `"He's been at it for two days," says Ward. "He's in the lantern tower. They've locked him in."`
+            choice
+                `"Let's throw them in the harbour."`
+                    `"You could," he says. "But you don't fight a thing like that. You *feed* it."`
+                `"What do we do?"`
+                    `"You don't fight a thing like that," says Ward. "You *feed* it."`
+    on complete
+        conversation
+            `He goes out and has a word with the Nancy's crew. You have a word with yours. Between you, you have a word with every fisherman, porter and pie-seller in Lantern Bay.`
+            `By noon there's a queue down to the water. They've all come to apply for something. They want a licence for a dog. They want a licence to be left-handed. Your cook would like to register his grandmother as a harbour. Every one of them has the right fee, in farthings, and every one of them wants a receipt.`
+            `Mr Septimus Gale writes faster and faster. By two o'clock there's ink on his cuffs. By three there are blots. By half past, Mrs Gale has upset the inkwell into the tea. When the bosun gets to the front, and asks for a permit to be a palm tree, Mr Gale puts his head down on the desk.`
+            `"We only meant to do it for the *weekend*," he says. They used to be in wine.`
+            `The harbourmaster of Lantern Bay comes down from his tower, enormous and completely hoarse, and kisses Ward on the forehead. He gets out his own ledger from behind a cupboard. It has soup on it. It's got a dead fly at every other page.`
+            `"Now *that*," says Ward, "is an honest book."`
+            `You sit on the quay with him that evening, eating a pineapple with a knife. He asks how the war's going. You tell him about the convoy, and the light, and Arana's bird. He listens to every word.`
+            `"You like them," he says at the end.`
+            `"Yes," you say. "I do."`
+            `"I'm glad," says Ward, and he sounds it. He cuts you another piece. "Did I ever tell you about the pilot? There was a captain going into a strange harbour, and he says to the pilot, 'Are you sure that you know where all the rocks are?' And the pilot says, 'Every one of them.' And there's this terrible *crunch*. And the pilot says..." He's already started to laugh. He has to put down the knife. "'That's the first.'"`
+            `It's the worst joke that you've ever heard. He's still wiping his eyes when the lamp's lit.`
+        log "Got Ward out of Lantern Bay. The harbour office was a fraud, run by a bankrupt wine merchant and his wife, and we finished it off by filling in its forms. He'd known it for a fraud from the start."
+        log "Ward says you can tell when a harbour is lying to you, because it'll be tidy. Nobody is tidy when they're telling the truth. Look for the thing that's been put straight."
+        log "People" "Elias Ward" "Sat on a bench for two days in a false harbour office, because he was enjoying it. Told me the worst joke I've ever heard, about a pilot who knew where all the rocks were."

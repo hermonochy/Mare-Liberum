@@ -1,0 +1,99 @@
+mission "The Director Explains"
+    category "main"
+    description "Lucian Ashcombe has invited you to supper in Havana under safe conduct. Don Rafael has been arrested. Go and hear what the Director wants."
+    source "Puerto Cielo"
+    destination "Havana"
+    reward 0
+    illustration "havana"
+    to offer
+        has "The Name on the Stone: done"
+    on offer
+        conversation
+            `There is a letter waiting for you at the harbour office in Puerto Cielo. You had told nobody that you would be there.`
+            `"Dear Captain," it says, in a neat sloping hand. "You must be tired of sailing. So am I. Come and have supper. You will not be arrested; I enclose a safe conduct, and I do keep my word, whatever you may lately have read. Don Rafael Ibarra is my guest already. L. Ashcombe."`
+            `Vane reads it over your shoulder. "He means it about the safe conduct," he says. "He'd be ashamed to break it in writing. That's what's so odd about him."`
+            choice
+                `"I want to hear what he has to say."`
+                    accept
+                `"It's a trap."`
+                    `"No," says Vane. "It's worse. He's going to be sensible."`
+                    choice
+                        `"Then I'd better hear it."`
+                            accept
+                        `"He can wait."`
+                            defer
+                `"He can wait."`
+                    defer
+    on accept
+        log "Ashcombe has invited me to supper in Havana, and enclosed a safe conduct. Don Rafael is under arrest there. Vane says to be careful: Ashcombe will be sensible."
+    on visit
+        conversation
+            `The supper is excellent. It is just the two of you, at one end of a long table, with the windows open on the harbour lights. Ashcombe has put his bad leg up on a stool and asked if you mind.`
+            `"I've missed you," he says, and you're dismayed to find that it's mutual. "You've met my Captain Vane. And you've met the other one. I did wonder. I always felt that he was the sort of man who'd be hard to kill." He pours you some wine. "Ask me anything you like. I'd rather enjoy telling somebody."`
+            goto ask
+            label ask
+                choice
+                    `"Blackwater. You had a white flag up."`
+                        goto blackwater
+                    `"Why close the sea?"`
+                        goto why
+                    `"How many people have you killed for this?"`
+                        goto many
+                    `"The Windward Passage."`
+                        goto passage
+                    `"What do you want from me?"`
+                        goto want
+            label blackwater
+                `"Yes." He does not look away. "I was told there was a second pirate squadron coming up behind us, and that the truce was a ruse. I had four minutes. I gave the order. There was no squadron." He moves his glass a little to the left. "One can go mad after a thing like that, or one can decide that it's going to have been *for* something. I decided."`
+                goto ask
+            label why
+                `He gets up, with some trouble, and brings a ledger to the table. It is ruled in columns. "Drowned," he says. "By year. That's every wreck I can find a record of, back to 1660. Three hundred and forty, in an ordinary year. Bad charts, no lights, rotten hulls, fools. Now look at the ports where we keep a lamp." He turns the page. It is a very different page. "You've been up to Northwatch. You know I'm right about the lamps."`
+                `"Grotius wrote a book called Mare Liberum. The Free Sea. Everyone quotes it. They forget who paid him, which was the Dutch East India Company, so that it could get at somebody else's spices." He smiles. "The sea's never been free, Captain. It's only been unattended. I'd like somebody to attend to it."`
+                choice
+                    `"And everyone who can't pay?"`
+                        `"Will be ashore," says Ashcombe, "and alive."`
+                        goto ask
+                    `"Then why did you strike the free ports' lights out of the book?"`
+                        `For the first time he has to think. "Because they'd have had to be paid for," he says, "by people who hadn't signed." He turns that over, as though it did not taste quite as he had expected. "You've been reading other people's ledgers. You were the best that I ever had, you know."`
+                        goto ask
+            label many
+                `"Four hundred and twelve," he says. "I keep that ledger too. Against three hundred and forty a year, for ever. I've done the sum a great many times, generally at about four in the morning. It always comes out the same." He rubs his eyes. "I do wish it felt like it."`
+                goto ask
+            label passage
+                `"Yes." It takes him a moment. "Lisle told me that some of his men had become unreliable, and that he'd found a use for them. I told you where they were. I sent you there. I let them ring the bells." He puts down his glass, and it rattles. "They're not in the ledger, those crews. Lisle says that they were pirates. I've wondered about that. I've got as far as picking up the pen."`
+                choice
+                    `"Put them in."`
+                        `He looks at you. He opens the book, and finds the place, and he writes for some time. It's five ships. You don't tell him what they liked for breakfast, because you never asked.`
+                        goto ask
+                    `"And Tomás Arana?"`
+                        goto tomas
+            label tomas
+                `He turns the ledger round for you. It's in his own hand. All of the others are only numbers. This one has a line to itself. *Arana, T., Lieutenant. Aged twenty-two. He was counting gulls.*`
+                `"He was to be frightened off," says Lucian Ashcombe. "I wrote *discouraged*. I've thought a good deal about that word." He doesn't offer you anything else. You'd have liked to hit him. It would be like hitting a man who was already lying on the floor.`
+                goto ask
+            label want
+                `"The plate. Miss Crowe's signature. And you." He says it simply. "I told you that there was a chair. I meant it then, and I mean it now. Somebody has to look after the lamps. Five thousand today, and the Closed Sea to run when I'm gone. Port Royal's light goes back in the book tomorrow. All of them do. You could make it kinder than I have. I rather think that's your trade."`
+                choice
+                    `"No."`
+                        goto refuse
+                    `"You could put the lights back anyway."`
+                        goto anyway
+                    `"Show me the ledger again."`
+                        goto ledger
+            label ledger
+                `He passes it across. You look at the columns for a long time. It is all in his own hand, every drowned man. At the foot of the page for 1705 is one line added in different ink. "Blackwater, 118." He has put it in with the wrecks.`
+                goto refuse
+            label anyway
+                `"I could," he agrees, after a pause. "And next year some other director would take them out. It isn't goodness that keeps a lamp lit, Captain. It's income."`
+                goto refuse
+            label refuse
+                `You tell him no. You would like to have said something better, but no is what there is.`
+                `He nods. He is not angry. He looks like a man who has put down something heavy, and must now pick it up again. "I'm sorry," says Ashcombe. "I did hope. You'll be let out of the harbour, I gave my word. After that I'm afraid I shall have to be thorough."`
+    on complete
+        conversation
+            `He walks you as far as the steps, leaning on his cane.`
+            `"One question, and you needn't answer," he says. "Suppose you beat me. There'll still be a ring of harbours, and there will still be an Article Nine. Somebody will have the lighting of those hearths. Ask Hester Flint what she means to do with the sea, once she's got it." He shakes your hand. "She's a better person than I am. I should be very careful of that."`
+            `At the water's edge a guardsman is waiting to see you off. He looks straight ahead. He speaks without moving his lips. "They're sending Don Rafael to King's Sounding on tonight's tide, in the transport Obedience. Two escorts. He won't get there. Half the watch would like you to know that." He salutes. "Mind the step, Captain."`
+        log "Had supper with Lucian Ashcombe. He told the truth about everything. He believes that closing the sea will save three hundred and forty lives a year for ever, and has set four hundred and twelve deaths against it in a ledger. Tomás is one of them. He offered me the whole thing to run after him, and I said no. The worst of it is that I still like him."
+        log "Ashcombe's parting shot: when it is over, ask Commodore Flint what she means to do with the sea once she's got it."
+        log "Don Rafael is being shipped to King's Sounding tonight in the transport Obedience, and isn't meant to arrive. The men of his own watch told me."

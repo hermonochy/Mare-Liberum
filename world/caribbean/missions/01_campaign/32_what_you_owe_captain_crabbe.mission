@@ -1,0 +1,59 @@
+mission "What You Owe Captain Crabbe"
+    category "main"
+    description "Nineteen of Zillah Crabbe's crew are in the prison hulk at Santa Isabela, and you put them there. Get them out."
+    source "Free Sailors' Haven"
+    destination "Free Sailors' Haven"
+    reward 100
+    waypoint "Santa Isabela" "Get Zillah Crabbe's nineteen men out of the prison hulk"
+    illustration "fort"
+    to offer
+        has "A Show of Hands: done"
+    on offer
+        conversation
+            `Zillah Crabbe has got a list. It has nineteen names on it, and she reads them out to you, on the quay at Free Sailors' Haven. It takes her a quarter of an hour. She knows what each of them likes for breakfast.`
+            `"I got out through. A gunport," she says. "It took eleven nights. I didn't see any cause to. Hurry. But I'm the only one who'd. Fit."`
+            goto questions
+            label questions
+                choice
+                    `"How do we get them past the guns?"`
+                        `"There's a lot of guns," she says. She polishes the cracked half of her spectacles. "I thought that we'd use. The door."`
+                        goto questions
+                    `"I've still got a Company commission. Let's see what it's good for."`
+                        accept
+                    `"I need time to think this through."`
+                        defer
+    on accept
+        log "Zillah Crabbe wants her nineteen men back from the hulk at Santa Isabela. I'm the one who put them there. I've still got a letter of commission with the Company's seal on it, and nobody has told them that I'm not on their side any more."
+    on waypoint_1
+        conversation
+            `It's clause four. *The bearer may press into service any idle hands to be found in the Company's harbours.* You'd never read it before. Crabbe had, twice, very slowly.`
+            `The commandant at Santa Isabela is overjoyed. He has told that story at dinner ever since: the soap, and the bubbles. He wants to know if you've brought your clerk.`
+            `You have. She's got on a wig, and a different apron. She has the form in her hand, and there's one sentence that she has to say.`
+            `"Nineteen," says Captain Crabbe.`
+            `"Nineteen prisoners?" says the commandant.`
+            `"For."`
+            `"For the *Gull?* Oh, of course! You'll be short of hands. By all means!"`
+            `"If you'd. Just—"`
+            `"Sign here? With pleasure!" He signs. He's beaming. In her whole life, it's the first time that anybody has finished one of her sentences and got it *right*.`
+            `They're brought up one at a time out of that hole, holding on to one another, with their hands up against the light. They see you. You watch the word go down the line. The man in front sits down on the deck.`
+            `"Not with that one," he says. "I'll stop here."`
+            `The commandant laughs. "They remember you!" he says.`
+            `You can't tell them. He's standing right there. Nineteen men look at you, and there's nothing at all that you can say.`
+            `"Up," says your clerk. "There's soap. To shift."`
+            `The man on the deck goes as white as paper. You see him look at the wig, and the apron. You see him look at the crack in her spectacles. Then he gets up. So do the rest. They file past you down the ladder, and there's one of them, near the end, a big man with grey in his beard, who's biting his own hand to keep the noise in.`
+    on complete
+        conversation
+            `You're a mile out before anybody makes a sound, and then they all do.`
+            `She goes down the line of them, one after another. She doesn't miss out a single name. And when she has got to the end, she comes and stands next to you at the rail, and takes out a very small black pipe.`
+            `"I haven't. Got a light," says Zillah Crabbe.`
+            `You get out the commission. It's a handsome piece of paper. *To take, sink or burn any vessel sailing under the colours of Silas Vane.* You remember the sun coming up on that white stone. You hold one corner of it over the lantern, and when it's caught, you light her pipe with it.`
+            `"Are we square?" you ask her, a while later.`
+            `"No," says Crabbe. She breathes out smoke. "But you've. Started."`
+            `At Free Sailors' Haven there are nineteen families on the jetty. There's a letter there for you as well. It has got there before you, somehow. There isn't a stamp on it.`
+            `"*I've told Santa Isabela that it was a clerical error*," it says, in a neat sloping hand. "*I should be so grateful if you didn't do it again. The chair's still here. Do come and talk to me. L.A.*"`
+        set_salary "Company commission" 0
+        set company_commission_burned true
+        adjust_relation "Independent" 8
+        log "Got Zillah Crabbe's nineteen men out of the hulk at Santa Isabela. I walked in with my commission from the Company and asked for them. Then I burned it. That's the end of the 250 a month."
+        log "Ashcombe has told everyone that it was a clerical error. He isn't having me hunted. He would like me to come and talk to him. I'd almost sooner be hunted."
+        log "People" "Zillah Crabbe" "Got her crew back. Says that I've started."

@@ -16,8 +16,6 @@ Explore a continuous ocean populated by islands, bustling harbours, independent 
 
 Discover extensive storylines through conversations, encounters at sea and visits to ports. Become involved in political conflicts, scientific expeditions, personal adventures and mysterious discoveries. Missions range from short independent encounters to substantial interconnected campaigns, with dialogue choices allowing you to influence events and determine your involvement. An illustrated parchment-style dialogue interface preserves conversation history, and the captain's log keeps your next lead, your loose threads and everyone you have met.
 
-In the Caribbean you begin with a second-hand sloop and a chart hidden in her stern: a list of harbours, each with the year it died. Some of the years have not happened yet.
-
 ### Naval Combat
 
 Engage hostile vessels in real-time naval battles where positioning, manoeuvrability, wind conditions and armament influence the outcome. Bring your broadsides to bear, pursue fleeing opponents or use your vessel's strengths to escape unfavourable engagements. Ships can be disabled before being destroyed, creating opportunities for assistance and recovery. Different vessels and weapons support a variety of combat styles, from agile raiders to heavily armed warships. Every captain has a character of their own: patrols go hunting for pirates, some merchants fight and some run, and a few would sooner sink than strike.
@@ -36,7 +34,7 @@ Purchase and transport commodities between settlements, exploiting differences i
 
 ### Factions and Reputation
 
-The seas are inhabited by competing maritime powers, commercial organisations, independent captains and pirates. Your actions influence your relationships with these factions, affecting how their vessels and settlements respond to you. Become involved in their conflicts, earn their trust or challenge their authority. The political landscape can evolve as the stories of the world unfold.
+The seas are inhabited by competing maritime powers, commercial organisations, independent captains and pirates. Your actions influence your relationships with these factions, affecting how their vessels and settlements respond to you. Become involved in their conflicts, earn their trust or challenge their authority. The political landscape changes as the stories of the world unfold: harbours change their flags, new fleets put to sea, ruined towns light their fires again, and the talk on the quay keeps up with all of it.
 
 ### Exploration and Discovery
 

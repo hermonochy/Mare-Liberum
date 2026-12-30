@@ -1,0 +1,70 @@
+mission "Oil for Forty Lamps"
+    category "main"
+    description "Every lamp that the Company had meant to put out needs oil. Take the first forty casks north to Ansa Dorn at Northwatch, by way of Wreckers' Moon."
+    source "Port Royal"
+    destination "Northwatch"
+    reward 600
+    waypoint "Wreckers' Moon" "Bring Doña Rosario Arana to see a new light"
+    passengers 1
+    illustration "lighthouse"
+    to offer
+        has "The Key to the Sea: done"
+    on offer
+        conversation
+            `There are forty casks of lamp oil on the quay at Port Royal, with your name on them in chalk. It takes you a moment to remember where you've seen that before.`
+            `"I've paid for those," says Sabine Holt. "Eleven people have offered to deliver them. I said that there was somebody it ought to be." She makes a tick. "And there's a lady waiting. She's come from Isla Verde. She has a book with her."`
+            `Doña Rosario Arana is sitting on a cask with her back quite straight. Her hands are folded on a notebook that has been under water.`
+            `"Leonor Vidal has written to me," she says. "She says there's something that I should see, at Wreckers' Moon. She didn't say what. There were three *blots*."`
+            choice
+                `"Will you come with me, señora?"`
+                    accept
+                `"I'll be ready to sail in a day or two."`
+                    defer
+    on accept
+        log "Taking oil to every lamp that the Company was going to put out, beginning with Ansa Dorn's at Northwatch. Doña Rosario is coming with us as far as Wreckers' Moon."
+    on waypoint_1
+        conversation
+            `They've built it on the other side of the gap, across from the tower. It's new, and it's white, and it isn't lit yet. Between that, and the old lamp, and a lantern on the beach, a ship could come in on the worst night of the year and have three lights in a row to steer by.`
+            `"That's a road," you say.`
+            `"Somebody told me about it," says Leonor Vidal. She has her hat in her hands. The *Santa Marta*'s in the bay, with an orange tablecloth at her masthead that nobody's managed to talk her out of. "Marda built it. We all did the painting. I'm sorry about the drips."`
+            `There's a brass plate next to the door. It's made out of what was left over from the bell. Doña Rosario puts on her spectacles. She goes along it with her finger, one letter after another, all the way to the end. *TOMÁS ARANA.* And under that, *HE LOOKED UNDERNEATH.*`
+            `"It's spelled right," she says at last.`
+            `"I checked it nine times," says Don Rafael.`
+            `She climbs up by herself. You stand down there in the dusk with your hats off, all the lot of you, with Sergeant Oates blowing his nose. For a while nothing happens. Then it comes up, yellow at first, and then white, and it goes out over your heads and across the water.`
+            `Something goes through it. It's quick, and dark, and it's there and gone again. A long, falling, dreadful wail comes down to you out of the night.`
+            `"*Diablotin!*" cries Doña Rosario Arana, from the top of the tower. She's laughing. You can hear her turning over pages.`
+            `Vidal has turned her back to you. Her shoulders are shaking. "I bet him an orange," she says, "that you'd never get one to come this far north."`
+    on visit
+        conversation
+            `The lamp's lit at Northwatch. You hadn't expected it to be. There's been no oil sent here for six weeks, and no wages, and nobody to send them.`
+            `There isn't any furniture, either. You go up the hundred and thirty steps past one bare room after another. Ansa Dorn's sitting on the floor at the top, feeding the leg of a chair into a brazier in front of the great glass. She's as grey as the rock. She doesn't get up.`
+            `"I did the table first," she says. "It gives a poor light, mahogany."`
+            `You put a cask down beside her. She looks at it. "I had a letter," says Ansa. "It was from *him*. He wrote it himself. He says that it's all of it true." Her big hands are lying open in her lap. "Four hundred and twelve. I've been up here for nine years, and I thought that I was... I *polished* it for him, Captain. I'd have walked off the edge of this rock, if he'd asked me."`
+            choice
+                `"So would I."`
+                    `She does look at you then.`
+                `"Peter Dunn's alive. And the pig."`
+                    `She does look at you then.`
+            `"He climbed all those steps," says Ansa. "You saw him. He *laughed*."`
+            `"Yes," you say. "That was true as well."`
+    on complete
+        conversation
+            `He'd sent her something with the letter. It's a little black book. The names of the drowned go in at the front. She can't read all of it. But she knows how to turn it over, and begin from the back, and there it is, in that neat sloping hand, with the shake in it. *Nineteen. And a pig.*`
+            `Neither of you says anything for the time that it takes the light to go round.`
+            `"I don't know what I'm supposed to do with it," says Ansa Dorn.`
+            choice
+                `"Keep it up. Start from the back."`
+                    `She thinks about that. She goes and finds a pencil.`
+                `"Whatever you like. It's your lamp."`
+                    `"It is, isn't it?" says Ansa slowly. She goes and finds a pencil.`
+            `But it's the other book that she opens first, the big one, with next year's stores in it. There isn't a blot on the page. *To be extinguished upon the Closing*, it says, all the way down: Tortuga and Port Royal, Pelican's Rest and Freehaven. She leans on the pencil so hard that it goes through the paper. She rules one thick black line down through the lot of them, from the top to the bottom. She writes a word next to it. It's got a smudge right across the middle.`
+            `*LIT*, says the book.`
+            `Then she gets a cask of oil under each arm, from habit, and looks round for somewhere to put them, and starts to laugh.`
+        modify_entity port "Northwatch" description "A light on a rock at the northern passage, with the sea boiling white all round it. A hundred and thirty steps, and no furniture. The keeper says that she is getting some chairs."
+        modify_entity port "Northwatch" news "The keeper's lamp has not missed a night in nine years. She burned her own table to see to it. Eleven captains have brought her chairs. None of them match."
+        modify_entity port "Wreckers' Moon" news "There are two lights now, one on each side of the gap, and a lantern on the beach. If you see all three in a row then you're home. There's a very odd bird about at night. Nobody is to shoot it."
+        log "There's a new light at Wreckers' Moon, with Tomás's name on it, spelled right. His mother lit it. On the first night, a black-capped petrel came through the beam."
+        log "Ansa Dorn hadn't had any oil for six weeks. She'd burned her furniture, to keep the lamp lit. She has ruled a line through the list of lights that were going to be put out."
+        log "People" "Tomás Arana" "There's a light at Wreckers' Moon with his name on it. It says that he looked underneath."
+        log "People" "Ansa Dorn" "Burned her own table and chairs, to keep the light going. Has crossed out the Closing, and made a smudge."
+        log "People" "Lucian Ashcombe" "Sent her his little black book. The drowned are at the front. The other end begins with nineteen, and a pig."

@@ -1,0 +1,122 @@
+mission "Every Chimney You Can Find"
+    category "main"
+    description "If every dead harbour has smoke over it, Lisle's fleet cannot be everywhere at once. Rally the free captains at Free Sailors' Haven and Cobb's pirates at Gallows Key, then go to Freehaven for the people of Hollow Harbour."
+    source "King's Sounding"
+    destination "Freehaven"
+    waypoint "Free Sailors' Haven" "Ask Commodore Flint to call out the free captains."
+    waypoint "Gallows Key" "Give Cobb the rubbing from the cistern wall."
+    reward 400
+    to offer
+        has "Toby's Last Signals: done"
+    on offer
+        conversation
+            `You hold the council of war in the Gull's cabin, with soot coming in at the skylight. It was not built for eight.`
+            `"The Commissioner will visit one harbour," says Isabel. "Just one. Lisle knows it, and in a week he'll be back from the Far Shoals in a filthy temper. He'll burn every hearth he finds before the old man gets there."`
+            `"Then give him too many to burn," says Nell, who is sitting on the chart table. "Light the lot! Send somebody to every dead harbour there is, and get smoke up."`
+            `"They have to belong there," Isabel says. "A stranger's fire doesn't count."`
+            `"Lisle can't tell a stranger's fire from a mile off," says Mara Bell. "And he's got nine ships. Can't be in eleven places with nine ships."`
+            `Vane has been studying the ring on the chart. "But one has to be real," he says, "and we'll have to be able to hold it." He puts a fingertip on Hollow Harbour. "Two hundred people. It's in the middle of everything. And it's got the best kitchen."`
+            choice
+                `"Then we take them home."`
+                    goto home
+                `"And if Lisle comes there with all nine?"`
+                    goto nine
+                `"I need time to get ready."`
+                    defer
+            label nine
+                `"Then," says Vane, "I expect that I'll have to have a word with him."`
+                goto home
+            label home
+                `It is agreed. You will go round by Free Sailors' Haven and Gallows Key and call in every favour that you have. Then on to Freehaven, to ask two hundred quiet people if they would like to stop hiding.`
+                accept
+    on accept
+        log "The plan: put smoke over every dead harbour, so Lisle's nine ships can't tell which matters. The real stand will be at Hollow Harbour, with its own people at their own hearths. First I have to call in every friend we've got."
+    on waypoint_1
+        conversation
+            `It is the shortest meeting in the history of the free captains. Flint tells them what the Closing is. She does it in five sentences.`
+            `"All in favour?" she says, and there is a noise like a wall falling down.`
+            branch has_resolute
+                has "hearth_fort_resolute"
+            goto after_resolute
+            label has_resolute
+                `"Beg to report!" says a voice like a rusty hinge. It is Sergeant Pym, late of nobody's army, in full regimentals, with his wife on his arm. "Fort Resolute's hearth is lit, ma'am, and has been for nineteen years. One gun, serviceable. Garrison of two."`
+            label after_resolute
+            branch has_folly
+                has "hearth_port_folly"
+            goto after_folly
+            label has_folly
+                `Sir Peregrine Wix has sent a crate, with a note. The note says that Port Folly stands ready to do its duty. The crate contains forty chamber pots. "For the wounded," says the note, "or to throw."`
+            label after_folly
+            branch has_mercy
+                has "hearth_mercys_end"
+            goto after_mercy
+            label has_mercy
+                `Ruth Ames has come from Mercy's End. She does not make a speech. She just goes round putting bread in people's hands.`
+            label after_mercy
+            branch has_ashen
+                has "hearth_ashen_bay"
+            goto after_ashen
+            label has_ashen
+                `The two Marchand brothers have brought both their old uniforms, and they are arguing about which side to stand on. "The same one," says Flint, "for a change."`
+            label after_ashen
+            `There's a boat in from the north, with news. Pelican's Rest has turned out its garrison in their nightshirts. The tavern keeper did it, with a warming pan. At Bellweather Cay the soldiers have packed up by themselves, because the keeper was playing them the bells.`
+            modify_entity port "Pelican's Rest" faction "Independent"
+            modify_entity port "Pelican's Rest" description "A quiet fishing haven where the tavern keeper knows every vessel that has crossed the reach. There is a warming pan over the bar, with a dent in it, and a story."
+            modify_entity port "Pelican's Rest" news "The garrison has left. It went at two in the morning, and in some haste. If anybody finds a boot, there is a sergeant who would be glad of it."
+            modify_entity port "Bellweather Cay" faction "Independent"
+            `When the captains have gone stamping down to their boats, she stays a minute beside the upturned hull. "Every bank of the water," Flint says, half to herself. "With somebody we know at every hearth. That'd be a thing to have, wouldn't it?" Then she claps you on the shoulder. "Go on. I'll bring them."`
+        log "The free captains voted to fight, unanimously, which I am told has never happened before. Flint said something odd when they had gone, about what it would be to have a friend at every hearth in the ring."
+    on waypoint_2
+        conversation
+            `Cobb has cleared a space on the wall of the net store. Your four sheets of paper go up on it side by side, with tacks. Men drift over from the taverns to see what the old fool is up to. They stay.`
+            `Nobody talks. Then one of them comes up close. It is Enoch Pardoe, on his shore leave, with the thin boy behind him. He runs his big finger down the marks, along, and down. He stops at a small anchor. One of the flukes is crooked.`
+            `He lays his arm against the paper, next to it. "That's my dad," he says.`
+            `"Read them the ninth," Cobb tells you.`
+            `You read it. *The bar is free. No man here owns the water, and none shall pay to come in.* By the end there are forty voices saying it with you, very low.`
+            choice
+                `"The man you're sailing for works for the people who burned that town."`
+                    goto told
+                `"Ask your captain to say that to you. See if he can."`
+                    goto told
+            label told
+                `Enoch Pardoe takes off his black kerchief. He wipes his face with it, and lets it drop. He's looking at you. "You had supper with us," he says. "You're not one of us, though. You never were. Who are you?"`
+                choice
+                    `"I'm the one with the medal."`
+                        goto medal
+                    `"I was at the Windward Passage, Enoch. On the other side."`
+                        goto medal
+            label medal
+                `It goes very quiet. He has got hands like shovels. You wait for them.`
+                `"They had sand for powder," you tell him. "Your mates, in the *Old Promise*. They'd started asking who paid them. So Lisle put them in the front, and told the Company where they'd be, and the Company told me. I thought that I was winning."`
+                `You can see it go in, a piece at a time.`
+                `"I said I'd only want five minutes," says Enoch Pardoe.`
+                `"You can have them."`
+                `He sits down on a fish box, and puts his face in those hands, and he cries like a child that's got lost in a crowd. Nobody goes near him. Then Wick does. He doesn't say anything. He sits down by him, and starts peeling an orange.`
+                `"There's three hundred of us still on those ships that don't know," says Pardoe, when he can. "Somebody had better tell them loud."`
+                `"I'll go back," says Wick. He's gone white, but he goes on peeling. "I'm no use at scarphs. But somebody ought to be there when they hear it. Captain Vane told me *courage*, once. Whoever he is. He'd no call to be nice to me."`
+        log "Showed the rubbing from Blackwater to the pirates at Gallows Key. Enoch Pardoe found his father's. I told him who I was. He'd wanted five minutes with me, and he spent them crying. The Black Fleet's own crews are beginning to understand whose flag they've been flying, but most are still at sea under Lisle, and don't know."
+        log "People" "Enoch Pardoe" "Found his father's anchor on the wall from Blackwater. Knows now who finished off his friends, and who sent them there. He's with us."
+        log "People" "Wick" "Has gone back aboard the King's Ruin, on purpose, by himself."
+    on visit
+        conversation
+            `Clonk, goes the school bell at Freehaven, as you come up the hill. Clonk.`
+            `Tabitha Orme has them all in the schoolyard. She has heard the news already; old women do. She lets you say it anyway. You tell them that there will probably be a fight. You tell them that they might light their fires and lose everything again by the end of the week. It is not much of a speech.`
+            `When you have finished there is a long silence. Then a boy of about ten puts up his hand.`
+            `"Is there really a beach?" he says. "Gran says there's a beach."`
+            choice
+                `"There's a beach. The boats are still on it."`
+                    goto beach
+                `"There's a doll waiting at the table, in the fifth house."`
+                    goto doll
+            label beach
+                `He turns round to look at the others, with his eyes very wide, as if that were the end of the matter.`
+                goto end
+            label doll
+                `At the back a young woman of seventeen or so claps both hands over her mouth.`
+                goto end
+            label end
+                `Tabitha Orme unhooks the bunch of keys from her belt, and holds it up, and shakes it.`
+    on complete
+        conversation
+            `They do not vote on it. They just start to pack. Somebody has brought a stepladder to the school porch, and four men are trying to get an anvil out of a bell.`
+        log "The people of Hollow Harbour are going home."

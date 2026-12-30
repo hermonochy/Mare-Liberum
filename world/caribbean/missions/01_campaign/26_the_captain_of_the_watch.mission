@@ -1,0 +1,76 @@
+mission "The Captain of the Watch"
+    category "main"
+    description "Take the pirates' purser's book to Don Rafael Ibarra, Captain of the Watch in Havana. If the Company has an honest man in it, he is the one."
+    source "Tortuga"
+    destination "Havana"
+    reward 180
+    illustration "havana"
+    to offer
+        has "Three White Crosses: done"
+    on offer
+        conversation
+            `Nell makes a fair copy of the purser's book before she lets it out of her sight. Then she makes a copy of the copy.`
+            `"Here's what we've got," she says. "One: somebody sat down in 1704 and planned seven dead harbours. Two: a pirate who's meant to be dead goes about frightening the live ones. Three: the pirate eats off Company plates. I can feel the front page coming, and I can't print it. Not one word. The Company would say it was forged, and hang us for the forging."`
+            `"So we need somebody they can't call a liar," says Mara.`
+            choice
+                `"I know Ibarra. I'll take it to him."`
+                    goto go
+                `"I've been fighting *for* them. There'll be an explanation."`
+                    goto loyal
+                `"And if he arrests me?"`
+                    goto arrest
+                `"Not yet. I want to be ready for Havana."`
+                    defer
+            label loyal
+                `"I hope so," says Nell, and you can tell that she does. "I'd rather have that than the front page. Go and ask him for it."`
+                goto go
+            label arrest
+                `"Then he isn't the man we want," says Nell, "and I'll do you a lovely obituary."`
+                goto go
+            label go
+                `She wraps the original in oilskin and ties it with her own apron string. "Leave the chart with me. You take them one mystery at a time. If you show a man everything at once he only sees a lunatic."`
+                accept
+    on accept
+        log "Taking the purser's book to Don Rafael Ibarra in Havana. Nell is keeping the chart hidden in her shop, and we've agreed not to mention it to anybody in a blue coat, not even him. There may be an explanation. I'd like there to be."
+    on visit
+        conversation
+            `There's a cot in Don Rafael's office now. He has been sleeping there since the Windward Passage. He gets up when he sees you, and for a moment he looks glad, and then he sees your face.`
+            `He reads the purser's book from the first page to the last, without comment, while you stand there.`
+            `"The quantities are correct," he says. "The form is correct. I know the hand of the clerk who countersigns." He closes it. "Stores go missing, Captain. Every quartermaster in the world is a thief. That is one explanation, and I would like very much for it to be true."`
+            choice
+                `"Do you believe it?"`
+                    goto believe
+                `"They fly Vane's flag. You're supposed to have killed him."`
+                    goto killed
+            label believe
+                `"I believe it until I have checked. That is what checking is for." He runs a thumb along the edge of the page. "You ate at his table," he says. "So did I. One would like to have been right."`
+                goto killed
+            label killed
+                `He squares the book in front of him. "I was at Blackwater," he says. "I was a lieutenant, and I held the glass. The first gun was at ten minutes past four in the afternoon. It is in the log. I wrote the log. I saw the Revenant burn, with Silas Vane on her quarterdeck." He stops. "I have seen his flag eleven times since. You were there for the last. There is always a signal, recalling me. I had put that down to bad luck."`
+                `He gets up and locks the book in his own sea chest, not in the Company's cupboard. "I shall count some barrels," says Don Rafael. "Quietly. I will write to you."`
+                goto ashcombe
+            label ashcombe
+                `You are nearly out through the gate when a voice says, "Captain! I've been composing a letter to you, and it's very bad."`
+                `Lucian Ashcombe has got up out of his carriage in order to speak to you, which plainly hurts him. He looks pleased to see you. That's the worst of it. "I wanted to beg your pardon," he says.`
+                choice
+                    `"For what?"`
+                        goto pardon
+                    `"For the crowbars?"`
+                        goto pardon
+            label pardon
+                `"For Mr Pell. He's one of ours, I'm sorry to say. He was told to buy a ship, and seems to have decided to dismantle one. The Gull once carried some survey papers, and I'm afraid that the surveyor wasn't well. I'd hoped to have them back without a fuss." He smiles, ruefully. It is still a very good smile. "I made a fuss. If you do find anything, I should be grateful."`
+                choice
+                    `"There was a spy on the convoy who asked for Mr Pell."`
+                        goto spy
+                    `"I'll keep my eyes open."`
+                        goto lamp
+            label spy
+                `"Was there?" There is a very small pause. "Yes, I dare say. Pell pays for gossip in every harbour from here to the Main. Half the rogues in the Caribbean must know his name." It is a perfectly good answer. You find that you're looking at it to see whether it's tidy.`
+                goto lamp
+            label lamp
+                `He leans on his cane. "I heard that you've been to see Doña Rosario. Thank you. I'd like you to do something easy for a change. Ansa wants oil at Northwatch, and her wages. Would you? You'd be doing me a kindness, and I think that it might do you good to see the place again. It always does me."`
+    on complete
+        log "Don Rafael Ibarra believes in the Company, but he took the purser's book and locked it in his own chest. He was at Blackwater in 1705 and saw Vane's ship burn; the first gun was at ten past four. Since then he has sighted Vane's flag eleven times and been recalled from the chase every time."
+        log "Lucian Ashcombe has apologised for the break-in. Mr Pell works for the Company. Ashcombe says that the Gull once carried some survey papers, and that he would like to have them back. He was as kind as ever, and I have been counting my fingers since."
+        log "People" "Rafael Ibarra" "Sleeps in his office now. Was a lieutenant at Blackwater Haven, and wrote the log of the bombardment. Is quietly counting the Company's barrels, and hoping to be wrong."
+        log "People" "Lucian Ashcombe" "Wants Isabel Crowe's papers. I would have followed him anywhere. He is the most reasonable man I have ever been afraid of."

@@ -1,0 +1,62 @@
+mission "Pistols for Mr Thrale"
+    category "main"
+    description "Take Barnaby Thrale back to his patron at Havana. He has asked to stop at Belle Rive on the way, because somebody there is going to shoot him."
+    source "Saint Brigid"
+    destination "Havana"
+    reward 240
+    waypoint "Belle Rive" "Be Mr Thrale's second"
+    passengers 1
+    illustration "harbour_dawn"
+    to offer
+        has "The Ox, the Angel and the Storm: done"
+    on offer
+        conversation
+            `"I'm to be back in Havana by the end of the week," says Thrale at breakfast. "But we'll have to put in at Belle Rive first, if you don't mind. It won't take long. I've got to be shot."`
+            `He butters some bread. His hand isn't very steady.`
+            `"There's a sugar planter there, a Monsieur de Brissac. He's written an ode to the sugar cane. It's in nineteen cantos. Two years ago he read some of it out at supper, and he asked me what I thought of it." He shuts his eyes. "There had been rum. I said that his verses had feet, all right. I said I could *smell* them."`
+            goto questions
+            label questions
+                choice
+                    `"You could just not go to Belle Rive."`
+                        `"That's what I've *been* doing," says Thrale. "I'm a coward, Captain. I've made a study of it, I could give lessons. But I wrote him a letter and said I'd come. And I've been late, and I've been drunk, and in Bristol I was once on fire, but I have never in my life missed an entrance."`
+                        goto questions
+                    `"Can you shoot?"`
+                        `"I can do the *noise*," says Thrale.`
+                        goto questions
+                    `"I'll be your second. Get your king aboard."`
+                        accept
+                    `"Let's think about this for a day or two."`
+                        defer
+    on accept
+        log "Taking Thrale back to Havana by way of Belle Rive, where he has promised to fight a duel with a poet. I'm his second. He's extremely frightened, and he's going anyway."
+    on waypoint_1
+        conversation
+            `It's a grey dawn, in a cane field. Monsieur Gaspard de Brissac is about fifty, and shaped like a pear, and as white as his own sugar. He has brought his epitaph. It's in four cantos.`
+            `His second is his sister, Odile. She walks you a little way off between the canes. "He has never fired a pistol," she says. "He has not slept. He isn't afraid that he'll be hit, you understand. He's afraid that he'll hit *somebody*."`
+            `"Then let them both miss."`
+            `"If they miss, they must do it again. It's in the rules. If one of them falls, the other has done a murder, and the magistrate is behind that hedge. He's been there since four. He has *sandwiches*." She looks back at the two of them, standing thirty paces apart, each being sorry for the other. "I can't see any way that both of them can live through it," says Odile.`
+            `You find that you're looking at Thrale's third trunk.`
+            choice
+                `"What if neither of them does?"`
+                    `She takes only a moment to get there. "Oh," says Odile de Brissac. "Oh, but that's *beautiful*."`
+                `"Mr Thrale. How long can you hold your breath?"`
+                    `Across the field, Barnaby Thrale's head comes up like an old warhorse's.`
+            `There's no ball in either of the pistols. There are two bladders of pig's blood out of the trunk with the king in it. Thrale gives Monsieur de Brissac a short lesson behind a bush. "*Not* the knees first," you can hear him saying. "Everyone does the knees."`
+            `They turn. They fire. Both of them go down.`
+            `Monsieur de Brissac dies well. He gets out most of a canto. Two of the cane cutters take off their hats, and one of them begs him to go on.`
+            `Thrale takes four minutes. He clutches the wound. He forgives everybody. He falls, and gets up again, because he has thought of something else. He asks for his mother, and for some water, and then for a different sort of water. By the end of it the magistrate is out from behind his hedge, openly crying, with a sandwich in his hand.`
+            `"It's no use," the magistrate says, when at last it's over. He wipes his eyes. "There's nobody left to arrest."`
+            `You take the bodies away in the trunks. The king has to go on deck.`
+    on visit
+        conversation
+            `Monsieur de Brissac climbs out of his trunk ten miles from land, and he's a changed man. He's *hungry*. He has been dead, he says, and it has done wonders for him. He's going to Havana to find a publisher.`
+            `He reads Thrale all nineteen cantos on the way. Thrale listens to every one, with his chin on his hand. "They do smell, a little," he tells you privately. "But do you know, by the ninth, one gets rather fond of them."`
+            `The closed carriage is there on the Havana quay, and the man in the good grey coat next to it. You wouldn't have thought that a person could change shape so completely without a costume. Thrale's shoulders go down. His hands stop moving about.`
+            `"That was the best death I've ever done," he says, looking at the carriage. "Four minutes! I don't suppose that I'll ever get another house like it."`
+    on complete
+        conversation
+            `He feels about in his waistcoat, and gives you a square of pasteboard. The edges have gone soft. *ADMIT ONE*, it says. *ANY HOUSE. ANY NIGHT.*`
+            `"I had them printed when I was twenty-three, and going to be famous," says Barnaby Thrale. "That's the last one. I've been keeping it for somebody who'd use it." Then he puts back his shoulders, and sweeps off his hat, and goes down the steps to be collected.`
+        log "Barnaby Thrale fought a duel at Belle Rive, and so did a poet called de Brissac, and both of them were killed. It took Thrale four minutes. I carried them off in their own trunks. He's gone back to his patron, in the same closed carriage, and he didn't look as though he wanted to."
+        log "Thrale gave me the last of his free tickets. It says: Admit one, any house, any night."
+        log "People" "Barnaby Thrale" "Says that he's a coward, and has made a study of it. He was terrified of that duel for two years, and turned up for it anyway. Took four minutes to die, and got a round of applause."

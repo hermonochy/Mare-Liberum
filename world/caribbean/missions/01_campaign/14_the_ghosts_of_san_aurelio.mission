@@ -1,0 +1,55 @@
+mission "The Ghosts of San Aurelio"
+    category "main"
+    description "The garrison at the old monastery of San Aurelio is refusing to stand guard, because the place is haunted. Go there with Captain Vidal and Lieutenant Arana, and see what it is."
+    source "Northwatch"
+    destination "San Aurelio"
+    reward 320
+    illustration "chapel"
+    to offer
+        has "A Hundred and Thirty Steps: done"
+    on offer
+        conversation
+            `The *Santa Marta* is waiting for you below the light, and her captain is reading out an order in a voice of doom.`
+            `"*San Aurelio*," says Leonor Vidal. "It's a monastery. It fell down. The Company keeps its old charts in the cellar. There are twenty men guarding them, and they want to go home, because of the *ghosts*." She folds it up. "Don Rafael says that we're to go and be sensible at them. Three oranges on a drowned monk."`
+            `"I've got a theory," says Tomás Arana. He has gone pink. "I don't want to say it out loud, in case it's wrong."`
+            goto questions
+            label questions
+                choice
+                    `"What do they think they've heard?"`
+                        `"*A woman falling down a well*," she reads, "*who does not reach the bottom.*" She shivers all over, with great enjoyment. "It's *signed*."`
+                        goto questions
+                    `"Three oranges on the wind in a chimney."`
+                        accept
+                    `"I'll catch you up later."`
+                        defer
+    on accept
+        log "Going to San Aurelio with Captain Vidal and Lieutenant Arana, to look into some ghosts. There are three oranges on it. Arana has a theory and won't tell us."
+    on visit
+        conversation
+            `The sergeant at San Aurelio hasn't slept for three nights, and he has a string of garlic round his neck, in case it's that sort. "You'll hear it at midnight," he tells you. "It comes from the bell tower. We don't look at the bell tower."`
+            `There's a small round monk who keeps the archive. His name is Brother Mateo, and he's peeling an orange, which Vidal watches with deep attention. "I'm sure that it's nothing," he says. "It's an old building." He says it four times.`
+            `So at midnight you're sitting in the cloister, the three of you in a row, with a blunderbuss and some cheese. The moon comes out. A hen says something in its sleep.`
+            `Then you hear it. It begins high up, and it falls, and falls, wailing, and doesn't stop. All your hair stands up. Leonor Vidal, who laughs in hurricanes, has got hold of your sleeve.`
+            `Tomás Arana's face is shining like a child's at a window. "Oh," he breathes. "Oh, it *is*."`
+            `He's afraid of heights. You hadn't known that. He tells you while he's tying the rope round himself. Then he goes up the outside of that broken tower in the dark, saying a prayer at every ledge, and puts his arm into a hole in the wall up to the shoulder. There's a scuffle. "*Ow!*" says Lieutenant Arana, from the sky.`
+            `He comes down with something in his hat. It's about the size of a pigeon. It has a hooked beak and bright furious eyes, and it's bitten him to the bone.`
+            `"*Diablotin*," he says. The tears are running down his face. "The little devil. The black-capped petrel. Nobody knew where they *nested*, Captain, nobody has ever known." He's got the notebook out, and he's dripping blood on it. He reads aloud as he writes. "*Black above. White beneath. Small. Cross.*"`
+            choice
+                `"Is that how you write them all down?"`
+                    `"Every one. The colour on top, and then underneath. You mostly see them from one side or the other, you see, so it's best to have both." He holds the hat up to the moon. "People only ever look at the top."`
+                `"That's three oranges nobody's won."`
+                    `"I'll *buy* him three oranges," says Vidal. She's wiping her eyes with the back of her glove. "Look at him. I'd buy him the tree."`
+    on complete
+        conversation
+            `Captain Vidal signs an order on the spot. It puts the bell tower at San Aurelio out of bounds to everybody but ghosts.`
+            `"That's all very well, ma'am," says the sergeant. "That's the one that *screams*. What about the other one?"`
+            `"What other one?"`
+            `"The one under the floor," says the sergeant. "By the crypt. I was saying my prayers on Tuesday, on duty, and a voice came up through the stones, and it said, *that takes the ablative.*"`
+            `There's a small wet thud. Brother Mateo has dropped his orange.`
+            `"Damp," he says. "It's the damp! It gets into the limestone, and the limestone, ah. *Mutters*. It's very well known."`
+            `It's Vidal who goes first. She sits down on the edge of the well and howls. "A ghost," she says, when she can say anything, "that does *grammar!*" And then you've gone as well, and the sergeant, and it's a good five minutes before anybody can stand up straight.`
+            `Only Arana doesn't quite join in. He's looking at the floor. "I should think it's lonely," he says. He turns over a page, because he's thorough. "*Voice, female. Beneath floor. Not seen.*"`
+        log "The ghost of San Aurelio is a bird. It's a black-capped petrel, which they call the diablotin, and nobody had ever found out where it nests. Arana climbed the tower to get it, although he's afraid of heights. He wrote it down the way that he writes them all: black above, white beneath. Small. Cross."
+        log "There's another ghost in the crypt, which corrects the sergeant's Latin. Brother Mateo says that it's the damp. I haven't laughed so much in a year."
+        log "People" "Tomás Arana" "Climbed a ruined tower in the dark, terrified, for the sake of a very bad-tempered bird. Says that people only ever look at the top of a thing."
+        log "People" "Brother Mateo" "Small round monk who keeps the Company's old charts at San Aurelio. Says that the crypt is damp. He says it a good deal."

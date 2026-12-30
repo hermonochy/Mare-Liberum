@@ -1,0 +1,16 @@
+mission "To Be Discouraged"
+    category "event"
+    event at_sea and speed > 12 and flag('company_commission_burned') == true and mission('The Last Performance of Captain Vane') != 'done'
+    event_delay 110 260
+    event_cancel_if mission('The Last Performance of Captain Vane') == 'done'
+    event_pause_while_docked true
+    event_repeatable true
+    event_max_triggers 4
+    event_cooldown 480
+    event_faction "Pirate Brotherhood"
+    event_attitude "hostile"
+    event_action spawn_fleet "The Discouragers" "One of Lisle's lieutenants" 1 3 3 0.6 1400 "Brigantine" "Brig" "Corvette" hunting aggressive attitude=hostile faction="Pirate Brotherhood"
+    event_announcement "Black sails astern, and they are not after your cargo. Somebody has written your name down next to the word discouraged." 8
+    event_journal_entry "Lisle has sent ships to look for us. The Director will be so sorry about it."
+    event_on_complete journal "They were not very discouraging, in the end."
+    event_on_repelled journal "They have gone back to say that we were not discouraged."

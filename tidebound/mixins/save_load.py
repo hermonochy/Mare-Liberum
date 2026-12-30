@@ -480,6 +480,7 @@ class SaveLoadMixin:
                 if tutorial_mission.category == "intro":
                     self.mission_states[tutorial_mission.mission_id] = "done"
             self.world_flags["tutorial_complete"] = True
+        self.credit_earlier_missions()
 
         treasure_flags = {entry.get("id"): entry for entry in data["treasure"]}
         for site in self.treasure_sites:

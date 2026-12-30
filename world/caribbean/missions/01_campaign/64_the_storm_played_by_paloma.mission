@@ -1,0 +1,56 @@
+mission "The Storm, Played by Paloma"
+    category "main"
+    description "Saint Brigid is putting on its play again. Barnaby Thrale has written to ask you to come, although he can't tell you about it out loud."
+    source "Northwatch"
+    destination "Saint Brigid"
+    reward 160
+    illustration "chapel"
+    to offer
+        has "Oil for Forty Lamps: done"
+    on offer
+        conversation
+            `There's a letter waiting for you at Northwatch. It has been chasing you round the islands for a week. There isn't any greasepaint on it. It smells of oil of cloves, and fish.`
+            `"*My dear Captain,*" it says. "*REJOICE. We open on Sunday. I am directing, by means of a slate, and I've never been so well listened to in my life. There is a new Storm. I have been RECAST. Do come. There will be pie. B.T.*"`
+            choice
+                `"Set a course for Saint Brigid."`
+                    accept
+                `"Not just yet."`
+                    defer
+    on accept
+        log "Barnaby Thrale is putting on the play again at Saint Brigid. He's got a slate. He says that he has been recast."
+    on visit
+        conversation
+            `There's a small boy on a stool at the chapel door. He's taking the tickets very seriously. "It's a penny," he says. "Or an egg."`
+            `You feel about in your coat. The pasteboard's gone soft, and there's some salt in it. *ADMIT ONE. ANY HOUSE. ANY NIGHT.*`
+            `He reads it all the way through. He turns it over, to see if there's a catch. Then he gets down off his stool, and takes you by the hand, and shows you to a chair in the front.`
+            `They've all brought their own again. You know the baker, and the ox. You don't know the palm tree. It's enormous, and it has a scar from its hair to its chin, and it keeps on whispering "Is it now?" to a very thin fisherman, who whispers back, "I'll *tell* you."`
+            `There are some men standing up at the back, a dozen or more. They've got their hats off. They haven't come right in. The last time that any of them were at Saint Brigid, it was at night, in a black ship, and the whole of the chapel knows it. Nobody turns round. You can hear people not turning round.`
+            `The old woman with the pies gets up. She goes down the aisle with her basket. She stops in front of the biggest one, and looks him up and down, for a good long time.`
+            `"You'll want to sit," she says, and gives him a pie. "You'll be in the way of the ox."`
+    on complete
+        conversation
+            `It begins. The palm tree weeps through the whole of the first act. The ox has learned nothing.`
+            `Then the lamps go down, and there's a hush, and up the aisle comes the Storm. She's about so high. She has a wig on made of seaweed, and her mother's best black shawl. She fills up her chest. She goes right down to her boots for it.`
+            `You feel it come up through the floor. The candles lean over. Behind you a dozen pirates take one step back.`
+            `"*I HAVE DROWNED BETTER MEN THAN THEE!*" roars Paloma.`
+            `She's *appalling*. She howls round Saint Peter in his boat till he stops acting and holds on to the sides. She's having the time of her life. And then, when it's at its very worst, somebody walks out to the front of the stage with a lantern. He's a big man, in a nightshirt, and somebody has made him a pair of paper wings. One of the feathers has been mended. There's a white cloth tied round his throat.`
+            `It's the angel. He's got one line.`
+            `He can't do it. You remember it all at once, and you see everyone else remember it as well. He used to have a voice that you could moor a ship to. He stands there, with his mouth open, and his kind tired eyes going along the rows. He's looking at them. He looks at every single face.`
+            `The Storm has stopped to let him breathe. You can hear it go in.`
+            `"Be not afraid," says Barnaby Thrale.`
+            `It's hardly there at all. It's like dry leaves. But there isn't a sound in that whole chapel. Two hundred people have leaned forward to catch it, all together, with their hands on the chairs in front, fishermen and pirates and the man from the Company with the inkwell. It goes right to the back. It goes out of the door.`
+            `The Storm looks up at him. She lets out all her breath, very slowly, like a bagpipe, and lies down on his feet.`
+            `They clap for four minutes. You time it. He stands there with the tears running down into the bandage. He doesn't bow. He's forgotten how. He just goes on looking at them.`
+            `Later he comes and sits next to you, on the steps, in the dark, with his wings on. He gets out the slate. He thinks for a bit, and then he puts it down on the stone between you.`
+            `*HOW WAS THE HOUSE?* it says.`
+            choice
+                `"Packed."`
+                    `He nods. He'd seen.`
+                `Give him back his ticket.`
+                    `He looks at it. He gets the pencil, and he crosses out *ONE*. He writes *EVERYBODY*, and gives it to you again.`
+        log "Saint Brigid put on its play again. Paloma was the Storm, and she frightened the pirates. Barnaby Thrale was the angel. He's got one line, and he can only whisper, and you could have heard it in Port Azure."
+        log "Some of the Black Fleet's people came, and stood at the back. The old woman with the pies told them to sit down, because they'd be in the way of the ox."
+        log "People" "Barnaby Thrale" "Has been recast. He saw all their faces."
+        log "People" "Paloma" "Played the Storm. She has drowned better men than us."
+        log "People" "Enoch Pardoe" "Has settled at Saint Brigid. Made a very good palm tree. Cried."
+        log "People" "Wick" "Fishing, out of Saint Brigid. Tells Enoch when it's time."

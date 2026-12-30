@@ -1,0 +1,69 @@
+mission "Six Sheep and a Wolf"
+    category "main"
+    description "Escort six merchant ships from Havana to Port Azure, in company with the Santa Marta. Captain Vane's ships are out there looking for them."
+    source "Havana"
+    destination "Port Azure"
+    reward 520
+    objective kills 2
+    enemy "Whetstone" "Brig" aggressive hunting
+    enemy "Long Knife" "Brigantine" aggressive
+    support_ship "Santa Marta" "Corvette"
+    support_ship "Good Example" "Merchantman" fighting
+    battlefield "the empty water south of Belle Rive" 8300 3500
+    illustration "harbour_day"
+    to offer
+        has "Thirty-One Wounded: done"
+    on offer
+        conversation
+            `Nobody has brought a convoy through since Vane came back. There are six ships waiting in Havana roads, with six captains, and you've got them all in one room.`
+            `"I don't take orders," says Mrs Halloran of the *Good Example*. She's got her knitting with her. Captain Tibbs of the *Modesty* wants to know which side is port. The brothers who own the *Cain* and the *Abel* will only speak to each other through you. The master of the *Little Sister* says that she's bigger than she looks, and she'd have to be.`
+            `"I'm sure that we'll be in very good hands," says Captain Meekly of the *Virtuous Amy*, and he thanks you twice. He's the only one who does.`
+            `"An orange says you'll lose one of them before we've cleared the harbour," says Leonor Vidal cheerfully.`
+            goto questions
+            label questions
+                choice
+                    `"Done. An orange."`
+                        accept
+                    `"Which one do you think I'll lose?"`
+                        `"Tibbs," says Vidal and Arana together.`
+                        goto questions
+                    `"They can wait a day. I need to see to the ship."`
+                        defer
+    on accept
+        log "Taking a convoy of six merchant ships to Port Azure with the Santa Marta. It's like trying to carry six cats. I've bet Captain Vidal an orange that I won't lose any."
+    on depart
+        conversation
+            `You haven't lost any. You went round twice, and got Tibbs back out of the dry dock.`
+            `At two in the morning Tomás Arana is sitting on your rail in a blanket. He has rowed over to be sick on somebody else's ship for a change. He's listening. "Black-capped petrels," he whispers. "They fly at night. You hear them more often than you see them. I've been trying to..." He stops. He doesn't move at all. "What star is that?"`
+            `It's very low down. It's yellow. As you look at it, it goes out, and comes back. Long, short, short.`
+            `"That isn't a star," says Arana.`
+            `It's a lantern, hung over the stern of the *Virtuous Amy*, on the side where nobody in the convoy would see it. Somebody out there in the dark is being told exactly where you are.`
+            choice
+                `"Then he's told them. Let's not be here."`
+                    `"All six of them?" says Arana. "Turn them all, in the dark, with no lights? *Those* captains?"`
+                    `You send the boats round. Mrs Halloran leans over her rail in a nightcap, and hears you out. "Well," she says. "I wondered if anybody was ever going to ask us to do something *interesting*."`
+                    `They do it without a light or a sound. It's the most beautiful thing. Even Tibbs turns the right way. By dawn there's nobody on the old course but you, and the *Santa Marta*, and Mrs Halloran, who wouldn't be told.`
+                `"Take Meekly quietly, and then turn the convoy."`
+                    `Your bosun goes aboard the *Virtuous Amy* with six men in their socks. Captain Meekly says thank you, from habit.`
+                    `Then you turn the other five, in the dark, without a light or a sound. It's the most beautiful thing. Even Tibbs goes the right way. By dawn there's nobody on the old course but you, and the *Santa Marta*, and Mrs Halloran, who wouldn't be told.`
+    on victory
+        conversation
+            `"They had their guns run out on the wrong side," says Leonor Vidal, hanging over her rail with soot all over her face. "Did you see it? They were *so sure* where we'd be!"`
+            `Behind her, on the *Good Example*, Mrs Halloran has put down a smoking blunderbuss, and is counting her stitches.`
+    on visit
+        conversation
+            `All six of them come into Port Azure. People have come down to the quay to look. There hasn't been a full convoy in since the spring, and there are women up on the bollards with children on their shoulders, reading out the names.`
+            `Tibbs hits the pier. He's so happy about it that nobody minds.`
+            `Captain Meekly goes ashore in irons. He isn't polite any more. "It's a mistake!" he's saying to the guard. "You're making a mistake, I'm on your *side!* You ask Mr Pell! You just ask them for *Mr Pell!*"`
+            `"They always say that they're on our side," says Leonor Vidal. "Who's Mr Pell?"`
+            `Nobody knows of any Mr Pell. They take Meekly away, still asking for him.`
+    on complete
+        conversation
+            `Mrs Halloran presents you with a pair of socks. The brothers shake hands, first with you and then, by accident, with each other. Vidal pays up her orange as if it was costing her blood.`
+            `Last of all, a passenger climbs out of the *Little Sister*, by stages, with a stick. He's been very sick, and he has been sharing a berth with a crate of ducks.`
+            `"Good morning, Captain," says Lucian Ashcombe. "I thought that if I was going to ask people to sail in a convoy, I'd better find out what it was like." He leans on the bollard until the pier stops moving. "I thought it was magnificent. Are you doing anything tomorrow?"`
+        modify_entity port "Port Azure" news "A convoy has come in from Havana with nobody missing. The baker has made a cake in the shape of it. Captain Tibbs has been asked to stop ramming the pier."
+        log "Brought six ships to Port Azure and didn't lose one, although Captain Tibbs of the Modesty did what he could. A seventh thing came with us: Captain Meekly of the Virtuous Amy was signalling to Vane's ships at night. Arana saw it, because he was up listening for petrels."
+        log "When they took Meekly away, he swore that he was on our side, and told them to ask for a Mr Pell. Nobody has ever heard of him."
+        log "People" "Tomás Arana" "Sits up all night listening for birds. Saw a lantern where there oughtn't to have been a star, and saved six ships."
+        log "People" "Lucian Ashcombe" "Came through with the convoy in the smallest ship of the six, sharing a berth with some ducks, to see what it was like."

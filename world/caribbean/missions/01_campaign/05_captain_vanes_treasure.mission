@@ -1,0 +1,61 @@
+mission "Captain Vane's Treasure"
+    category "main"
+    description "The painter has paid you for his rescue with a map to Captain Vane's buried treasure. It is on Dead Man's Cay, south of Port Royal, or it isn't."
+    source "Port Royal"
+    destination "Port Royal"
+    reward 100
+    objective explore "Dead Man's Cay"
+    illustration "chart_table"
+    to offer
+        has "Once Round for the Ham: done"
+    on offer
+        conversation
+            `The painter's name is Mr Fitch, and he hasn't any money. He feels badly about it. He has gone through all his pockets twice, and has come up with a map.`
+            `"A sailor gave me it, for his likeness," he says. "It's Captain Vane's treasure." And your whole crew, who had been pretending to coil rope, stop pretending.`
+            goto questions
+            label questions
+                choice
+                    `"Who's Captain Vane?"`
+                        `They all tell you at once. "Silas Vane!" says the bosun. "He had a town of his own, down south. Blackwater Haven. The Company shelled it flat in the year five, and killed him, and it didn't *take*. He was burning towns again inside a twelvemonth. He's got a black ship as big as a church. Three white crosses on the flag." "He came to Mercy's End," says the cook, "and there isn't a Mercy's End." They touch the rail, one after another, all the way along.`
+                        goto questions
+                    `"We sail for Dead Man's Cay."`
+                        accept
+                    `"I'm not digging up a beach."`
+                        defer
+    on accept
+        log "The painter has given me a map of Captain Vane's treasure, on Dead Man's Cay. Ward has read it and says that there's nothing there. He's coming along anyway. He says that he'd like to watch."
+        log "People" "Captain Vane" "The most feared pirate in the Caribbean. Flies three white crosses on black, and burns harbours that have nobody to protect them. The Company killed him at Blackwater Haven in 1705, and nobody has ever explained why it didn't take."
+    on depart
+        conversation
+            `Ward has left the Nancy with his mate, and is sitting on your hatch cover in the sun. When he was shown the map he laughed until he had to be given some water.`
+            `"There's nothing there," he says again.`
+            `"How can you know that?" says the cook, who has sharpened the shovels.`
+            `"He never struck me as a saver."`
+            `"Did you *know* him?"`
+            `"By reputation," says Ward.`
+            `They spend the afternoon deciding what to do with it all. The cook wants a stove with two ovens. The bosun would like a house so far inland that people ask him what the sea is like. Somebody asks Ward what he'd have.`
+            `He gives it some thought. "A roof," he says. "A really good roof."`
+    on complete
+        conversation
+            `There are fourteen holes in the beach at Dead Man's Cay already, and nine people standing in them.`
+            `There's a professor from Bristol with a brass instrument. There are two brothers who aren't speaking. There's a whole family from Belle Rive, with a picnic, and a small boy who has dug a better hole than anyone. Every one of them has a map in his hand, and it is the same map.`
+            `"How much did *you* pay?" says the professor, after a while.`
+            `"I had it for pulling a man out of the sea."`
+            `"Then you've done rather well," he says, and climbs back into his hole.`
+            `Your crew dig until noon. Ward has found a rock with some shade on it. "You're all too near the water," he says at last, to nobody. "It's nothing to do with me. But I never met a sailor yet who'd put a thing he cared about below the tide."`
+            choice
+                `Leave the holes, and try up the hill.`
+                    `There is only one flat stone on the hill, and the small boy gets there first.`
+                `"Where would you have put it, then?"`
+                    `"I'd have spent it," says Ward. But the small boy has already set off up the hill. There's only one flat stone on it.`
+            `It comes up with a noise like a kiss. Under it is a tin box, and there isn't a man on that island who's breathing. The professor holds your hat for you.`
+            `There's no gold. It is full of paper, wrapped up in oilcloth, and as dry as the day it went in. You take out the top sheet, and read it to all of them.`
+            `"*Received of S.V., for one roof, Welsh slate, delivered to the school at Blackwater Haven. Four hundred pieces of eight. Paid in full.*"`
+            `You turn over the next. *Slates and chalk, three dozen. Paid in full.* And the next. *One bell, small. Paid in full.*`
+            `"What kind of a pirate," says the cook, and has to stop and start again, "keeps *receipts?*"`
+            `"It's a code," says the professor. "It must be! Give me a hundred gold for— no. *I'll* give *you* a hundred gold." He has it out of your hand before you can think of a reason why not. He goes off down the hill with the whole box under his arm, reading aloud.`
+            `"He spent it on a school?" says the small boy. He looks as if somebody had taken something away from him, and then, slowly, as if they'd given him something else.`
+            `One sheet has fallen out. Ward picks it up by the edges. It is the one about the roof. "May I keep this?" he asks you. "Nobody'll want it. There's no treasure on it."`
+            `He reads it several times on the way home. "Four hundred," you hear him say. "For *slate*. I'd say that he was robbed."`
+        log "Dug up Captain Vane's treasure. It was a box of receipts, for a roof, some slates and a bell, all paid in full. A professor bought it for a hundred gold, because he thinks it's a code. Ward kept the one about the roof."
+        log "People" "Elias Ward" "Told us from the first that there was no treasure on Dead Man's Cay, and came along to watch us dig. When everybody was choosing what they'd buy, he said that he would like a really good roof."

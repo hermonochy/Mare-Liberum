@@ -1,0 +1,73 @@
+mission "Leave to Float"
+    category "main"
+    description "Marda Quill has written again from Wreckers' Moon. She wants you to come and look at something."
+    source "Havana"
+    destination "Wreckers' Moon"
+    reward 0
+    to offer
+        has "Counting Barrels: done"
+    on offer
+        conversation
+            `There's a letter for you at the Havana office. It's in heavy black pencil.`
+            branch spoke
+                expression flag('spoke_for_protection')
+            `"*You told us that it wasn't for you to say. Come and look at it now, and see if you can think of anything. M. Quill.*"`
+            goto choose
+            label spoke
+                `"*You had better come and look at what you told us was all right. M. Quill.*"`
+            label choose
+                choice
+                    `Sail for Wreckers' Moon.`
+                        accept
+                    `Leave it for now.`
+                        defer
+    on accept
+        log "Marda Quill has written to me from Wreckers' Moon. She wants me to see what became of the Protection."
+    on visit
+        conversation
+            `There's a new pier at Wreckers' Moon. There are new houses, with paint on them. The lamp's lit, though it's the middle of the day. Everything that they were promised is there, and nobody's on the beach.`
+            `There's a board. *NO KEEL TO BE AFLOAT WITHOUT A NUMBER*, it says. *THREE SHILLINGS. By order.* It used to be two. The other one's for looking into the complaint.`
+            `Sergeant Oates is sitting on the end of the pier with his nose streaming. He's got a child's raft across his knees. It's two planks and a shirt. There's a brass tag nailed to it. "I had to put a number on it," he says. "He cried. Then I did." He shows it to you as if you might be able to take it back. "I've read the order right through, twice. It says *afloat*."`
+            `Then somebody drops a fish head on his hat, and you look up.`
+            `The trees are full of boats.`
+            `There are nineteen of them. They're slung up between the palms on Marda's best tackle, stem to stern, right along the beach. There's washing hung out on the oars. There's a family having its dinner. An old man in the nearest one is fishing off the side, with a very long line. "*That* isn't afloat!" Marda Quill bawls down at you. She's in the biggest, forty feet up, with her boots on the rail. "It says *AFLOAT!* You ask him! He's *read* it!"`
+            `And from one end of the beach to the other, up in the leaves, all of Wreckers' Moon begins to sing. It's a song about the Company, and a pig.`
+            `You laugh until your ribs hurt. So does Sergeant Oates. You're both still at it when the launch comes in.`
+            `It's the clerk, the nice boy with the inkwell. He has got twenty soldiers behind him whom nobody here has met, and they've brought saws.`
+            choice
+                `"On whose order?"`
+                    `He won't look at you. He holds out the paper. There's a line written at the bottom, in a neat sloping hand. *I have looked into it. I'm so sorry. I am afraid it will have to be done. L.A.*`
+                `Show him the Director's own commission.`
+                    `He reads it all the way through, to be fair to you. "It doesn't say anything about boats, sir," he whispers. He turns over his own. At the bottom there's a line in a neat sloping hand. *I have looked into it. I'm so sorry. I am afraid it will have to be done. L.A.*`
+            `They saw through the first tree with the boat still in it.`
+            `Nobody's killed. You keep telling yourself that afterwards. The old man with the fishing line breaks his leg. But you'll remember how the singing stopped. It didn't stop all at once. It went out along the beach, boat by boat.`
+    on complete
+        conversation
+            `"Marda Quill," reads the clerk. His voice wobbles. "To be taken into custody. As an example."`
+            `She's come down by herself. She's standing there with sawdust in her hair and her hands held out in front of her. Sergeant Oates puts the irons on. He does it as if she were made of glass. Then he turns round, and marches her straight up to you, and comes to attention.`
+            `"Prisoner and escort, for the senior officer present," says Crispin Oates. "You've got a commission, sir. You outrank me. You outrank *him*." He sneezes. He's looking a foot above your head. "Will you take charge of the prisoner? Only I've got this cold, and I can't see a blind thing. She might go *anywhere*."`
+            choice
+                `Sign for her.`
+                    `You sign for her. It's the best use that anybody's ever made of that commission.`
+                `"You'll get into trouble for this, Sergeant."`
+                    `"I expect that I'll get sent somewhere damp," says Oates. You sign for her.`
+            `She doesn't speak until she's in your cabin, with the door shut. She's got a brass tag in her hand. It has a *31* on it. She's turning it over.`
+            branch pledged
+                expression flag('spoke_for_protection')
+            `"You said that it wasn't for you to say," says Marda. She isn't angry. You wish that she were. "Well, it isn't for me to say either, now."`
+            goto done
+            label pledged
+                `"You told us that they'd keep the lamp lit," says Marda. She isn't angry. You wish that she were. "Well. It's lit."`
+            label done
+        modify_entity port "Wreckers' Moon" prosperity 28
+        remove_port_service "Wreckers' Moon" shipyard
+        modify_entity port "Wreckers' Moon" description "A crescent island of wreckers and salvagers under the Meridian Company's flag. There is a new pier and a good lamp. Every boat has a brass number on it, and most of them are chained to the beach. There are some stumps where there used to be palm trees."
+        modify_entity port "Wreckers' Moon" news "The talk on the quay stops when you come near it. Somebody has nailed a brass number to the statue of a mermaid. Sergeant Oates has been told to find out who, and says that he hasn't been able to see her."
+        modify_entity port "Port Royal" news "They say that you have to pay to float at Wreckers' Moon. Nobody believes it. Two men from the harbour office at Havana were seen counting the boats here on Tuesday, and Briggs gave them a lozenge."
+        modify_entity port "Havana" news "New notice: owners of small craft are reminded that a number is not a tax. A number is a kindness. Tags may be had at the second window, three shillings."
+        log "At Wreckers' Moon they have to buy a number before they're allowed to float. So they hung their boats up in the trees, because that isn't floating. The Company sent soldiers with saws."
+        log "The order was in Ashcombe's own hand. He'd looked into it. He was so sorry."
+        log "Sergeant Oates arrested Marda Quill and gave her to me to look after, because he has a cold and couldn't see where she went."
+        log "People" "Lucian Ashcombe" "Had the trees cut down with the people still in them. He was sorry about it. I believe him. I think that's what frightens me."
+        log "People" "Crispin Oates" "Sergeant at Wreckers' Moon. Had to nail a number to a little boy's raft. Can't see a blind thing when it matters."
+        log "People" "Marda Quill" "Hung a whole fishing fleet up in the palm trees, to make a point about a word. She's aboard with me now, and is officially my prisoner."

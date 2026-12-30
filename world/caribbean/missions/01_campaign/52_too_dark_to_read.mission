@@ -1,0 +1,76 @@
+mission "Too Dark to Read"
+    category "main"
+    description "The Santa Marta is lying across the mouth of Port Royal with her guns run out, and two more Company ships behind her. Leonor Vidal has come for you."
+    source "Port Royal"
+    destination "St Anne's Exchange"
+    reward 760
+    objective kills 2
+    enemy "Punctilio" "Frigate" aggressive
+    enemy "Compliance" "Corvette" aggressive
+    support_ship "Santa Marta" "Corvette" stubborn
+    support_ship "Nancy" "Brig"
+    battlefield "the roads off Port Royal" 3900 2700
+    illustration "harbour_day"
+    to offer
+        has "The Obedience: done"
+    on offer
+        conversation
+            `The *Santa Marta* is lying across the harbour mouth. All her guns are run out, and they're pointing at Port Royal.`
+            `A boat puts off from her. There's only one person in it. She has on her good coat, and she comes up your side without being asked, and she doesn't call you Gull.`
+            `"I have a warrant," says Leonor Vidal. She's looking at a place just over your shoulder. "It's for the murder of Captain Rafael Ibarra."`
+            choice
+                `"You'd better come below."`
+                    `"I'd better *not*," says Vidal. And then there's somebody on the companion ladder behind you.`
+                    goto come
+                `"Leonor. Sit down a minute."`
+                    `"Don't you dare to call me that," says Vidal. And then there's somebody on the companion ladder behind you.`
+                    goto come
+                `"Give me an hour. Please."`
+                    `"I'll give you that," she says. She goes and stands at the rail with her back to you.`
+                    defer
+            label come
+                `Don Rafael has a cloth tied round his jaw, and he smells of oil of cloves. He comes to attention.`
+                `"Captain Vidal," he says indistinctly. "I have resigned."`
+                `You've seen her laugh in a hurricane. You have never seen her with nothing on her face at all. She walks across to him, and she takes hold of his ear, and she pinches it, hard.`
+                `"*Ow*," says Don Rafael.`
+                `"They gave me a flag to put on your *coffin*," says Leonor Vidal.`
+                `Toby Briggs has got the copybook open. He's holding it out to her with both hands. He doesn't read this one aloud. She has to do it for herself. *Windward Passage. To King's Ruin. SANTA MARTA TO BE DISCOURAGED.*`
+                `It takes her a long time, for such a short line.`
+                `"He saw her," you say. "He was looking at her from underneath. He wrote it down, Leonor. *Black above, blue beneath. Very large.* We thought that it was a bird."`
+                `"He always said..." She stops. She tries again. "He said people only ever look at the top."`
+                `There's a shout from the deck. The two ships behind the *Santa Marta* are hoisting flags. They're Company ships, and they've been sent to see that she does as she's told. Toby knows it without looking it up. "*To SANTA MARTA*," he says, and his voice has gone very small. "*TAKE THEM OR FIRE ON THE TOWN.*"`
+                `Nobody says a word. It's noon. There isn't a cloud from one side of the sky to the other. There are people out on the quays with their hands up to their eyes, trying to see what's the matter.`
+                `Leonor Vidal looks at that signal for some time.`
+                `"Rafael," she says. "Can you make that out?"`
+                `He looks up at the flags. He looks at the great blazing sun. "It's very dark," says Don Rafael.`
+                `"It's *terribly* dark," says Leonor Vidal. And then she starts to run.`
+                choice
+                    `"All hands!"`
+                        accept
+                    `"We need a few minutes to clear for action."`
+                        defer
+    on accept
+        log "Captain Vidal was sent to arrest me for the murder of Don Rafael, who was having his tooth seen to at the time. Then she was ordered to fire on Port Royal. She says that it's too dark to read the signal. It's noon."
+    on victory
+        conversation
+            `It has gone quiet. The *Santa Marta* comes down past you with her rigging hanging off her, and you can see right up into her tops. There's nothing there. She's hauled down the blue flag. She's folded it up, very exactly, and has given it to Don Rafael to put in his pocket.`
+            `"I haven't got another one," shouts Leonor Vidal. "I'll think of something!"`
+            `All along the harbour wall at Port Royal they're standing on one another's shoulders. Hobb has got his hat on the end of a boathook. Next to him, clinging on to a crane, Josiah Briggs is cheering, in front of people, with his mouth wide open.`
+    on visit
+        conversation
+            `You make for St Anne's Exchange with the *Santa Marta* on your beam. On the second morning she sends you across a note.`
+            `"*I asked them*," it says. "*I said that I was going to be hanged and they needn't be. A hundred and seven are staying. Two wanted to go home to their mothers, so I gave them an orange each. I bet you a crate that we lose. L.*"`
+            `You think about it for a bit. Then you have them hoist the one for *FOG*.`
+            `A great yell of laughter comes back to you over the water. It goes on for longer than it ought to. It stops, and has a rest, and starts again.`
+    on complete
+        conversation
+            `"Well, that's all very fine," says Mara Bell, who has come along to hold the oil of cloves. She's leaning on the rail next to Silas Vane. "Here's another one."`
+            `"Another what?" says Vane.`
+            `"Another lieutenant that wouldn't," says Mara.`
+        modify_entity port "Port Royal" news "The Company ordered its own corvette to fire on the town, and she wouldn't. Hobb is mending her for nothing. He says that she's got a proper scarph."
+        modify_entity port "Havana" news "The Santa Marta is reported lost with all hands. Two of the hands have come home, and are being asked not to talk about it. There is a new Captain of the Watch. Nobody has seen him. The old one's chair is still tucked in."
+        traffic_share "naval patrol" "Meridian Company" 70
+        traffic_share "naval patrol" "Independent" 50
+        log "The Company told Leonor Vidal to open fire on Port Royal. She said that it was too dark to read the order, and turned her guns on the ships that had sent it. A hundred and seven of her people have stayed with her."
+        log "People" "Leonor Vidal" "Ours. She was ordered to fire on a town, and she wouldn't. She has pinched Don Rafael's ear, to make sure of him."
+        log "People" "Rafael Ibarra" "Has a cloth round his jaw and a blue flag in his pocket. Told a lie, in public, in broad daylight, and didn't even blush."

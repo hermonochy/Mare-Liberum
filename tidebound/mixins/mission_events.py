@@ -698,6 +698,8 @@ class MissionEventsMixin:
                 if entity.faction != previous_faction:
                     self.port_greetings[entity.name] = f"The harbour office at {entity.name} flies the colours of the {entity.faction}."
                 if entity.services.get("harbour_news", False):
+                    if current.get("news"):
+                        self.news_by_port[entity.name] = str(current["news"])
                     self.news_by_port.setdefault(entity.name, f"Word at {entity.name} is that things are changing here, and for once nobody minds.")
                 else:
                     self.news_by_port.pop(entity.name, None)
@@ -2141,6 +2143,8 @@ class MissionEventsMixin:
             elif kind in {"set_variable", "add_variable", "remove_variable"}:
                 operation = {"set_variable": "set", "add_variable": "add", "remove_variable": "remove"}[kind]
                 self.set_script_variable(action.get("key", ""), action.get("value"), action.get("scope", "world"), operation)
+            elif kind == "traffic_share":
+                self.set_script_variable(f"traffic:{action['role']}:{action['faction']}", action["weight"])
             elif kind == "schedule_action":
                 self.scheduled_script_actions.append({
                     "due": float(self.world_time) + max(0.0, float(action.get("delay", 0.0))),

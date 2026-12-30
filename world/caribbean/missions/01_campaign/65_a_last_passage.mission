@@ -1,0 +1,84 @@
+mission "A Last Passage"
+    category "main"
+    description "Carry Captain Silas Vane and his sea chest from Port Royal to Mara Bell in Tortuga."
+    source "Port Royal"
+    destination "Tortuga"
+    lead "There is an old man in a green coat on the quay at Port Royal, sitting on a sea chest. He says that there is no hurry."
+    reward 120
+    illustration "harbour_dawn"
+    to offer
+        has "The Storm, Played by Paloma: done"
+    on offer
+        conversation
+            `You are wiping tar off the rail, at Port Royal, when an old man in a green coat stops on the quay. He has a sea chest on his shoulder that he does not seem to find heavy.`
+            `"She's yours, then?" says Silas Vane.`
+            `He is looking at the Gull, slowly, along the whole length of her. He is waiting for an answer.`
+            choice
+                `"She's Isabel's, really. I keep meaning to give her back."`
+                    goto isabel
+                `"She is. Mind the paint."`
+                    goto paint
+            label isabel
+                `"I asked her," says Vane. "She says no. She says that you've got used to the pump." He shifts the chest on his shoulder. "She's having one built. Hobb's doing it. I am told there's been shouting about scarphs."`
+                goto ask
+            label paint
+                `"It's holding up," he says, "considering."`
+                goto ask
+            label ask
+                `He puts the chest down.`
+                `"I've given the Nancy to Cobb's lot. They need a respectable ship, and she needs some company. So I've a letter to deliver in Tortuga, and no way of getting there." He clears his throat. "A hundred and twenty gold. It's a short run. I'd teach you what I know, but I think that I may have."`
+                choice
+                    `"What's in the chest?"`
+                        goto chest
+                    `"Come aboard, Captain Vane."`
+                        goto aboard
+                    `"In a day or two. There's no hurry any more."`
+                        defer
+            label chest
+                `"Shirts," says Vane. "And some charts I'm fond of." He looks out at the water for a moment. "And a watch. I went back for it. Hobb had it in bits on his bench for an hour, and called the man who made it a butcher."`
+                `He takes it out and holds it up to your ear. It is ticking.`
+                choice
+                    `"Come aboard, Captain Vane."`
+                        goto aboard
+            label aboard
+                `It is the first time that you've called him that out loud. He seems to be trying it on, to see if it still fits across the shoulders.`
+                `"Thank you, Captain," he says.`
+                accept
+    on accept
+        log "Carrying Captain Silas Vane and his sea chest to Mara Bell in Tortuga. A hundred and twenty gold. It's a short run."
+    on depart
+        conversation
+            `The harbour slides astern. He comes and stands by the wheel with his hands behind his back.`
+            `He does not say anything about the sails. A gust leans on the Gull, and she staggers, and you have fetched her back before you have noticed doing it. When you look round he is not watching the helm at all. He has his eyes shut and his face turned up to the sun.`
+            branch angry
+                expression (flag('vane_forgiven') == false)
+            goto sailing
+            label angry
+                `"Are you still angry with me, about that notebook?" he asks you, without opening them.`
+                `You give it some thought. "On Thursdays," you tell him.`
+                `"That's fair," says Silas Vane.`
+            label sailing
+            branch relit
+                has "hearth_last_lantern"
+            goto no_lantern
+            label relit
+                `Away to the east, very small, in broad daylight, somebody has left a lighthouse burning.`
+            label no_lantern
+            `Three white posts are standing on the Tortuga bar, freshly painted, in a line. You did not put them there. You keep them one behind the other, all the way in.`
+    on visit
+        conversation
+            `Mara Bell looks up as the door opens. She has a pencil behind each ear. She looks at the green coat. She looks at him for quite some time.`
+            `"You're late," she says.`
+            `"I'm not expected," says Silas Vane.`
+            `She takes the letter out of his hand. She does not put it in her apron. She opens it there and then, on the counter, and reads it, and it can't be more than one line. Then she takes a pencil from behind her ear and writes something at the bottom, and turns it round to face him, the way that she would with a bill.`
+            `You have become very interested in some rope.`
+    on complete
+        conversation
+            `He counts a hundred and twenty gold out on the counter for you. Mara moves the pile two inches, so that it is off her newspaper.`
+            `"Where will you go?" he asks you.`
+            `It's a fair question. You think about it all the way back down to the south pier. There is a fair wind out of the east. There are lights to be lit, and a good many hearths that could do with visitors, and a treasure map in your cabin that is almost certainly a forgery. There is a whole sea out there, and at the moment, as far as anybody knows, nobody owns it.`
+            `The Gull is tugging at her lines. Her pump is singing. You press L.`
+            set campaign_complete true
+        log "Delivered Captain Vane to Tortuga. He's staying. Mara has put a price on the good chair, so that nobody else will sit in it."
+        log "People" "Silas Vane" "Lives over the chandlery in Tortuga. His watch works."
+        log "People" "Mara Bell" "Answered a letter that took ten years to deliver."

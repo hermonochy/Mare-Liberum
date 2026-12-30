@@ -1,0 +1,59 @@
+mission "Lamp-black and Biscuit"
+    category "main"
+    description "Escort four storeships from Wreckers' Moon to the Company's naval station at King's Sounding, a long way to the south."
+    source "Wreckers' Moon"
+    destination "King's Sounding"
+    reward 780
+    objective kills 3
+    enemy "Second Helping" "Brig" aggressive
+    enemy "Low Company" "Brigantine" aggressive hunting
+    enemy "Sweet Nothing" "Schooner" fighting fleeing
+    support_ship "Santa Marta" "Corvette"
+    support_ship "Punctual" "Corvette" guarding
+    battlefield "the sea road west of La Compagnie" 4000 8900
+    to offer
+        has "Your Word for It: done"
+    on offer
+        conversation
+            `Now that Wreckers' Moon has a garrison, the Company can use its anchorage. There are four fat storeships in the lagoon, all bound for the naval station at King's Sounding: salt beef, pease, butter, biscuit, powder and shot.`
+            `Your cook has been along the quay tasting the biscuit. He comes back a changed man. "It's *good*," he says. "It's *navy* biscuit, and it's got nothing living in it." He's so moved that he has borrowed a brush, and painted a face on the end of one of the casks. It has got a cocked hat, and side-whiskers, and an expression of great nobility. He calls it Admiral Biscuit.`
+            `You've got the manifest. Near the bottom it says: *Lamp-black, forty barrels.*`
+            goto questions
+            label questions
+                choice
+                    `"What does a naval station want with forty barrels of lamp-black?"`
+                        `The storekeeper looks it up. "It'll be for the lighthouses, I expect," he says.`
+                        `"Lighthouses are white."`
+                        `"Then it'll be for the insides," says the storekeeper, and signs it.`
+                        goto questions
+                    `"Any letters for me?"`
+                        `There's one, and it smells of greasepaint. *My dear Captain, We are on TOUR! I'm not to say where, it's to be a surprise for the provinces. I have a very handsome cabin, though somebody has painted the window shut. How is our angel? Pray tell her that I practise my breathing. B.T.*`
+                        goto questions
+                    `"Four storeships. Let's get them there."`
+                        accept
+                    `"I'm not ready for a long run south."`
+                        defer
+    on accept
+        log "Escorting four storeships south to the naval station at King's Sounding, with the Santa Marta and the Punctual. They're carrying beef, biscuit, powder, and forty barrels of lamp-black. The cook has painted a face on one of the casks and we've all become rather fond of it."
+    on victory
+        conversation
+            `These ones weren't Vane's. They hadn't got the crosses. It was plain black, and home-made, and one of them had it upside down.`
+            `Your men pull the captain of the *Second Helping* out of the water. He's extremely annoyed. "You weren't supposed to be so *many!*" he says. "Nobody bothers the stores road! It's well known. Vane never touches a ship that's going south to the Sounding, he never has. So we thought, well, there'd be nobody else after it."`
+            `"Never?" says Leonor Vidal.`
+            `"Not in years. Everyone in the trade knows that." He wrings out his hat. "It's *professional*."`
+            `"He's scared of the Sounding," says Vidal to you, with satisfaction. "It's got forty guns."`
+            `It hadn't, out there. There'd been nothing out there but beef. But it's hot, and you've won, and Admiral Biscuit has come through without a scratch.`
+    on visit
+        conversation
+            `King's Sounding has a boom right across the mouth of it, and a great many guns. It's a tidy sort of place, the tidiest you've ever seen. The commandant is very polite. You're to stay on the outer mole, if you don't mind. Nobody goes up the hill. It's the powder.`
+            `They unload the storeships with handcarts. You stand with the cook, and watch the Admiral go away up the road, bumping, with his noble face to the rear. He goes over the top of the hill and down the other side.`
+            `"I thought that the storehouse was down *here*," says the cook.`
+            `There's a signal tower at the end of the mole. A boy's sitting at the top of it with his legs through the rails. You can't have anything to do all day but look at the sea, up there. You wave to him.`
+            `He looks behind him, to see who you mean. Then, very carefully, he waves back.`
+    on complete
+        conversation
+            `You've cast off your stern line when four flags go up on the tower, one after another.`
+            `Vidal's signalman reads them out. "*THANK YOU*," he says. He scratches his head. "*IT IS VERY DULL.* There isn't a flag for *dull*, ma'am. He's used the one for *fog*."`
+            `"An orange that he gets into trouble for that," says Leonor Vidal. But she has them hoist an answer all the same. *GOOD LUCK*, it says. She adds the one for *ice*, to give him something to think about.`
+        log "Got the stores through to King's Sounding: beef, biscuit, powder and forty barrels of lamp-black. The pirates who came after us weren't Vane's. Their captain said that Vane never touches a ship on that road. Nobody could tell me why."
+        log "They wouldn't let us go up the hill. There's a boy on the signal tower who doesn't get much company."

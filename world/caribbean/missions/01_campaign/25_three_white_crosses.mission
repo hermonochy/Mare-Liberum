@@ -1,0 +1,67 @@
+mission "Three White Crosses"
+    category "main"
+    description "Two ships flying Captain Vane's black crosses are stopping every sloop off the Cutlass Shoals and asking for the Gull by name. Stop them, then return to Nell Pike in Tortuga."
+    source "Tortuga"
+    destination "Tortuga"
+    reward 420
+    illustration "black_fleet"
+    objective kills 2
+    support_ship "Nancy" "Brig"
+    support_ship "Honest Penny" "Schooner"
+    battlefield "the Cutlass Shoals" 1860 760
+    enemy "Red Gull" "Schooner" aggressive hunting
+    enemy "Sea Viper" "Brigantine" aggressive
+    to offer
+        has "The Paper, Not the Ink: done"
+    on offer
+        conversation
+            `You are still standing over the chart when the door bangs open. It is Mara Bell, out of breath, and you have not known her long but you would have said she was not a woman who ran.`
+            `"There's a fisherman on my floor with a hole in his boat," she says. "Two ships off the Cutlass Shoals. They're stopping every sloop that comes by, putting men aboard, and going through the bilges. They let him go when they'd read his name-board. They told him who they were looking for, so he could pass it along."`
+            `Nell has already rolled up the chart. "The Gull."`
+            `"The Gull. And they're flying black, with three crosses." Mara looks at you to see whether you understand. "It's Vane. You didn't get them all."`
+            choice
+                `"We sank his squadron! There were *bells*."`
+                    goto vane
+                `"How do pirates know what's in my hull?"`
+                    goto how
+                `"Then I suppose I'd better go and introduce myself."`
+                    goto plan
+            label vane
+                `"You sank *a* squadron," says Nell. She counts on her inky fingers. "Mercy's End. Free port, no garrison, plundered to the floorboards. That was 'six. Since then he's come out of nowhere four, five times a year, always on some harbour that hasn't got a protector. The Company killed him once already, at Blackwater, and that didn't take either. I've stopped putting it on the front page."`
+                goto plan
+            label how
+                `"That," says Nell, "is a very good question, and I'd like to be alive to print the answer."`
+                goto plan
+            label plan
+                `"You can't outrun two of them for ever," says Mara. "And you needn't go alone. The Honest Penny's skipper owes me for a mainsail. And the Nancy's in the roads." She says the last part while looking at something else. "He says he was passing."`
+                choice
+                    `"Tell them I'll lead."`
+                        accept
+                    `"I need to see to my guns first."`
+                        defer
+    on accept
+        log "Two of Captain Vane's ships are off the Cutlass Shoals searching every sloop for the Wayward Gull. Somebody has told pirates about the chart. I'm going out to meet them, with Ward's Nancy and a Tortuga schooner called the Honest Penny."
+    on depart
+        conversation
+            `The Nancy comes up on your beam. For a respectable merchant brig she has a surprising number of gunports.`
+            `You have fought Captain Vane all over this sea, on the Company's behalf, and Ward never came to any of it. There was always his rigging, or his chest, or a cargo of molasses. He has come to this one. You notice that nobody asked him to.`
+            `Ward is at her rail with a glass to his eye, trained on the smudge of sail to the west. When the black flag shakes out you hear him say something, not loudly, and not to you.`
+            `"That isn't how he flew it."`
+            choice
+                `"How who flew it?"`
+                    `He lowers the glass. "Whoever they had before," he says. "In the stories. Mind your weather side, Captain."`
+                    set asked_about_flag true
+                `Say nothing, and see to the guns.`
+    on visit
+        conversation
+            `Nell has the kettle on and a loaded pistol beside it. Ward has come in with you. He takes the chair in the corner, where he can see the door.`
+            `You put down what your boarding party brought off the Sea Viper. A tin dish. A blanket. A book, soaked through, that turns out to be the purser's.`
+            `"Pirates," says Nell, turning a wet page, "with a purser."`
+            `"They ate well," says Mara. "Salt beef, eight pounds a man. Pease. Butter. They were paid on the first of the month." She stops. She tilts the page to the light, and then she turns the tin dish over. Stamped in the metal is a small circle with a line through it, like a globe cut in half.`
+            `Everyone in the room knows it. It is on every warehouse in Havana. It is on the back of your medal. It is the mark of the Meridian Company.`
+    on complete
+        conversation
+            `"They might have stolen it," you say. You can hear how it sounds. You have eaten at that table. You held the lamp for that man all night.`
+            `"The dish, yes," says Mara. "You might steal a dish. You don't steal the salt beef in the right rations, on the right day, and have it signed for."`
+            `Ward has not said a word. He has taken out his watch and is holding it shut in his fist. "You'll want somebody inside," he says at last, and he says it kindly. "A Company man who'd rather be ashamed than comfortable. I think you know one." He gets up. "Don't tell Ibarra I said so. He wouldn't know the name."`
+        log "Stopped the Red Gull and the Sea Viper. They carried a purser's book: pirates, fed Company rations and paid on the first of the month, eating off dishes stamped with the Meridian Company's mark. I have been working for the Company all this time. Ward says that I ought to show it to an honest man, and that I know one: Don Rafael Ibarra, in Havana."

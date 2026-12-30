@@ -1,0 +1,16 @@
+mission "Black Sails on the Road"
+    category "event"
+    event at_sea and speed > 10 and flag('black_fleet_war') == true
+    event_delay 90 200
+    event_cancel_if flag('black_fleet_war') == false
+    event_pause_while_docked true
+    event_repeatable true
+    event_max_triggers 4
+    event_cooldown 420
+    event_faction "Pirate Brotherhood"
+    event_attitude "hostile"
+    event_action spawn_fleet "The Black Fleet" "One of Vane's captains" 1 2 3 0.55 1300 "Schooner" "Brigantine" "Brig" aggressive bounty attitude=hostile faction="Pirate Brotherhood" bounty=70
+    event_announcement "SAIL HO! She is black, with three white crosses at the masthead. Nobody on the trade roads is safe this year." 8
+    event_journal_entry "Captain Vane's ships have been seen on the trade road, and they have seen us."
+    event_on_complete journal "That is one fewer of Vane's raiders. The Company pays a bounty of seventy gold on each."
+    event_on_repelled journal "Vane's raiders sheered off. They will be somebody else's trouble by the evening."

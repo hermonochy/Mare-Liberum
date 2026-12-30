@@ -313,6 +313,7 @@ class Conversation:
         if isinstance(self.current, TextNode):
             self.read_history.append(self.current.text)
             self.scroll_offset = 10 ** 9
+            self.current = None
         while self.index < len(self.nodes):
             node = self.nodes[self.index]
             self.index += 1

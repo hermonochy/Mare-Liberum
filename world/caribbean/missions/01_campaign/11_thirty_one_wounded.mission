@@ -1,0 +1,52 @@
+mission "Thirty-One Wounded"
+    category "main"
+    description "Take the wounded from Wreckers' Moon to the Company's hospital in Havana."
+    source "Wreckers' Moon"
+    destination "Havana"
+    reward 120
+    passengers 31
+    illustration "havana"
+    to offer
+        has "Red Sky over Wreckers' Moon: done"
+    on offer
+        conversation
+            `"There's a hospital at Havana," says Leonor Vidal. She has been up all night, and has burned both her sleeves. "It's ours. It's the Company's. It takes anybody, it doesn't ask." She looks at the people laid out in a row in the shade of the tower. "I can carry half of them. Gull—"`
+            choice
+                `"Thirty-one. We'll put them in my cabin."`
+                    accept
+                `"Give me a little time to make room."`
+                    defer
+    on accept
+        log "Taking thirty-one wounded from Wreckers' Moon to the hospital in Havana. The cook has given up his galley, and the bosun has given up his hammock, and nobody asked either of them to."
+    on depart
+        conversation
+            `It's a quiet passage. It's the quietest that you've ever made with so many people aboard.`
+            `Your crew go about on the sides of their feet. The cook makes thirty-one different breakfasts. In the middle watch you find the bosun on the hatch, with somebody's grandmother's head on his knee, telling her about the time he was a palm tree.`
+    on visit
+        conversation
+            `The hospital in Havana is long and white, and smells of vinegar. Nobody asks you who's going to pay. The doors are already open, and there are people running down the steps with blankets.`
+            `There aren't enough of them. A thin man with grey hair and his sleeves rolled up puts a lamp into your hand. "Would you hold that? A little higher. Thank you," he says, and goes down on one knee beside the first stretcher. It clearly hurts him to do it. He has a bad leg.`
+            `So you hold the lamp. You hold it all night. He isn't a doctor, but he does what the doctors tell him to, quickly, and he carries a lot of water. Somewhere about two in the morning you notice that he knows all of their names.`
+            `"They burned the boats?" he asks you once, wringing out a cloth. "How many of them?"`
+            `"All of them. Forty."`
+            `He shuts his eyes. He stays like that for about as long as it takes to count to forty. "They'll need boats," he says, and goes to fill the bucket.`
+            `When it gets light, there's a clerk at the end of the ward with an armful of papers. "Director," he whispers. "Sir. It's the *quarterly*—"`
+            `"Not now, Mr Lamb," says the man with the bucket.`
+    on complete
+        conversation
+            `"Lucian Ashcombe," he says, when he has washed his hands. "I'm the Resident Director. I run the place, for my sins. I ought to have said so before I started ordering you about." He sits down on the steps, and stretches out his leg, and winces. "I expect that you've heard dreadful things about us. Some of them are true. I'm not going to ask you to like the Company. I'm going to ask if you'll help me to stop this."`
+            `It's a letter of commission. Don Rafael has written it out, and Captain Vidal is reading it over your shoulder, moving her lips. *To take, sink or burn any vessel sailing under the colours of Silas Vane.* There's a wage in it, by the month, whether you find any or not.`
+            choice
+                `"Where do I sign?"`
+                    `"Just there," says Don Rafael. He has brought a pen, and a spare.`
+                    set_salary "Company commission" 250
+                `"What's the catch?"`
+                    `"You have to put up with me," says Leonor Vidal.`
+                    `"I am sorry to say that it's in the third clause," says Don Rafael.`
+                    set_salary "Company commission" 250
+            `You sign it. The sun's coming up on all that white stone. In the long room behind you, thirty-one people are breathing, and you think that this is as good a reason to put your name to something as you're ever going to get.`
+        modify_entity port "Havana" news "They are collecting blankets on the mole for Wreckers' Moon. The Director has sent his own. Six merchant captains are refusing to sail without an escort, and one is refusing to sail with one."
+        adjust_relation "Meridian Company" 8
+        log "The Company's hospital took in all thirty-one, and nobody asked for a penny. I held the lamp for a man who carried water all night, and he turned out to be Lucian Ashcombe, the Resident Director, who runs the Company in these islands."
+        log "I have a commission from the Company, and a wage of 250 gold a month, to hunt down Captain Vane."
+        log "People" "Lucian Ashcombe" "Resident Director of the Meridian Company. Tired, courteous, and lame in one leg. Carried water all night in his own hospital, and knew everybody's name by the morning."

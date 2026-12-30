@@ -1,0 +1,53 @@
+mission "The Last Bird on the List"
+    category "main"
+    description "Take Lieutenant Arana's things home to his mother at Isla Verde, south-west of Port Royal, where the lemons come from."
+    source "Havana"
+    destination "Isla Verde"
+    reward 0
+    passengers 1
+    illustration "the_house_above_the_sea"
+    to offer
+        has "The Windward Passage: done"
+    on offer
+        conversation
+            `There's a parcel on Don Rafael's desk. It has been tied up very exactly. There's a coat in it, and a pair of boots, and the pay that was owing, and a notebook.`
+            `"His mother lives at Isla Verde," says Don Rafael. "The Director has written to her. Four pages, and in his own hand. But I think that somebody ought to..." He straightens the string. "Captain Vidal says that she can't. I am not the person. I don't believe that I would be let in."`
+            choice
+                `"I'll take them to her."`
+                    `"Thank you," says Don Rafael. He doesn't let go of the parcel at once.`
+                    accept
+                `"I can't. Not yet."`
+                    defer
+    on accept
+        log "Taking Tomás Arana's boots, his coat and his notebook home to his mother at Isla Verde. Ward has asked if he can come. He said that he had some experience of it."
+    on depart
+        conversation
+            `Ward is on the quay with his hat in his hand. "I heard," he says. "Would you have room for an old man?"`
+            `On the second evening he asks if he could look at the notebook. He reads it from the beginning, holding it well away from him, by the lamp. Now and then he smiles. "*Pelican*," he reads out. "*Brown above, brown beneath. Large. Dignified until it moves.*"`
+            `The last page is in pencil. It's all downhill, and there's a brown stain across the corner. *Windward Passage, four in the afternoon*, it says. *Black above. Blue beneath. Very large. Never seen one before.*`
+            `"What's that, then?" says the bosun. "That's no petrel. There isn't a bird like that."`
+            `"There might be," says the cook. "He'd have known."`
+            `Nobody can place it. Ward looks at it for a long time, and shuts the book. "How old was he?" he says.`
+            `"Twenty-two."`
+            `"The one I knew was twenty-eight," says Ward.`
+            `You wait, but he only winds his watch. "A lieutenant," he says, a good while afterwards. "It was before your time. He had very nice manners."`
+    on visit
+        conversation
+            `It's a white house, up a hill, with lemon trees. You had been practising what to say. She's standing at the gate. She's small and very straight, and she looks at what you're carrying.`
+            `"Those are his boots," says Doña Rosario Arana. "Come in out of the sun."`
+            `There are birds on all the walls. They start low down by the door, in red chalk, with too many legs. They get better as they go up the stairs.`
+            `You sit at her table. Nobody seems to know how to begin. Then she says, "Was he seasick?"`
+            `"Every day," you tell her.`
+            `She starts to laugh. She puts her apron up to her face, and you can't tell any more which one it is. "He was sick in the *font*," says Doña Rosario. "He wrote to me that he'd grown out of it!"`
+            `So you tell her the rest. You tell her about the storm petrels, and the wolf, and the night that he climbed the tower at San Aurelio with a prayer for every ledge. She makes you do the noise that the ghost made. She wants to know what he said when it bit him.`
+            `There's a tapping somewhere. After a while you go out to look. Ward's on the roof in his shirtsleeves with a mouthful of nails. "She's a slate gone," he says, round them. "It'll have been dripping in on her stairs. On his *pictures*."`
+    on complete
+        conversation
+            `She reads his notebook from end to end that night, out loud. When she gets to the last page she stops. She fetches down all his books, and goes through every one, with her finger, page by page, until the candle has burned out. It isn't in any of them.`
+            `"Then he found it," she says. "It's a new one. It's *his*." She closes the notebook, and keeps both her hands on top of it. "If you ever see it, Captain, will you come and tell me? *Black above, blue beneath.* I should like to know what it was."`
+            `You promise that you will.`
+            `Ward's waiting for you by the gate, in the morning. He has his hat off again. "You'll want his name put right on the stone, señora," he says to her. "The whole of it, and spelled properly. People get it wrong, and then it's years."`
+        log "Took Tomás Arana's things home to his mother, Doña Rosario, at Isla Verde. There are birds drawn on every wall of the house. We made her laugh. Ward mended her roof."
+        log "The last entry on his list was written just before he died. Black above, blue beneath, very large, never seen one before. It isn't in any of the books. I've promised to tell her if I ever see one."
+        log "People" "Tomás Arana" "The last thing he wrote down: black above, blue beneath, very large. Nobody knows what bird it was."
+        log "People" "Elias Ward" "Came with me to see Tomás's mother, and mended her roof. He once knew a lieutenant who died at twenty-eight, and had very nice manners."

@@ -1,0 +1,66 @@
+mission "The Black Fleet at Supper"
+    category "main"
+    description "You have joined the Black Fleet. Captain Lisle has given you your first errand: take the purser and his pay chest from Black Flag Anchorage to Rookery Cove."
+    source "Black Flag Anchorage"
+    destination "Rookery Cove"
+    reward 220
+    passengers 3
+    illustration "supper_table"
+    to offer
+        has "An Audience with Captain Vane: done"
+    on offer
+        conversation
+            `You had meant to be gone by morning. Captain Lisle has other ideas.`
+            `He has come aboard without being piped. He walks right round your deck in those very good boots, and he doesn't touch anything. "She's small," he says. "She's shabby. Nobody would look at her twice. That's useful." He takes out a watch, and checks it against something in his head. "The men at Rookery Cove are to be paid. You'll carry the purser there, and the chest. Two of my people will go with you, to see how you do."`
+            `He stops in front of you. "What did you say to him?" he asks. "In there. You were in there for nearly four minutes."`
+            choice
+                `"He did all the talking."`
+                    `"Yes," says Lisle, after a moment. "He does."`
+                    accept
+                `"I don't remember. I was too frightened."`
+                    `It's the right answer. You see something behind his eyes put down its pen.`
+                    accept
+                `"I need to get some stores aboard first."`
+                    defer
+    on accept
+        log "Captain Lisle wants me to take the Black Fleet's purser to Rookery Cove with the pay. I can't very well say no. I'm a pirate now. Two of Lisle's people are coming with me, to keep an eye on us."
+    on depart
+        conversation
+            `The purser of the Black Fleet is a thin man called Dobbin, with sleeve garters. He'd like you to sign for the biscuit. "I'm supposed to be in insurance," he tells you, at supper. "It's what my aunt thinks."`
+            `Next to him, taking up most of the bench, is Enoch Pardoe. He has a scar from his hair to his chin, and hands like shovels, and he's cutting up the purser's meat for him, because Mr Dobbin gets sick if he looks down. There's an anchor on his forearm. One of the flukes is crooked.`
+            `"My dad drew it like that," says Pardoe, when he sees you looking. "He put it at the bottom of all his letters. He never could do that side." He goes on cutting. "He was at Blackwater. I was at my gran's, with the measles. So when they said that Captain Vane had come back, well. I'd have *swum*."`
+            `"What's he like?" you ask.`
+            `"He gave me his handkerchief, once," says Pardoe. He's gone rather shy. "He said, *COURAGE.*"`
+            `Then the door opens, and somebody comes in backwards with the soup. He's as thin as a rope's end. He turns round and sees you, and the pot goes all over the floor.`
+            `"Do you two know each other?" says Mr Dobbin, with his feet up on the bench.`
+            branch spared
+                expression flag('spared_wick')
+            `Wick doesn't answer. You can hear the soup running away under the table. You remember him looking back at you, on the way to the cells. "I thought that I did," he says at last. "I thought it was somebody who'd have let them hang me." He picks up the pot. "No. I never saw this one before in my life."`
+            goto cleared
+            label spared
+                `"Never seen 'em before in my *life*," says Wick, much too loudly. "Soup slipped."`
+            label cleared
+                `He finds you by the wheel later on. "I couldn't cut a scarph," he says, before you've asked him. "Hobb *cried*. And they pay you here. It's every Friday." He looks behind him. "You're not really one of us, are you?"`
+                `"Does anybody ever ask who it is that pays you, Wick?"`
+                `"There was some of them did. It was that lot in the *Old Promise*. They'd got to asking Mr Dobbin why there was a mark on all the biscuit." He scratches his neck. "But then they got picked to go up to the Windward Passage. In the front. It was an honour. They got new powder for it and *everything*."`
+                `You think of your bosun, tipping up a keg. There was an inch of powder on the top. It was sand, all the way down.`
+                `"They were good lads," says Enoch Pardoe. He's come up on deck behind you, as quiet as a cat. "I'd two mates in the *Old Promise*. It was that Company pet that did for them. The one with the medal." He's leaning on the rail with his big hands hanging over. "I'd like to meet that captain," says Pardoe. "I'd only want five minutes."`
+                `Then he offers you half of his orange.`
+    on visit
+        conversation
+            `Rookery Cove has a pay parade. There are two hundred pirates in it, in a line, with their hats off. Mr Dobbin has got a folding table.`
+            `"Next," says Mr Dobbin. "Is that an *X* or a *Y?*"`
+            `"It's a cutlass," says the pirate.`
+            `"It has to be inside the *box*."`
+            `There's a one-eyed man who'd like to know about his pension. It's form six. There's a woman with knives in her hair who has been underpaid by fourpence since Michaelmas, and she's right, and Mr Dobbin finds it, and they're both so pleased that they shake hands. You'd come here to look at monsters. There are some. There's one who laughs when he talks about Mercy's End, and you notice that people don't sit near him. But most of them only look tired. They show each other pictures of their children. They say that Captain Vane will see them right.`
+    on complete
+        conversation
+            `"I do two sets of books," says Mr Dobbin that evening. He's had some rum. He has had to sign for it. "There's one for here. And there's one for..." He waves a hand to the west. "They'd *kill* me, you know. If they knew. I lie there at night and I listen to them being nice to me."`
+            `There's a boat coming in from the big ship. You can see the boots from here.`
+            `"You did that adequately," says Captain Lisle. He's got a paper with him. "Last month a frigate came out of Saint's Refuge, and cost me three ships. I don't like harbours that things come out of." He gives it to you. "It's to be Thursday."`
+        log "I've had supper with the Black Fleet. Enoch Pardoe thinks that he's avenging his father. Wick is only there because they pay him. The purser's an insurance man, more or less, and is afraid for his life. They're nearly all people whom somebody has lied to."
+        log "The men we sank in the Windward Passage had started asking who paid them. So Lisle put them in the front, and gave them sand instead of powder, and told the Company where to find them. I thought it was a victory. I was his hangman."
+        log "People" "Enoch Pardoe" "Pirate. Big, scarred and gentle. Has his father's anchor on his arm, with one crooked fluke; his father was at Blackwater. Would like five minutes with the Company captain who won the battle of the Windward Passage. He doesn't know that he's met me."
+        log "People" "Wick" "In the Black Fleet, because he couldn't cut a scarph. Knew me at once, and swore blind that he didn't."
+        log "People" "Mr Dobbin" "The Black Fleet's purser. Makes pirates sign for their rum. His aunt thinks that he's in insurance."
+        log "People" "Captain Lisle" "Got rid of his own men for asking questions. Told me that I did something adequately."

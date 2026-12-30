@@ -1,0 +1,61 @@
+mission "The Long Patience"
+    category "main"
+    description "The brig Long Patience is said to be carrying powder to Captain Vane. Find her with the Santa Marta, stop her, and hand over her crew at Santa Isabela."
+    source "San Aurelio"
+    destination "Santa Isabela"
+    reward 480
+    objective kills 1
+    enemy "Long Patience" "Brig" fighting yielding
+    support_ship "Santa Marta" "Corvette"
+    battlefield "the water north-east of Santa Isabela" 22500 5100
+    to offer
+        has "The Ghosts of San Aurelio: done"
+    on offer
+        conversation
+            `A cutter comes in from Havana with orders, while Vidal's still telling the story of the ghost to people who were there.`
+            `She reads them, and she's all business. "*The brig LONG PATIENCE. Carrying powder for Vane, bound south from Port de Lune. To be stopped.*" She taps it. "Signed and sealed. That's more like it. An orange that she runs as soon as she sees us."`
+            goto questions
+            label questions
+                choice
+                    `"How do they know what she's carrying?"`
+                        `"Havana always knows," says Vidal. "They've got clerks for it."`
+                        goto questions
+                    `"She won't run far."`
+                        accept
+                    `"Let me take on some shot first."`
+                        defer
+    on accept
+        log "Orders from Havana. A brig called the Long Patience is carrying powder to Captain Vane. We're to stop her on the way south to Santa Isabela."
+    on depart
+        conversation
+            `"They always run," says Vidal across the water, as you clear the point. "You'll see. She'll have black paint under her white paint, and she'll run like a hare."`
+            `Arana has his glass up, and is watching some gulls.`
+    on victory
+        conversation
+            `She never did run. She didn't fly any black flag, either. All through it there was the same string of signals at her yardarm. Your bosun had to look it up. *WHAT DO YOU WANT*, it said.`
+            `Now there's soap. It's coming up out of her in cases, and the cases have broken, and the whole sea has started to lather. It's up to the gunports. A bubble the size of a man's head comes drifting along your deck, very slowly, and nobody likes to pop it.`
+            `"Soap," says Leonor Vidal. She has gone through what you've fished out. "Slates. Seed corn. Forty copies of *A First Reader*." She turns over a slate, as if the powder might be on the back. "They'll have landed it already. They'll have met somebody in the night."`
+            `"Seed corn?" says Tomás Arana.`
+            `Nobody answers him. He writes it down.`
+    on visit
+        conversation
+            `There's an old hulk moored in the harbour at Santa Isabela, with bars on her ports. Nineteen men go down into it. They go quietly. They keep looking back at the person at the end of the line.`
+            `She's a short, wide woman in an apron and spectacles. She was the captain. She talks so slowly that everybody finishes her sentences for her, and they all get them wrong.`
+            `"You'll be," she says to you, "the one."`
+            `"The one who caught you?" says the commandant.`
+            `"The one," says the captain of the *Long Patience*, "who I asked." She looks at you through the spectacles for a good long time. One of the glasses is cracked. "I asked you what you wanted. You never. Said."`
+            choice
+                `"You were carrying powder to Vane."`
+                    `"Was I?" she says. She thinks it over with care. "I'd have thought. That I'd have noticed."`
+                `"I had orders."`
+                    `"Yes," she says. "I expect that you did."`
+            `"I'm Zillah Crabbe. I'd like you to. Remember it," she says. "I'll remember you. I've a very good memory. It's about. All I've got, now." Then she goes down the ladder after her crew.`
+    on complete
+        conversation
+            `The commandant counts out your money. He's delighted. He says that it's a great blow against piracy.`
+            `You eat with Vidal and Arana that night, in a good inn, with a view of the hulk. Nobody bets on anything.`
+            `"It was *signed*," says Leonor Vidal at last, to her soup.`
+            `"Yes," you say. And that's quite true. It was signed.`
+        log "Stopped the Long Patience, which was carrying powder to Captain Vane. We didn't find any powder. We found soap, slates, seed corn and forty school books. Her crew are in the prison hulk at Santa Isabela."
+        log "She never ran, and she never hoisted a black flag. She only kept on signalling: What do you want?"
+        log "People" "Zillah Crabbe" "Captain of the Long Patience. Talks very slowly, and says that she has a very good memory. I have a feeling that I'm in it."
