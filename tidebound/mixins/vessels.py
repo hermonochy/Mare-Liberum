@@ -586,8 +586,8 @@ class VesselsMixin:
 
     def pirate_attraction(self):
         wealth = self.estimated_player_wealth()
-        wealth_pressure = max(0.0, wealth - 175.0) / 312.5
-        deterrence = self.player_combat_rating() * 0.55
+        wealth_pressure = max(0.0, wealth - 10000.0) / 2500.0
+        deterrence = self.player_combat_rating()
         return max(0.0, wealth_pressure - deterrence)
 
     def pirate_reinforcement_interval(self):
