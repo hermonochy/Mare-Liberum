@@ -5,12 +5,12 @@
   "name": "Gilded Rails",
   "category": "visual_upgrade",
   "group": "Visual Upgrade",
-  "space": 1.5,
+  "space": 0.5,
   "costs": 0,
-  "price": 1850,
+  "price": 650,
   "detail": "Decorative gilded rails and deck fittings.",
   "properties": {
-    "price": 1850,
+    "price": 650,
     "style": "gilded",
     "detail": "Decorative gilded rails and deck fittings."
   },

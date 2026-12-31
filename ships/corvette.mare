@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Corvette",
   "stats": {
-    "cost": 7800,
+    "cost": 78000,
     "costs": 0,
     "hull": 340,
     "speed": 190.0,

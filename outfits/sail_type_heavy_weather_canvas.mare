@@ -7,10 +7,10 @@
   "group": "Sail Type",
   "space": 0.0,
   "costs": 0,
-  "price": 1450,
+  "price": 800,
   "detail": "Heavy canvas is dependable in rough weather, though it adds weight aloft.",
   "properties": {
-    "price": 1450,
+    "price": 800,
     "speed": 0.965,
     "force": 0.97,
     "turn": 0.99,

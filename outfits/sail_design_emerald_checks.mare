@@ -7,10 +7,10 @@
   "group": "Sail Design",
   "space": 0.0,
   "costs": 0,
-  "price": 1050,
+  "price": 250,
   "detail": "Emerald Checks gives your vessel a distinctive canvas pattern.",
   "properties": {
-    "price": 1050,
+    "price": 250,
     "primary": [
       224,
       218,

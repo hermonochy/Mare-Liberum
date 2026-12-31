@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Barque",
   "stats": {
-    "cost": 6300,
+    "cost": 63000,
     "costs": 0,
     "hull": 310,
     "speed": 171.0,

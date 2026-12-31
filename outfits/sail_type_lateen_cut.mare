@@ -7,10 +7,10 @@
   "group": "Sail Type",
   "space": 0.0,
   "costs": 0,
-  "price": 2050,
+  "price": 1125,
   "detail": "A more responsive cut favours manoeuvrability and ships that work close to the wind.",
   "properties": {
-    "price": 2050,
+    "price": 1125,
     "speed": 1.035,
     "force": 1.04,
     "turn": 1.1,

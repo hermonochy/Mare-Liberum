@@ -7,10 +7,10 @@
   "group": "Sail Type",
   "space": 0,
   "costs": 0,
-  "price": 85,
+  "price": 50,
   "detail": "Cheap stitched remnants of several sails. Serviceable, if rather slow.",
   "properties": {
-    "price": 85,
+    "price": 50,
     "speed": 0.91,
     "force": 0.9,
     "turn": 0.97,

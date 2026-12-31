@@ -7,10 +7,10 @@
   "group": "Sail Design",
   "space": 0,
   "costs": 0,
-  "price": 850,
+  "price": 200,
   "detail": "Dark canvas broken by crimson panels, popular among independent raiders.",
   "properties": {
-    "price": 850,
+    "price": 200,
     "primary": [
       45,
       42,

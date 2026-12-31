@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Treasure Carrier",
   "stats": {
-    "cost": 22000,
+    "cost": 220000,
     "costs": 0,
     "hull": 820,
     "speed": 128,

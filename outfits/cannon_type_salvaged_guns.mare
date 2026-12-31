@@ -7,10 +7,10 @@
   "group": "Cannon Type",
   "space": 1.0,
   "costs": 0,
-  "price": 180,
+  "price": 125,
   "detail": "An assortment of inexpensive guns with short reach and slow reload.",
   "properties": {
-    "price": 180,
+    "price": 125,
     "damage": 1,
     "speed": 420,
     "life": 1.05,

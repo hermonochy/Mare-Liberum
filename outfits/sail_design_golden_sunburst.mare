@@ -7,10 +7,10 @@
   "group": "Sail Design",
   "space": 0,
   "costs": 0,
-  "price": 1250,
+  "price": 300,
   "detail": "Golden Sunburst gives your vessel a distinctive canvas pattern.",
   "properties": {
-    "price": 1250,
+    "price": 300,
     "primary": [
       235,
       224,

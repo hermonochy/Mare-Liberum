@@ -7,10 +7,10 @@
   "group": "Cannon Type",
   "space": 0.5,
   "costs": 0,
-  "price": 2350,
+  "price": 1650,
   "detail": "Long-barrelled guns carry farther and strike at range, but reload more slowly.",
   "properties": {
-    "price": 2350,
+    "price": 1650,
     "damage": 1,
     "speed": 610.0,
     "life": 1.82,

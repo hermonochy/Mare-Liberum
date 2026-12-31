@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Longboat",
   "stats": {
-    "cost": 160,
+    "cost": 1600,
     "costs": 0,
     "hull": 34,
     "speed": 118.0,

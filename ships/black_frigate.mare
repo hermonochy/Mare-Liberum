@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Black Frigate",
   "stats": {
-    "cost": 14500,
+    "cost": 145000,
     "costs": 0,
     "hull": 370,
     "speed": 210,

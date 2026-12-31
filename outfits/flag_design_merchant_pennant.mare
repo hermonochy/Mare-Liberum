@@ -7,10 +7,10 @@
   "group": "Flag Design",
   "space": 0.0,
   "costs": 0,
-  "price": 700,
+  "price": 75,
   "detail": "Merchant Pennant gives your vessel a distinctive ensign.",
   "properties": {
-    "price": 700,
+    "price": 75,
     "field": [
       180,
       143,

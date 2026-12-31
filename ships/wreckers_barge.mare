@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Wreckers Barge",
   "stats": {
-    "cost": 1150,
+    "cost": 13000,
     "costs": 0,
     "hull": 130,
     "speed": 105,

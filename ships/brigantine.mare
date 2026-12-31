@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Brigantine",
   "stats": {
-    "cost": 3300,
+    "cost": 33000,
     "costs": 0,
     "hull": 188,
     "speed": 194.0,

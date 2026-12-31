@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Raft",
   "stats": {
-    "cost": 45,
+    "cost": 450,
     "costs": 0,
     "hull": 18,
     "speed": 66.0,

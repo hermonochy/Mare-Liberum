@@ -7,10 +7,10 @@
   "group": "Sail Type",
   "space": 0.0,
   "costs": 0,
-  "price": 3250,
+  "price": 1800,
   "detail": "Light, responsive canvas that can be handled quickly in confined waters.",
   "properties": {
-    "price": 3250,
+    "price": 1800,
     "speed": 1.045,
     "force": 1.02,
     "turn": 1.14,

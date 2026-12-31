@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Reef Skimmer",
   "stats": {
-    "cost": 2800,
+    "cost": 28000,
     "costs": 0,
     "hull": 80,
     "speed": 285,

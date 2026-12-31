@@ -7,10 +7,10 @@
   "group": "Flag Design",
   "space": 0.0,
   "costs": 0,
-  "price": 1050,
+  "price": 125,
   "detail": "Ivory Pennant gives your vessel a distinctive ensign.",
   "properties": {
-    "price": 1050,
+    "price": 125,
     "field": [
       221,
       211,

@@ -9,7 +9,7 @@ mission "The Bell Without a Tongue"
         has "Not There at Sunset: done"
     on offer
         conversation
-            `You climb the tower. The great bronze bell still hangs there, green with age, with HOLLOW HARBOUR 1671 cast around its lip. It must be worth more than your ship. Reaching inside, you find only the empty iron hook from which the clapper once hung.`
+            `Before leaving Hollow Harbour, you decide to examine the church bell that the bosun struck with his boathook during the night. You climb the tower. The great bronze bell still hangs there, green with age, with HOLLOW HARBOUR 1671 cast around its lip. Even as scrap bronze, it would fetch a handsome sum. Reaching inside, you find only the empty iron hook from which the clapper once hung.`
             `The hook has been oiled.`
             choice
                 `"Thieves would have taken the bell."`

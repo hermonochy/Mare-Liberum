@@ -7,10 +7,10 @@
   "group": "Sail Design",
   "space": 0.0,
   "costs": 0,
-  "price": 1850,
+  "price": 450,
   "detail": "Black Jolly Roger Canvas gives your vessel a distinctive canvas pattern.",
   "properties": {
-    "price": 1850,
+    "price": 450,
     "primary": [
       39,
       37,

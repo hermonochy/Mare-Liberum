@@ -7,10 +7,10 @@
   "group": "Sail Design",
   "space": 0.0,
   "costs": 0,
-  "price": 700,
+  "price": 175,
   "detail": "Red Racing Stripes gives your vessel a distinctive canvas pattern.",
   "properties": {
-    "price": 700,
+    "price": 175,
     "primary": [
       230,
       216,

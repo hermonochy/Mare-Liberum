@@ -7,10 +7,10 @@
   "group": "Sail Design",
   "space": 0.0,
   "costs": 0,
-  "price": 850,
+  "price": 200,
   "detail": "Royal Blue Stripes gives your vessel a distinctive canvas pattern.",
   "properties": {
-    "price": 850,
+    "price": 200,
     "primary": [
       224,
       224,

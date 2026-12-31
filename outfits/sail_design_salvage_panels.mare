@@ -7,10 +7,10 @@
   "group": "Sail Design",
   "space": 0,
   "costs": 0,
-  "price": 110,
+  "price": 25,
   "detail": "A patchwork of faded canvas and darker replacement panels.",
   "properties": {
-    "price": 110,
+    "price": 25,
     "primary": [
       181,
       161,

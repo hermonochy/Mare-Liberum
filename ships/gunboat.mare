@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Gunboat",
   "stats": {
-    "cost": 630,
+    "cost": 18000,
     "costs": 0,
     "hull": 120,
     "speed": 200.0,

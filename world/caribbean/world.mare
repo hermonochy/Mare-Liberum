@@ -3407,7 +3407,7 @@
       "Wreckers' Moon": {
         "faction": "Independent",
         "prosperity": 42.7,
-        "cannon_count": 9,
+        "cannon_count": 0,
         "services": {
           "trade": true,
           "job_board": true,

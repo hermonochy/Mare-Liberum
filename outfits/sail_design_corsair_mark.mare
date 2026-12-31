@@ -7,10 +7,10 @@
   "group": "Sail Design",
   "space": 0.0,
   "costs": 0,
-  "price": 1450,
+  "price": 350,
   "detail": "Corsair Mark gives your vessel a distinctive canvas pattern.",
   "properties": {
-    "price": 1450,
+    "price": 350,
     "primary": [
       219,
       213,

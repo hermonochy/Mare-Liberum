@@ -5,12 +5,12 @@
   "name": "Lanterns and Brass",
   "category": "visual_upgrade",
   "group": "Visual Upgrade",
-  "space": 0.5,
+  "space": 0.15,
   "costs": 0,
-  "price": 1100,
+  "price": 250,
   "detail": "Brass lanterns and polished fittings along the deck.",
   "properties": {
-    "price": 1100,
+    "price": 250,
     "style": "lanterns",
     "detail": "Brass lanterns and polished fittings along the deck."
   },

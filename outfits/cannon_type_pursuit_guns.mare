@@ -7,10 +7,10 @@
   "group": "Cannon Type",
   "space": 1.2,
   "costs": 0,
-  "price": 3100,
+  "price": 2175,
   "detail": "Light long-barrelled pieces trade impact for rapid ranged fire.",
   "properties": {
-    "price": 3100,
+    "price": 2175,
     "damage": 1,
     "speed": 570,
     "life": 1.65,

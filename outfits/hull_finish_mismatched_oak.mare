@@ -7,10 +7,10 @@
   "group": "Hull Finish",
   "space": 0.0,
   "costs": 0,
-  "price": 90,
+  "price": 25,
   "detail": "Unpainted salvaged planks and dark tar give the hull a weathered appearance.",
   "properties": {
-    "price": 90,
+    "price": 25,
     "hull": [
       103,
       76,

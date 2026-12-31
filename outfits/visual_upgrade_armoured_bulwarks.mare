@@ -5,12 +5,12 @@
   "name": "Armoured Bulwarks",
   "category": "visual_upgrade",
   "group": "Visual Upgrade",
-  "space": 10.0,
+  "space": 5,
   "costs": 0,
-  "price": 2150,
+  "price": 1800,
   "detail": "Raised reinforced bulwarks, adding a little durability but some weight.",
   "properties": {
-    "price": 2150,
+    "price": 1800,
     "style": "bulwarks",
     "detail": "Raised reinforced bulwarks, adding a little durability but some weight."
   },

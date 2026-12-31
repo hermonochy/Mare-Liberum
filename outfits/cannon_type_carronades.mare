@@ -7,10 +7,10 @@
   "group": "Cannon Type",
   "space": 1.0,
   "costs": 0,
-  "price": 2550,
+  "price": 1775,
   "detail": "Short-barrelled carronades devastate targets at close range and reload quickly.",
   "properties": {
-    "price": 2550,
+    "price": 1775,
     "damage": 2,
     "speed": 390.0,
     "life": 0.95,

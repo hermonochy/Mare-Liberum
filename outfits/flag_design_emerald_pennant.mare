@@ -7,10 +7,10 @@
   "group": "Flag Design",
   "space": 0.0,
   "costs": 0,
-  "price": 750,
+  "price": 100,
   "detail": "Emerald Pennant gives your vessel a distinctive ensign.",
   "properties": {
-    "price": 750,
+    "price": 100,
     "field": [
       44,
       101,

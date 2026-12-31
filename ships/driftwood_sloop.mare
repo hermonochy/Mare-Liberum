@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Driftwood Sloop",
   "stats": {
-    "cost": 260,
+    "cost": 3200,
     "costs": 0,
     "hull": 65,
     "speed": 168,

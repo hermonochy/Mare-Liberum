@@ -7,10 +7,10 @@
   "group": "Cannon Type",
   "space": 1.0,
   "costs": 0,
-  "price": 2850,
+  "price": 2000,
   "detail": "Heavy guns inflict greater damage at the cost of slower firing and shorter reach.",
   "properties": {
-    "price": 2850,
+    "price": 2000,
     "damage": 2,
     "speed": 440.0,
     "life": 1.42,

@@ -5,12 +5,12 @@
   "name": "Carved Figurehead",
   "category": "visual_upgrade",
   "group": "Visual Upgrade",
-  "space": 1.0,
+  "space": 0.3,
   "costs": 0,
-  "price": 1250,
+  "price": 300,
   "detail": "A carved bow figurehead with gilded highlights.",
   "properties": {
-    "price": 1250,
+    "price": 300,
     "style": "figurehead",
     "detail": "A carved bow figurehead with gilded highlights."
   },

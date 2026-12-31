@@ -7,10 +7,10 @@
   "group": "Hull Finish",
   "space": 0.0,
   "costs": 0,
-  "price": 850,
+  "price": 250,
   "detail": "Royal Blue gives your vessel a distinctive hull finish.",
   "properties": {
-    "price": 850,
+    "price": 250,
     "hull": [
       39,
       67,
