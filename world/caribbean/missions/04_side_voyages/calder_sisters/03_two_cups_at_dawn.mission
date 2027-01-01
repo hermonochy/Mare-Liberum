@@ -2,6 +2,8 @@ mission "Two Cups at Dawn"
     category "side"
     name "Two Cups at Dawn"
     description "Give Agnes Calder a passage from Last Light to Port Royal so she can visit her sister Ruth."
+    passengers 1
+    deadline auto
     source "Last Light"
     destination "Port Royal"
     passengers 1

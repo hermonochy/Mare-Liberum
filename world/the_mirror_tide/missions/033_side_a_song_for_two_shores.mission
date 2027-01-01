@@ -4,7 +4,8 @@ mission "A Song for Two Shores"
     description "Help Kesh at Sunken Choir."
     source "Last Meridian"
     destination "Sunken Choir"
-    reward 225
+    reward auto
+    deadline auto
     speaker offer "Kesh"
     offer_expression "flag('mirror_revised_08') and not flag('mirror_revised_side_03')"
     on offer

@@ -4,7 +4,9 @@ mission "An Audience with Captain Vane"
     source "Port Royal"
     destination "Black Flag Anchorage"
     lead "Toby Briggs is asleep in your cabin with his copybook under his head. It is time to take him home to Port Royal."
-    reward 480
+    reward auto
+    risk 0.6
+    deadline auto
     illustration "vane"
     to offer
         has "The Harbourmaster's Son: done"
@@ -60,7 +62,7 @@ mission "An Audience with Captain Vane"
                 goto truth
             label truth
                 `Keeping an eye on the door, he pours out his story in a hurried whisper. "They said it was to frighten smugglers. A bit of theatre! A beard and a trumpet, a few speeches, one patron. And I was good, I was really very good. They kept me in this cabin with the shutters down. I could hear the guns, but Lisle always told me it was only powder, for effect. For *effect*! And then at Saint Brigid somebody had left a shutter open, and I looked out."`
-                `He puts his hand over his mouth. "It was *Paloma*," he says. "She was on the quay. I'd shown her how it was done, so that she'd never have to be... And she looked straight at me, and she *screamed*, Captain. And it was me."`
+                `He puts his hand over his mouth. "It was *Paloma*," he says. "She was on the quay. I'd shown her how it was done, so that she'd never have to be... And she looked straight at me, and she *screamed*, <player_name>. And it was me."`
                 `A paper feather is pinned inside his coat, hidden from view.`
                 choice
                     `"Come with me. Now. Out of the window."`

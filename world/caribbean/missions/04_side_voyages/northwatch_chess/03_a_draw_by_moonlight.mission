@@ -3,7 +3,8 @@ mission "A Draw by Moonlight"
     description "Edwin wants to know who he has been playing. The light comes from the direction of Rookery Cove."
     source "Northwatch"
     destination "Rookery Cove"
-    reward 420
+    reward auto
+    deadline auto
     to offer
         has "Knight to the Third: done"
         expression since_mission("Knight to the Third") >= 600

@@ -3,7 +3,8 @@ mission "About Three Weeks Without Pay"
     description "A pirate sloop called the Thin Luck has been robbing fishing boats between Havana and Port Royal. Stop her, and bring whoever is aboard to Harbourmaster Briggs."
     source "Havana"
     destination "Port Royal"
-    reward 260
+    reward auto
+    deadline auto
     objective kills 1
     enemy "Thin Luck" "Sloop" fighting yielding
     support_ship "Nancy" "Brig"

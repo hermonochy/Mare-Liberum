@@ -3,7 +3,8 @@ mission "A Storehouse Opened"
     description "The harvest is in. Take the trustees at Puerto Cielo an invitation from Nueva Esperanza."
     source "Nueva Esperanza"
     destination "Puerto Cielo"
-    reward 540
+    reward auto
+    deadline auto
     to offer
         has "The Price of a Full Bowl: done"
         expression since_mission("The Price of a Full Bowl") >= 700

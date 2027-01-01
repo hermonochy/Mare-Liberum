@@ -4,6 +4,7 @@ mission "The Key to the Sea"
     source "Havana"
     destination "Port Royal"
     reward 2500
+    deadline auto
     to offer
         has "Two Seals: done"
     on offer
@@ -60,7 +61,7 @@ mission "The Key to the Sea"
             label captains
                 set ending captains
                 `She signs it. Her hand is quite steady. The Commissioner looks at you over his spectacles for a long moment before he puts down the wax.`
-                `"It'll never be shut," says Hester Flint. "I swear to God, Captain. Not while I'm alive."`
+                `"It'll never be shut," says Hester Flint. "I swear to God, <player_name>. Not while I'm alive."`
                 `"No," says Vane gently. "Not while you're alive." He waits for a moment. "What does it cost to leave, Hester?"`
                 `She turns the paper over. There isn't anything on the other side.`
                 `He rises and walks to the window, where he stands watching the harbour lights.`

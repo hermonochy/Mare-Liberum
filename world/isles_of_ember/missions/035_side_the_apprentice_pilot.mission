@@ -4,7 +4,8 @@ mission "The Apprentice Pilot"
     description "Help Ilya Roan at Cinderwatch."
     source "Vesper Quay"
     destination "Cinderwatch"
-    reward 255
+    reward auto
+    deadline auto
     speaker offer "Ilya Roan"
     offer_expression "flag('ember_revised_01') and not flag('ember_revised_side_05')"
     on offer

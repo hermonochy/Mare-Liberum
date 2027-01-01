@@ -3,7 +3,8 @@ mission "A Line of Floating Marks"
     description "Marisol wants the channel moved, and not the reef. Take her proposal to the pilots' company at Port Royal."
     source "Mermaid's Rest"
     destination "Port Royal"
-    reward 430
+    reward auto
+    deadline auto
     to offer
         has "The Channel and the Nursery: done"
     on offer

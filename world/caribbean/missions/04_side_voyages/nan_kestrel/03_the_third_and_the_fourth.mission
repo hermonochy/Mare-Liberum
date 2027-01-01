@@ -3,7 +3,8 @@ mission "The Third and the Fourth"
     description "Two of the names on Nan's list hunt together. Help her take them, then report to Santa Isabela."
     source "Havana"
     destination "Santa Isabela"
-    reward 980
+    reward auto
+    deadline auto
     objective kills 2
     enemy "Little Mercy" "Cutter" aggressive hunting yielding bounty
     enemy "Less Mercy" "Cutter" aggressive yielding bounty

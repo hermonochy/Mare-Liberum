@@ -4,7 +4,8 @@ mission "An Honest Swindle"
     source "San Gabriel del Este"
     destination "Golden Promise"
     lead "Lord Strake has left San Gabriel in a great hurry. You wouldn't want to miss what comes next at Golden Promise."
-    reward 600
+    reward auto
+    deadline auto
     to offer
         has "The Captain Who Talked Too Much: done"
     on offer

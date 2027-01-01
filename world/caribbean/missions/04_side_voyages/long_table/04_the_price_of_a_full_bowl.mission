@@ -3,7 +3,8 @@ mission "The Price of a Full Bowl"
     description "Get the seed corn to the granary at Nueva Esperanza before planting time, and before the crowd breaks the door down."
     source "Sugarhook"
     destination "Nueva Esperanza"
-    reward 480
+    reward auto
+    cargo_tons 20
     deadline_days 30
     to offer
         has "Seed for Another Season: done"

@@ -6,7 +6,7 @@ This guide explains the controls and their practical use. A keyboard and mouse r
 
 Use the **Up arrow** to increase sail and **Down arrow** to reduce sail. Hold **Left** or **Right** to turn the ship. Wind direction, sail configuration, momentum, hull design and weather influence speed and handling. Reduce sail well before approaching a quay or making a tight turn. Reefs damage the hull, particularly at speed; watch for white water breaking over red coral. Storms and rough seas can impair handling and cannon accuracy.
 
-On vessels equipped with oars and sufficient rowers, press **O** to deploy or stow them. Oars provide propulsion even in unfavourable winds. They cannot be deployed while moored or when the flagship is disabled.
+On vessels equipped with oars, press **O** to deploy or stow them. Oars provide propulsion even in unfavourable winds. They cannot be deployed while moored or when the flagship is disabled. A ship with fewer hands than her minimum crew can still be rowed. There are fewer at the oars, and she goes the slower for it.
 
 Double-click a harbour marker, a port in the atlas list, or a navigable open-water position to instruct the first mate to sail there. Harbour destinations include an automatic docking approach. The route planner avoids land, reefs and harbour obstacles; invalid destinations are refused. Press any arrow key to cancel autopilot and take the helm. Double-clicking a disabled friendly ship in the sailing view instead initiates a repair approach.
 
@@ -22,7 +22,7 @@ The compass rose carries three marks. The red needle flies with the wind, the pa
 
 The box at the top of the screen is the ship's calendar. It gives the date, the hour and the watch, and the dial beside them shows where the sun or moon stands.
 
-The slips of parchment at the bottom right say what you have undertaken: one for the voyage in hand, with its next step, and one for each routine job. With no voyage in hand the first slip gives your next lead in the main story, and the compass, the small map and the chart all mark the harbour where that lead begins.
+The slips of parchment at the bottom right say what you have undertaken. The large one is the mission you are following, with what to do next and how long you have. The small ones above it are your other missions and your routine jobs. Press **Tab**, or click a small slip, to follow that mission instead: the compass and the first mate go by whichever is open. In a race, the slip gives your place. With nothing in hand the first slip gives your next lead in the main story, and the compass, the small map and the chart all mark the harbour where that lead begins.
 
 ### The chart
 
@@ -38,9 +38,13 @@ The harbour navigation column provides access to the overview, market, jobs, spe
 
 ## Conversations, missions and jobs
 
-Some people will find you the moment you dock. Others wait to be asked after: press **Q**, or choose Special Jobs, to see everybody in port who wants a captain, with the route, the pay and any fighting or time limit. The number beside Special Jobs is how many are waiting. Anyone you put off stays on that list. **Harbour Office**, on the same page, is where you go to give up on a voyage. Failing or abandoning a story voyage never closes the main story; go back to where it began to try again. Use the job board for routine work such as cargo deliveries, passenger transport and rescues. Select offers with the mouse or arrow keys; **Space** toggles job selection and **Enter** accepts selected jobs. Several routine jobs can be active together. For multi-stop missions, visit each required waypoint in order; arriving at the final port early does not replace an outstanding intermediate stop.
+Some people will find you the moment you dock. Others wait to be asked after: press **Q**, or choose Special Jobs, to see everybody in port who wants a captain, with the route, the pay and any fighting or time limit. The number beside Special Jobs is how many are waiting. Anyone you put off stays on that list. **Harbour Office**, on the same page, is where you go to give up on a voyage.
 
-During dialogue, click Go on or press **Enter**, **Space** or **E** to advance. Scroll with the mouse wheel, **Up/W**, **Down/S** or **Page Up/Page Down** to revisit text. When choices appear, **Up/W** and **Down/S** select responses instead; confirm with Enter, Space or E, or click the desired response. Page Up/Page Down and the wheel remain useful for reading history. **Esc** walks away from an offer you have not accepted. In any other conversation it skips ahead to the next thing you have to decide, so nothing is lost by pressing it. Result windows can be dismissed with a click, Enter, Space or Esc.
+You can have as many missions in hand as you like, but each harbour will only give you one for each visit. Put to sea and come back for the next, or take one from the harbour after. Pay goes by the distance, the cargo or passengers, the danger and the hurry. Every mission and job has a deadline. Express work leaves no time for anything else, and the rest allows for bad weather, delays and a detour or two. The clock only runs while you are at sea.
+
+Failing or abandoning a story voyage never closes the main story; go back to where it began to try again. Use the job board for routine work such as cargo deliveries, passenger transport and rescues. Select offers with the mouse or arrow keys; **Space** toggles job selection and **Enter** accepts selected jobs. Several routine jobs can be active together. In a **convoy**, two or three merchants sail for their harbour as soon as you cast off, and you are paid for each one that gets there. In a **race**, the first ship to make fast at the other end takes the purse, and nobody else gets anything. For multi-stop missions, visit each required waypoint in order; arriving at the final port early does not replace an outstanding intermediate stop.
+
+During dialogue, click Go on or press **Enter**, **Space** or **E** to advance. Scroll with the mouse wheel, **Up/W**, **Down/S** or **Page Up/Page Down** to revisit text. When choices appear, **Up/W** and **Down/S** select responses instead; confirm with Enter, Space or E, or click the desired response. Page Up/Page Down and the wheel remain useful for reading history. When somebody asks you something, a box opens to type the answer in, and **Enter** gives it. The first person you meet asks your name. People use it from then on, and your autosave is named after you. **Esc** walks away from an offer you have not accepted. In any other conversation it skips ahead to the next thing you have to decide, so nothing is lost by pressing it. Result windows can be dismissed with a click, Enter, Space or Esc.
 
 ## Trade and cargo
 
@@ -54,7 +58,7 @@ The shipyard and the outfitter show a picture of everything they sell. The shipy
 
 Open the shipyard while docked. Select a vessel in Your Ships to inspect it, rename it, refit it, sell it or set it as flagship. Use the catalogue and its labelled actions to commission a replacement or hire an escort. 
 
-In the harbour ship list, click a vessel to select it. Use Set as Flagship to transfer command to an escort; dragging an escort to the top of the list is an alternative. Rename using the on-screen action, type the new name, use Backspace to correct it, Enter to confirm or Esc to cancel. Selling the flagship promotes a surviving escort; you cannot sell your only ship.
+In the harbour ship list, click a vessel to select it. Use Set as Flagship to transfer command to an escort; dragging an escort to the top of the list is an alternative. Buying a ship, or choosing Rename, opens a small window for her name. Enter confirms it and Esc changes your mind. If you leave the box empty, a name is chosen for her. Selling the flagship promotes a surviving escort; you cannot sell your only ship.
 
 The outfitter offers hull, weapons, sails and rigging, cargo and handling, ship's boats, flags and colours, and deck appearance options. Select the ship and fitting, check cost, compatibility and remaining outfit space, then use the install action. Gunport limits restrict the number of cannons; cannon pairs can be mixed.
 
@@ -72,7 +76,7 @@ Any outfitter will sell you a boat. It's carried on the deck of the ship you buy
 
 Press **B** at sea to lower the boat, once you've taken the way off your ship. She drops anchor and waits, and any escorts wait with her. Come back within hail and press **B** again to be hoisted in. In a boat with no sails, **Up** and **Down** set how hard the crew pull. A boat has no guns, and pirates don't think it worth their powder.
 
-A boat floats over reefs without a scratch. It can also be run up any beach that hasn't got a harbour: row in close and press **L** to go ashore. There's usually something there. Whatever you find has to fit in the boat until you're back aboard.
+A boat floats over reefs without a scratch. It can also be run up the shore of any island, as long as there's no quay in the way: row in close and press **L** to go ashore. There's usually something there. Whatever you find has to fit in the boat until you're back aboard.
 
 If your ship goes down and there's a boat on her deck, you'll find yourself in it, with your gold and as many of the crew as would fit. Everything else is lost with the ship. From there:
 
@@ -81,11 +85,26 @@ If your ship goes down and there's a boat on her deck, you'll find yourself in i
 
 The same goes for a ship that's taken. And you don't have to wait for either: when your ship is crippled and somebody is coming alongside, **B** will get you off. Without a boat, losing your ship ends the voyage, and you'll need a saved one to go on.
 
+## Hailing other ships
+
+Select a ship and press **R** to hail her. Strangers have to be within about three leagues. Your own escorts can read a signal from much further off. Time stops while you talk. What you can say depends on who she is and how things stand:
+
+- **Ask for help** if you are crippled, or one of your escorts is. Friendly ships come alongside and get you moving again. Others want paying, unless you can talk them out of it.
+- **Ask for hands** if you are short of your minimum crew.
+- **Trade** with a merchant over the rail, for what she carries or for what is in your hold. You can haggle once over each thing. Ask for a little and you will probably get it. Ask for a lot and she may sail off.
+- **Ask for news**: pirates nearby, good prices, or something on the sea bed. Ask where she is bound, too.
+- **Bribe** an enemy to leave you alone. The more you offer of what she wants, the likelier it is. She won't be asked three times, and a ship that was sent after you won't be bought at all.
+- **Threaten** an enemy, if you look more dangerous than she does.
+- **Demand** her cargo. This is piracy. It is remembered.
+- **Give orders** to your own ships, and to ships that are in your care.
+
 ## Naval combat and fleet orders
 
 Hold **A** to fire the port (left) broadside or **D** for starboard (right). Cannons reload independently after firing. **W** fires forward chasers and **S** fires stern chasers if fitted. The arrow keys remain your helm and sail controls. Position the ship so the appropriate battery faces the target, and account for range, reload time and sea conditions. Friendly and neutral vessels are protected from accidental player and escort fire. To deliberately fire on one, click it to select it before firing. Pressing **F** while a non-escort NPC ship is selected orders your personal escorts to focus on that target; the attack still provokes its fleet and affects faction standing.
 
-Use **F** to order escorts to fight, **H** to hold fire, **G** to gather close to the flagship and **V** to follow in formation. Select an individual escort at sea to apply the order to that ship alone, or click its order buttons in the selected-ship panel. Other escorts keep their existing orders. Select a non-escort NPC vessel and press **F** to make your personal escorts focus their fire on that specific target. When no personal escort is selected, **H**, **G** and **V** set orders for the whole personal fleet; **F** does the same unless a non-escort NPC target is selected. This allows part of the fleet to engage while the rest follows. Fight encourages pursuit and engagement; Gather prioritises threats close to the fleet; Follow maintains formation while allowing defensive action. Use Fleet Orders at a port to park selected escorts or recommission ships parked at that port. Parked ships do not participate in active fleet simulation.
+Use **F** to order escorts to fight, **H** to hold fire, **G** to gather close to the flagship and **V** to follow in formation. Select an individual escort at sea to apply the order to that ship alone, or click its order buttons in the selected-ship panel. Other escorts keep their existing orders. Select a non-escort NPC vessel and press **F** to make your personal escorts focus their fire on that specific target. When no personal escort is selected, **H**, **G** and **V** set orders for the whole personal fleet; **F** does the same unless a non-escort NPC target is selected. This allows part of the fleet to engage while the rest follows. Fight encourages pursuit and engagement; Gather prioritises threats close to the fleet; Follow maintains formation while allowing defensive action. Escorts can also be sent off by themselves. Hold **Shift** and click on a harbour, on open water, or on another ship. They go there, keep a friend company, mend a cripple, or go after an enemy. If an escort is selected, only she goes, and otherwise they all do. An escort sent to a harbour lies up there until you fetch her. **X** tells them to scatter and **Z** to run for it. **F**, **H**, **G** or **V** calls them back to ordinary duty. Press **R** with an escort selected to give her any of these orders in words.
+
+Use Fleet Orders at a port to park selected escorts or recommission ships parked at that port. Parked ships do not participate in active fleet simulation.
 
 Disabled vessels cannot operate normally. Double-click a disabled friendly vessel while your own flagship is operational and at sea to instruct the first mate to approach and assist it. Double-click a disabled enemy instead and he will lay you alongside to board her: take her cargo, or send your people over the rail for the whole ship. That goes for the ships a mission sends you after as well, and taking one counts just as much as sinking her.
 
@@ -111,13 +130,13 @@ Press **J** to open the captain's log. **Tab**, or Left and Right, turns between
 
 Press **T** to view treasure charts. Select a chart with Up/W or Down/S, the mouse wheel or a click. Press Enter or Space to plot the selected treasure course; press **C** within the chart interface to clear it. Close with T or Esc.
 
-Approach a relevant location and press **R** to interact. The game checks routine job interactions, wrecks, and treasure. Wreck encounters may offer surface salvage or riskier investigations; treasure encounters may require following clues before digging. Read the available choices before committing.
+Approach a relevant location and press **R** to interact. The game checks for people in the water, routine jobs, wrecks, and treasure. If a ship is selected, **R** hails her instead. Wreck encounters may offer surface salvage or riskier investigations; treasure encounters may require following clues before digging. Read the available choices before committing.
 
 ## Menus, settings and saving
 
 Press **P**, **Esc** or **F9** during ordinary sailing to open the pause menu. Press any of those again while the pause menu is open to resume. Use Up/W and Down/S to select menu entries, Enter or Space to confirm, or click the labelled options. Settings use Left/A and Right/D to adjust values. The main menu allows you to start a voyage, choose a world, load a save, adjust settings, consult the guide or quit.
 
-Press **F1** during sailing to show or hide the list of keys. Press **F5** to open the named-save dialog; type a name, use Backspace to edit, Enter to confirm or Esc to cancel. The game also maintains a rolling docking autosave. Saving at sea records voyage progress but loading returns the ship to its last recorded harbour berth. Save before dangerous expeditions. Settings are saved separately. They cover text size, sound, the slowdown in combat, the list of keys, and whether day turns to night.
+Press **F1** during sailing to show or hide the list of keys. Press **F5** to open the named-save dialog; type a name, use Backspace to edit, Enter to confirm or Esc to cancel. The game also saves by itself each time you dock, under `Autosave_` and your captain's name. Two voyages never share an autosave: if the name is taken, the second has a number after it. Saving at sea records voyage progress but loading returns the ship to its last recorded harbour berth. Save before dangerous expeditions. Settings are saved separately. They cover text size, sound, the slowdown in combat, the list of keys, and whether day turns to night.
 
 ## Complete quick reference
 
@@ -135,14 +154,18 @@ Press **F1** during sailing to show or hide the list of keys. Press **F5** to op
 | See who wants a captain | Choose **Special Jobs** (or **Q** when the port screen is closed) |
 | Skip to the next decision / leave an offer | **Esc** during a conversation |
 | Lower the ship's boat / come back aboard | **B** at sea |
-| Run a boat up a beach | **L** close to a shore with no harbour |
+| Run a boat up a beach | **L** close to any shore without a quay |
 | Open shipyard / trading | Choose **Shipyard** / **Trade & Cargo** (or **B / Y** when the port screen is closed) |
 | Close port services screen | **Esc** |
 | Inspect a vessel / select an escort | Single-click the ship in the sailing view |
 | Selected escort: fight / hold fire / gather / follow | **F / H / G / V** (or click its order buttons) |
 | Whole personal fleet: fight / hold fire / gather / follow | **F / H / G / V** when no personal escort is selected (see focus-fire row) |
 | Escort fleet: focus a selected non-escort target | **F** with a non-escort vessel selected |
-| Interact with jobs, treasure and wrecks | **R** |
+| Hail the selected ship, or give an escort her orders | **R** with a ship selected |
+| Send escorts to a place, a harbour or a ship | **Shift** and click |
+| Escorts: scatter / run for it | **X / Z** |
+| Interact with jobs, survivors, treasure and wrecks | **R** with no ship selected |
+| Follow the next mission in hand | **Tab**, or click its slip |
 | View treasure charts | **T** |
 | Open world atlas | **M** |
 | Centre camera on ship | **C** |

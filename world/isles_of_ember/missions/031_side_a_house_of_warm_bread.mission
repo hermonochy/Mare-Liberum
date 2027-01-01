@@ -4,7 +4,8 @@ mission "A House of Warm Bread"
     description "Help Ada at Hearthmere."
     source "Lanternfall"
     destination "Hearthmere"
-    reward 195
+    reward auto
+    deadline auto
     speaker offer "Ada"
     offer_expression "flag('ember_revised_03') and not flag('ember_revised_side_01')"
     on offer

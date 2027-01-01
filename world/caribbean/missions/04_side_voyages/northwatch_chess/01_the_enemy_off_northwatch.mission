@@ -3,7 +3,8 @@ mission "The Enemy Off Northwatch"
     description "The signalman at Northwatch says that an enemy ship has been signalling to him every night for a year. Take his log to the Watch at Havana."
     source "Northwatch"
     destination "Havana"
-    reward 330
+    reward auto
+    deadline auto
     to show
         expression time >= 900 and jobs >= 2
     on offer

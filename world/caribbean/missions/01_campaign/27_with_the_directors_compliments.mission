@@ -4,6 +4,8 @@ mission "With the Director's Compliments"
     source "Havana"
     destination "Northwatch"
     reward 300
+    cargo_tons 6
+    deadline auto
     illustration "lighthouse"
     to offer
         has "The Captain of the Watch: done"

@@ -36,7 +36,7 @@ class ShipyardFleetMixin:
         stats["turn"] *= effectiveness * crew_efficiency
         stats["sail_force"] *= crew_efficiency
         base_rowers = max(1, int(stats.get("minimum_rowers", 1)))
-        stats["oar_power"] *= math.sqrt(max(0.0, stats["rowers"]) / base_rowers) * effectiveness * crew_efficiency
+        stats["oar_power"] *= math.sqrt(max(0.0, stats["rowers"]) / base_rowers) * effectiveness
         self.player_max_hull = stats["hull"]
         return stats
 
@@ -128,6 +128,7 @@ class ShipyardFleetMixin:
         battery = ", ".join(f"{name} × {count}" for name, count in fitted.items())
         self.add_journal(f"Refitted one pair of {cannon_type} aboard {ship_record['name']} at {self.docked_port} for {cost:,} gold.")
         self.toast_message(f"Fitted a pair of {cannon_type} aboard {ship_record['name']}. Battery: {battery}.", 4.0)
+        self.note_outfit(cannon_type, ship_record["name"])
 
     def install_ship_customisation(self, ship_record, category, option):
         catalogues = {key: options for key, _, options in CUSTOMISATION_CATEGORIES}
@@ -189,6 +190,7 @@ class ShipyardFleetMixin:
         self.chaser_held = {"bow": False, "stern": False}
         self.add_journal(f"Installed {option} on {ship_record['name']} at {self.docked_port} for {cost:,} gold.")
         self.toast_message(f"{option} fitted to {ship_record['name']} for {cost:,} gold.", 3.3)
+        self.note_outfit(option, ship_record["name"])
 
     def open_shipyard(self):
         if not self.docked_port:
@@ -240,34 +242,14 @@ class ShipyardFleetMixin:
                     self.cannon_first_volley_fired = {-1: False, 1: False}
                 self.toast_message(f"Refit complete: {key.title()} level {self.upgrades[key]} ({space:.1f} outfit space).", 3.0)
                 self.add_journal(f"Installed level {self.upgrades[key]} {key} refit at {self.docked_port}.")
+                self.note_outfit(key, self.player_ship_name)
         elif action == "hire":
             cost = item["cost"]
             if self.gold < cost:
                 self.toast_message(f"Hiring this escort costs {format_gold(cost)} gold. You have {format_gold(self.gold)}.", 3.0)
                 return
-            stats = SHIP_CLASSES[key]
-            self.gold -= cost
-            self.fleet_serial += 1
-            name = generate_ship_name(self.rng, self.used_ship_names)
-            active_entries = self.active_fleet_entries()
-            new_fleet_count = len(active_entries) + 1
-            for index, (_, existing) in enumerate(active_entries):
-                existing_x, existing_y = self.fleet_formation_target(index, new_fleet_count, "follow")
-                existing.x = existing_x
-                existing.y = existing_y
-                existing.vx = 0.0
-                existing.vy = 0.0
-            spawn_x, spawn_y = self.fleet_formation_target(new_fleet_count - 1, new_fleet_count, "follow")
-            quality = roll_ship_quality(self.rng)
-            fitted_hull = max(1, int(round(stats["hull"] * ship_hull_quality(quality))))
-            escort = FleetShip(name, key, spawn_x, spawn_y, self.ship_heading, fitted_hull, fitted_hull, quality=quality)
-            escort.customisation["cannon_type"] = roll_npc_cannon_type(self.rng, key, "merchant")
-            escort.cannon_loadout = default_cannon_loadout(key, escort.customisation["cannon_type"], escort.upgrades.get("cannons", 0))
-            escort.anchor_x = escort.x
-            escort.anchor_y = escort.y
-            self.fleet.append(escort)
-            self.add_journal(f"Hired {name}, a {key}, into your personal fleet.")
-            self.toast_message(f"{name}, your new {key} escort, joins the fleet.", 4.0)
+            self.ask_ship_name(f"A new {key}", lambda name: self.buy_ship(key, cost, name), button=f"Buy her for {cost:,}",
+                               detail="What is she to be called? Leave the box empty and the yard will choose.")
         elif action == "upgrade_escort":
             try:
                 escort_index_text, upgrade_key = key.split(":", 1)
@@ -307,6 +289,7 @@ class ShipyardFleetMixin:
                     )
                 self.add_journal(f"Installed level {level + 1} {upgrade_key} refit aboard {escort.name} at {self.docked_port}.")
                 self.toast_message(f"{escort.name}: {upgrade_key.title()} upgraded to level {level + 1}.", 3.5)
+                self.note_outfit(upgrade_key, escort.name)
         elif action == "sell_escort":
             try:
                 escort = self.fleet[int(key)]
@@ -328,9 +311,7 @@ class ShipyardFleetMixin:
                 self.toast_message("Your flagship is already shipshape.", 2.5)
             elif self.gold >= cost:
                 self.gold -= cost
-                self.player_hull = self.player_max_hull
-                self.player_disabled = False
-                self.player_disabled_heading = None
+                self.repair_in_yard(self)
                 self.toast_message(f"Flagship repaired. {cost} gold paid.", 3.0)
             else:
                 self.toast_message(f"Repairs cost {format_gold(cost)} gold. You have {format_gold(self.gold)}.", 3.0)
@@ -343,19 +324,79 @@ class ShipyardFleetMixin:
             elif self.gold >= cost:
                 self.gold -= cost
                 for escort in personal_fleet:
-                    escort.hull = escort.max_hull
-                    escort.disabled = False
-                    escort.disabled_heading = None
+                    self.repair_in_yard(escort)
                 self.toast_message(f"Fleet repaired. {cost} gold paid.", 3.0)
             else:
                 self.toast_message(f"Fleet repairs cost {format_gold(cost)} gold. You have {format_gold(self.gold)}.", 3.0)
         elif action == "rename":
-            self.ship_name_input = self.player_ship_name
-            self.ship_rename_mode = True
-            pygame.key.start_text_input()
+            self.ask_to_rename(self)
         elif action == "livery":
             self.player_livery = (self.player_livery + 1) % len(SHIP_LIVERIES)
             self.toast_message(f"New livery: {SHIP_LIVERIES[self.player_livery][0]}.", 2.5)
+
+    def repair_in_yard(self, vessel):
+        """Make a ship as good as new."""
+        if vessel is self:
+            self.player_hull, self.player_disabled, self.player_disabled_heading = self.player_max_hull, False, None
+            name = self.player_ship_name
+        else:
+            vessel.hull, vessel.disabled, vessel.disabled_heading = vessel.max_hull, False, None
+            name = vessel.name
+        self.dispatch_mission_trigger("repaired", {"name": name, "flagship": vessel is self, "where": self.docked_port or "at sea"})
+
+    def note_outfit(self, outfit, ship_name):
+        self.dispatch_mission_trigger("outfit_installed", {"name": outfit, "outfit": outfit, "ship": ship_name, "flagship": ship_name == self.player_ship_name, "port": self.docked_port or ""})
+
+    def buy_ship(self, ship_class, cost, name):
+        if self.gold < cost:
+            return None
+        self.gold -= cost
+        ship = self.add_ship_to_fleet(ship_class, name)
+        self.add_journal(f"Hired {name}, a {ship_class}, into your personal fleet.")
+        self.toast_message(f"{name}, your new {ship_class} escort, joins the fleet.", 4.0)
+        self.dispatch_mission_trigger("ship_bought", {"name": name, "ship_class": ship_class, "port": self.docked_port or "", "amount": cost})
+        return ship
+
+    def add_ship_to_fleet(self, ship_class, name):
+        """Put a new ship of this class in company, and make room for her in the line."""
+        self.fleet_serial += 1
+        company = self.active_fleet_entries()
+        for index, (_, existing) in enumerate(company):
+            if self.docked_port and not existing.orders:
+                existing.x, existing.y = self.fleet_formation_target(index, len(company) + 1, "follow")
+                existing.vx = existing.vy = 0.0
+        x, y = self.fleet_formation_target(len(company), len(company) + 1, "follow")
+        quality = roll_ship_quality(self.rng)
+        hull = max(1, int(round(SHIP_CLASSES[ship_class]["hull"] * ship_hull_quality(quality))))
+        ship = FleetShip(name, ship_class, x, y, self.ship_heading, hull, hull, quality=quality, anchor_x=x, anchor_y=y)
+        ship.customisation["cannon_type"] = roll_npc_cannon_type(self.rng, ship_class, "merchant")
+        ship.cannon_loadout = default_cannon_loadout(ship_class, ship.customisation["cannon_type"], ship.upgrades.get("cannons", 0))
+        self.used_ship_names.add(name)
+        self.fleet.append(ship)
+        return ship
+
+    def ask_to_rename(self, vessel):
+        """A new name for the flagship, or for one of the fleet."""
+        current = self.player_ship_name if vessel is self else vessel.name
+        self.ask_ship_name(f"Rename {current}", lambda name: self.rename_vessel(vessel, name), button="Paint it on", current=current)
+
+    def rename_vessel(self, vessel, name):
+        old = self.player_ship_name if vessel is self else vessel.name
+        if name == old:
+            return
+        if vessel is self:
+            self.player_ship_name = name
+        else:
+            vessel.name = name
+        if self.original_ship_name == old and (vessel is self or vessel in self.fleet):
+            self.original_ship_name = name
+        for ship in (*self.fleet, *self.traffic_ships, *self.pirates):
+            if ship.orders.get("ship") == old:
+                ship.orders["ship"] = name
+        self.used_ship_names.add(name)
+        self.add_journal(f"{old} is now called {name}.")
+        self.toast_message(f"{old} is now {name}.", 3.0)
+        self.dispatch_mission_trigger("ship_renamed", {"name": name, "previous_name": old, "flagship": vessel is self})
 
     def set_fleet_order(self, order):
         order_names = {
@@ -370,6 +411,7 @@ class ShipyardFleetMixin:
         self.fleet_focus_target = None
         for _, escort in self.personal_fleet_entries():
             escort.fleet_order = ""
+            escort.orders = {}
             escort.anchor_x = escort.x
             escort.anchor_y = escort.y
         if self.personal_fleet_entries():
@@ -399,6 +441,7 @@ class ShipyardFleetMixin:
         if escort is None:
             return False
         escort.fleet_order = order
+        escort.orders = {}
         escort.anchor_x = escort.x
         escort.anchor_y = escort.y
         labels = {"fight": "Fight", "hold_fire": "Hold fire", "gather": "Gather", "follow": "Follow"}
@@ -518,7 +561,7 @@ class ShipyardFleetMixin:
         if self.docked_port or self.conversation:
             return
         nearby_pirates = [pirate for pirate in self.pirates if not pirate.dead and pirate.hull > 0 and not self.ship_is_disabled(pirate) and not pirate.sinking and not pirate.retreating]
-        active_entries = self.active_fleet_entries()
+        active_entries = [entry for entry in self.active_fleet_entries() if self.ship_is_disabled(entry[1]) or not self.carry_out_orders(entry[1], dt)]
         fleet_count = len(active_entries)
         fleet_focus_target = self.active_fleet_focus_target()
         target_load = {}
@@ -534,10 +577,7 @@ class ShipyardFleetMixin:
                     recovery_y = self.ship_y + math.sin(angle) * 78.0
                     distance_to_player = math.hypot(recovery_x - escort.x, recovery_y - escort.y)
                     if distance_to_player <= 92.0 and math.hypot(escort.vx, escort.vy) <= 28.0:
-                        self.player_hull = min(self.player_max_hull, max(1.0, math.ceil(self.player_max_hull * 0.20)))
-                        self.player_disabled = False
-                        self.player_disabled_heading = None
-                        self.toast_message(f"{escort.name} has come alongside and restored your ship's manoeuvrability. Full repairs are still needed in port.", 5.0)
+                        self.patch_up(self, escort.name)
                     else:
                         self.steer_escort_toward(escort, recovery_x, recovery_y, dt, 52.0, 42.0)
                 continue
@@ -556,17 +596,13 @@ class ShipyardFleetMixin:
                 distance_to_friend = math.hypot(recovery_x - escort.x, recovery_y - escort.y)
                 relative_speed = math.hypot(escort.vx - disabled_friend.vx, escort.vy - disabled_friend.vy)
                 if distance_to_friend <= 92.0 and relative_speed <= 28.0:
-                    restored = max(1, int(math.ceil(disabled_friend.max_hull * 0.20)))
-                    disabled_friend.hull = min(disabled_friend.max_hull, max(disabled_friend.hull, restored))
-                    disabled_friend.disabled = False
-                    disabled_friend.disabled_heading = None
-                    self.toast_message(f"{escort.name} has come alongside {disabled_friend.name} and restored her manoeuvrability.", 4.4)
+                    self.patch_up(disabled_friend, escort.name)
                 else:
                     self.steer_escort_toward(escort, recovery_x, recovery_y, dt, 52.0, 42.0)
                 continue
             support_mission_id = getattr(escort, "mission_support_for", "")
-            mission_support = bool(support_mission_id and self.active_mission_id == support_mission_id)
-            escort_order = self.escort_order(escort)
+            mission_support = support_mission_id in self.missions_in_hand
+            escort_order = "fight" if escort.orders else self.escort_order(escort)
             target_pirate = None
             target_score = float("inf")
             danger = None
@@ -588,6 +624,8 @@ class ShipyardFleetMixin:
                     if score < target_score:
                         target_score = score
                         target_pirate = pirate
+            elif escort.orders.get("kind") == "attack":
+                target_pirate = self.vessel_named(escort.orders["ship"])
             elif escort_order == "fight" and fleet_focus_target is not None:
                 target_pirate = fleet_focus_target
             elif escort_order != "hold_fire":

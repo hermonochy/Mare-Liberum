@@ -3,7 +3,8 @@ mission "The Captain of the Watch"
     description "Take the pirates' purser's book to Don Rafael Ibarra, Captain of the Watch in Havana. If the Company has an honest man in it, he is the one."
     source "Tortuga"
     destination "Havana"
-    reward 180
+    reward auto
+    deadline auto
     illustration "havana"
     to offer
         has "Three White Crosses: done"

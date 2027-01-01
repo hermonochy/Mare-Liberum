@@ -8,7 +8,8 @@ mission "A Wrecker's Mark"
     offer_expression "at_sea and speed > 2"
     cooldown 240
     priority -1
-    reward 430
+    reward auto
+    deadline auto
     speaker offer "Abel Thorne"
     speaker visit "Harbourmaster Venn"
     speaker complete "Harbourmaster Venn"

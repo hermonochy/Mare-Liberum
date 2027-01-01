@@ -4,7 +4,8 @@ mission "Bram's Unbreakable Cup"
     description "Help Bram at Vesper Quay."
     source "Glasshaven"
     destination "Vesper Quay"
-    reward 210
+    reward auto
+    deadline auto
     speaker offer "Bram"
     offer_expression "flag('ember_revised_02') and not flag('ember_revised_side_02')"
     on offer

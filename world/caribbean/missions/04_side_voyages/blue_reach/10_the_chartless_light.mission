@@ -3,7 +3,8 @@ mission "The Chartless Light"
     description "Tomás Vale's old course runs west from Last Light. Ask Agnes Calder what she has seen out there."
     source "Mariner's Rest"
     destination "Last Light"
-    reward 620
+    reward auto
+    deadline auto
     illustration "lighthouse"
     to offer
         has "The Black Tide Ambush: done"

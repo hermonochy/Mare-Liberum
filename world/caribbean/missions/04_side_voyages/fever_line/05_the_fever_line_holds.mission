@@ -3,7 +3,8 @@ mission "The Fever Line Holds"
     description "The fever at Saint Brigid is over. Take Doctor Sol's new rules to the bargeman at Mermaid's Rest."
     source "Saint Brigid"
     destination "Mermaid's Rest"
-    reward 460
+    reward auto
+    deadline auto
     to offer
         has "A Quarantine with Doors: done"
         expression since_mission("A Quarantine with Doors") >= 600

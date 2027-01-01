@@ -3,7 +3,8 @@ mission "The Last Pilot of the Old Crown"
     description "The pilot who drew the Saint Oria's course is still alive at Crown's Fall. His brother commanded her."
     source "Gallows Key"
     destination "Crown's Fall"
-    reward 580
+    reward auto
+    deadline auto
     to offer
         has "A Convenient Forgery: done"
     on offer

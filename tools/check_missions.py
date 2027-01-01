@@ -2,6 +2,7 @@
 
 Run from the project root:  python tools/check_missions.py [world_id ...]
 """
+import ast
 import re
 import shlex
 import sys
@@ -11,19 +12,24 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from tidebound import world_data  # noqa: E402
+from tidebound.script_actions import PARSERS  # noqa: E402
 
 ANY_PORT = {"", "any port", "any harbour", "any harbor", "*"}
 FLAGS_SET_BY_ENGINE = {"tutorial_oars_practised", "tutorial_combat_practised", "tutorial_sails_practised"}
 FLAG_READERS = re.compile(r"\b(?:has_flag|flag)\(\s*(['\"])(.+?)\1\s*\)")
+EMITTERS = re.compile(r"\bemit_event\s+\"?([a-z_]+)")
 MISSION_READERS = re.compile(r"\b(?:has_mission|since_mission|mission)\(\s*(?:'((?:[^'\\]|\\.)*)'|\"((?:[^\"\\]|\\.)*)\")\s*\)")
 FLAG_WRITERS = {"set", "set_flag", "add_flag", "increment_flag"}
+NUMBERED_SCENE = re.compile(r"(waypoint|objective)_\d+|when(\|\d+)?")
 
 
 class MissionChecker:
     def __init__(self, world_id):
         world_data.activate_world(world_id)
-        from tidebound import mission_system
+        from tidebound import game, mission_system, mission_triggers
         self.nodes = mission_system
+        self.occasions = {*mission_triggers.EVENTS, *mission_triggers.STAGES}
+        self.asked_about = self.names_for_conditions(game.Game)
         self.world_id = world_id
         self.problems = []
         self.missions = mission_system.load_missions(world_data.ACTIVE_WORLD_MISSIONS_DIRECTORY)
@@ -35,6 +41,16 @@ class MissionChecker:
         self.mission_names = {name for mission in self.missions for name in (mission.mission_id, mission.title, mission.name)}
         self.flags_written = set(FLAGS_SET_BY_ENGINE)
         self.flags_read = []
+        self.events_emitted = {word for mission in self.missions for word in EMITTERS.findall(mission.path.read_text(encoding="utf-8"))}
+
+    @staticmethod
+    def names_for_conditions(game_class):
+        """Every variable and function that an expression may use."""
+        from tidebound.mixins import script_expressions as expressions
+        variables = {*expressions.VARIABLES, *expressions.ABOUT_THE_PORT, *expressions.ABOUT_THE_MISSION, *expressions.ABOUT_THE_EVENT,
+                     "event_name", "event_combat_rating", "event_previous_combat_rating", "true", "false"}
+        functions = {name.removeprefix("ask_") for name in dir(game_class) if name.startswith("ask_")}
+        return variables | functions | {"var", "faction_standing"}
 
     def report(self, mission, message):
         self.problems.append(f"{mission.path.relative_to(PROJECT_ROOT)}: {message}")
@@ -43,7 +59,8 @@ class MissionChecker:
         for mission in self.missions:
             self.check_route(mission)
             self.check_expressions(mission)
-            self.check_objective(mission)
+            self.check_objectives(mission)
+            self.check_ships(mission)
             for section, nodes in mission.sections.items():
                 self.check_section(mission, section, nodes)
         for mission, flag in self.flags_read:
@@ -96,11 +113,44 @@ class MissionChecker:
         folder = PROJECT_ROOT / "assets" / "dialogue" / "illustrations"
         return next((path for path in folder.glob(f"{name}.*")), folder / name)
 
-    def check_objective(self, mission):
-        if mission.objective_type == "kills" and len(mission.enemy_names) != mission.objective_count:
-            self.report(mission, f"asks for {mission.objective_count} kills but names {len(mission.enemy_names)} ships")
-        if mission.objective_type == "kills" and mission.battlefield_x is None:
+    def check_objectives(self, mission):
+        kills = mission.objective("kills")
+        if kills and len(mission.enemies) != kills.count:
+            self.report(mission, f"asks for {kills.count:.0f} kills but names {len(mission.enemies)} ships")
+        if kills and mission.battlefield_x is None:
             self.report(mission, "is a battle without a battlefield and its coordinates")
+        known = {ship.name for ship in mission.ships} | self.ships_made_by(mission)
+        for objective in mission.objectives:
+            if objective.kind == "when":
+                self.read_expression(mission, objective.target)
+            if objective.kind == "visit_port" and objective.target not in self.ports:
+                self.report(mission, f"has an objective at '{objective.target}', which is not a port in this world")
+            if objective.kind == "arrive":
+                for name in objective.names:
+                    if name not in known:
+                        self.report(mission, f"waits for '{name}' to arrive, but has no such ship")
+        if mission.objective("race") and not mission.side("racer"):
+            self.report(mission, "is a race with nobody in it")
+
+    def ships_made_by(self, mission):
+        made = set()
+
+        def look(nodes):
+            for node in nodes:
+                if isinstance(node, self.nodes.CommandNode) and node.command in {"spawn_ship", "give_ship"}:
+                    made.add(shlex.split(node.value)[0])
+                look(getattr(node, "children", ()))
+                for option in getattr(node, "options", ()):
+                    look(option.actions)
+        for nodes in mission.sections.values():
+            look(nodes)
+        return made
+
+    def check_ships(self, mission):
+        for ship in mission.ships:
+            for stop in ship.stops:
+                if "port" in stop and stop["port"] not in self.ports:
+                    self.report(mission, f"sends {ship.name} to '{stop['port']}', which is not a port in this world")
 
     def check_expressions(self, mission):
         for name in ("offer", "fail", "start", "complete", "show", "display", "accept", "event"):
@@ -117,13 +167,25 @@ class MissionChecker:
                 self.flags_written.add(action["key"])
 
     def read_expression(self, mission, expression):
+        for name in self.words_in(expression):
+            if name not in self.asked_about:
+                self.report(mission, f"asks about '{name}', which is neither a variable nor a function")
         self.flags_read.extend((mission, match[1]) for match in FLAG_READERS.findall(expression))
         for single, double in MISSION_READERS.findall(expression):
             title = (single or double).replace("\\'", "'")
             if title not in self.mission_names:
                 self.report(mission, f"refers to unknown mission '{title}'")
 
+    @staticmethod
+    def words_in(expression):
+        if not str(expression).strip():
+            return set()
+        return {node.id.lower() for node in ast.walk(ast.parse(expression, mode="eval")) if isinstance(node, ast.Name)}
+
     def check_section(self, mission, section, nodes):
+        occasion = section.partition("|")[0]
+        if occasion not in self.occasions | self.events_emitted and not NUMBERED_SCENE.fullmatch(section):
+            self.report(mission, f"'on {occasion}' will never play, because nothing by that name happens")
         labels, targets = set(), []
         self.walk(mission, nodes, labels, targets)
         for target in targets:
@@ -148,8 +210,22 @@ class MissionChecker:
             elif isinstance(node, kinds.ChoiceNode):
                 for option in node.options:
                     self.walk(mission, option.actions, labels, targets)
-            elif isinstance(node, kinds.CommandNode) and node.command in FLAG_WRITERS:
-                self.flags_written.add(shlex.split(node.value)[0])
+            elif isinstance(node, kinds.CommandNode):
+                self.check_command(mission, node.command, node.value)
+
+
+    def check_command(self, mission, command, value):
+        if command in FLAG_WRITERS:
+            self.flags_written.add(shlex.split(value)[0])
+        elif command in PARSERS:
+            action = self.nodes.MissionParser.parse_event_action(f"{command} {value}".strip())
+            for stop in action.get("stops", ()):
+                if "port" in stop and "<" not in stop["port"] and stop["port"] not in self.ports:
+                    self.report(mission, f"{command} names '{stop['port']}', which is not a port in this world")
+            if action.get("mission") and action["mission"] not in self.mission_names:
+                self.report(mission, f"{command} names unknown mission '{action['mission']}'")
+            if command == "play_scene" and action["scene"] not in mission.sections:
+                self.report(mission, f"play_scene asks for '{action['scene']}', and there is no such scene")
 
 
 def main():

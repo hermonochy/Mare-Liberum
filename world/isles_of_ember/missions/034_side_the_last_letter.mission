@@ -4,7 +4,8 @@ mission "The Last Letter"
     description "Help Tess at Blackwake."
     source "Ashen Crown"
     destination "Blackwake"
-    reward 240
+    reward auto
+    deadline auto
     speaker offer "Tess"
     offer_expression "flag('ember_revised_07') and not flag('ember_revised_side_04')"
     on offer

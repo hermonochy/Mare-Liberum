@@ -3,7 +3,9 @@ mission "The Copy in the Drawer"
     description "Take Mr Fisk back to Port Royal to open the drawer."
     source "King's Sounding"
     destination "Port Royal"
-    reward 360
+    reward auto
+    passengers 1
+    deadline auto
     passengers 1
     to offer
         has "A Mark That Moved: done"

@@ -3,7 +3,6 @@ from ..graphics.wares import paint_ware
 from ..port_menu_helpers import REFIT_EFFECTS, boat_qualities, fitting_effects, ship_statistics
 from ..port_services import PORT_FACILITY_KEYS, PORT_SERVICE_LABELS
 from ..rich_text import curl_quotes
-from ..voyage_calendar import SIMULATION_SECONDS_PER_GAME_DAY
 
 PAGE_TITLES = {
     "overview": "The Harbour", "trade": "Trade and Cargo", "jobs": "Work Going", "shipyard": "Shipyard",
@@ -177,7 +176,7 @@ class PortMenuRenderingMixin:
         debt = int(self.crew_wage_debt)
         return [
             (f"{ship['name']}, {ship['type']}", self.ui.RUBRIC),
-            (f"{ship['crew']:,} hands aboard of a possible {ship['max_crew']:,}. She needs {ship['min_crew']:,} to be worked at all.", ink),
+            (f"{ship['crew']:,} hands aboard of a possible {ship['max_crew']:,}. She needs {ship['min_crew']:,} to be worked properly.", ink),
             (f"{ship_rower_count(ship['type'], ship['crew']):,} can row, of {int(stats.get('maximum_rowers', 0)):,} places at the oars.", ink),
             (f"Morale is {crew_condition(morale)} ({morale:.0f}) and loyalty {crew_condition(loyalty)} ({loyalty:.0f}).", ink),
             (f"Wages come to {ship['crew']:,} gold a week for this ship, {self.total_personal_crew():,} for the whole company.", ink),
@@ -188,11 +187,11 @@ class PortMenuRenderingMixin:
 
     def captain_page_paragraphs(self):
         ink, faded = self.ui.INK, self.ui.INK_FADED
-        active = self.active_mission()
+        missions = self.active_missions()
         salaries = {name: int(value) for name, value in self.player_salaries.items()}
         paragraphs = [
-            (active.name if active else "No voyage in hand", self.ui.RUBRIC),
-            (self.mission_guidance_text(active) if active else "Your logbook has the loose threads.", ink),
+            *(part for mission in missions for part in ((mission.name, self.ui.RUBRIC), (self.mission_guidance_text(mission), ink))),
+            *([] if missions else [("No voyage in hand", self.ui.RUBRIC), ("Your logbook has the loose threads.", ink)]),
             (self.player_ship_name, self.ui.RUBRIC),
             (f"A {self.current_ship.lower()}, {ship_quality_description(self.ship_quality).lower()}, carrying {self.ship_customisation.get('cannon_type', 'Standard Culverins').lower()}.", ink),
             ("The books", self.ui.RUBRIC),
@@ -231,8 +230,7 @@ class PortMenuRenderingMixin:
             if marked:
                 self.ui.draw_tick(self.screen, (row.right - 16, row.centery), 14)
         if not items:
-            active = self.active_mission() if page == "harbourmaster" else None
-            reason = f"You have given your word on {active.name}, and one promise at a time is the custom here." if active else "There is nothing on this page today."
+            reason = "One promise to a visit is the custom here, and you have made yours. Put to sea, and ask again next time." if page == "harbourmaster" and self.mission_taken_this_call else "There is nothing on this page today."
             self.draw_paragraphs(detail.inflate(-24, -30), [reason], self.italic_font, self.ui.INK_FADED, "topleft")
             return
         index = max(0, min(len(items) - 1, self.port_menu_selection))
@@ -367,10 +365,15 @@ class PortMenuRenderingMixin:
         elif page == "harbourmaster":
             mission = item["mission"]
             paragraphs += [("The voyage", self.ui.RUBRIC), (f"{self.docked_port} {self.mission_route_label(mission)}.", ink)]
-            if mission.objective_type == "kills":
+            days = self.mission_days_allowed(mission)
+            paragraphs.append((f"It pays {self.mission_reward_label(mission)}.", ink))
+            if mission.is_battle:
                 paragraphs.append(("There will be fighting.", self.ui.BLOOD))
-            if mission.deadline_seconds:
-                paragraphs.append((f"To be done within {mission.deadline_seconds / SIMULATION_SECONDS_PER_GAME_DAY:.0f} days.", self.ui.BLOOD))
+            if mission.passengers:
+                paragraphs.append((f"{mission.passengers:.0f} passenger{'s' if mission.passengers != 1 else ''} to find berths for.", ink))
+            if days:
+                paragraphs.append((f"To be done within {days} days." + (" There is no time to lose." if mission.deadline_mode == "express" else ""), self.ui.BLOOD if mission.deadline_mode == "express" else ink))
+            paragraphs += [(f"{'If you can: ' if objective.optional else ''}{objective.describe()}.", faded) for objective in mission.objectives if objective.kind != "kills"]
         elif page == "shipyard":
             paragraphs += [
                 ("She joins you as an escort. To take her yourself, drag her to the top of your ships.", faded),
@@ -412,9 +415,8 @@ class PortMenuRenderingMixin:
             self.draw_port_menu_ship(row, ship, index)
         selected = self.port_menu_selected_ship()
         actions = self.port_menu_sidebar_action_rects(rect)
-        note = (f"Name her: {self.ship_name_input}|" if self.ship_rename_mode else
-                f"{selected['name']}: crew {selected['crew']:,} of {selected['max_crew']:,}")
-        ui.draw_line(self.screen, note, self.tiny_font, ui.RUBRIC if self.ship_rename_mode else ui.INK_FADED, (rect.x + 10, actions["rename"].y - 28), rect.width - 20)
+        note = f"{selected['name']}: crew {selected['crew']:,} of {selected['max_crew']:,}"
+        ui.draw_line(self.screen, note, self.tiny_font, ui.INK_FADED, (rect.x + 10, actions["rename"].y - 28), rect.width - 20)
         for key, label in (("rename", "Rename"), ("refit", "Refit"), ("flagship", "Make flagship"), ("sell", "Sell")):
             enabled = key != "flagship" or (selected["kind"] == "escort" and selected["hull"] > 0)
             ui.draw_button(self.screen, actions[key], label, self.tiny_font, enabled=enabled)

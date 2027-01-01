@@ -4,7 +4,8 @@ mission "The Last Boats"
     description "Confirm that the western villages have been evacuated."
     source "Cinderwatch"
     destination "Embercross"
-    reward 1060
+    reward auto
+    deadline auto
     speaker offer "Maelin Vey"
     offer_expression "flag('ember_revised_11') and not flag('ember_revised_12')"
     on offer

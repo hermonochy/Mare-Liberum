@@ -3,7 +3,8 @@ mission "The Town Built on Gold"
     description "Golden Promise was ruined by a fraudulent gold mine. Find the geologist who vouched for it, Ambrose Tully, who is pulling teeth in Sugarhook."
     source "Golden Promise"
     destination "Sugarhook"
-    reward 70
+    reward auto
+    deadline auto
     to offer
         expression (docked)
     on offer

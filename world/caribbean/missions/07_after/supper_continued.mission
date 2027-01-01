@@ -3,7 +3,8 @@ mission "Supper, Continued"
     description "The people of Hollow Harbour want to finish their supper. Take the first of them home from Freehaven."
     source "Freehaven"
     destination "Hollow Harbour"
-    reward 360
+    reward auto
+    deadline auto
     passengers 8
     to show
         expression flag("hearth_hollow_harbour") and flag("campaign_complete")

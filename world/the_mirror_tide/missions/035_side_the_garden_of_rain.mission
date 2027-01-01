@@ -4,7 +4,8 @@ mission "The Garden of Rain"
     description "Help Neral at Hollow Star."
     source "Serein"
     destination "Hollow Star"
-    reward 255
+    reward auto
+    deadline auto
     speaker offer "Neral"
     offer_expression "flag('mirror_revised_07') and not flag('mirror_revised_side_05')"
     on offer

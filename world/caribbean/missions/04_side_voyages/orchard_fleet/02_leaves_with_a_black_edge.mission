@@ -3,7 +3,8 @@ mission "Leaves with a Black Edge"
     description "Ask at the Havana market whether anybody still sells the old bitter orange."
     source "Nueva Esperanza"
     destination "Havana"
-    reward 340
+    reward auto
+    deadline auto
     to offer
         has "The Orchard Fleet: done"
     on offer

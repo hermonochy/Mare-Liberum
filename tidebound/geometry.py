@@ -234,3 +234,11 @@ def calculate_propulsion(heading_degrees, wind_degrees, sail_setting, wind_stren
         stroke_power = 0.90 + 0.10 * (0.5 + 0.5 * math.sin(time_seconds * 8.0))
         oar_thrust = oar_power * 0.30 * stroke_power
     return sail_thrust + oar_thrust, wind_power, sail_thrust, oar_thrust
+
+
+CARDINALS = ("east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east")
+
+
+def cardinal(bearing):
+    """The point of the compass nearest to a bearing."""
+    return CARDINALS[int((bearing % 360.0 + 22.5) // 45.0) % 8]

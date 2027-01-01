@@ -3,7 +3,8 @@ mission "The Second Keeper"
     description "Wenna Tregallen has asked for an assistant at Last Lantern. Take one from Mermaid's Rest. It's harder than it sounds."
     source "Mermaid's Rest"
     destination "Last Lantern"
-    reward 300
+    reward auto
+    deadline auto
     passengers 1
     to show
         expression mission("Black Dulcie's Reputation") == "done" and since_mission("Black Dulcie's Reputation") >= 500

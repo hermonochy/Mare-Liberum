@@ -4,6 +4,7 @@ mission "The Director Explains"
     source "Puerto Cielo"
     destination "Havana"
     reward 0
+    deadline auto
     illustration "havana"
     to offer
         has "The Name on the Stone: done"

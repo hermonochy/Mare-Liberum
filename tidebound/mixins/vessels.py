@@ -57,7 +57,7 @@ class VesselsMixin:
             if crippled:
                 vessel.crippled_grace = self.CRIPPLED_GRACE
             self.record_crew_casualties(vessel, damage)
-        self.update_ship_disabled_state(vessel)
+        self.update_ship_disabled_state(vessel, by_player=ball.owner in PLAYER_PROJECTILE_OWNERS)
         vessel.hit_flash = 0.34
         self.record_ship_damage_mark(vessel, ball.x, ball.y)
         self.spawn_cannon_impact(ball.x, ball.y, "ship")
@@ -101,7 +101,7 @@ class VesselsMixin:
         else:
             self.toast_message(f"{vessel.name} is crippled. Double-click her to board, or finish her with your guns.", 5.5)
 
-    def update_ship_disabled_state(self, vessel):
+    def update_ship_disabled_state(self, vessel, by_player=False):
         if vessel is self:
             if 0 < self.player_hull <= self.crippled_hull(self.player_max_hull):
                 newly_disabled = not bool(getattr(self, "player_disabled", False))
@@ -121,7 +121,7 @@ class VesselsMixin:
                         "ship_class": self.current_ship,
                         "hull_percent": 100.0 * self.player_hull / max(1.0, self.player_max_hull),
                         "faction": "Player",
-                        "by_player": True,
+                        "flagship": True,
                     })
                 self.cannon_held[-1] = self.cannon_held[1] = False
             return bool(getattr(self, "player_disabled", False))
@@ -135,12 +135,12 @@ class VesselsMixin:
             vessel.npc_oars_deployed = False
             if newly_disabled:
                 self.report_crippled_ship(vessel)
-                self.dispatch_mission_trigger("vessel_disabled", {
+                self.dispatch_mission_trigger("disabled", {
                     "name": getattr(vessel, "name", "Unknown vessel"),
                     "ship_class": getattr(vessel, "ship_type", ""),
                     "hull_percent": 100.0 * vessel.hull / max(1.0, float(vessel.max_hull)),
                     "faction": getattr(vessel, "faction", ""),
-                    "by_player": False,
+                    "by_player": by_player,
                 })
         return bool(getattr(vessel, "disabled", False))
 
@@ -156,6 +156,7 @@ class VesselsMixin:
             self.player_hull = max(self.player_hull, math.ceil(self.crippled_hull(self.player_max_hull) * 1.2))
             self.player_disabled = False
             self.player_disabled_heading = None
+            self.dispatch_mission_trigger("repaired", {"name": self.player_ship_name, "flagship": True, "where": "at sea"})
             self.toast_message("The crew have rigged a spar and a spare topsail. She'll steer, after a fashion. Get her to a harbour.", 6.0)
 
     def cannon_volley_error_radians(self, dispersion):
@@ -546,10 +547,10 @@ class VesselsMixin:
         self.apply_reef_damage(self, dt, kind="player", ship_radius=ship_radius)
         self.note_loss_of_anchored_ship()
         self.near_port = None
-        nearest_distance = 185.0
+        nearest_distance = math.inf
         for port in self.ports:
             distance = math.hypot(self.ship_x - port.x, self.ship_y - port.y)
-            if distance < nearest_distance:
+            if distance < min(nearest_distance, self.harbour_layouts[port.name].reach):
                 nearest_distance = distance
                 self.near_port = port
 
@@ -602,7 +603,7 @@ class VesselsMixin:
 
     def thin_out_pirates(self):
         """Let ordinary pirates the player has long since left behind sail off the chart."""
-        ordinary = [ship for ship in self.pirates if not ship.mission_id and not ship.event_id and not ship.sinking]
+        ordinary = [ship for ship in self.pirates if not ship.mission_id and not ship.event_id and not ship.scripted and not ship.sinking]
         surplus = sorted(ordinary, key=lambda ship: -self.distance_between(ship, self))[:max(0, len(ordinary) - MOST_PIRATES)]
         gone = {id(ship) for ship in surplus if self.distance_between(ship, self) > PIRATE_FORGOTTEN_AT}
         if gone:
@@ -687,10 +688,8 @@ class VesselsMixin:
         rowers = ship_rower_count(vessel.ship_type, getattr(vessel, "crew", None))
         minimum_rowers = max(1, int(stats.get("minimum_rowers", rowers or 1)))
         oar_power = float(stats.get("oar_power", 0.0)) * math.sqrt(max(0.0, rowers) / minimum_rowers)
-        rowing = rowers >= 8 and oar_power > 0.0 and (sail_factor < 0.6 or wind_power < 0.32 or wind_strength < 0.22)
-        crew_efficiency = self.vessel_crew_efficiency(vessel, "movement")
-        sail_thrust *= crew_efficiency
-        oar_power *= crew_efficiency
+        rowing = pulls_oars(vessel.ship_type, rowers) and (sail_factor < 0.6 or wind_power < 0.32 or wind_strength < 0.22)
+        sail_thrust *= self.vessel_crew_efficiency(vessel, "movement")
         oar_thrust = 0.0
         if rowing:
             stroke_power = 0.90 + 0.10 * (0.5 + 0.5 * math.sin(self.world_time * 8.0))
@@ -701,12 +700,7 @@ class VesselsMixin:
         return sail_thrust + oar_thrust
 
     def update_pirates(self, dt):
-        # Pirates remain part of the living world while the flagship is berthed
-        # or the captain has a harbour panel open. They continue sailing, but
-        # will not fire directly at a ship protected by a port's guns.
-        active_mission = self.active_mission()
-        combat_mission_active = bool(active_mission and active_mission.objective_type == "kills")
-        if not combat_mission_active and not self.docked_port:
+        if not self.battle_in_hand() and not self.docked_port:
             self.reinforcement_timer -= dt
             if self.reinforcement_timer <= 0.0:
                 self.spawn_pirate_reinforcement()
@@ -715,6 +709,8 @@ class VesselsMixin:
             if pirate.dead or self.ship_is_disabled(pirate):
                 continue
             pirate.cooldown = max(0.0, pirate.cooldown - dt)
+            if not pirate.retreating and self.carry_out_orders(pirate, dt):
+                continue
             if getattr(pirate, "temporary_seconds", 0.0) > 0.0:
                 pirate.temporary_seconds = max(0.0, pirate.temporary_seconds - dt)
                 if pirate.temporary_seconds <= 0.0:
@@ -1033,6 +1029,8 @@ class VesselsMixin:
                     self.player_crippled_grace = self.CRIPPLED_GRACE
                 self.record_crew_casualties(None, damage, flagship=True)
             self.update_ship_disabled_state(self)
+            if self.player_recent_damage_timer <= 0.0:
+                self.dispatch_mission_trigger("under_attack", {"name": ball.source_commander, "faction": ball.source_faction, "hull_percent": 100.0 * self.player_hull / max(1, self.player_max_hull)})
             self.player_recent_damage_timer = 4.0
             self.trigger_combat_speed_override(4.0)
             self.player_hit_flash = 0.38
@@ -1463,10 +1461,15 @@ class VesselsMixin:
             return
         if getattr(self, "menu_mode", None) or getattr(self, "save_dialog_open", False):
             return
+        self.play_next_scene()
+        if self.conversation:
+            return
         previous_game_day = int(self.world_time // SIMULATION_SECONDS_PER_GAME_DAY)
         previous_month = self.salary_month_index(self.world_time)
         self.world_time += dt
         current_game_day = int(self.world_time // SIMULATION_SECONDS_PER_GAME_DAY)
+        if current_game_day > previous_game_day:
+            self.dispatch_mission_trigger("day_passed", {"amount": current_game_day + 1})
         previous_week = previous_game_day // 7
         current_week = current_game_day // 7
         for _ in range(max(0, current_week - previous_week)):
@@ -1477,6 +1480,7 @@ class VesselsMixin:
         for month_index in range(last_paid_month + 1, current_month + 1):
             self.process_player_monthly_salary(month_index)
         self.update_active_day_job_deadlines()
+        self.tend_day_jobs()
         self.update_day_job_boards(dt)
         self.player_recent_damage_timer = max(0.0, getattr(self, "player_recent_damage_timer", 0.0) - dt)
         self._mission_event_elapsed = getattr(self, "_mission_event_elapsed", 0.0) + dt
@@ -1505,16 +1509,16 @@ class VesselsMixin:
                 self.wind_strength = max(0.0, min(1.0, float(wind_override.get("strength", self.wind_strength))))
             else:
                 self.mission_wind_override = None
-        if hasattr(self, "update_mission_script_conditions"):
-            self._mission_script_elapsed = getattr(self, "_mission_script_elapsed", 0.0) + dt
-            if self._mission_script_elapsed >= 0.20:
-                elapsed = self._mission_script_elapsed
-                self._mission_script_elapsed = 0.0
-                self.update_mission_script_conditions(elapsed)
-                if self.conversation:
-                    self.cannon_held[-1] = False
-                    self.cannon_held[1] = False
-                    return
+        self._mission_script_elapsed = getattr(self, "_mission_script_elapsed", 0.0) + dt
+        if self._mission_script_elapsed >= 0.20:
+            elapsed = self._mission_script_elapsed
+            self._mission_script_elapsed = 0.0
+            self.watch_pursuit(elapsed)
+            self.update_mission_script_conditions(elapsed)
+            if self.conversation:
+                self.cannon_held[-1] = False
+                self.cannon_held[1] = False
+                return
 
         self._npc_fleet_elapsed = getattr(self, "_npc_fleet_elapsed", 0.0) + dt
         if self._npc_fleet_elapsed >= 8.0:
@@ -1577,4 +1581,5 @@ class VesselsMixin:
         self.update_fleet(dt)
         if not self.player_sinking_active and not self.player_lost:
             self.update_treasure_discovery()
+            self.keep_lookout(dt)
             self.update_shipwreck_discovery()

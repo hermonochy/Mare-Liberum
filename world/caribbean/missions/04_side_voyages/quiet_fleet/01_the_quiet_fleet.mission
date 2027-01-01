@@ -3,7 +3,8 @@ mission "The Quiet Fleet"
     description "Four crews of retired pirates want honest work as an escort. Take Captain Tolliver's offer to the merchants of Tortuga."
     source "Black Flag Anchorage"
     destination "Tortuga"
-    reward 330
+    reward auto
+    deadline auto
     to show
         expression time >= 1200 and jobs >= 2
     on offer

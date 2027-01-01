@@ -3,12 +3,23 @@ mission "Six Sheep and a Wolf"
     description "Escort six merchant ships from Havana to Port Azure, in company with the Santa Marta. Captain Vane's ships are out there looking for them."
     source "Havana"
     destination "Port Azure"
-    reward 520
+    reward auto
+    deadline auto
     objective kills 2
     enemy "Whetstone" "Brig" aggressive hunting
     enemy "Long Knife" "Brigantine" aggressive
     support_ship "Santa Marta" "Corvette"
     support_ship "Good Example" "Merchantman" fighting
+    ship "Modesty" "Barque" friendly fleeing leisurely
+    ship "Cain" "Brigantine" friendly fleeing leisurely
+    ship "Abel" "Brigantine" friendly fleeing leisurely
+    ship "Little Sister" "Schooner" friendly fleeing leisurely
+    ship "Virtuous Amy" "Merchantman" friendly fleeing leisurely
+    course "Modesty" 6000 4200 8200 6500 "Port Azure"
+    course "Cain" 6000 4200 8200 6500 "Port Azure"
+    course "Abel" 6000 4200 8200 6500 "Port Azure"
+    course "Little Sister" 6000 4200 8200 6500 "Port Azure"
+    course "Virtuous Amy" 6000 4200 8200 6500 "Port Azure"
     battlefield "the empty water south of Belle Rive" 8300 3500
     illustration "harbour_day"
     to offer
@@ -61,7 +72,7 @@ mission "Six Sheep and a Wolf"
         conversation
             `Mrs Halloran presents you with a pair of socks. The brothers shake hands, first with you and then, by accident, with each other. Vidal pays up her orange as if it was costing her blood.`
             `Last off the *Little Sister* is a seasick passenger who negotiates the gangplank with a walking stick. He has spent the voyage sharing a berth with a crate of ducks.`
-            `"Good morning, Captain," says Lucian Ashcombe. "I thought that if I was going to ask people to sail in a convoy, I'd better find out what it was like." He leans on the bollard until the pier stops moving. "I thought it was magnificent. Are you doing anything tomorrow?"`
+            `"Good morning, <captain>," says Lucian Ashcombe. "I thought that if I was going to ask people to sail in a convoy, I'd better find out what it was like." He leans on the bollard until the pier stops moving. "I thought it was magnificent. Are you doing anything tomorrow?"`
         modify_entity port "Port Azure" news "A convoy has come in from Havana with nobody missing. The baker has made a cake in the shape of it. Captain Tibbs has been asked to stop ramming the pier."
         log "Brought six ships to Port Azure and didn't lose one, although Captain Tibbs of the Modesty did what he could. A seventh thing came with us: Captain Meekly of the Virtuous Amy was signalling to Vane's ships at night. Arana saw it, because he was up listening for petrels."
         log "When they took Meekly away, he swore that he was on our side, and told them to ask for a Mr Pell. Nobody has ever heard of him."

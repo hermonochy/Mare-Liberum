@@ -16,43 +16,6 @@ class TrafficMixin:
         weights = [0.65 + float(getattr(self, "faction_economies", {}).get(port.faction, {}).get("prosperity", 50.0)) / 100.0 for port in choices]
         return self.rng.choices(choices, weights=weights, k=1)[0]
 
-    @staticmethod
-    def harbour_berth_position(port, slot):
-        axis_x, axis_y = port.x - port.shore_x, port.y - port.shore_y
-        length = max(1.0, math.hypot(axis_x, axis_y))
-        axis_x, axis_y = axis_x / length, axis_y / length
-        perp_x, perp_y = -axis_y, axis_x
-        offset = (int(slot) - PORT_BERTH_CENTER_SLOT) * PORT_BERTH_SPACING
-        return port.x + axis_x * 26.0 + perp_x * offset, port.y + axis_y * 26.0 + perp_y * offset
-
-    def occupied_harbour_slots(self, port):
-        used = set()
-        if self.docked_port == port.name:
-            player_slot = int(getattr(self, "player_berth_slot", PORT_BERTH_CENTER_SLOT))
-            if player_slot in range(PORT_BERTH_COUNT):
-                used.add(player_slot)
-        for ship in getattr(self, "traffic_ships", []):
-            slot = int(getattr(ship, "berth_slot", -1))
-            if (ship.hull > 0 and getattr(ship, "port_dwell", 0.0) > 0.0
-                    and getattr(ship, "berth_port", "") == port.name
-                    and slot in range(PORT_BERTH_COUNT)):
-                used.add(slot)
-        return used
-
-    def nearest_available_harbour_slot(self, port, x, y, occupied=None):
-        used = self.occupied_harbour_slots(port) if occupied is None else set(occupied)
-        available = [slot for slot in range(PORT_BERTH_COUNT) if slot not in used]
-        if not available:
-            return None
-        return min(
-            available,
-            key=lambda slot: math.hypot(
-                self.harbour_berth_position(port, slot)[0] - x,
-                self.harbour_berth_position(port, slot)[1] - y,
-            ),
-        )
-
-
     def choose_traffic_faction(self, role):
         """Whose colours a new ship flies: the world's own mixture, with whatever the story has changed laid over it."""
         shares = {str(faction): float(weight) for faction, weight in TRAFFIC_FACTION_WEIGHTS.get(role, [])}
@@ -140,7 +103,7 @@ class TrafficMixin:
 
     def organise_npc_fleets(self):
         for role in ("merchant", "naval patrol"):
-            unassigned = [s for s in self.traffic_ships if s.hull > 0 and s.role == role and not s.fleet_id]
+            unassigned = [s for s in self.traffic_ships if s.hull > 0 and s.role == role and not s.fleet_id and not s.scripted]
             while len(unassigned) >= 2:
                 leader = unassigned.pop(0)
                 same_flag = [ship for ship in unassigned if getattr(ship, "faction", "") == getattr(leader, "faction", "")]
@@ -179,7 +142,7 @@ class TrafficMixin:
                     state["route_origin"] = str(leader.route_plan[0].get("port", ""))
                     state["route_kind"] = leader.route_kind
                     state["route_plan"] = [dict(stop) for stop in leader.route_plan]
-        free = [p for p in self.pirates if not p.dead and not p.objective_target and not p.fleet_id]
+        free = [p for p in self.pirates if not p.dead and not p.objective_target and not p.fleet_id and not p.scripted]
         while len(free) >= 2:
             leader = free.pop(0)
             if self.rng.random() > 0.62:
@@ -472,7 +435,7 @@ class TrafficMixin:
         if not was_hostile:
             self.add_journal(f"{source} struck {ship.name}. {ship.name} and any surviving ships in its fleet now regard your vessel as hostile.")
             self.toast_message(f"{ship.name} turns on you and runs out her guns.", 3.2)
-            self.start_active_mission_hook("provoke")
+            self.dispatch_mission_trigger("provoke", {"name": ship.name, "ship_class": ship.ship_type, "faction": ship.faction})
 
     def _combat_target_for_pirate(self, pirate):
         if pirate.npc_target_name == "__player__":
@@ -629,18 +592,13 @@ class TrafficMixin:
 
         occupied_berths = {}
         if self.docked_port:
-            player_slot = int(getattr(self, "player_berth_slot", PORT_BERTH_CENTER_SLOT))
-            if player_slot in range(PORT_BERTH_COUNT):
-                occupied_berths.setdefault(self.docked_port, set()).add(player_slot)
+            occupied_berths[self.docked_port] = {self.player_berth_slot}
         for berthed_ship in self.traffic_ships:
-            slot = int(getattr(berthed_ship, "berth_slot", -1))
-            berth_port = getattr(berthed_ship, "berth_port", "")
-            if (berthed_ship.hull > 0 and getattr(berthed_ship, "port_dwell", 0.0) > 0.0
-                    and berth_port and slot in range(PORT_BERTH_COUNT)):
-                occupied_berths.setdefault(berth_port, set()).add(slot)
+            if berthed_ship.hull > 0 and berthed_ship.port_dwell > 0.0 and berthed_ship.berth_port:
+                occupied_berths.setdefault(berthed_ship.berth_port, set()).add(berthed_ship.berth_slot)
 
         for ship in self.traffic_ships:
-            if ship.hull <= 0 or self.ship_is_disabled(ship):
+            if ship.hull <= 0 or self.ship_is_disabled(ship) or self.carry_out_orders(ship, dt):
                 continue
             self.ensure_traffic_route(ship)
             approach_target = self.ship_to_come_alongside(ship)
@@ -672,9 +630,8 @@ class TrafficMixin:
                     berth = self.ports_by_name.get(ship.berth_port)
                     if berth is not None:
                         ship.port_dwell = max(0.0, ship.port_dwell - dt)
-                        ship.x, ship.y = self.harbour_berth_position(berth, ship.berth_slot)
+                        ship.x, ship.y, ship.heading = self.berth_pose(berth, ship.berth_slot)
                         ship.vx = ship.vy = 0.0
-                        ship.heading = berth.exit_heading
                         if ship.port_dwell > 0.0 or ship.running_from:
                             ship.port_dwell = max(ship.port_dwell, 0.5)
                             continue
@@ -713,9 +670,9 @@ class TrafficMixin:
 
             if combat_target is None and not ship.retreating and target_port is not None and distance < 205.0:
                 used = occupied_berths.setdefault(target_port.name, set())
-                available = [slot for slot in range(PORT_BERTH_COUNT) if slot not in used]
-                if available:
-                    slot = min(available, key=lambda value: abs(value - PORT_BERTH_CENTER_SLOT) + self.rng.random() * 0.2)
+                available = [slot for slot in self.berth_slots(target_port) if slot not in used]
+                if len(available) > 1:
+                    slot = self.rng.choice(available)
                     used.add(slot)
                     ship.berth_port = target_port.name
                     ship.berth_slot = slot
@@ -724,9 +681,8 @@ class TrafficMixin:
                         ship.port_dwell += min(12.0, max(0, ship.fleet_size - 1) * 3.0)
                     self.traffic_port_call_started(ship, target_port)
                     self.replenish_npc_ship_at_port(ship)
-                    ship.x, ship.y = self.harbour_berth_position(target_port, slot)
+                    ship.x, ship.y, ship.heading = self.berth_pose(target_port, slot)
                     ship.vx = ship.vy = 0.0
-                    ship.heading = target_port.exit_heading
                     continue
                 ship.x, ship.y = self.harbour_holding_position(target_port, ship)
                 ship.vx = ship.vy = 0.0

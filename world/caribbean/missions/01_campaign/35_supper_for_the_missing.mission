@@ -3,7 +3,8 @@ mission "Supper for the Missing"
     description "Go to Hollow Harbour, where two hundred people vanished from their supper tables, and look for traces of Isabel Crowe."
     source "Free Sailors' Haven"
     destination "Hollow Harbour"
-    reward 120
+    reward auto
+    deadline auto
     illustration "dead_harbour"
     to offer
         has "A Quorum: done"

@@ -7,7 +7,8 @@ mission "Three Names on a List"
     waypoint "Mariner's Rest" "Return a pig to Mr Joseph Teague."
     waypoint "Belle Rive" "Return four hundred gold to Monsieur Lacombe."
     lead "The chest from under the ninth step is aboard, at Blackwater Haven, with three names still to be crossed off."
-    reward 700
+    reward auto
+    deadline auto
     to offer
         has "Return What Can Be Returned: done"
     on offer

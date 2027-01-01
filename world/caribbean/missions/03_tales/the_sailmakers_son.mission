@@ -3,7 +3,9 @@ mission "The Sailmaker's Son"
     description "Take a sailmaker's son from Tortuga to Port Azure, where he's to learn a trade that he hates."
     source "Tortuga"
     destination "Port Azure"
-    reward 290
+    reward auto
+    passengers 1
+    deadline auto
     passengers 1
     to show
         expression time >= 700 and jobs >= 1

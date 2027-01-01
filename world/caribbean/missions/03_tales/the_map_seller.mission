@@ -4,6 +4,7 @@ mission "One Previous Owner"
     source "Port de Lune"
     destination "Bellweather Cay"
     reward 150
+    deadline auto
     to show
         expression (gold >= 60)
     on offer

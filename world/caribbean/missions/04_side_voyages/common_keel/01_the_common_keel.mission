@@ -3,7 +3,8 @@ mission "The Common Keel"
     description "Three ports have paid for one escort squadron, and each has sent its own commander. Take their orders to the squadron at Tortuga."
     source "Port Royal"
     destination "Tortuga"
-    reward 360
+    reward auto
+    deadline auto
     to show
         expression time >= 2600 and jobs >= 4
     on offer

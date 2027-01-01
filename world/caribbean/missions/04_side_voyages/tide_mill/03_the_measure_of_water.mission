@@ -3,7 +3,8 @@ mission "The Measure of Water"
     description "Go back to Puerto Cielo and tell Mateo Cordero about the eel."
     source "Havana"
     destination "Puerto Cielo"
-    reward 330
+    reward auto
+    deadline auto
     to offer
         has "A Gate Above the Village: done"
     on offer

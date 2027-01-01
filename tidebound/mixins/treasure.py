@@ -9,10 +9,6 @@ class TreasureMixin:
         fixed_blockers = list(getattr(self, "land", []))
         fixed_blockers.extend(reef.polygon for reef in getattr(self, "reefs", []))
         fixed_blockers.extend(getattr(self, "harbour_wall_polygons", []))
-        fixed_blockers.extend(
-            island.get("polygon", []) for island in getattr(self, "dynamic_islands", [])
-            if island.get("polygon")
-        )
         for site in sites:
             original = (float(site.bottle_x), float(site.bottle_y))
             polygon = site.polygon
@@ -251,6 +247,7 @@ class TreasureMixin:
         self.relics.append(site.relic)
         self.add_journal(f"Unearthed the treasure of {site.island_name}: {site.reward} gold and {site.relic}.")
         self.toast_message(f"{site.reward} gold, and {site.relic}.", 6.0)
+        self.dispatch_mission_trigger("treasure_found", {"name": site.relic, "island": site.island_name, "amount": site.reward})
 
     def fail_treasure_guess(self, treasure_id):
         site = next((item for item in self.treasure_sites if item.treasure_id == treasure_id), None)

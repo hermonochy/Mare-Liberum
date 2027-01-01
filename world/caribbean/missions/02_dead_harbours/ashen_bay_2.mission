@@ -4,7 +4,8 @@ mission "The Other Half"
     source "Redoubt"
     destination "Puerto Escondido"
     lead "Luc Marchand, the cooper at Redoubt, has given you something to show his brother. He says it's not a letter."
-    reward 130
+    reward auto
+    deadline auto
     to offer
         has "Two Sides of One Wall: done"
     on offer

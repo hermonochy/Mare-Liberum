@@ -3,7 +3,8 @@ mission "The Water in the Tanks"
     description "The hulk needs a new water tank if she's going to pass an inspection. Order one at Havana."
     source "Saint Brigid"
     destination "Havana"
-    reward 420
+    reward auto
+    deadline auto
     to offer
         has "Those Who Were Left Aboard: done"
     on offer

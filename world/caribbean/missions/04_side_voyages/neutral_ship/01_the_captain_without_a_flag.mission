@@ -3,7 +3,8 @@ mission "The Captain Without a Flag"
     description "A rescue ship that picks up the wounded from both sides has been seized by the patrol. Take her surgeon's appeal to Port Azure."
     source "Free Sailors' Haven"
     destination "Port Azure"
-    reward 350
+    reward auto
+    deadline auto
     to show
         expression time >= 1700 and jobs >= 3
     on offer

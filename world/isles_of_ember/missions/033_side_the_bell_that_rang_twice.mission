@@ -4,7 +4,8 @@ mission "The Bell That Rang Twice"
     description "Help Pell at Mothlight."
     source "Starfall Abbey"
     destination "Mothlight"
-    reward 225
+    reward auto
+    deadline auto
     speaker offer "Pell"
     offer_expression "flag('ember_revised_01') and not flag('ember_revised_side_03')"
     on offer

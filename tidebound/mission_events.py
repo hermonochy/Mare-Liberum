@@ -6,6 +6,7 @@ from pathlib import Path
 from .config import FACTION_SETTINGS, MISSION_SUPPORT_CONFIG, SHIP_CLASSES, TRADE_GOODS_BY_ID
 from .mission_system import MissionParser
 from .outfit_catalogue import OUTFIT_UPGRADES
+from .script_actions import PARSERS
 from .ship_attributes import parse_attributes
 
 
@@ -101,6 +102,7 @@ ACTION_TYPES = {
     "remove_variable",
     "schedule_action",
     "emit_event",
+    *PARSERS,
 }
 
 COMPARISON_OPERATORS = {"==", "!=", ">", ">=", "<", "<=", "in", "not_in", "contains"}

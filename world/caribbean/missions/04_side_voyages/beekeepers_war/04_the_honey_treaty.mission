@@ -3,7 +3,8 @@ mission "The Honey Treaty"
     description "Take the perfumer's contract back to Belle Rive. It needs two signatures."
     source "Port de Lune"
     destination "Belle Rive"
-    reward 360
+    reward auto
+    deadline auto
     to offer
         has "Four Acres of Lavender: done"
     on offer

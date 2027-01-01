@@ -4,7 +4,8 @@ mission "The Ship That Returned Empty"
     description "Search the returned cutter at Greywater."
     source "Veyr's Crossing"
     destination "Greywater"
-    reward 675
+    reward auto
+    deadline auto
     speaker offer "Mira"
     offer_expression "flag('mirror_revised_04') and not flag('mirror_revised_05')"
     on offer

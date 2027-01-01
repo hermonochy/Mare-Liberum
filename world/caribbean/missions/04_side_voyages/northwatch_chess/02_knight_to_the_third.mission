@@ -3,7 +3,8 @@ mission "Knight to the Third"
     description "Take a chessboard, a book of rules and some good news to Edwin Moss at Northwatch."
     source "Havana"
     destination "Northwatch"
-    reward 320
+    reward auto
+    deadline auto
     to offer
         has "The Enemy Off Northwatch: done"
     on offer

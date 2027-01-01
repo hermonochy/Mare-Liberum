@@ -3,7 +3,8 @@ mission "What's Next"
     description "Take the chickens to Mercy's End."
     source "Gallows Key"
     destination "Mercy's End"
-    reward 300
+    reward auto
+    deadline auto
     passengers 1
     to show
         expression mission("The Chicken House") == "done"

@@ -18,14 +18,31 @@ class DialogueRenderingMixin:
         return self.illustrations.get(name)
 
     def dialogue_illustration(self):
-        mission = self.conversation.mission
+        mission, vessel = self.conversation.mission, self.conversation.vessel
+        if vessel is not None and vessel.hull > 0:
+            return self.vessel_picture(vessel)
         return self.illustration(getattr(mission, "illustration", "")) or self.illustration(getattr(mission, "mission_id", ""))
+
+    def vessel_picture(self, vessel):
+        """A ship under sail on a painted sea, framed like a print."""
+        look = self.selected_ship_details(vessel)["look"]
+
+        def paint():
+            picture = pygame.Surface((380, 250))
+            for row in range(250):
+                picture.fill((30 + row // 12, 78 + row // 6, 96 + row // 7), (0, row, 380, 1))
+            ship = self.ship_sprites.portrait(look, (350, 210))
+            picture.blit(ship, ship.get_rect(center=(190, 125)))
+            pygame.draw.rect(picture, self.ui.BRASS_DARK, picture.get_rect(), 3)
+            return picture
+        return self.scene.pictures.get(("hailed", look), paint)
 
     def dialogue_lines(self, width, art_width, art_rows):
         """The conversation so far as (runs, was it the captain speaking) lines, flowed around the picture."""
         paragraphs = list(self.conversation.read_history)
-        if isinstance(self.conversation.current, TextNode):
-            paragraphs.append(self.conversation.current.text)
+        current = self.conversation.current
+        if isinstance(current, (TextNode, AskNode)):
+            paragraphs.append(current.prompt if isinstance(current, AskNode) else current.text)
         lines = []
         for paragraph in paragraphs:
             if lines:
@@ -119,6 +136,13 @@ class DialogueRenderingMixin:
         self._dialogue_click_owner = (self.conversation, current)
         if isinstance(current, ChoiceNode) and current.options:
             self.draw_dialogue_choice(area, current)
+        elif isinstance(current, AskNode):
+            box = pygame.Rect(area.x + area.width // 8, area.bottom - 50, area.width * 3 // 4 - 130, 48)
+            done = pygame.Rect(box.right + 12, box.y + 3, 118, 42)
+            self.draw_conversation_history(pygame.Rect(area.x, area.y, area.width, box.top - area.y - 18))
+            self.draw_answer_box(box, self.conversation.answer)
+            self.ui.draw_button(self.screen, done, "Write it", self.small_font, selected=True)
+            self._dialogue_click_targets.append((done, None))
         elif isinstance(current, TextNode):
             row = pygame.Rect(0, 0, 220, 42)
             row.midbottom = (area.centerx, area.bottom)

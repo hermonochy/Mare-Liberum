@@ -31,20 +31,65 @@ python tools/playtest_missions.py caribbean # plays the story through with rando
 
 `playtest_missions.py` takes `--seed` to repeat a run and `--transcript FILE` to write out every line that was shown, which is the quickest way to proofread.
 
+## A whole mission
+
+```text
+mission "The Slow Ships"
+    category "side"
+    description "See two merchantmen from Port Royal to Havana, and call at the cay on the way."
+    source "Port Royal"
+    destination "Havana"
+    reward auto
+    deadline auto
+    ship "Patience" "Merchantman" friendly fleeing leisurely to "Havana"
+    ship "Prudence" "Brig" friendly fleeing to "Havana"
+    objective arrive "Patience" "Prudence" 1 says "See at least one of them into Havana"
+    objective optional land "Driftwood Cay" says "Look for the cooper on Driftwood Cay"
+    on offer
+        conversation
+            `"<captain>," says the clerk, "we have two ships and no guns. You have <days_allowed> days, and there is <reward> gold in it."`
+            choice
+                `"Done."`
+                    accept
+                `"Not today."`
+                    defer
+    on ashore "Driftwood Cay" once
+        conversation
+            `The cooper is sitting on his toolbox. He has been expecting somebody called <player_name> for a week.`
+        set found_the_cooper true
+    on ship_lost
+        conversation
+            `<event_ship> is gone. There will be a letter to write.`
+    on when "ship_distance('Patience') > 4000" once
+        conversation
+            `Patience has dropped a long way astern. She is firing a gun to remind you about it.`
+    on visit
+        conversation
+            `They come in one after the other, as if it had been easy.`
+```
+
+## Several missions at once
+
+A captain can have any number of missions in hand. Two rules keep them apart:
+
+- A harbour hands out one mission for each visit. Whatever else is waiting there goes on the Special Jobs list, and can be taken the next time the ship puts in. Missions that begin at sea are not limited.
+- The sailing lessons are taken one at a time, before anything else.
+
+Each mission keeps its own progress, ships, deadline and `mission` variables. Scenes wait for each other, so two missions can react to the same event. Put `exclusive` in a mission that can't share the captain with any other.
+
+Write scenes with this in mind. The ship may have come from anywhere, and the player may have been doing something else for a week.
+
 ## Telling the player where to go
 
 | Directive | Effect |
 | --- | --- |
 | `lead "..."` | The sentence shown when this mission is the next one available: in the log, on the slip at the bottom right, and when the mission before it ends. Name the harbour. |
 | `illustration "harbour_dawn"` | A picture from `assets/dialogue/illustrations`, by file name without its extension. |
-| `deadline_days 12` | Game days allowed. One day is 60 seconds of sailing at normal speed. |
-| `enemy "The Kestrel" "Corvette" fleeing laden` | A named target for a battle. The class is optional, and so are the [attributes](#ship-attributes) after it. |
 | `battlefield "the waters off Redoubt" 23178 10720` | Where the battle is, in the same units as `world.mare`. Every battle needs one. |
-| `support_ship "Nancy" "Brig" aggressive` | A ship that sails with the player for this mission, with attributes if she needs any. |
 | `log "text"` | Adds a line to the Voyage page. |
 | `log "People" "Mara Bell" "text"` | Adds a note about somebody to the People page. |
 
-In dialogue, `<ship>` becomes the name of the player's ship and `*asterisks*` set italics. An option can hold text and commands before it jumps elsewhere:
+`*Asterisks*` set italics. An option can hold text and commands before it jumps elsewhere:
 
 ```text
 choice
@@ -55,7 +100,209 @@ choice
         goto quiet
 ```
 
-Conversations belong to a stage of the mission: `on offer`, `on accept`, `on depart`, which plays once, the first time the ship casts off, `on waypoint_1`, `on visit` at the destination and `on complete`. A battle can also have `on kill`, after each ship, and `on victory`, which takes its place after the last one. If the last ship was boarded and taken rather than sunk, `on capture` plays instead, when there is one. Missions that end at sea, such as `objective explore`, go straight to `on complete`.
+### Pay and time
+
+| Directive | Effect |
+| --- | --- |
+| `reward auto` | The going rate for the distance, the load, the danger and the hurry. `reward auto 1.5` pays half as much again. |
+| `reward 300` | Exactly 300 gold. Use this when somebody says the sum out loud, and `reward 0` when there is no pay. |
+| `passengers 3` | People to be carried. They put the price up. |
+| `cargo_tons 20` | Cargo to be carried. It puts the price up. It doesn't take up the hold. |
+| `risk 0.5` | Danger that isn't a battle, from 0 to 1 or so: prison breaks, customs, bad company. |
+| `deadline auto` | Time for the whole voyage three times over, and a week besides, with more for every battle and task. It leaves room for weather, delays and a detour or two. |
+| `deadline express` | Enough time, and none to spare. It pays more. |
+| `deadline_days 12` | Exactly 12 days. One day is 60 seconds of sailing at normal speed. |
+| `deadline none` | It can wait for ever. So can any mission that doesn't mention a deadline. |
+
+The clock only runs at sea. The player is told when there are five days left, and again at the end. When the time runs out, `on timeup` plays, or `on fail` if there isn't one. Main missions can then be taken on again, and others can't.
+
+The sums are in `tidebound/contracts.py`, and the job board uses them too. A world can change any of them with a `CONTRACT_RATES` table in `world.mare`. To see what every mission pays and how long it allows:
+
+```bash
+python tools/price_missions.py caribbean
+```
+
+## Objectives
+
+A mission can ask for any number of things, one `objective` to a line:
+
+```text
+objective [optional] <kind> ["target" ...] [how many] [x y] [says "what to tell the player"]
+```
+
+They can be done in any order, unless the mission says `ordered`. When all of them are done, `on objectives_done` plays. A battle, or a mission with an `on visit` scene, then sends the player to the `destination`. Any other ends there and then. `on objective_2` plays when the second one is done. An `optional` one never holds anything up.
+
+| Kind | What has to be done |
+| --- | --- |
+| `kills 2` | Deal with the mission's own enemies. |
+| `destroy "Name"`, `capture`, `board`, `disable` | Sink, take, board or cripple that ship. Without a name, any ship will do, and a number asks for several. |
+| `hail "Name"`, `repair "Name"` | Talk to a ship, or see her mended, in a yard or at sea. |
+| `arrive "Name" "Name" 1` | See ships safely in. The number is how many have to get there, and the mission fails if too few are left. |
+| `escape` | Shake off everybody who is giving chase. |
+| `race` | Be home before every `racer`. Coming second fails the mission. |
+| `land "Island"` | Run a boat up its beach. |
+| `explore "Island"`, `discover "Island"`, `reach "the wreck buoy" 5200 3100` | Close with an island, sight it, or get to a place at sea. |
+| `rescue "the Baxters" 2 5200 3100` | Pick up two people at that place, with **R**. Without a place, it counts anybody rescued by any means. |
+| `salvage "wreck"`, `discover_wreck "wreck"`, `treasure "relic"` | Work a wreck, find one, or dig something up. |
+| `visit_port "Havana"` | Put in there. `waypoint` does the same thing in a fixed order, with a scene for each. |
+| `gold 5000`, `crew 40`, `ships 3`, `combat_rating 20` | Have that much. |
+| `own_ship "Frigate"`, `outfit "Lateen Cut"`, `cargo "rum" 20` | Own it, have it fitted, or carry it. |
+| `standing "Merchant League" 30` | Be that well thought of. |
+| `jobs 3`, `buy "sugar" 10`, `sell "rum" 10` | Do that much business, counted from when the mission began. |
+| `event crew_hired 5` | Any [event](#scenes-and-events) at all, that many times. |
+| `when "ships >= 2 and gold > 900"` | Any [condition](#starting-missions-from-conditions-or-events) at all. |
+
+## Ships in a mission
+
+| Directive | Who she is |
+| --- | --- |
+| `enemy "The Kestrel" "Corvette" fleeing laden` | A target, waiting at the battlefield. The class is optional. |
+| `support_ship "Nancy" "Brig" aggressive` | Sails with the player, in the line with the other escorts. |
+| `ship "Patience" "Merchantman" friendly fleeing` | Goes about her own business. She can be `friendly`, `neutral` or `hostile`. |
+| `racer "Percival's Pride" "Brigantine" urgent` | A rival in a race. |
+
+[Attributes](#ship-attributes) come after the class. Any of these ships can be given somewhere to go, either on the same line or on one of its own. She calls at each place in turn, and stays at the last:
+
+```text
+ship "Patience" "Merchantman" friendly leisurely to "Tortuga" "Havana"
+course "Nancy" "Tortuga" 6000 4200 "Port Royal"
+```
+
+Places are harbours by name, or an x and a y in the units of `world.mare`. `urgent` ships make all the sail they can and don't stop to fight. `leisurely` ones take their time. A ship with somewhere to go finds her own way round whatever is between, and doesn't wait for the player.
+
+Racers with no course of their own take the mission's waypoints and destination. They sail a little harder when the player is ahead and a little easier when he is a long way behind, so a race stays a race. The HUD shows the player's place. `on race_won` or `on race_lost` plays at the finish.
+
+When the mission is over, the ships that are left finish their voyages and go back to ordinary life.
+
+## Scenes and events
+
+A scene is a section that starts with `on`. The ones that belong to the mission's own progress are:
+
+| Scene | When it plays |
+| --- | --- |
+| `offer` | When the mission is offered. |
+| `accept` | When it has been taken on. |
+| `decline` | When it is refused. |
+| `defer` | When it is put off. |
+| `depart` | When you leave harbour after taking it on. |
+| `leave` | When another word for depart. |
+| `enter` | When you come into any harbour, before anything else. |
+| `waypoint` | When you call at any waypoint. |
+| `stopover` | When another word for waypoint. |
+| `visit` | When you reach the destination with everything done. |
+| `complete` | When it is being paid for. |
+| `fail` | When it has been failed. |
+| `timeup` | When it has been failed because the time ran out. |
+| `abort` | When you gave it up. |
+| `kill` | When one of its enemies is beaten. |
+| `capture` | When the last of its enemies is taken. |
+| `victory` | When the last of its enemies is beaten. |
+| `objectives_done` | When everything asked for is done. |
+| `ship_lost` | When a ship you were to see safely in is lost. |
+| `race_won` | When you came home first. |
+| `race_lost` | When somebody beat you. |
+
+`on waypoint_1`, `on waypoint_2` and so on play at each call, and `on objective_1` and so on as each objective is done. If the last enemy was taken rather than sunk, `on capture` plays instead of `on victory`, when there is one. Missions that end at sea, such as `objective explore`, go straight to `on complete`.
+
+Any other scene waits for an event, for as long as the mission is in hand:
+
+```text
+on destroyed
+on hailed "The Gull"
+on ashore "Driftwood Cay" once
+on when "hull_percent < 40" once
+```
+
+A name in quotes means that it has to be about that ship, island, port, good or fitting. `once` means that it only plays the first time. `on when` watches a condition, and always plays only once.
+
+| Event | What has happened | What it says about itself |
+| --- | --- | --- |
+| `landing` | You make fast in a harbour. | Port, faction, prosperity, services, shipyards. |
+| `departed` | You cast off. | Port, faction. |
+| `ashore` | A boat is run up a beach. | Name and island, boat, first (whether it is the first time). |
+| `boat_lowered` | You take to the ship's boat. | Name (the boat), ship. |
+| `boat_recovered` | The boat is hoisted in again. | Name (the boat), ship. |
+| `island_discovered` | An island comes into sight for the first time. | Name, island. |
+| `treasure_found` | A chest is dug up. | Name, island, amount. |
+| `wreck_found` | A wreck is found. | Name, x, y. |
+| `wreck_salvaged` | Something is raised from a wreck. | Name, amount. |
+| `reef_struck` | The flagship touches bottom. | Name (the reef), hull_percent. |
+| `disabled` | A ship is crippled. | Name, ship_class, faction, by_player, flagship. |
+| `destroyed` | A ship is sunk. | Name, ship_class, faction, cause, by_player, x, y. |
+| `repaired` | A ship is mended, at sea or in a yard. | Name, helper, flagship, where. |
+| `boarding` | A boarding fight begins. | Name, ship_class, faction, attacker, by_player. |
+| `boarding_captured` | A ship is taken. | Name, ship_class, faction, by_player. |
+| `boarding_repelled` | Your boarders are driven off, or called back. | Name, ship_class. |
+| `under_attack` | You are hit, after a quiet spell. | Name, faction, hull_percent. |
+| `provoke` | You fire on somebody who was not your enemy. | Name, ship_class, faction. |
+| `pursued` | Somebody begins to chase you. | Name, ship_class, faction, count. |
+| `escaped` | You have shaken off everybody who was chasing you. | Name, names, count. |
+| `rescued` | People are taken out of the water. | Name, count, mission. |
+| `encounter` | A ship comes near, for missions with an `on encounter` scene. | Name, ship_class, faction. |
+| `hailed` | You hail a ship. | Name, ship_class, faction. |
+| `bribed` | A ship takes your money and goes away. | Name, ship_class, faction, amount. |
+| `order_given` | A ship is given orders, by you or by a script. | Name, order, ship. |
+| `ship_arrived` | A ship gets where she was sent. | Name, port, ship_class, final, mission. |
+| `race_finished` | You finish a race. | Mission, amount (your place), won. |
+| `outfit_installed` | Something is fitted to one of your ships. | Name, outfit, ship, flagship. |
+| `ship_bought` | You buy a ship. | Name, ship_class, port, amount. |
+| `ship_sold` | You sell a ship. | Name, ship_class, port, amount. |
+| `ship_renamed` | A ship is given a new name. | Name, previous_name, flagship. |
+| `flagship_changed` | You move to another ship. | Name, ship_class. |
+| `crew_hired` | Hands are taken on. | Name (the ship), count. |
+| `cargo_bought` | You buy cargo. | Name and good, amount, port. |
+| `cargo_sold` | You sell cargo. | Name and good, amount, port. |
+| `job_accepted` | You take a job from a board. | Name, kind, port, amount. |
+| `job_done` | A job is paid for. | Name, kind, port, amount. |
+| `job_failed` | A job is lost. | Name, kind, cause. |
+| `mission_started` | A mission is taken on. | Name, mission. |
+| `mission_done` | A mission is finished. | Name, mission, amount. |
+| `mission_failed` | A mission is failed. | Name, mission, cause. |
+| `objective_done` | One objective is done. | Name, number, mission. |
+| `deadline_near` | A mission's time is nearly up. | Name, mission, amount (days left). |
+| `day_passed` | Midnight at sea. | Amount (the day of the voyage). |
+| `combat_rating_changed` | Your combat rating changes. | Amount, previous, combat_rating. |
+| `port_faction_changed` | A port changes hands. | Port, faction, previous_faction. |
+| `port_services_changed` | A port gains or loses a service. | Port, services, shipyards. |
+| `ship_faction_changed` | A ship changes sides. | Name, faction, previous_faction. |
+| `entity_created` | A script makes something. | Entity_kind, entity_id, name. |
+| `entity_modified` | A script changes something. | Entity_kind, entity_id. |
+| `entity_deleted` | A script removes something. | Entity_kind, entity_id, name. |
+
+In a condition, each detail has `event_` in front of it, such as `event_ship`, `event_port` or `event_amount`. In dialogue it is a [token](#words-that-are-filled-in), such as `<event_ship>`.
+
+Things that scripts make and remove also have events of their own, such as `port_created`, `island_created` and `wreck_deleted`. `emit_event` sends out an event with any name you like.
+
+The list lives in `tidebound/mission_triggers.py`. To add an event, name it there, and call `dispatch_mission_trigger` where it happens.
+
+## Words that are filled in
+
+Anything in angle brackets is filled in when the line is shown. They work in dialogue, replies, log entries and commands.
+
+| Token | Becomes |
+| --- | --- |
+| `<player_name>`, `<captain>` | What the player is called. The second has "Captain" in front of it. |
+| `<flagship>` or `<ship>`, `<original_ship>`, `<ship_class>` | The player's ship, the first one he had, and what kind this one is. |
+| `<crew_count>`, `<max_crew>`, `<total_crew>`, `<morale>`, `<hull_percent>` | Her people and her condition. |
+| `<escort_count>`, `<fleet_count>`, `<escort_name>`, `<boat>` | The rest of the fleet. `<fleet_count>` includes the flagship. |
+| `<gold>`, `<cargo_load>`, `<cargo_space>`, `<cargo:rum>` | Money and goods. |
+| `<current_port>`, `<last_port>`, `<nearest_port>`, `<port_faction>`, `<nearest_island>`, `<region>` | Where he is. |
+| `<date>`, `<hour>`, `<weather>` | When it is, and what it's like out. |
+| `<combat_rating>`, `<ships_sunk>`, `<jobs_done>`, `<standing:Merchant League>` | His reputation. |
+| `<mission>`, `<source>`, `<destination>`, `<next_stop>`, `<reward>`, `<days_left>`, `<days_allowed>` | This mission. |
+| `<enemy>`, `<enemies_left>`, `<battlefield>`, `<passengers>`, `<race_place>`, `<race_leader>` | More about this mission. |
+| `<event_ship>`, `<event_class>`, `<event_port>`, `<event_faction>`, `<event_island>`, `<event_outfit>`, `<event_good>`, `<event_count>`, `<event_amount>` | What set off this scene. |
+| `<flag:name>`, `<var:name>` | A flag, or a variable. |
+
+The parser refuses a token that it doesn't know. To add one, give it a line in `tidebound/dialogue_tokens.py`.
+
+### Asking the player something
+
+```text
+ask player_name `"And you'd be?"`
+```
+
+This puts a box under the question for the player to type in. `player_name` is the captain's own name, and the autosave is named after it. Any other word is kept as a variable, for `<var:word>` and `var('word')`. The first mission of each world asks for the player's name.
 
 ## Ship attributes
 
@@ -79,6 +326,8 @@ support_ship "The Magpie" "Sloop" fleeing
 | `yielding` | Strikes her colours as soon as she's boarded, without a fight. |
 | `veteran` | Shoots straighter, reloads faster and is harder to board. |
 | `laden` | Carries three times the usual cargo, so she's worth more taken than sunk. |
+| `urgent` | Makes all the sail she can to where she is going, and doesn't stop for a fight. |
+| `leisurely` | Takes her time about it. |
 | `bounty` | Has a gold piece over her on the screen and a ring on the chart. This only marks her: the reward is the mission's, or the event's `bounty=`. |
 
 A ship whose attributes don't include `aggressive`, `fighting` or `fleeing` is given `fighting`. An `enemy` with no attributes at all is `aggressive hunting`. Some pairs contradict each other, such as `aggressive` and `fleeing`, and the checker refuses them.
@@ -115,18 +364,37 @@ mission "A New Harbour Compact"
 
 `start_on` accepts one or more comma-separated event names. `start_event` is an alias. Event names are case-insensitive; spaces and hyphens are normalised to underscores, and common aliases are accepted (`port_landing` becomes `landing`, `ship_destroyed` becomes `destroyed`, and `player_disabled` becomes `disabled`).
 
-`start_expression` is checked when a declared start event occurs. It can also be used by itself, without `start_on`, in which case the expression is checked continuously while no other mission or conversation is active. This is useful for thresholds and proximity requirements:
+`start_expression` is checked when a declared start event occurs. It can also be used by itself, without `start_on`, in which case the mission begins as soon as the expression is true and nobody is talking. This is useful for thresholds and proximity requirements:
 
 ```text
 start_expression "combat_rating >= 12 and escorts >= 3 and ship_class == 'Frigate'"
 ```
 
-The expression language supports boolean `and`, `or`, `not`, comparisons, arithmetic and named functions. Available context includes:
+The expression language supports boolean `and`, `or`, `not`, comparisons, arithmetic and named functions. It can ask about:
 
-- Player state: `gold`, `world_time`, `at_sea`, `docked`, `docked_port`, `region`, `ship_class`, `hull`, `hull_percent`, `speed`, `wind_strength`, `sail_setting`, `escorts`, `fleet`, `fleet_power`, `combat_rating`, `combat_kills`, `disabled`, `boarding`, and `boarding_target`.
-- Current port: `current_port_faction`, `current_port_prosperity`, `current_port_services`, and `current_port_shipyards`.
-- Trigger payload: `event_name`, `event_entity`, `event_entity_kind`, `event_entity_id`, `event_port`, `event_faction`, `event_previous_faction`, `event_ship_class`, `event_prosperity`, `event_hull_percent`, `event_services`, `event_shipyards`, `event_by_player`, `event_cause`, `event_attacker`, `event_attacker_faction`, `event_x`, `event_y`, `event_amount`, `event_combat_rating`, and `event_previous_combat_rating`.
-- Functions: `port_faction(name)`, `port_prosperity(name)`, `port_has_service(service[, port])`, `port_has_shipyard(yard[, port])`, `shipyard_has_class(yard, ship_class)`, `distance_to_entity(kind, name)`, `entity_exists(kind, name)`, `escort_count()`, `has_ship_class(ship_class)`, `faction_standing(faction)`, `standing(faction)`, `flag(key)`, `variable(key[, scope])`, `var(key[, scope])`, `visited(port)`, `visits(port)`, `mission(id)`, `has_mission(id)`, `near_port(port)`, `distance_to_port(port)`, `near_island(name)`, `island_known(name)`, `near_wreck(name)`, `wreck_known(name)`, `ships_nearby([radius])`, `cargo(good)`, `upgrade(name)`, and `since_mission(id)`.
+- **The captain**: `player_name`, `gold`, `crew`, `total_crew`, `max_crew`, `morale`, `combat_rating`, `combat_kills`, `jobs`, `relics`, `unique_items`, `missions_in_hand`.
+- **The ship**: `ship_name`, `original_ship`, `ship_class`, `hull`, `hull_percent`, `disabled`, `speed`, `sail_setting`, `oars_deployed`, `boat`, `in_boat`, `cargo_load`, `cargo_free_space`, `boarding`, `boarding_target`.
+- **The fleet**: `escorts`, `ships` (which counts the flagship), `fleet_power`, `pursuers`, `nearby_ships`.
+- **The day**: `world_time`, `day`, `hour`, `weather`, `wind_strength`, `wind_angle`, `region`, `at_sea`, `docked`, `docked_port`, `random`.
+- **The port**: `current_port_faction`, `current_port_prosperity`, `current_port_services`, `current_port_shipyards`.
+- **This mission**: `days_left`, `enemies_left`, `ships_lost`, `ships_arrived`, `race_place`, `stops_made`, `all_done`.
+- **The event**: `event_name`, and `event_` in front of any detail in the [table of events](#scenes-and-events): `event_ship`, `event_ship_class`, `event_faction`, `event_port`, `event_island`, `event_outfit`, `event_good`, `event_order`, `event_cause`, `event_attacker`, `event_by_player`, `event_flagship`, `event_first`, `event_final`, `event_won`, `event_amount`, `event_count`, `event_x`, `event_y` and the rest.
+
+| Function | Answers |
+| --- | --- |
+| `flag(key)`, `has_flag(key)`, `var(key[, scope])` | A flag or a variable. |
+| `mission(title)`, `has_mission(title)`, `since_mission(title)` | Its state, whether it has been taken on, and how many seconds ago it was finished. |
+| `objective_done(n)`, `objective_count(n)`, `arrived(ship)` | How this mission is getting on. |
+| `visited(port)`, `visits(port)`, `landed(island)` | Where the captain has been. |
+| `near_port(port[, distance])`, `distance_to_port(port)`, `near_island(name[, distance])`, `near_wreck(name)` | How close he is. |
+| `ship_afloat(name)`, `ship_disabled(name)`, `ship_distance(name[, other])`, `ship_at(name, port)`, `ship_order(name)` | Any ship, by name. |
+| `ships_nearby([distance[, faction]])`, `escort_count()`, `has_ship_class(class)` | How many there are, and of what. |
+| `island(name, property)`, `island_known(name)`, `wreck_known(name)` | [Islands](#islands) and wrecks. |
+| `outfit(name)`, `upgrade(name)`, `cargo(good)`, `standing(faction)` | What the captain has. |
+| `port_faction(port)`, `port_prosperity(port)`, `port_has_service(service[, port])`, `port_has_shipyard(yard[, port])`, `shipyard_has_class(yard, class)` | Harbours. |
+| `distance_to_entity(kind, name)`, `entity_exists(kind, name)`, `event(id)` | Anything else. |
+
+To add a variable, give it a line in `tidebound/mixins/script_expressions.py`. To add a function, write a method there whose name begins with `ask_`.
 
 For example, a mission can begin when the player comes within 900 chart units of a named island and has at least two escorts:
 
@@ -136,43 +404,36 @@ start_expression "distance_to_entity('island', 'Whisper Cay') <= 900 and escort_
 
 `distance_to_entity(kind, name)` has meaningful positions for `port`, named `island`, `reef`, `wreck`, `ship`, `fleet`, and generic entities that define both `x` and `y`. A fleet uses the average position of its surviving member ships; factions, ship classes and shipyards have no map position. `entity_exists(kind, name)` can also test `fleet`, `faction`, `ship_class`, and `shipyard`. An unknown or non-positional entity is treated as very far away by `distance_to_entity`.
 
-## Event sections
+## Commands
 
-A mission can react to world events while active by defining sections such as:
+These work in scenes, in replies and in events, along with the world commands in the next section.
 
-```text
-on landing
-    conversation
-        `You have made landfall.`
-on disabled
-    log "The flagship has been disabled."
-on boarding
-    log "A boarding action has begun."
-on boarding_captured
-    log "A vessel has been captured."
-on destroyed
-    log "A ship has gone down."
-on combat_rating_changed
-    log "Your combat reputation has changed."
-on port_faction_changed
-    log "A harbour has changed hands."
-on port_services_changed
-    log "The harbour's facilities have changed."
-on ship_faction_changed
-    log "A vessel has changed allegiance."
-on entity_created
-    log "A scripted world entity has been created."
-on entity_modified
-    log "A scripted world entity has been altered."
-on entity_deleted
-    log "A world entity has been removed."
-```
+| Command | What it does |
+| --- | --- |
+| `order "The Gull" sail_to "Havana" urgent` | Sends her there. Several places make a route, and the pace at the end can be left out. |
+| `order "The Gull" follow "Nancy"` | Keeps her beside another ship. `player` is the flagship. |
+| `order "The Gull" attack "The Kestrel"`, `repair`, `flee`, `scatter`, `hold`, `resume` | `repair` takes her alongside a crippled ship to get her moving. `flee` can name who to run from. `resume` puts her back in the line. |
+| `set_pace "The Gull" leisurely` | `urgent`, `steady` or `leisurely`. |
+| `set_attitude "The Gull" hostile` | `hostile`, `neutral` or `friendly`. It lasts until the player attacks her. |
+| `spawn_ship "The Gull" "Sloop" friendly fleeing near="Havana" to "Tortuga"` | Puts one ship to sea. `at=5200,3100` or `near=` says where, and it is beside the player otherwise. `faction=` says whose she is. |
+| `disable_ship`, `sink_ship`, `restore_ship "The Gull"` | Cripples her, sinks her, or makes her as good as new. |
+| `give_ship "The Gull" "Brig"`, `take_ship "The Gull"`, `rename_ship "The Gull" "The Goose"` | Changes what the player owns. |
+| `fit_outfit Lateen Cut` | Fits something to the flagship, for nothing. |
+| `start_mission "Title"`, `complete_mission`, `fail_mission` | Starts, pays for or fails a mission. Without a title it is this one. |
+| `complete_objective 2` | Ticks off the second objective. |
+| `set_deadline 5`, `extend_deadline 3` | Days from now, and days more. A minus sign takes some away. |
+| `play_scene secret_door` | Plays `on secret_door`, which can have any name. |
+| `discover_island "Whisper Cay"`, `hide_island "Whisper Cay"` | Puts an island on the chart, or takes it off. |
+| `pass_days 2` | Lets time go by, for deadlines as well. |
+| `damage_ship 30` | Takes 30 parts in a hundred off the flagship's hull, but never sinks her. |
+| `move_flagship 5200 3100` | Puts the flagship somewhere else, if she is at sea. |
+| `set_player_name "Tess"` | Gives the captain a new name. |
 
-The runtime also emits kind-specific entity events such as `port_created`, `island_created`, `ship_created`, `wreck_deleted`, and `shipyard_deleted`. Ship disablement, boarding and destruction events include the affected vessel's name, faction and class where available. Destruction events include whether the player caused the sinking and the cause recorded by the game. Combat-rating events include the previous and new rating and the amount awarded.
+Where a command takes a ship, `escorts` means all of the player's own, `convoy` all the friendly ships of this mission, and `enemies` all its enemies.
 
-Available lifecycle events include `landing`, `disabled`, `boarding`, `boarding_captured`, `destroyed`, `combat_rating_changed`, `port_faction_changed`, `port_services_changed`, `ship_faction_changed`, `entity_created`, `entity_modified`, `entity_deleted`, and the kind-specific created/deleted events. Active mission event sections work even if the event is not listed in `start_on`.
+To add a command, write its parser in `tidebound/script_actions.py`, and a method called `script_<name>` in `tidebound/mixins/script_actions.py`.
 
-## Dynamic world commands
+## Changing the world
 
 The following commands work in dialogue actions, choice actions, and ambient mission-event actions. JSON properties are passed as a single-quoted JSON object so the mission parser keeps the entire object together.
 
@@ -191,6 +452,20 @@ create_entity ship "League Tender" '{"ship_type": "Sloop", "attitude": "neutral"
 create_entity ship "League Escort" '{"ship_type": "Sloop", "attitude": "escort", "x": 18200, "y": 12200, "faction": "Salt League"}'
 create_entity fleet "Salt League Squadron" '{"attitude": "friendly", "ships": [{"name": "League Scout", "ship_type": "Sloop", "x": 18300, "y": 12300}, {"name": "League Guard", "ship_type": "Brig", "x": 18400, "y": 12400}]}'
 ```
+
+### Islands
+
+Every island has a name and a set of properties, whether it was drawn in `world.mare`, generated, or made by a script. `island(name, property)` reads them in a condition: `kind`, `size` (small, middling or large), `shape` (round, oval, long or ragged), `width`, `height`, `area`, `coastline`, `region`, `description`, `terrain`, `harbours`, `hidden` and `discovered`. Distances are in units of the finished map.
+
+`hidden` islands are there to be found, but no chart shows them. `discovered` is set when the lookout sees one, which also sends out `island_discovered`. To hide one from the start, name it in the world's `ISLAND_PROPERTIES`:
+
+```json
+"ISLAND_PROPERTIES": {"Driftwood Cay": {"hidden": true, "description": "Nobody will say why it isn't on the chart."}}
+```
+
+A boat can land on any island, except where there is a quay in the way. The first landing on each sets the flag `landed_on:<name>`.
+
+### Making islands, reefs, ports and ships
 
 A new island or reef accepts either a polygon (at least three `[x, y]` points) or an `x`, `y`, and radius/size. A ship requires a known `ship_type`. It can have `attributes`, as a list. Ship attitudes are `hostile`, `neutral`, `friendly`, and `escort` (also `player`/`fleet` for ships added to the player's fleet). A fleet accepts a `ships` array; each entry supplies the same ship properties as `create_entity ship`, and the fleet's `attitude` is used as the default for its ships.
 
@@ -260,7 +535,7 @@ add_crew 1
 
 ### Beaches
 
-What a captain finds after landing a boat comes from the `LANDFALLS` list in `world.mare`. Each entry has some `text`, and either `options` or something to `do` straight away. An option has its own `text`, a `reply` and something to `do`. The things to do are any of the commands on this page.
+What a captain finds after landing a boat on an island without a town comes from the `LANDFALLS` list in `world.mare`. Each entry has some `text`, and either `options` or something to `do` straight away. An option has its own `text`, a `reply` and something to `do`. The things to do are any of the commands on this page.
 
 ```json
 {
@@ -305,7 +580,7 @@ schedule_action 30 modify_entity port "Port Royal" prosperity 70
 emit_event convoy_arrived '{"name": "Salt League convoy", "faction": "Salt League"}'
 ```
 
-Events raised while a conversation is open are queued and processed after it closes, provided a mission is listening for them. If another mission is active and has no section for an event, an available mission that listens for that event is queued until the current mission ends. The queue and delayed actions are saved.
+Events raised while a conversation is open are kept until it closes, and so are the scenes that they set off. Waiting scenes, waiting events and delayed actions are all saved.
 
 ## Using commands in dialogue choices
 

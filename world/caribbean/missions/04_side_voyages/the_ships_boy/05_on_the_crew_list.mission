@@ -3,7 +3,8 @@ mission "On the Crew List"
     description "Take Will home to his mother at Stormhaven."
     source "Puerto Cielo"
     destination "Stormhaven"
-    reward 480
+    reward auto
+    deadline auto
     passengers 1
     to offer
         has "A Boy with a Mark on His Ear: done"

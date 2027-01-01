@@ -3,7 +3,8 @@ mission "The Ship Comes Home"
     description "Take Hepzibah to Mermaid's Rest, where there's a hot spring and an offer of business."
     source "Saint Brigid"
     destination "Mermaid's Rest"
-    reward 520
+    reward auto
+    deadline auto
     to offer
         has "A Berth After Fever: done"
         expression since_mission("A Berth After Fever") >= 400

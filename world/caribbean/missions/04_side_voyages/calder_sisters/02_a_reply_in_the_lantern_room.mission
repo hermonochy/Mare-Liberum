@@ -2,6 +2,7 @@ mission "A Reply in the Lantern Room"
     category "side"
     name "A Reply in the Lantern Room"
     description "Carry Agnes Calder's reply from Last Light to Ruth in Port Royal."
+    deadline auto
     source "Last Light"
     destination "Port Royal"
     speaker offer "Agnes Calder"

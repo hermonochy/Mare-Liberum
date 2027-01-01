@@ -3,7 +3,8 @@ mission "The Blue Galleon Launched"
     description "Bring the guild's certificate from Tortuga to Port de Lune for the launch of the full-sized ship."
     source "Tortuga"
     destination "Port de Lune"
-    reward 620
+    reward auto
+    deadline auto
     to offer
         has "A Trial in Open Water: done"
         expression since_mission("A Trial in Open Water") >= 800

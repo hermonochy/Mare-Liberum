@@ -6,6 +6,7 @@ mission "A Family at the Crooked Anchor"
     destination "Port Royal"
     passengers 3
     reward 0
+    deadline auto
     offer_at "port"
     offer_expression "docked_port == 'Tortuga' and visits('Tortuga') >= 3 and jobs >= 4 and time >= 3600"
     speaker offer "Lucía and Tomás Varela"

@@ -1,11 +1,11 @@
 mission "A Fly on His Nose"
     category "side"
-    description "Don Evaristo is to be buried in sixteen days. His wife has sworn out a warrant against the cook. Get back to Santa Isabela."
+    description "Don Evaristo is to be buried in twenty-four days. His wife has sworn out a warrant against the cook. Get back to Santa Isabela."
     source "Isla Verde"
     destination "Santa Isabela"
-    reward 520
+    reward auto
     passengers 2
-    deadline_days 16
+    deadline_days 24
     to offer
         has "The Home for Retired Seamen: done"
     on offer
@@ -19,7 +19,7 @@ mission "A Fly on His Nose"
                 `"He's made his bed."`
                     defer
     on accept
-        log "Don Evaristo isn't dead, he's drugged. The doctor means to dig him up. But his brother has ordered a stone vault with a lock on it. We've sixteen days."
+        log "Don Evaristo isn't dead, he's drugged. The doctor means to dig him up. But his brother has ordered a stone vault with a lock on it. We've twenty-four days."
     on visit
         conversation
             `You get there in the middle of the service. The vault's open. The brother's holding the key, with his face all swollen. The doctor's as white as the marble. He's trying to say something and can't.`

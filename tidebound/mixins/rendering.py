@@ -28,7 +28,7 @@ class RenderingMixin:
         self.draw_sea()
         if self.menu_mode or self.save_dialog_open:
             self.draw_menu()
-        elif self.boarding_open:
+        elif self.boarding_open and self.conversation is None:
             self.draw_boarding_screen()
         elif self.mission_result_open and self.conversation is None:
             self.draw_mission_result_dialog()
@@ -44,6 +44,8 @@ class RenderingMixin:
             if self.show_help:
                 self.draw_help()
             self.draw_message_log()
+        if self.prompt and not self.menu_mode:
+            self.draw_prompt_window()
 
     def draw_sea(self):
         """The living sea on deck, or one still picture of it behind a page."""

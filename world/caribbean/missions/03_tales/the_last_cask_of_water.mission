@@ -3,7 +3,9 @@ mission "The Last Cask of Water"
     description "Two old enemies were adrift together with one cask of water. Take them to Santa Isabela, where they have a lawsuit against each other."
     source "Puerto Cielo"
     destination "Santa Isabela"
-    reward 260
+    reward auto
+    passengers 2
+    deadline auto
     passengers 2
     to show
         expression time >= 800 and jobs >= 1

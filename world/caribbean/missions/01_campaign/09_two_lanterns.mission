@@ -3,7 +3,9 @@ mission "Two Lanterns"
     description "Help Ward to carry forty casks of molasses to Wreckers' Moon. There is weather coming."
     source "Port Royal"
     destination "Wreckers' Moon"
-    reward 140
+    reward auto
+    cargo_tons 10
+    deadline auto
     illustration "lighthouse"
     to offer
         has "About Three Weeks Without Pay: done"

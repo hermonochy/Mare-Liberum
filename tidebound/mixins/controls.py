@@ -105,7 +105,7 @@ class ControlsMixin:
         """Whether clicks and keys should reach the ship rather than a menu, page or conversation."""
         return not (
             self.menu_mode or self.save_dialog_open or self.port_menu_open or self.boarding_open or self.conversation
-            or self.mission_result_open or self.day_job_result_open or self.page_is_open()
+            or self.mission_result_open or self.day_job_result_open or self.prompt or self.page_is_open()
         )
 
     def change_simulation_speed(self, step):
@@ -215,7 +215,10 @@ class ControlsMixin:
                 pygame.K_b: self.use_boat,
                 pygame.K_e: self.open_harbour_services,
                 pygame.K_q: self.ask_at_harbour_office,
-                pygame.K_r: self.look_about,
+                pygame.K_r: self.hail_or_look_about,
+                pygame.K_x: lambda: self.signal_escorts("scatter"),
+                pygame.K_z: lambda: self.signal_escorts("flee"),
+                pygame.K_TAB: self.track_next_mission,
                 pygame.K_c: self.recenter_camera,
                 pygame.K_o: self.toggle_oars,
                 pygame.K_l: self.dock_or_cast_off,
@@ -224,8 +227,8 @@ class ControlsMixin:
                 commands[key]()
 
     def note_lesson_key(self, key):
-        lesson = self.active_mission()
-        if lesson is None or lesson.category != "intro" or self.docked_port:
+        lesson = self.lesson_in_hand()
+        if lesson is None or self.docked_port:
             return
         if lesson.title == "The Canvas" and key in (pygame.K_UP, pygame.K_DOWN):
             self.set_world_flag("tutorial_sails_practised", True)
@@ -252,10 +255,18 @@ class ControlsMixin:
         else:
             self.open_port_talk()
 
+    def hail_or_look_about(self):
+        if not self.hail_selected_ship():
+            self.look_about()
+
     def look_about(self):
-        """Work whatever is alongside: a job, then a wreck, then a bottle or beach."""
-        if not self.try_interact_day_job() and not self.interact_shipwreck():
+        """Work whatever is alongside: people in the water, a job, then a wreck, then a bottle or beach."""
+        if not self.rescue_for_mission() and not self.try_interact_day_job() and not self.interact_shipwreck():
             self.interact_treasure()
+
+    def something_to_work_here(self):
+        return bool(self.rescue_within_reach() or self.day_job_within_reach() or self.nearest_shipwreck(230.0)
+                    or self.nearest_unfound_bottle(175.0) or self.nearest_treasure_shore(230.0))
 
     def toggle_oars(self):
         if self.ship_is_disabled(self):
@@ -269,21 +280,20 @@ class ControlsMixin:
             self.toast_message("Up to pull harder, Down to ease off. There's nothing here but oars.", 3.4)
         else:
             self.oars_deployed = not self.oars_deployed
-            lesson = self.active_mission()
-            if lesson is not None and lesson.title == "The Oars" and lesson.category == "intro":
+            lesson = self.lesson_in_hand()
+            if lesson is not None and lesson.title == "The Oars":
                 self.set_world_flag("tutorial_oars_practised", True)
             self.toast_message(f"{stats['rowers']} at the oars. Pull." if self.oars_deployed else "Oars in. Let the canvas do it.", 3.0)
 
     def dock_or_cast_off(self):
         if self.docked_port:
             self.undock()
-        elif self.land_here():
-            return
-        elif self.near_port:
-            if math.hypot(self.ship_vx, self.ship_vy) > CLOSE_ENOUGH_TO_DOCK:
-                self.toast_message("Too much way on her. Take in sail and come alongside slowly.", 3.0)
-            else:
-                self.dock(self.near_port)
+        elif self.near_port is None or self.port_attitude(self.near_port) == "HOSTILE" and self.shore_within_reach():
+            self.land_here()
+        elif math.hypot(self.ship_vx, self.ship_vy) > CLOSE_ENOUGH_TO_DOCK:
+            self.toast_message("Too much way on her. Take in sail and come alongside slowly.", 3.0)
+        else:
+            self.dock(self.near_port)
 
     @staticmethod
     def wheel_position(event):
@@ -298,10 +308,12 @@ class ControlsMixin:
             self.screen = pygame.display.get_surface() or self.screen
         elif not self._world_state_ready or self.menu_mode or self.save_dialog_open:
             self.handle_menu_event(event)
-        elif self.boarding_open:
-            self.handle_boarding_event(event)
+        elif self.prompt:
+            self.handle_prompt_event(event)
         elif self.conversation:
             self.handle_conversation_event(event)
+        elif self.boarding_open:
+            self.handle_boarding_event(event)
         elif self.mission_result_open or self.day_job_result_open:
             if event.type == pygame.KEYDOWN:
                 self.handle_keydown(event)
@@ -334,6 +346,8 @@ class ControlsMixin:
     def handle_conversation_event(self, event):
         if event.type == pygame.KEYDOWN:
             self.handle_keydown(event)
+        elif event.type == pygame.TEXTINPUT:
+            self.conversation.type_text(event.text)
         elif event.type == pygame.MOUSEWHEEL:
             self.conversation.scroll_by(-event.y * 3)
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
@@ -341,7 +355,9 @@ class ControlsMixin:
                 return
             for rect, index in self._dialogue_click_targets:
                 if rect.collidepoint(event.pos):
-                    if index is None:
+                    if isinstance(self.conversation.current, AskNode):
+                        self.conversation.give_answer()
+                    elif index is None:
                         self.conversation.advance()
                     else:
                         self.conversation.selected = index
@@ -349,10 +365,7 @@ class ControlsMixin:
                     return
 
     def handle_port_menu_event(self, event):
-        if event.type == pygame.TEXTINPUT and self.ship_rename_mode:
-            allowed = "".join(character for character in event.text if character.isprintable())
-            self.ship_name_input = (self.ship_name_input + allowed)[:24]
-        elif event.type == pygame.KEYDOWN:
+        if event.type == pygame.KEYDOWN:
             self.handle_keydown(event)
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             self.handle_port_menu_click(event.pos, getattr(event, "mod", pygame.key.get_mods()))
@@ -404,7 +417,9 @@ class ControlsMixin:
             elif event.key in (pygame.K_w, pygame.K_s):
                 self.chaser_held["bow" if event.key == pygame.K_w else "stern"] = False
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button in (1, 2, 3):
-            if event.button != 1 or not self.handle_deck_click(event.pos):
+            if event.button == 1 and getattr(event, "mod", pygame.key.get_mods()) & pygame.KMOD_SHIFT and not self.click_lands_on_hud(event.pos):
+                self.point_escorts_at(event.pos)
+            elif event.button != 1 or not self.handle_deck_click(event.pos):
                 self.camera_dragging = True
                 self.camera_drag_last = event.pos
         elif event.type == pygame.MOUSEBUTTONUP and event.button in (1, 2, 3):
@@ -424,7 +439,7 @@ class ControlsMixin:
 
     def handle_deck_click(self, position):
         """Act on a click at sea. False if it should start dragging the view instead."""
-        if self.handle_simulation_speed_click(position) or self.handle_selected_ship_panel_click(position):
+        if self.handle_simulation_speed_click(position) or self.handle_selected_ship_panel_click(position) or self.handle_notice_click(position):
             return True
         vessel = self.selectable_vessel_at_screen(position)
         self.selected_vessel = vessel

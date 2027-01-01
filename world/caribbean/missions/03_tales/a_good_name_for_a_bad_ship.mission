@@ -3,7 +3,8 @@ mission "A Good Name for a Bad Ship"
     description "The Calamity has the worst name at sea, and nobody will insure her. Take her papers from Crown's Fall to be changed at Port de Lune."
     source "Crown's Fall"
     destination "Port de Lune"
-    reward 320
+    reward auto
+    deadline auto
     to show
         expression time >= 1100 and jobs >= 2
     on offer

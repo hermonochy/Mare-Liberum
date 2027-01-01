@@ -4,6 +4,7 @@ mission "Leave to Float"
     source "Havana"
     destination "Wreckers' Moon"
     reward 0
+    deadline auto
     to offer
         has "Counting Barrels: done"
     on offer

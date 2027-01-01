@@ -4,6 +4,8 @@ mission "Unsinkable Sam Tunny"
     source "Mariner's Rest"
     destination "Stormhaven"
     reward 480
+    passengers 1
+    deadline auto
     to show
         expression (jobs >= 2)
     on offer

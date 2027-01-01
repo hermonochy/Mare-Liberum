@@ -24,7 +24,9 @@ mission "An Old Captain's Farewell"
                 `He gives a startled laugh. "No. Nothing like that."`
                 goto first_ship
             label first_ship
-                `"Elias Ward," he says, and offers a hand like a piece of old rope. "My brig, the Nancy, is over there in the yard. The one without a foremast. The yard says three weeks. A yard always says three weeks. Meanwhile, I have a letter to deliver in Tortuga, and it needs delivering in person."`
+                `"Elias Ward," he says, and offers a hand like a piece of old rope.`
+                ask player_name `He waits, with his eyebrows up. "And you'd be?"`
+                `"<player_name>," he says, as though he were making sure that it would bear his weight. "My brig, the Nancy, is over there in the yard. The one without a foremast. The yard says three weeks. A yard always says three weeks. Meanwhile, I have a letter to deliver in Tortuga, and it needs delivering in person."`
                 `He sets the chest down. "So here's a proposal. A hundred and twenty gold to carry me and this across. It's a short run, and I'll teach you what I know on the way. You've bought a ship, Captain. It isn't the same as having one."`
                 goto questions
             label questions

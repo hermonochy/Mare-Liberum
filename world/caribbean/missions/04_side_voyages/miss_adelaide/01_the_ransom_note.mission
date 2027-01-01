@@ -3,7 +3,8 @@ mission "The Ransom Note"
     description "The pirates of Rookery Cove have kidnapped an heiress, and they need somebody to deliver the ransom note. She has corrected it."
     source "Rookery Cove"
     destination "St Anne's Exchange"
-    reward 480
+    reward auto
+    deadline auto
     to show
         expression time >= 1500 and jobs >= 3
     on offer

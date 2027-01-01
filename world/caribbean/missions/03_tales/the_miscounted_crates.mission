@@ -3,7 +3,9 @@ mission "The Miscounted Crates"
     description "Take twelve crates from Sugarhook to Port de Lune, dropping four of them at Saint Brigid. The clerk is sure that there are twelve."
     source "Sugarhook"
     destination "Port de Lune"
-    reward 330
+    reward auto
+    cargo_tons 6
+    deadline auto
     waypoint "Saint Brigid" "Deliver the crates marked TOOLS"
     objective route
     to show

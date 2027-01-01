@@ -3,7 +3,9 @@ mission "A Barrel of Nothing in Particular"
     description "Take a barrel of fresh air from Mariner's Rest to an invalid at La Compagnie. The doctor was very firm."
     source "Mariner's Rest"
     destination "La Compagnie"
-    reward 280
+    reward auto
+    cargo_tons 1
+    deadline auto
     to show
         expression time >= 800 and jobs >= 1
     on offer

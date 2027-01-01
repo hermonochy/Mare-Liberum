@@ -3,7 +3,8 @@ mission "A Signature Without Silver"
     description "Mr Lovelace's desk was full of practice signatures. Take them to Nell Pike at Tortuga, who knows about such things."
     source "Port Royal"
     destination "Tortuga"
-    reward 350
+    reward auto
+    deadline auto
     to offer
         has "The Company Pension: done"
     on offer

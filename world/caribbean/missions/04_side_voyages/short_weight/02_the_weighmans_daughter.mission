@@ -5,7 +5,8 @@ mission "The Weighman's Daughter"
     source "Blackwater Reach"
     destination "Free Sailors' Haven"
     waypoint "Port Azure" "Allow Ines to meet the dockworkers who copied the second set of weighing marks."
-    reward 560
+    reward auto
+    deadline auto
     offer_at "port"
     offer_expression "mission('The Short Weight') == 'done'"
     cooldown 180

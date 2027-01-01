@@ -3,7 +3,8 @@ mission "Two Towns, One Bell"
     description "Half of the town has stayed at Freehaven, and half has gone home to Hollow Harbour. They have only got one bell. Take the proposal to Freehaven."
     source "Hollow Harbour"
     destination "Freehaven"
-    reward 340
+    reward auto
+    deadline auto
     to show
         expression mission("Supper, Continued") == "done" and since_mission("Supper, Continued") >= 600
     on offer

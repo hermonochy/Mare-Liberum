@@ -3,7 +3,8 @@ mission "A Map Seller's Debt"
     description "The Company's hydrographer at King's Sounding owes a map seller in Tortuga eleven shillings. Take it to him."
     source "King's Sounding"
     destination "Tortuga"
-    reward 300
+    reward auto
+    deadline auto
     to show
         expression time >= 1400 and jobs >= 2
     on offer

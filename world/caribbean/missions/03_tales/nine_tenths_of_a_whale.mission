@@ -3,7 +3,9 @@ mission "Nine Tenths of a Whale"
     description "Take a whale's skeleton from Cormorant Quay to be put on show at Belle Rive. There's one bone missing."
     source "Cormorant Quay"
     destination "Belle Rive"
-    reward 310
+    reward auto
+    cargo_tons 20
+    deadline auto
     to show
         expression time >= 1100 and jobs >= 2
     on offer

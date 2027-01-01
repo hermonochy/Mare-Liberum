@@ -3,7 +3,8 @@ mission "Counting Barrels"
     description "Don Rafael wants to count the barrels in the Company's magazine at Havana without anybody knowing. Help him to burgle his own storehouse."
     source "Saint Brigid"
     destination "Havana"
-    reward 60
+    reward auto
+    deadline auto
     passengers 1
     illustration "havana"
     to offer

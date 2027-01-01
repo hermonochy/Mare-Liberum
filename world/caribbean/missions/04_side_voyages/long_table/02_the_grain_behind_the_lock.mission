@@ -3,7 +3,8 @@ mission "The Grain Behind the Lock"
     description "Find out from the grain merchants of Havana what was last delivered to Nueva Esperanza."
     source "Puerto Cielo"
     destination "Havana"
-    reward 340
+    reward auto
+    deadline auto
     to offer
         has "The Long Table: done"
     on offer

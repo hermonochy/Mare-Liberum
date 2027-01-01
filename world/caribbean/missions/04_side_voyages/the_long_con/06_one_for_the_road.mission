@@ -3,7 +3,8 @@ mission "One for the Road"
     description "The sugar works belongs to the people who work there. Madame Zéphirine wants to go back to Port de Lune."
     source "Sugarhook"
     destination "Port de Lune"
-    reward 640
+    reward auto
+    deadline auto
     passengers 1
     to offer
         has "Four Hundred Names: done"

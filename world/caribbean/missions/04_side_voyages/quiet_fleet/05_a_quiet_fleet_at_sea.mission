@@ -3,7 +3,8 @@ mission "A Quiet Fleet at Sea"
     description "Take the magistrate's licence from Saint Brigid to Tolliver at Black Flag Anchorage."
     source "Saint Brigid"
     destination "Black Flag Anchorage"
-    reward 580
+    reward auto
+    deadline auto
     to offer
         has "An Escort Under Oath: done"
     on offer

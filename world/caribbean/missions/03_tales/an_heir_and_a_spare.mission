@@ -3,7 +3,9 @@ mission "An Heir and a Spare"
     description "Two boys were swapped in the cradle, and neither will say which is which. Take them to be judged at Free Sailors' Haven."
     source "Santa Isabela"
     destination "Free Sailors' Haven"
-    reward 300
+    reward auto
+    passengers 2
+    deadline auto
     passengers 2
     to show
         expression time >= 1400 and jobs >= 2

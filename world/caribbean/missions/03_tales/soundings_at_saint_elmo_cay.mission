@@ -3,7 +3,8 @@ mission "Soundings at Saint Elmo Cay"
     description "Sail round the new island, Saint Elmo Cay, and take soundings for the charts."
     offer_at "anywhere"
     objective explore "Saint Elmo Cay"
-    reward 260
+    reward auto
+    deadline auto
     to offer
         expression island_known('Saint Elmo Cay')
     on offer

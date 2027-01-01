@@ -4,7 +4,8 @@ mission "A Chart in Mother of Pearl"
     description "Identify the ceramic navigation mark at Nacre."
     source "The Drowned Bell"
     destination "Nacre"
-    reward 510
+    reward auto
+    deadline auto
     speaker offer "Sella"
     offer_expression "flag('mirror_revised_01') and not flag('mirror_revised_02')"
     on offer

@@ -4,7 +4,8 @@ mission "The Western Gauge"
     description "Install a reliable gauge at the western relief station."
     source "Embercross"
     destination "Dawn's Lantern"
-    reward 895
+    reward auto
+    deadline auto
     speaker offer "Bram"
     offer_expression "flag('ember_revised_08') and not flag('ember_revised_09')"
     on offer

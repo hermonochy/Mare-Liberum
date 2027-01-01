@@ -4,7 +4,8 @@ mission "The Glassmaker's Measure"
     description "Take Edmund Quill's sealed letter to Celeste Aubert in Port de Lune and learn who ordered the lantern lens altered."
     source "Port de Lune"
     destination "Wreckers' Moon"
-    reward 460
+    reward auto
+    deadline auto
     offer_at "port"
     offer_expression "mission('A Light Gone Missing') == 'done'"
     cooldown 180

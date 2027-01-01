@@ -3,7 +3,7 @@ mission "A Berth After Fever"
     description "Bring the tank to Saint Brigid before the council votes."
     source "Havana"
     destination "Saint Brigid"
-    reward 480
+    reward auto
     deadline_days 14
     to offer
         has "The Water in the Tanks: done"

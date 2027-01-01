@@ -3,7 +3,9 @@ mission "Oil for Forty Lamps"
     description "Every lamp that the Company had meant to put out needs oil. Take the first forty casks north to Ansa Dorn at Northwatch, by way of Wreckers' Moon."
     source "Port Royal"
     destination "Northwatch"
-    reward 600
+    reward auto
+    cargo_tons 10
+    deadline auto
     waypoint "Wreckers' Moon" "Bring Doña Rosario Arana to see a new light"
     passengers 1
     illustration "lighthouse"

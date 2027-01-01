@@ -3,7 +3,8 @@ mission "The Complaint Book"
     description "The Company's complaint book at La Compagnie is full. Take it to Port Royal, where there's supposed to be somebody who answers."
     source "La Compagnie"
     destination "Port Royal"
-    reward 290
+    reward auto
+    deadline auto
     to show
         expression time >= 1100 and jobs >= 2
     on offer

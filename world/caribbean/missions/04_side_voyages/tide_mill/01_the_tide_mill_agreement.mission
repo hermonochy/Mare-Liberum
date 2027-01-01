@@ -3,7 +3,8 @@ mission "The Tide Mill Agreement"
     description "The tide mill below Puerto Cielo has stopped, and two villages each say that the other is stealing the water. Take the mill's papers to a lawyer in Santa Isabela."
     source "Puerto Cielo"
     destination "Santa Isabela"
-    reward 310
+    reward auto
+    deadline auto
     to show
         expression time >= 700 and jobs >= 2
     on offer

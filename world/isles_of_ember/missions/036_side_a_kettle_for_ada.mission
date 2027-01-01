@@ -4,7 +4,8 @@ mission "A Kettle for Ada"
     description "Help Ada at Glasshaven."
     source "Embercross"
     destination "Glasshaven"
-    reward 270
+    reward auto
+    deadline auto
     speaker offer "Ada"
     offer_expression "flag('ember_revised_14') and not flag('ember_revised_side_06')"
     on offer

@@ -19,7 +19,7 @@ from .ship_fittings import (
 from .outfit_catalogue import outfit_upgrade_cost, outfit_upgrade_space, outfit_option, outfit_upgrade
 from .geometry import *
 from .models import *
-from .mission_system import ChoiceNode, CommandNode, GotoNode, LabelNode, TextNode, OptionNode, load_missions
+from .mission_system import AskNode, ChoiceNode, CommandNode, GotoNode, LabelNode, TextNode, OptionNode, load_missions
 from .mission_events import load_mission_events
 from .ship_armament import cannon_pair_capacity, cannon_loadout_sequence, cannon_replacement_type, cannon_type_for_gun, default_cannon_loadout, normalise_cannon_loadout, cannon_deck_offsets
 from .ship_quality import NPC_TO_PLAYER_DAMAGE_SCALE, default_ship_quality, normalise_ship_quality, roll_ship_quality, roll_npc_cannon_type, ship_damage_quality, ship_reload_quality, ship_aim_quality, ship_hull_quality, ship_quality_description
@@ -53,3 +53,8 @@ def format_gold(value):
     except (TypeError, ValueError, OverflowError):
         amount = 0
     return f"{amount:,}"
+
+
+def sentence_case(text):
+    """Only the first letter made large, so that names further along keep theirs."""
+    return text[:1].upper() + text[1:]

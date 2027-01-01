@@ -4,7 +4,8 @@ mission "The Price of Coal"
     description "Ask Tess at Blackwake for relief ships and confront the Compact."
     source "Lanternfall"
     destination "Blackwake"
-    reward 785
+    reward auto
+    deadline auto
     speaker offer "Maelin Vey"
     offer_expression "flag('ember_revised_06') and not flag('ember_revised_07')"
     on offer

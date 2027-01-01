@@ -2,6 +2,7 @@ from typing import NamedTuple
 
 from ..common import *
 from ..voyage_calendar import format_voyage_day, format_watch
+from .hailing import HAILING_DISTANCE
 
 SHIP_PANEL_HEIGHT = 282
 NOTICE_REFRESH_MILLISECONDS = 200
@@ -10,28 +11,25 @@ ROOMY_WINDOW = (1120, 700)
 MINIMUM_HUD_SCALE = 0.7
 MESSAGE_LOG_LIMIT = 250
 UNITS_PER_LEAGUE = 300.0
-CARDINALS = ("east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east")
 WIND_NAMES = ((0.35, "light airs"), (0.65, "a gentle breeze"), (0.95, "a fair wind"), (1.2, "a strong wind"), (9.0, "a gale"))
 ORDER_NAMES = {"fight": "fighting", "hold_fire": "holding fire", "gather": "gathering", "follow": "following"}
 KEY_HELP = (
-    ("Up, Down", "set or reef sail"), ("Left, Right", "steer"), ("O", "oars"), ("L", "dock or cast off"),
-    ("A, D", "broadsides"), ("W, S", "chase guns"), ("F H G V", "fleet orders"), ("+, -", "speed up time"),
-    ("R", "search or dig"), ("Q", "special jobs"), ("Y", "market"), ("B", "ship's boat, or shipyard"),
-    ("J", "logbook"), ("M", "chart"), ("T", "treasure charts"), ("I, N", "who is who"),
-    ("C", "centre the view"), ("F5", "save"), ("P", "pause"), ("F1", "hide this"),
+    ("Up, Down", "set or reef sail"), ("Left, Right", "steer"), ("A, D", "broadsides"), ("W, S", "chase guns"),
+    ("F H G V", "fleet orders"), ("X, Z", "scatter, flee"), ("Shift+click", "send escorts"), ("+, -", "speed up time"),
+    ("L", "dock or cast off"), ("R", "hail, or search"), ("B", "boat, or shipyard"), ("O", "oars"),
+    ("Q", "special jobs"), ("Y", "market"), ("Tab", "next mission"), ("J", "logbook"), ("M", "chart"), ("T", "treasure charts"),
+    ("I, N", "who is who"), ("C", "centre the view"), ("F5", "save"), ("P", "pause"), ("F1", "hide this"),
 )
 
 
-def cardinal(bearing):
-    return CARDINALS[int((bearing % 360.0 + 22.5) // 45.0) % 8]
-
-
 class Notice(NamedTuple):
-    """A slip of paper about something the captain has undertaken."""
+    """A slip of paper about something the captain has undertaken. Only one is unfolded at a time."""
 
     kind: str
     heading: str
     text: str = ""
+    mission_id: str = ""
+    folded: bool = True
 
 
 class HudKit:
@@ -193,7 +191,7 @@ class HudMixin:
         lines = []
         if target:
             name, x, y, _ = target
-            name = name[:1].upper() + name[1:]
+            name = sentence_case(name)
             dx, dy = x - self.ship_x, y - self.ship_y
             leagues = math.hypot(dx, dy) / UNITS_PER_LEAGUE
             lines.append(f"{name}: {leagues:.0f} leagues {cardinal(math.degrees(math.atan2(dy, dx)))}" if leagues >= 1.5 else f"{name}: close by")
@@ -209,31 +207,53 @@ class HudMixin:
                               (plate.centerx, plate.y + px(6 + index * 24)), plate.width - px(20), "midtop")
 
     def mission_notices(self):
-        """What the captain has undertaken: the mission in hand, or the next lead if there is none, then any jobs."""
+        """What the captain has undertaken: the mission being followed or the next lead, then the others, then any jobs."""
         now = pygame.time.get_ticks()
         if now >= self._notices_expire:
             self._notices_expire = now + NOTICE_REFRESH_MILLISECONDS
-            active = self.active_mission()
-            lead = None if active else self.next_story_mission()
-            self._notices = [Notice("Job", *job) for job in self.day_job_notices()]
-            if active:
-                kind = "The story so far" if active.category == "main" else "Special mission"
-                self._notices.insert(0, Notice(kind, active.name, self.mission_guidance_text(active)))
+            tracked = self.tracked_mission()
+            lead = None if tracked else self.next_story_mission()
+            notices = []
+            if tracked:
+                kind = "The story so far" if tracked.category == "main" else "Special mission"
+                notices.append(Notice(kind, tracked.name, self.mission_guidance_text(tracked), tracked.mission_id, False))
             elif lead:
-                self._notices.insert(0, Notice("Special mission", "Your next lead", self.mission_lead_text(lead)))
+                notices.append(Notice("Special mission", "Your next lead", self.mission_lead_text(lead), folded=False))
+            for mission in self.active_missions():
+                if mission is not tracked:
+                    days = self.mission_days_left(mission)
+                    left = f"{days} day{'s' if days != 1 else ''} left" if days else ""
+                    notices.append(Notice("Story" if mission.category == "main" else "Mission", mission.name, left, mission.mission_id))
+            self._notices = [*notices, *(Notice("Job", *job) for job in self.day_job_notices())]
         return self._notices
+
+    def handle_notice_click(self, position):
+        """Clicking a folded slip unfolds it, and steers by that mission from now on."""
+        for rect, notice, _ in self.notice_layout():
+            if rect.collidepoint(position):
+                mission = self.find_event_mission(notice.mission_id) if notice.folded and notice.mission_id else None
+                if mission is not None:
+                    self.track_mission(mission)
+                return True
+        return False
+
+    def click_lands_on_hud(self, position):
+        panels = [self.status_panel_rect(), self.calendar_rect(), self.selected_ship_panel_rect(), *(rect for rect, _, _ in self.notice_layout())]
+        return any(panel is not None and panel.collidepoint(position) for panel in panels)
 
     def notice_layout(self):
         """(rect, notice, lines) for every slip, stacked upwards from the bottom right corner."""
         hud, px = self.hud, self.hud.px
         width = min(px(404), self.screen.get_width() // 2)
         right, bottom = self.screen.get_width() - px(16), self.screen.get_height() - px(16)
-        layout = []
+        layout, ceiling = [], self.screen.get_height() // 3
         for notice in self.mission_notices():
-            lines = wrap_text(hud.tiny, notice.text, width - px(36))
+            lines = [] if notice.folded else wrap_text(hud.tiny, notice.text, width - px(36))
             if len(lines) > NOTICE_LINES:
                 lines = [*lines[:NOTICE_LINES - 1], f"{lines[NOTICE_LINES - 1]} ... (J)"]
-            height = px(50) if notice.kind == "Job" else px(68 + 22 * len(lines))
+            height = px(50) if notice.folded else px(68 + 22 * len(lines))
+            if layout and bottom - height < ceiling:
+                break
             layout.append((pygame.Rect(right - width, bottom - height, width, height), notice, lines))
             bottom -= height + px(9)
         return layout
@@ -243,7 +263,7 @@ class HudMixin:
         for slip, notice, lines in layout:
             left, span = slip.x + px(18), slip.width - px(36)
             ui.draw_parchment(screen, slip, border=False)
-            if notice.kind == "Job":
+            if notice.folded:
                 ui.draw_line(screen, notice.heading, hud.tiny, ui.INK, (left, slip.y + px(4)), span)
                 ui.draw_line(screen, notice.kind, hud.fine, ui.RUBRIC, (left, slip.y + px(26)), span)
                 ui.draw_line(screen, notice.text, hud.fine, ui.INK_FADED, (slip.right - px(18), slip.y + px(26)), span, "topright")
@@ -280,6 +300,9 @@ class HudMixin:
         """(key, words) for whatever is within reach, or None."""
         if self.docked_port:
             return "L", f"cast off from {self.docked_port}   ·   E  harbour services"
+        rescue = self.rescue_within_reach()
+        if rescue:
+            return "R", f"bring {rescue[3].target or 'them'} aboard"
         job = self.day_job_within_reach()
         if job:
             return "R", {"rescue": "bring the stranded crew aboard", "survey": "take the soundings", "salvage": "recover the dispatch case"}[job.kind]
@@ -295,6 +318,9 @@ class HudMixin:
             return ("R", f"search the beach of {site.island_name}") if site.map_found else (None, f"{site.island_name} is on no chart you own")
         if self.near_port:
             return "L", f"take a berth at {self.near_port.name}"
+        selected = self.selected_vessel_is_available()
+        if selected is not None and selected is not self and selected.hull > 0 and (selected in self.fleet or self.distance_between(selected, self) <= HAILING_DISTANCE):
+            return "R", f"{'signal' if selected in self.fleet else 'hail'} {selected.name}"
         return self.boat_prompt()
 
     def boat_prompt(self):
@@ -311,15 +337,6 @@ class HudMixin:
             return "B", f"take to the {self.boat_name(boat)}"
         near_reef = self.reef_contact(self.ship_x, self.ship_y, 170.0) is not None
         return ("B", f"lower the {self.boat_name(boat)}") if near_reef or self.lying_off_a_beach() else None
-
-    def day_job_within_reach(self):
-        reachable = [
-            (distance, index, job) for index, job in enumerate(self.active_day_jobs)
-            if job.kind in {"rescue", "survey", "salvage"} and job.stage == job.kind
-            and job.target_x is not None and job.target_y is not None
-            and (distance := math.hypot(self.ship_x - job.target_x, self.ship_y - job.target_y)) <= (185.0 if job.kind == "salvage" else 145.0)
-        ]
-        return min(reachable)[2] if reachable else None
 
     def help_rect(self):
         px = self.hud.px
@@ -438,7 +455,7 @@ class HudMixin:
             "allegiance": ("Sailing with you for now" if supporting else "One of yours") if in_fleet else f"{faction}, {role}" if in_traffic and role else faction,
             "standing": standing, "place": f"{math.hypot(dx, dy) / UNITS_PER_LEAGUE:.1f} leagues {cardinal(math.degrees(math.atan2(dy, dx)))}",
             "nature": "" if in_fleet else describe_attributes(vessel.attributes),
-            "order": self.escort_order(vessel) if in_fleet and not supporting else None,
+            "order": self.escort_order(vessel) if in_fleet and not supporting else None, "errand": self.order_words(vessel),
             "look": self.vessel_look(vessel, role if in_traffic else faction, in_fleet),
         }
 
@@ -462,7 +479,7 @@ class HudMixin:
         rows = [
             f"{details['class']}  ·  hull {hull:,.0f}/{maximum:,.0f}",
             details["allegiance"] + (f"  ·  {details['standing']}" if details["standing"] else ""),
-            details["nature"],
+            sentence_case(details.get("errand", "")) or details["nature"],
             f"Crew {details['crew']:,}  ·  morale {details['morale']:.0f}  ·  loyalty {details['loyalty']:.0f}",
             details["place"],
         ]
@@ -471,9 +488,10 @@ class HudMixin:
         if details["order"] is not None:
             for order, label, rect in self.selected_ship_order_buttons():
                 ui.draw_button(screen, rect, label, hud.tiny, selected=order == details["order"])
-        elif details["standing"] == "hostile":
-            focused = self.fleet_focus_target is vessel
-            hint = "Your escorts are on her" if focused else "F: set your escorts on her"
+        elif details["standing"]:
+            hint = "R: hail her"
+            if details["standing"] == "hostile":
+                hint = "Your escorts are on her" if self.fleet_focus_target is vessel else "R: hail her   ·   F: attack her"
             ui.draw_line(screen, hint, hud.tiny, ui.BRASS, (panel.centerx, panel.bottom - px(34)), span, "midtop")
 
     def draw_ship_portrait(self, area, look):

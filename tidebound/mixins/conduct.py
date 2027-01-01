@@ -17,6 +17,8 @@ PLAYER_REPORT_RANGE = 2600.0
 CHASE_SPEED = 1.9
 FLIGHT_SPEED = 1.35
 QUARRY_SPEED = 0.58
+PURSUIT_RANGE = 2600.0
+SHAKEN_OFF_AFTER = 10.0
 CLOSING_SPEED = 22.0
 
 Sighting = namedtuple("Sighting", "name ship distance score threat")
@@ -24,6 +26,35 @@ Sighting = namedtuple("Sighting", "name ship distance score threat")
 
 class ConductMixin:
     """How other captains decide whom to fight, whom to run from, and where to go looking."""
+
+    def pursuers(self):
+        """Ships that are after the player and close enough to worry about."""
+        if self.docked_port:
+            return []
+        after = [ship for ship in self.pirates if not ship.dead and ship.npc_target_name == "__player__"]
+        after += [ship for ship in self.pirates if not ship.dead and ship.has("hunting") and ship not in after and not ship.npc_target_name]
+        after += [ship for ship in self.traffic_ships if ship.combat_target_name == "__player__"]
+        return [ship for ship in after if ship.hull > 0 and not ship.disabled and not ship.retreating and self.distance_between(ship, self) <= PURSUIT_RANGE]
+
+    def watch_pursuit(self, dt):
+        """Notice when somebody begins to chase the player, and when they have all been shaken off."""
+        chasing = self.pursuers()
+        if chasing:
+            if not self.pursued_by:
+                self.dispatch_mission_trigger("pursued", {"name": chasing[0].name, "ship_class": chasing[0].ship_type, "faction": chasing[0].faction, "count": len(chasing)})
+            self.pursued_by = list(dict.fromkeys([*self.pursued_by, *(ship.name for ship in chasing)]))
+            self.clear_water = 0.0
+        elif self.pursued_by:
+            self.clear_water += dt
+            if self.clear_water >= SHAKEN_OFF_AFTER:
+                self.shake_off_pursuit()
+
+    def shake_off_pursuit(self):
+        """Nobody is in sight astern any more. It only counts as an escape if they are still afloat to be escaped from."""
+        escaped = [name for name in self.pursued_by if any(ship.name == name and ship.hull > 0 and not ship.disabled for ship in (*self.pirates, *self.traffic_ships))]
+        self.pursued_by, self.clear_water = [], 0.0
+        if escaped:
+            self.dispatch_mission_trigger("escaped", {"name": escaped[0], "names": escaped, "count": len(escaped)})
 
     def assign_npc_battle_targets(self):
         pirates = [ship for ship in self.pirates if self.fit_to_fight(ship) and not ship.dead]
@@ -33,14 +64,15 @@ class ConductMixin:
             if pirate.dead or not self.fit_to_fight(pirate):
                 pirate.npc_target_name = pirate.running_from = ""
                 continue
-            pirate.npc_target_name = self.choose_foe(pirate, self.foes_of_pirate(pirate, pirates, player_side, crowding, squadron_choice))
+            foe = self.choose_foe(pirate, self.foes_of_pirate(pirate, pirates, player_side, crowding, squadron_choice))
+            pirate.npc_target_name = self.foe_under_orders(pirate, foe)
             if pirate.npc_target_name in player_side:
                 crowding[pirate.npc_target_name] = crowding.get(pirate.npc_target_name, 0) + 1
                 if pirate.fleet_id:
                     squadron_choice.setdefault(pirate.fleet_id, pirate.npc_target_name)
         for ship in self.traffic_ships:
             if self.fit_to_fight(ship):
-                ship.combat_target_name = self.choose_foe(ship, self.foes_of_traffic(ship, pirates, player_side))
+                ship.combat_target_name = self.foe_under_orders(ship, self.choose_foe(ship, self.foes_of_traffic(ship, pirates, player_side)))
             else:
                 ship.combat_target_name = ship.running_from = ""
 
@@ -59,7 +91,8 @@ class ConductMixin:
         sightings = []
         standing = self.faction_standing(FACTION_SETTINGS["PIRATE_FACTION"])
         friendly = pirate.player_attitude == "friendly" and not pirate.player_provoked
-        if not friendly and (standing < 30 or pirate.player_provoked or pirate.objective_target):
+        made_peace = pirate.attitude_settled and not pirate.player_provoked
+        if not friendly and not made_peace and (standing < 30 or pirate.player_provoked or pirate.objective_target):
             grudge = pirate.player_provoked or pirate.player_attitude == "hostile" or pirate.has("hunting")
             for name, vessel in player_side.items():
                 squadron = "" if vessel is self else vessel.mission_support_for
@@ -131,7 +164,7 @@ class ConductMixin:
         """Whether dealing with this ship is part of a job the player has taken on."""
         if not getattr(vessel, "objective_target", False):
             return False
-        if self.active_mission_id and vessel.mission_id == self.active_mission_id:
+        if vessel.mission_id in self.missions_in_hand:
             return True
         return any(job.kind == "bounty" and job.target_event_id and job.target_event_id == vessel.event_id for job in self.active_day_jobs)
 

@@ -3,7 +3,8 @@ mission "Four Acres of Lavender"
     description "Madame Perrin has found out about the lavender. Take her answer to a perfumer at Port de Lune."
     source "Belle Rive"
     destination "Port de Lune"
-    reward 320
+    reward auto
+    deadline auto
     to offer
         has "A Writ for Forty Thousand: done"
         expression since_mission("A Writ for Forty Thousand") >= 300

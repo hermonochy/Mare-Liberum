@@ -3,7 +3,8 @@ mission "The Mark Beside the Wage"
     description "Find out from the agent at Port Azure who writes Captain Bullen's contracts."
     source "Port Royal"
     destination "Port Azure"
-    reward 330
+    reward auto
+    deadline auto
     to offer
         has "The Shipboard School: done"
     on offer

@@ -4,7 +4,8 @@ mission "A Bargain at the Clock"
     description "Negotiate relief supplies with the Concord council."
     source "Serein"
     destination "Asterport"
-    reward 950
+    reward auto
+    deadline auto
     speaker offer "Seris Anwen"
     offer_expression "flag('mirror_revised_09') and not flag('mirror_revised_10')"
     on offer

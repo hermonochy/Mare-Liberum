@@ -3,7 +3,8 @@ mission "The Tide Comes In"
     description "The free fleet is going to Wreckers' Moon. Marda Quill would like to go home."
     source "Mariner's Rest"
     destination "Wreckers' Moon"
-    reward 900
+    reward auto
+    deadline auto
     objective kills 3
     enemy "Bad Neighbour" "Frigate" aggressive guarding
     enemy "Tollgate" "Corvette" guarding stubborn

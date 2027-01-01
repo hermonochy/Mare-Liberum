@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import unicodedata
 from dataclasses import asdict, fields
 from datetime import datetime
 from pathlib import Path
@@ -156,7 +157,7 @@ class SaveLoadMixin:
 
     @staticmethod
     def clean_save_name(name):
-        cleaned = re.sub(r"[^A-Za-z0-9 _-]", "", name).strip()
+        cleaned = re.sub(r"[^\w \-]", "", unicodedata.normalize("NFC", name)).strip()
         return cleaned[:36] or "Unnamed Voyage"
 
     @staticmethod
@@ -183,6 +184,7 @@ class SaveLoadMixin:
             "description": "Mare Liberum voyage record.",
             "saved_at": timestamp,
             "captain": {
+                **self.captain_for_save(),
                 "gold": self.gold,
                 "crew_wage_debt": int(getattr(self, "crew_wage_debt", 0)),
                 "outfit_cost_debt": int(getattr(self, "outfit_cost_debt", 0)),
@@ -223,29 +225,15 @@ class SaveLoadMixin:
             "last_berth": {
                 "port": port.name,
                 "region": port.region,
-                "slot": int(getattr(self, "player_berth_slot", getattr(self, "last_docked_port_slot", PORT_BERTH_CENTER_SLOT)))
-                        if self.docked_port == port.name else int(getattr(self, "last_docked_port_slot", PORT_BERTH_CENTER_SLOT)),
+                "slot": self.player_berth_slot if self.docked_port == port.name else self.last_docked_port_slot,
                 "note": "Loading this save places the flagship in its last occupied harbour slot, even if it was saved while sailing.",
             },
             "story": {
                 "landfalls": dict(self.landfalls),
                 "landfalls_seen": list(self.landfalls_seen),
-                "mission_states": dict(self.mission_states),
-                "active_mission_id": self.active_mission_id,
-                "mission_origin_port": getattr(self, "mission_origin_port", ""),
-                "mission_fleet_action_serial": int(getattr(self, "mission_fleet_action_serial", 0)),
-                "mission_kills": self.mission_kills,
-                "mission_waypoint_index": int(getattr(self, "mission_waypoint_index", 0)),
-                "mission_returning": self.mission_returning,
-                "mission_fleet_spawned": self.mission_fleet_spawned,
-                "mission_completion_started": self.mission_completion_started,
-                "conversation": self.conversation.to_save_data() if getattr(self, "conversation", None) else None,
-                "dialogue_speaker": str(getattr(self, "dialogue_speaker", "Harbourmaster")),
-                "mission_result_title": self.mission_result_title,
-                "mission_result_reward": self.mission_result_reward,
-                "mission_script_reward_mission_id": getattr(self, "mission_script_reward_mission_id", None),
-                "mission_script_reward_total": int(getattr(self, "mission_script_reward_total", 0)),
-                "mission_deadline_remaining": float(getattr(self, "mission_deadline_remaining", 0.0)),
+                **self.missions_for_save(),
+                "conversation": self.conversation.to_save_data() if self.conversation else None,
+                "dialogue_speaker": self.dialogue_speaker,
                 "mission_event_states": getattr(self, "mission_event_states", {}),
                 "ambient_mission_states": getattr(self, "ambient_mission_states", {}),
                 "world_flags": getattr(self, "world_flags", {}),
@@ -253,7 +241,6 @@ class SaveLoadMixin:
                 "script_variables": getattr(self, "script_variables", {}),
                 "scheduled_script_actions": getattr(self, "scheduled_script_actions", []),
                 "script_deleted_entities": getattr(self, "script_deleted_entities", {}),
-                "pending_mission_triggers": getattr(self, "pending_mission_triggers", []),
             },
             "treasure": [
                 {
@@ -301,9 +288,10 @@ class SaveLoadMixin:
                 "floating_debris": list(getattr(self, "floating_debris", [])),
                 "mission_wind_override": getattr(self, "mission_wind_override", None),
                 "dynamic_islands": [
-                    {"name": island["name"], "polygon": [[float(x), float(y)] for x, y in island["polygon"]], "revealed": bool(island.get("revealed", True))}
-                    for island in getattr(self, "dynamic_islands", [])
+                    {"name": island.name, "polygon": [[float(x), float(y)] for x, y in island.polygon], "revealed": not island.hidden}
+                    for island in self.scripted_islands()
                 ],
+                "islands": self.island_state_for_save(),
                 "port_factions": {port.name: port.faction for port in self.ports},
                 "diplomacy": {
                     "faction_relations": dict(getattr(self, "faction_relations", {})),
@@ -353,16 +341,16 @@ class SaveLoadMixin:
             raise ValueError(f"The saved harbour '{berth['port']}' is not present on this chart.")
 
         saved_player_slot = int(berth["slot"])
-        if saved_player_slot not in range(PORT_BERTH_COUNT):
-            raise ValueError("The saved harbour berth is outside the available quay slots.")
+        if saved_player_slot not in self.berth_slots(saved_berth_port):
+            saved_player_slot = self.central_berth(saved_berth_port)
         self.player_berth_slot = saved_player_slot
         self.last_docked_port_slot = saved_player_slot
         self.last_docked_port = saved_berth_port.name
         self.docked_port = saved_berth_port.name
         self.near_port = saved_berth_port
-        self.ship_x, self.ship_y = self.harbour_berth_position(saved_berth_port, self.player_berth_slot)
-        self.ship_heading = float(saved_berth_port.exit_heading)
+        self.ship_x, self.ship_y, self.ship_heading = self.berth_pose(saved_berth_port, self.player_berth_slot)
         self.ship_vx = self.ship_vy = 0.0
+        self.restore_captain(captain)
         self.gold = max(0, int(captain.get("gold", 0)))
         self.crew_wage_debt = max(0, int(captain.get("crew_wage_debt", 0)))
         self.outfit_cost_debt = max(0, int(captain.get("outfit_cost_debt", 0)))
@@ -426,28 +414,6 @@ class SaveLoadMixin:
             self.fleet_order = "follow"
         self.fleet_serial = max(1, int(ship.get("fleet_serial", 1)))
 
-        self.mission_states = {mission.mission_id: "available" for mission in self.missions}
-        self.mission_states.update({key: value for key, value in story.get("mission_states", {}).items() if key in self.mission_states})
-        self.active_mission_id = story.get("active_mission_id")
-        if self.active_mission_id not in self.mission_states:
-            self.active_mission_id = None
-        self.mission_origin_port = str(story.get("mission_origin_port", "") or "")
-        if self.active_mission_id is None:
-            self.mission_origin_port = ""
-        self.mission_fleet_action_serial = max(0, int(story.get("mission_fleet_action_serial", 0)))
-        self.mission_kills = max(0, int(story.get("mission_kills", 0)))
-        active_record = next((item for item in self.missions if item.mission_id == self.active_mission_id), None)
-        maximum_waypoint = len(getattr(active_record, "waypoints", [])) if active_record else 0
-        self.mission_waypoint_index = max(0, min(maximum_waypoint, int(story.get("mission_waypoint_index", 0))))
-        self.mission_returning = bool(story.get("mission_returning", False))
-        self.mission_fleet_spawned = bool(story.get("mission_fleet_spawned", False))
-        self.mission_completion_started = bool(story.get("mission_completion_started", False))
-        self.mission_result_title = str(story.get("mission_result_title", ""))
-        self.mission_result_reward = max(0, int(story.get("mission_result_reward", 0)))
-        saved_reward_mission_id = story.get("mission_script_reward_mission_id")
-        self.mission_script_reward_mission_id = saved_reward_mission_id if saved_reward_mission_id in self.mission_states else None
-        self.mission_script_reward_total = max(0, int(story.get("mission_script_reward_total", 0))) if self.mission_script_reward_mission_id else 0
-        self.mission_deadline_remaining = max(0.0, float(story.get("mission_deadline_remaining", 0.0)))
         self.mission_wind_override = world.get("mission_wind_override")
         for port_name, faction in world.get("port_factions", {}).items():
             if port_name in self.ports_by_name:
@@ -456,20 +422,20 @@ class SaveLoadMixin:
                 port.refresh_service_profile()
         self.landfalls = dict(story.get("landfalls", {}))
         self.landfalls_seen = [int(index) for index in story.get("landfalls_seen", [])]
-        self.mission_result_timer = 0.0
-        self.mission_result_open = False
-        if hasattr(self, "restore_mission_event_state"):
-            self.restore_mission_event_state(
-                story.get("mission_event_states", {}),
-                story.get("world_flags", {}),
-                story.get("ambient_mission_states", {}),
-                world.get("dynamic_islands", []),
-                story.get("script_entities", {}),
-                story.get("script_variables", {}),
-                story.get("scheduled_script_actions", []),
-                story.get("script_deleted_entities", {}),
-                story.get("pending_mission_triggers", []),
-            )
+        self.restore_missions(story)
+        self.restore_mission_event_state(
+            story.get("mission_event_states", {}),
+            story.get("world_flags", {}),
+            story.get("ambient_mission_states", {}),
+            world.get("dynamic_islands", []),
+            story.get("script_entities", {}),
+            story.get("script_variables", {}),
+            story.get("scheduled_script_actions", []),
+            story.get("script_deleted_entities", {}),
+        )
+        self.restore_island_state(world.get("islands", {}))
+        for port in self.ports:
+            self.refresh_harbour_kind(port)
         intro = self.intro_mission_record()
         if (
             intro is not None
@@ -574,7 +540,7 @@ class SaveLoadMixin:
             if getattr(escort, "parked_port", ""):
                 parked = self.ports_by_name.get(escort.parked_port)
                 if parked is not None:
-                    escort.x, escort.y = self.harbour_berth_position(parked, PORT_BERTH_CENTER_SLOT)
+                    escort.x, escort.y = self.harbour_berth_position(parked, self.central_berth(parked))
                 escort.vx = escort.vy = 0.0
                 escort.anchor_x, escort.anchor_y = escort.x, escort.y
                 continue
@@ -626,8 +592,8 @@ class SaveLoadMixin:
             used_slots = occupied_saved_berths.setdefault(berth_port.name, set())
             requested_slot = int(getattr(npc_ship, "berth_slot", -1))
             player_reserved = (berth_port.name == saved_berth_port.name and requested_slot == self.player_berth_slot)
-            if requested_slot not in range(PORT_BERTH_COUNT) or requested_slot in used_slots or player_reserved:
-                alternatives = [slot for slot in range(PORT_BERTH_COUNT)
+            if requested_slot not in self.berth_slots(berth_port) or requested_slot in used_slots or player_reserved:
+                alternatives = [slot for slot in self.berth_slots(berth_port)
                                 if slot not in used_slots
                                 and not (berth_port.name == saved_berth_port.name and slot == self.player_berth_slot)]
                 if not alternatives:
@@ -635,7 +601,7 @@ class SaveLoadMixin:
                     npc_ship.berth_slot = -1
                     npc_ship.port_dwell = 0.0
                     continue
-                requested_slot = min(alternatives, key=lambda slot: abs(slot - PORT_BERTH_CENTER_SLOT))
+                requested_slot = alternatives[0]
                 npc_ship.berth_slot = requested_slot
             used_slots.add(requested_slot)
             npc_ship.x, npc_ship.y = self.harbour_berth_position(berth_port, requested_slot)
@@ -689,9 +655,9 @@ class SaveLoadMixin:
 
         day_work = data["day_work"]
         self.day_job_serial = max(1, int(day_work["serial"]))
-        self.active_day_jobs = [DayJob(**entry) for entry in day_work["active_jobs"]]
+        self.active_day_jobs = [DayJob(**known_fields(DayJob, entry)) for entry in day_work["active_jobs"]]
         self.day_job_offers = {
-            port_name: [DayJob(**entry) for entry in jobs]
+            port_name: [DayJob(**known_fields(DayJob, entry)) for entry in jobs]
             for port_name, jobs in day_work["port_boards"].items()
             if port_name in self.ports_by_name
         }
@@ -749,23 +715,7 @@ class SaveLoadMixin:
                 self.conversation = Conversation.from_save_data(self, saved_mission, saved_conversation)
             except (TypeError, ValueError, KeyError):
                 self.conversation = None
-        if self.conversation is None:
-            active = self.active_mission()
-            if active is not None and self.mission_completion_started:
-                continuation = {"action": "start_completion", "mission_id": active.mission_id}
-                if self.docked_port == active.destination and active.sections.get("visit"):
-                    self.start_conversation(active, "visit", continuation=continuation)
-                else:
-                    self.start_completion_conversation(
-                        active,
-                        continuation={"action": "complete_mission", "mission_id": active.mission_id},
-                    )
-            elif active is not None and self.mission_objective_met(active):
-                self.mission_completion_started = True
-                self.start_completion_conversation(
-                    active,
-                    continuation={"action": "complete_mission", "mission_id": active.mission_id},
-                )
+        self.resume_interrupted_endings()
         self.journal_open = False
         self.treasure_chart_open = False
         self.treasure_chart_selected_id = None

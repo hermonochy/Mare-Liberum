@@ -3,7 +3,8 @@ mission "A Doctor's Passage"
     description "Get a doctor from San Telmo to a birth at Stormhaven within twelve days."
     source "San Telmo"
     destination "Stormhaven"
-    reward 280
+    reward auto
+    passengers 1
     passengers 1
     deadline_days 12
     to show

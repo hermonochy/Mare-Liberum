@@ -4,7 +4,8 @@ mission "A Place on the Chart"
     description "Carry Orla Finch's recommendation to San Telmo and help Nico Salvat choose where to begin his work as a pilot."
     source "San Telmo"
     destination "Redoubt"
-    reward 680
+    reward auto
+    deadline auto
     offer_at "port"
     offer_expression "mission('The Pilot\'s Examination') == 'done'"
     cooldown 180

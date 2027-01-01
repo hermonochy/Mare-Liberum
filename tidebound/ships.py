@@ -74,8 +74,8 @@ def can_carry_boat(ship_type, boat):
 
 
 def pulls_oars(ship_type, rowers):
-    """A ship wants eight at the sweeps before she'll move. A boat goes with whoever is in it."""
-    return rowers >= (1 if is_ships_boat(ship_type) else 8)
+    """Whether there is anybody at the oars. One pair of hands moves her, though not far or fast."""
+    return rowers >= 1 and float(SHIP_CLASSES.get(ship_type, SHIP_CLASSES[DEFAULT_SHIP_CLASS]).get("oar_power", 0.0)) > 0.0
 
 
 def ship_crew_limits(ship_type):
@@ -97,12 +97,15 @@ def normalise_ship_crew(ship_type, crew=None):
 
 
 def ship_rower_count(ship_type, crew):
+    """Hands that can be spared for the oars. Short of her minimum crew, a ship has fewer rowers in the same proportion."""
     stats = SHIP_CLASSES.get(ship_type, SHIP_CLASSES[DEFAULT_SHIP_CLASS])
     minimum_crew, _ = ship_crew_limits(ship_type)
     minimum_rowers = max(0, int(stats.get("minimum_rowers", 0)))
     maximum_rowers = max(minimum_rowers, int(stats.get("maximum_rowers", minimum_rowers)))
     current_crew = normalise_ship_crew(ship_type, crew)
-    return min(maximum_rowers, max(0, minimum_rowers + current_crew - minimum_crew))
+    if current_crew < minimum_crew:
+        return min(current_crew, math.ceil(minimum_rowers * current_crew / minimum_crew))
+    return min(maximum_rowers, minimum_rowers + current_crew - minimum_crew)
 
 
 def max_broadside_guns(ship_type):

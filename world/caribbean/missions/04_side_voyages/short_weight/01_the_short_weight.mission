@@ -4,7 +4,8 @@ mission "The Short Weight"
     description "Carry a sugar factor's disputed weighing book from Sugarhook to the Merchant League auditors at St Anne's Exchange."
     source "Sugarhook"
     destination "St Anne's Exchange"
-    reward 410
+    reward auto
+    deadline auto
     offer_at "port"
     offer_expression "visited('Sugarhook')"
     cooldown 180

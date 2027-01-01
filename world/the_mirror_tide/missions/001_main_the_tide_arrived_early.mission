@@ -4,7 +4,8 @@ mission "The Tide Arrived Early"
     description "Compare the abnormal tide with Sella’s observations."
     source "Pearlward"
     destination "The Drowned Bell"
-    reward 455
+    reward auto
+    deadline auto
     speaker offer "Seris Anwen"
     offer_expression "flag('tutorial_complete') and not flag('mirror_revised_01')"
     on offer

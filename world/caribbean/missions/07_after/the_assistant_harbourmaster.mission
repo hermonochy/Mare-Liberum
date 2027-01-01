@@ -3,7 +3,8 @@ mission "The Assistant Harbourmaster"
     description "Toby Briggs wants to be a signalman. Take him from Port Royal to Don Rafael at Havana, and don't tell his father until he's ready to."
     source "Port Royal"
     destination "Havana"
-    reward 360
+    reward auto
+    deadline auto
     passengers 1
     to show
         expression flag("campaign_complete") and time >= 3000

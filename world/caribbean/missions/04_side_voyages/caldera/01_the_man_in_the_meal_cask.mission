@@ -5,6 +5,9 @@ mission "The Man in the Meal Cask"
     destination "Port Royal"
     passengers 1
     reward 0
+    passengers 1
+    risk 0.2
+    deadline auto
     offer_at "sea"
     offer_expression "at_sea and time >= 7600 and jobs >= 6 and visits('Port Royal') >= 3 and visits('Tortuga') >= 3"
     speaker offer "Andrés Caldera"

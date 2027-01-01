@@ -3,7 +3,8 @@ mission "On the Non-Existence of the Sea Serpent"
     description "The learned society at St Anne's Exchange has offered Professor Clamp a prize for a sea serpent. Take her there to explain."
     source "Sugarhook"
     destination "St Anne's Exchange"
-    reward 520
+    reward auto
+    deadline auto
     passengers 1
     to offer
         has "The Capture of the Serpent: done"

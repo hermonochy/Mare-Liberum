@@ -272,14 +272,6 @@ class TrafficRoutesMixin:
             return self.rng.uniform(42.0, 82.0)
         return self.rng.uniform(22.0, 42.0)
 
-    def harbour_holding_position(self, port, ship):
-        axis_x, axis_y = port.x - port.shore_x, port.y - port.shore_y
-        length = max(1.0, math.hypot(axis_x, axis_y))
-        axis_x, axis_y = axis_x / length, axis_y / length
-        offset_seed = sum((index + 1) * ord(character) for index, character in enumerate(ship.name))
-        side = (offset_seed % 7) - 3
-        return port.x + axis_x * 260.0 - axis_y * side * 62.0, port.y + axis_y * 260.0 + axis_x * side * 62.0
-
     def ensure_traffic_route(self, ship):
         if ship.role not in {"merchant", "naval patrol"}:
             return

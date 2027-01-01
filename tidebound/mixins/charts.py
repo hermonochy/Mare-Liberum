@@ -5,6 +5,7 @@ LAND_PAPER = (214, 180, 122)
 SHORE_WASH = ((172, 182, 156), (150, 168, 148), (124, 150, 138))
 ROUTE_BLUE = (44, 92, 112)
 JOB_COLOURS = {"rescue": (214, 120, 60), "bounty": (170, 50, 38), "survey": (52, 116, 132), "salvage": (122, 92, 54)}
+OTHER_MISSION_COLOUR = (150, 84, 70)
 HOSTILE, MIDDLING, FRIENDLY, MISSING = (186, 58, 44), (204, 156, 62), (64, 138, 96), (150, 128, 104)
 MAP_KEYS = {
     "hostility": (("hostile", HOSTILE), ("neutral", MIDDLING), ("friendly", FRIENDLY)),
@@ -35,6 +36,7 @@ def region_map_label_positions(region_data, region_labels, ports, world_scale, m
     return positions
 
 MINI_MAP_REFRESH_MILLISECONDS = 120
+ISLAND_NAMES_ZOOM = 1.9
 
 class ChartsMixin:
     """The mini-map, the full chart and the treasure charts."""
@@ -90,30 +92,14 @@ class ChartsMixin:
                 points.append(goal_point)
         return points if len(points) > 1 else []
 
-    def day_job_chart_target(self, job):
-        target_position = None
-        if job.kind in {"rescue", "bounty", "survey", "salvage"}:
-            target_stages = {"rescue", "hunt", "survey", "salvage"}
-            if job.stage in target_stages:
-                target_position = self.day_job_target_position(job)
-        if target_position:
-            return target_position
-        destination = self.ports_by_name.get(job.destination)
-        if destination:
-            return destination.x, destination.y
-        return None
-
     def chart_waypoints(self):
-        """(x, y, colour) for the story, the day's work, or, failing both, the next lead."""
-        points = []
-        navigation = self.mission_navigation_target() or self.treasure_navigation_target() or self.lead_navigation_target()
-        if navigation:
-            points.append((navigation[1], navigation[2], self.ui.RUBRIC))
-        for job in self.active_day_jobs[:8]:
-            target = self.day_job_chart_target(job)
-            if target:
-                points.append((*target, JOB_COLOURS.get(job.kind, (128, 86, 40))))
-        return points
+        """(x, y, colour) for every mission in hand and the day's work, or, failing any mission, the next lead."""
+        tracked = self.tracked_mission()
+        others = [target for mission in self.active_missions() if mission is not tracked and (target := self.mission_navigation_target(mission))]
+        leading = self.mission_navigation_target() or self.treasure_navigation_target() or self.lead_navigation_target()
+        points = [(x, y, OTHER_MISSION_COLOUR) for _, x, y, _ in others]
+        points += [(leading[1], leading[2], self.ui.RUBRIC)] if leading else []
+        return points + [(x, y, JOB_COLOURS.get(kind, (128, 86, 40))) for _, x, y, kind in self.day_job_targets()[:8]]
 
     def draw_chart_ship(self, position, heading, size):
         angle = math.radians(heading)
@@ -140,6 +126,10 @@ class ChartsMixin:
             self.scene.mini_map, self.scene.mini_map_key = self.screen.subsurface(view).copy(), key
         self.screen.blit(self.scene.mini_map, view)
 
+    def charted_coasts(self):
+        """Every island that the charts show, or that the captain has found."""
+        return [island.polygon for island in self.islands if island.charted and self.island_is_there(island)]
+
     def paint_mini_map(self, view):
         scale = view.width / max(9000.0, self.screen.get_width() / self.camera_zoom * 2.4)
 
@@ -149,7 +139,7 @@ class ChartsMixin:
         previous_clip = self.screen.get_clip()
         self.screen.set_clip(view)
         pygame.draw.rect(self.screen, SEA_PAPER, view)
-        coasts = [*self.land, *(site.polygon for site in self.treasure_sites if site.revealed)]
+        coasts = self.charted_coasts()
         nearby = []
         for polygon in coasts:
             min_x, min_y, max_x, max_y = polygon_bounds(polygon)
@@ -226,8 +216,8 @@ class ChartsMixin:
         self.ui.draw_footer(self.screen, sheet, "Wheel zooms  ·  Drag to move  ·  Double-click a port or open water and the mate will steer for it  ·  Home resets  ·  M or Esc closes", self.map_font)
 
     def chart_view_key(self):
-        known_cays = tuple(site.treasure_id for site in self.treasure_sites if site.revealed)
-        return (self.world_map_chart_rect.size, round(self.world_map_zoom, 4), round(self.world_map_pan_x), round(self.world_map_pan_y), len(self.land), known_cays)
+        return (self.world_map_chart_rect.size, round(self.world_map_zoom, 4), round(self.world_map_pan_x), round(self.world_map_pan_y),
+                tuple(id(coast) for coast in self.charted_coasts()))
 
     def paint_chart(self):
         """The parts of the chart that do not move: sea, coasts, reefs, rhumb lines and the names of regions."""
@@ -246,8 +236,7 @@ class ChartsMixin:
                 angle = ray * math.tau / 32
                 far = (centre[0] + math.cos(angle) * 4000, centre[1] + math.sin(angle) * 4000)
                 pygame.draw.aaline(paper, (182, 176, 146) if ray % 4 else (166, 150, 118), centre, far)
-        coasts = [[place(x, y) for x, y in polygon] for polygon in self.land]
-        coasts += [[place(x, y) for x, y in site.polygon] for site in self.treasure_sites if site.revealed]
+        coasts = [[place(x, y) for x, y in polygon] for polygon in self.charted_coasts()]
         spread = min(2.4, self.world_map_zoom ** 0.5)
         for reach, colour in zip((13, 8, 4), SHORE_WASH):
             for points in coasts:
@@ -320,12 +309,24 @@ class ChartsMixin:
             pygame.draw.circle(self.screen, self.ui.CREAM, (x, y), 2)
             occupied.append(pygame.Rect(x - radius, y - radius, radius * 2, radius * 2))
         self.name_ports(chart, markers, hovered, occupied)
+        if self.world_map_zoom >= ISLAND_NAMES_ZOOM:
+            self.name_islands(chart, occupied)
         for escort in self.fleet:
             if escort.hull > 0 and not escort.sinking:
                 self.draw_chart_ship(self.world_map_point(escort.x, escort.y), escort.heading, 4)
         pygame.draw.circle(self.screen, self.ui.CREAM, ship, 11)
         pygame.draw.circle(self.screen, self.ui.RUBRIC, ship, 11, 1)
         self.draw_chart_ship(ship, self.ship_heading, 7)
+
+    def name_islands(self, chart, occupied):
+        """The names of the islands the captain has seen, where no harbour speaks for them."""
+        for island in self.islands:
+            if island.discovered and not island.harbours:
+                name = self.map_font.render(island.name, True, self.ui.INK_FADED)
+                place = name.get_rect(center=self.world_map_point(*island.centre)).move(0, 13)
+                if chart.contains(place) and place.collidelist(occupied) < 0:
+                    occupied.append(place)
+                    self.screen.blit(name, place)
 
     def name_ports(self, chart, markers, hovered, occupied):
         """Write in as many port names as there is room for, the important ones first."""

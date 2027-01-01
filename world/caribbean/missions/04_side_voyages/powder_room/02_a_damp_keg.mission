@@ -3,7 +3,8 @@ mission "A Damp Keg"
     description "Trace the damp powder to the merchant in Havana who sold it."
     source "Port Royal"
     destination "Havana"
-    reward 330
+    reward auto
+    deadline auto
     to offer
         has "The Powder Room Ledger: done"
     on offer

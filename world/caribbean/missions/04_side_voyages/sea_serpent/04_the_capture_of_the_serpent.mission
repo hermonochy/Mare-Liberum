@@ -3,7 +3,8 @@ mission "The Capture of the Serpent"
     description "Find Maud off Widow's Key, and get the net off her."
     source "Mermaid's Rest"
     destination "Sugarhook"
-    reward 540
+    reward auto
+    deadline auto
     objective explore "Widow's Key"
     passengers 1
     to offer

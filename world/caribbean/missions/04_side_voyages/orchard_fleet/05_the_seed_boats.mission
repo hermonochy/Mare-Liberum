@@ -3,7 +3,8 @@ mission "The Seed Boats"
     description "Take the first graft that has flowered at Puerto Cielo home to Catalina Velez."
     source "Puerto Cielo"
     destination "Santa Isabela"
-    reward 540
+    reward auto
+    deadline auto
     to offer
         has "A Crate of Healthy Roots: done"
         expression since_mission("A Crate of Healthy Roots") >= 900

@@ -4,6 +4,7 @@ mission "Absent Friends"
     source "Isla Verde"
     destination "Havana"
     reward 2000
+    deadline auto
     illustration "havana"
     to offer
         has "The Last Bird on the List: done"

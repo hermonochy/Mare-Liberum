@@ -4,7 +4,8 @@ mission "A Roof for the Observatory"
     description "Help Neral at Greywater."
     source "Hollow Star"
     destination "Greywater"
-    reward 270
+    reward auto
+    deadline auto
     speaker offer "Neral"
     offer_expression "flag('mirror_revised_07') and not flag('mirror_revised_side_06')"
     on offer

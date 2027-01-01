@@ -5,7 +5,9 @@ mission "One Memorial"
     destination "Ashen Bay"
     waypoint "Last Light" "Find out who has been knitting."
     lead "Étienne Marchand has sent for his brother. Both of them are waiting for you at Puerto Escondido, at opposite ends of the quay."
-    reward 380
+    reward auto
+    passengers 2
+    deadline auto
     to offer
         has "The Other Half: done"
     on offer

@@ -3,7 +3,8 @@ mission "The Storm, Played by Paloma"
     description "Saint Brigid is putting on its play again. Barnaby Thrale has written to ask you to come, although he can't tell you about it out loud."
     source "Northwatch"
     destination "Saint Brigid"
-    reward 160
+    reward auto
+    deadline auto
     illustration "chapel"
     to offer
         has "Oil for Forty Lamps: done"

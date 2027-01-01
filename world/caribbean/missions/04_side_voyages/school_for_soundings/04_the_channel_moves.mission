@@ -3,7 +3,8 @@ mission "The Channel Moves"
     description "Take the whole class from Bellweather Cay to King's Sounding, to show the Company's hydrographer how fast a channel can move."
     source "Tortuga"
     destination "King's Sounding"
-    reward 460
+    reward auto
+    deadline auto
     waypoint "Bellweather Cay" "Collect the eleven pupils and their lead lines"
     objective route
     to offer

@@ -3,7 +3,8 @@ mission "The Sealed Dispatch"
     description "Take the commander's copy to the other side, whose agent is at Port Royal."
     source "Redoubt"
     destination "Port Royal"
-    reward 380
+    reward auto
+    deadline auto
     to offer
         has "A Lantern for Both Sides: done"
     on offer

@@ -5,6 +5,7 @@ mission "The Door Behind the Sail Loft"
     source "Port Royal"
     destination "Tortuga"
     reward 0
+    deadline auto
     offer_at "port"
     offer_expression "docked_port == 'Port Royal' and mission('The Names in the Margin') == 'done' and since_mission('The Names in the Margin') >= 900 and visits('Port Royal') >= 6"
     speaker offer "Andrés Caldera"

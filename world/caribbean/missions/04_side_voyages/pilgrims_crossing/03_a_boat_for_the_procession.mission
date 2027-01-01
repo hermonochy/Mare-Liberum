@@ -3,7 +3,8 @@ mission "A Boat for the Procession"
     description "The guard at the chapel answers to the harbour commissioners at Port Royal. Get a permit for one night."
     source "Mermaid's Rest"
     destination "Port Royal"
-    reward 350
+    reward auto
+    deadline auto
     to offer
         has "The Chapel Without a Deed: done"
     on offer

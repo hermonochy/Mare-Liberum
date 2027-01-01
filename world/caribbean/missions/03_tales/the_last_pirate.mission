@@ -3,7 +3,9 @@ mission "Two Rounds and a Pudding"
     description "Take the retired pirate Bloody Meg Tallow from Saint's Refuge to Santa Isabela, for a dinner that she has been invited to by the officer who used to chase her."
     source "Saint's Refuge"
     destination "Santa Isabela"
-    reward 270
+    reward auto
+    passengers 1
+    deadline auto
     to show
         expression (jobs >= 4)
     on offer

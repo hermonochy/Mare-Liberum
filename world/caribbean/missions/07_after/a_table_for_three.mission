@@ -3,7 +3,8 @@ mission "A Table for Three"
     description "Berthe Marchand wants a kitchen table big enough for herself and both her sons. Order it from a joiner at Redoubt."
     source "Ashen Bay"
     destination "Redoubt"
-    reward 260
+    reward auto
+    deadline auto
     to show
         expression mission("One Memorial") == "done" and since_mission("One Memorial") >= 600
     on offer

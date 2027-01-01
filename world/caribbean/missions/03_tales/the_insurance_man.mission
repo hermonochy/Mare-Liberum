@@ -3,7 +3,9 @@ mission "A Man from the Insurers"
     description "Carry Mr Lugg, a marine insurance assessor, from St Anne's Exchange to Tortuga. He'll be making notes."
     source "St Anne's Exchange"
     destination "Tortuga"
-    reward 290
+    reward auto
+    passengers 1
+    deadline auto
     to show
         expression (jobs >= 3)
     on offer

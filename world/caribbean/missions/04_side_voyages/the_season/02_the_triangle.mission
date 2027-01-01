@@ -3,7 +3,7 @@ mission "The Triangle"
     description "Lord Tansy wants a second race: from Bellweather Cay, round the mark at Tortuga, and home to Port Royal, in twenty-six days."
     source "Bellweather Cay"
     destination "Port Royal"
-    reward 520
+    reward auto
     waypoint "Tortuga" "Round the harbour mark"
     deadline_days 26
     objective route

@@ -3,7 +3,8 @@ mission "A Bargain at La Compagnie"
     description "You have been offered a very good price to take one locked box from La Compagnie to Port de Lune."
     source "La Compagnie"
     destination "Port de Lune"
-    reward 340
+    reward auto
+    deadline auto
     to show
         expression time >= 1500 and jobs >= 2
     on offer

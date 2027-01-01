@@ -20,7 +20,7 @@ class LogbookMixin:
 
     def next_story_mission(self):
         """The first unfinished main mission whose predecessors are all complete."""
-        if self.active_mission() is not None or not self.intro_mission_completed():
+        if not self.intro_mission_completed():
             return None
         return next((
             mission for mission in self.missions
@@ -106,16 +106,24 @@ class LogbookMixin:
 
     def voyage_page_entries(self):
         entries = []
-        active = self.active_mission()
-        if active:
-            entries.append((f"Under way: {active.name}", [active.description, self.mission_guidance_text(active)]))
-        else:
+        missions = self.active_missions()
+        for mission in missions:
+            entries.append((f"Under way: {mission.name}", [mission.description, self.mission_guidance_text(mission), *self.objective_list(mission)]))
+        if not missions:
             entries.append(("Under way: nothing just now", ["Look under Loose threads for somewhere to go."]))
         for job in self.active_day_jobs:
             entries.append((f"Day work: {job.title}", [self.day_job_objective(job)]))
         entries.append(("Log", []))
         entries.extend(("", [entry]) for entry in reversed(self.journal))
         return entries
+
+    def objective_list(self, mission):
+        """Each thing a mission has asked for, once there is more than one of them."""
+        progress = self.mission_progress(mission)
+        if len(mission.objectives) < 2:
+            return []
+        return [f"{'Done' if progress.done[index] else 'If you can' if objective.optional else 'To do'}: {objective.describe(None if progress.done[index] else self.objective_standing(mission, progress, index)[0])}."
+                for index, objective in enumerate(mission.objectives)]
 
     def thread_page_entries(self):
         threads = self.open_story_threads()

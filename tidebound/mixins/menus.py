@@ -17,22 +17,29 @@ GUIDE_PAGES = (
         "The wheel zooms, dragging looks about, and C brings the view back to your ship. + and - hurry the voyage along.",
     )),
     ("People and the story", (
-        "Some people will find you as soon as you dock. Others wait to be asked after: Q lists everybody in port who wants a captain, and what they will pay.",
+        "Some people will find you as soon as you dock. Others wait to be asked after: Q lists everybody in port who wants a captain, what they will pay, and how long you have.",
+        "You can have several voyages in hand, but a harbour will only give you one each time you put in. Tab, or a click on its slip, chooses which one the compass points to.",
         "J opens your logbook. Voyage is what has happened and what you are doing now. Loose threads is where the story can be picked up next, and where to go for it. People is what you know about everyone you have met.",
-        "When you have no voyage in hand, the slip at the bottom right tells you which harbour the story is waiting in, and the chart marks it.",
+        "When you have nothing in hand, the slip at the bottom right tells you which harbour the story is waiting in, and the chart marks it.",
         "In a conversation, Up and Down choose and Enter answers. Escape skips ahead to the next thing you have to decide, and walks away from an offer you have not accepted.",
         "Failing or abandoning a voyage never closes the main story. Go back to where it began and take it up again.",
     )),
     ("Guns and company", (
         "Hold A to fire the port guns and D for starboard. If you carry chasers, W fires the bow gun and S the stern. Keep the enemy abeam and give each gun time to be loaded.",
         "Long Nines reach furthest, Demi-cannons hit hardest, Carronades are murderous close to, and Swivel Guns reload fastest.",
-        "Your escorts answer F to fight, H to hold fire, G to gather and V to follow. Click a ship to see who she is.",
         f"The {FACTION_SETTINGS['PIRATE_FACTION']} fight for one another: strike one and her consorts will turn on you. A stray ball can make an enemy of a friend, so look before you fire.",
         "Watch the hull gauge. A crippled ship can be boarded with a double-click, or sunk, or left to her luck. So can you. A ship with a gold piece over her has a price on her head.",
     )),
+    ("Hailing and orders", (
+        "Click a ship to see who she is, and press R to hail her. A friend will come and help you if you are crippled, and others may want paying. They have news, and some of them will trade over the rail if you care to haggle.",
+        "An enemy may take a bribe, if it is big enough, or think twice if your guns are. Some have been paid by somebody else already.",
+        "Your own escorts answer F to fight, H to hold fire, G to gather and V to follow. X scatters them, and Z sends them running.",
+        "Hold Shift and click to send them somewhere: a harbour, a stretch of water, a friend to keep company with or to mend, or an enemy to go after. With one of them selected, only she will go.",
+        "R with an escort selected opens her orders. She can wait for you in a harbour, or keep another ship company.",
+    )),
     ("The ship's boat", (
         "Any outfitter will sell you a boat, and she rides on the deck of the ship you bought her for. B lowers her once you have taken in sail. B again, close to your ship, and she is hoisted back in.",
-        "A boat goes over reefs unharmed, and up beaches where there is no harbour. Row in close and press L to go ashore. In a boat without a sail, Up and Down set how hard the crew pull.",
+        "A boat goes over reefs unharmed, and up the beach of any island, so long as you keep clear of the quays. Row in close and press L to go ashore. In a boat without a sail, Up and Down set how hard the crew pull.",
         "If your ship goes down with a boat on her deck, you leave in it with your gold and as many hands as will fit. Nothing else comes with you.",
         "Bring the boat alongside one of your escorts and press B, and she is your flagship. Without an escort, make for a harbour and begin again.",
     )),
@@ -43,10 +50,10 @@ GUIDE_PAGES = (
         "Bottles hold treasure charts. T reads them, and R digs once you are at the right beach.",
     )),
     ("Harbours, trade and the log", (
-        "In harbour, B opens the shipyard, Y the market and Q the special jobs. Several day jobs can be carried at once. The story is kept apart from them.",
+        "In harbour, B opens the shipyard, Y the market and Q the special jobs. Any number of day jobs can be carried at once, and some of them are convoys or races.",
         "Prices move with what a harbour lacks. Your hold has a fixed size, which a cargo refit improves.",
         "I shows how you stand with each faction, and N follows the captains whose names are known.",
-        "F5 saves the voyage at your last berth, even from the open sea. P or Escape opens the pause menu.",
+        "F5 saves the voyage at your last berth, even from the open sea. Every captain has an autosave of their own, made each time you dock. P or Escape opens the pause menu.",
     )),
 )
 

@@ -14,11 +14,14 @@ SHIP_ATTRIBUTES = {
     "veteran": "A practised crew",
     "laden": "Her hold is full",
     "bounty": "There is a price on her",
+    "urgent": "Pressing on with all the sail she'll carry",
+    "leisurely": "In no hurry to be anywhere",
 }
 CONDUCT = ("aggressive", "fighting", "fleeing")
 CONTRADICTIONS = (
     ("aggressive", "fleeing"), ("stubborn", "fleeing"), ("stubborn", "yielding"),
     ("hunting", "fleeing"), ("hunting", "guarding"), ("hunting", "escort"), ("guarding", "escort"),
+    ("urgent", "leisurely"),
 )
 DEFAULT_CONDUCT = "fighting"
 

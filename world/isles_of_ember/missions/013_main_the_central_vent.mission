@@ -4,7 +4,8 @@ mission "The Central Vent"
     description "Carry Ada’s all-clear to the western station and open the relief outlets."
     source "Embercross"
     destination "Dawn's Lantern"
-    reward 1115
+    reward auto
+    deadline auto
     speaker offer "Bram"
     offer_expression "flag('ember_revised_12') and not flag('ember_revised_13')"
     on offer

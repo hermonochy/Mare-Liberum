@@ -3,7 +3,8 @@ mission "A Writ for Forty Thousand"
     description "Take the magistrate's ruling to Belle Rive."
     source "Isla Verde"
     destination "Belle Rive"
-    reward 300
+    reward auto
+    deadline auto
     to offer
         has "The Beekeeper's War: done"
     on offer

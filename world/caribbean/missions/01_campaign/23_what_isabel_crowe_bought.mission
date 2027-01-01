@@ -3,7 +3,8 @@ mission "What Isabel Crowe Bought"
     description "Take a list of Isabel Crowe's strange purchases to Hobb the shipwright in Port Royal, and have the Gull searched properly."
     source "Tortuga"
     destination "Port Royal"
-    reward 80
+    reward auto
+    deadline auto
     to offer
         has "A Fair Price for a Bad Ship: done"
     on offer

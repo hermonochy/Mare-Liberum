@@ -3,7 +3,10 @@ mission "The Sound Beneath the Soundings"
     description "Take Doctor Salvatierra and two matched clocks to Bellweather Cay, to try something with Orlan at the top of the tide."
     source "Port de Lune"
     destination "Bellweather Cay"
-    reward 600
+    reward auto
+    passengers 1
+    cargo_tons 1
+    deadline auto
     passengers 1
     to offer
         has "A Scholar Without a Flag: done"

@@ -3,7 +3,9 @@ mission "Nothing, Carefully Packed"
     description "Deliver a sealed crate from Isla Verde to San Telmo. The sender swears that there is nothing in it, and wants it handled gently."
     source "Isla Verde"
     destination "San Telmo"
-    reward 310
+    reward auto
+    cargo_tons 1
+    deadline auto
     to show
         expression (jobs >= 1)
     on offer

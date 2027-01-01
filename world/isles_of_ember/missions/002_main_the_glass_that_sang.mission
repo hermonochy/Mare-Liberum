@@ -4,7 +4,8 @@ mission "The Glass That Sang"
     description "Take the cracked warning lens to Bram at Glasshaven."
     source "Cinderwatch"
     destination "Glasshaven"
-    reward 510
+    reward auto
+    deadline auto
     speaker offer "Maelin Vey"
     offer_expression "flag('ember_revised_01') and not flag('ember_revised_02')"
     on offer

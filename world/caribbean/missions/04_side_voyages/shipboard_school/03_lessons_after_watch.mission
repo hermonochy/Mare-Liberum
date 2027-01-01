@@ -3,7 +3,8 @@ mission "Lessons After Watch"
     description "Tell Clara Wren at Tortuga about Captain Bullen."
     source "Port Azure"
     destination "Tortuga"
-    reward 340
+    reward auto
+    deadline auto
     to offer
         has "The Mark Beside the Wage: done"
     on offer

@@ -6,7 +6,9 @@ from .hud import UNITS_PER_LEAGUE
 HAILING_DISTANCE = 210.0
 TOO_FAST_TO_LOWER = 70.0
 BEACHING_DISTANCE = 62.0
-HARBOUR_SHORE = 900.0
+LOWERING_DISTANCE = 260.0
+LANDING_STRETCH = 2400.0
+WALK_INTO_TOWN = 1100.0
 WARPING_DISTANCE = 2600.0
 CLOSE_UP = 1.9
 BOW_ON_SAND = 10.0
@@ -67,6 +69,7 @@ class BoatsMixin:
         self.man_boat(boat, ship, SHIP_CLASSES[boat]["maximum_rowers"])
         self.fleet.append(ship)
         self.toast_message(f"The {self.boat_name()} is away. {ship.name} will wait for you here.", 4.6)
+        self.dispatch_mission_trigger("boat_lowered", {"name": boat, "boat": boat, "ship": ship.name})
         return True
 
     def man_boat(self, boat, ship, hands):
@@ -159,6 +162,7 @@ class BoatsMixin:
             self.toast_message(f"{ship.name} is your flagship now.{'' if stowed else ' There was no room on her deck for the boat.'}", 4.6)
         else:
             self.toast_message(f"The {self.boat_name(boat)} is hoisted in.", 3.0)
+        self.dispatch_mission_trigger("boat_recovered", {"name": boat, "boat": boat, "ship": ship.name})
 
     def stow_boat(self, boat):
         """Put a boat on the flagship's deck if there's a place for it."""
@@ -214,7 +218,7 @@ class BoatsMixin:
         return "Bring the boat alongside one of your ships and press B." if rescuers else "Make for a harbour."
 
     def lose_cargo_contracts(self, ship_name):
-        lost = [job for job in self.active_day_jobs if job.stage == "deliver" and job.kind != "passenger"]
+        lost = [job for job in self.active_day_jobs if job.stage == "deliver" and job.kind not in {"passenger", "convoy"}]
         if lost:
             self.active_day_jobs = [job for job in self.active_day_jobs if job not in lost]
             self.add_journal(f"The goods promised to {', '.join(sorted({job.destination for job in lost}))} were lost with {ship_name}.")
@@ -229,56 +233,80 @@ class BoatsMixin:
             self.toast_message(f"{name} is gone, and everything aboard her. You have the boat and your gold.", 7.0)
 
     def shore_within_reach(self):
-        """(key, x, y) of a beach the boat can be run up on, or None. Harbours have quays, and don't count."""
+        """(island, x, y) of a beach the boat can be run up on, or None. Any shore will do, as long as it is land and not a quay."""
         if self.docked_port or not self.in_boat():
             return None
-        if any(math.hypot(port.x - self.ship_x, port.y - self.ship_y) < HARBOUR_SHORE for port in self.ports):
+        found = self.nearest_island(self.ship_x, self.ship_y, BEACHING_DISTANCE)
+        if found is None:
             return None
-        shores = [(*nearest_polygon_edge(self.ship_x, self.ship_y, polygon), polygon) for polygon, *_ in self.collision_land_candidates(self.ship_x, self.ship_y, 160.0)]
-        if not shores:
+        island, (x, y), _ = found
+        if any(point_in_polygon((x, y), wall) for wall in self.harbour_wall_polygons):
             return None
-        point, distance, polygon = min(shores, key=lambda shore: shore[1])
-        if distance > BEACHING_DISTANCE:
-            return None
-        middle = [sum(vertex[axis] for vertex in polygon) / len(polygon) for axis in (0, 1)]
-        return f"{middle[0]:.0f}:{middle[1]:.0f}", *point
+        return island, x, y
+
+    @staticmethod
+    def landing_key(island, x, y):
+        """Small islands have one beach. On a long coast every few miles of shore is a different place."""
+        place = f"{island.centre[0]:.0f}:{island.centre[1]:.0f}"
+        if max(island.width, island.height) < LANDING_STRETCH * 1.5:
+            return place
+        return f"{place}:{x // LANDING_STRETCH:.0f}:{y // LANDING_STRETCH:.0f}"
 
     def lying_off_a_beach(self):
-        """Whether the ship is near enough to a harbourless shore to make lowering a boat worth while."""
-        if math.hypot(self.ship_vx, self.ship_vy) > TOO_FAST_TO_LOWER or any(math.hypot(port.x - self.ship_x, port.y - self.ship_y) < HARBOUR_SHORE for port in self.ports):
+        """Whether the ship is near enough to an open shore to make lowering a boat worth while."""
+        if self.near_port or math.hypot(self.ship_vx, self.ship_vy) > TOO_FAST_TO_LOWER:
             return False
-        return any(nearest_polygon_edge(self.ship_x, self.ship_y, polygon)[1] < 260.0 for polygon, *_ in self.collision_land_candidates(self.ship_x, self.ship_y, 260.0))
+        return self.nearest_island(self.ship_x, self.ship_y, LOWERING_DISTANCE) is not None
 
     def land_here(self):
         """Run the boat up the beach and see what is there."""
         shore = self.shore_within_reach()
         if shore is None:
             return False
-        key, x, y = shore
+        island, x, y = shore
         inshore = math.atan2(y - self.ship_y, x - self.ship_x)
         self.ship_heading = math.degrees(inshore) % 360.0
         self.ship_x, self.ship_y = x - math.cos(inshore) * BOW_ON_SAND, y - math.sin(inshore) * BOW_ON_SAND
         self.ship_vx = self.ship_vy = self.sail_setting = 0.0
         self.oars_deployed = False
         self.hear_grounding(0.3)
+        self.discover_island(island)
+        key = self.landing_key(island, x, y)
         today = self.world_time / SIMULATION_SECONDS_PER_GAME_DAY
         last = self.landfalls.get(key)
         self.landfalls[key] = today
-        scenes = world_data.LANDFALLS
-        if last is not None or not scenes:
-            rested = last is None or today - last >= BEACH_REFRESH_DAYS
-            if rested:
-                self.adjust_crew_state(4.0, 1.0, reason="An afternoon ashore, with fresh water.")
-            self.start_custom_conversation("Ashore", [TextNode(
-                "You fill the casks at the stream. Somebody's found some limes. It's a good place, and you've been here before, so you know where to sit."
-                if rested else "There are your own footprints, going up the beach and coming back. There's nothing here that you didn't look at last time."
-            )])
-            return True
-        unseen = [index for index in range(len(scenes)) if index not in self.landfalls_seen] or list(range(len(scenes)))
-        index = self.rng.choice(unseen)
-        self.landfalls_seen = [*(seen for seen in self.landfalls_seen if seen != index), index]
-        self.start_custom_conversation("Ashore", self.landfall_nodes(scenes[index]))
+        self.set_world_flag(f"landed_on:{island.name}", True)
+        self.dispatch_mission_trigger("ashore", {"name": island.name, "island": island.name, "boat": self.current_ship, "first": last is None, "x": x, "y": y})
+        if self.conversation is None:
+            self.start_custom_conversation("Ashore", self.scene_ashore(island, x, y, today, last))
         return True
+
+    def scene_ashore(self, island, x, y, today, last):
+        scenes = world_data.LANDFALLS
+        town = min((port for port in self.ports if math.hypot(port.shore_x - x, port.shore_y - y) < WALK_INTO_TOWN),
+                   key=lambda port: math.hypot(port.shore_x - x, port.shore_y - y), default=None)
+        if town is not None:
+            return self.scene_near_town(town, last, today)
+        if last is None and scenes:
+            unseen = [index for index in range(len(scenes)) if index not in self.landfalls_seen] or list(range(len(scenes)))
+            index = self.rng.choice(unseen)
+            self.landfalls_seen = [*(seen for seen in self.landfalls_seen if seen != index), index]
+            return self.landfall_nodes(scenes[index])
+        if last is None or today - last >= BEACH_REFRESH_DAYS:
+            self.adjust_crew_state(4.0, 1.0, reason="An afternoon ashore, with fresh water.")
+            return [TextNode("You fill the casks at the stream. Somebody's found some limes. It's a good place, and you've been here before, so you know where to sit."
+                             if last is not None else f"You run the boat up the sand of {island.name}. There's a stream, and shade, and nobody at all.")]
+        return [TextNode("There are your own footprints, going up the beach and coming back. There's nothing here that you didn't look at last time.")]
+
+    def scene_near_town(self, town, last, today):
+        """A beach with a harbour round the corner has people on it, and people talk."""
+        news = self.news_by_port.get(town.name)
+        nodes = [TextNode(f"You run the boat up the sand, a short walk from {town.name}. Some children come to see whether you're pirates. They're disappointed.")]
+        if last is None or today - last >= BEACH_REFRESH_DAYS:
+            self.adjust_crew_state(2.0, 0.5, reason=f"A few hours ashore near {town.name}.")
+        if news:
+            nodes.append(TextNode(f"A man mending a net gives you the news from the quay without being asked. {news}"))
+        return nodes
 
     @staticmethod
     def landfall_nodes(scene):

@@ -4,6 +4,7 @@ mission "The Ghost of the Marigold"
     source "Blackwater Reach"
     destination "Mermaid's Rest"
     reward 430
+    deadline auto
     to show
         expression (jobs >= 3)
     on offer

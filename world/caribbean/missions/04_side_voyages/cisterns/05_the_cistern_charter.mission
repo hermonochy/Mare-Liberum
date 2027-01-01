@@ -3,7 +3,8 @@ mission "The Cistern Charter"
     description "Take the pump to Puerto Cielo and see Doña Elena's wall come down."
     source "Port Royal"
     destination "Puerto Cielo"
-    reward 520
+    reward auto
+    deadline auto
     to offer
         has "The Water Measure: done"
     on offer

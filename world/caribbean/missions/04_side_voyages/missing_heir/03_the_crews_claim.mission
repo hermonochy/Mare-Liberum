@@ -3,7 +3,8 @@ mission "The Crew's Claim"
     description "Take a copy of the crew list to the notary at Crown's Fall."
     source "Port Royal"
     destination "Crown's Fall"
-    reward 360
+    reward auto
+    deadline auto
     to offer
         has "A Will in Saltwater: done"
     on offer

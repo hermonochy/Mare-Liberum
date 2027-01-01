@@ -4,6 +4,7 @@ mission "The Robbed Man"
     source "Blackwater Haven"
     destination "San Telmo"
     reward 0
+    deadline auto
     passengers 1
     illustration "harbour_day"
     to offer

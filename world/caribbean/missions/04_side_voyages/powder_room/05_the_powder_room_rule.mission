@@ -3,7 +3,8 @@ mission "The Powder Room Rule"
     description "Take the first two-key lock to Redoubt."
     source "Port Azure"
     destination "Redoubt"
-    reward 520
+    reward auto
+    deadline auto
     to offer
         has "A Magazine with Two Keys: done"
         expression since_mission("A Magazine with Two Keys") >= 300

@@ -3,7 +3,7 @@ mission "The Dandelion Cup"
     description "Lord Tansy has started a regatta for working boats. Race him to Port Azure for the cup."
     source "Santa Isabela"
     destination "Port Azure"
-    reward 720
+    reward auto
     deadline_days 34
     to offer
         has "Double or Quits: done"

@@ -27,6 +27,7 @@ class Port:
     local_prosperity: float = -1.0
     ship_stock: list | tuple | set | None = None
     outfitter_categories: list | tuple | set | None = None
+    harbour: str = ""
     service_profile_faction: str = field(default="", init=False, repr=False)
     services_authored: bool = field(default=False, init=False, repr=False)
     prosperity_authored: bool = field(default=False, init=False, repr=False)
@@ -42,6 +43,7 @@ class Port:
         if count < 0:
             count = int(profile.get("cannon_count", 0)) if profile else 0
         self.cannon_count = max(0, min(15, count))
+        self.harbour = str(self.harbour or (profile or {}).get("harbour", ""))
         self.services_authored = self.services is not None
         try:
             prosperity = float(self.local_prosperity)
@@ -89,7 +91,7 @@ class Reef:
 
 
 class Vessel:
-    """What every ship other than the flagship has in common."""
+    """What every ship other than the flagship has in common. Her orders are described in mixins/orders.py."""
 
     def __post_init__(self):
         self.crew = _normalise_model_crew(self.ship_type, self.crew)
@@ -166,6 +168,10 @@ class PirateShip(Vessel):
     search_point: list = field(default_factory=list)
     post: list = field(default_factory=list)
     crippled_grace: float = 0.0
+    orders: dict = field(default_factory=dict)
+    scripted: bool = False
+    attitude_settled: bool = False
+    hail_memory: dict = field(default_factory=dict)
 
 
 @dataclass
@@ -204,6 +210,7 @@ class FleetShip(Vessel):
     boarding_loot_generated: bool = False
     attributes: list = field(default_factory=list)
     crippled_grace: float = 0.0
+    orders: dict = field(default_factory=dict)
 
 
 @dataclass
@@ -265,6 +272,12 @@ class TrafficShip(Vessel):
     running_from: str = ""
     search_point: list = field(default_factory=list)
     crippled_grace: float = 0.0
+    orders: dict = field(default_factory=dict)
+    mission_id: str = ""
+    racing: bool = False
+    scripted: bool = False
+    attitude_settled: bool = False
+    hail_memory: dict = field(default_factory=dict)
 
 
 @dataclass
@@ -325,6 +338,12 @@ class DayJob:
     inspection_chance: float = 0.0
     express: bool = False
     deadline_at: float = 0.0
+    passengers: int = 0
+    tons: float = 0.0
+    ship_classes: list = field(default_factory=list)
+    raider_class: str = ""
+    ships: list = field(default_factory=list)
+    arrived: list = field(default_factory=list)
 
 
 @dataclass

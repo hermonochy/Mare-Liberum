@@ -4,6 +4,7 @@ mission "The Smallest Debt"
     source "St Anne's Exchange"
     destination "Redoubt"
     reward 300
+    deadline auto
     to show
         expression time >= 1000 and jobs >= 2
     on offer

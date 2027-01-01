@@ -3,7 +3,9 @@ mission "A Fair Wind for Freehaven"
     description "The children of Freehaven have made a kite that's too big. Get it to a widow at Puerto Escondido, who makes sails."
     source "Freehaven"
     destination "Puerto Escondido"
-    reward 300
+    reward auto
+    cargo_tons 1
+    deadline auto
     to show
         expression time >= 1500 and flag("campaign_complete")
     on offer

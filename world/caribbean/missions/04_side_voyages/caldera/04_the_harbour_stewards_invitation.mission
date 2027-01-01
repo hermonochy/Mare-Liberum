@@ -5,6 +5,7 @@ mission "The Harbour Steward's Invitation"
     source "Port Royal"
     destination "Mariner's Rest"
     reward 0
+    deadline auto
     offer_at "port"
     offer_expression "docked_port == 'Port Royal' and mission('The Refuge Needs a Roof') == 'done' and flag('andres_refuge_ready') == true and since_mission('The Refuge Needs a Roof') >= 1200 and visits('Port Royal') >= 7"
     speaker offer "Andrés Caldera"

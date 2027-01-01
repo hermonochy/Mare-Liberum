@@ -2,6 +2,7 @@ mission "A Passage for the Valeras"
     category "side"
     name "A Passage for the Valeras"
     description "Take Ciro and Nara Valera and their young daughter from Port de Lune to Saint's Refuge. They have no fare, but a family member can give them a place to stay."
+    deadline auto
     source "Port de Lune"
     destination "Saint's Refuge"
     passengers 3

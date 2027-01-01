@@ -3,7 +3,8 @@ mission "The Programme in Blue Ink"
     description "The oldest copy of the song was sold to a collector in Tortuga. See if he'll let you read it."
     source "Port de Lune"
     destination "Tortuga"
-    reward 340
+    reward auto
+    deadline auto
     to offer
         has "The Feast of Many Shores: done"
     on offer

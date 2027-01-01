@@ -3,7 +3,8 @@ mission "Black Dulcie's Reputation"
     description "People have started to say that Black Dulcie Rourke is kind. She wants something done about it. Take her wanted poster to Nell Pike's agent at Port Royal, to be made worse."
     source "Last Lantern"
     destination "Port Royal"
-    reward 320
+    reward auto
+    deadline auto
     to show
         expression mission("Twenty Casks of Hair Oil") == "done" and since_mission("Twenty Casks of Hair Oil") >= 500
     on offer

@@ -4,7 +4,8 @@ mission "Your Word for It"
     source "Havana"
     destination "Wreckers' Moon"
     lead "Director Ashcombe has sent for you, at Havana. Wreckers' Moon is about to vote on something, and they have asked for you by name."
-    reward 200
+    reward auto
+    deadline auto
     illustration "supper_table"
     to offer
         has "The Long Patience: done"

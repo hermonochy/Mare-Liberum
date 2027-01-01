@@ -3,7 +3,8 @@ mission "The Ninth Article"
     description "Find Cobb, an old gunner who sailed with the real Captain Vane, at Gallows Key. If the pirates learned who they were serving, they would leave the Black Fleet."
     source "Saint's Refuge"
     destination "Gallows Key"
-    reward 260
+    reward auto
+    deadline auto
     to offer
         has "The Sack of Saint's Refuge: done"
     on offer
@@ -38,7 +39,7 @@ mission "The Ninth Article"
         conversation
             `"Morning, Cobb," says Ward.`
             `The old gunner opens his mouth, but no words come. "Morning, sir," he manages at last, his voice cracking.`
-            `Ward sits down on a fish box. For once he is not facing the way in. "You'll want to go to Blackwater, Captain, and take a rubbing of that wall," he says to you. "It's a bad bar, and there are no marks left. I had better come with you." He stops. "If you'll have me."`
+            `Ward sits down on a fish box. For once he is not facing the way in. "You'll want to go to Blackwater, <player_name>, and take a rubbing of that wall," he says to you. "It's a bad bar, and there are no marks left. I had better come with you." He stops. "If you'll have me."`
             `Only as you walk down to the boat do you realise that nobody had told Ward the old man's name.`
         log "Cobb says the articles of the free harbour at Blackwater Haven are carved into the wall of its cistern, over the marks of every man who lived there. If we can show the pirates that wall, and their Vane can't even say what the ninth article was, they will know they have been fooled. Ward has offered to come with me to Blackwater. He and Cobb seem to know one another."
         log "People" "Cobb" "Gunner, seventy-five, seven fingers. Sailed with the real Vane and joined the false one out of loyalty. Says the real man never once raised his voice."

@@ -3,7 +3,8 @@ mission "The Contract Read Aloud"
     description "Collect Mr Sallow's contracts from Port Azure, and take Danny, Clara and Captain Bullen to the maritime court at Havana."
     source "Tortuga"
     destination "Havana"
-    reward 460
+    reward auto
+    deadline auto
     waypoint "Port Azure" "Collect the rest of Mr Sallow's contracts, by order of the sailors' lawyer"
     passengers 3
     objective route

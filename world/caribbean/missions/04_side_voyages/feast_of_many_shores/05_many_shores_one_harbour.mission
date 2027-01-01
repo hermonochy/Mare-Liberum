@@ -3,7 +3,8 @@ mission "Many Shores, One Harbour"
     description "The festival is on. Afterwards, take the new song sheet back to the archive at Port de Lune."
     source "Santa Isabela"
     destination "Port de Lune"
-    reward 540
+    reward auto
+    deadline auto
     to offer
         has "The Lantern Rehearsal: done"
         expression since_mission("The Lantern Rehearsal") >= 200

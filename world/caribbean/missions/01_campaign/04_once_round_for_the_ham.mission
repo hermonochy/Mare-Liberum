@@ -4,8 +4,11 @@ mission "Once Round for the Ham"
     source "Port Royal"
     destination "Port Royal"
     lead "Harbourmaster Briggs at Port Royal has sent word to every ship in reach. The Harbour Race is about to start, and he would be grateful for somebody new to enter it."
-    reward 90
+    reward auto
+    deadline auto
     waypoint "Tortuga" "Round the mark, and have your ticket stamped by Mara Bell"
+    racer "Percival's Pride" "Brigantine" urgent
+    racer "Nancy" "Brig" urgent
     illustration "harbour_day"
     to offer
         has "A Passenger for Havana: done"

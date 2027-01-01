@@ -3,7 +3,8 @@ mission "A Notary at Sea"
     description "Take the notary and her papers to the hearing at San Telmo. Sarmiento's family have hired a cutter to see that she doesn't arrive."
     source "Crown's Fall"
     destination "San Telmo"
-    reward 540
+    reward auto
+    deadline auto
     passengers 2
     objective kills 1
     enemy "Family Feeling" "Cutter" aggressive hunting

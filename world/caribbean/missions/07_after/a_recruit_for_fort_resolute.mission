@@ -3,7 +3,8 @@ mission "A Recruit for Fort Resolute"
     description "A boy at Gannet's Reach has run away to join the garrison of Fort Resolute. Take him."
     source "Gannet's Reach"
     destination "Fort Resolute"
-    reward 300
+    reward auto
+    deadline auto
     passengers 1
     to show
         expression mission("An Inspection in Force") == "done" and since_mission("An Inspection in Force") >= 500

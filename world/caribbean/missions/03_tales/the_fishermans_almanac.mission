@@ -3,7 +3,8 @@ mission "The Fisherman's Almanac"
     description "A fisherman at Mermaid's Rest has predicted the weather for forty years and has never been wrong. Take his almanac to the observatory at Bellweather Cay."
     source "Mermaid's Rest"
     destination "Bellweather Cay"
-    reward 280
+    reward auto
+    deadline auto
     to show
         expression time >= 1000 and jobs >= 1
     on offer

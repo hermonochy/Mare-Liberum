@@ -3,7 +3,10 @@ mission "The Fleet at the Blue Line"
     description "Go through again, bring out Quint's forty-four men, and get them past his ships to Last Light."
     source "Sugarhook"
     destination "Last Light"
-    reward 1100
+    reward auto
+    passengers 44
+    risk 0.6
+    deadline auto
     objective kills 2
     enemy "Old Reserve" "Brig" fighting guarding stubborn
     enemy "Double Pay" "Corvette" aggressive hunting veteran

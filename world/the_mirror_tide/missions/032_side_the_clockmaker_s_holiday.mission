@@ -4,7 +4,8 @@ mission "The Clockmaker's Holiday"
     description "Help Neral at Tallowmere."
     source "Asterport"
     destination "Tallowmere"
-    reward 210
+    reward auto
+    deadline auto
     speaker offer "Neral"
     offer_expression "flag('mirror_revised_03') and not flag('mirror_revised_side_02')"
     on offer

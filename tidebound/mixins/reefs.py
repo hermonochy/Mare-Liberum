@@ -184,6 +184,7 @@ class ReefsMixin:
             if self.reef_damage_notice_timer <= 0.0:
                 self.toast_message(f"Coral under the keel. You are on {reef.name}.", 2.5)
                 self.reef_damage_notice_timer = 2.2
+                self.dispatch_mission_trigger("reef_struck", {"name": reef.name, "hull_percent": 100.0 * self.player_hull / max(1, self.player_max_hull)})
             if self.player_hull <= 0:
                 self.player_sunk()
             return True

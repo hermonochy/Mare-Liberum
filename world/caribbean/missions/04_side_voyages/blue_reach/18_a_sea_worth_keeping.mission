@@ -3,7 +3,9 @@ mission "A Sea Worth Keeping"
     description "The people of Oria have to decide whether the door should stay open. Take Doctor Salvatierra and Tomás Vale to Port Royal, where the two sides will meet."
     source "San Aurelio"
     destination "Port Royal"
-    reward 1200
+    reward auto
+    passengers 2
+    deadline auto
     illustration "harbour_dawn"
     passengers 2
     to offer

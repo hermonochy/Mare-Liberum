@@ -4,7 +4,8 @@ mission "The Flag at King's Sounding"
     description "Return the completed signal inquiry to Lieutenant Harcourt at King's Sounding and decide how the restored colours should be held."
     source "Port Azure"
     destination "King's Sounding"
-    reward 780
+    reward auto
+    deadline auto
     offer_at "port"
     offer_expression "mission('The Signalman of Port Azure') == 'done'"
     cooldown 180

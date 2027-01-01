@@ -13,9 +13,10 @@ class Scene:
 
     def __init__(self, textures, sea_colour, world_size, land):
         self.textures = textures
-        waters = Waters(textures, sea_colour, *world_size, land)
+        water_plan = (sea_colour, *world_size, land)
+        waters = Waters(textures, *water_plan)
         self.ocean = OceanRenderer(textures, waters)
-        self.terrain = TerrainRenderer(textures, waters)
+        self.terrain = TerrainRenderer(textures, waters, water_plan)
         self.atmosphere = Atmosphere(textures)
         self.wakes = WakeRenderer(textures)
         self.pictures = SurfaceCache(260, megabytes=50)
@@ -25,6 +26,9 @@ class Scene:
         self.mini_map, self.mini_map_key = None, None
         self.chart = self.chart_key = None
         self.labels = []
+
+    def close(self):
+        self.terrain.close()
 
     def chart_surface(self, view_key, paint):
         """The painted chart for this view. Only the latest is worth keeping."""

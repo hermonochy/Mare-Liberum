@@ -4,7 +4,8 @@ mission "A Crown Without a King"
     description "Present the evidence to Regent Vale at the Sable Steps."
     source "Starfall Abbey"
     destination "The Sable Steps"
-    reward 675
+    reward auto
+    deadline auto
     speaker offer "Maelin Vey"
     offer_expression "flag('ember_revised_04') and not flag('ember_revised_05')"
     on offer

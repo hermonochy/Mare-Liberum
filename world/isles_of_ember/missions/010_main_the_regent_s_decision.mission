@@ -4,7 +4,8 @@ mission "The Regent's Decision"
     description "Obtain the eastern key and evacuation authority from Vale."
     source "Dawn's Lantern"
     destination "Ashen Crown"
-    reward 950
+    reward auto
+    deadline auto
     speaker offer "Maelin Vey"
     offer_expression "flag('ember_revised_09') and not flag('ember_revised_10')"
     on offer

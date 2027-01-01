@@ -4,7 +4,8 @@ mission "The Observatory's Missing Night"
     description "Investigate the missing survey records at Last Meridian."
     source "Nacre"
     destination "Last Meridian"
-    reward 565
+    reward auto
+    deadline auto
     speaker offer "Seris Anwen"
     offer_expression "flag('mirror_revised_02') and not flag('mirror_revised_03')"
     on offer

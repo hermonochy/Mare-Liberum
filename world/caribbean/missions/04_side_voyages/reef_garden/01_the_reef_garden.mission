@@ -3,7 +3,8 @@ mission "The Reef Garden"
     description "Fishermen and pilots at Mermaid's Rest are arguing about a reef that keeps growing. Take their charts to Bellweather Cay to be compared."
     source "Mermaid's Rest"
     destination "Bellweather Cay"
-    reward 330
+    reward auto
+    deadline auto
     to show
         expression time >= 1000 and jobs >= 2
     on offer

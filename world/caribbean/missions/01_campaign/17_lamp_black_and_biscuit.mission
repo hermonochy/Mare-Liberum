@@ -3,7 +3,8 @@ mission "Lamp-black and Biscuit"
     description "Escort four storeships from Wreckers' Moon to the Company's naval station at King's Sounding, a long way to the south."
     source "Wreckers' Moon"
     destination "King's Sounding"
-    reward 780
+    reward auto
+    deadline auto
     objective kills 3
     enemy "Second Helping" "Brig" aggressive
     enemy "Low Company" "Brigantine" aggressive hunting

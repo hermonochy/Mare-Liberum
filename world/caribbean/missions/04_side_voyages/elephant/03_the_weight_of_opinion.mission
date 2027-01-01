@@ -3,7 +3,9 @@ mission "The Weight of Opinion"
     description "A timber merchant at Blackwater Reach has work for an elephant. Take Begum there, and see what it is."
     source "Port de Lune"
     destination "Blackwater Reach"
-    reward 460
+    reward auto
+    cargo_tons 5
+    deadline auto
     passengers 1
     to offer
         has "Return to Sender: done"

@@ -3,7 +3,8 @@ mission "Nine Humps in a Line"
     description "The Professor has had an idea about the humps, and she doesn't like it. Take her to ask an old turtle woman at Mermaid's Rest."
     source "Stormhaven"
     destination "Mermaid's Rest"
-    reward 460
+    reward auto
+    deadline auto
     passengers 1
     to offer
         has "Eighty Feet of Something: done"

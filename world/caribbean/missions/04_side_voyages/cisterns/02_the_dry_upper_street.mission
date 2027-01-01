@@ -3,7 +3,8 @@ mission "The Dry Upper Street"
     description "The only plumber who worked on the pipes has retired to Santa Isabela. Ask him about the red flower."
     source "Nueva Esperanza"
     destination "Santa Isabela"
-    reward 330
+    reward auto
+    deadline auto
     to offer
         has "The Cisterns of Puerto Cielo: done"
     on offer

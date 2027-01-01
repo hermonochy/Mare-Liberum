@@ -3,7 +3,8 @@ mission "Somebody Talked"
     description "Vane's ships are lying in wait north of Pelican's Rest. Break through them and get Isabel Crowe and the copper plate to Nell Pike in Tortuga."
     source "Pelican's Rest"
     destination "Tortuga"
-    reward 640
+    reward auto
+    deadline auto
     illustration "black_fleet"
     objective kills 3
     support_ship "Nancy" "Brig"

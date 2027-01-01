@@ -3,7 +3,8 @@ mission "The Reef Kept in Trust"
     description "Take the thirty channel floats to Mermaid's Rest."
     source "Port Royal"
     destination "Mermaid's Rest"
-    reward 520
+    reward auto
+    deadline auto
     to offer
         has "A Line of Floating Marks: done"
         expression since_mission("A Line of Floating Marks") >= 300

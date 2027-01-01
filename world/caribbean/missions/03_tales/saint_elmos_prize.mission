@@ -3,7 +3,7 @@ mission "The Paymaster's Strongbox"
     offer_at "near_wreck"
     offer_expression "at_sea and near_wreck('saint_elmos_prize') and wreck_known('saint_elmos_prize')"
     objective salvage "saint_elmos_prize"
-    reward 340
+    reward auto
     deadline 1800
     speaker offer "A salvage runner"
     speaker complete "A salvage runner"

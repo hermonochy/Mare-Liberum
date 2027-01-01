@@ -2,6 +2,7 @@ mission "A Letter Between Sisters"
     category "side"
     name "A Letter Between Sisters"
     description "Carry Ruth Calder's private letter from Port Royal to her sister Agnes, who keeps the light at Last Light."
+    deadline auto
     source "Port Royal"
     destination "Last Light"
     speaker offer "Ruth Calder"

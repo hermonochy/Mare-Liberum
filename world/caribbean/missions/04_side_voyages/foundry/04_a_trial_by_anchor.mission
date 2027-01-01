@@ -3,7 +3,8 @@ mission "A Trial by Anchor"
     description "Try Belloc's new anchor off Tortuga, with an independent witness from Port de Lune."
     source "Port Azure"
     destination "Tortuga"
-    reward 560
+    reward auto
+    deadline auto
     waypoint "Port de Lune" "Embark an independent witness"
     passengers 2
     objective route

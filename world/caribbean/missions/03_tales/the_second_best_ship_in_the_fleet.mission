@@ -3,7 +3,8 @@ mission "The Second Best Ship in the Fleet"
     description "A pirate captain is tired of being second. Help the Second Best against The Best, then stand her crew a drink at Rookery Cove."
     source "Black Gull Haven"
     destination "Rookery Cove"
-    reward 720
+    reward auto
+    deadline auto
     objective kills 1
     enemy "The Best" "Corvette" aggressive hunting
     battlefield "the waters off Black Gull Haven" 29792 20148

@@ -41,9 +41,9 @@ class DiplomacyMixin:
 
     def port_expects_player(self, port):
         """A harbour the story is sending you to will let you in, whatever it thinks of you."""
-        mission = self.active_mission()
-        if mission is not None:
-            return port.name == mission.destination or any(stop.port == port.name for stop in mission.waypoints)
+        missions = self.active_missions()
+        if missions:
+            return any(port.name == mission.destination or any(stop.port == port.name for stop in mission.waypoints) for mission in missions)
         story = self.next_story_mission()
         return story is not None and story.source == port.name
 
@@ -81,11 +81,13 @@ class DiplomacyMixin:
         for ship in getattr(self, "traffic_ships", []):
             if not getattr(ship, "faction", ""):
                 ship.faction = self.faction_for_npc(ship)
+            if ship.attitude_settled and not ship.player_provoked:
+                continue
             attitude = self.npc_relation_label(ship)
             ship.player_attitude = attitude.lower()
             ship.hostile_to_player = bool(getattr(ship, "player_provoked", False) or attitude == "HOSTILE")
         for pirate in getattr(self, "pirates", []):
-            if pirate.event_id and not pirate.player_provoked:
+            if (pirate.event_id or pirate.attitude_settled) and not pirate.player_provoked:
                 continue
             pirate.player_attitude = self.npc_relation_label(pirate).lower()
 
@@ -164,7 +166,7 @@ class DiplomacyMixin:
                     f"{source} struck a vessel in their pirate band.")
             pirate.player_incident_recorded = True
             self.add_journal(f"Your attack on {pirate.name} has been reported among the {FACTION_SETTINGS['PIRATE_FACTION']}.")
-            self.start_active_mission_hook("provoke")
+            self.dispatch_mission_trigger("provoke", {"name": pirate.name, "ship_class": pirate.ship_type, "faction": pirate.faction})
         for member in group:
             member.player_provoked = True
             member.player_attitude = "hostile"

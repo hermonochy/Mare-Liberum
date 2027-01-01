@@ -3,7 +3,8 @@ mission "One Harbour"
     description "Take Annie to San Telmo for the summer."
     source "Red Knife Anchorage"
     destination "San Telmo"
-    reward 540
+    reward auto
+    deadline auto
     to offer
         has "A Truce at Red Knife: done"
         expression since_mission("A Truce at Red Knife") >= 600

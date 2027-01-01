@@ -3,7 +3,8 @@ mission "The Winter Convoy"
     description "The storm season has come early, and the outer ports haven't had their stores. Take Miriam Stroud's appeal to the convoy waiting at Saint Brigid."
     source "Stormhaven"
     destination "Saint Brigid"
-    reward 340
+    reward auto
+    deadline auto
     to show
         expression time >= 1800 and jobs >= 3
     on offer

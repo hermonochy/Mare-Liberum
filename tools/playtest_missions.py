@@ -1,8 +1,8 @@
 """Play every reachable mission in a world without a window, making random choices.
 
-Travel and combat are skipped; dialogue, rewards and world changes are real.
+Travel and combat are skipped; dialogue, rewards and world changes are real. Up to --at-once missions are in hand together.
 
-Run from the project root:  python tools/playtest_missions.py [world_id] [--seed N] [--transcript FILE]
+Run from the project root:  python tools/playtest_missions.py [world_id] [--seed N] [--at-once N] [--transcript FILE]
 """
 import argparse
 import os
@@ -24,11 +24,14 @@ from tidebound import Game, world_data  # noqa: E402
 
 STEP_LIMIT = 4000
 REFUSALS = {"defer", "decline", "close"}
+PRACTICE_FLAGS = ("tutorial_oars_practised", "tutorial_combat_practised", "tutorial_sails_practised")
 
 
 class Playtest:
-    def __init__(self, world_id, seed):
+    def __init__(self, world_id, seed, at_once):
         self.random = random.Random(seed)
+        self.at_once = at_once
+        self.most_at_once = 0
         self.transcript = []
         self.game = Game()
         record = next(item for item in world_data.discover_worlds() if item["id"] == world_id)
@@ -57,14 +60,11 @@ class Playtest:
         for _ in range(60):
             if game.intro_mission_completed():
                 return
-            for flag in ("tutorial_oars_practised", "tutorial_combat_practised", "tutorial_sails_practised"):
-                if game.docked_port is None:
-                    game.set_world_flag(flag, True)
-            if game.active_mission():
-                self.sail_active_mission()
+            if game.active_missions():
+                self.sail_on()
             elif game.docked_port:
                 self.wait()
-                if not game.active_mission():
+                if not game.active_missions():
                     game.undock()
                     self.talk()
                     self.wait()
@@ -74,19 +74,22 @@ class Playtest:
         raise RuntimeError("The opening lessons did not finish")
 
     def play_next(self):
+        """Collect a few missions from different harbours, and then see to all of them."""
         game = self.game
         for port_name in self.ports_worth_visiting():
+            if len(game.active_missions()) >= self.random.randint(1, self.at_once):
+                break
             self.visit(port_name)
-            if self.start_mission_here():
-                self.sail_active_mission()
-                return True
-        game.docked_port = None
-        game.ship_vx = 30.0
-        self.wait()
-        if game.active_mission():
-            self.sail_active_mission()
-            return True
-        return False
+            self.start_mission_here()
+        if not game.active_missions():
+            game.docked_port = None
+            game.ship_vx = 30.0
+            self.wait()
+        self.most_at_once = max(self.most_at_once, len(game.active_missions()))
+        if not game.active_missions():
+            return False
+        self.sail_on()
+        return True
 
     def ports_worth_visiting(self):
         game = self.game
@@ -97,43 +100,57 @@ class Playtest:
 
     def start_mission_here(self):
         game = self.game
+        before = len(game.active_missions())
         for _ in range(5):
-            if not game.active_mission():
+            if len(game.active_missions()) == before:
                 self.wait()
-        if not game.active_mission():
+        if len(game.active_missions()) == before:
             offers = game.available_missions_at_port()
             if offers:
                 game.start_conversation(offers[0], "offer")
                 self.talk(prefer_accept=True)
-        return game.active_mission() is not None
+        taken = len(game.active_missions()) - before
+        if taken > 1:
+            raise RuntimeError(f"{taken} missions began in one visit to {game.docked_port}")
 
-    def sail_active_mission(self):
+    def sail_on(self):
+        """Carry on until nothing is in hand."""
         game = self.game
-        for _ in range(12):
-            mission = game.active_mission()
-            if mission is None:
+        for _ in range(16 * self.at_once):
+            missions = game.active_missions()
+            if not missions:
                 return
             if game.docked_port:
                 game.undock()
                 self.talk()
-            if mission.objective_type == "kills" and not game.mission_returning:
-                for pirate in [ship for ship in game.pirates if ship.objective_target and ship.mission_id == mission.mission_id]:
-                    pirate.hull, pirate.dead = 0, True
-                    game.register_pirate_beaten(pirate, by_player=True)
-                game.mission_returning = True
-                self.talk()
-            elif mission.objective_type in {"salvage", "discover_wreck", "explore", "event"}:
-                game.mission_completion_started = True
-                game.start_conversation(mission, "complete", continuation={"action": "complete_mission", "mission_id": mission.mission_id})
-                self.talk()
+            for flag in PRACTICE_FLAGS if game.lesson_in_hand() else ():
+                game.set_world_flag(flag, True)
+            mission = self.random.choice(missions)
+            progress = game.mission_progress(mission)
+            if progress is None:
                 continue
-            stops = [stop.port for stop in mission.waypoints[game.mission_waypoint_index:]] + [mission.destination]
+            self.do_tasks(mission, progress)
+            if game.mission_progress(mission) is None:
+                continue
+            stops = [stop.port for stop in mission.waypoints[progress.waypoint_index:]] + [mission.destination]
             if stops[0]:
                 self.visit(stops[0])
             else:
                 self.wait()
-        if game.active_mission():
-            raise RuntimeError(f"Could not finish '{game.active_mission().title}'")
+        raise RuntimeError(f"Could not finish {', '.join(mission.title for mission in game.active_missions())}")
+
+    def do_tasks(self, mission, progress):
+        """Beat whoever has to be beaten, and take everything else as done."""
+        game = self.game
+        for pirate in [ship for ship in game.pirates if ship.objective_target and ship.mission_id == mission.mission_id and not ship.dead]:
+            pirate.hull, pirate.dead = 0, True
+            game.register_pirate_beaten(pirate, by_player=True)
+        if progress.waypoint_index >= len(mission.waypoints):
+            for index, objective in enumerate(mission.objectives):
+                if not progress.done[index] and objective.kind != "race":
+                    game.finish_objective(mission, progress, index)
+            game.check_objectives(mission)
+        self.talk()
 
     def visit(self, port_name):
         game = self.game
@@ -149,18 +166,23 @@ class Playtest:
         game.mission_result_open = False
         game.update_ambient_missions(60.0)
         self.talk(prefer_accept=True)
-        if not game.conversation:
-            game.update_mission_script_conditions(0.0)
-            self.talk(prefer_accept=True)
+        game.process_pending_mission_triggers()
+        game.update_mission_script_conditions(0.0)
+        self.talk(prefer_accept=True)
 
     def talk(self, prefer_accept=False):
         game = self.game
         for _ in range(STEP_LIMIT):
+            if game.conversation is None:
+                game.mission_result_open = game.day_job_result_open = False
+                game.play_next_scene()
             conversation = game.conversation
             if conversation is None:
-                game.mission_result_open = False
                 return
-            if hasattr(conversation.current, "options"):
+            if hasattr(conversation.current, "prompt"):
+                conversation.type_text("Tess Marlow")
+                conversation.give_answer()
+            elif hasattr(conversation.current, "options"):
                 conversation.selected = self.pick(conversation, prefer_accept)
                 self.transcript.append(f"    > {conversation.current.options[conversation.selected].text}")
                 conversation.choose()
@@ -189,12 +211,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("world", nargs="?", default="caribbean")
     parser.add_argument("--seed", type=int, default=1)
+    parser.add_argument("--at-once", type=int, default=3)
     parser.add_argument("--transcript", type=Path)
     arguments = parser.parse_args()
-    playtest = Playtest(arguments.world, arguments.seed)
+    playtest = Playtest(arguments.world, arguments.seed, max(1, arguments.at_once))
     unplayed = playtest.run()
     done = [mission for mission in playtest.game.missions if playtest.game.mission_state(mission) == "done"]
-    print(f"{arguments.world}, seed {arguments.seed}: {len(done)} missions completed, {len(unplayed)} never became available")
+    print(f"{arguments.world}, seed {arguments.seed}: {len(done)} missions completed, {len(unplayed)} never became available, up to {playtest.most_at_once} in hand together")
     for mission in unplayed:
         print(f"  {mission.category}: {mission.title}")
     if arguments.transcript:

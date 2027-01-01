@@ -3,7 +3,9 @@ mission "The Chapel Bell"
     description "Take a new bell from the founder at Isla Verde to the chapel at Saint Brigid."
     source "Isla Verde"
     destination "Saint Brigid"
-    reward 250
+    reward auto
+    cargo_tons 4
+    deadline auto
     to show
         expression time >= 600 and jobs >= 1
     on offer

@@ -3,7 +3,8 @@ mission "The Judge's Wig"
     description "A judge has left his wig at Havana, and he can't sentence anybody without it. Take it to Port Royal, but not too fast."
     source "Havana"
     destination "Port Royal"
-    reward 270
+    reward auto
+    deadline auto
     to show
         expression time >= 800 and jobs >= 1
     on offer

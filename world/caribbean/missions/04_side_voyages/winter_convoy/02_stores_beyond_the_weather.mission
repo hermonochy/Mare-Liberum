@@ -3,7 +3,8 @@ mission "Stores Beyond the Weather"
     description "Get the escort that the commodore asked for from the harbour commissioners at Port Royal."
     source "Saint Brigid"
     destination "Port Royal"
-    reward 350
+    reward auto
+    deadline auto
     to offer
         has "The Winter Convoy: done"
     on offer

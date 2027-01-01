@@ -5,6 +5,7 @@ mission "Rain"
     destination "Port Folly"
     lead "Sir Peregrine Wix is ready to go home from Port de Lune, with a full purse. A man in a grey coat has been trying to talk to him."
     reward 500
+    deadline auto
     to offer
         has "The Finest Table in Port de Lune: done"
     on offer

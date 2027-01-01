@@ -3,7 +3,8 @@ mission "A Girl Called Naif"
     description "Find the pilot at San Telmo who took in a little girl ten years ago."
     source "Saint's Refuge"
     destination "San Telmo"
-    reward 460
+    reward auto
+    deadline auto
     to offer
         has "What Jack Lost: done"
     on offer

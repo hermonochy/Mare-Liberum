@@ -4,7 +4,8 @@ mission "Ink Under Salt"
     description "Carry Bellweather Cay's water-damaged tide archive to the monastery records room at San Aurelio for restoration."
     source "Bellweather Cay"
     destination "San Aurelio"
-    reward 440
+    reward auto
+    deadline auto
     offer_at "port"
     offer_expression "visited('Bellweather Cay')"
     cooldown 180

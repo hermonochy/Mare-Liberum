@@ -3,7 +3,8 @@ mission "The Fifth Name"
     description "The fifth name is Captain Maddox, who owned the ship that Nan Kestrel once served in."
     source "Santa Isabela"
     destination "Black Gull Haven"
-    reward 1050
+    reward auto
+    deadline auto
     objective kills 1
     enemy "The Collector" "Brig" aggressive stubborn veteran bounty
     battlefield "the waters off Santa Isabela" 21158 7085

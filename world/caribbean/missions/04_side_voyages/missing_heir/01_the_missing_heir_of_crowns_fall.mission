@@ -3,7 +3,8 @@ mission "The Missing Heir of Crown's Fall"
     description "A shipowner has died without a will. Find his niece, who sails aboard his ship, at Tortuga."
     source "Crown's Fall"
     destination "Tortuga"
-    reward 340
+    reward auto
+    deadline auto
     to show
         expression time >= 1400 and jobs >= 3
     on offer

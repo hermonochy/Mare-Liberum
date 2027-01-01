@@ -3,7 +3,8 @@ mission "A Letter from London"
     description "There is a letter for you at Havana, from Lucian Ashcombe. It asks for one thing."
     source "Havana"
     destination "Last Lantern"
-    reward 420
+    reward auto
+    deadline auto
     to show
         expression flag("campaign_complete") and since_mission("A Last Passage") >= 3000
     on offer

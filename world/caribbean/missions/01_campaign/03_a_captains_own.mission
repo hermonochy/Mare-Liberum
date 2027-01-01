@@ -4,6 +4,8 @@ mission "A Captain's Own"
     source "Havana"
     destination "Port Royal"
     reward 200
+    passengers 1
+    deadline auto
     to offer
         has "A Passenger for Havana: done"
         has "ward_aboard"
@@ -37,7 +39,7 @@ mission "A Captain's Own"
         conversation
             `The Nancy lies off the yard, her new foremast gleaming with fresh varnish. Two of her hands row in for Ward's chest. They call him sir, exchanging grins at some old joke.`
             `Ward counts out your two hundred and shakes your hand, holding it a little longer than usual.`
-            `"You'll do," he says. "I didn't expect to say so. If somebody makes you an offer that's too good, Captain, go to Mara Bell before you go to anyone in an office. Will you remember that?"`
+            `"You'll do," he says. "I didn't expect to say so. If somebody makes you an offer that's too good, <player_name>, go to Mara Bell before you go to anyone in an office. Will you remember that?"`
             choice
                 `"That's oddly particular."`
                     `"I'm an oddly particular man."`

@@ -1,5 +1,5 @@
 from ..common import *
-from ..graphics import Scene, Town
+from ..graphics import Scene, Survey, Town
 from ..ship_sprites import ShipSprites
 
 LABEL_OFFSETS = ((0, 0), (0, -26), (0, 26), (-45, 0), (45, 0), (0, -50), (0, 50), (-70, -25), (70, -25))
@@ -11,15 +11,22 @@ class WorldRenderingMixin:
     """The sea and everything standing in it."""
 
     def open_scene(self):
+        self.close_scene()
         self.scene = Scene(self.textures, SEA_COLOUR, (WORLD_WIDTH, WORLD_HEIGHT), self.land)
         self.ship_sprites = ShipSprites()
         self.survey_terrain()
+        self.scene.terrain.trace_coasts()
 
     def survey_terrain(self):
-        land = list(self.land)
-        land += [site.polygon for site in self.treasure_sites if site.revealed]
-        self.scene.terrain.survey(land, [reef.polygon for reef in self.reefs],
-                                  [(port.shore_x, port.shore_y) for port in self.ports], self.charted_towns())
+        land = [*self.land, *(site.polygon for site in self.treasure_sites if site.revealed)]
+        self.scene.terrain.survey(Survey(
+            {id(polygon): polygon for polygon in land}, {id(reef.polygon): reef.polygon for reef in self.reefs},
+            {id(town): town for town in self.charted_towns()}, [(port.shore_x, port.shore_y) for port in self.ports],
+        ))
+
+    def close_scene(self):
+        if getattr(self, "scene", None) is not None:
+            self.scene.close()
 
     def charted_towns(self):
         """Town painters, rebuilt only for ports whose buildings or harbour have changed."""
@@ -76,6 +83,7 @@ class WorldRenderingMixin:
         self.draw_port_labels()
         self.draw_vessel_markers()
         self.draw_day_job_target()
+        self.draw_mission_sites()
         self.draw_mission_waypoint()
         self.draw_world_labels()
 
@@ -134,7 +142,7 @@ class WorldRenderingMixin:
 
     def draw_harbour_flag(self, port, seconds):
         zoom = self.camera_zoom
-        axis_x, axis_y = self.harbour_layouts[port.name]["axis"]
+        axis_x, axis_y = self.harbour_layouts[port.name].axis
         foot = self.world_to_screen(port.shore_x - axis_x * 34, port.shore_y - axis_y * 34)
         height = max(20, round(44 * zoom))
         top = (foot[0], foot[1] - height)
@@ -155,7 +163,7 @@ class WorldRenderingMixin:
     def light_harbour(self, port):
         atmosphere = self.scene.atmosphere
         zoom = max(0.6, self.camera_zoom)
-        for x, y in self.harbour_layouts[port.name]["heads"]:
+        for x, y in self.harbour_layouts[port.name].heads:
             atmosphere.add_lamp(self.world_to_screen(x, y), 95 * zoom)
         settlement = self.port_settlements.get(port.name)
         if settlement:

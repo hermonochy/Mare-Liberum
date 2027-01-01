@@ -3,7 +3,8 @@ mission "The Other Knife"
     description "Red Kate wants a message taken to the captain she has been fighting for ten years. She used to be married to him."
     source "Red Knife Anchorage"
     destination "Black Flag Anchorage"
-    reward 440
+    reward auto
+    deadline auto
     to show
         expression time >= 1800 and jobs >= 3
     on offer

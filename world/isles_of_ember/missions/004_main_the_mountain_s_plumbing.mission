@@ -4,7 +4,8 @@ mission "The Mountain's Plumbing"
     description "Consult the ancient pressure-shaft records at Starfall Abbey."
     source "Hearthmere"
     destination "Starfall Abbey"
-    reward 620
+    reward auto
+    deadline auto
     speaker offer "Bram"
     offer_expression "flag('ember_revised_03') and not flag('ember_revised_04')"
     on offer

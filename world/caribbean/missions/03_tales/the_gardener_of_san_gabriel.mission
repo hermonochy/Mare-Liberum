@@ -3,7 +3,8 @@ mission "The Gardener of San Gabriel"
     description "Take a cutting from a famous rose at San Gabriel del Este to somebody at Saint's Refuge. The gardener isn't supposed to."
     source "San Gabriel del Este"
     destination "Saint's Refuge"
-    reward 300
+    reward auto
+    deadline auto
     to show
         expression time >= 1000 and jobs >= 2
     on offer

@@ -3,7 +3,8 @@ mission "The Empty Stall"
     description "The market bell of Mariner's Rest was sold for scrap years ago. Look for it at Port Royal."
     source "Tortuga"
     destination "Port Royal"
-    reward 330
+    reward auto
+    deadline auto
     to offer
         has "The Market at Mariner's Rest: done"
     on offer

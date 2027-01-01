@@ -2,6 +2,7 @@ mission "A Roof Above the Lane"
     category "side"
     name "A Roof Above the Lane"
     description "Carry tarred canvas and roof battens from Port Royal to Saint's Refuge so the Valera family can repair the room they have been given."
+    deadline auto
     source "Port Royal"
     destination "Saint's Refuge"
     speaker offer "Ciro Valera"

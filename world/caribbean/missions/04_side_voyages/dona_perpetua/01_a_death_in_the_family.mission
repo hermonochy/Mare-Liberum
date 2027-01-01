@@ -3,7 +3,9 @@ mission "A Death in the Family"
     description "Doña Perpetua Salas solves murders. She needs a ship, somebody to hold the lamp, and a passage to Santa Isabela."
     source "Puerto Escondido"
     destination "Santa Isabela"
-    reward 460
+    reward auto
+    passengers 2
+    deadline auto
     passengers 2
     to show
         expression time >= 1900 and jobs >= 4 and mission("The Only Witness") == "done"

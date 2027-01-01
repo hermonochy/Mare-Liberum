@@ -3,7 +3,8 @@ mission "The Factor's Second Book"
     description "Go back to Sugarhook and ask Mr Prewett about his second book."
     source "Port de Lune"
     destination "Sugarhook"
-    reward 350
+    reward auto
+    deadline auto
     to offer
         has "White Pans, Bitter Water: done"
     on offer

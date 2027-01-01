@@ -3,7 +3,9 @@ mission "The Barrel Beneath the Galley"
     description "Take a barrel of the victuallers' beef to Havana, where a retired cooper can read the marks."
     source "Port de Lune"
     destination "Havana"
-    reward 330
+    reward auto
+    cargo_tons 1
+    deadline auto
     to offer
         has "The Cooks' Petition: done"
     on offer

@@ -4,7 +4,8 @@ mission "A Beacon Out of Season"
     description "Investigate the unexplained evacuation signal at Cinderwatch."
     source "Ashen Crown"
     destination "Cinderwatch"
-    reward 455
+    reward auto
+    deadline auto
     speaker offer "Maelin Vey"
     offer_expression "flag('tutorial_complete') and not flag('ember_revised_01')"
     on offer

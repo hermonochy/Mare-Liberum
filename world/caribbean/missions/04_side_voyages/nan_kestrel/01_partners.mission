@@ -4,6 +4,7 @@ mission "Partners"
     source "Gallows Key"
     destination "Port Royal"
     reward 700
+    deadline auto
     objective kills 1
     enemy "The Grinning Jack" "Cutter" fleeing laden bounty
     battlefield "the waters off Gallows Key" 22468 10772

@@ -4,7 +4,9 @@ mission "Twenty Casks of Hair Oil"
     source "Last Lantern"
     destination "Last Lantern"
     waypoint "Mermaid's Rest" "Collect twenty casks of lamp oil from Wenna's shop."
-    reward 340
+    reward auto
+    cargo_tons 5
+    deadline auto
     to offer
         has "Black Dulcie's Hair: done"
     on offer

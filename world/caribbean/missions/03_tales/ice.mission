@@ -3,7 +3,8 @@ mission "Ice"
     description "A block of ice has come all the way from the north, and there's twelve days left in it. Get it to a hospital at San Telmo."
     source "Port Azure"
     destination "San Telmo"
-    reward 420
+    reward auto
+    cargo_tons 6
     deadline_days 12
     to show
         expression time >= 1200 and jobs >= 2

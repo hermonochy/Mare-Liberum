@@ -3,7 +3,8 @@ mission "A Gate Above the Village"
     description "Ask the diocesan registry in Havana which bishop was once allowed to open a mill sluice."
     source "Santa Isabela"
     destination "Havana"
-    reward 340
+    reward auto
+    deadline auto
     to offer
         has "The Tide Mill Agreement: done"
     on offer

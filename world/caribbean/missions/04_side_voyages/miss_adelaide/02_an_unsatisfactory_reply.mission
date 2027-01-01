@@ -3,7 +3,8 @@ mission "An Unsatisfactory Reply"
     description "Take Mr Pomfret's answer back to Rookery Cove."
     source "St Anne's Exchange"
     destination "Rookery Cove"
-    reward 460
+    reward auto
+    deadline auto
     to offer
         has "The Ransom Note: done"
     on offer

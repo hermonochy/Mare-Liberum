@@ -3,7 +3,8 @@ mission "The Open Catalogue"
     description "Take the second volume to Magistrate Hargreaves, and see the library open."
     source "Tortuga"
     destination "Saint Brigid"
-    reward 520
+    reward auto
+    deadline auto
     to offer
         has "A Reading Room at Sea: done"
     on offer

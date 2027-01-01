@@ -4,7 +4,10 @@ mission "The Harbourmaster's Son"
     source "Port Royal"
     destination "King's Sounding"
     waypoint "Havana" "Ask Don Rafael for a pass into King's Sounding."
-    reward 380
+    reward auto
+    passengers 1
+    risk 0.5
+    deadline auto
     illustration "havana"
     to offer
         has "Three Sailing Notices: done"

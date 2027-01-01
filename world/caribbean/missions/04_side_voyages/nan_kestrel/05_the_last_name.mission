@@ -3,7 +3,9 @@ mission "The Last Name"
     description "Nan Kestrel has asked you to bring her in. The court is at Port Royal."
     source "Black Gull Haven"
     destination "Port Royal"
-    reward 800
+    reward auto
+    passengers 1
+    deadline auto
     passengers 1
     to offer
         has "The Fifth Name: done"

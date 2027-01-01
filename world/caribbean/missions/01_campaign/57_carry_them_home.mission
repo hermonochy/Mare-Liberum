@@ -5,6 +5,7 @@ mission "Carry Them Home"
     destination "Hollow Harbour"
     passengers 200
     reward 0
+    deadline auto
     illustration "storm"
     to offer
         has "Every Chimney You Can Find: done"

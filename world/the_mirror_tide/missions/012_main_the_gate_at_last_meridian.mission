@@ -4,7 +4,8 @@ mission "The Gate at Last Meridian"
     description "Deliver the repair materials to Reedhaven."
     source "Morrowglass"
     destination "Reedhaven"
-    reward 1060
+    reward auto
+    deadline auto
     speaker offer "Seris Anwen"
     offer_expression "flag('mirror_revised_11') and not flag('mirror_revised_12')"
     on offer

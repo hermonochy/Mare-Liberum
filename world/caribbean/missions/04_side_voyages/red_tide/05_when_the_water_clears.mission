@@ -3,7 +3,8 @@ mission "When the Water Clears"
     description "Bring the scholar's last letter to Mermaid's Rest and see whether the fish have come back."
     source "San Telmo"
     destination "Mermaid's Rest"
-    reward 520
+    reward auto
+    deadline auto
     to offer
         has "A Sample in Glass: done"
         expression since_mission("A Sample in Glass") >= 600

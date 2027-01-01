@@ -4,7 +4,9 @@ mission "Let No Stranger Depart"
     source "Gallows Key"
     destination "Mercy's End"
     lead "Ruth Ames is closing up the kitchen at the Open Hand in Gallows Key. She has bought eleven hundred gold's worth of flour, nails and blankets."
-    reward 300
+    reward auto
+    passengers 1
+    deadline auto
     to offer
         has "What the Cup Was For: done"
     on offer

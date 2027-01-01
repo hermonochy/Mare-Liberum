@@ -4,7 +4,8 @@ mission "The Harbour of Empty Beds"
     description "Open Embercross to the evacuation fleet."
     source "Blackwake"
     destination "Embercross"
-    reward 840
+    reward auto
+    deadline auto
     speaker offer "Maelin Vey"
     offer_expression "flag('ember_revised_07') and not flag('ember_revised_08')"
     on offer

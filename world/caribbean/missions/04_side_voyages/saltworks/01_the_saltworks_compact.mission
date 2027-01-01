@@ -3,7 +3,8 @@ mission "The Saltworks Compact"
     description "The salt workers of Sugarhook have stopped loading over a new charge on their wages. Take their complaint to the arbitrator at Saint Brigid."
     source "Sugarhook"
     destination "Saint Brigid"
-    reward 320
+    reward auto
+    deadline auto
     to show
         expression time >= 900 and jobs >= 2
     on offer

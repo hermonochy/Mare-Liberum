@@ -3,7 +3,8 @@ mission "The Stones Facing the Sea"
     description "Somebody has left an unopened parcel at a memorial stone in Widow's Harbour. Take it to Hannah Penrose at Lantern Bay."
     source "Widow's Harbour"
     destination "Lantern Bay"
-    reward 60
+    reward auto
+    deadline auto
     illustration "grave"
     to offer
         expression (docked)

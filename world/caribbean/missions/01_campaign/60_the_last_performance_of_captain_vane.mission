@@ -3,7 +3,8 @@ mission "The Last Performance of Captain Vane"
     description "The Black Fleet is coming to put out the fires at Hollow Harbour. Hold them off, and get back to the harbour."
     source "Hollow Harbour"
     destination "Hollow Harbour"
-    reward 1400
+    reward auto
+    deadline auto
     illustration "vane"
     objective kills 4
     support_ship "Nancy" "Brig"

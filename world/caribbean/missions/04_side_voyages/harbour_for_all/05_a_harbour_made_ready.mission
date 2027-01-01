@@ -3,7 +3,9 @@ mission "A Harbour Made Ready"
     description "Nerea has a chest for the people of Saint's Refuge. Take it to them, and tell them how it turned out."
     source "Stormhaven"
     destination "Saint's Refuge"
-    reward 540
+    reward auto
+    cargo_tons 1
+    deadline auto
     to offer
         has "A Place at the Table: done"
         expression since_mission("A Place at the Table") >= 700

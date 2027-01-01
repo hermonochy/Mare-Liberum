@@ -5,6 +5,7 @@ mission "What the Cup Was For"
     destination "Gallows Key"
     lead "You have a box of eleven hundred gold at Saint Brigid that belongs to Ruth Ames, from the man she means to kill."
     reward 0
+    deadline auto
     to offer
         has "Thursdays: done"
     on offer

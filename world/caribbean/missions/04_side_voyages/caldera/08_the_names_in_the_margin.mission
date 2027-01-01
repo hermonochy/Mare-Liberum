@@ -5,6 +5,7 @@ mission "The Names in the Margin"
     source "Port de Lune"
     destination "Port Royal"
     reward 0
+    deadline auto
     offer_at "port"
     offer_expression "docked_port == 'Port de Lune' and mission("A Page from the Mercy's Due") == 'done' and since_mission("A Page from the Mercy's Due") >= 600 and visits('Port de Lune') >= 2"
     speaker offer "Inés Robles"

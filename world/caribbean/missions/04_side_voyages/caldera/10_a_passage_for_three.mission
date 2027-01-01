@@ -6,6 +6,8 @@ mission "A Passage for Three"
     destination "Mariner's Rest"
     passengers 3
     reward 0
+    passengers 3
+    deadline auto
     offer_at "port"
     offer_expression "docked_port == 'Tortuga' and mission('The Door Behind the Sail Loft') == 'done' and flag('andres_three_sailors_waiting') == true and visits('Tortuga') >= 5"
     speaker offer "Mateo Ríos"

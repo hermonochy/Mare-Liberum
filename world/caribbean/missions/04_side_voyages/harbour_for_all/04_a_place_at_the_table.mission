@@ -3,7 +3,9 @@ mission "A Place at the Table"
     description "Collect stoves, window glass and paint from Port Azure, and take them to Stormhaven with a copy of the register."
     source "Nueva Esperanza"
     destination "Stormhaven"
-    reward 520
+    reward auto
+    cargo_tons 15
+    deadline auto
     waypoint "Port Azure" "Load stoves, glass and paint for thirty-four houses"
     objective route
     to offer

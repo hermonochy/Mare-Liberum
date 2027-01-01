@@ -3,7 +3,9 @@ mission "A Song for the Missing"
     description "Take a ballad singer to Santa Isabela, where she sings the names of ships that didn't come home."
     source "Port de Lune"
     destination "Santa Isabela"
-    reward 280
+    reward auto
+    passengers 1
+    deadline auto
     passengers 1
     to show
         expression time >= 1500 and jobs >= 2

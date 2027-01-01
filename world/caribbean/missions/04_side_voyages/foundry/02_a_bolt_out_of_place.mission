@@ -3,7 +3,8 @@ mission "A Bolt Out of Place"
     description "The bolt pattern came from a book. Find the copy at Port de Lune."
     source "Havana"
     destination "Port de Lune"
-    reward 340
+    reward auto
+    deadline auto
     to offer
         has "The Port Azure Foundry: done"
     on offer

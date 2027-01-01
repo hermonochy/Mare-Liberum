@@ -3,7 +3,8 @@ mission "The Orchard Fleet"
     description "A blight is killing the orange groves at Santa Isabela. Take a sick branch to a botanist at Nueva Esperanza."
     source "Santa Isabela"
     destination "Nueva Esperanza"
-    reward 330
+    reward auto
+    deadline auto
     to show
         expression time >= 1000 and jobs >= 2
     on offer

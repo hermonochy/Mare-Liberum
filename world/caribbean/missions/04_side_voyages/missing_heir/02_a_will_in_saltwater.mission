@@ -3,7 +3,8 @@ mission "A Will in Saltwater"
     description "Search the harbour records at Port Royal for anything that Captain Sarmiento signed about Paloma."
     source "Tortuga"
     destination "Port Royal"
-    reward 350
+    reward auto
+    deadline auto
     to offer
         has "The Missing Heir of Crown's Fall: done"
     on offer

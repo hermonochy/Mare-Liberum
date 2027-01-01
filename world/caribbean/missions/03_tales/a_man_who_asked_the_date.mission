@@ -4,6 +4,7 @@ mission "A Man Who Asked the Date"
     destination "Belle Rive"
     offer_at "sea"
     reward 0
+    deadline auto
     to offer
         expression (at_sea and time >= 3000 and jobs >= 3 and speed > 6)
     on offer

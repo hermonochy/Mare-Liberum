@@ -3,7 +3,8 @@ mission "A Lease in Three Hands"
     description "Take the bell back to Mariner's Rest."
     source "Port Royal"
     destination "Mariner's Rest"
-    reward 340
+    reward auto
+    deadline auto
     to offer
         has "The Empty Stall: done"
     on offer

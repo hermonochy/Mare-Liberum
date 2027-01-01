@@ -3,7 +3,8 @@ mission "The Escort Price"
     description "Lead the escort back to Saint Brigid."
     source "Port Royal"
     destination "Saint Brigid"
-    reward 420
+    reward auto
+    deadline auto
     support_ship "Orange Peg" "Yawl"
     to offer
         has "Stores Beyond the Weather: done"

@@ -4,7 +4,8 @@ mission "The Fleet at the Gate"
     description "Defeat Rusk’s two raiders near Cinderwatch, then dock at the fort."
     source "Ashen Crown"
     destination "Cinderwatch"
-    reward 1005
+    reward auto
+    deadline auto
     speaker offer "Maelin Vey"
     offer_expression "flag('ember_revised_10') and not flag('ember_revised_11')"
     objective kills 2

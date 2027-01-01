@@ -5,6 +5,7 @@ mission "The First Catch"
     source "Port Royal"
     destination "San Aurelio"
     reward 0
+    deadline auto
     offer_at "port"
     offer_expression "docked_port == 'Port Royal' and mission('Canvas for a New Life') == 'done' and since_mission('Canvas for a New Life') >= 2400 and visits('Port Royal') >= 4"
     speaker offer "Lucía Varela"

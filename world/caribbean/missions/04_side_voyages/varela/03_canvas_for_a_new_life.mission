@@ -5,6 +5,7 @@ mission "Canvas for a New Life"
     source "Port Royal"
     destination "San Aurelio"
     reward 0
+    deadline auto
     offer_at "port"
     offer_expression "docked_port == 'Port Royal' and mission('An Address in San Aurelio') == 'done' and since_mission('An Address in San Aurelio') >= 1800 and visits('Port Royal') >= 3"
     speaker offer "Tomás Varela"

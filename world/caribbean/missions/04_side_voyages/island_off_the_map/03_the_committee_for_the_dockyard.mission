@@ -3,7 +3,8 @@ mission "The Committee for the Dockyard"
     description "The dockyard committee is going to come and look for the island anyway. Find out what it would take to put them off."
     source "Gannet's Reach"
     destination "San Gabriel del Este"
-    reward 440
+    reward auto
+    deadline auto
     to offer
         has "Beg to Report No Island: done"
         expression since_mission("Beg to Report No Island") >= 500

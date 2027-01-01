@@ -3,7 +3,8 @@ mission "The Honest Trade of Hob Gorse"
     description "Captain Gorse is worried about what the children will put down for their father's trade. Take his letter to Sister Paz."
     source "The Broken Mast"
     destination "Saint Brigid"
-    reward 560
+    reward auto
+    deadline auto
     to offer
         has "A Man from the Agency: done"
         expression since_mission("A Man from the Agency") >= 800

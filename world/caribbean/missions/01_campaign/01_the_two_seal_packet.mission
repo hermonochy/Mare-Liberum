@@ -6,6 +6,7 @@ mission "The Two-Seal Packet"
     waypoint "Northwatch" "Have the return read, witnessed and sealed a second time."
     lead "The Meridian Company's shipping office in Havana pays strangers to carry paper from one desk to another. Dull work, but it pays."
     reward 160
+    deadline auto
     to offer
         expression (flag('tutorial_complete'))
     on offer

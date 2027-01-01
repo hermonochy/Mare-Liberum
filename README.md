@@ -81,13 +81,20 @@ Start a new game, select a world and begin your career as an independent captain
 | --- | --- |
 | `tidebound/game.py`, `tidebound/mixins/` | The game: one mixin for each area of play or screen |
 | `tidebound/ship_attributes.py`, `mixins/conduct.py` | What ships are like, and what they do about it |
+| `mixins/orders.py`, `mixins/sea_routes.py` | Ships with somewhere to go: orders, convoys and long courses round islands |
+| `mixins/hailing.py` | Talking to other ships |
+| `tidebound/harbour_geometry.py`, `settlements.py`, `graphics/towns.py` | The kinds of harbour and town, how they are laid out, and how they are painted |
+| `tidebound/islands.py`, `mixins/islands.py` | Every island's name and properties |
 | `tidebound/audio.py`, `mixins/sound.py` | The mixer, and what the captain hears |
 | `tidebound/graphics/` | Sea, islands, towns, light, wakes and the interface kit, independent of the rules |
 | `tidebound/mission_system.py`, `dialogue.py` | The mission language and conversations |
+| `mixins/missions.py`, `tidebound/mission_progress.py` | The missions in hand, from the offer to the pay |
+| `tidebound/objectives.py`, `mission_triggers.py`, `script_actions.py`, `dialogue_tokens.py` | What missions can ask for, react to, do and say |
+| `tidebound/contracts.py` | What work is worth, and how long it is given |
 | `world/<id>/` | A world: `world.mare` for its data and `missions/` for its stories |
 | `ships/`, `outfits/` | Ship classes and fittings. A ship with a `stowed_space` can be carried by others, and is sold by outfitters |
 | `assets/` | Textures, illustrations, fonts and sound |
-| `tools/` | Mission checks and playtests, and the scripts that make the textures, illustrations and sounds |
+| `tools/` | Mission checks, prices and playtests, and the scripts that make the textures, illustrations and sounds |
 | `docs/` | The captain's guide, [mission scripting](./docs/mission_scripting.md) and the Caribbean's [story bible](./docs/story_bible.md), which gives away the plot |
 
 The images in `assets/textures`, most of those in `assets/dialogue/illustrations` and the sounds in `assets/audio` are generated. To change them, edit the recipe and run it again. This needs `numpy`, and `soundfile` for the sounds. The game itself needs neither.

@@ -3,7 +3,9 @@ mission "Declared"
     description "Take Miss Tarn and Mr Lovell home to Black Gull Haven."
     source "San Gabriel del Este"
     destination "Black Gull Haven"
-    reward 560
+    reward auto
+    passengers 2
+    deadline auto
     passengers 2
     to offer
         has "In Plain Sight: done"

@@ -3,7 +3,9 @@ mission "God Save Everybody"
     description "Take Old Remy to Crownward Cay for the ball."
     source "Belle Rive"
     destination "Crownward Cay"
-    reward 460
+    reward auto
+    passengers 1
+    deadline auto
     passengers 1
     illustration "havana"
     to offer

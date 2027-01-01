@@ -3,7 +3,9 @@ mission "The Pelican Fleet"
     description "Freehaven wishes to conclude a treaty with a foreign power. Carry its ambassador, aged nine, to Gannet's Reach."
     source "Freehaven"
     destination "Gannet's Reach"
-    reward 210
+    reward auto
+    passengers 1
+    deadline auto
     to show
         expression (mission('Carry Them Home') == 'done')
     on offer

@@ -4,7 +4,8 @@ mission "Red Sky over Wreckers' Moon"
     source "Havana"
     destination "Wreckers' Moon"
     lead "Captain Vidal of the Santa Marta says that there is a man in Havana who wants to shake your hand. You are to come to dinner. There will be speeches."
-    reward 380
+    reward auto
+    deadline auto
     objective kills 2
     enemy "Cold Iron" "Brigantine" aggressive stubborn
     enemy "Nightjar" "Schooner" aggressive

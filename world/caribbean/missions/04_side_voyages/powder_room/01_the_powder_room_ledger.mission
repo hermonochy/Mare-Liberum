@@ -3,7 +3,8 @@ mission "The Powder Room Ledger"
     description "A powder room at Redoubt blew up, and the inspection book is wrong. Take it to the ordnance board at Port Royal."
     source "Redoubt"
     destination "Port Royal"
-    reward 330
+    reward auto
+    deadline auto
     to show
         expression time >= 1100 and jobs >= 2
     on offer

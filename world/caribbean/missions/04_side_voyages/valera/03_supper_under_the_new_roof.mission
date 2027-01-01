@@ -2,6 +2,7 @@ mission "Supper under the New Roof"
     category "side"
     name "Supper under the New Roof"
     description "Return to Saint's Refuge after the Valera family has settled in and accept their invitation to supper."
+    deadline auto
     source "Tortuga"
     destination "Saint's Refuge"
     speaker offer "Nara Valera"

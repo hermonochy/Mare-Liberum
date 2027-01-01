@@ -4,7 +4,8 @@ mission "The Cartographer's Shore"
     description "Meet Seris and the Iri at Reedhaven."
     source "Hollow Star"
     destination "Reedhaven"
-    reward 840
+    reward auto
+    deadline auto
     speaker offer "Neral"
     offer_expression "flag('mirror_revised_07') and not flag('mirror_revised_08')"
     on offer

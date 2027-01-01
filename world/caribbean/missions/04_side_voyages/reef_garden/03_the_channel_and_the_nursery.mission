@@ -3,7 +3,8 @@ mission "The Channel and the Nursery"
     description "Find Doña Remedios on Widow's Key."
     source "San Telmo"
     destination "Mermaid's Rest"
-    reward 440
+    reward auto
+    deadline auto
     objective explore "Widow's Key"
     to offer
         has "A Net Among the Coral: done"

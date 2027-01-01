@@ -4,6 +4,7 @@ mission "The Last Bird on the List"
     source "Havana"
     destination "Isla Verde"
     reward 0
+    deadline auto
     passengers 1
     illustration "the_house_above_the_sea"
     to offer

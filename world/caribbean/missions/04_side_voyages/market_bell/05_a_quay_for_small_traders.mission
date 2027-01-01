@@ -3,7 +3,8 @@ mission "A Quay for Small Traders"
     description "Take the new leases to Mariner's Rest."
     source "Havana"
     destination "Mariner's Rest"
-    reward 500
+    reward auto
+    deadline auto
     to offer
         has "The Market Bell: done"
     on offer

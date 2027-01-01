@@ -3,7 +3,8 @@ mission "The Empty House Register"
     description "The families need roofs. Fetch the register of empty houses from the land office at Nueva Esperanza."
     source "Port Azure"
     destination "Nueva Esperanza"
-    reward 340
+    reward auto
+    deadline auto
     to offer
         has "Names Beneath the Sailcloth: done"
     on offer

@@ -4,7 +4,9 @@ mission "The Colour of the Water"
     source "Nueva Esperanza"
     destination "Mermaid's Rest"
     passengers 2
-    reward 190
+    reward auto
+    passengers 1
+    deadline auto
     to show
         expression (jobs >= 2)
     on offer

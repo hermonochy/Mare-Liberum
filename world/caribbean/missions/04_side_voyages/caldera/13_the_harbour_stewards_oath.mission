@@ -5,6 +5,7 @@ mission "The Harbour Steward's Oath"
     source "Port Royal"
     destination "Mariner's Rest"
     reward 0
+    deadline auto
     offer_at "port"
     offer_expression "docked_port == 'Port Royal' and mission('The Account Set Straight') == 'done' and since_mission('The Account Set Straight') >= 900 and visits('Port Royal') >= 8"
     speaker offer "Andrés Caldera"

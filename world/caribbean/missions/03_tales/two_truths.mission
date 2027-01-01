@@ -3,7 +3,9 @@ mission "Two Truths"
     description "Two men from Gallows Key both confess to the same murder. Take them to Port Royal and find out why."
     source "Gallows Key"
     destination "Port Royal"
-    reward 290
+    reward auto
+    passengers 2
+    deadline auto
     passengers 2
     to show
         expression time >= 900 and jobs >= 2

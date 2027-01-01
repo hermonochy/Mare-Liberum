@@ -3,24 +3,38 @@ from .autopilot import AutopilotMixin
 from .boarding import BoardingMixin
 from .boats import BoatsMixin
 from .camera import CameraMixin
+from .captain import CaptainMixin
 from .charts import ChartsMixin
 from .conduct import ConductMixin
 from .controls import ControlsMixin
+from .day_job_offers import DayJobOffersMixin
 from .day_jobs import DayJobsMixin
 from .dialogue_rendering import DialogueRenderingMixin
 from .diplomacy import DiplomacyMixin
+from .hailing import HailingMixin
+from .harbours import HarboursMixin
 from .hud import HudMixin
+from .islands import IslandsMixin
 from .ledgers import LedgersMixin
 from .logbook import LogbookMixin
 from .menus import MenusMixin
 from .mission_events import MissionEventsMixin
+from .mission_saving import MissionSavingMixin
+from .mission_scenes import MissionScenesMixin
+from .mission_ships import MissionShipsMixin
 from .missions import MissionMixin
 from .navigation import NavigationMixin
+from .objectives import ObjectivesMixin
+from .orders import OrdersMixin
 from .port_menu import PortMenuMixin
 from .port_menu_rendering import PortMenuRenderingMixin
+from .prompts import PromptsMixin
 from .reefs import ReefsMixin
 from .rendering import RenderingMixin
 from .save_load import SaveLoadMixin
+from .script_actions import ScriptActionsMixin
+from .script_expressions import ScriptExpressionsMixin
+from .sea_routes import SeaRoutesMixin
 from .shipwrecks import ShipwreckMixin
 from .shipyard_fleet import ShipyardFleetMixin
 from .sound import SoundMixin
@@ -39,24 +53,38 @@ __all__ = [
     "BoardingMixin",
     "BoatsMixin",
     "CameraMixin",
+    "CaptainMixin",
     "ChartsMixin",
     "ConductMixin",
     "ControlsMixin",
+    "DayJobOffersMixin",
     "DayJobsMixin",
     "DialogueRenderingMixin",
     "DiplomacyMixin",
+    "HailingMixin",
+    "HarboursMixin",
     "HudMixin",
+    "IslandsMixin",
     "LedgersMixin",
     "LogbookMixin",
     "MenusMixin",
     "MissionEventsMixin",
     "MissionMixin",
+    "MissionSavingMixin",
+    "MissionScenesMixin",
+    "MissionShipsMixin",
     "NavigationMixin",
+    "ObjectivesMixin",
+    "OrdersMixin",
     "PortMenuMixin",
     "PortMenuRenderingMixin",
+    "PromptsMixin",
     "ReefsMixin",
     "RenderingMixin",
     "SaveLoadMixin",
+    "ScriptActionsMixin",
+    "ScriptExpressionsMixin",
+    "SeaRoutesMixin",
     "ShipwreckMixin",
     "ShipyardFleetMixin",
     "SoundMixin",

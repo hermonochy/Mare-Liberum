@@ -3,7 +3,8 @@ mission "The Eleventh Ship"
     description "Pip says that his mother is a duchess, or possibly a mermaid. Somebody at Stormhaven has asked after a boy of his age."
     source "Saint Brigid"
     destination "Stormhaven"
-    reward 340
+    reward auto
+    deadline auto
     to offer
         has "The Trouble with Knots: done"
         expression since_mission("The Trouble with Knots") >= 600

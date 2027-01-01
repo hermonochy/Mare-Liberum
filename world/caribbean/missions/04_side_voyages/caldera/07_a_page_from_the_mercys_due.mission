@@ -5,6 +5,7 @@ mission "A Page from the Mercy's Due"
     source "Mariner's Rest"
     destination "Port de Lune"
     reward 0
+    deadline auto
     offer_at "port"
     offer_expression "docked_port == "Mariner's Rest" and flag('andres_letter_received') == true and since_mission('A Second Passage') >= 3000 and visits("Mariner's Rest") >= 3"
     speaker offer "Andrés Caldera"

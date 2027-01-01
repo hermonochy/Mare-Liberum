@@ -4,7 +4,8 @@ mission "The Finest Table in Port de Lune"
     source "Port Folly"
     destination "Port de Lune"
     lead "Sir Peregrine Wix is at Port Folly, washing chamber pots in the sea and practising the word 'tureen'."
-    reward 650
+    reward auto
+    deadline auto
     to offer
         has "The Last Investor: done"
     on offer

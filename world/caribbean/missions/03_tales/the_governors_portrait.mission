@@ -3,7 +3,8 @@ mission "The Governor's Portrait"
     description "Take a portrait of the Governor of Belle Rive to be hung in his own hall. The painter asks that you leave harbour before it's unveiled."
     source "Havana"
     destination "Belle Rive"
-    reward 300
+    reward auto
+    deadline auto
     to show
         expression time >= 900 and jobs >= 2
     on offer

@@ -4,7 +4,9 @@ mission "An Audit of Blackwater Reach"
     source "St Anne's Exchange"
     destination "Blackwater Reach"
     lead "Sabine Holt is on the quay at St Anne's Exchange with her umbrella and four sharpened pencils."
-    reward 200
+    reward auto
+    passengers 1
+    deadline auto
     to offer
         has "The Worth of a Soul: done"
     on offer

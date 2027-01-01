@@ -3,7 +3,8 @@ mission "Toby's Last Signals"
     description "Captain Lisle's whole squadron is lying in the hidden harbour at King's Sounding. Toby Briggs knows how to make it go away."
     source "Wreckers' Moon"
     destination "King's Sounding"
-    reward 820
+    reward auto
+    deadline auto
     objective kills 2
     enemy "Padlock" "Corvette" guarding stubborn
     enemy "Latchkey" "Brig" guarding

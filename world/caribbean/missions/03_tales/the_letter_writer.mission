@@ -4,6 +4,7 @@ mission "Dear Mrs Oakley"
     destination "Cormorant Quay"
     offer_at "sea"
     reward 0
+    deadline auto
     to offer
         expression (at_sea and time >= 1800 and jobs >= 2 and speed > 4)
     on offer

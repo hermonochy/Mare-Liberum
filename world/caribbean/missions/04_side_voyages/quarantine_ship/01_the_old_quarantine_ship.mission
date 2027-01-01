@@ -3,7 +3,8 @@ mission "The Old Quarantine Ship"
     description "An old hospital hulk at Saint Brigid is to be broken up, and fourteen people live in her. Take their doctor's letter to the health board at Port Royal."
     source "Saint Brigid"
     destination "Port Royal"
-    reward 340
+    reward auto
+    deadline auto
     to show
         expression time >= 2200 and jobs >= 3 and mission("The Fever Line Holds") == "done"
     on offer

@@ -3,7 +3,9 @@ mission "Powder and Roses"
     description "Two rival families of wreckers are marrying off their children. Bring the wedding cake from Port Azure to Wreckers' Moon, and make sure that nothing is hidden in it."
     source "Port Azure"
     destination "Wreckers' Moon"
-    reward 340
+    reward auto
+    cargo_tons 1
+    deadline auto
     to show
         expression (jobs >= 2 and visited("Wreckers' Moon"))
     on offer

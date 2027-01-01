@@ -3,7 +3,8 @@ mission "The Chicken House"
     description "Will Carrow has built a chicken house at Mercy's End. Fetch the chickens from Gallows Key."
     source "Mercy's End"
     destination "Gallows Key"
-    reward 280
+    reward auto
+    deadline auto
     to show
         expression mission("Let No Stranger Depart") == "done" and since_mission("Let No Stranger Depart") >= 500
     on offer

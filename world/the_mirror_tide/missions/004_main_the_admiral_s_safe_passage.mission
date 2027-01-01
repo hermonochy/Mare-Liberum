@@ -4,7 +4,8 @@ mission "The Admiral's Safe Passage"
     description "Obtain passage and learn what happened to Seris’s expedition."
     source "Last Meridian"
     destination "Veyr's Crossing"
-    reward 620
+    reward auto
+    deadline auto
     speaker offer "Neral"
     offer_expression "flag('mirror_revised_03') and not flag('mirror_revised_04')"
     on offer

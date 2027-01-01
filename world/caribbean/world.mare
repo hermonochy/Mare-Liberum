@@ -4500,16 +4500,7 @@
       ]
     },
     "HARBOUR_GEOMETRY": {
-      "HARBOUR_BERTH_ANCHOR_DISTANCE": 245.0,
-      "HARBOUR_WATER_LENGTH": 360.0,
-      "HARBOUR_START_INLAND": -22.0,
-      "HARBOUR_BREAKWATER_WIDTH": 14.0,
-      "HARBOUR_SIDE_CLEARANCE": 78.0,
-      "HARBOUR_ENTRANCE_HALF_WIDTH": 140.0,
-      "HARBOUR_FINGER_PIER_WIDTH": 9.0,
-      "HARBOUR_FINGER_PIER_END": 174.0,
-      "PORT_BERTH_COUNT": 9,
-      "PORT_BERTH_SPACING": 78.0
+      "HARBOUR_BERTH_ANCHOR_DISTANCE": 245.0
     },
     "WORLD_GENERATION": {
       "regional_island": {
@@ -6013,159 +6004,166 @@
       "merchant_shortage_factor": 0.12
     },
     "SETTLEMENT_GENERATION": {
-      "polygon_area_epsilon": 0.001,
-      "ellipse": {
-        "default_irregularity": 0.12,
-        "wave_frequency": 3.0,
-        "random_jitter_scale": 0.35
+      "sparsest": 0.7,
+      "densest": 1.75,
+      "ruined_chance": 0.72,
+      "street_wander": {
+        "orderly": 3.0,
+        "organic": 9.0,
+        "cove": 14.0
       },
-      "road_curve": {
-        "bend_cap": 52.0,
-        "bend_distance_ratio": 0.12,
-        "reductions": [
-          1.0,
-          0.65,
-          0.35,
-          0.0
-        ],
-        "control_points": [
-          0.31,
-          0.69
-        ],
-        "random_bend_scale": 0.65
-      },
-      "building_kind_chances": {
-        "warehouse_layout_warehouse": 0.31,
-        "shop": 0.12,
-        "tavern": 0.19
-      },
-      "road_candidate": {
-        "along_range": [
-          0.12,
-          0.88
-        ],
-        "offset_range": [
+      "street_width": 11.0,
+      "lane_width": 7.0,
+      "street_setback": 20.0,
+      "street_length": 230.0,
+      "front_street_depth": 58.0,
+      "block_depth": 74.0,
+      "lane_spacing": 104.0,
+      "buildings_per_row": 16,
+      "square_size": 38.0,
+      "lot_frontage": [
+        11.0,
+        20.0
+      ],
+      "front_garden": 2.5,
+      "building_gap": 2.5,
+      "coastal_setback": 24.0,
+      "sprawl": 60.0,
+      "crookedness": 0.055,
+      "wing_chance": 0.34,
+      "yard_chance": 0.5,
+      "guns_for_a_fort": 6,
+      "fort_size": 92.0,
+      "warehouse_spacing": 56.0,
+      "fields": 9,
+      "field_size": [
+        [
           62.0,
-          150.0
+          118.0
         ],
-        "side_options": [
-          -1.0,
-          1.0
+        [
+          42.0,
+          74.0
         ]
+      ],
+      "building_kinds": {
+        "default": {
+          "cottage": 30,
+          "house": 44,
+          "townhouse": 14,
+          "shop": 8,
+          "tavern": 4
+        },
+        "warehouse": {
+          "cottage": 18,
+          "house": 38,
+          "townhouse": 20,
+          "shop": 12,
+          "tavern": 4,
+          "warehouse": 8
+        }
       },
-      "town_center_search": {
-        "minimum_step": 180.0,
-        "radius_step": 0.34,
-        "maximum_rings": 8,
-        "spacing_margin": 48.0
-      },
-      "ports": {
-        "default_seed": 71931,
-        "port_seed_stride": 7919,
-        "island_seed_stride": 131,
-        "island_share_base": 1.25,
-        "variation_range": [
-          0.91,
-          1.09
+      "building_sizes": {
+        "cottage": [
+          [
+            16.0,
+            21.0
+          ],
+          [
+            12.0,
+            15.0
+          ]
         ],
-        "town_scale_limits": [
-          1.08,
-          1.82
+        "house": [
+          [
+            21.0,
+            29.0
+          ],
+          [
+            15.0,
+            19.0
+          ]
         ],
-        "town_scale_factor": 1.34,
-        "span_limits": [
-          390.0,
-          1120.0
+        "townhouse": [
+          [
+            27.0,
+            37.0
+          ],
+          [
+            18.0,
+            23.0
+          ]
         ],
-        "span_scale": 0.72,
-        "depth_limits": [
-          350.0,
-          940.0
+        "shop": [
+          [
+            22.0,
+            30.0
+          ],
+          [
+            16.0,
+            21.0
+          ]
         ],
-        "depth_scale": 0.64,
-        "inset_max_fraction": 0.68,
-        "inset_minimum": 250.0,
-        "inset_depth_fraction": 0.46,
-        "coastal_setback_limits": [
-          46.0,
-          96.0
+        "tavern": [
+          [
+            29.0,
+            37.0
+          ],
+          [
+            20.0,
+            25.0
+          ]
         ],
-        "coastal_setback_scale": 0.07,
-        "town_radius_scale": 0.51,
-        "road_shore_offset": 14.0,
-        "road_width_factor": 0.72,
-        "plaza_radius_limits": [
-          68.0,
-          54.0
+        "market": [
+          [
+            40.0,
+            52.0
+          ],
+          [
+            22.0,
+            28.0
+          ]
         ],
-        "plaza_scale_factors": [
-          0.11,
-          0.095
+        "office": [
+          [
+            32.0,
+            40.0
+          ],
+          [
+            20.0,
+            25.0
+          ]
         ],
-        "plaza_vertex_count": 9,
-        "plaza_irregularity": 0.09,
-        "building_count_multiplier": 1.16,
-        "attempts_per_building": 150,
-        "plaza_exclusion_margin": 38.0,
-        "large_building_kinds": [
-          "warehouse",
-          "church",
-          "fort"
+        "church": [
+          [
+            50.0,
+            62.0
+          ],
+          [
+            22.0,
+            27.0
+          ]
         ],
-        "large_building_length": [
-          67.0,
-          98.0
+        "warehouse": [
+          [
+            40.0,
+            50.0
+          ],
+          [
+            22.0,
+            28.0
+          ]
         ],
-        "large_building_width": [
-          43.0,
-          65.0
-        ],
-        "public_building_kinds": [
-          "shop",
-          "tavern",
-          "market"
-        ],
-        "public_building_length": [
-          43.0,
-          66.0
-        ],
-        "public_building_width": [
-          31.0,
-          47.0
-        ],
-        "small_building_chance": 0.22,
-        "small_building_length": [
-          25.0,
-          35.0
-        ],
-        "small_building_width": [
-          19.0,
-          27.0
-        ],
-        "very_large_building_chance": 0.88,
-        "very_large_building_length": [
-          55.0,
-          68.0
-        ],
-        "very_large_building_width": [
-          38.0,
-          48.0
-        ],
-        "medium_building_length": [
-          34.0,
-          48.0
-        ],
-        "medium_building_width": [
-          25.0,
-          35.0
-        ],
-        "building_rotation_variance": 0.28,
-        "building_separation_margin": 9.0,
-        "large_size_class_threshold": 62.0,
-        "small_size_class_threshold": 38.0,
-        "town_wall_radius_scale": 0.51,
-        "town_wall_vertex_count": 13,
-        "town_wall_irregularity": 0.16
+        "ropewalk": [
+          [
+            74.0,
+            96.0
+          ],
+          [
+            11.0,
+            13.0
+          ]
+        ]
       }
     },
     "REEF_GENERATION": {
@@ -7959,7 +7957,65 @@
           }
         ]
       }
-    ]
+    ],
+    "ISLAND_NAMES": {
+      "0": "Jamaica",
+      "1": "Isla Tortuga",
+      "2": "Cuba",
+      "3": "Hispaniola",
+      "4": "Great Inagua",
+      "5": "Navassa",
+      "6": "Isla de Pinos"
+    },
+    "SCATTERED_CAY_NAMES": {
+      "0": "Heron Cay",
+      "1": "Turtle Key",
+      "2": "Three Palms",
+      "3": "Widow Rock",
+      "4": "Booby Cay",
+      "5": "Salt Spit",
+      "6": "Conch Key",
+      "7": "Doubloon Rock",
+      "8": "Crab Cay",
+      "9": "The Anvil",
+      "10": "Iguana Key",
+      "11": "Lime Cay",
+      "12": "Parson's Rest",
+      "13": "Goat Island",
+      "14": "Spoonbill Key",
+      "15": "The Biscuit",
+      "16": "Driftwood Cay",
+      "17": "Lobster Rocks",
+      "18": "Mosquito Key",
+      "19": "Petrel Rock",
+      "20": "Long Tom",
+      "21": "Coral Hat",
+      "22": "Bell Cay",
+      "23": "Sailor's Nap",
+      "24": "Pelican Spit",
+      "25": "The Pudding",
+      "26": "Gull Table",
+      "27": "Sea Grape Cay",
+      "28": "Monkshead",
+      "29": "Little Mercy",
+      "30": "Bottle Key",
+      "31": "Hog Sty",
+      "32": "Candle Cay",
+      "33": "The Two Aunts",
+      "34": "Frigatebird Key",
+      "35": "Old Nets",
+      "36": "Cooper's Cay",
+      "37": "Anchor Key",
+      "38": "Mango Spit",
+      "39": "The Thimble",
+      "40": "Windlass Rock",
+      "41": "Sandpiper Cay",
+      "42": "Castaway Key",
+      "43": "Ram's Head",
+      "44": "Starboard Rock",
+      "45": "Farewell Cay"
+    },
+    "ISLAND_PROPERTIES": {}
   },
   "BOARDING_CONFIG": {
     "under_crew_curve": 2.0,

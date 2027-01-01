@@ -4,6 +4,8 @@ mission "The Name on the Stone"
     source "San Telmo"
     destination "Puerto Cielo"
     reward 0
+    passengers 1
+    deadline auto
     illustration "grave"
     to offer
         has "The Robbed Man: done"

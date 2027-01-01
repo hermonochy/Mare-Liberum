@@ -263,6 +263,7 @@ class BoardingMixin:
             self.ship_vy = float(getattr(target, "vy", 0.0)) + dy / length * separation_speed
             if retreat:
                 self.toast_message("The boarding party has pulled back. Both crews remain aboard their ships.", 4.0)
+                self.dispatch_mission_trigger("boarding_repelled", {"name": target.name, "ship_class": target.ship_type})
             else:
                 self.toast_message("The ships part company. The first mate awaits your next command.", 3.2)
         if prize is not None:
@@ -331,8 +332,6 @@ class BoardingMixin:
             "hull_percent": 100.0 * float(getattr(target, "hull", 0)) / max(1.0, float(getattr(target, "max_hull", 1))),
             "by_player": True,
         })
-        if self.conversation is not None:
-            return True
         if target.crew <= 0 or target.has("yielding"):
             target.crew = 0
             self.capture_boarded_ship(target)
@@ -624,6 +623,10 @@ class BoardingMixin:
 
     def ship_to_come_alongside(self, vessel):
         """The crippled ship she is steering for, whether to take her or to help her."""
+        if vessel.orders.get("kind") == "repair":
+            return self.crippled_ship_named(vessel.orders["ship"])
+        if isinstance(vessel, FleetShip):
+            return None
         return self._npc_boarding_target_for(vessel) or self._npc_rescue_target_for(vessel)
 
     def lay_alongside(self, vessel, target, berths):
@@ -668,7 +671,7 @@ class BoardingMixin:
         boarding_detection = max(250.0, float(self.boarding_settings().get("npc_boarding_detection_range", 1550.0)))
         rescue_detection = max(250.0, float(self.boarding_settings().get("npc_rescue_detection_range", 1300.0)))
         for attacker in attackers:
-            if (getattr(attacker, "hull", 0) <= 0 or getattr(attacker, "sinking", False)
+            if (getattr(attacker, "hull", 0) <= 0 or getattr(attacker, "sinking", False) or self.minds_her_errand(attacker)
                     or self.ship_is_disabled(attacker) or int(getattr(attacker, "crew", 0) or 0) <= 0
                     or getattr(attacker, "retreating", False)):
                 attacker.npc_boarding_target_name = ""
@@ -923,19 +926,8 @@ class BoardingMixin:
                 continue
             rescue = self._npc_rescue_target_for(actor)
             if rescue is not None and self.lay_alongside(actor, rescue, berths):
-                if rescue is self:
-                    restored = max(1, int(math.ceil(self.player_max_hull * float(self.boarding_settings().get("npc_rescue_hull_fraction", 0.20)))))
-                    self.player_hull = min(self.player_max_hull, max(self.player_hull, restored))
-                    self.player_disabled = False
-                    self.player_disabled_heading = None
-                else:
-                    restored = max(1, int(math.ceil(float(getattr(rescue, "max_hull", 1)) * float(self.boarding_settings().get("npc_rescue_hull_fraction", 0.20)))))
-                    rescue.hull = min(rescue.max_hull, max(rescue.hull, restored))
-                    rescue.disabled = False
-                    rescue.disabled_heading = None
+                self.patch_up(rescue, actor.name)
                 actor.npc_rescue_target_name = ""
-                if math.hypot(actor.x - self.ship_x, actor.y - self.ship_y) < 1900.0:
-                    self.toast_message(f"{actor.name} has come alongside {getattr(rescue, 'name', self.player_ship_name)} and restored her manoeuvrability.", 4.6)
 
     def replenish_npc_ship_at_port(self, vessel):
         ship_type = getattr(vessel, "ship_type", DEFAULT_SHIP_CLASS)

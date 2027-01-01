@@ -4,7 +4,8 @@ mission "The Bitter Spring"
     description "Investigate the contaminated spring at Hearthmere with Bram."
     source "Glasshaven"
     destination "Hearthmere"
-    reward 565
+    reward auto
+    deadline auto
     speaker offer "Bram"
     offer_expression "flag('ember_revised_02') and not flag('ember_revised_03')"
     on offer

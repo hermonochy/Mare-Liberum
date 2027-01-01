@@ -3,7 +3,8 @@ mission "The Ox, the Angel and the Storm"
     description "Barnaby Thrale has a fortnight's leave from his patron, and has promised to put on a play for the village of Saint Brigid. Collect him from Port Azure."
     source "Port Royal"
     destination "Saint Brigid"
-    reward 160
+    reward auto
+    deadline auto
     waypoint "Port Azure" "Collect Mr Barnaby Thrale and his trunks"
     passengers 1
     illustration "chapel"
@@ -46,7 +47,7 @@ mission "The Ox, the Angel and the Storm"
             `The angel stands at the front, her wings crooked and her hands on her hips. It is not her line at all.`
             `The Storm looks down at her. It deflates like a bagpipe, lies down at her feet and goes to sleep.`
             `They can hear the applause at Port Azure. Sister Paz, who runs the chapel, cries so hard that she has to be lent the palm tree's handkerchief. An old woman puts a fish pie into Thrale's hands and won't take it back.`
-            `Later you find him alone on the chapel steps, holding one of Paloma's paper feathers. "I could *see* them, Captain," he says. "All their faces." He puts it away inside his coat, as carefully as if it were money.`
+            `Later you find him alone on the chapel steps, holding one of Paloma's paper feathers. "I could *see* them, <player_name>," he says. "All their faces." He puts it away inside his coat, as carefully as if it were money.`
         log "Barnaby Thrale put on a play at Saint Brigid. The ox walked off with the scenery. He frightened a little girl called Paloma by accident, and spent an hour teaching her how the voice is done: you breathe in before the loud bit, and if you listen, you can hear it coming."
         log "People" "Barnaby Thrale" "On leave from his patron, who is always having his house painted. He's never allowed to see his audience. He kept a paper feather from Paloma's wings."
         log "People" "Paloma" "Seven years old, of Saint Brigid. Played the angel. Not afraid of storms any more, since she found out that they have to breathe in."

@@ -3,7 +3,8 @@ mission "The Market Bell"
     description "Pargeter's have gone to law about the noise. Take Pablo's answer to the court in Havana."
     source "Mariner's Rest"
     destination "Havana"
-    reward 440
+    reward auto
+    deadline auto
     to offer
         has "A Lease in Three Hands: done"
         expression since_mission("A Lease in Three Hands") >= 300

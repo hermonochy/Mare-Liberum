@@ -49,6 +49,7 @@ class ShipwreckMixin:
                 site.discovered = True
                 self.add_journal(f"The crew spotted {site.name}, {site.age_description[0].lower() + site.age_description[1:]}.")
                 self.toast_message(f"There is a wreck here: {site.name}. Lie alongside and press R to look her over.", 5.0)
+                self.dispatch_mission_trigger("wreck_found", {"name": site.name, "wreck": site.wreck_id, "x": site.x, "y": site.y})
 
     def interact_shipwreck(self):
         if self.docked_port or self.conversation or self.journal_open or self.treasure_chart_open:
@@ -87,6 +88,7 @@ class ShipwreckMixin:
         self.gold += site.surface_gold
         self.add_journal(f"Salvaged floating cargo from {site.name}: {site.surface_gold} gold in recovered goods and fittings.")
         self.toast_message(f"Salvage recovered from {site.name}: +{site.surface_gold} gold.", 4.0)
+        self.dispatch_mission_trigger("wreck_salvaged", {"name": site.name, "wreck": site.wreck_id, "amount": site.surface_gold})
 
     def salvage_wreck_deep(self, wreck_id):
         site = next((item for item in self.shipwrecks if item.wreck_id == wreck_id), None)
@@ -413,6 +415,7 @@ class ShipwreckMixin:
         self.gold += recovered
         self.add_journal(f"A successful dive at {site.name} recovered valuable cargo worth {recovered} gold.")
         self.toast_message(f"Deep salvage from {site.name}: +{recovered} gold.", 4.0)
+        self.dispatch_mission_trigger("wreck_salvaged", {"name": site.name, "wreck": site.wreck_id, "amount": recovered})
         rare_chance = site.rare_chance * rare_fraction
         if self.rng.random() < rare_chance and site.rare_discovery not in self.unique_items:
             site.rare_found = True

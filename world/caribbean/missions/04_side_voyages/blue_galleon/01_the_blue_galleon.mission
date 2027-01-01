@@ -3,7 +3,8 @@ mission "The Blue Galleon"
     description "Two shipwrights both claim the design of a fast new hull. Take the drawing to the guild at Port Azure to be judged."
     source "Port de Lune"
     destination "Port Azure"
-    reward 340
+    reward auto
+    deadline auto
     to show
         expression time >= 1300 and jobs >= 3
     on offer

@@ -3,7 +3,8 @@ mission "A Lantern for Both Sides"
     description "Deliver the dead man's dispatch to Redoubt, unopened."
     source "Port Azure"
     destination "Redoubt"
-    reward 380
+    reward auto
+    risk 0.3
     deadline_days 18
     to offer
         has "The Captain Without a Flag: done"

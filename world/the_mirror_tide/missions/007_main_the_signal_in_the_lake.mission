@@ -4,7 +4,8 @@ mission "The Signal in the Lake"
     description "Reproduce the greeting signal at Hollow Star."
     source "Sunken Choir"
     destination "Hollow Star"
-    reward 785
+    reward auto
+    deadline auto
     speaker offer "Eno"
     offer_expression "flag('mirror_revised_06') and not flag('mirror_revised_07')"
     on offer

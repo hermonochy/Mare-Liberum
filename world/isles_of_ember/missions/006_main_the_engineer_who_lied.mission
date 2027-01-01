@@ -4,7 +4,8 @@ mission "The Engineer Who Lied"
     description "Confront Sorn about the falsified gauge at Lanternfall."
     source "The Sable Steps"
     destination "Lanternfall"
-    reward 730
+    reward auto
+    deadline auto
     speaker offer "Bram"
     offer_expression "flag('ember_revised_05') and not flag('ember_revised_06')"
     on offer

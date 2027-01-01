@@ -4,7 +4,8 @@ mission "The Meridian Agreement"
     description "Witness the joint pilotage agreement at Pearlward."
     source "Reedhaven"
     destination "Pearlward"
-    reward 1115
+    reward auto
+    deadline auto
     speaker offer "Seris Anwen"
     offer_expression "flag('mirror_revised_12') and not flag('mirror_revised_13')"
     on offer

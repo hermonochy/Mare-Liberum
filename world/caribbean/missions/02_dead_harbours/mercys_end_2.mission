@@ -4,7 +4,8 @@ mission "Thursdays"
     source "Gallows Key"
     destination "Saint Brigid"
     lead "Will Carrow at the Open Hand in Gallows Key has asked if you would carry something for him. Ruth Ames is still baking in his kitchen, and still has her knife."
-    reward 75
+    reward auto
+    deadline auto
     to offer
         has "The Broken Inscription: done"
     on offer

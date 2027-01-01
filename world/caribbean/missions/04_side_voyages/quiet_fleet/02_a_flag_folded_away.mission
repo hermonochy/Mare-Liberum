@@ -3,7 +3,8 @@ mission "A Flag Folded Away"
     description "Deliver the four black flags of Tolliver's fleet to the magistrate at Port Royal, as proof that he means it."
     source "Tortuga"
     destination "Port Royal"
-    reward 340
+    reward auto
+    deadline auto
     to offer
         has "The Quiet Fleet: done"
     on offer

@@ -4,7 +4,9 @@ mission "The Bells of Saint Edmund"
     source "Cormorant Quay"
     destination "Saint Edmund's Rest"
     lead "Eleanor Whitmore and Dan Rudd are waiting for you at Cormorant Quay with a boat full of flowers."
-    reward 240
+    reward auto
+    passengers 2
+    deadline auto
     to offer
         has "The Boy in the Schoolhouse: done"
     on offer

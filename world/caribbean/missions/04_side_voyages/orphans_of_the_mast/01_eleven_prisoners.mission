@@ -3,7 +3,8 @@ mission "Eleven Prisoners"
     description "The pirates of The Broken Mast have captured something by mistake, and they need advice. Take their question to Saint Brigid."
     source "The Broken Mast"
     destination "Saint Brigid"
-    reward 420
+    reward auto
+    deadline auto
     to show
         expression time >= 1600 and jobs >= 3
     on offer

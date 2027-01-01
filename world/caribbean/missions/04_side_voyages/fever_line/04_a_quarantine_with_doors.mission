@@ -3,7 +3,8 @@ mission "A Quarantine with Doors"
     description "Bring clean casks and the dyer's statement back to Doctor Sol at Saint Brigid, as fast as you can."
     source "Port Royal"
     destination "Saint Brigid"
-    reward 420
+    reward auto
+    cargo_tons 8
     deadline_days 16
     to offer
         has "The Water Barge: done"

@@ -3,7 +3,7 @@ mission "In Plain Sight"
     description "Tell Miss Tarn what has happened to Lovell, and get to the hearing at San Gabriel del Este."
     source "Mermaid's Rest"
     destination "San Gabriel del Este"
-    reward 640
+    reward auto
     waypoint "Black Gull Haven" "Tell Miss Tarn"
     deadline_days 40
     objective route

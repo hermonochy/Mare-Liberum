@@ -4,7 +4,9 @@ mission "The Twenty-Third Stone"
     source "Tortuga"
     destination "Widow's Harbour"
     lead "Tom Penrose has packed his net-maker's tools in Tortuga, and unpacked them again, and packed them."
-    reward 260
+    reward auto
+    passengers 1
+    deadline auto
     to offer
         has "A Left-Handed Knot: done"
     on offer

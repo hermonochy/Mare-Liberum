@@ -6,7 +6,8 @@ mission "The Last Chartmaker's Errand"
     waypoint "Wreckers' Moon" "Get Marda Quill's original soundings for the western passage."
     waypoint "Gallows Key" "Have Gideon Rook authenticate the privateer mark on the chart."
     destination "San Aurelio"
-    reward 1160
+    reward auto
+    deadline auto
     to show
         has "The Bell Without a Tongue: done"
     objective route

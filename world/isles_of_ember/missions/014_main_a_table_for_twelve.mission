@@ -4,7 +4,8 @@ mission "A Table for Twelve"
     description "Attend the settlement conference at Bram’s workshop."
     source "Dawn's Lantern"
     destination "Glasshaven"
-    reward 1170
+    reward auto
+    deadline auto
     speaker offer "Maelin Vey"
     offer_expression "flag('ember_revised_13') and not flag('ember_revised_14')"
     on offer

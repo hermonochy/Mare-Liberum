@@ -3,7 +3,9 @@ mission "The Undertaker's Mistake"
     description "Take a coffin from San Aurelio to Gallows Key. The undertaker wants you to know that he's very sorry."
     source "San Aurelio"
     destination "Gallows Key"
-    reward 310
+    reward auto
+    cargo_tons 1
+    deadline auto
     to show
         expression time >= 1200 and jobs >= 2
     on offer

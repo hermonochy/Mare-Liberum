@@ -4,7 +4,9 @@ mission "Satisfaction"
     source "Sugarhook"
     destination "San Gabriel del Este"
     passengers 4
-    reward 400
+    reward auto
+    passengers 4
+    deadline auto
     to show
         expression (jobs >= 2)
     on offer

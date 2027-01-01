@@ -3,7 +3,8 @@ mission "The Opera House at Golden Promise"
     description "Golden Promise has an opera house that has never been used. Hire a company of singers at Port de Lune."
     source "Golden Promise"
     destination "Port de Lune"
-    reward 330
+    reward auto
+    deadline auto
     to show
         expression mission("An Honest Swindle") == "done" and since_mission("An Honest Swindle") >= 600
     on offer

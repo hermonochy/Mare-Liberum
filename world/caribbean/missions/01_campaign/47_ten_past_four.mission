@@ -3,7 +3,9 @@ mission "Ten Past Four"
     description "Take Captain Ward to Blackwater Haven, far in the south, to copy the articles carved in the cistern wall."
     source "Gallows Key"
     destination "Blackwater Haven"
-    reward 150
+    reward auto
+    passengers 1
+    deadline auto
     illustration "blackwater"
     to offer
         has "The Ninth Article: done"
@@ -109,7 +111,7 @@ mission "Ten Past Four"
             label judge
                 `He finally meets your eyes. Here, in the cold cistern, the notorious pirate looks no more formidable than any other old man. "Well," says Silas Vane. "You've every right to put me ashore."`
                 choice
-                    `"You've had my back since Wreckers' Moon. Get your coat, Captain."`
+                    `"You've had my back since Wreckers' Moon. Get your coat, <player_name>."`
                         set vane_forgiven true
                         `He looks away quickly, at the wall. "It's dusty down here," he says after a bit.`
                     `"You should have told me. I'm angry, and I'm going to stay angry for a while."`

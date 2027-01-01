@@ -3,7 +3,8 @@ mission "The Hemp from the Hill"
     description "Find out who ordered the rope in such a hurry. The buyer was a chandler at Tortuga."
     source "Port Royal"
     destination "Tortuga"
-    reward 340
+    reward auto
+    deadline auto
     to offer
         has "The Ropewalk Agreement: done"
     on offer

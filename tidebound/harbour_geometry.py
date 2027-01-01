@@ -1,220 +1,382 @@
+"""The shapes harbours are built in.
+
+Every kind of harbour is laid out in its own frame: along runs out to sea from the shore point, across runs beside
+the shore. All of them keep the water on that axis open, so that a ship can always be brought straight in.
+"""
 import math
+import random
+import zlib
+from dataclasses import dataclass, field
 
-from .geometry import point_in_polygon, nearest_polygon_edge
-
-
-from .world_data import HARBOUR_GEOMETRY
-
+from .geometry import nearest_polygon_edge, point_in_polygon
+from .port_services import DERELICT_FACTION
+from .world_data import FACTION_SETTINGS, HARBOUR_GEOMETRY
 
 HARBOUR_BERTH_ANCHOR_DISTANCE = HARBOUR_GEOMETRY["HARBOUR_BERTH_ANCHOR_DISTANCE"]
-HARBOUR_WATER_LENGTH = HARBOUR_GEOMETRY["HARBOUR_WATER_LENGTH"]
-HARBOUR_START_INLAND = HARBOUR_GEOMETRY["HARBOUR_START_INLAND"]
-HARBOUR_BREAKWATER_WIDTH = HARBOUR_GEOMETRY["HARBOUR_BREAKWATER_WIDTH"]
-HARBOUR_SIDE_CLEARANCE = HARBOUR_GEOMETRY["HARBOUR_SIDE_CLEARANCE"]
-HARBOUR_ENTRANCE_HALF_WIDTH = HARBOUR_GEOMETRY["HARBOUR_ENTRANCE_HALF_WIDTH"]
-HARBOUR_FINGER_PIER_WIDTH = HARBOUR_GEOMETRY["HARBOUR_FINGER_PIER_WIDTH"]
-HARBOUR_FINGER_PIER_END = HARBOUR_GEOMETRY["HARBOUR_FINGER_PIER_END"]
+HARBOUR_KINDS = {
+    "basin": "A walled basin between two curved moles",
+    "crescent": "An anchorage in the lee of one long mole",
+    "haven": "A pair of straight moles, narrowing to the entrance",
+    "waterfront": "A long stone quay with ships lying alongside",
+    "piers": "A row of timber piers",
+    "jetty": "A single jetty",
+    "cove": "Crooked landing stages and a moored hulk",
+    "ruins": "What is left of a quay, with moorings off it",
+}
+SHIP_ROOM = 34.0
+BERTH_CLEARANCE = 27.0
+COLUMN = 20.0
+QUAY_DEPTH = 52.0
+MOLE_WIDTH = 20.0
+PIER_WIDTH = 15.0
+DEFAULT_REACH = 205.0
 
 
-def harbour_frame(port):
-    dx = float(port.x) - float(port.shore_x)
-    dy = float(port.y) - float(port.shore_y)
+@dataclass
+class HarbourLayout:
+    kind: str
+    axis: tuple
+    perpendicular: tuple
+    front: float
+    anchor: tuple
+    reach: float
+    end_distance: float
+    half_width: float
+    berths: list = field(default_factory=list)
+    quay: list = field(default_factory=list)
+    moles: list = field(default_factory=list)
+    piers: list = field(default_factory=list)
+    hulks: list = field(default_factory=list)
+    heads: list = field(default_factory=list)
+    buoys: list = field(default_factory=list)
+    boats: list = field(default_factory=list)
+    cranes: list = field(default_factory=list)
+    guns: list = field(default_factory=list)
+    slipway: tuple = ()
+
+    @property
+    def quay_outline(self):
+        return [front for front, _ in self.quay] + [back for _, back in reversed(self.quay)]
+
+    @property
+    def collision_polygons(self):
+        quay = [self.quay_outline] if len(self.quay) > 1 else []
+        return [*quay, *self.moles, *self.piers, *self.hulks]
+
+
+class HarbourFrame:
+    """Places things by distance out to sea and along the shore."""
+
+    def __init__(self, port, land=None):
+        dx, dy = float(port.x) - float(port.shore_x), float(port.y) - float(port.shore_y)
+        length = max(1.0, math.hypot(dx, dy))
+        self.origin = (float(port.shore_x), float(port.shore_y))
+        self.axis = (dx / length, dy / length)
+        self.perpendicular = (-self.axis[1], self.axis[0])
+        self.heading = math.degrees(math.atan2(self.axis[1], self.axis[0])) % 360.0
+        self.land = land
+
+    def place(self, along, across):
+        return (self.origin[0] + self.axis[0] * along + self.perpendicular[0] * across,
+                self.origin[1] + self.axis[1] * along + self.perpendicular[1] * across)
+
+    def local(self, x, y):
+        dx, dy = x - self.origin[0], y - self.origin[1]
+        return dx * self.axis[0] + dy * self.axis[1], dx * self.perpendicular[0] + dy * self.perpendicular[1]
+
+    def shore_at(self, across):
+        """How far out the shore runs at this distance along it, or None where there is no shore to build on."""
+        if not self.land:
+            return 0.0
+        crossings = []
+        points = [self.local(x, y) for x, y in self.land]
+        for (start_along, start_across), (end_along, end_across) in zip(points, points[1:] + points[:1]):
+            if (start_across > across) != (end_across > across):
+                amount = (across - start_across) / (end_across - start_across)
+                crossings.append(start_along + (end_along - start_along) * amount)
+        crossings.sort(reverse=True)
+        return min((along for along in crossings[::2] if abs(along) < 420.0), key=abs, default=None)
+
+    def band(self, route, width):
+        """Quads following a line of (along, across) points."""
+        return [band_between(self.place(*start), self.place(*end), width) for start, end in zip(route, route[1:])]
+
+
+def band_between(start, end, width):
+    dx, dy = end[0] - start[0], end[1] - start[1]
     length = max(1.0, math.hypot(dx, dy))
-    axis = (dx / length, dy / length)
-    perpendicular = (-axis[1], axis[0])
-    return axis, perpendicular, length
+    px, py = -dy / length * width * 0.5, dx / length * width * 0.5
+    return [(start[0] + px, start[1] + py), (end[0] + px, end[1] + py), (end[0] - px, end[1] - py), (start[0] - px, start[1] - py)]
 
 
-
-def _polygon_centroid(polygon):
-    area_twice = 0.0
-    cx = 0.0
-    cy = 0.0
-    for index, (x1, y1) in enumerate(polygon):
-        x2, y2 = polygon[(index + 1) % len(polygon)]
-        cross = x1 * y2 - x2 * y1
-        area_twice += cross
-        cx += (x1 + x2) * cross
-        cy += (y1 + y2) * cross
-    if abs(area_twice) < 0.001:
-        return sum(point[0] for point in polygon) / len(polygon), sum(point[1] for point in polygon) / len(polygon)
-    return cx / (3.0 * area_twice), cy / (3.0 * area_twice)
+def curve(points, steps=4):
+    """A smooth line through (along, across) points."""
+    padded = [points[0], *points, points[-1]]
+    line = []
+    for a, b, c, d in zip(padded, padded[1:], padded[2:], padded[3:]):
+        for step in range(steps):
+            t = step / steps
+            line.append(tuple(
+                0.5 * (2 * q + (r - p) * t + (2 * p - 5 * q + 4 * r - s) * t * t + (3 * q - p - 3 * r + s) * t ** 3)
+                for p, q, r, s in zip(a, b, c, d)
+            ))
+    return [*line, points[-1]]
 
 
-def _inside_patch(points, polygon):
-    if not all(point_in_polygon(point, polygon) or nearest_polygon_edge(point[0], point[1], polygon)[1] <= 2.0
-               for point in points):
-        return False
-    for index, start in enumerate(points):
-        end = points[(index + 1) % len(points)]
-        for step in (0.25, 0.5, 0.75):
-            sample = (start[0] + (end[0] - start[0]) * step,
-                      start[1] + (end[1] - start[1]) * step)
-            if not point_in_polygon(sample, polygon) and nearest_polygon_edge(sample[0], sample[1], polygon)[1] > 2.0:
-                return False
-    return True
+def harbour_kind_for(port):
+    """The sort of harbour that a place like this would have built."""
+    if port.harbour in HARBOUR_KINDS:
+        return port.harbour
+    settings = FACTION_SETTINGS
+    wealth = float(port.local_prosperity)
+    leaning = zlib.crc32(port.name.encode("utf-8")) % 2
+    if port.faction == DERELICT_FACTION:
+        return "ruins"
+    if port.faction == settings["PIRATE_FACTION"]:
+        return "cove"
+    if wealth < 42.0:
+        return "jetty"
+    if port.faction in settings["NAVAL_FACTIONS"]:
+        if wealth >= 74.0:
+            return "basin"
+        return ("haven", "crescent", "basin", "waterfront")[zlib.crc32(port.name.encode("utf-8")) % (4 if wealth >= 52.0 else 2)]
+    if port.faction in settings["TRADE_FACTIONS"]:
+        return "waterfront" if wealth >= 58.0 or leaning else "piers"
+    if wealth >= 80.0:
+        return "crescent"
+    return "piers" if wealth >= 60.0 else ("jetty", "piers")[leaning]
+
+
+def nearest_land(port, land_polygons):
+    if not land_polygons:
+        return None
+    return min(land_polygons, key=lambda polygon: nearest_polygon_edge(port.shore_x, port.shore_y, polygon)[1])
+
+
+class HarbourBuilder:
+    """Draws up one harbour. Each kind is a method that adds quays, moles, piers and berths."""
+
+    def __init__(self, port, land_polygons=None):
+        self.port = port
+        self.land = nearest_land(port, land_polygons)
+        self.frame = HarbourFrame(port, self.land)
+        self.chance = random.Random(zlib.crc32(f"harbour:{port.name}".encode("utf-8")))
+        self.size = 0.86 + 0.28 * max(0.0, min(1.0, float(port.local_prosperity) / 100.0))
+        near = [along for across in range(-120, 121, 20) if (along := self.frame.shore_at(across)) is not None]
+        self.front = max(4.0, min(110.0, max(near, default=0.0) + 10.0))
+        self.berths = []
+        self.parts = {name: [] for name in ("quay", "moles", "piers", "hulks", "heads", "buoys", "boats", "cranes", "guns")}
+        self.slipway = ()
+
+    def build(self):
+        kind = harbour_kind_for(self.port)
+        anchor_along, end, half_width = getattr(self, f"build_{kind}")()
+        self.furnish(kind)
+        layout = HarbourLayout(
+            kind, self.frame.axis, self.frame.perpendicular, self.front, self.frame.place(anchor_along, 0.0),
+            DEFAULT_REACH, end, half_width, slipway=self.slipway, **self.parts,
+        )
+        walls = layout.collision_polygons
+        layout.berths = [berth for berth in self.berths if self.is_open_water(berth, walls)] or [(*layout.anchor, self.frame.heading)]
+        return layout
+
+    def is_open_water(self, berth, walls):
+        x, y, _ = berth
+        if self.land and (point_in_polygon((x, y), self.land) or nearest_polygon_edge(x, y, self.land)[1] < BERTH_CLEARANCE):
+            return False
+        return not any(point_in_polygon((x, y), wall) or nearest_polygon_edge(x, y, wall)[1] < BERTH_CLEARANCE - 4.0 for wall in walls)
+
+    def build_basin(self):
+        reach = 300.0 * self.size
+        self.lay_quay(225.0 * self.size)
+        for side in (-1, 1):
+            self.lay_mole([(None, side * 322.0), (self.front + reach * 0.55, side * 362.0), (self.front + reach * 0.98, side * 292.0),
+                           (self.front + reach * 1.12, side * 158.0)])
+        for across in (-148.0, 0.0, 148.0):
+            self.lay_pier(across * self.size, 112.0)
+        for side in (-1, 1):
+            self.moor(self.front + 128.0, side * 300.0)
+        return self.front + 112.0 + 92.0, self.front + reach * 1.12 + 14.0, 340.0
+
+    def build_crescent(self):
+        side = self.chance.choice((-1, 1))
+        reach = 318.0 * self.size
+        self.lay_quay(205.0 * self.size)
+        self.lay_mole([(None, side * 300.0), (self.front + reach * 0.5, side * 352.0), (self.front + reach * 0.92, side * 282.0),
+                       (self.front + reach * 1.1, side * 128.0)])
+        self.lay_mole([(None, -side * 268.0), (self.front + 74.0, -side * 292.0), (self.front + 138.0, -side * 284.0)])
+        for across, length in ((-132.0, 96.0), (0.0, 132.0), (132.0, 108.0)):
+            self.lay_pier(across * self.size, length)
+        self.moor(self.front + 150.0, side * 262.0)
+        self.moor(self.front + 232.0, side * 232.0)
+        return self.front + 132.0 + 92.0, self.front + reach * 1.1, 300.0
+
+    def build_haven(self):
+        reach = 296.0 * self.size
+        self.lay_quay(196.0 * self.size)
+        for side in (-1, 1):
+            self.lay_mole([(None, side * 278.0), (self.front + reach, side * 186.0)])
+        for side in (-1, 1):
+            self.lay_pier(side * 92.0 * self.size, 118.0)
+        self.moor(self.front + 200.0, -168.0)
+        self.moor(self.front + 200.0, 168.0)
+        self.moor(self.front + 64.0, 0.0)
+        return self.front + 118.0 + 88.0, self.front + reach + 12.0, 262.0
+
+    def build_waterfront(self):
+        half = self.lay_quay(330.0 * self.size)
+        for side, edge in zip((-1, 1), half):
+            self.lay_pier(side * max(150.0, edge - 12.0), 92.0, berths=False)
+        room = [edge - 62.0 for edge in half]
+        count = max(3, int((room[0] + room[1]) // 88.0) + 1)
+        for index in range(count):
+            across = -room[0] + (room[0] + room[1]) * index / (count - 1)
+            self.moor(self.front + SHIP_ROOM, across, 90.0 if index % 2 else 270.0)
+        return self.front + 168.0, self.front + 210.0, max(half)
+
+    def build_piers(self):
+        self.lay_quay(216.0 * self.size, depth=40.0)
+        longest = 0.0
+        for index, across in enumerate((-222.0, -74.0, 74.0, 222.0)):
+            length = (150.0 + 54.0 * self.chance.random() + (26.0 if index in (1, 2) else 0.0)) * self.size
+            if self.lay_pier(across * self.size, length):
+                longest = max(longest, length)
+        return self.front + longest + 84.0, self.front + longest + 100.0, 260.0
+
+    def build_jetty(self):
+        self.lay_quay(84.0, depth=34.0)
+        length = 214.0 * self.size
+        self.lay_pier(0.0, length, berths=False)
+        self.parts["piers"].append(band_between(self.frame.place(self.front + length - 4.0, 0.0), self.frame.place(self.front + length + 34.0, 0.0), 33.0))
+        self.parts["heads"].append(self.frame.place(self.front + length + 24.0, 0.0))
+        for side in (-1, 1):
+            self.moor(self.front + length - 24.0, side * 41.0)
+            self.moor(self.front + length - 108.0, side * 41.0)
+            self.moor(self.front + length - 20.0, side * 128.0, buoy=True)
+        return self.front + length + 118.0, self.front + length + 130.0, 170.0
+
+    def build_cove(self):
+        longest = 0.0
+        for index, across in enumerate((-182.0, -24.0, 148.0)):
+            base = self.frame.shore_at(across)
+            if base is None or base > self.front + 90.0:
+                continue
+            lean = self.chance.uniform(-30.0, 30.0)
+            first, second = self.chance.uniform(62.0, 92.0), self.chance.uniform(62.0, 104.0)
+            route = [(base - 26.0, across), (base + first, across + lean * 0.3), (base + first + second, across + lean)]
+            self.parts["piers"].extend(self.frame.band(route, 12.0))
+            tip = base + first + second
+            longest = max(longest, tip)
+            for side in (-1, 1):
+                self.moor(tip - 32.0, across + lean * 0.8 + side * 36.0, self.chance.uniform(-7.0, 7.0))
+            self.parts["heads"].append(self.frame.place(tip, across + lean))
+        side = self.chance.choice((-1, 1))
+        hulk = (max(longest, self.front + 130.0) - 18.0, side * 262.0)
+        self.parts["hulks"].append(self.hull_outline(*hulk, self.chance.uniform(-30.0, 30.0), 47.0))
+        self.moor(hulk[0], side * 196.0, buoy=True)
+        return max(longest, self.front + 130.0) + 96.0, max(longest, self.front + 130.0) + 108.0, 250.0
+
+    def build_ruins(self):
+        across = self.chance.uniform(-70.0, -36.0)
+        base = self.frame.shore_at(across) or 0.0
+        for start, stop in ((-22.0, 46.0), (58.0, 84.0), (104.0, 118.0)):
+            self.parts["piers"].append(band_between(self.frame.place(base + start, across), self.frame.place(base + stop, across + stop * 0.05), 13.0))
+        other = self.frame.shore_at(118.0)
+        if other is not None and other < self.front + 70.0:
+            self.parts["piers"].append(band_between(self.frame.place(other - 20.0, 118.0), self.frame.place(other + 34.0, 122.0), 12.0))
+        for index in range(5):
+            self.moor(self.front + 168.0 + (18.0 if index % 2 else 0.0), (index - 2) * 82.0, buoy=True)
+        return self.front + 190.0, self.front + 200.0, 210.0
+
+    def lay_quay(self, half, depth=QUAY_DEPTH):
+        """Build out a straight stone front from the shore. Returns how far it runs to either side."""
+        reaches = []
+        columns = {0.0: self.frame.shore_at(0.0) or 0.0}
+        for side in (-1, 1):
+            edge = 0.0
+            while edge + COLUMN <= half:
+                shore = self.frame.shore_at(side * (edge + COLUMN))
+                if shore is None or not self.front - 170.0 <= shore <= self.front + 34.0:
+                    break
+                edge += COLUMN
+                columns[side * edge] = shore
+            reaches.append(edge)
+        self.parts["quay"] = [
+            (self.frame.place(self.front, across), self.frame.place(min(self.front - 20.0, columns[across] - depth), across))
+            for across in sorted(columns)
+        ]
+        return reaches
+
+    def lay_mole(self, route):
+        """A stone arm built out from the shore. An along of None means wherever the shore is."""
+        across = route[0][1]
+        shore = self.frame.shore_at(across)
+        while shore is None and abs(across) > 150.0:
+            across *= 0.92
+            shore = self.frame.shore_at(across)
+        if shore is None or shore > self.front + 150.0:
+            return
+        line = curve([(shore - 16.0, across), *route[1:]])
+        self.parts["moles"].extend(self.frame.band(line, MOLE_WIDTH))
+        self.parts["heads"].append(self.frame.place(*line[-1]))
+
+    def lay_pier(self, across, length, berths=True):
+        shore = self.frame.shore_at(across)
+        if shore is None or shore > self.front + 50.0:
+            return False
+        end = self.front + length
+        quayside = abs(across) <= COLUMN * (len(self.parts["quay"]) // 2)
+        self.parts["piers"].append(band_between(self.frame.place((self.front if quayside else min(self.front, shore)) - 7.0, across), self.frame.place(end, across), PIER_WIDTH))
+        if berths:
+            for side in (-1, 1):
+                self.moor(max(self.front + 46.0, end - 50.0), across + side * SHIP_ROOM)
+                if length > 185.0:
+                    self.moor(end - 134.0, across + side * SHIP_ROOM)
+        return True
+
+    def moor(self, along, across, turn=0.0, buoy=False):
+        self.berths.append((*self.frame.place(along, across), (self.frame.heading + turn) % 360.0))
+        if buoy:
+            self.parts["buoys"].append(self.frame.place(along + 44.0, across))
+
+    def hull_outline(self, along, across, turn, length):
+        angle = math.radians(self.frame.heading + turn)
+        centre = self.frame.place(along, across)
+        shape = ((-1.0, -0.20), (-0.5, -0.27), (0.35, -0.25), (1.0, 0.0), (0.35, 0.25), (-0.5, 0.27), (-1.0, 0.20))
+        return [(centre[0] + (x * math.cos(angle) - y * math.sin(angle)) * length, centre[1] + (x * math.sin(angle) + y * math.cos(angle)) * length)
+                for x, y in shape]
+
+    def furnish(self, kind):
+        """Cranes, guns, boats and a slipway, according to what the port can offer."""
+        services, quay = self.port.services or {}, self.parts["quay"]
+        if len(quay) > 4 and services.get("trade"):
+            step = max(3, len(quay) // 3)
+            self.parts["cranes"] = [(*front, self.frame.heading) for front, _ in quay[step // 2::step]]
+        guns = min(8, int(self.port.cannon_count) // 2)
+        posts = self.parts["heads"] if self.parts["moles"] else []
+        if posts:
+            self.parts["guns"] = [posts[index % len(posts)] for index in range(min(guns, len(posts)))]
+        elif len(quay) > 4 and guns:
+            self.parts["guns"] = [quay[0][0], quay[-1][0]]
+        if services.get("shipyard") and len(quay) > 6:
+            side = -1 if kind == "crescent" else 1
+            across = side * (COLUMN * (len(quay) // 2) + 62.0)
+            shore = self.frame.shore_at(across)
+            if shore is not None and abs(shore - self.front) < 130.0:
+                self.slipway = (*self.frame.place(shore - 44.0, across), self.frame.heading)
+        for _ in range(3 if kind == "ruins" else 7):
+            across = self.chance.uniform(-250.0, 250.0)
+            shore = self.frame.shore_at(across)
+            if shore is not None and shore < self.front + 60.0:
+                along = max(shore, self.front if abs(across) < len(quay) * COLUMN * 0.5 else shore) + self.chance.uniform(12.0, 30.0)
+                self.parts["boats"].append((*self.frame.place(along, across), self.frame.heading + self.chance.uniform(-70.0, 70.0), self.chance.randrange(3)))
+
+
+def harbour_layout(port, land_polygons=None):
+    return HarbourBuilder(port, land_polygons).build()
 
 
 def position_port_anchor(port, distance=HARBOUR_BERTH_ANCHOR_DISTANCE):
-    axis, _, _ = harbour_frame(port)
-    port.x = float(port.shore_x) + axis[0] * float(distance)
-    port.y = float(port.shore_y) + axis[1] * float(distance)
+    """Put the port's own position straight out from its shore, before its harbour has been laid out."""
+    port.x, port.y = HarbourFrame(port).place(float(distance), 0.0)
     return port.x, port.y
-
-
-def _rectangle_between(start, end, width):
-    dx = end[0] - start[0]
-    dy = end[1] - start[1]
-    length = max(1.0, math.hypot(dx, dy))
-    px = -dy / length * width * 0.5
-    py = dx / length * width * 0.5
-    return [
-        (start[0] + px, start[1] + py),
-        (end[0] + px, end[1] + py),
-        (end[0] - px, end[1] - py),
-        (start[0] - px, start[1] - py),
-    ]
-
-
-def harbour_layout(port, berth_count, berth_spacing, land_polygons=None):
-    axis, perpendicular, shore_to_berth = harbour_frame(port)
-    berth_half_span = max(0.0, (int(berth_count) - 1) * float(berth_spacing) * 0.5)
-    half_width = berth_half_span + HARBOUR_SIDE_CLEARANCE
-    start_distance = HARBOUR_START_INLAND
-    end_distance = HARBOUR_WATER_LENGTH
-
-    def point(along, across):
-        return (
-            float(port.shore_x) + axis[0] * along + perpendicular[0] * across,
-            float(port.shore_y) + axis[1] * along + perpendicular[1] * across,
-        )
-
-    rough_left_start = point(start_distance, -half_width)
-    rough_right_start = point(start_distance, half_width)
-    land_polygon = None
-    if land_polygons:
-        land_polygon = min(
-            land_polygons,
-            key=lambda polygon: nearest_polygon_edge(port.shore_x, port.shore_y, polygon)[1],
-        )
-    if land_polygon:
-        left_coast, _ = nearest_polygon_edge(rough_left_start[0], rough_left_start[1], land_polygon)
-        right_coast, _ = nearest_polygon_edge(rough_right_start[0], rough_right_start[1], land_polygon)
-        left_start = (left_coast[0] - axis[0] * 6.0, left_coast[1] - axis[1] * 6.0)
-        right_start = (right_coast[0] - axis[0] * 6.0, right_coast[1] - axis[1] * 6.0)
-    else:
-        left_coast = rough_left_start
-        right_coast = rough_right_start
-        left_start = rough_left_start
-        right_start = rough_right_start
-    left_end = point(end_distance, -half_width)
-    right_end = point(end_distance, half_width)
-    walls = [
-        _rectangle_between(left_start, left_end, HARBOUR_BREAKWATER_WIDTH),
-        _rectangle_between(right_start, right_end, HARBOUR_BREAKWATER_WIDTH),
-        _rectangle_between(point(end_distance, -half_width), point(end_distance, -HARBOUR_ENTRANCE_HALF_WIDTH), HARBOUR_BREAKWATER_WIDTH),
-        _rectangle_between(point(end_distance, HARBOUR_ENTRANCE_HALF_WIDTH), point(end_distance, half_width), HARBOUR_BREAKWATER_WIDTH),
-    ]
-
-    quay = _rectangle_between(left_coast, right_coast, 22.0)
-    apron = []
-    apron_half_width = 0.0
-    apron_depth = 0.0
-    if land_polygon:
-        centroid = _polygon_centroid(land_polygon)
-        inward_x = centroid[0] - float(port.shore_x)
-        inward_y = centroid[1] - float(port.shore_y)
-        inward_length = max(1.0, math.hypot(inward_x, inward_y))
-        inward = (inward_x / inward_length, inward_y / inward_length)
-        inward_perpendicular = (-inward[1], inward[0])
-        for start_depth in (5.0, 15.0, 25.0, 40.0, 60.0, 80.0):
-            best_area_at_start = 0.0
-            best_patch_at_start = None
-            best_dimensions_at_start = None
-            for depth in (60.0, 90.0, 120.0, 160.0):
-                for candidate_half_width in (40.0, 60.0, 90.0, 120.0, 160.0):
-                    candidate = [
-                        (port.shore_x + inward[0] * start_depth - inward_perpendicular[0] * candidate_half_width,
-                         port.shore_y + inward[1] * start_depth - inward_perpendicular[1] * candidate_half_width),
-                        (port.shore_x + inward[0] * start_depth + inward_perpendicular[0] * candidate_half_width,
-                         port.shore_y + inward[1] * start_depth + inward_perpendicular[1] * candidate_half_width),
-                        (port.shore_x + inward[0] * (start_depth + depth) + inward_perpendicular[0] * candidate_half_width,
-                         port.shore_y + inward[1] * (start_depth + depth) + inward_perpendicular[1] * candidate_half_width),
-                        (port.shore_x + inward[0] * (start_depth + depth) - inward_perpendicular[0] * candidate_half_width,
-                         port.shore_y + inward[1] * (start_depth + depth) - inward_perpendicular[1] * candidate_half_width),
-                    ]
-                    area = depth * candidate_half_width * 2.0
-                    if area > best_area_at_start and _inside_patch(candidate, land_polygon):
-                        best_patch_at_start = candidate
-                        best_dimensions_at_start = (candidate_half_width, depth)
-                        best_area_at_start = area
-            if best_patch_at_start is not None:
-                apron = best_patch_at_start
-                apron_half_width, apron_depth = best_dimensions_at_start
-                break
-    if not apron:
-        apron = [
-            (port.shore_x - axis[0] * 15.0 - perpendicular[0] * 12.0,
-             port.shore_y - axis[1] * 15.0 - perpendicular[1] * 12.0),
-            (port.shore_x - axis[0] * 15.0 + perpendicular[0] * 12.0,
-             port.shore_y - axis[1] * 15.0 + perpendicular[1] * 12.0),
-            (port.shore_x - axis[0] * 60.0 + perpendicular[0] * 12.0,
-             port.shore_y - axis[1] * 60.0 + perpendicular[1] * 12.0),
-            (port.shore_x - axis[0] * 60.0 - perpendicular[0] * 12.0,
-             port.shore_y - axis[1] * 60.0 - perpendicular[1] * 12.0),
-        ]
-        apron_half_width = 12.0
-        apron_depth = 45.0
-
-    docks = []
-    if int(berth_count) > 1:
-        for slot_boundary in range(int(berth_count) - 1):
-            across = -berth_half_span + (slot_boundary + 0.5) * float(berth_spacing)
-            amount = (across + half_width) / max(1.0, half_width * 2.0)
-            start = (left_coast[0] + (right_coast[0] - left_coast[0]) * amount + axis[0] * 25.0,
-                     left_coast[1] + (right_coast[1] - left_coast[1]) * amount + axis[1] * 25.0)
-            docks.append(_rectangle_between(
-                start,
-                point(HARBOUR_FINGER_PIER_END, across),
-                HARBOUR_FINGER_PIER_WIDTH,
-            ))
-
-    berths = []
-    for slot in range(int(berth_count)):
-        across = (slot - (int(berth_count) - 1) * 0.5) * float(berth_spacing)
-        berths.append(point(float(shore_to_berth) + 26.0, across))
-
-    basin = [point(0.0, -half_width + 12.0), point(end_distance, -half_width + 12.0),
-             point(end_distance, half_width - 12.0), point(0.0, half_width - 12.0)]
-    heads = [point(end_distance, -half_width), point(end_distance, half_width)]
-    collision_polygons = walls + docks + [quay]
-    return {
-        "walls": walls,
-        "docks": docks,
-        "quay": quay,
-        "apron": apron,
-        "basin": basin,
-        "berths": berths,
-        "heads": heads,
-        "shore_ends": (left_coast, right_coast),
-        "collision_polygons": collision_polygons,
-        "axis": axis,
-        "perpendicular": perpendicular,
-        "half_width": half_width,
-        "end_distance": end_distance,
-        "shore_to_berth": shore_to_berth,
-        "apron_half_width": apron_half_width,
-        "apron_depth": apron_depth,
-    }
-
-
-def harbour_wall_contact(x, y, radius, port, berth_count, berth_spacing):
-    from .geometry import nearest_polygon_edge
-
-    for polygon in harbour_layout(port, berth_count, berth_spacing)["collision_polygons"]:
-        if point_in_polygon((x, y), polygon):
-            return True
-        _, distance = nearest_polygon_edge(x, y, polygon)
-        if distance <= radius:
-            return True
-    return False

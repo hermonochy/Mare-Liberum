@@ -3,7 +3,8 @@ mission "White Posts at Blackwater"
     description "There are people at Blackwater Haven again, and no marks on the bar. Ask Silas Vane where the posts went."
     source "Blackwater Haven"
     destination "Tortuga"
-    reward 340
+    reward auto
+    deadline auto
     to show
         expression mission("Three Names on a List") == "done" and since_mission("Three Names on a List") >= 500
     on offer

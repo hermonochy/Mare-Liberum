@@ -3,7 +3,8 @@ mission "Three White Crosses"
     description "Two ships flying Captain Vane's black crosses are stopping every sloop off the Cutlass Shoals and asking for the Gull by name. Stop them, then return to Nell Pike in Tortuga."
     source "Tortuga"
     destination "Tortuga"
-    reward 420
+    reward auto
+    deadline auto
     illustration "black_fleet"
     objective kills 2
     support_ship "Nancy" "Brig"
@@ -49,7 +50,7 @@ mission "Three White Crosses"
             `"That isn't how he flew it."`
             choice
                 `"How who flew it?"`
-                    `He lowers the glass. "Whoever they had before," he says. "In the stories. Mind your weather side, Captain."`
+                    `He lowers the glass. "Whoever they had before," he says. "In the stories. Mind your weather side, <player_name>."`
                     set asked_about_flag true
                 `Say nothing, and see to the guns.`
     on visit

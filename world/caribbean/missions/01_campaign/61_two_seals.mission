@@ -4,6 +4,8 @@ mission "Two Seals"
     source "Hollow Harbour"
     destination "Havana"
     reward 0
+    passengers 1
+    deadline auto
     illustration "hearing"
     to offer
         has "The Last Performance of Captain Vane: done"

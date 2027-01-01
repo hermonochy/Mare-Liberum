@@ -5,6 +5,8 @@ mission "The Refuge Needs a Roof"
     source "Port Royal"
     destination "Mariner's Rest"
     reward 0
+    cargo_tons 25
+    deadline auto
     offer_at "port"
     offer_expression "docked_port == 'Port Royal' and mission('A Passage for Three') == 'done' and since_mission('A Passage for Three') >= 1200 and visits('Port Royal') >= 7"
     speaker offer "Andrés Caldera"

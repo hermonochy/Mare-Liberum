@@ -3,7 +3,8 @@ mission "Letters for the Lighthouse"
     description "There's a sack of letters at Northwatch, all addressed to The Lighthouse. Take them to the nearest one that isn't already sick of them."
     source "Northwatch"
     destination "Last Light"
-    reward 290
+    reward auto
+    deadline auto
     to show
         expression time >= 1300 and jobs >= 2
     on offer

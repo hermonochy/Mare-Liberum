@@ -1,25 +1,30 @@
 import pygame
 import shlex
 
+from .dialogue_tokens import fill_in
 from .mission_events import ACTION_TYPES
-from .mission_system import BranchNode, ChoiceNode, CommandNode, GotoNode, LabelNode, OptionNode, TextNode
+from .mission_system import AskNode, BranchNode, ChoiceNode, CommandNode, GotoNode, LabelNode, OptionNode, TextNode
 
 ACTION_ALIASES = {"spawn_entity", "set_entity_property", "remove_entity"}
+LONGEST_ANSWER = 24
 
 
 class Conversation:
-    def __init__(self, game, mission, nodes, on_end=None, section_name="", continuation=None):
+    def __init__(self, game, mission, nodes, on_end=None, section_name="", continuation=None, context=None):
         self.game = game
         self.mission = mission
         self.nodes = []
         self.labels = {}
         self.index = 0
+        self.position = None
         self.current = None
+        self.answer = ""
         self.selected = 0
         self.on_end = on_end
         self.section_name = section_name
+        self.vessel = None
         self.continuation = dict(continuation) if isinstance(continuation, dict) else None
-        self.trigger_context = {}
+        self.trigger_context = dict(context or {})
         self.scroll_offset = 0
         self.read_history = []
         self.ended = False
@@ -41,8 +46,6 @@ class Conversation:
             if isinstance(node, LabelNode):
                 self.labels[node.name] = len(self.nodes)
                 self.append_nodes(node.children, option_bodies)
-            elif isinstance(node, TextNode):
-                self.nodes.append(TextNode(self.expand(node.text)))
             elif isinstance(node, ChoiceNode):
                 position = len(self.nodes)
                 return_label = f"@after_{position}"
@@ -51,13 +54,22 @@ class Conversation:
                 for index, option in enumerate(node.options):
                     label = f"@option_{position}_{index}"
                     option_bodies.append((label, option.actions, return_label))
-                    options.append(OptionNode(self.expand(option.text), [GotoNode(label)]))
+                    options.append(OptionNode(option.text, [GotoNode(label)]))
                 self.nodes.append(ChoiceNode(options))
             else:
                 self.nodes.append(node)
 
-    def expand(self, text):
-        return text.replace("<ship>", str(getattr(self.game, "player_ship_name", "") or "the ship"))
+    def fill_in(self, text):
+        with self.game.speaking_for(self.mission, self.trigger_context):
+            return fill_in(text, self.game, self.mission)
+
+    def as_spoken(self, node):
+        """A line, question or choice with its tokens filled in."""
+        if isinstance(node, ChoiceNode):
+            return ChoiceNode([OptionNode(self.fill_in(option.text), option.actions) for option in node.options])
+        if isinstance(node, AskNode):
+            return AskNode(node.key, self.fill_in(node.prompt))
+        return TextNode(self.fill_in(node.text))
 
     def finish(self):
         if self.ended:
@@ -76,7 +88,8 @@ class Conversation:
         callback = self.on_end
         continuation = self.continuation
         self.game.conversation = None
-        if continuation and hasattr(self.game, "resume_conversation_continuation"):
+        pygame.key.stop_text_input()
+        if continuation:
             self.game.resume_conversation_continuation(continuation)
         elif callback:
             callback()
@@ -128,20 +141,23 @@ class Conversation:
                 self.game.start_conversation(mission, node.command)
             return True
         if node.command == "abort_mission":
-            mission = self.game.abort_active_mission(start_abort_dialogue=False)
+            mission = self.game.find_event_mission(node.value) or self.mission or self.game.tracked_mission()
             self.finish()
-            if mission is not None and mission.sections.get("abort"):
-                self.game.start_conversation(mission, "abort")
+            self.game.abort_mission(mission)
+            return True
+        if node.command == "hail":
+            self.finish()
+            self.game.answer_hail(node.value)
             return True
         if node.command == "end":
             self.finish()
             return True
         if node.command == "log":
-            self.game.add_journal(node.value)
+            self.game.add_journal(self.fill_in(node.value))
             return False
         if node.command == "log_person":
             name, _, note = node.value.partition("\n")
-            self.game.record_person(name, note)
+            self.game.record_person(name, self.fill_in(note))
             return False
         if node.command in {"set_flag", "set"}:
             parts = shlex.split(node.value)
@@ -224,7 +240,7 @@ class Conversation:
         if node.command == "reveal_island":
             parts = shlex.split(node.value)
             if parts:
-                self.game.reveal_event_island(parts[0])
+                self.game.reveal_island(parts[0])
             return False
         if node.command == "reveal_wreck":
             parts = shlex.split(node.value)
@@ -310,6 +326,10 @@ class Conversation:
         return False
 
     def advance(self):
+        with self.game.speaking_for(self.mission, self.trigger_context):
+            self.go_on()
+
+    def go_on(self):
         if isinstance(self.current, TextNode):
             self.read_history.append(self.current.text)
             self.scroll_offset = 10 ** 9
@@ -317,22 +337,21 @@ class Conversation:
         while self.index < len(self.nodes):
             node = self.nodes[self.index]
             self.index += 1
-            if isinstance(node, TextNode):
-                self.current = node
+            if isinstance(node, (TextNode, ChoiceNode, AskNode)):
+                self.position = self.index - 1
+                self.current = self.as_spoken(node)
                 self.selected = 0
-                self.scroll_offset = 10 ** 9 if self.read_history else 0
-                return
-            if isinstance(node, ChoiceNode):
-                self.current = node
-                self.selected = 0
-                self.scroll_offset = 10 ** 9
+                self.scroll_offset = 0 if isinstance(node, TextNode) and not self.read_history else 10 ** 9
+                if isinstance(node, AskNode):
+                    self.answer = ""
+                    pygame.key.start_text_input()
                 return
             if isinstance(node, GotoNode):
                 self.jump(node.label)
                 return
             if isinstance(node, BranchNode):
                 try:
-                    if node.expression and self.game.evaluate_mission_script_expression(node.expression):
+                    if node.expression and self.game.evaluate_mission_script_expression(node.expression, self.mission):
                         self.jump(node.label)
                         return
                 except (ValueError, TypeError) as error:
@@ -345,6 +364,8 @@ class Conversation:
     def node_to_data(node):
         if isinstance(node, TextNode):
             return {"type": "text", "text": node.text}
+        if isinstance(node, AskNode):
+            return {"type": "ask", "key": node.key, "prompt": node.prompt}
         if isinstance(node, GotoNode):
             return {"type": "goto", "label": node.label}
         if isinstance(node, BranchNode):
@@ -366,6 +387,8 @@ class Conversation:
         kind = data.get("type")
         if kind == "text":
             return TextNode(str(data.get("text", "")))
+        if kind == "ask":
+            return AskNode(str(data.get("key", "")), str(data.get("prompt", "")))
         if kind == "goto":
             return GotoNode(str(data.get("label", "")))
         if kind == "branch":
@@ -384,14 +407,14 @@ class Conversation:
         raise ValueError(f"Unknown saved conversation node type: {kind}")
 
     def to_save_data(self):
-        current_index = next((index for index, node in enumerate(self.nodes) if node is self.current), None)
         return {
             "mission_id": self.mission.mission_id if self.mission is not None else None,
             "section_name": self.section_name,
             "nodes": [self.node_to_data(node) for node in self.nodes],
             "labels": {str(label): int(index) for label, index in self.labels.items()},
             "index": int(self.index),
-            "current_index": current_index,
+            "current_index": self.position if self.current is not None else None,
+            "answer": self.answer,
             "selected": int(self.selected),
             "scroll_offset": int(self.scroll_offset),
             "read_history": list(self.read_history),
@@ -405,6 +428,7 @@ class Conversation:
             raise ValueError("Invalid saved conversation")
         conversation = cls.__new__(cls)
         conversation.game = game
+        conversation.vessel = None
         conversation.mission = mission
         conversation.nodes = [cls.node_from_data(node) for node in data.get("nodes", [])]
         if any(
@@ -417,12 +441,12 @@ class Conversation:
             for label, index in data.get("labels", {}).items()
         }
         conversation.index = max(0, min(len(conversation.nodes), int(data.get("index", 0))))
-        current_index = data.get("current_index")
-        if current_index is None:
-            conversation.current = None
-        else:
-            current_index = int(current_index)
-            conversation.current = conversation.nodes[current_index] if 0 <= current_index < len(conversation.nodes) else None
+        trigger_context = data.get("trigger_context", {})
+        conversation.trigger_context = dict(trigger_context) if isinstance(trigger_context, dict) else {}
+        conversation.answer = str(data.get("answer", ""))
+        position = data.get("current_index")
+        conversation.position = int(position) if position is not None and 0 <= int(position) < len(conversation.nodes) else None
+        conversation.current = None if conversation.position is None else conversation.as_spoken(conversation.nodes[conversation.position])
         conversation.selected = max(0, int(data.get("selected", 0)))
         if isinstance(conversation.current, ChoiceNode) and conversation.current.options:
             conversation.selected = min(conversation.selected, len(conversation.current.options) - 1)
@@ -430,13 +454,24 @@ class Conversation:
         conversation.section_name = str(data.get("section_name", ""))
         continuation = data.get("continuation")
         conversation.continuation = dict(continuation) if isinstance(continuation, dict) else None
-        trigger_context = data.get("trigger_context", {})
-        conversation.trigger_context = dict(trigger_context) if isinstance(trigger_context, dict) else {}
         conversation.scroll_offset = max(0, int(data.get("scroll_offset", 0)))
         history = data.get("read_history", [])
         conversation.read_history = [str(value) for value in history] if isinstance(history, list) else []
         conversation.ended = False
         return conversation
+
+    def type_text(self, text):
+        if isinstance(self.current, AskNode):
+            self.answer = (self.answer + "".join(character for character in text if character.isprintable()))[:LONGEST_ANSWER]
+
+    def give_answer(self):
+        """Take what has been typed, or whatever it was before if the box was left empty."""
+        question = self.current
+        answer = self.game.take_answer(question.key, self.answer, self.mission)
+        self.read_history += [question.prompt, f"› {answer}"]
+        self.current = None
+        pygame.key.stop_text_input()
+        self.advance()
 
     def choose(self):
         if not isinstance(self.current, ChoiceNode) or not self.current.options:
@@ -447,11 +482,16 @@ class Conversation:
         self.jump(option.actions[0].label)
 
     def scroll_by(self, amount):
-        if isinstance(self.current, (TextNode, ChoiceNode)):
+        if self.current is not None:
             self.scroll_offset = max(0, int(self.scroll_offset) + int(amount))
 
     def handle_key(self, key):
-        if isinstance(self.current, TextNode):
+        if isinstance(self.current, AskNode):
+            if key == pygame.K_BACKSPACE:
+                self.answer = self.answer[:-1]
+            elif key in (pygame.K_RETURN, pygame.K_KP_ENTER):
+                self.give_answer()
+        elif isinstance(self.current, TextNode):
             if key in (pygame.K_UP, pygame.K_w):
                 self.scroll_by(-1)
             elif key in (pygame.K_DOWN, pygame.K_s):

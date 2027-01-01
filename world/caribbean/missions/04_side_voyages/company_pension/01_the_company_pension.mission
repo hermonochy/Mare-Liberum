@@ -3,7 +3,8 @@ mission "The Company Pension"
     description "Forty-one old convoy sailors have stopped getting their pensions. Take the Company's receipts from La Compagnie to Port Royal and find out where the money went."
     source "La Compagnie"
     destination "Port Royal"
-    reward 340
+    reward auto
+    deadline auto
     to show
         expression time >= 1600 and jobs >= 3
     on offer

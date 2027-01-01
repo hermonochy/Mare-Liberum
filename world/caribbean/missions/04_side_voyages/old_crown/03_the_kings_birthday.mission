@@ -4,6 +4,8 @@ mission "The King's Birthday"
     source "Crownward Cay"
     destination "Belle Rive"
     reward 400
+    passengers 1
+    deadline auto
     to offer
         has "By Order of the King: done"
         expression since_mission("By Order of the King") >= 400

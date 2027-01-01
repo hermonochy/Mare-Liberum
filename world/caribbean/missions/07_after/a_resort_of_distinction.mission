@@ -3,7 +3,8 @@ mission "A Resort of Distinction"
     description "Take eleven tired merchants to Port Folly."
     source "St Anne's Exchange"
     destination "Port Folly"
-    reward 480
+    reward auto
+    deadline auto
     passengers 11
     to show
         expression mission("Forty Rooms") == "done" and since_mission("Forty Rooms") >= 200

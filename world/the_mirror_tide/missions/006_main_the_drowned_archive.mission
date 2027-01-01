@@ -4,7 +4,8 @@ mission "The Drowned Archive"
     description "Find an interpreter in the old archive at Sunken Choir."
     source "Greywater"
     destination "Sunken Choir"
-    reward 730
+    reward auto
+    deadline auto
     speaker offer "Mira"
     offer_expression "flag('mirror_revised_05') and not flag('mirror_revised_06')"
     on offer

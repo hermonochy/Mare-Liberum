@@ -4,6 +4,9 @@ import time
 from ..common import *
 
 
+LONGEST_LINING_UP = 40.0
+
+
 class AutopilotMixin:
     def world_map_port_at_screen(self, position):
         points = self.world_map_port_marker_positions()
@@ -76,7 +79,7 @@ class AutopilotMixin:
             return False
         if getattr(target, "hull", 0) <= 0 or not self.ship_is_disabled(target):
             return False
-        if not self.vessel_is_friendly_to_player(target):
+        if not self.vessel_is_non_hostile_to_player(target):
             self.toast_message("We cannot repair an enemy vessel. Boarding will require a separate action.", 4.0)
             return False
         self.cancel_port_autopilot(show_message=False)
@@ -158,6 +161,7 @@ class AutopilotMixin:
         self.autopilot_previous_oars = bool(self.oars_deployed)
         self.autopilot_course_heading = self.ship_heading
         self.autopilot_harbour_stage = "approach"
+        self.autopilot_lining_up_seconds = 0.0
         self._autopilot_navigation_hold_notified = False
         self.autopilot_collision_brake_timer = 0.0
         self.invalidate_navigation_route(self)
@@ -187,8 +191,8 @@ class AutopilotMixin:
         layout = getattr(self, "harbour_layouts", {}).get(port.name)
         if not layout:
             return float(port.x), float(port.y)
-        axis_x, axis_y = layout["axis"]
-        approach_distance = float(layout.get("end_distance", 360.0)) + 700.0
+        axis_x, axis_y = layout.axis
+        approach_distance = layout.end_distance + 700.0
         return (float(port.shore_x) + axis_x * approach_distance,
                 float(port.shore_y) + axis_y * approach_distance)
 
@@ -196,8 +200,8 @@ class AutopilotMixin:
         layout = getattr(self, "harbour_layouts", {}).get(port.name)
         if not layout:
             return float(port.x), float(port.y)
-        axis_x, axis_y = layout["axis"]
-        alignment_distance = float(layout.get("end_distance", 360.0)) + 120.0
+        axis_x, axis_y = layout.axis
+        alignment_distance = layout.end_distance + 120.0
         return (float(port.shore_x) + axis_x * alignment_distance,
                 float(port.shore_y) + axis_y * alignment_distance)
 
@@ -212,6 +216,7 @@ class AutopilotMixin:
             clearance = radius + 12.0
         else:
             clearance = radius + 16.0 + min(58.0, speed * 0.28)
+            target_x, target_y = self.next_mark(self, target_x, target_y, (self.ship_x, self.ship_y))
         return self.navigation_heading_for_vessel(
             self, target_x, target_y, dt, clearance=clearance,
             horizon=3600.0, repath_interval=0.68,
@@ -221,19 +226,15 @@ class AutopilotMixin:
         layout = getattr(self, "harbour_layouts", {}).get(port.name)
         if not layout:
             return True
-        axis_x, axis_y = layout["axis"]
-        perpendicular_x, perpendicular_y = layout["perpendicular"]
+        axis_x, axis_y = layout.axis
+        perpendicular_x, perpendicular_y = layout.perpendicular
         relative_x = self.ship_x - float(port.shore_x)
         relative_y = self.ship_y - float(port.shore_y)
         along = relative_x * axis_x + relative_y * axis_y
         across = abs(relative_x * perpendicular_x + relative_y * perpendicular_y)
         radius = SHIP_COLLISION_RADII.get(self.current_ship, PLAYER_RADIUS)
-        half_width = float(layout.get("half_width", 140.0))
-        return (
-            float(layout.get("shore_to_berth", 245.0)) - 115.0 <= along
-            <= float(layout.get("end_distance", 360.0)) - 18.0
-            and across <= max(24.0, half_width - radius - 10.0)
-        )
+        anchor_distance = math.hypot(port.x - port.shore_x, port.y - port.shore_y)
+        return anchor_distance - 115.0 <= along <= layout.end_distance + 60.0 and across <= max(24.0, layout.half_width - radius - 10.0)
 
     def autopilot_current_track_clear(self):
         speed = math.hypot(self.ship_vx, self.ship_vy)
@@ -265,7 +266,7 @@ class AutopilotMixin:
             self.boarding_last_target_position = target
         elif repair_target is not None:
             if (repair_target.hull <= 0 or not self.ship_is_disabled(repair_target)
-                    or not self.vessel_is_friendly_to_player(repair_target)):
+                    or not self.vessel_is_non_hostile_to_player(repair_target)):
                 self.autopilot_repair_target = None
                 self.cancel_port_autopilot(show_message=False)
                 return None
@@ -298,10 +299,7 @@ class AutopilotMixin:
                 return {"docked": True}
         elif distance <= 92.0 and speed <= 25.0:
             if repair_target is not None:
-                restored = max(1, int(math.ceil(repair_target.max_hull * 0.20)))
-                repair_target.hull = min(repair_target.max_hull, restored)
-                repair_target.disabled = False
-                repair_target.disabled_heading = None
+                self.patch_up(repair_target)
                 self.autopilot_repair_target = None
                 self.cancel_port_autopilot(show_message=False, restore_oars=False)
                 self.toast_message(f"{repair_target.name} is afloat and manoeuvrable again. The hull still needs proper repairs in port.", 5.0)
@@ -311,8 +309,9 @@ class AutopilotMixin:
             return {"docked": True}
 
         radius = SHIP_COLLISION_RADII.get(self.current_ship, PLAYER_RADIUS)
+        mark_x, mark_y = self.next_mark(self, target_x, target_y, (self.ship_x, self.ship_y))
         self.autopilot_course_heading = self.navigation_heading_for_vessel(
-            self, target_x, target_y, dt, clearance=radius + 18.0,
+            self, mark_x, mark_y, dt, clearance=radius + 18.0,
             horizon=4200.0, repath_interval=0.72,
         )
         course_error = angle_difference(self.autopilot_course_heading, self.ship_heading)
@@ -384,13 +383,13 @@ class AutopilotMixin:
             self.invalidate_navigation_route(self)
             self.toast_message(f"The first mate is slowing and lining up with the entrance at {port.name}.", 4.0)
 
-        layout = getattr(self, "harbour_layouts", {}).get(port.name)
-        if stage == "align" and layout:
-            axis_x, axis_y = layout["axis"]
+        layout = self.harbour_layouts[port.name]
+        if stage == "align":
+            axis_x, axis_y = layout.axis
             inbound_heading = math.degrees(math.atan2(-axis_y, -axis_x)) % 360.0
             lateral = abs(
-                (self.ship_x - port.shore_x) * layout["perpendicular"][0]
-                + (self.ship_y - port.shore_y) * layout["perpendicular"][1]
+                (self.ship_x - port.shore_x) * layout.perpendicular[0]
+                + (self.ship_y - port.shore_y) * layout.perpendicular[1]
             )
             course_error = abs(angle_difference(inbound_heading, self.ship_heading))
             if alignment_distance <= 285.0 and lateral <= 112.0 and course_error <= 58.0:
@@ -399,7 +398,13 @@ class AutopilotMixin:
                 self.invalidate_navigation_route(self)
                 self.toast_message(f"The approach is clear. The first mate is bringing her through the harbour entrance at {port.name}.", 4.0)
 
-        if distance <= 240.0 and speed <= 112.0 and self.autopilot_in_harbour_approach_corridor(port):
+        self.autopilot_lining_up_seconds = self.autopilot_lining_up_seconds + dt if stage == "align" else 0.0
+        if self.autopilot_lining_up_seconds > LONGEST_LINING_UP:
+            stage = self.autopilot_harbour_stage = "enter"
+            self.invalidate_navigation_route(self)
+
+        in_reach = distance <= layout.reach or (distance <= 240.0 and self.autopilot_in_harbour_approach_corridor(port))
+        if in_reach and speed <= 112.0:
             if self.nearest_available_harbour_slot(port, self.ship_x, self.ship_y) is not None:
                 if self.dock(port):
                     self.cancel_port_autopilot(show_message=False, restore_oars=False)

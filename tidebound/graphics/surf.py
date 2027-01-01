@@ -61,12 +61,12 @@ class Surf:
         shade = between(island.bright_shallow, FOAM, strength)
         left, top, right, bottom = window
         shore, normals = island.coast.shore, island.coast.normals
-        count = len(shore)
+        count, sheltered = len(shore), island.sheltered
         runs, run = [], []
         for index in range(count + 1):
             slot = index % count
             x, y = shore[slot]
-            if left < x < right and top < y < bottom:
+            if left < x < right and top < y < bottom and slot not in sheltered:
                 ragged = math.sin(slot * 0.9 + wave * 2.1 + seconds * 0.5)
                 if ragged > -0.55:
                     distance = reach + ragged * 3.4 + math.sin(slot * 0.41 + wave * 1.7) * 6.0

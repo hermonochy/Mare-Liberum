@@ -3,7 +3,8 @@ mission "The Shipboard School"
     description "A young sailor has been put off his ship because of a contract that he couldn't read. Take a copy to be looked at in Port Royal."
     source "Tortuga"
     destination "Port Royal"
-    reward 310
+    reward auto
+    deadline auto
     to show
         expression time >= 600 and jobs >= 2
     on offer

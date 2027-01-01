@@ -3,7 +3,8 @@ mission "Instructions for the Care of Prisoners"
     description "Take the instructions, a cow and some small shoes to The Broken Mast."
     source "Saint Brigid"
     destination "The Broken Mast"
-    reward 440
+    reward auto
+    deadline auto
     to offer
         has "Eleven Prisoners: done"
     on offer

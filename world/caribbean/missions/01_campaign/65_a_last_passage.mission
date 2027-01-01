@@ -5,6 +5,8 @@ mission "A Last Passage"
     destination "Tortuga"
     lead "There is an old man in a green coat on the quay at Port Royal, sitting on a sea chest. He says that there is no hurry."
     reward 120
+    passengers 1
+    deadline auto
     illustration "harbour_dawn"
     to offer
         has "The Storm, Played by Paloma: done"
@@ -42,7 +44,7 @@ mission "A Last Passage"
                         goto aboard
             label aboard
                 `It is the first time that you've called him that out loud. He seems to be trying it on, to see if it still fits across the shoulders.`
-                `"Thank you, Captain," he says.`
+                `"Thank you, <player_name>," he says.`
                 accept
     on accept
         log "Carrying Captain Silas Vane and his sea chest to Mara Bell in Tortuga. A hundred and twenty gold. It's a short run."

@@ -3,7 +3,8 @@ mission "A Neutral Sea Lane"
     description "Take a treaty to Port Azure that will make the green lantern law."
     source "Free Sailors' Haven"
     destination "Port Azure"
-    reward 580
+    reward auto
+    deadline auto
     to offer
         has "The Rescue Mark: done"
     on offer

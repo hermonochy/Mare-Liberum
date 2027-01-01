@@ -3,7 +3,8 @@ mission "A Bargain at the Blue Line"
     description "Quint wants to talk. He is at Santa Isabela, and he has asked for you by name."
     source "Last Light"
     destination "Santa Isabela"
-    reward 700
+    reward auto
+    deadline auto
     to offer
         has "The Fleet at the Blue Line: done"
     on offer

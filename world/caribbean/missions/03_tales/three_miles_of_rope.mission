@@ -3,7 +3,8 @@ mission "Three Miles of Rope"
     description "The fishermen of San Telmo need three miles of rope. The naval stores at Havana have exactly that, and say that it doesn't exist."
     source "Port de Lune"
     destination "San Telmo"
-    reward 340
+    reward auto
+    deadline auto
     waypoint "Havana" "Collect the rope that the navy says it never had"
     objective route
     to show

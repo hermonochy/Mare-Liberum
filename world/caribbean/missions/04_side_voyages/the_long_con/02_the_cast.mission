@@ -3,7 +3,8 @@ mission "The Cast"
     description "Madame Zéphirine needs a forger, a duke and a very large box. Fetch them from Tortuga."
     source "Port de Lune"
     destination "Tortuga"
-    reward 500
+    reward auto
+    deadline auto
     to offer
         has "Madame Zéphirine: done"
     on offer

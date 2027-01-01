@@ -4,7 +4,9 @@ mission "The Relief of Fort Resolute"
     source "Gannet's Reach"
     destination "Fort Resolute"
     lead "Dorcas Yeo is waiting on the jetty at Gannet's Reach with one bag, a ham, and her good hat."
-    reward 420
+    reward auto
+    passengers 1
+    deadline auto
     to offer
         has "Signal Observed: done"
     on offer

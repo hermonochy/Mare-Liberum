@@ -3,7 +3,9 @@ mission "Pomfret and Daughter"
     description "The pirates of Rookery Cove are going into trade. Take their first cargo to Belle Rive."
     source "Rookery Cove"
     destination "Belle Rive"
-    reward 480
+    reward auto
+    cargo_tons 12
+    deadline auto
     to offer
         has "An Unsatisfactory Reply: done"
         expression since_mission("An Unsatisfactory Reply") >= 700

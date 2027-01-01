@@ -4,7 +4,8 @@ mission "The Missing Colours"
     description "Carry a sealed inquiry from King's Sounding to Crown's Fall after a set of naval signal flags disappears from the station."
     source "King's Sounding"
     destination "Crown's Fall"
-    reward 420
+    reward auto
+    deadline auto
     offer_at "port"
     offer_expression "visited('King\'s Sounding')"
     cooldown 180

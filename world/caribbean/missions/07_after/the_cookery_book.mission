@@ -3,7 +3,8 @@ mission "The Cookery Book"
     description "Eleanor Whitmore wants a schoolmaster for Saint Edmund's Rest. She only wants to ask one person."
     source "Saint Edmund's Rest"
     destination "Cormorant Quay"
-    reward 280
+    reward auto
+    deadline auto
     to show
         expression mission("The Bells of Saint Edmund") == "done" and since_mission("The Bells of Saint Edmund") >= 500
     on offer

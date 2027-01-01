@@ -3,7 +3,8 @@ mission "First Night"
     description "Take the singers to Golden Promise for the opening night."
     source "Port de Lune"
     destination "Golden Promise"
-    reward 420
+    reward auto
+    deadline auto
     passengers 7
     to show
         expression mission("The Opera House at Golden Promise") == "done"

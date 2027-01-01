@@ -3,7 +3,8 @@ mission "All the Voices"
     description "Take Dan Rudd home to Saint Edmund's Rest."
     source "Cormorant Quay"
     destination "Saint Edmund's Rest"
-    reward 300
+    reward auto
+    deadline auto
     passengers 1
     to show
         expression mission("The Cookery Book") == "done"

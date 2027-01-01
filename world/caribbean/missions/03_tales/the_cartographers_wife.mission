@@ -3,7 +3,9 @@ mission "The Cartographer's Wife"
     description "Take a map to Crown's Fall for a woman whose husband drew it. She has asked him for directions, for once."
     source "Port de Lune"
     destination "Crown's Fall"
-    reward 300
+    reward auto
+    passengers 1
+    deadline auto
     to show
         expression time >= 1200 and jobs >= 2
     on offer

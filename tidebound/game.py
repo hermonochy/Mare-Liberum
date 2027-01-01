@@ -3,34 +3,46 @@ import threading
 
 from .common import *
 from .audio import AudioEngine
-from .harbour_geometry import harbour_layout, position_port_anchor
-from .settlements import build_port_settlements
+from .harbour_geometry import position_port_anchor
 from .graphics import Interface, TextureLibrary
-from .island_features import build_island_features
 from .mixins import (
     AtlasMixin,
     AutopilotMixin,
     BoardingMixin,
     BoatsMixin,
     CameraMixin,
+    CaptainMixin,
     ChartsMixin,
     ConductMixin,
     ControlsMixin,
+    DayJobOffersMixin,
     DayJobsMixin,
     DialogueRenderingMixin,
     DiplomacyMixin,
+    HailingMixin,
+    HarboursMixin,
     HudMixin,
+    IslandsMixin,
     LedgersMixin,
     LogbookMixin,
     MenusMixin,
     MissionEventsMixin,
     MissionMixin,
+    MissionSavingMixin,
+    MissionScenesMixin,
+    MissionShipsMixin,
     NavigationMixin,
+    ObjectivesMixin,
+    OrdersMixin,
     PortMenuMixin,
     PortMenuRenderingMixin,
+    PromptsMixin,
     ReefsMixin,
     RenderingMixin,
     SaveLoadMixin,
+    ScriptActionsMixin,
+    ScriptExpressionsMixin,
+    SeaRoutesMixin,
     ShipwreckMixin,
     ShipyardFleetMixin,
     SoundMixin,
@@ -51,24 +63,38 @@ class Game(
     BoardingMixin,
     BoatsMixin,
     CameraMixin,
+    CaptainMixin,
     ChartsMixin,
     ConductMixin,
     ControlsMixin,
+    DayJobOffersMixin,
     DayJobsMixin,
     DialogueRenderingMixin,
     DiplomacyMixin,
+    HailingMixin,
+    HarboursMixin,
     HudMixin,
+    IslandsMixin,
     LedgersMixin,
     LogbookMixin,
     MenusMixin,
     MissionEventsMixin,
     MissionMixin,
+    MissionSavingMixin,
+    MissionScenesMixin,
+    MissionShipsMixin,
     NavigationMixin,
+    ObjectivesMixin,
+    OrdersMixin,
     PortMenuMixin,
     PortMenuRenderingMixin,
+    PromptsMixin,
     ReefsMixin,
     RenderingMixin,
     SaveLoadMixin,
+    ScriptActionsMixin,
+    ScriptExpressionsMixin,
+    SeaRoutesMixin,
     ShipwreckMixin,
     ShipyardFleetMixin,
     SoundMixin,
@@ -252,8 +278,8 @@ class Game(
             self.illustrations = {}
             self.dialogue_speaker = "Harbourmaster"
             self.docked_port = STARTING_PORT_NAME
-            self.player_berth_slot = PORT_BERTH_CENTER_SLOT
-            self.last_docked_port_slot = PORT_BERTH_CENTER_SLOT
+            self.player_berth_slot = 0
+            self.last_docked_port_slot = 0
             self.near_port = None
             self.ship_x, self.ship_y = STARTING_SHIP_POSITION
             self.ship_heading = STARTING_SHIP_HEADING
@@ -275,6 +301,8 @@ class Game(
             self.ship_quality = roll_ship_quality(self.rng)
             self.player_ship_name = STARTING_SHIP_NAME
             self.used_ship_names = {STARTING_SHIP_NAME}
+            self.initialise_captain()
+            self.initialise_prompts()
             self.player_livery = STARTING_SHIP_LIVERY
             self.ship_customisation = default_ship_customisation()
             self.upgrades = dict(STARTING_SHIP_UPGRADES)
@@ -300,8 +328,8 @@ class Game(
             self.fleet_serial = 1
             self.fleet_order = STARTING_FLEET_ORDER
             self.fleet_focus_target = None
-            self.ship_rename_mode = False
-            self.ship_name_input = ""
+            self.pursued_by = []
+            self.clear_water = 0.0
             self.gold = STARTING_GOLD
             self.combat_kills = 0
             self.combat_rating = 0.0
@@ -319,6 +347,7 @@ class Game(
             self.logbook_scroll = 0
             self._startup_status = f"Charting {ACTIVE_WORLD_NAME} coastlines..."
             self.land = [list(map(tuple, polygon)) for polygon in BASE_LAND_POLYGONS]
+            self.land_origins = [("island", ISLAND_NAMES.get(str(index), "")) for index in range(len(self.land))]
             self.ports = [Port(*data) for data in STARTING_PORT_DATA]
             self.add_regional_islands_and_ports()
             self.treasure_sites = [TreasureSite(*data) for data in STARTING_TREASURE_DATA]
@@ -327,16 +356,15 @@ class Game(
             self.add_reefs()
             self.expand_world_layout(WORLD_SCALE)
             self._startup_status = "Preparing islands, shoals and anchorages..."
-            self.island_features = build_island_features(self.land)
             for port in self.ports:
                 position_port_anchor(port)
                 if any(point_in_polygon((port.x, port.y), polygon) for polygon in self.land):
                     raise ValueError(f"Port {port.name} was placed on land.")
             self._startup_status = "Laying out harbours and settlements..."
-            self.harbour_layouts = {port.name: harbour_layout(port, PORT_BERTH_COUNT, PORT_BERTH_SPACING, self.land) for port in self.ports}
-            self.harbour_wall_polygons = [polygon for layout in self.harbour_layouts.values() for polygon in layout["collision_polygons"]]
+            self.register_islands(self.land_origins)
+            self.lay_out_harbours()
+            self.lie_in_starting_berth()
             self.position_treasure_bottles()
-            self.port_settlements = build_port_settlements(self.ports, self.land)
             self.shipwrecks = self.create_shipwreck_sites()
             for site in self.treasure_sites:
                 site.trees = self.make_tree_positions_for_polygon(site.polygon, 7)
@@ -360,21 +388,7 @@ class Game(
                     mission.battlefield_x *= WORLD_SCALE
                 if mission.battlefield_y is not None:
                     mission.battlefield_y *= WORLD_SCALE
-            self.mission_states = {mission.mission_id: "available" for mission in self.missions}
-            self.active_mission_id = None
-            self.mission_origin_port = ""
-            self.mission_fleet_action_serial = 0
-            self.mission_kills = 0
-            self.mission_waypoint_index = 0
-            self.mission_returning = False
-            self.mission_completion_started = False
-            self.mission_fleet_spawned = False
-            self.mission_result_title = ""
-            self.mission_result_reward = 0
-            self.mission_script_reward_mission_id = None
-            self.mission_script_reward_total = 0
-            self.mission_result_timer = 0.0
-            self.mission_result_open = False
+            self.initialise_missions()
             self.initialise_mission_events()
             self.initialise_day_jobs()
             self._startup_status = "Mustering ships and crews..."
@@ -448,13 +462,15 @@ class Game(
         self.ship_y *= factor
         self.camera_x *= factor
         self.camera_y *= factor
-        starting_port_name = str(STARTING_PORT_NAME or DEFAULT_STARTING_PORT)
-        starting_port = next((port for port in self.ports if port.name == starting_port_name), None)
-        if starting_port is not None:
-            self.ship_x, self.ship_y = self.harbour_berth_position(starting_port, self.player_berth_slot)
-            self.ship_heading = float(starting_port.exit_heading) % 360.0
-            self.autopilot_course_heading = self.ship_heading
-            self.camera_x, self.camera_y = self.ship_x, self.ship_y
+
+    def lie_in_starting_berth(self):
+        port = next((port for port in self.ports if port.name == (STARTING_PORT_NAME or DEFAULT_STARTING_PORT)), None)
+        if port is None:
+            return
+        self.player_berth_slot = self.last_docked_port_slot = self.central_berth(port)
+        self.ship_x, self.ship_y, self.ship_heading = self.berth_pose(port, self.player_berth_slot)
+        self.autopilot_course_heading = self.ship_heading
+        self.camera_x, self.camera_y = self.ship_x, self.ship_y
 
     def make_regional_island_polygon(self, cx, cy, index, size_profile=None, size_scale=1.0):
         settings = WORLD_GENERATION["regional_island"]
@@ -540,6 +556,7 @@ class Game(
             rx, ry = group["radius"]
             polygon = group.get("outline") or self.make_megaisland_polygon(cx, cy, rx, ry, index)
             self.land.append(polygon)
+            self.land_origins.append(("mainland", group.get("name", "")))
             for port_name, bearing in group["ports"]:
                 if port_name in regional_rows:
                     _, _, _, region, description = regional_rows[port_name]
@@ -567,6 +584,7 @@ class Game(
                 cx, cy, index, size_profile=size_profile, size_scale=layout.get("size_scale", 1.0)
             )
             self.land.append(polygon)
+            self.land_origins.append(("island", layout.get("island", "")))
             bearing = float(layout.get("bearing", (index * 137.508) % 360.0))
             shore_x, shore_y, dx, dy = self.port_coast_point(polygon, cx, cy, bearing)
             harbour_length = float(WORLD_GENERATION["regional_port_harbour_length"])
@@ -655,6 +673,7 @@ class Game(
                 continue
             polygon, cx, cy, shore_x, shore_y, dx, dy = accepted
             self.land.append(polygon)
+            self.land_origins.append(("island", layout.get("island", "")))
             harbour_length = float(WORLD_GENERATION["faction_ports"]["harbour_length"])
             berth_x = shore_x + dx * harbour_length
             berth_y = shore_y + dy * harbour_length
@@ -662,7 +681,6 @@ class Game(
 
     def add_scattered_cays(self):
         cay_rng = random.Random(86420)
-        placed = 0
         for anchor_index, (anchor_x, anchor_y) in enumerate(SCATTERED_CAY_ANCHORS):
             accepted = None
             authored_outline = SCATTERED_CAY_OUTLINES.get(str(anchor_index))
@@ -671,8 +689,7 @@ class Game(
                 if any(point_in_polygon((anchor_x, anchor_y), existing) for existing in self.land):
                     accepted = None
                 if accepted is not None:
-                    self.land.append(accepted)
-                    placed += 1
+                    self.add_cay(accepted, anchor_index)
                     continue
             for attempt in range(80):
                 cx = anchor_x + cay_rng.uniform(-340.0, 340.0)
@@ -695,9 +712,11 @@ class Game(
                 accepted = polygon
                 break
             if accepted is not None:
-                self.land.append(accepted)
-                placed += 1
-        self.scattered_cay_count = placed
+                self.add_cay(accepted, anchor_index)
+
+    def add_cay(self, polygon, index):
+        self.land.append(polygon)
+        self.land_origins.append(("cay", SCATTERED_CAY_NAMES.get(str(index), "")))
 
     def make_tree_positions_for_polygon(self, polygon, count):
         positions = []
@@ -772,15 +791,18 @@ class Game(
             and not getattr(self, "save_dialog_open", False)
             and self.docked_port
             and not self.conversation
+            and not self.prompt
             and not getattr(self, "mission_result_open", False)
             and not getattr(self, "day_job_result_open", False)
         ):
             self._docked_mission_check_elapsed = getattr(self, "_docked_mission_check_elapsed", 0.0) + frame_dt
             if self._docked_mission_check_elapsed >= 0.20:
                 self._docked_mission_check_elapsed = 0.0
-                self.update_ambient_missions(0.0)
-                if not self.conversation and hasattr(self, "update_mission_script_conditions"):
+                self.play_next_scene()
+                if not self.conversation:
+                    self.process_pending_mission_triggers()
                     self.update_mission_script_conditions(0.0)
+                self.update_ambient_missions(0.0)
         elif not self.menu_mode and not getattr(self, "save_dialog_open", False) and not self.docked_port and not self.conversation:
             self._docked_mission_check_elapsed = 0.0
             remaining_real = frame_dt
@@ -823,6 +845,7 @@ class Game(
                 self.handle_event(event)
             self.advance_simulation(dt)
             self.draw_if_needed(bool(events), dt)
+        self.close_scene()
         if self.audio is not None:
             self.audio.close()
         pygame.quit()

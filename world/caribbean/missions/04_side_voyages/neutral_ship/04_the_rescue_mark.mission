@@ -3,7 +3,8 @@ mission "The Rescue Mark"
     description "Captain Marr has been released. Take her back to Free Sailors' Haven, past a privateer who hasn't heard, and doesn't want to."
     source "Port Royal"
     destination "Free Sailors' Haven"
-    reward 660
+    reward auto
+    deadline auto
     objective kills 1
     enemy "The Pursuer" "Brig" aggressive hunting stubborn
     battlefield "the waters off Port Royal" 4219 2257

@@ -3,7 +3,9 @@ mission "A Pilgrim's Oath"
     description "An old sailor has sworn never to set foot on a ship again. Get him from Saint Brigid to Mermaid's Rest."
     source "Saint Brigid"
     destination "Mermaid's Rest"
-    reward 280
+    reward auto
+    passengers 1
+    deadline auto
     passengers 1
     to show
         expression time >= 900 and jobs >= 1

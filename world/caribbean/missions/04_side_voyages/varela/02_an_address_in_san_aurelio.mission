@@ -6,6 +6,7 @@ mission "An Address in San Aurelio"
     destination "San Aurelio"
     passengers 3
     reward 0
+    deadline auto
     offer_at "port"
     offer_expression "docked_port == 'Port Royal' and mission('A Family at the Crooked Anchor') == 'done' and since_mission('A Family at the Crooked Anchor') >= 1200 and visits('Port Royal') >= 2"
     speaker offer "Lucía Varela"

@@ -3,7 +3,8 @@ mission "The Whaler's Log"
     description "Take an old whaling captain's log to his daughter at Cormorant Quay. She has never forgiven him."
     source "Mermaid's Rest"
     destination "Cormorant Quay"
-    reward 280
+    reward auto
+    deadline auto
     to show
         expression time >= 900 and jobs >= 1
     on offer

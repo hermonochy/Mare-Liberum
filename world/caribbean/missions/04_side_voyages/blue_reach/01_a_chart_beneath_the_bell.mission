@@ -3,7 +3,8 @@ mission "A Chart Beneath the Bell"
     description "Marda Quill has dredged up a small bronze bell that rings by itself. Take it to Keeper Orlan at Bellweather Cay."
     source "Wreckers' Moon"
     destination "Bellweather Cay"
-    reward 520
+    reward auto
+    deadline auto
     illustration "chart_table"
     to show
         expression time >= 3000 and jobs >= 5 and mission("The Last Chartmaker's Errand") == "done"

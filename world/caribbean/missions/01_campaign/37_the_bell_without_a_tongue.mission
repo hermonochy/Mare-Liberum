@@ -4,7 +4,8 @@ mission "The Bell Without a Tongue"
     source "Hollow Harbour"
     destination "Freehaven"
     waypoint "Bellweather Cay" "Ask Keeper Orlan where a bell's tongue might have gone."
-    reward 380
+    reward auto
+    deadline auto
     to offer
         has "Not There at Sunset: done"
     on offer

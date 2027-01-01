@@ -29,7 +29,7 @@ REQUIRED_OBJECTS = {
     "TRADE_GOODS_RULES", "TRAFFIC_ROLE_SELECTION", "SETTLEMENT_GENERATION", "REEF_GENERATION",
     "WORLD_LAYOUT_TRANSFORM", "SINGLE_PORT_LAYOUT",
 }
-OPTIONAL_WORLD_OBJECTS = ("ISLAND_NAMES", "SCATTERED_CAY_NAMES", "SCATTERED_CAY_OUTLINES", "REEF_OUTLINES", "PORT_SETTLEMENT_PROFILES", "BOARDING_CONFIG", "PORT_CURIOSITIES", "PORT_VISTAS", "SHIP_ATTRIBUTES", "LANDFALLS")
+OPTIONAL_WORLD_OBJECTS = ("ISLAND_NAMES", "ISLAND_PROPERTIES", "SCATTERED_CAY_NAMES", "SCATTERED_CAY_OUTLINES", "REEF_OUTLINES", "PORT_SETTLEMENT_PROFILES", "BOARDING_CONFIG", "PORT_CURIOSITIES", "PORT_VISTAS", "SHIP_ATTRIBUTES", "LANDFALLS", "CONTRACT_RATES")
 for _optional_key in OPTIONAL_WORLD_OBJECTS:
     globals()[_optional_key] = {}
 WORLD_BINDINGS = tuple(sorted(REQUIRED_OBJECTS))
@@ -163,13 +163,17 @@ def _refresh_world_modules():
     ordered_modules = (
         "tidebound.ships",
         "tidebound.config",
+        "tidebound.port_catalogue",
+        "tidebound.port_services",
         "tidebound.harbour_geometry",
         "tidebound.settlements",
         "tidebound.island_features",
         "tidebound.voyage_calendar",
-        "tidebound.port_catalogue",
-        "tidebound.port_services",
+        "tidebound.contracts",
         "tidebound.ship_quality",
+        "tidebound.dialogue_tokens",
+        "tidebound.objectives",
+        "tidebound.script_actions",
         "tidebound.mission_system",
         "tidebound.dialogue",
         "tidebound.mission_events",

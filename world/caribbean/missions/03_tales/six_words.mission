@@ -3,7 +3,8 @@ mission "Six Words"
     description "A monk with six words left wants to go from Bellweather Cay to Nueva Esperanza. Find out what he's saving them for."
     source "Bellweather Cay"
     destination "Nueva Esperanza"
-    reward 300
+    reward auto
+    deadline auto
     passengers 1
     to show
         expression time >= 900 and jobs >= 1

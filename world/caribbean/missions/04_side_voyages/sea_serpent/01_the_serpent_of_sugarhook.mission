@@ -3,7 +3,8 @@ mission "The Serpent of Sugarhook"
     description "Professor Ignatia Clamp is looking for a sea serpent. Take her to interview a witness at San Telmo."
     source "Sugarhook"
     destination "San Telmo"
-    reward 360
+    reward auto
+    deadline auto
     passengers 1
     to show
         expression time >= 1000 and jobs >= 2

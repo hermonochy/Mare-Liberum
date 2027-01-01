@@ -4,7 +4,8 @@ mission "The Machines That Moved the Sea"
     description "Learn why the tidal gate failed and what is needed to repair it."
     source "Reedhaven"
     destination "Serein"
-    reward 895
+    reward auto
+    deadline auto
     speaker offer "Seris Anwen"
     offer_expression "flag('mirror_revised_08') and not flag('mirror_revised_09')"
     on offer

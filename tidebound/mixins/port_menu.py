@@ -335,6 +335,7 @@ class PortMenuMixin:
             f"Hired {hired:,} hands aboard {selected['name']}. Crew: {target:,}/{maximum:,}. "
             f"Weekly wages: {target:,} gold.", 4.0
         )
+        self.dispatch_mission_trigger("crew_hired", {"name": selected["name"], "count": hired, "amount": hired, "port": self.docked_port})
         return True
 
     def discharge_crew_from_selected_ship(self, amount):
@@ -541,10 +542,9 @@ class PortMenuMixin:
             return [{"key": good["id"], "label": good["name"], "detail": good["description"]} for good in TRADE_GOODS]
         if page == "jobs":
             items = []
-            kind_labels = {"cargo": "Cargo", "letter": "Letter", "passenger": "Passenger", "rescue": "Rescue", "bounty": "Bounty", "smuggling": "Smuggling", "survey": "Survey", "salvage": "Salvage"}
             for job in self.day_job_offers.get(self.docked_port, []):
                 destination = f"Target: {job.target_name}" if job.kind in {"bounty", "survey", "salvage"} else f"To {job.destination}"
-                items.append({"key": job.job_id, "label": f"{job.title}  ·  {kind_labels.get(job.kind, 'Work')}",
+                items.append({"key": job.job_id, "label": f"{job.title}  ·  {'Express' if job.express else job.kind.title()}",
                               "detail": f"{destination}  ·  {job.reward:,} gold  ·  {job.payload}"})
             return items
         if page == "shipyard":
@@ -695,9 +695,7 @@ class PortMenuMixin:
                 else:
                     escort = self.fleet[ship["index"]]
                     self.gold -= cost
-                    escort.hull = escort.max_hull
-                    escort.disabled = False
-                    escort.disabled_heading = None
+                    self.repair_in_yard(escort)
                     self.toast_message(f"{escort.name} fully repaired for {cost} gold.", 3.0)
                 return
             if action == "repair_all":
@@ -711,13 +709,8 @@ class PortMenuMixin:
                     self.toast_message(f"Fleet-wide repairs cost {format_gold(total_cost)} gold. You have {format_gold(self.gold)}.", 3.4)
                 else:
                     self.gold -= total_cost
-                    self.player_hull = self.player_max_hull
-                    self.player_disabled = False
-                    self.player_disabled_heading = None
-                    for escort in personal_fleet:
-                        escort.hull = escort.max_hull
-                        escort.disabled = False
-                        escort.disabled_heading = None
+                    for vessel in (self, *personal_fleet):
+                        self.repair_in_yard(vessel)
                     self.toast_message(f"The entire fleet has been repaired for {total_cost:,} gold.", 3.5)
                 return
         if page == "crew":
@@ -1029,6 +1022,7 @@ class PortMenuMixin:
         self.port_menu_fleet_scroll = 0
         self.add_journal(f"Promoted {promoted.name} to flagship at {self.docked_port}; {old_flagship_name} joined the personal fleet.")
         self.toast_message(f"{promoted.name} is now your flagship. {old_flagship_name} has joined your escorts.", 4.2)
+        self.dispatch_mission_trigger("flagship_changed", {"name": promoted.name, "ship_class": promoted.ship_type, "previous_name": old_flagship_name})
         return True
 
     def port_menu_set_selected_as_flagship(self):
@@ -1110,7 +1104,7 @@ class PortMenuMixin:
                 continue
             escort.parked_port = self.docked_port
             if parked_port is not None:
-                escort.x, escort.y = self.harbour_berth_position(parked_port, PORT_BERTH_CENTER_SLOT)
+                escort.x, escort.y = self.harbour_berth_position(parked_port, self.central_berth(parked_port))
             escort.vx = escort.vy = 0.0
             escort.cooldown = 0.0
             escort.anchor_x, escort.anchor_y = escort.x, escort.y
@@ -1174,6 +1168,7 @@ class PortMenuMixin:
             self.port_menu_ship_selection_anchor = 0
             self.toast_message(f"Sold {escort.name} for {value:,} gold.", 3.4)
             self.add_journal(f"Sold escort {escort.name} at {self.docked_port} for {value} gold.")
+            self.dispatch_mission_trigger("ship_sold", {"name": escort.name, "ship_class": escort.ship_type, "port": self.docked_port, "amount": value})
             return
         if self.in_boat():
             self.toast_message("You'd be standing in the harbour. Take command of a ship first.", 3.5)
@@ -1191,16 +1186,18 @@ class PortMenuMixin:
         promoted = self.fleet.pop(promote_index)
         old_name = self.player_ship_name
         port = self.ports_by_name[self.docked_port]
-        self.ship_x, self.ship_y = self.harbour_berth_position(port, self.player_berth_slot)
-        self.ship_heading = port.exit_heading
+        self.ship_x, self.ship_y, self.ship_heading = self.berth_pose(port, self.player_berth_slot)
         self.ship_vx = 0.0
         self.ship_vy = 0.0
-        base = int(SHIP_CLASSES[self.current_ship]["cost"])
+        old_class = self.current_ship
+        base = int(SHIP_CLASSES[old_class]["cost"])
         value = max(90, int(base * 0.56 * max(0.25, self.player_hull / max(1, self.player_max_hull))))
         self.take_command_of(promoted)
         self.gold += value
         self.toast_message(f"Sold {old_name}; {promoted.name} has taken the flagship's place. Received {value:,} gold.", 4.5)
         self.add_journal(f"Sold flagship {old_name} for {value} gold and promoted {promoted.name} to flagship.")
+        self.dispatch_mission_trigger("ship_sold", {"name": old_name, "ship_class": old_class, "port": self.docked_port, "amount": value, "flagship": True})
+        self.dispatch_mission_trigger("flagship_changed", {"name": promoted.name, "ship_class": promoted.ship_type, "previous_name": old_name})
 
     def handle_port_menu_key(self, key):
         if self.conversation:
@@ -1208,26 +1205,6 @@ class PortMenuMixin:
                 self.conversation.finish()
             else:
                 self.conversation.handle_key(key)
-            return
-        if self.ship_rename_mode:
-            if key == pygame.K_ESCAPE:
-                self.ship_rename_mode = False
-                pygame.key.stop_text_input()
-            elif key == pygame.K_BACKSPACE:
-                self.ship_name_input = self.ship_name_input[:-1]
-            elif key in (pygame.K_RETURN, pygame.K_KP_ENTER):
-                name = self.ship_name_input.strip()[:24]
-                if name:
-                    ship = self.port_menu_selected_ship()
-                    if ship["kind"] == "flagship":
-                        self.player_ship_name = name
-                    else:
-                        self.fleet[ship["index"]].name = name
-                    self.used_ship_names.add(name)
-                    self.add_journal(f"Renamed a vessel to {name} at {self.docked_port}.")
-                    self.toast_message(f"Vessel renamed to {name}.", 3.0)
-                self.ship_rename_mode = False
-                pygame.key.stop_text_input()
             return
         if key == pygame.K_ESCAPE:
             self.close_port_menu()
@@ -1333,10 +1310,8 @@ class PortMenuMixin:
                 return True
         sidebar_actions = self.port_menu_sidebar_action_rects(fleet)
         if sidebar_actions["rename"].collidepoint(position):
-            selected_ship = self.port_menu_selected_ship()
-            self.ship_name_input = selected_ship["name"]
-            self.ship_rename_mode = True
-            pygame.key.start_text_input()
+            chosen = self.port_menu_selected_ship()
+            self.ask_to_rename(self if chosen["kind"] == "flagship" else self.fleet[chosen["index"]])
             return True
         if sidebar_actions["refit"].collidepoint(position):
             self.port_menu_set_page("outfitter")

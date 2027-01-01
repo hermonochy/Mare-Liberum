@@ -3,7 +3,8 @@ mission "Davy Cole's Boat"
     description "Tom Penrose has built a boat at Widow's Harbour, and wants Davy Cole's mother to name her. She lives at Lantern Bay."
     source "Widow's Harbour"
     destination "Lantern Bay"
-    reward 280
+    reward auto
+    deadline auto
     to show
         expression mission("The Twenty-Third Stone") == "done" and since_mission("The Twenty-Third Stone") >= 500
     on offer

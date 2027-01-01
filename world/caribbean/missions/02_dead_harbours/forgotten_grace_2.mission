@@ -5,6 +5,7 @@ mission "The Worth of a Soul"
     destination "St Anne's Exchange"
     lead "Sister Grace at Blackwater Reach has thirteen people left to free, and has asked you for some help with arithmetic."
     reward 90
+    deadline auto
     to offer
         has "The Empty Infirmary: done"
     on offer

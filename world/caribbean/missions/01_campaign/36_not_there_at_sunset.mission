@@ -3,7 +3,8 @@ mission "Not There at Sunset"
     description "The crew would like to be a long way from Hollow Harbour by sunset. The weather has other ideas."
     source "Hollow Harbour"
     destination "Hollow Harbour"
-    reward 120
+    reward auto
+    deadline auto
     illustration "dead_harbour"
     to offer
         has "Supper for the Missing: done"

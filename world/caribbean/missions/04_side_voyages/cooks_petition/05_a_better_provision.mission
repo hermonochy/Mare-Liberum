@@ -3,7 +3,8 @@ mission "A Better Provision"
     description "Take the cooks' new scale of provisions to be posted at the victualling yard in Port de Lune."
     source "Tortuga"
     destination "Port de Lune"
-    reward 520
+    reward auto
+    deadline auto
     to offer
         has "The Galley Trial: done"
     on offer

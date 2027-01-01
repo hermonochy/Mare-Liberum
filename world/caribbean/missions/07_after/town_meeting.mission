@@ -3,7 +3,8 @@ mission "Town Meeting"
     description "Silas Vane has made three white posts. Take him, and them, to Blackwater Haven."
     source "Tortuga"
     destination "Blackwater Haven"
-    reward 420
+    reward auto
+    deadline auto
     passengers 1
     to show
         expression mission("White Posts at Blackwater") == "done" and since_mission("White Posts at Blackwater") >= 300

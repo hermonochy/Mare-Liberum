@@ -3,7 +3,8 @@ mission "The Old Convoy Muster"
     description "The Company has sent a collector to take back eleven years of pensions from the widows. Meet his ship before he reaches Saint Brigid."
     source "La Compagnie"
     destination "Saint Brigid"
-    reward 640
+    reward auto
+    deadline auto
     objective kills 1
     enemy "The Unpaid Share" "Brig" fighting fleeing laden
     battlefield "the waters off La Compagnie" 5579 8079

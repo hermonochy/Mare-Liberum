@@ -3,7 +3,8 @@ mission "The Ropewalk Agreement"
     description "The ropewalk at Port de Lune has lost its contract because a rope broke. Take a piece of it to be tested at Port Royal."
     source "Port de Lune"
     destination "Port Royal"
-    reward 330
+    reward auto
+    deadline auto
     to show
         expression time >= 1200 and jobs >= 2
     on offer

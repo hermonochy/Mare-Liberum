@@ -5,7 +5,8 @@ mission "The Names Beneath the Keel"
     source "Mermaid's Rest"
     destination "Wreckers' Moon"
     waypoint "Mariner's Rest" "Collect the surviving cargo receipts kept by retired tallyman Amos Bale."
-    reward 610
+    reward auto
+    deadline auto
     offer_at "port"
     offer_expression "mission('A Wrecker\'s Mark') == 'done'"
     cooldown 180

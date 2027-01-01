@@ -3,7 +3,8 @@ mission "The Raid for the Alphabet"
     description "Captain Gorse needs school books, and doesn't know how you get them without robbing somebody. Buy some at Port Azure."
     source "The Broken Mast"
     destination "Port Azure"
-    reward 420
+    reward auto
+    deadline auto
     to offer
         has "Instructions for the Care of Prisoners: done"
         expression since_mission("Instructions for the Care of Prisoners") >= 600

@@ -4,6 +4,7 @@ mission "Captain Vane's Treasure"
     source "Port Royal"
     destination "Port Royal"
     reward 100
+    deadline auto
     objective explore "Dead Man's Cay"
     illustration "chart_table"
     to offer

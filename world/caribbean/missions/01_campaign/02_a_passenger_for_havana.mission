@@ -5,6 +5,9 @@ mission "A Passenger for Havana"
     destination "Havana"
     lead "The registrar mentions that a gentleman at Port Azure, just round the island, has been asking every captain on the quay for a passage to Havana. He has a great deal of luggage and he tips."
     reward 150
+    passengers 1
+    cargo_tons 1
+    deadline auto
     illustration "harbour_day"
     to offer
         has "The Two-Seal Packet: done"
@@ -60,7 +63,7 @@ mission "A Passenger for Havana"
         conversation
             `A closed carriage awaits Thrale on the Havana quay. A well-dressed man in grey directs the loading of the three trunks without introducing himself.`
             `Thrale hesitates before climbing into the carriage. For once, he seems reluctant to make an entrance. He turns back to you and sweeps off his hat.`
-            `"If you hear of me, Captain, applaud! And if you don't, applaud anyway. It never does any harm."`
+            `"If you hear of me, <player_name>, applaud! And if you don't, applaud anyway. It never does any harm."`
     on complete
         conversation
             `The carriage goes up the hill towards the Residency at a brisk trot. The man in grey has left a purse with your hundred and fifty gold, counted exactly, and no message.`

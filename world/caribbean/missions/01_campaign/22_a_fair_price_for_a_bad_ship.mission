@@ -5,6 +5,7 @@ mission "A Fair Price for a Bad Ship"
     destination "Tortuga"
     lead "Harbourmaster Briggs in Port Royal has sent word that a gentleman wishes to see you about the Wayward Gull. He does not say why, and he has underlined the word gentleman."
     reward 60
+    deadline auto
     to offer
         has "Absent Friends: done"
     on offer

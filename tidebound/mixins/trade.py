@@ -222,6 +222,7 @@ class TradeMixin:
         self.add_journal(f"Bought {quantity} units of {good['name']} at {port_name} for {total} gold ({unit_price} each).")
         self.toast_message(f"Loaded {quantity} {good['name']} for {total} gold. Hold: {self.cargo_load():.1f}/{self.cargo_capacity():.0f}.", 3.8)
         self.refresh_faction_shortages()
+        self.dispatch_mission_trigger("cargo_bought", {"name": good_id, "good": good_id, "amount": quantity, "port": port_name, "price": unit_price})
         return quantity
 
     def sell_trade_cargo(self, good_id, quantity=None):
@@ -277,6 +278,7 @@ class TradeMixin:
         else:
             self.toast_message(f"Sold {quantity} {good['name']} for {revenue} gold. Cargo result: {realised:+d} gold.", 3.8)
         self.refresh_faction_shortages()
+        self.dispatch_mission_trigger("cargo_sold", {"name": good_id, "good": good_id, "amount": quantity, "port": port_name, "price": unit_price})
         return quantity
 
     def refresh_faction_shortages(self):

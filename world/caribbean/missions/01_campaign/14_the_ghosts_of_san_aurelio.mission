@@ -3,7 +3,8 @@ mission "The Ghosts of San Aurelio"
     description "The garrison at the old monastery of San Aurelio is refusing to stand guard, because the place is haunted. Go there with Captain Vidal and Lieutenant Arana, and see what it is."
     source "Northwatch"
     destination "San Aurelio"
-    reward 320
+    reward auto
+    deadline auto
     illustration "chapel"
     to offer
         has "A Hundred and Thirty Steps: done"
@@ -33,7 +34,7 @@ mission "The Ghosts of San Aurelio"
             `Tomás Arana's face is shining like a child's at a window. "Oh," he breathes. "Oh, it *is*."`
             `As Arana ties a rope round his waist, he admits that he is afraid of heights. Nevertheless, he climbs the outside of the ruined tower in the dark, saying a prayer at every ledge. Near the top, he reaches shoulder-deep into a hole in the wall. There's a scuffle. "*Ow!*" says Lieutenant Arana, from the sky.`
             `He comes down carrying a pigeon-sized creature in his hat. It has a hooked beak and bright, furious eyes. His hand is bleeding from a deep bite.`
-            `"*Diablotin*," he says. The tears are running down his face. "The little devil. The black-capped petrel. Nobody knew where they *nested*, Captain, nobody has ever known." He opens his notebook, heedless of the blood dripping onto its pages. He reads aloud as he writes. "*Black above. White beneath. Small. Cross.*"`
+            `"*Diablotin*," he says. The tears are running down his face. "The little devil. The black-capped petrel. Nobody knew where they *nested*, <player_name>, nobody has ever known." He opens his notebook, heedless of the blood dripping onto its pages. He reads aloud as he writes. "*Black above. White beneath. Small. Cross.*"`
             choice
                 `"Is that how you write them all down?"`
                     `"Every one. The colour on top, and then underneath. You mostly see them from one side or the other, you see, so it's best to have both." He holds the hat up to the moon. "People only ever look at the top."`

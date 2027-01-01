@@ -4,7 +4,8 @@ mission "A Left-Handed Knot"
     source "Lantern Bay"
     destination "Tortuga"
     lead "Hannah Penrose at Lantern Bay has a message for her dead son, if you can find him."
-    reward 80
+    reward auto
+    deadline auto
     to offer
         has "The Stones Facing the Sea: done"
     on offer

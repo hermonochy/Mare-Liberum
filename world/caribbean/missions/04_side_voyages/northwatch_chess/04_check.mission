@@ -3,7 +3,9 @@ mission "Check"
     description "Take Blind Anselm, a wanted pirate, to the Company's watch station at Northwatch, to finish a game."
     source "Rookery Cove"
     destination "Northwatch"
-    reward 460
+    reward auto
+    passengers 1
+    deadline auto
     passengers 1
     to offer
         has "A Draw by Moonlight: done"

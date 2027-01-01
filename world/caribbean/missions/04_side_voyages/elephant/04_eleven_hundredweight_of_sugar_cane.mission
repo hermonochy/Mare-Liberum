@@ -3,7 +3,9 @@ mission "Eleven Hundredweight of Sugar Cane"
     description "Begum has eaten the ship's stores, and one of the hammocks. Load some sugar cane at Sugarhook, and then ask Andrés Caldera's neighbours at Mariner's Rest whether they know anybody who needs an elephant."
     source "Blackwater Reach"
     destination "Mariner's Rest"
-    reward 480
+    reward auto
+    cargo_tons 6
+    deadline auto
     passengers 1
     waypoint "Sugarhook" "Load something for her to eat"
     objective route

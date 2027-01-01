@@ -4,7 +4,8 @@ mission "A Beam for Every Sail"
     description "Return the payment order and repaired lantern lens to Agnes Calder at Last Light, then decide how the beacon should serve the coast."
     source "Wreckers' Moon"
     destination "Last Light"
-    reward 620
+    reward auto
+    deadline auto
     offer_at "port"
     offer_expression "mission('The Glassmaker\'s Measure') == 'done'"
     cooldown 180

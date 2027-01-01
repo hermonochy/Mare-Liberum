@@ -3,7 +3,8 @@ mission "A Magazine with Two Keys"
     description "Take Gunner Crouch and his mate Will to Port Azure to give evidence to the ordnance board."
     source "Redoubt"
     destination "Port Azure"
-    reward 440
+    reward auto
+    deadline auto
     passengers 2
     to offer
         has "The Inspection After the Fire: done"

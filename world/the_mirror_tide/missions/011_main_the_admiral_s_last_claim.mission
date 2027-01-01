@@ -4,7 +4,8 @@ mission "The Admiral's Last Claim"
     description "Secure the relief convoy against Ors’s embargo."
     source "Asterport"
     destination "Morrowglass"
-    reward 1005
+    reward auto
+    deadline auto
     speaker offer "Mira"
     offer_expression "flag('mirror_revised_10') and not flag('mirror_revised_11')"
     on offer

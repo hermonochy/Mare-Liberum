@@ -3,7 +3,8 @@ mission "A Trial in Open Water"
     description "The first ship built to Madame Thibault's lines is ready. Sail with her to Bellweather Cay to be timed, and on to Tortuga for the regatta."
     source "Port de Lune"
     destination "Tortuga"
-    reward 560
+    reward auto
+    deadline auto
     waypoint "Bellweather Cay" "Have the new hull timed over the observatory's measured mile"
     support_ship "Garnier's Window" "Windrunner"
     objective route

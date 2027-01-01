@@ -4,6 +4,7 @@ mission "Two Hundred Ghosts"
     source "Freehaven"
     destination "San Aurelio"
     reward 200
+    deadline auto
     illustration "supper_table"
     to offer
         has "The Bell Without a Tongue: done"

@@ -3,7 +3,8 @@ mission "The Magnificent Ruin"
     description "Take a sample of Port Folly's only asset to its last surviving investor, Sir Peregrine Wix, at St Anne's Exchange."
     source "Port Folly"
     destination "St Anne's Exchange"
-    reward 80
+    reward auto
+    deadline auto
     illustration "folly"
     to offer
         expression (docked)

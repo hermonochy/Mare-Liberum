@@ -106,6 +106,8 @@ class LedgersMixin:
             "bounty": f"Find {job.target_name} and see her sunk",
             "rescue": f"Take {job.payload} off the water and bring them to {job.destination}",
             "survey": f"Sound {job.target_name}, then deliver the chart to {job.destination}",
+            "convoy": f"See {job.payload} safely into {job.destination}",
+            "race": f"Be first into {job.destination}, against {len(job.ship_classes)}",
             "salvage": f"Raise the dispatch case from {job.target_name} and take it to {job.destination}",
         }.get(job.kind, f"{job.payload} for {job.destination}")
         return f"{errand}  ·  {self.day_job_clock(self.day_job_time_limit(job))} allowed"

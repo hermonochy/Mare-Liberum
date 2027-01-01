@@ -3,7 +3,8 @@ mission "The Last Letter from Santa Isabela"
     description "A letter has been going round the islands for nine years. Take it from Santa Isabela to its last possible address, at Nueva Esperanza."
     source "Santa Isabela"
     destination "Nueva Esperanza"
-    reward 290
+    reward auto
+    deadline auto
     to show
         expression time >= 1000 and jobs >= 1
     on offer

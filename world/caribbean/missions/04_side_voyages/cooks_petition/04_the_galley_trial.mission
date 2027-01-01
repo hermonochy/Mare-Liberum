@@ -3,7 +3,8 @@ mission "The Galley Trial"
     description "The port captain wants proof that good food costs less. Load fresh stores at Havana and race the victuallers' ship to Tortuga, with Marta in the galley."
     source "Port Royal"
     destination "Tortuga"
-    reward 500
+    reward auto
+    cargo_tons 15
     waypoint "Havana" "Load fresh limes, onions and hard biscuit for the trial"
     deadline_days 22
     objective route

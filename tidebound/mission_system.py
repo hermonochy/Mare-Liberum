@@ -5,6 +5,9 @@ import shlex
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .dialogue_tokens import unknown_tokens
+from .objectives import parse_objective
+from .script_actions import BARE_COMMANDS, PARSERS, parse_script_action, read_stops
 from .ship_attributes import DEFAULT_CONDUCT, SHIP_ATTRIBUTES, parse_attributes
 from .world_data import FACTION_NAMES, FACTION_SETTINGS, MISSION_SUPPORT_CONFIG, SHIP_CLASS_ORDER, TRAFFIC_ROLES, VOYAGE_CALENDAR
 
@@ -32,6 +35,14 @@ class CommandNode:
 
 
 @dataclass
+class AskNode:
+    """A box for the player to type in. player_name sets the captain's name, and anything else is kept as a variable."""
+
+    key: str
+    prompt: str
+
+
+@dataclass
 class LabelNode:
     name: str
     children: list = field(default_factory=list)
@@ -54,6 +65,22 @@ class MissionWaypoint:
     objective: str
 
 
+SIDES = {"enemy": "enemy", "support_ship": "support", "ship": "company", "racer": "racer"}
+ATTITUDES = {"hostile", "neutral", "friendly"}
+
+
+@dataclass
+class MissionShip:
+    """A ship that belongs to a mission: an enemy, one that sails with the player, one on business of her own, or a rival in a race."""
+
+    name: str
+    ship_class: str = ""
+    side: str = "enemy"
+    attributes: list = field(default_factory=list)
+    attitude: str = ""
+    stops: list = field(default_factory=list)
+
+
 @dataclass
 class Mission:
     mission_id: str
@@ -62,14 +89,11 @@ class Mission:
     description: str
     source: str
     destination: str
-    reward: int
+    reward: int | None
     requires_done: list
-    objective_type: str
-    objective_count: int
     battlefield: str
     battlefield_x: float
     battlefield_y: float
-    enemy_names: list
     speaker: str
     section_speakers: dict
     sections: dict
@@ -95,13 +119,53 @@ class Mission:
     deadline_seconds: float = 0.0
     priority: int = 0
     mission_kind: str = "voyage"
-    directives: dict = field(default_factory=dict)
-    objective_target: str = ""
+    deadline_mode: str = ""
+    reward_factor: float = 1.0
+    objectives: list = field(default_factory=list)
+    ordered: bool = False
+    ships: list = field(default_factory=list)
+    passengers: int = 0
+    tons: float = 0.0
+    risk: float = 0.0
+    exclusive: bool = False
+    conditions: dict = field(default_factory=dict)
+    once: set = field(default_factory=set)
     script_reward_mode: bool = False
     enemy_faction: str = FACTION_SETTINGS["PIRATE_FACTION"]
-    enemy_classes: dict = field(default_factory=dict)
-    ship_attributes: dict = field(default_factory=dict)
     illustration: str = ""
+
+    def side(self, side):
+        return [ship for ship in self.ships if ship.side == side]
+
+    @property
+    def enemies(self):
+        return self.side("enemy")
+
+    def objective(self, kind):
+        return next((objective for objective in self.objectives if objective.kind == kind), None)
+
+    @property
+    def is_battle(self):
+        return self.objective("kills") is not None
+
+    def scene_for(self, event, payload=None):
+        """The scene that answers an event. One written for a particular ship, port or thing comes before a general one."""
+        about = {str(value).casefold() for value in (payload or {}).values() if isinstance(value, str)}
+        for name in self.sections:
+            kind, _, subject = name.partition("|")
+            if kind == event and subject and subject in about:
+                return name
+        return event if event in self.sections else ""
+
+
+SCRIPT_COMMANDS = {
+    "set_flag", "clear_flag", "give_gold", "set_gold", "add_flag", "remove_flag", "adjust_relation", "schedule_event", "set_mission_state",
+    "enable_event", "disable_event", "retreat_fleet", "reveal_island", "reveal_wreck", "spawn_island", "set_port_faction", "set_wind",
+    "set_sea_state", "spawn_fleet", "add_cargo", "remove_cargo", "repair_ship", "grant_item", "grant_upgrade", "set_bounty",
+    "create_entity", "spawn_entity", "modify_entity", "set_entity_property", "delete_entity", "remove_entity", "move_entity",
+    "add_port_service", "remove_port_service", "add_shipyard_ship", "remove_shipyard_ship", "set_variable", "add_variable",
+    "remove_variable", "schedule_action", "emit_event", "traffic_share", "crew_morale", "add_crew", "toast", "journal", *PARSERS,
+}
 
 
 class MissionParser:
@@ -134,15 +198,16 @@ class MissionParser:
         destination = ""
         reward = 0
         requirements = []
-        objective_type = "port"
-        objective_count = 0
-        objective_target = ""
+        objectives = []
+        ordered = False
+        ships = {}
+        passengers, tons, risk, reward_factor = 0, 0.0, 0.0, 1.0
+        exclusive = False
+        deadline_mode = ""
+        conditions, once = {}, set()
         battlefield = ""
         battlefield_x = None
         battlefield_y = None
-        enemy_names = []
-        enemy_classes = {}
-        ship_attributes = {}
         illustration = ""
         enemy_faction = FACTION_SETTINGS["PIRATE_FACTION"]
         speaker = "Harbourmaster"
@@ -166,7 +231,6 @@ class MissionParser:
         deadline_seconds = 0.0
         priority = 0
         mission_kind = "voyage"
-        directives = {}
         event_config = {
             "ship_types": [],
             "ship_names": [],
@@ -281,7 +345,11 @@ class MissionParser:
             elif text.startswith("deadline_minutes "):
                 deadline_seconds = max(0.0, float(text.split(None, 1)[1]) * 60.0)
             elif text.startswith("deadline "):
-                deadline_seconds = max(0.0, float(text.split(None, 1)[1]))
+                allowed = text.split(None, 1)[1].lower()
+                if allowed in {"auto", "express", "none"}:
+                    deadline_mode = "" if allowed == "none" else allowed
+                else:
+                    deadline_seconds = max(0.0, float(allowed))
             elif text.startswith("priority "):
                 priority = int(text.split(None, 1)[1])
             elif text.startswith("kind "):
@@ -295,7 +363,11 @@ class MissionParser:
             elif text.startswith("destination "):
                 destination = self.quoted(text)
             elif text.startswith("reward "):
-                reward = int(text.split(None, 1)[1])
+                words = text.split()
+                if words[1] == "auto":
+                    reward, reward_factor = None, float(words[2]) if len(words) > 2 else 1.0
+                else:
+                    reward = int(words[1])
             elif text.startswith("category "):
                 category = self.quoted(text).lower()
             elif text.startswith("lead "):
@@ -307,19 +379,24 @@ class MissionParser:
                 waypoints.append(MissionWaypoint(values[0], values[1]))
             elif text.startswith("stopover "):
                 waypoints.append(MissionWaypoint(self.quoted(text), "Make the required stopover"))
-            elif text == "landing":
-                directives["landing_required"] = True
-            elif text in {"minor", "invisible", "non-blocking", "job"}:
-                directives[text.replace("-", "_")] = True
+            elif text == "exclusive":
+                exclusive = True
+            elif text == "ordered":
+                ordered = True
             elif text.startswith("passengers "):
-                directives["passengers"] = max(0, int(text.split(None, 1)[1]))
-            elif text.startswith("support_ship "):
-                values = self.quoted_values(text)
-                if len(values) < 2:
-                    raise ValueError(f"support_ship requires a ship name and class in {self.path.name}")
-                self.require_ship_class(values[1])
-                directives.setdefault("support_roster", []).append((values[0], values[1]))
-                self.read_ship_attributes(text, values[0], ship_attributes)
+                passengers = max(0, int(text.split(None, 1)[1]))
+            elif text.startswith("cargo_tons "):
+                tons = max(0.0, float(text.split(None, 1)[1]))
+            elif text.startswith("risk "):
+                risk = max(0.0, float(text.split(None, 1)[1]))
+            elif text.split(None, 1)[0] in SIDES:
+                ship = self.parse_ship(text)
+                ships[ship.name] = ship
+            elif text.startswith("course "):
+                words = shlex.split(text)[1:]
+                if len(words) < 2 or words[0] not in ships:
+                    raise ValueError(f"course needs a ship already named, and where she is going, in {self.path.name}: {text}")
+                ships[words[0]].stops = read_stops(words[1:], "course")
             elif text.startswith("speaker "):
                 parts = text.split(None, 2)
                 if len(parts) == 3 and (parts[1] in {"offer", "accept", "visit", "complete", "fail"} or parts[1].startswith("waypoint_")):
@@ -327,13 +404,12 @@ class MissionParser:
                 else:
                     speaker = self.quoted(text)
             elif text.startswith("objective "):
-                parts = shlex.split(text)
-                objective_type = parts[1].lower() if len(parts) > 1 else "port"
-                if len(parts) > 2:
-                    try:
-                        objective_count = int(parts[2])
-                    except ValueError:
-                        objective_target = parts[2]
+                try:
+                    objective = parse_objective(text.split(None, 1)[1])
+                except ValueError as error:
+                    raise ValueError(f"{error} in {self.path.name}: {text}") from error
+                if objective.kind not in {"port", "route"}:
+                    objectives.append(objective)
             elif text.startswith("battlefield "):
                 quoted_values = re.findall(r'"([^"]*)"', text)
                 battlefield = quoted_values[0] if quoted_values else ""
@@ -344,15 +420,6 @@ class MissionParser:
                     battlefield_y = float(coordinates[1])
             elif text.startswith("enemy_faction "):
                 enemy_faction = self.quoted(text)
-            elif text.startswith("enemy "):
-                values = self.quoted_values(text)
-                if not values:
-                    raise ValueError(f"enemy requires a ship name in {self.path.name}")
-                enemy_names.append(values[0])
-                if len(values) > 1:
-                    self.require_ship_class(values[1])
-                    enemy_classes[values[0]] = values[1]
-                self.read_ship_attributes(text, values[0], ship_attributes)
             elif text.startswith("illustration "):
                 illustration = self.quoted(text)
             elif text in {"to offer", "to fail", "to start", "to complete", "to show", "to display", "to accept"}:
@@ -392,7 +459,7 @@ class MissionParser:
                 else:
                     complete_expression = locals_value
             elif text.startswith("on "):
-                event = self.normalise_event_name(text[3:])
+                event = self.read_scene_name(text[3:], conditions, once)
                 body = []
                 while self.index < len(self.lines) and self.lines[self.index][0] > 4:
                     body.append(self.lines[self.index])
@@ -419,12 +486,9 @@ class MissionParser:
             destination=destination,
             reward=reward,
             requires_done=requirements,
-            objective_type=objective_type,
-            objective_count=objective_count,
             battlefield=battlefield,
             battlefield_x=battlefield_x,
             battlefield_y=battlefield_y,
-            enemy_names=enemy_names,
             speaker=speaker,
             section_speakers=section_speakers,
             sections=sections,
@@ -450,28 +514,60 @@ class MissionParser:
             deadline_seconds=deadline_seconds,
             priority=priority,
             mission_kind=mission_kind,
-            directives=directives,
-            objective_target=objective_target,
+            deadline_mode=deadline_mode,
+            reward_factor=reward_factor,
+            objectives=objectives,
+            ordered=ordered,
+            ships=list(ships.values()),
+            passengers=passengers,
+            tons=tons,
+            risk=risk,
+            exclusive=exclusive,
+            conditions=conditions,
+            once=once,
             script_reward_mode=script_reward_mode,
             enemy_faction=enemy_faction,
-            enemy_classes=enemy_classes,
-            ship_attributes=ship_attributes,
             illustration=illustration,
         )
 
-    @staticmethod
-    def quoted_values(text):
-        return re.findall(r'"([^"\n]*)"', text)
-
-    def read_ship_attributes(self, text, ship_name, ship_attributes):
-        """Any words after the quoted name and class say what the ship is like."""
-        words = text.rpartition('"')[2].split()
-        if not words:
-            return
+    def parse_ship(self, text):
+        """`enemy "Name" ["Class"] [attributes] [to "Port" ...]`, and the same for support_ship, ship and racer."""
+        kind, name, *words = shlex.split(text)
+        stops = []
+        if "to" in words:
+            split = words.index("to")
+            stops, words = read_stops(words[split + 1:], kind), words[:split]
+        ship_class = ""
+        if words and words[0] not in SHIP_ATTRIBUTES and words[0] not in ATTITUDES:
+            ship_class = words.pop(0)
+            self.require_ship_class(ship_class)
+        elif kind != "enemy":
+            raise ValueError(f"{kind} requires a ship name and class in {self.path.name}")
+        attitude = next((word for word in words if word in ATTITUDES), "")
         try:
-            ship_attributes[ship_name] = parse_attributes(words, (DEFAULT_CONDUCT,))
+            traits = [word for word in words if word not in ATTITUDES]
+            attributes = parse_attributes(traits, (DEFAULT_CONDUCT,)) if traits else []
         except ValueError as error:
-            raise ValueError(f"{ship_name}: {error} in {self.path.name}") from error
+            raise ValueError(f"{name}: {error} in {self.path.name}") from error
+        return MissionShip(name, ship_class, SIDES[kind], attributes, attitude, stops)
+
+    def read_scene_name(self, text, conditions, once):
+        """`on landing`, `on disabled "The Kestrel"`, `on ashore once` or `on when "gold > 500"`."""
+        match = re.match(r'([^"]+?)\s*(?:"(.*)")?\s*(once)?$', text.strip())
+        words, subject, single = match[1].strip(), match[2], bool(match[3])
+        if words.endswith(" once"):
+            words, single = words.removesuffix(" once"), True
+        event = self.normalise_event_name(words)
+        if event == "when":
+            if not subject:
+                raise ValueError(f"on when needs an expression in quotes in {self.path.name}")
+            name = f"when|{len(conditions) + 1}"
+            conditions[name] = subject
+            return name
+        name = f"{event}|{subject.casefold()}" if subject else event
+        if single:
+            once.add(name)
+        return name
 
     def require_ship_class(self, ship_class):
         if ship_class not in SHIP_CLASS_ORDER:
@@ -501,7 +597,14 @@ class MissionParser:
             "ship_destroyed": "destroyed", "vessel_destroyed": "destroyed",
             "ship_sunk": "destroyed", "vessel_sunk": "destroyed", "destroying_ship": "destroyed",
             "combat_rating": "combat_rating_changed", "rating_changed": "combat_rating_changed",
-            "ship_captured": "boarding_captured", "captured_ship": "boarding_captured",
+            "ship_captured": "boarding_captured", "captured_ship": "boarding_captured", "captured": "boarding_captured",
+            "landed_ashore": "ashore", "beach_landing": "ashore", "landfall": "ashore", "beached": "ashore",
+            "boat_launched": "boat_lowered", "longboat_lowered": "boat_lowered", "boat_returned": "boat_recovered",
+            "ship_repaired": "repaired", "repair": "repaired", "passengers_rescued": "rescued", "rescue": "rescued",
+            "escape": "escaped", "fleet_escaped": "escaped", "pursuit": "pursued", "arrived": "ship_arrived",
+            "outfit_bought": "outfit_installed", "refitted": "outfit_installed", "ship_purchased": "ship_bought",
+            "undocked": "departed", "cast_off": "departed", "job_completed": "job_done", "mission_completed": "mission_done",
+            "first_light": "day_passed", "new_day": "day_passed", "reef": "reef_struck",
         }
         return aliases.get(name, name)
 
@@ -512,6 +615,8 @@ class MissionParser:
             raise ValueError("Event action cannot be empty")
         kind = parts[0].lower()
         args = parts[1:]
+        if kind in PARSERS:
+            return parse_script_action(kind, args)
 
         def amount(index):
             try:
@@ -539,6 +644,7 @@ class MissionParser:
                     attributes.append(value)
                 elif value:
                     ship_types.append(value)
+            stops = [stop for stop in options.pop("to", "").split(">") if stop]
             action = {
                 "type": kind,
                 "name": required(0),
@@ -550,6 +656,7 @@ class MissionParser:
                 "spawn_distance": float(args[6]),
                 "ship_types": ship_types or list(MISSION_SUPPORT_CONFIG["event_default_ship_types"]),
             }
+            action["stops"] = [{"port": stop} for stop in stops]
             action["attitude"] = options.get("attitude", "").lower()
             action["attributes"] = parse_attributes(attributes, (DEFAULT_CONDUCT,)) if attributes else []
             action["target"] = options.get("target", "")
@@ -747,7 +854,13 @@ class MissionParser:
             elif text == "action":
                 nodes.extend(self.parse_sequence(indent + 4))
             elif text.startswith("`") and text.endswith("`"):
-                nodes.append(TextNode(text[1:-1]))
+                nodes.append(TextNode(self.checked(text[1:-1])))
+            elif text.startswith("ask "):
+                key, _, question = text[4:].strip().partition(" ")
+                question = question.strip()
+                if len(question) < 3 or question[0] != question[-1] or question[0] not in "`\"":
+                    raise ValueError(f"ask needs a name for the answer and a question in {self.path.name}: {text}")
+                nodes.append(AskNode(key, self.checked(question[1:-1])))
             elif text in {
                 "accept", "decline", "defer", "close", "launch", "depart", "flee",
                 "day_jobs", "shipyard", "curiosities",
@@ -781,26 +894,23 @@ class MissionParser:
             elif text.startswith(("set_salary ", "adjust_salary ")):
                 command, _, payload = text.partition(" ")
                 nodes.append(CommandNode(command, payload.strip()))
-            elif text.startswith((
-                "set_flag ", "clear_flag ", "give_gold ", "set_gold ", "add_flag ",
-                "remove_flag ", "adjust_relation ", "schedule_event ", "set_mission_state ",
-                "enable_event ", "disable_event ", "retreat_fleet ", "reveal_island ",
-                "reveal_wreck ", "spawn_island ", "set_port_faction ", "set_wind ",
-                "set_sea_state ", "spawn_fleet ", "add_cargo ", "remove_cargo ",
-                "repair_ship ", "grant_item ", "grant_upgrade ", "set_bounty ",
-                "create_entity ", "spawn_entity ", "modify_entity ", "set_entity_property ",
-                "delete_entity ", "remove_entity ", "move_entity ", "add_port_service ",
-                "remove_port_service ", "add_shipyard_ship ", "remove_shipyard_ship ",
-                "set_variable ", "add_variable ", "remove_variable ", "schedule_action ",
-                "emit_event ", "traffic_share ", "crew_morale ", "add_crew ",
-            )):
-                command, _, payload = text.partition(" ")
-                payload = payload.strip()
-                self.parse_event_action(f"{command} {payload}".strip())
+            elif (command := text.split(None, 1)[0]) in SCRIPT_COMMANDS and (" " in text or command in BARE_COMMANDS):
+                payload = text.partition(" ")[2].strip()
+                try:
+                    self.parse_event_action(text)
+                except ValueError as error:
+                    raise ValueError(f"{error} in {self.path.name}: {text[:80]}") from error
                 nodes.append(CommandNode(command, payload))
             else:
                 raise ValueError(f"Unknown dialogue instruction in {self.path.name}: {text[:80]}")
         return nodes
+
+    def checked(self, text):
+        """A line of dialogue, refused if it asks for a substitution that does not exist."""
+        unknown = unknown_tokens(text)
+        if unknown:
+            raise ValueError(f"Nothing is known about {', '.join(unknown)} in {self.path.name}")
+        return text
 
     def parse_log(self, text):
         person = re.match(r'log "People" "([^"]+)" (".*")$', text)
@@ -823,7 +933,7 @@ class MissionParser:
                 continue
             self.node_index += 1
             actions = self.parse_sequence(option_indent + 4)
-            options.append(OptionNode(text[1:-1], actions))
+            options.append(OptionNode(self.checked(text[1:-1]), actions))
         return ChoiceNode(options)
 
 

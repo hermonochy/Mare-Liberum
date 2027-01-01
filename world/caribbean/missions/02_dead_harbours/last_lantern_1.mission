@@ -3,7 +3,8 @@ mission "The Dark Lighthouse"
     description "The keeper of Last Lantern died six years ago, but somebody has been lighting the lamp. Find his daughter Wenna at Mermaid's Rest."
     source "Last Lantern"
     destination "Mermaid's Rest"
-    reward 80
+    reward auto
+    deadline auto
     illustration "lighthouse"
     to offer
         expression (docked)

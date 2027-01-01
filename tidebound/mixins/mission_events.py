@@ -1,9 +1,10 @@
 import copy
-import json
 
 from ..common import *
 from ..mission_system import MissionParser
-from ..mission_expression import MissionExpressionError, compiled_expression
+from ..dialogue_tokens import fill_in
+from ..mission_expression import MissionExpressionError
+from ..script_actions import PARSERS
 from .. import world_data as world_data_module
 from .. import ships as ships_module
 
@@ -18,8 +19,6 @@ class MissionEventsMixin:
         self.script_deleted_entities = {}
         self.script_variables = {"world": {}, "mission": {}, "faction": {}, "port": {}}
         self.scheduled_script_actions = []
-        self.mission_trigger_context = {}
-        self.pending_mission_triggers = []
         self.mission_event_fleet_strength = {}
         self.ambient_mission_states = {
             mission.mission_id: {
@@ -30,7 +29,6 @@ class MissionEventsMixin:
             for mission in self.missions
             if getattr(mission, "ambient", False) or getattr(mission, "offer_at", "port") != "port" or getattr(mission, "offer_expression", "")
         }
-        self.dynamic_islands = []
         self.mission_event_states = {
             event["id"]: {
                 "status": "waiting",
@@ -51,7 +49,7 @@ class MissionEventsMixin:
 
     def restore_mission_event_state(self, saved_states=None, saved_flags=None, saved_ambient=None, saved_islands=None,
                                     saved_entities=None, saved_variables=None, saved_scheduled_actions=None,
-                                    saved_deleted_entities=None, saved_pending_triggers=None):
+                                    saved_deleted_entities=None):
         self.initialise_mission_events()
         if isinstance(saved_flags, dict):
             self.world_flags.update(saved_flags)
@@ -93,10 +91,9 @@ class MissionEventsMixin:
                 polygon = [(float(point[0]), float(point[1])) for point in island["polygon"] if isinstance(point, (list, tuple)) and len(point) == 2]
                 if len(polygon) < 3:
                     continue
-                record = {"name": str(island.get("name", "Uncharted Cay")), "polygon": polygon, "revealed": bool(island.get("revealed", True))}
-                if not any(item["name"] == record["name"] for item in self.dynamic_islands):
-                    self.dynamic_islands.append(record)
-                    self.land.append(polygon)
+                name = str(island.get("name", "Uncharted Cay"))
+                if self.island_named(name) is None:
+                    self.add_scripted_island(name, polygon, hidden=not island.get("revealed", True))
         if isinstance(saved_variables, dict):
             for scope in self.script_variables:
                 values = saved_variables.get(scope, {})
@@ -128,12 +125,6 @@ class MissionEventsMixin:
             self.scheduled_script_actions = [
                 dict(item) for item in saved_scheduled_actions
                 if isinstance(item, dict) and item.get("command")
-            ]
-        if isinstance(saved_pending_triggers, list):
-            self.pending_mission_triggers = [
-                {"event": str(item.get("event", "")), "payload": copy.deepcopy(item.get("payload", {}))}
-                for item in saved_pending_triggers
-                if isinstance(item, dict) and item.get("event")
             ]
 
     def restore_scripted_ship_metadata(self, saved_entities=None):
@@ -172,7 +163,8 @@ class MissionEventsMixin:
 
     def script_scope_identity(self, scope):
         if scope == "mission":
-            return str(getattr(self, "active_mission_id", None) or "")
+            mission = self.find_event_mission(self.mission_context_id) if self.mission_context_id else self.tracked_mission()
+            return mission.mission_id if mission else ""
         if scope == "faction":
             port = self.ports_by_name.get(self.docked_port or "")
             return str(getattr(port, "faction", ""))
@@ -218,7 +210,7 @@ class MissionEventsMixin:
         if kind == "port":
             return self.ports_by_name.get(target)
         if kind == "island":
-            return next((item for item in self.dynamic_islands if item.get("name") == target), None)
+            return self.island_named(target)
         if kind == "reef":
             return next((item for item in getattr(self, "reefs", []) if item.name == target), None)
         if kind == "wreck":
@@ -245,15 +237,15 @@ class MissionEventsMixin:
                 "x": float(entity.x), "y": float(entity.y),
                 "shore_x": float(entity.shore_x), "shore_y": float(entity.shore_y),
                 "exit_heading": float(entity.exit_heading), "description": str(entity.description),
-                "region": str(entity.region), "faction": str(entity.faction),
+                "region": str(entity.region), "faction": str(entity.faction), "harbour": str(entity.harbour),
                 "cannon_count": int(entity.cannon_count), "prosperity": float(entity.local_prosperity),
                 "services": copy.deepcopy(entity.services),
                 "outfitter_categories": list(entity.outfitter_categories or []),
                 "shipyards": list(profile.get("shipyards", [])),
             }
         if kind == "island":
-            return {"polygon": [[float(x), float(y)] for x, y in entity.get("polygon", [])],
-                    "revealed": bool(entity.get("revealed", True))}
+            return {"polygon": [[float(x), float(y)] for x, y in entity.polygon], "hidden": entity.hidden,
+                    "discovered": entity.discovered, "description": entity.description}
         if kind == "reef":
             return {"polygon": [[float(x), float(y)] for x, y in entity.polygon],
                     "x": float(entity.center_x), "y": float(entity.center_y),
@@ -431,8 +423,6 @@ class MissionEventsMixin:
                 }
                 world_data_module.SHIPYARD_DEFINITIONS[entity_id] = entity
             elif kind == "port":
-                from ..harbour_geometry import harbour_layout, position_port_anchor
-                from ..settlements import build_port_settlements
                 x = float(values.get("x", self.ship_x + 600.0))
                 y = float(values.get("y", self.ship_y + 600.0))
                 shore_x = float(values.get("shore_x", x - 100.0))
@@ -459,17 +449,11 @@ class MissionEventsMixin:
                     str(values.get("description", f"A new harbour in {values.get('region', 'uncharted waters')}.")),
                     str(values.get("region", "Uncharted Waters")), faction,
                     profile["cannon_count"], profile["services"], profile["prosperity"],
-                    values.get("ship_stock"), profile["outfitter_categories"],
+                    values.get("ship_stock"), profile["outfitter_categories"], str(values.get("harbour", "")),
                 )
-                position_port_anchor(entity)
                 self.ports.append(entity)
                 self.ports_by_name[entity.name] = entity
-                if hasattr(self, "harbour_layouts"):
-                    from ..config import PORT_BERTH_COUNT, PORT_BERTH_SPACING
-                    self.harbour_layouts[entity.name] = harbour_layout(entity, PORT_BERTH_COUNT, PORT_BERTH_SPACING, self.land)
-                    self.harbour_wall_polygons.extend(self.harbour_layouts[entity.name]["collision_polygons"])
-                if hasattr(self, "port_settlements"):
-                    self.port_settlements = build_port_settlements(self.ports, self.land)
+                self.rebuild_harbour(entity)
                 if hasattr(self, "port_greetings"):
                     self.port_greetings[entity.name] = f"The harbour office at {entity.name} flies the colours of the {entity.faction}."
                 if hasattr(self, "news_by_port") and entity.services.get("harbour_news", False):
@@ -487,15 +471,12 @@ class MissionEventsMixin:
                 polygon = [(float(point[0]), float(point[1])) for point in polygon]
                 if len(polygon) < 3:
                     raise ValueError(f"Island {entity_id} requires at least three polygon points")
-                entity = {"name": entity_id, "polygon": polygon, "revealed": bool(values.get("revealed", True))}
-                self.dynamic_islands.append(entity)
-                self.land.append(polygon)
-                try:
-                    from ..island_features import build_island_features
-                    self.island_features.extend(build_island_features([polygon]))
-                except (AttributeError, TypeError, ValueError):
-                    pass
-                self.set_world_flag(f"island_discovered:{entity_id}", entity["revealed"])
+                hidden = bool(values.get("hidden", not values.get("revealed", True)))
+                entity = self.add_scripted_island(
+                    entity_id, polygon, hidden=hidden, discovered=bool(values.get("discovered", False)),
+                    description=str(values.get("description", "")), terrain=str(values.get("terrain", "")),
+                )
+                self.set_world_flag(f"island_discovered:{entity_id}", not hidden)
             elif kind == "reef":
                 polygon = values.get("polygon")
                 cx = float(values.get("x", self.ship_x + 850.0))
@@ -689,12 +670,11 @@ class MissionEventsMixin:
                 entity.outfitter_categories = list(current.get("outfitter_categories", entity.outfitter_categories or []))
                 entity.services_authored = entity.prosperity_authored = entity.outfitter_categories_authored = True
                 entity.service_profile_faction = entity.faction
+                entity.harbour = str(current.get("harbour", entity.harbour))
                 if self.port_geometry(entity) != previous_geometry:
-                    from ..harbour_geometry import harbour_layout
-                    from ..settlements import build_port_settlements
-                    self.harbour_layouts[entity.name] = harbour_layout(entity, PORT_BERTH_COUNT, PORT_BERTH_SPACING, self.land)
-                    self.harbour_wall_polygons = [poly for layout in self.harbour_layouts.values() for poly in layout["collision_polygons"]]
-                    self.port_settlements = build_port_settlements(self.ports, self.land)
+                    self.rebuild_harbour(entity)
+                else:
+                    self.refresh_harbour_kind(entity)
                 if entity.faction != previous_faction:
                     self.port_greetings[entity.name] = f"The harbour office at {entity.name} flies the colours of the {entity.faction}."
                 if entity.services.get("harbour_news", False):
@@ -704,26 +684,19 @@ class MissionEventsMixin:
                 else:
                     self.news_by_port.pop(entity.name, None)
             elif kind == "island":
-                old_polygon = entity.get("polygon", [])
-                new_polygon = current.get("polygon", old_polygon)
+                outline = current.get("polygon", entity.polygon)
                 if "x" in updates or "y" in updates:
-                    old_x = sum(point[0] for point in old_polygon) / max(1, len(old_polygon))
-                    old_y = sum(point[1] for point in old_polygon) / max(1, len(old_polygon))
-                    target_x = float(current.get("x", old_x))
-                    target_y = float(current.get("y", old_y))
-                    dx, dy = target_x - old_x, target_y - old_y
-                    new_polygon = [[float(px) + dx, float(py) + dy] for px, py in old_polygon]
-                if old_polygon in self.land:
-                    self.land.remove(old_polygon)
-                entity["polygon"] = [(float(point[0]), float(point[1])) for point in new_polygon]
-                entity["revealed"] = bool(current.get("revealed", entity.get("revealed", True)))
-                self.land.append(entity["polygon"])
-                try:
-                    from ..island_features import build_island_features
-                    self.island_features = [feature for feature in self.island_features if feature.get("island_name") != entity_id]
-                    self.island_features.extend(build_island_features([entity["polygon"]]))
-                except (AttributeError, TypeError, ValueError):
-                    pass
+                    dx, dy = float(current.get("x", entity.centre[0])) - entity.centre[0], float(current.get("y", entity.centre[1])) - entity.centre[1]
+                    outline = [(x + dx, y + dy) for x, y in entity.polygon]
+                outline = [(float(x), float(y)) for x, y in outline]
+                if outline != [tuple(point) for point in entity.polygon]:
+                    self.reshape_island(entity, outline)
+                    current["polygon"] = [list(point) for point in outline]
+                if "revealed" in updates:
+                    current["hidden"] = not updates["revealed"]
+                for key in ("hidden", "discovered", "description", "terrain"):
+                    if key in current:
+                        setattr(entity, key, type(getattr(entity, key))(current[key]))
             elif kind == "reef":
                 old_x, old_y = float(entity.center_x), float(entity.center_y)
                 polygon = [(float(point[0]), float(point[1])) for point in current.get("polygon", entity.polygon)]
@@ -824,11 +797,8 @@ class MissionEventsMixin:
         if not math.isfinite(x) or not math.isfinite(y):
             return False
         if kind == "island":
-            polygon = entity.get("polygon", [])
-            cx = sum(point[0] for point in polygon) / len(polygon)
-            cy = sum(point[1] for point in polygon) / len(polygon)
-            dx, dy = x - cx, y - cy
-            moved = [[px + dx, py + dy] for px, py in polygon]
+            dx, dy = x - entity.centre[0], y - entity.centre[1]
+            moved = [[px + dx, py + dy] for px, py in entity.polygon]
             return self.modify_script_entity(kind, entity_id, {"polygon": moved})
         if kind == "reef":
             dx, dy = x - entity.center_x, y - entity.center_y
@@ -887,22 +857,16 @@ class MissionEventsMixin:
             self.ports = [item for item in self.ports if item is not entity]
             self.ports_by_name.pop(entity_id, None)
             world_data_module.PORT_SERVICE_DATA.pop(entity_id, None)
-            for mapping_name in ("port_greetings", "news_by_port", "harbour_layouts", "port_defence_cooldowns"):
+            self.forget_harbour(entity_id)
+            for mapping_name in ("port_greetings", "news_by_port", "port_defence_cooldowns"):
                 mapping = getattr(self, mapping_name, None)
                 if isinstance(mapping, dict):
                     mapping.pop(entity_id, None)
             if getattr(self, "last_docked_port", None) == entity_id:
                 replacement = min(self.ports, key=lambda port: math.hypot(port.x - self.ship_x, port.y - self.ship_y), default=None)
                 self.last_docked_port = replacement.name if replacement else None
-            if hasattr(self, "port_settlements"):
-                from ..settlements import build_port_settlements
-                self.port_settlements = build_port_settlements(self.ports, self.land)
-            if hasattr(self, "harbour_wall_polygons"):
-                self.harbour_wall_polygons = [poly for layout in getattr(self, "harbour_layouts", {}).values() for poly in layout.get("collision_polygons", [])]
         elif kind == "island":
-            self.dynamic_islands = [item for item in self.dynamic_islands if item is not entity]
-            if entity.get("polygon") in self.land:
-                self.land.remove(entity["polygon"])
+            self.remove_island(entity)
         elif kind == "reef":
             self.reefs = [item for item in self.reefs if item is not entity]
         elif kind == "wreck":
@@ -987,81 +951,6 @@ class MissionEventsMixin:
             self.dispatch_mission_trigger("entity_deleted", {"entity_kind": kind, "entity_id": entity_id, "name": entity_id})
         return True
 
-    def dispatch_mission_trigger(self, event_name, payload=None):
-        event_name = MissionParser.normalise_event_name(event_name)
-        payload = copy.deepcopy(payload) if isinstance(payload, dict) else {}
-        active = self.active_mission()
-        has_active_listener = bool(active and (active.sections.get(event_name) or active.sections.get(f"on_{event_name}")))
-        has_start_listener = any(
-            event_name in getattr(mission, "start_events", [])
-            and self.mission_state(mission) == "available"
-            for mission in self.missions
-        )
-        if self.conversation is not None:
-            if has_active_listener or has_start_listener:
-                self.pending_mission_triggers.append({"event": event_name, "payload": payload})
-            return False
-        context = {"name": event_name, "payload": payload}
-        previous_context = getattr(self, "mission_trigger_context", {})
-        self.mission_trigger_context = context
-        try:
-            active = self.active_mission()
-            if active is not None:
-                section = active.sections.get(event_name) or active.sections.get(f"on_{event_name}")
-                if section:
-                    section_name = event_name if active.sections.get(event_name) else f"on_{event_name}"
-                    self.start_conversation(active, section_name)
-                    if self.conversation is not None:
-                        self.conversation.trigger_context = copy.deepcopy(context)
-                    return True
-            if self.active_mission_id is not None:
-                if has_start_listener:
-                    self.pending_mission_triggers.append({"event": event_name, "payload": payload})
-                return False
-            candidates = sorted(
-                (mission for mission in self.missions if event_name in getattr(mission, "start_events", [])),
-                key=lambda mission: (-int(getattr(mission, "priority", 0)), mission.title.casefold()),
-            )
-            for mission in candidates:
-                if self.mission_state(mission) != "available":
-                    continue
-                if mission.category == "intro" and getattr(self, "world_flags", {}).get("tutorial_complete", False):
-                    continue
-                if mission.category != "intro" and not self.intro_mission_completed():
-                    continue
-                if not self.requirements_met(mission) or not self.mission_is_visible(mission):
-                    continue
-                expression = getattr(mission, "start_expression", "")
-                if expression and not self.evaluate_mission_script_expression(expression):
-                    continue
-                accepted = self.accept_mission(mission, start_accept_dialogue=False)
-                if accepted:
-                    section_name = event_name if mission.sections.get(event_name) else f"on_{event_name}"
-                    if mission.sections.get(section_name):
-                        self.start_conversation(mission, section_name)
-                    elif mission.sections.get("accept"):
-                        self.start_conversation(mission, "accept")
-                    if self.conversation is not None:
-                        self.conversation.trigger_context = copy.deepcopy(context)
-                return accepted
-            return False
-        except MissionExpressionError as error:
-            self.add_journal(f"A mission trigger for '{event_name}' could not be evaluated: {error}")
-            return False
-        finally:
-            self.mission_trigger_context = previous_context
-
-    def process_pending_mission_triggers(self):
-        if self.conversation is not None or not self.pending_mission_triggers:
-            return
-        pending = list(self.pending_mission_triggers)
-        self.pending_mission_triggers = []
-        for index, item in enumerate(pending):
-            self.dispatch_mission_trigger(item.get("event", ""), item.get("payload", {}))
-            if self.conversation is not None:
-                self.pending_mission_triggers = pending[index + 1:] + self.pending_mission_triggers
-                return
-
     def update_scheduled_script_actions(self, dt):
         if not self.scheduled_script_actions:
             return
@@ -1076,262 +965,30 @@ class MissionEventsMixin:
         self.scheduled_script_actions = pending
         for item in due:
             mission = next((entry for entry in self.missions if entry.mission_id == item.get("mission_id")), None)
-            self.execute_mission_script_action(str(item.get("command", "")), str(item.get("payload", "")), mission)
+            with self.speaking_for(mission):
+                self.execute_mission_script_action(str(item.get("command", "")), str(item.get("payload", "")), mission)
 
-    def mission_expression_context(self):
-        def mission_state_value(target):
-            mission = self.find_event_mission(target)
-            return self.mission_state(mission) if mission else "missing"
-
-        def time_since_mission(target):
-            mission = self.find_event_mission(target)
-            if mission is None:
-                return 0.0
-            completed_at = self.world_flags.get(f"mission_completed_at:{mission.mission_id}")
-            if completed_at is None:
-                return 1e9 if self.mission_state(mission) == "done" else 0.0
-            try:
-                return max(0.0, float(self.world_time) - float(completed_at))
-            except (TypeError, ValueError):
-                return 0.0
-
-        def near_port(name, radius=1200.0):
-            port = self.ports_by_name.get(str(name))
-            return bool(port and math.hypot(port.x - self.ship_x, port.y - self.ship_y) <= float(radius))
-
-        def distance_to_port(name):
-            port = self.ports_by_name.get(str(name))
-            return math.hypot(port.x - self.ship_x, port.y - self.ship_y) if port else 1e12
-
-        def island_center(name):
-            for island in self.dynamic_islands:
-                if island["name"] == str(name):
-                    polygon = island["polygon"]
-                    return (sum(x for x, _ in polygon) / len(polygon), sum(y for _, y in polygon) / len(polygon))
-            for site in self.treasure_sites:
-                if site.island_name == str(name) or site.treasure_id == str(name):
-                    return (sum(x for x, _ in site.polygon) / len(site.polygon), sum(y for _, y in site.polygon) / len(site.polygon))
-            return None
-
-        def near_island(name):
-            center = island_center(name)
-            return bool(center and math.hypot(center[0] - self.ship_x, center[1] - self.ship_y) <= 900.0)
-
-        def island_known(name):
-            return bool(self.world_flags.get(f"island_discovered:{name}", False) or any(item["name"] == str(name) for item in self.dynamic_islands))
-
-        def wreck_named(name):
-            return next((item for item in self.shipwrecks if item.wreck_id == str(name) or item.name == str(name)), None)
-
-        def near_wreck(name):
-            wreck = wreck_named(name)
-            return bool(wreck and math.hypot(wreck.x - self.ship_x, wreck.y - self.ship_y) <= 800.0)
-
-        def wreck_known(name):
-            wreck = wreck_named(name)
-            return bool(wreck and wreck.discovered)
-
-        def ships_nearby(radius=1200.0, faction=""):
-            ships = [ship for ship in self.pirates if not ship.dead and ship.hull > 0]
-            ships.extend(ship for ship in self.traffic_ships if ship.hull > 0)
-            return sum(1 for ship in ships if math.hypot(ship.x - self.ship_x, ship.y - self.ship_y) <= float(radius) and (not faction or getattr(ship, "faction", "") == str(faction)))
-
-        def selected_port(name=None):
-            port_name = str(name or self.docked_port or "")
-            return self.ports_by_name.get(port_name)
-
-        def port_prosperity(name=None):
-            port = selected_port(name)
-            return float(getattr(port, "local_prosperity", 0.0)) if port else 0.0
-
-        def port_has_service(service, name=None):
-            port = selected_port(name)
-            return bool(port and (getattr(port, "services", {}) or {}).get(str(service), False))
-
-        def port_has_shipyard(yard_id, name=None):
-            port = selected_port(name)
-            if port is None:
-                return False
-            profile = world_data_module.PORT_SERVICE_DATA.get(port.name, {})
-            return str(yard_id) in profile.get("shipyards", [])
-
-        def shipyard_has_class(yard_id, ship_class):
-            definition = world_data_module.SHIPYARD_DEFINITIONS.get(str(yard_id), {})
-            return str(ship_class) in definition.get("ship_classes", [])
-
-        def entity_position(kind, name):
-            kind = self.script_entity_kind(kind)
-            name = str(name)
-            entity = self.find_script_entity(kind, name)
-            if entity is None:
-                return None
-            if kind in {"island", "reef"}:
-                if isinstance(entity, dict):
-                    polygon = entity.get("polygon", [])
-                    if polygon:
-                        return sum(float(point[0]) for point in polygon) / len(polygon), sum(float(point[1]) for point in polygon) / len(polygon)
-                    if "x" in entity and "y" in entity:
-                        return float(entity["x"]), float(entity["y"])
-                    return None
-                return float(entity.center_x), float(entity.center_y)
-            if kind == "fleet":
-                ships = [
-                    ship for group in (self.pirates, self.traffic_ships, self.fleet)
-                    for ship in group
-                    if getattr(ship, "fleet_id", "") == name
-                    and float(getattr(ship, "hull", 0.0)) > 0.0
-                    and not getattr(ship, "sinking", False)
-                    and not getattr(ship, "dead", False)
-                ]
-                if ships:
-                    return sum(float(ship.x) for ship in ships) / len(ships), sum(float(ship.y) for ship in ships) / len(ships)
-            if isinstance(entity, dict):
-                if "x" in entity and "y" in entity:
-                    return float(entity["x"]), float(entity["y"])
-                return None
-            if hasattr(entity, "x") and hasattr(entity, "y"):
-                return float(entity.x), float(entity.y)
-            return None
-
-        def distance_to_entity(kind, name):
-            point = entity_position(kind, name)
-            return math.hypot(point[0] - self.ship_x, point[1] - self.ship_y) if point else 1e12
-
-        def entity_exists(kind, name):
-            return self.find_script_entity(str(kind), str(name)) is not None
-
-        current_port = selected_port()
-        conversation_context = getattr(getattr(self, "conversation", None), "trigger_context", {})
-        trigger_context = conversation_context or getattr(self, "mission_trigger_context", {}) or {}
-        trigger_payload = trigger_context.get("payload", {}) if isinstance(trigger_context, dict) else {}
-
-        def trigger_number(key, default=0.0):
-            try:
-                value = float(trigger_payload.get(key, default))
-            except (TypeError, ValueError, OverflowError):
-                return default
-            return value if math.isfinite(value) else default
-
-        variables = {
-            "gold": self.gold,
-            "time": self.world_time,
-            "world_time": self.world_time,
-            "at_sea": self.docked_port is None,
-            "docked": self.docked_port is not None,
-            "docked_port": self.docked_port or "",
-            "region": self.current_player_region(),
-            "ship_class": self.current_ship,
-            "hull": self.player_hull,
-            "hull_percent": 100.0 * self.player_hull / max(1, self.player_max_hull),
-            "wind_strength": float(self.wind_strength),
-            "wind_angle": float(self.wind_angle),
-            "sail_setting": float(self.sail_setting),
-            "sail_percent": float(self.sail_setting) * 100.0,
-            "oars_deployed": bool(self.oars_deployed),
-            "speed": math.hypot(self.ship_vx, self.ship_vy),
-            "fleet": sum(1 for ship in self.fleet if ship.hull > 0 and not ship.sinking and not getattr(ship, "mission_support_for", "") and not getattr(ship, "parked_port", "")),
-            "escorts": sum(1 for ship in self.fleet if ship.hull > 0 and not ship.sinking and not getattr(ship, "mission_support_for", "") and not getattr(ship, "parked_port", "")),
-            "fleet_power": self.player_fleet_power(),
-            "jobs": self.completed_day_jobs,
-            "relics": len(self.relics),
-            "unique_items": len(self.unique_items),
-            "cargo_load": self.cargo_load(),
-            "cargo_free_space": self.cargo_free_space(),
-            "nearby_ships": ships_nearby(),
-            "player_speed": math.hypot(self.ship_vx, self.ship_vy),
-            "combat_rating": float(getattr(self, "combat_rating", 0.0)),
-            "combat_kills": int(getattr(self, "combat_kills", 0)),
-            "is_disabled": bool(getattr(self, "player_disabled", False)),
-            "disabled": bool(getattr(self, "player_disabled", False)),
-            "boarding": bool(getattr(self, "boarding_open", False)),
-            "boarding_target": str(getattr(getattr(self, "boarding_target", None), "name", "")),
-            "current_port_faction": str(getattr(current_port, "faction", "")),
-            "current_port_prosperity": float(getattr(current_port, "local_prosperity", 0.0)) if current_port else 0.0,
-            "current_port_services": tuple(key for key, enabled in (getattr(current_port, "services", {}) or {}).items() if enabled) if current_port else (),
-            "current_port_shipyards": tuple(world_data_module.PORT_SERVICE_DATA.get(current_port.name, {}).get("shipyards", [])) if current_port else (),
-            "event_name": str(trigger_context.get("name", "")) if isinstance(trigger_context, dict) else "",
-            "event_entity": str(trigger_payload.get("name", trigger_payload.get("entity_id", ""))) if isinstance(trigger_payload, dict) else "",
-            "event_entity_kind": str(trigger_payload.get("entity_kind", "")) if isinstance(trigger_payload, dict) else "",
-            "event_entity_id": str(trigger_payload.get("entity_id", "")) if isinstance(trigger_payload, dict) else "",
-            "event_faction": str(trigger_payload.get("faction", "")) if isinstance(trigger_payload, dict) else "",
-            "event_ship_class": str(trigger_payload.get("ship_class", "")) if isinstance(trigger_payload, dict) else "",
-            "event_prosperity": trigger_number("prosperity"),
-            "event_hull_percent": trigger_number("hull_percent"),
-            "event_by_player": bool(trigger_payload.get("by_player", False)) if isinstance(trigger_payload, dict) else False,
-            "event_x": trigger_number("x"),
-            "event_y": trigger_number("y"),
-            "event_cause": str(trigger_payload.get("cause", "")) if isinstance(trigger_payload, dict) else "",
-            "event_previous_faction": str(trigger_payload.get("previous_faction", "")) if isinstance(trigger_payload, dict) else "",
-            "event_attacker": str(trigger_payload.get("attacker", "")) if isinstance(trigger_payload, dict) else "",
-            "event_attacker_faction": str(trigger_payload.get("attacker_faction", "")) if isinstance(trigger_payload, dict) else "",
-            "event_port": str(trigger_payload.get("port", "")) if isinstance(trigger_payload, dict) else "",
-            "event_services": tuple(str(value) for value in trigger_payload.get("services", [])) if isinstance(trigger_payload, dict) and isinstance(trigger_payload.get("services", []), (list, tuple, set)) else (),
-            "event_shipyards": tuple(str(value) for value in trigger_payload.get("shipyards", [])) if isinstance(trigger_payload, dict) and isinstance(trigger_payload.get("shipyards", []), (list, tuple, set)) else (),
-            "event_amount": trigger_number("amount"),
-            "event_combat_rating": trigger_number("combat_rating", float(getattr(self, "combat_rating", 0.0))),
-            "event_previous_combat_rating": trigger_number("previous", float(getattr(self, "combat_rating", 0.0))),
-            "random": lambda: self.rng.uniform(0.0, 100.0),
-        }
-        functions = {
-            "flag": lambda key: self.world_flags.get(str(key), False),
-            "variable": lambda key, scope="world": self.script_variable(key, scope),
-            "var": lambda key, scope="world": self.script_variable(key, scope),
-            "visited": lambda name: bool(self.world_flags.get(f"visited_port:{name}", False)),
-            "visits": lambda name: int(self.world_flags.get(f"port_visits:{name}", 0)),
-            "mission": mission_state_value,
-            "since_mission": time_since_mission,
-            "event": lambda key: self.mission_event_states.get(str(key), {}).get("status", "missing"),
-            "standing": lambda faction: self.faction_standing(str(faction)),
-            "upgrade": lambda key: int(self.upgrades.get(str(key), 0)),
-            "cargo": lambda good: self.cargo_quantity(str(good)),
-            "near_port": near_port,
-            "distance_to_port": distance_to_port,
-            "near_island": near_island,
-            "island_known": island_known,
-            "near_wreck": near_wreck,
-            "wreck_known": wreck_known,
-            "ships_nearby": ships_nearby,
-            "has_mission": lambda target: mission_state_value(target) in {"active", "done"},
-            "has_flag": lambda key: bool(self.world_flags.get(str(key), False)),
-            "port_faction": lambda name: getattr(self.ports_by_name.get(str(name)), "faction", "") if self.ports_by_name.get(str(name)) else "",
-            "port_prosperity": port_prosperity,
-            "port_has_service": port_has_service,
-            "port_has_shipyard": port_has_shipyard,
-            "shipyard_has_class": shipyard_has_class,
-            "distance_to_entity": distance_to_entity,
-            "entity_exists": entity_exists,
-            "faction_standing": lambda faction: self.faction_standing(str(faction)),
-            "escort_count": lambda: sum(1 for ship in self.fleet if ship.hull > 0 and not ship.sinking and not getattr(ship, "mission_support_for", "") and not getattr(ship, "parked_port", "")),
-            "has_ship_class": lambda ship_class: self.current_ship == str(ship_class) or any(ship.ship_type == str(ship_class) for ship in self.fleet if ship.hull > 0),
-        }
-        return variables, functions
-
-    def evaluate_mission_script_expression(self, expression):
-        variables, functions = self.mission_expression_context()
-        return bool(compiled_expression(expression).evaluate(variables, functions))
-
-    def update_active_mission_encounters(self):
-        if self.conversation is not None:
+    def update_mission_encounters(self):
+        """Missions with an `encounter` scene play it for every ship they come near."""
+        if self.conversation is not None or self.scene_queue:
             return
-        mission = self.active_mission()
-        if mission is None or not mission.sections.get("encounter"):
+        listening = [mission for mission in self.active_missions() if mission.sections.get("encounter")]
+        if not listening:
             return
-        vessels = [ship for ship in self.traffic_ships if ship.hull > 0]
-        vessels.extend(ship for ship in self.pirates if not ship.dead and ship.hull > 0)
-        nearby = sorted(
-            (ship for ship in vessels if math.hypot(ship.x - self.ship_x, ship.y - self.ship_y) <= 650.0),
-            key=lambda ship: math.hypot(ship.x - self.ship_x, ship.y - self.ship_y),
-        )
-        for vessel in nearby:
-            key = f"mission_encounter:{mission.mission_id}:{vessel.name}"
-            if self.world_flags.get(key):
-                continue
-            self.set_world_flag(key, True)
-            self.start_conversation(mission, "encounter")
-            return
+        vessels = [*(ship for ship in self.pirates if not ship.dead), *self.traffic_ships]
+        nearby = sorted((math.hypot(ship.x - self.ship_x, ship.y - self.ship_y), ship.name, ship) for ship in vessels if ship.hull > 0)
+        for distance, name, vessel in nearby:
+            if distance > 650.0:
+                return
+            for mission in listening:
+                key = f"mission_encounter:{mission.mission_id}:{name}"
+                if not self.world_flags.get(key):
+                    self.set_world_flag(key, True)
+                    self.play_scene(mission, "encounter", context={"name": "encounter", "payload": {"name": name, "ship_class": vessel.ship_type, "faction": vessel.faction}})
+                    return
 
     def update_ambient_missions(self, dt):
-        if self.conversation is not None or not self.intro_mission_completed():
+        if self.conversation is not None or self.scene_queue or not self.intro_mission_completed():
             return
         cache_key = (id(self.missions), len(self.missions))
         if getattr(self, "_ambient_mission_candidates_key", None) != cache_key:
@@ -1365,7 +1022,7 @@ class MissionEventsMixin:
             if maximum and state["trigger_count"] >= maximum:
                 state["status"] = "completed"
                 continue
-            if not getattr(mission, "ambient", False) and self.active_mission_id is not None:
+            if not mission.ambient and (self.reason_not_to_start(mission) or self.docked_port and self.offer_made_this_call):
                 continue
             if not self.mission_offer_location_matches(mission):
                 continue
@@ -1375,14 +1032,15 @@ class MissionEventsMixin:
                 continue
             expression = getattr(mission, "offer_expression", "")
             try:
-                if expression and not self.evaluate_mission_script_expression(expression):
+                if expression and not self.evaluate_mission_script_expression(expression, mission):
                     continue
             except MissionExpressionError as error:
                 self.add_journal(f"Mission scene '{mission.title}' has an invalid condition: {error}")
                 state["status"] = "completed"
                 continue
             state["status"] = "active"
-
+            if not mission.ambient:
+                self.offer_made_this_call = True
             self.start_conversation(
                 mission, "offer",
                 continuation={"action": "finish_ambient_scene", "mission_id": mission.mission_id},
@@ -1801,7 +1459,7 @@ class MissionEventsMixin:
 
     def spawn_event_island(self, action, event_id, trigger_count, action_index):
         name = str(action.get("name", "Uncharted Cay"))
-        if any(item["name"] == name for item in self.dynamic_islands):
+        if self.island_named(name) is not None:
             return False
         offset_x = float(action.get("offset_x", 1800.0))
         offset_y = float(action.get("offset_y", 900.0))
@@ -1831,30 +1489,11 @@ class MissionEventsMixin:
                 return False
             if any(is_near_polygon_edge(point[0], point[1], points, 70.0) for point in polygon):
                 return False
-        record = {"name": name, "polygon": points}
-        self.dynamic_islands.append(record)
-        self.land.append(points)
+        self.add_scripted_island(name, points)
         self.set_world_flag(f"island_discovered:{name}", True)
         self.add_journal(f"A previously uncharted island has appeared on the chart: {name}.")
         self.toast_message(f"Land, where the chart has none: {name}.", 6.0)
         return True
-
-    def reveal_event_island(self, name):
-        name = str(name)
-        matched = False
-        for site in self.treasure_sites:
-            if site.island_name == name or site.treasure_id == name:
-                site.revealed = True
-                matched = True
-        for island in self.dynamic_islands:
-            if island["name"] == name:
-                island["revealed"] = True
-                matched = True
-        if matched:
-            self.set_world_flag(f"island_discovered:{name}", True)
-            self.add_journal(f"The island of {name} has been marked on your chart.")
-            self.toast_message(f"{name} is on your chart.", 4.0)
-        return matched
 
     def format_mission_event_text(self, value, values=None):
         try:
@@ -1891,24 +1530,17 @@ class MissionEventsMixin:
         if mission is None or new_state not in {"available", "active", "done", "failed"}:
             return
         if new_state == "active":
-            if self.active_mission_id not in {None, mission.mission_id}:
-                return
-            self.active_mission_id = mission.mission_id
-            self.mission_origin_port = self.resolve_mission_start_port(mission) if hasattr(self, "resolve_mission_start_port") else (self.docked_port or mission.source)
-            self.mission_kills = 0
-            self.mission_waypoint_index = 0
-            self.mission_returning = False
-            self.mission_completion_started = False
-            self.mission_fleet_spawned = False
-            if mission.objective_type == "kills":
-                self.spawn_mission_fleet(mission)
-        elif self.active_mission_id == mission.mission_id:
-            self.active_mission_id = None
-            self.mission_origin_port = ""
-        self.mission_states[mission.mission_id] = new_state
+            if mission.mission_id not in self.missions_in_hand:
+                self.take_on_mission(mission)
+        elif mission.mission_id in self.missions_in_hand:
+            self.put_down_mission(mission, new_state)
+        else:
+            self.mission_states[mission.mission_id] = new_state
 
     def execute_mission_script_action(self, command, payload, mission=None):
-        action = MissionParser.parse_event_action(f"{command} {payload}".strip())
+        action = MissionParser.parse_event_action(fill_in(f"{command} {payload}".strip(), self, mission))
+        if action["type"] in PARSERS:
+            return self.perform_script_action(action, mission)
         if action["type"] == "spawn_fleet":
             serial = int(getattr(self, "mission_fleet_action_serial", 0)) + 1
             self.mission_fleet_action_serial = serial
@@ -1950,7 +1582,9 @@ class MissionEventsMixin:
     def execute_mission_event_actions(self, actions, event, state):
         for action_index, action in enumerate(actions):
             kind = action["type"]
-            if kind == "spawn_fleet":
+            if kind in PARSERS:
+                self.perform_script_action(action, self.find_event_mission(self.mission_context_id or ""))
+            elif kind == "spawn_fleet":
                 state["fleet_serial"] += 1
                 fleet_id = self.spawn_event_fleet(
                     action,
@@ -2155,7 +1789,7 @@ class MissionEventsMixin:
             elif kind == "emit_event":
                 self.dispatch_mission_trigger(action.get("event", ""), action.get("payload", {}))
             elif kind == "reveal_island":
-                if not self.reveal_event_island(action.get("name", "")):
+                if not self.reveal_island(action.get("name", "")):
                     self.add_journal(f"The chart records no island named {action.get('name', 'unknown')}.")
             elif kind == "spawn_island":
                 if not self.spawn_event_island(action, event["id"], state["trigger_count"], action_index):
@@ -2327,4 +1961,4 @@ class MissionEventsMixin:
                 if self.evaluate_mission_event_condition(event["trigger"], state["random_rolls"]):
                     self.schedule_mission_event(event["id"])
         self.update_ambient_missions(dt)
-        self.update_active_mission_encounters()
+        self.update_mission_encounters()

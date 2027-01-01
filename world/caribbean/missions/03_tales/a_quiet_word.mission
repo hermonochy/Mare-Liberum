@@ -3,7 +3,9 @@ mission "A Quiet Word"
     description "Take a champion town crier from Lantern Bay to Tortuga. He has lost his voice."
     source "Lantern Bay"
     destination "Tortuga"
-    reward 320
+    reward auto
+    passengers 1
+    deadline auto
     passengers 1
     to show
         expression time >= 1000 and jobs >= 2

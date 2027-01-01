@@ -4,7 +4,8 @@ mission "The Pearl That Wasn't"
     description "Help Lio at Pearlward."
     source "Nacre"
     destination "Pearlward"
-    reward 195
+    reward auto
+    deadline auto
     speaker offer "Lio"
     offer_expression "flag('mirror_revised_02') and not flag('mirror_revised_side_01')"
     on offer

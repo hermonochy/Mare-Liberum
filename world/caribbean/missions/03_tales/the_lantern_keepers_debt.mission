@@ -3,7 +3,9 @@ mission "The Lantern Keeper's Debt"
     description "The lantern keeper of Lantern Bay owes a barrel of oil to the keeper at Last Light. Take it to her."
     source "Lantern Bay"
     destination "Last Light"
-    reward 290
+    reward auto
+    cargo_tons 1
+    deadline auto
     to show
         expression time >= 800 and jobs >= 2
     on offer
