@@ -1,0 +1,58 @@
+mission "The Tongue of the Bell"
+    category "main"
+    description "The bell at Farrow hasn't got a tongue. Somebody fished it up years ago, and hung it in a clock. Take it from Asterport to the Sunken Choir."
+    source "Pearlward"
+    destination "Sunken Choir"
+    waypoint "Asterport" "Steal the pendulum out of the tide clock."
+    reward 320
+    deadline auto
+    lead "Jessamy Reave is on the steps at Pearlward with her boots off. She's remembered something."
+    to offer
+        has "The List: done"
+    on offer
+        conversation
+            `"It's no good going up there," says Jessamy Reave. She's wringing out a sock. "I've dived on it. It's still hanging. It's as green as a frog. But it's got no *tongue*. Somebody had it away, the year after. It'd be about so long, and it's bronze, and it weighs as much as a horse. It had a ring on the top, with a fish."`
+            `Wyn's got a very odd expression on.`
+            `"With a fish," she says.`
+            `"What?" you say.`
+            `"I look at it every *morning*," says Wyn. "I set my *watch* by it. It goes *thud*. I've always said that it sounded as if it wanted to be something else."`
+            choice
+                `"We're going to have to steal a clock."`
+                    `"We're going to have to steal a *bit* of a clock," says Wyn.`
+                    accept
+                `"Let me think about how you'd lift that."`
+                    defer
+    on accept
+        log "The bell at Farrow has lost its tongue. Jessamy says that it was bronze, as long as a man, with a fish on the ring. Wyn knows where it is. It's the pendulum of the tide clock at Asterport. It's been telling the wrong time for eighteen years."
+    on waypoint_1
+        conversation
+            `You do it at two in the morning. You've got a block and tackle, and eleven people in their socks. Wyn's holding a dark lantern. It's as quiet as the grave.`
+            `The pendulum goes over. *Thud.* It comes back. There's a fish on it.`
+            `"On three," you whisper. "And nobody drop it."`
+            `They drop it.`
+            `You wouldn't think that a thing could be so loud. It goes down the front at Asterport, *bong*, and off the customs house, and back. The pigeons go up. There's a light, in a window. There's another. The whole of the sea front's lit up like a theatre, and you're standing in the middle of it, in your socks, with one arm round a pendulum.`
+            `There's a man on the steps of the harbour office, in a nightcap. It's the harbourmaster. He's got his watch in his hand. Behind him there's half of the town. They look at you. They look at the clock.`
+            `"It's stopped," says the harbourmaster slowly.`
+            `"Yes," you say. "We can explain."`
+            `"It's *stopped*," he says. He comes down the steps. He's got tears in his eyes. "It's been wrong since I was a *midshipman*. I've had to take off eleven minutes, and carry one. I do it in my *sleep*. And now it's stopped. It'll be *right*. It'll be right *twice a day!*" He takes you by the hand. He turns round to them all. "I didn't see anything," says the harbourmaster. "Did anybody see anything?"`
+            `"We're all in bed," says somebody.`
+            `They carry it down to the ship for you.`
+    on visit
+        conversation
+            `The tide's gone out again. It's further than it has ever been. At the Sunken Choir there's a whole new row of roofs, and you can see the top of the bell tower. It's black, and streaming, and there's a heron on it.`
+            `"It'll stand clear tomorrow night," says Jessamy Reave. "Right down to the door. It'll be an hour. It mightn't be that." She's running her thumb round the fish. She used to polish it on Saturdays. "Then it'll all come back," she says. "It'll be looking for the way through."`
+            choice
+                `"Can you hang it?"`
+                    `"I could do it asleep," says Jessamy. "I generally do."`
+                `"You don't have to go out there again."`
+                    `"Lovey," says Jessamy Reave, "I've never been anywhere *else*."`
+    on complete
+        conversation
+            `They get it up there that night, by boat, with ropes, and a good deal of language. You hold the lantern. When she's put in the pin, she pats it, and it swings, just an inch, and it just touches.`
+            `It makes hardly any noise. It's about as loud as somebody putting down a spoon.`
+            `Every single person on the roofs has stopped talking. There are two hundred of them. They're all that there is. Some of them hadn't been born.`
+            `"*That's* it," says an old man. "That's what it did on *Sundays*."`
+        modify_entity port "Asterport" news "The tide clock has stopped. The harbourmaster's been told that somebody stole the pendulum. He says that he'll get round to it. He's having a lie in."
+        log "We stole the pendulum out of the tide clock at Asterport. We dropped it. The whole town came out. They carried it down to the ship for us."
+        log "It's hung. Jessamy put in the pin. She let it touch, just the once, and they all heard it."
+        log "It's tomorrow night. There'll be about an hour."

@@ -3,8 +3,7 @@ mission "A Crate of Healthy Roots"
     description "Take two hundred Penitente cuttings to be passed at Nueva Esperanza, and then to the hill growers of Puerto Cielo."
     source "Santa Isabela"
     destination "Puerto Cielo"
-    reward auto
-    cargo_tons 4
+    reward 500
     deadline auto
     waypoint "Nueva Esperanza" "Have the botanist pass the young trees as clean"
     objective route

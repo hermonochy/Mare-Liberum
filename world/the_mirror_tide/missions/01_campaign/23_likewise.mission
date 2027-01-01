@@ -1,0 +1,68 @@
+mission "Likewise"
+    category "main"
+    description "Sign the register at Pearlward. Then go home. It's number nine, Bell Street."
+    source "Pearlward"
+    destination "Farrow"
+    reward 2000
+    deadline none
+    illustration "harbour_dawn"
+    lead "The harbour clerk at Pearlward has got the register out. He says that there's no hurry."
+    to offer
+        has "Ten Yards of Water: done"
+    on offer
+        conversation
+            `The clerk has his round spectacles on, and a clean collar. He looks up.`
+            `"Back already?" he says.`
+            `"Yes," you say.`
+            `He turns the register round for you. He's opened it at the page. There's the name, and there it is again. There's the fourteenth, and there's a date that's nineteen days after that. They're the same hand. You see it now, though. There's a slope to the one. You'd have to know.`
+            `You take the pen in your left hand.`
+            `*<player_name>,* you write. *The* Likewise*. Out of Farrow.*`
+            `The blotter comes down. It doesn't stop. He looks at the word for a while, and he gets out his handkerchief, and does something to his spectacles.`
+            `"My aunt had a house in Chapel Street," says the clerk. "I've still got the *key*." He isn't twinkling in the least. "Will you be staying long, Captain?"`
+            choice
+                `"Yes."`
+                    accept
+                `"I thought that I might."`
+                    accept
+                `"Ask me again in the morning."`
+                    defer
+    on accept
+        log "Signed the register at Pearlward. The clerk asked if I'd be staying long."
+    on depart
+        conversation
+            `There's a line of boats going south. They've got beds on, and hen coops, and grandfather clocks. There's a white ship of the Court's in front, with Lady Vaunt on it, and a black one behind, and they're arguing about the pace. They dip their flags to you when you go by. All of them do.`
+            `Tib's at the wheel. He's coiling a rope with his foot. He's doing it *your* way.`
+            `"*A harbour's a shop, with boats,*" says Tib, to one of the new hands. He does the voice.`
+    on visit
+        conversation
+            `There's a crab on the third step.`
+            `There are eleven steps, and there's a blue door. Wyn's painted it. She's got some on her nose. They've had the eel out. He's in the horse trough, and he's been told that he can come in when it rains. There's a smell of wet plaster, and something's burning.`
+            `There's the shape of a plate on the wall, where the plate was. There's a table. It took four people to get the mud off it. There's one chair from Asterport, and there's one from the Ormes' ship. There's one that Auntie Teasel has sent, without any note.`
+            `"We're one *over*," says Wyn. She's counted it three times.`
+            choice
+                `"Leave it there."`
+                    `"I was *going* to," says Wyn.`
+                `"Somebody might come."`
+                    `"Somebody had better," says Wyn. "I've made enough for six."`
+    on complete
+        conversation
+            `It's the evening. The lamps are lit, here and there, going up the hill. There's someone trying out a piano. It's full of sand.`
+            `Wyn's gone to see about some milk. You're sitting on the step, with the scarf on. There's a flap in the blue door, for letters. Nobody's used it for nineteen years. It's got a limpet on it.`
+            `It rattles.`
+            `You look up and down the street. There isn't anybody there. It's on the mat. It's damp, as though it had come a long way through somewhere narrow. It's got your name on, in your own writing. There's a slope to it.`
+            `*Dear Me,*`
+            `*Dad's measured it. It's shut. But there's a crack at the bottom that you could just about get a letter through. He says that it isn't worth the plaster.*`
+            `*Mum says, have you got a vest on.*`
+            `*I've been sitting here trying to think what I wanted to tell you. I had a whole list. But you'd know all of it. So I just thought that I'd say that I had my dinner, and it was fish, and we've moved the stove back. I told them about the goose. They laughed till Dad had to go and sit in the yard.*`
+            `*Write and say what you had.*`
+            `*Yours (well, you would be),*`
+            `*Me.*`
+            `You read it again. And then you go in, and you light the lamp, and find a pen. You sit down in your chair. You take it up in your left hand.`
+            `*Dear Me,* you write.`
+        set campaign_complete true
+        adjust_relation "Luminous Court" 20
+        adjust_relation "Concord of Isles" 30
+        adjust_relation "Tidebound League" 30
+        modify_entity port "Farrow" news "There are lights all the way up Bell Street. Somebody's got the baker's oven going. He says that he'd like to know who painted a face on his sign, because he's never taking it down."
+        log "I'm home. It's number nine, Bell Street. There's a blue door."
+        log "There was a letter on the mat."

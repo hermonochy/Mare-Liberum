@@ -19,6 +19,7 @@ class Island:
     hidden: bool = False
     discovered: bool = False
     terrain: str = ""
+    volcano: float = 0.0
 
     def __post_init__(self):
         if not self.terrain:

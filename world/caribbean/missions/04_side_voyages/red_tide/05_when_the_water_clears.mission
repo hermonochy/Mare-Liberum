@@ -3,7 +3,7 @@ mission "When the Water Clears"
     description "Bring the scholar's last letter to Mermaid's Rest and see whether the fish have come back."
     source "San Telmo"
     destination "Mermaid's Rest"
-    reward auto
+    reward 520
     deadline auto
     to offer
         has "A Sample in Glass: done"

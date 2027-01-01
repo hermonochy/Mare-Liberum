@@ -3,7 +3,7 @@ mission "Three Flags at Dusk"
     description "Doctor Salvatierra is to put the evidence before the captains of three flags at San Telmo. Bring her the button."
     source "Nueva Esperanza"
     destination "San Telmo"
-    reward auto
+    reward 560
     deadline auto
     to offer
         has "A Name Scratched in Brass: done"

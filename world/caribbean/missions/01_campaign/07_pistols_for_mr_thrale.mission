@@ -3,11 +3,10 @@ mission "Pistols for Mr Thrale"
     description "Take Barnaby Thrale back to his patron at Havana. He has asked to stop at Belle Rive on the way, because somebody there is going to shoot him."
     source "Saint Brigid"
     destination "Havana"
-    reward auto
+    reward 240
     passengers 1
     deadline auto
     waypoint "Belle Rive" "Be Mr Thrale's second"
-    passengers 1
     illustration "harbour_dawn"
     to offer
         has "The Ox, the Angel and the Storm: done"

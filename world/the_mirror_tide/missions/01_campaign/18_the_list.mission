@@ -1,0 +1,58 @@
+mission "The List"
+    category "main"
+    description "The Court votes on Mr Orme's bill tomorrow. Lady Vaunt wants a witness. Fetch Jessamy Reave from the Sunken Choir, and get her there in time."
+    source "Pearlward"
+    destination "Pearlward"
+    waypoint "Sunken Choir" "Ask Captain Reave if she'll come and speak to the Court."
+    reward 280
+    deadline auto
+    illustration "hearing"
+    lead "Lady Vaunt is at Pearlward. She's on page four hundred of the minutes, and she's losing her voice."
+    to offer
+        has "One for One: done"
+    on offer
+        conversation
+            `"I've read them the minutes since *Michaelmas*," whispers Lady Vaunt. It's the first time that anybody has ever heard her whisper, and a crowd's collected. "I can do until tomorrow. Then they'll vote. There's four against, and that's me, and Tolliver, and Ash, and poor old Selwyn, who's asleep. There's Finch and Dunmow and Carnow back. We've *got* it. But I don't want to win it by *arithmetic*." She takes hold of your collar. "I want them to hear that list," croaks the Admiral. "I want it read out by somebody who *lives* there. I want that woman from the Choir."`
+            `"She says that you never sent a boat."`
+            `"We didn't," says Lady Vaunt. She lets go of you. "You can tell her that I said so."`
+            choice
+                `"I'll tell her."`
+                    accept
+                `"Keep reading, ma'am. I'll be back."`
+                    defer
+    on accept
+        log "The vote's tomorrow. Lady Vaunt has been reading the minutes to them for weeks. She wants Jessamy Reave to come and read out the list."
+    on waypoint_1
+        conversation
+            `"No," says Jessamy Reave.`
+            `She's got the letter. She keeps it in a tin. She shows it to you. It's from the Court, and it's nineteen years old. It's got a crest on it. *We are informed that there has been some flooding. We should be glad to know to whom we ought to write.*`
+            `"I've been going to take it back to them," she says. "I've been going to walk in there, and put it down on the table. I've thought about it every day. I've had what I'd say all ready." She puts the lid on the tin. "And then you think, what for? They'd only send you another one."`
+            choice
+                `"There's three pages of names. Asterport's first."`
+                    goto names
+                `"Farrow isn't on the list. They'd crossed it off already."`
+                    goto names
+            label names
+                `She doesn't say anything. She looks out over the water. There's a weathercock sticking up out of it, and somebody's hung a shirt on it.`
+                `"Have they got a *Mrs* somebody, at Asterport?" says Jessamy Reave. "With a shop? Have they got a boy that holds the ropes?" She's picked up the tin. She's put it inside her coat. "They'll have to take me as I am," she says. "I haven't got any other boots."`
+    on visit
+        conversation
+            `There are nine tall chairs, and nine lamps. There's Mr Orme, at the small table in the middle, with a bandage round his head, and a clean sheet of paper. He half gets up when he sees you. He really can't help being polite.`
+            `She walks the whole length of the floor, in her sea boots. She leaves a wet mark for every step. She gets to the table, and she puts down the tin.`
+            `"You wanted to know who to write to," says Jessamy Reave.`
+            `And then she takes up the list, and reads it. She doesn't say anything else. She reads it in that voice, like a cello, with the whole Court sitting there. *Asterport. Halfpenny Bank. Nacre. Otherwise. Plenty. Reedhaven.* She stops for a little after each one, as if she'd been told to wait for an answer. *Saltward. Seldom. Serein. Stillwater. Tallowmere.* By the end of the second page you can hear somebody crying, up in the gallery. At the end of the third one she folds it up.`
+            `"Farrow's not down here," she says. "I expect that it's a clerk's mistake."`
+    on complete
+        conversation
+            `"Those in favour," says Lady Vaunt.`
+            `You look along the row. There's Lord Finch, with his eyes streaming, and his arms folded. There are Dunmow, and Carnow. There's an old man with a pale nose, and it's Lord Bree. It isn't the one that you left with the worms. He's got a bit of card in his hand, and he's reading it over and over.`
+            `And there's Lady Marl. She's got her ring on the right. She's had a letter as well. She stands up.`
+            `"I was told that it would be *quiet*," says Lady Marl. "Nobody said how." She looks over at Mr Orme. She's the kindest person in the room, and you wouldn't have wanted to be him. "I think that you ought to be ashamed of yourself," she says.`
+            `There isn't a hand up. There isn't one.`
+            `Mr Orme's squaring up his papers. "I'd *so* hoped that we could do it properly," he says. He puts on his hat, over the bandage. "It doesn't really need the vote, you know. It was only to be *tidy*." He goes out by the side door. He wipes his boots on the way.`
+        modify_entity port "Pearlward" news "The Court has thrown out Mr Orme's bill, nine to nothing. Lord Selwyn woke up for it. They've sent a boat to the Sunken Choir. It's nineteen years late, and they've put blankets in it."
+        adjust_relation "Luminous Court" 20
+        adjust_relation "Tidebound League" 25
+        log "Jessamy Reave read them the list. She read all three pages, and then she asked where Farrow was. The vote was nine to nothing."
+        log "The other Lady Marl voted against. So did the other Lord Bree. All that anybody had needed to do was tell them."
+        log "He's going to do it anyway. He only wanted the vote to be tidy."

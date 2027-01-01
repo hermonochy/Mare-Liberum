@@ -3,12 +3,11 @@ mission "The Lantern Rehearsal"
     description "Collect singers from Port de Lune and Belle Rive, and bring them to Santa Isabela. Then somebody has to tell the guilds what the song means."
     source "Havana"
     destination "Santa Isabela"
-    reward auto
+    reward 540
     passengers 12
     deadline auto
     waypoint "Port de Lune" "Collect the mourners' choir"
     waypoint "Belle Rive" "Collect the nurses and their lullaby"
-    passengers 12
     objective route
     to offer
         has "A Song Without a Name: done"

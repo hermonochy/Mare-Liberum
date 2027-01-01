@@ -1,0 +1,47 @@
+mission "Washing Day"
+    category "side"
+    description "Flotsam is about to run into Mrs Dunnet's. Bring ten lots of sailcloth, as fast as you can, and tell nobody that it's going to be a sail."
+    source "Lanternfall"
+    destination "Flotsam"
+    lead "There's a very small boat tied up at Lanternfall, with a very small captain."
+    reward 420
+    deadline auto
+    objective cargo "canvas" 10 says "Have ten lots of sailcloth aboard"
+    to offer
+        has "The Small Girl with the String: done"
+    to show
+        expression since_mission('The Small Girl with the String') >= 500 and jobs >= 4
+    on offer
+        conversation
+            `She's rowed eleven miles. She's got blisters, and the exercise book is down the front of her jersey.`
+            `"It's Mrs Dunnet's," says Tilly Gudgeon. She's so out of breath that she has to draw it for you. Mrs Dunnet's is an island, about a quarter of a mile across, with one house on it, and one Mrs Dunnet. There's a dotted line going straight into the front door. "We got a wind I didn't know about. I've got out all the sheets, and the tablecloths, and the curate's *things*, and it isn't enough. I can't get her head round. I need ten lots of sailcloth. I've got four pounds."`
+            `"Have you told your uncle?"`
+            `"He's made a speech," says Tilly bitterly. "He says that Mrs Dunnet is to *stand back*."`
+            choice
+                `"Keep your four pounds. Get in."`
+                    accept
+                `"I can't, not just now."`
+                    defer
+    on accept
+        move_entity island "The Raft" 17760 26080
+        move_entity port "Flotsam" 17606.5 25269.8
+        modify_entity port "Flotsam" news "There's an island getting in the way. The Mayor has written to it. It hasn't answered."
+        log "Flotsam's going to hit Mrs Dunnet's. Tilly has got every sheet in the village out, and it isn't enough. We need ten lots of sailcloth."
+    on visit
+        remove_cargo canvas 10
+        conversation
+            `You can see Mrs Dunnet. She's on her doorstep with a broom. She's about sixty yards away, and there's a good deal less of it every minute.`
+            `They're all out on the front with their arms folded, telling her to move. Nobody's looking up the hill. That's as well. Your whole crew's up there, with ten lots of sailcloth, and every clothes peg in the village, and a child of nine is telling them what to do.`
+            `"*Haul!*" says Tilly. "Not you, you're pulling the *vicarage!* Now *let go!*"`
+            `It goes up with a crack like a gun. The whole of Flotsam leans over. There are ducks sliding down the high street. The church bell rings, all by itself. Very slowly, with a noise like a cow getting up, thirty houses and a pond start to turn.`
+            `You go past Mrs Dunnet's with four feet to spare. She hits you with the broom as you go by.`
+    on complete
+        give_gold 320
+        conversation
+            `"You see?" says Mayor Gudgeon. He's got hold of the railings. He's pale green, and he's magnificent. "She *moved*."`
+            `He shakes hands with everybody. And then you see him stop, at the bottom of the hill, and look up at all that canvas. He looks at it for some time.`
+            `"That's a very large wash, Tilly," says the Mayor.`
+            `"Yes, Uncle Septimus," says Tilly.`
+            `"Do you," he says, and has to start again. "Is there anything that you *need* for it?"`
+        log "We missed Mrs Dunnet's by four feet. The Mayor says that she moved."
+        log "He's sent round some money for the sailcloth. He put it down in the accounts as *laundry*."

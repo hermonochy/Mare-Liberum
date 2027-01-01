@@ -189,7 +189,7 @@ class BoatsMixin:
         wreck.hull = 1
         self.start_ship_sinking(wreck, "the sea")
         self.add_journal(f"{wreck.name} is lost. The captain, {self.player_crew} hands and the ship's gold got away in the {self.boat_name()}. Everything else went down with her.")
-        self.toast_message(f"{wreck.name} is going down. You and the gold are in the {self.boat_name()}. {self.advice_to_castaways(wreck)}", 9.0)
+        self.tell_the_castaways(wreck, f"{wreck.name} is going. Somebody has already cut the {self.boat_name()} loose, and somebody else puts the gold in your arms and you over the side after it.")
         return True
 
     def slip_away_from_boarders(self, captor):
@@ -199,8 +199,16 @@ class BoatsMixin:
         prize = self.abandon_ship()
         self._npc_capture_disabled_vessel(captor, prize)
         self.add_journal(f"{captor.name} took {prize.name}. The captain and the ship's gold got away over the far side in the {self.boat_name()}. Everything else went with the ship.")
-        self.toast_message(f"{captor.name} has taken {prize.name}. You and the gold got away in the {self.boat_name()}. {self.advice_to_castaways(prize)}", 9.0)
+        self.tell_the_castaways(prize, f"{captor.name} has {prize.name}. While they're arguing about who gets the cabin, you go out of its window with the gold, and the {self.boat_name()} is underneath.")
         return True
+
+    def tell_the_castaways(self, lost_ship, words):
+        """Everything stops for a moment, so that nobody misses finding themselves in a boat."""
+        hands = "Nobody else is" if self.player_crew <= 1 else f"{self.player_crew} of the hands are"
+        advice = self.advice_to_castaways(lost_ship)
+        if self.conversation is None:
+            self.start_custom_conversation("Into the Boat", [TextNode(words), TextNode(f"{hands} in the boat with you. Nobody will waste a shot on a boat. {advice}")])
+        self.toast_message(f"You and the gold are in the {self.boat_name()}. {advice}", 9.0)
 
     def abandon_ship(self):
         """Put everybody who fits into the boat for good, and leave the ship with everything in her."""

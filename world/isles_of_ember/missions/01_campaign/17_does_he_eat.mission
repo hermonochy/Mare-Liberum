@@ -1,0 +1,71 @@
+mission "Does He Eat?"
+    category "main"
+    description "Get into the palace at Ashen Crown, and ask the Dowager Regent for the end of a joke."
+    source "Starfall Abbey"
+    destination "Ashen Crown"
+    reward 220
+    deadline auto
+    illustration "supper_table"
+    lead "The monks at Starfall Abbey are praying for you. They'd very much like to know how it ends."
+    to offer
+        has "The Abbey Joke: done"
+    on offer
+        conversation
+            `"Nobody sees the Regent," says Juno. "She's eighty-four. She doesn't come out. And there are guards, and they'll have our *names*."`
+            `"The King comes out," says Osric. "He's at his window every day, at noon. He waves. He's been resting, the poor man, for thirty-one years, but he's never missed his wave."`
+            `There's something the matter with that. You all stand there and look at it.`
+            `*A. King*, you think. It was the last peg in the row.`
+            choice
+                `"Osric. What's the King's first name?"`
+                    `"Alaric," says Osric. And then he says, "*Oh*."`
+                    accept
+                `"I want to be at that window at noon."`
+                    accept
+                `"We'll go in a day or so."`
+                    defer
+    on accept
+        log "The King's been resting for thirty-one years. He waves from his window every day at noon. There was a coat on the last peg at Underhearth, and the name over it was A. KING."
+    on visit
+        conversation
+            `You get in by way of the laundry. It's one minute to twelve. The King's standing at the window in his dressing gown, and a crown, with his back to you. He's got a sandwich.`
+            `"Put the sheets on the chair, dear," says the King. He steps forward. He waves. It's the loveliest wave. It's weary, and it's kind, and you feel that he knew you in particular. You can hear them all cheering, down in the square. He steps back, and takes off the crown, and scratches. Then he sees who you are, and he drops the sandwich.`
+            `"I can explain," says the King. "It's a long *engagement*."`
+            `His name's Barnaby Quill. He was giving his Third Gravedigger, at Lanternfall, thirty-one years ago, when a lady in a veil had come round to the stage door. She'd said that it would be for a fortnight. "I've been King for longer than *he* was," says Mr Quill. "I'm rather good. I had a cold once, and there were *prayers*." He picks a bit of ham off the carpet. "You won't tell them, will you? Only, I don't think that I could do anything else now."`
+            choice
+                `"We need to see the lady in the veil."`
+                    goto lady
+                `"When did you last have a day off?"`
+                    `He thinks about it. His lip trembles. "You know, nobody's ever *asked*," says Mr Quill.`
+                    goto lady
+            label lady
+                `He takes you down the back stairs. He's put the crown in his pocket. "She'll be at supper," he says. "It's only noon, I know, but she likes to be in good time. You'll see that there are two places. Don't sit down in the other one."`
+    on complete
+        conversation
+            `It's a very long table. She's at the one end of it, in black, very small and very straight. There's a place laid at the other. There's a clean napkin in a ring.`
+            `"You'll have come from the mountain," says the Dowager Regent Ottoline. "You've got it on your boots." She doesn't ring for anybody. She looks at Osric, with his cap in his hands. "And you're the one who knocks."`
+            `"Yes, ma'am," says Osric.`
+            `"I hear you," says the Regent. "I've got the window over the quay."`
+            `Nobody says anything.`
+            `"He said that a king does one watch, like everybody else," she says. "I said, take a clean shirt. He was thirty. They told me afterwards that it was all over, and there'd been nobody saved, and would I sign here. I've been signing ever since. I hadn't got my glasses on." She takes them out of her pocket, and looks at them. "They were in my pocket. I've known that they were in my pocket since the second of April."`
+            `There's one of them left. There's one knock. You don't know how to say it, and you don't have to.`
+            `"Then it's yours, or it's mine," says the Regent to Osric.`
+            `"I hope that it's yours, ma'am," says Osric Tallow.`
+            `"Don't be silly," she says. "I hope that it's *yours*." They look at each other down the length of the table. They're both lying, with beautiful manners, and they both know it.`
+            `Then she says, in a different voice, "Does he eat? Down there? Do they give them enough to *eat?*"`
+            choice
+                `"They'd have had the Guild's stores, ma'am. They'd have had plenty."`
+                    `"You're very kind," says the Regent.`
+                `"I don't know, ma'am. We're going to go and see."`
+                    `"Yes," says the Regent. She straightens a fork. "That's a much better answer."`
+            `You ask her about the joke. You've got as far as the Abbot's supper when her mouth begins to twitch. By the time that the stoker's opened the door, she's got the napkin up to her face.`
+            `"And the Abbot *looks* at him," says the Dowager Regent. The tears are running down her cheeks. "And he says, he says... '*And shut it after you, it's draughty!*'"`
+            `She's off. She's beating on the table. She has to hold on to Osric. It isn't funny in the least, and in about a minute you've all gone.`
+            `When it's over, she wipes her eyes, and pulls a sheet of paper towards her. She puts on her glasses. *Send the relief*, she writes. She signs it. She puts a date to it, and it's the first of April, thirty-one years ago.`
+            `"It won't do you any good," says the Regent. "I've no ships, and Mr Voss has the guards, and the Club has the money. They hold the Feast on the fourteenth. But I thought that they'd like to *have* it."`
+        modify_entity port "Ashen Crown" news "The King waved as usual, but the baker's wife says that he looked ten years younger, and had ham on him."
+        log "The King went down with the last Watch. He did one like everybody else. The man at the window's an actor. He's been waving for thirty-one years, and nobody had ever asked him if he'd like a day off."
+        log "The Regent told us the end of the joke. *And shut it after you, it's draughty.* That's all seven."
+        log "There's one knock left. It's either her son, or Osric's wife. They each told the other that they hoped it was theirs."
+        log "She wanted to know if he eats."
+        log "People" "The Dowager Regent" "Ottoline. Eighty-four. She's laid a place for her son every night for thirty-one years. She's written out the order for the relief, and she dated it the day that it was due."
+        log "People" "Barnaby Quill" "An actor. Has been waving from the palace window for thirty-one years as the King. Says that he's rather good, and he is."

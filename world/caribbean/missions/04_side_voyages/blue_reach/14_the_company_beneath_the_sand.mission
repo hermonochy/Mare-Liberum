@@ -3,7 +3,7 @@ mission "The Company Beneath the Sand"
     description "Quint signs on his men at Sugarhook. Find out how many of them are still on the other side."
     source "Crown's Fall"
     destination "Sugarhook"
-    reward auto
+    reward 720
     deadline auto
     to offer
         has "The Captain's Other Journal: done"

@@ -3,10 +3,9 @@ mission "The Captain's Other Journal"
     description "Take Tomás Vale home to Crown's Fall, with the journal that his brother left for him."
     source "San Telmo"
     destination "Crown's Fall"
-    reward auto
+    reward 640
     passengers 1
     deadline auto
-    passengers 1
     to offer
         has "The Kingdom Below: done"
     on offer

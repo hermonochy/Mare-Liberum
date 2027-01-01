@@ -3,7 +3,7 @@ mission "The Seventy-Fifth Peg"
     description "The old Factor wants to tell Sister Grace in person where her three are buried. Take him to Forgotten Grace."
     source "Blackwater Reach"
     destination "Forgotten Grace"
-    reward auto
+    reward 340
     deadline auto
     passengers 1
     to show

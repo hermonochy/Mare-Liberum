@@ -1,0 +1,76 @@
+mission "One Goat, Exempt"
+    category "main"
+    description "Get Amos Thring out of the workhouse at Clinker, and bring him back to Embercross. There are a hundred and forty regulations."
+    source "Embercross"
+    destination "Embercross"
+    waypoint "Clinker" "Ask the Governor of the workhouse to let Amos Thring go."
+    reward 260
+    deadline auto
+    lead "Granny Tench and the rest are at Embercross, and they can't dance without their fiddler."
+    to offer
+        has "The Sallow Reel: done"
+    on offer
+        conversation
+            `"We could pay the four shillings," you say.`
+            `"We *did*," says Granny Tench. "We sent it. They sent us back a receipt. It says, *Received, four shillings. Amos Thring, retained.*" She gives you something in a cloth. It's a bit of rosin. "He'll be wanting that."`
+            choice
+                `"I'll bring him back."`
+                    accept
+                `"I'll have to think how."`
+                    defer
+    on accept
+        log "Going to Clinker, to get Amos Thring out of the workhouse. Granny Tench has given me his rosin."
+    on waypoint_1
+        conversation
+            `The Governor of the workhouse is called Mr Prewitt. He's got a long, conscientious face, and a large book.`
+            `"I should *like* to let him go," says Mr Prewitt. "He plays at night. It's very upsetting. But it's Regulation Ninety. *Nothing that has come in shall be let out.*" He turns the book round, so that you can see. "It was meant to be about soup."`
+            choice
+                `"His rent's been paid."`
+                    `"Yes," says Mr Prewitt. "I've got a regulation for rent. It doesn't touch on the *fiddler*."`
+                    goto goat
+                `"Is there anything at all that's allowed out?"`
+                    `"No," says Mr Prewitt. Then he stops. You can see him not wanting to be inaccurate.`
+                    goto goat
+            label goat
+                branch post
+                    has "landed_on:The Customs Post"
+                `"There's Number One," he says. "But it's no help to you. It's left over from the old customs. I've never been able to find out how to get rid of it." He turns back to the front of the book, and he puts his finger on it. REGULATION THE FIRST. *One goat. Exempt.*`
+                goto form
+            label post
+                `You've remembered something. It was in an old customs post, on a little island, with the roof off. There was a ledger open on a desk. "One goat," you say slowly. "Exempt."`
+                `Mr Prewitt looks at you with a wild surmise. "How do you *know* about that?" he says. He turns back to the front of the book. REGULATION THE FIRST. *One goat. Exempt.* "I've never been able to find out how to get rid of it."`
+                goto form
+            label form
+                `There's a silence. It's quite a long one.`
+                `"Is there a form?" you say.`
+                `There's a form. You fill it in. *Goat, one. Name: Amos. Colour: grey. Distinguishing marks: fiddle.* You sign it. Mr Prewitt reads it all the way through, and he goes a little pink.`
+                `They bring him out. He's a small, grey, bewildered man of seventy. He hasn't got a collar.`
+                `"Is this the goat?" says Mr Prewitt.`
+                choice
+                    `"That's him."`
+                        goto bleat
+                    `Look hard at Amos.`
+                        goto bleat
+            label bleat
+                `Nobody moves.`
+                `"*Meh*," says Amos Thring.`
+                `Mr Prewitt stamps the form. He blots it. "I've got no regulation about what a goat has to *look* like," he says. "I've often felt the lack." And when you've got as far as the gate he calls after you, in a low voice, "He takes two sugars."`
+        log "We've got Amos Thring. He left Clinker as a goat. They're exempt."
+    on visit
+        conversation
+            `He stands outside Warehouse Thirty-One for a while. He's tuning up.`
+            `"I did think that it might be bigger," says Amos. "My life. When you lot came." He puts some rosin on the bow. "No, no. It's very nice."`
+            `He goes in by the chalk gate. He shuts it after him.`
+    on complete
+        conversation
+            `Forty of them line up. He tucks the fiddle under his chin, and he leans, and you can feel it pull at your own feet.`
+            `*Three steps forward.* They're all as one. It's like watching a tide. *One step back.* The whole floor shakes. Then there's a bit where he holds the note, and they all hang there, forty big boots in the air.`
+            `*Stamp. Stamp.*`
+            `There's dust coming down from the roof. All the babies are laughing.`
+            `"Three turns forward," says Ione, writing it down with a shaking hand. "And one turn back. And then you *kick* it."`
+            `Granny Tench is crying, and she's furious about it. "That's *it*," she says. "That's *it*, that's how it *goes*." She's standing in the middle of the duck pond.`
+        modify_entity port "Clinker" news "The Governor has published Regulation One Hundred and Forty-One. It's about goats. He says that it's his best yet, and that he hopes nobody will ever need it again."
+        modify_entity port "Embercross" news "There was dancing in Warehouse Thirty-One last night, and the whole street had to go outside and join in. A captain brought them back their fiddler. Somebody says that he came in as livestock."
+        log "The fifth gate is three turns forward, and one turn back, and then you kick it."
+        log "That only leaves the seventh."
+        log "People" "Amos Thring" "The fiddler from Old Sallow. He went to the workhouse for four shillings, so that nobody with children had to. Was a goat for eleven minutes. Takes two sugars."

@@ -3,7 +3,7 @@ mission "The Blue Galleon Launched"
     description "Bring the guild's certificate from Tortuga to Port de Lune for the launch of the full-sized ship."
     source "Tortuga"
     destination "Port de Lune"
-    reward auto
+    reward 620
     deadline auto
     to offer
         has "A Trial in Open Water: done"

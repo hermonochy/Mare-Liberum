@@ -3,7 +3,7 @@ mission "The Man Who Was Cleverer"
     description "Vaughan thinks that the crate has a machine in it for making sugar without cane. Take it to La Compagnie, and let him steal it from you."
     source "Belle Rive"
     destination "La Compagnie"
-    reward auto
+    reward 620
     deadline auto
     passengers 3
     to offer

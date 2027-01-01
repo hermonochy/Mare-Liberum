@@ -3,7 +3,7 @@ mission "The Clerk's Copy"
     description "Ask Edmund Shaw whether any of the dead men left a family."
     source "Tortuga"
     destination "La Compagnie"
-    reward auto
+    reward 360
     deadline auto
     to offer
         has "A Signature Without Silver: done"

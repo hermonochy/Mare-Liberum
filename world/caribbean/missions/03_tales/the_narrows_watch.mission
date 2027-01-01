@@ -3,7 +3,7 @@ mission "The Narrows Watch"
     description "Two cutters are charging every ship a toll to pass the narrows below Redoubt. Clear them out, then report to Mariner's Rest."
     source "Redoubt"
     destination "Mariner's Rest"
-    reward auto
+    reward 420
     deadline auto
     objective kills 2
     enemy "The Toll" "Cutter" fighting guarding

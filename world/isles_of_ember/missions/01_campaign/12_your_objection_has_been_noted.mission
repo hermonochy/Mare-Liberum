@@ -1,0 +1,72 @@
+mission "Your Objection Has Been Noted"
+    category "main"
+    description "Take the parish book from Cold Harbour to the Comptroller of the Quiet at Tally. He's a decent man. Somebody ought to ask him."
+    source "Lanternfall"
+    destination "Tally"
+    reward 200
+    deadline auto
+    illustration "hearing"
+    lead "Nobody can agree about what to do next. They're all at Lanternfall, arguing."
+    to offer
+        has "Nineteen, and Not Thirteen: done"
+    on offer
+        conversation
+            `"He's read it," says Ione. "He goes there every *summer*. He knows all about it."`
+            `"He brought me a cup of tea," you say. "He isn't a monster."`
+            `"He's P.V.," says Juno. "He did it with a *ruler*."`
+            `Osric's sitting on a coil of rope, with his hands between his knees. "You'd want to ask him, though," says Osric. "Wouldn't you? You'd want to hear him say it." He looks up. "I mean, he might just say *yes*."`
+            `Nobody had thought of that.`
+            choice
+                `"I'll ask him."`
+                    accept
+                `"It's a trap. But I'll ask him."`
+                    accept
+                `"I need to think about it."`
+                    defer
+    on accept
+        log "We're going to Tally, to ask the Comptroller of the Quiet to open the Door. Osric says that he might just say yes."
+    on visit
+        conversation
+            `He hasn't got a clerk with him. He's put out two chairs. He sees the book that you've got under your arm, with its edges all burned, and he shuts his eyes for a moment.`
+            `"It's page two hundred and six," says Mr Voss. "I always think that I'll get used to it."`
+            choice
+                `"There are two people alive in there."`
+                    goto alive
+                `"You were nineteen."`
+                    `"Yes," he says. "It's odd. I still think of him as somebody that I might have a word with."`
+                    goto alive
+            label alive
+                `"Two," says Mr Voss. "Yes. It was three until March." There's a chart on the wall behind him, with a line on it that goes down in steps, and there's a name written next to every step. He knows all their names. "I was the post boy, more or less. The letters came to me. *Would you kindly send the relief.* There wasn't any money. There was *nothing*, Captain, they were burning the chairs. My chief said, note it, and file it, and we'll see to it in the spring. So I wrote *Noted*. And then there was another one."`
+                `"Two hundred and twelve," you say.`
+                `"They got shorter," says Mr Voss. He opens a drawer. They're all in there, tied up in tens, with tape. "And then it was the Hungry Winter, and there were children dead at Kindling, and I thought of the bonds. Everybody would put in a little, against the day when he stopped. It bought the corn. It's bought the corn ever since. That's all there *is*, you see. The bonds are the whole of it. If I open that Door, then there's no Last Knock, and every one of them's a piece of paper. Eleven thousand families."`
+                `"And when they've *all* stopped?" you say. "You've seen what happens. You have your holidays there."`
+                `"I've got a plan for it," says Mr Voss. He puts his hand on a folder. It's a thick one, and it's gone soft at the corners. "It's a very good plan. It's been nearly ready since I was twenty-six."`
+                choice
+                    `"Then open the Door. Today. Now."`
+                        goto now
+                    `"Give me the letters, at least."`
+                        `His hand moves towards them. You see it do it. Then he shuts the drawer.`
+                        goto now
+            label now
+                `He looks at the chart for a long time. You honestly think that he's going to.`
+                `"After the Feast," says Mr Voss. "I give you my word. I only want to get them past the Feast." He rings a little bell. He looks as if he might be ill. "I'm so very sorry. Your objection has been noted."`
+    on complete
+        conversation
+            `There are four men in grey hats in the passage. There's somebody sitting on a kitchen chair.`
+            `She's got the small grey book on her knee. She's the first thing that you see, and she doesn't look away. You'll say that for her.`
+            `"Six hundred and forty," says Mrs Hale. It comes out very quickly. "It's all I've got. They said that it was only to *mention* it, if anybody was taking an interest. They paid me five shillings. I didn't know it'd be *you*. And then I did know, and I'd *started*." There's nothing crackling. She's holding herself too still. "I'm sixty-three. I can't stand up all day, Captain. I've *stood*."`
+            choice
+                `"You could have asked me."`
+                    `"I know that," says Mrs Hale.`
+                `Say nothing.`
+                    `It's the one thing that she can't bear. She looks at the floor.`
+                `"I hope you get your flat roof."`
+                    `She flinches. You'd meant her to. You don't feel any better for it.`
+            `They put you in a small neat office, and ask you if you'd mind waiting. Nobody locks the door. It takes you an hour to work out why. In thirty-one years, they've never had anybody who didn't wait.`
+            `You get up, and you walk down the stairs, and out past nine hundred windows. A man at the door says good afternoon.`
+        set hale_aboard false
+        modify_entity port "Tally" news "A visitor has left without being dismissed. They're having to design a form for it."
+        log "I asked him. He's kept all two hundred and twelve letters. He knows their names. He's going to do something about it after the Feast. He has been going to do something about it since he was twenty-six."
+        log "It was Mrs Hale. They paid her five shillings to mention it if anybody took an interest in the knocking. All she's got in the world is in those bonds. There's a clean square on the deck where the chair used to be."
+        log "People" "Mrs Dorcas Hale" "She was telling the Office where we went. She'd got six hundred and forty gold in Quiet Bonds, and it was all she had. She didn't look away."
+        log "People" "Perrin Voss" "He was the clerk. He wrote *Noted* on two hundred and twelve letters, and he's kept them all in his drawer, tied up in tens. He isn't a monster. I wish that he was."

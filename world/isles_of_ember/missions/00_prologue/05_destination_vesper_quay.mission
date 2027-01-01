@@ -1,0 +1,12 @@
+mission "Destination: Vesper Quay"
+    category "intro"
+    description "Sail to Vesper Quay, on the north side of the mountain, to finish the lessons."
+    reward 0
+    destination "Vesper Quay"
+    to start
+        expression (at_sea and flag('tutorial_combat_practised') and mission('Mrs Hale on Gunnery') == 'done')
+    on accept
+        conversation
+            `"That's the wet half," says Mrs Hale. "There's a dry half as well, and it'll cost you. Make for Vesper Quay. It's north of the mountain. Press M, and there's your chart. Click on a harbour twice, and she'll steer herself there, near enough."`
+            `"Is she any good at it?"`
+            `"She's better than you are, dear," says Mrs Hale. "She doesn't look at the birds."`

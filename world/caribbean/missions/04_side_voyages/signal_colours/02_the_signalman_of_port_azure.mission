@@ -5,7 +5,7 @@ mission "The Signalman of Port Azure"
     source "Nueva Esperanza"
     destination "Port Azure"
     waypoint "Santa Isabela" "Collect the old patrol log that records the disputed signal."
-    reward auto
+    reward 610
     deadline auto
     offer_at "port"
     offer_expression "mission('The Missing Colours') == 'done'"

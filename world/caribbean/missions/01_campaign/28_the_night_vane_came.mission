@@ -3,7 +3,7 @@ mission "The Night Vane Came"
     description "Captain Vane's ships are falling on Saint Brigid, which has no garrison and no guns. Drive off the raiders, then put in at Saint Brigid."
     source "Northwatch"
     destination "Saint Brigid"
-    reward auto
+    reward 520
     deadline auto
     illustration "black_fleet"
     objective kills 3

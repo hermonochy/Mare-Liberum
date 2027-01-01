@@ -3,10 +3,9 @@ mission "The Ransom Paid"
     description "Take Adelaide Pomfret, and Captain Scully in a tie, to a meeting with her father at St Anne's Exchange."
     source "Rookery Cove"
     destination "St Anne's Exchange"
-    reward auto
+    reward 620
     passengers 2
     deadline auto
-    passengers 2
     to offer
         has "A Hostile Offer: done"
         expression since_mission("A Hostile Offer") >= 700

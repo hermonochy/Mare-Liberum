@@ -1,0 +1,40 @@
+mission "The Loudest Man in Simmer"
+    category "side"
+    description "General Blount (retired) has been asked to leave every hotel in Simmer, because of his snoring. Take him somewhere that'll suit him."
+    source "Simmer"
+    destination "Sandglass"
+    waypoint "Glasshaven" "See if the General will suit Glasshaven."
+    reward 340
+    deadline auto
+    passengers 1
+    to show
+        expression time >= 1300 and jobs >= 3
+    on offer
+        conversation
+            `They come to ask you in a body. There are nine hotel keepers. They've all got the same look round the eyes.`
+            `"It isn't that he's not a *gentleman*," says the one in front. Something goes off behind him, up the hill, like a cart of planks falling down a well. A window breaks. "He doesn't know that he does it. Nobody's ever liked to say. He thinks that it's the *geysers*."`
+            choice
+                `"Does he travel well?"`
+                    `"He drops straight off," says the hotel keeper bitterly.`
+                    accept
+                `"I'm a light sleeper."`
+                    defer
+    on accept
+        log "We're looking for somewhere for General Blount to live. He snores. All nine of the hotels at Simmer have clubbed together to pay for it."
+    on depart
+        conversation
+            `On the first night a pirate comes up on your quarter in the dark, with her guns run out. Then the General turns over.`
+            `She puts about so fast that she loses a topsail.`
+    on waypoint_1
+        conversation
+            `They take him at Glasshaven. They take him for one night. By the morning there isn't a wine glass left in the whole street, and there's an offer for him from a glazier.`
+            `"Dashed odd sort of place," says the General at breakfast. He's had nine hours. He's as fresh as paint. "They've got *geysers*, d'you know."`
+    on visit
+        conversation
+            `Sandglass is all sand. You stand with him on the front, at the harbour where it's narrowest. It's quite silent. It swallows things up. You say something, and it's gone before it gets to him.`
+            `"By Jove," says the General. He looks about. He says it again, louder. It just goes in. He lowers his voice. You hadn't known that he could. "I've never told a soul, Captain. But I don't sleep well. I *wake* myself, don't you know. I've been thinking for years that there was somebody in the room."`
+            `He lies down then and there, on a dune. You all take a step back. His mouth opens.`
+            `There's a sort of soft, distant *whump*. A little sand runs down the slope.`
+            `The bosun starts to cry.`
+    on complete
+        log "General Blount's going to live at Sandglass. The sand soaks it up. He's always thought that there was somebody else in the room."

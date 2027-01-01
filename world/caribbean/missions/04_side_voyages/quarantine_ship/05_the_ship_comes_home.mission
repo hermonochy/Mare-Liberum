@@ -3,7 +3,7 @@ mission "The Ship Comes Home"
     description "Take Hepzibah to Mermaid's Rest, where there's a hot spring and an offer of business."
     source "Saint Brigid"
     destination "Mermaid's Rest"
-    reward auto
+    reward 520
     deadline auto
     to offer
         has "A Berth After Fever: done"

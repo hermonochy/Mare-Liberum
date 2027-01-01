@@ -1,0 +1,81 @@
+mission "Ten Yards of Water"
+    category "main"
+    description "The Seam's closing. There's just time to go and say goodbye."
+    source "Sunken Choir"
+    destination "Pearlward"
+    objective reach "the Seam" 24150 9900 says "Go out to the Seam, before it shuts"
+    reward 500
+    deadline none
+    illustration "harbour_dawn"
+    lead "There's still some fog, out to the east of the Sunken Choir. It won't last."
+    to offer
+        has "Not Without Me: done"
+    on offer
+        conversation
+            `"It's not shut yet," says Wyn. She's been up on the hill with the glass. She's got both of her hands bandaged, and she's holding it between her wrists. "It's closing up, like a cut does. It'll be another day." She looks at you, and then she looks away, rather fast. "You could go home," says your sister. "If you meant it. I only thought that somebody should *say* so."`
+            choice
+                `"Let's go out there, and see."`
+                    accept
+                `"Give me an hour, Wyn."`
+                    `"It's not me that's in a hurry," says Wyn.`
+                    defer
+    on accept
+        log "The Seam's closing. We're going out there. Wyn told me that I could go home, if I meant it. She said that somebody ought to say so."
+    on objective_1
+        conversation
+            `There isn't much of it left. It's a strip of white, about as wide as a street. You go in under oars, very slowly, and you put the helm over, and wait.`
+            `There's a splash of oars. A boat comes up out of it. It's Dad's. It leaks. Dad's rowing, and there's Mum, in the stern, with a hamper on her knees, and in the bow there's somebody in a coat like yours, holding a boathook. Their hands are bandaged.`
+            `They stop. You could throw a biscuit across. There's ten yards of water, and it's as flat as a looking glass.`
+            `"Well, you took your *time*," you both say.`
+            `"I *was* asleep," says the other <player_name>. They've gone red. "I'd sat down for a minute. I heard *her*." Everybody looks at Wyn. "She called me a lump," says the other one. They can't stop grinning. They wipe their nose. "She's called me that since I was *four*."`
+            goto choose
+            label choose
+                `Nobody says it, for a bit. The boats go up and down.`
+                `"You could come back," says the other one. "I mean, if you wanted. You'd have Mum and Dad. And I'd be, I'd go *home*. I'd have her. It'd all be as it was."`
+                `"Yes," you say.`
+                `You look at Mum. She's got her hands folded on the lid of the hamper, quite tight, and she's looking back at you as though she was learning you by heart. You look at Wyn. She's very busy with a rope.`
+                `"I had them for nineteen years," you say. "You didn't."`
+                `"I had *her*," says the other <player_name>. "You didn't."`
+                choice
+                    `"Which of us has to move?"`
+                        goto move
+                    `"Are you hungry, over there? Are they feeding you up?"`
+                        `"I've had eggs every *day*," says the other one. And their face goes, all at once.`
+                        goto move
+            label move
+                `The other one thinks. You see them get there. It's what you'd have thought of.`
+                `"Nobody," they say slowly. "That's just it. We've *done* it. We're on the wrong sides already. If we don't *want* it, if neither of us does, then we only need to..." They hold on to the boathook. "We don't have to do *anything*," says the other <player_name>. "We've only got to stop where we are."`
+                `It's the easiest thing that you've ever had to do, and you can hardly stand up.`
+                `"Captain?" says Tib. He's taken his hat off. He's looking from one of you to the other. He's had it on his mind for weeks. "Which of you am I the mate of?"`
+                `"*Me,*" you both say. And then you both say, "*Them.*"`
+                `Tib nods. He seems to find that it's just about what he had expected. He gets out the notebook. It's gone soft, and it's tied with string, and he looks at it, and then he throws it, underarm, over ten yards of water. The other one catches it against their chest. "You'll want it," says Tib. He's having some trouble. "In case you forget anything. I know it all by *heart*."`
+    on visit
+        conversation
+            `You don't remember a lot of it. Dad had brought a clock. He held it up, so that you could see it was going. Mum threw you the scarf. She'd put a stone in it, and it still fell short, and the bosun went in after it in all his clothes.`
+            `"*Have you got a vest on?*" called Mum. It was getting thick by then. You could only see the hat.`
+            `"Yes, Mum," you'd said. Three of you said it.`
+            `"*Look after that CHIN!*"`
+            `Then there was some white, with the sun in it. You could hear the oars. And then you could only hear the water.`
+            `And a good while afterwards, and very far away, there was the bell. It was only the once. It wasn't for anything. It was just to say that they'd got in.`
+    on complete
+        delete_entity port "Drawlraep"
+        delete_entity island "Drawlraep Island"
+        delete_entity port "Worraf"
+        delete_entity island "Worraf Island"
+        delete_entity port "Troperetsa"
+        delete_entity island "Troperetsa Island"
+        delete_entity port "Ercan"
+        delete_entity island "Ercan Island"
+        delete_entity port "Rats Wolloh"
+        delete_entity island "Rats Wolloh Island"
+        delete_entity port "Sunken Choir"
+        create_entity port "Farrow" "{\"x\":66073.0,\"y\":36559.4,\"shore_x\":66040.3,\"shore_y\":35952.3,\"exit_heading\":86.9,\"faction\":\"Concord of Isles\",\"prosperity\":46,\"cannon_count\":4,\"region\":\"The Mirror Sea\",\"harbour\":\"crescent\",\"description\":\"A drowned city that came up again. They're still bailing out the cellars.\",\"greeting\":\"Everything's wet, and there's weed on the lamp posts, and somebody has got a stove going in the harbour office. A crab looks out of a pigeon hole. The clerk has a broom in one hand. \\\"Mind the third step,\\\" she says. \\\"He was here first.\\\"\",\"news\":\"Forty more came home this week. They walk up and down for a bit, and then they stop, and they go in somewhere, and you hear the shutters.\",\"services\":{\"trade\":true,\"job_board\":true,\"shipyard\":true,\"outfitter\":true,\"repairs\":true,\"harbour_news\":true,\"fleet\":true,\"diplomacy\":true},\"outfitter_categories\":[\"Hull\",\"Sails\",\"Cargo & Handling\"],\"shipyards\":[\"basic\"]}"
+        conversation
+            `Wyn has got out the chart, on the way home. She's rubbing out *Drawlraep*. She does it very lightly, so that you can still see where it was. She blows off the crumbs.`
+            `She sharpens her pencil. She looks at the edge of the paper, where the Court's own survey says NOTHING WHATEVER. She thinks about it. And then she writes, underneath, very small: *That's what you think.*`
+            `"There," says Wyn. She leans against you. She smells of weed, and burned toast. She doesn't make anything of it. "I've got to do *Farrow*, now," she says. "I've never drawn it. I'll have to go round and *look*."`
+        log "We went out to the Seam. They came in Dad's boat. We could each have gone home. And then we saw that we didn't have to do anything. We only had to stop where we were."
+        log "They've got Mum and Dad. I've got Wyn."
+        log "Mum threw me the scarf."
+        log "Wyn has put Farrow back on the chart."
+        log "People" "The other <player_name>" "Number nine, Bell Street. The other one."

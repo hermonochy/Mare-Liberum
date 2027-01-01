@@ -3,7 +3,7 @@ mission "The Cartwright's Trial"
     description "A chartmaker is on trial because a ship struck a rock that his chart doesn't show. Fetch the proof that he reported it from the harbour office at Port Royal."
     source "San Telmo"
     destination "Port Royal"
-    reward auto
+    reward 350
     deadline auto
     to show
         expression time >= 1400 and jobs >= 3

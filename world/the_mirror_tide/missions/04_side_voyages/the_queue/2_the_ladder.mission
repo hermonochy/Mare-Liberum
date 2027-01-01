@@ -1,0 +1,44 @@
+mission "The Ladder"
+    category "side"
+    description "Take Walter Prigg back to Last Meridian. He's bringing the ladder."
+    source "Greywater"
+    destination "Last Meridian"
+    lead "There's an old man on the quay at Greywater, in his wedding suit, with a ladder. He's been there since it got light."
+    reward 210
+    deadline auto
+    passengers 1
+    to offer
+        has "What's It For?: done"
+    on offer
+        conversation
+            `"It's the one that I'd *bought*," says Walter Prigg. "That day. I never sold it." It's a good ladder. He's sanded it. His hair's wet, and it's been combed. "I don't know what to say to her. Fifty-one years! I've been going through it. *The traffic was terrible.*"`
+            choice
+                `"You could say that you're sorry to have kept her."`
+                    `He tries it, under his breath. His lips shake.`
+                    accept
+                `"I don't think it'll matter, Walter."`
+                    accept
+                `"I can't sail today."`
+                    `"No, no," says Walter. "I'm used to it." He sits down on the ladder.`
+                    defer
+    on accept
+        log "Taking Walter Prigg to Last Meridian, with a ladder."
+    on visit
+        conversation
+            `They let him through. Nobody has to say anything. It goes ahead of him, all the way up the hill, like wind in a field. The nuns have stood up. The man with the dog's got his hat off.`
+            `She's in her chair. She's looking south. She sees him come round the end of the wall, with the ladder over his shoulder, and his good leg first.`
+            `She looks at her watch.`
+            `"They were out of the *long* ones," says Walter Prigg.`
+            `"I thought that it'd be something like that," says Miss Loam.`
+            `He puts it up, against the wall. His hands are shaking so much that you have to hold on to the bottom. She gives him her hand, and she goes up it, in the hat with the cherries, one rung at a time. At the top there's a window, and it's open, and she looks in.`
+            `"Well?" says Walter. He's holding on to her shoe.`
+            `"It's the *tearoom*," says Hetty. "It's shut."`
+    on complete
+        conversation
+            `"But that's what we came for," she says. "You said that you'd take me to tea."`
+            `There's a pause. And then somebody tries the handle of the door. It was never locked. There's dust on the tables, and there's a tea urn. One of the nuns has rolled up her sleeves.`
+            `"*Well*," says the man with the dog. He has to call it out, because there are four hundred people behind him who can't see. "It's *tea!*"`
+            `You've never heard a cheer like it. They keep in line, though. They've got used to it.`
+        modify_entity port "Last Meridian" news "The queue's moving. It's for tea. Miss Loam and Mr Prigg are at the table by the window, and they've been told that they can have it for as long as they like."
+        log "He'd kept the ladder. She looked at her watch."
+        log "It was for tea. He'd said that he would take her to tea."

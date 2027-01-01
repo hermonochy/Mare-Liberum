@@ -3,7 +3,7 @@ mission "The Only Witness"
     description "Take a parrot from Port Royal to Puerto Escondido, where he is to give evidence in a trial for murder."
     source "Port Royal"
     destination "Puerto Escondido"
-    reward auto
+    reward 520
     deadline auto
     to show
         expression (jobs >= 3)

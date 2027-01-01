@@ -455,11 +455,13 @@ class MissionEventsMixin:
                 self.ports_by_name[entity.name] = entity
                 self.rebuild_harbour(entity)
                 if hasattr(self, "port_greetings"):
-                    self.port_greetings[entity.name] = f"The harbour office at {entity.name} flies the colours of the {entity.faction}."
+                    self.port_greetings[entity.name] = str(values.get("greeting") or f"The harbour office at {entity.name} flies the colours of the {entity.faction}.")
                 if hasattr(self, "news_by_port") and entity.services.get("harbour_news", False):
-                    self.news_by_port[entity.name] = f"News from {entity.region}: a new harbour has opened at {entity.name}."
+                    self.news_by_port[entity.name] = str(values.get("news") or f"News from {entity.region}: a new harbour has opened at {entity.name}.")
                 if hasattr(self, "port_defence_cooldowns"):
                     self.port_defence_cooldowns[entity.name] = 0.0
+                if entity.name not in self.market_state:
+                    self.open_market(entity, len(self.ports) - 1)
             elif kind == "island":
                 polygon = values.get("polygon")
                 if not isinstance(polygon, list) or len(polygon) < 3:
@@ -858,6 +860,11 @@ class MissionEventsMixin:
             self.ports_by_name.pop(entity_id, None)
             world_data_module.PORT_SERVICE_DATA.pop(entity_id, None)
             self.forget_harbour(entity_id)
+            self.market_state.pop(entity_id, None)
+            self.forget_day_jobs_about(entity_id)
+            for ship in self.traffic_ships:
+                if ship.destination == entity_id:
+                    ship.destination = min(self.ports, key=lambda port: math.hypot(port.x - ship.x, port.y - ship.y)).name
             for mapping_name in ("port_greetings", "news_by_port", "port_defence_cooldowns"):
                 mapping = getattr(self, mapping_name, None)
                 if isinstance(mapping, dict):

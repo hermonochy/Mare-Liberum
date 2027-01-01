@@ -1,0 +1,68 @@
+mission "Nothing Whatever"
+    category "main"
+    description "Sail east, past Ampersand, to where the chart says that there's nothing. Go through."
+    source "Pearlward"
+    objective reach "the Seam" 24350 9500 says "Find the Seam, in the far east, south of Ampersand"
+    reward 0
+    deadline none
+    illustration "storm"
+    lead "You need to get out of Pearlward, and you need to go east. Wyn's got the chart."
+    to offer
+        has "Supper with Mr Orme: done"
+    on offer
+        conversation
+            `"They've shut the harbour," says Lady Vaunt. "So I've had it opened. There's a man on the boom who used to be one of mine." She's wiping soup off the bird. "I can hold the Court up for a week or two. I'll read them the *minutes*. Go and find the real ones. Finch, and Marl, and the rest of them. They've got to be *somewhere*. Bring them home."`
+            `"There's the rule," you say. "One for one. If I go over, and I mean it, then somebody's got to come back. It'll be the other me. We'd only be swapping chairs."`
+            `"It needn't be *that* one," says Wyn. She's been talking to Dr Oriel. "It only needs to be *one*. There's somebody over there who's been packed since Thursday." She rolls up her chart. She doesn't look at you. "And I'm coming."`
+            choice
+                `"Then somebody would have to come over for you."`
+                    goto gap
+                `"Wyn, you can't."`
+                    goto gap
+            label gap
+                `"Who?" says Wyn. "There isn't one of me, over there. There's a *gap*." She says it quite lightly. She's tying the chart up with a bit of string. "I thought that I'd just about fit."`
+                choice
+                    `"Get your coat. The good one."`
+                        accept
+                    `"Let me say goodbye to a few people."`
+                        defer
+    on accept
+        log "We're going over. Lady Vaunt's going to hold up the Court for as long as she can, by reading it the minutes. We've got to find the other me, and the real Lights, and bring them home."
+        log "Wyn's coming. There isn't one of her on the other side. She says that there's a gap."
+    on depart
+        spawn_ship "Vice" "Corvette" hostile hunting near="Veyr's Crossing" faction="Orme and Orme"
+        spawn_ship "Versa" "Corvette" hostile hunting near="Ampersand" faction="Orme and Orme"
+        conversation
+            `"What about me?" says Tib. He's got something on his mind. "If I go over, and I *mean* it. Is there another one of me that'll have to come out? I don't want to put anyone to any trouble."`
+            `"It only counts the ones who've got a reason," says Wyn kindly. "The rest are luggage."`
+            `Tib thinks it over. "I'm *luggage*," he tells the cook. He seems to find it restful.`
+    on objective_1
+        set_weather Fog 240
+        conversation
+            `It's warm, and it's the wrong colour, and there's no sound at all. The bow's gone. You can see your hand on the wheel, and a bit of brass, and that's all that there is in the world.`
+            `There's a bell. It isn't yours. It's coming towards you.`
+            `It's a rowing boat. There's a woman in it, in a dressing gown, with moons on. She's got a suitcase, and a blue teapot with the spout on the left. She's rowing like a mad thing, and she's beaming all over her face.`
+            `"Straight on!" calls Dr Oriel. "You can't miss it! Is she *in?* Has she put the *kettle* on?" She's gone by. Her voice comes back to you, getting fainter. "*I'm going to take her bishop...*"`
+            `"One for one," says Wyn. She's got hold of the back of your coat.`
+            `And then it happens. You don't see it. It's only that you've been carrying something heavy, for weeks, on the one side, and somebody has taken it off you.`
+            `"*Ow*," says your sister. She's just walked into the mast. She puts out her hand to it, and misses. "Oh, I see," says Wyn. "So *that's* what it's like."`
+    on complete
+        create_entity island "Drawlraep Island" '{"polygon":[[100802.7,13998.3],[100944.1,13606.2],[101275.5,13266.8],[101533.5,12908.1],[101877.7,12574.0],[102282.9,12255.5],[102875.4,12110.7],[103470.6,12021.0],[104076.5,12048.3],[104640.0,12123.7],[105196.1,12079.3],[105732.0,12178.5],[106199.3,12377.1],[106630.9,12588.7],[106956.0,12869.1],[107437.4,13056.6],[107525.7,13428.1],[107565.7,13771.6],[107959.6,14052.5],[108252.6,14400.0],[108600.3,14814.6],[108674.0,15266.4],[108366.0,15655.0],[107917.6,15974.1],[107287.6,16150.1],[106664.4,16241.8],[106253.0,16492.5],[105773.0,16705.0],[105159.4,16567.8],[104640.0,16524.4],[104116.8,16583.7],[103637.3,16439.8],[103029.2,16489.7],[102552.0,16299.7],[102036.6,16120.9],[101950.1,15691.8],[101590.9,15426.9],[101266.9,15124.5],[100923.1,14789.1],[100843.3,14400.0]],"discovered":true}'
+        create_entity port "Drawlraep" "{\"x\":104813.8,\"y\":17149.1,\"shore_x\":104848.3,\"shore_y\":16542.1,\"exit_heading\":93.3,\"faction\":\"Concord of Isles\",\"prosperity\":90,\"cannon_count\":4,\"region\":\"Nothing Whatever\",\"harbour\":\"basin\",\"description\":\"The same as Pearlward, and the other way round.\",\"greeting\":\"Everything is on the correct side. You hadn't known how much your neck hurt until it stopped. \\\"Back already?\\\" says the clerk.\",\"news\":\"The Court here has had some new people in it since the spring. They're all very quiet. They look as if they'd like to go home.\",\"services\":{\"trade\":true,\"job_board\":true,\"shipyard\":true,\"outfitter\":true,\"repairs\":true,\"harbour_news\":true,\"fleet\":true,\"diplomacy\":true},\"outfitter_categories\":[\"Hull\",\"Sails\",\"Cargo & Handling\"],\"shipyards\":[\"basic\"]}"
+        create_entity island "Worraf Island" '{"polygon":[[86451.7,33209.2],[86621.0,32834.9],[87172.0,32576.4],[87682.9,32376.8],[88055.5,32164.4],[88168.3,31774.0],[88397.8,31374.3],[88822.5,31083.1],[89371.4,30922.1],[89963.2,30854.3],[90560.0,30827.0],[91159.6,30841.3],[91743.0,30934.7],[92368.9,30979.7],[92972.5,31116.6],[93474.9,31374.6],[93659.1,31823.5],[93927.8,32168.2],[93939.6,32579.0],[94037.2,32924.6],[94065.5,33266.6],[94075.1,33600.0],[94240.2,33950.0],[94286.6,34323.9],[94236.2,34710.6],[94103.4,35106.4],[93900.9,35515.1],[93302.5,35693.8],[92748.1,35852.3],[92247.3,36044.2],[91688.4,36142.2],[91076.4,35975.9],[90560.0,35937.2],[90026.1,36056.4],[89348.1,36330.4],[88779.0,36179.9],[88396.5,35827.0],[87945.3,35596.2],[87541.1,35330.5],[87328.0,34974.1],[87110.7,34642.1],[86687.2,34352.3],[86299.4,34005.2],[86337.2,33600.0]],"discovered":true}'
+        create_entity port "Worraf" "{\"x\":90727.0,\"y\":36559.4,\"shore_x\":90759.7,\"shore_y\":35952.3,\"exit_heading\":93.1,\"faction\":\"Concord of Isles\",\"prosperity\":66,\"cannon_count\":4,\"region\":\"Nothing Whatever\",\"harbour\":\"crescent\",\"description\":\"Farrow. All of it.\",\"greeting\":\"There's a crab on the third step. There's always a crab on the third step. Somebody shouts your name across the harbour, and it's only to tell you to mind your paint.\",\"news\":\"Your mother's told everybody. She says that she isn't going to talk about it. She's been not talking about it since breakfast.\",\"services\":{\"trade\":true,\"job_board\":true,\"shipyard\":false,\"outfitter\":true,\"repairs\":true,\"harbour_news\":true,\"fleet\":true,\"diplomacy\":true},\"outfitter_categories\":[\"Hull\",\"Sails\",\"Cargo & Handling\"],\"shipyards\":[]}"
+        create_entity island "Troperetsa Island" '{"polygon":[[95098.0,45047.6],[95012.2,44612.7],[95146.2,44185.1],[95759.7,43959.5],[96213.7,43708.8],[96726.4,43533.6],[97384.3,43619.5],[97995.9,43927.0],[98388.3,44032.8],[98740.5,43960.5],[99230.5,43641.4],[99907.1,43353.9],[100628.6,43289.4],[101083.3,43578.1],[101357.9,43960.8],[101700.2,44285.7],[102114.4,44611.2],[102381.5,45006.8],[102419.4,45440.0],[102075.0,45838.4],[101538.8,46134.6],[101194.7,46408.5],[100912.3,46683.6],[100593.8,46940.7],[100240.5,47187.1],[99899.1,47513.6],[99396.8,47684.6],[98845.9,47783.4],[98266.3,47847.5],[97707.2,47727.5],[97292.9,47402.1],[96947.5,47116.4],[96566.7,46910.8],[96150.9,46713.6],[95661.0,46505.6],[95430.3,46169.8],[95332.6,45805.8],[95261.8,45440.0]],"discovered":true}'
+        create_entity port "Troperetsa" "{\"x\":98773.4,\"y\":43215.4,\"shore_x\":99069.1,\"shore_y\":43746.6,\"exit_heading\":240.9,\"faction\":\"Concord of Isles\",\"prosperity\":82,\"cannon_count\":4,\"region\":\"Nothing Whatever\",\"harbour\":\"waterfront\",\"description\":\"Asterport, going the other way. The clock is right.\",\"greeting\":\"The tide clock goes over, with a noise like somebody putting down a trunk. It's exactly right. Nobody has ever remarked on it.\",\"news\":\"It's been raining. It went up.\",\"services\":{\"trade\":true,\"job_board\":true,\"shipyard\":true,\"outfitter\":true,\"repairs\":true,\"harbour_news\":true,\"fleet\":true,\"diplomacy\":true},\"outfitter_categories\":[\"Hull\",\"Sails\",\"Cargo & Handling\"],\"shipyards\":[\"basic\"]}"
+        create_entity island "Ercan Island" '{"polygon":[[83249.5,11171.5],[83372.3,10826.0],[83969.7,10702.8],[84341.3,10559.7],[84620.1,10333.4],[85008.2,10201.5],[85440.0,10033.5],[85919.5,10055.8],[86412.0,10113.2],[86824.3,10310.1],[87070.1,10613.9],[87404.4,10860.7],[87631.8,11171.3],[87589.3,11520.0],[87462.5,11841.7],[87201.3,12111.2],[87165.9,12479.3],[86802.2,12710.5],[86279.9,12735.6],[85805.2,12635.2],[85440.0,12504.6],[85109.6,12528.9],[84690.8,12604.3],[84170.7,12629.3],[83557.5,12566.3],[83286.0,12243.0],[83216.3,11873.7],[83160.3,11520.0]],"discovered":true}'
+        create_entity port "Ercan" "{\"x\":85250.6,\"y\":13128.3,\"shore_x\":85200.6,\"shore_y\":12522.2,\"exit_heading\":85.3,\"faction\":\"Concord of Isles\",\"prosperity\":58,\"cannon_count\":4,\"region\":\"Nothing Whatever\",\"harbour\":\"jetty\",\"description\":\"Nacre, back to front, with a very good hotel.\",\"greeting\":\"The clerk has got smoked spectacles on. If it's the hotel that you're after, he says, they're quite full, and they've all been told not to say who they are.\",\"news\":\"There are five guests at the Grand who have been here since the spring. They've formed a committee.\",\"services\":{\"trade\":true,\"job_board\":true,\"shipyard\":false,\"outfitter\":true,\"repairs\":true,\"harbour_news\":true,\"fleet\":true,\"diplomacy\":true},\"outfitter_categories\":[\"Hull\",\"Sails\",\"Cargo & Handling\"],\"shipyards\":[]}"
+        create_entity island "Rats Wolloh Island" '{"polygon":[[84623.1,51391.3],[84696.5,50926.4],[84945.7,50513.5],[85388.2,50274.3],[85852.5,50151.1],[86321.7,50203.9],[86720.0,50513.9],[87060.4,50442.0],[87494.7,50331.8],[87948.2,50396.1],[88276.1,50676.6],[88494.9,51038.7],[88853.6,51383.5],[89009.3,51840.0],[88796.5,52284.3],[88527.9,52656.2],[88245.8,52980.7],[88012.5,53359.5],[87637.5,53626.2],[87180.1,53730.0],[86720.0,53874.4],[86265.1,53708.5],[85885.9,53463.7],[85552.9,53212.0],[85154.2,53010.6],[84853.4,52682.7],[84792.1,52252.5],[84769.4,51840.0]],"discovered":true}'
+        create_entity port "Rats Wolloh" "{\"x\":87108.2,\"y\":49802.9,\"shore_x\":87241.9,\"shore_y\":50395.8,\"exit_heading\":257.3,\"faction\":\"Concord of Isles\",\"prosperity\":46,\"cannon_count\":4,\"region\":\"Nothing Whatever\",\"harbour\":\"jetty\",\"description\":\"An observatory, and a lake, and a smell of toast.\",\"greeting\":\"There's a note on the door of the harbour office. *Gone to play chess. Back when I've won.*\",\"news\":\"You can hear somebody laughing, up in the dome.\",\"services\":{\"trade\":true,\"job_board\":true,\"shipyard\":false,\"outfitter\":true,\"repairs\":true,\"harbour_news\":true,\"fleet\":true,\"diplomacy\":true},\"outfitter_categories\":[\"Hull\",\"Sails\",\"Cargo & Handling\"],\"shipyards\":[]}"
+        conversation
+            `The fog's gone. It's morning. There's a gull, and it's going the right way.`
+            `There's land ahead of you. It's where the chart says NOTHING WHATEVER. There are islands, and there's smoke, and a white town with the sun on it. You know where you are. You've known these stars for your whole life.`
+            `Wyn has unrolled the chart. She's got a pencil in her teeth, and she's drawing as fast as she can go. She stops, and she writes something in.`
+            `"*Drawlraep*," you read. "What's that?"`
+            `"It's Pearlward," says Wyn. "I've put them all in backwards. It's so that nobody gets on the wrong *boat*."`
+        log "We're through. It's my sea. Everything's on the right side again, and Wyn keeps walking into things."
+        log "We met Dr Oriel coming the other way. She'd brought her own teapot."
+        log "Wyn's drawing the chart. She's putting the names in backwards, so that nobody gets on the wrong boat."

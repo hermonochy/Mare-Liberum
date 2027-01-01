@@ -3,10 +3,9 @@ mission "The Weather Merchant"
     description "A man who sells weather wants to leave King's Sounding in a hurry. Take him to Mermaid's Rest."
     source "King's Sounding"
     destination "Mermaid's Rest"
-    reward auto
+    reward 310
     passengers 1
     deadline auto
-    passengers 1
     to show
         expression time >= 1300 and jobs >= 2
     on offer

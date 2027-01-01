@@ -1,0 +1,31 @@
+mission "A Starfall G"
+    category "side"
+    description "Take a label off the Honest Jam to the monks at Starfall Abbey, and ask them whose writing it is."
+    source "Hearthmere"
+    destination "Starfall Abbey"
+    lead "The bosun has been keeping the label off that jar. He's at Hearthmere, showing it to people."
+    reward 160
+    deadline auto
+    to offer
+        has "The Dishonest Sort: done"
+    to show
+        expression jobs >= 3
+    on offer
+        conversation
+            `"It's an educated hand," says the bosun. He's soaked the label off, and dried it flat in his hat. "Look at the J. And there's a G in *Guava*, down the side, here. I've never seen a G with a *foot* on it."`
+            `The cook's looking over his shoulder. "I have," he says. "It was on a hymn book. It was off those monks."`
+            choice
+                `"Then we'll ask the monks."`
+                    accept
+                `"It can wait, bosun."`
+                    defer
+    on accept
+        log "The label on the jam has got a G with a foot on it. The cook says that he's seen one like it, on a hymn book from Starfall Abbey."
+    on visit
+        conversation
+            `Brother Librarian puts the label on a velvet cushion. He's got a glass for each eye.`
+            `"Oh, that's one of *ours*," he says. "That's a Starfall G. You see the foot? We put it on so that it won't fall over. It's only ever been taught here." He bends closer. He's quite moved. "That was learned a long time ago. It's been kept up *beautifully*. But it isn't a monk's. Look at the way it hurries. It's somebody who wanted to get outside."`
+            `"Did anybody leave?"`
+            `"One does, now and then," says Brother Librarian. He gives the label back to you, and then he doesn't let go of it. "You won't be *stopping* them, will you? Only, I found a jar of it on Upper Nothing, in the autumn. I'd been having rather a bad year."`
+    on complete
+        log "Whoever writes the labels learned to do it at Starfall Abbey, a long time ago, and wanted to get outside. I've written to Mrs Marrow to say that the trail has gone cold. The bosun watched me do it. He said, *quite right too.*"

@@ -1,0 +1,55 @@
+mission "Nearly Comfortable"
+    category "main"
+    description "Talk the Lights into going home. Fetch Lady Marl as well, if she'll come. She's at Drawlraep, with her husband."
+    source "Ercan"
+    destination "Drawlraep"
+    reward 240
+    deadline auto
+    passengers 3
+    lead "There are three Lights at the Grand Hotel in Ercan, and they can't find the last bit of sky."
+    to offer
+        has "The Two of Us: done"
+    on offer
+        conversation
+            `"It was the *quiet*," says Lord Finch. "He said, here's a place where nobody will ask you for anything. And nobody *has*. I've been here for three months. I've read the fire regulations. I miss my wife. She shouts."`
+            `"He told me that there was somewhere I'd never made That Speech," says Lord Dunmow. He goes dark red. "And it's quite true. Nobody mentions it. But *I* still know."`
+            `Lord Bree hasn't said anything. He's a round old man with a sunburned nose. He's got a fishing rod across his knees, and it's wet. "I'm not going," says Lord Bree.`
+            choice
+                `"They want to drown half of the harbours on both sides. They need your vote."`
+                    `Two of them get up. Lord Finch has already got his hat.`
+                    goto bree
+                `"What did he offer you, Lord Bree?"`
+                    goto bree
+            label bree
+                `"There's a boy comes down to the pier," says Lord Bree. "He's about six. He's showing me how to do worms. He thinks that I'm somebody's grandad." He looks at the end of the rod. "I've been a Light for forty years. I don't think that I've ever been *shown* anything." He takes out a card, and he writes something down on it, and folds it up. "You give that to the other fellow," he says. "The one that's got my seat. Tell him what it's about. I'd think that he'd do the right thing, if somebody was only to *tell* him. I would."`
+                choice
+                    `"All right, Lord Bree. Good fishing."`
+                        accept
+                    `"I'll give you all an hour to think about it."`
+                        defer
+    on accept
+        log "Lord Finch and Lord Dunmow are coming home. Lord Bree isn't. There's a boy who's showing him how to do worms. He's written a note, for the one who's got his chair."
+        log "Nobody was locked up. They'd just each been given what they'd asked for."
+    on visit
+        conversation
+            `There's a white villa at the end of a lawn. It's on the other end, here. Lady Marl's in the garden. She's got a rug, and there's an old man in a basket chair, and he won't have it.`
+            `"Put it *on*, Edwin," says Cressida Marl.`
+            `"I'm *boiling*, you dreadful woman," says Edwin. He's got a cough. He takes her hand, and he doesn't look at it. He just has it.`
+            `She sees you over the top of his head. Her face shuts like a door.`
+            `"I know," says Lady Marl. "I know what you've come for. I can add." She's tucking the rug in round his feet, and she does it very badly. "He isn't mine. I *know* that. Mine's under a yew tree. He doesn't laugh in the same places. But he'd got a button off, and I thought, I'll just do that, and then I'll go."`
+            choice
+                `"You don't have to come back."`
+                    `"Don't be *kind*," says Lady Marl. "I shan't be able to bear it."`
+                    goto letter
+                `"There's a vote, Lady Marl."`
+                    goto letter
+            label letter
+                `"She didn't like him, you know," says Lady Marl. "The other one. She'd had thirty years of it, and she wanted to hear herself think. I don't suppose that she's a *bad* woman. I don't suppose that anybody's told her what they're going to ask her to sign." She pulls a letter case across the grass. She writes for quite a time. She's crying, and it doesn't make the least difference to her handwriting. "She'll know if it's true," says Lady Marl. "I've never been able to lie to myself. It's been the great nuisance of my life."`
+    on complete
+        conversation
+            `You read it on the way down to the ship. She'd told you that you could.`
+            `*Madam. They have not told you what it's for. Vote against. The roses want doing in November, hard, to the third bud. He sends his love. I find that I'm keeping it. C.M.*`
+            `There's a fifth one. He's on the quay, with his bag packed. He's young, and frightened, and it's Lord Carnow. He'd only been over for a day. "He told me that I'd be *taller*," says Lord Carnow.`
+        log "Lady Marl's going to stay with a man who isn't her husband. She knows that he isn't. He'd got a button off."
+        log "She's written to the other one. Nobody had told any of them what they'd be asked to vote for. I don't think that it had crossed Mr Orme's mind that they might like to know."
+        log "We've got three of them. It ought to be enough."

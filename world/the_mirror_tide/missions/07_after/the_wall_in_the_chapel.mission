@@ -1,0 +1,47 @@
+mission "The Wall in the Chapel"
+    category "side"
+    description "They've got the chapel open, at Farrow. There's a wall in it, and it needs four thousand names. Jessamy's sending to Greywater for a mason."
+    source "Farrow"
+    destination "Farrow"
+    waypoint "Greywater" "Fetch a mason."
+    lead "They've got the chapel doors open at Farrow. Jessamy Reave would like to see you."
+    reward 0
+    deadline none
+    illustration "chapel"
+    to offer
+        has "Luggage: done"
+    to show
+        expression since_mission('Likewise') >= 1500
+    on offer
+        conversation
+            `They've swept it. It's still damp, and there's a sort of green light. Jessamy's sitting in the front pew with a list. It's a long one. She's been doing it from memory, and there's people who come in, all day long, and say, *and there was old Mr Ashby. And there was Kit.*`
+            `There's the wall, where yours was. You don't look straight at it. There's nothing on this one. It's only plaster.`
+            `"Three thousand, nine hundred, and eighty-eight," says Jessamy. "I want it done *properly*. I want them all the same size. There's a man at Greywater." She's got her finger on a place on the list. She doesn't say anything. She just moves it over, so that you can read it. They're next to each other, between Mardle and Mears. They're Mum and Dad.`
+            choice
+                `"I'll fetch him."`
+                    accept
+                `"I need to get some air."`
+                    `"Take as long as you like, lovey," says Jessamy Reave. "They're not in any hurry."`
+                    defer
+    on accept
+        log "There's going to be a wall, in the chapel, with everybody on it. I'm fetching the mason. Mum and Dad are on the list. I'd had a letter from them on Tuesday."
+    on waypoint_1
+        conversation
+            `He's called Mr Ost. He's got a leather apron, and a slow way of looking at things. He wants to know how many letters. You tell him. He nods. He doesn't say that it's a lot.`
+            `"I did one for a man once," says Mr Ost, when you're halfway home, "and he walked in, while I was on the last letter. He'd been in *Saltward*." He's sharpening a chisel. "He asked me if he could keep the stone. He's got it for a doorstep."`
+    on visit
+        conversation
+            `It takes him all the winter. They hold up lanterns for him. He does Mum and Dad on a Wednesday. You and Wyn sit in the front pew, and you listen to it. *Tink. Tink. Tink.*`
+            `"It isn't as though they're *not*," says Wyn. She stops. "It's not as if they're... I had a *letter*. She wants to know if I'm eating."`
+            `"These ones aren't," you say.`
+            `She thinks about it. You hear him start on the D.`
+            `"No," says Wyn. "These ones put us in the bath." She's holding on to your hand. "I never said thank you," says your sister. "There wasn't time. He said that he'd be along in a minute."`
+    on complete
+        conversation
+            `When it's finished, they ring the bell. It's only for Sunday. You go home, and there's something on the mat.`
+            `*Dear Me,*`
+            `*I don't know if I ought to tell you this. You know the wall in our chapel, and who was on it. She'd been on it for nineteen years. And Dad went down there this morning, with a chisel, before anybody was up. I thought that he was going to take it off.*`
+            `*He hasn't. He says that she did it, and she ought to have the credit. He's only put in a* hook*. It's just underneath. It's brass.*`
+            `*He says that it's for her coat.*`
+        log "All of the names are on the wall. Mr Ost did Mum and Dad on a Wednesday. Wyn said thank you to them."
+        log "On the other side, Dad's put a hook up, under hers. It's for her coat."

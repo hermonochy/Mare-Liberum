@@ -3,7 +3,7 @@ mission "The Frigate Contentment"
     description "Captain Crabbe needs a ship. There is a frigate at Saint's Refuge, to the east, which has not been to sea for twenty years, because it is full of hens."
     source "Free Sailors' Haven"
     destination "Saint's Refuge"
-    reward auto
+    reward 150
     deadline auto
     passengers 1
     illustration "harbour_day"

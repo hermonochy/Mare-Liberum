@@ -4,7 +4,7 @@ mission "The House Above the Sea"
     source "Blackwater Reach"
     destination "Forgotten Grace"
     lead "Sister Grace and the last twelve of her people are waiting at Blackwater Reach, with a cartload of clean sheets."
-    reward auto
+    reward 450
     passengers 8
     deadline auto
     to offer

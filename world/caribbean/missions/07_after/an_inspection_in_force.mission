@@ -3,7 +3,7 @@ mission "An Inspection in Force"
     description "A general has found Fort Resolute on an old list, and wants to inspect it. Take him there."
     source "Redoubt"
     destination "Fort Resolute"
-    reward auto
+    reward 360
     deadline auto
     passengers 1
     to show

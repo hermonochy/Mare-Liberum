@@ -1,0 +1,24 @@
+mission "A Fishing Boat with a Question"
+    category "ambient"
+    ambient true
+    offer_at "near_ship"
+    repeatable true
+    cooldown 260
+    max_triggers 1
+    priority 15
+    offer_expression "at_sea and mission('A Very Quiet Feast') == 'done' and mission("Six O'Clock") != 'done' and ships_nearby(650) > 0 and flag('fish_question_asked') == false"
+    speaker offer "A woman in a fishing boat"
+    on offer
+        conversation
+            `She's hove to, right across your bow. She's got her nets in, and it's the middle of the day.`
+            `"You're the one who's been to Cold Harbour," she says. "I'm not asking you what you saw. I've got three children. I just want to know if I ought to take them a long way off." She's holding on to the tiller with both hands.`
+            choice
+                `"Yes. Until the fourteenth."`
+                    `She nods. She doesn't argue, and she doesn't ask you anything else. She's already hauling up the sail. "And then can we come back?" she calls.`
+                    `"I'm working on it," you tell her.`
+                    set_flag "fish_question_asked" true
+                    close
+                `"Not if I can help it."`
+                    `She looks at you for a long moment. It's how you'd look at a rope. "All right," says the woman. "Then I'll put the nets down again." You wish that she hadn't. You'd better be right, now.`
+                    set_flag "fish_question_asked" true
+                    close

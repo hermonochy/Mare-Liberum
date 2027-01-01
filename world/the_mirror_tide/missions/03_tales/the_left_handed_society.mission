@@ -1,0 +1,36 @@
+mission "The Left-Handed Society"
+    category "side"
+    description "You've been asked to dinner by a secret society at Pearlward. They've noticed your hand. They want something taken to Greywater."
+    source "Pearlward"
+    destination "Greywater"
+    reward 240
+    deadline auto
+    to show
+        expression time >= 900 and jobs >= 2
+    on offer
+        conversation
+            `A man brushes past you on the steps. He's left a card in your pocket. It's in the *other* pocket. It says, *WE SAW YOU SIGN THE REGISTER.*`
+            `They meet over a fishmonger's. There are eleven of them, and they've got masks on. They do the secret handshake. It's just an ordinary handshake, but it's wonderful. For once nobody has to change.`
+            `"Brother," says the Grand Master. "Or sister. *Ladles*."`
+            `There's a low groan, all round the table.`
+            `"*Scissors*," says somebody, and breaks down.`
+            `They've had a thing made. It's in a velvet box. It's a corkscrew, and it goes the other way. "It's for Brother Nine," says the Grand Master. "He's a shipwright at Greywater. He's been pushing corks *in* since he was a boy."`
+            choice
+                `"It would be an honour."`
+                    accept
+                `"Is there any pudding?"`
+                    `There is. The spoons are on the correct side. You see somebody wipe his eyes.`
+                    accept
+                `"I don't join things."`
+                    `"That's what we *all* said," says the Grand Master.`
+                    defer
+    on accept
+        log "I've been asked to join the Left-Handed Society. I'm taking a corkscrew to Brother Nine, at Greywater. He's been pushing them in since he was a boy."
+    on visit
+        conversation
+            `He's a great big man with a beard. He takes the corkscrew out of the velvet. He's got a bottle ready. He's had it for thirty years.`
+            `He turns it. It goes in like a key. There's a soft, round, perfect *pop*.`
+            `The whole yard has stopped work. Brother Nine's standing there with the cork in his hand.`
+            `"It's so *easy*," he says. "Has it been like that for all of you, all this *time?*"`
+    on complete
+        log "Brother Nine's got his cork out. He cried. He says that he'd thought it was him."

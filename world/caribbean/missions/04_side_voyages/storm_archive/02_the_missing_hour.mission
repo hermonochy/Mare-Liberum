@@ -5,7 +5,7 @@ mission "The Missing Hour"
     source "Puerto Cielo"
     destination "Santa Isabela"
     waypoint "San Telmo" "Collect the old harbour clock's noon comparison sheet from the weather station."
-    reward auto
+    reward 590
     deadline auto
     offer_at "port"
     offer_expression "mission('Ink Under Salt') == 'done'"

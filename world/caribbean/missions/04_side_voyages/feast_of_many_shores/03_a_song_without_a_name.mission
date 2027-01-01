@@ -3,7 +3,7 @@ mission "A Song Without a Name"
     description "Have the four verses translated in Havana, where somebody is bound to speak all of them."
     source "Tortuga"
     destination "Havana"
-    reward auto
+    reward 350
     deadline auto
     to offer
         has "The Programme in Blue Ink: done"

@@ -1,0 +1,78 @@
+mission "You're Late"
+    category "main"
+    description "Take the relief through the Needles to Underhearth, in the dark. The Door's going to open."
+    source "Vesper Quay"
+    destination "Underhearth"
+    reward 0
+    deadline none
+    passengers 6
+    lead "The relief is waiting for you at Vesper Quay, with their trunks."
+    to offer
+        has "The Dividend: done"
+    on offer
+        conversation
+            `There are six of them, sitting along the quay on their trunks. There's Hob. There's Hatty Dace, who's got her caulking hammer. There's Brother Anselm, and a big quiet girl from Kindling, and one of the strong men from the Sable Steps, who's still got a cold. And there's a midshipman. He's got a letter from his captain. It says, *He has excellent handwriting.*`
+            `"It ought to be seven," says Juno.`
+            `"We asked," says Hob. "There were hundreds. They'd all do it *next* year."`
+            `"It's three in the morning," says Ione. "It's pitch dark, and the Needles are in between. Nobody goes through the Needles in the dark."`
+            `They all look round. There's a kitchen chair on your deck, by the wheel.`
+            `"I've done it twice," says Mrs Hale. "I was younger. I'd got something to get away from."`
+            choice
+                `"Take her through, Mrs Hale."`
+                    accept
+                `"We'll wait for a little light."`
+                    `"They've waited for thirty-one years, in there," says Mrs Hale. But she says it kindly. "You take your time."`
+                    defer
+    on accept
+        log "We're taking the relief to Underhearth. There are six of them, and there should be seven. Mrs Hale is going to take us through the Needles in the dark."
+    on depart
+        conversation
+            `It's as black as the inside of a boot. You can hear them on both sides of you, sucking their teeth.`
+            `"Port a bit," says Mrs Hale. "A bit more. There's one they call the Widow. She'll be along in a minute." She's got her head on one side. She's listening. "I can't hear it from down here," she says, half to herself.`
+            `There's a creak. It's the chair. You look round. It's empty.`
+            `She's standing. She has got one hand on the rail, and her hat's come off, and she's standing up as straight as a mast, with her face to the dark.`
+            `Nobody dares to say anything. The bosun takes his hat off.`
+            `"*Now*," says Mrs Hale. "Hard over. *Now*, dear. That's the way." Something enormous goes past in the night, near enough to touch. It's dripping. Then there's only the wind, and the smell of the mountain.`
+            `The chair creaks.`
+            `"Well, don't *stare*," says Mrs Hale.`
+    on visit
+        conversation
+            `They're all out in the street at Underhearth. There's a light in every house. Nobody makes a noise, and they've all got their hats in their hands. You go up between them, to the yard, in front of the Door.`
+            `It's groaning. There's rust coming off it in flakes as big as plates. THE SEVEN FIRST, AND THEN THE DOOR. It moves an inch. A line of red light comes down the one side of it. It moves a foot. There's a hot wind, and it smells of coal, and old tea.`
+            `There's a staircase, and it goes down for ever. There's somebody coming up. They're taking their time about it.`
+            `It's the one pair of boots.`
+            `Osric's standing next to you. He's had his collar on since yesterday. You can feel him listening to them. It's a light step, and it's a quick one. You feel him know it.`
+            `There's a man at the top of the stairs, with a beard down to his belt. He's as thin as a rake, and he's as black as a stove. He's got his arm in a sling. He's blinking at the stars.`
+            `"Good evening," he says. His voice is all rust. "Is this the relief?"`
+            `Nobody can speak. And Osric Tallow goes up to him, and holds out his hand. He's smiling. You'll never forget it, as long as you live.`
+            `"It is, sir," says Osric. "I'm so glad. I'm so very glad. Your mother's been keeping your supper."`
+            `"Oh, thank you," says the King. He shakes hands with the left. "Only, I ought to say, we're *both*... She's just bringing the—"`
+            `"WHO'S LET ALL THE *HEAT* OUT?" says somebody, down below.`
+            goto nell
+            label nell
+                `She's got a kettle in one hand. She's short, and square, and sixty. She's got *arms* on her. Her hair has gone white, and she's tied it up in a duster. She comes up the last three steps, and she puts down the kettle. She looks at him.`
+                `"You're late," says Nell Tallow.`
+                `"I've been knocking," says Osric.`
+                `"I *know* you have," says Nell. "I heard you. Every morning." Her mouth's gone all out of shape. "You had a cold in January."`
+                `"It was on my chest," says Osric.`
+                `And that's all that they say. They've got hold of one another's sleeves. You find that you have to look at the mountain for a bit.`
+    on complete
+        conversation
+            `"But we only heard the *one*," says Juno. "We heard one. We all thought—"`
+            `"That's his wrist," says Nell. She's sitting on the bench in the shed, with a bun in either hand. "He came off a ladder. I was seeing to it, and so I was late. And he can't knock with his *left*. I've heard him try it. It's like somebody dropping a spoon."`
+            `"And I knocked for you after," says Osric. "I did our one. You never answered."`
+            `"I answered you *twice!*" says Nell. "You'd got half the town letting off *rockets!*"`
+            `The King's writing in the log. It's a great black book, and it has got a line in it for every day. He blots it, and he shuts it up. Over his shoulder, you see how he's signed it. *A. King, stoker, third class.* "That's eleven thousand, three hundred and eleven," says the King. "I think that's enough to be going on with."`
+            `There's a wall, at the turn of the stairs. They take you down to see it. There are five names on it, cut very deep. And there's something else, next to the last of them. It's a row of scratches, one over the other, going up, with a number against each.`
+            `"That's Corin," says Nell. She's stopped chewing. "He did it every year, on your birthday. He hadn't got anything to go by. He used to guess. *She'll be up to here, by now.*"`
+            `Juno Pell doesn't say anything. She takes off her shoes. She goes and stands up against the wall, with her back to it, and puts her hand flat on the top of her head.`
+            `The last one says *33*. He's half an inch out.`
+            `"He'd have been so *cross*," says Nell Tallow.`
+        modify_entity port "Underhearth" news "The Door's open. They've got the kettle on. They've whitewashed the changing shed, and there are six coats on the pegs. It wants one more."
+        log "The Door's open. They were both alive. He'd broken his wrist, and so she was knocking by herself."
+        log "Osric thought that she was dead. He'd heard just the one pair of boots on the stairs, and they weren't hers. He went up and shook hands with the King, and told him that he was glad. I never saw anything like it in my life."
+        log "Mrs Hale stood up."
+        log "Corin Pell had marked up on the wall how tall Juno would be, every year on her birthday. He was half an inch out."
+        log "People" "Nell Tallow" "Keeper for thirty-one years. She's got arms on her. She heard him every morning."
+        log "People" "The King" "A. King, stoker, third class. Did one watch like everybody else. It was eleven thousand three hundred and eleven days."
+        log "People" "Juno Pell" "Keeps the beacon at Mothlight. Five foot six and a half. Her father had got her down for five foot seven."

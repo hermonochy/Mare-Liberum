@@ -1,0 +1,52 @@
+mission "The Two of Us"
+    category "main"
+    description "Talk to yourself."
+    source "Worraf"
+    destination "Ercan"
+    reward 200
+    deadline auto
+    illustration "harbour_dawn"
+    lead "The other one's sitting on the end of the mole at Worraf, by the old bell tower. There's room for two."
+    to offer
+        has "Somebody in My Chair: done"
+    on offer
+        conversation
+            `They're sitting at the end of the mole, with their feet hanging over. It's where you always go. You sit down next to them. You both hold out a hand, to shake, and it's the wrong one. You both change. It's the wrong one again.`
+            `"Oh, for goodness' sake," you both say.`
+            `The old bell tower's behind you. Nobody has been up it since. They'd mended the rope.`
+            `"Did you like the letters?" says the other <player_name>.`
+            `"You never explained the goose."`
+            `"No," says the other one. "There isn't a good explanation. I just wanted you to have something to look forward to."`
+            goto sit
+            label sit
+                `You look at the water for a bit. It's easier than looking at each other.`
+                `"I told," says the other one, all at once. "You know that. I was eight. I'd got it inside me, and it was hurting, and I went down in my nightshirt, and told Mum. And I got a *biscuit*." They pick at the stone. "I had the crumbs on me still, when it came in under the door. You *didn't*. You kept your mouth shut. You let her go and do it. There's a whole town up there with its lights on, and it's because of you. I came here so that I could see what it would have looked like. If I'd been any good."`
+                choice
+                    `"I've thought every night of my life that you did the right thing."`
+                        goto right
+                    `"I had her name on a wall. You had her burning the toast."`
+                        goto right
+            label right
+                `They stare at you. You had never seen it happen on your own face before. It's like watching somebody put down a trunk.`
+                `"Well, one of us must be *wrong*," says the other <player_name>.`
+                `"I think that it's both," you say.`
+                `And you find that you've both started to laugh. You've both got the same one. It's a bit like a donkey. A man on the harbour wall looks round, and then he goes away, quickly, to tell somebody.`
+                accept
+    on accept
+        log "We had it out, on the end of the mole. They told, and they've always thought that I was the good one. I didn't tell, and I've always thought that it was them."
+        conversation
+            `"Right," says the other one, after that. They wipe their eyes on the wrong sleeve. "Orme. I've been watching *his* one. He's Secretary here as well. There's a hotel, up at Ercan. It's where they put them. They've all been told that it's a *holiday*."`
+            `"You go to Ercan," you say. "I'll—"`
+            `"No, *you* go," says the other one. "They'll know me. I've been thrown out of it twice. I'm going to go on with his handwriting." They've got a folder. It's got a coffee ring on it. "He writes to himself. It's once a month. I've been getting them out of the post."`
+    on depart
+        conversation
+            `Wyn's not come. She's in the kitchen. She's been in the kitchen for two days. When you went by the window she was sitting with her chin in her hands, and Mum was telling her the whole of it, all nineteen years, who'd married, and who'd moved, and what the cat had died of.`
+            `"She'll be along," says Tib. He's steering. He's taken to holding the chart up to a mirror. He looks back at the mole. "Captain," says Tib. "The other Captain never told me off, for the same things. It was always different ones." He works it out. "I've had *twice* as much telling off as anybody," says Tib, with quiet pride.`
+    on visit
+        conversation
+            `It's the Grand Hotel, Ercan. There are palms in pots. There are three gentlemen in the lounge, in dressing gowns, doing the same jigsaw. They look up when you come in. You know them from the portraits. Their hair's parted on the left, all three of them, and they're bored to the edge of tears.`
+            `"I say," says Lord Finch. It's the *real* one. He sneezes. Somebody's put flowers in the room. "You haven't come to let us *out*, have you?"`
+    on complete
+        log "I've found the real Lights. They're in a good hotel, at Ercan, doing a jigsaw. It's got a piece missing."
+        log "The other me's learning Mr Orme's handwriting."
+        log "People" "The other <player_name>" "Went home to see what it would have looked like. Has been thrown out of the Grand Hotel twice. Laughs like me. It's a bit like a donkey."

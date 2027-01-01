@@ -1,6 +1,7 @@
 import math
 
 from ..common import *
+from ..script_actions import WEATHERS
 
 
 class WeatherMixin:
@@ -14,7 +15,7 @@ class WeatherMixin:
     }
 
     def initialise_weather(self):
-        self.weather_name = self.rng.choices(("Clear", "Cloudy", "Rain", "Squall", "Storm", "Fog"), weights=(20, 24, 24, 15, 8, 9), k=1)[0]
+        self.weather_name = self.rng.choices(WEATHERS, weights=(20, 24, 24, 15, 8, 9), k=1)[0]
         self.weather_elapsed = 0.0
         self.weather_change_timer = self.rng.uniform(45.0, 85.0)
         self.weather_wind_offset = 0.0
@@ -32,11 +33,10 @@ class WeatherMixin:
         self.weather_visual_elapsed += dt
         self.weather_change_timer -= dt
         if self.weather_change_timer <= 0.0:
-            choices = ["Clear", "Cloudy", "Rain", "Squall", "Storm", "Fog"]
             weights = [24, 28, 22, 13, 6, 7]
             if self.weather_name in ("Squall", "Storm"):
                 weights = [30, 28, 20, 12, 3, 7]
-            self.weather_name = self.rng.choices(choices, weights=weights, k=1)[0]
+            self.weather_name = self.rng.choices(WEATHERS, weights=weights, k=1)[0]
             self.weather_change_timer = self.rng.uniform(65.0, 150.0)
             self.toast_message(f"Weather changing: {self.weather_name}", 3.0)
         profile = self.WEATHER_PROFILES[self.weather_name]

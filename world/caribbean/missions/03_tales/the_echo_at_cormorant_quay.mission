@@ -3,7 +3,7 @@ mission "The Echo at Cormorant Quay"
     description "There is an echo at Cormorant Quay that answers back. Ask an expert at San Aurelio."
     source "Cormorant Quay"
     destination "San Aurelio"
-    reward auto
+    reward 290
     deadline auto
     to show
         expression time >= 900 and jobs >= 1

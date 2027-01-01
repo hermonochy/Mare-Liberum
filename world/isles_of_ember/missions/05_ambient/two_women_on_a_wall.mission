@@ -1,0 +1,19 @@
+mission "Two Women on a Wall"
+    category "ambient"
+    ambient true
+    offer_at "port"
+    repeatable true
+    cooldown 300
+    max_triggers 1
+    priority 5
+    source "Kindling"
+    offer_expression "docked and docked_port == 'Kindling' and visits('Kindling') >= 2 and time >= 800 and mission('Seven Coats') != 'done' and flag('wall_talk_heard') == false"
+    speaker offer "Two women on a wall"
+    on offer
+        conversation
+            `There are two old women on the wall at Kindling, shelling peas.`
+            `"My mam had them all named," says the one. "She'd lie there and say, *there's Martha. There's Tom, he's been at the cheese.* I thought that it was a game."`
+            `"What was the one that used to come in late?" says the other.`
+            `"Oh, *him*," says the first. She smiles. "He'd got a little girl."`
+            `They go on with the peas.`
+            set_flag "wall_talk_heard" true

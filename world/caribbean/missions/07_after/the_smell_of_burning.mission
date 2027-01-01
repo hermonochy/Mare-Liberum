@@ -3,7 +3,7 @@ mission "The Smell of Burning"
     description "The Marchand brothers have opened a bakery at Ashen Bay. Take their first bread to the other French families, who left for Puerto Escondido."
     source "Ashen Bay"
     destination "Puerto Escondido"
-    reward auto
+    reward 320
     deadline auto
     to show
         expression mission("A Table for Three") == "done" and since_mission("A Table for Three") >= 700

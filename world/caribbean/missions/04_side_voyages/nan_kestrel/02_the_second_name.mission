@@ -3,7 +3,7 @@ mission "The Second Name"
     description "Nan Kestrel is after a slaver called the Tithe. Hunt it down with her, and collect at Havana."
     source "Port Royal"
     destination "Havana"
-    reward auto
+    reward 760
     deadline auto
     objective kills 1
     enemy "The Tithe" "Brig" fighting fleeing bounty

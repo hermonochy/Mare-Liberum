@@ -1,0 +1,37 @@
+mission "Captain Ames, and Captain Ames"
+    category "side"
+    description "There are two captains called Ames, and they've been getting each other's letters for twenty years. Take a bag from the one at Saltward to the one at Nacre."
+    source "Saltward"
+    destination "Nacre"
+    reward 290
+    deadline auto
+    to show
+        expression time >= 1300 and jobs >= 2
+    on offer
+        conversation
+            `Captain Ames hauls a sack across the floor to you. She's a big, windblown woman, with a pipe.`
+            `"Captain Ames's letters," she shouts. It's Saltward. You have to. "*The other one!* They always come here! I've had his *tailor!* I've had his *teeth!* I've had his mother, every month, telling him to wear a *hat!*"`
+            `"Do you read them?" you shout.`
+            `"*Certainly* not!" yells Captain Ames. Then the wind drops, all of a sudden, and everybody can hear her. "She worries about his chest," she says.`
+            choice
+                `"I'll take him his post."`
+                    accept
+                `"Why don't you take them yourself?"`
+                    `"*WHAT?*" shouts Captain Ames. There isn't any wind at all.`
+                    accept
+                `"I'm not going that way."`
+                    defer
+    on accept
+        log "Captain Ames has asked me to take a sack of letters to Captain Ames. She's had his post for twenty years. She never reads it. His mother worries about his chest."
+    on visit
+        conversation
+            `Captain Ames is a small, tidy man, in a very old hat. He's got a sack as well. It's been ironed.`
+            `"I've kept hers in order," says Captain Ames. He's blushing. "I would never *open* them. But one can't help seeing the outsides. There's a niece who's doing ever so well. There's somebody called Bertram, and he wrote every day for a year, and then he *stopped*. I'd got rather fond of Bertram." He's looking in the sack that you've brought. There are all his mother's letters. They've been tied up in ribbon. There's a bit of paper on the top, in another hand. It's only a line. He holds it out to you, as if he wasn't sure that he was reading it right.`
+            `*She's quite right about the hat*, it says. *I've wondered about that chest for twenty years. H. Ames.*`
+            choice
+                `"She's at Saltward. It's windy. You'd want to shout."`
+                    `"I've got quite a good *voice*, actually," says Captain Ames. He's gone to find his other coat.`
+                `"What happened with Bertram?"`
+                    `"I've no idea," says Captain Ames. "But I've always thought that he was a fool."`
+    on complete
+        log "Captain Ames is going to Saltward, to give Captain Ames her letters. He's taken a hat."

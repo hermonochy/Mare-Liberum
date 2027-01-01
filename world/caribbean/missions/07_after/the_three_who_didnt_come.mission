@@ -3,7 +3,7 @@ mission "The Three Who Didn't Come"
     description "Seventy-one came home to Forgotten Grace. Find out where the other three are buried at Blackwater Reach."
     source "Forgotten Grace"
     destination "Blackwater Reach"
-    reward auto
+    reward 280
     deadline auto
     to show
         expression mission("The House Above the Sea") == "done" and since_mission("The House Above the Sea") >= 500

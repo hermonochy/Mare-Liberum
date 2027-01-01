@@ -1,0 +1,75 @@
+mission "Nineteen, and Not Thirteen"
+    category "main"
+    description "Learn how they ring the noon bell at Lanternfall, and why there's a wait in it. The Office of the Quiet has two cutters out looking for you."
+    source "The Sable Steps"
+    destination "Lanternfall"
+    reward 430
+    deadline auto
+    objective kills 2
+    enemy "Tact" "Brig" aggressive hunting
+    enemy "Discretion" "Brigantine" fighting
+    support_ship "Trimmer" "Brig" fighting
+    support_ship "Day Behind" "Brigantine" fighting
+    enemy_faction "Office of the Quiet"
+    battlefield "the water east of the Customs Post" 12500 10700
+    lead "They've swept up after Founders' Day at the Sable Steps, and Ione's ready for the next one."
+    to offer
+        has "The Statue of Nobody: done"
+    on offer
+        conversation
+            `"The bell's third," says Ione. "I've heard it. They do eleven, and then they wait, and then they do the last one. I asked them what they were waiting for, and an old man said *shh*." She's walking up and down your deck, with the cards in her hand. "I want to ask them again. I think I said it wrong."`
+            `"How did you say it?"`
+            `"I laughed," says Ione.`
+            choice
+                `"Lanternfall. And nobody's to laugh."`
+                    accept
+                `"Let me see to the guns first. We're not very popular."`
+                    defer
+    on accept
+        log "We're going to Lanternfall, to find out why there's a wait in the noon bell. Nobody's to laugh."
+    on depart
+        conversation
+            `The *Trimmer*'s waiting for you outside. The *Day Behind* catches up at about noon.`
+            `There's skipping on the fore deck. It's Osric, and Juno Pell, and the cook's turning the rope.`
+            `"*One for the kettle, and two for the hob,*" says Juno, jumping. She isn't smiling. She's doing it for the count. "*Three for the lady who's left on the job—*" It goes on up to nineteen. But when they get to twelve, they both of them stop, and stand there on one leg. Then they come down on fourteen.`
+            `"You *never* say the other one," Juno calls across to you. She's hardly out of breath. "If you say it, then you're out, and nobody'll talk to you till Sunday. I've seen it turn to *blows*."`
+            `"Nineteen turns," says Ione, and writes it down. "And when you get to thirteen, you wait."`
+            `Mrs Hale's been watching, from her chair. "How many's that you've got?" she says. "Out of the seven?"`
+            `"Five," says Ione. "No, three, and Hob's, and the statue. Five."`
+            `"That's good," says Mrs Hale. "That's very quick." She doesn't write it down. You see her not writing it down.`
+    on victory
+        conversation
+            `"Well *really*," says somebody in the water. He's holding up a notebook to keep it dry. "There are *procedures*."`
+            `They'd been waiting for you, just off the Customs Post, with their lamps out. Two of them. You'd told nobody at the Sable Steps where you were going.`
+            `"Somebody's telling them," says Juno. She says it under her breath, and she looks all round the deck. She's counting people.`
+    on capture
+        conversation
+            `The last of them hauls down her flag, and folds it up. "We'd like it put down that we were *surprised*," says her captain.`
+            `"You were waiting for us," you say. "With your lamps out."`
+            `"Well, *yes*," he says. "But we were told the morning."`
+            `"Somebody's telling them," says Juno. She says it under her breath, and she looks all round the deck. She's counting people.`
+    on visit
+        conversation
+            `The ringers at Lanternfall are six old men in felt slippers. They look at Ione. They remember her.`
+            `"I'm sorry that I laughed," says Ione. "I think that it might be the most sensible thing that I've ever heard of in my life."`
+            `They talk about it in a corner. Then the oldest one gives you all a pair of slippers.`
+            `It's very high up. There's a grating in the middle of the floor, and if you look down it then you can see all the way through the tower, and through the crypt, to something that's moving in the dark and might be the sea. The bell's as big as a cottage. They ring eleven. Your teeth hum.`
+            `And then they wait. They've got their heads bent, and they're all holding their breath, and so you do as well. You can hear your own blood. It goes on, and on. One of the hands has started to go blue.`
+            `And up through the floor, from a long way down, there comes a sigh.`
+            `*Now*, says the old man's finger. They ring the twelfth.`
+            choice
+                `"What was that?"`
+                    goto sigh
+                `Breathe.`
+                    goto sigh
+            label sigh
+                `"That's him," says the old man. He's whispering. "That's him letting go. You can't ring it till he's let go. You'd *hurt* him." He takes off a slipper, and shakes it out. "The college keeps on writing to us. They say that it's a minute late. We know it's a *minute late*. It's late because we're *listening*."`
+    on complete
+        conversation
+            `There's a wheel down in the crypt, in behind some chairs. Ione puts the card on top of it. *Eleven turns. Wait for the sigh. One more.* She doesn't say anything clever at all.`
+            `"Six old men," she says, when you're back on the quay. "They've never missed a day. They've been laughed at by the whole *college*. I laughed at them." She's holding her shoe box against her chest. "Nobody ever told them what it was for. They just knew that it mattered, and so they did it *properly*."`
+            `The bosun's trying to give his slippers back. They won't have it. They tell him he can come again.`
+        log "The bell at Lanternfall is the third gate. Eleven turns, and wait for the sigh, and then one more. The skipping is the second. It's nineteen turns, and you wait on thirteen."
+        log "We've got five of them now. We want the fifth and the seventh."
+        log "The Office's ships were waiting for us again. Somebody's telling them where we go."
+        modify_entity port "Lanternfall" news "The bell was a minute late at noon, as usual. A young lady has written to the college about it. The college has had to sit down."

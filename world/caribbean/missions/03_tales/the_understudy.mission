@@ -3,10 +3,9 @@ mission "The Understudy"
     description "Take a famous singer from Belle Rive to Nueva Esperanza. Her dresser asks you, privately, to be slow."
     source "Belle Rive"
     destination "Nueva Esperanza"
-    reward auto
+    reward 300
     passengers 2
     deadline auto
-    passengers 2
     to show
         expression time >= 1200 and jobs >= 2
     on offer

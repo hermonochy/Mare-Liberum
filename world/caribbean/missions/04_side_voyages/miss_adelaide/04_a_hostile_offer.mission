@@ -3,7 +3,7 @@ mission "A Hostile Offer"
     description "Pomfret and Sons have hired a warship to put their rival out of business. Get back to Rookery Cove."
     source "Belle Rive"
     destination "Rookery Cove"
-    reward auto
+    reward 780
     deadline auto
     objective kills 1
     enemy "Prudence" "Corvette" fighting fleeing veteran

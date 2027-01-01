@@ -3,7 +3,7 @@ mission "A Quorum"
     description "Three black ships are making for Free Sailors' Haven. The free captains have come out to stop them, as soon as they have voted on it."
     source "Saint's Refuge"
     destination "Free Sailors' Haven"
-    reward auto
+    reward 760
     deadline auto
     objective kills 3
     enemy "Bitter End" "Brig" aggressive

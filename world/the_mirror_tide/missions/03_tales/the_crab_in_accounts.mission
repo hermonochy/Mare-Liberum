@@ -1,0 +1,38 @@
+mission "The Crab in Accounts"
+    category "side"
+    description "Halfpenny Bank is out by a very large amount. They suspect the crab. Take him to be questioned."
+    source "Halfpenny Bank"
+    destination "Stillwater"
+    reward 320
+    deadline auto
+    passengers 1
+    to show
+        expression time >= 1800 and jobs >= 3
+    on offer
+        conversation
+            `"It's nine million and four," says the cashier. He's lifted up his feet, and he's forgotten to put them down again. "It's over. It isn't *under*, it's *over*. We've got nine million and four gold that we don't know anything about. It was perfectly all right on Friday."`
+            `They all look at the crab. He's on a ledger. He goes sideways, by about a column.`
+            `"He's been here for thirty years," says the cashier. "He's never put a foot wrong. But he was the last one *out*." He drops his voice. "There's an Iri woman, at Stillwater, who can talk to them. We'd like it done *quietly*. He's very well thought of."`
+            choice
+                `"Come along, sir. Mind the step."`
+                    accept
+                `"Have you checked your sums?"`
+                    `There's a long, cold silence. The crab looks at you, too.`
+                    defer
+    on accept
+        log "The bank has got nine million and four gold too much. They suspect the crab. I'm taking him to Stillwater to be questioned. He's travelling as a passenger. They were firm about it."
+    on visit
+        conversation
+            `She's about ninety, and she's sitting in the shallows, with her skirts tucked up. You put him down next to her. They look at one another. She clicks her tongue a bit. He clicks. It goes on for an hour. At one point she laughs so much that she has to hold on to a post.`
+            `"He wants to know if you've ever been *happy* in your work," she says to you.`
+            choice
+                `"What's that got to do with the nine million?"`
+                    goto dot
+                `"Yes. On the whole."`
+                    `She tells him. He seems to be pleased.`
+                    goto dot
+            label dot
+                `"It was the *dot*," says the old woman. "You know. In the middle of the number. He'd gone and sat on it. He says that it was warm." She holds out her hand. He opens a claw, and he puts something in it. It's very small, and round, and black. He's been carrying it ever since. "He didn't like to say," she tells you. "He was afraid that they'd want his *stool* back."`
+    on complete
+        log "It was the decimal point. He'd been sitting on it. The bank hasn't got nine million and four. It's got ninety thousand, and four pence."
+        log "They've given him a cushion."

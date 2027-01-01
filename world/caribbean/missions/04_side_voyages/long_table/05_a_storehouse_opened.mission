@@ -3,7 +3,7 @@ mission "A Storehouse Opened"
     description "The harvest is in. Take the trustees at Puerto Cielo an invitation from Nueva Esperanza."
     source "Nueva Esperanza"
     destination "Puerto Cielo"
-    reward auto
+    reward 540
     deadline auto
     to offer
         has "The Price of a Full Bowl: done"

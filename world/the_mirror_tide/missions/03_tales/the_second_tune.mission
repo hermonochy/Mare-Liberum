@@ -1,0 +1,37 @@
+mission "The Second Tune"
+    category "side"
+    description "The band at Seldom only knows the one tune. They've saved up for another. It has to be fetched from Serein."
+    source "Seldom"
+    destination "Seldom"
+    waypoint "Serein" "Ask the Conductor of the Rain for a tune. It can't be hard."
+    reward 270
+    deadline auto
+    to show
+        expression time >= 900 and visits('Seldom') >= 1
+    on offer
+        conversation
+            `There are five of them. There's a cornet, and a fiddle, and a drum, and there's a tuba with a small man in it. There's an old lady with a triangle. They play it for you again. It's called "Here Comes the Boat".`
+            `"We've been doing it for thirty-four years," says the cornet. "It's the only one that we've *got*. We do it for weddings. We did it for my dad's funeral, slow." She's got a tin. There are nineteen gold in it, and a good many buttons. "We thought that we'd have another. There's a man at Serein who's got hundreds. It oughtn't to be too *long*," she says. "There's only Mavis on the triangle."`
+            choice
+                `"I'll find you a good one."`
+                    accept
+                `"What's wrong with the one you've got?"`
+                    `"Nothing," says the cornet. "That's just it. We'd like to find out if it was *us*."`
+                    accept
+                `"I'm not very musical."`
+                    defer
+    on accept
+        log "The band at Seldom have saved up for another tune. They've had the same one for thirty-four years. They'd like to find out if it was them."
+    on waypoint_1
+        conversation
+            `The Conductor looks in the tin. He looks at the buttons. He doesn't smile.`
+            `"For a cornet, a fiddle, a drum, and a tuba," he breathes, "and *Mavis*." He sits down at a desk. He shuts his eyes, and he listens for a while to something that's going on inside his head. Then he writes it out, in about four minutes, and blots it. He gives you back the tin. "I shouldn't like to take anything for it," whispers the Conductor. "Nobody's ever *asked* me for one. They only ever clap."`
+    on visit
+        conversation
+            `They put it up on a music stand, and stand round it, a good way off. They're all terrified. The cornet wets her lips.`
+            `It goes wrong in the second bar. They begin again. It goes wrong in the fifth. And then they get round the corner, somehow, and they're off, and it's the prettiest thing. It's like the sun coming out on some washing. It's got a place in it where everybody else stops, and there's just the one *ting*.`
+            `Mavis does it. She looks up. She's about eighty. Her whole face is shining.`
+            `"He's given me a *solo*," says Mavis.`
+    on complete
+        modify_entity port "Seldom" news "The band's got two tunes. They play the one, and then they play the other, and then they look at each other, and do the first one again. People have moved house to be nearer."
+        log "It wasn't them. They were always good. They'd just only had the one."

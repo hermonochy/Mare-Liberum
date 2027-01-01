@@ -44,6 +44,14 @@ class DayJobsMixin:
         self.toast_message(f"You have lost this job: {job.title}. {reason}", 6.0)
         self.dispatch_mission_trigger("job_failed", {"name": job.title, "kind": job.kind, "cause": reason})
 
+    def forget_day_jobs_about(self, port_name):
+        """A harbour has gone from the chart, and any work to do with it has gone as well."""
+        self.day_job_offers.pop(port_name, None)
+        for name, offers in self.day_job_offers.items():
+            self.day_job_offers[name] = [job for job in offers if job.destination != port_name]
+        for job in [job for job in self.active_day_jobs if job.destination == port_name]:
+            self.lose_day_job(job, f"There is no such place as {port_name}.")
+
     def open_day_job_board(self):
         if not self.intro_mission_completed():
             self.toast_message("Complete the harbour introduction before taking other harbour work.", 4.5)

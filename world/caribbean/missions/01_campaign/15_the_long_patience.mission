@@ -3,7 +3,7 @@ mission "The Long Patience"
     description "The brig Long Patience is said to be carrying powder to Captain Vane. Find her with the Santa Marta, stop her, and hand over her crew at Santa Isabela."
     source "San Aurelio"
     destination "Santa Isabela"
-    reward auto
+    reward 480
     deadline auto
     objective kills 1
     enemy "Long Patience" "Brig" fighting yielding

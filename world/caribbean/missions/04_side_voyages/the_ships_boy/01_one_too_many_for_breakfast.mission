@@ -3,7 +3,7 @@ mission "One Too Many for Breakfast"
     description "There is somebody aboard who isn't on the crew list. The cook has noticed. You are bound for Port Azure."
     source "Port Royal"
     destination "Port Azure"
-    reward auto
+    reward 240
     deadline auto
     to show
         expression time >= 600 and jobs >= 1

@@ -3,7 +3,7 @@ mission "The Inspection After the Fire"
     description "Go back to Redoubt and ask Gunner Crouch about the boy."
     source "Havana"
     destination "Redoubt"
-    reward auto
+    reward 340
     deadline auto
     to offer
         has "A Damp Keg: done"

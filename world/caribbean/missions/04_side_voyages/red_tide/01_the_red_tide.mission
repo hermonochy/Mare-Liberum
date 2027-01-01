@@ -3,7 +3,7 @@ mission "The Red Tide"
     description "The bay at Mermaid's Rest has turned red and the fish are dying. Take a jar of it to be looked at in Havana."
     source "Mermaid's Rest"
     destination "Havana"
-    reward auto
+    reward 330
     deadline auto
     to show
         expression time >= 1300 and jobs >= 2

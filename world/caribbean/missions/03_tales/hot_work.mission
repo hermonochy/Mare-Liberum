@@ -3,7 +3,7 @@ mission "Hot Work"
     description "Two fire-raisers are burning the timber coast. Stop them, and report to Crown's Fall."
     source "Redoubt"
     destination "Crown's Fall"
-    reward auto
+    reward 700
     deadline auto
     objective kills 2
     enemy "Cinder" "Brig" fighting guarding stubborn

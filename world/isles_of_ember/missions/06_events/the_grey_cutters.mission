@@ -1,0 +1,15 @@
+mission "The Grey Cutters"
+    category "event"
+    event at_sea and speed > 10 and mission('An Offence to Knock') == 'done' and mission("Six O'Clock") != 'done'
+    event_delay 120 300
+    event_pause_while_docked true
+    event_repeatable true
+    event_max_triggers 3
+    event_cooldown 700
+    event_faction "Office of the Quiet"
+    event_attitude "hostile"
+    event_action spawn_fleet "The Grey Cutters" "An Under-Secretary" 1 2 2 0.45 1100 "Cutter" "Sloop" hunting attitude=hostile faction="Office of the Quiet"
+    event_announcement "Two grey sails, and not a sound out of them. A signal goes up. *We should be so much obliged if you would stop.*" 8
+    event_journal_entry "Some cutters from the Office of the Quiet came after us. They said please."
+    event_on_complete journal "The cutters have gone. They left a form."
+    event_on_repelled journal "They've gone back to write it up."

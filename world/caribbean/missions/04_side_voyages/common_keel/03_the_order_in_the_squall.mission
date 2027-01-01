@@ -3,7 +3,7 @@ mission "The Order in the Squall"
     description "Go to Havana and ask Mrs Gammon."
     source "Port Azure"
     destination "Havana"
-    reward auto
+    reward 370
     deadline auto
     to offer
         has "Three Captains, One Convoy: done"

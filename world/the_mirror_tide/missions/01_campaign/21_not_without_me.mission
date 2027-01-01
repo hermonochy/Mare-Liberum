@@ -1,0 +1,81 @@
+mission "Not Without Me"
+    category "main"
+    description "It's the lowest ebb in nineteen years. The bell tower's standing clear. Go with her."
+    source "Sunken Choir"
+    destination "Sunken Choir"
+    objective reach "the bell tower" 20600 11700 says "Take Wyn to the bell tower, just off the Sunken Choir"
+    reward 0
+    deadline none
+    illustration "grave"
+    lead "Wyn's on the roofs at the Sunken Choir. She's got her coat on."
+    to offer
+        has "Would You?: done"
+    on offer
+        conversation
+            `The sea's gone. That's what it looks like. You could walk down Chapel Street. There are lamp posts, and doors. There are boats lying on their sides in the market place. Everything's black, and dripping, and there isn't a breath of wind. There's the tower, at the end of the mole, with the door hanging open.`
+            `Wyn's standing there, looking at it. All of her buttons are done up.`
+            `"It was just like this," she says. "I got out over the wash house. You were asleep. I thought that I'd be back before you woke up." She stops. "No, I didn't," says Wyn. "That was *her*. I didn't go anywhere. I was in bed." She's shaking all over. "I keep on thinking that I can remember it."`
+            `She starts to climb down. She gets to the last of the rungs. She looks back up at you, and she's got her chin out. You know what she's going to say. She'd said it the last time.`
+            `"You stay here," says Wyn. "It won't take two of us. *Promise* me that you won't—"`
+            choice
+                `"No."`
+                    goto no
+                `"Not without me."`
+                    goto no
+            label no
+                `"I'm the *oldest*," says Wyn.`
+                `"You're eleven," you say. You're over the edge. You've got your foot on the rung. "And I'm not promising you anything, ever again. Move *up*."`
+                `She doesn't say anything. She puts her hand up, in the dark, and she gets hold of your ankle, as if to see where you were putting it. She keeps it there the whole way down.`
+                accept
+    on accept
+        log "She asked me to promise. I said no."
+    on objective_1
+        set_weather Fog 200
+        conversation
+            `There are a hundred and two steps. They're all over weed. She goes in front, and you've got hold of the back of her coat. It's the same coat, or it's very like it. You didn't know that you'd been waiting to do that for the whole of your life.`
+            `The bell's as big as a shed. There's a rope. There's a window on the east side, with no glass in it.`
+            `And you can hear it. It's a long way off, yet. It's like somebody breathing in.`
+            `"It's coming back," says Wyn. She's spat on her hands. She takes hold. She looks at you, across the rope, and she's as white as paper. "What if they've fallen asleep? What if they don't *hear?*"`
+            choice
+                `"They'll hear."`
+                    goto ring
+                `Take hold of the rope, under her hands.`
+                    goto ring
+            label ring
+                `You pull.`
+                `You'd heard it before, from the top of a hill, in your nightshirt. You had thought that it was loud. You'd had no idea. It goes through you like a door. It's so big that there isn't any room for being frightened. It rolls out over the roofs, and the black streets, and over two hundred people with their hands over their mouths. It goes off into the fog.`
+                `*Again.* You can see her lips. *Again.* Your hands are skinned. There's white, out there, right along the edge of the dark, from the one end to the other, and it's getting higher.`
+                `Nobody's answering.`
+                `*Again!*`
+                `"*Come ON!*" screams Wyn, out of the window, into the fog. "*Come on, you lazy, useless, goose-stealing LUMP! Wake UP!*"`
+                `And there it is.`
+                `It's exactly the same note. It's only coming from the other side. It fits in between yours. *You*, it goes, and *me*, and *you*, and *me*, until you can't any longer tell which of them's which. The whole tower's humming, and the dust's dancing on the sill, and a mile of white water comes up over the harbour wall, as high as a church.`
+                `And it stops.`
+                `It stands there. You could count the fish in it. It's as though it had come into a room, and had forgotten what it came for.`
+                `"*Go HOME!*" bawls your sister.`
+                `It leans back. It goes down, slowly, like somebody sitting. And it turns round, the whole sea, as far as you can see to each side. And it goes.`
+    on visit
+        conversation
+            `You don't know how long you went on. In the end there's just the one bell, and it's yours, and it's hardly moving. And then it stops.`
+            `You'd heard it stop before.`
+            `You shut your eyes. You can't help it. You're eight years old, and you're on a hill.`
+            `"*Ow*," says Wyn. "You're standing on my foot."`
+            `You've still got hold of her hand. It's got no skin on it. You've got no intention of letting it go.`
+            `"Was that *right?*" says Wyn. She's hoarse. She's filthy, and there's weed in her hair. Her eyes are like lamps. "Did I do it *right?*"`
+    on complete
+        delete_entity reef "Bell Street"
+        delete_entity reef "The Fish Market"
+        delete_entity reef "Ropewalk"
+        delete_entity reef "Chapel Hill"
+        delete_entity reef "The Old School"
+        modify_entity island "The Choir Stones" polygon '[[70462.8,33600.0],[70500.6,34005.2],[70112.8,34352.3],[69689.3,34642.1],[69472.0,34974.1],[69258.9,35330.5],[68854.7,35596.2],[68403.5,35827.0],[68021.0,36179.9],[67451.9,36330.4],[66773.9,36056.4],[66240.0,35937.2],[65723.6,35975.9],[65111.6,36142.2],[64552.7,36044.2],[64051.9,35852.3],[63497.5,35693.8],[62899.1,35515.1],[62696.6,35106.4],[62563.8,34710.6],[62513.4,34323.9],[62559.8,33950.0],[62724.9,33600.0],[62734.5,33266.6],[62762.8,32924.6],[62860.4,32579.0],[62872.2,32168.2],[63140.9,31823.5],[63325.1,31374.6],[63827.5,31116.6],[64431.1,30979.7],[65057.0,30934.7],[65640.4,30841.3],[66240.0,30827.0],[66836.8,30854.3],[67428.6,30922.1],[67977.5,31083.1],[68402.2,31374.3],[68631.7,31774.0],[68744.5,32164.4],[69117.1,32376.8],[69628.0,32576.4],[70179.0,32834.9],[70348.3,33209.2]]'
+        set farrow_risen true
+        conversation
+            `The sun comes up, and there isn't any sea.`
+            `That is, there is. But it's down there, where it ought to be, at the bottom of the harbour steps. And there's the harbour, and there's the mole. There's the market, and the school, and the Ropewalk. There's Bell Street. It goes up and up, all of it, the whole of the hill, green with weed, and pouring. There are two thousand chimneys with the light on them. The water's running down the gutters with a noise like clapping.`
+            `They're all out on the roofs. Nobody's saying anything. Jessamy Reave has got down on her hands and knees. She's climbed over the edge of a gutter, and she's let herself down, and she's standing in the road. She's standing on the actual road. She stamps on it.`
+            `"It's gone out," she says. "It's gone *out!*" She's laughing and crying, and she's gone round in a circle with her arms held out. "Mind the *step!*" shouts Captain Jessamy Reave to the whole of the Tidebound League. "*Mind the third step! There's a CRAB!*"`
+        log "She asked me to promise that I'd stay behind. I didn't promise. I went up with her, and I had hold of her coat."
+        log "We rang it. For a long time nobody answered. And then they did."
+        log "It stopped. I was still holding her hand."
+        log "Farrow's come up."

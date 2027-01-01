@@ -1,0 +1,85 @@
+mission "One for One"
+    category "main"
+    description "Take the Lights home. Everybody who's crossing has to cross at the same moment, and it's got to come out even. Tib's going to count."
+    source "Drawlraep"
+    destination "Pearlward"
+    waypoint "Worraf" "Say goodbye to them. Fetch Wyn."
+    objective kills 2
+    enemy "Et Cetera" "Corvette" aggressive hunting
+    enemy "Et Al" "Brig" aggressive
+    enemy_faction "Orme and Orme"
+    support_ship "Brusque" "Brig" fighting
+    support_ship "Curt" "Corvette" aggressive
+    support_ship "Point Blank" "Frigate" aggressive
+    battlefield "the thick of it, west of the Seam" 23400 9700
+    reward 640
+    deadline auto
+    passengers 3
+    lead "There are three Lights on the quay at Drawlraep, with their luggage, and it's nearly the last night of the fog."
+    to offer
+        has "Mr Orme Writes to Mr Orme: done"
+    on offer
+        conversation
+            `"I've done a list," says Tib. He's got it on a slate. "There's three Lights to go *that* way. So there's three to come *this*. The Admiral's got them in a boat. She wrote. She says that they went quite quietly, when she'd explained. She says that the false Lord Finch asked if he could write to Lady Finch." He rubs something out. "Then there's you, Captain. You're going back, and you *mean* it. So there has to be one to come over here for that."`
+            `"Dr Oriel's coming home," you say. "They've finished the game."`
+            `"Who won?" asks Lord Finch.`
+            `"She did," says Tib.`
+            choice
+                `"And Wyn?"`
+                    `"She doesn't count," says Tib. He's gone pink. "I don't mean *that*. I mean that she never filled anything up, coming. So she won't leave a hole. It's only *us* that'll—" He stops, and he rubs at the slate with his cuff. There's nothing on that bit.`
+                    accept
+                `"Has anybody else got luggage?"`
+                    `"*I'm* luggage," says Tib.`
+                    accept
+                `"We'll go on the next tide."`
+                    defer
+    on accept
+        log "We're going back. Three Lights that way, and three this. There's me that way, and Dr Oriel this. Tib's got it on a slate."
+    on waypoint_1
+        conversation
+            `They all come down to the quay. Mum's got a parcel. It's got a scarf in it.`
+            `"There's the bell to do," says Wyn. She's told them. She told them last night, at the table. "It's got to be done on both sides, and it's got to be together. And it's *mine*. I've had it on my mind."`
+            `Nobody says that she needn't. Mum's kneeling down on the stones. She's doing up Wyn's coat. She starts from the bottom. She does every one of them. She did it up for the other one, or she didn't, and she's never known, because nobody had heard her go out.`
+            `"There," says Mum. She's got to the top. She doesn't let go of it.`
+            `"There'll be somebody with me this time," says Wyn.`
+            `Mum looks at you. She doesn't say it. She's never once said it, in nineteen years, and she'd always known that you'd known.`
+            choice
+                `"I'll be holding on to her."`
+                    `"Yes," says Mum. "I know you will."`
+                `"I should have told you, Mum."`
+                    `"You were *eight*," says Mum. She's got hold of your face, in both hands. "You were eight, and you'd promised. Did you think that I didn't know that?" It's some time before you can see anything.`
+            `The other <player_name> is by the tower, with one hand on the door. "The last night of the fog," they say. "When the tide's right out. I'll wait till I hear you."`
+            `"How will I know that you've heard?"`
+            `"You'll *know*," says the other one. They go red. "It's what I'd do."`
+    on depart
+        set_weather Fog 260
+    on victory
+        conversation
+            `It's over in the fog, and you never saw the half of it. The *Brusque* comes up out of the grey, with Lady Vaunt standing on the hammock nettings, shouting at somebody for having sunk too quickly.`
+            `And then there are bells, and boats, and everybody's here at once. There are three gentlemen going by you in a cutter, looking over their shoulders. There are three gentlemen with you, and they look back. Lord Finch lifts his hat to Lord Finch.`
+            `"She likes to be *shouted* at," calls the one in the boat. He sounds as if it would choke him. "In the mornings. I don't know if you'd noticed. I've left you a *list*."`
+            `"*Hold still!*" roars Tib. He's up on the capstan, with his slate. You've never heard him raise his voice before. "That's *two!* That's two and *three!* You, in the dressing gown, are you *coming or going?*"`
+            `"Coming!" says Dr Oriel. She's rowing with one hand. She's got a chess piece in the other. She's crying, and she looks extraordinarily happy. "We're going to do it by *post!*"`
+            `"*That's even!*" bellows Tib.`
+            `It lands on you, all down the one side, like a sack of wet sand. You've come back. Everything's the wrong way round. Wyn puts out her hand, without looking, and takes hold of the rail. It's exactly where she thought it would be.`
+    on capture
+        conversation
+            `The last of them gives up, somewhere in the murk. You never see her captain. He only holds out his sword, out of the fog, and somebody takes it.`
+            `And then there are bells, and boats, and everybody's here at once. There are three gentlemen going by you in a cutter, looking over their shoulders. There are three gentlemen with you, and they look back. Lord Finch lifts his hat to Lord Finch.`
+            `"She likes to be *shouted* at," calls the one in the boat. He sounds as if it would choke him. "In the mornings. I don't know if you'd noticed. I've left you a *list*."`
+            `"*Hold still!*" roars Tib. He's up on the capstan, with his slate. You've never heard him raise his voice before. "That's *two!* That's two and *three!* You, in the dressing gown, are you *coming or going?*"`
+            `"Coming!" says Dr Oriel. She's rowing with one hand. She's got a chess piece in the other. She's crying, and she looks extraordinarily happy. "We're going to do it by *post!*"`
+            `"*That's even!*" bellows Tib.`
+            `It lands on you, all down the one side, like a sack of wet sand. You've come back. Everything's the wrong way round. Wyn puts out her hand, without looking, and takes hold of the rail. It's exactly where she thought it would be.`
+    on visit
+        conversation
+            `There's somebody waiting on the steps at Pearlward. She's a tall, loud, handsome woman, with a letter in her hand, and it's been cried on.`
+            `Lord Finch stands in front of her. He's got his hat in his hands. He's sneezing. There are flowers everywhere.`
+            `"Three *months*," says Lady Finch. "Well? What have you got to *say* for yourself?"`
+            `He looks down at the list that the other one had left him. He takes a breath.`
+            `"*HORTENSIA!*" shouts Lord Finch, so that the pigeons go up. "*I'VE MISSED YOU!*"`
+            `She sits down on the steps. "Well," says Lady Finch. "That's *more* like it."`
+    on complete
+        log "We're back. It came out even. Tib counted them, from the top of the capstan. I'd never heard him shout before."
+        log "Mum did up Wyn's coat. She did all the buttons."
+        log "The other one's going to ring the bell on that side, when they hear us. We didn't arrange a signal. They said that I'd know. It's what they would do."

@@ -3,7 +3,7 @@ mission "Black Powder and Blue Ribbons"
     description "The winner of last year's Port Royal baking prize is being hunted by the man who came second. Deal with him, and get the trophy to Black Flag Anchorage."
     source "Port Royal"
     destination "Black Flag Anchorage"
-    reward auto
+    reward 680
     deadline auto
     objective kills 1
     enemy "Sour Grapes" "Brig" aggressive hunting

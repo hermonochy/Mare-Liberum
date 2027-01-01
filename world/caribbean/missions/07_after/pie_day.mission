@@ -3,7 +3,7 @@ mission "Pie Day"
     description "Saint Brigid is holding its first Pie Day. Take one to the Crown Commissioner, who has not gone home."
     source "Saint Brigid"
     destination "Havana"
-    reward auto
+    reward 380
     deadline auto
     to show
         expression flag("campaign_complete") and since_mission("A Last Passage") >= 1500

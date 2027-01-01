@@ -3,7 +3,7 @@ mission "Three Sailing Notices"
     description "You have told each suspect a different lie about where you are going. Vane's ships have turned up at Dead Man's Cay. Deal with them, then go to Port Royal and see the harbourmaster."
     source "Tortuga"
     destination "Port Royal"
-    reward auto
+    reward 460
     deadline auto
     objective kills 2
     support_ship "Nancy" "Brig"

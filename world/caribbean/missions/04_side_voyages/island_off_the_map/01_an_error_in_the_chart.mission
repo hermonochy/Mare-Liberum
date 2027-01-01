@@ -3,7 +3,7 @@ mission "An Error in the Chart"
     description "The people of Gannet's Reach want to be taken off the map. Take their request to the chart office at Port Royal."
     source "Gannet's Reach"
     destination "Port Royal"
-    reward auto
+    reward 380
     deadline auto
     to show
         expression time >= 1100 and jobs >= 2

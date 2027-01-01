@@ -3,7 +3,7 @@ mission "The Last Loyal Subjects"
     description "An old lady on Crownward Cay is still governing in the name of a king who has been dead for thirteen years. Take her annual report to King's Sounding."
     source "Crownward Cay"
     destination "King's Sounding"
-    reward auto
+    reward 380
     deadline auto
     to show
         expression time >= 1000 and jobs >= 2

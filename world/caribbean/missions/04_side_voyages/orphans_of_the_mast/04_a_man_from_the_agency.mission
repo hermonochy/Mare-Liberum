@@ -3,7 +3,7 @@ mission "A Man from the Agency"
     description "The agent who shipped the children wants his property back, and has hired a brig to fetch it. Get back to The Broken Mast before he does."
     source "Port Azure"
     destination "The Broken Mast"
-    reward auto
+    reward 760
     deadline auto
     objective kills 1
     enemy "Diligence" "Brig" aggressive yielding

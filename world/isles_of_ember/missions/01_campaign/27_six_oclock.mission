@@ -1,0 +1,67 @@
+mission "Six O'Clock"
+    category "main"
+    description "Take everybody home to Ashen Crown. Be there by six."
+    source "Starfall Abbey"
+    destination "Ashen Crown"
+    waypoint "Underhearth" "Put Mr Voss ashore, and take Nell and the King aboard."
+    reward 2500
+    deadline none
+    illustration "harbour_dawn"
+    lead "Mr Voss is waiting on the quay at Starfall Abbey, with a very small suitcase."
+    to offer
+        has "Shut It After You: done"
+    on offer
+        conversation
+            `He's had a wash. He's got on a habit, because there wasn't much left of the cardigan. He's packed a clean shirt, and a pencil, and the folder with the soft corners. He's looking at that as if he's not sure how it got there.`
+            `"It really was a very good plan," says Mr Voss.`
+            choice
+                `"Come aboard, Mr Voss."`
+                    accept
+                `"We'll sail when the ash has cleared."`
+                    defer
+    on accept
+        log "Taking Mr Voss to Underhearth, for his watch. And then we're taking Nell and the King home."
+    on waypoint_1
+        conversation
+            `Nobody at Underhearth says anything to him. They stand on either side of the street, with their arms folded, and he walks up the middle. He doesn't look at the ground.`
+            `There's one empty peg in the shed. He hangs the habit on it. Somebody has pinned up a new list. RELIEF, it says, and there are six names, and he takes his pencil, in those hands, and he writes *P. Voss* at the bottom. It's as neat as print. He looks at the date for a bit. It says that he's to be let out a year from today.`
+            `"They'll come for you," says Nell Tallow. She's leaning in the doorway. "On the day. I'll *see* to it." She's got something for him. It's a hammer. It's worn down to the shape of somebody's hand. "It's the one knock," says Nell. "At six. Don't be clever with it."`
+            `"No," says Mr Voss. He looks at it. Then he says, "I did read them, Mrs Tallow."`
+            `"I know you did," says Nell. "I got back the one about the jug."`
+    on visit
+        conversation
+            `It's five to six in the morning, and they're all out in the street. They haven't heard a thing for two days. They've still got some of the hats on, but nobody's singing. The book from Cold Harbour has gone round, and there's been ash on the washing. They've got hold of each other's hands.`
+            `The crowd opens. There's a very small old woman in black coming down the steps from the palace, with a stick. She hasn't been out of doors for thirty-one years.`
+            `The King has had a shave. He looks like somebody's uncle. He's standing on the quay, in Osric's second-best coat, and he doesn't know what to do with his hands.`
+            `She stops in front of him. She puts on her glasses. She looks at him for a good long time.`
+            `"You've got *thin*," says the Dowager Regent.`
+            `"I did take a clean shirt, Mama," says the King.`
+            `"Well, it's on the table," she says. "It's only cold." She's got hold of his lapel. She isn't going to let go of it. "It's been on the table," says the Regent, "for some time."`
+            `There's a man standing behind you, in an oilskin, with a bag of cherries. It's Mr Quill. It's his day off. "He'll want to work on the *wave*," says Mr Quill.`
+    on complete
+        conversation
+            `The baker puts his hand up.`
+            `You can hear the flags. You can hear the water going in and out under the quay. Somebody hushes a baby, and it takes no notice.`
+            `*Knock.*`
+            `"That's Hob," says Juno. "He's *overdone* it."`
+            `*Knock.* It's short and sharp, and a bit sarcastic. "Hatty," says Nell. *Knock.* That's Brother Anselm. It wobbles. *Knock. Knock.* That's the girl from Kindling, and then the strong man, with a sniff in it. *Knock.* It's beautifully clear. You could hang it on a wall. That's the midshipman.`
+            `You wait. The whole town's waiting. They've all got their eyes shut.`
+            `And there's one more, rather late. It's small, and it's careful, and it's very exact. It's somebody who has never done it before, and is holding the hammer in both his hands.`
+            `*Knock.*`
+            `"Seven," says the baker.`
+            `Nobody cheers. They stand there in their nightshirts. You see them all look at the ground, and they're thinking of who's under it. It's going to be very awkward, you think. Nobody knows what to *do*.`
+            `And then there's a tap. It's an old man at the end of the quay, next to a bollard. He's got his stick back. He's got his wife on his arm. He's knocking back.`
+            `"It seems rude not to," says Osric.`
+            `The baker looks at him. He gets down on his knees, in his nightshirt, and he knocks on the pavement with his knuckles. Somebody does it with a saucepan. Somebody's doing it with a shoe. And then it's all of them. It's the whole street, and the steps, and the square, it's four thousand people, in their bare feet, in the cold, banging on the ground with whatever they've got. They're saying good morning.`
+            `It takes them some time to get it together. But they've got it, by the seventh.`
+            `"Well," says Mrs Hale. She's sitting down. She's looking up at the mountain, and she doesn't crackle at all. "So much for lying *in*."`
+        set campaign_complete true
+        adjust_relation "Cinder Throne" 30
+        adjust_relation "Free Harbours" 30
+        adjust_relation "Ashen Compact" 40
+        modify_entity port "Ashen Crown" news "Seven! They'd all like you to know that it isn't a holiday. It's just a morning. There's a list up at the Beacon Office, for anybody who'd care to do a week."
+        log "Seven knocks. There's one for every one of them. Mr Voss was the last, and he was a bit late."
+        log "Then Osric knocked back, and so did everybody else."
+        log "The King's gone home. His supper was on the table."
+        log "People" "Osric Tallow" "He's got his stick back. He's got his wife on his arm."
+        log "People" "The Dowager Regent" "She came out. She says that he's got thin."

@@ -315,7 +315,7 @@ EVENT_FUNCTIONS = {
 
 
 class EventExpressionParser:
-    token_pattern = re.compile(r'\s*(>=|<=|==|!=|>|<|\(|\)|\band\b|\bor\b|\bnot\b|"(?:\\.|[^"\\])*"|\'[^\']*\'|-?\d+(?:\.\d+)?|[A-Za-z_][A-Za-z0-9_]*)', re.IGNORECASE)
+    token_pattern = re.compile(r'\s*(>=|<=|==|!=|>|<|\(|\)|\band\b|\bor\b|\bnot\b|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|-?\d+(?:\.\d+)?|[A-Za-z_][A-Za-z0-9_]*)', re.IGNORECASE)
 
     def __init__(self, expression):
         self.expression = expression

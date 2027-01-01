@@ -5,7 +5,7 @@ mission "The Commissioner Is Unwell"
     destination "Mariner's Rest"
     waypoint "Saint Brigid" "Show the Commissioner an ordinary, living harbour."
     lead "Mrs Sabine Holt of the Merchant League has the Crown Commissioner in her spare bedroom at St Anne's Exchange. He has been sick in a vase, and you should come at once."
-    reward auto
+    reward 450
     passengers 1
     deadline auto
     illustration "harbour_day"

@@ -1,0 +1,55 @@
+mission "Which Side Your Heart's On"
+    category "main"
+    description "You keep falling over. Wyn's taking you to a doctor, at Reedhaven. She isn't asking."
+    source "Sunken Choir"
+    destination "Reedhaven"
+    reward 120
+    deadline auto
+    lead "You've been told to lie down, at the Sunken Choir. Wyn has other ideas."
+    to offer
+        has "Bell Street: done"
+    on offer
+        conversation
+            `"You *fainted*," says Wyn. "You've never fainted in your life. You laughed when they took your tooth out. You haven't eaten. You don't know what things are called. Yesterday you pulled a door that says PUSH for about a minute and a half." She's got your coat. She's holding it out to you like a bullfighter. "There's an Iri woman at Reedhaven. She's the best there is. Put your *arm* in."`
+            choice
+                `Put your arm in.`
+                    `It's the wrong arm. You both look at it.`
+                    accept
+                `"I'm perfectly all right."`
+                    `You stand up, so as to show her. You find that you're looking at the ceiling.`
+                    accept
+                `"Tomorrow. I promise."`
+                    defer
+    on accept
+        log "Wyn's taking me to see a doctor. I put my coat on with the wrong arm first. She noticed."
+    on visit
+        conversation
+            `The whole of Reedhaven rustles. All of the mirrors have got a cloth over them. Auntie Teasel has a reed house on legs, and a pot of something green. She's very old, and very tidy. She looks at you, and then she gets up, and she brings out a second chair, and puts it down next to yours.`
+            `"Who's that for?" says Wyn.`
+            `"Manners," says Auntie Teasel. "You go and see to my geese." Wyn goes. You've never seen anybody make her do that.`
+            `She doesn't ask what's wrong. She puts her ear against the left-hand side of your chest. She stays there for a bit. She straightens up, and she goes round to the other side, and puts it there.`
+            `"Ah," says Auntie Teasel. "*There* you are."`
+            choice
+                `"What is it?"`
+                    goto heart
+                `"Is it bad?"`
+                    goto heart
+            label heart
+                `"Has nobody ever told you which side your heart's on?" says Auntie Teasel.`
+                `"It's on the left," you say. "It's *always* been on the— It's over here. It's on the left. It's where everybody's is."`
+                `She waits for you. She's got all the time in the world.`
+                `The stars were the wrong way round. The tide clock goes backwards. There's the rope, and the door, and all those buttons. You had thought that there was something the matter with the whole *place*.`
+                `"It isn't them," you say slowly. "Is it?"`
+                `"No, dear," says Auntie Teasel.`
+    on complete
+        conversation
+            `She gives you some of the green. It tastes the way that a pond looks.`
+            `"There's two seas," she says. "They're back to back. We've always known it. It's not a *secret*, it's only that nobody asks. Every nineteen years they come close, and there's a place where you can get from the one to the other. And there's one rule. For every one that goes over, and *means* it, there's one that has to come back. It keeps it level. Yours went over. I don't know what for. It wanted to go very badly. And so it pulled *you* out of wherever you were, like the other end of a rope." She pats the empty chair. "You're not ill. You're a reflection, dear. You've been standing up by yourself for a month, and it's made you tired."`
+            `"I'm a *real* person," you say.`
+            `"Well, of course you are," says Auntie Teasel. "So's the other one. I don't know who told people that there could only be one of a thing."`
+            `There's a good deal of honking outside. Wyn's losing.`
+            `"She doesn't know," you say.`
+            `Auntie Teasel's folding up her cloth. "If you meet yourself, offer a chair," she says. "That's what we say here. It's about all that there is." She glances out of the window. "I'd say that she's had one ready for some time."`
+        log "My heart's on the right. Everybody else's is on the left. There's nothing wrong with this place at all. It's me. I'm the one who's the wrong way round."
+        log "There are two seas. I'm from the other one. Somebody went across, on purpose, and it pulled me out. I'm the reflection."
+        log "People" "Auntie Teasel" "The Iri doctor, at Reedhaven. She put out two chairs for me. She listened to the left, and then she listened to the right, and she said, *there you are.*"

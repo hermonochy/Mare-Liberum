@@ -3,10 +3,9 @@ mission "What She Was Knitting"
     description "Take Doña Perpetua and her lamp boy home to Puerto Escondido."
     source "San Gabriel del Este"
     destination "Puerto Escondido"
-    reward auto
+    reward 520
     passengers 2
     deadline auto
-    passengers 2
     to offer
         has "The Wrong Dinner: done"
     on offer

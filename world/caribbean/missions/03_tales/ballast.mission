@@ -3,8 +3,7 @@ mission "Ballast"
     description "Take forty tons of plain stones from Wreckers' Moon to Lantern Bay. That's all. They're just stones."
     source "Wreckers' Moon"
     destination "Lantern Bay"
-    reward auto
-    cargo_tons 40
+    reward 260
     deadline auto
     to show
         expression time >= 600 and jobs >= 1

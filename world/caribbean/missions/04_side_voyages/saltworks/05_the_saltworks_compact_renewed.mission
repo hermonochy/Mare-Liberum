@@ -3,7 +3,7 @@ mission "The Saltworks Compact Renewed"
     description "Take the owners' answer from Tortuga to the salt workers of Sugarhook."
     source "Tortuga"
     destination "Sugarhook"
-    reward auto
+    reward 540
     deadline auto
     to offer
         has "A Wage in Every Sack: done"

@@ -3,7 +3,7 @@ mission "The Obedience"
     description "Don Rafael is a prisoner aboard the transport Obedience, bound for King's Sounding. Beat her two escorts, take him off, and make for Port Royal."
     source "Havana"
     destination "Port Royal"
-    reward auto
+    reward 520
     deadline auto
     objective kills 2
     support_ship "Nancy" "Brig"

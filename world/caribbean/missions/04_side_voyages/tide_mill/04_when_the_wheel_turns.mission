@@ -3,7 +3,7 @@ mission "When the Wheel Turns"
     description "Get a new agreement drawn up in Santa Isabela, then order a small bronze gate from the foundry at Nueva Esperanza."
     source "Puerto Cielo"
     destination "Nueva Esperanza"
-    reward auto
+    reward 480
     deadline auto
     waypoint "Santa Isabela" "Have the lawyer draw up new terms for the mill, the villages and the eel"
     objective route

@@ -3,10 +3,9 @@ mission "The Mermaid's Teeth"
     description "The mermaid from a travelling show has had enough. Take her from Mermaid's Rest to Isla Verde."
     source "Mermaid's Rest"
     destination "Isla Verde"
-    reward auto
+    reward 300
     passengers 1
     deadline auto
-    passengers 1
     to show
         expression time >= 1000 and jobs >= 2
     on offer

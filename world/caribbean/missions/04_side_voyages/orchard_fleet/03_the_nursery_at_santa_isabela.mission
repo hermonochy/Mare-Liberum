@@ -3,7 +3,7 @@ mission "The Nursery at Santa Isabela"
     description "Go back to Santa Isabela and find the last Penitente before the nurseryman cuts it down."
     source "Havana"
     destination "Santa Isabela"
-    reward auto
+    reward 350
     deadline auto
     to offer
         has "Leaves with a Black Edge: done"

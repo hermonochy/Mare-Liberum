@@ -1,0 +1,40 @@
+mission "A Pillow for the Spare Room"
+    category "side"
+    description "There's an island called the Spare Room, and somebody keeps a bed made up on it. They'd like a pillow taken out there."
+    source "Vigil"
+    destination "Vigil"
+    reward 190
+    deadline auto
+    objective explore "The Spare Room" says "Take a pillow to the Spare Room, north-west of Vigil"
+    to show
+        expression time >= 1200 and jobs >= 2
+    on offer
+        conversation
+            `He's a marine sergeant, with a neck like a tree, and he's holding a pillow with roses on.`
+            `"It's for the island," he says. He won't look at you. "There's a rota. It's been going since my grandfather's time. The one who's on does the sheets on a Monday. Only, I've got guard, and it's *damp* out there. It wants changing." He's put some lavender in it. You can smell it from here. "I'd take it as a kindness if you didn't mention it in the mess," says the sergeant.`
+            choice
+                `"Who sleeps in it?"`
+                    `"Nobody," says the sergeant. "It's in *case*."`
+                    accept
+                `"Give it here."`
+                    accept
+                `"I'm not a chambermaid, Sergeant."`
+                    `He nods. He takes it away. You can see him talking to it.`
+                    defer
+    on accept
+        log "The garrison at Vigil has kept a bed made up on a desert island for about a hundred years. It's in case. I'm taking them a clean pillow."
+    on objective_1
+        conversation
+            `It's forty yards of grass, with some rocks. There's a brass bedstead in the middle of it, with a canopy. It's been turned down. There's a candle, and a glass of water with a saucer on it, and a book. Somebody's put a marker in, at page one.`
+            `There's a board at the foot of it. It's got the names of ships on. It's every one that was ever lost in these waters, as far as you can see, and there's space at the bottom. Over the top it says: *IF YOU GET THIS FAR.*`
+            `The bosun plumps up the pillow. He does it several times. He puts a biscuit on it.`
+    on visit
+        conversation
+            `"Was it all right?" says the sergeant.`
+            `"Somebody had slept in it," you say.`
+            `He goes completely still.`
+            `"There was a dent in the other pillow," you tell him. "They'd done the bed again, afterwards. They had got the corners wrong. And the marker was on page nine."`
+            `He doesn't say a word. He turns round and he marches off across the square. He's got about as far as the flagpole when he takes off his hat, and throws it up in the air.`
+    on complete
+        crew_morale 8
+        log "Somebody had got that far."

@@ -121,12 +121,12 @@ class Mission:
     mission_kind: str = "voyage"
     deadline_mode: str = ""
     reward_factor: float = 1.0
+    tons: float = 0.0
+    risk: float = 0.0
     objectives: list = field(default_factory=list)
     ordered: bool = False
     ships: list = field(default_factory=list)
     passengers: int = 0
-    tons: float = 0.0
-    risk: float = 0.0
     exclusive: bool = False
     conditions: dict = field(default_factory=dict)
     once: set = field(default_factory=set)
@@ -201,7 +201,8 @@ class MissionParser:
         objectives = []
         ordered = False
         ships = {}
-        passengers, tons, risk, reward_factor = 0, 0.0, 0.0, 1.0
+        passengers = 0
+        tons, risk, reward_factor = 0.0, 0.0, 1.0
         exclusive = False
         deadline_mode = ""
         conditions, once = {}, set()
@@ -364,10 +365,13 @@ class MissionParser:
                 destination = self.quoted(text)
             elif text.startswith("reward "):
                 words = text.split()
-                if words[1] == "auto":
-                    reward, reward_factor = None, float(words[2]) if len(words) > 2 else 1.0
+                if words[1].lower() == "auto":
+                    reward = None
+                    reward_factor = float(words[2]) if len(words) > 2 else 1.0
+                    if len(words) > 3 or not math.isfinite(reward_factor) or reward_factor < 0:
+                        raise ValueError(f"Invalid automatic reward in {self.path.name}: {text}")
                 else:
-                    reward = int(words[1])
+                    reward = max(0, int(text.split(None, 1)[1]))
             elif text.startswith("category "):
                 category = self.quoted(text).lower()
             elif text.startswith("lead "):
@@ -516,12 +520,12 @@ class MissionParser:
             mission_kind=mission_kind,
             deadline_mode=deadline_mode,
             reward_factor=reward_factor,
+            tons=tons,
+            risk=risk,
             objectives=objectives,
             ordered=ordered,
             ships=list(ships.values()),
             passengers=passengers,
-            tons=tons,
-            risk=risk,
             exclusive=exclusive,
             conditions=conditions,
             once=once,

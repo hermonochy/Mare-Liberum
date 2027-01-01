@@ -3,10 +3,9 @@ mission "The Understanding"
     description "A soldier at Crownward Cay hasn't slept since the war. Take him to Sister Grace at Forgotten Grace."
     source "Crownward Cay"
     destination "Forgotten Grace"
-    reward auto
+    reward 320
     passengers 1
     deadline auto
-    passengers 1
     to show
         expression time >= 1500 and flag("hearth_forgotten_grace") and jobs >= 2
     on offer

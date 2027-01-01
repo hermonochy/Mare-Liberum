@@ -3,7 +3,7 @@ mission "A Scholar Without a Flag"
     description "Somebody at Port de Lune is buying every chart of the western shoals. Find out who it is, and why."
     source "San Aurelio"
     destination "Port de Lune"
-    reward auto
+    reward 540
     deadline auto
     to offer
         has "The Monk Who Burned His Maps: done"

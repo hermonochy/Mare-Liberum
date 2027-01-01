@@ -6,7 +6,6 @@ mission "A Second Passage"
     destination "Mariner's Rest"
     passengers 1
     reward 0
-    passengers 1
     deadline auto
     offer_at "port"
     offer_expression "docked_port == 'Port Royal' and mission('The Man in the Meal Cask') == 'done' and since_mission('The Man in the Meal Cask') >= 1500 and visits('Port Royal') >= 4"

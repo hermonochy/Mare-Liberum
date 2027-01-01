@@ -3,7 +3,7 @@ mission "Letters Across the Sea"
     description "Something has come for you in a bottle. Agnes Calder has it, at Last Light."
     source "Port Royal"
     destination "Last Light"
-    reward auto
+    reward 640
     deadline auto
     to offer
         has "A Sea Worth Keeping: done"

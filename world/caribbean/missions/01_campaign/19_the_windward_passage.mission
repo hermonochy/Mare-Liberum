@@ -4,7 +4,7 @@ mission "The Windward Passage"
     source "Havana"
     destination "Havana"
     lead "Don Rafael is calling in every ship that has a gun aboard. Captain Vane's squadron has been found, and it isn't moving. You are wanted in Havana."
-    reward auto
+    reward 1500
     deadline auto
     objective kills 5
     enemy "Red Kerchief" "Brig" aggressive

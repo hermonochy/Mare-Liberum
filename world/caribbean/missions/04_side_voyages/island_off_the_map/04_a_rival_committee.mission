@@ -3,7 +3,7 @@ mission "A Rival Committee"
     description "Take the news back to Gannet's Reach."
     source "San Gabriel del Este"
     destination "Gannet's Reach"
-    reward auto
+    reward 480
     deadline auto
     to offer
         has "The Committee for the Dockyard: done"

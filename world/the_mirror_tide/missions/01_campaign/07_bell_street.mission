@@ -1,0 +1,56 @@
+mission "Bell Street"
+    category "main"
+    description "Take Wyn to the Sunken Choir, to measure how deep it is. It's a drowned city. She doesn't like to say its name."
+    source "Tallowmere"
+    destination "Sunken Choir"
+    objective reach "the deep water over the city" 20500 10420 says "Take soundings over the drowned city, north of the Sunken Choir"
+    reward 220
+    deadline auto
+    illustration "dead_harbour"
+    lead "Wyn's at Tallowmere, tying knots in a very long string."
+    to offer
+        has "Toast: done"
+    on offer
+        conversation
+            `"There was a city there," says Wyn. She's tying a knot in a sounding line, at every fathom. She's done forty of them. "You don't have to come up on deck."`
+            `"Why wouldn't I?"`
+            `She looks at you for rather a long time. "No," says Wyn. "Well. Good."`
+            choice
+                `"Is the League going to mind us being there?"`
+                    `"They mind everybody," says Wyn. "But I've got a cousin in it. So have *you*."`
+                    accept
+                `"We'll go."`
+                    accept
+                `"Not in this weather."`
+                    defer
+    on accept
+        log "I'm taking Wyn to the Sunken Choir. It's a drowned city. She told me that I needn't come up on deck."
+    on objective_1
+        conversation
+            `The water's so clear that it makes you giddy. She's leaning over the one side with the line, singing out the numbers. You go and look over the other.`
+            `There are roofs. They're ten fathoms down, and there's weed on them, and it's all leaning the one way, like hair. There's a street, with lamps along it. There are fish going in and out of a baker's. You can read the sign.`
+            `You know that sign.`
+            `It was going to fall on somebody, Dad always said. It's got a loaf on it, and somebody had painted a face on the loaf. It was you. You'd been seven.`
+            `You go along the rail. You're holding on to it. There's the pump, and there's the school. There's the wall that you'd cut your knee on. There are eleven steps up, and there's a blue door, and it's open. There's an eel looking out.`
+            `It's number nine, Bell Street. It's where you *live*.`
+            `"*By the mark, ten,*" sings Wyn. "It's gone down by two since the spring. It's going *out*. Are you writing this down?"`
+            `You've never fainted before. It's very quick.`
+    on visit
+        conversation
+            `There's a roof with a brazier on it, and a ring of hard faces, and somebody's got your feet up on a chimney pot. You're at the Sunken Choir. It's all that there is above the water. It was the top end of Chapel Street.`
+            `"It's the two from number nine," says a woman. She's sitting on the ridge tiles, with a cutlass over her knees. She's about forty, and she's got a voice like a cello. It's Captain Jessamy Reave. She used to hold the ropes for the bell-ringer, and give you a toffee if you kept quiet about it. You don't say so. She's got grey in her hair, and she's got two fingers gone. "I never thought that I'd see *you* here, <player_name>. You said that you'd cut your throat first."`
+            `"What was this place called?" you ask.`
+            `Everybody stops. Somebody puts down a cup.`
+            `"That isn't funny," says Jessamy Reave.`
+            `"*Farrow*," says Wyn. She's got hold of your hand. She's gone white. "You *know* that. We don't *say* it. It's just, we don't say it. There isn't anywhere called that." She's trying to see into your face. "There *used* to be."`
+    on complete
+        conversation
+            `They tell it, round the fire. They don't tell it to you. They tell it to each other, the way that you'd go over a rope. It was nineteen years ago, in the fog. The sea went out. And then it came back. It was four o'clock in the morning. There was a bell for that, in the old tower at the end of the mole. It had been there for so long that people had forgotten what it was supposed to do. Nobody rang it.`
+            `There were four thousand people.`
+            `"They never sent a boat," says Jessamy Reave. "The Court. They sent a *letter*. They wanted to know who to send it to."`
+            `You lie there, with your feet on the chimney. You can hear it, under the floor. It's going in and out of the doors.`
+            `You were on the hill, in your nightshirt. Everybody was. There were four thousand people and a cat. And the bell was ringing, and ringing, and it was like somebody running. Then it stopped.`
+        log "It's Farrow."
+        log "The drowned city's Farrow. I've seen our front door. There's an eel living in the hall."
+        log "In this sea, nobody rang the bell."
+        log "People" "Captain Jessamy Reave" "Leads the Tidebound League. She was the bell-ringer's apprentice at Farrow. She used to give me toffee."

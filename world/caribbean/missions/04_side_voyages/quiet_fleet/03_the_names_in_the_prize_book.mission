@@ -3,7 +3,7 @@ mission "The Names in the Prize Book"
     description "Tolliver's old quartermaster keeps the fleet's prize book at Blackwater Reach. Go and ask her for it."
     source "Port Royal"
     destination "Blackwater Reach"
-    reward auto
+    reward 350
     deadline auto
     to offer
         has "A Flag Folded Away: done"

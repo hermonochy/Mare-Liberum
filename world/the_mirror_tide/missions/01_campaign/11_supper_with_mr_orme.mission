@@ -1,0 +1,67 @@
+mission "Supper with Mr Orme"
+    category "main"
+    description "Mr Orme has asked you to supper, at Pearlward. He says that there's no reason why two sensible people shouldn't talk about it."
+    source "Hollow Star"
+    destination "Pearlward"
+    reward 200
+    deadline auto
+    illustration "supper_table"
+    lead "There's a grey boat in the harbour at Hollow Star. Its oars are in perfect time. There's an envelope."
+    to offer
+        has "Your Move. Back Thursday.: done"
+    on offer
+        conversation
+            `It's very good paper. *Mr Cassian Orme, at home. Supper for two.* There's a line by hand, at the bottom. *I know that you know. It's such a relief. Do come.*`
+            `"It's a trap," says Wyn.`
+            `"He's very polite," says Tib. He's worried about it. "I don't think that he'd do it at *supper*."`
+            `"Somebody's got to find out when," you say.`
+            choice
+                `"I'll go. He's the only one who'll tell me the truth."`
+                    accept
+                `"Let him eat by himself."`
+                    `"I think that's what he *likes*," says Wyn.`
+                    defer
+    on accept
+        log "Mr Orme's asked me to supper. Wyn says that it's a trap. I think that he only wants somebody to talk to."
+    on visit
+        conversation
+            `There's a small round table, with two candles. He's cut up your meat for you. He's done it from the left.`
+            `"I did think that you'd mind about Farrow," says Mr Orme. "And I want to say that I mind, too. It was never on purpose. We'd simply lost track of the time."`
+            `He means it. You can see that he does. He's got a small crease between his eyes.`
+            choice
+                `"Four thousand people."`
+                    goto time
+                `Put down your fork.`
+                    goto time
+            label time
+                `"Yes," says Mr Orme. "It was a dreadful shock. But you've never had it, have you? Or perhaps you have, now. You've been by yourself for your whole life, and you don't know that you've been by yourself, and there's a man in front of you who's about to say exactly what you were going to. I could no more have got up and gone than *flown*." He straightens a candle. "I've had nineteen years of writing him letters. One a month. In and out, through a gap that you could hardly post a *coin* through. I shan't do it again. We need five of the Lights, to pass a bill, and then it stays open. It'll be legal. There'll be a *toll*."`
+                `"And the water?"`
+                `"It'll find its level," says Mr Orme. "It should take about a week. There'll be some low places that we'll have to do without. We've made a list. Nobody will be drowned, this time. They'll be sent a *notice*." He takes it out of his pocket, to show you. It's three pages. It's alphabetical. He's ever so proud of the margins.`
+                `The first name on it is Asterport.`
+    on complete
+        conversation
+            `"I want to offer you something," says Mr Orme. "I think that you'd better have it in plain words. You've got a sister. You hadn't one before. If that door shuts, then it's all put back as it was, and you go home, and she's on a *wall*." He leans over, and he fills your glass. "I can see to it that the other one never comes back. You'd stay. You'd have her. I'd find you both a house on a hill. I do *know* what it is, you see. I'm the only person who does."`
+            `The candles don't so much as flicker. It's all quite true. That's what's so terrible about him.`
+            choice
+                `"No."`
+                    goto no
+                `Think about it.`
+                    `You do. You'll never tell anybody how long it was. It was probably about four seconds.`
+                    `"No," you say.`
+                    goto no
+            label no
+                `"Might I ask why?" says Mr Orme. He's really interested.`
+                choice
+                    `"She'd want to know who was on the list."`
+                        goto out
+                    `"Because you looked at me to see if I'd say yes."`
+                        goto out
+            label out
+                `He sits back. He looks tired, and a bit older. "I did tell him that you'd say that," says Mr Orme. "We had a small bet." He rings for your coat. "Carnow's going over on Thursday. That'll make the five. And then it's the last night of the fog, and we'll have it for good. You won't be let out of the harbour, I'm afraid. You do *see*."`
+                `There's a cough from behind the curtain. It's a big hat, with a whole bird on it. She's been standing there since the soup.`
+                `"*Alphabetical*," says Admiral Lady Vaunt. "I've never been so disgusted in my *life*." She hits him with the soup tureen.`
+        log "He wasn't sorry that they'd held it open. He was sorry that they'd lost track of the time."
+        log "They need one more of the Lights. Then they'll vote to keep the door open for good, and the water will go over everything that's low. They've made a list. It's got Asterport at the top."
+        log "He offered to let me keep Wyn. I said no. I thought about it first."
+        log "Lady Vaunt was behind the curtain. She hit him with the tureen."
+        modify_entity port "Pearlward" news "Mr Orme's got a bandage on. He says that he walked into some soup."

@@ -1,0 +1,105 @@
+mission "Two Knocks"
+    category "intro"
+    name "A First Passage"
+    description "Carry Mrs Dorcas Hale and her chair from Ashen Crown to the chair-mender at Kindling. LEFT and RIGHT steer the ship; UP and DOWN set the sails."
+    source "Ashen Crown"
+    destination "Kindling"
+    reward 120
+    illustration "harbour_dawn"
+    on offer
+        conversation
+            `It's two minutes to six in the morning, and the whole of Ashen Crown is standing in the street in its nightshirt.`
+            `This is how the town gets up. The mountain's called Grandfather, and every morning at six he knocks. It comes up through the soles of your feet. There aren't any clocks for sale here. Nobody could see the point of them.`
+            `It was seven knocks when your mother was a girl. By the time that you came along it was five. This last nine years it has been three.`
+            `The baker's got his hand up, for quiet. Somebody hushes a baby.`
+            `*Knock.*`
+            `*Knock.*`
+            `You wait. Everybody's waiting. A dog yawns.`
+            `"That's it," says the baker. He sounds as if he might cry. "That's *two*. He's going to *sleep!*"`
+            `The whole street roars. Nightcaps go up in the air. Somebody lets off a rocket that they must have had by the door for years. Two people who haven't spoken since the spring are kissing each other outside the bond shop.`
+            `There's one man who isn't cheering. He's the old lamplighter, and he's standing right down at the end of the quay by himself, next to a bollard. He's got a stick. He knocks on the bollard with it, twice, and then he puts his head on one side, as if he were waiting to be let in.`
+            `He knocks again. He's gone quite white.`
+            goto hale
+            label hale
+                `"Don't you mind Osric," says somebody by your elbow. "He does that."`
+                `It's a broad woman of about sixty, in a pilot's hat. She has a kitchen chair hooked over one arm. She's looking along the quay at your ship. You've had her since last night. Her last owner had been owing you eleven months' wages, and he'd given you the ship instead, and gone off whistling.`
+                `"*Tolerable*," the woman reads off the stern. "Well, that's honest. Is she?"`
+                choice
+                    `"She's afloat. I've checked several times."`
+                        goto pilot
+                    `"I think she's flattering herself."`
+                        goto pilot
+                    `"She's called that because the owner asked for something honest."`
+                        `"Did he?" she says. "I'd have liked to have met him. Not for long."`
+                        goto pilot
+            label pilot
+                `"Dorcas Hale. I'm a pilot. Forty-one years, and I've never put anybody on a rock that they hadn't asked for."`
+                ask player_name `She puts the chair down, and sits on it. It seems to help her think. "And what do they call you?"`
+                `"<player_name>," says Mrs Hale, as if it was a depth, and she was writing it down. "Well, now, Captain. This chair's got a loose leg. There's a man at Kindling I let mend it. He's the only one. I'll give you a hundred and twenty to take the pair of us over, and on the way I'll tell you whatever you're doing wrong."`
+                `She looks you up and down.`
+                `"It's not a long run," she says. "I'll have to talk fast."`
+                goto questions
+            label questions
+                choice
+                    `"Why don't you get another chair?"`
+                        goto chair
+                    `"What did he mean, he's going to sleep?"`
+                        goto sleep
+                    `"What's the matter with the lamplighter?"`
+                        goto osric
+                    `"Come aboard, Mrs Hale. Mind the leg."`
+                        accept
+                    `"I'd sooner find out what I'm doing wrong by myself." (Skip the lessons.)`
+                        goto alone
+            label chair
+                `"I've *got* a chair," says Mrs Hale.`
+                `You wait, but that turns out to be all of it. "I don't stand," she adds, to be helpful. "I've stood."`
+                goto questions
+            label sleep
+                `"Where have you been living? Under a hat?" She waves an arm at the mountain. He's smoking a bit, at the top, in a comfortable sort of way. "He's an old volcano, and he's running down. Seven, and six, and five, and now he's on two. There'll be one, and then one day there'll be none, and we shall all lie in till nine. That's the Last Knock. That's when the bonds pay out."`
+                `She pats her front. Something in there crackles. "Six hundred and forty, in Quiet Bonds," she says. "I'm going to have a house with a flat roof. I'm going to sit on it."`
+                goto questions
+            label osric
+                `"Nothing. He knocks back." She shrugs. "Every morning, as long as I've known him. He lost his wife in the Cough. That was a bad night we had, before your time. It takes people all sorts of ways."`
+                `You look round. He's still there. He's still listening.`
+                goto questions
+            label alone
+                `"Good," says Mrs Hale. She isn't offended at all. "I never listened either. I hit a church." She gets up, and hooks the chair over her arm again. "If you want work, the Beacon Office at Vesper Quay has always got something. It's north about, round the mountain. Keep off the Needles. I'd tell you where they are, but you'd rather find out."`
+                log "People" "Mrs Dorcas Hale" "A harbour pilot at Ashen Crown. She doesn't stand. She has stood. She offered to tell me what I was doing wrong, and I said that I'd sooner find out."
+                set_mission_state "Two Knocks" done
+                set_mission_state "Mrs Hale on Harbours" done
+                set_mission_state "Mrs Hale on Rowing" done
+                set_mission_state "Mrs Hale on Gunnery" done
+                set_mission_state "Destination: Vesper Quay" done
+                set_mission_state "Mrs Hale on Shipwrights" done
+                set_mission_state "Mrs Hale on Writing Things Down" done
+                set tutorial_complete true
+                set hale_aboard false
+                close
+    on accept
+        set hale_aboard true
+        conversation
+            `She puts the chair by the wheel, where you'll have to walk round it. She sits down. She looks at the sails, and at the sea, and at you, and gives a short sigh, like somebody rolling up her sleeves.`
+            `"Press L, and she'll cast off," says Mrs Hale. "And then we'll see."`
+        log "Two knocks this morning. The whole town was up cheering. I'm taking a pilot called Mrs Hale across to Kindling, with her chair, because one of them has got a loose leg. She's going to tell me what I'm doing wrong."
+        log "People" "Mrs Dorcas Hale" "A harbour pilot, forty-one years at it. Brings her own kitchen chair aboard, and sits in it. She doesn't stand. She has stood. Has six hundred and forty gold in Quiet Bonds down her front, and they crackle."
+        log "People" "The lamplighter" "His name's Osric. When the mountain knocked this morning, he was the only one who didn't cheer. He knocked back."
+    on depart
+        conversation
+            `The town slides away behind you. They're hanging out the flags already. You can hear them singing.`
+            `"UP gives her more sail," says Mrs Hale, "and DOWN takes it off her. The more you've got up, the faster you'll get to whatever you're about to hit. LEFT and RIGHT turn her round. Ask her early. She's like my late husband. She'll do it, but she has to think that it was her idea."`
+            `The *Tolerable* leans over, and groans, and comes up straight again.`
+            `"There you are," says Mrs Hale. She hasn't held on to anything. "Nothing wrong with her. She's only surprised."`
+    on visit
+        conversation
+            `Kindling smells of sawdust. There are six ships being built at once, and people are shouting numbers at one another. Mrs Hale goes through the lot of them like a barge, with the chair over her head.`
+            `The chair-mender's about ninety. He turns it upside down. He looks at the leg for a long time.`
+            `"You've been *leaning*," he says.`
+            `"I was *provoked*," says Mrs Hale.`
+            `He taps something in, and wipes it with his sleeve. He won't take any money. "Two knocks," he says, and shakes his head. "My old dad was a guild man, he used to say that you could tell them apart. There was the heavy one, and the quick one, and the one with the bad knee." He hands it back. "I never could. But I had a cold."`
+    on complete
+        conversation
+            `Mrs Hale counts you out a hundred and twenty. She sits down in the middle of the slip to do it, so that they have to carry a mast round her.`
+            `"You steer like somebody looking for the other shoe," she says. "But you *listened*. I'll stop on for a bit, if you'll have me. I've nobody to cook for, and there's a good view."`
+            `Nobody asks you whether you'll have her. The chair's already on its way back to the ship.`
+        log "Took Mrs Hale to Kindling to have her chair mended. She's staying on. I don't remember being asked."

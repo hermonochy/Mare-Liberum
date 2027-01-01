@@ -3,7 +3,7 @@ mission "Three Captains, One Convoy"
     description "The three captains have agreed that somebody else should decide. Take their letter to the League at Port Azure."
     source "Tortuga"
     destination "Port Azure"
-    reward auto
+    reward 360
     deadline auto
     to offer
         has "The Common Keel: done"

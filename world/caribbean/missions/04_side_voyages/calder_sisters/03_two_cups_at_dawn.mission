@@ -6,7 +6,6 @@ mission "Two Cups at Dawn"
     deadline auto
     source "Last Light"
     destination "Port Royal"
-    passengers 1
     speaker offer "Agnes Calder"
     speaker visit "Ruth Calder"
     speaker complete "Agnes Calder"

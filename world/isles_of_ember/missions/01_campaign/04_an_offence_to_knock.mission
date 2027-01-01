@@ -1,0 +1,67 @@
+mission "An Offence to Knock"
+    category "main"
+    description "The Office of the Quiet has come for Osric Tallow. Get him out of Ashen Crown by night, and take him to Juno Pell at Mothlight. Their cutter will be after you."
+    source "Ashen Crown"
+    destination "Mothlight"
+    reward 240
+    deadline auto
+    passengers 1
+    lead "Something's wrong at Ashen Crown. Go back and see how Osric is."
+    to offer
+        has "One for Yes: done"
+    on offer
+        conversation
+            `There are notices all along the quay. They've been put up perfectly straight. IT IS AN OFFENCE TO KNOCK, they say, BETWEEN SIX AND SEVEN IN THE MORNING, UPON ANY BOLLARD, WALL, PAVEMENT OR OTHER PUBLIC SURFACE. OFFICE OF THE QUIET. Under that, it says, *Please.*`
+            `Osric's sitting on his bed with his hands between his knees. There's a pale place on the wall where he used to hang his stick.`
+            `"They gave me a receipt for it," he says. He shows you. *Stick, one. Lamplighter, one (to follow).*`
+            `"To follow?"`
+            `"Tonight," says Osric. "He was ever so nice about it. They've got a place for me at Clinker. He says that it's very peaceful." He looks up at you. "Who's going to knock for her? She'll think that I've gone off her."`
+            goto questions
+            label questions
+                choice
+                    `"Get your coat. We're going to Mothlight."`
+                        accept
+                    `"What did they say that you'd done?"`
+                        `"Alarm and despondency," says Osric. He looks rather proud of it. "I've never had one of those before. I had a dog off the lead once."`
+                        goto questions
+                    `"Hide in the lamp store. I'll come back for you."`
+                        defer
+    on accept
+        set osric_aboard true
+        conversation
+            `You take him down the back steps at midnight, inside a roll of sailcloth. He apologises to everybody that he bumps into.`
+            `There's somebody on the quay. It's a square shape, with a bundle over its shoulder. You've got a hand on your pistol.`
+            `"Six o'clock, isn't it?" says Hatty Dace. She drops the bundle next to the bollard. It's a carpet. She's brought a beater as well. "I read their notice," says Hatty. "It doesn't say anything about *housework*."`
+        log "The Office of the Quiet has taken Osric's stick, and was going to take Osric. I've got him aboard, in a roll of sailcloth. Hatty Dace will be on the quay at six every morning with a carpet and a beater. There's no law against that."
+    on depart
+        spawn_ship "Hush" "Cutter" hostile hunting near="Kindling" faction="Office of the Quiet"
+        conversation
+            `You're hardly clear of the harbour when there's a light astern. It's a neat little grey cutter, and there isn't a sound out of her. They've greased everything.`
+            `"*Hush*," Mrs Hale reads, over her shoulder. She's moved the chair so that she can see. "She's quick. You don't have to fight her, you know. You only have to be somewhere else."`
+            `From inside the sailcloth, somebody says, "Is it far?"`
+    on destroyed "Hush" once
+        conversation
+            `The grey cutter goes down without a word. It's the best-mannered thing you've ever seen. Her crew are sitting in their boat with their hats on, rowing in time.`
+            `"They'll only send another," says Mrs Hale. She's writing something down. "They've got a whole drawer of them."`
+    on escaped once
+        conversation
+            `The light drops back, and then it's gone. A voice comes over the water, a long way off, through a speaking trumpet. It's trying not to raise itself.`
+            `"We shall have to make a *note* of this," it says.`
+    on visit
+        conversation
+            `Juno Pell comes down all two hundred and six steps to meet you. She's never done that before. She stands there with a moth in her hair.`
+            `Osric climbs out of the sailcloth. He straightens his cap.`
+            `They look at each other. They've known one another for sixteen years.`
+            `"You're taller than I thought," says Juno.`
+            `"You'll be Miss Pell," says Osric. "I'm better, thank you. I had it on my chest."`
+    on complete
+        conversation
+            `By the evening he's done all her brass. You find them up in the lamp room with the book between them. She's reading out the numbers, and he's shutting his eyes, and telling her which one it was.`
+            `"Heavy. Quick. The bad knee," says Osric. "Heavy, quick, bad knee. Ah, now, that morning he was *cross*."`
+            `"He?" says Juno.`
+            `Osric opens his eyes. "I don't know why I said that," he says.`
+            `She looks at the page. She doesn't look up for a good long time. "I was two," says Juno Pell, to nobody. "He went to work. I've got his mug."`
+        modify_entity port "Ashen Crown" news "There are notices up about knocking. Somebody has started beating a carpet on the quay, at six in the morning, very loud. The Office of the Quiet has looked it up, and they can't find anything against it."
+        log "Osric's safe at Mothlight. He and Juno Pell are going through her book together. He calls them the heavy one, the quick one, and the bad knee."
+        log "Juno's father was on the last Watch too. She was two. She's only got his mug."
+        log "People" "Juno Pell" "Keeps the beacon at Mothlight. Writes everything down. Her father went down the mountain when she was two. She has his mug."

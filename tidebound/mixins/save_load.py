@@ -309,6 +309,19 @@ class SaveLoadMixin:
             self.toast_message(f"Voyage saved as '{safe_name}' at {port.name}.", 4.5)
         return path
 
+    def restore_berth(self, berth):
+        """Lie where the ship lay, in a harbour that may have been made by a script, or may have left the chart since."""
+        port = self.ports_by_name.get(berth["port"])
+        if port is None:
+            port = self.ports_by_name.get(STARTING_PORT_NAME, self.ports[0])
+            self.add_journal(f"There is no harbour called {berth['port']} on this chart any more. We have put in at {port.name}.")
+        slot = int(berth["slot"])
+        self.player_berth_slot = self.last_docked_port_slot = slot if slot in self.berth_slots(port) else self.central_berth(port)
+        self.docked_port = self.last_docked_port = port.name
+        self.near_port = port
+        self.ship_x, self.ship_y, self.ship_heading = self.berth_pose(port, self.player_berth_slot)
+        self.ship_vx = self.ship_vy = 0.0
+
     def load_game_file(self, path):
         path = Path(path)
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -332,20 +345,6 @@ class SaveLoadMixin:
         berth = data["last_berth"]
         if "port" not in berth or "slot" not in berth:
             raise ValueError("The voyage save does not record a valid harbour berth.")
-        saved_berth_port = self.ports_by_name.get(berth["port"])
-        if saved_berth_port is None:
-            raise ValueError(f"The saved harbour '{berth['port']}' is not present on this chart.")
-
-        saved_player_slot = int(berth["slot"])
-        if saved_player_slot not in self.berth_slots(saved_berth_port):
-            saved_player_slot = self.central_berth(saved_berth_port)
-        self.player_berth_slot = saved_player_slot
-        self.last_docked_port_slot = saved_player_slot
-        self.last_docked_port = saved_berth_port.name
-        self.docked_port = saved_berth_port.name
-        self.near_port = saved_berth_port
-        self.ship_x, self.ship_y, self.ship_heading = self.berth_pose(saved_berth_port, self.player_berth_slot)
-        self.ship_vx = self.ship_vy = 0.0
         self.restore_captain(captain)
         self.gold = max(0, int(captain.get("gold", 0)))
         self.crew_wage_debt = max(0, int(captain.get("crew_wage_debt", 0)))
@@ -429,15 +428,12 @@ class SaveLoadMixin:
             story.get("scheduled_script_actions", []),
             story.get("script_deleted_entities", {}),
         )
+        self.restore_berth(berth)
         self.restore_island_state(world.get("islands", {}))
         for port in self.ports:
             self.refresh_harbour_kind(port)
         intro = self.intro_mission_record()
-        if (
-            intro is not None
-            and intro.mission_id not in story.get("mission_states", {})
-            and not self.world_flags.get("tutorial_complete", False)
-        ):
+        if intro is not None and intro.mission_id not in story.get("mission_states", {}):
             for tutorial_mission in self.missions:
                 if tutorial_mission.category == "intro":
                     self.mission_states[tutorial_mission.mission_id] = "done"
@@ -540,6 +536,10 @@ class SaveLoadMixin:
                 escort.vx = escort.vy = 0.0
                 escort.anchor_x, escort.anchor_y = escort.x, escort.y
                 continue
+            if escort.orders:
+                if self.is_moored(escort) and escort.orders["port"] in self.ports_by_name and escort.orders["slot"] is not None:
+                    escort.x, escort.y, escort.heading = self.berth_pose(self.ports_by_name[escort.orders["port"]], escort.orders["slot"])
+                continue
             active_index = next((slot for slot, (_, active) in enumerate(active_entries) if active is escort), index)
             escort.x, escort.y = self.fleet_formation_target(active_index, max(1, len(active_entries)), formation)
             escort.vx = escort.vy = 0.0
@@ -587,11 +587,11 @@ class SaveLoadMixin:
                 continue
             used_slots = occupied_saved_berths.setdefault(berth_port.name, set())
             requested_slot = int(getattr(npc_ship, "berth_slot", -1))
-            player_reserved = (berth_port.name == saved_berth_port.name and requested_slot == self.player_berth_slot)
+            player_reserved = (berth_port.name == self.docked_port and requested_slot == self.player_berth_slot)
             if requested_slot not in self.berth_slots(berth_port) or requested_slot in used_slots or player_reserved:
                 alternatives = [slot for slot in self.berth_slots(berth_port)
                                 if slot not in used_slots
-                                and not (berth_port.name == saved_berth_port.name and slot == self.player_berth_slot)]
+                                and not (berth_port.name == self.docked_port and slot == self.player_berth_slot)]
                 if not alternatives:
                     npc_ship.berth_port = ""
                     npc_ship.berth_slot = -1
@@ -721,9 +721,9 @@ class SaveLoadMixin:
         self.world_map_open = False
         self.camera_follow = True
         self.recenter_camera()
-        self.toast_message(f"Welcome back, captain. Your ship is berthed at {saved_berth_port.name}.", 5.0)
+        self.toast_message(f"Welcome back, captain. Your ship is berthed at {self.docked_port}.", 5.0)
         self._new_voyage_preinitialised = False
-        return saved_berth_port
+        return self.near_port
 
     def begin_save_dialog(self, return_to_pause=False):
         self.cannon_held[-1] = False

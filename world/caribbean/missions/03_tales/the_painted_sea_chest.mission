@@ -3,7 +3,7 @@ mission "The Painted Sea Chest"
     description "Take a painted sea chest from Santa Isabela to its owner's family in Havana. Nobody can get it open."
     source "Santa Isabela"
     destination "Havana"
-    reward auto
+    reward 300
     deadline auto
     to show
         expression time >= 1200 and jobs >= 2

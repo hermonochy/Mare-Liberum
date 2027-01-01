@@ -1,0 +1,48 @@
+mission "The First of April"
+    category "side"
+    description "It's a year to the day. Somebody has got to go to Underhearth, and let Mr Voss out."
+    source "Ashen Crown"
+    destination "Underhearth"
+    lead "Nell Tallow's on the quay at Ashen Crown with her hat on. She says that you'll know what day it is."
+    reward 120
+    deadline auto
+    passengers 2
+    to offer
+        has "A Week: done"
+        has "Noise, Fire and Subsidence: done"
+    to show
+        expression since_mission("Six O'Clock") >= 4200
+    on offer
+        conversation
+            `"I said that I'd see to it," says Nell Tallow. She's got her hat on. Osric's behind her, with a basket. There's a blue jug in it. "The others do a week. He'd signed for the year, and he wouldn't have it altered. He's done every day of it." She looks up at the mountain. "I want to be *early*."`
+            choice
+                `"So do I."`
+                    accept
+                `"We've got a little while yet."`
+                    `Nell doesn't say anything. She just stands there, and looks at you, with her arms.`
+                    defer
+    on accept
+        log "It's the first of April. We're going to let Mr Voss out."
+    on visit
+        conversation
+            `You're two hours early. You all sit on the bench in the shed, in a row, and look at his peg.`
+            `He comes up at twelve o'clock exactly. He's browner, and he's got shoulders. His hands have healed up shiny. He's blinking. He sees you, and then he sees Nell, and the clean shirt that she's got over her arm. You see him begin to say that he's sorry for having troubled you, and then not be able to.`
+            `"You *came*," says Perrin Voss.`
+            `"Well, of *course* we came," says Nell. She's gruff about it. "It was on the *list*."`
+            choice
+                `"Is there anything that you want, Mr Voss?"`
+                    goto want
+                `Give him a bun.`
+                    goto want
+            label want
+                `He thinks it over. He's always careful. "I've got some letters," he says. "I wrote one every week. I didn't send them. I thought that you'd all be busy." They're in his pocket, tied up with tape. There are fifty-two. He looks down at them. "I don't think that I want anybody to *note* them," says Mr Voss. "I wondered if somebody would mind just reading one."`
+                `Nell sits down on the bench. She moves up. She holds out her hand for the first of them, and she puts on Osric's spectacles.`
+                `"*Dear Sirs*," reads Nell Tallow. "*It is very warm...*"`
+    on complete
+        conversation
+            `He puts his coat on, by and by. He goes out into the yard, and looks at the sky. Then he looks back at the shed. There's a big red-faced bishop in there, taking off his gaiters, and hanging them on the peg.`
+            `"He'll want somebody to show him about the needle," says Mr Voss.`
+            `"He's got somebody," says Nell.`
+            `"Yes," says Mr Voss. He stands there. "I know that. I just thought that I'd *mention* it." He straightens the sign on the door. It was a little bit crooked. "I've put my name down for a week in June," he says.`
+        log "Mr Voss came up today. We were two hours early. He'd written fifty-two letters, and he hadn't sent them, because he thought that we'd be busy. Nell's reading them all."
+        log "People" "Perrin Voss" "Did his year. He's put his name down for a week in June."

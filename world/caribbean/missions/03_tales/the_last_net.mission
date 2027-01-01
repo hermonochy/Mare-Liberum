@@ -3,7 +3,7 @@ mission "The Last Net"
     description "An old net-maker at Pelican's Rest has finished her last net. Take it to a young fisherman at Blackwater Reach."
     source "Pelican's Rest"
     destination "Blackwater Reach"
-    reward auto
+    reward 240
     deadline auto
     to show
         expression time >= 500 and jobs >= 1

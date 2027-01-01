@@ -3,7 +3,7 @@ mission "Four Acres of Lavender"
     description "Madame Perrin has found out about the lavender. Take her answer to a perfumer at Port de Lune."
     source "Belle Rive"
     destination "Port de Lune"
-    reward auto
+    reward 320
     deadline auto
     to offer
         has "A Writ for Forty Thousand: done"

@@ -3,7 +3,7 @@ mission "The Cisterns of Puerto Cielo"
     description "The cisterns at Puerto Cielo are full, but the upper town has no water. Fetch the old plan of the pipes from Nueva Esperanza."
     source "Puerto Cielo"
     destination "Nueva Esperanza"
-    reward auto
+    reward 320
     deadline auto
     to show
         expression time >= 900 and jobs >= 2

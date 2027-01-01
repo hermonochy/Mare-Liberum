@@ -3,7 +3,7 @@ mission "The Escort Price"
     description "Lead the escort back to Saint Brigid."
     source "Port Royal"
     destination "Saint Brigid"
-    reward auto
+    reward 420
     deadline auto
     support_ship "Orange Peg" "Yawl"
     to offer

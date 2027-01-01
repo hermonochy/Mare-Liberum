@@ -3,7 +3,7 @@ mission "Those Who Were Left Aboard"
     description "Go back to Saint Brigid, and go aboard the hulk."
     source "Port Royal"
     destination "Saint Brigid"
-    reward auto
+    reward 350
     deadline auto
     to offer
         has "The Old Quarantine Ship: done"

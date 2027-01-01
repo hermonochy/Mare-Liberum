@@ -3,7 +3,7 @@ mission "The Last Performance of Rollo the Bear"
     description "An old dancing bear is retiring to Pelican's Rest. His keeper is retiring, too."
     source "Port Azure"
     destination "Pelican's Rest"
-    reward auto
+    reward 310
     deadline auto
     passengers 2
     to show

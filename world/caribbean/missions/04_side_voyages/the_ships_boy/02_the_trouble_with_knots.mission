@@ -3,7 +3,7 @@ mission "The Trouble with Knots"
     description "Pip has let go the wrong rope. Put in to Saint Brigid for repairs, and see what has become of him."
     source "Port Azure"
     destination "Saint Brigid"
-    reward auto
+    reward 280
     deadline auto
     to offer
         has "One Too Many for Breakfast: done"

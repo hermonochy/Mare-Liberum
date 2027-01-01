@@ -4,8 +4,7 @@ mission "A Light Gone Missing"
     description "Carry the damaged lantern lens and the keeper's tide record from Last Light to a glassworker at Mariner's Rest."
     source "Last Light"
     destination "Mariner's Rest"
-    reward auto
-    cargo_tons 1
+    reward 380
     deadline auto
     offer_at "port"
     offer_expression "visited('Last Light')"

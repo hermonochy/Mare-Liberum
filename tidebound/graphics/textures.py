@@ -56,10 +56,13 @@ class TextureLibrary:
             self.images[name] = source.convert_alpha() if has_alpha else source.convert()
         return self.images[name]
 
-    def scaled(self, name, size):
-        return self.variants.get(
-            (name, size), lambda: pygame.transform.smoothscale(self.image(name), (size, size))
-        )
+    def scaled(self, name, size, tint=None):
+        def build():
+            texture = pygame.transform.smoothscale(self.image(name), (size, size))
+            if tint:
+                texture.fill(tint, special_flags=pygame.BLEND_RGB_MULT)
+            return texture
+        return self.variants.get((name, size, tint), build)
 
     def doubled(self, name):
         """Two by two copies, so any crop smaller than one tile can be taken without wrapping."""

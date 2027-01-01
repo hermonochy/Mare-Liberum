@@ -3,10 +3,9 @@ mission "The Wrong Dinner"
     description "Doña Perpetua isn't satisfied. Somebody else in that house had really meant to kill him. Take her to San Gabriel del Este."
     source "Santa Isabela"
     destination "San Gabriel del Este"
-    reward auto
+    reward 540
     passengers 2
     deadline auto
-    passengers 2
     to offer
         has "A Fly on His Nose: done"
     on offer

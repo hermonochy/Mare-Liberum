@@ -1,0 +1,55 @@
+mission "The Jam Pantry"
+    category "side"
+    description "Somebody has seen a rowing boat going out past Spare Island at night, very low in the water. Look for an island that isn't on the chart, south-east of there."
+    source "Ashen Crown"
+    destination "Ashen Crown"
+    lead "There's a footman on the quay at Ashen Crown, with sugar on his cuffs."
+    reward 200
+    deadline auto
+    objective land "The Jam Pantry" says "Find where the jam is kept, and go ashore. It's between Spare Island and Lanternfall"
+    to offer
+        has "A Starfall G: done"
+        has "Does He Eat?: done"
+    on offer
+        conversation
+            `You've seen him before. He was behind a door, at the palace, with a tray. He's about eighty. He's sitting on a bollard with his shoes off, and there's sugar on his cuffs.`
+            `"It's my back," he says. "I can't do the rowing. It's forty jars, and there's the table." He sees you looking at the cuffs, and he puts his hands in his sleeves. Then he sighs. "Stebbings, sir or madam, as the case may be. I've been with Her Majesty for fifty-four years. She'd be so *put out* if it stopped."`
+            choice
+                `"I've got a boat. And a back."`
+                    goto boat
+                `"I didn't see any sugar."`
+                    `"No, Captain," says Stebbings gratefully. "But if you were ever to be passing."`
+                    defer
+            label boat
+                branch have_boat
+                    expression (boat != "")
+                `"It wants a proper boat, for the beaches," says Stebbings. "There's the old royal longboat. Nobody's asked for it since His Majesty went down. I dare say that I could be looking the other way." He looks the other way. It's on your deck by the evening.`
+                fit_outfit Longboat
+                goto go
+            label have_boat
+                `"That'd be just the thing, for the beaches," says Stebbings, looking at yours.`
+                goto go
+            label go
+                `"It's not on any chart," he says. "She had it *taken off*. It's past Spare Island, and a bit to the south and east. You'll smell it. There'll be somebody there to show you the ropes."`
+                accept
+    on accept
+        log "It's the Regent who makes the jam. Her footman has been rowing it out to the beaches by himself, and he's eighty, and his back's gone. It's kept on an island that she's had taken off the chart, between Spare Island and Lanternfall."
+    on ashore "The Jam Pantry" once
+        conversation
+            `There's a landing stage, and a small white shed with green shutters. It's cool inside, and it's all shelves. There are about two thousand jars. They've each got a date on.`
+            `They go back for thirty-one years. There's a jar for every day. You walk along them. It's a while before you see that the earliest ones haven't got HONEST JAM on the label. They've only got a name. *Alaric*, they say. *Alaric. Alaric. Alaric.* It goes on like that for about a year and a half.`
+            `Then there's one that just says *For whoever finds it.*`
+            `"She used to make it for his tea," says the kitchen maid. She's about sixteen. She's sitting on the step with a spoon. "And then there was nobody to have it, and she couldn't stop. So she thought that somebody might as well." She licks the spoon. "She likes to think of them finding it. She says, *do you suppose that they look round?*"`
+            choice
+                `"They do. Everybody looks round."`
+                    `"I'll tell her," says the maid.`
+                `Take forty jars. And the table.`
+                    `"Mind the cloth," says the maid. "She irons that herself."`
+    on visit
+        conversation
+            `You've put out forty, on eleven beaches. You've ironed the cloth, in between. The bosun did the corners.`
+            `Stebbings is on the quay. You give him a bag of pennies. There are forty-one.`
+            `"Somebody's always put in an extra one," says Stebbings. "She keeps those separately."`
+    on complete
+        discover_island "The Jam Pantry"
+        log "The Regent has made a jar of jam every day for thirty-one years. She started off by making them for her son. We've put out forty, and ironed the cloth."

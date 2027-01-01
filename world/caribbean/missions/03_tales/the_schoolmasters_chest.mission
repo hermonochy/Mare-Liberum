@@ -3,8 +3,7 @@ mission "The Schoolmaster's Chest"
     description "Take a chest of books, slates and one skeleton from Port Azure to the new schoolmaster at Saint Brigid."
     source "Port Azure"
     destination "Saint Brigid"
-    reward auto
-    cargo_tons 1
+    reward 280
     deadline auto
     to show
         expression time >= 800 and jobs >= 1

@@ -3,10 +3,9 @@ mission "The Tide Pool Census"
     description "Take a naturalist and eleven buckets from Bellweather Cay to San Telmo. Don't touch the third bucket."
     source "Bellweather Cay"
     destination "San Telmo"
-    reward auto
+    reward 290
     passengers 1
     deadline auto
-    passengers 1
     to show
         expression time >= 1000 and jobs >= 1
     on offer

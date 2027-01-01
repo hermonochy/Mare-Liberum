@@ -3,7 +3,7 @@ mission "A Gentleman's Wager"
     description "Lord Tansy says that nobody has ever beaten him in a race. Beat his time to Bellweather Cay."
     source "Port Azure"
     destination "Bellweather Cay"
-    reward auto
+    reward 420
     deadline_days 14
     to show
         expression time >= 1400 and jobs >= 2

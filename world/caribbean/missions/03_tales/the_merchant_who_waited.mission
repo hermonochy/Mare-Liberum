@@ -3,10 +3,9 @@ mission "The Merchant Who Waited"
     description "A merchant of Havana has waited nineteen years for a cargo. He would like to go to Tortuga and find out what happened to it."
     source "Havana"
     destination "Tortuga"
-    reward auto
+    reward 310
     passengers 1
     deadline auto
-    passengers 1
     to show
         expression time >= 1600 and jobs >= 3
     on offer

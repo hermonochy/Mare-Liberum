@@ -3,7 +3,7 @@ mission "The Launch of the Contrary"
     description "Isabel Crowe's new ship is finished. Sail with her to Bellweather Cay on her first voyage."
     source "Port Royal"
     destination "Bellweather Cay"
-    reward auto
+    reward 480
     deadline auto
     support_ship "Contrary" "Schooner"
     to show

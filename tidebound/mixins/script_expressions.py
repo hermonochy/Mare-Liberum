@@ -130,7 +130,7 @@ class ScriptExpressionsMixin:
 
     def active_escorts(self):
         """The captain's own ships that are in company, and not borrowed or laid up."""
-        return [ship for ship in self.fleet if ship.hull > 0 and not ship.sinking and not ship.mission_support_for and not ship.parked_port]
+        return [ship for ship in self.fleet if ship.hull > 0 and not ship.sinking and not ship.mission_support_for and not ship.parked_port and not self.is_moored(ship)]
 
     def ships_within(self, radius, faction=""):
         ships = [*(ship for ship in self.pirates if not ship.dead), *self.traffic_ships]

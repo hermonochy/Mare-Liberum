@@ -6,7 +6,6 @@ mission "The Account Set Straight"
     destination "Port Royal"
     passengers 3
     reward 0
-    passengers 3
     deadline auto
     offer_at "port"
     offer_expression "docked_port == "Mariner's Rest" and mission('A Convoy in the Shoals') == 'done' and since_mission('A Convoy in the Shoals') >= 1200 and visits("Mariner's Rest") >= 5"

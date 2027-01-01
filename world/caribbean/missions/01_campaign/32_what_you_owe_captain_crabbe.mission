@@ -3,9 +3,8 @@ mission "What You Owe Captain Crabbe"
     description "Nineteen of Zillah Crabbe's crew are in the prison hulk at Santa Isabela, and you put them there. Get them out."
     source "Free Sailors' Haven"
     destination "Free Sailors' Haven"
-    reward auto
+    reward 100
     passengers 19
-    risk 0.4
     deadline auto
     waypoint "Santa Isabela" "Get Zillah Crabbe's nineteen men out of the prison hulk"
     illustration "fort"

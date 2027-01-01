@@ -3,11 +3,9 @@ mission "Fair Exchange"
     description "The pirates of Rookery Cove have a prisoner who won't stop giving them advice. Take him to Port Azure and swap him for anyone."
     source "Rookery Cove"
     destination "Port Azure"
-    reward auto
+    reward 380
     passengers 1
-    risk 0.3
     deadline auto
-    passengers 1
     to show
         expression time >= 1600 and jobs >= 2
     on offer

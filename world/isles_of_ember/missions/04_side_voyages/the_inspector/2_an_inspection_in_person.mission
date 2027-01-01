@@ -1,0 +1,41 @@
+mission "An Inspection in Person"
+    category "side"
+    description "Somebody has been running crystal out of Glasshaven without paying on it. Miss Ogle is sending the only Inspector she's got."
+    source "Tally"
+    destination "Glasshaven"
+    lead "Miss Ogle at Tally has some luggage for you. It's alive."
+    reward 480
+    deadline auto
+    passengers 1
+    to offer
+        has "The Inspector's Hat: done"
+    to show
+        expression jobs >= 6 and since_mission("The Inspector's Hat") >= 700
+    on offer
+        conversation
+            `He's on the quay, next to a small trunk. He's got the hat on. There's a label round his neck. INSP. WILFRED, it says, ON HIS MAJESTY'S SERVICE.`
+            `"They've been making fools of us," says Miss Ogle. She's holding on to her hands. "It's Gilt's people. They ship it out at night, as gravel. I've written eleven times. They wrote back, and said that they'd be *happy to assist any Inspector who cared to call in person*. They know that we've only got the one." Two spots of colour have come up in her cheeks. "So he's calling," says Miss Ogle.`
+            choice
+                `"This way, Inspector."`
+                    accept
+                `"Is he a good sailor?"`
+                    `The Inspector walks past you up the gangway. He goes into your cabin, and he shuts the door.`
+                    accept
+                `"We haven't got the hay."`
+                    defer
+    on accept
+        log "Inspector Wilfred is going to Glasshaven, to make an inspection in person. He's in my cabin. He's eaten the curtains."
+    on visit
+        conversation
+            `There are four gentlemen waiting, in white gloves. They're smiling already. "We understand that there's an *Inspector*," says the first of them.`
+            `He comes down the gangway by himself. He goes along the quay, with his hooves clicking. He goes by the barrels, and he goes by the crates, and the four gentlemen follow along behind him, nudging each other. He gets to a heap of forty sacks. GRAVEL, it says on them.`
+            `He stops.`
+            `"It's only gravel, old boy," says the first gentleman.`
+            `The Inspector eats the string.`
+            `It takes him about a minute. It's packed in straw, you see. It's really excellent straw. He puts his head right in, hat and all, and pulls, and there's a noise like a great many people dropping a great many chandeliers.`
+            `When it's finished, he's standing in the middle of eleven hundred pounds' worth of undeclared crystal, with a bit of hay sticking out at the one side of his mouth. He looks at the four gentlemen. They've stopped smiling. He goes on looking.`
+            `"We'll pay," says the first one, quite soon.`
+    on complete
+        log "The Inspector found forty sacks of crystal, marked as gravel. He just went on looking at them until they paid."
+        log "Miss Ogle has written to say that he's been made up to full Inspector. There's a bigger hat."
+        modify_entity port "Glasshaven" news "The Club has had a visit from Customs. Four gentlemen have gone abroad for their health. They say that it was the *eyes*."

@@ -3,9 +3,8 @@ mission "A Crate of Mouldering Sermons"
     description "Smuggle Isabel Crowe out of San Aurelio in a crate, and get her to the quiet fishing harbour at Pelican's Rest."
     source "San Aurelio"
     destination "Pelican's Rest"
-    reward auto
+    reward 300
     passengers 1
-    risk 0.5
     deadline auto
     to offer
         has "Two Hundred Ghosts: done"

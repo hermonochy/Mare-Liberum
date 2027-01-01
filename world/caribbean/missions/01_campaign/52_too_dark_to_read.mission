@@ -3,7 +3,7 @@ mission "Too Dark to Read"
     description "The Santa Marta is lying across the mouth of Port Royal with her guns run out, and two more Company ships behind her. Leonor Vidal has come for you."
     source "Port Royal"
     destination "St Anne's Exchange"
-    reward auto
+    reward 760
     deadline auto
     objective kills 2
     enemy "Punctilio" "Frigate" aggressive

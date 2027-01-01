@@ -1,0 +1,60 @@
+mission "One Knock"
+    category "main"
+    description "Get away from Tally, and be at Ashen Crown with Osric for six in the morning."
+    source "Tally"
+    destination "Ashen Crown"
+    reward 150
+    deadline auto
+    illustration "harbour_dawn"
+    lead "You'd better get out of Tally, before they finish designing the form."
+    to offer
+        has "Your Objection Has Been Noted: done"
+    on offer
+        conversation
+            `"She darned my *sock*," says Osric. He's been saying it at intervals. He's taken it off, and he's looking at it.`
+            `Nobody has gone near the clean square on the deck. The bosun has walked round it twice.`
+            `"She might have told them anything," says Juno. "We ought to go. We ought to go *now*."`
+            `"I'd like to go home," says Osric. "Just for the one morning. Hatty does her best, but it's only a carpet." He puts the sock back on. "I want Nell to know that I've not been put off."`
+            choice
+                `"We'll be there for six."`
+                    accept
+                `"In a little while, Osric."`
+                    defer
+    on accept
+        log "Osric wants to be on the quay at Ashen Crown for six in the morning. It isn't sensible. We're going."
+    on depart
+        spawn_ship "Hush Hush" "Cutter" hostile hunting near="Tally" faction="Office of the Quiet"
+        conversation
+            `There's a grey sail coming out after you. Nobody reads out her name. That was always Mrs Hale's job.`
+    on visit
+        conversation
+            `It's five to six. You've come in with your hats over your eyes, and you needn't have bothered. Nobody's looking at you. They're all out in the street in their nightshirts.`
+            `Hatty Dace is down by the bollard. She's got the carpet over the rail. She sees Osric, and doesn't say a word, and hands him the beater.`
+            `The baker puts up his hand.`
+            `*Knock.*`
+            `You wait for the quick one.`
+            `The flags are flapping along the front. Somebody hushes a baby. You can feel Juno next to you, and she's counting, and she doesn't know that she's doing it out loud.`
+            `"That's *it*," says the baker. "That's—" He can't get it out. He grabs hold of the man next to him. "That's *ONE!*"`
+            `It's the loudest noise that you've ever heard. They're screaming. There are rockets going up from every roof. There are people running down the steps, with no shoes on, and banging on saucepans. Somebody kisses you. Somebody puts a paper hat on Osric.`
+            `He's standing there, with the beater in his hand, and a paper hat on. He's staring at the ground.`
+            choice
+                `"Was it her?"`
+                    goto which
+                `Hold on to his arm.`
+                    goto which
+            label which
+                `"It was heavy," says Osric. You have to read it off his lips. "That's hers. It was the heavy one. But it was *late*. She's never late." He looks round at you. "The quick one could knock heavy, if it was tired. Couldn't it? If it was on its own."`
+                `He lifts up the beater. He can't do it. You watch him not be able to.`
+                `"If I knock," says Osric, "and it isn't her..."`
+    on complete
+        conversation
+            `In the end he does. He waits until the noise has died down, and the street's all over sticks and paper, and they've gone in to get drunk before breakfast. *Tap, tap-tap. Tap.*`
+            `Nothing comes back.`
+            `You stay there till it's dark. Hatty puts the carpet round him. At about midnight there's something, very faint, and you all stand up. It might be one. It might have been a boat.`
+            `There's a new notice on the bond shop in the morning. It's perfectly straight. THE COMPTROLLER IS PLEASED TO ANNOUNCE THAT THE LAST KNOCK IS EXPECTED THIS MONTH. THERE IS TO BE A FEAST OF THE QUIET, WITH FIDDLES.`
+            `Ione has the book from Cold Harbour open on her knee. She doesn't need to look it up. "They had fiddles," she says.`
+        set osric_aboard true
+        modify_entity port "Ashen Crown" news "ONE! There's bunting on the bunting. The bonds are at a hundred and forty. There's to be a Feast of the Quiet, with fiddles, and a cake in the shape of the mountain."
+        log "It knocked once. The whole town was dancing. One of them's dead, and we don't know which of them it was. Osric knocked, and nobody answered."
+        log "There's only one of them left. When that one stops, we shall have eleven days."
+        log "The Comptroller's going to hold a Feast of the Quiet, with fiddles. There's going to be a cake."

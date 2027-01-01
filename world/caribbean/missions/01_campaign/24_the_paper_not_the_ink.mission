@@ -3,7 +3,7 @@ mission "The Paper, Not the Ink"
     description "Take Isabel Crowe's chart to Nell Pike, a printer in Tortuga, and show her the paper."
     source "Port Royal"
     destination "Tortuga"
-    reward auto
+    reward 100
     deadline auto
     illustration "chart_table"
     to offer

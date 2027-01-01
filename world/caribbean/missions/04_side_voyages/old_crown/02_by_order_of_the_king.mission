@@ -3,7 +3,7 @@ mission "By Order of the King"
     description "The officer at King's Sounding has written an answer from the King. Take it to Crownward Cay."
     source "King's Sounding"
     destination "Crownward Cay"
-    reward auto
+    reward 380
     deadline auto
     to offer
         has "The Last Loyal Subjects: done"

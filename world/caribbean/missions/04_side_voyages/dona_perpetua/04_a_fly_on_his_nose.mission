@@ -3,7 +3,7 @@ mission "A Fly on His Nose"
     description "Don Evaristo is to be buried in twenty-four days. His wife has sworn out a warrant against the cook. Get back to Santa Isabela."
     source "Isla Verde"
     destination "Santa Isabela"
-    reward auto
+    reward 520
     passengers 2
     deadline_days 24
     to offer

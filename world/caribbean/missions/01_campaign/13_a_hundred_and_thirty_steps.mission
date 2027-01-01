@@ -3,10 +3,9 @@ mission "A Hundred and Thirty Steps"
     description "Take Lucian Ashcombe to the Company light at Northwatch, on the northern rocks. He says that he wants to show you something."
     source "Port Azure"
     destination "Northwatch"
-    reward auto
+    reward 300
     passengers 1
     deadline auto
-    passengers 1
     illustration "lighthouse"
     to offer
         has "Six Sheep and a Wolf: done"

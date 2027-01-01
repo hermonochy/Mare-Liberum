@@ -3,7 +3,7 @@ mission "The Quiet Landing"
     description "Collect the pilgrims from Saint Brigid and Santa Isabela, and land all of them at the chapel for one night, in silence."
     source "Port Royal"
     destination "Mermaid's Rest"
-    reward auto
+    reward 540
     waypoint "Saint Brigid" "Embark Sister Paz and her pilgrims"
     waypoint "Santa Isabela" "Embark the bishop and his"
     passengers 30

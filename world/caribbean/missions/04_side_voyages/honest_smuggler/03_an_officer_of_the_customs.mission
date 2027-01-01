@@ -3,7 +3,7 @@ mission "An Officer of the Customs"
     description "The notes have stopped. Miss Tarn wants to know why, and she can't ask."
     source "Black Gull Haven"
     destination "Mermaid's Rest"
-    reward auto
+    reward 480
     deadline auto
     to offer
         has "Not Seen By Me: done"

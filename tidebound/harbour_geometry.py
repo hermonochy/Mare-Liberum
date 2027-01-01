@@ -21,6 +21,9 @@ QUAY_DEPTH = 52.0
 MOLE_WIDTH = 20.0
 PIER_WIDTH = 15.0
 DEFAULT_REACH = 205.0
+GUN_SPACING = 23.0
+BATTERY_DEPTH = 40.0
+BATTERY_GUNS = 8
 
 
 @dataclass
@@ -43,6 +46,7 @@ class HarbourLayout:
     boats: list = field(default_factory=list)
     cranes: list = field(default_factory=list)
     guns: list = field(default_factory=list)
+    batteries: list = field(default_factory=list)
     slipway: tuple = ()
 
     @property
@@ -156,8 +160,10 @@ class HarbourBuilder:
         near = [along for across in range(-120, 121, 20) if (along := self.frame.shore_at(across)) is not None]
         self.front = max(4.0, min(110.0, max(near, default=0.0) + 10.0))
         self.berths = []
-        self.parts = {name: [] for name in ("quay", "moles", "piers", "hulks", "heads", "buoys", "boats", "cranes", "guns")}
+        self.parts = {name: [] for name in ("quay", "moles", "piers", "hulks", "heads", "buoys", "boats", "cranes", "guns", "batteries")}
         self.slipway = ()
+        self.wall_lines, self.pier_lines = [], []
+        self.quay_reach = {-1: 0.0, 1: 0.0}
 
     def build(self):
         kind = harbour_kind_for(self.port)
@@ -217,7 +223,8 @@ class HarbourBuilder:
     def build_waterfront(self):
         half = self.lay_quay(330.0 * self.size)
         for side, edge in zip((-1, 1), half):
-            self.lay_pier(side * max(150.0, edge - 12.0), 92.0, berths=False)
+            if self.lay_pier(side * max(150.0, edge - 12.0), 92.0, berths=False):
+                self.parts["heads"].append(self.frame.place(self.front + 86.0, side * max(150.0, edge - 12.0)))
         room = [edge - 62.0 for edge in half]
         count = max(3, int((room[0] + room[1]) // 88.0) + 1)
         for index in range(count):
@@ -227,11 +234,13 @@ class HarbourBuilder:
 
     def build_piers(self):
         self.lay_quay(216.0 * self.size, depth=40.0)
-        longest = 0.0
+        built = {}
         for index, across in enumerate((-222.0, -74.0, 74.0, 222.0)):
             length = (150.0 + 54.0 * self.chance.random() + (26.0 if index in (1, 2) else 0.0)) * self.size
             if self.lay_pier(across * self.size, length):
-                longest = max(longest, length)
+                built[across * self.size] = length
+        longest = max(built.values(), default=0.0)
+        self.parts["heads"] = [self.frame.place(self.front + built[across] - 6.0, across) for across in {min(built), max(built)}] if built else []
         return self.front + longest + 84.0, self.front + longest + 100.0, 260.0
 
     def build_jetty(self):
@@ -292,6 +301,7 @@ class HarbourBuilder:
                 edge += COLUMN
                 columns[side * edge] = shore
             reaches.append(edge)
+            self.quay_reach[side] = edge
         self.parts["quay"] = [
             (self.frame.place(self.front, across), self.frame.place(min(self.front - 20.0, columns[across] - depth), across))
             for across in sorted(columns)
@@ -309,6 +319,7 @@ class HarbourBuilder:
             return
         line = curve([(shore - 16.0, across), *route[1:]])
         self.parts["moles"].extend(self.frame.band(line, MOLE_WIDTH))
+        self.wall_lines.append(line)
         self.parts["heads"].append(self.frame.place(*line[-1]))
 
     def lay_pier(self, across, length, berths=True):
@@ -316,7 +327,8 @@ class HarbourBuilder:
         if shore is None or shore > self.front + 50.0:
             return False
         end = self.front + length
-        quayside = abs(across) <= COLUMN * (len(self.parts["quay"]) // 2)
+        self.pier_lines.append(across)
+        quayside = -self.quay_reach[-1] <= across <= self.quay_reach[1]
         self.parts["piers"].append(band_between(self.frame.place((self.front if quayside else min(self.front, shore)) - 7.0, across), self.frame.place(end, across), PIER_WIDTH))
         if berths:
             for side in (-1, 1):
@@ -343,24 +355,100 @@ class HarbourBuilder:
         if len(quay) > 4 and services.get("trade"):
             step = max(3, len(quay) // 3)
             self.parts["cranes"] = [(*front, self.frame.heading) for front, _ in quay[step // 2::step]]
-        guns = min(8, int(self.port.cannon_count) // 2)
-        posts = self.parts["heads"] if self.parts["moles"] else []
-        if posts:
-            self.parts["guns"] = [posts[index % len(posts)] for index in range(min(guns, len(posts)))]
-        elif len(quay) > 4 and guns:
-            self.parts["guns"] = [quay[0][0], quay[-1][0]]
         if services.get("shipyard") and len(quay) > 6:
             side = -1 if kind == "crescent" else 1
-            across = side * (COLUMN * (len(quay) // 2) + 62.0)
+            across = side * (self.quay_reach[side] + 62.0)
             shore = self.frame.shore_at(across)
             if shore is not None and abs(shore - self.front) < 130.0:
                 self.slipway = (*self.frame.place(shore - 44.0, across), self.frame.heading)
+        self.mount_guns()
         for _ in range(3 if kind == "ruins" else 7):
             across = self.chance.uniform(-250.0, 250.0)
             shore = self.frame.shore_at(across)
             if shore is not None and shore < self.front + 60.0:
                 along = max(shore, self.front if abs(across) < len(quay) * COLUMN * 0.5 else shore) + self.chance.uniform(12.0, 30.0)
                 self.parts["boats"].append((*self.frame.place(along, across), self.frame.heading + self.chance.uniform(-70.0, 70.0), self.chance.randrange(3)))
+
+
+    def mount_guns(self):
+        """Every gun that the port has, where a captain can see it: on the walls, along the quay, or in a battery on the shore."""
+        count = int(self.port.cannon_count)
+        posts = self.posts_on_walls() or self.posts_on_quay()
+        chosen = posts if len(posts) <= count else [posts[int((index + 0.5) * len(posts) / count)] for index in range(count)]
+        self.parts["guns"] = [(*self.frame.place(along, across), (self.frame.heading + turn) % 360.0) for along, across, turn in chosen]
+        self.build_batteries(count - len(chosen))
+
+    def posts_on_walls(self):
+        """(along, across, turn) on top of the moles, looking outwards, from behind the light back towards the shore."""
+        posts = []
+        for line in self.wall_lines:
+            travelled, wanted = 0.0, 24.0
+            for (far, far_across), (near, near_across) in zip(line[::-1], line[-2::-1]):
+                step = math.dist((far, far_across), (near, near_across))
+                while step and travelled + step >= wanted and near > self.front - 20.0:
+                    share = (wanted - travelled) / step
+                    along, across = far + (near - far) * share, far_across + (near_across - far_across) * share
+                    outward = (far_across - near_across, near - far) if (far_across - near_across) * (along - self.front - 90.0) + (near - far) * across > 0 else (near_across - far_across, far - near)
+                    turn = math.atan2(outward[1] / step, outward[0] / step + 0.45)
+                    posts.append((along + outward[0] / step * 3.0, across + outward[1] / step * 3.0, math.degrees(turn)))
+                    wanted += GUN_SPACING
+                travelled += step
+        return posts
+
+    def posts_on_quay(self):
+        left, right = 8.0 - self.quay_reach[-1], self.quay_reach[1] - 8.0
+        cranes = [self.frame.local(x, y)[1] for x, y, _ in self.parts["cranes"]]
+        count = max(0, int((right - left) // GUN_SPACING))
+        posts = [left + (right - left) * index / count for index in range(count + 1)] if count > 1 else []
+        return [(self.front - 9.0, across, 0.0) for across in posts
+                if all(abs(across - pier) > PIER_WIDTH for pier in self.pier_lines) and all(abs(across - crane) > 15.0 for crane in cranes)]
+
+    def build_batteries(self, guns):
+        """Earthworks on the shore, as near to the harbour as there is room for them."""
+        places = [(manned, side * (self.quay_reach[side] + off)) for manned in (BATTERY_GUNS, 5, 3, 1) for off in range(40, 280, 20) for side in (-1, 1)]
+        busy = [(self.frame.local(*self.slipway[:2])[1], 40.0)] if self.slipway else []
+        busy += [(across, 14.0) for across in self.pier_lines]
+        while guns > 0 and places:
+            manned, across = places.pop(0)
+            manned = min(guns, manned)
+            half = manned * GUN_SPACING * 0.4 + 8.0
+            shores = [self.frame.shore_at(across + step * half) for step in (-1.0, -0.5, 0.0, 0.5, 1.0)]
+            if None in shores or max(shores) - min(shores) > half * 1.5 or any(abs(across - middle) < half + room for middle, room in busy):
+                continue
+            slope = math.atan2(shores[-1] - shores[0], 2.0 * half)
+            self.add_battery(max(shores) + 3.0, across, half, slope, manned)
+            busy.append((across, half))
+            guns -= manned
+        self.line_the_shore(guns)
+
+    def line_the_shore(self, guns):
+        """Islands too small or ragged for a battery have guns standing along the beach on either side."""
+        if guns <= 0 or not self.land:
+            return
+        built = [point for shape in (*self.parts["piers"], *self.parts["moles"], *self.parts["batteries"]) for point in shape]
+        built += [point for pair in self.parts["quay"] for point in pair] + ([self.slipway[:2]] if self.slipway else [])
+        beach = []
+        for start, end in zip(self.land, [*self.land[1:], self.land[0]]):
+            length = math.dist(start, end)
+            outward = ((end[1] - start[1]) / max(1.0, length), (start[0] - end[0]) / max(1.0, length))
+            if point_in_polygon(((start[0] + end[0]) / 2 + outward[0] * 4.0, (start[1] + end[1]) / 2 + outward[1] * 4.0), self.land):
+                outward = (-outward[0], -outward[1])
+            for index in range(int(length // GUN_SPACING)):
+                share = (index + 0.5) * GUN_SPACING / length
+                x, y = start[0] + (end[0] - start[0]) * share - outward[0] * 14.0, start[1] + (end[1] - start[1]) * share - outward[1] * 14.0
+                if all(math.dist((x, y), point) > 34.0 for point in built):
+                    beach.append((x, y, math.degrees(math.atan2(outward[1], outward[0])) % 360.0))
+        beach.sort(key=lambda post: math.dist(post[:2], self.frame.origin))
+        self.parts["guns"] += beach[:guns]
+
+    def add_battery(self, along, across, half, slope, guns):
+        def place(out, beside):
+            return self.frame.place(along + out * math.cos(slope) + beside * math.sin(slope), across + beside * math.cos(slope) - out * math.sin(slope))
+        front = [(6.0 * math.cos(step * math.pi / 2.0) - 6.0, step * half) for step in (-1.0, -0.6, -0.2, 0.2, 0.6, 1.0)]
+        self.parts["batteries"].append([place(*point) for point in (*front, (-BATTERY_DEPTH, half * 0.8), (-BATTERY_DEPTH, -half * 0.8))])
+        for index in range(guns):
+            step = (index + 0.5) / guns * 2.0 - 1.0
+            self.parts["guns"].append((*place(-12.0, step * (half - 7.0)), (self.frame.heading - math.degrees(slope) + step * 22.0) % 360.0))
 
 
 def harbour_layout(port, land_polygons=None):

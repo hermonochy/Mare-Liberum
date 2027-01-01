@@ -3,7 +3,7 @@ mission "Something He Mustn't Tell"
     description "Take the company to Belle Rive, where Crispin Vaughan is spending the season. You are to let something slip."
     source "Tortuga"
     destination "Belle Rive"
-    reward auto
+    reward 540
     deadline auto
     passengers 3
     to offer

@@ -3,10 +3,9 @@ mission "A Harbour for All"
     description "A hurricane has emptied three cays into Stormhaven. Take the first families, and the relief list, to Saint's Refuge."
     source "Stormhaven"
     destination "Saint's Refuge"
-    reward auto
+    reward 330
     passengers 24
     deadline auto
-    passengers 6
     to show
         expression time >= 1000 and jobs >= 2
     on offer

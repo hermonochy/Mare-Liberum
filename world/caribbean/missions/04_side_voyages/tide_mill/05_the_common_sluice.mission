@@ -3,7 +3,7 @@ mission "The Common Sluice"
     description "Deliver the Bishop's gate to the tide mill at Puerto Cielo."
     source "Nueva Esperanza"
     destination "Puerto Cielo"
-    reward auto
+    reward 520
     deadline auto
     to offer
         has "When the Wheel Turns: done"

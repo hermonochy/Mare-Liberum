@@ -1,0 +1,11 @@
+mission "Next Week's Watch"
+    category "event"
+    event at_sea and speed > 8 and flag('campaign_complete') == true
+    event_delay 150 400
+    event_pause_while_docked true
+    event_repeatable true
+    event_max_triggers 4
+    event_cooldown 900
+    event_action spawn_fleet "Next Week's Watch" "The Bishop" 1 2 2 0.5 900 "Sloop" "Schooner" escort fighting attitude=friendly faction="Free Harbours" temporary=420
+    event_announcement "It's next week's Watch, on their way to Underhearth, with their lunches. They fall in beside you. One of them's practising on the rail." 8
+    event_journal_entry "We had company for a while. They were going up to do their week. One of them wanted to know if he ought to bring his own hammer."

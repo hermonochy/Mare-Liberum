@@ -1,0 +1,65 @@
+mission "Somebody in My Chair"
+    category "main"
+    description "Go home. It's number nine, Bell Street. Wyn's put Farrow on the chart as Worraf."
+    source "Worraf"
+    destination "Worraf"
+    reward 0
+    deadline none
+    illustration "supper_table"
+    lead "Home's due east of the Seam. Wyn has put it on the chart as Worraf."
+    to offer
+        has "Nothing Whatever: done"
+    on offer
+        conversation
+            `There's a crab on the third step. There's always a crab on the third step. Somebody's singing in the bakery. It's Farrow. It's all there, all the way up the hill, with its washing out.`
+            `Wyn has got as far as the top of the gangway. She's holding on to the rope.`
+            `"It's got *chimneys*," she says.`
+            `She's got her good coat on. She's standing there with her feet together, in the sun, and there's a boy going by with a tray of buns on his head. He says good morning to her. He was in your class. In the other place, there's an eel in his kitchen.`
+            choice
+                `Hold out your hand.`
+                    `She doesn't take it. She gets hold of your sleeve. "Which way's *up?*" says Wyn. "It's all back to *front*."`
+                    accept
+                `"You don't have to, Wyn. Not today."`
+                    `"Give me an hour," says Wyn. "I want to sit and look at it."`
+                    defer
+    on accept
+        conversation
+            `There are eleven steps, and there's a blue door. It isn't locked. It never is.`
+            `"You go first," says Wyn. She's got her back against the wall. "I'll just, I'll be along in a minute. I've got something in my shoe."`
+            `You go in.`
+            `There's the plate on the wall, with Pearlward on it. There's the clock in bits, all over the one end of the table. Dad has his glass in his eye. Mum's at the stove. And there's somebody in your chair.`
+            `They've got a plate of fried eggs in front of them. They look up. You've never seen your own face from the outside, when it didn't know that you were looking. It's a good deal more tired than you'd thought. It's got egg on it.`
+            `"Oh, thank *God*," says the other <player_name>.`
+            `"There you are," says Mum. She's got her back to you both. "I thought that it was about time. I said to your father, *that isn't ours.* It took me about four seconds. It came in and it wiped its *feet*." She turns round. She's got the pan in her hand, and her eyes are very bright. "But it was hungry, and it looked as if it hadn't had a mother for a good long while. So I've been feeding it up."`
+            choice
+                `"Mum. I've brought somebody."`
+                    goto somebody
+                `"You'd better sit down, Mum. Both of you."`
+                    goto somebody
+            label somebody
+                `"You've left that door open," says Mum. She puts down the pan, and wipes her hands, and goes out into the passage to shut it.`
+                `You hear her stop.`
+                `Nobody in the kitchen moves. The eggs are getting cold. The other one has got hold of the edge of the table.`
+                `"I had something in my shoe," says Wyn's voice. It's very small. It sounds about eleven.`
+                `There isn't a sound for such a long time that Dad takes the glass out of his eye.`
+                `"Who did that chin?" says Mum.`
+                `"*You* did," says Wyn. "I fell down the harbour steps. You'd only got the blue."`
+                `You can see them from where you're standing. Mum's got her thumb on it. She's rubbing it, very lightly, like you'd see if a mark would come off. There's a small, crooked, blue line in the scar. It's been there for twenty-one years. There were only ever two people who knew that there was any thread in it.`
+                `"I never was any good at it," says Mum. She's got no voice at all. "I said to your father, she'll have that till she's an old *lady*..."`
+                `And then she can't, and it's Wyn who has to hold her up.`
+            `Dad comes out, in the end, to see who's at the door. He's got a spring in his hand. He sits down on the stairs. He doesn't say anything. He just holds out the spring to her, as if she'd know where it went.`
+            `She does, as well. She'd always been good at that.`
+            complete_mission
+    on complete
+        conversation
+            `There are four chairs, round the table. There always were. Nobody had ever moved the fourth one. You'd used to put your coat on it, and then you'd see what you had done, and take it off again.`
+            `"We're one short," says Dad. He's counting. He counts twice. He has got a look on his face that you've never seen there. It's as if somebody had paid back a debt. "We're *one short!*" he says. "I'll go and get the stool."`
+            `The other one has got up, out of your chair. They're holding it for you, by the back. They look shy.`
+            `"I kept it warm," says the other <player_name>.`
+            `"Does anyone want *toast?*" says Mum.`
+        log "I've been home. There was somebody in my chair. They'd got egg on their face, and it's my face."
+        log "Mum knew in about four seconds. It had wiped its feet."
+        log "I brought Wyn. She wouldn't come in off the step. Mum looked at her chin. There's some blue thread in the scar, because it was all she'd got, that day."
+        log "We were a chair short. Dad went to get the stool. I've never seen him so happy to be short of anything."
+        log "People" "Mum" "At number nine, Bell Street. She knew it wasn't me in about four seconds, and she fed it anyway."
+        log "People" "Dad" "Mends clocks. Went to get the stool."

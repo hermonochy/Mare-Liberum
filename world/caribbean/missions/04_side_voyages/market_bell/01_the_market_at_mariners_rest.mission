@@ -3,7 +3,7 @@ mission "The Market at Mariner's Rest"
     description "A shipping house has leased every stall in the market at Mariner's Rest and left them empty. Take the old market charter to a lawyer in Tortuga."
     source "Mariner's Rest"
     destination "Tortuga"
-    reward auto
+    reward 320
     deadline auto
     to show
         expression time >= 1000 and jobs >= 2

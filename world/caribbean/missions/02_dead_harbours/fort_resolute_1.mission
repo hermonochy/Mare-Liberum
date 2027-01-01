@@ -3,7 +3,7 @@ mission "An Impregnable Position"
     description "Fort Resolute was abandoned twelve years ago, but somebody forgot to tell Sergeant Pym. Take his reports to the district office at Redoubt."
     source "Fort Resolute"
     destination "Redoubt"
-    reward auto
+    reward 90
     deadline auto
     illustration "fort"
     to offer

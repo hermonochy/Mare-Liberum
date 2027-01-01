@@ -1,0 +1,66 @@
+mission "Seventeen Weeks' Wages"
+    category "main"
+    description "The beacon keeper at Mothlight hasn't drawn her pay. Take it to her, and find out why."
+    source "Vesper Quay"
+    destination "Mothlight"
+    lead "The Beacon Office at Vesper Quay wants somebody to go to Mothlight. Put in there, and somebody will come and find you."
+    reward 180
+    deadline auto
+    illustration "lighthouse"
+    to offer
+        has "Mrs Hale on Writing Things Down: done"
+    on offer
+        conversation
+            `Everybody at the Beacon Office whispers. It's because of the lamp over the door. It has been burning for two hundred years, and there's a feeling that it might be startled.`
+            `"Keeper Pell," whispers the Superintendent. His name's Loomis. He has a cash box under his arm, and a worried moustache. "At Mothlight. She hasn't drawn her wages for seventeen weeks."`
+            `"Perhaps she doesn't need them," you whisper.`
+            `"She's on eleven shillings," says Mr Loomis, and forgets to whisper. They both look at the lamp. It's all right. "She's never been so much as a day late with a return. Sixteen years! And now I get this." He shows you a slip of paper. There's a date on it, and it says, *Light lit. Light out. Nothing else to report that you would believe.*`
+            `He holds the cash box out to you in both hands. "Would you just *look* at her?" he says.`
+            goto questions
+            label questions
+                choice
+                    `"What would she report that you wouldn't believe?"`
+                        `"I don't like to think," says Mr Loomis. "We had a man who reported a mermaid. It was a mermaid, as it turned out. There was such a lot of *paper*."`
+                        goto questions
+                    `"I'll take it to her."`
+                        accept
+                    `"I've something else to see to first."`
+                        defer
+    on accept
+        log "Taking seventeen weeks' wages to Juno Pell, who keeps the beacon at Mothlight. She's sent in a return that says there's nothing to report that they would believe."
+        conversation
+            branch aboard
+                has "hale_aboard"
+            `There's a kitchen chair on your deck when you get back to it. There's a broad woman in a pilot's hat, sitting on it.`
+            `"Mothlight's all shoals," says Mrs Hale. "You did say that you'd sooner find out by yourself. I thought you might have finished."`
+            `The crew are all looking at you. You can hear her paperwork crackle when she folds her arms.`
+            set hale_aboard true
+            log "Mrs Hale is aboard. So is her chair. I don't know how."
+            close
+            label aboard
+                `"Mothlight," says Mrs Hale, when you tell her. She shifts her chair round an inch or so. "I knew her mother. Mind your sleeves."`
+    on visit
+        conversation
+            `The moths come down to meet you. They're on the lamps, and the rail, and there's one sitting on the bosun's nose. He's afraid to mention it.`
+            `Keeper Pell is at the top of two hundred and six steps. You know that it's two hundred and six, because when she hears you get to the top, she tells you. She's a thin, tidy woman of about thirty, with ink on her chin. She doesn't look round.`
+            `"Put it on the shelf," she says.`
+            `"It's seventeen weeks."`
+            `"Is it?" says Juno Pell. "I've been counting something else."`
+            `There's a book open in front of her, as big as a paving stone. It's ruled in columns, and there's a line for every day. The time. How many. How loud. She's put down every knock that the mountain's made for sixteen years.`
+            `"I started it for something to do," she says. "Look at the third one. That's three years ago. *Third knock a little soft.* Then this is last winter. *Third knock late. Third knock late. Third knock soft, and late.* And here." She puts her finger on it. "*Third knock sat down halfway.* I don't know why I put that. That's just what it was *like*."`
+            `She turns over the page. It's the day before yesterday. It says *2*. After that the pen has gone through the paper.`
+            choice
+                `"He's an old volcano. He's running down."`
+                    `"Yes, I know," says Juno. "I've read the pamphlet. And I can tell you that they all get slower *together*, when a thing runs down. A clock does. These don't. The other two are just the same as they ever were." She shuts the book. "It was only the one of them."`
+                `"It sounds like somebody with a bad knee."`
+                    `She turns right round, and looks at you for the first time. She's got very light eyes.`
+                    `"I didn't like to say so," says Juno Pell. "I've had that written down in pencil since November. But mountains don't get bad knees."`
+    on complete
+        conversation
+            `She makes you some tea. There's a moth in it. She takes it out with a spoon, and it shakes itself, and goes back to the lamp.`
+            `"There's somebody else in the book," she says. "Look. I've given him his own column." You look. *L. knocked back, 6.01*, it says. *L. knocked back, 6.01. L. knocked back. L. has a cold.* "I can see him through the big glass. He's at the end of the quay at Ashen Crown. He's got a stick. He's never missed one. I've never met him, and I've known him for sixteen years."`
+            `She's tearing the copy out along a ruler, very neatly. She isn't breathing properly.`
+            `"Would you ask him what he knows?" says Juno. "Only I'm on duty."`
+        log "Juno Pell hasn't been spending her wages, because she's been counting. She has written down every knock for sixteen years. The third one had been getting soft and late all winter, like somebody with a bad knee. The other two are just as they always were. She says that isn't how things run down."
+        log "She's been watching the old lamplighter through her telescope for sixteen years as well. She wants me to ask him what he knows."
+        log "People" "Juno Pell" "Keeps the beacon at Mothlight. Writes everything down. She's known Osric the lamplighter for sixteen years, by telescope, and has never met him."

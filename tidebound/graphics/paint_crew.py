@@ -20,7 +20,7 @@ def workers_available():
     return max(0, min(MOST_WORKERS, (os.cpu_count() or 1) - 1))
 
 
-def paint_for_others(line, texture_folder, water_plan):
+def paint_for_others(line, texture_folder, water_plan, tints):
     """The life of one worker: take surveys and tile keys from the line, and send back pictures."""
     os.environ["SDL_VIDEODRIVER"] = "dummy"
     os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
@@ -32,7 +32,7 @@ def paint_for_others(line, texture_folder, water_plan):
     from .waters import Waters
 
     textures = TextureLibrary(texture_folder)
-    painter, edition = TerrainPainter(textures, Waters(textures, *water_plan)), 0
+    painter, edition = TerrainPainter(textures, Waters(textures, *water_plan), tints), 0
     try:
         line.send("ready")
         while (order := line.recv()) is not None:
@@ -71,14 +71,14 @@ class Worker:
 class PaintCrew:
     """Hands out tiles to the workers and gathers what they have finished. If they all fail, nobody is left to ask."""
 
-    def __init__(self, texture_folder, water_plan, count=None):
+    def __init__(self, texture_folder, water_plan, tints, count=None):
         self.workers = []
         self.edition = 0
         self.survey = None
         context = multiprocessing.get_context("spawn")
         try:
             for _ in range(workers_available() if count is None else count):
-                self.workers.append(Worker(context, (texture_folder, water_plan)))
+                self.workers.append(Worker(context, (texture_folder, water_plan, tints)))
         except (OSError, RuntimeError, ValueError):
             self.close()
 

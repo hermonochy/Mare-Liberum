@@ -1,0 +1,38 @@
+mission "The Oyster That Hummed"
+    category "side"
+    description "A diver at Nacre has got an oyster that hums. It's wanted at the Court. It isn't keen."
+    source "Nacre"
+    destination "Pearlward"
+    reward 340
+    deadline auto
+    passengers 1
+    to show
+        expression time >= 1000 and jobs >= 2
+    on offer
+        conversation
+            `It's in a bucket, with a cloth over it. The diver's sitting with her hand on the lid.`
+            `"She only does it when she thinks that there's nobody about," she says. You all keep still. After quite some time there's a small, wavering, tuneful noise. It's "The Maid of the Mill". "There's a man from the Court," whispers the diver. "He says that there's a pearl in her as big as a plum. He's going to have her opened, at a dinner. He's given me forty gold." The bucket has gone quiet. "I didn't like to tell her," says the diver.`
+            choice
+                `"I'll take her there. I'll see what I can do."`
+                    accept
+                `"Put her back in the sea."`
+                    `"I've spent the forty gold," says the diver. "It was the *roof*."`
+                    accept
+                `"I don't think that I've the stomach for it."`
+                    defer
+    on accept
+        log "I'm taking an oyster to Pearlward. She hums. They want to open her, at a dinner. Nobody's told her."
+    on depart
+        conversation
+            `She's shy, for the first day. But one of the hands has a concertina, and he leaves it about. By the second night they're doing the whole of "The Maid of the Mill", with a harmony. The cook wants to know if there's a part for him.`
+    on visit
+        conversation
+            `There are sixty people at the table. There's a man with a mallet, and a small gold chisel. They put her down in the middle, on a plate.`
+            `The crew weren't invited. They've come in all the same, and they're standing along the wall, with their hats held in front of them. They're looking at the plate. The one with the concertina takes a breath. He gives her the note.`
+            `Nothing happens.`
+            `And then she starts. It's very small, in that great big room. She gets through the first verse by herself. Nobody's eating. There's an old duchess at the far end, and her mouth's moving. They used to sing it to her, you can see that, when she was quite little, and she'd thought that everyone who knew it was dead.`
+            `The man has put down the mallet.`
+            `"I've gone off oysters," says the duchess, rather loudly. And there's a scraping of chairs. All the way down the table, people are pushing back their plates.`
+    on complete
+        modify_entity port "Nacre" news "The Court has bought an oyster a tank of her own, with a window. She's got a season ticket for the rain at Serein. They say that there never was a pearl. It was wind."
+        log "They didn't open her. She sang it right through. There was a duchess who knew the words."

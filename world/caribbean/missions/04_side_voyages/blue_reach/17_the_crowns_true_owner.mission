@@ -3,10 +3,9 @@ mission "The Crown's True Owner"
     description "Take Sael to San Aurelio, where Brother Mateo is going to help return what was stolen."
     source "Santa Isabela"
     destination "San Aurelio"
-    reward auto
+    reward 760
     passengers 1
     deadline auto
-    passengers 2
     to offer
         has "A Bargain at the Blue Line: done"
     on offer

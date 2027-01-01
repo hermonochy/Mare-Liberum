@@ -381,7 +381,8 @@ class PortMenuRenderingMixin:
         elif page == "fleet":
             ship = self.port_menu_selected_ship()
             berth = ship.get("parked_port")
-            state = "This is your flagship." if ship["kind"] == "flagship" else f"She is laid up at {berth} and must be fetched from there." if berth else "She is in commission and sailing with you."
+            state = "This is your flagship." if ship["kind"] == "flagship" else f"She is laid up at {berth} and must be fetched from there." if berth else \
+                f"She is lying at {ship['waiting_at']}, and will leave there with you." if ship.get("waiting_at") else "She is in commission and sailing with you."
             paragraphs += [
                 (f"Standing order: {self.fleet_order.replace('_', ' ')}. Colours: {SHIP_LIVERIES[self.player_livery][0]}.", ink), (state, ink),
                 ("Hold Shift and click to choose several ships at once. Laying up and fetching out apply to all of them.", faded),
@@ -422,7 +423,7 @@ class PortMenuRenderingMixin:
             cannon_loadout=normalise_cannon_loadout(ship.get("cannon_loadout"), ship["type"], customisation["cannon_type"], ship["upgrades"].get("cannons", 0)),
             cannon_upgrade=int(ship["upgrades"].get("cannons", 0)),
         ))
-        role = "flagship" if flagship else f"laid up at {ship['parked_port']}" if ship.get("parked_port") else "escort"
+        role = "flagship" if flagship else f"laid up at {ship['parked_port']}" if ship.get("parked_port") else f"waiting at {ship['waiting_at']}" if ship.get("waiting_at") else "escort"
         ui.draw_line(self.screen, ship["name"], self.tiny_font, ui.INK, (row.x + 10, name_top), row.width - 20)
         ui.draw_line(self.screen, f"{ship['type']}, {role}", self.map_font, ui.INK_FADED, (row.x + 10, note_top), row.width - 110)
         ui.draw_gauge(self.screen, (row.right - 90, row.y + 68, 80, 10), ship["hull"] / max(1.0, ship["max_hull"]), ui.VERDIGRIS)

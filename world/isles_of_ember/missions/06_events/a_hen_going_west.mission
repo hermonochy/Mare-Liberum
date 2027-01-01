@@ -1,0 +1,10 @@
+mission "A Hen, Going West"
+    category "event"
+    event at_sea and time >= 900 and speed > 6 and cargo_free_space >= 3 and flag('hen_seen') == false
+    event_delay 15 40
+    event_action add_cargo "timber" 2
+    event_action set_flag "hen_seen" true
+    event_announcement "A hen house goes by, on a piece of pumice. There's a hen on the roof of it, facing forward. She doesn't ask for anything." 7
+    event_journal_entry "We passed a hen house at sea. We fished out some good planks that had come off it. The hen seemed to know where she was going."
+    event_max_triggers 1
+    event_pause_while_docked true

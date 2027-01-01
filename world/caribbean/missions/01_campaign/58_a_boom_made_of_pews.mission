@@ -5,7 +5,6 @@ mission "A Boom Made of Pews"
     destination "Hollow Harbour"
     reward 0
     passengers 1
-    risk 0.3
     deadline auto
     waypoint "Free Sailors' Haven" "Fetch the free captains, and every gun that they can spare"
     illustration "supper_table"

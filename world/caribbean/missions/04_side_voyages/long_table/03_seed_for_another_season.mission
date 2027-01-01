@@ -3,7 +3,7 @@ mission "Seed for Another Season"
     description "Look for seed corn at Sugarhook, where the planters owe Nueva Esperanza an old favour."
     source "Havana"
     destination "Sugarhook"
-    reward auto
+    reward 350
     deadline auto
     to offer
         has "The Grain Behind the Lock: done"

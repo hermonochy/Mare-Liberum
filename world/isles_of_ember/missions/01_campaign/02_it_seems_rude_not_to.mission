@@ -1,0 +1,66 @@
+mission "It Seems Rude Not To"
+    category "main"
+    description "Take a page of Juno Pell's book to the lamplighter at Ashen Crown, and ask him what he knows."
+    source "Mothlight"
+    destination "Ashen Crown"
+    reward 140
+    deadline auto
+    illustration "harbour_dawn"
+    lead "Juno Pell at Mothlight has a page for you to take to the lamplighter."
+    to offer
+        has "Seventeen Weeks' Wages: done"
+    on offer
+        conversation
+            `Juno has rolled the page up, and tied it with lamp wick. She's put *L.* on the outside.`
+            `"I've done him a fair copy," she says. "I left out the cold."`
+            choice
+                `"I'll see that he gets it."`
+                    accept
+                `"I can't go just yet."`
+                    defer
+    on accept
+        log "Taking a page of Juno Pell's book to the lamplighter at Ashen Crown."
+    on visit
+        conversation
+            `Osric Tallow lives over the lamp store, with a hundred and forty lamps. He's got a kettle on. He's a long, stooping old man, with very clean hands.`
+            `He sits down on the bed, and reads the page. He goes all the way down it with his finger. You can see when he gets to his own column, because the finger stops.`
+            `"That's me," says Osric. "L. That's for *lamplighter*, is it?" He clears his throat. "Sixteen years. Fancy somebody noticing."`
+            choice
+                `"Why do you do it?"`
+                    goto why
+                `"What does he say, when you knock back?"`
+                    `"He doesn't," says Osric. "He's a mountain." He seems a bit embarrassed for you.`
+                    goto why
+            label why
+                `"It seems rude not to," says Osric.`
+                `He gets up, and sees to the kettle. He talks to that. "There used to be a Guild, see. They went down inside him, seven at a time, for a year, and they let the steam out. The knocking was part of it. It was all before the bonds. My Nell was a stoker. She'd got *arms* on her." He shows you where. "And then there was the Cough, and they were all killed, all seven of them. They sent me a card."`
+                `It's in a frame, over the bed. THE REGENCY REGRETS, it says, in very nice printing. Then in ink: *No. 4 of 7.*`
+                `"So I know she isn't there," says Osric. "I'm not soft. But she'd always knocked at six, and I'd always knocked back, so that she'd know I was up. And the morning after they sent the card, he knocked again, just the same. Six of them. There'd been seven. And I thought, well." He pours the tea. "You can't be polite to somebody for all that time, and then just *stop*."`
+                `Nobody says anything for a bit. The lamps are ticking as they cool.`
+                `"They weren't alike," you say. "The knocks. Juno Pell says that there was one with a bad knee."`
+                `Osric puts down the teapot. "There's a heavy one," he says slowly. "That comes first. I've always thought of that one as, well." He doesn't say what he's always thought of it as.`
+                choice
+                    `"Did Nell have a knock? One that was hers?"`
+                        goto door
+                    `"Tomorrow, try knocking something different."`
+                        goto door
+            label door
+                `"We'd got one for the door," says Osric. "So that she'd know it was me, and not the rent." He does it on the table with a teaspoon. *Tap, tap-tap. Tap.* "It's only silly."`
+                `You look at each other.`
+                `"It's only silly," says Osric again, and he's gone as white as he was on the quay.`
+    on complete
+        conversation
+            `It's five minutes to six. You've neither of you been to bed. The town's coming out of its doors, in its nightshirts, yawning, to hear him knock twice.`
+            `*Knock.* It's the heavy one. You can tell, now that you've been told. *Knock.* That one's quicker.`
+            `The baker takes his hat off and puts it on again. Everybody goes in to their breakfast. Osric stands by his bollard. He lifts up the stick, and then he can't do it.`
+            `"You do it," he says.`
+            `"She doesn't know me."`
+            `So Osric does. He does it very quietly, as if somebody were asleep. *Tap, tap-tap. Tap.*`
+            `A gull walks along the edge of the quay. Somebody's frying something. It's a long way down.`
+            `And then it comes up through the stone, and your boots, and the bones of your legs. It's slow, and it's heavy, and it's got it exactly right.`
+            `*Knock, knock-knock. Knock.*`
+            `Osric Tallow sits down on the bollard.`
+            `"Well, she took her *time*," he says.`
+        log "There used to be people inside the mountain, called the Guild. Seven of them at a time went down to let off the steam. Osric's wife Nell was one of them. He was told thirty-one years ago that they'd all been killed."
+        log "This morning he gave the knock that he used to use for his own front door, and the mountain gave it back."
+        log "People" "Osric Tallow" "The lamplighter at Ashen Crown. Has knocked back every morning for thirty-one years. It seems rude not to. His wife Nell was a stoker, and had arms on her. She's No. 4 of 7."

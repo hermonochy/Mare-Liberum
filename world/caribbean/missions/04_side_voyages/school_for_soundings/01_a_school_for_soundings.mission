@@ -3,7 +3,7 @@ mission "A School for Soundings"
     description "The pilots' school on Bellweather Cay has been shut since two ships ran aground in a channel that the chart calls safe. Take the schoolmistress's letter to the harbour authority at San Telmo."
     source "Bellweather Cay"
     destination "San Telmo"
-    reward auto
+    reward 290
     deadline auto
     to show
         expression time >= 500 and jobs >= 1

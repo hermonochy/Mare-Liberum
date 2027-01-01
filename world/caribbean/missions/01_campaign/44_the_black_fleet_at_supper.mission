@@ -3,12 +3,9 @@ mission "The Black Fleet at Supper"
     description "You have joined the Black Fleet. Captain Lisle has given you your first errand: take the purser and his pay chest from Black Flag Anchorage to Rookery Cove."
     source "Black Flag Anchorage"
     destination "Rookery Cove"
-    reward auto
+    reward 220
     passengers 1
-    cargo_tons 2
-    risk 0.4
     deadline auto
-    passengers 3
     illustration "supper_table"
     to offer
         has "An Audience with Captain Vane: done"

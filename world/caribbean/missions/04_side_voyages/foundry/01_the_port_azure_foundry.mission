@@ -3,7 +3,7 @@ mission "The Port Azure Foundry"
     description "An inventor at Port Azure has made a lighter anchor. It has already nearly killed somebody. Take the broken piece to be tested in Havana."
     source "Port Azure"
     destination "Havana"
-    reward auto
+    reward 330
     deadline auto
     to show
         expression time >= 1200 and jobs >= 2

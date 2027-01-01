@@ -3,7 +3,7 @@ mission "A Fleet by Agreement"
     description "Two raiders are lying off Tortuga, laughing at the squadron. Mrs Gammon has agreed to come and look."
     source "Havana"
     destination "Tortuga"
-    reward auto
+    reward 760
     deadline auto
     objective kills 2
     enemy "The Iron Rule" "Brig" aggressive stubborn

@@ -3,7 +3,7 @@ mission "A Resort of Distinction"
     description "Take eleven tired merchants to Port Folly."
     source "St Anne's Exchange"
     destination "Port Folly"
-    reward auto
+    reward 480
     deadline auto
     passengers 11
     to show

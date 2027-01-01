@@ -3,7 +3,7 @@ mission "The Beekeeper's War"
     description "A beekeeper at Belle Rive says that her neighbour has stolen her bees. Take her complaint to the magistrate at Isla Verde."
     source "Belle Rive"
     destination "Isla Verde"
-    reward auto
+    reward 300
     deadline auto
     to show
         expression time >= 700 and jobs >= 1

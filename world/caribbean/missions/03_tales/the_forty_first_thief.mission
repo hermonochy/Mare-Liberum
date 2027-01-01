@@ -3,7 +3,7 @@ mission "The Forty-First Thief"
     description "A thief wants to be let into the archive at San Aurelio, to put something in."
     source "Blackwater Reach"
     destination "San Aurelio"
-    reward auto
+    reward 360
     deadline auto
     passengers 1
     to show

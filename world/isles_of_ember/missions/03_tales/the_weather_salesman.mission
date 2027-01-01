@@ -1,0 +1,32 @@
+mission "The Weather Salesman"
+    category "side"
+    description "A gentleman at Embercross sells weather, in bottles. He needs to get to Quietwater before his last customers catch up with him."
+    source "Embercross"
+    destination "Quietwater"
+    reward 260
+    deadline auto
+    passengers 1
+    to show
+        expression time >= 1000 and jobs >= 2
+    on offer
+        conversation
+            `He's got a tray of little bottles round his neck. They're all empty. They've all got labels on. A NICE DRYING WIND. SHOWERS, CLEARING LATER. There's some shouting, coming from the next street.`
+            `"Cornelius Bright," he says, walking quite fast. "You have the look of somebody who could do with a *Light Breeze from the South-West*. On the house! Is that your ship? Is it *going* anywhere?"`
+            choice
+                `"Do they work?"`
+                    `"They've never been known to *not*," says Mr Bright, "provided that you open them on the right day." He looks behind him. "I sold a wedding a *Fine, Becoming Warm*. I may have got the labels crossed. There was some hail."`
+                    accept
+                `"Get in. Quickly."`
+                    accept
+                `"I make my own arrangements about the weather."`
+                    defer
+    on accept
+        log "We've got a Mr Bright aboard, who sells weather in bottles. He left Embercross in a hurry. There'd been some hail."
+    on visit
+        conversation
+            `He shakes hands with everybody. He gives you one bottle, out of his waistcoat, and not off the tray. It's very old, and the cork's been waxed.`
+            `"I didn't make that one," says Mr Bright. He isn't selling anything now. "It was my father's. He said that it was the only real one. I've never had the nerve to open it."`
+            `There's a label. It's in pencil. *The morning that your mother and I*, it says, and then the damp has got at it.`
+    on complete
+        grant_item "A Bottle of Weather" "It's empty, and it's been corked for forty years. If you hold it up to the light, then it's always rather a nice day in it."
+        log "Mr Bright has given me a bottle of weather. He says that it's the only real one. It's a nice morning, in there. I haven't opened it."

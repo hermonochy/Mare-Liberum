@@ -1,0 +1,56 @@
+mission "Back to Front"
+    category "main"
+    description "Admiral Lady Vaunt would like your report. It's nineteen days late, and you don't know what's in it."
+    source "Pearlward"
+    destination "Vigil"
+    reward 200
+    deadline auto
+    illustration "fort"
+    lead "There are two marines waiting for you on the quay at Pearlward. They've brought sandwiches."
+    to offer
+        has "A Hundred and Fourteen Eggs: done"
+    on offer
+        conversation
+            `"She's at Vigil," says the lieutenant. "She says that if you can't walk then we're to carry you. She says that if you're dead, then she wants it in *writing*."`
+            `"What's the report about?" you ask him.`
+            `"She didn't say," says the lieutenant. "She said that you would."`
+            choice
+                `"I'll need an hour to write it."`
+                    `"It's nineteen days *late*," says Tib, in your ear, in an agonised whisper.`
+                    accept
+                `"Tell the Admiral that I'm on my way."`
+                    accept
+                `"Tell the Admiral that I've got a cold."`
+                    `The lieutenant shuts his eyes. "I'd rather not," he says.`
+                    defer
+    on accept
+        log "I'm late with a report for Admiral Lady Vaunt, at Vigil. I don't know what it's about."
+    on visit
+        conversation
+            `You can hear her from the quay. She's seventy, and she's got a nose like a ship's rudder, and a hat with a whole bird on it. She's shouting at a wall. It's been built a foot to the left.`
+            `"*There* you are!" says Admiral Lady Hesper Vaunt. She dismisses the wall. She has you into her office, and puts a glass in front of you, and sits. You find that you're standing to attention. "Well? Nineteen days! Which of them is it? Is it *Marl?*"`
+            goto how
+            label how
+                choice
+                    `Tell her the truth. "I'm not who you think I am."`
+                        set told_vaunt_truth true
+                        `She looks at you. She looks at the glass. You've picked it up in your left hand.`
+                        `"Hm," says Lady Vaunt. "So you're the *other* one. I did wonder. You haven't insulted me yet." She doesn't seem to be at all put out. "Can you count?"`
+                        `"Yes, ma'am."`
+                        `"Then I don't give a fig which of you it is," says Lady Vaunt.`
+                        goto met
+                    `Bluff. "Finch, Dunmow and Bree. So far."`
+                        `"*Bree!*" she says. "I knew it. He said good morning to my *dog*." She's going up and down. She stops. She's looking at your glass. You've picked it up in your left hand. She doesn't say anything about it. She only looks, for about as long as it takes to count to three.`
+                        `"Your other report was *ruder*," says Lady Vaunt.`
+                        goto met
+            label met
+                `"It's the fog," she tells you. "I'll say it again, since you seem to need it. They go out in it, and they come back in, and they've got their buttons on the wrong side. Finch was against the tax on the Monday. He was for it on the Tuesday. He's never agreed with me in his *life*, and he sent me a *cheese*. There's somebody else in there. It's the same man. But it's another one."`
+                `"How do you know that they haven't changed you, ma'am?" you ask.`
+                `"They had a go," says Lady Vaunt. She brightens up. "In June. I was on my own quarterdeck, and it came down thick, and there was this woman, coming up the other ladder, in my hat! *Dreadful* person. Opinionated. I broke her nose." She sighs, as you do over an old friend. "She'd a very decent right hook."`
+    on complete
+        conversation
+            `She's got nine little portraits in a drawer. She deals them out on the desk, like patience. Three of them are face down.`
+            `"It takes five to carry a vote," says Lady Vaunt. "They've got the three. I don't know what it is that they want to vote *for*. That's what I was paying you to find out. It'll be Cressida Marl next. I can't stand her. She's a cat, and she's as honest as a brick. She's been asked to go out for a sail, by moonlight, by somebody who's too polite to say who." She turns the card round, and pushes it over the desk to you. It's a thin, cross, clever face. There's a ring on her left hand. "Get after her," says the Admiral. "And *write it down*, this time."`
+        log "The Lights are going out into the fog, and somebody else is coming back. It's the same person, but it's another one. Lady Vaunt met hers, in June, and broke her nose."
+        log "They need five, to win a vote. They've got three. Lady Marl's going to be next. I'm to follow her."
+        log "People" "Admiral Lady Vaunt" "The Ninth Light. Seventy. Has got a whole bird on her hat. Was paying the other me to find out who's changing the Lights. She can't be changed herself, because they've met."

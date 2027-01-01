@@ -3,7 +3,7 @@ mission "The Cook's Measure"
     description "Take a jar of a famous cook's secret ingredient from Tortuga to the governor's kitchen at Havana."
     source "Tortuga"
     destination "Havana"
-    reward auto
+    reward 270
     deadline auto
     to show
         expression time >= 900 and jobs >= 1

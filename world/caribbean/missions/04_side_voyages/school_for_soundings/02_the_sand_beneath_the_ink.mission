@@ -3,7 +3,7 @@ mission "The Sand Beneath the Ink"
     description "Take Kit, a pupil of the closed pilots' school, to sound the shoals off Dead Man's Cay, where the red sand comes from."
     source "San Telmo"
     destination "Port Royal"
-    reward auto
+    reward 380
     deadline auto
     objective explore "Dead Man's Cay"
     to offer

@@ -3,7 +3,7 @@ mission "The Master's Missing Pages"
     description "Find Madame Thibault at Garnier's old yard in Port de Lune."
     source "Havana"
     destination "Port de Lune"
-    reward auto
+    reward 350
     deadline auto
     to offer
         has "Lines from an Old Model: done"

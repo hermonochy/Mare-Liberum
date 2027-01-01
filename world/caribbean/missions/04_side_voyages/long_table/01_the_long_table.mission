@@ -3,7 +3,7 @@ mission "The Long Table"
     description "Bread has doubled in price at Nueva Esperanza while the town granary stays locked. Take a petition to the granary's trustees at Puerto Cielo."
     source "Nueva Esperanza"
     destination "Puerto Cielo"
-    reward auto
+    reward 330
     deadline auto
     to show
         expression time >= 800 and jobs >= 2

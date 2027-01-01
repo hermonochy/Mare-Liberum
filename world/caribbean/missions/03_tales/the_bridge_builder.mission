@@ -3,10 +3,9 @@ mission "The Bridge Builder"
     description "An engineer has been asked to build a bridge at San Telmo. Take her there to see what is on the other side."
     source "Free Sailors' Haven"
     destination "San Telmo"
-    reward auto
+    reward 320
     passengers 1
     deadline auto
-    passengers 1
     to show
         expression time >= 1300 and jobs >= 2
     on offer

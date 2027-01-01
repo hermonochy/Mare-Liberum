@@ -3,7 +3,7 @@ mission "A Wage in Every Sack"
     description "Take a copy of the second book to the owners' agent at Port de Lune, and another to Nell Pike's press at Tortuga, before the owners can send someone for the original."
     source "Sugarhook"
     destination "Tortuga"
-    reward auto
+    reward 520
     waypoint "Port de Lune" "Let the owners' agent know that the second book exists"
     deadline_days 24
     objective route

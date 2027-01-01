@@ -3,10 +3,9 @@ mission "Five People Who Loved Him"
     description "Don Evaristo's will is with a lawyer at Nueva Esperanza. Take Doña Perpetua to read it."
     source "Santa Isabela"
     destination "Nueva Esperanza"
-    reward auto
+    reward 460
     passengers 2
     deadline auto
-    passengers 2
     to offer
         has "A Death in the Family: done"
     on offer

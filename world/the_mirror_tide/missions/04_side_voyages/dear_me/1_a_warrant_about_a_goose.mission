@@ -1,0 +1,39 @@
+mission "A Warrant About a Goose"
+    category "side"
+    description "You're wanted at Plenty for stealing a goose. You didn't. That is, you did, but it wasn't you. She was last heard of at Mercy's Price."
+    source "Plenty"
+    destination "Mercy's Price"
+    reward 180
+    deadline auto
+    to show
+        expression time >= 800 and jobs >= 1
+    on offer
+        conversation
+            `The constable at Plenty has been hiding behind a hen house. He jumps out. He's got a piece of paper, and he's extremely nervous.`
+            `"<player_name>," he reads, "*master of the* Likewise. *You are charged that on the night of the second you did wilfully and with a sack—*" He looks up. "You said that you'd come *quietly*, when you came back," says the constable. "I've told my mother."`
+            `It was the Mayor's goose. Her name's Duchess. She'd got a blue ribbon. She was going to be the guest of honour at the Harvest Supper.`
+            `"The *guest*?" you say.`
+            `"With apples," says the constable.`
+            choice
+                `"I'll find her. Will that do?"`
+                    `"There's been a *sighting*," says the constable eagerly. "Somebody's sold a goose, at Mercy's Price. It was for eleven hundred gold."`
+                    accept
+                `"I can explain."`
+                    `He waits. He's got his pencil out. You find that you can't.`
+                    accept
+                `"I'm not me."`
+                    `He writes it down. "They all say that," says the constable.`
+                    defer
+    on accept
+        log "There's a warrant out for me, at Plenty. I stole the Mayor's goose. She was going to be the guest of honour at the Harvest Supper, with apples. I've said that I'll find her."
+    on visit
+        conversation
+            `"I don't deal in *geese*," says Cutlass Meg. She moves, so as to be in front of some feathers. "I deal in antiques."`
+            choice
+                `"How old was the goose?"`
+                    `"About four," says Meg, before she can stop herself.`
+                `"Somebody paid eleven hundred gold for her."`
+                    `"I *know*," says Meg. "I'd only asked for six shillings."`
+            `It had been like this. She'd had the goose on the stall, and the goose had sneezed, and there'd been a pearl on the cloth. And then she did it again. By the end of the morning there were nine of them, and a riot. "She'd *eaten* them, hadn't she?" says Meg. "Somebody must have left a box open. But you try telling that to eleven grown men." She sighs. "It was a fellow from *Seldom*. They'd had a whip-round."`
+    on complete
+        log "Cutlass Meg sold the goose for eleven hundred gold. She'd been sneezing pearls. The people at Seldom had a whip-round."

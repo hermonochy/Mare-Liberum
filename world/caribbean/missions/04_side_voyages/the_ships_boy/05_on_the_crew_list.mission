@@ -3,7 +3,7 @@ mission "On the Crew List"
     description "Take Will home to his mother at Stormhaven."
     source "Puerto Cielo"
     destination "Stormhaven"
-    reward auto
+    reward 480
     deadline auto
     passengers 1
     to offer

@@ -1,0 +1,16 @@
+mission "The Grey Ships"
+    category "event"
+    event at_sea and speed > 11 and mission('The Brother') == 'done' and mission('Would You?') != 'done'
+    event_delay 120 280
+    event_cancel_if mission('Would You?') == 'done'
+    event_pause_while_docked true
+    event_repeatable true
+    event_max_triggers 4
+    event_cooldown 650
+    event_faction "Orme and Orme"
+    event_attitude "hostile"
+    event_action spawn_fleet "Orme and Orme's Ships" "A Junior Partner" 2 2 3 0.5 1200 "Brigantine" "Schooner" "Brig" hunting aggressive attitude=hostile faction="Orme and Orme"
+    event_announcement "Two grey ships, keeping exactly the same distance from each other. They both put up the same signal. *Nothing personal.*" 8
+    event_journal_entry "Mr Orme has sent some ships after us. They turned at the same moment. It was horrible to watch."
+    event_on_complete journal "The grey ships have gone. We found a hat floating, and then we found the other one."
+    event_on_repelled journal "They've gone off, in step."

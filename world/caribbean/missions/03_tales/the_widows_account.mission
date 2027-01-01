@@ -3,7 +3,7 @@ mission "The Widow's Account"
     description "Take a widow's account book from Port Royal to her husband's business partner at Nueva Esperanza."
     source "Port Royal"
     destination "Nueva Esperanza"
-    reward auto
+    reward 300
     deadline auto
     to show
         expression time >= 900 and jobs >= 2

@@ -1,0 +1,17 @@
+mission "You Always Say: Shipyards"
+    category "intro"
+    description "Learn where to repair and refit your ship, buy vessels and manage escorts."
+    reward 0
+    to start
+        expression (docked and mission('Destination: Serein') == 'done')
+    on accept
+        set tutorial_shipwright_done true
+        conversation
+            `It's raining at Serein. They've put out pots for it. There are two hundred people under umbrellas, with their eyes shut, and it's going *plink*, and *plonk*, and *plink-plink*, and something down by the harbour wall is doing the bass.`
+            `Tib has to whisper. "*Repairs,*" he breathes. "*Have it done while you can still float. The Shipyard will sell you another one. The Outfitter's got all the things that you've managed without up to now. If you ever have two ships, go to the Fleet page, and tell them who's in charge.*"`
+            `"*Diplomacy's a list of who's stopped speaking to you. There's the Court, and they're very grand. There's the Concord, and they're most people. The League have got a reason. Be polite to the Iri.*"`
+            `"Why?"`
+            `"*Because they'll know,*" reads Tib. He frowns at it. "It doesn't say what."`
+            `A lady in the front row turns round, and looks at you both until you stop.`
+    to complete
+        expression (flag('tutorial_shipwright_done'))

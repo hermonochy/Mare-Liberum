@@ -3,7 +3,7 @@ mission "One Harbour"
     description "Take Annie to San Telmo for the summer."
     source "Red Knife Anchorage"
     destination "San Telmo"
-    reward auto
+    reward 540
     deadline auto
     to offer
         has "A Truce at Red Knife: done"

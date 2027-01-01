@@ -4,7 +4,7 @@ mission "Black Dulcie's Hair"
     source "Mermaid's Rest"
     destination "Last Lantern"
     lead "Wenna Tregallen is watching the barometer at Mermaid's Rest. It is going down."
-    reward auto
+    reward 160
     passengers 1
     deadline auto
     illustration "storm"

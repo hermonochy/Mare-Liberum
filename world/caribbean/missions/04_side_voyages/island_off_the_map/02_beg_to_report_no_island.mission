@@ -3,7 +3,7 @@ mission "Beg to Report No Island"
     description "The law says that a chart can only be changed by a survey. Take the official surveyor to Gannet's Reach."
     source "Port Royal"
     destination "Gannet's Reach"
-    reward auto
+    reward 420
     passengers 1
     deadline auto
     to offer

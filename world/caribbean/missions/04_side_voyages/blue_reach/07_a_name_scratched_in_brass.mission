@@ -3,7 +3,7 @@ mission "A Name Scratched in Brass"
     description "Quint's rum comes ashore at Nueva Esperanza. Find out how he gets it."
     source "Crown's Fall"
     destination "Nueva Esperanza"
-    reward auto
+    reward 580
     deadline auto
     to offer
         has "The Last Pilot of the Old Crown: done"

@@ -1,0 +1,53 @@
+mission "All the Kettles"
+    category "main"
+    description "You can't turn seven gates on seven islands by yourself. Go to Embercross, where the Free Harbours are meeting, and ask them."
+    source "Tally"
+    destination "Embercross"
+    reward 120
+    deadline auto
+    illustration "hearing"
+    lead "Get everybody together at Tally. It's time to work out how you're going to do it."
+    to offer
+        has "A Chair on the Quay: done"
+    on offer
+        conversation
+            `Juno's got the chart out on the cabin table. She's put a mug on every gate. Her father's mug is on Underhearth.`
+            `"Seven islands," she says. "One night. It has to be in the right order. Nobody can sail it. You'd need to have somebody at every single one of them, all waiting, and they'd have to know when the one before had finished." She's got a moth on her collar. She's counting beacons. There's one at Mothlight, and there's one at Vesper Quay, and there's Cinderwatch. They go right round the chain, every one in sight of the next. "Oh," says Juno Pell. "We light a *lamp*."`
+            `"Who's going to be at the gates?" says Osric.`
+            `"The people who know how to do it," says Ione. "They've been practising for three hundred years."`
+            `"Then it'll have to go to the vote," says Mrs Hale, from the corner. She's been very quiet. "That's how it's done, in the Free Harbours. They're sitting at Embercross. You'll want to take a kettle."`
+            choice
+                `"Why do I need a kettle?"`
+                    `"You'll see," says Mrs Hale.`
+                    accept
+                `"We'll go in the morning."`
+                    defer
+    on accept
+        log "We're going to ask the Free Harbours to do it. We need somebody at every gate, and a lamp on every island, so that each one knows when to start. It'll go to the vote. I've been told to bring a kettle."
+    on visit
+        conversation
+            `They meet in Warehouse Nineteen. There are sixty people on benches, with a harbour to each of them, and there's an iron stove down the middle of the room as long as a ship. Everybody's brought a kettle. If you're for a thing, you put it on. They count them when they boil.`
+            `You tell them. You tell them about the coats, and the letters, and Cold Harbour, and you hold up the book with its edges burned. It's so quiet that you can hear the stove.`
+            `"You're telling us," says a man from Kindling, "that when he knocked six, and we'd all that *beer*..."`
+            `"Yes," says Juno Pell.`
+            `"And five? I got *married* on Five."`
+            `Nobody can look at anybody. Then somebody at the back says what they've all been thinking. "What about the bonds? That's my *roof*. That's my mother's *burying*. If he's never going to stop, then it's all gone, isn't it? It's just gone."`
+            `There's a good deal of muttering. Nobody has put on a kettle.`
+            `Osric gets up. He hasn't been asked to. He's got his cap in his hands.`
+            `"There's one of them left," says Osric. "I don't know if it's mine. I did think that I'd mind, if it turned out that it wasn't." He turns the cap round. "But somebody's been getting up every morning, in there, for thirty-one years, to hold that thing down so that we could have our breakfast. I'd just like to go and say that we're *up*." He thinks about it. "That's all," he says, and he sits down.`
+            choice
+                `Put your kettle on.`
+                    goto kettle
+                `Look at Mrs Hale.`
+                    goto kettle
+            label kettle
+                `There's a scrape. It's a chair. Mrs Hale has come up the middle of the room, with a kettle in one hand, and the chair in the other. She looks straight in front of her.`
+                `"Six hundred and forty," says Mrs Hale, to everyone. "That was my flat roof." She bangs the kettle down on the stove. It spits. "I'd sooner get up at *six*," she says.`
+    on complete
+        conversation
+            `The man from Kindling puts his on. He's crying. Then there's a woman from Simmer, and there's both of the ones from Ninepins, who have never been known to agree. There's Mrs Bunce. Somebody's brought a teapot by mistake, and they let him.`
+            `They all start to sing at once. There are sixty of them, on a red-hot stove. It's so loud that the chairman has to write it on a slate. He holds it up. It says CARRIED.`
+            `The mayor of Flotsam would like it to be noted that his kettle was first, and that it was the others that had moved.`
+        modify_entity port "Embercross" news "It's been carried, with sixty kettles and a teapot. Nobody's supposed to talk about it until the fourteenth. Everybody's talking about it."
+        log "The Free Harbours have voted for it. There were sixty kettles. Every island's going to turn its own gate, in its own way, and light its beacon when that's done."
+        log "Osric only said that he'd like to go and tell them that we're up. Then Mrs Hale walked the whole length of the room, and put her kettle on first."

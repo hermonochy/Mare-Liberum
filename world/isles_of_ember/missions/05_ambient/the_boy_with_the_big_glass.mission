@@ -1,0 +1,24 @@
+mission "The Boy with the Big Glass"
+    category "ambient"
+    ambient true
+    offer_at "port"
+    repeatable true
+    cooldown 300
+    max_triggers 1
+    priority 5
+    source "Mothlight"
+    offer_expression "docked and docked_port == 'Mothlight' and mission('Seven Coats') == 'done' and mission("You're Late") != 'done' and visits('Mothlight') >= 3 and flag('lamp_boy_met') == false"
+    speaker offer "A boy at the top of two hundred and six steps"
+    on offer
+        conversation
+            `The boy who's minding the light is called Wilf. He's ten. He's got Juno's list pinned on his front, all four pages of it.`
+            `"I've done everything but thirty-one," he says. He holds it out to you, so that you can see. *31. If you get lonely, there's somebody on the quay at Ashen Crown every morning with a carpet. You can wave. She won't see you. It does help.*`
+            choice
+                `"Have you waved?"`
+                    `"Every day," says Wilf. He rubs his nose. "She *did* see me. She's got a big glass as well, now. She waved a *rug*."`
+                    set_flag "lamp_boy_met" true
+                    close
+                `"You're doing very well."`
+                    `"I know," says Wilf. "I've *ticked* it."`
+                    set_flag "lamp_boy_met" true
+                    close

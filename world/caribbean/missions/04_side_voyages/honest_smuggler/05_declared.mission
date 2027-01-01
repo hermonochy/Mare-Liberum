@@ -3,10 +3,9 @@ mission "Declared"
     description "Take Miss Tarn and Mr Lovell home to Black Gull Haven."
     source "San Gabriel del Este"
     destination "Black Gull Haven"
-    reward auto
+    reward 560
     passengers 2
     deadline auto
-    passengers 2
     to offer
         has "In Plain Sight: done"
         expression since_mission("In Plain Sight") >= 200

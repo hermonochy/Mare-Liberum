@@ -3,7 +3,7 @@ mission "A Passage in Broken Seas"
     description "Bring the convoy through to Stormhaven. There's a raider out there who has been counting on nobody coming."
     source "Saint Brigid"
     destination "Stormhaven"
-    reward auto
+    reward 700
     deadline auto
     objective kills 1
     enemy "The Hungry Ghost" "Brig" aggressive guarding stubborn

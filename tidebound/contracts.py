@@ -1,4 +1,4 @@
-"""What work is worth, and how long it ought to take. Missions and the job board both use these sums."""
+"""What a job is worth, and how long jobs and missions ought to take."""
 import math
 from dataclasses import dataclass
 

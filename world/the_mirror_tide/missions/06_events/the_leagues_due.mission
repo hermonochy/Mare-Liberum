@@ -1,0 +1,14 @@
+mission "The League's Due"
+    category "event"
+    event at_sea and time >= 1800 and speed > 10 and mission('Bell Street') != 'done'
+    event_delay 40 130
+    event_pause_while_docked true
+    event_repeatable true
+    event_max_triggers 2
+    event_cooldown 900
+    event_faction "Tidebound League"
+    event_attitude "hostile"
+    event_action spawn_fleet "The Choristers" "Old Halliard" 1 2 2 0.45 900 "Sloop" "Schooner" "Brigantine" fighting bounty attitude=hostile faction="Tidebound League" bounty=30
+    event_announcement "Black sails, and somebody singing. It's a hymn. You find that you know the descant, and you can't think where from." 8
+    event_journal_entry "We were attacked by the Tidebound League. They sing when they're coming at you. I knew the tune. We used to have it on Sundays."
+    event_on_complete journal "The League have sheered off. I've still got that hymn in my head."

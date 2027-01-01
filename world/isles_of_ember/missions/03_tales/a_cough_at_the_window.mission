@@ -1,0 +1,42 @@
+mission "A Cough at the Window"
+    category "side"
+    description "Mr Quill has lost his voice, and his wave's gone stiff. Go to Lanternfall, and find somebody who can be the King until Friday."
+    source "Ashen Crown"
+    destination "Ashen Crown"
+    waypoint "Lanternfall" "Ask at the theatre if they've anybody who could do a King."
+    lead "There's a light in the King's window at Ashen Crown, and somebody up there is sneezing."
+    reward 360
+    deadline auto
+    to offer
+        has "Does He Eat?: done"
+    to show
+        expression mission("Six O'Clock") != 'done' and jobs >= 4
+    on offer
+        conversation
+            `A sheet comes down from a back window of the palace, on a string. There's a note pinned to it. *HELP. Have lost voice. That's all right as He doesn't speak. But have got it in the ELBOW. B.Q. (A.R.)*`
+            `You go up by the drainpipe. He's in bed, in the crown, with a mustard plaster on. He can lift his arm as high as his ear.`
+            `"*They'll think that he's being short with them,*" whispers Mr Quill. He's in despair.`
+            choice
+                `"I'll find you an understudy."`
+                    accept
+                `"Use the other arm."`
+                    `He looks at you as if you'd suggested that he should go on without his trousers.`
+                    defer
+    on accept
+        log "Mr Quill has got a cold in his elbow. I'm going to Lanternfall, to find somebody else to be the King."
+    on waypoint_1
+        conversation
+            `There are three of them who'd do it at the Theatre Royal, Lanternfall. The first one wants to know what the King's *motive* is. The second wants a song.`
+            `The third's been sweeping the stage. She's about fifty-five, and she's got a duster on her head. "I could do you his wave," she says. She leans the broom up against the wall. She puts up her hand. It's weary, and it's kind, and you feel that she knew you in particular.`
+            `"Where did you learn that?" you say.`
+            `"Oh, it isn't the King's," says Mrs Quill. "That's how he used to wave to *me*. From the coach. He told me that he'd got a fortnight's work." She picks up the broom again. "I go over and stand in the square, on my day off. He's never seen me. I didn't like to put him off."`
+    on visit
+        conversation
+            `It's one minute to twelve. She's in the dressing gown, with the crown well down over her eyes. Mr Quill's in bed, with his back to the room. He's too ashamed to look.`
+            `She goes up to the window. She waves. There's a pause, and then they roar. You can feel it in the floor.`
+            `Mr Quill has sat up. He's staring. You can see that he's been struck by something in the *wrist*.`
+            `"*Sal?*" he whispers.`
+            `"You'll catch your death," says Mrs Quill. She doesn't turn round. She's got two more minutes to do. "You never *would* wear a vest."`
+    on complete
+        log "We found somebody to do the wave. It turned out to be hers."
+        modify_entity port "Ashen Crown" news "The King's wave was so lovely this week that two people got engaged. He's still a little unwell. They can hear him laughing."

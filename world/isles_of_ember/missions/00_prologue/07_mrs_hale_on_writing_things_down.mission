@@ -1,0 +1,17 @@
+mission "Mrs Hale on Writing Things Down"
+    category "intro"
+    description "M opens the world chart, J your journal, T your treasure charts. R searches nearby wrecks and curiosities."
+    reward 0
+    to start
+        expression (docked and flag('tutorial_shipwright_done') and mission('Mrs Hale on Shipwrights') == 'done')
+    on accept
+        set tutorial_charts_done true
+        set tutorial_complete true
+        conversation
+            `"Write things down," says Mrs Hale. "That's the last one. You think you'll remember, and then you're sixty."`
+            `"J's your journal. It's who you've met, and where you've been, and what you said you'd do about it. M's the chart, and T's for treasure maps. If you buy one of those, then I don't want to know. And when there's a wreck, or a bottle, or something else that's floating and shouldn't be, go up to it slowly, and press R."`
+            `She gets a stub of pencil and a small grey book out of her hat, and writes something in it herself. It doesn't take her long. She sees you looking, and she puts it back.`
+            `"Shopping," says Mrs Hale.`
+        log "Mrs Hale says that there's no more she can teach me, and that she'll be stopping on anyway. The Beacon Office here at Vesper Quay is said to have work."
+    to complete
+        expression (flag('tutorial_charts_done'))

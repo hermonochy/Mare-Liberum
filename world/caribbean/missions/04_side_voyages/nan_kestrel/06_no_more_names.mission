@@ -3,10 +3,9 @@ mission "No More Names"
     description "The judge has given Nan Kestrel a sentence. Take her to Saint's Refuge, to begin it."
     source "Port Royal"
     destination "Saint's Refuge"
-    reward auto
+    reward 620
     passengers 1
     deadline auto
-    passengers 1
     support_ship "Sparrowhawk" "Corvette"
     to offer
         has "The Last Name: done"

@@ -3,7 +3,7 @@ mission "A Book Under Seal"
     description "The magistrate has asked for a second opinion on one dangerous book. Take it, sealed, to the censor at Havana."
     source "Saint Brigid"
     destination "Havana"
-    reward auto
+    reward 330
     deadline auto
     to offer
         has "The Borrowed Library: done"

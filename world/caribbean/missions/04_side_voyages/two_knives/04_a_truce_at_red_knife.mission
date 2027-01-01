@@ -3,7 +3,7 @@ mission "A Truce at Red Knife"
     description "Take Annie to Red Knife Anchorage. A third captain has heard that the Marrables are fighting, and has come for whatever's left."
     source "San Telmo"
     destination "Red Knife Anchorage"
-    reward auto
+    reward 680
     deadline auto
     objective kills 1
     enemy "Fair Shares" "Brig" aggressive yielding

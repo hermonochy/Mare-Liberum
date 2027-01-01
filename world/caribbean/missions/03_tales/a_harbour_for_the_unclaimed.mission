@@ -3,8 +3,7 @@ mission "A Harbour for the Unclaimed"
     description "Five dogs were left behind on the quay at Stormhaven by ships that never came back. Take them to Saint's Refuge."
     source "Stormhaven"
     destination "Saint's Refuge"
-    reward auto
-    cargo_tons 1
+    reward 270
     deadline auto
     passengers 5
     to show

@@ -3,7 +3,7 @@ mission "The Weight of a Word"
     description "A man at San Telmo has invented a word. Take it to Nell Pike in Tortuga to be put in a dictionary."
     source "San Telmo"
     destination "Tortuga"
-    reward auto
+    reward 300
     deadline auto
     to show
         expression time >= 1100 and jobs >= 2

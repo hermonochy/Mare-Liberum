@@ -1,0 +1,54 @@
+mission "Does Not Drift"
+    category "side"
+    description "The Mayor of Flotsam has asked for three ship's anchors. Take them to him, wherever he is, and hear what he's got to say."
+    source "Kindling"
+    destination "Flotsam"
+    lead "There's an order waiting at Kindling, for three anchors. It's been signed by the Mayor of Flotsam."
+    reward 300
+    deadline auto
+    to offer
+        has "Washing Day: done"
+    to show
+        expression since_mission('Washing Day') >= 900
+    on offer
+        conversation
+            `They're three of the biggest anchors that you've ever seen. The smith at Kindling has chalked FLOTSAM on them, and then he's looked at it, and put a question mark.`
+            `There's a letter. *To hold down the bandstand*, it says. *S. Gudgeon, Mayor.*`
+            choice
+                `"Get them aboard. Gently."`
+                    accept
+                `"I'll need a bigger ship. Or a smaller bandstand."`
+                    defer
+    on accept
+        move_entity island "The Raft" 7360 26560
+        move_entity port "Flotsam" 7206.5 25749.8
+        log "Taking three enormous anchors to Flotsam. They're to hold down the bandstand. It hasn't got a bandstand. It was last seen to the south of Kindling."
+    on visit
+        conversation
+            `They've called a meeting, in the church. He's got the chain on. He's holding the lectern with both hands.`
+            `"Friends," says Mayor Gudgeon. The floor goes up. "Flotsam." The floor goes down. He shuts his eyes. "Flotsam *drifts*," he says.`
+            `Somebody faints. It's the curate.`
+            `"It always has done," says the Mayor. He's very white. "I've known for eleven years. I was so afraid that you'd all want to *leave*." He waits. Nobody does anything. An old man at the back says that he'd thought that it was him, and that he'd given up drink for it. "Well, now. I've bought three anchors. We can put them down tonight, and we'll be somewhere. We'll be on the *chart*. Or we can go on as we are. I've been Mayor for a long time, and I find I can't decide. There's somebody here who knows more about it than I do."`
+            `They all look round. Tilly's in the back pew, with her exercise book. She's looking at you.`
+            choice
+                `"Put them down, Tilly. You've earned a rest."`
+                    set flotsam_anchored true
+                    `She thinks it over. You can see her do the sum. "We could have a *school*," says Tilly slowly. "I've never been the same distance from anything for two weeks running. I'd like to know what the stars do, when you keep still." She shuts the book. "Just here's nice," she says. "There's a good bottom."`
+                    `It makes three great splashes. The floor goes up, and it goes down, and then, for the first time in three hundred years, it stops. Everybody falls over.`
+                `"You've never hit anything yet."`
+                    set flotsam_adrift true
+                    `Tilly lets out her breath. "There's a *current*, out by Little Apology," she says. It all comes tumbling out. "We've never been up it. I don't think that anybody has. I want to see where it goes." She looks at the Mayor.`
+                    `"You'd better have the chain, then," says Mayor Gudgeon. He takes it off. It comes down to her knees. "I shall be *ill*," he says to the village, with great dignity. "I shall be ill quite openly. I've been looking forward to it for years."`
+                    `They've put one of the anchors in the middle of the green. It looks very well. They're going to grow sweet peas up it.`
+    on complete
+        conversation
+            branch moored
+                has "flotsam_anchored"
+            `"Flotsam drifts," says Mr Gudgeon to himself, at the end of the jetty. He's hanging over it. He looks happier than you've ever seen him. "Flotsam *drifts*. Oh, dear. Oh, that's *better*."`
+            modify_entity port "Flotsam" news "Flotsam drifts. It's up on a board. The Mayor's nine and three-quarters, and is asked to be in bed by eight."
+            log "Flotsam's going on as it is. Tilly is the Mayor now. There's a current that she wants to look at."
+            close
+            label moored
+                `"*Solid*," says Mayor Gudgeon. He jumps up and down on it. Nothing happens. He does it again. His eyes are wet. "I had a *pudding* last night," he tells you. "I had the whole pudding."`
+                modify_entity port "Flotsam" news "They've started a school. It has got a doorstep, and the doorstep's in the same place every morning. People go and look at it."
+                log "Flotsam's put its anchors down, south of Kindling. They're going to have a school. The Mayor can eat pudding."

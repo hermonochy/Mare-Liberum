@@ -1,0 +1,36 @@
+mission "Whoever Finds It"
+    category "side"
+    description "Take a jar of the oldest jam in the pantry to the King, at Ashen Crown. And see Mrs Marrow, while you're about it."
+    source "Glasshaven"
+    destination "Ashen Crown"
+    lead "Mrs Marrow is waiting at Glasshaven. She has got her hat off."
+    reward 340
+    deadline auto
+    to offer
+        has "The Jam Pantry: done"
+        has "Six O'Clock: done"
+    on offer
+        conversation
+            `The gates are shut at MARROW'S SUPERIOR PRESERVES. Mrs Marrow's sitting on a crate. She hasn't got the hat on.`
+            `"I went to look for it myself," she says. "I went to a beach. I've never been to one. There was a table with a cloth on it." She looks at her hands. "I put in a shilling. I sat there and ate the whole jar with my finger, and I thought, I used to *like* making this." She's got something in a basket. They're strawberries. There isn't any turnip anywhere. "I want to ask whoever it is how they get it to set," says Mrs Marrow. "You know who it is. Don't you? I don't want to ruin them. I want to know what they do about the *pips*."`
+            choice
+                `"Bring the basket. I'll introduce you."`
+                    accept
+                `"I'll have to ask them first."`
+                    defer
+    on accept
+        log "Mrs Marrow went to a beach, and ate a whole jar of it with her finger. She'd like to be introduced. She's bringing strawberries."
+    on visit
+        conversation
+            `You go in by the kitchen. The Dowager Regent Ottoline is standing at the stove, on a box, in an apron. She's got a wooden spoon as long as she is.`
+            `The King's sitting at the kitchen table. You've brought him something. It's from the very end of the bottom shelf. The label's gone brown. *Alaric*, it says.`
+            `He gets the lid off. He hasn't got his full strength back yet, and it takes him some time. He puts some on a bit of bread. He eats it. Nobody says anything, and the clock ticks.`
+            `"It's gone a little bit *hard*, Mama," says the King.`
+            `"You were late for your tea," says the Regent. She's got her back to him. She's stirring, very fast.`
+            `"How do you stop it from catching?" says Mrs Marrow, in the silence, in a small voice.`
+            `The Regent turns round. She looks at the strawberries. She looks at Mrs Marrow, and she moves over a bit, on the box.`
+            `"You *listen* to it," says the Regent.`
+    on complete
+        log "The King's had his jam. It had gone a bit hard. Mrs Marrow's going to stay for a week, to learn about pips."
+        log "There are still tables on the beaches. There are twice as many, now. Some of them are strawberry."
+        modify_entity port "Glasshaven" news "Marrow's Superior Preserves has opened again. It costs twice as much, and it's got strawberries in it. There's been a good deal of complaint."

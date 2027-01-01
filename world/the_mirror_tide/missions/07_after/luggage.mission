@@ -1,0 +1,39 @@
+mission "Luggage"
+    category "side"
+    description "Tib's twenty. He's asked if he can have a word."
+    source "Farrow"
+    destination "Greywater"
+    lead "Tib's on the steps at Farrow, with his cap in his hands. He's been practising something."
+    reward 0
+    deadline none
+    to offer
+        has "Likewise: done"
+    to show
+        expression since_mission('Likewise') >= 300
+    on offer
+        conversation
+            `"It's my *birthday*," says Tib. "Mam says that I've got to ask you. She says that you'll say no, and I've got to ask you anyway." He's got a new notebook. It's got one page done. "I've been a mate for seven years. I know it all. I did it for two of you. And there's a sloop, at Greywater, and she wants a bit doing to her, and I've got sixty gold. I thought that I could, that is, if you didn't *need*..." He runs out of breath. "I'd still come when you called me," says Tib.`
+            choice
+                `"Get your coat. I want to see her."`
+                    accept
+                `"Not just yet, Tib."`
+                    `"No, Captain," says Tib. He's relieved and he's heartbroken, and it all goes across his face, like weather.`
+                    defer
+    on accept
+        log "Tib's twenty. He wants a ship of his own. He thought that I'd say no."
+    on visit
+        conversation
+            `She's leaning up against the wall at Greywater, with no paint on. They don't ask whose she was. She's about the size of the *Likewise*. Somebody's had a go at the rot. It's been done very neatly, and there's a pile of sandwiches where they'd been sitting.`
+            `"I've been coming over on Sundays," says Tib.`
+            `You go all round her. You kick her. You always kick them. She's sound.`
+            `"Sixty gold won't do it," you say. You see him nod. He's been expecting it. He's already putting on his face for *never mind*. "So you'd better have six years' wages," you tell him. "I don't think that either of us ever paid you any."`
+            `He opens his mouth, and shuts it. He works it out, on his fingers, and he goes over it again. "You *didn't*," says Tib, in wonder.`
+    on complete
+        give_ship "Luggage" "Sloop"
+        conversation
+            `He won't tell you what he's going to call her. He makes you turn your back. You can hear the brush. It takes him most of the afternoon.`
+            `"You can look now," says Captain Marrable.`
+            `*LUGGAGE*, it says, right across the stern, in yellow. It's very slightly too big. He's had to go round the corner with the E.`
+            `"It's so you'll know that I'm with you," says Tib.`
+        log "Tib's got his own ship. He's called her the Luggage. He's going to sail with us."
+        log "People" "Tib Marrable" "Captain of the Luggage. He's got a new notebook. On the first page he's put: *A harbour's a shop, with boats.*"

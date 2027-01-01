@@ -3,10 +3,9 @@ mission "The Date Beneath the Depth"
     description "Take Adrian Cartwright to Port Royal, where Mr Fisk has four hundred and five more corrections and only one pair of hands."
     source "San Telmo"
     destination "Port Royal"
-    reward auto
+    reward 560
     passengers 1
     deadline auto
-    passengers 1
     to offer
         has "The Wreck Report: done"
     on offer

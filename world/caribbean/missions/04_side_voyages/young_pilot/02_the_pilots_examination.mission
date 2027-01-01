@@ -5,7 +5,7 @@ mission "The Pilot's Examination"
     source "Mermaid's Rest"
     destination "Mariner's Rest"
     waypoint "Port de Lune" "Collect the old Admiralty soundings kept by the chart seller."
-    reward auto
+    reward 560
     deadline auto
     offer_at "port"
     offer_expression "mission('A Pilot Adrift') == 'done'"

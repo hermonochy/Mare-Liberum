@@ -3,7 +3,7 @@ mission "Madame Zéphirine"
     description "A very elegant woman wants a passage from La Compagnie to Port de Lune. She has just sold somebody the harbour."
     source "La Compagnie"
     destination "Port de Lune"
-    reward auto
+    reward 520
     deadline auto
     passengers 1
     to show

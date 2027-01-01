@@ -3,7 +3,7 @@ mission "Return to Sender"
     description "The governor has suggested that the elephant would suit Madame Delacroix, of Port de Lune, who gives parties."
     source "Santa Isabela"
     destination "Port de Lune"
-    reward auto
+    reward 440
     deadline auto
     passengers 1
     to offer

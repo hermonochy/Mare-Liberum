@@ -1,0 +1,30 @@
+mission "A Live Coal"
+    category "side"
+    description "Nobody at Cold Harbour has been warm for ninety years. Take them a fire from Simmer, and don't let it go out."
+    source "Simmer"
+    destination "Cold Harbour"
+    reward 420
+    deadline_days 24
+    to show
+        expression time >= 2200 and jobs >= 3
+    on offer
+        conversation
+            `The harbourmaster's in his pool. There's an old man on the edge, with his trousers rolled up. He's from Cold Harbour. He came for a week, eleven years ago, and he's ashamed of himself.`
+            `"They have to burn *furniture*," he says. "It never draws. It's the ground. It sucks it out of you. I've been thinking, if they'd got a fire that came from *here*." He's got an iron pot, with a lid. There's a coal in it, out of the vent at the bottom of the pool. It's been burning since before there were people. "You'd have to feed it. It wants something every watch. It likes a bit of oak."`
+            choice
+                `"Give it here. Bosun, we've got a guest."`
+                    accept
+                `"I don't keep coals on a wooden ship."`
+                    defer
+    on accept
+        log "Taking a live coal from Simmer to Cold Harbour, in a pot. It has to be fed every watch. It likes oak."
+    on depart
+        conversation
+            `They fight over who's to sit up with it. By the second night it has got a name. By the third one, the cook's singing to it.`
+    on visit
+        conversation
+            `You put it in the grate in the church, because that's the biggest. They all stand round it in their two coats. Nobody says anything. It's just a small red thing in a lot of black.`
+            `It spits. It catches hold of a hymn book. Then it goes up the chimney with a roar, as if it had been waiting for somewhere to be *needed*.`
+            `"Oh," says the sexton. He undoes a button. He looks down at it, as if he'd forgotten that it did that.`
+    on complete
+        log "Cold Harbour's got a fire. They've lit every grate in the village from it. The sexton has taken off a coat. He's got another one under it, but it's a start."

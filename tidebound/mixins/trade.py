@@ -30,46 +30,49 @@ class TradeMixin:
         self._market_last_action = ""
 
         for port_index, port in enumerate(self.ports):
-            # Seed each harbour independently so starting markets are stable
-            # between new voyages and do not consume the campaign RNG stream.
-            seed = sum((i + 1) * ord(character) for i, character in enumerate(port.name)) + port_index * 7919
-            market_rng = random.Random(seed)
-            produces = set(FACTION_PRODUCES.get(port.faction, set()))
-            wants = set(FACTION_WANTS.get(port.faction, set()))
-            name_lower = port.name.lower()
-            region_lower = port.region.lower()
-            for rule in TRADE_GOODS_RULES["port_name_region_production"]:
-                name_match = any(token in name_lower for token in rule.get("tokens", ()))
-                region_match = any(token in region_lower for token in rule.get("regions", ()))
-                if name_match or region_match:
-                    produces.update(rule["goods"])
-
-            records = {}
-            for good in TRADE_GOODS:
-                good_id = good["id"]
-                target = market_rng.randint(52, 82)
-                demand = market_rng.randint(34, 66)
-                if good_id in wants:
-                    demand += market_rng.randint(17, 28)
-                if good_id in produces:
-                    demand -= market_rng.randint(8, 16)
-                if good_id == "contraband" and port.faction != FACTION_SETTINGS["PIRATE_FACTION"]:
-                    demand += market_rng.randint(4, 14)
-                demand = max(12, min(96, demand))
-                production = 0.12 + (market_rng.uniform(1.25, 2.45) if good_id in produces else 0.0)
-                consumption = 0.18 + demand / 100.0 * market_rng.uniform(0.62, 1.05)
-                stock = target * market_rng.uniform(0.58, 1.12)
-                if good_id in produces:
-                    stock += market_rng.uniform(10, 28)
-                records[good_id] = {
-                    "stock": round(max(0.0, min(150.0, stock)), 1),
-                    "demand": int(demand),
-                    "target": int(target),
-                    "production": round(production, 2),
-                    "consumption": round(consumption, 2),
-                }
-            self.market_state[port.name] = records
+            self.open_market(port, port_index)
         self.refresh_faction_shortages()
+
+    def open_market(self, port, port_index):
+        # Seed each harbour independently so starting markets are stable
+        # between new voyages and do not consume the campaign RNG stream.
+        seed = sum((i + 1) * ord(character) for i, character in enumerate(port.name)) + port_index * 7919
+        market_rng = random.Random(seed)
+        produces = set(FACTION_PRODUCES.get(port.faction, set()))
+        wants = set(FACTION_WANTS.get(port.faction, set()))
+        name_lower = port.name.lower()
+        region_lower = port.region.lower()
+        for rule in TRADE_GOODS_RULES["port_name_region_production"]:
+            name_match = any(token in name_lower for token in rule.get("tokens", ()))
+            region_match = any(token in region_lower for token in rule.get("regions", ()))
+            if name_match or region_match:
+                produces.update(rule["goods"])
+
+        records = {}
+        for good in TRADE_GOODS:
+            good_id = good["id"]
+            target = market_rng.randint(52, 82)
+            demand = market_rng.randint(34, 66)
+            if good_id in wants:
+                demand += market_rng.randint(17, 28)
+            if good_id in produces:
+                demand -= market_rng.randint(8, 16)
+            if good_id == "contraband" and port.faction != FACTION_SETTINGS["PIRATE_FACTION"]:
+                demand += market_rng.randint(4, 14)
+            demand = max(12, min(96, demand))
+            production = 0.12 + (market_rng.uniform(1.25, 2.45) if good_id in produces else 0.0)
+            consumption = 0.18 + demand / 100.0 * market_rng.uniform(0.62, 1.05)
+            stock = target * market_rng.uniform(0.58, 1.12)
+            if good_id in produces:
+                stock += market_rng.uniform(10, 28)
+            records[good_id] = {
+                "stock": round(max(0.0, min(150.0, stock)), 1),
+                "demand": int(demand),
+                "target": int(target),
+                "production": round(production, 2),
+                "consumption": round(consumption, 2),
+            }
+        self.market_state[port.name] = records
 
     def cargo_capacity_for_ship(self, ship_name=None, upgrades=None):
         ship_name = ship_name or getattr(self, "current_ship", DEFAULT_SHIP_CLASS)

@@ -8,7 +8,7 @@ mission "A Pilot Adrift"
     offer_expression "at_sea and visited('San Telmo') and speed > 2"
     cooldown 240
     priority -1
-    reward auto
+    reward 390
     deadline auto
     speaker offer "Nico Salvat"
     speaker visit "Harbourmaster Rook"

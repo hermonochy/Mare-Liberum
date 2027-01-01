@@ -1,0 +1,23 @@
+mission "The Flower Woman"
+    category "ambient"
+    ambient true
+    offer_at "port"
+    repeatable true
+    cooldown 300
+    max_triggers 1
+    priority 5
+    source "Pearlward"
+    offer_expression "docked and docked_port == 'Pearlward' and mission('Back to Front') == 'done' and mission('One for One') != 'done' and visits('Pearlward') >= 3 and flag('flower_woman_met') == false"
+    speaker offer "The flower woman in the square"
+    on offer
+        conversation
+            `"That Lord Finch," says the flower woman. She's got a gold tooth, and a new shawl. "He's had me out of stock every day since the fog. He used to send a *constable*." She's doing up a bunch of violets. "He says good morning to me by *name*. And I ought to be glad, and I *am* glad." She pulls the string tight. "Only, where's the other one? He was an old misery. But he was *our* old misery. Somebody ought to be asking."`
+            choice
+                `"Somebody is."`
+                    `She looks you over. She sticks a violet in your buttonhole. It's on the wrong side. She frowns at it, and looks at the coat, and she doesn't say anything.`
+                    set_flag "flower_woman_met" true
+                    close
+                `"Do you miss him?"`
+                    `"I miss *hiding* from him," says the flower woman. "It kept me young."`
+                    set_flag "flower_woman_met" true
+                    close

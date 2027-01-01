@@ -3,7 +3,7 @@ mission "Three White Crosses"
     description "Two ships flying Captain Vane's black crosses are stopping every sloop off the Cutlass Shoals and asking for the Gull by name. Stop them, then return to Nell Pike in Tortuga."
     source "Tortuga"
     destination "Tortuga"
-    reward auto
+    reward 420
     deadline auto
     illustration "black_fleet"
     objective kills 2

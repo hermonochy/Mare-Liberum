@@ -3,7 +3,7 @@ mission "A Matter of Inches"
     description "A very short recruit wants to join the Watch at King's Sounding. The rule is five feet and two inches."
     source "Port Royal"
     destination "King's Sounding"
-    reward auto
+    reward 280
     deadline auto
     passengers 1
     to show

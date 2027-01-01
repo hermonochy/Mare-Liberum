@@ -3,7 +3,7 @@ mission "A Refuge for Every Sailor"
     description "Take Sister Paz and her pilgrims home, with a stone from the chapel."
     source "Mermaid's Rest"
     destination "Saint Brigid"
-    reward auto
+    reward 520
     deadline auto
     to offer
         has "The Quiet Landing: done"

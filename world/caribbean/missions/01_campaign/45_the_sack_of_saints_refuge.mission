@@ -3,9 +3,8 @@ mission "The Sack of Saint's Refuge"
     description "Captain Lisle is going to burn Saint's Refuge on Thursday. Get there first. Thrale has had an idea."
     source "Rookery Cove"
     destination "Saint's Refuge"
-    reward auto
+    reward 300
     passengers 1
-    risk 0.5
     deadline auto
     illustration "vane"
     to offer

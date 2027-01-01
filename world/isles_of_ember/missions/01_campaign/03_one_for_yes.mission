@@ -1,0 +1,87 @@
+mission "One for Yes"
+    category "main"
+    description "Nell Tallow's sister Hatty lives at Kindling. Ask her if they ever had a way of talking by knocking, and bring the answer back to Osric at Ashen Crown."
+    source "Ashen Crown"
+    destination "Ashen Crown"
+    waypoint "Kindling" "Ask Hatty Dace how she and Nell used to talk through the wall."
+    reward 200
+    deadline auto
+    illustration "harbour_dawn"
+    lead "Osric Tallow is on the quay at Ashen Crown. He wants to ask the mountain something, and doesn't know how."
+    to offer
+        has "It Seems Rude Not To: done"
+    on offer
+        conversation
+            `Osric hasn't sat down since. He's polished every lamp in the store twice.`
+            `"I can't *say* anything to her," he says. "That's what it is. I've only got the one knock, and all it means is, I've forgotten my key." He's got a lamp in each hand. He puts them down, and picks up two others. "She's got a sister, Hatty. At Kindling. They had the one bedroom between two rooms, when they were girls. They used to rap on the wall all night. It drove their mother mad."`
+            `"Would she remember it?"`
+            `"Hatty remembers what I had on at the *wedding*," says Osric. "She brings it up."`
+            choice
+                `"I'll go and ask her."`
+                    accept
+                `"Give me a day or so."`
+                    defer
+    on accept
+        log "Nell Tallow has a sister at Kindling, called Hatty. They used to talk by knocking on the bedroom wall. I'm going to ask her what it meant."
+        conversation
+            `"And what did the old lad have to say for himself?" says Mrs Hale, when you come back aboard. She's darning something. She doesn't look up from it.`
+            choice
+                `Tell her everything.`
+                    set told_mrs_hale true
+                    `You tell her about the card, and the knock, and what knocked back. She goes on darning all the way through. When you've finished, there's no hole there any more, and there hasn't been for some time.`
+                    `"Well, I never did," says Mrs Hale. She doesn't sound surprised. She sounds as though she'd got a stone in her shoe.`
+                `"He wants me to run an errand to Kindling."`
+                    `"That'll be Hatty Dace," says Mrs Hale. "Now, what would he want with her?" She's put down the darning. She has got the small grey book out of her hat.`
+                    `"Shopping," says Mrs Hale, when she sees you looking.`
+    on waypoint_1
+        conversation
+            `Hatty Dace caulks boats. She's under one. You talk to her boots.`
+            `"Is he eating?" says the nearer boot.`
+            `You say that you think so. You say what you've come for. There's a good deal of hammering, and then it stops.`
+            `She slides out on her back. She's a square woman of sixty with tar up to the elbows. She has a look at you, and then she has a look at the mountain. He's sitting there over the sheds, with his bit of smoke.`
+            `"One was yes," says Hatty. "Two was no. Three was, *blow the candle out, she's coming.*" She gets up. It takes her some time. "Why does he want to know?"`
+            choice
+                `"Because she knocked back."`
+                    `Hatty doesn't say that you're mad. She wipes her hands on a rag, one finger at a time.`
+                    `"Six o'clock," she says. "I do it on the bed end. I've done it every morning for thirty-one years. I've never *told* anybody. They'd have had me put away." She blows her nose on the rag. It leaves a mark. "You tell that long streak of water to ask her where she's put my good *scissors*."`
+                `"He'd rather tell you himself."`
+                    `"Then he's asked her something," says Hatty Dace, "and she's answered." She gets there as quickly as that. She wipes her hands on a rag, one finger at a time. "I do it on the bed end," she says. "Six o'clock. I've never told a soul. I thought it was only me."`
+                    `She blows her nose. It leaves a mark. "You tell that long streak of water to ask her where she's put my good *scissors*," says Hatty.`
+        log "One for yes. Two for no. Three for *blow the candle out, she's coming.* Hatty Dace has been knocking every morning as well, on the end of her bed, and had never told anybody. She'd like her scissors back."
+    on visit
+        conversation
+            `Six o'clock. *Knock. Knock.* The town goes in to breakfast. You and Osric stay by the bollard, and try to look as if you're fishing.`
+            `"Say it slowly," you tell him. "Ask it out loud while you're knocking. I don't suppose it matters, but it might help."`
+            `"Nell?" says Osric. He's taken off his cap. He taps once, and waits.`
+            `*Knock.*`
+            `"She says yes," says Osric. He says it several times. He tells the gull.`
+            choice
+                `"Ask her if she's all right."`
+                    goto right
+                `"Ask her if she's by herself."`
+                    goto alone
+            label right
+                `"Are you all right, love?"`
+                `It's a long time coming. You can hear the flags flapping along the front. *Knock*, says the mountain.`
+                `Osric breathes out. And then, after a bit, *knock*, very slowly, for the second time.`
+                `"She's changed her mind," says Osric. He tries to laugh. "She always did that. I'd have my coat *on*."`
+                goto seven
+            label alone
+                `"Is there somebody with you?"`
+                `*Knock*, straight away. It's as if she'd been waiting for somebody to ask.`
+                `"There'd be two of them," says Osric. "One knock each. There's the heavy one, and there's the quick one." His face is doing something complicated. "There were seven, last time I looked."`
+                goto seven
+            label seven
+                `There's a shutter going up, somewhere behind you. You haven't got long. Osric's trying to think of thirty-one years' worth of things, and none of them has got a yes or no in it.`
+                `But she's started again by herself. It isn't one, and it isn't two. It's slow, and steady, and there's a gap at the end, and then she does it over.`
+                `*Seven*, you count. Then there's the gap. *Seven.*`
+                `"Seven what?" says Osric. "Nell? Seven *what*, love?"`
+                `*Seven. Seven. Seven.*`
+    on complete
+        conversation
+            `It stops when the sun gets on to the quay. You both look round. There's a man in a grey hat standing outside the bond shop. He's got a grey book, and he's writing in it.`
+            `"Good morning," he calls. "Lovely and quiet, isn't it?"`
+            `He lifts up his hat to you as he goes.`
+        log "It's her. She says that there's somebody with her. She doesn't seem to be sure whether she's all right. Then she knocked seven, over and over, and we don't know what it means."
+        log "A man in a grey hat was watching us. He said that it was lovely and quiet."
+        log "People" "Hatty Dace" "Nell's sister. Caulks boats at Kindling. Knocks on the end of her bed at six every morning. Wants her good scissors back."

@@ -3,7 +3,7 @@ mission "The Mutiny of the Good Intent"
     description "A crew has mutinied, politely, and wants to apologise to somebody. Their old captain is hunting them. Stop him, and then see them right at Free Sailors' Haven."
     source "Black Flag Anchorage"
     destination "Free Sailors' Haven"
-    reward auto
+    reward 620
     deadline auto
     objective kills 1
     enemy "Discipline" "Brig" aggressive hunting stubborn

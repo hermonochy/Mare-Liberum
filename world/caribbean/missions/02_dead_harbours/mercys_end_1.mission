@@ -3,7 +3,7 @@ mission "The Broken Inscription"
     description "Take Ruth Ames from Mercy's End to Gallows Key, where she hopes to find the man who robbed her mother."
     source "Mercy's End"
     destination "Gallows Key"
-    reward auto
+    reward 60
     passengers 1
     deadline auto
     illustration "dead_harbour"

@@ -20,7 +20,7 @@ Mission files are read from every folder under `world/<id>/missions`, in path or
 
 Missions can be put into the middle of a story that people are already playing. When a saved voyage is loaded, whatever comes before a mission that is finished or under way counts as finished too, so nobody is sent back. Anything that a skipped mission would have changed in the world stays as it was, so a later mission that relies on such a change should make it again.
 
-[story_bible.md](story_bible.md) says who knows what and when. Read it before changing the Caribbean's story.
+The Isles of Ember and the Mirror Tide are laid out in the same way, without the dead harbours. [One story bible](story_bible_isles_of_ember.md) says who knows what and when in the first, and [another](story_bible_mirror_tide.md) in the second. Read it before changing the story.
 
 The parser is strict. An unknown instruction or a jump to a missing label stops the world from loading, with the file and the reason. Two tools catch the rest:
 
@@ -39,7 +39,7 @@ mission "The Slow Ships"
     description "See two merchantmen from Port Royal to Havana, and call at the cay on the way."
     source "Port Royal"
     destination "Havana"
-    reward auto
+    reward 260
     deadline auto
     ship "Patience" "Merchantman" friendly fleeing leisurely to "Havana"
     ship "Prudence" "Brig" friendly fleeing to "Havana"
@@ -104,19 +104,16 @@ choice
 
 | Directive | Effect |
 | --- | --- |
-| `reward auto` | The going rate for the distance, the load, the danger and the hurry. `reward auto 1.5` pays half as much again. |
-| `reward 300` | Exactly 300 gold. Use this when somebody says the sum out loud, and `reward 0` when there is no pay. |
-| `passengers 3` | People to be carried. They put the price up. |
-| `cargo_tons 20` | Cargo to be carried. It puts the price up. It doesn't take up the hold. |
-| `risk 0.5` | Danger that isn't a battle, from 0 to 1 or so: prison breaks, customs, bad company. |
+| `reward 300` | 300 gold. The price of every mission is written in its file. Leave it out, or write 0, when there is no pay. |
+| `passengers 3` | People to be carried, for `<passengers>`. |
 | `deadline auto` | Time for the whole voyage three times over, and a week besides, with more for every battle and task. It leaves room for weather, delays and a detour or two. |
-| `deadline express` | Enough time, and none to spare. It pays more. |
+| `deadline express` | Enough time, and none to spare. |
 | `deadline_days 12` | Exactly 12 days. One day is 60 seconds of sailing at normal speed. |
 | `deadline none` | It can wait for ever. So can any mission that doesn't mention a deadline. |
 
 The clock only runs at sea. The player is told when there are five days left, and again at the end. When the time runs out, `on timeup` plays, or `on fail` if there isn't one. Main missions can then be taken on again, and others can't.
 
-The sums are in `tidebound/contracts.py`, and the job board uses them too. A world can change any of them with a `CONTRACT_RATES` table in `world.mare`. To see what every mission pays and how long it allows:
+The sums for deadlines are in `tidebound/contracts.py`. So are the prices on the job board, which are worked out from the distance, the load, the danger and the hurry. A world can change any of them with a `CONTRACT_RATES` table in `world.mare`. To see what every mission pays and how long it allows:
 
 ```bash
 python tools/price_missions.py caribbean
@@ -160,6 +157,8 @@ They can be done in any order, unless the mission says `ordered`. When all of th
 | `support_ship "Nancy" "Brig" aggressive` | Sails with the player, in the line with the other escorts. |
 | `ship "Patience" "Merchantman" friendly fleeing` | Goes about her own business. She can be `friendly`, `neutral` or `hostile`. |
 | `racer "Percival's Pride" "Brigantine" urgent` | A rival in a race. |
+
+`enemy_faction "Orme and Orme"` says whose ships the enemies are. Without it they belong to the pirates.
 
 [Attributes](#ship-attributes) come after the class. Any of these ships can be given somewhere to go, either on the same line or on one of its own. She calls at each place in turn, and stays at the last:
 
@@ -426,7 +425,8 @@ These work in scenes, in replies and in events, along with the world commands in
 | `discover_island "Whisper Cay"`, `hide_island "Whisper Cay"` | Puts an island on the chart, or takes it off. |
 | `pass_days 2` | Lets time go by, for deadlines as well. |
 | `damage_ship 30` | Takes 30 parts in a hundred off the flagship's hull, but never sinks her. |
-| `move_flagship 5200 3100` | Puts the flagship somewhere else, if she is at sea. |
+| `move_flagship 5200 3100` | Puts the flagship and her escorts somewhere else, if she is at sea. |
+| `set_weather Fog 120` | `Clear`, `Cloudy`, `Rain`, `Squall`, `Storm` or `Fog`, for that many seconds at least. |
 | `set_player_name "Tess"` | Gives the captain a new name. |
 
 Where a command takes a ship, `escorts` means all of the player's own, `convoy` all the friendly ships of this mission, and `enemies` all its enemies.
@@ -463,9 +463,15 @@ Every island has a name and a set of properties, whether it was drawn in `world.
 "ISLAND_PROPERTIES": {"Driftwood Cay": {"hidden": true, "description": "Nobody will say why it isn't on the chart."}}
 ```
 
+`"volcano": 900` puts one in the middle of the island, with slopes that reach that far. `LAND_TINTS` dyes the land of the whole world: `{"sand": [128, 120, 122], "grass": [226, 224, 176], "jungle": [214, 226, 196], "rock": [176, 160, 158]}` is black sand and dry grass.
+
 A boat can land on any island, except where there is a quay in the way. The first landing on each sets the flag `landed_on:<name>`.
 
 ### Making islands, reefs, ports and ships
+
+A new port has a market, a job board and a berth like any other. It can be given a `greeting` and some `news`, and a `harbour` from the kinds that the world editor lists. When a port is deleted, any work to do with it is called off. The Mirror Tide makes a whole coast in this way, and takes it away again.
+
+JSON with an apostrophe in it can't go between single quotes. Put it between double ones, with a backslash before every double quote inside.
 
 A new island or reef accepts either a polygon (at least three `[x, y]` points) or an `x`, `y`, and radius/size. A ship requires a known `ship_type`. It can have `attributes`, as a list. Ship attitudes are `hostile`, `neutral`, `friendly`, and `escort` (also `player`/`fleet` for ships added to the player's fleet). A fleet accepts a `ships` array; each entry supplies the same ship properties as `create_entity ship`, and the fleet's `attitude` is used as the default for its ships.
 

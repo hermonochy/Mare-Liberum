@@ -3,7 +3,7 @@ mission "The Chapel Without a Deed"
     description "Ask the caretaker of the chapel, near Mermaid's Rest, how old it is."
     source "Santa Isabela"
     destination "Mermaid's Rest"
-    reward auto
+    reward 340
     deadline auto
     to offer
         has "The Pilgrim's Crossing: done"

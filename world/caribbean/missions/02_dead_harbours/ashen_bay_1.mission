@@ -3,7 +3,7 @@ mission "Two Sides of One Wall"
     description "Ashen Bay has two memorials, each blaming the other side for burning the town. Ask Luc Marchand at Redoubt, who fought there, which of them is lying."
     source "Ashen Bay"
     destination "Redoubt"
-    reward auto
+    reward 90
     deadline auto
     illustration "dead_harbour"
     to offer

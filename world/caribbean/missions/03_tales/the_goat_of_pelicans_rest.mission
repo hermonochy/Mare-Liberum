@@ -3,7 +3,7 @@ mission "The Harbourmaster Is a Goat"
     description "Carry the lawfully elected harbourmaster of Pelican's Rest to St Anne's Exchange to renew the town's charter. The harbourmaster is a goat."
     source "Pelican's Rest"
     destination "St Anne's Exchange"
-    reward auto
+    reward 260
     deadline auto
     to show
         expression (jobs >= 1)

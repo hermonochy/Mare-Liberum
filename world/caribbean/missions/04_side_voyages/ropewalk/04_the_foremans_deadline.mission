@@ -3,7 +3,7 @@ mission "The Foreman's Deadline"
     description "Take Leon and the broken rope to the harbour court at San Telmo. Slater has sent a cutter to make sure that neither of them gets there."
     source "Port de Lune"
     destination "San Telmo"
-    reward auto
+    reward 640
     deadline auto
     objective kills 1
     enemy "The Yard Dog" "Cutter" aggressive hunting

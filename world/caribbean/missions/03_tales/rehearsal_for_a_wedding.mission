@@ -3,10 +3,9 @@ mission "Rehearsal for a Wedding"
     description "Take a bride, her mother and two aunts from Puerto Cielo to Sugarhook. The bride hasn't met him yet."
     source "Puerto Cielo"
     destination "Sugarhook"
-    reward auto
+    reward 340
     passengers 4
     deadline auto
-    passengers 4
     to show
         expression time >= 1100 and jobs >= 2
     on offer

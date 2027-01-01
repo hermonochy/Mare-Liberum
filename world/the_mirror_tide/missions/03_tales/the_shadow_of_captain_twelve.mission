@@ -1,0 +1,41 @@
+mission "The Reflection of Captain Twelve"
+    category "side"
+    description "Captain Twelve is the best swordsman in the League, and he's being beaten by his own reflection. He'll pay you to get rid of a ship that's been following him about."
+    source "Mercy's Price"
+    destination "Mercy's Price"
+    reward 560
+    deadline auto
+    objective kills 1
+    enemy "Evlewt" "Brigantine" fighting veteran
+    enemy_faction "Tidebound League"
+    battlefield "the still water west of the Starless Crown" 14600 15200
+    to show
+        expression time >= 2200 and jobs >= 4 and combat_rating >= 4
+    on offer
+        conversation
+            `He's called Twelve because he's fought eleven duels. He's very proud, and he's very handsome, and he's got his arm in a sling.`
+            `"I was *practising*," says Captain Twelve. "In front of the glass. One does. And he *lunged*." He turns back the sling. It's only a scratch. He shows you as if it had been a letter from a lady. "He's better than I am. He's *always* been a fraction quicker. I'd thought that I was imagining it." There's a ship, he says. She's just like his, and she lies out there, in the flat water, and waits for him. Her name's on backwards. "I can't do it. I know everything that I'm going to do, and so does *he*. It wants somebody who fights like a *pig*." He bows. "I've heard you recommended."`
+            choice
+                `"I'll take that as it was meant."`
+                    accept
+                `"Have you tried just talking to him?"`
+                    `"He only ever says what *I* was going to," says Captain Twelve bitterly. "He says it with more *style*."`
+                    accept
+                `"I'd leave him be. He's only you."`
+                    defer
+    on accept
+        log "Captain Twelve's being followed about by his own reflection, and it fights better than he does. He wants somebody with no style whatever."
+    on victory
+        conversation
+            `He fought beautifully. Every shot was like a bow. You went straight at him, shouting, and rammed him in the quarter, and the bosun threw a bucket.`
+            `You fish him out. He's very handsome, and he's got the sling on the other arm.`
+            `"What an *extraordinary* performance," says the other Captain Twelve. He's dripping. He's looking at you with a kind of wonder. "Did you have any idea what you were going to do?"`
+            `"None."`
+            `"Neither had I," he says. "I haven't felt like that for *years*."`
+    on visit
+        conversation
+            `You've brought him back with you. You thought that it was time. They stand on the quay, with a yard between them. They both put up an eyebrow. They both look away, and smooth down their coats, and they both look back.`
+            `"You drop your shoulder," says Captain Twelve stiffly. "In the third position."`
+            `"I *know* I do," says Captain Twelve. "Nobody had ever been good enough to *see*."`
+    on complete
+        log "I've left the two of them on the quay, at Mercy's Price, correcting one another's wrists. I've never seen either of them so happy. I've been told that I fight like a pig. They want me to give a class."

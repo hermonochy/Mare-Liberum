@@ -3,8 +3,7 @@ mission "One Item, Grey"
     description "Take a present from the Viceroy's agent at San Gabriel del Este to the governor of Santa Isabela. The form says ONE ITEM, GREY."
     source "San Gabriel del Este"
     destination "Santa Isabela"
-    reward auto
-    cargo_tons 5
+    reward 460
     deadline auto
     passengers 1
     to show

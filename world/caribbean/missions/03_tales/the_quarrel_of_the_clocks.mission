@@ -3,7 +3,7 @@ mission "The Quarrel of the Clocks"
     description "The clocks of Port Azure and Santa Isabela disagree by nine minutes, and the two towns have stopped speaking. Take a watch from one to the other."
     source "Port Azure"
     destination "Santa Isabela"
-    reward auto
+    reward 300
     deadline auto
     to show
         expression time >= 1000 and jobs >= 2

@@ -4,7 +4,7 @@ mission "The Captain Who Talked Too Much"
     source "Sugarhook"
     destination "San Gabriel del Este"
     lead "Ambrose Tully has shut his surgery in Sugarhook, and is on his way to Golden Promise with two hundred toothbrushes. He has a part for you to play."
-    reward auto
+    reward 140
     deadline auto
     to offer
         has "The Town Built on Gold: done"

@@ -1,4 +1,5 @@
 from ..common import *
+from .. import world_data as world_data_module
 from ..graphics import Scene, Survey, Town
 from ..ship_sprites import ShipSprites
 
@@ -12,7 +13,7 @@ class WorldRenderingMixin:
 
     def open_scene(self):
         self.close_scene()
-        self.scene = Scene(self.textures, SEA_COLOUR, (WORLD_WIDTH, WORLD_HEIGHT), self.land)
+        self.scene = Scene(self.textures, SEA_COLOUR, (WORLD_WIDTH, WORLD_HEIGHT), self.land, world_data_module.LAND_TINTS)
         self.ship_sprites = ShipSprites()
         self.survey_terrain()
         self.scene.terrain.trace_coasts()
@@ -22,6 +23,7 @@ class WorldRenderingMixin:
         self.scene.terrain.survey(Survey(
             {id(polygon): polygon for polygon in land}, {id(reef.polygon): reef.polygon for reef in self.reefs},
             {id(town): town for town in self.charted_towns()}, [(port.shore_x, port.shore_y) for port in self.ports],
+            [(*island.centre, island.volcano * WORLD_SCALE) for island in self.islands if island.volcano],
         ))
 
     def close_scene(self):
@@ -66,6 +68,7 @@ class WorldRenderingMixin:
         self.draw_treasure_features()
         self.draw_shipwrecks()
         self.draw_harbour_life(seconds)
+        self.draw_volcano_smoke(seconds)
         self.update_vessel_wakes(self._wake_simulation_dt)
         self._wake_simulation_dt = 0.0
         scene.wakes.draw(self.screen, *view)
@@ -129,6 +132,16 @@ class WorldRenderingMixin:
                     pygame.draw.circle(self.screen, (34, 26, 20), (x, y), max(1, round(2.4 * self.camera_zoom)))
                     for turn in (0.0, 2.2, 4.1):
                         pygame.draw.aaline(self.screen, (44, 34, 26), (x, y), (x + math.cos(angle + turn) * reach, y + math.sin(angle + turn) * reach))
+
+    def draw_volcano_smoke(self, seconds):
+        wind = math.cos(math.radians(self.wind_angle)), math.sin(math.radians(self.wind_angle))
+        for volcano in self.scene.terrain.painter.volcanoes:
+            if not self.world_point_visible(volcano.x, volcano.y, volcano.radius * 3.0):
+                continue
+            for index, (x, y, size, thickness) in enumerate(volcano.plume(seconds, wind)):
+                pixels = max(8, round(size * self.camera_zoom / 8) * 8)
+                cloud = self.scene.smoke_puff(index % 4, pixels, max(1, round(5 * thickness)))
+                self.screen.blit(cloud, cloud.get_rect(center=self.world_to_screen(x, y)))
 
     def draw_harbour_life(self, seconds):
         """Flags by day and lamps by night."""

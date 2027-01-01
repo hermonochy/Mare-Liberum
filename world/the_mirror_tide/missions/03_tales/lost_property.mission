@@ -1,0 +1,39 @@
+mission "Lost Property"
+    category "side"
+    description "An old sailor at Nacre says that everything that's ever gone overboard ends up in the same place. He'd like something back."
+    source "Nacre"
+    destination "Nacre"
+    reward 300
+    deadline auto
+    objective explore "Lost Property" says "Find the island where things wash up. It's due south of Nacre, a little way beyond the Sunken Choir"
+    to show
+        expression time >= 2400 and jobs >= 4 and mission('Bell Street') == 'done'
+    on offer
+        conversation
+            `He's called Ben Tully. He's got a beard that he can tuck in. He's sitting on the jetty, with a fishing line, and no hook.`
+            `"It's the currents," says Ben. "It all goes down the same hole, and it comes up the same place. I worked it out. It's an island. There's a feller there who sorts it." He looks at you, to see if you're laughing. "I lost something over the side in the year of the big wind. I've never told anybody what it was. If you find it, you'll know that it's mine. It's got my name on."`
+            choice
+                `"I'll have a look."`
+                    accept
+                `"What is it, Ben?"`
+                    `He shakes his head. He goes back to his line.`
+                    accept
+                `"I don't think that there's any such island."`
+                    defer
+    on accept
+        log "Ben Tully says that everything that goes overboard washes up on the one island, and that there's somebody who sorts it. He wants something back. He won't say what."
+    on objective_1
+        discover_island "Lost Property"
+        conversation
+            `There are rows, and rows. It's all in order. There are oars, and hats, and a hundred and eleven anchors. There's a shelf for spectacles. There's a shelf for false teeth, and they're smiling. There's a thin young man with a pencil behind his ear, writing labels.`
+            `"Name?" he says. He goes along with his finger. "*Tully, B.* Oh, yes. We've been wondering about that one." He goes into the back. It takes two of you to lift it out.`
+            `It's a ship's figurehead. It's a girl, with a blue dress, and a crooked sort of smile. Somebody has carved a word down the side of her, where you'd hardly see it. It's been done with a penknife. It says, *SORRY.* And then there's the name.`
+    on visit
+        conversation
+            `He doesn't get up. He puts out his hand, and he touches her face.`
+            `"I did her from *life*," says Ben Tully. "I did it in secret. It was going to be a surprise. And I got the mouth wrong, and she *laughed* at it. So I picked it up, and chucked it in the sea, and I went away for forty years." He's got his thumb on the corner of the smile. "I've been thinking about it," he says. "I don't think that I did get it wrong. I think that was just what it was *like*."`
+            `There's somebody coming along the jetty. She's got a stick, and a basket, and she's come to tell him that his dinner's getting cold. She's about seventy-five. She stops.`
+            `She's got a crooked sort of smile.`
+            `"You *found* it," says Mrs Tully.`
+    on complete
+        log "It was a figurehead. He'd carved it of his wife, and got the mouth wrong, and thrown it into the sea. He hadn't got it wrong."

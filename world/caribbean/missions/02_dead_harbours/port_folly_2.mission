@@ -4,7 +4,7 @@ mission "The Last Investor"
     source "St Anne's Exchange"
     destination "Port Folly"
     lead "Sir Peregrine Wix is waiting on the quay at St Anne's Exchange with a rolled umbrella and a picnic."
-    reward auto
+    reward 120
     passengers 1
     deadline auto
     to offer

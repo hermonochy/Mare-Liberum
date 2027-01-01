@@ -3,7 +3,7 @@ mission "The Eleventh Ship"
     description "Pip says that his mother is a duchess, or possibly a mermaid. Somebody at Stormhaven has asked after a boy of his age."
     source "Saint Brigid"
     destination "Stormhaven"
-    reward auto
+    reward 340
     deadline auto
     to offer
         has "The Trouble with Knots: done"

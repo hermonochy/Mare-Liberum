@@ -46,7 +46,15 @@ Navigate a continuous maritime environment in which wind, sail configuration, ro
 
 ---
 
-Mare Liberum supports multiple independent worlds, each with its own geography, settlements, factions, history and missions. Rather than being restricted to a single campaign, players can experience entirely different maritime adventures within the same game. The world and mission formats also allow custom content to be created and shared without modifying the underlying game engine, and there is a [world editor](./docs/world_editor.md) to do it with.
+Mare Liberum supports multiple independent worlds, each with its own geography, settlements, factions, history and missions. Rather than being restricted to a single campaign, players can experience entirely different maritime adventures within the same game:
+
+| World | How it begins |
+| --- | --- |
+| **The Caribbean** | You've bought a ship at auction that nobody else would bid for. Somebody on the quay seems to know her. |
+| **The Isles of Ember** | The mountain knocks at six every morning, and everybody gets up. Today he knocks twice, and there used to be three. The whole town's cheering. |
+| **The Mirror Tide** | You sign the register in a harbour where you've never been. Your name's there already, in your own handwriting, nineteen days ago. |
+
+The world and mission formats also allow custom content to be created and shared without modifying the underlying game engine, and there is a [world editor](./docs/world_editor.md) to do it with.
 
 ## Controls and Documentation
 
@@ -102,7 +110,7 @@ Start a new game, select a world and begin your career as an independent captain
 | `ships/`, `outfits/` | Ship classes and fittings. A ship with a `stowed_space` can be carried by others, and is sold by outfitters |
 | `assets/` | Textures, illustrations, fonts and sound |
 | `tools/` | Mission checks, prices and playtests, and the scripts that make the textures, illustrations and sounds |
-| `docs/` | The captain's guide, [mission scripting](./docs/mission_scripting.md), the [world editor](./docs/world_editor.md) and the Caribbean's [story bible](./docs/story_bible.md), which gives away the plot |
+| `docs/` | The captain's guide, [mission scripting](./docs/mission_scripting.md), the [world editor](./docs/world_editor.md) and the story bibles of [the Isles of Ember](./docs/story_bible_isles_of_ember.md) and [the Mirror Tide](./docs/story_bible_mirror_tide.md), which give away the plot |
 
 The images in `assets/textures`, most of those in `assets/dialogue/illustrations` and the sounds in `assets/audio` are generated. To change them, edit the recipe and run it again. This needs `numpy`, and `soundfile` for the sounds. The game itself needs neither.
 

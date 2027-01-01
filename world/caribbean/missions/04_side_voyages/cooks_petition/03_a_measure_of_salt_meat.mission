@@ -3,8 +3,7 @@ mission "A Measure of Salt Meat"
     description "Take the barrel and the cooper's word to the port captain at Port Royal, who buys for the patrol."
     source "Havana"
     destination "Port Royal"
-    reward auto
-    cargo_tons 1
+    reward 340
     deadline auto
     to offer
         has "The Barrel Beneath the Galley: done"

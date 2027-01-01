@@ -1,0 +1,57 @@
+mission "Croquet"
+    category "main"
+    description "It's the fourteenth, and it's the Feast of the Quiet. Fetch the dancers from Embercross, and take them to the garden party at Quietwater. Bring a spade."
+    source "Cinderwatch"
+    destination "Quietwater"
+    waypoint "Embercross" "Fetch Amos Thring, and everybody who can dance."
+    reward 300
+    deadline auto
+    passengers 41
+    illustration "folly"
+    lead "Everybody's gone to their own gate. Yours is the fifth. Start from Cinderwatch."
+    to offer
+        has "Captain Thorne Regrets: done"
+    on offer
+        conversation
+            `They've all gone. The harbour's empty. Mrs Bunce has taken the whole family back to Hearthmere, and there are nine little girls at Mothlight with a rope, standing round an iron wheel. The ringers have put on clean slippers. Hob's people are singing at Blackwake, and the monks at Starfall Abbey are having their supper early.`
+            `Hob himself is off Embercross, with the relief. There are six of them. He's been round twice to see if they're warm enough.`
+            `"It starts at Hearthmere, when the sun goes," says Juno. "They'll light up, and then Mothlight goes. And then Lanternfall, and the Sable Steps. Four lamps. When you can see four, it's *you*." She's done it in columns. She looks dreadful. She looks as if somebody had lit a lamp in her.`
+            choice
+                `"We'd better not keep the strawberries waiting."`
+                    accept
+                `"I need an hour. Just an hour."`
+                    defer
+    on accept
+        log "It's the fourteenth. Everybody's at their gate. We've got to have the croquet lawn up by sunset, and then wait for four lamps."
+    on waypoint_1
+        conversation
+            `They're all out on the quay, in their good boots. There are forty of them, and Amos. Granny Tench has swept out Warehouse Thirty-One, and washed the floor. There isn't a chalk mark left.`
+            `"Well, we shan't be *needing* it," says Granny Tench.`
+            `They've brought eleven spades, and a pickaxe, and the babies.`
+    on visit
+        conversation
+            `There are bunting, and strawberries, and three hundred people in paper hats. There's a band. There's a cake in the shape of the mountain, and it's as big as a hen house. The man in the striped waistcoat comes running. His name's Dabney. He's so happy. He's had *guests*.`
+            `"We've come about the lawn," you say. You take the card out of your hat.`
+            `Mr Dabney reads it. He looks at forty people in heavy boots. "He did say that a bet's a bet," says Mr Dabney faintly. "Would you, that is, do you think that you could go *round* the hoops?"`
+            `Granny Tench spits on her hands.`
+            `It takes until the evening. The turf comes up in rolls. After that there's a foot of cement, and the bosun goes at it as if it had said something about his mother. The guests have brought their chairs closer. They think that it's part of the entertainment. Some of them have started to bet.`
+            `The sun's on the water when the pickaxe rings.`
+            `It's black, and it's round, and it's twelve feet across. There are marks worn in the iron. They're the marks of feet.`
+    on complete
+        conversation
+            `It gets dark. Nobody's told the band to stop, but they have.`
+            `"There," says Juno.`
+            `It's very small, and it's a long way off. It's only a spark. It's Mrs Bunce. *Quarter turn, and wait, and half a turn back.* You all stand there and look at it. After a while there's another. That'll be the little girls. They'll have got to twelve, and stood on one leg. Then there's Lanternfall. *Shh.* Then there's a long gap, and somebody's baby starts up, and is hushed. And there it is, high up, at the top of four hundred steps. That's four.`
+            `"Amos," says Granny Tench.`
+            `He tucks it in under his chin, and he leans.`
+            `*Three steps forward.* You can feel the lid go round. *One step back.* They've got their heads up. They're dancing it on the Stamping Ground, at home, with the whole sky over them. They're *flying*. He's holding the note, and holding it, and there are eighty boots in the air.`
+            `*STAMP. STAMP.*`
+            `It rings like a bell. Nothing happens.`
+            `"Oh, for goodness' *sake*," says Granny Tench. She hitches up her skirt, and *kicks* it.`
+            `The sigh comes up from under everybody's feet. It lifts the hats off all three hundred of them. All along the edge of the lawn, one after another, the hoops go up into the air, *ping, ping, ping*, and the cake falls in. And then it's just steam, white and warm and as high as a church, with the moon on it.`
+            `There's a silence. Then somebody in a paper hat starts to clap.`
+            `Mr Dabney has lit the lamp on the bandstand. He's crying. "I've never seen anybody *enjoy* it before," he says.`
+            `"<captain>!" It's Juno. She's got the glass to her eye, and it's pointing out to sea. "There's a ship going north. She's big. She's got all her lights out."`
+        modify_entity port "Quietwater" news "There's a hot pond where the croquet lawn used to be. Forty people have moved back in. They haven't been asked to, but nobody can find anybody who's prepared to tell Granny Tench."
+        log "The fifth gate's open. We dug up the croquet lawn, and they danced on it. We could see the lamps, one after another, all down the chain. They'd all done it. Every single one of them had done it right."
+        log "There's a ship going north with her lights out. It'll be Sir Ambrose. He's after Hob, and the relief."

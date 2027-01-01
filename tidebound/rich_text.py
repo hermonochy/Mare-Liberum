@@ -4,8 +4,8 @@ import re
 
 def curl_quotes(text):
     """Turn typewriter quotation marks into printed ones."""
-    text = re.sub(r'(^|[\s(\[*\u2014])"', "\\1\u201c", text).replace('"', "\u201d")
-    return re.sub(r"(^|[\s(\[*\u2014\u201c])'", "\\1\u2018", text).replace("'", "\u2019")
+    text = re.sub(r'((?:^|[\s(\[\u2014])\*?)"(?=\S)', "\\1\u201c", text).replace('"', "\u201d")
+    return re.sub(r"((?:^|[\s(\[\u2014\u201c])\*?)'(?=\S)", "\\1\u2018", text).replace("'", "\u2019")
 
 
 def styled_words(text, base_italic=False):

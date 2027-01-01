@@ -1,0 +1,43 @@
+mission "The Oldest Mistake"
+    category "side"
+    description "There's one correction that Mr Tidy has never been allowed to print. Take it to Blackwake, and give it to whoever's the oldest."
+    source "Errata"
+    destination "Blackwake"
+    lead "Mr Tidy at Errata has got something in a locked drawer. He's been thinking about it ever since he heard that you'd been to Blackwake."
+    reward 320
+    deadline auto
+    to offer
+        has "Page Nine: done"
+        has "The Second Rising: done"
+    on offer
+        conversation
+            `He unlocks the bottom drawer. He has to lie down on the floor to get at it.`
+            `It's a whole front page. It's gone brown. GUILD TO BLAME FOR NIGHT OF TERROR, it says. STOKERS DRUNK AT THEIR POSTS. It's thirty-one years old.`
+            `"It was before my time," says Mr Tidy. "But I went through the files. You do, when you're down here. Nobody had been drunk. Nobody'd *said* that they were drunk. It came round from the Regency on a bit of paper, and we put it in." He's got the eyeshade off. He looks a lot younger. "I wrote it out that same week. I took it upstairs. I've taken it up every year since then. They always say that it's too *long*."`
+            `There's a slip of paper pinned to the page. *For "drunk at their posts"*, it says, *read "at their posts".*`
+            choice
+                `"It isn't long at all."`
+                    `"No," says Mr Tidy. "I took a good deal of trouble over that."`
+                    accept
+                `"They mightn't want to be reminded."`
+                    `"I think that they'll have remembered," says Mr Tidy.`
+                    accept
+                `"I'm not going that way at present."`
+                    defer
+    on accept
+        log "Mr Tidy has given me a correction that's thirty-one years old. It's the front page that said that the Guild was drunk on the night of the Cough. He's been trying to put it right for twenty-six years."
+    on visit
+        conversation
+            `The oldest person at Blackwake is called Dolly Ashby. She's ninety-three, and she does the flour accounts. She used to have a brother called Tom. His coat's on the second peg.`
+            `She makes you read it out to her. You read it all. Then you read the slip.`
+            `"Again," says Dolly Ashby.`
+            `"*For 'drunk at their posts', read 'at their posts'.*"`
+            `The bakery's gone quiet. Hob has got a tray in his hands, and he's forgotten that he has.`
+            `"Our mam stopped going to chapel," says Dolly. "On account of that. They used to cross the road." She holds her hand out for the slip. She folds it up as small as it will go, and then she opens her locket, and puts it in. It only just shuts. "He'd never touched a drop in his life," she says. "It gave him *hiccups*."`
+    on complete
+        conversation
+            `"Who did that?" says Hob, outside. "Who wrote it?"`
+            `"He's got a basement," you say. "And an eyeshade."`
+            `Hob goes away. He comes back with a box so heavy that it takes two people to lift it. There's icing on the lid. It says, *THURSDAY*.`
+        log "I read it to Dolly Ashby. She's ninety-three, and her brother Tom was on the last Watch. She's put it in her locket."
+        log "Hob has baked Mr Tidy a cake. It's got THURSDAY on it."

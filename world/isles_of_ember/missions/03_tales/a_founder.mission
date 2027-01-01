@@ -1,0 +1,32 @@
+mission "A Founder"
+    category "side"
+    description "A very old man at Simmer says that the Statue of Nobody is him. He'd like to go and have a look."
+    source "Simmer"
+    destination "The Sable Steps"
+    reward 250
+    deadline auto
+    passengers 1
+    to show
+        expression mission('The Statue of Nobody') == 'done' and jobs >= 4
+    on offer
+        conversation
+            `"It'll be my great-great-grandad, strictly," says the old man. He's in the water. All that you can see is a nose, and it's a big one. "But we've all got the same *nose*. He was a fitter. He put in the wheel. They said to him, *what'll we put on the top, so that nobody goes and breaks it?* And he said, *put me.*" He sniffs. "I've never been. I thought that it might seem like showing off."`
+            choice
+                `"They think he was nobody. They're proud of it."`
+                    `"He'd have *liked* that," says the old man.`
+                    accept
+                `"Come on out, and dry your toes."`
+                    accept
+                `"It's four hundred steps, you know."`
+                    defer
+    on accept
+        log "There's an old man at Simmer who says that the Statue of Nobody is his great-great-grandad. He was the fitter. We're taking him to see it. There are four hundred steps."
+    on visit
+        conversation
+            `It takes him most of the day. The bosun goes behind, with his hands out. The Mayor's waiting at the top.`
+            `The old man stands in front of it. He hasn't got any breath left. The statue hasn't got a nose. He looks up at the place where it was, and he turns himself sideways on, so that they can all see.`
+            `There's a long silence. You can see the Mayor look at the one, and then at the other. You can see what it's going to cost him. There's three hundred years of *not knowing*, and it's on all the mugs.`
+            `"I'm sorry, sir," says the Mayor at last. He's trembling a bit. "I don't see any resemblance *whatever*."`
+            `And the old man starts to laugh. He laughs until he has to hang on to the plinth. "That's *right*," he says. He pats the big stone boot. "That's the way, grandad. Don't you *tell* them."`
+    on complete
+        log "The Mayor didn't see any resemblance. I've never seen two people so pleased with each other. The old man rode down again on the bosun."

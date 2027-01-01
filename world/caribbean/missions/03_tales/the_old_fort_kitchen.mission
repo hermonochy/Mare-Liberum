@@ -3,7 +3,7 @@ mission "The Old Fort Kitchen"
     description "Workmen at Redoubt have found a sealed kitchen under the fort, with the table laid. Take what was on it to an antiquary at Port Royal."
     source "Redoubt"
     destination "Port Royal"
-    reward auto
+    reward 280
     deadline auto
     to show
         expression time >= 1300 and jobs >= 2

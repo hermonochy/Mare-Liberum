@@ -3,7 +3,7 @@ mission "The Dye Works at Low Tide"
     description "Go back to Mermaid's Rest and talk to the dye master before the crowd does."
     source "Port Azure"
     destination "Mermaid's Rest"
-    reward auto
+    reward 350
     deadline auto
     to offer
         has "Fish Beneath Red Water: done"

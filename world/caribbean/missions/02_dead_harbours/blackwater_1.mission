@@ -4,7 +4,7 @@ mission "Return What Can Be Returned"
     source "Tortuga"
     destination "Blackwater Haven"
     lead "Silas Vane would like a word when you are next in Tortuga. He's in the good chair."
-    reward auto
+    reward 120
     deadline auto
     to offer
         has "A Last Passage: done"

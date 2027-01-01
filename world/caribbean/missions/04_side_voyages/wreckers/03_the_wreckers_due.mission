@@ -4,7 +4,7 @@ mission "The Wrecker's Due"
     description "Take Elsie Ward's note to retired salvage clerk Dorran Pike at Gallows Key and decide how the stolen claims should be settled."
     source "Gallows Key"
     destination "Wreckers' Moon"
-    reward auto
+    reward 760
     deadline auto
     offer_at "port"
     offer_expression "mission('The Names Beneath the Keel') == 'done'"

@@ -3,6 +3,7 @@ from ..harbour_geometry import harbour_kind_for, harbour_layout, nearest_land, p
 from ..settlements import build_port_settlement
 
 MOST_PLACES_FROM_ANCHOR = 7
+SEA_ROOM = 90.0
 
 
 class HarboursMixin:
@@ -63,18 +64,25 @@ class HarboursMixin:
         return min(range(len(berths)), key=lambda slot: math.hypot(berths[slot][0] - port.x, berths[slot][1] - port.y))
 
     def departure_heading(self, port, slot):
+        return self.way_out(port, *self.harbour_berth_position(port, slot))
+
+    def way_out(self, port, x, y):
         """Straight out to sea, or towards the entrance if there is a wall in the way."""
         layout = self.harbour_layouts[port.name]
-        x, y = self.harbour_berth_position(port, slot)
         reach = layout.end_distance + 60.0
         ahead = (x + layout.axis[0] * reach, y + layout.axis[1] * reach)
         if not any(segment_intersects_polygon_with_radius((x + layout.axis[0] * 30.0, y + layout.axis[1] * 30.0), ahead, wall, 20.0) for wall in layout.collision_polygons):
             return port.exit_heading
         return math.degrees(math.atan2(port.shore_y + layout.axis[1] * reach - y, port.shore_x + layout.axis[0] * reach - x)) % 360.0
 
+    def is_clear_of_harbour(self, port, x, y):
+        layout = self.harbour_layouts[port.name]
+        return (x - port.shore_x) * layout.axis[0] + (y - port.shore_y) * layout.axis[1] > layout.end_distance + SEA_ROOM
+
     def occupied_harbour_slots(self, port):
         used = {ship.berth_slot for ship in self.traffic_ships
                 if ship.hull > 0 and ship.port_dwell > 0.0 and ship.berth_port == port.name}
+        used |= {ship.orders["slot"] for ship in self.fleet if ship.hull > 0 and self.is_moored(ship, port.name)}
         if self.docked_port == port.name:
             used.add(self.player_berth_slot)
         return used.intersection(self.berth_slots(port))

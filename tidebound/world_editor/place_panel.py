@@ -100,7 +100,7 @@ class PlacePanel(ttk.Frame):
         if place.name == "Unnamed island":
             self.form.note("Give it a name, and then you can say what it is like.")
             return
-        for key, blank in (("hidden", place.kind == "treasure"), ("discovered", False), ("description", ""), ("terrain", "")):
+        for key, blank in (("hidden", place.kind == "treasure"), ("discovered", False), ("description", ""), ("terrain", ""), ("volcano", 0)):
             self.form.add(catalogue.title_of(("ISLAND_PROPERTIES", "*", key)), catalogue.look_up("fields", ("ISLAND_PROPERTIES", "*", key)),
                           lambda key=key, blank=blank: self.desk.look(("ISLAND_PROPERTIES", self.place.name, key), blank),
                           lambda value, key=key, blank=blank: self.desk.put(("ISLAND_PROPERTIES", self.place.name, key), None if value == blank else value))

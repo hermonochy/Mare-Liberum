@@ -3,7 +3,7 @@ mission "Eighty Feet of Something"
     description "Look for the serpent off Dead Man's Cay."
     source "San Telmo"
     destination "Stormhaven"
-    reward auto
+    reward 440
     deadline auto
     objective explore "Dead Man's Cay"
     passengers 1

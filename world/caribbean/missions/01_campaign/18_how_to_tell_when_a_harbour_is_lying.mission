@@ -3,7 +3,7 @@ mission "How to Tell When a Harbour Is Lying"
     description "Ward is stuck in Lantern Bay, a little to the west of King's Sounding. The harbour office there has fined him for being a brig."
     source "King's Sounding"
     destination "Lantern Bay"
-    reward auto
+    reward 150
     deadline auto
     illustration "harbour_day"
     to offer

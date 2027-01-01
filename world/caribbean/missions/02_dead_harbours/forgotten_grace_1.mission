@@ -3,7 +3,7 @@ mission "The Empty Infirmary"
     description "The sisters and patients of Forgotten Grace sailed away three years ago and were never seen again. Ask after the ship that took them, the Charity, at Blackwater Reach."
     source "Forgotten Grace"
     destination "Blackwater Reach"
-    reward auto
+    reward 100
     deadline auto
     illustration "dead_harbour"
     to offer

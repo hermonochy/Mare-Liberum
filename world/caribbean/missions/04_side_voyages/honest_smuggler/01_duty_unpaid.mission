@@ -3,7 +3,7 @@ mission "Duty Unpaid"
     description "A smuggler wants medicine taken past the customs at Mermaid's Rest. She won't tell you why it's free."
     source "Black Gull Haven"
     destination "Mermaid's Rest"
-    reward auto
+    reward 420
     deadline_days 22
     to show
         expression time >= 1700 and jobs >= 3

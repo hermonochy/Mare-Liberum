@@ -3,7 +3,7 @@ mission "The Black Tide Ambush"
     description "Get Doctor Salvatierra and the bell away from San Telmo. Quint's ships are outside."
     source "San Telmo"
     destination "Mariner's Rest"
-    reward auto
+    reward 900
     deadline auto
     objective kills 2
     enemy "Proof Spirit" "Corvette" aggressive hunting

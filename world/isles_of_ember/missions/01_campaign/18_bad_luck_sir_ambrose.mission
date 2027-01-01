@@ -1,0 +1,59 @@
+mission "Bad Luck, Sir Ambrose"
+    category "main"
+    description "The fifth gate's under a croquet lawn, and it belongs to Sir Ambrose Gilt. Go to the Subscribers' Ball at Glasshaven, and ask him nicely."
+    source "Ashen Crown"
+    destination "Glasshaven"
+    reward 240
+    deadline auto
+    illustration "havana"
+    lead "The Regent has sent something down to the quay for you at Ashen Crown, with a footman."
+    to offer
+        has "Does He Eat?: done"
+    on offer
+        conversation
+            `It's an invitation. It's so thick that you could mend a boat with it. SIR AMBROSE GILT AND THE SUBSCRIBERS' CLUB, AT HOME, it says. FANCY DRESS. CARRIAGES AT SIX. There's a note with it, in a small black hand. *They always ask me. I never go. O.*`
+            `"We've got to dig up the man's lawn," says Ione. "We can't just *do* it. There'll be a hundred people there, and they've all got mallets."`
+            `"He's only rich," says Osric. "He might be very nice."`
+            choice
+                `"I'll go and find out. What shall I go as?"`
+                    `"Go as a captain," says Juno Pell. "Nobody'll believe you."`
+                    accept
+                `"I can't face a ball just yet."`
+                    defer
+    on accept
+        log "I've been asked to a ball at Glasshaven, by way of the Dowager Regent. I'm going to ask Sir Ambrose Gilt if we can dig up his croquet lawn."
+    on visit
+        conversation
+            `There are six hundred candles, and eleven people have come as the mountain. Everybody's got a paper hat on that says ONE. There's a man by the punch bowl, in a toga. He's large and pink, and he's laughing before you've got to him.`
+            `"A *captain!*" he says. "Oh, that's very good. That's *awfully* good. I'll give you three to one that you've got a parrot." He pumps your arm up and down. "Ambrose Gilt! Bad luck! No parrot! You owe me a shilling."`
+            `You say who you are. It doesn't make any difference to the smile. But he takes you out on to the terrace, and shuts the glass doors behind you.`
+            `"You're the one with the lamplighter," says Sir Ambrose happily. "My chaps missed you off Blackwake. Bad luck! Well, now. You've been to Cold Harbour, and so have I. Voss thinks that he's the only one who can *read*."`
+            choice
+                `"Then you know what's going to happen."`
+                    goto knows
+                `"Nine thousand people died there."`
+                    `"Isn't it *frightful?*" says Sir Ambrose. He means it, too. It lasts for about a second.`
+                    goto knows
+            label knows
+                `"I've known since I was at school," he says. "So I thought, now, here's a thing. Everybody in the isles has got their shirt on that mountain going to sleep. And it *isn't*. I'm the only one who knows that the horse is dead, and they're all still giving me odds! So I've sold my bonds. All of them. At a hundred and forty! And then I went to some people over the water, called Pym, who'd never heard of Grandfather, and I *insured* the place. The whole chain. Against noise, and fire, and subsidence." He rocks up and down on his toes. "Eleven millions," says Sir Ambrose Gilt. "I *do* hate to lose."`
+                `There's a waltz going on, behind the glass. Somebody waves to him. He waves back.`
+                choice
+                    `"All those people."`
+                        `"I know," he says. "I've told my sister to go to the country."`
+                    `"You could just tell them."`
+                        `He stares at you. He honestly thinks about it. "But I shouldn't *win*," says Sir Ambrose.`
+    on complete
+        conversation
+            `"About your croquet lawn," you say.`
+            `The smile stays just where it is. But the rest of him goes somewhere else, and comes back.`
+            `"Now, who told you about *that?*" says Sir Ambrose. "No, you can't have my lawn. Nobody's to touch it. I had it laid on purpose. Two inches of turf and a foot of cement." He looks you over. He looks down the hill, at your ship. You can see that it's hurting him. It's like watching a man trying not to sneeze. "Is she *fast?*" he says.`
+            choice
+                `"Faster than she looks."`
+                    goto bet
+                `"She's tolerable."`
+                    goto bet
+            label bet
+                `"I'll tell you what," says Sir Ambrose Gilt, and it all comes out in a rush. "I'll *race* you for it."`
+        log "Sir Ambrose Gilt has known about Cold Harbour since he was at school. He's sold all his bonds, and insured the islands. If the mountain goes up, he'll make eleven millions. He isn't ashamed of it. He's told his sister to go to the country."
+        log "He had that lawn put down on purpose, with a foot of cement under it. He isn't going to give it to us. But he can't help himself. He's offered to race me for it."
+        log "People" "Sir Ambrose Gilt" "Chairman of the Subscribers' Club. Large, pink and friendly. Would bet on anything. Has bet eleven millions on all of us being dead by the summer."

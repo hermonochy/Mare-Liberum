@@ -720,7 +720,7 @@ class TrafficMixin:
                 bodies.append({
                     "entity": ship, "x_key": "x", "y_key": "y", "vx_key": "vx", "vy_key": "vy",
                     "radius": SHIP_COLLISION_RADII.get(ship.ship_type, 32.0),
-                    "mass": SHIP_CLASSES[ship.ship_type]["hull"], "player": False, "static": ship.left_at_anchor,
+                    "mass": SHIP_CLASSES[ship.ship_type]["hull"], "player": False, "static": ship.left_at_anchor or self.is_moored(ship),
                 })
         for ship in self.pirates:
             if not ship.dead:

@@ -3,7 +3,7 @@ mission "A Pension Paid in Full"
     description "Shaw and the widows have written a new pension register. Take it to the paymaster at La Compagnie."
     source "Saint Brigid"
     destination "La Compagnie"
-    reward auto
+    reward 580
     deadline auto
     to offer
         has "The Old Convoy Muster: done"

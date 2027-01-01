@@ -188,13 +188,16 @@ class MissionMixin:
         support = [(ship.ship_class, ship.attributes) for ship in mission.side("support")]
         return Terms(
             leagues=sum(math.dist(start, end) for start, end in zip(route, route[1:])) / UNITS_PER_LEAGUE,
-            passengers=mission.passengers, tons=mission.tons, risk=mission.risk, danger=danger_of(enemies, support) if enemies else 0.0,
+            passengers=mission.passengers if mission.reward is None else 0,
+            tons=mission.tons if mission.reward is None else 0.0,
+            risk=mission.risk if mission.reward is None else 0.0,
+            danger=danger_of(enemies, support) if enemies else 0.0,
             fights=len(enemies), tasks=sum(objective.kind != "kills" for objective in mission.objectives),
             express=mission.deadline_mode == "express", days=mission.deadline_seconds / SIMULATION_SECONDS_PER_GAME_DAY,
         )
 
     def mission_price(self, mission, origin=None):
-        """What the work pays: what its author wrote, or else the going rate for the distance, load, danger and hurry."""
+        """Fixed rewards take precedence; support older reward auto scripts."""
         return mission.reward if mission.reward is not None else fair_price(self.mission_terms(mission, origin), mission.reward_factor)
 
     def mission_reward(self, mission):
@@ -711,6 +714,8 @@ class MissionMixin:
         self.close_port_menu()
         self.docked_port = None
         self.offer_made_this_call = self.mission_taken_this_call = False
+        waiting = self.cast_off_together(port)
         self.start_departure_scenes()
         self.dispatch_mission_trigger("departed", {"port": port.name, "name": port.name, "faction": port.faction})
-        self.toast_message("You cast off. Keep the wind in your sails and the rocks off your keel.", 3.0)
+        company = f"{waiting[0].name} casts off with you." if len(waiting) == 1 else f"{len(waiting)} of your ships cast off with you." if waiting else "Keep the wind in your sails and the rocks off your keel."
+        self.toast_message(f"You cast off. {company}", 3.0)

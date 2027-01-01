@@ -3,7 +3,7 @@ mission "The Librarian's Inventory"
     description "Take the news to Father Anselm at Port Azure."
     source "Havana"
     destination "Port Azure"
-    reward auto
+    reward 340
     deadline auto
     to offer
         has "A Book Under Seal: done"

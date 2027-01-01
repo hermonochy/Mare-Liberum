@@ -3,7 +3,7 @@ mission "The Cooks' Petition"
     description "The sea cooks have gone on strike. Take their petition from Tortuga to the victuallers at Port de Lune."
     source "Tortuga"
     destination "Port de Lune"
-    reward auto
+    reward 320
     deadline auto
     to show
         expression time >= 700 and jobs >= 2

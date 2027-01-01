@@ -3,7 +3,7 @@ mission "The Pattern Book"
     description "Take the right figures to Belloc at Port Azure, and don't say who they're from."
     source "Port de Lune"
     destination "Port Azure"
-    reward auto
+    reward 440
     deadline auto
     to offer
         has "A Bolt Out of Place: done"

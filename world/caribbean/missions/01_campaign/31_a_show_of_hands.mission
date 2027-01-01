@@ -3,7 +3,7 @@ mission "A Show of Hands"
     description "Take Marda Quill to Commodore Hester Flint of the free captains, at Free Sailors' Haven, and ask if she knows where Isabel Crowe went."
     source "Wreckers' Moon"
     destination "Free Sailors' Haven"
-    reward auto
+    reward 240
     passengers 1
     deadline auto
     to offer

@@ -12,12 +12,16 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from tidebound import world_data  # noqa: E402
+from tidebound.mission_events import load_mission_events  # noqa: E402
 from tidebound.script_actions import PARSERS  # noqa: E402
 
 ANY_PORT = {"", "any port", "any harbour", "any harbor", "*"}
 FLAGS_SET_BY_ENGINE = {"tutorial_oars_practised", "tutorial_combat_practised", "tutorial_sails_practised"}
+FLAGS_ABOUT_PLACES = ("landed_on:", "visited_port:", "port_visits:", "island_discovered:")
 FLAG_READERS = re.compile(r"\b(?:has_flag|flag)\(\s*(['\"])(.+?)\1\s*\)")
 EMITTERS = re.compile(r"\bemit_event\s+\"?([a-z_]+)")
+PORT_MAKERS = re.compile(r"\bcreate_entity\s+port\s+\"([^\"]+)\"")
+SCENE_PLAYERS = re.compile(r"\bplay_scene\s+\"?(\w+)")
 MISSION_READERS = re.compile(r"\b(?:has_mission|since_mission|mission)\(\s*(?:'((?:[^'\\]|\\.)*)'|\"((?:[^\"\\]|\\.)*)\")\s*\)")
 FLAG_WRITERS = {"set", "set_flag", "add_flag", "increment_flag"}
 NUMBERED_SCENE = re.compile(r"(waypoint|objective)_\d+|when(\|\d+)?")
@@ -37,11 +41,12 @@ class MissionChecker:
             row[0]
             for table in (world_data.STARTING_PORT_DATA, world_data.REGIONAL_PORT_DATA, world_data.FACTION_PORT_DATA)
             for row in table
-        }
+        } | {name for mission in self.missions for name in PORT_MAKERS.findall(mission.path.read_text(encoding="utf-8"))}
         self.mission_names = {name for mission in self.missions for name in (mission.mission_id, mission.title, mission.name)}
         self.flags_written = set(FLAGS_SET_BY_ENGINE)
         self.flags_read = []
         self.events_emitted = {word for mission in self.missions for word in EMITTERS.findall(mission.path.read_text(encoding="utf-8"))}
+        self.scenes_played = {mission.path: set(SCENE_PLAYERS.findall(mission.path.read_text(encoding="utf-8"))) for mission in self.missions}
 
     @staticmethod
     def names_for_conditions(game_class):
@@ -56,6 +61,7 @@ class MissionChecker:
         self.problems.append(f"{mission.path.relative_to(PROJECT_ROOT)}: {message}")
 
     def run(self):
+        load_mission_events(world_data.MISSION_DIR)
         for mission in self.missions:
             self.check_route(mission)
             self.check_expressions(mission)
@@ -64,7 +70,7 @@ class MissionChecker:
             for section, nodes in mission.sections.items():
                 self.check_section(mission, section, nodes)
         for mission, flag in self.flags_read:
-            if flag not in self.flags_written:
+            if flag not in self.flags_written and not flag.startswith(FLAGS_ABOUT_PLACES):
                 self.report(mission, f"reads flag '{flag}', which nothing sets")
         self.check_titles()
         self.check_ship_attributes()
@@ -184,7 +190,7 @@ class MissionChecker:
 
     def check_section(self, mission, section, nodes):
         occasion = section.partition("|")[0]
-        if occasion not in self.occasions | self.events_emitted and not NUMBERED_SCENE.fullmatch(section):
+        if occasion not in self.occasions | self.events_emitted | self.scenes_played[mission.path] and not NUMBERED_SCENE.fullmatch(section):
             self.report(mission, f"'on {occasion}' will never play, because nothing by that name happens")
         labels, targets = set(), []
         self.walk(mission, nodes, labels, targets)

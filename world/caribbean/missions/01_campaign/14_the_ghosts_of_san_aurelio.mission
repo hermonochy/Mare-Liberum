@@ -3,7 +3,7 @@ mission "The Ghosts of San Aurelio"
     description "The garrison at the old monastery of San Aurelio is refusing to stand guard, because the place is haunted. Go there with Captain Vidal and Lieutenant Arana, and see what it is."
     source "Northwatch"
     destination "San Aurelio"
-    reward auto
+    reward 320
     deadline auto
     illustration "chapel"
     to offer

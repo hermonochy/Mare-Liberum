@@ -3,7 +3,7 @@ mission "What Jack Lost"
     description "Jack has been paying somebody at Saint's Refuge for ten years. He wants you to take this year's money."
     source "Black Flag Anchorage"
     destination "Saint's Refuge"
-    reward auto
+    reward 440
     deadline auto
     to offer
         has "The Other Knife: done"

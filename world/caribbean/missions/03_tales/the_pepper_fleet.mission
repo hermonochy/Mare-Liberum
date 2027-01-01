@@ -3,7 +3,7 @@ mission "The Pepper Fleet"
     description "Three captains have lost their pepper to the same raider. Get him with the last of it, then report to Northwatch."
     source "Belle Rive"
     destination "Northwatch"
-    reward auto
+    reward 640
     deadline auto
     objective kills 1
     enemy "Black Sneeze" "Brig" fighting fleeing laden

@@ -4,8 +4,7 @@ mission "An Audience with Captain Vane"
     source "Port Royal"
     destination "Black Flag Anchorage"
     lead "Toby Briggs is asleep in your cabin with his copybook under his head. It is time to take him home to Port Royal."
-    reward auto
-    risk 0.6
+    reward 480
     deadline auto
     illustration "vane"
     to offer

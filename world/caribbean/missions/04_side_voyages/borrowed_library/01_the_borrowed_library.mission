@@ -3,7 +3,7 @@ mission "The Borrowed Library"
     description "The magistrate at Saint Brigid has seized a travelling library. Take its librarian's appeal to him."
     source "Port Azure"
     destination "Saint Brigid"
-    reward auto
+    reward 320
     deadline auto
     to show
         expression time >= 800 and jobs >= 2

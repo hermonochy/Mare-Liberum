@@ -3,10 +3,9 @@ mission "The Kingdom Below"
     description "One of the Aruun has come back with you. Take the envoy, Sael, to Doctor Salvatierra's three captains at San Telmo."
     source "Mermaid's Rest"
     destination "San Telmo"
-    reward auto
+    reward 760
     passengers 1
     deadline auto
-    passengers 1
     to offer
         has "A Door in the Reef: done"
     on offer

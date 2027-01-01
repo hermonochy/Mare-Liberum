@@ -1,0 +1,24 @@
+mission "A Letter by Hand"
+    category "ambient"
+    ambient true
+    offer_at "near_ship"
+    repeatable true
+    cooldown 240
+    max_triggers 1
+    priority 14
+    offer_expression "at_sea and time >= 1500 and ships_nearby(650) > 0 and mission('Nineteen Days') != 'done' and flag('letter_by_hand') == false"
+    speaker offer "The mate of a fishing boat"
+    on offer
+        conversation
+            `A fishing boat comes alongside. There's a woman in the bow, with her sleeves rolled up, and she's holding out an envelope on the end of a boathook.`
+            `"You said that we'd meet you about here," she calls. "You gave me five shillings!" It's damp, and it smells of mackerel.`
+            `*Dear Me,* it says. *I'm writing this one on a fish box. I only wanted to say that it gets easier. It doesn't, actually, but I thought that you might like to hear it from somebody. Have you had anything to eat? Me.*`
+            choice
+                `"Did I say anything else?"`
+                    `"You said, *don't let them catch you being sad*," shouts the woman. "And then you bought a cod!"`
+                    set_flag "letter_by_hand" true
+                    close
+                `Have something to eat.`
+                    `It's a bit of cold bacon. You do feel better. It's very annoying.`
+                    set_flag "letter_by_hand" true
+                    close

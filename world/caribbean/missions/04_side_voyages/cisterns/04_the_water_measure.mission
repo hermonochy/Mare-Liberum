@@ -3,7 +3,7 @@ mission "The Water Measure"
     description "Doña Elena wants the pipe closed. Rafael Ortiz has a different idea, and it needs a pump from Port Royal."
     source "Puerto Cielo"
     destination "Port Royal"
-    reward auto
+    reward 440
     deadline auto
     to offer
         has "A Pipe Behind the Wall: done"

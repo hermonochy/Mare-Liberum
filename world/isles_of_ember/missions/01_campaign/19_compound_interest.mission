@@ -1,0 +1,63 @@
+mission "Compound Interest"
+    category "main"
+    description "Race Sir Ambrose Gilt's yacht from Glasshaven, round by Sandglass, to Quietwater. If you win, you can have his croquet lawn for a day."
+    source "Glasshaven"
+    destination "Quietwater"
+    waypoint "Sandglass" "Put in at Sandglass, and get your ticket stamped."
+    reward 300
+    deadline auto
+    objective race says "Beat the Compound Interest home to Quietwater"
+    racer "Compound Interest" "Dispatch Schooner" urgent
+    lead "Sir Ambrose is on the quay at Glasshaven, in a yachting cap. He's got a stopwatch."
+    to offer
+        has "Bad Luck, Sir Ambrose: done"
+    on offer
+        conversation
+            `The whole Club has come down to see it, in last night's paper hats. His yacht's as thin as a knife, and as white as a tooth. She's called the *Compound Interest*.`
+            `"She doesn't look like a lot, to begin with," says Sir Ambrose fondly. "And then before you know it... Well! Out to Sandglass, and get your ticket stamped, and then home to Quietwater. If I win, you go away. If *you* win, you can have my lawn for a day. Any day you like."`
+            choice
+                `"The fourteenth."`
+                    `"That's the Feast," says Sir Ambrose. His eyes are shining. "That's the very *day*. Oh, you're a *sport*." He shakes your hand. He's got a grip like a bull terrier.`
+                    accept
+                `"I want it in writing."`
+                    `"Oh, *rather*," he says. He's hurt. He writes it on the back of his hand of cards, and he signs it. A man in a striped waistcoat signs it as well. "I've never welshed on a bet in my life," says Sir Ambrose. You find that you believe him. It's the only thing that he wouldn't do.`
+                    accept
+                `"Give me an hour to trim her."`
+                    defer
+    on accept
+        log "We're racing Sir Ambrose Gilt's yacht, the Compound Interest, out to Sandglass and back to Quietwater. If we win then we get his croquet lawn for the fourteenth."
+    on depart
+        conversation
+            `A gun goes off. Six hundred people in paper hats say "*Oooh*".`
+            `"What do I do?" says Osric.`
+            `"Lean," says Juno Pell.`
+    on waypoint_1
+        conversation
+            `There's an old woman at a table at the end of the jetty, with four hundred hourglasses. She stamps your ticket. She turns one of them over, and she gives you a nod, and a wink.`
+            `"You've got a minute more than you think," she says.`
+    on race_won
+        conversation
+            `You come in past the bandstand with everything up and the hat off the bosun. There's nobody there to cheer but a man in a striped waistcoat. He cheers.`
+    on race_lost
+        conversation
+            `She's in before you, with her sails stowed, and her flags out. Sir Ambrose is sitting on the quay, in a deck chair, with a drink.`
+            `"Bad luck!" he calls. And then he leans forward. He can't help it. "Double or quits?" says Sir Ambrose.`
+    on visit
+        conversation
+            `Sir Ambrose comes up the quay ten minutes after you with his cap on back to front. He isn't angry. It's worse than that. He's *delighted*.`
+            `"By Jove, that was *close!*" he says. "I haven't lost since I was nine! You shall have your lawn. It's the fourteenth, and there'll be strawberries. A bet's a bet." He mops his neck. Then you see it come over him again. He's got a card out before he knows that he's done it. "Double or quits?" he says.`
+            `"What on?"`
+            `"*You!*" says Sir Ambrose. "You'll never get that Door open. I'll bet you that you don't. I'll bet you, oh, I'll bet you everything that I've got on the Quiet."`
+            choice
+                `"Write it down."`
+                    goto write
+                `"Against what?"`
+                    `"A shilling," says Sir Ambrose. "You owe me one for the parrot."`
+                    goto write
+            label write
+                `He writes it down. *Everything I have on the Quiet, to one shilling, that <player_name> does not open the Door. A. Gilt.* He signs it with a flourish. He's breathing hard. The man in the striped waistcoat witnesses it.`
+                `"You do know that I'm going to have to try and stop you," says Sir Ambrose. He's quite apologetic about it. "I mean to say. *Now* it's serious."`
+    on complete
+        log "We beat the Compound Interest. We've got the croquet lawn at Quietwater for the fourteenth of the month. There'll be strawberries."
+        log "He couldn't stop. He's bet me everything that he has on the Quiet, against a shilling, that we won't get the Door open. I've got it in writing. I've put it in my hat."
+        modify_entity port "Quietwater" news "There's been a visitor, and a *race*. The man in the striped waistcoat has had to go and lie down. He's combed the lawn again, in case they come back."

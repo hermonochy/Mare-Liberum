@@ -3,7 +3,7 @@ mission "The Free Captains' Vote"
     description "Hester Flint's year as commodore is up, and she has asked you to carry the ballot box to Port Royal."
     source "Free Sailors' Haven"
     destination "Port Royal"
-    reward auto
+    reward 480
     deadline auto
     to show
         expression flag("campaign_complete") and since_mission("A Last Passage") >= 2000

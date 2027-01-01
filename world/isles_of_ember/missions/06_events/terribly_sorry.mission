@@ -1,0 +1,14 @@
+mission "Terribly Sorry"
+    category "event"
+    event at_sea and time >= 2000 and speed > 10 and cargo_load >= 4 and mission('The Second Rising') != 'done'
+    event_delay 40 120
+    event_pause_while_docked true
+    event_repeatable true
+    event_max_triggers 2
+    event_cooldown 900
+    event_faction "Ashen Compact"
+    event_attitude "hostile"
+    event_action spawn_fleet "Captain Crumb's Ships" "Captain Crumb" 1 2 2 0.45 900 "Sloop" "Brigantine" fighting bounty attitude=hostile faction="Ashen Compact" bounty=30
+    event_announcement "Black sails. A very large man is waving a tray at you. \"We're ever so sorry about this!\" he shouts. \"Would you mind *stopping?*\"" 8
+    event_journal_entry "We were set on by the Ashen Compact. They apologised before they started."
+    event_on_complete journal "The Compact have gone. There was a basket of rolls floating where they'd been."

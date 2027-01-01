@@ -3,7 +3,7 @@ mission "The Winter Account"
     description "Take the convoy's account to the commissioners at Port Royal, and the commodore's lantern to Saint Brigid."
     source "Stormhaven"
     destination "Saint Brigid"
-    reward auto
+    reward 580
     deadline auto
     waypoint "Port Royal" "Tell the commissioners how it was done"
     objective route

@@ -1,0 +1,10 @@
+mission "The Sea Goes Out"
+    category "event"
+    event at_sea and speed > 6 and mission('Bell Street') == 'done' and mission('Not Without Me') != 'done' and flag('sea_went_out') == false
+    event_delay 30 90
+    event_action set_wind 90 0.2 120
+    event_action set_flag "sea_went_out" true
+    event_announcement "The ship sinks about two feet, all at once, like a lift of the stomach. So does everything else. There are rocks standing up along the shore that nobody has ever seen dry." 8
+    event_journal_entry "The tide went out today when it was supposed to be coming in. We all felt it. Wyn wrote down the time. Her hand wasn't steady."
+    event_max_triggers 1
+    event_pause_while_docked true

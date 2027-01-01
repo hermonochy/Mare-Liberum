@@ -1,0 +1,22 @@
+mission "A Gentleman in a Rowing Boat"
+    category "ambient"
+    ambient true
+    offer_at "sea"
+    repeatable true
+    cooldown 240
+    max_triggers 1
+    priority 12
+    offer_expression "at_sea and speed > 5 and time >= 700 and mission('One Knock') != 'done' and flag('bond_salesman_met') == false"
+    speaker offer "A gentleman in a rowing boat"
+    on offer
+        conversation
+            `He's rowed out to you, in a good suit. He's got a case on his knees. "Quiet Bonds!" he says. "Have you thought about your *future*, Captain? When the Last Knock comes, will you be lying in bed with your feet up? Or will you be out *here?*"`
+            choice
+                `"I rather like it out here."`
+                    `"Oh," says the gentleman. He looks about him. It's a lovely morning. He takes off his hat, and the wind gets at his hair. "Do you know," he says, "I've never looked up."`
+                    set_flag "bond_salesman_met" true
+                    close
+                `"What happens if he doesn't stop?"`
+                    `He opens his mouth. He opens up the case, and looks through it, right down to the bottom. "There isn't a leaflet for that," he says slowly.`
+                    set_flag "bond_salesman_met" true
+                    close

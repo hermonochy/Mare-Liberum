@@ -3,7 +3,7 @@ mission "A Mark That Moved"
     description "Find Mr Fisk, who used to enter the corrections. He has retired to King's Sounding."
     source "Port Royal"
     destination "King's Sounding"
-    reward auto
+    reward 350
     deadline auto
     to offer
         has "The Cartwright's Trial: done"

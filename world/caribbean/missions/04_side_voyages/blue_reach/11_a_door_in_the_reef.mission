@@ -3,11 +3,10 @@ mission "A Door in the Reef"
     description "Take Doctor Salvatierra and Tomás Vale west from Last Light, along the Saint Oria's course, and ring the bell."
     source "Last Light"
     destination "Mermaid's Rest"
-    reward auto
+    reward 900
     passengers 2
     deadline auto
     illustration "storm"
-    passengers 2
     to offer
         has "The Chartless Light: done"
     on offer

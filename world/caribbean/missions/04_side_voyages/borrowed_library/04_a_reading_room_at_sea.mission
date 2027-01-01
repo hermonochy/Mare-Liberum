@@ -3,7 +3,7 @@ mission "A Reading Room at Sea"
     description "Take Father Anselm's letter to the magistrate at Saint Brigid, and then fetch the second volume from Nell Pike at Tortuga."
     source "Port Azure"
     destination "Tortuga"
-    reward auto
+    reward 480
     deadline auto
     waypoint "Saint Brigid" "Deliver Father Anselm's letter to the magistrate, and see what he says"
     objective route

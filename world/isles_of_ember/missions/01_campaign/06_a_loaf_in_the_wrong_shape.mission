@@ -1,0 +1,61 @@
+mission "A Loaf in the Wrong Shape"
+    category "main"
+    description "Take Miss Ione Marchbanks to Hearthmere. She has to see a loaf."
+    source "Tally"
+    destination "Hearthmere"
+    reward 190
+    deadline auto
+    passengers 1
+    lead "Miss Marchbanks is waiting for you at Tally, with her satchel. She has to see a loaf."
+    to offer
+        has "Noted: done"
+    on offer
+        conversation
+            `Miss Marchbanks has eleven thousand index cards, in shoe boxes. She's put them all on the quay, in order, and she's sitting on *S to T*.`
+            `"Every island's got one," she says. "There's a bell that they ring wrong at Lanternfall. At the Sable Steps they've got a statue, and they *turn* it. I've been everywhere except Hearthmere. They make a loaf. They won't tell anybody why it's that shape. I wrote to them, and they sent me back a picture of a fist."`
+            choice
+                `"Bring your boxes aboard."`
+                    accept
+                `"What's it got to do with Underhearth?"`
+                    `"Nothing!" says Miss Marchbanks. "Nothing's got anything to do with anything. That's what's so lovely about it. But you can't go to Underhearth without a boat, and you won't take me there till you trust me. So I thought that we might start with bread."`
+                    accept
+                `"I can't take you today."`
+                    defer
+    on accept
+        set ione_aboard true
+        log "Taking Miss Marchbanks to Hearthmere, and eleven thousand index cards. She has to see a loaf."
+    on depart
+        conversation
+            `By supper she has interviewed the whole crew. She's found out that the cook touches the mast for luck, and that two of the hands won't whistle on a Friday, and that they've all got a different reason.`
+            `"What do *you* do?" she asks Mrs Hale.`
+            `"Mind my own business," says Mrs Hale.`
+            `Miss Marchbanks writes that down. *Rare*, she puts.`
+    on visit
+        conversation
+            `The oldest baker at Hearthmere is called Mrs Bunce. She's got her arms folded. So has her daughter, and so has *her* daughter. The smallest one's about six. She has to stand on a flour bin.`
+            `"It's the Long Loaf," says Mrs Bunce. "You start off with a quarter turn. Then you leave it. Then you bring it half a turn back."`
+            `There's one on the table, a yard long and shining. It's plaited one way, and then there's a gap, and then it's plaited the other way. Miss Marchbanks goes all round it with a ruler. She's got the tip of her tongue out.`
+            `"Why do you leave it?" she says.`
+            `"That's where you wait."`
+            `"What for?"`
+            `They all look at each other. It's plain that nobody has ever asked. "Till it's *ready*," says the little one. She's very scornful about it.`
+            `"Suppose that somebody did it all in one go, without the gap?"`
+            `The flour's stopped falling. "There was a man from Tally who came and did that," says Mrs Bunce. "He said that it'd save four minutes. My gran threw him in the harbour."`
+            choice
+                `"Quite right too."`
+                    `Mrs Bunce unfolds one of her arms, and cuts you the crust.`
+                `"Was it any good? His loaf?"`
+                    `"It was *lovely*," says Mrs Bunce. "That wasn't the *point*."`
+            `Miss Marchbanks is writing it all on a card. *Quarter turn. Rest. Half turn back.* She underlines *nonsense*, and sighs, as if somebody had given her a present.`
+    on complete
+        conversation
+            `You walk back along the edge of the bean field. The ground's hot, right through your boots. The beans are up over your head, and it's only March.`
+            `There's an old iron wheel sticking up out of the corner of the field, as big as a cart's. There are hens sitting on it.`
+            `"What's that?" you ask.`
+            `"That's the old pump," says Mrs Bunce's daughter. "It was never joined on to anything."`
+            `Miss Marchbanks has sat down on the bank to sort her cards. She's humming again. You know the tune, and you can't think from where, and then you can. It's what the little girls were skipping to at Mothlight.`
+            `"You said that there was singing," you say. "At Underhearth."`
+            `"Oh, everybody knows *that*," says Ione Marchbanks. "You have to put your ear to the door."`
+        modify_entity port "Hearthmere" news "A young lady came to look at the Long Loaf. She measured it. Mrs Bunce says that she was very respectful, and she only had to be told twice."
+        log "At Hearthmere they make a loaf with a quarter twist, and a gap, and half a twist back. They threw a man in the harbour for leaving out the gap. Nobody knows why. Miss Marchbanks is delighted."
+        log "She says that there's a door at Underhearth, and if you put your ear to it then you can hear singing. She says that everybody knows that."

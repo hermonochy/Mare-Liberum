@@ -59,6 +59,10 @@ class TownPlanner:
         self.quay_outline = harbour.quay_outline
         self.streets, self.lanes, self.buildings, self.fields, self.stalls, self.plaza = [], [], [], [], [], []
         self.taken = []
+        for battery in harbour.batteries:
+            corners = [battery[0], battery[-3], battery[-2], battery[-1]]
+            middle = sum(x for x, _ in corners) / 4, sum(y for _, y in corners) / 4
+            self.taken.append((middle, math.dist(middle, corners[0]), corners))
         target = self.chance.randint(*self.profile["buildings"])
         self.target = max(5, round(target * (PLAN["sparsest"] + (PLAN["densest"] - PLAN["sparsest"]) * self.wealth)))
 

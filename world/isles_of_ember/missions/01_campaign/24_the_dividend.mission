@@ -1,0 +1,68 @@
+mission "The Dividend"
+    category "main"
+    description "Sir Ambrose Gilt is going to sink the relief. Catch the Dividend, and then get to Vesper Quay."
+    source "Quietwater"
+    destination "Vesper Quay"
+    reward 1400
+    deadline auto
+    objective kills 3
+    enemy "Dividend" "Frigate" aggressive stubborn bounty
+    enemy "Annuity" "Corvette" aggressive
+    enemy "Small Print" "Brig" fighting
+    enemy_faction "Subscribers' Club"
+    support_ship "Assurance" "Frigate" aggressive
+    support_ship "Second Rising" "Corvette" aggressive
+    support_ship "Cottage Loaf" "Brig" fighting
+    battlefield "the dark water off Halfway" 14500 6400
+    illustration "black_fleet"
+    lead "The Dividend is out there with her lights off. Cast off from Quietwater, and get after her."
+    to offer
+        has "Croquet: done"
+    on offer
+        conversation
+            `"He's going to run down the relief," says Juno. "If they don't get there, it won't *matter* about the gates."`
+            `The steam's still going up, behind you. They're all dancing in it, guests and everybody. Mrs Hale's by the wheel already. She has tied her hat on.`
+            `"*Well?*" says Mrs Hale.`
+            choice
+                `"Cast off. Everything she'll carry."`
+                    accept
+                `"The ship's not fit. Give me one hour."`
+                    `"He's only got the three ships," says Mrs Hale. "I dare say they'll wait for you."`
+                    defer
+    on accept
+        log "We're going after the Dividend. She's got two others with her, and they've all got their lights out."
+    on depart
+        conversation
+            `You're half a mile out when something huge comes up on your quarter, with every lamp lit, and the gold shining all over her stern. There's a light flashing.`
+            `"*Good evening,*" Juno reads. "*It is a quarter past. I hope that I'm not late.*"`
+            `And on your other side there's a smell of fresh bread. "We've put them below, with a blanket each!" shouts Hob Carrow. "They're having *cocoa!*"`
+    on kill
+        conversation
+            `<event_ship> is out of it. You can hear a voice, across the water, through a speaking trumpet. It's as cheerful as ever.`
+            `"Oh, good *shot*, sir!" it says. "Bad luck, us!"`
+    on victory
+        conversation
+            `It's over. There's just the smoke, and a lot of paper hats floating about. Hob's people are fishing for swimmers. They've got a tray out.`
+            `Sir Ambrose Gilt comes over your rail in a blanket, with a bun in his hand. He's wet through, and he's pink, and he's having the time of his life.`
+            `"I say," says Sir Ambrose, "what's that *light?*"`
+            `You all look. It's in the north-east, very low down. It's red, and it's leaping about. They've set fire to something, up at Blackwake. They were always going to overdo it.`
+            `"That's *ours!*" says Hob. His voice goes up till it cracks. "That's the sixth! That's the *left-hand wheel!* Oh, listen, they'll be doing the *mother-in-law*..."`
+            choice
+                `"Six, Sir Ambrose."`
+                    `"Six," agrees Sir Ambrose. He looks at you very fondly. "It isn't the Door, though, is it? I'll give you *evens*."`
+                `Pass him another bun.`
+                    `"Awfully decent," says Sir Ambrose. He eats it. He's got one eye on that light. "It isn't the *Door*, though, is it?" he says. "I'll give you *evens*."`
+    on visit
+        conversation
+            `Every window at Vesper Quay has got somebody in it, and they're all looking east.`
+            `"That's Blackwake," whispers Mr Loomis, at the Beacon Office. He's got hold of your sleeve. "And there ought to be one from the Abbey. It ought to have come by now. It's an old wheel. They're rather *elderly*." Nobody's breathing. Somebody has turned round, so as not to have to watch.`
+            `And a little white light comes on, in the east, quite steady. It's only a candle, by the look of it, in a window. It's the kind of light that you'd put out for somebody who was coming home late.`
+            `"That's seven," says Mr Loomis, at the top of his voice.`
+            `The lamp over the door goes out.`
+            `They all look at it. It has been burning for two hundred years. Mr Loomis puts his hand over his mouth. And then Osric Tallow reaches up, and takes it down, and he gets out his matches, and lights it. He hangs it up again. It takes him about six seconds.`
+            `"There," says Osric. "That's all it wants."`
+    on complete
+        log "The Dividend's sunk, and so are the others. Captain Thorne was there at a quarter past, as she'd said. Hob's people had a tray out for the survivors."
+        log "All the gates are open. There were seven lamps, one after the other, right round the chain. The last one was a candle in a window."
+        log "There's only the Door now."
+        modify_entity port "Vesper Quay" news "The lamp over the Beacon Office went out last night, for the first time in two hundred years. It was out for six seconds. Mr Loomis says that he feels a great deal better."

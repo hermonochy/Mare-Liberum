@@ -4,7 +4,7 @@ mission "The Storms We Remember"
     description "Return Mateo Arce's corrected chronometer report to Bellweather Cay and decide whether the restored tide archive should be public."
     source "San Aurelio"
     destination "Bellweather Cay"
-    reward auto
+    reward 720
     deadline auto
     offer_at "port"
     offer_expression "mission('The Missing Hour') == 'done'"

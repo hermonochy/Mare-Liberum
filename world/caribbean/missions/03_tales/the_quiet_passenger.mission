@@ -3,7 +3,7 @@ mission "The Quiet Passenger"
     description "A man who will not say a word wants to go from Santa Isabela to Saint's Refuge. He has paid in advance."
     source "Santa Isabela"
     destination "Saint's Refuge"
-    reward auto
+    reward 300
     deadline auto
     passengers 1
     to show

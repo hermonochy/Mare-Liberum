@@ -3,7 +3,7 @@ mission "Double or Quits"
     description "Creech wants the yacht and not the money. He has sent a cutter after Lord Tansy. Sail with him to Santa Isabela."
     source "Nueva Esperanza"
     destination "Santa Isabela"
-    reward auto
+    reward 640
     deadline auto
     objective kills 1
     enemy "Foreclosure" "Cutter" aggressive hunting

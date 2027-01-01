@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from ..geometry import point_in_polygon
 from . import catalogue, outlines
 from .document import PROJECT_ROOT, WORLDS_FOLDER
+from .renaming import missions_that_mention
 
 WAY_OUT = 420.0
 BERTHS_APART = 150.0
@@ -25,7 +26,7 @@ class Problem:
 
 
 def look_over(chart):
-    found = [*wrong_names(chart), *wrong_references(chart.objects), *wrong_harbours(chart), *wrong_coasts(chart), *wrong_odds_and_ends(chart)]
+    found = [*wrong_names(chart), *wrong_references(chart), *wrong_harbours(chart), *wrong_coasts(chart), *wrong_odds_and_ends(chart)]
     return sorted(found, key=lambda problem: not problem.serious)
 
 
@@ -39,12 +40,14 @@ def wrong_names(chart):
                 yield Problem(f"{count} {word} are all called {name}.", kind == "harbour", place.id, True)
 
 
-def wrong_references(objects):
-    allowed = {}
+def wrong_references(chart):
+    objects, allowed = chart.objects, {}
     for path, name, source in catalogue.references(objects):
         if source not in allowed:
             allowed[source] = catalogue.choices(objects, source)
         if name and name not in allowed[source]:
+            if source == "picture place" and missions_that_mention(chart.document.missions_folder, name):
+                continue  # a harbour that a mission makes
             kind = {"ship": "ship class", "built ship": "ship class", "yard": "shipyard", "good": "kind of goods", "role": "kind of traffic"}.get(source, source)
             words = f"{catalogue.title_of(path[:1])} mentions {name}, but there is no such {kind}."
             yield Problem(words, source in {"yard", "ship", "built ship"}, path)

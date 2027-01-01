@@ -1,0 +1,40 @@
+mission "The Man Who Was Beside Himself"
+    category "side"
+    description "Something went wrong with the counting. There are two Mr Pettigrews at Tallowmere, and only one Mrs Pettigrew. She'd like a second opinion."
+    source "Tallowmere"
+    destination "Reedhaven"
+    reward 230
+    deadline auto
+    passengers 2
+    to show
+        expression mission('One for One') == 'done' and jobs >= 4
+    on offer
+        conversation
+            `"It came out *even*," says Tib. He's beside himself. "I *counted*."`
+            `They're sitting side by side on a bench, in two brown overcoats, with their hands on their knees. They're both bald. They're both eating the same bun.`
+            `"He came to give back my umbrella," says Mr Pettigrew.`
+            `"And then there was the soup," says Mr Pettigrew.`
+            `"It *isn't* even," says Mrs Pettigrew. She's a big, warm, decisive person, and she's knitting a second muffler. "I've got one of them who'll dry up, and I've got one who can do the *gutters*. I've had them both for a fortnight. I know that it isn't right. I just thought that I'd ask somebody if it was *wrong*."`
+            choice
+                `"Auntie Teasel would know."`
+                    accept
+                `"Which of them's yours?"`
+                    `"I don't think that I'd better say," says Mrs Pettigrew. "It might hurt his feelings."`
+                    accept
+                `"I'd keep quiet about it, if I were you."`
+                    defer
+    on accept
+        log "There are two Mr Pettigrews at Tallowmere. Tib's very upset. I'm taking them both to Auntie Teasel."
+    on visit
+        conversation
+            `Auntie Teasel puts out three chairs.`
+            `She listens to the one, on the left, and she listens to the other one, on the right. She has them both put out their tongues. She has some tea.`
+            `"There'll be somebody, over there, who's gone without a *husband*," says Auntie Teasel.`
+            `The one on the right turns his hat round. "There isn't," he says. "She died in the spring. I'd just, I was only bringing back his umbrella. There was a light on. She said, *wipe your feet.*" He's got a crumb on his chin, and his eyes are swimming. "Nobody'd *said* it to me since March."`
+            `The other Mr Pettigrew gives him half of the bun.`
+    on complete
+        conversation
+            `"Well?" says Mrs Pettigrew. She's come along as well. She's been in the passage, with her ear to the reeds.`
+            `"You'll want a wider *bench*," says Auntie Teasel.`
+        log "They're keeping them both. There was nobody left at home for the other one. They want a wider bench."
+        log "Tib has put it down on the slate as a remainder."

@@ -3,7 +3,7 @@ mission "A Chart Beneath the Bell"
     description "Marda Quill has dredged up a small bronze bell that rings by itself. Take it to Keeper Orlan at Bellweather Cay."
     source "Wreckers' Moon"
     destination "Bellweather Cay"
-    reward auto
+    reward 520
     deadline auto
     illustration "chart_table"
     to show

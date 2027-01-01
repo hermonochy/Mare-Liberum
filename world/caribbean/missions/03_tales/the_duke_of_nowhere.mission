@@ -3,10 +3,9 @@ mission "The Duke of Nowhere"
     description "A deposed duke wants a passage to Port de Lune, where he means to raise an army. He has asked if there will be soup."
     source "Nueva Esperanza"
     destination "Port de Lune"
-    reward auto
+    reward 330
     passengers 1
     deadline auto
-    passengers 1
     to show
         expression time >= 1300 and jobs >= 2
     on offer

@@ -3,7 +3,7 @@ mission "A Silent Congregation"
     description "Take the burial register of Saint Edmund's Rest to Eleanor Whitmore, the doctor's daughter, at Pelican's Rest."
     source "Saint Edmund's Rest"
     destination "Pelican's Rest"
-    reward auto
+    reward 70
     deadline auto
     illustration "chapel"
     to offer

@@ -1,0 +1,47 @@
+mission "A Few Words"
+    category "side"
+    description "You've agreed to make the speech at the Annual Disagreement, at Otherwise. Nobody will tell you what about, because they can't agree."
+    source "Halfpenny Bank"
+    destination "Otherwise"
+    reward 240
+    deadline auto
+    to show
+        expression time >= 1900 and jobs >= 3
+    on offer
+        conversation
+            `There are two gentlemen at the bank, and they're both from Otherwise. They've come separately. They've each got a contract, and it has your signature on it.`
+            `"You're speaking for *us*," says the tall one. "You said so. You said that on the one hand there was a very great deal to be said for it."`
+            `"On the *other* hand," says the short one. "That was the bit that I liked. You came down for the other hand."`
+            `"What's the question?" you ask them.`
+            `They stare at you. "We voted to *leave out* the question," says the tall one. "It was only causing trouble."`
+            choice
+                `"I'll be there. Save me a chair."`
+                    `"Which side of the room?" they say.`
+                    accept
+                `"I'd rather be boiled."`
+                    `"There was a *motion* about that," says the short one.`
+                    defer
+    on accept
+        log "I'm making the speech at Otherwise, at the Annual Disagreement. I've agreed to speak for both sides. I don't know what it's about. Nor do they."
+    on visit
+        conversation
+            `There's a hall, with a line down the middle. There are two hundred on the one side, and two hundred on the other. There's a chair on the line. They sing the anthem. It's got two tunes.`
+            `You get up. You can see a boy, in the front row, with his foot an inch over, and his mother moving it back.`
+            choice
+                `Agree with everybody.`
+                    `You do it for ten minutes. You say that you've never met so many people who were so nearly right. By the end of it you can hear them breathing. "They're *making fun* of us," says somebody on the left.`
+                    `"They *are*," says somebody on the right.`
+                    goto worst
+                `Tell them about the goose.`
+                    `You hadn't meant to. You only wanted to fill in some time. You do the voices. You do the pram. You get to the end, and you sit down, and there's an awful silence.`
+                    `"What's that got to do with *anything?*" says somebody on the left.`
+                    `"That's *just* what I was going to say," says somebody on the right.`
+                    goto worst
+            label worst
+                `They've turned to look at one another.`
+                `"That's the worst speech that I ever heard in my life," says the tall gentleman.`
+                `"It was *shocking*," says the short one. He's got up. He's so moved that he has stepped over the line. "I've never been so *bored*. Harold, I don't know when I've agreed with you more."`
+                `There's a good deal of shaking hands. Somebody's rolled up the line.`
+    on complete
+        modify_entity port "Otherwise" news "For the first time since the founding, everybody at Otherwise has agreed about something. It was about the speaker. They've asked for the same one next year."
+        log "I made the speech at Otherwise. It was so bad that it brought both of the sides together. They've asked me back."

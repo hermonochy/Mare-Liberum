@@ -1,0 +1,45 @@
+mission "Customs of the Isles"
+    category "side"
+    description "Ione Marchbanks has finished volume one. She'd like the first copy to go to Mrs Bunce, at Hearthmere."
+    source "Errata"
+    destination "Hearthmere"
+    waypoint "Mothlight" "Ione wants to stop and look at something."
+    lead "Ione's at the printer's, at Errata. She's reading the proofs again."
+    reward 180
+    deadline auto
+    passengers 1
+    to offer
+        has "Six O'Clock: done"
+    to show
+        expression since_mission("Six O'Clock") >= 1100
+    on offer
+        conversation
+            `It's a fat blue book, and it smells of glue. *CUSTOMS OF THE ISLES*, it says. *By I. Marchbanks.*`
+            `"I took out the *Vulgar*," says Ione. She's got ink on her nose. "I'd got it in eleven hundred times. I went through with a pen." She turns to the front. There's a page with just the one line on it. *To six old men in slippers, who were right.*`
+            choice
+                `"Mrs Bunce'll want to check it."`
+                    `"She'll want to *correct* it," says Ione. "I've left her some room."`
+                    accept
+                `"I'll be back for it."`
+                    defer
+    on accept
+        log "Ione has finished the first volume. She's taken out the word *vulgar*, eleven hundred times. We're taking a copy to Mrs Bunce."
+    on waypoint_1
+        conversation
+            `It's the little girls. They're skipping. You stand there and listen. It's the same rope, and the same tune, and they all stop at twelve, and stand on one leg.`
+            `But there's a new bit on the end. It's only been there for a week or two.`
+            `*"One for the lady, and one for the King,*`
+            `*Knock on the floor when you've done with your string."*`
+            `They drop the rope, all nine of them. They get down and knock, seven times, on the stones. Then they pick it up again.`
+            `"Why do you do that?" says Ione. She's got her pencil out. It's shaking.`
+            `The smallest one looks at her as if she wasn't very bright.`
+            `"It's *rude* not to," she says.`
+    on visit
+        conversation
+            `Mrs Bunce reads the page about the loaf. She's got a pencil of her own. She puts in a comma. She reads it again.`
+            `"It says here that it was the *first* gate," says Mrs Bunce.`
+            `"Yes," says Ione.`
+            `"I knew *that*," says Mrs Bunce. Nobody says anything at all. Her daughter's looking at the ceiling. "Well," says Mrs Bunce, "I knew it was *something*."`
+    on complete
+        log "Mrs Bunce has put a comma in. She says that she'd always known it was something."
+        log "They've got a new verse at Mothlight. Ione wrote it down. She didn't put anything next to it."

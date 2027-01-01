@@ -16,7 +16,7 @@ class ShipyardFleetMixin:
 
     def active_fleet_entries(self):
         return [(index, ship) for index, ship in enumerate(self.fleet)
-                if not getattr(ship, "parked_port", "")]
+                if not getattr(ship, "parked_port", "") and not self.is_moored(ship)]
 
     def player_ship_stats(self):
         stats = dict(SHIP_CLASSES[self.current_ship])

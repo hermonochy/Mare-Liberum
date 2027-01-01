@@ -26,10 +26,11 @@ class TerrainRenderer:
     heading for. Without them it is done here, a little each frame. Until a tile is ready a coarser one stands in.
     """
 
-    def __init__(self, textures, waters, water_plan):
-        self.painter = TerrainPainter(textures, waters)
+    def __init__(self, textures, waters, water_plan, tints):
+        self.painter = TerrainPainter(textures, waters, tints)
         self.texture_folder = textures.folder
         self.water_plan = water_plan
+        self.tints = tints
         self.crew = None
         self.surveyed = None
         self.tiles = SurfaceCache(TILES_KEPT)
@@ -73,7 +74,7 @@ class TerrainRenderer:
 
     def call_the_crew(self):
         if self.crew is None:
-            self.crew = PaintCrew(self.texture_folder, self.water_plan, workers_available())
+            self.crew = PaintCrew(self.texture_folder, self.water_plan, self.tints, workers_available())
             self.crew.take_survey(self.surveyed)
         for finished in self.crew.collect():
             if finished.edition == self.crew.edition or finished.key not in self.stale:

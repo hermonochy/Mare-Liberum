@@ -3,7 +3,7 @@ mission "Not There at Sunset"
     description "The crew would like to be a long way from Hollow Harbour by sunset. The weather has other ideas."
     source "Hollow Harbour"
     destination "Hollow Harbour"
-    reward auto
+    reward 120
     deadline auto
     illustration "dead_harbour"
     to offer

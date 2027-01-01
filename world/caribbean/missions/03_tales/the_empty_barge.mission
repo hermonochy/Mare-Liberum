@@ -3,8 +3,7 @@ mission "The Empty Barge"
     description "A barge has drifted into Port Royal with nobody aboard. Find out what became of her crew at Isla Verde, and then take the barge home to her owner in Havana."
     source "Port Royal"
     destination "Havana"
-    reward auto
-    cargo_tons 1
+    reward 300
     deadline auto
     waypoint "Isla Verde" "Look for the crew of the empty barge"
     objective route

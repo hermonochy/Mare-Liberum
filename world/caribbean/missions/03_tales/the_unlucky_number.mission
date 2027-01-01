@@ -3,10 +3,9 @@ mission "The Unlucky Number"
     description "Nobody will sail with Zachary Odd, who was born on a Friday the thirteenth under a ladder. Take him to Last Light."
     source "Stormhaven"
     destination "Last Light"
-    reward auto
+    reward 300
     passengers 1
     deadline auto
-    passengers 1
     to show
         expression time >= 1000 and jobs >= 1
     on offer

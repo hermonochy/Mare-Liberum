@@ -1,0 +1,70 @@
+mission "Captain Thorne Regrets"
+    category "main"
+    description "Every relief boat will have to go through the passage at Cinderwatch, under Captain Thorne's guns. She's sent you a note."
+    source "Embercross"
+    destination "Cinderwatch"
+    reward 620
+    deadline auto
+    objective kills 1
+    enemy "Assurance" "Frigate" fighting stubborn
+    enemy_faction "Cinder Throne"
+    support_ship "Second Rising" "Corvette" aggressive
+    support_ship "Cottage Loaf" "Brig" fighting
+    support_ship "Floury Nan" "Schooner" fighting
+    battlefield "the water south of the Doorstep" 11400 7900
+    illustration "fort"
+    lead "A midshipman is looking for you at Embercross, with a tray."
+    to offer
+        has "All the Kettles: done"
+    on offer
+        conversation
+            `It's the same midshipman. He's holding the tray as if there was a bomb on it.`
+            `*Captain Lucasta Thorne presents her compliments to <captain>. She finds that her warrant is now correctly spelt. She will be south of the Doorstep, and would be obliged if <captain> would meet her there, as she would rather not do it in front of people. She has the honour to add that she has enjoyed the pursuit. L.T.*`
+            `"She did that one herself," says the midshipman. "It took her three goes." He looks at his shoes. "She isn't happy about it, if you don't mind my saying. She's been reading something, at night. It's a big old book. The Comptroller sent it to her."`
+            goto questions
+            label questions
+                choice
+                    `"What sort of book?"`
+                        `"It's got burned edges," says the midshipman.`
+                        goto questions
+                    `"My compliments to Captain Thorne. We'll be there."`
+                        accept
+                    `"I'm washing my hair."`
+                        `He writes it down. He's very conscientious.`
+                        defer
+    on accept
+        log "Captain Thorne has corrected her warrant. We're to meet her south of the Doorstep. Hob Carrow's coming too, with two more. He's made her a cake, in case."
+    on depart
+        conversation
+            `The *Second Rising* falls in next to you. You can smell it. Hob's leaning over the rail.`
+            `"Do we have to *hurt* her?" he calls. "Only, she always paid for her rolls."`
+    on victory
+        conversation
+            `She fought like somebody doing up buttons. There wasn't one shot fired out of turn. She's settling on the sand now, off the end of the Doorstep, bolt upright, and the flag's still up. Her captain comes across to you in a boat, standing in the stern, with her sword held out flat on both hands. She's a tall woman, and there's blood on her cuff. She's folded it back, so as not to be a nuisance.`
+            `"Captain," she says. "I've been ordered to stop you, and I've done my best, and I can't. I'm most awfully grateful." She takes a breath. "Would you mind very much *explaining?*"`
+    on capture
+        conversation
+            `You take the sword from her on her own quarterdeck. She holds it out flat, on both hands. She's a tall woman, and there's blood on her cuff. She's folded it back, so as not to be a nuisance.`
+            `"Captain," she says. "I've been ordered to stop you, and I've done my best, and I can't. I'm most awfully grateful." She takes a breath. "Would you mind very much *explaining?*"`
+    on visit
+        conversation
+            `You explain it in the great cabin at Cinderwatch. It takes until the candles have burned down. She's got the other copy of the parish book in front of her, and it's open at the twentieth of October.`
+            `"I was sent it in a plain wrapper," says Captain Thorne. "It said, *With the Comptroller's compliments.* I thought that it was a mistake. He doesn't make mistakes." She puts her finger on the line. "*It is a very quiet night.* There's a full stop after it. I've been looking at that full stop for a week."`
+            choice
+                `"He wanted you to know."`
+                    goto know
+                `"He can't do it himself. He thought that you might."`
+                    goto know
+            label know
+                `"Then he ought to have *said* so," says Captain Thorne. "I can't bear people who don't say what they mean. I've shot three." But she says it quite gently.`
+    on complete
+        conversation
+            `She gets out a sheet of paper, and writes on it for a while. She blots it. She reads it over twice, and she moves a comma.`
+            `*Captain Thorne regrets that she is unable to carry out her orders, as they are wrong.*`
+            `"I think that's clear," says Captain Lucasta Thorne. She signs it. "They can have her off the sand by Thursday. The fourteenth, you said?" She's rolling down her cuff. "I'll be there at a quarter past."`
+        set thorne_with_us true
+        adjust_relation "Cinder Throne" 20
+        modify_entity port "Cinderwatch" news "Captain Thorne has sent the Regency a letter. It's only got the one sentence in it. The garrison has had it framed."
+        log "We fought the Assurance. Afterwards Captain Thorne asked us to explain, and so we did. Mr Voss had sent her a copy of the Cold Harbour book, in a plain wrapper. He can't do it himself. He keeps on leaving it where somebody will find it."
+        log "She's written to say that she can't carry out her orders, because they're wrong. She'll be there on the fourteenth, at a quarter past."
+        log "People" "Captain Lucasta Thorne" "Commands the Assurance. She's with us. She regrets that she was unable to carry out her orders."

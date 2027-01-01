@@ -1,0 +1,36 @@
+mission "Six Dozen Gross"
+    category "side"
+    description "Somebody's eating eggs again at Pearlward, and Plenty can't keep up. See three egg boats safely in. They mustn't be joggled."
+    source "Plenty"
+    destination "Pearlward"
+    reward 600
+    deadline auto
+    ship "Soft Boiled" "Schooner" friendly fleeing leisurely to "Pearlward"
+    ship "Coddled" "Fluyt" friendly fleeing leisurely to "Pearlward"
+    ship "Scrambled" "Sloop" friendly fleeing to "Pearlward"
+    objective arrive "Soft Boiled" "Coddled" "Scrambled" 2 says "See at least two of the egg boats into Pearlward"
+    to show
+        expression time >= 2100 and jobs >= 4 and combat_rating >= 3
+    on offer
+        conversation
+            `"It's six dozen gross," says the egg factor. He's holding his hands about an inch away from everything. "It's for the Court. They've got a *craze*. Lord Finch saw somebody having six of them, fried, at the Oyster and Lamp, every night, by the window, and looking so *mysterious*. Now they're all doing it. They sit there and stare at a boot scraper."`
+            `There's a skull and crossbones, out beyond the bar. It's got a bit of toast painted under it.`
+            choice
+                `"Nobody's to sneeze. Cast off."`
+                    accept
+                `"I can't look at another egg."`
+                    defer
+    on accept
+        log "Escorting six dozen gross of eggs to Pearlward. I seem to have started a fashion."
+    on depart
+        spawn_ship "Soldiers" "Cutter" hostile hunting near="Morrowglass"
+        spawn_ship "Dippy" "Sloop" hostile fighting near="Tallowmere"
+    on ship_lost
+        conversation
+            `The <event_ship> has gone. There's a long yellow streak on the water, and it's about a quarter of a mile wide. The gunner's taken off his hat.`
+            `"If only we'd had a *pan*," says the cook.`
+    on visit
+        conversation
+            `They unload them by hand. There's a line of people from the quay to the kitchens, all holding their breath. There's only the one broken. It's the last one. The factor was so relieved that he'd sat down on it.`
+    on complete
+        log "Got the eggs in. They're all sitting in the windows along the square, looking out. None of them knows what for."

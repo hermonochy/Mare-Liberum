@@ -3,7 +3,7 @@ mission "A Sample in Glass"
     description "The scholar wants to know how far the red water goes. Take samples as far as Gannet Cay."
     source "Mermaid's Rest"
     destination "San Telmo"
-    reward auto
+    reward 460
     deadline auto
     objective explore "Gannet Cay"
     to offer

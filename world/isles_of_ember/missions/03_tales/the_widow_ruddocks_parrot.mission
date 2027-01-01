@@ -1,0 +1,35 @@
+mission "The Widow Ruddock's Parrot"
+    category "side"
+    description "A parrot at Blackwake has been saying the same thing for thirty-one years. Take it to Gerald's Rest, and see if the others know what it means."
+    source "Blackwake"
+    destination "Lanternfall"
+    reward 300
+    deadline auto
+    passengers 1
+    objective explore "Gerald's Rest" says "Take the parrot to Gerald's Rest, south-east of Lanternfall"
+    to show
+        expression time >= 2400 and mission('The Second Rising') == 'done' and jobs >= 4
+    on offer
+        conversation
+            `He's grey, and he's going bald. He's sitting on the till. "*Not again, Gerald,*" says the parrot. He says it in a woman's voice. It's fond, and it's extremely tired.`
+            `"That was Martha Ruddock's," says the girl at the counter. "She was on the last Watch. She went down, and he stopped here. Nobody knows who Gerald *is*. Her husband was called Bert." She lowers her voice. "It's caused a good deal of *talk*."`
+            choice
+                `"I know an island that's full of them."`
+                    accept
+                `"Let sleeping parrots lie."`
+                    defer
+    on accept
+        log "We've got the late Martha Ruddock's parrot. He says, *not again, Gerald.* Her husband was called Bert. There's an island full of parrots that all say the same."
+    on objective_1
+        conversation
+            `They go quiet when he comes up the beach on the bosun's shoulder. There must be four hundred of them. He looks along the branches.`
+            `"*Not again, Gerald,*" says the old parrot.`
+            `There's a sort of rustle. They all shuffle up. And out from the back, there comes the oldest, scruffiest, *wickedest* looking bird that you've ever set eyes on. He's only got one leg. He's holding a spoon.`
+            `"*Gerald,*" says Martha Ruddock's parrot.`
+            `"He was hers as *well*," says the bosun slowly. "There were two of them. Gerald's the other *parrot*. He got *out*." Gerald has put his head on one side. He looks at the old grey bird. He drops the spoon. Then he walks along the branch to him, as if it was nothing in particular, and they sit there, leaning.`
+    on visit
+        conversation
+            `There's a letter from Blackwake at Lanternfall. You'd sent word ahead. It's from an old man called Bert.`
+            `*Thirty-one years*, it says. *And I never liked to ask.*`
+    on complete
+        log "Gerald was the other parrot. He'd got out. He'd taught it to the lot of them."

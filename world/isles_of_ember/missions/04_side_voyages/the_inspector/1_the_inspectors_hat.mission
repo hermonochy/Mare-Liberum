@@ -1,0 +1,42 @@
+mission "The Inspector's Hat"
+    category "side"
+    description "There's a goat on the old customs post, and it's on the payroll. The Office at Tally wants somebody to take it its hat."
+    source "Tally"
+    destination "Tally"
+    reward 210
+    deadline auto
+    objective explore "The Customs Post" says "Deliver the hat to the old Customs Post, east of Lanternfall"
+    to show
+        expression time >= 1500 and jobs >= 3
+    on offer
+        conversation
+            `There's a clerk at Tally who's called Miss Ogle, and she does Outlying Establishments. She has one file. She's put flowers on it.`
+            `"It's the Customs Post," says Miss Ogle. "It was closed in my grandmother's time. We had to let everybody go, but we couldn't let *him* go, you see, because he's exempt." She opens up the file. *One goat*, it says. *Inspector, Acting.* "So he's gone on. We've had a goat there for ninety years. There's an allowance. It's mostly hay. And every seven years he's entitled to a new *hat*."`
+            `It's in a box, in tissue paper. It's blue, with a badge. There are two holes in it, for the horns.`
+            choice
+                `"Does he do any inspecting?"`
+                    `"He sends in a report each quarter," says Miss Ogle. She shows you one. It's a piece of paper, and it's been eaten.`
+                    accept
+                `"I'd be honoured."`
+                    accept
+                `"I don't deliver to goats."`
+                    defer
+    on accept
+        log "There's a goat at the old Customs Post who's an Acting Inspector, and he's entitled to a new hat every seven years. I've got it in a box."
+    on objective_1
+        conversation
+            `He's standing on the desk. He's very large, and he's the colour of old rope. He has on a hat with no top.`
+            `You hold out the new one. He looks at it. He looks at you, and at your boat, and your crew, all the way along the row, and you find that you're trying to remember if you've got anything to declare.`
+            choice
+                `Salute, and put it on him.`
+                    `It takes two of you. When it's on, he holds his head up, and he walks once round the desk. Then he sits down, and eats the box.`
+                `"I've got two dozen of rum that I ought to have mentioned."`
+                    `He gives you a very long look. Then he leans over, and eats the corner off your manifest. It's the corner with the rum on it. You seem to have been cleared.`
+            `The bosun's holding the old one. It's got a name on the band, in marking ink. INSP. WILFRED. It's been crossed out, and somebody's put INSP. WILFRED II, and it goes on like that all the way round.`
+    on visit
+        conversation
+            `"Did it *fit?*" says Miss Ogle.`
+            `You tell her about the walk round the desk. She writes it all down. She's got a small smile that she'd clearly rather that nobody saw.`
+            `"He's the only one of them who's never asked me for anything," says Miss Ogle.`
+    on complete
+        log "Inspector Wilfred the Ninth has got his new hat. He walked once round the desk in it. I've been cleared."

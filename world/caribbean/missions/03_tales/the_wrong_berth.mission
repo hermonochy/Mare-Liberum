@@ -3,10 +3,9 @@ mission "The Wrong Berth"
     description "A gentleman has got into the wrong ship, and won't admit it. Take him to Port Azure."
     source "Port Royal"
     destination "Port Azure"
-    reward auto
+    reward 280
     passengers 1
     deadline auto
-    passengers 1
     to show
         expression time >= 1000 and jobs >= 2
     on offer

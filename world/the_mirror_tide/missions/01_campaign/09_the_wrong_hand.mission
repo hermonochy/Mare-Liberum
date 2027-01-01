@@ -1,0 +1,75 @@
+mission "The Wrong Hand"
+    category "main"
+    description "Take Wyn home to Asterport. Tell her."
+    source "Reedhaven"
+    destination "Asterport"
+    reward 0
+    deadline none
+    lead "Wyn's on the quay at Reedhaven. She's been bitten by a goose."
+    to offer
+        has "Which Side Your Heart's On: done"
+    on offer
+        conversation
+            `"She wouldn't *tell* me," says Wyn. "I asked her if you were dying. She said, *not especially*." She's got straw in her hair. She won't look at you. "Are you going to tell me?"`
+            choice
+                `"Yes. On the way home."`
+                    accept
+                `"I've got to work out how to say it."`
+                    `"All right," says Wyn. She waits a minute. "It's the *pitying look* that I can't stand," she says.`
+                    defer
+    on accept
+        log "I'm going to tell her tonight."
+    on depart
+        conversation
+            `It's the middle watch. There's no moon. She's taken the wheel, and she's got the cork doll propped up against the binnacle. You've been standing there for an hour, with your mouth open.`
+            `"Wyn," you say. "I'm not—"`
+            `"You held the cup in the wrong hand," says Wyn.`
+            `She's looking straight ahead.`
+            `"On the first day," she says. "I'd poured you some tea. I thought, *oh.* I thought, that's not mine. And then I thought, well, perhaps it'll *say*." She moves the wheel an inch. "I've been giving you chances for three weeks. I let the cat fall off the *table*."`
+            choice
+                `"Why didn't you say anything?"`
+                    `"Why didn't *you?*" says Wyn. And there isn't an answer to that, so you both look at the compass.`
+                    goto told
+                `"You gave me your toast."`
+                    `"You looked as if you needed it," says Wyn.`
+                    goto told
+            label told
+                `"Only, it's funny," she says. "Because you *tell*. That's what you're like. You could never keep anything in. You told about the jam, and the window, and you told Mum about me and the bell. And this one didn't tell me. So I lay there and thought about that." Her voice has gone very careful. "You're the one who *didn't*. Aren't you? You didn't tell."`
+                `You shake your head. Then you think that she can't see that in the dark. "You made me promise," you say.`
+                `The sails flap. She's let the ship come up into the wind. She doesn't seem to notice.`
+                `"So I rang it," says Wyn.`
+                `"Yes."`
+                `"Did I do it *right?*"`
+                choice
+                    `"You did it perfectly."`
+                        goto rang
+                    `"It was the loudest thing that I ever heard in my life."`
+                        goto rang
+            label rang
+                `You tell her. You've never told anybody. You'd woken up, and your bed was shaking. Everybody was running up the hill. You thought that she'd be up there already. You thought that she was going to be so *pleased* with herself. Mum was counting heads, and she got to one short, and she began again. And you'd known where Wyn was. You had known it all night. You'd promised.`
+                `"It went on for a quarter of an hour," you say. "And then the water came."`
+                `"How many got out?" says Wyn.`
+                `"All of them. Four thousand and eleven. The baker went back for his cat."`
+                `She doesn't say a word for so long that the helmsman comes up, and sees you both, and goes down again.`
+                `"Mine's the other way," says Wyn. "I was in *bed*. You'd told, and she locked the door. I heard it come. Dad put us in the tin bath, the two of us, and he pushed it out of the window. He said that he'd be along in a minute. You had hold of my hand. You were *eight*. You held on to it for two days." She wipes her nose, on the doll. "I've been so cross with you," she says. "For nineteen years. I've never said it. I could have rung it. I could have got them all *out*. I think about it every single night. I think, if you'd only kept your mouth *shut*."`
+                `"I think about it every night," you say. "I think, if I'd only told."`
+                `You look at one another, in the light from the binnacle.`
+                `"Well, that's just *stupid*," says Wyn. Her whole face is wet. "That's the most stupid thing that I ever heard." She puts the wheel over. The sails fill. "Go and make some toast," says your sister. "You do it. I always burn it."`
+    on visit
+        conversation
+            `The sun's coming up when you get in. She makes you carry the hamper.`
+            `"What did I look like?" says Wyn, on the steps. "I've always wondered. Was I in my *nightie?*"`
+            `"You had your good coat on over it. You'd done up all the buttons."`
+            `She thinks about that. You can see that she likes it.`
+    on complete
+        conversation
+            `The cat's on the Halfpenny Banks. She puts the kettle on. She gets down two cups, and she puts them on the table, and then she turns yours round, so that the handle's on the left.`
+            `"So where's *mine?*" says Wyn. "If you're here. Where's mine gone?"`
+            `"Home," you say. "To see Mum and Dad. They're *there*, Wyn. They're at number nine. Dad's got a clock in bits all over the table."`
+            `She doesn't drop the teapot. She holds it in both hands. She puts it down as if it had been made of eggshell.`
+            `"*Right*," says Wyn. She goes to the wall. She starts to take down charts.`
+        set wyn_knows true
+        log "I told her. She knew. She'd known since the first cup of tea. She'd been waiting to see if I would say."
+        log "She asked if she'd done it right."
+        log "Hers told, and she lived, and Farrow drowned. I didn't tell, and Farrow was saved, and I lost her. We've each thought for nineteen years that it was the other one who did the right thing."
+        log "People" "Wyn" "My sister. In my sea she rang the bell. She had her good coat on over her nightie, and she'd done up all the buttons."

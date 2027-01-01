@@ -56,7 +56,7 @@ class MissionSavingMixin:
             return []
         returning = bool(story.get("mission_returning", False))
         return [{
-            "mission_id": mission.mission_id, "origin_port": str(story.get("mission_origin_port") or ""), "reward": self.mission_price(mission),
+            "mission_id": mission.mission_id, "origin_port": str(story.get("mission_origin_port") or ""), "reward": self.mission_price(mission, str(story.get("mission_origin_port") or "") or None),
             "script_reward": int(story.get("mission_script_reward_total", 0)), "waypoint_index": int(story.get("mission_waypoint_index", 0)),
             "counts": [float(story.get("mission_kills", 0)) if objective.kind == "kills" else 0.0 for objective in mission.objectives],
             "done": [returning] * len(mission.objectives), "returning": returning, "departed": True,

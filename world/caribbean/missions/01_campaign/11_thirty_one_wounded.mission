@@ -3,10 +3,9 @@ mission "Thirty-One Wounded"
     description "Take the wounded from Wreckers' Moon to the Company's hospital in Havana."
     source "Wreckers' Moon"
     destination "Havana"
-    reward auto
+    reward 120
     passengers 31
     deadline auto
-    passengers 31
     illustration "havana"
     to offer
         has "Red Sky over Wreckers' Moon: done"

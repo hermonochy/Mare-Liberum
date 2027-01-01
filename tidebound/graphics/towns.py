@@ -52,7 +52,7 @@ class Town:
         self.lanes = [smooth_path(lane, 3) for lane in settlement["lanes"]] if settlement else []
         self.boulders = [boulder for mole in harbour.moles for boulder in self.rocks_along(mole)]
         self.cargo = self.stack_cargo()
-        shapes = [*harbour.collision_polygons, *self.roads, *self.lanes, *(building["footprint"] for building in self.buildings)]
+        shapes = [*harbour.collision_polygons, *harbour.batteries, *self.roads, *self.lanes, *(building["footprint"] for building in self.buildings)]
         if settlement:
             shapes += [settlement["town_wall"], *(plot for plot, _ in settlement["fields"])]
         points = [point for shape in shapes for point in shape] + [harbour.anchor]
@@ -178,8 +178,10 @@ class Town:
             brush.goods(spot, kind, angle)
         for x, y, heading in harbour.cranes:
             brush.crane((x - harbour.axis[0] * 13, y - harbour.axis[1] * 13), math.radians(heading), deck)
-        for spot in harbour.guns:
-            brush.battery(spot, math.atan2(harbour.axis[1], harbour.axis[0]))
+        for battery in filter(brush.sees, harbour.batteries):
+            brush.earthwork(battery)
+        for x, y, heading in harbour.guns:
+            brush.cannon((x, y), math.radians(heading))
         for spot in harbour.heads:
             brush.beacon(spot, stone=bool(harbour.moles))
         for spot in harbour.buoys:
@@ -399,15 +401,26 @@ class TownBrush:
         self.line(shade(timber, 1.3), centre, tip, 1.2)
         self.circle((36, 30, 26), tip, 2.0)
 
-    def battery(self, spot, seaward):
-        """A gun platform."""
-        self.circle(STONE_DARK, spot, 15.5)
-        self.circle(shade(STONE, 1.08), spot, 13.0)
-        self.circle(shade(STONE, 0.88), spot, 10.0)
-        for turn in (-0.85, 0.0, 0.85):
-            angle = seaward + turn
-            start = (spot[0] + math.cos(angle) * 6.0, spot[1] + math.sin(angle) * 6.0)
-            self.line((30, 30, 32), start, (spot[0] + math.cos(angle) * 16.0, spot[1] + math.sin(angle) * 16.0), 2.6)
+    def earthwork(self, outline):
+        """A platform of packed earth and planks, with a parapet round the seaward side."""
+        self.polygon((96, 88, 62), scaled(outline, 1.10))
+        self.polygon(shade(STONE, 0.82), outline)
+        self.polygon((158, 130, 88), scaled(outline, 0.84))
+        front = outline[:6]
+        for start, end in zip(front, front[1:]):
+            self.line(shade(STONE, 1.16), start, end, 5.0)
+            self.line(STONE_DARK, midpoint(start, end, 0.38), midpoint(start, end, 0.62), 5.4)
+
+    def cannon(self, spot, heading):
+        """A long gun on a truck carriage, seen from above."""
+        def place(points):
+            return turned(spot, heading, points)
+        self.polygon((24, 22, 20), place(((-8.0, -5.4), (4.6, -4.4), (4.6, 4.4), (-8.0, 5.4))))
+        self.polygon((138, 62, 40), place(((-7.0, -4.2), (3.8, -3.3), (3.8, 3.3), (-7.0, 4.2))))
+        self.polygon((20, 20, 24), place(((-8.5, -2.4), (11.5, -1.7), (11.5, 1.7), (-8.5, 2.4))))
+        self.line((104, 106, 112), *place(((-6.5, -0.7), (10.5, -0.5))), 0.9)
+        self.circle((20, 20, 24), place(((-9.6, 0.0),))[0], 1.6)
+        self.circle((52, 52, 58), place(((11.5, 0.0),))[0], 2.1)
 
     def beacon(self, spot, stone):
         if stone:

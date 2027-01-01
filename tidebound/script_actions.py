@@ -6,6 +6,7 @@ from .world_data import SHIP_CLASS_ORDER
 ORDERS = ("sail_to", "follow", "attack", "repair", "flee", "scatter", "hold", "resume")
 PACES = ("urgent", "steady", "leisurely")
 ATTITUDES = ("hostile", "neutral", "friendly")
+WEATHERS = ("Clear", "Cloudy", "Rain", "Squall", "Storm", "Fog")
 
 
 def need(args, count, command, usage):
@@ -130,6 +131,13 @@ def parse_move_flagship(args):
     return {"x": float(args[0]), "y": float(args[1])}
 
 
+def parse_weather(args):
+    need(args, 1, "set_weather", "the weather, and how many seconds it lasts")
+    if args[0] not in WEATHERS:
+        raise ValueError(f"set_weather needs one of {', '.join(WEATHERS)}")
+    return {"weather": args[0], "seconds": number(args[1], "set_weather") if len(args) > 1 else 120.0}
+
+
 PARSERS = {
     "order": parse_order,
     "set_pace": parse_pace,
@@ -153,6 +161,7 @@ PARSERS = {
     "pass_days": counted("pass_days"),
     "damage_ship": counted("damage_ship"),
     "move_flagship": parse_move_flagship,
+    "set_weather": parse_weather,
     "set_player_name": named("name", "a name"),
     "play_scene": named("scene", "the name of one of the mission's scenes"),
 }

@@ -1,0 +1,48 @@
+mission "Staff Are Not Allowed"
+    category "side"
+    description "Tell Enoch Tare about the line."
+    source "Halfpenny Bank"
+    destination "Veyr's Crossing"
+    lead "The cashier at Halfpenny Bank has found a second sheet of paper. The crab was sitting on it."
+    reward 170
+    deadline auto
+    to offer
+        has "What You've Crossed: done"
+    on offer
+        conversation
+            `"It was stuck to the bottom," says the cashier. It's a letter. It's from George Veyr, and it's to his mother. It was never posted.`
+            `*Dear Mother. They've built it all wrong, and there's only a line of paint to show for it. But I did stand there this morning and look at it, and I thought of Father. He always said that I was a boy who'd never cross the road by himself. So I went over it. It was a good deal harder than you would think. I've told them to leave it there. There'll be other people.*`
+            `"It's not worth anything," says the cashier. He's blowing his nose. "I thought that you'd like it."`
+            choice
+                `"Somebody will."`
+                    accept
+                `"Keep it dry for me."`
+                    `He looks at the floor. The tide's just coming in under the door.`
+                    defer
+    on accept
+        log "George Veyr had told them to leave the line there. His father had said that he'd never cross the road by himself."
+    on visit
+        conversation
+            `Enoch reads it. He has to take off the cap. He reads it a second time, with his finger.`
+            `"He never said that they'd got to *pay*," says Enoch.`
+            `"No."`
+            `"It was only so there'd be something to—" He looks at the line. It's three inches wide. He's painted it himself, every spring. He's kept it so straight. "I've never been over there," he says. "I had a *note* about it. When I started. *Staff are not allowed.* My wife goes. She's got a sister." There's a house on the other side. It has red shutters. "I've looked at that door for forty-one *years*," says Enoch.`
+            choice
+                `"It's four gold. I'll lend it to you."`
+                    `He laughs. It comes out a bit cracked. He counts out four gold, from his own pocket, and puts it in the box.`
+                    goto over
+                `Hold out your hand.`
+                    goto over
+            label over
+                `He rings the bell. He does it out of habit. He stands there, with his toes up against the edge, and he sways. And he lifts up one foot, high, as if it had been a garden wall.`
+                `He's over.`
+                `He stands very still. He looks back, at the box, and the bell, and his own chair.`
+                `"It's just the same," says Enoch. And then, after a time, "No, it isn't. You can see the *back* of it."`
+    on complete
+        conversation
+            `The little lad has been sitting on a bollard the whole time. He's about six. He gets down. He goes up to the line, and squares his shoulders, and jumps it with both feet.`
+            `"What've I crossed?" he demands.`
+            `"Well, now," says Enoch Tare. He squats down, so as to get a proper look at him. "How did it *feel?*"`
+        modify_entity port "Veyr's Crossing" news "There isn't a toll any more. There's a box, and you can put in what you like. The man with the bell rings it for you, and asks you how it felt. There's a queue on Sundays."
+        log "Enoch Tare's been across the line. He paid for it himself."
+        log "People" "Enoch Tare" "Rings the bell at Veyr's Crossing. He'll ask you how it felt."

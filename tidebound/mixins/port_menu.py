@@ -273,7 +273,8 @@ class PortMenuMixin:
                             "crew": int(getattr(escort, "crew", 0)),
                             "min_crew": ship_crew_limits(escort.ship_type)[0],
                             "max_crew": ship_crew_limits(escort.ship_type)[1],
-                            "parked_port": getattr(escort, "parked_port", "")})
+                            "parked_port": getattr(escort, "parked_port", ""),
+                            "waiting_at": escort.orders["port"] if self.is_moored(escort) else ""})
         return records
 
     def port_menu_selected_ship(self):
@@ -982,6 +983,9 @@ class PortMenuMixin:
         except (ValueError, IndexError):
             self.toast_message("That escort is no longer in the fleet.", 3.0)
             return False
+        if self.is_moored(promoted) and not self.is_moored(promoted, self.docked_port):
+            self.toast_message(f"{promoted.name} is lying at {promoted.orders['port']}. Go there to take command of her.", 3.8)
+            return False
         if getattr(promoted, "parked_port", ""):
             self.toast_message(f"{promoted.name} is laid up at {promoted.parked_port}. Recommission her before taking command.", 3.8)
             return False
@@ -1087,10 +1091,10 @@ class PortMenuMixin:
             if getattr(escort, "mission_support_for", "") or escort.hull <= 0 or getattr(escort, "sinking", False):
                 skipped_count += 1
                 continue
-            if getattr(escort, "parked_port", ""):
+            if getattr(escort, "parked_port", "") or self.is_moored(escort) and not self.is_moored(escort, self.docked_port):
                 skipped_count += 1
                 continue
-            escort.parked_port = self.docked_port
+            escort.parked_port, escort.orders = self.docked_port, {}
             if parked_port is not None:
                 escort.x, escort.y = self.harbour_berth_position(parked_port, self.central_berth(parked_port))
             escort.vx = escort.vy = 0.0

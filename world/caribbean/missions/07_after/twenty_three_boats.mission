@@ -3,7 +3,7 @@ mission "Twenty-Three Boats"
     description "Take Mrs Cole to Widow's Harbour to see the boat launched."
     source "Lantern Bay"
     destination "Widow's Harbour"
-    reward auto
+    reward 340
     deadline auto
     passengers 1
     to show

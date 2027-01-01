@@ -6,7 +6,6 @@ mission "A Passenger for Havana"
     lead "The registrar mentions that a gentleman at Port Azure, just round the island, has been asking every captain on the quay for a passage to Havana. He has a great deal of luggage and he tips."
     reward 150
     passengers 1
-    cargo_tons 1
     deadline auto
     illustration "harbour_day"
     to offer

@@ -4,7 +4,7 @@ mission "The Open Ledger"
     description "Carry the independent council's ruling from the Free Sailors' Haven to Sugarhook and see whether the weighers will be allowed to use honest scales."
     source "Free Sailors' Haven"
     destination "Sugarhook"
-    reward auto
+    reward 690
     deadline auto
     offer_at "port"
     offer_expression "mission('The Weighman\'s Daughter') == 'done'"

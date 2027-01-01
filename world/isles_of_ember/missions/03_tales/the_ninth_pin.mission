@@ -1,0 +1,33 @@
+mission "The Ninth Pin"
+    category "side"
+    description "There are nine islands at Ninepins, and everybody counts eight. An elderly smuggler would like you to go and see that it's still there."
+    source "Ninepins"
+    destination "Ninepins"
+    reward 380
+    deadline auto
+    objective explore "Seventh Pin" says "Find the Seventh Pin. It's due south of Ninepins, a good way out"
+    to show
+        expression time >= 2000 and jobs >= 4
+    on offer
+        conversation
+            `"Count them," says Nan Hatchet. She's eighty, and she's doing a jigsaw. You count them, out of the window. "Eight," she says, before you do. "It's the Seventh that's missing. We had it took off. My dad bribed the man who did the chart. It was a cheese." She fits in a bit of sky. "I can't see to get there now. And my lads have all gone into *insurance*. I'd like to know if it's still, well. If it's all right."`
+            `"What's on it?"`
+            `"I don't remember," says Nan, and she goes as red as a girl.`
+            choice
+                `"I'll go and look."`
+                    accept
+                `"I expect it's fine, Mrs Hatchet."`
+                    defer
+    on accept
+        log "There are nine islands at Ninepins after all. The Seventh's been left off the chart, in return for a cheese. Nan Hatchet wants to know if it's all right."
+    on objective_1
+        conversation
+            `It's small and green. There's a cave, and you've all brought lanterns. You're ready for brandy. You're ready for forty years of it.`
+            `There are two chairs. There's a table, with a candle in a bottle, and a pack of cards, and a glass on either side. There's a mirror, at a height for somebody quite short. Somebody has cut a heart in the wall. *N.H.*, it says, *and the Excise.*`
+    on visit
+        conversation
+            `"It was Tuesdays," says Nan Hatchet. She's stopped doing the jigsaw. "He'd row round from the cutter. He'd been looking for that cave for *years*, and I had to let him find it in the end, or we'd never have met." She holds a bit of blue up to the light. "He had them take it off. It wasn't my dad. I only said that it was. He did it with a rubber, and he'd have gone to prison. He said, *there, Nan. Now it's only ours.*"`
+            `"What happened?" you ask.`
+            `"Oh, I married him," says Nan. She nods across the room. There's an old man asleep by the fire, with his mouth open. He's got brass buttons on. "But it isn't the same," she says, "on a *Wednesday*."`
+    on complete
+        log "It was all right. There were two chairs, and a pack of cards. I've left it off the chart."

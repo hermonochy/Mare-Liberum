@@ -3,7 +3,7 @@ mission "The Heir Returns"
     description "Take Paloma back to Crown's Fall to sign for the ship. There's one more thing in the captain's desk."
     source "San Telmo"
     destination "Crown's Fall"
-    reward auto
+    reward 560
     passengers 1
     deadline auto
     to offer

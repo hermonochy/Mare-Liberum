@@ -3,7 +3,7 @@ mission "The Wreck Report"
     description "The judge in Cartwright's case is sailing to the trial by the old chart. Meet him at Havana before he sails, and carry him to San Telmo yourself."
     source "Port Royal"
     destination "San Telmo"
-    reward auto
+    reward 540
     passengers 1
     deadline_days 14
     waypoint "Havana" "Warn the harbour office, and collect the judge"

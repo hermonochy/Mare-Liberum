@@ -3,7 +3,7 @@ mission "Names Beneath the Sailcloth"
     description "Nerea has made a list of her own. Take it to the relief committee at Port Azure."
     source "Saint's Refuge"
     destination "Port Azure"
-    reward auto
+    reward 340
     deadline auto
     to offer
         has "A Harbour for All: done"

@@ -3,7 +3,7 @@ mission "The Fitting with a Measure"
     description "Take the inventors home to Port Azure, and the guild's approval with them."
     source "Tortuga"
     destination "Port Azure"
-    reward auto
+    reward 540
     passengers 2
     deadline auto
     to offer

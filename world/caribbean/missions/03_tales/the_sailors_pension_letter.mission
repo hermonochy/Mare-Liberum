@@ -3,7 +3,7 @@ mission "The Sailor's Pension Letter"
     description "The Company has declared a living sailor dead. Take his proof of life from La Compagnie to Tortuga."
     source "La Compagnie"
     destination "Tortuga"
-    reward auto
+    reward 300
     deadline auto
     to show
         expression time >= 1500 and jobs >= 2

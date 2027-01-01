@@ -1,0 +1,51 @@
+mission "What I Did"
+    category "side"
+    description "There's an old man at Saltward who's waiting for you to say sorry. You don't know what for."
+    source "Saltward"
+    destination "Saltward"
+    waypoint "Morrowglass" "There's a name on the box. See if the shop remembers who bought it."
+    reward 90
+    deadline auto
+    to offer
+        has "Godparent: done"
+    to show
+        expression jobs >= 4
+    on offer
+        conversation
+            `He lives behind the hat office. He's called Mr Abel Strake. He's got a fire lit, and two cups out. He looks up when you come in, and then he looks down again.`
+            `"Well," says Mr Strake. "You've come, then. I said that I wasn't going to speak to you until you'd said it." He folds his arms. He waits.`
+            choice
+                `"I'm sorry."`
+                    `"What *for?*" says Mr Strake.`
+                    `You haven't the faintest idea. He can see that you haven't. His face goes in, like a tent with the pole out.`
+                    goto box
+                `"Said what?"`
+                    `"If you don't know, then I'm not going to *tell* you," says Mr Strake. His chin's wobbling.`
+                    goto box
+            label box
+                `There's a box on the shelf. It's been pushed right to the back. There's a label, from a shop at Morrowglass, and it's got your name on, and *for A.S.* It hasn't been opened.`
+                `"You can take that away with you," says Mr Strake to the fire.`
+                choice
+                    `Take the box.`
+                        accept
+                    `Leave it where it is, for now.`
+                        defer
+    on accept
+        log "Mr Strake at Saltward won't speak to me until I've said that I'm sorry. He won't tell me what I did. There's a box that I'd sent him. He's never opened it."
+    on waypoint_1
+        conversation
+            `The girl in the shop remembers it. She'd wrapped it herself.`
+            `"You were in such a hurry," she says. "It was the last day. You said that you'd promised to go round there, and you'd forgotten, and there wasn't time. You said, *he'll have sat up.* You went ever so red." She's got the book open. "It's dominoes. They're ivory. You said that he'd been playing with some bits of slate."`
+            `"When had I said that I'd go?"`
+            `"Thursday," says the girl. "You said that it was *always* Thursday."`
+    on visit
+        conversation
+            `He hasn't let the fire go out. There are still two cups.`
+            `You sit down in the other chair. You put the box on the table, and you undo it yourself, and tip them out, face down. You start to stir them round. It's a nice sound.`
+            `"I said that I'd come on the Thursday," you say. "I didn't. You'd have sat up. I'm sorry, Mr Strake."`
+            `He doesn't say anything for rather a while. He's got out his handkerchief.`
+            `"I'd made a *seed cake*," says Mr Strake.`
+            `He pulls in his chair. He picks up his seven, and arranges them, with his hand curled round so that you can't see. "You needn't think that I'm going to let you *win*," he says.`
+    on complete
+        log "I'd said that I'd go and play dominoes with him on the Thursday, and I forgot. He'd sat up. I've said sorry. It wasn't me, but I'd have done just the same, and so I meant it."
+        log "He beat me by sixty-one points."

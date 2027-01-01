@@ -3,7 +3,7 @@ mission "An Escort Under Oath"
     description "Mr Crane has sent out three loaded ships and hired somebody new to take them. Join Tolliver, stop the raiders, and bring the merchantmen safely to Saint Brigid."
     source "Blackwater Reach"
     destination "Saint Brigid"
-    reward auto
+    reward 720
     deadline auto
     objective kills 2
     enemy "The Heron" "Corvette" aggressive veteran

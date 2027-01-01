@@ -3,7 +3,7 @@ mission "Lines from an Old Model"
     description "The paper is from a stationer in Havana who sells it to only a few customers. Find out who bought it."
     source "Port Azure"
     destination "Havana"
-    reward auto
+    reward 340
     deadline auto
     to offer
         has "The Blue Galleon: done"

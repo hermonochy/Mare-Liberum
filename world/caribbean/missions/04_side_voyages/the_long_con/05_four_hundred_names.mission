@@ -3,7 +3,7 @@ mission "Four Hundred Names"
     description "Vaughan has opened the crate. Get to the sugar works at Sugarhook with the papers before he does."
     source "La Compagnie"
     destination "Sugarhook"
-    reward auto
+    reward 840
     deadline auto
     objective kills 1
     enemy "Sweet Reason" "Brig" fighting fleeing

@@ -1,0 +1,66 @@
+mission "Seven Coats"
+    category "main"
+    description "Fetch Osric and Juno from Mothlight, and go to Underhearth. There's a door."
+    source "Hearthmere"
+    destination "Underhearth"
+    waypoint "Mothlight" "Fetch Osric Tallow and Juno Pell."
+    reward 260
+    deadline auto
+    passengers 1
+    illustration "dead_harbour"
+    lead "Miss Marchbanks is at Hearthmere, packing up her cards. It's time that you went to Underhearth."
+    to offer
+        has "A Loaf in the Wrong Shape: done"
+    on offer
+        conversation
+            `"It's in the G's," says Miss Marchbanks. She's got a card out. "*Ghosts, misc. Underhearth, children of, will dare one another to listen at the Old Door. One hears a woman singing. She is reported to be very bad at it.*" She turns it over. "I put it down as wind."`
+            `"Osric's wife was a stoker," you say. "He says that she sang."`
+            `"Well?"`
+            `"He didn't say that she could do it *well*."`
+            `Miss Marchbanks looks down at the card for a moment. Then she puts it away in her pocket, and not in the box.`
+            choice
+                `"We'll fetch him. And we'll go and listen."`
+                    accept
+                `"Let me get some stores in."`
+                    defer
+    on accept
+        log "There's a door at Underhearth, and somebody sings behind it, badly. We're going to fetch Osric and Juno, and go and listen."
+    on waypoint_1
+        conversation
+            `You tell Osric on the steps. He goes up, and he comes down again with his hair wet, and a collar on.`
+            `"She did 'The Ploughboy'," he says. "She did it every *wash day*. They used to shut the windows at the far end of the street." He can't do his top button up. Juno does it for him.`
+            `Juno's got a bag with the book in it. She has left a boy in charge of the light, and a list. It's four pages long. She has brought the mug as well, and she doesn't say why.`
+    on visit
+        conversation
+            `The street at Underhearth is black, and it goes straight up. There are faces at some of the windows. Nobody comes out.`
+            `At the top there's a yard cut back into the mountain, and at the end of the yard there's the Door. It's iron. It's thirty feet high. There's no handle, and there isn't any keyhole. Over it there are letters as long as your arm. THE SEVEN FIRST, they say, AND THEN THE DOOR.`
+            `There's a shed next to it, where they used to get changed. It isn't locked. There's a bench, and a row of pegs, with a name over each one in white paint.`
+            `There are seven pegs. There are seven coats.`
+            `RUDDOCK. ASHBY. CARROW. TALLOW. WICK. PELL. KING. They've been hanging there for thirty-one years, and they've still got the shape of people's shoulders.`
+            `Osric goes straight to the fourth one. It's brown, and it has a patch on the elbow. He puts his hand in the pocket, and he takes out a pair of scissors.`
+            `"Hatty'll be pleased," says Osric. He doesn't seem to be able to say anything else.`
+            choice
+                `Look at Juno.`
+                    goto juno
+                `Look at the paper that's pinned up by the door.`
+                    goto paper
+            label juno
+                `Juno Pell's at the sixth peg. There's a stick hanging up behind the coat. It's a walking stick, and it's worn down on the one side, in the way that it would be if you had a bad left knee.`
+                `"One," she's saying, under her breath. "Two. Three. Four." She's counting the coats. She gets to seven, and starts again.`
+                goto paper
+            label paper
+                `There's a sheet of paper on the back of the door. RELIEF, it says, and it's got a date on it, the first of April, thirty-one years ago. There are seven names, all different from the ones on the pegs. They've been struck out with a ruler, in red, all seven of them together. Somebody's written next to it, in a small clear hand, *Not required. P.V.*`
+                `"Seven," you say. "She's knocking *seven*. It isn't a number. It's an *order*. She's asking for the next lot."`
+                `Ione Marchbanks has gone quite still. She's got a card in her hand, and nothing on it. "They knock one each," she says. "Don't they? It isn't the mountain at all. It's just one each. There were seven of them, and there were seven knocks. And then there were six, and we—" She stops. "We had a *holiday*," says Ione.`
+    on complete
+        conversation
+            `Nobody can think what to do, and so you go and put your ears against the Door. It's as warm as a cow. You're all in a line, you, and Ione, and Juno Pell, and Osric with his collar on.`
+            `There's the mountain, breathing. There's a sort of clank, and a hiss, and then after a bit there's another clank. Somebody's *working* in there.`
+            `And there's somebody singing. It's a long way down. It's "The Ploughboy". It goes up for the high note, and misses, and comes back and takes another run at it.`
+            `"Oh, that's *dreadful*," says Osric Tallow. The tears are running down into his collar. "Oh, just *listen* to her. Oh, that's terrible."`
+            `He joins in. He's flat.`
+        modify_entity port "Underhearth" news "There was a party at the old Door, and one of them was singing. An old man watches you go past. He says, \"We did tell people.\" He says it quite gently."
+        log "There are seven coats on seven pegs, at Underhearth, and they've been there for thirty-one years. Nobody came out. Nobody was let out. The relief was struck off the list with a ruler, by a clerk called P.V."
+        log "It isn't the mountain that knocks. It's them. It's one each. There were seven of them, and every time that one of them died, we had a public holiday."
+        log "There are two left. One of them's Nell Tallow. She still can't sing."
+        log "The third one was Juno's father. He died on the third of March, at some time before six in the morning. We all cheered."

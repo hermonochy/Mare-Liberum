@@ -1,0 +1,40 @@
+mission "Page Nine"
+    category "side"
+    description "Mr Tidy has a correction for a lady at Lanternfall. It's been on his desk for eleven years, because he didn't like to send it."
+    source "Errata"
+    destination "Lanternfall"
+    lead "Mr Tidy has come up from the basement at Errata, and he's looking for you. The daylight's hurting him."
+    reward 240
+    deadline auto
+    to offer
+        has "For 'Dead', Read 'Dined': done"
+    to show
+        expression jobs >= 3
+    on offer
+        conversation
+            `"It's a poem," says Mr Tidy.`
+            `It was on page nine, eleven years ago. It's by a Miss Clara Penhallow, of Lanternfall. It's about a heron. She'd sent it in, and they'd printed it, and there'd been some trouble with the type. In the last line it ought to have said *and all my heart went after him*. And it had come out as *and all my ham went after him*.`
+            `"She never sent us another one," says Mr Tidy. "I did put it right. On the Thursday. But she won't have seen it." He's got it in an envelope. "I've read it a good many times, Captain. It's a very good heron."`
+            choice
+                `"Give it to me. I'll see that she gets it."`
+                    accept
+                `"She's probably forgotten all about it."`
+                    `"Would you?" says Mr Tidy.`
+                    defer
+    on accept
+        log "A lady at Lanternfall had a poem in the paper, eleven years ago, and they spoiled the last line of it. Mr Tidy has never got over it. I'm taking her the correction."
+    on visit
+        conversation
+            `Miss Penhallow grinds lenses. She's a brisk woman of fifty. She doesn't ask you to sit down. Then you say the word *heron*, and she does.`
+            `"They *sang* it," she says. "At the Glassgrinders' Dinner. They had it to a tune. *And all my ham...* I couldn't go to the butcher's." She's looking at the envelope. She opens it with the edge of a lens. She reads it, and she reads it again.`
+            `"He's put it in the middle of the page," says Miss Penhallow. "He's put a *border* on it."`
+            choice
+                `"He says that it's a very good heron."`
+                    goto good
+                `"Have you written anything since?"`
+                    goto good
+            label good
+                `She doesn't say anything for a while. Then she gets up, and she unlocks a cupboard. It's full. It's right up to the top with paper, and some of it falls out on to the floor. There are eleven years of them.`
+                `"I've got a kingfisher," says Miss Penhallow gruffly. "If he'd care to *look*."`
+    on complete
+        log "Miss Penhallow hasn't forgotten it. They'd sung it at the Glassgrinders' Dinner. She's got eleven years of poems in a cupboard. She's sending Mr Tidy a kingfisher, and I think that she's sending it by hand. She was looking for her gloves."

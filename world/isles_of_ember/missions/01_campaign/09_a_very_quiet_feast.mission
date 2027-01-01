@@ -1,0 +1,56 @@
+mission "A Very Quiet Feast"
+    category "main"
+    description "Hob Carrow says that if you want to know what happens when a mountain stops knocking, you should go and look at Cold Harbour."
+    source "Blackwake"
+    destination "Cold Harbour"
+    reward 230
+    deadline auto
+    illustration "dead_harbour"
+    lead "Hob Carrow at Blackwake thinks that there's somewhere you ought to see."
+    to offer
+        has "The Second Rising: done"
+    on offer
+        conversation
+            `Hob's found everybody a coat. They're all his, and so you could get two people into each.`
+            `"You'll need them," he says. "I only went the once. I was ten. My gran took me. She said that I ought to know what it was *for*."`
+            `"What's at Cold Harbour?" says Ione.`
+            `"Nothing," says Hob. "That's what there is."`
+            choice
+                `"We'd better go and see it."`
+                    accept
+                `"Not yet."`
+                    defer
+    on accept
+        log "We're going to Cold Harbour. Hob has lent us all a coat."
+    on visit
+        conversation
+            `You come in through a gap in the hills, and it opens out in front of you, and nobody says anything. It's four miles across. It's as round as a plate. The water's black, and there isn't a ripple on it.`
+            `"What a lovely harbour," says one of the hands. He says it in a whisper.`
+            `There's a grey little church, and a sexton with two coats on. He's very glad to see you. He doesn't get a lot of people asking for the parish book. He has to lift it down in both arms.`
+            `"You'll want the year of the feast," says the sexton.`
+            `It's in a good plain hand. Ione reads it out. *January. Grandmother knocked five this morning. February. Four. There was a holiday. It rained. May. Three, and a bull was roasted. The Mayor has bought a hat.*`
+            `"Grandmother?" you say.`
+            `"She was a mountain," says the sexton. He waves his arm at the window. You look out of it, at four miles of flat black water, and you go on looking.`
+            `"*Where* was she?" says Osric.`
+            `"Well," says the sexton. "Here."`
+            choice
+                `"Go on, Ione."`
+                    goto read
+                `"Perhaps we've read enough."`
+                    `"No," says Ione. She's very pale. "I'm supposed to put down just what it says."`
+                    goto read
+            label read
+                `"*September,*" reads Ione. "*One. October the ninth. She did not knock. God be thanked, it's over, and we can all lie in. There is to be a Feast of the Quiet, with fiddles. October the twentieth. This is the day of the Feast. Everybody has come. I never saw so many boats. They have made a cake in the shape of her. It is a very quiet night.*"`
+                `She turns over the page.`
+                `There isn't anything on it. There's nothing on the one after that, either. She goes on turning them over. Somebody has sewn them all in again, very neatly, and they've been singed round the edges. Then it starts again. It's in a different hand, and it's eleven years later. *Found this in a tree*, it says, *on Further Out.*`
+    on complete
+        conversation
+            `"There were nine thousand of them," says the sexton. "We're what's left. We'd been out after herring, my great-grandad and them. They were ever so cross about it. They'd missed the party."`
+            `He's brought you all some soup. You sit in the front pew, in Hob's coats, and hold on to the bowls.`
+            `"Ninth to the twentieth," says Juno Pell. She's been counting on her fingers. "From the last knock to the... It's eleven days."`
+            `"That's right," says the sexton. "Eleven days."`
+            `"And somebody knew," says Ione. "Somebody wrote it all down! It's been in a *book!* Hasn't anybody ever come and asked you?"`
+            `"Oh, yes," says the sexton. "There's a gentleman who comes every summer. He sits just where you are. Very quiet, he is. He's got a cardigan."`
+        log "There used to be a mountain at Cold Harbour. They called her Grandmother. She knocked eleven, and then five, and then one, and then she stopped. They had a feast. It's four miles across, and it's perfectly round, and nobody has ever found the bottom."
+        log "It was eleven days from the last knock. There were nine thousand people there."
+        log "A man in a cardigan comes here every summer, and sits in the front pew. So he knows."

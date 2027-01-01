@@ -11,10 +11,11 @@ SCATTER_DISTANCE = 2600.0
 SAFE_DISTANCE = 2300.0
 RACE_STAGGER = 9000.0
 ATTACK_BEGINS = 620.0
+HARBOUR_SPEED = 80.0
 NOTICED_WITHIN = 2200.0
 ORDER_WORDS = {
     "sail_to": "making for {place}", "follow": "following {ship}", "attack": "attacking {ship}", "repair": "going to help {ship}",
-    "flee": "getting away", "scatter": "scattering", "hold": "holding her position",
+    "flee": "getting away", "scatter": "scattering", "hold": "holding her position", "moored": "lying in {place} until you come", "clearing": "coming out of {place}",
 }
 
 
@@ -75,7 +76,7 @@ class OrdersMixin:
         orders = ship.orders
         if not orders:
             return ""
-        stop = orders["stops"][min(orders["index"], len(orders["stops"]) - 1)] if orders.get("stops") else {}
+        stop = orders["stops"][min(orders["index"], len(orders["stops"]) - 1)] if orders.get("stops") else orders
         return ORDER_WORDS[orders["kind"]].format(place=stop.get("port", "the marked water"), ship=self.ship_called(orders.get("ship", "")))
 
     def ship_called(self, name):
@@ -167,17 +168,14 @@ class OrdersMixin:
         self.note_job_ship_arrival(ship, final)
 
     def settle_arrival(self, ship, stop):
-        """Your own ships go into harbour and wait there. Ships with a mission lie in the berth until it is over, and the
-        rest go back to their own affairs."""
+        """Your own ships go into harbour and wait there for you. Ships with a mission lie in the berth until it is over,
+        and the rest go back to their own affairs."""
         port = self.ports_by_name.get(stop.get("port", ""))
         if ship in self.fleet:
             if port is None:
                 self.give_orders(ship, "hold")
             elif not ship.mission_support_for:
-                ship.parked_port, ship.orders = port.name, {}
-                ship.x, ship.y = self.harbour_berth_position(port, self.central_berth(port))
-                ship.vx = ship.vy = 0.0
-                self.add_journal(f"{ship.name} is lying at {port.name}, waiting for orders.")
+                self.moor(ship, port)
         elif isinstance(ship, TrafficShip):
             if port is not None:
                 self.bring_into_berth(ship, port)
@@ -188,15 +186,52 @@ class OrdersMixin:
 
     def bring_into_berth(self, ship, port):
         """Put her in a free berth, or off the harbour mouth if there is only one left and the player may want it."""
-        taken = self.occupied_harbour_slots(port)
-        free = [slot for slot in self.berth_slots(port) if slot not in taken]
+        slot = self.spare_berth(port)
         ship.vx = ship.vy = 0.0
         ship.destination = port.name
-        if len(free) > 1:
-            ship.berth_port, ship.berth_slot, ship.port_dwell = port.name, free[0], 20.0
-            ship.x, ship.y, ship.heading = self.berth_pose(port, free[0])
-        else:
+        if slot is None:
             ship.x, ship.y = self.harbour_holding_position(port, ship)
+        else:
+            ship.berth_port, ship.berth_slot, ship.port_dwell = port.name, slot, 20.0
+            ship.x, ship.y, ship.heading = self.berth_pose(port, slot)
+
+    def spare_berth(self, port):
+        taken = self.occupied_harbour_slots(port)
+        free = [slot for slot in self.berth_slots(port) if slot not in taken]
+        return free[0] if len(free) > 1 else None
+
+    def moor(self, ship, port):
+        """Make one of your own ships fast in a berth. She stays there, in commission, until you have come in and go out again."""
+        slot = self.spare_berth(port)
+        ship.orders = {"kind": "moored", "port": port.name, "slot": slot}
+        ship.vx = ship.vy = 0.0
+        if slot is None:
+            ship.x, ship.y = self.harbour_holding_position(port, ship)
+        else:
+            ship.x, ship.y, ship.heading = self.berth_pose(port, slot)
+        self.add_journal(f"{ship.name} is lying at {port.name}, and will leave with us when we do.")
+
+    def is_moored(self, ship, port_name=""):
+        orders = getattr(ship, "orders", None) or {}
+        return orders.get("kind") == "moored" and port_name in ("", orders["port"])
+
+    def cast_off_together(self, port):
+        """The ships that have been waiting here go out with the flagship."""
+        waiting = [ship for ship in self.fleet if self.is_moored(ship, port.name)]
+        for ship in waiting:
+            ship.heading = self.way_out(port, ship.x, ship.y)
+            ship.orders = {"kind": "clearing", "port": port.name}
+        return waiting
+
+    def clear_harbour(self, ship, dt):
+        """Sail out between the walls before taking up a station. False once there is open water all round."""
+        port = self.ports_by_name.get(ship.orders["port"])
+        if port is None or self.is_clear_of_harbour(port, ship.x, ship.y):
+            self.finish_orders(ship)
+            return False
+        ship._open_water = (None, 0.0)
+        self.steer(ship, self.way_out(port, ship.x, ship.y), dt, speed=HARBOUR_SPEED)
+        return True
 
     def go_and_repair(self, ship, other):
         """Lie alongside a crippled ship and get her moving again."""
@@ -259,7 +294,12 @@ class OrdersMixin:
         if not ship.orders:
             return False
         kind = ship.orders["kind"]
-        if ship.orders.get("arrived"):
+        if kind == "clearing":
+            return self.clear_harbour(ship, dt)
+        if kind == "moored" and ship.orders["port"] not in self.ports_by_name:
+            self.finish_orders(ship)
+            return False
+        if kind == "moored" or ship.orders.get("arrived"):
             ship.vx = ship.vy = 0.0
             return True
         if kind != "attack" and self.stands_to_fight(ship):

@@ -3,7 +3,7 @@ mission "Not Seen By Me"
     description "Take the customs officer's note back to Miss Tarn."
     source "Mermaid's Rest"
     destination "Black Gull Haven"
-    reward auto
+    reward 420
     deadline auto
     to offer
         has "Duty Unpaid: done"

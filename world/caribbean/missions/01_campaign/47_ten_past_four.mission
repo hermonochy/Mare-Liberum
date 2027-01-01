@@ -3,7 +3,7 @@ mission "Ten Past Four"
     description "Take Captain Ward to Blackwater Haven, far in the south, to copy the articles carved in the cistern wall."
     source "Gallows Key"
     destination "Blackwater Haven"
-    reward auto
+    reward 150
     passengers 1
     deadline auto
     illustration "blackwater"

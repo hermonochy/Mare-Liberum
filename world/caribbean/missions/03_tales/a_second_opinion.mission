@@ -3,10 +3,9 @@ mission "A Second Opinion"
     description "A fortune teller has seen her own death, on a ship called the same as yours. She'd like to get it over with. Take her to Havana."
     source "Mermaid's Rest"
     destination "Havana"
-    reward auto
+    reward 320
     passengers 1
     deadline auto
-    passengers 1
     to show
         expression time >= 1200 and jobs >= 2
     on offer

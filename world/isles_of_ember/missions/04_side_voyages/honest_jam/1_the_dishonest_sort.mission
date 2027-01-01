@@ -1,0 +1,37 @@
+mission "The Dishonest Sort"
+    category "side"
+    description "Mrs Marrow of Glasshaven makes jam for a living. Somebody is leaving better jam on beaches, for a penny. She wants to know who."
+    source "Glasshaven"
+    destination "Hearthmere"
+    reward 280
+    deadline auto
+    to show
+        expression time >= 1200 and jobs >= 2
+    on offer
+        conversation
+            `MARROW'S SUPERIOR PRESERVES, it says over the gate. Mrs Marrow has got a hat on with fruit on it. It's wax.`
+            `"Taste that," she says. You do. It's red, and it's sweet, and it gets between your teeth. "That's our Strawberry. Now taste *this*." It's a plain little jar, with a cloth top. There's a label. HONEST JAM, it says, in small black writing. It's guava. Your whole head lights up.`
+            `"Well?" says Mrs Marrow.`
+            choice
+                `"Yours is very consistent."`
+                    goto turnip
+                `"What's in yours?"`
+                    goto turnip
+            label turnip
+                `"*Turnip*," says Mrs Marrow. "They're all turnip. Everybody's are. That's the *business*." She's gone red. It's the same red. "And there's somebody out there putting it on *tables*. On beaches, where there's nobody living! With a tablecloth, and a box for the money, for a *penny*! My own foreman's been rowing out to look for it on his Sundays." She gets hold of your arm. "Find out who it is," says Mrs Marrow. "I'll buy them, or I'll ruin them. I don't much mind."`
+                choice
+                    `"Where would anyone get guavas?"`
+                        `"Hearthmere," says Mrs Marrow. "If it grows, it grows there."`
+                        accept
+                    `"I like the turnip better already. No."`
+                        defer
+    on accept
+        log "Somebody's leaving honest jam on beaches, with a tablecloth and a box for the money. Mrs Marrow of Glasshaven makes the other sort. She'd like to know who it is, so that she can buy them, or ruin them."
+    on visit
+        conversation
+            `They all know about guavas at Hearthmere. They've tried. An old man takes you to see where. There's a row of sticks, with labels on.`
+            `"They don't like it," he says. "It's the wind. You'd want a wall. You'd want a good high wall, that's been in the one family, and about eleven gardeners." He thinks. "There was only ever the one tree that took. They had it off a ship, in my grandad's day. It was a present for the King."`
+            `"Where is it now?"`
+            `"Well, it'll be in the palace," says the old man. "I don't suppose that they'd do anything *useful* with it."`
+    on complete
+        log "There's only one guava tree in the isles, and it's in the palace garden at Ashen Crown. I've told Mrs Marrow that my enquiries are proceeding. She's sent me a dozen of the strawberry. We've used it to stop a leak."

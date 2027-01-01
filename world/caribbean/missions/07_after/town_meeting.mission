@@ -3,7 +3,7 @@ mission "Town Meeting"
     description "Silas Vane has made three white posts. Take him, and them, to Blackwater Haven."
     source "Tortuga"
     destination "Blackwater Haven"
-    reward auto
+    reward 420
     deadline auto
     passengers 1
     to show

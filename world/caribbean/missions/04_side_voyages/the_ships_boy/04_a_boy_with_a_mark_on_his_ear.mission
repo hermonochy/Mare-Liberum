@@ -3,7 +3,7 @@ mission "A Boy with a Mark on His Ear"
     description "Pip has been asking in every port for the laundress's son. He thinks that he has found him, at Puerto Cielo."
     source "Stormhaven"
     destination "Puerto Cielo"
-    reward auto
+    reward 420
     deadline auto
     to offer
         has "The Eleventh Ship: done"

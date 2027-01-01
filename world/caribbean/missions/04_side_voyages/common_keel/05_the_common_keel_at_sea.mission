@@ -3,7 +3,7 @@ mission "The Common Keel at Sea"
     description "Take the squadron's one signal book to Port Azure and Port Royal, and see how the ferry is managing without Mrs Gammon."
     source "Tortuga"
     destination "Port Royal"
-    reward auto
+    reward 640
     deadline auto
     waypoint "Port Azure" "Deliver the new signal book"
     waypoint "Havana" "Call at the ferry, and see how it's getting on"

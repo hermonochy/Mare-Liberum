@@ -3,7 +3,7 @@ mission "The Ninth Article"
     description "Find Cobb, an old gunner who sailed with the real Captain Vane, at Gallows Key. If the pirates learned who they were serving, they would leave the Black Fleet."
     source "Saint's Refuge"
     destination "Gallows Key"
-    reward auto
+    reward 260
     deadline auto
     to offer
         has "The Sack of Saint's Refuge: done"

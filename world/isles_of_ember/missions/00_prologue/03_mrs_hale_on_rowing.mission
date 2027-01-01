@@ -1,0 +1,19 @@
+mission "Mrs Hale on Rowing"
+    category "intro"
+    description "At sea, press O to put out the ship's oars, and O again to ship them."
+    reward 0
+    to start
+        expression (at_sea and flag('tutorial_port_basics_done') and mission('Mrs Hale on Harbours') == 'done')
+    on accept
+        conversation
+            `Just outside the harbour the wind stops. It's as if somebody had shut a door on it. The crew look at the oars, and then they all look at something else.`
+            `"Press O," says Mrs Hale comfortably. She's got her feet up on a coil of rope. "It'll do them good. You want your oars in a calm, or when you're up against a reef, or if somebody with more guns than you is stuck in the same calm. Press it again when you've had enough."`
+            `"Enough of what?" says one of the crew.`
+            `"I wasn't talking to you, dear," says Mrs Hale.`
+    to complete
+        expression (flag('tutorial_oars_practised'))
+    on complete
+        conversation
+            `The oars come in. Somebody says something under his breath about chairs.`
+            `And there's the wind again, straight away. It had only gone round the corner to watch.`
+            `"It always does that," says Mrs Hale. "It's the same with husbands. They come home the minute you've done the coal."`

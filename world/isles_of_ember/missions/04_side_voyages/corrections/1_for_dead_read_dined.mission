@@ -1,0 +1,35 @@
+mission "For 'Dead', Read 'Dined'"
+    category "side"
+    description "The Ember Intelligencer has to apologise to a man at Simmer. Mr Tidy of the Corrections Desk would like it done in person."
+    source "Errata"
+    destination "Simmer"
+    reward 220
+    deadline auto
+    to show
+        expression time >= 900 and jobs >= 2
+    on offer
+        conversation
+            `The *Ember Intelligencer* has forty people writing the news, on the ground floor. Then there's a basement, with one man in it. He's called Erasmus Tidy. He's got a green eyeshade, and a very small lamp. He does the Corrections.`
+            `"They don't *read* them," says Mr Tidy. He has a voice like a page being turned. "I've been doing it for twenty-six years. We print a thing on the Wednesday, and it's wrong, and I put it right on the Thursday, and nobody ever reads a Thursday. There are people walking about who've been dead since March." He slides a cutting across to you. *Mr Lionel Fogg of Simmer*, it says, *dead at the Spa Hotel on Friday with forty friends.* He puts a slip of paper next to it. *For "dead", read "dined".*`
+            `"I can't stand it any more," says Mr Tidy. "I want somebody to go and *tell* him."`
+            choice
+                `"I'll go and tell him that he's alive."`
+                    accept
+                `"I expect he's noticed."`
+                    `"You'd think so," says Mr Tidy. "You would think so, wouldn't you?"`
+                    accept
+                `"Sorry. I only read the Wednesdays."`
+                    defer
+    on accept
+        log "Mr Tidy does the Corrections for the Ember Intelligencer. He'd like me to go to Simmer, and tell a Mr Lionel Fogg that he isn't dead."
+    on visit
+        conversation
+            `Mr Fogg's up to his neck in the hottest pool at Simmer. He has a cigar. He's the most contented man that you ever saw in your life.`
+            `"*Dined*, was it?" says Mr Fogg. He reads the slip, and he lets it go, and it floats. "I did wonder. I thought that it was a bit sudden." He blows out some smoke. "I'll tell you something, though. It's been *marvellous*. I've had no bills since March. My brother-in-law cried. There's a lady who'd never so much as looked at me, and she's been putting flowers on the wrong Fogg." He looks up at you, rather anxiously. "You don't have to tell anybody *else*, do you?"`
+            choice
+                `"My instructions are only to tell you."`
+                    `"Then I've been told," says Mr Fogg. He shuts his eyes. He goes down in the water, till there's only the cigar.`
+                `"What about the lady?"`
+                    `Mr Fogg sits up so fast that there's a wave. "By George," he says. "She'd have to be told *that*." He's halfway out. He goes back for his hat.`
+    on complete
+        log "Mr Fogg isn't dead. He dined. He'd been having a lovely time of it, and would rather that I didn't spread it about."

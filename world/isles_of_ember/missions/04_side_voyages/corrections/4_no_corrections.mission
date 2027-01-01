@@ -1,0 +1,36 @@
+mission "No Corrections"
+    category "side"
+    description "The Ember Intelligencer has printed something that was true. Mr Tidy doesn't know what to do with himself. Take him to Lanternfall for the day."
+    source "Errata"
+    destination "Lanternfall"
+    lead "It's Thursday at Errata, and there isn't a paper."
+    reward 200
+    deadline auto
+    passengers 1
+    to offer
+        has "The Oldest Mistake: done"
+        has "Six O'Clock: done"
+    on offer
+        conversation
+            `It's Wednesday's paper, and it's pinned up on the door. SEVEN, it says, all the way across the top. They've done the whole thing. They've got the coats in, and the letters, and Cold Harbour, and the gates. It goes on for eleven pages.`
+            `Mr Tidy's sitting on the basement steps in his hat. He's got a pencil behind each ear.`
+            `"I've read it four times," he says. "I've been up all night. There isn't *anything*. They've even got the *commas*." He looks down at his hands. "I had to send up a blank sheet. I put NO CORRECTIONS at the top, and then there wasn't any more to put. I've got the day off, Captain. I've never had one. Where do people *go?*"`
+            choice
+                `"Have you ever seen a heron?"`
+                    `He goes a dull red, from the collar up. "We've been corresponding," says Mr Tidy. "I've had a kingfisher, and two moorhens. She said, if I was ever passing..."`
+                    accept
+                `"Go home, Mr Tidy. Have a lie down."`
+                    defer
+    on accept
+        log "There were no corrections this week, and so Mr Tidy has a day off. I'm taking him to Lanternfall, to see a lady about a heron."
+    on visit
+        conversation
+            `She's waiting on the quay. She's got her good gloves on. They've neither of them ever seen the other. You see him recognise her handwriting.`
+            `He takes off his hat. He's been working it out the whole way over, and he had it perfectly.`
+            `"Miss Penhallow," says Mr Tidy, "may I say how very much I've *ham*—"`
+            `There's a dreadful silence. A gull looks the other way.`
+            `"For *'ham'*," says Miss Penhallow, and her mouth has started to shake, "read...?"`
+            `"Yes," says Mr Tidy. "Yes. That."`
+    on complete
+        log "Mr Tidy has given in his notice. The Thursday paper's going to be poems."
+        modify_entity port "Errata" news "From Thursday's: *There is nothing to correct. Here instead are some lines about a moorhen.* They've sold out. They've never sold out of a Thursday."

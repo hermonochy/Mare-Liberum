@@ -3,7 +3,7 @@ mission "A Ship Without a Bell"
     description "The merchantman Charity has lost her bell, and her crew won't sail without one. Take their case to the ship-breaker at Port Royal."
     source "Port Azure"
     destination "Port Royal"
-    reward auto
+    reward 260
     deadline auto
     to show
         expression time >= 900 and jobs >= 1

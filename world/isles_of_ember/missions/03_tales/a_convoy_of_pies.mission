@@ -1,0 +1,40 @@
+mission "A Convoy of Pies"
+    category "side"
+    description "Hearthmere is sending three ships of hot pies to the fair at Embercross. Every thief in the isles can smell them coming. Get at least two of them in."
+    source "Hearthmere"
+    destination "Embercross"
+    reward 620
+    deadline auto
+    ship "Steak" "Fluyt" friendly fleeing to "Embercross"
+    ship "Kidney" "Schooner" friendly fleeing to "Embercross"
+    ship "Gravy" "Schooner" friendly fleeing leisurely to "Embercross"
+    objective arrive "Steak" "Kidney" "Gravy" 2 says "See at least two of the pie ships into Embercross"
+    to show
+        expression time >= 2000 and jobs >= 4 and combat_rating >= 3
+    on offer
+        conversation
+            `"They've got to get there *hot*," says Mrs Bunce. There are eleven thousand pies, in three ships. They've got straw round them, and the hatches are down, and there's a slow brown smell rolling out over the water like a fog. There are gulls coming from *Simmer*.`
+            `There's a good deal of quiet traffic outside the harbour, for a Tuesday. None of it's got any flags up.`
+            `"You'll have to go in the middle," says Mrs Bunce. "And you'll have to keep your own lot from *breathing* in."`
+            choice
+                `"Batten down. We sail on the gravy."`
+                    accept
+                `"I've only just had lunch."`
+                    defer
+    on accept
+        log "Escorting eleven thousand hot pies to the fair at Embercross. They're in the Steak, the Kidney and the Gravy. Everybody for thirty miles knows."
+    on depart
+        spawn_ship "Peckish" "Cutter" hostile hunting near="Lanternfall"
+        spawn_ship "Famished" "Sloop" hostile fighting near="Flotsam"
+        conversation
+            `"Sail," says the lookout. "Two sail. They're, well. They've got *napkins* on."`
+    on ship_lost
+        conversation
+            `The <event_ship> goes down. There's a great hiss, and the sea turns brown, and it smells like Sunday. Every gull in the isles sits down on the water at once.`
+            `The crew take their hats off. Some of them are crying.`
+    on visit
+        conversation
+            `They've got the whole town on the quay, with forks. Somebody cuts into the first one. The steam comes up.`
+            `"Still hot," says the man. He can hardly get it out.`
+    on complete
+        log "Got the pies into Embercross, and they were still hot. We had to have the crew's noses tied up."

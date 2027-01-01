@@ -11,12 +11,12 @@ from .wakes import WakeRenderer
 class Scene:
     """The renderers and painted surfaces for one world. Rebuilt whenever a world is opened."""
 
-    def __init__(self, textures, sea_colour, world_size, land):
+    def __init__(self, textures, sea_colour, world_size, land, tints):
         self.textures = textures
         water_plan = (sea_colour, *world_size, land)
         waters = Waters(textures, *water_plan)
         self.ocean = OceanRenderer(textures, waters)
-        self.terrain = TerrainRenderer(textures, waters, water_plan)
+        self.terrain = TerrainRenderer(textures, waters, water_plan, tints)
         self.atmosphere = Atmosphere(textures)
         self.wakes = WakeRenderer(textures)
         self.pictures = SurfaceCache(260, megabytes=50)

@@ -1,0 +1,50 @@
+mission "The Abbey Joke"
+    category "main"
+    description "The last gate's at Starfall Abbey. They haven't got a loaf there, or a dance. What they've got is a joke."
+    source "Embercross"
+    destination "Starfall Abbey"
+    reward 190
+    deadline auto
+    illustration "chapel"
+    lead "Ione has only one card left, and she's at Embercross, looking at it with dislike."
+    to offer
+        has "One Goat, Exempt: done"
+    on offer
+        conversation
+            `"I left the Abbey out," says Ione. "I didn't think that it counted. I've got it in the box for *Other*." She holds out the card at arm's length. "*Starfall Abbey. The monks tell one another a joke at supper. It is the same joke. They have told it every night for three hundred years. I stayed for it. I do not recommend this.*"`
+            `"Was it funny?"`
+            `"It was three *hours*," says Ione.`
+            choice
+                `"We'd better go to supper."`
+                    accept
+                `"I'll need a good lunch first."`
+                    defer
+    on accept
+        log "The seventh custom is a joke that they tell every night at supper, at Starfall Abbey. Ione has heard it. She doesn't recommend it."
+    on visit
+        conversation
+            `There are forty monks at a long table. There's soup. It's Brother Anselm's week. He's round, and about thirty, and he's shaking like a leaf.`
+            `"There was a stoker," says Brother Anselm, "who came up from his year below. It was in the depths of winter."`
+            `All the monks put down their spoons. Some of them have got their eyes shut. They're all moving their lips.`
+            `You find out about the winter. You find out about the stoker's boots. He'd had seven doors to go through, on the way up, and they tell you about every one of those. He'd been told how to treat them. He was ever so careful. He was careful with the first door, and he was careful with the second. Somebody lights the candles. Somebody puts a blanket over Osric.`
+            `"And so he came to the Abbey," says Brother Anselm at last. His voice cracks. It's nearly ten o'clock. "And he was cold, and he was weary, and the door of the Abbey stood before him. And he opened it. And he came in. And the Abbot looked up from his supper. And he looked at the stoker, and he looked at the door. And the Abbot *said*—"`
+            `He stops.`
+            `They've all stopped. Forty monks are sitting with their heads bent. It goes on for about as long as it would take to say something short.`
+            `"Ah," they all say together, very quietly, and they get up, and put the chairs on the table.`
+    on complete
+        conversation
+            choice
+                `"What did the Abbot say?"`
+                    goto said
+                `Put up your hand.`
+                    goto said
+            label said
+                `Brother Anselm's face crumples up. "We don't *know*," he says.`
+                `They give you a drop of something, in the kitchen. It was Abbot Fulke, they say. Only the Abbot ever told the end. That was the Rule. He'd tell it, and they'd laugh till they wept. They'd laugh at it *every night*. And then there was the Cough, and the bell was ringing, and Abbot Fulke put down his spoon, and stood up to go and see to something. He'd got his mouth open. And he died. He was ninety-one.`
+                `"We thought that somebody would remember it," says Brother Anselm. "But we'd all been *laughing*. You don't listen, when you know what's coming." He blows his nose on his sleeve. "So we leave a gap for him."`
+                `"Hasn't anybody else ever heard it?" says Ione. "Any visitors? Anyone who *left?*"`
+                `They think about it. "There was a novice," says the oldest of them. "She'd not got the knees for it. That'd be sixty years back. She used to laugh so much that they'd to take her out. Ottoline, her name was. She went off to get married." He scratches his ear. "I did hear that she'd done quite well."`
+                `Juno Pell has shut her eyes. "The *Regent's* called Ottoline," she says.`
+        log "The seventh gate's in the Abbey's joke, and the joke hasn't got an end. The last Abbot died before he could tell it, on the night of the Cough. They've told it every night since, and they leave a gap for him."
+        log "There's one person left alive who has heard it. She was a novice here. She's called Ottoline. She's the Dowager Regent."
+        log "People" "Brother Anselm" "One of the forty monks at Starfall Abbey. Told me the whole joke, and there wasn't an end to it, and he cried."

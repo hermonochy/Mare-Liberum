@@ -1,0 +1,36 @@
+mission "The Second-Best Ghost"
+    category "side"
+    description "There's a ghost at the inn in Vesper Quay, and the landlord's giving it notice. Find it somewhere else. It doesn't eat much."
+    source "Vesper Quay"
+    destination "Underhearth"
+    reward 190
+    deadline auto
+    passengers 1
+    to show
+        expression time >= 1500 and jobs >= 3 and mission('Seven Coats') == 'done'
+    on offer
+        conversation
+            `"She moans," says the landlord of the *Lamp and Trimmer*. "I don't mind a moan. But it's the same one every night, and there's no *heart* in it. The *Anchor's* got a headless drummer." He puts a small leather trunk on the bar. It's cold to the touch. "That's her. She goes with the trunk. Could you find her a nice quiet house somewhere? She's no trouble. She's only a bit low."`
+            `You lift the trunk. It sighs.`
+            choice
+                `"I know a street with thirty-five empty houses."`
+                    accept
+                `"What's she moaning about?"`
+                    `"Do you know," says the landlord, "I never asked."`
+                    accept
+                `"I've got all the passengers that I can manage."`
+                    defer
+    on accept
+        log "We've got a ghost in a trunk, from the inn at Vesper Quay. She's only a bit low. I thought that she might like Underhearth."
+    on depart
+        conversation
+            `You hear it at about two in the morning. It's coming from the hold. It's just as he said. It's thin, and it's sad, and it goes up a bit at the end.`
+            `"Excuse me, miss," says the bosun, through the hatch. He's got his hat in his hands. "But is that a *question?*"`
+            `There's a silence. Then it comes again. It's a good deal clearer. "*Has anybody,*" it says, "*seen my other glove?*"`
+    on visit
+        conversation
+            `The whole crew has been looking for it since Thursday. It was in the lining of the trunk.`
+            `You put the trunk down in the front room of an empty house at Underhearth, and the glove on top of it. When you look back from the street, there's only the one glove on the lid. And then there isn't.`
+            `There's a light in the window. Across the road an old woman puts down her bucket. She looks at it for a while. Then she gives it a nod, the way that you do with a new neighbour.`
+    on complete
+        log "She'd lost a glove. It was in the lining. She's got a house at Underhearth now. She doesn't moan. The neighbours say that she sings a bit, in the mornings."

@@ -3,7 +3,7 @@ mission "The Tide Table"
     description "A beach at Isla Verde keeps getting the tide wrong. Take the figures to Keeper Orlan."
     source "Isla Verde"
     destination "Bellweather Cay"
-    reward auto
+    reward 280
     deadline auto
     to show
         expression time >= 700 and jobs >= 1

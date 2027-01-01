@@ -1,0 +1,34 @@
+mission "A Complaint About the Coast"
+    category "side"
+    description "The Mayor of Flotsam wishes to complain. The coast of Embercross has been coming closer. Take his letter there."
+    source "Flotsam"
+    destination "Embercross"
+    reward 150
+    deadline auto
+    to show
+        expression time >= 700 and jobs >= 1
+    on offer
+        conversation
+            `Flotsam's a village on a raft of pumice, a quarter of a mile across. There are thirty houses. They've got a church, and a duck pond, and a strong sense of grievance.`
+            `"Embercross," says the Mayor, "was *there*." He points. His name's Septimus Gudgeon. He's got a chain of office, and he's standing with his feet rather wide apart. "That was on Monday. Look at it now! It's *enormous*. They've let it get right up to us. And it's done it without a word."`
+            `The ground goes up, gently, and then it goes down. You both take a step to the left.`
+            choice
+                `"Mr Mayor, are you sure that it isn't you that's moving?"`
+                    `"Flotsam," says Mayor Gudgeon, "does not *drift*." It sounds as if it's been said before. There's a small girl sitting on the harbour wall behind him, about nine years old, with a piece of string. She looks at you, and she shakes her head slowly, and rolls up her eyes.`
+                    accept
+                `"I'll see that they get your letter."`
+                    accept
+                `"I'm not sure that I'm the right person."`
+                    defer
+    on accept
+        log "The village of Flotsam's on a raft of pumice, and the Mayor says that it doesn't drift. He's given me a letter for Embercross, asking it to go back where it came from."
+    on visit
+        conversation
+            `The clerk at Embercross has a tray that's got FLOTSAM on it. It's full.`
+            `"It was Lanternfall, in the spring," he says. "He said that they were *crowding* him." He reads it, and stamps it. He takes out a printed form. "*The Harbour of Embercross regrets any inconvenience, and is taking steps.* We always say that. Then in about a week it'll have gone off somewhere, and he thinks that he's won." He blots it. "He was so *pleased*, last time. He sent us a duck."`
+    on complete
+        move_entity island "The Raft" 22400 28960
+        move_entity port "Flotsam" 22246.5 28149.8
+        modify_entity port "Flotsam" news "The coast of Embercross has gone back to where it ought to be. The Mayor has made a speech about firmness."
+        log "Embercross is taking steps. Somebody's just come in to say that Flotsam's gone. It's over towards Hearthmere now."
+        log "People" "Mayor Septimus Gudgeon" "The Mayor of Flotsam. Flotsam doesn't drift."

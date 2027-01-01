@@ -3,7 +3,7 @@ mission "Forty Rooms"
     description "Sir Peregrine Wix is opening Port Folly as a hotel. Take his advertisement to St Anne's Exchange."
     source "Port Folly"
     destination "St Anne's Exchange"
-    reward auto
+    reward 330
     deadline auto
     to show
         expression mission("Rain") == "done" and since_mission("Rain") >= 500

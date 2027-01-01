@@ -1,0 +1,87 @@
+mission "Would You?"
+    category "main"
+    description "The two Mr Ormes have chained their ships together across the Seam. Get them to let go of it."
+    source "Sunken Choir"
+    destination "Sunken Choir"
+    reward 1400
+    deadline auto
+    objective kills 4
+    enemy "Yours Faithfully" "Frigate" fighting stubborn
+    enemy "Per Pro" "Corvette" aggressive
+    enemy "Enclosure" "Brig" aggressive
+    enemy "Postscript" "Brigantine" aggressive hunting
+    enemy_faction "Orme and Orme"
+    support_ship "Point Blank" "Frigate" aggressive
+    support_ship "Curt" "Corvette" aggressive
+    support_ship "Toffee" "Corsair" aggressive
+    battlefield "the Seam" 23900 8900
+    illustration "black_fleet"
+    lead "There's a light out to the east, from the roofs at the Sunken Choir. It's two lights. They're very close together."
+    to offer
+        has "The Tongue of the Bell: done"
+    on offer
+        conversation
+            `Lady Vaunt's drawing it on a slate. She's got her voice back. She'd been saving it.`
+            `"He's out at the Seam," she says. "He's got the *Yours Faithfully*, right across it. And the other one's lying on the far side of him, bow to stern, and they've put a *chain* across. I ask you! They're sitting on the two quarterdecks, with a table between them, *talking*. Ring your bell till you're blue. It won't shut while there's somebody in the doorway."`
+            `"We can sink the one," says Jessamy Reave.`
+            `"And the other one'll hold on to what's left," you say. "No. They've got to *want* to let go."`
+            `They all look at you. Jessamy Reave has come with the League, and there's a line of white ships next to a line of black ones, and nobody's fired on anybody for two whole days.`
+            choice
+                `"Get me close enough to shout."`
+                    `"Now *that*," says Lady Vaunt, "I can teach you."`
+                    accept
+                `"I need an hour with the ship."`
+                    defer
+    on accept
+        log "They've chained their two ships together, right across the Seam. It won't shut while there's anybody in the doorway. I don't think that we can make them let go. I think that one of them's got to want to."
+    on depart
+        set_weather Fog 300
+        conversation
+            `It's Lady Vaunt on the one side of you, and Jessamy Reave on the other. They'd never met before Tuesday. You can hear them through the fog, comparing noses.`
+    on victory
+        conversation
+            `The guns stop. You go in the last bit on the oars, by yourselves. There's only the one lantern.`
+            `They've got a round table, with a cloth on it. The deck's tilting. There's a chain, as thick as your leg, going off into the white. There's Mr Orme, with a bandage on his head, and there's Mr Orme, with his hair parted on the right. They've each got one hand on the last shackle. They're sitting very upright.`
+            `"Good evening," they say.`
+            `There are two chairs. One of them is rather smaller than the other. Somebody's noticed that.`
+            choice
+                `"Who ordered the chairs?"`
+                    goto chairs
+                `"You told me that he'd never betray you, Mr Orme."`
+                    `"He wouldn't," says Mr Orme.`
+                    goto chairs
+            label chairs
+                `"I'm sure that it was a mistake," says the one on the right. He's been saying it for some time, you think. He isn't looking at the other.`
+                `"*I* haven't ordered any chair," says the one on the left. "I said so. I don't know why you should suppose that I'd—"`
+                `"I don't suppose anything," says the one on the right. "I only know what I would have done."`
+                `There's a silence. It's very small. You can hear the chain, grinding.`
+                `"He'd never betray me," says Mr Orme. He says it to you. He's quite pale. "He's the only person whom I've ever been able to trust."`
+                `"Why?" you say.`
+                `"Because he's just like *me*," says Mr Orme.`
+                `"And would *you?*"`
+                `He opens his mouth.`
+                `He's never once lied to himself. It's the thing that he's proudest of. He sits there, with his mouth open, and you watch him go and look. And across the table the other one's looking too. You see them both get to the same place at the same moment. They always have.`
+                `Neither of them says a word. They don't have to. They each take their hand off the shackle, to have it free. They do it together.`
+                `The chain goes out through the hawse with a noise like the end of the world.`
+    on capture
+        conversation
+            `The guns stop. Her crew have thrown down their pikes. They'd never understood what it was all about. You go aft by yourself. There's only the one lantern.`
+            `They've got a round table, with a cloth on it. There's a chain, as thick as your leg, going off over the side into the white. There's Mr Orme, with a bandage on his head, and there's Mr Orme, with his hair parted on the right. They've each got one hand on the last shackle. They're sitting very upright.`
+            `"Good evening," they say.`
+            `There are two chairs. One of them is rather smaller than the other. Somebody's noticed that.`
+            `"I'm sure that it was a mistake," says the one on the right. He isn't looking at the other. "I don't suppose anything. I only know what I would have done."`
+            `"He'd never betray me," says Mr Orme. He says it to you. He's quite pale. "He's the only person whom I've ever been able to trust. He's just like *me*."`
+            `"And would *you?*"`
+            `He opens his mouth.`
+            `He's never once lied to himself. It's the thing that he's proudest of. He sits there, and you watch him go and look. And across the table the other one's looking too. You see them both get to the same place at the same moment. They always have.`
+            `They each take their hand off the shackle, to have it free. They do it together.`
+            `The chain goes out through the hawse with a noise like the end of the world.`
+    on visit
+        conversation
+            `"Where did they go?" says Wyn.`
+            `"They got into the boat," you say. "It was the same one. There was only the one left." You'd watched them go off into the fog. They'd sat as far apart as you can, in a boat. They had an oar each. They were rowing in perfect time, and going round in a circle.`
+            `The *Toffee*'s people have fished something out of the water. They've put it down on the ridge tiles. It's a chair.`
+    on complete
+        log "They let go. I asked him if he'd have done it himself, and he went to look, and so did the other one. They'd neither of them ever told themselves a lie."
+        log "They went off in the one boat. I don't know which side they'll come out on. I don't know if they'll have noticed."
+        log "There's nobody in the doorway now. It's tonight."

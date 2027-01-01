@@ -1,0 +1,24 @@
+mission "A Boy with His Back to the Water"
+    category "ambient"
+    ambient true
+    offer_at "port"
+    repeatable true
+    cooldown 300
+    max_triggers 1
+    priority 5
+    source "Stillwater"
+    offer_expression "docked and docked_port == 'Stillwater' and mission('Nothing Whatever') != 'done' and flag('stillwater_boy_met') == false"
+    speaker offer "A boy, fishing"
+    on offer
+        conversation
+            `He's got his line over his shoulder, and he's looking at the village.`
+            `"You don't want to look down," says the boy. "Not this year. They look *up*." He pulls in the line. There's a fish on it. There's also a very small, neat knot, that he didn't tie. "He always does that," says the boy. "I do him one back."`
+            choice
+                `"What's he like?"`
+                    `The boy thinks. "He's not allowed out, either," he says.`
+                    set_flag "stillwater_boy_met" true
+                    close
+                `"Doesn't it frighten you?"`
+                    `"It did," says the boy. "And then I thought, I bet I'm *his*."`
+                    set_flag "stillwater_boy_met" true
+                    close

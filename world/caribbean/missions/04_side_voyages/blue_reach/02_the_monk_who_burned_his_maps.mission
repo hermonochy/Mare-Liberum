@@ -3,7 +3,7 @@ mission "The Monk Who Burned His Maps"
     description "Brother Mateo at San Aurelio once burned a cupboard full of charts, and would never say why. Ask him about the Saint Oria."
     source "Bellweather Cay"
     destination "San Aurelio"
-    reward auto
+    reward 520
     deadline auto
     to offer
         has "A Chart Beneath the Bell: done"

@@ -3,7 +3,7 @@ mission "Three Marks on the Tide"
     description "Carry Kit's exercise book from Port Royal to Tortuga, where the masters of the two grounded ships are waiting to give evidence against the school."
     source "Port Royal"
     destination "Tortuga"
-    reward auto
+    reward 310
     deadline auto
     to offer
         has "The Sand Beneath the Ink: done"

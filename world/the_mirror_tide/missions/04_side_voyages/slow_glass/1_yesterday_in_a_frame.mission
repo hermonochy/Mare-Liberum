@@ -1,0 +1,35 @@
+mission "Yesterday, in a Frame"
+    category "side"
+    description "There's a mirror at Morrowglass that's a day behind. Nobody wants it, apart from a lady at Serein."
+    source "Morrowglass"
+    destination "Serein"
+    reward 260
+    deadline auto
+    to show
+        expression time >= 1200 and jobs >= 2
+    on offer
+        conversation
+            `"It's *slow*," says the apprentice. Her name's Nan Silver. She's about fifteen, with plaits. There's a cloth over it. She takes it off, and you look in, and there isn't anybody there. There's just the shop. The sun's in a different place.`
+            `And the door opens, in the mirror, and a man comes in, and buys a shaving glass.`
+            `"That's *yesterday*," says Nan. "It's exactly a day. Mr Pane won't have it in the window. He says that it's indecent." She's put the cloth back. She's got it tucked in all round, as you'd do with a baby. "I've sold it, though. There's a lady who wrote. She didn't ask what it cost."`
+            choice
+                `"I'll take it. Is it heavy?"`
+                    `"It's a bit *lighter* than it ought to be," says Nan. "You'll see tomorrow."`
+                    accept
+                `"I don't think that I want yesterday on board."`
+                    defer
+    on accept
+        log "Taking a mirror to Serein that's a day behind. There's nobody in it until tomorrow."
+    on visit
+        conversation
+            `It's a tall house by the rain gardens. The lady's called Mrs Amory Vale. She's all in grey, with a little lace. She's had a place cleared for it, next to the nursery fire.`
+            `She doesn't look into it herself. There's an old dog in front of the fire, on a rug. He can hardly lift his head. She has you tilt it, so that it's facing him.`
+            `"The doctor says that it'll be tonight," says Mrs Vale. "He was my husband's. And before that he was my son's." She's quite steady. "I thought that I'd like just one day more. I know that it's only the one. I know that it runs *out*."`
+            choice
+                `"You won't see anything until tomorrow, ma'am."`
+                    `"Yes," says Mrs Vale. "That's when I'll need it."`
+                `Put your hand on the dog's head.`
+                    `His tail moves. It's about an inch.`
+    on complete
+        log "It was for a dog. He hadn't got long. She wanted to have the one more day of him."
+        log "I had a look in it, just as we were leaving. It was last night, in there. He was lying on the rug, and she was down on the floor next to him."

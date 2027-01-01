@@ -1,0 +1,15 @@
+mission "Mrs Hale on Harbours"
+    category "intro"
+    description "Press E to open port services, and look over the Job Board."
+    reward 0
+    to start
+        expression (docked and flag('hale_aboard') and mission('Two Knocks') == 'done')
+    on accept
+        set tutorial_port_basics_done true
+        conversation
+            `"They're all different, harbours," says Mrs Hale, "and it's always the same people in them. Press E, and you'll see what this one's good for."`
+            `"There's the Job Board. It's cargoes, and letters, and folk who've quarrelled with wherever they are. That's your dinner. The other sort of work isn't on a board. It comes up to you on the quay and takes hold of your sleeve. You'll only get the one each time you tie up. If you want another, go out, and come in again. Everybody does it. Nobody minds."`
+            `"Then there's trade. Buy it where there's plenty, and sell it where there isn't." She thinks about it. "I've heard people give lectures on that. But it's all there is."`
+            `She folds her hands over the place where she crackles. "And don't say yes to everything, Captain. I said yes to Mr Hale."`
+    to complete
+        expression (flag('tutorial_port_basics_done'))

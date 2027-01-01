@@ -3,7 +3,7 @@ mission "Captain Vane: A Tragedy"
     description "Barnaby Thrale has written a play about Captain Vane. Take him to St Anne's Exchange, where there is a theatre."
     source "Port Royal"
     destination "St Anne's Exchange"
-    reward auto
+    reward 420
     deadline auto
     passengers 1
     to show

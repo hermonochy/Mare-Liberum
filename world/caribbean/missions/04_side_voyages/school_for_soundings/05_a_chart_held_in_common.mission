@@ -3,7 +3,7 @@ mission "A Chart Held in Common"
     description "Bring Mr Sandys and his printing plate to Bellweather Cay, where the school is opening again on a different plan."
     source "King's Sounding"
     destination "Bellweather Cay"
-    reward auto
+    reward 540
     deadline auto
     to offer
         has "The Channel Moves: done"

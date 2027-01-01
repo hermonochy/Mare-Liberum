@@ -3,7 +3,7 @@ mission "What Lord Tansy Didn't Say"
     description "There's a third race, to Nueva Esperanza, for a very large sum. Lord Tansy isn't laughing."
     source "Port Royal"
     destination "Nueva Esperanza"
-    reward auto
+    reward 560
     deadline_days 30
     to offer
         has "The Triangle: done"

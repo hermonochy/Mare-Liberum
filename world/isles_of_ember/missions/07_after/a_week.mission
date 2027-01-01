@@ -1,0 +1,46 @@
+mission "A Week"
+    category "side"
+    description "It's your turn."
+    source "Ashen Crown"
+    destination "Underhearth"
+    lead "There's a list up at Ashen Crown, and your name's on it."
+    reward 77
+    deadline none
+    to offer
+        has "Six O'Clock: done"
+    to show
+        expression since_mission("Six O'Clock") >= 400
+    on offer
+        conversation
+            `They've stopped doing it by the year. There's a list, outside what used to be the bond shop. It goes all the way down the street. There are bakers on it, and bargees, and a bishop. It's a week each, and you get eleven shillings a day.`
+            `You go down it with your finger. It isn't under C, for *Captain*. Somebody has put you under your own name.`
+            choice
+                `"Is it hot?"`
+                    `"Take a clean shirt," says the man behind you. He's a duke, you think. He's done his.`
+                    accept
+                `"I'd better get it over with."`
+                    accept
+                `"I'll swap with somebody."`
+                    defer
+    on accept
+        log "It's my turn to do a week."
+    on visit
+        conversation
+            `There's a peg, with your name over it in chalk. You hang up your coat.`
+            `It's nine hundred and four steps. It *is* hot. There's a passage with seven wheels in it, and a big brass needle that you have to keep looking at. Somebody has worn a groove in the floor with their boots, going round. By the second day you've found that you're walking in it.`
+            `The quiet one from Kindling shows you how. She doesn't say so. She just does it, slowly, when you're there. There's a shelf, with a tin of buns on it, and a pack of cards. There's a wall with five names.`
+            `And there's a pipe. It's as thick as your arm, and it's got a dent in it. At six in the morning you all stand round it. You've each got the one knock.`
+            choice
+                `Knock.`
+                    goto knock
+                `Wait a moment first.`
+                    `You'd thought that you might feel silly. You look at the dent. It's taken a lot of people a long time to make that.`
+                    goto knock
+            label knock
+                `*Knock.* You feel it go up. It's a strange thing. You've heard it every morning of your life, and you've never once thought that it was *from* anybody.`
+                `And then it comes back down. It's very faint, and there's a great deal of it. It sounds like rain. It's the whole town.`
+                `Nobody says a word for a minute or so. The duke said that they wouldn't.`
+                pass_days 7
+    on complete
+        crew_morale 12
+        log "I've done my week. I've got a groove in one boot. They all knock back, and you can hear it, down there. It sounds like rain."

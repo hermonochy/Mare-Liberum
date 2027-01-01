@@ -3,7 +3,7 @@ mission "A Bell at the Outer Anchorage"
     description "The three ships filled their casks from the same water barge. She was last seen at Mermaid's Rest. Find her."
     source "Havana"
     destination "Mermaid's Rest"
-    reward auto
+    reward 340
     deadline auto
     to offer
         has "The Fever Line: done"

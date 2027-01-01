@@ -1,0 +1,69 @@
+mission "Toast"
+    category "main"
+    description "Take Wyn to Tallowmere, with her tide tables. She says that you've hardly said a word. She says that it isn't like you."
+    source "Asterport"
+    destination "Tallowmere"
+    reward 140
+    deadline auto
+    illustration "chart_table"
+    lead "Wyn's at Asterport, over the chart shop. She's got breakfast on."
+    to offer
+        has "Nineteen Days: done"
+    on offer
+        conversation
+            `She lives over a chart shop, in Anchor Lane. There are charts on the walls, and charts on the floor, and a cat asleep on the Halfpenny Banks. She draws them. It says *W.* in the corner of each one, and nobody in the whole Mirror Sea would put to sea with anybody else's.`
+            `She's burning some toast. She's got her back to you.`
+            `"*Well?*" says Wyn. "I've been good. I haven't asked. Did you find them?"`
+            `You don't know what the right answer is. You say, "Who?"`
+            `She turns round. She's got the knife in her hand. "*Mum and Dad*," says Wyn.`
+            goto quiet
+            label quiet
+                `You had your dinner with them three weeks ago last Sunday. Dad was mending a clock. Mum wanted you to take a scarf.`
+                choice
+                    `"Not yet."`
+                        goto tables
+                    `Look at the toast.`
+                        goto tables
+                    `"Wyn, I've got to tell you something."`
+                        `"Is it about the goose?" says Wyn. And the cat falls off the table, and by the time that's been sorted out, you can't.`
+                        goto tables
+            label tables
+                `She doesn't say anything for a moment. She scrapes the toast. "You don't have to talk about it," says Wyn. "You usually never *stop*." She's got a bundle of papers, tied up with tape. They're tide tables. She did the sums herself. They've got to be at Tallowmere by the end of the week, and they're no good, because the tide isn't doing what it's told. It's going out further every day.`
+                `"Come with me," she says. "We haven't been anywhere for ages. You can steer, and I'll tell you what you're doing wrong."`
+                choice
+                    `"All right."`
+                        accept
+                    `"Later, Wyn. I've got to see to something."`
+                        `"You always *say* that," says Wyn.`
+                        defer
+    on accept
+        set wyn_aboard true
+        log "She thinks that I'm the other one. She asked me if I'd found Mum and Dad. I had dinner with them three weeks ago."
+        log "I haven't told her. I'm going to tell her."
+        log "People" "Wyn" "My sister. She draws charts at Asterport, and lives on toast. She's thirty. She drowned when she was eleven."
+    on depart
+        conversation
+            `She's brought a hamper, and a sextant, and a cushion. Inside ten minutes she's corrected your chart, and rehung the lantern, and told the cook about his onions. They all love her. You can't stop looking. It's as if somebody had put a lamp on in a room that you'd always kept shut.`
+            `"You're coiling that the wrong way round," says Wyn.`
+            `You look at the rope in your hands. You've always done it like that.`
+            `"So I am," you say.`
+    on visit
+        conversation
+            `"Here's the two of you," says Mrs Prawle, and she kisses Wyn. Wyn goes off up the steps, with her tables, to tell the harbourmaster that he's wrong.`
+            `Mrs Prawle waits until the door has shut. She's looking at you over her spectacles.`
+            `"You haven't told her," she says.`
+            choice
+                `"Told her what?"`
+                    `"Don't," says Mrs Prawle. "Lovey. Not with *me*."`
+                    goto prawle
+                `"I can't. I've only just got her back."`
+                    goto prawle
+            label prawle
+                `She comes out from behind the counter. She's got a cardigan on. She shows you the front of it. All of the buttons are on the left. They've been moved there, one by one, and you can see the old holes.`
+                `"I came over in the *last* one," says Mrs Prawle. "Nineteen years ago. I'd had a row with my sister. I went for a walk in the fog, and when I came home she was ever so *nice*." She does up a button. "I've got used to it. It's mostly doors. You go to push, and it's pull. But I never told her, you see. I thought, I'll do it tomorrow. And then she died. And she'd been so nice to me, all that time, and I never knew which of us it was that she was being nice *to*."`
+    on complete
+        conversation
+            `You find Wyn sitting on the harbour steps. She's got her shoes off.`
+            `"Look at that," she says. The tide's out. It's so far out that you can see the chains. There's a boat lying on its side, and there's a man walking round it, scratching his head. Wyn isn't smiling now. "It did that before," she says. "It went right out, like that. I saw it. I was the only one who did." She's rubbing her arms. "I want to take some soundings," says Wyn. "I want to go to the Choir."`
+        log "Mrs Prawle isn't from here either. She came over in the last one. She never told her sister, and then it was too late."
+        log "The tide's going out too far. Wyn has seen it do that once before."

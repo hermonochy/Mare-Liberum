@@ -402,7 +402,7 @@ class HailingMixin:
             self.last_word(ship, "\"You'll hang for that!\" says the trumpet, and her gun ports open.")
 
     def escort_replies(self, ship):
-        everyone = len([escort for escort in self.fleet if not escort.parked_port and escort.hull > 0]) > 1
+        everyone = len(self.ships_in_commission()) > 1
         doing = self.order_words(ship)
         replies = [] if not doing else [(f"Belay that ({doing}). Come back to me.", {"say": "order", "order": "resume"})]
         crippled = [vessel for vessel in (self, *self.fleet, *self.traffic_ships) if vessel is not ship and self.ship_is_disabled(vessel) and (vessel is self or self.vessel_is_friendly_to_player(vessel))]
@@ -421,8 +421,11 @@ class HailingMixin:
             replies.append(("Signal to all ships: come back to me.", {"say": "order", "order": "resume", "all_ships": True}))
         return replies
 
+    def ships_in_commission(self):
+        return [escort for escort in self.fleet if escort.hull > 0 and not escort.parked_port and not self.is_moored(escort)]
+
     def hail_order(self, ship, order, other="", port="", all_ships=False):
-        ships = [escort for escort in self.fleet if not escort.parked_port and escort.hull > 0] if all_ships else [ship]
+        ships = self.ships_in_commission() if all_ships else [ship]
         for escort in ships:
             self.give_orders(escort, order, stops=[{"port": port}] if port else (), other=other, announce=not all_ships)
         if all_ships:

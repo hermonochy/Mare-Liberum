@@ -1,0 +1,42 @@
+mission "Godparent"
+    category "side"
+    description "You promised to stand godparent to a baby at Tallowmere. They've named it after you."
+    source "Pearlward"
+    destination "Tallowmere"
+    reward 60
+    deadline auto
+    to show
+        expression time >= 1400 and jobs >= 2 and mission('A Hundred and Fourteen Eggs') == 'done'
+    on offer
+        conversation
+            `"Is it *Sunday?*" says Tib. He's going through his notebook as if it was on fire. "It is, it's Sunday. Oh, no. *Third Sunday after I've gone. Tallowmere, twelve o'clock. Nora's baby. Wear the good hat. You PROMISED.*" He shows you. It's been underlined until the paper's given way. There's a silver spoon, in a bit of flannel, pinned on to the page.`
+            choice
+                `"Who's Nora?"`
+                    `"She's your *friend*," says Tib. He's shocked.`
+                    accept
+                `"Get the hat."`
+                    accept
+                `"I can't promise things for somebody else."`
+                    `"But it *was* you," says Tib.`
+                    defer
+    on accept
+        log "I promised somebody called Nora that I'd be godparent to her baby. I've never met her. It's at twelve o'clock on Sunday."
+    on visit
+        conversation
+            `There's a small church, with four hundred candles. There's a young man with a very tight collar, and a thin, laughing girl. She sees you in the doorway, and she bursts into tears.`
+            `"I told Jem that you'd come," says Nora Candlish. "I *told* him. He said, nobody comes back out of that." She puts the baby into your arms. It happens quite suddenly. It weighs about as much as a loaf. It's asleep. It's called <player_name>.`
+            `The parson's got a cold. He reads it out of the book. Will you look after this child, when it can't look after itself? Will you tell it the truth? Will you *be there?*`
+            `Everybody's looking at you. You think about the other one, who'd said yes to this, in some kitchen, and had meant it. You think that they'd known then that they were going.`
+            choice
+                `"I will."`
+                    goto will
+                `"One of us will."`
+                    `There's a bit of a laugh. Nora isn't laughing. She's looking at you, quite hard. "That's good enough for me," she says.`
+                    goto will
+            label will
+                `The baby wakes up. It looks at you. It's got very dark eyes, and it's working something out. Then it puts up a hand, about the size of a walnut, and it takes hold of your finger. It uses its left.`
+                `"Well, look at *that*," says Nora. "He wouldn't do that for *anybody*."`
+    on complete
+        crew_morale 6
+        log "I've got a godchild, at Tallowmere. It's got my name. It held on to my finger for the whole of the sermon. It's left-handed."
+        log "People" "Nora Candlish" "At Tallowmere. She's my friend. I've known her for about an hour."

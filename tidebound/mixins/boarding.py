@@ -353,11 +353,7 @@ class BoardingMixin:
         player_count = max(0, int(self.player_crew))
         enemy_count = max(0, int(getattr(target, "crew", 0)))
         if player_count <= 0:
-            self.boarding_open = False
-            self.end_voyage(
-                f"Your crew was wiped out while attempting to board {getattr(target, 'name', 'the enemy vessel')}. The enemy has taken your flagship.",
-                "Your boarding party has been defeated. You have been captured.",
-            )
+            self.lose_boarding_battle(target)
             return
         if enemy_count <= 0:
             self.capture_boarded_ship(target)
@@ -404,11 +400,7 @@ class BoardingMixin:
         )
         self.boarding_battle_log = self.boarding_battle_log[-7:]
         if self.player_crew <= 0:
-            self.boarding_open = False
-            self.end_voyage(
-                f"Your crew was wiped out aboard {self.player_ship_name} during the boarding action against {target.name}.",
-                "Your crew has been defeated. The enemy has captured your flagship.",
-            )
+            self.lose_boarding_battle(target)
             return
         if target.crew <= 0:
             self.capture_boarded_ship(target)
@@ -658,7 +650,7 @@ class BoardingMixin:
         disabled_targets.extend(
             ship for ship in getattr(self, "fleet", ())
             if ship.hull > 0 and not getattr(ship, "sinking", False)
-            and not getattr(ship, "parked_port", "") and self.ship_is_disabled(ship)
+            and not getattr(ship, "parked_port", "") and not self.is_moored(ship) and self.ship_is_disabled(ship)
         )
         disabled_targets.extend(
             ship for ship in getattr(self, "pirates", ())
@@ -791,6 +783,14 @@ class BoardingMixin:
             return
         if defender_remaining <= 0:
             self._npc_capture_disabled_vessel(attacker, target)
+
+    def lose_boarding_battle(self, target):
+        self.boarding_open = False
+        if not self.slip_away_from_boarders(target):
+            self.end_voyage(
+                f"Your crew was wiped out aboard {self.player_ship_name} during the boarding action against {target.name}.",
+                "Your crew has been defeated. The enemy has captured your flagship.",
+            )
 
     def end_voyage(self, journal, message):
         self.player_lost = True

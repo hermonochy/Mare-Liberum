@@ -3,7 +3,7 @@ mission "A Convenient Forgery"
     description "Somebody has been selling copies of the Saint Oria's bell. Gideon Rook at Gallows Key will know who."
     source "Bellweather Cay"
     destination "Gallows Key"
-    reward auto
+    reward 560
     deadline auto
     to offer
         has "The Sound Beneath the Soundings: done"

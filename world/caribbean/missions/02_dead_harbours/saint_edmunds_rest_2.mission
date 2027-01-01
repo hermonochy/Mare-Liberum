@@ -4,7 +4,7 @@ mission "The Boy in the Schoolhouse"
     source "Pelican's Rest"
     destination "Cormorant Quay"
     lead "Eleanor Whitmore at Pelican's Rest has been over the register a second time, with a ruler, and has found something."
-    reward auto
+    reward 90
     deadline auto
     to offer
         has "A Silent Congregation: done"

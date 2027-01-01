@@ -1,0 +1,34 @@
+mission "The Small Print"
+    category "side"
+    description "An old lady at Ninepins has read the whole of a Quiet Bond, including the back. She'd like a word with the Office about it, at Tally."
+    source "Ninepins"
+    destination "Tally"
+    reward 240
+    deadline auto
+    passengers 1
+    to show
+        expression time >= 1400 and jobs >= 2 and mission('One Knock') != 'done'
+    on offer
+        conversation
+            `Miss Euphemia Lamb is eighty-eight. She's got a Quiet Bond, and a glass, and a list.`
+            `"It's on the *back*," says Miss Lamb. "I don't suppose that anybody's ever turned it over. It's in very small letters, and it goes round the edge. *Payable upon the Last Knock, should there be anybody to pay.*" She takes off her spectacles. "I was a governess for sixty years, Captain. I know what it looks like when somebody has done something, and is hoping that one won't *ask*."`
+            choice
+                `"I'll take you to ask."`
+                    accept
+                `"It's probably just how they put things."`
+                    `"Yes," says Miss Lamb. "I wonder who *they* were."`
+                    defer
+    on accept
+        log "Miss Lamb has read the back of a Quiet Bond. It says that they're payable on the Last Knock, *should there be anybody to pay*. She's going to Tally to have it out with them."
+    on visit
+        conversation
+            `He comes down himself. She makes him stand up straight. She reads it out.`
+            `"*Should there be anybody to pay,*" says Miss Lamb. "Who wrote that?"`
+            `"I did," says Mr Voss.`
+            `"How old were you?"`
+            `"Twenty-one," he says. "The printers only wanted something to fill up the border. I suppose I thought that somebody would turn it over." He's looking at the glass in her hand. "It's been twenty-nine years. You're the first."`
+            `She looks at him for a good while. She's had to do with a lot of little boys.`
+            `"Well, now I have," says Miss Lamb. "And what are you going to *do* about it?"`
+            `He opens his mouth. A bell rings, upstairs. You've never seen anybody look so grateful to a bell, or so ashamed.`
+    on complete
+        log "It was Mr Voss who wrote it. He'd put it on the back, in small print, and hoped that somebody would read it. Miss Lamb says that she's going to write to him every week until he answers."

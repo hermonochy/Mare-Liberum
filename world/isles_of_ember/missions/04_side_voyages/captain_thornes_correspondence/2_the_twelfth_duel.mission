@@ -1,0 +1,42 @@
+mission "The Twelfth Duel"
+    category "side"
+    description "Take Orlando Fripp to an island called the Understudy, to be shot at."
+    source "Lanternfall"
+    destination "Cinderwatch"
+    lead "Mr Fripp is ready. He's on the quay at Lanternfall, with a dictionary, and a clean collar."
+    reward 260
+    deadline auto
+    passengers 1
+    objective explore "The Understudy" says "Take Mr Fripp to the Understudy, north-west of the Sable Steps"
+    to offer
+        has "Pistols, and a Dictionary: done"
+    on offer
+        conversation
+            `"I've got as far as H," says Mr Fripp. He's carrying the dictionary in both arms. He's very pale, and he's had his hair cut. "It's *wonderful*. There are words in it for *everything*. I'd just been sort of pointing at things."`
+            choice
+                `"Have you ever fired a pistol?"`
+                    `"I shall be firing into the air," says Mr Fripp. "I've looked it up. It's called a *delope*."`
+                    accept
+                `"In you get."`
+                    accept
+                `"Get as far as P. I'll be back."`
+                    defer
+    on accept
+        log "Taking Mr Fripp to the Understudy, to fight Captain Thorne. He has got as far as H."
+    on objective_1
+        conversation
+            `It's a flat little island, with a mist on it. She's there. She's been there since five. She has on a plain coat, and there's a folding table, with the pistols on it in a row, and a pot of coffee.`
+            `"Mr Fripp," says Captain Thorne.`
+            `"*Tart*," says Mr Fripp. It bursts out of him. "I meant *tart*. I didn't *know*. I've been spelling it like that all my life, and nobody had ever... I've brought you something." He puts down the dictionary, and it goes into the sand. He gives her a piece of paper. It's been written out again. He's done it in his best hand, and he's ruled the lines.`
+            `She reads it. She gets out a pencil. You see her stop herself, and then you see that she can't.`
+            `"There oughtn't to be a comma there," says Captain Thorne.`
+            `"No?" says Mr Fripp. He comes round to her side of the table to look. "I thought that it wanted a *breath*."`
+            `"One doesn't put in a comma merely because one's run out of *breath*, Mr Fripp."`
+            `The bosun looks at you. You both go and have a look at the other side of the island. There isn't much to see. When you get back, the coffee's all gone, and neither of them has touched the pistols.`
+    on visit
+        conversation
+            `"It was a perfectly satisfactory encounter," says Captain Thorne. She's gone pink at the very edges. "Honour has been satisfied. He's to send me twenty lines every week, and I shall mark them."`
+            `"Is he any good?" you ask.`
+            `She thinks about it. She's always fair. "No," says Captain Lucasta Thorne. "But he *minds*."`
+    on complete
+        log "Captain Thorne has fought her twelfth duel. Nobody fired. He's going to send her twenty lines a week, and she's going to mark them."

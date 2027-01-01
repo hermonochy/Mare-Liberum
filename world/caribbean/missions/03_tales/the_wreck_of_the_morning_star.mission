@@ -3,7 +3,7 @@ mission "The Wreck of the Morning Star"
     description "Two salvage pirates are firing on a wreck to stop its owner reaching it. Drive them off, and come back to Sugarhook."
     source "Sugarhook"
     destination "Sugarhook"
-    reward auto
+    reward 560
     deadline auto
     objective kills 2
     enemy "Finders" "Cutter" fighting guarding

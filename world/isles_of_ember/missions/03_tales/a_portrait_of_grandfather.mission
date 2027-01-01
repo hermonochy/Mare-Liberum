@@ -1,0 +1,27 @@
+mission "A Portrait of Grandfather"
+    category "side"
+    description "An artist at Kindling has painted the mountain every day for twenty years. Take the last of them to the college at Lanternfall. They've asked for something, and he's hoping that it's for him."
+    source "Kindling"
+    destination "Lanternfall"
+    reward 230
+    deadline auto
+    to show
+        expression time >= 2600 and jobs >= 4 and mission('The Statue of Nobody') == 'done'
+    on offer
+        conversation
+            `There are seven thousand of them. They're all the same picture. They're in racks, all the way up to the roof.`
+            `"They're *not* the same," says Mr Ferris Dole. He's got paint in his ears. "Look at the *light*." It's the mountain, from his back window, at ten past nine. He can't ever have sold one. He gives you a parcel. "The college wrote to me. They want the last six months. Somebody's finally noticed the *light*."`
+            choice
+                `"I'm sure they have."`
+                    accept
+                `"I couldn't be responsible for the light."`
+                    defer
+    on accept
+        log "Mr Ferris Dole has painted the mountain every day for twenty years, from his back window. The college wants to see the last six months. He thinks that it's because of the light."
+    on visit
+        conversation
+            `They stand them up in a row, all round the observatory. There are a hundred and eighty of them. Nobody says anything about the light. There's a professor with a ruler, and he's measuring the smoke.`
+            `"It *leans*," says the professor. He's gone pale. "It's been getting thicker since November. Nobody had any *records*. And there's this man, with a *brush*..." He goes on along the row. He slows down. By the time that he's got to February, he isn't using the ruler. He's just standing there, with his hands hanging.`
+            `"Who is he?" says the professor. "Look what he's done with that *blue*."`
+    on complete
+        log "The college wanted to measure the smoke. Mr Dole had got it exactly right. But they've kept the pictures up. The professor comes in by himself, to look at February."

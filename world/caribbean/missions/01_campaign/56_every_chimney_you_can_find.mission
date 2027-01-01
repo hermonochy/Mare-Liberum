@@ -5,7 +5,7 @@ mission "Every Chimney You Can Find"
     destination "Freehaven"
     waypoint "Free Sailors' Haven" "Ask Commodore Flint to call out the free captains."
     waypoint "Gallows Key" "Give Cobb the rubbing from the cistern wall."
-    reward auto
+    reward 400
     deadline auto
     to offer
         has "Toby's Last Signals: done"

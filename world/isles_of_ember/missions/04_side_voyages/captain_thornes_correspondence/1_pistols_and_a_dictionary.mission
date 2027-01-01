@@ -1,0 +1,35 @@
+mission "Pistols, and a Dictionary"
+    category "side"
+    description "Captain Thorne has been insulted, in verse. Take her challenge to a poet at Lanternfall."
+    source "Cinderwatch"
+    destination "Lanternfall"
+    reward 200
+    deadline auto
+    to show
+        expression time >= 1800 and jobs >= 3 and mission('The Statue of Nobody') == 'done'
+    on offer
+        conversation
+            `You've come in to Cinderwatch as quietly as you could. It's no good. There's a midshipman on the quay, with a tray.`
+            `"It isn't a warrant," he says quickly. "It's a *favour*. She says that she wouldn't ask, only you're the one person who's never kept her waiting." There's a book on the tray. It's thin, and pink. ODES TO THE FLEET, it says, *by Orlando Fripp*. There's a page that's been marked with a hairpin.`
+            `*O stately Ship! O noble, floating Fort!*`
+            `*Thy Captain's like an Apple, sweet and tort*`
+            `"It's the spelling," says the midshipman. "She went white. She said, if he meant that she was a wrongful act, then he could say so to her face. And if he didn't, then it was *worse*."`
+            choice
+                `"I'll take it. I'd like to see his face."`
+                    accept
+                `"I'm busy, and he's an idiot."`
+                    defer
+    on accept
+        log "A poet called Orlando Fripp has called Captain Thorne an apple, sweet and *tort*. I'm taking him her challenge. It'll be her twelfth."
+    on visit
+        conversation
+            `Mr Fripp is thirty, and has a great deal of hair. He reads the challenge lying down. He holds it up over his head, and he sits up slowly.`
+            `*Captain Thorne begs to enquire whether Mr Fripp intended* tort *(a civil wrong), or* tart *(sharp; also, a pie). In either case she will meet him on the island called the Understudy, on the morning that suits him best. She will bring the pistols. She suggests that he bring a dictionary.*`
+            `"But nobody's ever *read* one before," says Mr Fripp. "Not to the end." His eyes are like saucers. "She looked it *up*." He gets off the sofa, and he falls over a stool. "I can't shoot! What do I wear? Oh, I say, Captain. What's she *like?*"`
+            choice
+                `"Tart."`
+                    `He writes it down.`
+                `"Punctual."`
+                    `"*Punctual*," breathes Mr Fripp. You can see him trying to find a rhyme for it. He'll be at that for some time.`
+    on complete
+        log "Mr Fripp has accepted. I'm not sure that he understood it. He's gone out to buy a dictionary."

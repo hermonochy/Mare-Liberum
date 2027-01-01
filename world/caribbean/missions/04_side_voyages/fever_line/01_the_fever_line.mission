@@ -3,7 +3,7 @@ mission "The Fever Line"
     description "Three ships off Saint Brigid have fever aboard and the harbour is closed. Take Doctor Sol's notes to the physicians at Havana."
     source "Saint Brigid"
     destination "Havana"
-    reward auto
+    reward 340
     deadline auto
     to show
         expression time >= 1500 and jobs >= 3

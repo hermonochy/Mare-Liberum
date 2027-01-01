@@ -3,7 +3,7 @@ mission "Three Posts in a Line"
     description "Lisle has sent part of the Black Fleet ahead in the night, to try the door at Hollow Harbour. Silas Vane has thought of something, and he doesn't like it."
     source "Hollow Harbour"
     destination "Hollow Harbour"
-    reward auto
+    reward 980
     deadline auto
     objective kills 3
     enemy "Black Letter" "Corvette" aggressive

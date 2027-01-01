@@ -1,0 +1,9 @@
+mission "Your Own Sail"
+    category "event"
+    event at_sea and time >= 1200 and speed > 8 and mission("Which Side Your Heart's On") != 'done' and flag('own_sail_seen') == false
+    event_delay 30 90
+    event_action set_flag "own_sail_seen" true
+    event_announcement "There's a sloop going by in the haze, on the other tack. You know that patch. You know that flag. There's somebody at the wheel, and they put up a hand to you. It's the other hand." 9
+    event_journal_entry "We passed a ship today that was just like ours. I waved. I think that I waved first."
+    event_max_triggers 1
+    event_pause_while_docked true

@@ -3,7 +3,7 @@ mission "White Pans, Bitter Water"
     description "The factor sends copies of his accounts to the owners' agent at Port de Lune. Find out what is in them."
     source "Saint Brigid"
     destination "Port de Lune"
-    reward auto
+    reward 330
     deadline auto
     to offer
         has "The Saltworks Compact: done"

@@ -61,6 +61,7 @@ SECTIONS = {
     "DEFAULT_WORLD_REGION": Section("Usual region", WORLD, "The region of anywhere that doesn't say."),
     "REGION_MAP_LABEL_DATA": Section("Regions on the map", WORLD, "The names written across the sea. They can be dragged about on the chart."),
     "REGION_MAP_LABELS": Section("Other names for regions", WORLD, "What is shown for each name that a mission or a harbour might use."),
+    "LAND_TINTS": Section("Colours of the land", WORLD, "What the sand, the grass, the woods and the rock are dyed with. White leaves them as they are."),
     "ISLAND_PROPERTIES": Section("Islands worth knowing about", WORLD, "What islands are like, by name: whether they start hidden or discovered, and how they are described."),
 
     "PORT_SERVICE_DATA": Section("What each harbour has", HARBOURS, "Faction, prosperity, guns, services and yards. Choosing a harbour on the chart shows the same things."),
@@ -85,7 +86,7 @@ SECTIONS = {
     "FACTION_WANTS": Section("What each faction wants", TRADE, "These goods sell dear in its harbours."),
     "TRADE_GOODS_RULES": Section("Goods made in particular places", TRADE, "Harbours whose name or region has one of these words in it make these goods as well."),
     "ECONOMY_SETTINGS": Section("Markets and job boards", TRADE),
-    "CONTRACT_RATES": Section("What work pays", TRADE, "What missions and jobs are worth, and how long they allow. The world only keeps what differs from the usual."),
+    "CONTRACT_RATES": Section("What jobs pay", TRADE, "What jobs are worth, and how long jobs and missions allow. The world only keeps what differs from the usual."),
     "MISSION_SUPPORT_CONFIG": Section("Ships that turn up in missions", TRADE, "Chosen by how much the mission pays when it doesn't name them."),
 
     "SHIP_CLASS_ORDER": Section("Ships in this world", SHIPS, "In the order they are listed. Each one is described by a file in the ships folder."),
@@ -168,6 +169,8 @@ FIELDS = {
     "ISLAND_PROPERTIES/*/description": LONG,
     "ISLAND_PROPERTIES/*/region": REGION,
     "ISLAND_PROPERTIES/*/terrain": Field("choice", "terrain"),
+    "ISLAND_PROPERTIES/*/volcano": Field("number", label="Volcano", help="How far it reaches from the middle of the island. 0 for none.", low=0),
+    "LAND_TINTS/*": COLOUR,
 
     "PORT_SERVICE_DATA/*/faction": FACTION,
     "PORT_SERVICE_DATA/*/prosperity": Field("number", help="0 is destitute and 100 is as rich as a harbour gets.", low=0, high=100),
@@ -291,7 +294,8 @@ TABLES = {
 
 # Values that a record may have but usually leaves out.
 EXTRAS = {
-    "ISLAND_PROPERTIES/*": {"hidden": False, "discovered": False, "description": "", "region": "", "terrain": ""},
+    "ISLAND_PROPERTIES/*": {"hidden": False, "discovered": False, "description": "", "region": "", "terrain": "", "volcano": 0},
+    "LAND_TINTS": {name: [255, 255, 255] for name in ("sand", "grass", "jungle", "rock")},
     "PORT_SERVICE_DATA/*": {"harbour": ""},
     "SINGLE_PORT_LAYOUT/*": {"island": "", "abandoned": False, "size_scale": 1.0},
     "CONTRACT_RATES": USUAL_CONTRACT_RATES,

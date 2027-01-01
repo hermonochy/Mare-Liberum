@@ -1,0 +1,45 @@
+mission "What's It For?"
+    category "side"
+    description "There's a queue at Last Meridian. It goes right round the hill. Nobody knows what it's for. Find the front."
+    source "Last Meridian"
+    destination "Greywater"
+    reward 280
+    deadline auto
+    to show
+        expression time >= 1600 and jobs >= 3
+    on offer
+        conversation
+            `You join on at the end. It seems the easiest way. There's a man in front of you with a stool, and a thermometer, and a small dog.`
+            `"I saw a queue," he says. "And I thought, well, it must be for something *good*." He's been there for six years. He's got married. She was two in front.`
+            `You go up along the line. There's a cobbler, and there are some nuns. There's a school. It goes by the beacon, and round the back of it, and in the end there's a door in a wall. There's a very old woman in front of it, on a camp chair, in a hat with cherries. Her name's Miss Hetty Loam.`
+            `"I'm first," says Miss Loam. She says it pleasantly, but she puts a hand on the doorknob.`
+            choice
+                `"What are you waiting for, Miss Loam?"`
+                    goto wait
+                `"Is the door locked?"`
+                    `"I've never liked to try it," says Miss Loam.`
+                    goto wait
+            label wait
+                `"My young man went to fetch a ladder," she says. "He said, *you wait here, Het. I won't be a minute.*" She's looking along the coast, to the south. She's done it so often that she doesn't need to move her head. "And there was this lady who came up, and stood behind me. I think that she was only being polite."`
+                `"When was that?"`
+                `"Oh," says Miss Loam. "There was a different *king*."`
+                choice
+                    `"What was his name?"`
+                        `"Walter Prigg," says Miss Loam. She goes pink, all the way up to the cherries. "He'd have gone to Greywater. They've very good ladders at Greywater."`
+                        accept
+                    `"I hope that he comes soon."`
+                        `"So do I, dear," says Miss Loam. "Would you mind keeping to the left?"`
+                        defer
+    on accept
+        log "I've found the front of the queue. It's an old lady called Hetty Loam. Her young man went to get a ladder, and said that he wouldn't be a minute. Everybody else just stood behind her."
+    on visit
+        conversation
+            `There's a shop at Greywater with ladders outside it. There's a little old man up one of them, cleaning the sign. PRIGG, it says. He's got one leg that's shorter than the other.`
+            `"Walter Prigg?" you call up. "Hetty Loam would like to know if you've got that ladder."`
+            `He doesn't fall off. You'd been afraid that he would. He comes down it, very slowly, one rung after another, and he sits on the bottom.`
+            `"I fell off the boat," says Walter. "I broke it in three places. I was in the hospital until the spring. And I thought, well, she'll have gone home. And then it was a year, and I thought, what would I *say?* And then it was ten." He's looking down at his hands. "She'll have got married," he says. "She'll have grandchildren. I used to think about them. I'd given them names."`
+    on complete
+        conversation
+            `"She hasn't moved," you say.`
+            `He doesn't understand you, to begin with.`
+        log "Walter Prigg had broken his leg. By the time that he could walk, he'd thought that she'd have given him up. He bought a ladder shop. He's been up ladders for fifty-one years, looking north."

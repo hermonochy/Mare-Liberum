@@ -1,0 +1,58 @@
+mission "Something Flat"
+    category "side"
+    description "It's Mum's birthday. You can send her anything you like, as long as it'll go under a door."
+    source "Farrow"
+    destination "Farrow"
+    waypoint "Asterport" "Wyn wants her good paper."
+    waypoint "Pearlward" "Look for something that'll fit."
+    lead "It's the eleventh, at Farrow, and neither of you has got her anything."
+    reward 0
+    deadline auto
+    to offer
+        has "The Wall in the Chapel: done"
+    on offer
+        conversation
+            `Wyn's measured it. She's got a ruler. "It's a quarter of an inch," she says. "It's nine inches across. I tried a scone." There's a good deal of scone on the floor. She puts her hands on her hips. "It's her *birthday*. I've missed *nineteen*. I'm not sending her a *scone*."`
+            choice
+                `"What does she want?"`
+                    `"She says, *don't go to any trouble*," says Wyn. You both wince.`
+                    accept
+                `"We'll go and look."`
+                    accept
+                `"We've got till the eleventh."`
+                    `"It *is* the eleventh," says Wyn.`
+                    defer
+    on accept
+        log "It's Mum's birthday. It's got to go under the door. It can't be more than a quarter of an inch. Wyn has tried a scone."
+    on waypoint_1
+        conversation
+            `She gets her good paper out of the press, and her best pen, and the blue ink. She doesn't say what it's for. She puts her arm round it when you look.`
+            `The tide clock has still got no pendulum. They've put a plank across the front, and there are geraniums. It says ten past four. It's right twice a day, and they come out on the steps to see it.`
+    on waypoint_2
+        conversation
+            `You go up one side of the square, and down the other. There are fans, and they're too thick. There are pressed flowers, but she always said that it was a shame. And then you stop.`
+            `It's in a window. It's a plate. It's got a picture of a harbour on it, very white, with nine tall lamps.`
+            `It faces the right way. That is, it's the other way from hers.`
+            `"It's half an *inch*," says Wyn. "I've got my ruler. It'd never go." But you've both got your noses up against the glass.`
+            choice
+                `"We could send it in bits."`
+                    `She looks at you. It starts at one corner of her mouth. "She could *mend* it," says Wyn. "She'd like that. She'd have something to *do*."`
+                `"Get Dad to take the door off."`
+                    `"He'd have to put it *back*," says Wyn. "We could *break* it," she says slowly. "We could send it in bits. She'd have something to *do*."`
+    on visit
+        conversation
+            `You do it on the step, with a hammer, in a tea towel. You number all of the pieces. There are forty-one. Wyn's drawn a map, so that she'll know how it goes. It's the best chart that she has ever done. She's put in soundings.`
+            `You post them one at a time. It takes an hour and a half. They don't make any noise when they land.`
+            `The last thing that goes is the good paper. You still haven't been allowed to see it. She holds it against her front.`
+            `"It's only *me*," says Wyn. She's scarlet. She turns it round.`
+            `It's the kitchen, at number nine. It's got the table, and the lamp, and the three chairs. There's you, and there's Tib, with his elbows in the butter. There's a cat. She's drawn herself with toast. It's all perfectly flat, and it's all there.`
+            `She's drawn it backwards. It's so that it'll be the right way round, when it gets to them.`
+    on complete
+        conversation
+            `Nothing comes for three days. You don't say anything about it, and nor does she. You both happen to be in the passage quite a lot.`
+            `And then it rattles.`
+            `It isn't a letter. It's a plate. That is, it's a drawing of one. It's been done by somebody who can't draw, in a good deal of blue, and there's a crack all over it like a spider's web. It's hanging on a wall, next to another one. They're facing each other.`
+            `*Forty-one pieces*, it says underneath. *I had one left over. Your father says that it's out of the clock. All my love to BOTH of you, and to that boy. Are you warm enough? Mum.*`
+        crew_morale 12
+        log "We sent Mum a plate. We had to break it first. She's mended it. It's on the wall, next to the other one, and they're facing each other."
+        log "She wants to know if we're warm enough."

@@ -1,0 +1,112 @@
+mission "Back Already?"
+    category "intro"
+    name "Dear Me"
+    description "There's a letter waiting for you at Tallowmere. You appear to have left it there yourself. LEFT and RIGHT steer the ship; UP and DOWN set the sails."
+    source "Pearlward"
+    destination "Tallowmere"
+    reward 120
+    illustration "havana"
+    on offer
+        conversation
+            `You came out of the fog at six this morning, and there was a harbour in front of you. It's very white. It must be Pearlward. You've never been this far from home, but your mother's got it on a plate. You'd have said that it faced the other way.`
+            `You've got a sloop called the *Likewise*, with eight hands, and a cargo of salt that's gone damp. There's a cork doll tied to the wheel. It was your sister's. You don't talk about that.`
+            `The harbour clerk has round spectacles, and a clean collar. He looks up. His whole face opens.`
+            `"Back already?" he says.`
+            choice
+                `"I've never been here in my life."`
+                    `"No, Captain," says the clerk. He twinkles. He slides the register over to you. "If you'd just sign for it, in the usual place."`
+                    goto sign
+                `"Back from where?"`
+                    `"Well, you wouldn't tell us," says the clerk. "If you'd just sign, in the usual place."`
+                    goto sign
+            label sign
+                `You take up the pen in your left hand. You always have.`
+                ask player_name `What do you write?`
+                `*<player_name>, the* Likewise*. Out of Farrow.*`
+                `He goes to blot it, and the blotter stops in the air.`
+                `"Farrow," says the clerk. He isn't twinkling now. He looks at the ink, and then over his shoulder. "You will have your joke, Captain," he says quietly. And he turns back the page to see what you owe.`
+                `There it is.`
+                `*<player_name>, the* Likewise*.* It's got the tail that you put on the last letter. It has got the little blot that you always make, where the pen sticks. It's the nineteenth line down, and it's dated nineteen days ago.`
+                `"You said that you'd be about that," says the clerk.`
+                goto tib
+            label tib
+                `There's a boy on the quay, by your ship. He's about nineteen, and there's enough of him for two. He's been sitting on a bollard for so long that there's a shine on it. He gets up, and he gets out a notebook, and wets his thumb.`
+                `"*One,*" he reads. "*When I come back, I'll ask you who you are.*" He looks at you hopefully.`
+                choice
+                    `"Who are you?"`
+                        `He ticks it off. He's so pleased that he goes red.`
+                        goto two
+                    `"I've never seen you before."`
+                        `"*Two,*" reads the boy. "*Or I'll say that I've never seen you before.*" He ticks it off.`
+                        goto two
+            label two
+                `"Tib Marrable, Captain. I'm your mate. I've been your mate for six years. You told me to wait here, and not to let anybody paint anything." He turns the page over. "*There's a letter for me at Tallowmere. I'm to go and get it. I'm not to sign anything.*" He looks back at the harbour office. His lips move. "Did you sign anything?" says Tib.`
+                goto questions
+            label questions
+                choice
+                    `"Who told you all this?"`
+                        `"You did, Captain," says Tib. He says it gently. It's how you'd speak to somebody who'd had a knock on the head.`
+                        goto questions
+                    `"Where am I supposed to have been?"`
+                        `"You wouldn't say. You took the other *Likewise*, and you went off into the fog. You'd had your hair cut." He thinks. "You were ever so nice to everybody. I was worried."`
+                        goto questions
+                    `"What's the matter with Farrow?"`
+                        `Tib shuts the notebook. "You said that I wasn't ever to ask you that," he says. "So I don't."`
+                        goto questions
+                    `"All right, Tib. Let's go and see what I've got to say."`
+                        accept
+                    `"I can sail her by myself, thank you." (Skip the lessons.)`
+                        goto alone
+            label alone
+                `"I know you *can*, Captain," says Tib. He's hurt. "You taught me. I've got it all written down." He puts the notebook away inside his shirt. He takes something else out. "I did go and get it for you, though. I thought that I'd better. In case it rained."`
+                `It's a letter. It has your name on it, in your writing. You don't open it until you're by yourself.`
+                `*Dear Me,* it says. *Sorry about this. You'll have a lot of questions, and I had most of the same ones. Don't tell anybody that you aren't me. They won't believe you, and it upsets them. Trust Tib. Don't sign anything. Pay for the eggs. Look at people's hair. I'll be back when I can. Yours (well, you would be), Me.*`
+                `*P.S. I can explain the goose.*`
+                log "I've found a letter to myself. I didn't write it. I've looked at it for an hour, and I can't find anything in it that I wouldn't have put."
+                log "People" "Tib Marrable" "Says that he's been my mate for six years. I've never seen him before. He had been waiting for me on a bollard for nineteen days."
+                set tib_aboard true
+                set_mission_state "Back Already?" done
+                set_mission_state "You Always Say: Harbours" done
+                set_mission_state "You Always Say: Oars" done
+                set_mission_state "You Always Say: Guns" done
+                set_mission_state "Destination: Serein" done
+                set_mission_state "You Always Say: Shipyards" done
+                set_mission_state "You Always Say: Write It Down" done
+                set tutorial_complete true
+                close
+    on accept
+        set tib_aboard true
+        conversation
+            `He goes aboard ahead of you. He knows where everything is. He ducks under the beam without looking, and he puts his bag down on the third bunk, and then he stops.`
+            `"You've moved the stove," says Tib.`
+            `It's always been there. You don't say so.`
+            `"Press L to cast off," he tells you. He blushes. "You always say."`
+        log "I've put in at Pearlward. I've never been here, and my name's in the register. It's dated nineteen days ago, and it's in my handwriting."
+        log "I've got a mate. His name's Tib. He says that I left a letter for myself at Tallowmere, and that I'd better go and get it."
+        log "People" "Tib Marrable" "Nineteen years old, and enough of him for two. Says that he's been my mate for six years. I've never seen him before in my life. He'd been waiting for me on a bollard, as he'd been told to."
+    on depart
+        conversation
+            `You put the wheel over, and you look round, and there he is at your elbow, with the notebook open.`
+            `"*UP's for more sail, and DOWN's for less,*" reads Tib. "*Take it in before you want to. LEFT and RIGHT turn her, and she'll be late, so ask her early.* You always say that it's like talking to your uncle."`
+            `It is what you always say. You've never said it to anybody but the cat.`
+            `"Am I testing you?" you ask.`
+            `"I don't *mind*," says Tib.`
+    on visit
+        conversation
+            `There are candles in all the windows at Tallowmere, and it's the middle of the afternoon. Mrs Prawle keeps the shop by the steps. She's small and brown, with wax on her sleeves. She's taking a letter out from under the till before you've got the door shut.`
+            `"You said you'd come in and look as if you'd seen a ghost," says Mrs Prawle. "I said, *what for?* And you said, *you'll see.*" She has a good look. "Well, I do see. Sit down, lovey."`
+            `It's got your name on it, in your hand. You break the seal. It's your own seal. It's the button off your good coat.`
+            `*Dear Me,*`
+            `*Sorry about this. I didn't know that it'd be you, exactly, but I'd a fair idea that it would be somebody. You'll have a lot of questions. I had most of the same ones.*`
+            `*Don't tell anybody that you aren't me. They won't believe you, and it upsets them. Trust Tib. I've taught him everything that you know, and so if you forget it you can ask him. Don't sign anything. Pay for the eggs.*`
+            `*I'll be back when I can. In the meantime, look at people's hair.*`
+            `*Yours (well, you would be), Me.*`
+            `*P.S. I can explain the goose.*`
+    on complete
+        conversation
+            `You read it again. You look for something in it that you wouldn't have said, and there isn't anything. You'd have put in that bit about the goose.`
+            `"You left some money," says Mrs Prawle. She counts it out. "A hundred and twenty. You said that it was so you'd start off on the right foot." She stops, with the last coin in her hand. She's looking at yours.`
+            `"Funny," says Mrs Prawle. "I'd have sworn that you did that with the other one."`
+        log "I had written to myself. I've got a lot to apologise for, it seems. I'm not to tell anybody that I'm not me. I'm to trust Tib, and look at people's hair, and pay for the eggs."
+        log "I can explain the goose."
+        log "People" "Mrs Prawle" "Keeps the candle shop by the steps at Tallowmere. Looked at my left hand, and said that she'd have sworn that I did that with the other one."

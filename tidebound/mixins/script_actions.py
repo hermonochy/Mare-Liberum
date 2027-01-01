@@ -193,9 +193,16 @@ class ScriptActionsMixin:
         place = self.find_safe_water_position(action["x"] * WORLD_SCALE, action["y"] * WORLD_SCALE)
         if place is None or self.docked_port:
             return False
+        dx, dy = place[0] - self.ship_x, place[1] - self.ship_y
         self.ship_x, self.ship_y = place
         self.ship_vx = self.ship_vy = 0.0
+        for escort in self.active_escorts():
+            escort.x, escort.y = self.find_safe_water_position(escort.x + dx, escort.y + dy) or place
         self.recenter_camera()
+        return True
+
+    def script_set_weather(self, action, mission):
+        self.weather_name, self.weather_change_timer = action["weather"], float(action["seconds"])
         return True
 
     def script_set_player_name(self, action, mission):

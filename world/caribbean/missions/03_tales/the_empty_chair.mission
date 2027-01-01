@@ -3,7 +3,7 @@ mission "The Empty Chair"
     description "Every year six friends from the same crew have dinner. This year there's one left. Take her to the table at Stormhaven."
     source "Free Sailors' Haven"
     destination "Stormhaven"
-    reward auto
+    reward 280
     passengers 1
     deadline auto
     to show

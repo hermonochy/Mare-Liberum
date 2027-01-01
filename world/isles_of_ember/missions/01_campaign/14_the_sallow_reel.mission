@@ -1,0 +1,50 @@
+mission "The Sallow Reel"
+    category "main"
+    description "There was a village called Old Sallow, where Quietwater is now. The people who lived there are in a warehouse at Embercross. They used to have a dance."
+    source "Ashen Crown"
+    destination "Embercross"
+    reward 180
+    deadline auto
+    lead "Ione's at Ashen Crown, with a list of everywhere that she hasn't been. There's only one place on it."
+    to offer
+        has "One Knock: done"
+    on offer
+        conversation
+            `There's one knock in the morning, and it's late, and it doesn't say whose it is. Osric's gone back to the bollard every day, with the carpet. Nobody's troubling him. The town thinks that he's celebrating.`
+            `"We've got to have the fifth," says Ione. "I've been all through the boxes. There are seven islands that had a gate. I've got a card for every one of them but the Abbey, and *this*." It's blank. It says *Old Sallow* on it. "There was a village there. I wrote to them last spring, and it came back. *Gone away.* It's all villas, now. They call it Quietwater."`
+            `"Where did they go?" you say.`
+            `"Embercross," says Hatty Dace, and she hits the carpet. "Warehouse Thirty-One. They had them out in a week. My cousin lent them a pot."`
+            choice
+                `"Then we'll go and see them."`
+                    accept
+                `"Let me get my breath back."`
+                    defer
+    on accept
+        log "We need the fifth gate. It's at Quietwater, where there used to be a village called Old Sallow. They turned everybody out, to build villas. They're in a warehouse at Embercross."
+    on visit
+        conversation
+            `They've chalked the village out on the floor. There are two hundred people living in Warehouse Thirty-One, and everyone's in the right place. There's a chalk street, and a chalk pump. An old woman lets you in at a chalk gate. She waits for you to shut it.`
+            `"Granny Tench," she says. "That's the duck pond. Go *round*."`
+            `You go round.`
+            choice
+                `"We've come to ask you about a custom."`
+                    goto custom
+                `"How long have you been here?"`
+                    `"Two years," says Granny Tench. "They said that it'd be lovely for people. They'd got a *picture*." She sniffs. "There wasn't anybody in it."`
+                    goto custom
+            label custom
+                `"There's the Reel," says Granny Tench. She says it as if she was letting you see where she kept the silver. "The Sallow Reel. We did it of a Saturday, on the Stamping Ground. We do it here. But it isn't *right*."`
+                `"Would you show us?" says Ione. She's got her pencil out. She isn't smiling at all.`
+                `They look at each other. Then a man gets out a comb and some paper. Forty of them line up, down the middle of the street, and he counts them in.`
+                `It's three steps, or it might be four. Some of them go back. Some of them stamp. Two big farmers meet in the middle with a noise like a door. Everybody ends up in the duck pond.`
+                `"You see?" says Granny Tench.`
+    on complete
+        conversation
+            `"It's the *fiddle* tells your feet," says one of the farmers. He's holding his nose. "You can't get it off a comb. It's all in how Amos does it. There's a bit where he leans."`
+            `"Where's Amos?"`
+            `Nobody wants to say. "We were four shillings short on the rent," says Granny Tench. "There had to be *somebody*. He said that he'd got no children. They took him to the workhouse, at Clinker. They let him take the fiddle." She's looking down at the chalk. "They don't let them come out again, from there. There's a *regulation*."`
+            `"How does it finish?" asks Ione. "The Reel?"`
+            `"You stamp," says Granny Tench. "Twice. All together. There was an old iron lid, in the middle of the ground. It rang like a bell." She shakes her head. "They've put a croquet lawn on it."`
+        log "The people from Old Sallow are living in Warehouse Thirty-One. They've drawn the whole village on the floor in chalk. You have to go round the duck pond."
+        log "The fifth gate's an iron lid, and it's under the croquet lawn at Quietwater. The Sallow Reel says how to open it. But they can't dance it without their fiddler. His name's Amos Thring, and he's in the workhouse at Clinker."
+        log "People" "Granny Tench" "From Old Sallow. Lives in Warehouse Thirty-One, in the chalk house on the corner. Shut the gate after you."

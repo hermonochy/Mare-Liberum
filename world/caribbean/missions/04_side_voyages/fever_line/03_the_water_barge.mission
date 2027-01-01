@@ -3,8 +3,7 @@ mission "The Water Barge"
     description "Take one of the blue casks to a dyer at Port Royal and find out what was in it."
     source "Mermaid's Rest"
     destination "Port Royal"
-    reward auto
-    cargo_tons 1
+    reward 350
     deadline auto
     to offer
         has "A Bell at the Outer Anchorage: done"

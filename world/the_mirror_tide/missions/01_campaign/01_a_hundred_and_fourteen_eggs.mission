@@ -1,0 +1,57 @@
+mission "A Hundred and Fourteen Eggs"
+    category "main"
+    description "There's a bill for you, from the Oyster and Lamp at Pearlward. You seem to have had six fried eggs a night, for nineteen nights, at the table by the window. Go and find out why."
+    source "Serein"
+    destination "Pearlward"
+    reward 160
+    deadline auto
+    lead "Somebody's been asking for you at Serein. She's got a bill."
+    to offer
+        has "You Always Say: Write It Down: done"
+    on offer
+        conversation
+            `The rain stops at a quarter to five. They all clap, in gloves. A girl in an apron works her way along the row, and she gives you a piece of paper.`
+            `*The Oyster and Lamp, Pearlward. To Capt. <player_name>. Eggs, fried, 114. Table by the window, 19 nights. Mrs Gammon would be glad to see you, and will be gladder when she has.*`
+            `"A hundred and *fourteen*," you say.`
+            `"You had six every night," says Tib. "I had to help you with them. You said that you'd got to look as if you were there for something."`
+            `"What was I there for?"`
+            `Tib opens his mouth, and then he gets the look of somebody who's just about to be good at something. "*That's* a question," he says. "You said that if you ever asked me that, then I was to sit you down in the same chair."`
+            choice
+                `"Then we'd better go and sit in it."`
+                    accept
+                `"I don't even like eggs."`
+                    `"You didn't *then*," says Tib.`
+                    goto again
+                `"They can wait for their money."`
+                    defer
+            label again
+                choice
+                    `"Pearlward, then."`
+                        accept
+                    `"Later, Tib."`
+                        defer
+    on accept
+        log "I owe the Oyster and Lamp, at Pearlward, for a hundred and fourteen fried eggs. I had six every night for nineteen nights, at the table by the window. Tib says that I didn't like them."
+    on visit
+        conversation
+            `Mrs Gammon's got forearms like a coachman. She doesn't ask what you'd like. She puts six of them down in front of you.`
+            `It's a small table, in the bow window. You can see right across the square. There's the Luminous Court, with its nine tall lamps along the front. There's a side door, and a step, and a boot scraper. That's all. You look at the boot scraper for an hour. The eggs go cold.`
+            `"You always sat on the *other* side," says Mrs Gammon, going by. "So's you'd have your fork hand free."`
+            `You get up, and go round. You drop your fork. You bend down for it, and you see the underneath of the table.`
+            `It's been written on, with a knife, in very small letters. It's your writing. There are nine names. VAUNT. FINCH. MARL. DUNMOW. TOLLIVER. ASH. BREE. CARNOW. SELWYN. Those are the Lights. There are nine of them, and they sit in the Court, and they're the nearest thing that there is to a government. There's something next to three of the names. *FINCH, Tues., L to R. DUNMOW, Fri., L to R. BREE, Sun., L to R.*`
+            `And then, at the bottom, and it's been cut deeper: *NOT JUST HAIR. LOOK WHO'S HAPPY.*`
+    on complete
+        conversation
+            `The side door opens. A gentleman comes out on to the step. He's got a gold chain on, and grey hair, with a parting in it as straight as a ruler. It's on the right. He breathes in. He looks at the sky. He goes straight across to the flower woman, and he buys the lot.`
+            `"Well, *I* never," says Mrs Gammon. "That's Lord Finch, that is. He had her moved on, last winter. He's allergic." She watches him go skipping down the steps with his arms full. "They do say that he's had a *change*," says Mrs Gammon.`
+            `You pay for the eggs. She bites one of the coins.`
+            choice
+                `"Did I ever say what I was looking for?"`
+                    `"You said that you were counting," says Mrs Gammon. "I said, *what?* You said, *who goes in, and who comes out.* You said that it was always the right number." She sniffs. "That's what you didn't like about it."`
+                `"Was I by myself?"`
+                    `"There was a lady in a big hat came in the once," says Mrs Gammon. "She shouted at you. You seemed to be used to it."`
+            `There's a hand on your shoulder. It's got an anchor on the back of it. There are two marines, and a lieutenant, and he's looking at the eggs as if he'd been told about them.`
+            `"The Admiral's compliments, Captain," says the lieutenant. "And she says that you're nineteen days late with your report."`
+        give_gold -19
+        log "I'd been watching the side door of the Court, every night. I was counting who went in and who came out. It was always the right number. I didn't like that."
+        log "There are nine Lights. Three of them have changed the side that they part their hair on. I'd carved it on the bottom of the table. I'd put: *Not just hair. Look who's happy.*"

@@ -3,7 +3,7 @@ mission "The Seed Boats"
     description "Take the first graft that has flowered at Puerto Cielo home to Catalina Velez."
     source "Puerto Cielo"
     destination "Santa Isabela"
-    reward auto
+    reward 540
     deadline auto
     to offer
         has "A Crate of Healthy Roots: done"

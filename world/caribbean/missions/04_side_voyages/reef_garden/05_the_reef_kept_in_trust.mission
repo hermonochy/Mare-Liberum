@@ -3,7 +3,7 @@ mission "The Reef Kept in Trust"
     description "Take the thirty channel floats to Mermaid's Rest."
     source "Port Royal"
     destination "Mermaid's Rest"
-    reward auto
+    reward 520
     deadline auto
     to offer
         has "A Line of Floating Marks: done"

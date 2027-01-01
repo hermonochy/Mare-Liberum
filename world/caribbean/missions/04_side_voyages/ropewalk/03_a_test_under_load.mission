@@ -3,7 +3,7 @@ mission "A Test Under Load"
     description "Go back to the ropewalk at Port de Lune, and ask who laid the rope wet."
     source "Tortuga"
     destination "Port de Lune"
-    reward auto
+    reward 350
     deadline auto
     to offer
         has "The Hemp from the Hill: done"

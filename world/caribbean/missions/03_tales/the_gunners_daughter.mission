@@ -3,7 +3,7 @@ mission "The Gunner's Daughter"
     description "A retired gunner has one shot left that he has been saving. Take him to find the Old Grudge, then on to Port Royal."
     source "Lantern Bay"
     destination "Port Royal"
-    reward auto
+    reward 760
     deadline auto
     objective kills 1
     enemy "Old Grudge" "Corvette" aggressive stubborn veteran

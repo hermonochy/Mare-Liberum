@@ -3,7 +3,7 @@ mission "The Chapel Garden Seeds"
     description "Take a packet of seeds from the chapel garden at Saint Brigid to a grave at Puerto Cielo."
     source "Saint Brigid"
     destination "Puerto Cielo"
-    reward auto
+    reward 270
     deadline auto
     to show
         expression time >= 900 and jobs >= 1 and mission("The Name on the Stone") != "done"

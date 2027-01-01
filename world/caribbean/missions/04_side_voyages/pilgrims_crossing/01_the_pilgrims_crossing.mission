@@ -3,7 +3,7 @@ mission "The Pilgrim's Crossing"
     description "Two congregations are quarrelling over a chapel on an island near Mermaid's Rest, and the pilgrimage has been stopped. Take Sister Paz's letter to the bishop at Santa Isabela."
     source "Saint Brigid"
     destination "Santa Isabela"
-    reward auto
+    reward 330
     deadline auto
     to show
         expression time >= 1100 and jobs >= 2

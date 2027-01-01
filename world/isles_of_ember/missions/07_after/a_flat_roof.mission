@@ -1,0 +1,45 @@
+mission "A Flat Roof"
+    category "side"
+    description "Mrs Hale has got her six hundred and forty. She'd like to go to Kindling, and look at a house."
+    source "Tally"
+    destination "Kindling"
+    lead "Mrs Hale has asked to be put ashore at Tally. She's got something to collect."
+    reward 0
+    deadline none
+    passengers 1
+    to offer
+        has "Noise, Fire and Subsidence: done"
+    on offer
+        conversation
+            `She comes out from the bond window, walking very stiffly. She crackles.`
+            `"Well," says Mrs Hale. "There it is." She sits down. She looks at the sea for some time. "There's a house for sale at Kindling," she tells it. "It's only small. It's near to the chair man. I don't suppose that you'd be going that way."`
+            choice
+                `"We might be."`
+                    accept
+                `"Not for a day or two, Mrs Hale."`
+                    defer
+    on accept
+        log "Mrs Hale has got her money. We're taking her to look at a house. Nobody's saying very much. The bosun has oiled her chair."
+    on visit
+        conversation
+            `It's got a red door, and a flat roof. There's a ladder. She goes up it by herself, with the chair. You all wait down in the street, looking at the soles of her shoes.`
+            `There's a creak.`
+            `"Well?" shouts the bosun.`
+            `"It's a good view," says Mrs Hale, after a while.`
+            `"You'll be able to sleep in. You could stop up there till nine."`
+            `There's a long silence up on the roof.`
+            `"Who's going to tell you about the Needles?" says Mrs Hale.`
+            choice
+                `"Nobody. I expect I'd hit one."`
+                    goto down
+                `"We'd manage. We'd have to."`
+                    `"You'd hit the *Widow*," says Mrs Hale. She's quite sharp about it. "You'd hit her inside of a week."`
+                    goto down
+            label down
+                `The chair comes down first. The bosun gets it by the legs.`
+                `"I'll let the chair man have it," says Mrs Hale, climbing down after. "He's ninety. He could do with somewhere to sit." She's holding on to the ladder. She isn't looking at any of you. "He can have it until I want it. I'll be wanting it on *Sundays*."`
+    on complete
+        crew_morale 10
+        set hale_aboard true
+        log "Mrs Hale bought the house with the flat roof. She sat on it for eleven minutes. Then she came back aboard. She says that she'll be wanting it on Sundays."
+        log "People" "Mrs Dorcas Hale" "She's got a house at Kindling with a flat roof. She's hardly ever in it. She's by the wheel, where you have to walk round her."

@@ -8,6 +8,7 @@ import pygame
 from ..geometry import nearest_polygon_edge, point_in_polygon
 from .coastline import Coastline, Contour, fractal_loop
 from .textures import tile_across
+from .volcano import Volcano
 
 TILE = 256
 LEVELS = (0.0625, 0.25, 0.5, 1.0, 2.0, 4.0)
@@ -34,6 +35,7 @@ class Survey:
     reefs: dict = field(default_factory=dict)
     towns: dict = field(default_factory=dict)
     harbours: list = field(default_factory=list)
+    volcanoes: list = field(default_factory=list)
 
     def keys(self):
         return tuple(self.islands), tuple(self.reefs), tuple(self.towns)
@@ -44,13 +46,13 @@ class Survey:
             return self
         fresh = [{key: None if key in old else value for key, value in new.items()}
                  for new, old in ((self.islands, earlier.islands), (self.reefs, earlier.reefs), (self.towns, earlier.towns))]
-        return Survey(*fresh, self.harbours)
+        return Survey(*fresh, self.harbours, self.volcanoes)
 
 
 class PaintedIsland:
     """An island as it is drawn. The curves are only worked out once something has to be painted."""
 
-    def __init__(self, polygon, seed, harbours, towns, waters):
+    def __init__(self, polygon, seed, harbours, towns, waters, volcanoes=()):
         xs, ys = [x for x, _ in polygon], [y for _, y in polygon]
         self.polygon = polygon
         self.seed = seed
@@ -59,7 +61,8 @@ class PaintedIsland:
         self.extent = (min(xs), min(ys), max(xs), max(ys))
         self.bounds = (self.extent[0] - SHALLOWS_REACH, self.extent[1] - SHALLOWS_REACH, self.extent[2] + SHALLOWS_REACH, self.extent[3] + SHALLOWS_REACH)
         self.towns = [town for town in towns if town.touches(*self.extent)]
-        self.clearings = [clearing for town in self.towns for clearing in town.clearings]
+        self.volcanoes = [volcano for volcano in volcanoes if point_in_polygon((volcano.x, volcano.y), polygon)]
+        self.clearings = [clearing for town in self.towns for clearing in town.clearings] + [(volcano.x, volcano.y, volcano.radius * 0.86) for volcano in self.volcanoes]
 
     def touches(self, left, top, right, bottom):
         min_x, min_y, max_x, max_y = self.bounds
@@ -177,9 +180,12 @@ class Shoal:
 class TerrainPainter:
     """Paints islands, shoals and towns onto tiles. It knows nothing about the screen, so it can work in another process."""
 
-    def __init__(self, textures, waters):
+    def __init__(self, textures, waters, tints):
         self.textures = textures
         self.waters = waters
+        self.tints = {name: tuple(tint) for name, tint in tints.items()}
+        self.wet_sand = tuple(side * tint // 255 for side, tint in zip(WET_SAND, self.tints.get("sand", (255, 255, 255))))
+        self.volcanoes = []
         self.islands = {}
         self.shoals = {}
         self.towns = {}
@@ -187,6 +193,7 @@ class TerrainPainter:
 
     def survey(self, survey):
         """Bring everything up to date. Returns whatever has come, gone or changed."""
+        self.volcanoes = [Volcano(*place) for place in survey.volcanoes]
         changed_towns = self.replace(self.towns, survey.towns, lambda town: town)
         towns = list(self.towns.values())
         for key, island in list(self.islands.items()):
@@ -195,7 +202,7 @@ class TerrainPainter:
             if any(town.touches(*island.bounds) for town in changed_towns):
                 del self.islands[key]
         return changed_towns + self.replace(self.islands, survey.islands, lambda polygon: PaintedIsland(
-            polygon, int(abs(polygon[0][0] * 7 + polygon[0][1] * 13)), survey.harbours, towns, self.waters,
+            polygon, int(abs(polygon[0][0] * 7 + polygon[0][1] * 13)), survey.harbours, towns, self.waters, self.volcanoes,
         )) + self.replace(self.shoals, survey.reefs, lambda reef: Shoal(reef, int(abs(reef[0][0] * 5 + reef[0][1] * 11)), self.waters))
 
     @staticmethod
@@ -318,7 +325,7 @@ class TerrainPainter:
         if scale > LEVELS[0]:
             wet = shore.copy()
             wet.blit(self.mask(island.dry_sand, left, top, scale, 5.0), (0, 0), special_flags=pygame.BLEND_RGBA_SUB)
-            self.wash(surface, wet, WET_SAND, 0.62)
+            self.wash(surface, wet, self.wet_sand, 0.62)
             yield
         meadow = self.mask(island.meadow, left, top, scale, 5.0)
         meadow.blit(shore, (0, 0), special_flags=pygame.BLEND_RGBA_MIN)
@@ -341,6 +348,9 @@ class TerrainPainter:
             yield
         self.paint_relief(surface, meadow, left, top, scale)
         yield
+        for volcano in island.volcanoes:
+            if volcano.touches(left, top, left + TILE / scale, top + TILE / scale):
+                yield from volcano.paint(self, surface, meadow, left, top, scale)
         if scale >= 0.5:
             yield from self.plant_trees(surface, island, left, top, scale)
 
@@ -349,7 +359,7 @@ class TerrainPainter:
             return
         size = max(64, round(512 * scale))
         layer = pygame.Surface((TILE, TILE), pygame.SRCALPHA)
-        tile_across(layer, self.textures.scaled(name, min(size, 1024)), left * scale, top * scale)
+        tile_across(layer, self.textures.scaled(name, min(size, 1024), self.tints.get(name)), left * scale, top * scale)
         layer.blit(mask, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
         surface.blit(layer, (0, 0))
 

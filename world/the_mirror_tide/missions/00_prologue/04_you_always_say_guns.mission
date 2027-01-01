@@ -1,0 +1,19 @@
+mission "You Always Say: Guns"
+    category "intro"
+    description "At sea, press A or D to fire a broadside, or W and S for bow and stern chasers if they are fitted."
+    reward 0
+    to start
+        expression (at_sea and flag('tutorial_oars_practised') and mission('You Always Say: Oars') == 'done')
+    on accept
+        conversation
+            `"*Guns,*" reads Tib. "*I don't like them, and neither do you.* You've underlined that." He turns the page round, so as to read up the side. "*A's the left, and D's the right. W's the front, if you've got any there, and S is the back. They only point sideways. You've got to show him your whole side before you can do anything to him, and then he can see yours. I've always thought that there was a lesson in that.*"`
+            `"What was the lesson?"`
+            `"You never said," says Tib. "*Fire one off, and don't stand behind it.*"`
+    to complete
+        expression (flag('tutorial_combat_practised'))
+    on complete
+        conversation
+            `It goes off with a slam. The smoke rolls away. Everybody's ears are singing.`
+            `And then there's another one, a long way off, over where the sky goes grey. It's just the one. It comes about a second and a half behind yours.`
+            `"Echo," says somebody.`
+            `"*If it does it again,*" reads Tib slowly, "*don't answer.*" He holds the page out to you. It does say that. "I never knew what that one was *for*," says Tib.`

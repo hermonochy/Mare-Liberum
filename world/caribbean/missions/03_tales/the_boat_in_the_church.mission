@@ -3,7 +3,7 @@ mission "The Boat in the Church"
     description "A carpenter at Saint's Refuge has built a boat inside a church. It won't go through the door. Take the measurements to an architect at San Aurelio."
     source "Saint's Refuge"
     destination "San Aurelio"
-    reward auto
+    reward 300
     deadline auto
     to show
         expression time >= 1400 and jobs >= 2

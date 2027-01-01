@@ -3,7 +3,7 @@ mission "The Ox, the Angel and the Storm"
     description "Barnaby Thrale has a fortnight's leave from his patron, and has promised to put on a play for the village of Saint Brigid. Collect him from Port Azure."
     source "Port Royal"
     destination "Saint Brigid"
-    reward auto
+    reward 160
     deadline auto
     waypoint "Port Azure" "Collect Mr Barnaby Thrale and his trunks"
     passengers 1

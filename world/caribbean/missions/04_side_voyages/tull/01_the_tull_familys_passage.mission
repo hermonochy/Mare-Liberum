@@ -6,7 +6,7 @@ mission "The Tull Family's Passage"
     waypoint "Havana" "Collect Tomas Tull and his travelling trunk."
     waypoint "Tortuga" "Collect Maria Tull and two former shipmates."
     destination "San Telmo"
-    reward auto
+    reward 460
     deadline auto
     to show
         expression (jobs >= 2)

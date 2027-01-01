@@ -1,0 +1,20 @@
+mission "Mrs Hale on Gunnery"
+    category "intro"
+    description "At sea, press A or D to fire a broadside, or W and S for bow and stern chasers if they are fitted."
+    reward 0
+    to start
+        expression (at_sea and flag('tutorial_oars_practised') and mission('Mrs Hale on Rowing') == 'done')
+    on accept
+        conversation
+            `"I don't hold with guns," says Mrs Hale. "You'd better know how they work."`
+            `"A's for the left, and D's for the right. There's W for the front and S for the back, if you ever buy any. But what you've got points out of the *sides*. So if there's somebody you don't care for, you've to turn your shoulder to him first. It's just like a party."`
+            `She puts a finger in each ear. "Let one off," she says, rather loudly. "Go on! At nobody!"`
+    to complete
+        expression (flag('tutorial_combat_practised'))
+    on complete
+        conversation
+            `It makes your teeth ring. A flock of something goes up off the nearest island, and circles round, complaining. The smoke drifts away to leeward.`
+            `The chair hasn't moved. Mrs Hale takes her fingers out.`
+            `"Well, that's woken somebody up," she says. And then, very faintly, a long way off over the water, you feel it in your feet. *Knock. Knock.*`
+            `"It isn't six," you say.`
+            `"Echo," says Mrs Hale, at once. But she looks round at the mountain. She's stopped smiling.`

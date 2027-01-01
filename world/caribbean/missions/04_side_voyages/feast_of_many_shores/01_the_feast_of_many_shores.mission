@@ -3,7 +3,7 @@ mission "The Feast of Many Shores"
     description "Two guilds each say that the festival song belongs to them. Take the festival's papers to the archive at Port de Lune."
     source "Santa Isabela"
     destination "Port de Lune"
-    reward auto
+    reward 330
     deadline auto
     to show
         expression time >= 900 and jobs >= 2

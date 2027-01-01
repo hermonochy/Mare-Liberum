@@ -3,7 +3,7 @@ mission "What's Next"
     description "Take the chickens to Mercy's End."
     source "Gallows Key"
     destination "Mercy's End"
-    reward auto
+    reward 300
     deadline auto
     passengers 1
     to show

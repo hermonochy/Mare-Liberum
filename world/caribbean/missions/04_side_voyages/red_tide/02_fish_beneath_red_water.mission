@@ -3,7 +3,7 @@ mission "Fish Beneath Red Water"
     description "Ask the dyers of Port Azure what a dye works throws away."
     source "Havana"
     destination "Port Azure"
-    reward auto
+    reward 340
     deadline auto
     to offer
         has "The Red Tide: done"

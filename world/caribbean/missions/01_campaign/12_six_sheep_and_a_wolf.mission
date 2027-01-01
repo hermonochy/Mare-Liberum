@@ -3,7 +3,7 @@ mission "Six Sheep and a Wolf"
     description "Escort six merchant ships from Havana to Port Azure, in company with the Santa Marta. Captain Vane's ships are out there looking for them."
     source "Havana"
     destination "Port Azure"
-    reward auto
+    reward 520
     deadline auto
     objective kills 2
     enemy "Whetstone" "Brig" aggressive hunting

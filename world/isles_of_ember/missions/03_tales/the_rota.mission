@@ -1,0 +1,34 @@
+mission "The Rota"
+    category "side"
+    description "Five people at Dawn's Lantern have kept a light for four years, because nobody told them to stop. Take the rota to Blackwake, and find out if anybody has noticed."
+    source "Dawn's Lantern"
+    destination "Blackwake"
+    reward 260
+    deadline auto
+    to show
+        expression jobs >= 2
+    on offer
+        conversation
+            `They've got it on a board. MONDAY, it says, LAMP: JEM. GOAT: PRU. SOUP: EVERYBODY. They've been round it two hundred and eight times.`
+            `"There was going to be a boat," says the tallest. "For the changeover. It was going to be at Michaelmas." He doesn't say which one. "We wondered if they'd moved it. It isn't that we *mind*. Only, Pru's been down for a bath since the Tuesday."`
+            `"Did you never think of just stopping?" you ask them.`
+            `They all look at each other, going down in order of height. It's plain that they've talked about it. "Well, it's a *lamp*," says the smallest.`
+            choice
+                `"I'll take your rota, and bang it on somebody's table."`
+                    accept
+                `"I'll mention it, if I'm passing."`
+                    defer
+    on accept
+        log "Five people at Dawn's Lantern were told that there'd be a boat at Michaelmas. It was four years ago. They've kept the lamp lit. They'd like somebody to check the rota."
+    on visit
+        conversation
+            `Hob Carrow reads it with his lips moving. He gets to the end, and he puts his apron up over his face.`
+            `"I was supposed to *do* that," says Hob, from inside. "I had it on a *list*. I had it under *flour*." He comes out again. He's got his hat on. He's got three sacks, and a ham, and somebody's bed. "They sent me a bit of paper every month. It said *all well*. I thought that it was only to be *friendly*."`
+            choice
+                `"They'd like a bath. Pru first."`
+                    `"We'll take them a *bath*," says Hob.`
+                `"There's always somebody who's waiting for a boat, Hob."`
+                    `He doesn't answer. He looks away over the roofs, to where there's a bit of smoke on the sky.`
+    on complete
+        modify_entity port "Dawn's Lantern" news "There's been a boat. There were four years' worth of buns on it, and a tin bath. They've been asked if they'd like to come home, and they've said, after Michaelmas."
+        log "It was on Hob's list. It was under flour. He's gone out there himself, with a ham and a bath."

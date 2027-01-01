@@ -3,7 +3,7 @@ mission "A Letter with No Name"
     description "A love letter has been found in a bottle. It was thrown into the sea at Port Azure. Find out who wrote it."
     source "Tortuga"
     destination "Port Azure"
-    reward auto
+    reward 320
     deadline auto
     to show
         expression time >= 900 and jobs >= 1

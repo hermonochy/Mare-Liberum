@@ -1,0 +1,41 @@
+mission "The Goose Explained"
+    category "side"
+    description "Go to Seldom, and see what they've done with the goose."
+    source "Mercy's Price"
+    destination "Seldom"
+    lead "Cutlass Meg, at Mercy's Price, has found a bit of ribbon. It's blue."
+    reward 260
+    deadline auto
+    to offer
+        has "A Warrant About a Goose: done"
+    on offer
+        conversation
+            `"It was tied on to her foot," says Cutlass Meg. She gives it to you. It's a blue ribbon, and there's something written along it, in ink, very small. *Dear Me*, it says. *Sorry. Look under her.*`
+            choice
+                `"Under the goose?"`
+                    `"*I* wasn't going to," says Meg. She shows you her thumb.`
+                    accept
+                `"I'll go when I've bought some gloves."`
+                    defer
+    on accept
+        log "There's a note for me, on the goose's ribbon. It says to look under her."
+    on visit
+        conversation
+            `There's bunting up at Seldom. They've all come down to the quay, with the chairs. The band's playing its tune.`
+            `In the middle of it there's the goose. She's sitting on a velvet cushion, in the Mayor's chair, with a chain on. She looks at you. You've seldom felt so inadequate.`
+            `"We'd never had a *mayor*," says an old woman. "Nobody'd come. We thought, well, she's been to places. And she doesn't make speeches." She lowers her voice. "She hasn't sneezed since. We don't *mind*. It's nice to have somebody to ask."`
+            `You take off your hat to her. You hold your breath, and slide your hand underneath.`
+            `It's an envelope. It's warm.`
+            `*Dear Me,*`
+            `*I was walking back to the ship. There was a little girl in the road, in her nightie, trying to get that goose into a doll's pram. She'd got her mittens on the wrong hands. She said that they were going to cook her friend. She said, could I drive a* pram*.*`
+            `*What would you have done?*`
+            `*(I know. I had to carry the sack for two miles. She bit me the whole way.)*`
+    on complete
+        conversation
+            `The Mayor of Seldom gets up. She comes down the steps, one at a time, and she looks you over. And she puts out her neck, and, very deliberately, she bites you.`
+            `The crew all clap.`
+            `"She *knows* you!" says the old woman.`
+        modify_entity port "Seldom" news "The Mayor bit a captain. It was an honour. They've put up a plaque."
+        modify_entity port "Plenty" news "The warrant about the goose has been withdrawn. There was a letter about it, from the Mayor of Seldom. It was mostly footprints. They had nut roast."
+        log "I can explain the goose. A little girl had asked. She'd got her mittens on the wrong hands."
+        log "People" "Duchess" "A goose. Mayor of Seldom. She knows me."

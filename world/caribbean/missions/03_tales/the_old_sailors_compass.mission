@@ -3,7 +3,7 @@ mission "The Old Sailor's Compass"
     description "A dying sailor's compass doesn't point north. Take it from Tortuga to Port Royal, and find out why."
     source "Tortuga"
     destination "Port Royal"
-    reward auto
+    reward 340
     deadline auto
     to show
         expression time >= 1200 and jobs >= 2

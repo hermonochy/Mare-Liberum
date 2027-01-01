@@ -1,0 +1,37 @@
+mission "Eleven Ducks"
+    category "side"
+    description "The people from Old Sallow would like their ducks back. They're on the ornamental water at Glasshaven."
+    source "Embercross"
+    destination "Embercross"
+    waypoint "Glasshaven" "Find eleven ducks, and see if they'll come."
+    lead "Granny Tench is at Embercross, looking at a chalk pond."
+    reward 260
+    deadline auto
+    to offer
+        has "The Sallow Reel: done"
+    to show
+        expression mission('Croquet') != 'done' and jobs >= 3
+    on offer
+        conversation
+            `"It doesn't look *right*," says Granny Tench. You're both standing at the edge of the duck pond, in Warehouse Thirty-One. It's very well drawn. "We had eleven. Sir Ambrose took them off us. He'd got a lake that wanted something on it." She rubs out a bit of bulrush with her boot, and she does it again. "They won't be *happy*, Captain. He's given them a *fountain*."`
+            choice
+                `"Eleven ducks. Right."`
+                    accept
+                `"I draw the line at poultry."`
+                    defer
+    on accept
+        log "We're going to Glasshaven, to get eleven ducks back from Sir Ambrose Gilt's ornamental water."
+    on waypoint_1
+        conversation
+            `There's a marble lake, with a marble lady in it, and she's got a jug. There are eleven ducks, going round and round her, in single file. They're beautifully clean. You've never seen anything so depressed.`
+            `You've brought bread. You've brought a sack. You're just working out how to do it, when the bosun clears his throat.`
+            `"*Mind the GATE!*" says the bosun. He does a very good Granny Tench.`
+            `Eleven heads come up.`
+            `They come out of that lake like a boarding party. They go by you, and across the terrace, and through a gentleman's lunch. They're sitting on your deck, in a row, when you get back to it. They're furious with you for being late.`
+    on visit
+        conversation
+            `They stop at the chalk line. They look at it, eleven of them, with their heads on one side. There's chalk water, and chalk reeds. Nobody breathes.`
+            `The one in front puts out a foot. She gets in. She goes round, twice. Then she sits down on the bare boards, and shakes out her tail, and tucks her head under her wing. And the rest of them get in after her.`
+            `"*There*," says Granny Tench.`
+    on complete
+        log "The ducks are back. They got into a pond that was drawn on the floor in chalk, and went to sleep. I've never seen a better argument."

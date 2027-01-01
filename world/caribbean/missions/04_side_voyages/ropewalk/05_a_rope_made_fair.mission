@@ -3,7 +3,7 @@ mission "A Rope Made Fair"
     description "Take Leon home to Port de Lune."
     source "San Telmo"
     destination "Port de Lune"
-    reward auto
+    reward 540
     deadline auto
     passengers 1
     to offer

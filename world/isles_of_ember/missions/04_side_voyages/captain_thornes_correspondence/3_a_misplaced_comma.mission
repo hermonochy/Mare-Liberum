@@ -1,0 +1,40 @@
+mission "A Misplaced Comma"
+    category "side"
+    description "Mr Fripp has written the most important letter of his life. Take it to Captain Thorne at Cinderwatch. He hasn't had anybody check it."
+    source "Lanternfall"
+    destination "Cinderwatch"
+    lead "Mr Fripp is pacing up and down on the quay at Lanternfall. He's been doing it since Tuesday."
+    reward 220
+    deadline auto
+    to offer
+        has "The Twelfth Duel: done"
+        has "Six O'Clock: done"
+    on offer
+        conversation
+            `"I got seven out of ten," says Mr Fripp. He's holding on to your coat. "Last week. *Seven!* She wrote, *This is almost a poem.* I had it framed." There's an envelope in his other hand. He has sealed it in four places. "I've said it in prose. I thought that it was safer. You won't *read* it, will you? Is it all right to start with a *But?*"`
+            choice
+                `"Give it here, before you eat it."`
+                    accept
+                `"Sleep on it, Mr Fripp."`
+                    defer
+    on accept
+        log "Mr Fripp has written Captain Thorne a letter. He did it in prose, because he thought that it was safer."
+    on visit
+        conversation
+            `She opens it standing up, at the window. She's got the pencil in her hand already.`
+            `She reads it. She doesn't move for so long that the midshipman starts to look worried.`
+            `"Captain," says Captain Thorne. She's having some difficulty. "Would you be so good as to look at this? I should like a second opinion."`
+            `It's quite short. It's about how he'd never known that there was a right way to say things, until there was somebody that he wanted to say them to. It's good. At the bottom of it, on a line by itself, he's put:`
+            `*Will you marry, me?*`
+            choice
+                `"It's that comma."`
+                    goto comma
+                `"I think that it wanted a breath."`
+                    goto comma
+            label comma
+                `"It's *quite* wrong," says Captain Thorne. "It makes nonsense of the whole sentence." She's put the point of the pencil on it. She holds it there. There's a clock ticking. There are thirty-six guns, and two hundred men, and not one of them has ever seen her do what she does next. She puts the pencil down.`
+                `"I believe I'll leave it in," says Lucasta Thorne.`
+    on complete
+        log "Captain Thorne's getting married. There was a comma in the wrong place, and she left it in."
+        log "People" "Captain Lucasta Thorne" "Commands the Assurance. Is going to marry a poet. He's got up to eight out of ten."
+        modify_entity port "Cinderwatch" news "There's to be a wedding. The guard of honour has been told that it may cry, but in step."

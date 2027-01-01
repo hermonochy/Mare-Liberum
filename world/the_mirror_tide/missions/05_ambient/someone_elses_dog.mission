@@ -1,0 +1,25 @@
+mission "Somebody Else's Dog"
+    category "ambient"
+    ambient true
+    offer_at "port"
+    repeatable true
+    cooldown 300
+    max_triggers 1
+    priority 5
+    source "Tallowmere"
+    offer_expression "docked and docked_port == 'Tallowmere' and time >= 1000 and mission('Nothing Whatever') != 'done' and visits('Tallowmere') >= 2 and flag('dog_met') == false"
+    speaker offer "A dog, on the quay"
+    on offer
+        conversation
+            `There's a big brown dog on the quay at Tallowmere. He's running up and down, and he's whining. There's a man trying to put a lead on him.`
+            `"It's *me*, Rollo," the man's saying. "It's me. What's the matter with you? Who's a good boy?" He's holding out his hand. He's nearly crying. "I only went out to see to the nets!" The dog has backed right up against the wall. He's sniffing. He puts his ears down. He knows that coat. He can't make it out.`
+            `Then he sees you. He stops. He comes across to you, with his belly low, and he puts his nose in your left hand, and he leans on you as hard as he can.`
+            choice
+                `"He knows that we're neither of us from round here."`
+                    `The man looks at you. He looks at your hand, and at his own. "Oh," he says. He sits down on the kerb. "I thought that it was just the *soup*," he says.`
+                    set_flag "dog_met" true
+                    close
+                `Scratch his ears, and give him back.`
+                    `You hold on to the man's hand, and the dog's nose, and you put the one on the other. "Give him a day or two," you say. "He'll come round. He's only waiting for you to explain."`
+                    set_flag "dog_met" true
+                    close

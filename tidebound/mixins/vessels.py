@@ -8,12 +8,16 @@ PLAYER_PROJECTILE_OWNERS = frozenset({"player", "fleet"})
 PIRATE_TARGET_PROJECTILE_OWNERS = frozenset({"player", "fleet", "mission_support", "port", "npc_navy", "npc_merchant", "event_friendly"})
 TRAFFIC_TARGET_PROJECTILE_OWNERS = frozenset({"player", "fleet", "npc_pirate", "event_pirate", "event_friendly"})
 ENEMY_PROJECTILE_OWNERS = frozenset({"npc_pirate", "event_pirate", "npc_traffic_hostile", "npc_navy", "npc_merchant", "hostile_port"})
+PORT_PROJECTILE_OWNERS = frozenset({"port", "hostile_port"})
 NPC_PIRATE_PROJECTILE_OWNERS = frozenset({"npc_pirate", "event_pirate", "event_friendly"})
 
 
 MOST_PIRATES = 24
 MOST_PIRATES_NEARBY = 10
 PIRATE_FORGOTTEN_AT = 5000.0
+PORT_GUN_ARC = 105.0
+PORT_SHOT_LIFE = 1.45
+PORT_SHOT_CLEARS_SHORE = 0.3
 
 
 class VesselsMixin:
@@ -672,7 +676,7 @@ class VesselsMixin:
                         target = pirate
                 if target is not None:
                     target_x, target_y = target.x, target.y
-            elif not self.docked_port and self.port_attitude(port) == "HOSTILE":
+            elif not self.docked_port and not self.in_boat() and self.port_attitude(port) == "HOSTILE":
                 player_distance = math.hypot(self.ship_x - port.x, self.ship_y - port.y)
                 if player_distance <= gun_range:
                     target = self
@@ -682,22 +686,17 @@ class VesselsMixin:
             if target is None:
                 continue
 
-            aim = math.atan2(target_y - port.y, target_x - port.x)
-            gun_count = max(0, min(15, int(getattr(port, "cannon_count", 0))))
-            perpendicular_x = -math.sin(aim)
-            perpendicular_y = math.cos(aim)
-            for gun_index in range(gun_count):
-                centred_index = gun_index - (gun_count - 1) / 2.0
-                angle = aim + centred_index * 0.006 + self.rng.uniform(-0.012, 0.012)
-                vx = math.cos(angle) * projectile_speed
-                vy = math.sin(angle) * projectile_speed
-                lateral_offset = centred_index * 4.5
-                muzzle_x = port.x + math.cos(aim) * 17.0 + perpendicular_x * lateral_offset
-                muzzle_y = port.y + math.sin(aim) * 17.0 + perpendicular_y * lateral_offset
-                self.projectiles.append(Cannonball(muzzle_x, muzzle_y, vx, vy, 1.45, owner))
+            bearing = [gun for gun in self.harbour_layouts[port.name].guns
+                       if abs(angle_difference(math.degrees(math.atan2(target_y - gun[1], target_x - gun[0])), gun[2])) <= PORT_GUN_ARC]
+            if not bearing:
+                continue
+            for gun_x, gun_y, _ in bearing:
+                angle = math.atan2(target_y - gun_y, target_x - gun_x) + self.rng.uniform(-0.03, 0.03)
+                muzzle_x, muzzle_y = gun_x + math.cos(angle) * 17.0, gun_y + math.sin(angle) * 17.0
+                self.projectiles.append(Cannonball(muzzle_x, muzzle_y, math.cos(angle) * projectile_speed, math.sin(angle) * projectile_speed, PORT_SHOT_LIFE, owner))
                 self.spawn_cannon_smoke(muzzle_x, muzzle_y, math.cos(angle), math.sin(angle), amount=1)
             cooldowns[port.name] = reload_seconds
-            self.hear_guns(port.x, port.y, gun_count)
+            self.hear_guns(port.x, port.y, len(bearing))
             if self.port_defence_notice_timer <= 0.0 and (port.name == self.docked_port or owner == "hostile_port"):
                 if owner == "hostile_port":
                     self.toast_message(f"The guns of {port.name} warn you off.", 2.7)
@@ -887,7 +886,7 @@ class VesselsMixin:
         if self.docked_port or self.player_sinking_active or self.player_lost:
             return False
         previous_x, previous_y = previous_position if previous_position is not None else (ball.x, ball.y)
-        if self.projectile_intersects_vessel_hull(
+        if not self.in_boat() and self.projectile_intersects_vessel_hull(
                 (previous_x, previous_y), (ball.x, ball.y), self):
             damage = max(0.25, float(ball.damage)) * NPC_TO_PLAYER_DAMAGE_SCALE
             if self.player_crippled_grace <= 0.0:
@@ -908,7 +907,7 @@ class VesselsMixin:
                 self.player_sunk()
             return True
         escort_hit = next((escort for escort in self.fleet if escort.hull > 0 and not escort.sinking
-                           and not getattr(escort, "parked_port", "")
+                           and not getattr(escort, "parked_port", "") and not self.is_moored(escort)
                            and self.projectile_intersects_vessel_hull(
                                (previous_x, previous_y), (ball.x, ball.y), escort)), None)
         if escort_hit:
@@ -999,7 +998,8 @@ class VesselsMixin:
             middle_x = (previous_x + ball.x) * 0.5
             middle_y = (previous_y + ball.y) * 0.5
             land_radius = math.hypot(ball.x - previous_x, ball.y - previous_y) * 0.5 + 24.0
-            land_candidates = [
+            over_its_own_shore = ball.owner in PORT_PROJECTILE_OWNERS and ball.life > PORT_SHOT_LIFE - PORT_SHOT_CLEARS_SHORE
+            land_candidates = () if over_its_own_shore else [
                 entry for entry in self.collision_land_candidates(middle_x, middle_y, land_radius)
                 if id(entry[0]) not in wall_ids
             ]

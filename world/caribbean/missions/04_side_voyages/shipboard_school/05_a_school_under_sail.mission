@@ -3,7 +3,7 @@ mission "A School Under Sail"
     description "Take Clara's class home to Tortuga."
     source "Havana"
     destination "Tortuga"
-    reward auto
+    reward 520
     deadline auto
     to offer
         has "The Contract Read Aloud: done"

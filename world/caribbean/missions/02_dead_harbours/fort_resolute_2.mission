@@ -4,7 +4,7 @@ mission "Signal Observed"
     source "Redoubt"
     destination "Gannet's Reach"
     lead "Finch, the clerk at Redoubt, is drawing up Sergeant Pym's relief, and would very much like you to find out who has been signalling him from Gannet's Reach."
-    reward auto
+    reward 110
     deadline auto
     to offer
         has "An Impregnable Position: done"

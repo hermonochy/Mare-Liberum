@@ -87,7 +87,7 @@ class ConductMixin:
         if self.docked_port or self.player_sinking_active or self.player_lost:
             return {}
         side = {} if self.ship_is_disabled(self) or self.in_boat() else {"__player__": self}
-        side.update((escort.name, escort) for escort in self.fleet if self.fit_to_fight(escort) and not escort.parked_port)
+        side.update((escort.name, escort) for escort in self.fleet if self.fit_to_fight(escort) and not escort.parked_port and not self.is_moored(escort))
         return side
 
     def foes_of_pirate(self, pirate, pirates, player_side, crowding, squadron_choice):

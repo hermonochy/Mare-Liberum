@@ -1,0 +1,59 @@
+mission "Tuesday, and Wednesday"
+    category "main"
+    description "See Lady Marl at Ninth Light, and then follow her out to the edge of the fog. Put in at Nacre when she does."
+    source "Vigil"
+    destination "Nacre"
+    waypoint "Ninth Light" "Have a look at Lady Marl, while she's still herself."
+    objective reach "the edge of the fog" 23800 5600 says "Follow Lady Marl to the edge of the fog, south-east of Nacre"
+    reward 260
+    deadline auto
+    illustration "the_house_above_the_sea"
+    lead "Lady Vaunt is at Vigil. She's asked twice if you've gone yet."
+    to offer
+        has "Back to Front: done"
+    on offer
+        conversation
+            `"There's a garden party at Ninth Light," says the lieutenant. "Lady Marl's giving it. I've got you a card." It says *The Captain <player_name>, and Fork.* He coughs. "I'm told that you're *known* for it," says the lieutenant.`
+            choice
+                `"I'll wear the good hat."`
+                    accept
+                `"I need to see to the ship."`
+                    defer
+    on accept
+        log "Going to Ninth Light, to get a look at Lady Marl. And then I'm going to follow her."
+    on waypoint_1
+        conversation
+            `They're nine white villas, and the lawns run down to the sea. Lady Marl's standing by herself next to the cucumber sandwiches. People are leaving a space round her.`
+            `"Oh, it's *you*," says Cressida Marl. She's got a voice like a paper cut. "I thought that I'd told you what I'd do if you ever came back." She's turning the ring round on her left hand. It's too loose. "I've never liked you. You've got egg on you. But you said something to me, in the spring, and I haven't been able to put it down. You said, *if anybody offers you exactly what you want, then count your fingers.*"`
+            choice
+                `"Has somebody offered?"`
+                    goto offered
+                `"Don't go out tonight, Lady Marl."`
+                    goto offered
+            label offered
+                `She doesn't answer. She looks along the lawn, at the villa on the end. There's a light in the top window. "I had a husband," says Lady Marl. "He's been dead for nine years. They say that there's somewhere that he isn't." She picks up a sandwich. She puts it down again, exactly where it had been. "I expect that it's some sort of *trick*," she says. "I'm not a fool, Captain. I only want to *see*."`
+    on objective_1
+        set_weather Fog 150
+        conversation
+            `It comes up out of the sea like breath. It's warm. You put out the lamps, and you drift. Nobody says anything. Tib has stopped writing.`
+            `There's a yacht, hove to, a cable off. There's a grey ship on the far side of her, with no name, and there are two gangways. Somebody's holding a lantern.`
+            `A woman comes up the near one. She's thin. She's got a grey dress on, and a ring. And down the other there comes a thin woman, in a grey dress, with a ring.`
+            `They stop when they get level. You can see them look. One of them puts up her hand, very slowly, and then the other does. They don't quite touch.`
+            `"*Is he well?*" you hear the one say. It carries, over the water.`
+            `"*He's in the garden,*" says the other. She's crying. "*He's got a cough. He won't wear a scarf. I can't bear him. Take him, take him, I only want some* quiet*.*"`
+            `And they go on, past one another, and up, and down. The lantern goes out.`
+            `"There were eleven people on that yacht," says Tib, after a time. He's been keeping count on his fingers. "There's eleven now." He looks at his hands as if they'd let him down. "It's not the same eleven, though," he says. "Is it?"`
+    on visit
+        conversation
+            `The yacht comes in to Nacre an hour after sunrise. Lady Marl walks down on to the quay. She stands there, and listens. There's nobody talking to her. She shuts her eyes, and smiles all over her face.`
+            `Her ring's on the right hand.`
+            `"Good *morning!*" she calls. She's seen you. She comes straight over, and she takes hold of both of your hands. "We haven't met," says Lady Marl. "Have we? What a kind face. You've got something on your chin."`
+    on complete
+        conversation
+            `There's a diver, mending a net. She's watching the fog. It's sitting out there, half a mile off, like a wall that somebody's put up in the night.`
+            `"We don't go down when it's like that," says the diver. "I did it on Monday. I got to about nine fathoms, and I met somebody coming up."`
+            `"Who?" you say.`
+            `She bites off the thread. "She'd got my knife," says the diver. "She had it in the other hand."`
+        log "I saw them do it. There's a grey ship that waits in the fog. Lady Marl went up one gangway, and she came down another. One of them has a husband who's dead. The other one couldn't stand hers."
+        log "They didn't make her go. They'd only asked her. They'd found out what she wanted."
+        log "That's four."

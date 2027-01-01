@@ -3,7 +3,7 @@ mission "A Pipe Behind the Wall"
     description "Go back to Puerto Cielo and find Doña Elena."
     source "Santa Isabela"
     destination "Puerto Cielo"
-    reward auto
+    reward 340
     deadline auto
     to offer
         has "The Dry Upper Street: done"

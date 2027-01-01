@@ -3,7 +3,7 @@ mission "Harbour Tug"
     description "Begum is settled at Mariner's Rest. Take the receipt back to the agent at San Gabriel del Este."
     source "Mariner's Rest"
     destination "San Gabriel del Este"
-    reward auto
+    reward 560
     deadline auto
     to offer
         has "Eleven Hundredweight of Sugar Cane: done"
