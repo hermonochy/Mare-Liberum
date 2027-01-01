@@ -11,18 +11,9 @@ from dataclasses import dataclass, field
 from .geometry import nearest_polygon_edge, point_in_polygon
 from .port_services import DERELICT_FACTION
 from .world_data import FACTION_SETTINGS, HARBOUR_GEOMETRY
+from .world_format import HARBOUR_KINDS
 
 HARBOUR_BERTH_ANCHOR_DISTANCE = HARBOUR_GEOMETRY["HARBOUR_BERTH_ANCHOR_DISTANCE"]
-HARBOUR_KINDS = {
-    "basin": "A walled basin between two curved moles",
-    "crescent": "An anchorage in the lee of one long mole",
-    "haven": "A pair of straight moles, narrowing to the entrance",
-    "waterfront": "A long stone quay with ships lying alongside",
-    "piers": "A row of timber piers",
-    "jetty": "A single jetty",
-    "cove": "Crooked landing stages and a moored hulk",
-    "ruins": "What is left of a quay, with moorings off it",
-}
 SHIP_ROOM = 34.0
 BERTH_CLEARANCE = 27.0
 COLUMN = 20.0

@@ -2,6 +2,7 @@ import math
 import time
 
 from ..common import *
+from ..sailing import Helm, turning_rate
 
 
 LONGEST_LINING_UP = 40.0
@@ -250,7 +251,7 @@ class AutopilotMixin:
             (self.ship_x, self.ship_y), end, radius, self.navigation_obstacles()
         )
 
-    def autopilot_point_control_inputs(self, dt):
+    def helm_for_marked_water(self, dt):
         repair_target = getattr(self, "autopilot_repair_target", None)
         boarding_target = getattr(self, "autopilot_boarding_target", None)
         target = getattr(self, "autopilot_target_point", None)
@@ -296,7 +297,7 @@ class AutopilotMixin:
                 self.ship_vy = float(getattr(boarding_target, "vy", 0.0))
                 self.cancel_port_autopilot(show_message=False, restore_oars=False)
                 self.open_boarding_screen(boarding_target)
-                return {"docked": True}
+                return None
         elif distance <= 92.0 and speed <= 25.0:
             if repair_target is not None:
                 self.patch_up(repair_target)
@@ -306,7 +307,7 @@ class AutopilotMixin:
             else:
                 self.cancel_port_autopilot(show_message=False, restore_oars=False)
                 self.toast_message("The ship has reached the marked position. The first mate leaves the helm to you.", 3.8)
-            return {"docked": True}
+            return None
 
         radius = SHIP_COLLISION_RADII.get(self.current_ship, PLAYER_RADIUS)
         mark_x, mark_y = self.next_mark(self, target_x, target_y, (self.ship_x, self.ship_y))
@@ -316,15 +317,14 @@ class AutopilotMixin:
         )
         course_error = angle_difference(self.autopilot_course_heading, self.ship_heading)
         stats = self.player_ship_stats()
-        turn_rate = (7.0 + min(speed, 170.0) * 0.19) * stats["turn"] * (1.0 + self.upgrades["rudder"] * 0.12)
-        rudder = clamp(course_error / max(8.0, turn_rate * 1.35), -1.0, 1.0)
+        rudder = clamp(course_error / max(8.0, turning_rate(self.rig(self), self.conditions(), speed) * 1.35), -1.0, 1.0)
         target_speed = clamp(distance * 0.105, 18.0, 116.0)
         if distance < 470.0:
             target_speed = clamp(distance * 0.135, 12.0, 54.0)
         if distance < 190.0:
             target_speed = clamp(distance * 0.16, 8.0, 27.0)
         sail_target = 1.0 if distance > 1150.0 else 0.78 if distance > 520.0 else 0.34 if distance > 190.0 else 0.12
-        extra_drag = 0.74 if distance > 520.0 else 1.25 if distance > 190.0 else 2.0
+        backing = 0.45 if distance > 520.0 else 0.8 if distance > 190.0 else 1.0
         wind_power = max(0.075, 0.5 + 0.5 * math.cos(
             math.radians(self.autopilot_course_heading - self.wind_angle)
         ))
@@ -335,7 +335,7 @@ class AutopilotMixin:
             sail_target = 0.0
             self.oars_deployed = False
             target_speed = 0.0
-            extra_drag = max(extra_drag, 3.0)
+            backing = 1.0
             if not getattr(self, "_autopilot_navigation_hold_notified", False):
                 self.toast_message("The first mate is holding position while a safe passage is plotted.", 4.0)
                 self._autopilot_navigation_hold_notified = True
@@ -344,19 +344,16 @@ class AutopilotMixin:
             sail_target = 0.0
             self.oars_deployed = False
             target_speed = min(target_speed, max(12.0, speed * 0.48))
-            extra_drag = max(extra_drag, 2.8)
+            backing = 1.0
         else:
             self._autopilot_navigation_hold_notified = False
 
-        sail_rate = 0.90 if sail_target < self.sail_setting else 0.48
-        if abs(sail_target - self.sail_setting) > 0.01:
-            self.sail_setting += clamp(sail_target - self.sail_setting, -sail_rate * dt, sail_rate * dt)
-        return {"rudder": rudder, "target_speed": target_speed, "extra_drag": extra_drag}
+        return Helm(rudder, sail_target, self.oars_deployed, backing if speed > target_speed else 0.0)
 
-    def autopilot_control_inputs(self, dt):
+    def first_mates_helm(self, dt):
         target_point = getattr(self, "autopilot_target_point", None)
         if target_point:
-            return self.autopilot_point_control_inputs(dt)
+            return self.helm_for_marked_water(dt)
         destination_name = getattr(self, "autopilot_port_name", None)
         if not destination_name:
             return None
@@ -408,29 +405,28 @@ class AutopilotMixin:
             if self.nearest_available_harbour_slot(port, self.ship_x, self.ship_y) is not None:
                 if self.dock(port):
                     self.cancel_port_autopilot(show_message=False, restore_oars=False)
-                    return {"docked": True}
+                    return None
 
         if stage == "approach":
             route_target = approach_point
             target_speed = clamp(55.0 + max(0.0, distance - 380.0) * 0.10, 55.0, 126.0)
             sail_target = 1.0 if distance > 1050.0 else 0.72
-            extra_drag = 0.62
+            backing = 0.4
         elif stage == "align":
             route_target = alignment_point
             target_speed = clamp(48.0 + max(0.0, alignment_distance - 100.0) * 0.055, 42.0, 88.0)
             sail_target = 0.22
-            extra_drag = 1.45
+            backing = 0.9
         else:
             route_target = (port.x, port.y)
             target_speed = clamp(distance * 0.22, 28.0, 68.0)
             sail_target = 0.24
-            extra_drag = 1.05
+            backing = 0.65
 
         self.autopilot_course_heading = self.autopilot_navigation_heading(port, route_target, dt)
         course_error = angle_difference(self.autopilot_course_heading, self.ship_heading)
         stats = self.player_ship_stats()
-        turn_rate = (7.0 + min(speed, 170.0) * 0.19) * stats["turn"] * (1.0 + self.upgrades["rudder"] * 0.12)
-        rudder = clamp(course_error / max(8.0, turn_rate * 1.35), -1.0, 1.0)
+        rudder = clamp(course_error / max(8.0, turning_rate(self.rig(self), self.conditions(), speed) * 1.35), -1.0, 1.0)
 
         wind_power = max(0.075, 0.5 + 0.5 * math.cos(
             math.radians(self.autopilot_course_heading - self.wind_angle)
@@ -445,7 +441,7 @@ class AutopilotMixin:
             sail_target = 0.0
             self.oars_deployed = False
             target_speed = 0.0
-            extra_drag = max(extra_drag, 3.0)
+            backing = 1.0
             if not getattr(self, "_autopilot_navigation_hold_notified", False):
                 self.toast_message("The first mate is holding position while a safe passage is plotted.", 4.0)
                 self._autopilot_navigation_hold_notified = True
@@ -454,7 +450,7 @@ class AutopilotMixin:
             sail_target = 0.0
             self.oars_deployed = False
             target_speed = min(target_speed, max(12.0, speed * 0.48))
-            extra_drag = max(extra_drag, 2.8)
+            backing = 1.0
 
         collision_brake_timer = max(0.0, float(getattr(self, "autopilot_collision_brake_timer", 0.0)) - dt)
         self.autopilot_collision_brake_timer = collision_brake_timer
@@ -462,10 +458,7 @@ class AutopilotMixin:
             sail_target = 0.0
             self.oars_deployed = False
             target_speed = min(target_speed, max(12.0, speed * 0.52))
-            extra_drag = max(extra_drag, 2.8)
+            backing = 1.0
 
-        sail_rate = 0.90 if sail_target < self.sail_setting else 0.48
-        if abs(sail_target - self.sail_setting) > 0.01:
-            self.sail_setting += clamp(sail_target - self.sail_setting, -sail_rate * dt, sail_rate * dt)
 
-        return {"rudder": rudder, "target_speed": target_speed, "extra_drag": extra_drag}
+        return Helm(rudder, sail_target, self.oars_deployed, backing if speed > target_speed else 0.0)

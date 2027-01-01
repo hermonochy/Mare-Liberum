@@ -41,8 +41,6 @@ class RenderingMixin:
             self.draw_toast()
         elif not self.draw_open_page():
             self.draw_hud()
-            if self.show_help:
-                self.draw_help()
             self.draw_message_log()
         if self.prompt and not self.menu_mode:
             self.draw_prompt_window()
@@ -68,6 +66,7 @@ class RenderingMixin:
             (self.diplomacy_open, self.draw_diplomacy_ledger),
             (self.treasure_chart_open, self.draw_treasure_chart),
             (self.world_map_open, self.draw_world_map),
+            (self.keys_page_open, self.draw_keys_page),
         )
         for is_open, draw_page in reversed(pages):
             if is_open:

@@ -27,7 +27,7 @@ mission "A Berth Beneath the Clock"
     on accept
         conversation
             `Seris gives you a small tide almanac. It lists the services offered by the known ports, along with the names of their chart offices and the last date on which their soundings were confirmed. She warns that a port's reputation is not a guarantee of its facilities. A place famous for shipbuilding may have closed its yards, while a quieter harbour may still have sound repair hands.`
-            `E opens the port overview, Q calls the harbour office, and L casts off when you are ready. M opens the world map, where you can inspect known ports, compare services and plot a route. The journal keeps the written instructions and the discoveries you make along the way. Seris says the chart should be read as a record of evidence, not as an authority that cannot be questioned.`
+            `E opens the port overview, and L casts off when you are ready. Anybody in a harbour who wants a captain will come and find you, one at a time, whenever you dock. M opens the world map, where you can inspect known ports, compare services and plot a route. The journal keeps the written instructions and the discoveries you make along the way. Seris says the chart should be read as a record of evidence, not as an authority that cannot be questioned.`
             `Lio takes the almanac and checks the tide marks. "We will begin with the canvas. The clock can wait a little. The sea will not."`
         set mirror_intro_harbour_ready true
         log "Seris Anwen has introduced you to the factions of the Mirror Sea and given you a tide almanac. Pilot Lio Meret is ready to teach you at sea."

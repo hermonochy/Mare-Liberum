@@ -16,7 +16,7 @@ Mission files are read from every folder under `world/<id>/missions`, in path or
 | `05_ambient`, `06_events` | Encounters and world events that start by themselves |
 | `07_after` | What becomes of the harbours and the people once their own stories are over |
 
-`to offer` starts a mission by itself when its conditions are met, usually as the ship docks. `to show` only lists it under Special Jobs in its harbour. The first mission of a side story uses `to show`, so that it waits to be found, and the ones after it use `to offer` with `has "Previous Title: done"`, so that the story carries straight on. An offer that the player puts off moves to the Special Jobs list. Main missions also ask again at the next landing.
+`to offer` and `to show` both say when a mission may be offered, and if it has both, both have to be true. Nothing is listed anywhere. When the ship docks, one of the missions that could be offered there speaks up, and the others wait for another docking. The main story goes first, then whatever has waited longest, and then by priority. Whoever spoke up at the last docking lets somebody else go first. An offer that the player puts off goes to the back of the queue and comes round again. Use `has "Previous Title: done"` to make a story follow on.
 
 Missions can be put into the middle of a story that people are already playing. When a saved voyage is loaded, whatever comes before a mission that is finished or under way counts as finished too, so nobody is sent back. Anything that a skipped mission would have changed in the world stays as it was, so a later mission that relies on such a change should make it again.
 
@@ -72,7 +72,7 @@ mission "The Slow Ships"
 
 A captain can have any number of missions in hand. Two rules keep them apart:
 
-- A harbour hands out one mission for each visit. Whatever else is waiting there goes on the Special Jobs list, and can be taken the next time the ship puts in. Missions that begin at sea are not limited.
+- A harbour offers one mission for each docking, and no more. Whatever else is waiting there is offered at later dockings. Missions that begin at sea are not limited.
 - The sailing lessons are taken one at a time, before anything else.
 
 Each mission keeps its own progress, ships, deadline and `mission` variables. Scenes wait for each other, so two missions can react to the same event. Put `exclusive` in a mission that can't share the captain with any other.
@@ -168,7 +168,7 @@ ship "Patience" "Merchantman" friendly leisurely to "Tortuga" "Havana"
 course "Nancy" "Tortuga" 6000 4200 "Port Royal"
 ```
 
-Places are harbours by name, or an x and a y in the units of `world.mare`. `urgent` ships make all the sail they can and don't stop to fight. `leisurely` ones take their time. A ship with somewhere to go finds her own way round whatever is between, and doesn't wait for the player.
+Places are harbours by name, or an x and a y in the units of `world.mare`. `urgent` ships make all the sail they can and don't stop to fight. `leisurely` ones carry about a third of it. Every ship sails by the same rules as the player's, so how fast she goes depends on her class, her hands and the wind. A ship with somewhere to go finds her own way round whatever is between, and doesn't wait for the player.
 
 Racers with no course of their own take the mission's waypoints and destination. They sail a little harder when the player is ahead and a little easier when he is a long way behind, so a race stays a race. The HUD shows the player's place. `on race_won` or `on race_lost` plays at the finish.
 
@@ -549,7 +549,7 @@ What a captain finds after landing a boat on an island without a town comes from
 
 ### Port services and shipyard inventories
 
-Port service keys come from the world's `PORT_SERVICE_CONFIG.PORT_SERVICE_KEYS`: `trade`, `job_board`, `special_jobs`, `shipyard`, `outfitter`, `repairs`, `harbour_news`, `fleet`, and `diplomacy`.
+Port service keys come from the world's `PORT_SERVICE_CONFIG.PORT_SERVICE_KEYS`: `trade`, `job_board`, `shipyard`, `outfitter`, `repairs`, `harbour_news`, `fleet`, and `diplomacy`.
 
 ```text
 add_port_service "Port Royal" trade

@@ -76,6 +76,8 @@ class LogbookMixin:
             self.scroll_logbook(-10)
         elif key == pygame.K_PAGEDOWN:
             self.scroll_logbook(10)
+        elif key == pygame.K_x:
+            self.ask_what_to_give_up()
         else:
             return False
         return True
@@ -155,4 +157,4 @@ class LogbookMixin:
         for row, (text, style) in enumerate(lines[self.logbook_scroll:self.logbook_scroll + visible]):
             font, colour = (self.heading_font, self.ui.RUBRIC) if style == "heading" else (self.small_font, self.ui.INK)
             self.ui.draw_line(self.screen, text, font, colour, (area.x, area.y + row * step), area.width)
-        self.ui.draw_footer(self.screen, sheet, "Tab turns the page  ·  Up and Down scroll  ·  J or Esc closes", self.tiny_font)
+        self.ui.draw_footer(self.screen, sheet, "Tab turns the page  ·  Up and Down scroll  ·  X gives up a mission  ·  J or Esc closes", self.tiny_font)

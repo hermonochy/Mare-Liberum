@@ -1,7 +1,12 @@
 from ..common import *
+from ..sailing import Course, handling
 
 SUPPORT_REACH = {"aggressive": 4200.0, "escort": 1100.0}
 SUPPORT_SHIES_AT = 1100.0
+ENGAGES_WITHIN = {"gather": 690.0, "follow": 920.0, "anchor": 920.0}
+GUNS_TRAVERSE = 24.0
+TOO_CLOSE_TO_FIRE = 105.0
+LONGEST_SHOT = 1080.0
 
 
 class ShipyardFleetMixin:
@@ -17,26 +22,13 @@ class ShipyardFleetMixin:
         stats = dict(SHIP_CLASSES[self.current_ship])
         fitting_effects = ship_customisation_effects(getattr(self, "ship_customisation", None))
         stats["hull"] = int(round(stats["hull"] * fitting_effects["hull"] * ship_hull_quality(getattr(self, "ship_quality", None)))) + self.upgrades["hull"] * 25
-        stats["speed"] *= fitting_effects["speed"]
-        stats["turn"] *= fitting_effects["turn"]
         stats["cargo"] *= fitting_effects["cargo"]
-        stats["sail_force"] = fitting_effects["sail_force"] * stats.get("base_sail_force", 1.0)
         minimum_crew, maximum_crew = ship_crew_limits(self.current_ship)
         crew = normalise_ship_crew(self.current_ship, getattr(self, "player_crew", minimum_crew))
         self.player_crew = crew
-        stats["crew"] = crew
-        stats["min_crew"] = minimum_crew
-        stats["max_crew"] = maximum_crew
-        stats["rowers"] = ship_rower_count(self.current_ship, crew)
-        morale = max(0.0, min(100.0, float(getattr(self, "player_crew_morale", 65.0))))
-        loyalty = max(0.0, min(100.0, float(getattr(self, "player_crew_loyalty", 65.0))))
-        effectiveness = 0.88 + 0.0012 * morale + 0.0004 * loyalty
-        crew_efficiency = self.vessel_crew_efficiency(self, "movement")
-        stats["speed"] *= effectiveness * crew_efficiency
-        stats["turn"] *= effectiveness * crew_efficiency
-        stats["sail_force"] *= crew_efficiency
-        base_rowers = max(1, int(stats.get("minimum_rowers", 1)))
-        stats["oar_power"] *= math.sqrt(max(0.0, stats["rowers"]) / base_rowers) * effectiveness
+        stats.update(crew=crew, min_crew=minimum_crew, max_crew=maximum_crew, rowers=ship_rower_count(self.current_ship, crew))
+        stats.update(handling(stats, fitting_effects, self.vessel_crew_efficiency(self, "movement"),
+                              getattr(self, "player_crew_morale", 65.0), getattr(self, "player_crew_loyalty", 65.0), stats["rowers"]))
         self.player_max_hull = stats["hull"]
         return stats
 
@@ -506,55 +498,19 @@ class ShipyardFleetMixin:
         target_y = self.ship_y + forward[1] * trailing * direction + side[1] * lateral
         return target_x, target_y
 
-    def steer_escort_toward(self, escort, target_x, target_y, dt, turn_rate=54.0, thrust=58.0):
-        fitting_effects = ship_customisation_effects(getattr(escort, "customisation", None))
-        ship_stats = SHIP_CLASSES.get(escort.ship_type, SHIP_CLASSES["Sloop"])
-        speed = math.hypot(escort.vx, escort.vy)
-        turn_rate = (7.0 + min(speed, 170.0) * 0.19) * float(ship_stats.get("turn", 1.0))
-        turn_rate *= fitting_effects["turn"]
-        quality = normalise_ship_quality(getattr(escort, "quality", None))
-        turn_rate *= 0.96 + quality["crew"] * 0.04
-        crew_efficiency = self.vessel_crew_efficiency(escort, "movement")
-        turn_rate *= crew_efficiency
-        turn_rate *= self.weather_turn_factor()
-        thrust *= fitting_effects["sail_force"] * (0.97 + quality["maintenance"] * 0.03) * crew_efficiency
-        dx = target_x - escort.x
-        dy = target_y - escort.y
-        distance = math.hypot(dx, dy)
-        if distance > 34.0:
-            desired = self.navigation_heading_for_vessel(
-                escort, target_x, target_y, dt,
-                clearance=SHIP_COLLISION_RADII.get(escort.ship_type, 21.0) + 76.0,
-                horizon=2050.0, repath_interval=1.35,
-            )
-            desired += self.vessel_crew_steering_error(escort)
-            difference = angle_difference(desired, escort.heading)
-            escort.heading = (escort.heading + clamp(difference, -turn_rate * dt, turn_rate * dt)) % 360.0
-            angle = math.radians(escort.heading)
-            acceleration = min(thrust, distance * 0.16)
-            escort.vx += math.cos(angle) * acceleration * dt
-            escort.vy += math.sin(angle) * acceleration * dt
-
-    def aim_and_fire_fleet_broadside(self, escort, target, dt):
-        customisation = normalise_ship_customisation(getattr(escort, "customisation", None))
-        mount_mode = CANNON_MOUNTS[customisation["cannon_mount"]]["mode"]
-        bearing = math.degrees(math.atan2(target.y - escort.y, target.x - escort.x))
-        if mount_mode == "chasers":
-            desired_heading = bearing % 360.0
+    def fight(self, escort, target, dt, at_anchor=False):
+        """Work an escort round until her guns bear, and fire them. A ship at anchor can only swing."""
+        mount = normalise_ship_customisation(escort.customisation)["cannon_mount"]
+        bow_on = CANNON_MOUNTS[mount]["mode"] == "chasers"
+        course = self.course_alongside(escort, target) if bow_on else self.battle_course(escort, target)
+        if at_anchor:
+            self.steer(escort, course.heading, dt, speed=0.0)
         else:
-            heading_options = ((bearing - 90.0) % 360.0, (bearing + 90.0) % 360.0)
-            desired_heading = min(heading_options, key=lambda value: abs(angle_difference(value, escort.heading)))
-        difference = angle_difference(desired_heading, escort.heading)
-        rudder_level = (getattr(escort, "upgrades", {}) or {}).get("rudder", 0)
-        ship_stats = SHIP_CLASSES.get(escort.ship_type, SHIP_CLASSES["Sloop"])
-        speed = math.hypot(escort.vx, escort.vy)
-        aim_turn_rate = (7.0 + min(speed, 170.0) * 0.19) * float(ship_stats.get("turn", 1.0))
-        aim_turn_rate *= ship_customisation_effects(getattr(escort, "customisation", None))["turn"]
-        aim_turn_rate *= 1.0 + rudder_level * ESCORT_RUDDER_TURN_PER_LEVEL
-        aim_turn_rate *= 0.96 + normalise_ship_quality(getattr(escort, "quality", None))["crew"] * 0.04
-        aim_turn_rate *= self.weather_turn_factor()
-        escort.heading = (escort.heading + clamp(difference, -aim_turn_rate * dt, aim_turn_rate * dt)) % 360.0
-        if abs(difference) < 24.0 and escort.cooldown <= 0:
+            self.follow_course(escort, course, dt)
+        bearing, distance = self.bearing_and_distance(escort, target.x, target.y)
+        off_the_bow = abs(angle_difference(bearing, escort.heading))
+        guns_bear = off_the_bow < GUNS_TRAVERSE if bow_on else abs(off_the_bow - 90.0) < GUNS_TRAVERSE
+        if guns_bear and escort.cooldown <= 0.0 and TOO_CLOSE_TO_FIRE < distance < LONGEST_SHOT:
             self.fire_fleet_broadside(escort, target)
 
     def update_fleet(self, dt):
@@ -579,7 +535,7 @@ class ShipyardFleetMixin:
                     if distance_to_player <= 92.0 and math.hypot(escort.vx, escort.vy) <= 28.0:
                         self.patch_up(self, escort.name)
                     else:
-                        self.steer_escort_toward(escort, recovery_x, recovery_y, dt, 52.0, 42.0)
+                        self.make_for(escort, recovery_x, recovery_y, dt, speed=14.0 + distance_to_player * 0.3, yielding=False)
                 continue
             disabled_friends = [
                 vessel for _, vessel in active_entries
@@ -598,7 +554,7 @@ class ShipyardFleetMixin:
                 if distance_to_friend <= 92.0 and relative_speed <= 28.0:
                     self.patch_up(disabled_friend, escort.name)
                 else:
-                    self.steer_escort_toward(escort, recovery_x, recovery_y, dt, 52.0, 42.0)
+                    self.make_for(escort, recovery_x, recovery_y, dt, speed=14.0 + distance_to_friend * 0.3, yielding=False)
                 continue
             support_mission_id = getattr(escort, "mission_support_for", "")
             mission_support = support_mission_id in self.missions_in_hand
@@ -643,66 +599,24 @@ class ShipyardFleetMixin:
                     if score < target_score:
                         target_score = score
                         target_pirate = pirate
-            enemy_distance = math.hypot(target_pirate.x - escort.x, target_pirate.y - escort.y) if target_pirate else float("inf")
             if target_pirate:
                 target_load[target_pirate.name] = target_load.get(target_pirate.name, 0) + 1
 
-            escort_rudder = (getattr(escort, "upgrades", {}) or {}).get("rudder", 0)
             if danger is not None:
-                self.steer_escort_toward(escort, 2 * escort.x - danger.x, 2 * escort.y - danger.y, dt, 54.0, 62.0)
+                self.follow_course(escort, Course(self.bearing_and_distance(danger, escort.x, escort.y)[0]), dt)
+            elif target_pirate and (mission_support or self.should_engage(escort, escort_order, target_pirate)):
+                self.fight(escort, target_pirate, dt, at_anchor=escort_order == "anchor" and not mission_support)
             elif escort_order == "anchor" and not mission_support:
-                escort.vx *= math.exp(-1.6 * dt)
-                escort.vy *= math.exp(-1.6 * dt)
-                if target_pirate and 105.0 < enemy_distance < 920.0:
-                    self.aim_and_fire_fleet_broadside(escort, target_pirate, dt)
-            elif (mission_support or escort_order == "fight") and target_pirate:
-                if enemy_distance > 455.0:
-                    self.steer_escort_toward(
-                        escort, target_pirate.x, target_pirate.y, dt,
-                        54.0 * (1.0 + escort_rudder * ESCORT_RUDDER_TURN_PER_LEVEL), 62.0,
-                    )
-                elif enemy_distance < 145.0:
-                    dx = escort.x - target_pirate.x
-                    dy = escort.y - target_pirate.y
-                    distance = max(1.0, math.hypot(dx, dy))
-                    self.steer_escort_toward(
-                        escort, escort.x + dx / distance * 260.0, escort.y + dy / distance * 260.0,
-                        dt, 48.0, 52.0,
-                    )
-                if 105.0 < enemy_distance < 1080.0:
-                    self.aim_and_fire_fleet_broadside(escort, target_pirate, dt)
+                self.heave_to(escort, dt)
             else:
-                formation_order = "gather" if escort_order == "gather" else "follow"
-                target_x, target_y = self.fleet_formation_target(formation_index, fleet_count, formation_order)
-                self.steer_escort_toward(
-                    escort, target_x, target_y, dt,
-                    58.0 * (1.0 + escort_rudder * ESCORT_RUDDER_TURN_PER_LEVEL), 64.0,
-                )
-                if target_pirate and escort_order == "follow" and 105.0 < enemy_distance < 920.0:
-                    self.aim_and_fire_fleet_broadside(escort, target_pirate, dt)
-                elif target_pirate and escort_order == "gather" and getattr(target_pirate, "npc_target_name", "") in {escort.name, "__player__"} and 105.0 < enemy_distance < 690.0:
-                    self.aim_and_fire_fleet_broadside(escort, target_pirate, dt)
+                formation = "gather" if escort_order == "gather" else "follow"
+                self.keep_station(escort, *self.fleet_formation_target(formation_index, fleet_count, formation), self, dt)
 
-            escort.vx *= math.exp(-0.19 * dt)
-            escort.vy *= math.exp(-0.19 * dt)
-            speed = math.hypot(escort.vx, escort.vy)
-            escort_upgrades = getattr(escort, "upgrades", {}) or {}
-            customisation_effects = ship_customisation_effects(getattr(escort, "customisation", None))
-            quality = normalise_ship_quality(getattr(escort, "quality", None))
-            formation_speed = 0.84 if mission_support else 0.68
-            max_speed = SHIP_CLASSES[escort.ship_type]["speed"] * customisation_effects["speed"] * quality["maintenance"] * formation_speed * (1.0 + escort_upgrades.get("rigging", 0) * ESCORT_RIGGING_SPEED_PER_LEVEL) * self.vessel_crew_efficiency(escort, "movement")
-            if speed > max_speed:
-                escort.vx *= max_speed / speed
-                escort.vy *= max_speed / speed
-            escort.x += escort.vx * dt
-            escort.y += escort.vy * dt
-            escort_radius = SHIP_COLLISION_RADII.get(escort.ship_type, 21.0)
-            escort.x, escort.y, escort.vx, escort.vy, collided = self.resolve_ship_land_collision(
-                escort.x, escort.y, escort.vx, escort.vy, escort_radius
-            )
-            if collided:
-                self.invalidate_navigation_route(escort)
-            self.apply_reef_damage(escort, dt, kind="npc", ship_radius=SHIP_COLLISION_RADII.get(escort.ship_type, 21.0))
+    def should_engage(self, escort, order, enemy):
+        """How far from her place each order lets an escort go after somebody."""
+        if order == "gather" and enemy.npc_target_name not in {escort.name, "__player__"}:
+            return False
+        return self.distance_between(escort, enemy) < ENGAGES_WITHIN.get(order, math.inf)
 
     def fire_fleet_broadside(self, escort, target):
         if self.vessel_crew_misfires(escort):

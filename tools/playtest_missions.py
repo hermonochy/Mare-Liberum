@@ -104,11 +104,6 @@ class Playtest:
         for _ in range(5):
             if len(game.active_missions()) == before:
                 self.wait()
-        if len(game.active_missions()) == before:
-            offers = game.available_missions_at_port()
-            if offers:
-                game.start_conversation(offers[0], "offer")
-                self.talk(prefer_accept=True)
         taken = len(game.active_missions()) - before
         if taken > 1:
             raise RuntimeError(f"{taken} missions began in one visit to {game.docked_port}")

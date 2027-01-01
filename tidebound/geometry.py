@@ -225,17 +225,6 @@ def _wrapped_text(font, value, width):
     return tuple(lines)
 
 
-def calculate_propulsion(heading_degrees, wind_degrees, sail_setting, wind_strength, rigging_level, oars_deployed, oar_power, time_seconds):
-    heading = math.radians(heading_degrees)
-    wind_power = max(0.075, 0.5 + 0.5 * math.cos(heading - math.radians(wind_degrees)))
-    sail_thrust = 51.0 * sail_setting * wind_power * wind_strength * (1.0 + rigging_level * 0.10)
-    oar_thrust = 0.0
-    if oars_deployed:
-        stroke_power = 0.90 + 0.10 * (0.5 + 0.5 * math.sin(time_seconds * 8.0))
-        oar_thrust = oar_power * 0.30 * stroke_power
-    return sail_thrust + oar_thrust, wind_power, sail_thrust, oar_thrust
-
-
 CARDINALS = ("east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east")
 
 

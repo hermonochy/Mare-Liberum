@@ -117,10 +117,10 @@ class VesselRenderingMixin:
         if getattr(vessel, "sinking", False):
             sinking = self.sinking_state(vessel.sink_elapsed / NPC_SINK_DURATION, vessel.sink_elapsed, vessel, "sink", vessel.vx, vessel.vy)
         disabled = self.ship_is_disabled(vessel)
-        rowing = getattr(vessel, "npc_oars_deployed", False) and not disabled
+        rowing = vessel.oars_deployed and not disabled
         self.draw_ship(
             id(vessel), self.vessel_look(vessel, faction, allied), vessel.x, vessel.y, vessel.heading,
-            sail_setting=0.0 if getattr(vessel, "berth_port", "") or getattr(vessel, "left_at_anchor", False) else 0.4 if disabled else 1.0,
+            sail_setting=0.0 if getattr(vessel, "berth_port", "") or getattr(vessel, "left_at_anchor", False) else 0.4 if disabled else vessel.sail_setting,
             rowers=ship_rower_count(vessel.ship_type, getattr(vessel, "crew", None)) if rowing else 0,
             hull_ratio=vessel.hull / max(1.0, vessel.max_hull), hit_flash=getattr(vessel, "hit_flash", 0.0),
             sinking=sinking, damage_marks=getattr(vessel, "damage_marks", ()),

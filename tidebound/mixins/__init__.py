@@ -15,10 +15,12 @@ from .hailing import HailingMixin
 from .harbours import HarboursMixin
 from .hud import HudMixin
 from .islands import IslandsMixin
+from .keys_page import KeysPageMixin
 from .ledgers import LedgersMixin
 from .logbook import LogbookMixin
 from .menus import MenusMixin
 from .mission_events import MissionEventsMixin
+from .mission_offers import MissionOffersMixin
 from .mission_saving import MissionSavingMixin
 from .mission_scenes import MissionScenesMixin
 from .mission_ships import MissionShipsMixin
@@ -34,6 +36,7 @@ from .rendering import RenderingMixin
 from .save_load import SaveLoadMixin
 from .script_actions import ScriptActionsMixin
 from .script_expressions import ScriptExpressionsMixin
+from .sailing import SailingMixin
 from .sea_routes import SeaRoutesMixin
 from .shipwrecks import ShipwreckMixin
 from .shipyard_fleet import ShipyardFleetMixin

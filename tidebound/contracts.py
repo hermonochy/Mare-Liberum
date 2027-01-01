@@ -5,21 +5,9 @@ from dataclasses import dataclass
 from . import world_data
 from .ships import SHIP_CLASSES
 from .voyage_calendar import SIMULATION_SECONDS_PER_GAME_DAY
+from .world_format import USUAL_CONTRACT_RATES
 
 UNITS_PER_LEAGUE = 300.0
-RATES = {
-    "call_out": 40.0,
-    "per_league": 2.1,
-    "per_ton": 2.0, "per_ton_league": 0.022,
-    "per_passenger": 9.0, "per_passenger_league": 0.10,
-    "danger": 170.0,
-    "risk": 260.0,
-    "most_urgent": 0.65, "unhurried_slack": 2.4, "no_slack": 1.1,
-    "average_speed": 86.0, "speed_made_good": 0.43,
-    "slack": 3.0, "spare_days": 7.0, "days_per_fight": 4.0, "days_per_task": 3.0,
-    "express_slack": 1.45, "express_spare_days": 1.0,
-    "job_share": 0.85,
-}
 ATTRIBUTE_DANGER = {"veteran": 1.35, "aggressive": 1.15, "stubborn": 1.1, "fleeing": 0.7, "yielding": 0.5}
 SUPPORT_WORTH = 0.35
 LEAST_DANGER_SHARE = 0.45
@@ -41,7 +29,7 @@ class Terms:
 
 
 def rate(name):
-    return float(world_data.CONTRACT_RATES.get(name, RATES[name]))
+    return float(world_data.CONTRACT_RATES.get(name, USUAL_CONTRACT_RATES[name]))
 
 
 def sailing_days(leagues, top_speed=None):

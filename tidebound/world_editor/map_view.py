@@ -1,541 +1,290 @@
-from __future__ import annotations
-
+"""The chart on the screen. It draws the places and passes the mouse on to whichever tool is in hand."""
 import math
 import tkinter as tk
-from tkinter import ttk
 
-from .spatial import build_features, ensure_map_bounds, map_bounds, move_feature
+from ..geometry import point_in_polygon
+from . import outlines, theme
+from .forms import hex_colour
 
-
-PARCHMENT = "#e8d5a8"
-PARCHMENT_LIGHT = "#f3e7c9"
-INK = "#36291d"
-INK_SOFT = "#765c3c"
-SEA = "#315f6a"
-SEA_DARK = "#244c57"
-LAND = "#c4ae7d"
-LAND_EDGE = "#59432d"
-GOLD = "#ba8b42"
+NEAREST, FURTHEST = 3.0, 0.008
+GRID_STEPS = (100, 300, 1500, 3000, 6000, 15000)
+UNITS_PER_LEAGUE = 300.0
+GRAB = 9
+LAYERS = (("names", "Names"), ("grid", "Grid"), ("reef", "Reefs"), ("wreck", "Wrecks"), ("treasure", "Treasure isles"), ("region", "Regions"))
 
 
-class MapView(ttk.Frame):
-    def __init__(self, parent, document_getter, on_select, on_status, on_change=None, on_place=None, on_move=None):
-        super().__init__(parent)
-        self.document_getter = document_getter
-        self.on_select = on_select
-        self.on_status = on_status
-        self.on_change = on_change or (lambda: None)
-        self.on_place = on_place or (lambda _kind, _position: None)
-        self.on_move = on_move or (lambda _feature, _position: None)
-        self.placement_mode = None
-        self.pointer_screen = None
-        self.canvas = tk.Canvas(self, background=SEA, highlightthickness=0, cursor="arrow")
-        self.canvas.pack(fill="both", expand=True)
-        self.scale = 1.0
-        self.offset_x = 0.0
-        self.offset_y = 0.0
-        self.features = []
-        self.selected_id = None
-        self.layers = {"land": True, "ports": True, "shoals": True, "treasure": True,
-                       "wrecks": True, "regions": True, "starting": True}
-        self.drag_feature = None
-        self.drag_target = None
-        self.last_screen = None
-        self.drag_mode = None
-        self.vertex_points = []
-        self.selected_vertex_index = None
-        self.last_click_world = None
-        self._space_down = False
-        self.canvas.bind("<Configure>", self._on_resize)
-        self.canvas.bind("<ButtonPress-1>", self._left_down)
-        self.canvas.bind("<B1-Motion>", self._left_drag)
-        self.canvas.bind("<ButtonRelease-1>", self._left_up)
-        self.canvas.bind("<ButtonPress-2>", self._pan_down)
-        self.canvas.bind("<B2-Motion>", self._pan_drag)
-        self.canvas.bind("<ButtonRelease-2>", self._pan_up)
-        self.canvas.bind("<MouseWheel>", self._wheel)
-        self.canvas.bind("<Button-4>", lambda event: self._zoom_at(event.x, event.y, 1.15))
-        self.canvas.bind("<Button-5>", lambda event: self._zoom_at(event.x, event.y, 1 / 1.15))
-        self.canvas.bind("<Button-3>", self._right_click)
-        self.canvas.bind("<Motion>", self._motion)
-        self.canvas.bind("<Leave>", self._leave)
-        self.canvas.bind("<Escape>", self._escape)
-        self.bind_all("<KeyPress-space>", self._space_press, add="+")
-        self.bind_all("<KeyRelease-space>", self._space_release, add="+")
+class MapView(tk.Canvas):
+    def __init__(self, parent, desk):
+        super().__init__(parent, background=theme.DEEP, highlightthickness=0, borderwidth=0, width=640, height=480)
+        self.desk, self.tool = desk, None
+        self.scale, self.left, self.top = 0.05, 0.0, 0.0
+        self.shown = {name: tk.BooleanVar(self, True) for name, _ in LAYERS}
+        self.fitted = False
+        self.widths = {}
+        self.panning = None
+        self.bind("<Configure>", lambda _: self.resized())
+        self.bind("<ButtonPress-1>", self.press)
+        self.bind("<B1-Motion>", self.drag)
+        self.bind("<ButtonRelease-1>", self.release)
+        self.bind("<Double-Button-1>", self.double_click)
+        self.bind("<Motion>", self.motion)
+        self.bind("<Leave>", lambda _: self.desk.show_position(None))
+        if not theme.IS_MAC:
+            self.bind("<ButtonPress-2>", self.start_panning)
+            self.bind("<B2-Motion>", self.pan)
+        self.bind("<<ContextMenu>>", self.context_menu)
+        theme.on_wheel(self, self.wheel)
 
-    def refresh(self, fit=False):
-        document = self.document_getter()
-        if not document:
+    @property
+    def chart(self):
+        return self.desk.chart
+
+    @property
+    def selected(self):
+        return self.desk.selected
+
+    # Where things are.
+
+    def to_screen(self, x, y):
+        return (x - self.left) * self.scale, (y - self.top) * self.scale
+
+    def to_chart(self, px, py):
+        return self.left + px / self.scale, self.top + py / self.scale
+
+    def on_screen(self, outline):
+        return [value for point in outline for value in self.to_screen(*point)]
+
+    def resized(self):
+        if self.chart is None:
             return
-        self.features = build_features(document.objects)
-        if fit or self.scale <= 0:
-            self.after_idle(self.fit_world)
-        self.draw()
-
-    def fit_world(self):
-        document = self.document_getter()
-        if not document:
-            return
-        width, height = map_bounds(document.objects)
-        canvas_width = max(100, self.canvas.winfo_width())
-        canvas_height = max(100, self.canvas.winfo_height())
-        self.scale = min((canvas_width - 90) / width, (canvas_height - 90) / height)
-        self.scale = max(0.006, min(3.0, self.scale))
-        self.offset_x = (canvas_width - width * self.scale) * 0.5
-        self.offset_y = (canvas_height - height * self.scale) * 0.5
-        self.draw()
-
-    def begin_placement(self, entity_type):
-        self.placement_mode = {"type": "add", "entity_type": str(entity_type)}
-        self.canvas.configure(cursor="crosshair")
-        self.on_status(f"Click the chart to place a new {entity_type.replace('_', ' ')}. Press Escape to cancel.")
-        self.draw()
-
-    def begin_reposition(self, feature):
-        if not feature or not feature.get("move") or not feature.get("position"):
-            return False
-        self.placement_mode = {"type": "move", "feature_path": feature.get("path"),
-                               "feature_kind": feature.get("kind"), "feature_id": feature.get("id")}
-        self.canvas.configure(cursor="crosshair")
-        self.on_status(f"Click the new location for {feature['label']}. Press Escape to cancel.")
-        self.draw()
-        return True
-
-    def cancel_placement(self, announce=True):
-        if self.placement_mode is None:
-            return
-        self.placement_mode = None
-        self.canvas.configure(cursor="arrow")
-        if announce:
-            self.on_status("Map placement cancelled.")
-        self.draw()
-
-    def _escape(self, _event):
-        if self.placement_mode is not None:
-            self.cancel_placement()
-            return "break"
-
-    def _motion(self, event):
-        self.pointer_screen = (event.x, event.y)
-        if self.placement_mode is not None:
-            self.draw()
-
-    def _leave(self, _event):
-        self.pointer_screen = None
-        if self.placement_mode is not None:
-            self.draw()
-
-    def world_to_screen(self, x, y):
-        return self.offset_x + float(x) * self.scale, self.offset_y + float(y) * self.scale
-
-    def screen_to_world(self, x, y):
-        return (float(x) - self.offset_x) / self.scale, (float(y) - self.offset_y) / self.scale
-
-    def _on_resize(self, _event):
-        if not self.features:
-            self.fit_world()
+        if not self.fitted and self.winfo_width() > 100:
+            self.fit()
         else:
-            self.draw()
+            self.redraw()
 
-    def _grid_step(self):
-        raw = 100.0 / max(0.0001, self.scale)
-        power = 10 ** math.floor(math.log10(max(1.0, raw)))
-        for unit in (1, 2, 5, 10):
-            step = unit * power
-            if step >= raw:
-                return step
-        return 10 * power
+    def fit(self):
+        self.look_at(0.0, 0.0, *self.chart.size)
+        self.fitted = self.winfo_width() > 100
 
-    def draw(self):
-        self.canvas.delete("all")
-        width = max(1, self.canvas.winfo_width())
-        height = max(1, self.canvas.winfo_height())
-        document = self.document_getter()
-        if not document:
-            return
-        objects = document.objects
-        sea = objects.get("WORLD_SETTINGS", {}).get("SEA_COLOUR", [49, 95, 106])
-        try:
-            sea_color = "#%02x%02x%02x" % tuple(max(0, min(255, int(channel))) for channel in sea[:3])
-        except (TypeError, ValueError):
-            sea_color = SEA
-        self.canvas.configure(background=sea_color)
-        map_width, map_height = map_bounds(objects)
-        left, top = self.world_to_screen(0, 0)
-        right, bottom = self.world_to_screen(map_width, map_height)
-        self.canvas.create_rectangle(left, top, right, bottom, outline="#d8c292", width=2)
-        self._draw_grid(width, height)
-        self.vertex_points = []
-        for feature in self.features:
-            if not self.layers.get(feature["layer"], True):
-                continue
-            self._draw_feature(feature)
-        self._draw_compass()
-        selected = next((feature for feature in self.features if feature["id"] == self.selected_id), None)
-        if selected and selected.get("geometry") is not None and selected.get("kind") not in {"shoal", "shipwreck", "region_label", "starting_position"} and selected.get("geometry"):
-            for index, point in enumerate(selected["geometry"]):
-                sx, sy = self.world_to_screen(*point)
-                radius = 5.5
-                item = self.canvas.create_oval(sx - radius, sy - radius, sx + radius, sy + radius,
-                                               fill="#f5e6be", outline="#402e20", width=1.5)
-                self.vertex_points.append((item, index, sx, sy))
-        if self.placement_mode is not None and self.pointer_screen is not None:
-            px, py = self.pointer_screen
-            self.canvas.create_oval(px - 12, py - 12, px + 12, py + 12,
-                                    outline="#f4d38c", width=2, dash=(3, 2))
-            self.canvas.create_line(px - 18, py, px + 18, py, fill="#f4d38c", width=1)
-            self.canvas.create_line(px, py - 18, px, py + 18, fill="#f4d38c", width=1)
-            wx, wy = self.screen_to_world(px, py)
-            self.canvas.create_text(px + 15, py - 15, anchor="sw", fill="#fff0cf",
-                                    text=f"{wx:.0f}, {wy:.0f}", font=("Consolas", 9, "bold"))
+    def look_at(self, left, top, right, bottom, margin=0.04):
+        width, height = max(50, self.winfo_width()), max(50, self.winfo_height())
+        self.scale = max(FURTHEST, min(NEAREST, min(width / max(1.0, right - left), height / max(1.0, bottom - top)) * (1.0 - margin)))
+        self.left = (left + right) / 2 - width / 2 / self.scale
+        self.top = (top + bottom) / 2 - height / 2 / self.scale
+        self.redraw()
 
-    def _draw_grid(self, width, height):
-        step = self._grid_step()
-        x0, y0 = self.screen_to_world(0, 0)
-        x1, y1 = self.screen_to_world(width, height)
-        start_x = math.floor(max(0, x0) / step) * step
-        start_y = math.floor(max(0, y0) / step) * step
-        color = "#ffffff"
-        for x in range(int(start_x), int(min(x1, 100000)) + 1, int(step)):
-            sx, _ = self.world_to_screen(x, 0)
-            self.canvas.create_line(sx, 0, sx, height, fill=color, stipple="gray25", width=1)
-        for y in range(int(start_y), int(min(y1, 100000)) + 1, int(step)):
-            _, sy = self.world_to_screen(0, y)
-            self.canvas.create_line(0, sy, width, sy, fill=color, stipple="gray25", width=1)
-
-    def _draw_feature(self, feature):
-        kind = feature["kind"]
-        geometry = feature.get("geometry")
-        position = feature.get("position")
-        selected = feature["id"] == self.selected_id
-        color = self._tk_color(feature.get("color"))
-        if geometry:
-            points = [self.world_to_screen(x, y) for x, y in geometry]
-            flattened = [coordinate for point in points for coordinate in point]
-            if kind in {"shoal"}:
-                fill = "#c3b17e" if not selected else "#e1c68b"
-                outline = "#e7d4a0" if selected else "#b6a27b"
-                self.canvas.create_polygon(*flattened, fill=fill, outline=outline,
-                                           stipple="gray50", width=2 if selected else 1,
-                                           tags=(feature["id"],))
-                self.canvas.create_text(*self.world_to_screen(*position), text="≈",
-                                        fill="#5a513f", font=("Georgia", max(10, int(16 * self.scale))))
-            elif kind in {"treasure_site"}:
-                self.canvas.create_polygon(*flattened, fill="#bdad7d", outline="#695339",
-                                           width=2 if selected else 1.2, stipple="gray25",
-                                           tags=(feature["id"],))
-            else:
-                if kind == "land_polygon":
-                    fill = "#c4b184" if not selected else "#e1cc9b"
-                else:
-                    fill = "#c8b78f" if not selected else "#e2d0a4"
-                outline = GOLD if selected else LAND_EDGE
-                self.canvas.create_polygon(*flattened, fill=fill, outline=outline,
-                                           width=3 if selected else 1.5, smooth=True,
-                                           tags=(feature["id"],))
-            if kind == "scattered_cay" and self.scale > 0.025:
-                center = position or self._geometry_center(geometry)
-                sx, sy = self.world_to_screen(*center)
-                label = feature["label"]
-                self.canvas.create_text(sx, sy, text=label, fill="#5f4b32",
-                                        font=("Georgia", max(7, min(13, int(10 * self.scale + 6)))),
-                                        tags=(feature["id"],))
-        if position:
-            sx, sy = self.world_to_screen(*position)
-            if kind in {"region_label"}:
-                self.canvas.create_text(sx, sy, text=feature["label"].upper(), fill="#f2dfb2",
-                                         font=("Georgia", max(9, min(17, int(11 + self.scale * 5))), "bold"),
-                                         tags=(feature["id"],))
-                return
-            if kind in {"land_polygon", "island_group", "regional_island", "scattered_cay", "treasure_site", "shoal"}:
-                return
-            if kind == "starting_position":
-                self._draw_anchor(sx, sy, "✦", "#f8dfa1", selected, feature["id"])
-                if self.scale > 0.06 or selected:
-                    self.canvas.create_text(sx + 9, sy - 11, text="START", fill="#f8dfa1", anchor="w",
-                                            font=("Georgia", 8, "bold"))
-                return
-            if kind == "shipwreck":
-                self._draw_anchor(sx, sy, "×", "#e8d5c1", selected, feature["id"])
-            elif kind in {"faction_port", "starting_port"}:
-                self._draw_diamond(sx, sy, color or "#e7c48a", selected, feature["id"])
-            else:
-                self._draw_anchor(sx, sy, "●", color or "#e7c48a", selected, feature["id"])
-            if self.scale > 0.015:
-                self.canvas.create_text(sx + 8, sy - 10, text=feature["label"], fill="#f4e7c8",
-                                        anchor="w", font=("Georgia", max(8, min(13, int(8 + self.scale * 5)))),
-                                        tags=(feature["id"],))
-
-    @staticmethod
-    def _tk_color(value):
-        if isinstance(value, (list, tuple)) and len(value) >= 3:
-            try:
-                return "#%02x%02x%02x" % tuple(max(0, min(255, int(channel))) for channel in value[:3])
-            except (TypeError, ValueError):
-                return None
-        return value
-
-    def _draw_anchor(self, x, y, symbol, color, selected, tag):
-        radius = 7 if selected else 4.5
-        self.canvas.create_oval(x - radius - 2, y - radius - 2, x + radius + 2, y + radius + 2,
-                                fill="#e8d7ad" if selected else "#3c3228", outline=GOLD if selected else "#ead7a9",
-                                width=1, tags=(tag,))
-        self.canvas.create_text(x, y - 0.5, text=symbol, fill=color,
-                                font=("Georgia", max(9, int(11 + self.scale * 3)), "bold"), tags=(tag,))
-
-    def _draw_diamond(self, x, y, color, selected, tag):
-        radius = 8 if selected else 5.5
-        self.canvas.create_polygon(x, y - radius, x + radius, y, x, y + radius, x - radius, y,
-                                   fill=color, outline="#fff0ce" if selected else "#3f3427",
-                                   width=2 if selected else 1, tags=(tag,))
-
-    def _draw_compass(self):
-        x, y = self.canvas.winfo_width() - 48, 54
-        self.canvas.create_oval(x - 27, y - 27, x + 27, y + 27, outline="#ebd9ae", width=1)
-        self.canvas.create_line(x, y + 16, x, y - 15, fill="#ebd9ae", width=2, arrow=tk.LAST)
-        self.canvas.create_text(x, y - 35, text="N", fill="#f2e4c6", font=("Georgia", 11, "bold"))
-
-    @staticmethod
-    def _geometry_center(points):
-        return (sum(point[0] for point in points) / len(points),
-                sum(point[1] for point in points) / len(points))
-
-    def _hit_test(self, sx, sy):
-        active = [feature for feature in self.features if self.layers.get(feature["layer"], True)]
-        markers = [feature for feature in active if feature.get("position") and feature["kind"] not in {
-            "land_polygon", "island_group", "regional_island", "scattered_cay", "treasure_site", "shoal", "region_label"
-        }]
-        priority = {"regional_port": 0, "group_port": 0, "faction_port": 0, "starting_port": 0,
-                    "shipwreck": 1, "starting_position": 2}
-        markers.sort(key=lambda feature: priority.get(feature["kind"], 1))
-        for feature in markers:
-            px, py = self.world_to_screen(*feature["position"])
-            if math.hypot(px - sx, py - sy) <= 18:
-                return feature, None
-        labels = [feature for feature in active if feature["kind"] == "region_label" and feature.get("position")]
-        for feature in reversed(labels):
-            px, py = self.world_to_screen(*feature["position"])
-            if math.hypot(px - sx, py - sy) <= 45:
-                return feature, None
-        for feature in reversed(active):
-            geometry = feature.get("geometry")
-            if not geometry:
-                continue
-            if self._point_in_polygon((sx, sy), [self.world_to_screen(*point) for point in geometry]):
-                if feature.get("geometry") and feature["kind"] not in {"shipwreck", "region_label", "starting_position"}:
-                    nearest = None
-                    nearest_distance = 1e9
-                    for index, point in enumerate(geometry):
-                        px, py = self.world_to_screen(*point)
-                        distance = math.hypot(px - sx, py - sy)
-                        if distance < nearest_distance:
-                            nearest_distance = distance
-                            nearest = index
-                    if nearest_distance <= 11:
-                        return feature, {"vertex_index": nearest}
-                return feature, None
-        return None, None
-
-    @staticmethod
-    def _point_in_polygon(point, polygon):
-        x, y = point
-        inside = False
-        if len(polygon) < 3:
-            return False
-        previous = polygon[-1]
-        for current in polygon:
-            x1, y1 = previous
-            x2, y2 = current
-            if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / ((y2 - y1) or 1e-12) + x1:
-                inside = not inside
-            previous = current
-        return inside
-
-    def _left_down(self, event):
-        self.canvas.focus_set()
-        if self._space_down:
-            self.drag_mode = "pan"
-            self.last_screen = (event.x, event.y)
-            return
-        if self.placement_mode is not None:
-            mode = self.placement_mode
-            position = self.screen_to_world(event.x, event.y)
-            self.placement_mode = None
-            self.canvas.configure(cursor="arrow")
-            if mode["type"] == "add":
-                self.on_place(mode["entity_type"], position)
-            elif mode["type"] == "move":
-                if mode.get("feature_path") is not None:
-                    feature = next((item for item in self.features
-                                    if item.get("path") == mode.get("feature_path")
-                                    and item.get("kind") == mode.get("feature_kind")), None)
-                else:
-                    feature = next((item for item in self.features
-                                    if item.get("id") == mode.get("feature_id")), None)
-                if feature is not None:
-                    self.on_move(feature, position)
-            self.draw()
-            return "break"
-        vertex = self._hit_vertex(event.x, event.y)
-        if vertex:
-            feature, vertex_index = vertex
-            self.selected_vertex_index = vertex_index
-            self.last_click_world = self.screen_to_world(event.x, event.y)
-            self.select_feature(feature)
-            self.drag_feature = feature
-            self.drag_target = {"vertex_index": vertex_index}
-            self.last_screen = (event.x, event.y)
-            self.drag_mode = "move"
-            self.document_getter().begin_transaction()
-            return
-        feature, target = self._hit_test(event.x, event.y)
-        self.last_click_world = self.screen_to_world(event.x, event.y)
-        self.selected_vertex_index = None
-        if feature:
-            self.select_feature(feature)
-            if feature.get("move"):
-                self.drag_feature = feature
-                self.drag_target = target
-                self.last_screen = (event.x, event.y)
-                self.drag_mode = "move"
-                self.document_getter().begin_transaction()
+    def centre_on(self, place, closer=True):
+        left, top, right, bottom = outlines.bounds(place.outline) if place.outline else (place.x - 700, place.y - 700, place.x + 700, place.y + 700)
+        if closer:
+            self.look_at(left, top, right, bottom, margin=0.45)
         else:
-            self.select_feature(None)
+            self.left, self.top = place.x - self.winfo_width() / 2 / self.scale, place.y - self.winfo_height() / 2 / self.scale
+            self.redraw()
 
-    def _hit_vertex(self, x, y):
-        for _item, index, px, py in reversed(self.vertex_points):
-            if math.hypot(px - x, py - y) <= 9:
-                feature = next((item for item in self.features if item["id"] == self.selected_id), None)
-                if feature:
-                    return feature, index
+    def can_see(self, place):
+        px, py = self.to_screen(place.x, place.y)
+        return 30 < px < self.winfo_width() - 30 and 30 < py < self.winfo_height() - 30
+
+    def zoom(self, factor, px=None, py=None):
+        px, py = self.winfo_width() / 2 if px is None else px, self.winfo_height() / 2 if py is None else py
+        x, y = self.to_chart(px, py)
+        self.scale = max(FURTHEST, min(NEAREST, self.scale * factor))
+        self.left, self.top = x - px / self.scale, y - py / self.scale
+        self.redraw()
+
+    def wheel(self, event):
+        self.zoom(1.18 ** theme.wheel_steps(event), event.x, event.y)
+        return "break"
+
+    def place_at(self, px, py):
+        """What the mouse is on. Small things come before the land that they stand on."""
+        x, y = self.to_chart(px, py)
+        small = [place for place in self.chart.of_kind("harbour", "wreck") if self.is_shown(place)]
+        near = min(small, key=lambda place: math.dist(self.to_screen(place.x, place.y), (px, py)), default=None)
+        if near is not None and math.dist(self.to_screen(near.x, near.y), (px, py)) <= GRAB + 2:
+            return near
+        shapes = [place for place in self.chart.places if place.outline and self.is_shown(place) and point_in_polygon((x, y), place.outline)]
+        if shapes:
+            return min(shapes, key=lambda place: outlines.area(place.outline))
+        for place in self.chart.of_kind("region") if self.shown["region"].get() else ():
+            box = self.bbox(f"region{place.key[0]}")
+            if box and box[0] <= px <= box[2] and box[1] <= py <= box[3]:
+                return place
         return None
 
-    def _left_drag(self, event):
-        if not self.last_screen:
-            return
-        if self.drag_mode == "pan":
-            dx = event.x - self.last_screen[0]
-            dy = event.y - self.last_screen[1]
-            self.offset_x += dx
-            self.offset_y += dy
-            self.last_screen = (event.x, event.y)
-            self.draw()
-            return
-        if self.drag_mode != "move" or not self.drag_feature:
-            return
-        old_world = self.screen_to_world(*self.last_screen)
-        new_world = self.screen_to_world(event.x, event.y)
-        dx, dy = new_world[0] - old_world[0], new_world[1] - old_world[1]
-        move_feature(self.document_getter().objects, self.drag_feature, dx, dy, {
-            **(self.drag_target or {}), "target_position": new_world
-        })
-        self.last_screen = (event.x, event.y)
-        self.features = build_features(self.document_getter().objects)
-        replacement = next((item for item in self.features
-                            if item.get("path") == self.drag_feature.get("path") and item["kind"] == self.drag_feature["kind"]), None)
-        if replacement:
-            self.drag_feature = replacement
-            self.selected_id = replacement["id"]
-        self.draw()
+    def is_shown(self, place):
+        return place.kind not in self.shown or self.shown[place.kind].get()
 
-    def _left_up(self, _event):
-        if self.drag_mode == "move" and self.document_getter():
-            shift_x, shift_y, _ = ensure_map_bounds(self.document_getter().objects)
-            if shift_x or shift_y:
-                self.offset_x -= shift_x * self.scale
-                self.offset_y -= shift_y * self.scale
-                self.features = build_features(self.document_getter().objects)
-                self.drag_feature = next((item for item in self.features
-                                          if item.get("path") == self.drag_feature.get("path")
-                                          and item.get("kind") == self.drag_feature.get("kind")), self.drag_feature)
-                self.selected_id = self.drag_feature.get("id")
-            changed = self.document_getter().end_transaction()
-            if changed:
-                self.draw()
-                self.on_status("Position updated. World boundaries expand automatically when needed.")
-                self.on_select(self.drag_feature)
-                self.on_change()
-        self.drag_feature = None
-        self.drag_target = None
-        self.last_screen = None
-        self.drag_mode = None
+    # The mouse.
 
-    def _pan_down(self, event):
-        self.last_screen = (event.x, event.y)
-        self.drag_mode = "pan"
+    def press(self, event):
+        self.focus_set()
+        self.desk.finish_editing()
+        if not self.tool.press(event):
+            self.start_panning(event)
 
-    def _pan_drag(self, event):
-        self._left_drag(event)
-
-    def _pan_up(self, _event):
-        self.last_screen = None
-        self.drag_mode = None
-
-    def _wheel(self, event):
-        factor = 1.15 if event.delta > 0 else 1 / 1.15
-        self._zoom_at(event.x, event.y, factor)
-
-    def _zoom_at(self, x, y, factor):
-        before = self.screen_to_world(x, y)
-        self.scale = max(0.012, min(5.0, self.scale * factor))
-        after = self.world_to_screen(*before)
-        self.offset_x += x - after[0]
-        self.offset_y += y - after[1]
-        self.draw()
-
-    def _right_click(self, event):
-        if self.placement_mode is not None:
-            self.cancel_placement()
-            return
-        feature, target = self._hit_test(event.x, event.y)
-        self.last_click_world = self.screen_to_world(event.x, event.y)
-        self.selected_vertex_index = None
-        menu = tk.Menu(self, tearoff=False, background=PARCHMENT_LIGHT, foreground=INK,
-                       activebackground="#d8bd86", activeforeground=INK)
-        if feature:
-            self.select_feature(feature)
-            if feature.get("move") and feature.get("position"):
-                menu.add_command(label="Move this feature here", command=lambda item=feature, pos=self.last_click_world: self.on_move(item, pos))
-            menu.add_command(label="Duplicate selected", command=lambda: self.event_generate("<<DuplicateMapEntity>>"))
-            menu.add_command(label="Delete selected", command=lambda: self.event_generate("<<DeleteMapEntity>>"))
+    def drag(self, event):
+        if self.panning:
+            self.pan(event)
         else:
-            position = self.last_click_world
-            menu.add_command(label="Select an island before adding a port", state="disabled")
-            menu.add_separator()
-            for entity_type, label in (("regional_port", "Port"), ("land_polygon", "Island"),
-                                       ("shoal", "Reef / shoal"), ("shipwreck", "Shipwreck"),
-                                       ("region_label", "Region label")):
-                menu.add_command(label=f"Place {label.lower()} here", command=lambda kind=entity_type, pos=position: self.on_place(kind, pos))
-        menu.tk_popup(event.x_root, event.y_root)
+            self.tool.drag(event)
+        self.desk.show_position(self.to_chart(event.x, event.y))
 
-    def _space_press(self, _event):
-        self._space_down = True
+    def release(self, event):
+        if self.panning:
+            moved, self.panning = self.panning[2], None
+            if not moved:
+                self.tool.click_on_nothing(event)
+            return
+        self.tool.release(event)
 
-    def _space_release(self, _event):
-        self._space_down = False
+    def motion(self, event):
+        self.desk.show_position(self.to_chart(event.x, event.y))
+        self.tool.motion(event)
 
-    def select_feature(self, feature):
-        self.selected_id = feature["id"] if feature else None
-        self.draw()
-        self.on_select(feature)
+    def double_click(self, event):
+        place = self.place_at(event.x, event.y)
+        if place is not None and self.tool.name == "select":
+            self.desk.select(place.id)
+            self.desk.rename_on_the_chart(place, event.x, event.y)
 
-    def selected_feature(self):
-        return next((feature for feature in self.features if feature["id"] == self.selected_id), None)
+    def context_menu(self, event):
+        self.desk.finish_editing()
+        if not self.tool.right_click(event):
+            self.desk.show_menu_for(self.place_at(event.x, event.y), event, self.to_chart(event.x, event.y))
 
-    def set_layer(self, layer, visible):
-        self.layers[layer] = bool(visible)
-        self.draw()
+    def start_panning(self, event):
+        self.panning = [(event.x, event.y), (self.left, self.top), False]
 
-    def rebuild_after_edit(self, fit=False):
-        selected = self.selected_feature()
-        selected_path = selected.get("path") if selected else None
-        selected_kind = selected.get("kind") if selected else None
-        self.features = build_features(self.document_getter().objects)
-        replacement = next((feature for feature in self.features
-                            if feature.get("path") == selected_path and feature["kind"] == selected_kind), None)
-        self.selected_id = replacement["id"] if replacement else None
-        if fit:
-            self.fit_world()
-        else:
-            self.draw()
-        self.on_select(replacement)
+    def pan(self, event):
+        (px, py), (left, top), _ = self.panning
+        if math.dist((px, py), (event.x, event.y)) < 3 and not self.panning[2]:
+            return
+        self.panning[2] = True
+        self.left, self.top = left - (event.x - px) / self.scale, top - (event.y - py) / self.scale
+        self.redraw()
+
+    # Drawing.
+
+    def redraw(self):
+        self.delete("all")
+        self.taken = []
+        self.draw_sea()
+        places = [place for place in self.chart.places if self.is_shown(place)]
+        for kind in ("reef", "island", "treasure"):
+            for place in places:
+                if place.kind == kind:
+                    self.draw_shape(place)
+        self.draw_regions()
+        for place in places:
+            if place.kind in {"harbour", "wreck"}:
+                self.draw_mark(place)
+        if self.selected is not None:
+            self.draw_selection(self.selected)
+        if self.shown["names"].get():
+            self.draw_names(places)
+        self.draw_scale()
+        self.tool.draw()
+
+    def draw_sea(self):
+        width, height = self.chart.size
+        left, top = self.to_screen(0, 0)
+        right, bottom = self.to_screen(width, height)
+        if self.shown["grid"].get():
+            step = next((step for step in GRID_STEPS if step * self.scale >= 70), GRID_STEPS[-1])
+            for column in range(0, int(width) + 1, step):
+                px = self.to_screen(column, 0)[0]
+                self.create_line(px, max(0, top), px, min(self.winfo_height(), bottom), fill="#c3d8e2")
+            for row in range(0, int(height) + 1, step):
+                py = self.to_screen(0, row)[1]
+                self.create_line(max(0, left), py, min(self.winfo_width(), right), py, fill="#c3d8e2")
+        for box in ((-10, -10, self.winfo_width() + 10, top), (-10, bottom, self.winfo_width() + 10, self.winfo_height() + 10), (-10, top, left, bottom), (right, top, self.winfo_width() + 10, bottom)):
+            if box[2] > box[0] and box[3] > box[1]:
+                self.create_rectangle(*box, fill=theme.RULE, outline="")
+        self.create_rectangle(left, top, right, bottom, outline=theme.INK)
+
+    def draw_shape(self, place):
+        points = self.on_screen(place.outline)
+        xs, ys = points[::2], points[1::2]
+        if max(xs) < 0 or min(xs) > self.winfo_width() or max(ys) < 0 or min(ys) > self.winfo_height():
+            return
+        if place.kind == "reef":
+            self.create_polygon(points, fill=theme.SHALLOW, outline="#5f93ab", dash=(2, 3))
+            return
+        hidden = self.desk.look(("ISLAND_PROPERTIES", place.name, "hidden"), place.kind == "treasure")
+        if self.scale > 0.03:
+            self.create_polygon(points, fill="", outline=theme.SHALLOW, width=max(3, 46 * self.scale), joinstyle="round")
+        self.create_polygon(points, fill=theme.ISLE if place.kind == "treasure" else theme.LAND, outline=theme.LAND_EDGE, **({"dash": (4, 3)} if hidden else {}))
+        if place.kind == "treasure":
+            px, py = self.to_screen(*self.chart.objects["STARTING_TREASURE_DATA"][place.key[0]][3:5])
+            for dx in (-4, 4):
+                self.create_line(px - dx, py - 4, px + dx, py + 4, fill=theme.MAGENTA, width=2)
+
+    def draw_mark(self, place):
+        px, py = self.to_screen(place.x, place.y)
+        if not (-20 < px < self.winfo_width() + 20 and -20 < py < self.winfo_height() + 20):
+            return
+        if place.kind == "wreck":
+            self.create_line(px - 6, py, px + 6, py, fill=theme.INK, width=2)
+            for dx in (-3, 0, 3):
+                self.create_line(px + dx, py - 4, px + dx, py + 4, fill=theme.INK)
+            return
+        colour = hex_colour(self.chart.objects["FACTION_COLOURS"].get(place.record.faction, [120, 120, 120]))
+        self.create_line(*self.to_screen(*place.record.shore), px, py, fill=theme.INK, width=max(1, 16 * self.scale))
+        self.create_oval(px - 5, py - 5, px + 5, py + 5, fill=colour, outline=theme.SHEET, width=1.5)
+        if place.name == self.chart.objects["STARTING_PORT_NAME"]:
+            self.create_oval(px - 9, py - 9, px + 9, py + 9, outline=theme.MAGENTA, width=2)
+
+    def draw_selection(self, place):
+        if place.outline:
+            self.create_polygon(self.on_screen(place.outline), fill="", outline=theme.MAGENTA, width=2)
+        elif place.kind in {"harbour", "wreck"}:
+            px, py = self.to_screen(place.x, place.y)
+            self.create_oval(px - 12, py - 12, px + 12, py + 12, outline=theme.MAGENTA, width=2)
+
+    def width_of(self, text, style):
+        if (text, style) not in self.widths:
+            self.widths[text, style] = theme.FONTS[style].measure(text)
+        return self.widths[text, style]
+
+    def draw_names(self, places):
+        """Names go where there is room for them. The one that is selected comes first, and then the harbours."""
+        names = []
+        for place in places:
+            px, py = self.to_screen(place.x, place.y)
+            if place.kind == "region" or not (-100 < px < self.winfo_width() + 100 and -50 < py < self.winfo_height() + 50):
+                continue
+            size = (outlines.bounds(place.outline)[2] - outlines.bounds(place.outline)[0]) * self.scale if place.outline else 0
+            chosen = self.selected is not None and place.id == self.selected.id
+            if place.kind == "harbour":
+                names.append((0 if chosen else 2, place, px + 11, py, "w"))
+            elif place.kind == "wreck" and (self.scale > 0.05 or chosen):
+                names.append((0 if chosen else 4, place, px + 11, py, "w"))
+            elif place.outline and (size > 26 or chosen) and not (place.kind == "island" and place.name in {harbour.name for harbour in self.chart.harbours_on(place)}):
+                names.append((0 if chosen else 3, place, px, py, "center"))
+        for rank, place, px, py, anchor in sorted(names, key=lambda entry: entry[0]):
+            style = "ChartBold" if place.kind == "harbour" else "Chart"
+            width = self.width_of(place.name, style)
+            if anchor == "w" and px + width > self.winfo_width() > px:
+                px, anchor = px - 22, "e"
+            left = px - {"w": 0.0, "center": 0.5, "e": 1.0}[anchor] * width
+            box = left, py - 7, left + width, py + 7
+            if rank and any(box[0] < other[2] and box[2] > other[0] and box[1] < other[3] and box[3] > other[1] for other in self.taken):
+                continue
+            self.taken.append(box)
+            colour = theme.MAGENTA if rank == 0 else "#3d6f87" if place.kind == "reef" else theme.INK
+            self.create_text(px, py, text=place.name, anchor=anchor, font=style, fill=colour)
+
+    def draw_regions(self):
+        if not self.shown["region"].get():
+            return
+        for place in self.chart.of_kind("region"):
+            chosen = self.selected is not None and place.id == self.selected.id
+            self.create_text(*self.to_screen(place.x, place.y), text=" ".join(str(place.record.get("label", place.name))), font="Sea", fill=theme.MAGENTA if chosen else "#8db3c6",
+                             tags=f"region{place.key[0]}")
+
+    def draw_scale(self):
+        leagues = next((number for number in (1, 2, 5, 10, 20, 50, 100) if number * UNITS_PER_LEAGUE * self.scale >= 60), 100)
+        length, x, y = leagues * UNITS_PER_LEAGUE * self.scale, 16, self.winfo_height() - 16
+        self.create_line(x, y - 5, x, y, x + length, y, x + length, y - 5, fill=theme.INK)
+        self.create_text(x + length / 2, y - 9, text=f"{leagues} league{'s' if leagues > 1 else ''}", font="Small", fill=theme.INK)

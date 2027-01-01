@@ -68,10 +68,9 @@ def normalise_services(value):
         source = {name: True for name in value}
     else:
         source = {}
-    aliases = {"special_missions": "special_jobs", "commissions": "special_jobs", "jobs": "job_board"}
     result = {service: False for service in PORT_SERVICE_KEYS}
     for raw_name, enabled in source.items():
-        name = aliases.get(str(raw_name).strip().lower(), str(raw_name).strip().lower())
+        name = str(raw_name).strip().lower()
         if name in result:
             result[name] = bool(enabled)
     return result

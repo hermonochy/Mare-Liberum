@@ -99,7 +99,7 @@ class ControlsMixin:
 
     def page_is_open(self):
         """Whether a full-screen page such as the logbook covers the sea."""
-        return self.journal_open or self.treasure_chart_open or self.world_map_open or self.commander_ledger_open or self.diplomacy_open
+        return self.journal_open or self.treasure_chart_open or self.world_map_open or self.commander_ledger_open or self.diplomacy_open or self.keys_page_open
 
     def on_deck(self):
         """Whether clicks and keys should reach the ship rather than a menu, page or conversation."""
@@ -154,7 +154,9 @@ class ControlsMixin:
 
     def handle_page_key(self, key):
         step = (key in (pygame.K_DOWN, pygame.K_s)) - (key in (pygame.K_UP, pygame.K_w))
-        if self.diplomacy_open:
+        if self.keys_page_open:
+            self.keys_page_open = key not in (pygame.K_F1, *CONFIRM_KEYS, pygame.K_ESCAPE)
+        elif self.diplomacy_open:
             self.handle_diplomacy_key(key)
         elif self.commander_ledger_open:
             if key in (pygame.K_n, pygame.K_ESCAPE):
@@ -205,7 +207,7 @@ class ControlsMixin:
         else:
             commands = {
                 pygame.K_F5: lambda: self.begin_save_dialog(return_to_pause=False),
-                pygame.K_F1: self.toggle_help,
+                pygame.K_F1: self.toggle_keys_page,
                 pygame.K_m: lambda: setattr(self, "world_map_open", True),
                 pygame.K_j: lambda: setattr(self, "journal_open", True),
                 pygame.K_t: lambda: setattr(self, "treasure_chart_open", True),
@@ -214,7 +216,6 @@ class ControlsMixin:
                 pygame.K_y: self.open_trade_market,
                 pygame.K_b: self.use_boat,
                 pygame.K_e: self.open_harbour_services,
-                pygame.K_q: self.ask_at_harbour_office,
                 pygame.K_r: self.hail_or_look_about,
                 pygame.K_x: lambda: self.signal_escorts("scatter"),
                 pygame.K_z: lambda: self.signal_escorts("flee"),
@@ -235,10 +236,6 @@ class ControlsMixin:
         elif lesson.title == "A Gunner's Lesson" and key in GUN_KEYS:
             self.set_world_flag("tutorial_combat_practised", True)
 
-    def toggle_help(self):
-        self.show_help = not self.show_help
-        self.save_user_settings()
-
     def open_commander_ledger(self):
         self.commander_ledger_open = True
         self.commander_ledger_scroll = 0
@@ -246,14 +243,6 @@ class ControlsMixin:
     def open_harbour_services(self):
         if self.docked_port:
             self.open_port_menu("overview")
-
-    def ask_at_harbour_office(self):
-        if not self.docked_port:
-            return
-        if self.special_jobs_here():
-            self.open_port_menu("harbourmaster")
-        else:
-            self.open_port_talk()
 
     def hail_or_look_about(self):
         if not self.hail_selected_ship():
@@ -380,6 +369,8 @@ class ControlsMixin:
         clicked = event.type == pygame.MOUSEBUTTONDOWN and event.button == 1
         if event.type == pygame.KEYDOWN:
             self.handle_keydown(event)
+        elif self.keys_page_open:
+            self.keys_page_open = not clicked
         elif self.world_map_open:
             self.handle_world_map_event(event)
         elif event.type == pygame.MOUSEWHEEL:
@@ -439,6 +430,9 @@ class ControlsMixin:
 
     def handle_deck_click(self, position):
         """Act on a click at sea. False if it should start dragging the view instead."""
+        if self.keys_button_rect().collidepoint(position):
+            self.toggle_keys_page()
+            return True
         if self.handle_simulation_speed_click(position) or self.handle_selected_ship_panel_click(position) or self.handle_notice_click(position):
             return True
         vessel = self.selectable_vessel_at_screen(position)

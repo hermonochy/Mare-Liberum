@@ -6,8 +6,8 @@
     "REGIONAL_PORT_DATA": [
       [
         "Isla Verde",
-        612.460170557725,
-        6726.624847802972,
+        609.8,
+        6725.6,
         "Windward Reach",
         "A green volcanic island whose sheltered harbour trades in fruit, rope, and quiet gossip."
       ],
@@ -20,8 +20,8 @@
       ],
       [
         "Lantern Bay",
-        1556.8803287796386,
-        11407.8943046719,
+        1560.0,
+        11405.4,
         "Windward Reach",
         "A lantern tower watches a busy anchorage used by pilots, smugglers, and coastal traders."
       ],
@@ -146,8 +146,8 @@
       ],
       [
         "Wreckers' Moon",
-        6020.847652640852,
-        3905.0,
+        6027.3,
+        3912.5,
         "The Far Shoals",
         "A crescent island of wreckers, salvagers, and pilots who can read a reef by the colour of its foam."
       ],
@@ -181,141 +181,141 @@
       ],
       [
         "Port Folly",
-        21281.91134557064,
-        13867.82031002281,
+        21285.0,
+        13865.2,
         "Outer Antilles",
         "Founded by a very rich man on an island with no water, no soil, and a harbour you can wade across. It lasted for less than three years. The governor's residence has forty rooms, and lizards."
       ],
       [
         "Blackwater Haven",
-        21277.633501103133,
-        21837.834267969203,
+        21281.2,
+        21841.7,
         "Leeward Expanse",
         "A free port, or a nest of pirates, depending on who is telling you. The Company bombarded it in 1705 and killed the notorious Captain Vane. There are rusted guns in the grass, and a dangerous bar with no marks on it."
       ],
       [
         "Mercy's End",
-        14535.847652640852,
-        4100.0,
+        14537.1,
+        4096.3,
         "The Far Shoals",
         "Settlers fleeing persecution founded Mercy's End, and took in anyone who asked. In 1706 they nursed a fleet that was sick with fever, and when it was well it robbed them and burned the town. A broken stone still says: “Let no stranger depart unloved.”"
       ],
       [
         "Hollow Harbour",
-        15965.847652640852,
-        8520.0,
+        15961.0,
+        8521.1,
         "Leeward Expanse",
         "One evening in 1708 two hundred people sat down to supper here, and by the morning they were gone. There was food on the plates and the boats were at their moorings. No one has ever explained it. Sailors touch wood when they pass."
       ],
       [
         "Fort Resolute",
-        26235.847652640852,
-        5790.0,
+        26217.4,
+        5784.9,
         "Outer Antilles",
         "An enormous fortress guarding a strait that nobody uses. The old Crown withdrew the garrison in 1703. The guns appear to have been greased."
       ],
       [
         "Widow's Harbour",
-        4265.847652640852,
-        12810.0,
+        4266.9,
+        12812.1,
         "The Far Shoals",
         "In one night in 1699 a hurricane took every boat in Widow's Harbour. Twenty-three small stones stand along the beach, facing the sea."
       ],
       [
         "Golden Promise",
-        26755.847652640852,
-        2410.0,
+        26757.9,
+        2409.7,
         "Spanish Main",
         "A boom town without a boom. Prospectors built seven taverns and an opera house on the strength of a gold mine, and then in 1711 somebody looked in the mine. There is a smell of fresh bread, which is odd."
       ],
       [
         "Ashen Bay",
-        25845.847652640852,
-        13980.0,
+        25839.9,
+        13982.5,
         "Outer Antilles",
         "It changed hands five times in the last war, and in October 1707 it burned to the ground. One wall is left. There is a memorial on each side of it."
       ],
       [
         "Last Lantern",
-        27145.847652640852,
-        8130.0,
+        27144.4,
+        8128.2,
         "Outer Antilles",
         "A lighthouse on the edge of everything. When the trade moved the oil stopped coming, and in 1709 the keeper died and the light went out. Sailors who have been caught out here in a storm will tell you otherwise."
       ],
       [
         "Forgotten Grace",
-        2886.199807903552,
-        18706.509807130522,
+        2893.0,
+        18711.0,
         "The Far Shoals",
         "A white hospital on a hill, where a religious community nursed anyone who washed up. In 1712 ships came to carry them to safety from a fleet that never arrived. They were not seen again. Over the door it says: “The worth of a soul is not measured in gold.”"
       ],
       [
         "Gannet's Reach",
-        30860.95009578557,
-        3407.1215001532173,
+        30870.4,
+        3403.0,
         "Outer Antilles",
         "A remote fishing settlement beyond the established trade lanes, known for its hardy pilots and sheltered northern cove."
       ],
       [
         "Crownward Cay",
-        4785.847652640852,
-        16400.0,
+        4780.4,
+        16401.1,
         "Outer Antilles",
         "A former British colonial outpost now administered by the Meridian Company, guarding the southern approaches with a modest fort and harbour watch."
       ],
       [
         "Belle Rive",
-        9685.847652640852,
-        2000.0,
+        9700.8,
+        1989.1,
         "Outer Antilles",
         "A French-speaking island settlement of sugar growers, chandlers and independent coastal traders."
       ],
       [
         "San Gabriel del Este",
-        31193.7275961437,
-        6207.87994350285,
+        31179.7,
+        6191.1,
         "Spanish Main",
         "A Spanish-founded colonial port now administered by the Meridian Company, established to protect shipping beyond the old silver road."
       ],
       [
         "Freehaven",
-        23185.847652640852,
-        17000.0,
+        23179.3,
+        16995.8,
         "The Far Shoals",
         "A scatter of clean houses and gardens a long way from anywhere, settled seven years ago by quiet people who are vague about where they came from. The school has an astonishingly ugly bell."
       ],
       [
         "Rookery Cove",
-        32042.114493421752,
-        10101.557524314734,
+        31053.2,
+        9534.3,
         "Outer Antilles",
         "A pirate anchorage hidden behind broken reefs, where stolen cargo is exchanged for repairs and silence."
       ],
       [
         "Red Knife Anchorage",
-        31985.847652640852,
-        16000.0,
+        31983.5,
+        15990.7,
         "Outer Antilles",
         "A rough corsair port whose captains prey on isolated shipping and compete fiercely for the best harbour berths."
       ],
       [
         "The Broken Mast",
-        14241.789055139958,
-        19870.734512762137,
+        14240.7,
+        19883.5,
         "The Far Shoals",
         "A pirate settlement built from salvaged hulls and wreck timber, beyond the reach of routine patrols."
       ],
       [
         "Black Gull Haven",
-        28779.017275168786,
-        19060.124793056002,
+        28683.9,
+        19013.0,
         "The Far Shoals",
         "A discreet pirate haven on a remote island, used by crews who avoid the larger and more notorious anchorages."
       ],
       [
         "Northwatch",
-        13185.847652640852,
-        1400.0,
+        13185.6,
+        1399.9,
         "Windward Reach",
         "A Meridian Company watch settlement at the northern passage, where a compact signal station extends the Company patrol's coverage."
       ]
@@ -371,8 +371,8 @@
       {
         "name": "The Windward Grand Isle",
         "center": [
-          11285.847652640852,
-          5660.0
+          11265.0,
+          5668.1
         ],
         "radius": [
           1200,
@@ -399,13 +399,135 @@
             "Saint Edmund's Rest",
             125
           ]
+        ],
+        "outline": [
+          [
+            12123.9,
+            5612.5
+          ],
+          [
+            12299.8,
+            5780.4
+          ],
+          [
+            12570.3,
+            6051.9
+          ],
+          [
+            12370.3,
+            6227.1
+          ],
+          [
+            12212.2,
+            6408.3
+          ],
+          [
+            12021.3,
+            6572.4
+          ],
+          [
+            11780.5,
+            6686.0
+          ],
+          [
+            11521.9,
+            6788.2
+          ],
+          [
+            11235.7,
+            6793.3
+          ],
+          [
+            11012.4,
+            6566.4
+          ],
+          [
+            10792.8,
+            6498.3
+          ],
+          [
+            10633.1,
+            6353.5
+          ],
+          [
+            10465.8,
+            6231.2
+          ],
+          [
+            10336.5,
+            6078.7
+          ],
+          [
+            10163.8,
+            5926.2
+          ],
+          [
+            10075.8,
+            5728.6
+          ],
+          [
+            10026.8,
+            5510.5
+          ],
+          [
+            10256.2,
+            5345.8
+          ],
+          [
+            10182.6,
+            5083.1
+          ],
+          [
+            10268.9,
+            4838.5
+          ],
+          [
+            10543.8,
+            4739.5
+          ],
+          [
+            10757.5,
+            4564.2
+          ],
+          [
+            11091.1,
+            4729.1
+          ],
+          [
+            11327.2,
+            4725.1
+          ],
+          [
+            11556.6,
+            4762.3
+          ],
+          [
+            11810.0,
+            4768.7
+          ],
+          [
+            12041.1,
+            4857.6
+          ],
+          [
+            12070.8,
+            5113.2
+          ],
+          [
+            12188.9,
+            5261.7
+          ],
+          [
+            12213.7,
+            5439.9
+          ]
         ]
       },
       {
         "name": "The Leeward Continent",
         "center": [
-          11496.610009238395,
-          11748.375649689113
+          11504.7,
+          11760.4
         ],
         "radius": [
           1000,
@@ -432,13 +554,103 @@
             "Bellweather Cay",
             68
           ]
+        ],
+        "outline": [
+          [
+            12630.9,
+            11829.9
+          ],
+          [
+            12532.6,
+            12286.6
+          ],
+          [
+            12302.7,
+            12609.8
+          ],
+          [
+            12160.5,
+            13015.3
+          ],
+          [
+            11866.2,
+            13134.2
+          ],
+          [
+            11590.0,
+            13219.0
+          ],
+          [
+            11336.8,
+            12990.3
+          ],
+          [
+            11085.6,
+            12943.5
+          ],
+          [
+            10802.7,
+            12839.5
+          ],
+          [
+            10535.9,
+            12579.9
+          ],
+          [
+            10598.2,
+            12074.9
+          ],
+          [
+            10646.7,
+            11687.3
+          ],
+          [
+            10649.3,
+            11308.1
+          ],
+          [
+            10560.1,
+            10747.5
+          ],
+          [
+            10858.3,
+            10530.1
+          ],
+          [
+            11136.5,
+            10398.1
+          ],
+          [
+            11416.7,
+            10489.1
+          ],
+          [
+            11686.9,
+            10269.4
+          ],
+          [
+            11932.8,
+            10479.9
+          ],
+          [
+            12125.5,
+            10759.6
+          ],
+          [
+            12211.4,
+            11129.7
+          ],
+          [
+            12437.3,
+            11406.5
+          ]
         ]
       },
       {
         "name": "The Spanish Main",
         "center": [
-          20125.847652640852,
-          4490.0
+          20100.4,
+          4513.6
         ],
         "radius": [
           2000,
@@ -469,13 +681,111 @@
             "Santa Isabela",
             72
           ]
+        ],
+        "outline": [
+          [
+            22315.6,
+            4405.3
+          ],
+          [
+            22307.6,
+            4941.3
+          ],
+          [
+            21948.8,
+            5371.8
+          ],
+          [
+            21535.5,
+            5689.3
+          ],
+          [
+            21243.5,
+            6119.4
+          ],
+          [
+            20744.5,
+            6316.8
+          ],
+          [
+            20206.0,
+            6264.0
+          ],
+          [
+            19786.2,
+            5895.0
+          ],
+          [
+            19353.7,
+            5855.9
+          ],
+          [
+            18751.6,
+            5872.2
+          ],
+          [
+            18204.3,
+            5617.7
+          ],
+          [
+            18092.8,
+            5079.1
+          ],
+          [
+            17931.8,
+            4574.9
+          ],
+          [
+            18126.4,
+            4076.4
+          ],
+          [
+            18137.7,
+            3528.3
+          ],
+          [
+            18692.6,
+            3270.7
+          ],
+          [
+            19120.7,
+            3024.6
+          ],
+          [
+            19552.5,
+            2797.1
+          ],
+          [
+            20043.7,
+            2672.8
+          ],
+          [
+            20523.1,
+            2846.7
+          ],
+          [
+            20926.4,
+            3073.9
+          ],
+          [
+            21137.7,
+            3472.4
+          ],
+          [
+            21514.6,
+            3675.0
+          ],
+          [
+            22211.0,
+            3885.8
+          ]
         ]
       },
       {
         "name": "The Outer Antilles",
         "center": [
-          23735.23202466822,
-          11616.352525562475
+          23780.3,
+          11577.7
         ],
         "radius": [
           1500,
@@ -484,31 +794,133 @@
         "ports": [
           [
             "Redoubt",
-            -72
+            264.7
           ],
           [
             "Mermaid's Rest",
-            -22
+            338.0
           ],
           [
             "Last Light",
-            43
+            43.0
           ],
           [
             "Saint's Refuge",
-            124
+            124.0
           ],
           [
             "Stormhaven",
-            178
+            178.0
           ],
           [
             "Gallows Key",
-            -137
+            272.3
           ],
           [
             "Puerto Escondido",
-            78
+            78.0
+          ]
+        ],
+        "outline": [
+          [
+            25336.8,
+            11679.7
+          ],
+          [
+            25073.3,
+            11794.4
+          ],
+          [
+            24913.5,
+            11909.8
+          ],
+          [
+            24638.6,
+            11998.5
+          ],
+          [
+            24247.4,
+            12014.0
+          ],
+          [
+            23908.4,
+            12015.2
+          ],
+          [
+            23587.0,
+            12032.9
+          ],
+          [
+            23205.0,
+            12059.1
+          ],
+          [
+            22771.9,
+            12046.1
+          ],
+          [
+            22828.8,
+            11854.4
+          ],
+          [
+            22337.1,
+            11816.4
+          ],
+          [
+            22053.7,
+            11697.5
+          ],
+          [
+            22173.0,
+            11554.6
+          ],
+          [
+            22157.8,
+            11406.4
+          ],
+          [
+            22454.1,
+            11297.3
+          ],
+          [
+            22875.8,
+            11252.8
+          ],
+          [
+            23178.3,
+            11184.0
+          ],
+          [
+            23515.1,
+            11249.9
+          ],
+          [
+            23906.3,
+            11194.3
+          ],
+          [
+            24289.2,
+            10945.2
+          ],
+          [
+            24591.8,
+            11042.0
+          ],
+          [
+            24662.3,
+            11202.8
+          ],
+          [
+            25066.4,
+            11266.7
+          ],
+          [
+            25274.8,
+            11396.0
+          ],
+          [
+            25460.4,
+            11533.1
           ]
         ]
       }
@@ -516,16 +928,16 @@
     "FACTION_PORT_DATA": [
       [
         "Black Flag Anchorage",
-        27285.847652640852,
-        11400.0,
+        27837.9,
+        11916.6,
         "Outer Antilles",
         "A hard-bitten pirate harbour tucked among outer reefs. Captains gather here to bargain, refit, and disappear.",
         "Pirate Brotherhood"
       ],
       [
         "King's Sounding",
-        4200.847652640852,
-        11380.0,
+        3708.8,
+        11294.7,
         "Leeward Expanse",
         "A remote Meridian Company naval station with a signal tower, a powder store, and officers tasked with keeping the convoy routes open.",
         "Meridian Company"
@@ -540,24 +952,24 @@
       ],
       [
         "La Compagnie",
-        4850.847652640852,
-        6700.0,
+        4500.7,
+        6926.7,
         "The Far Shoals",
         "A Meridian Company charter port where brokers trade in sugar, maps, private contracts, and information from every flag.",
         "Meridian Company"
       ],
       [
         "St Anne's Exchange",
-        17395.847652640852,
-        1565.0,
+        17579.1,
+        1306.3,
         "Windward Reach",
         "A prosperous merchant harbour run by a league of shipowners. Its warehouses are full, its ledgers exact, and its guards well paid.",
         "Merchant League"
       ],
       [
         "Free Sailors' Haven",
-        16875.847652640852,
-        10730.0,
+        16840.7,
+        11187.8,
         "Leeward Expanse",
         "A self-governing harbour where independent captains, shipwrights, and refugees vote on local rules beneath a weathered blue flag.",
         "Independent"
@@ -565,188 +977,184 @@
     ],
     "SCATTERED_CAY_ANCHORS": [
       [
-        3285.847652640852,
-        9300.0
+        3329.4,
+        9111.4
       ],
       [
-        6735.847652640852,
-        12160.0
+        6726.2,
+        11918.5
       ],
       [
-        8880.847652640852,
-        7545.0
+        8931.2,
+        7690.8
       ],
       [
-        14860.847652640852,
-        3125.0
+        15180.5,
+        3280.5
       ],
       [
-        15055.847652640852,
-        8065.0
+        15285.0,
+        7917.6
       ],
       [
-        16225.847652640852,
-        10730.0
+        15652.6,
+        10175.0
       ],
       [
-        26105.847652640852,
-        3255.0
+        25835.1,
+        3059.1
       ],
       [
-        17665.44356111031,
-        15043.988611187826
+        17358.1,
+        15037.5
       ],
       [
-        26755.847652640852,
-        10210.0
+        26632.4,
+        10110.4
       ],
       [
-        11415.847652640852,
-        14370.0
+        11636.1,
+        14242.5
       ],
       [
-        14145.847652640852,
-        6310.0
+        14444.6,
+        6225.2
       ],
       [
-        4265.847652640852,
-        13070.0
+        3975.4,
+        13259.2
       ],
       [
-        22465.847652640852,
-        8065.0
+        22657.3,
+        8027.5
       ],
       [
-        8425.847652640852,
-        13330.0
+        8535.5,
+        13280.1
       ],
       [
-        15705.847652640852,
-        13460.0
+        15661.1,
+        13245.1
       ],
       [
-        24415.847652640852,
-        14110.0
+        24116.4,
+        14281.7
       ],
       [
-        5785.299203185255,
-        2926.4787890958755
+        5734.4,
+        3196.6
       ],
       [
-        8295.847652640852,
-        4295.0
+        8328.9,
+        4446.8
       ],
       [
-        12195.847652640852,
-        3190.0
+        12529.9,
+        2905.6
       ],
       [
-        14145.847652640852,
-        11510.0
+        13993.1,
+        11307.7
       ],
       [
-        17395.847652640852,
-        9300.0
+        17686.0,
+        9137.2
       ],
       [
-        19475.847652640852,
-        14370.0
+        19139.4,
+        14608.7
       ],
       [
-        22855.847652640852,
-        4100.0
+        22938.4,
+        4296.3
       ],
       [
-        26365.847652640852,
-        8130.0
+        26425.1,
+        8077.1
       ],
       [
-        712.8868534148364,
-        18955.984132041754
+        426.3,
+        19076.3
       ],
       [
-        687.0550898300612,
-        19842.438400109455
+        498.6,
+        19767.0
       ],
       [
-        697.9613261765882,
-        20152.211841022825
+        963.2,
+        19976.2
       ],
       [
-        967.8858064810443,
-        20362.36288041391
+        855.3,
+        20550.7
       ],
       [
-        1234.9639324562925,
-        20481.430581270342
+        1517.0,
+        20640.4
       ],
       [
-        1462.1930978226283,
-        20788.357667854503
+        1202.3,
+        21019.4
       ],
       [
-        593.5758464438792,
-        19444.399243498017
+        882.9,
+        19498.5
       ],
       [
-        1130.652236116517,
-        18844.29766100543
+        828.3,
+        18774.7
       ],
       [
-        1734.9639324562925,
-        20981.430581270342
+        1917.1,
+        21003.1
       ],
       [
-        1984.9639324562925,
-        21231.430581270342
+        1922.3,
+        21510.2
       ],
       [
-        2234.9639324562922,
-        21481.430581270342
+        2406.0,
+        21666.0
       ],
       [
-        2489.914113898393,
-        21731.430581270342
+        3017.6,
+        21686.1
       ],
       [
-        2939.2888592058093,
-        21798.43474880948
+        3309.1,
+        22076.8
       ],
       [
-        3440.306372407943,
-        22050.649955004814
+        3797.8,
+        21598.7
       ],
       [
-        3914.49390219389,
-        21711.59692657522
+        4627.8,
+        21666.0
       ],
       [
-        4447.768035218114,
-        21909.20544373738
+        2156.5,
+        19460.7
       ],
       [
-        2467.218470365508,
-        19198.19244037585
+        1547.0,
+        18831.7
       ],
       [
-        1777.836506891281,
-        18833.481662434187
+        2023.4,
+        18948.6
       ],
       [
-        2239.955014772558,
-        18784.784171744228
+        2039.5,
+        18451.6
       ],
       [
-        1953.1653213587138,
-        18446.04708864517
+        1564.9,
+        19300.5
       ],
       [
-        1440.1912224971097,
-        19032.626071453862
-      ],
-      [
-        1356.8621386836762,
-        18416.836243367015
+        1291.1,
+        18290.0
       ]
     ],
     "BASE_LAND_POLYGONS": [
@@ -1207,84 +1615,84 @@
     ],
     "REEF_ANCHORS": [
       [
-        14730.847652640852,
-        5335.0
+        14730.5,
+        5335.1
       ],
       [
-        15120.847652640852,
-        7545.0
+        15122.3,
+        7544.5
       ],
       [
-        15562.830613801192,
-        8169.449622271205
+        15563.0,
+        8169.3
       ],
       [
-        17980.847652640852,
-        10015.0
+        17981.4,
+        10015.1
       ],
       [
-        17980.847652640852,
-        12225.0
+        17982.7,
+        12224.3
       ],
       [
-        18890.847652640852,
-        14045.0
+        18891.3,
+        14044.7
       ],
       [
-        6605.847652640852,
-        7610.0
+        6606.5,
+        7609.8
       ],
       [
-        16869.219430062672,
-        14128.941196265265
+        16868.7,
+        14130.3
       ],
       [
-        12065.847652640852,
-        2735.0
+        12063.2,
+        2734.6
       ],
       [
-        15965.847652640852,
-        3125.0
+        15965.8,
+        3125.1
       ],
       [
-        25260.847652640852,
-        2345.0
+        25260.6,
+        2345.1
       ],
       [
-        27275.847652640852,
-        7805.0
+        27684.9,
+        7886.3
       ],
       [
-        27535.847652640852,
-        12095.0
+        27501.3,
+        12853.1
       ],
       [
-        21685.847652640852,
-        14890.0
+        21685.7,
+        14889.9
       ],
       [
-        17951.416542749423,
-        15875.146833091883
+        17951.0,
+        15875.0
       ],
       [
-        5110.847652640852,
-        8195.0
+        5154.3,
+        8255.5
       ],
       [
-        15190.131576950482,
-        14947.417362324575
+        15188.8,
+        14947.5
       ],
       [
-        18305.847652640852,
-        6635.0
+        18305.8,
+        6635.2
       ],
       [
-        5370.847652640852,
-        3255.0
+        5372.1,
+        3255.2
       ],
       [
-        26625.847652640852,
-        14890.0
+        26627.6,
+        14890.2
       ]
     ],
     "SHIPWRECK_DATA": [
@@ -2321,7 +2729,7 @@
           "Fluyt"
         ],
         "hull": 7,
-        "speed": 58.0
+        "sail": 0.6
       },
       "fishing": {
         "types": [
@@ -2331,7 +2739,7 @@
           "Yawl"
         ],
         "hull": 4,
-        "speed": 66.0
+        "sail": 0.5
       },
       "naval patrol": {
         "types": [
@@ -2343,7 +2751,7 @@
           "Razee"
         ],
         "hull": 9,
-        "speed": 61.0
+        "sail": 0.7
       },
       "mail packet": {
         "types": [
@@ -2354,7 +2762,7 @@
           "Windrunner"
         ],
         "hull": 5,
-        "speed": 78.0
+        "sail": 0.95
       },
       "whaler": {
         "types": [
@@ -2366,7 +2774,7 @@
           "Fluyt"
         ],
         "hull": 8,
-        "speed": 48.0
+        "sail": 0.5
       }
     },
     "SHIP_ATTRIBUTES": {
@@ -2588,7 +2996,6 @@
       "PORT_SERVICE_KEYS": [
         "trade",
         "job_board",
-        "special_jobs",
         "shipyard",
         "outfitter",
         "repairs",
@@ -2599,7 +3006,6 @@
       "PORT_SERVICE_LABELS": {
         "trade": "Trade market",
         "job_board": "Job board",
-        "special_jobs": "Special commissions",
         "shipyard": "Shipyard",
         "outfitter": "Outfitter",
         "repairs": "Repairs",
@@ -2610,7 +3016,6 @@
       "PORT_SERVICE_PROSPERITY_MINIMUMS": {
         "trade": 10.0,
         "job_board": 0.0,
-        "special_jobs": 32.0,
         "shipyard": 12.0,
         "outfitter": 18.0,
         "repairs": 0.0,
@@ -2748,7 +3153,6 @@
       "PORT_FACILITY_KEYS": [
         "trade",
         "job_board",
-        "special_jobs",
         "shipyard",
         "outfitter",
         "repairs"
@@ -2762,7 +3166,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -2793,7 +3196,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -2822,7 +3224,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -2853,7 +3254,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -2881,7 +3281,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
           "shipyard": false,
           "outfitter": false,
           "repairs": true,
@@ -2903,7 +3302,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -2932,7 +3330,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -2960,7 +3357,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -2986,7 +3382,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -3016,7 +3411,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -3045,7 +3439,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -3073,7 +3466,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -3103,7 +3495,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -3134,7 +3525,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
           "shipyard": false,
           "outfitter": false,
           "repairs": true,
@@ -3157,7 +3547,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -3188,7 +3577,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -3214,7 +3602,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -3242,7 +3629,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -3272,7 +3658,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -3300,7 +3685,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
           "shipyard": false,
           "outfitter": false,
           "repairs": true,
@@ -3323,7 +3707,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -3352,7 +3735,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -3382,7 +3764,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -3411,7 +3792,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
           "shipyard": true,
           "outfitter": false,
           "repairs": true,
@@ -3436,7 +3816,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -3462,7 +3841,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -3489,7 +3867,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -3517,7 +3894,6 @@
         "services": {
           "trade": false,
           "job_board": false,
-          "special_jobs": false,
           "shipyard": false,
           "outfitter": false,
           "repairs": false,
@@ -3535,7 +3911,6 @@
         "services": {
           "trade": false,
           "job_board": false,
-          "special_jobs": false,
           "shipyard": false,
           "outfitter": false,
           "repairs": false,
@@ -3553,7 +3928,6 @@
         "services": {
           "trade": false,
           "job_board": false,
-          "special_jobs": false,
           "shipyard": false,
           "outfitter": false,
           "repairs": false,
@@ -3571,7 +3945,6 @@
         "services": {
           "trade": false,
           "job_board": false,
-          "special_jobs": false,
           "shipyard": false,
           "outfitter": false,
           "repairs": false,
@@ -3589,7 +3962,6 @@
         "services": {
           "trade": false,
           "job_board": false,
-          "special_jobs": false,
           "shipyard": false,
           "outfitter": false,
           "repairs": false,
@@ -3607,7 +3979,6 @@
         "services": {
           "trade": false,
           "job_board": false,
-          "special_jobs": false,
           "shipyard": false,
           "outfitter": false,
           "repairs": false,
@@ -3625,7 +3996,6 @@
         "services": {
           "trade": false,
           "job_board": false,
-          "special_jobs": false,
           "shipyard": false,
           "outfitter": false,
           "repairs": false,
@@ -3643,7 +4013,6 @@
         "services": {
           "trade": false,
           "job_board": false,
-          "special_jobs": false,
           "shipyard": false,
           "outfitter": false,
           "repairs": false,
@@ -3661,7 +4030,6 @@
         "services": {
           "trade": false,
           "job_board": false,
-          "special_jobs": false,
           "shipyard": false,
           "outfitter": false,
           "repairs": false,
@@ -3679,7 +4047,6 @@
         "services": {
           "trade": false,
           "job_board": false,
-          "special_jobs": false,
           "shipyard": false,
           "outfitter": false,
           "repairs": false,
@@ -3697,7 +4064,6 @@
         "services": {
           "trade": false,
           "job_board": false,
-          "special_jobs": false,
           "shipyard": false,
           "outfitter": false,
           "repairs": false,
@@ -3715,7 +4081,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -3745,7 +4110,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -3776,7 +4140,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
           "shipyard": false,
           "outfitter": true,
           "repairs": true,
@@ -3799,7 +4162,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -3830,7 +4192,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -3858,7 +4219,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -3887,7 +4247,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -3916,7 +4275,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -3944,7 +4302,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -3972,7 +4329,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -4000,7 +4356,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -4029,7 +4384,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -4050,7 +4404,8 @@
           "pirate_basic",
           "pirate_medium",
           "rookery_oar"
-        ]
+        ],
+        "harbour": "cove"
       },
       "Red Knife Anchorage": {
         "faction": "Pirate Brotherhood",
@@ -4059,7 +4414,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -4089,7 +4443,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -4118,7 +4471,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -4146,7 +4498,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -4964,7 +5315,8 @@
       "Leeward Expanse": "Leeward Expanse",
       "Spanish Main": "Spanish Main",
       "Outer Antilles": "Outer Antilles",
-      "The Far Shoals": "The Far Shoals"
+      "The Far Shoals": "The Far Shoals",
+      "Scorpion's Tail": "Scorpion's Tail"
     },
     "DEFAULT_WORLD_REGION": "Old Caribbean",
     "REGION_MAP_LABEL_DATA": [
@@ -5024,9 +5376,21 @@
           2975.2334976195943,
           1316.5342016107425
         ]
+      },
+      {
+        "label": "SCORPION'S TAIL",
+        "region": "Scorpion's Tail",
+        "fallback": [
+          772.7,
+          19935.4
+        ],
+        "offset": [
+          1446.3,
+          87.7
+        ]
       }
     ],
-    "STARTING_TUTORIAL_JOURNAL": "A man in a faded blue coat has been looking at the ship. Press Q while docked to talk to him.",
+    "STARTING_TUTORIAL_JOURNAL": "A man in a faded blue coat has been looking at the ship. He'll be there whenever you put in at Port Royal.",
     "ECONOMY_SETTINGS": {
       "DAY_JOB_BOARD_MIN_SIZE": 2,
       "DAY_JOB_BOARD_MAX_SIZE": 9,
@@ -6201,108 +6565,2777 @@
     },
     "SINGLE_PORT_LAYOUT": {
       "Isla Verde": {
-        "bearing": 50.0
+        "bearing": 50.0,
+        "outline": [
+          [
+            672.1,
+            6778.6
+          ],
+          [
+            622.2,
+            6816.5
+          ],
+          [
+            556.4,
+            6791.0
+          ],
+          [
+            518.4,
+            6764.8
+          ],
+          [
+            442.5,
+            6742.5
+          ],
+          [
+            471.9,
+            6703.4
+          ],
+          [
+            495.4,
+            6665.0
+          ],
+          [
+            564.7,
+            6645.4
+          ],
+          [
+            635.4,
+            6662.8
+          ],
+          [
+            702.5,
+            6667.1
+          ],
+          [
+            738.4,
+            6697.3
+          ],
+          [
+            770.0,
+            6731.9
+          ],
+          [
+            738.0,
+            6766.6
+          ]
+        ],
+        "shore": [
+          662.3,
+          6786.1
+        ]
       },
       "Lantern Bay": {
-        "bearing": 305.0
+        "bearing": 305.0,
+        "outline": [
+          [
+            1460.9,
+            11843.3
+          ],
+          [
+            1190.7,
+            11726.0
+          ],
+          [
+            1074.2,
+            11538.8
+          ],
+          [
+            727.8,
+            11319.3
+          ],
+          [
+            942.7,
+            11064.9
+          ],
+          [
+            1291.1,
+            10932.4
+          ],
+          [
+            1666.3,
+            10911.2
+          ],
+          [
+            1927.3,
+            11086.1
+          ],
+          [
+            2209.6,
+            11230.9
+          ],
+          [
+            2239.1,
+            11480.8
+          ],
+          [
+            2087.6,
+            11704.3
+          ],
+          [
+            1902.7,
+            12026.6
+          ]
+        ],
+        "shore": [
+          1828.6,
+          11019.9
+        ]
       },
       "Wreckers' Moon": {
-        "bearing": 30.0
+        "bearing": 30.0,
+        "outline": [
+          [
+            5888.6,
+            4003.1
+          ],
+          [
+            5784.2,
+            3986.4
+          ],
+          [
+            5770.7,
+            3927.5
+          ],
+          [
+            5763.3,
+            3869.9
+          ],
+          [
+            5848.8,
+            3835.1
+          ],
+          [
+            5841.7,
+            3750.0
+          ],
+          [
+            5965.3,
+            3767.8
+          ],
+          [
+            6056.5,
+            3739.5
+          ],
+          [
+            6136.4,
+            3776.8
+          ],
+          [
+            6171.4,
+            3828.0
+          ],
+          [
+            6224.6,
+            3862.4
+          ],
+          [
+            6303.6,
+            3911.3
+          ],
+          [
+            6315.3,
+            3981.7
+          ],
+          [
+            6251.4,
+            4041.9
+          ],
+          [
+            6160.8,
+            4092.0
+          ],
+          [
+            6037.9,
+            4090.6
+          ],
+          [
+            5944.0,
+            4048.0
+          ]
+        ],
+        "shore": [
+          6253.8,
+          4039.5
+        ]
       },
       "Port Folly": {
         "bearing": 215.0,
         "abandoned": true,
-        "size_scale": 0.72
+        "size_scale": 0.72,
+        "outline": [
+          [
+            21318.4,
+            13805.3
+          ],
+          [
+            21399.9,
+            13814.3
+          ],
+          [
+            21429.5,
+            13849.7
+          ],
+          [
+            21469.7,
+            13889.8
+          ],
+          [
+            21429.5,
+            13933.2
+          ],
+          [
+            21324.0,
+            13936.6
+          ],
+          [
+            21241.5,
+            13937.0
+          ],
+          [
+            21211.5,
+            13899.7
+          ],
+          [
+            21122.4,
+            13887.4
+          ],
+          [
+            21112.1,
+            13847.9
+          ],
+          [
+            21134.5,
+            13802.6
+          ],
+          [
+            21227.3,
+            13778.6
+          ]
+        ],
+        "shore": [
+          21174.1,
+          13792.3
+        ]
       },
       "Blackwater Haven": {
         "bearing": 145.0,
         "abandoned": true,
-        "size_scale": 1.55
+        "size_scale": 1.55,
+        "outline": [
+          [
+            21429.3,
+            22028.8
+          ],
+          [
+            21333.6,
+            22037.2
+          ],
+          [
+            21253.0,
+            22031.0
+          ],
+          [
+            21192.2,
+            21984.8
+          ],
+          [
+            21134.1,
+            21947.1
+          ],
+          [
+            21066.6,
+            21894.6
+          ],
+          [
+            21152.4,
+            21822.5
+          ],
+          [
+            21075.2,
+            21725.1
+          ],
+          [
+            21107.3,
+            21623.3
+          ],
+          [
+            21224.1,
+            21647.2
+          ],
+          [
+            21297.1,
+            21685.2
+          ],
+          [
+            21365.1,
+            21687.2
+          ],
+          [
+            21404.3,
+            21741.4
+          ],
+          [
+            21460.2,
+            21788.7
+          ],
+          [
+            21514.5,
+            21866.9
+          ],
+          [
+            21489.7,
+            21955.9
+          ]
+        ],
+        "shore": [
+          21128.2,
+          21942.5
+        ]
       },
       "Mercy's End": {
         "bearing": 280.0,
         "abandoned": true,
-        "size_scale": 0.85
+        "size_scale": 0.85,
+        "outline": [
+          [
+            14401.6,
+            4021.5
+          ],
+          [
+            14507.8,
+            4007.9
+          ],
+          [
+            14604.3,
+            4023.2
+          ],
+          [
+            14657.6,
+            4056.8
+          ],
+          [
+            14672.8,
+            4091.3
+          ],
+          [
+            14708.1,
+            4131.8
+          ],
+          [
+            14651.1,
+            4167.4
+          ],
+          [
+            14565.2,
+            4196.2
+          ],
+          [
+            14485.6,
+            4156.3
+          ],
+          [
+            14454.2,
+            4129.0
+          ],
+          [
+            14389.4,
+            4109.3
+          ],
+          [
+            14347.5,
+            4065.2
+          ]
+        ],
+        "shore": [
+          14550.9,
+          4014.7
+        ]
       },
       "Hollow Harbour": {
         "bearing": 45.0,
         "abandoned": true,
-        "size_scale": 1.25
+        "size_scale": 1.25,
+        "outline": [
+          [
+            15776.2,
+            8440.3
+          ],
+          [
+            15846.5,
+            8369.3
+          ],
+          [
+            15962.3,
+            8401.9
+          ],
+          [
+            16036.2,
+            8421.4
+          ],
+          [
+            16050.6,
+            8480.4
+          ],
+          [
+            16135.2,
+            8517.0
+          ],
+          [
+            16153.8,
+            8599.0
+          ],
+          [
+            16069.9,
+            8651.3
+          ],
+          [
+            15970.0,
+            8658.7
+          ],
+          [
+            15897.0,
+            8616.6
+          ],
+          [
+            15850.0,
+            8574.1
+          ],
+          [
+            15784.8,
+            8523.2
+          ]
+        ],
+        "shore": [
+          16086.6,
+          8640.8
+        ]
       },
       "Fort Resolute": {
         "bearing": 240.0,
         "abandoned": true,
-        "size_scale": 1.8
+        "size_scale": 1.8,
+        "outline": [
+          [
+            25902.2,
+            5773.1
+          ],
+          [
+            25778.0,
+            5666.0
+          ],
+          [
+            25983.3,
+            5616.8
+          ],
+          [
+            26190.5,
+            5608.1
+          ],
+          [
+            26379.7,
+            5619.0
+          ],
+          [
+            26463.6,
+            5694.5
+          ],
+          [
+            26538.5,
+            5746.0
+          ],
+          [
+            26479.4,
+            5802.4
+          ],
+          [
+            26543.3,
+            5873.3
+          ],
+          [
+            26495.1,
+            5967.9
+          ],
+          [
+            26274.1,
+            5943.3
+          ],
+          [
+            26105.3,
+            5945.3
+          ],
+          [
+            25972.9,
+            5900.2
+          ],
+          [
+            25937.4,
+            5833.4
+          ]
+        ],
+        "shore": [
+          26132.2,
+          5610.6
+        ]
       },
       "Widow's Harbour": {
         "bearing": 325.0,
         "abandoned": true,
-        "size_scale": 0.65
+        "size_scale": 0.65,
+        "outline": [
+          [
+            4158.2,
+            12820.6
+          ],
+          [
+            4139.8,
+            12783.0
+          ],
+          [
+            4175.7,
+            12747.3
+          ],
+          [
+            4240.8,
+            12725.1
+          ],
+          [
+            4312.0,
+            12738.1
+          ],
+          [
+            4335.2,
+            12776.8
+          ],
+          [
+            4357.3,
+            12801.0
+          ],
+          [
+            4417.6,
+            12842.4
+          ],
+          [
+            4381.4,
+            12890.4
+          ],
+          [
+            4288.7,
+            12887.4
+          ],
+          [
+            4221.5,
+            12879.1
+          ],
+          [
+            4174.7,
+            12853.6
+          ]
+        ],
+        "shore": [
+          4328.7,
+          12766.0
+        ]
       },
       "Golden Promise": {
         "bearing": 155.0,
         "abandoned": true,
-        "size_scale": 1.45
+        "size_scale": 1.45,
+        "outline": [
+          [
+            26509.7,
+            2318.1
+          ],
+          [
+            26613.1,
+            2286.1
+          ],
+          [
+            26751.2,
+            2290.3
+          ],
+          [
+            26848.9,
+            2322.5
+          ],
+          [
+            26945.3,
+            2335.3
+          ],
+          [
+            26996.7,
+            2366.6
+          ],
+          [
+            27064.0,
+            2398.5
+          ],
+          [
+            27118.3,
+            2444.2
+          ],
+          [
+            27027.2,
+            2479.7
+          ],
+          [
+            26997.7,
+            2542.6
+          ],
+          [
+            26825.9,
+            2531.9
+          ],
+          [
+            26697.9,
+            2527.1
+          ],
+          [
+            26630.2,
+            2483.2
+          ],
+          [
+            26599.9,
+            2452.4
+          ],
+          [
+            26502.4,
+            2436.5
+          ],
+          [
+            26350.9,
+            2398.8
+          ],
+          [
+            26404.9,
+            2350.9
+          ]
+        ],
+        "shore": [
+          26620.4,
+          2473.2
+        ]
       },
       "Ashen Bay": {
         "bearing": 25.0,
         "abandoned": true,
-        "size_scale": 0.95
+        "size_scale": 0.95,
+        "outline": [
+          [
+            25846.7,
+            13895.6
+          ],
+          [
+            25884.5,
+            13928.2
+          ],
+          [
+            25902.6,
+            13947.5
+          ],
+          [
+            25920.8,
+            13960.5
+          ],
+          [
+            25998.9,
+            13973.0
+          ],
+          [
+            25972.9,
+            13999.5
+          ],
+          [
+            25963.8,
+            14027.6
+          ],
+          [
+            25943.8,
+            14064.6
+          ],
+          [
+            25873.0,
+            14059.1
+          ],
+          [
+            25823.8,
+            14040.6
+          ],
+          [
+            25770.5,
+            14043.5
+          ],
+          [
+            25754.2,
+            14016.2
+          ],
+          [
+            25711.7,
+            13999.8
+          ],
+          [
+            25680.2,
+            13971.4
+          ],
+          [
+            25678.6,
+            13935.4
+          ],
+          [
+            25756.2,
+            13927.5
+          ],
+          [
+            25796.8,
+            13911.9
+          ]
+        ],
+        "shore": [
+          25960.6,
+          14033.5
+        ]
       },
       "Last Lantern": {
         "bearing": 270.0,
         "abandoned": true,
-        "size_scale": 0.58
+        "size_scale": 0.58,
+        "outline": [
+          [
+            27171.6,
+            8074.6
+          ],
+          [
+            27226.9,
+            8074.1
+          ],
+          [
+            27254.4,
+            8102.2
+          ],
+          [
+            27243.1,
+            8133.2
+          ],
+          [
+            27261.1,
+            8168.9
+          ],
+          [
+            27228.6,
+            8201.3
+          ],
+          [
+            27164.5,
+            8196.6
+          ],
+          [
+            27120.6,
+            8184.2
+          ],
+          [
+            27072.4,
+            8180.7
+          ],
+          [
+            27049.7,
+            8154.6
+          ],
+          [
+            27006.2,
+            8125.4
+          ],
+          [
+            27029.4,
+            8090.7
+          ],
+          [
+            27070.9,
+            8065.4
+          ],
+          [
+            27121.6,
+            8043.5
+          ]
+        ],
+        "shore": [
+          27145.8,
+          8058.6
+        ]
       },
       "Forgotten Grace": {
         "bearing": 115.0,
         "abandoned": true,
-        "size_scale": 1.15
+        "size_scale": 1.15,
+        "outline": [
+          [
+            2764.1,
+            18657.8
+          ],
+          [
+            2771.8,
+            18609.1
+          ],
+          [
+            2849.2,
+            18604.5
+          ],
+          [
+            2922.8,
+            18597.1
+          ],
+          [
+            2988.3,
+            18616.6
+          ],
+          [
+            3037.8,
+            18644.2
+          ],
+          [
+            3037.6,
+            18682.8
+          ],
+          [
+            3108.3,
+            18716.7
+          ],
+          [
+            3136.6,
+            18772.2
+          ],
+          [
+            3074.9,
+            18815.9
+          ],
+          [
+            2967.4,
+            18816.5
+          ],
+          [
+            2887.9,
+            18827.8
+          ],
+          [
+            2810.3,
+            18814.0
+          ],
+          [
+            2781.8,
+            18768.8
+          ],
+          [
+            2720.8,
+            18751.5
+          ],
+          [
+            2663.8,
+            18718.4
+          ],
+          [
+            2657.4,
+            18672.6
+          ]
+        ],
+        "shore": [
+          2834.1,
+          18818.2
+        ]
       },
       "Black Flag Anchorage": {
-        "bearing": 125.0
+        "bearing": 118.2,
+        "outline": [
+          [
+            27618.9,
+            11463.1
+          ],
+          [
+            27726.0,
+            11339.6
+          ],
+          [
+            27933.5,
+            11261.1
+          ],
+          [
+            28215.3,
+            11459.8
+          ],
+          [
+            28448.5,
+            11635.0
+          ],
+          [
+            28940.0,
+            11841.1
+          ],
+          [
+            28715.3,
+            12140.0
+          ],
+          [
+            28575.5,
+            12454.3
+          ],
+          [
+            28202.2,
+            12729.0
+          ],
+          [
+            27640.9,
+            12664.5
+          ],
+          [
+            27404.6,
+            12265.9
+          ],
+          [
+            27073.1,
+            12226.2
+          ],
+          [
+            26815.4,
+            12055.1
+          ],
+          [
+            26908.7,
+            11691.6
+          ],
+          [
+            27351.3,
+            11522.8
+          ]
+        ],
+        "shore": [
+          27372.1,
+          12262.0
+        ]
       },
       "King's Sounding": {
-        "bearing": 300.0
+        "bearing": 300.0,
+        "outline": [
+          [
+            3342.7,
+            11181.2
+          ],
+          [
+            3384.0,
+            11048.0
+          ],
+          [
+            3580.5,
+            11058.9
+          ],
+          [
+            3707.1,
+            11109.3
+          ],
+          [
+            3809.7,
+            11093.2
+          ],
+          [
+            3898.5,
+            11137.4
+          ],
+          [
+            3974.3,
+            11199.1
+          ],
+          [
+            4020.6,
+            11283.6
+          ],
+          [
+            4020.7,
+            11381.9
+          ],
+          [
+            4017.6,
+            11514.3
+          ],
+          [
+            3857.7,
+            11539.7
+          ],
+          [
+            3724.4,
+            11534.7
+          ],
+          [
+            3628.5,
+            11470.1
+          ],
+          [
+            3491.4,
+            11477.9
+          ],
+          [
+            3443.6,
+            11387.4
+          ],
+          [
+            3438.7,
+            11298.2
+          ]
+        ],
+        "shore": [
+          3824.6,
+          11100.6
+        ]
       },
       "La Compagnie": {
-        "bearing": 75.0
+        "bearing": 75.0,
+        "outline": [
+          [
+            3972.5,
+            7509.2
+          ],
+          [
+            3458.8,
+            7442.4
+          ],
+          [
+            3349.6,
+            7145.1
+          ],
+          [
+            2910.8,
+            6887.0
+          ],
+          [
+            2662.7,
+            6474.7
+          ],
+          [
+            3225.4,
+            6213.9
+          ],
+          [
+            3813.8,
+            6097.0
+          ],
+          [
+            4399.8,
+            6336.9
+          ],
+          [
+            4824.9,
+            6169.3
+          ],
+          [
+            5214.2,
+            6306.4
+          ],
+          [
+            5480.6,
+            6510.6
+          ],
+          [
+            6099.8,
+            6690.1
+          ],
+          [
+            5914.7,
+            7022.2
+          ],
+          [
+            6058.2,
+            7428.7
+          ],
+          [
+            5742.3,
+            7820.6
+          ],
+          [
+            5016.6,
+            7904.3
+          ],
+          [
+            4368.0,
+            7795.2
+          ]
+        ],
+        "shore": [
+          4759.5,
+          7861.1
+        ]
       },
       "St Anne's Exchange": {
-        "bearing": 225.0
+        "bearing": 225.0,
+        "outline": [
+          [
+            17557.0,
+            1466.4
+          ],
+          [
+            17439.6,
+            1412.2
+          ],
+          [
+            17418.7,
+            1342.4
+          ],
+          [
+            17276.7,
+            1273.1
+          ],
+          [
+            17333.6,
+            1173.9
+          ],
+          [
+            17502.1,
+            1120.8
+          ],
+          [
+            17666.5,
+            1172.2
+          ],
+          [
+            17756.9,
+            1232.8
+          ],
+          [
+            17819.7,
+            1299.0
+          ],
+          [
+            17850.5,
+            1392.5
+          ],
+          [
+            17748.3,
+            1484.6
+          ]
+        ],
+        "shore": [
+          17415.2,
+          1148.2
+        ]
       },
       "Free Sailors' Haven": {
-        "bearing": 350.0
+        "bearing": 350.0,
+        "outline": [
+          [
+            17501.9,
+            10895.6
+          ],
+          [
+            17705.9,
+            11135.9
+          ],
+          [
+            17685.9,
+            11433.7
+          ],
+          [
+            17504.1,
+            11716.9
+          ],
+          [
+            17084.5,
+            11761.9
+          ],
+          [
+            16719.6,
+            11873.0
+          ],
+          [
+            16391.3,
+            11710.9
+          ],
+          [
+            16388.5,
+            11402.4
+          ],
+          [
+            16091.5,
+            11253.3
+          ],
+          [
+            15966.2,
+            10959.9
+          ],
+          [
+            16096.4,
+            10627.9
+          ],
+          [
+            16499.3,
+            10442.6
+          ],
+          [
+            16930.3,
+            10642.3
+          ],
+          [
+            17205.0,
+            10772.4
+          ]
+        ],
+        "shore": [
+          17639.2,
+          11057.4
+        ]
       },
       "Gannet's Reach": {
-        "bearing": 35
+        "bearing": 35.0,
+        "outline": [
+          [
+            31382.1,
+            3524.1
+          ],
+          [
+            31246.8,
+            3654.6
+          ],
+          [
+            31078.3,
+            3750.5
+          ],
+          [
+            30871.9,
+            3804.2
+          ],
+          [
+            30707.3,
+            3678.0
+          ],
+          [
+            30665.7,
+            3543.1
+          ],
+          [
+            30463.8,
+            3509.6
+          ],
+          [
+            30364.2,
+            3376.0
+          ],
+          [
+            30390.0,
+            3214.7
+          ],
+          [
+            30541.7,
+            3094.6
+          ],
+          [
+            30753.3,
+            3065.7
+          ],
+          [
+            30948.6,
+            3066.9
+          ],
+          [
+            31092.3,
+            3160.3
+          ],
+          [
+            31240.4,
+            3236.8
+          ],
+          [
+            31309.0,
+            3365.3
+          ]
+        ],
+        "shore": [
+          31228.9,
+          3664.8
+        ]
       },
       "Crownward Cay": {
-        "bearing": 120
+        "bearing": 120.0,
+        "outline": [
+          [
+            4815.1,
+            16350.9
+          ],
+          [
+            4874.7,
+            16352.3
+          ],
+          [
+            4894.6,
+            16390.5
+          ],
+          [
+            4941.6,
+            16447.1
+          ],
+          [
+            4864.4,
+            16474.2
+          ],
+          [
+            4803.4,
+            16501.5
+          ],
+          [
+            4743.6,
+            16470.9
+          ],
+          [
+            4689.9,
+            16451.5
+          ],
+          [
+            4635.3,
+            16413.2
+          ],
+          [
+            4650.4,
+            16359.1
+          ],
+          [
+            4683.6,
+            16303.4
+          ],
+          [
+            4768.4,
+            16299.1
+          ]
+        ],
+        "shore": [
+          4744.6,
+          16471.4
+        ]
       },
       "Belle Rive": {
-        "bearing": 210
+        "bearing": 210.0,
+        "outline": [
+          [
+            10450.9,
+            2105.3
+          ],
+          [
+            10306.0,
+            2310.2
+          ],
+          [
+            10040.6,
+            2421.7
+          ],
+          [
+            9756.7,
+            2405.6
+          ],
+          [
+            9582.3,
+            2245.9
+          ],
+          [
+            9404.0,
+            2234.3
+          ],
+          [
+            9183.4,
+            2169.6
+          ],
+          [
+            9130.4,
+            2008.1
+          ],
+          [
+            9094.7,
+            1821.1
+          ],
+          [
+            9092.5,
+            1545.3
+          ],
+          [
+            9491.6,
+            1598.1
+          ],
+          [
+            9734.0,
+            1591.2
+          ],
+          [
+            9939.2,
+            1669.4
+          ],
+          [
+            10036.0,
+            1809.3
+          ],
+          [
+            10269.2,
+            1902.0
+          ]
+        ],
+        "shore": [
+          9093.4,
+          1657.9
+        ]
       },
       "San Gabriel del Este": {
-        "bearing": 300
+        "bearing": 300.0,
+        "outline": [
+          [
+            31115.9,
+            5761.4
+          ],
+          [
+            31501.4,
+            5742.5
+          ],
+          [
+            31596.3,
+            6000.1
+          ],
+          [
+            31948.8,
+            6103.7
+          ],
+          [
+            31931.6,
+            6325.1
+          ],
+          [
+            31765.9,
+            6523.2
+          ],
+          [
+            31401.4,
+            6554.5
+          ],
+          [
+            31082.1,
+            6694.8
+          ],
+          [
+            30833.7,
+            6511.2
+          ],
+          [
+            30641.5,
+            6375.5
+          ],
+          [
+            30495.5,
+            6201.0
+          ],
+          [
+            30307.3,
+            5916.6
+          ],
+          [
+            30714.9,
+            5775.3
+          ]
+        ],
+        "shore": [
+          31461.3,
+          5744.5
+        ]
       },
       "Freehaven": {
-        "bearing": 145
+        "bearing": 145.0,
+        "outline": [
+          [
+            23238.2,
+            17075.8
+          ],
+          [
+            23172.0,
+            17076.5
+          ],
+          [
+            23088.0,
+            17084.7
+          ],
+          [
+            23036.3,
+            17047.1
+          ],
+          [
+            23016.4,
+            17001.6
+          ],
+          [
+            22966.7,
+            16936.3
+          ],
+          [
+            23071.0,
+            16907.4
+          ],
+          [
+            23157.2,
+            16880.2
+          ],
+          [
+            23241.0,
+            16911.7
+          ],
+          [
+            23279.1,
+            16950.8
+          ],
+          [
+            23346.5,
+            16975.5
+          ],
+          [
+            23387.4,
+            17026.6
+          ],
+          [
+            23330.8,
+            17071.6
+          ]
+        ],
+        "shore": [
+          23076.7,
+          17076.4
+        ]
       },
       "Rookery Cove": {
-        "bearing": 40
+        "bearing": 40.4,
+        "outline": [
+          [
+            32191.0,
+            10093.9
+          ],
+          [
+            32239.9,
+            10153.5
+          ],
+          [
+            32304.9,
+            10195.1
+          ],
+          [
+            32412.7,
+            10168.5
+          ],
+          [
+            32466.0,
+            10256.9
+          ],
+          [
+            32489.0,
+            10275.5
+          ],
+          [
+            32452.3,
+            10280.5
+          ],
+          [
+            32450.7,
+            10293.3
+          ],
+          [
+            32450.8,
+            10306.1
+          ],
+          [
+            32300.2,
+            10379.0
+          ],
+          [
+            32133.7,
+            10361.9
+          ],
+          [
+            31981.5,
+            10302.2
+          ],
+          [
+            31818.0,
+            10298.3
+          ],
+          [
+            31625.0,
+            10269.4
+          ],
+          [
+            31433.2,
+            10305.7
+          ],
+          [
+            31251.2,
+            10389.9
+          ],
+          [
+            31052.6,
+            10362.5
+          ],
+          [
+            30973.7,
+            10317.0
+          ],
+          [
+            30886.4,
+            10291.0
+          ],
+          [
+            30834.6,
+            10216.8
+          ],
+          [
+            30782.5,
+            10142.8
+          ],
+          [
+            30715.2,
+            10085.0
+          ],
+          [
+            30639.0,
+            10039.6
+          ],
+          [
+            30560.8,
+            9991.0
+          ],
+          [
+            30468.8,
+            9991.9
+          ],
+          [
+            30512.6,
+            9916.6
+          ],
+          [
+            30505.8,
+            9829.7
+          ],
+          [
+            30556.9,
+            9777.7
+          ],
+          [
+            30574.3,
+            9725.4
+          ],
+          [
+            30584.8,
+            9676.6
+          ],
+          [
+            30694.7,
+            9667.8
+          ],
+          [
+            30706.9,
+            9578.9
+          ],
+          [
+            30703.5,
+            9495.1
+          ],
+          [
+            30822.1,
+            9402.7
+          ],
+          [
+            30788.9,
+            9277.0
+          ],
+          [
+            30823.8,
+            9231.7
+          ],
+          [
+            30824.7,
+            9192.7
+          ],
+          [
+            30945.2,
+            9233.1
+          ],
+          [
+            31069.2,
+            9204.9
+          ],
+          [
+            31192.5,
+            9188.8
+          ],
+          [
+            31313.7,
+            9216.2
+          ],
+          [
+            31397.3,
+            9175.3
+          ],
+          [
+            31490.4,
+            9176.3
+          ],
+          [
+            31576.2,
+            9146.6
+          ],
+          [
+            31657.6,
+            9106.5
+          ],
+          [
+            31740.6,
+            9155.0
+          ],
+          [
+            31836.2,
+            9164.8
+          ],
+          [
+            31934.0,
+            9168.2
+          ],
+          [
+            32018.3,
+            9118.4
+          ],
+          [
+            32194.3,
+            9279.9
+          ],
+          [
+            32339.8,
+            9469.4
+          ],
+          [
+            32560.6,
+            9571.2
+          ],
+          [
+            32803.7,
+            9575.8
+          ],
+          [
+            32806.5,
+            9733.1
+          ],
+          [
+            32722.2,
+            9865.9
+          ],
+          [
+            32623.1,
+            9988.1
+          ],
+          [
+            32607.6,
+            10144.6
+          ],
+          [
+            32536.3,
+            10211.1
+          ],
+          [
+            32515.7,
+            10209.5
+          ],
+          [
+            32484.0,
+            10154.1
+          ],
+          [
+            32435.2,
+            10103.9
+          ],
+          [
+            32375.3,
+            10109.6
+          ],
+          [
+            32107.1,
+            10007.7
+          ],
+          [
+            32018.1,
+            9772.9
+          ],
+          [
+            31764.0,
+            9745.0
+          ],
+          [
+            31564.8,
+            9584.7
+          ],
+          [
+            31542.1,
+            9583.0
+          ],
+          [
+            31524.5,
+            9568.7
+          ],
+          [
+            31503.0,
+            9571.8
+          ],
+          [
+            31482.0,
+            9577.6
+          ],
+          [
+            31462.6,
+            9587.4
+          ],
+          [
+            31444.0,
+            9598.6
+          ],
+          [
+            31422.8,
+            9592.5
+          ],
+          [
+            31400.8,
+            9595.1
+          ],
+          [
+            31373.6,
+            9618.3
+          ],
+          [
+            31358.9,
+            9651.0
+          ],
+          [
+            31357.3,
+            9686.0
+          ],
+          [
+            31352.2,
+            9720.6
+          ],
+          [
+            31325.3,
+            9743.0
+          ],
+          [
+            31310.4,
+            9774.7
+          ],
+          [
+            31284.9,
+            9798.4
+          ],
+          [
+            31252.5,
+            9811.1
+          ],
+          [
+            31263.3,
+            9833.4
+          ],
+          [
+            31283.1,
+            9848.3
+          ],
+          [
+            31292.2,
+            9870.9
+          ],
+          [
+            31293.8,
+            9895.3
+          ],
+          [
+            31297.7,
+            9919.4
+          ],
+          [
+            31313.5,
+            9937.9
+          ],
+          [
+            31327.4,
+            9956.9
+          ],
+          [
+            31311.3,
+            9992.2
+          ],
+          [
+            31294.7,
+            10008.6
+          ],
+          [
+            31305.6,
+            10038.2
+          ],
+          [
+            31119.5,
+            10125.8
+          ],
+          [
+            31175.7,
+            10103.4
+          ],
+          [
+            31514.8,
+            9960.1
+          ],
+          [
+            31570.2,
+            9936.6
+          ],
+          [
+            31632.7,
+            9949.0
+          ],
+          [
+            31715.8,
+            9864.2
+          ],
+          [
+            31730.1,
+            9857.9
+          ],
+          [
+            31802.9,
+            9813.5
+          ],
+          [
+            31870.7,
+            9809.3
+          ],
+          [
+            31934.8,
+            9827.4
+          ],
+          [
+            31909.1,
+            9875.3
+          ],
+          [
+            32007.3,
+            9903.8
+          ],
+          [
+            32037.4,
+            9973.5
+          ],
+          [
+            32013.8,
+            10061.0
+          ],
+          [
+            32065.9,
+            10100.3
+          ],
+          [
+            32128.3,
+            10093.4
+          ]
+        ],
+        "shore": [
+          31371.6,
+          9622.8
+        ]
       },
       "Red Knife Anchorage": {
-        "bearing": 225
+        "bearing": 225.0,
+        "outline": [
+          [
+            32187.2,
+            16245.4
+          ],
+          [
+            31983.7,
+            16146.4
+          ],
+          [
+            31819.3,
+            16194.0
+          ],
+          [
+            31725.2,
+            16110.3
+          ],
+          [
+            31668.0,
+            16022.3
+          ],
+          [
+            31558.1,
+            15895.7
+          ],
+          [
+            31722.6,
+            15810.7
+          ],
+          [
+            31882.3,
+            15726.3
+          ],
+          [
+            32083.8,
+            15761.0
+          ],
+          [
+            32161.2,
+            15878.5
+          ],
+          [
+            32350.3,
+            15916.0
+          ],
+          [
+            32328.5,
+            16028.0
+          ],
+          [
+            32314.9,
+            16144.8
+          ]
+        ],
+        "shore": [
+          31771.0,
+          15785.1
+        ]
       },
       "The Broken Mast": {
-        "bearing": 315
+        "bearing": 315.0,
+        "outline": [
+          [
+            13648.8,
+            19598.8
+          ],
+          [
+            13830.5,
+            19467.9
+          ],
+          [
+            14089.3,
+            19392.6
+          ],
+          [
+            14365.4,
+            19434.7
+          ],
+          [
+            14552.3,
+            19551.9
+          ],
+          [
+            14577.7,
+            19709.7
+          ],
+          [
+            14814.0,
+            19765.6
+          ],
+          [
+            14985.1,
+            19908.6
+          ],
+          [
+            14908.2,
+            20071.3
+          ],
+          [
+            14919.0,
+            20322.2
+          ],
+          [
+            14556.3,
+            20359.4
+          ],
+          [
+            14250.0,
+            20347.6
+          ],
+          [
+            14001.9,
+            20267.6
+          ],
+          [
+            13838.0,
+            20151.6
+          ],
+          [
+            13799.9,
+            20011.0
+          ],
+          [
+            13483.1,
+            19919.4
+          ],
+          [
+            13472.9,
+            19740.4
+          ]
+        ],
+        "shore": [
+          14553.5,
+          19559.1
+        ]
       },
       "Black Gull Haven": {
-        "bearing": 80
+        "bearing": 88.1,
+        "outline": [
+          [
+            29301.9,
+            19030.9
+          ],
+          [
+            29313.1,
+            19063.8
+          ],
+          [
+            29322.5,
+            19097.0
+          ],
+          [
+            29329.8,
+            19130.2
+          ],
+          [
+            29334.4,
+            19163.3
+          ],
+          [
+            29335.2,
+            19195.5
+          ],
+          [
+            29331.7,
+            19226.9
+          ],
+          [
+            29323.8,
+            19256.8
+          ],
+          [
+            29311.0,
+            19285.3
+          ],
+          [
+            29293.4,
+            19312.0
+          ],
+          [
+            29271.0,
+            19337.2
+          ],
+          [
+            29244.4,
+            19360.8
+          ],
+          [
+            29214.4,
+            19383.4
+          ],
+          [
+            29181.4,
+            19404.6
+          ],
+          [
+            29146.3,
+            19425.1
+          ],
+          [
+            29109.8,
+            19444.6
+          ],
+          [
+            29072.4,
+            19463.3
+          ],
+          [
+            29034.5,
+            19480.8
+          ],
+          [
+            28996.7,
+            19497.0
+          ],
+          [
+            28959.0,
+            19511.5
+          ],
+          [
+            28921.7,
+            19523.7
+          ],
+          [
+            28884.8,
+            19533.5
+          ],
+          [
+            28848.3,
+            19540.0
+          ],
+          [
+            28812.1,
+            19543.4
+          ],
+          [
+            28776.2,
+            19543.3
+          ],
+          [
+            28740.4,
+            19539.9
+          ],
+          [
+            28704.6,
+            19533.6
+          ],
+          [
+            28669.1,
+            19524.8
+          ],
+          [
+            28633.4,
+            19514.1
+          ],
+          [
+            28597.7,
+            19501.8
+          ],
+          [
+            28561.8,
+            19488.9
+          ],
+          [
+            28526.0,
+            19475.6
+          ],
+          [
+            28490.2,
+            19462.2
+          ],
+          [
+            28454.6,
+            19448.8
+          ],
+          [
+            28419.4,
+            19435.3
+          ],
+          [
+            28384.5,
+            19421.6
+          ],
+          [
+            28350.1,
+            19407.6
+          ],
+          [
+            28316.2,
+            19392.8
+          ],
+          [
+            28282.7,
+            19377.1
+          ],
+          [
+            28250.1,
+            19360.3
+          ],
+          [
+            28218.3,
+            19342.2
+          ],
+          [
+            28187.6,
+            19322.5
+          ],
+          [
+            28158.3,
+            19301.7
+          ],
+          [
+            28130.8,
+            19279.4
+          ],
+          [
+            28105.8,
+            19255.3
+          ],
+          [
+            28083.4,
+            19229.8
+          ],
+          [
+            28064.6,
+            19202.9
+          ],
+          [
+            28049.5,
+            19174.7
+          ],
+          [
+            28038.3,
+            19145.4
+          ],
+          [
+            28031.2,
+            19115.1
+          ],
+          [
+            28028.0,
+            19083.8
+          ],
+          [
+            28028.4,
+            19052.1
+          ],
+          [
+            28032.1,
+            19019.9
+          ],
+          [
+            28038.2,
+            18987.4
+          ],
+          [
+            28046.4,
+            18954.7
+          ],
+          [
+            28056.2,
+            18922.1
+          ],
+          [
+            28067.1,
+            18889.5
+          ],
+          [
+            28078.8,
+            18857.2
+          ],
+          [
+            28091.2,
+            18825.3
+          ],
+          [
+            28104.4,
+            18793.9
+          ],
+          [
+            28118.9,
+            18763.4
+          ],
+          [
+            28134.6,
+            18733.6
+          ],
+          [
+            28152.2,
+            18705.2
+          ],
+          [
+            28171.9,
+            18678.0
+          ],
+          [
+            28193.8,
+            18652.4
+          ],
+          [
+            28218.2,
+            18628.2
+          ],
+          [
+            28245.2,
+            18605.6
+          ],
+          [
+            28274.4,
+            18584.5
+          ],
+          [
+            28305.5,
+            18564.8
+          ],
+          [
+            28338.7,
+            18546.5
+          ],
+          [
+            28373.3,
+            18529.7
+          ],
+          [
+            28409.1,
+            18514.3
+          ],
+          [
+            28446.0,
+            18500.4
+          ],
+          [
+            28483.5,
+            18488.5
+          ],
+          [
+            28523.8,
+            18507.5
+          ],
+          [
+            28560.6,
+            18471.0
+          ],
+          [
+            28599.7,
+            18465.9
+          ],
+          [
+            28638.8,
+            18463.4
+          ],
+          [
+            28677.7,
+            18463.5
+          ],
+          [
+            28716.5,
+            18466.4
+          ],
+          [
+            28754.8,
+            18471.8
+          ],
+          [
+            28792.5,
+            18479.7
+          ],
+          [
+            28829.6,
+            18489.8
+          ],
+          [
+            28865.5,
+            18502.1
+          ],
+          [
+            28900.6,
+            18516.3
+          ],
+          [
+            28934.3,
+            18532.2
+          ],
+          [
+            28966.4,
+            18549.7
+          ],
+          [
+            28997.1,
+            18568.5
+          ],
+          [
+            29026.1,
+            18588.7
+          ],
+          [
+            29053.2,
+            18610.3
+          ],
+          [
+            29078.4,
+            18633.1
+          ],
+          [
+            29101.6,
+            18657.1
+          ],
+          [
+            29123.2,
+            18682.0
+          ],
+          [
+            29143.0,
+            18707.8
+          ],
+          [
+            29161.2,
+            18734.5
+          ],
+          [
+            29178.1,
+            18761.9
+          ],
+          [
+            29193.9,
+            18789.7
+          ],
+          [
+            29208.9,
+            18818.0
+          ],
+          [
+            29223.3,
+            18846.8
+          ],
+          [
+            29237.1,
+            18876.2
+          ],
+          [
+            29250.6,
+            18905.9
+          ],
+          [
+            29264.0,
+            18936.2
+          ],
+          [
+            29277.1,
+            18967.1
+          ],
+          [
+            29289.8,
+            18998.7
+          ]
+        ],
+        "shore": [
+          28807.0,
+          19543.3
+        ]
       },
       "Northwatch": {
-        "bearing": 260
+        "bearing": 260.0,
+        "outline": [
+          [
+            13222.6,
+            1561.8
+          ],
+          [
+            13119.9,
+            1575.0
+          ],
+          [
+            13094.3,
+            1483.1
+          ],
+          [
+            13021.0,
+            1470.2
+          ],
+          [
+            12876.1,
+            1445.4
+          ],
+          [
+            12900.1,
+            1375.6
+          ],
+          [
+            12967.7,
+            1324.9
+          ],
+          [
+            12991.9,
+            1255.6
+          ],
+          [
+            13094.3,
+            1231.5
+          ],
+          [
+            13195.8,
+            1262.9
+          ],
+          [
+            13274.3,
+            1275.3
+          ],
+          [
+            13385.8,
+            1275.7
+          ],
+          [
+            13381.4,
+            1346.3
+          ],
+          [
+            13449.6,
+            1392.2
+          ],
+          [
+            13446.9,
+            1454.0
+          ],
+          [
+            13409.2,
+            1514.6
+          ],
+          [
+            13324.9,
+            1554.3
+          ]
+        ],
+        "shore": [
+          13159.7,
+          1251.7
+        ]
+      },
+      "Saint Brigid": {
+        "shore": [
+          10780.1,
+          4575.3
+        ],
+        "bearing": 245.0
+      },
+      "Port Azure": {
+        "shore": [
+          10069.9,
+          5702.5
+        ],
+        "bearing": 178.0
+      },
+      "Pelican's Rest": {
+        "shore": [
+          12325.4,
+          5806.1
+        ],
+        "bearing": 8.0
+      },
+      "Cormorant Quay": {
+        "shore": [
+          11246.3,
+          6793.1
+        ],
+        "bearing": 92.0
+      },
+      "Saint Edmund's Rest": {
+        "shore": [
+          10735.4,
+          6446.2
+        ],
+        "bearing": 125.0
+      },
+      "Blackwater Reach": {
+        "shore": [
+          10635.3,
+          11778.5
+        ],
+        "bearing": 178.0
+      },
+      "San Telmo": {
+        "shore": [
+          10553.8,
+          12597.3
+        ],
+        "bearing": 138.0
+      },
+      "Mariner's Rest": {
+        "shore": [
+          11702.6,
+          10282.8
+        ],
+        "bearing": 278.0
+      },
+      "Puerto Cielo": {
+        "shore": [
+          12629.9,
+          11827.6
+        ],
+        "bearing": 4.0
+      },
+      "Bellweather Cay": {
+        "shore": [
+          12029.8,
+          13068.1
+        ],
+        "bearing": 68.0
+      },
+      "Nueva Esperanza": {
+        "shore": [
+          18507.3,
+          3356.7
+        ],
+        "bearing": 215.0
+      },
+      "San Aurelio": {
+        "shore": [
+          20364.9,
+          2789.3
+        ],
+        "bearing": 278.0
+      },
+      "Sugarhook": {
+        "shore": [
+          21732.3,
+          3740.9
+        ],
+        "bearing": 335.0
+      },
+      "Crown's Fall": {
+        "shore": [
+          22039.4,
+          5263.1
+        ],
+        "bearing": 22.0
+      },
+      "Port de Lune": {
+        "shore": [
+          18137.2,
+          5293.5
+        ],
+        "bearing": 158.0
+      },
+      "Santa Isabela": {
+        "shore": [
+          20718.6,
+          6314.3
+        ],
+        "bearing": 72.0
+      },
+      "Redoubt": {
+        "shore": [
+          23853.9,
+          11201.7
+        ],
+        "bearing": 264.7
+      },
+      "Mermaid's Rest": {
+        "shore": [
+          24731.7,
+          11213.8
+        ],
+        "bearing": 338.0
+      },
+      "Last Light": {
+        "shore": [
+          24162.0,
+          12014.3
+        ],
+        "bearing": 43.0
+      },
+      "Saint's Refuge": {
+        "shore": [
+          23447.8,
+          12042.4
+        ],
+        "bearing": 124.0
+      },
+      "Stormhaven": {
+        "shore": [
+          22073.0,
+          11674.4
+        ],
+        "bearing": 178.0
+      },
+      "Gallows Key": {
+        "shore": [
+          23241.1,
+          11196.3
+        ],
+        "bearing": 272.3
+      },
+      "Puerto Escondido": {
+        "shore": [
+          23821.0,
+          12020.0
+        ],
+        "bearing": 78.0
       }
     },
     "SHIPYARD_DEFINITIONS": {
@@ -8003,19 +11036,2945 @@
       "32": "Candle Cay",
       "33": "The Two Aunts",
       "34": "Frigatebird Key",
-      "35": "Old Nets",
-      "36": "Cooper's Cay",
-      "37": "Anchor Key",
-      "38": "Mango Spit",
-      "39": "The Thimble",
-      "40": "Windlass Rock",
-      "41": "Sandpiper Cay",
-      "42": "Castaway Key",
-      "43": "Ram's Head",
-      "44": "Starboard Rock",
-      "45": "Farewell Cay"
+      "35": "Cooper's Cay",
+      "36": "Anchor Key",
+      "37": "Mango Spit",
+      "38": "The Thimble",
+      "39": "Windlass Rock",
+      "40": "Sandpiper Cay",
+      "41": "Castaway Key",
+      "42": "Ram's Head",
+      "43": "Starboard Rock",
+      "44": "Farewell Cay"
     },
-    "ISLAND_PROPERTIES": {}
+    "ISLAND_PROPERTIES": {
+      "Rookery Cove": {
+        "description": "Hidden deep within a densely forested island, Rookery Cove occupies a sheltered natural harbour accessible only through a long, narrow channel. The surrounding headlands conceal the anchorage from passing ships, while the restricted entrance makes it exceptionally easy to defend. A handful of weathered buildings and wooden jetties stand at the head of the inlet, providing shelter, supplies and discreet repairs to vessels whose captains would rather avoid official scrutiny. Few places in the Caribbean are better suited to concealing a fleet.",
+        "hidden": true
+      }
+    },
+    "SCATTERED_CAY_OUTLINES": {
+      "0": [
+        [
+          3399.9,
+          9084.4
+        ],
+        [
+          3405.0,
+          9165.7
+        ],
+        [
+          3344.5,
+          9200.0
+        ],
+        [
+          3289.5,
+          9187.3
+        ],
+        [
+          3263.9,
+          9134.6
+        ],
+        [
+          3272.8,
+          9081.6
+        ],
+        [
+          3297.3,
+          9015.6
+        ],
+        [
+          3362.4,
+          9022.0
+        ]
+      ],
+      "1": [
+        [
+          6828.4,
+          11887.0
+        ],
+        [
+          6820.4,
+          11945.8
+        ],
+        [
+          6756.0,
+          11974.7
+        ],
+        [
+          6679.1,
+          11988.9
+        ],
+        [
+          6642.9,
+          11940.4
+        ],
+        [
+          6640.3,
+          11894.8
+        ],
+        [
+          6685.4,
+          11858.2
+        ],
+        [
+          6757.0,
+          11858.2
+        ]
+      ],
+      "2": [
+        [
+          9020.8,
+          7641.0
+        ],
+        [
+          9053.2,
+          7688.4
+        ],
+        [
+          9007.4,
+          7728.3
+        ],
+        [
+          8968.6,
+          7764.5
+        ],
+        [
+          8900.5,
+          7775.0
+        ],
+        [
+          8831.2,
+          7748.1
+        ],
+        [
+          8814.7,
+          7688.7
+        ],
+        [
+          8844.3,
+          7636.7
+        ],
+        [
+          8906.2,
+          7616.3
+        ],
+        [
+          8964.8,
+          7621.1
+        ]
+      ],
+      "3": [
+        [
+          15090.5,
+          3279.6
+        ],
+        [
+          15100.7,
+          3241.8
+        ],
+        [
+          15174.1,
+          3224.6
+        ],
+        [
+          15252.6,
+          3235.2
+        ],
+        [
+          15274.7,
+          3271.8
+        ],
+        [
+          15260.7,
+          3301.9
+        ],
+        [
+          15219.4,
+          3322.0
+        ],
+        [
+          15158.1,
+          3332.0
+        ],
+        [
+          15093.8,
+          3315.3
+        ]
+      ],
+      "4": [
+        [
+          15246.8,
+          7863.0
+        ],
+        [
+          15294.2,
+          7823.7
+        ],
+        [
+          15345.4,
+          7857.2
+        ],
+        [
+          15367.3,
+          7899.1
+        ],
+        [
+          15389.9,
+          7951.3
+        ],
+        [
+          15340.3,
+          7989.8
+        ],
+        [
+          15277.4,
+          7996.4
+        ],
+        [
+          15211.4,
+          7986.7
+        ],
+        [
+          15201.3,
+          7931.8
+        ],
+        [
+          15175.5,
+          7877.4
+        ]
+      ],
+      "5": [
+        [
+          15578.9,
+          10219.0
+        ],
+        [
+          15554.3,
+          10174.7
+        ],
+        [
+          15601.7,
+          10143.1
+        ],
+        [
+          15624.8,
+          10119.9
+        ],
+        [
+          15659.6,
+          10108.0
+        ],
+        [
+          15710.4,
+          10103.5
+        ],
+        [
+          15723.5,
+          10148.3
+        ],
+        [
+          15722.3,
+          10186.4
+        ],
+        [
+          15711.1,
+          10227.3
+        ],
+        [
+          15669.8,
+          10253.1
+        ],
+        [
+          15621.7,
+          10241.9
+        ]
+      ],
+      "6": [
+        [
+          25883.6,
+          3111.3
+        ],
+        [
+          25833.5,
+          3119.3
+        ],
+        [
+          25790.5,
+          3103.0
+        ],
+        [
+          25752.9,
+          3081.9
+        ],
+        [
+          25732.7,
+          3046.1
+        ],
+        [
+          25784.0,
+          3026.1
+        ],
+        [
+          25815.9,
+          3008.8
+        ],
+        [
+          25864.6,
+          2994.6
+        ],
+        [
+          25900.7,
+          3020.6
+        ],
+        [
+          25906.0,
+          3051.8
+        ],
+        [
+          25921.7,
+          3086.0
+        ]
+      ],
+      "7": [
+        [
+          17315.2,
+          14974.7
+        ],
+        [
+          17369.3,
+          14928.7
+        ],
+        [
+          17404.5,
+          14992.3
+        ],
+        [
+          17464.7,
+          15018.3
+        ],
+        [
+          17447.4,
+          15075.1
+        ],
+        [
+          17406.7,
+          15114.0
+        ],
+        [
+          17352.1,
+          15106.1
+        ],
+        [
+          17304.7,
+          15097.0
+        ],
+        [
+          17249.4,
+          15063.5
+        ],
+        [
+          17267.0,
+          15005.0
+        ]
+      ],
+      "8": [
+        [
+          26611.4,
+          10058.8
+        ],
+        [
+          26650.0,
+          10060.2
+        ],
+        [
+          26680.3,
+          10077.8
+        ],
+        [
+          26697.5,
+          10106.8
+        ],
+        [
+          26683.1,
+          10136.3
+        ],
+        [
+          26655.9,
+          10150.8
+        ],
+        [
+          26624.8,
+          10161.3
+        ],
+        [
+          26578.4,
+          10158.3
+        ],
+        [
+          26573.5,
+          10117.3
+        ],
+        [
+          26569.2,
+          10075.9
+        ]
+      ],
+      "9": [
+        [
+          11585.4,
+          14194.9
+        ],
+        [
+          11620.3,
+          14173.5
+        ],
+        [
+          11663.0,
+          14178.6
+        ],
+        [
+          11715.3,
+          14189.9
+        ],
+        [
+          11722.8,
+          14237.0
+        ],
+        [
+          11701.8,
+          14274.9
+        ],
+        [
+          11664.1,
+          14290.5
+        ],
+        [
+          11626.0,
+          14330.6
+        ],
+        [
+          11579.3,
+          14304.8
+        ],
+        [
+          11553.3,
+          14266.6
+        ],
+        [
+          11565.3,
+          14226.2
+        ]
+      ],
+      "10": [
+        [
+          14515.6,
+          6207.8
+        ],
+        [
+          14522.3,
+          6247.2
+        ],
+        [
+          14459.3,
+          6280.8
+        ],
+        [
+          14387.9,
+          6254.2
+        ],
+        [
+          14358.5,
+          6219.8
+        ],
+        [
+          14399.3,
+          6189.8
+        ],
+        [
+          14469.0,
+          6177.1
+        ]
+      ],
+      "11": [
+        [
+          4023.4,
+          13217.8
+        ],
+        [
+          4054.6,
+          13243.0
+        ],
+        [
+          4054.4,
+          13277.3
+        ],
+        [
+          4030.1,
+          13312.2
+        ],
+        [
+          3973.3,
+          13312.9
+        ],
+        [
+          3935.2,
+          13293.2
+        ],
+        [
+          3887.7,
+          13274.6
+        ],
+        [
+          3878.6,
+          13233.1
+        ],
+        [
+          3937.5,
+          13218.0
+        ],
+        [
+          3979.6,
+          13209.9
+        ]
+      ],
+      "12": [
+        [
+          22733.3,
+          8058.9
+        ],
+        [
+          22687.7,
+          8074.7
+        ],
+        [
+          22636.1,
+          8068.9
+        ],
+        [
+          22585.8,
+          8059.4
+        ],
+        [
+          22547.3,
+          8033.8
+        ],
+        [
+          22561.8,
+          8001.4
+        ],
+        [
+          22621.6,
+          7993.1
+        ],
+        [
+          22661.1,
+          7983.0
+        ],
+        [
+          22709.2,
+          7986.2
+        ],
+        [
+          22726.6,
+          8009.8
+        ],
+        [
+          22760.4,
+          8033.3
+        ]
+      ],
+      "13": [
+        [
+          8589.8,
+          13333.1
+        ],
+        [
+          8552.0,
+          13357.1
+        ],
+        [
+          8511.3,
+          13342.1
+        ],
+        [
+          8466.4,
+          13329.6
+        ],
+        [
+          8451.4,
+          13283.1
+        ],
+        [
+          8489.7,
+          13251.6
+        ],
+        [
+          8496.5,
+          13204.9
+        ],
+        [
+          8539.1,
+          13215.9
+        ],
+        [
+          8576.7,
+          13219.5
+        ],
+        [
+          8604.6,
+          13250.2
+        ],
+        [
+          8612.6,
+          13294.2
+        ]
+      ],
+      "14": [
+        [
+          15673.6,
+          13161.8
+        ],
+        [
+          15700.8,
+          13194.4
+        ],
+        [
+          15721.4,
+          13228.2
+        ],
+        [
+          15715.0,
+          13269.7
+        ],
+        [
+          15698.4,
+          13303.8
+        ],
+        [
+          15669.7,
+          13325.2
+        ],
+        [
+          15636.4,
+          13316.9
+        ],
+        [
+          15613.0,
+          13287.1
+        ],
+        [
+          15602.4,
+          13247.0
+        ],
+        [
+          15609.0,
+          13202.9
+        ],
+        [
+          15632.0,
+          13159.2
+        ]
+      ],
+      "15": [
+        [
+          24102.5,
+          14375.4
+        ],
+        [
+          24055.0,
+          14338.6
+        ],
+        [
+          24021.3,
+          14305.9
+        ],
+        [
+          24023.0,
+          14265.2
+        ],
+        [
+          24029.2,
+          14213.7
+        ],
+        [
+          24093.4,
+          14187.1
+        ],
+        [
+          24151.3,
+          14221.9
+        ],
+        [
+          24196.1,
+          14242.7
+        ],
+        [
+          24240.3,
+          14280.0
+        ],
+        [
+          24211.6,
+          14324.7
+        ],
+        [
+          24157.1,
+          14343.0
+        ]
+      ],
+      "16": [
+        [
+          5680.5,
+          3146.2
+        ],
+        [
+          5745.9,
+          3153.1
+        ],
+        [
+          5803.9,
+          3164.7
+        ],
+        [
+          5797.5,
+          3204.1
+        ],
+        [
+          5786.1,
+          3245.8
+        ],
+        [
+          5718.9,
+          3251.6
+        ],
+        [
+          5683.3,
+          3219.8
+        ],
+        [
+          5659.0,
+          3187.8
+        ]
+      ],
+      "17": [
+        [
+          8269.0,
+          4484.5
+        ],
+        [
+          8209.6,
+          4444.0
+        ],
+        [
+          8273.2,
+          4406.7
+        ],
+        [
+          8337.4,
+          4376.6
+        ],
+        [
+          8411.3,
+          4402.7
+        ],
+        [
+          8403.5,
+          4453.1
+        ],
+        [
+          8403.3,
+          4505.9
+        ],
+        [
+          8324.1,
+          4501.1
+        ]
+      ],
+      "18": [
+        [
+          12618.8,
+          2921.6
+        ],
+        [
+          12597.7,
+          2970.4
+        ],
+        [
+          12541.4,
+          2996.9
+        ],
+        [
+          12491.6,
+          2963.9
+        ],
+        [
+          12457.3,
+          2934.4
+        ],
+        [
+          12425.1,
+          2887.4
+        ],
+        [
+          12470.5,
+          2850.1
+        ],
+        [
+          12518.4,
+          2821.9
+        ],
+        [
+          12577.7,
+          2832.0
+        ],
+        [
+          12600.5,
+          2877.8
+        ]
+      ],
+      "19": [
+        [
+          13954.6,
+          11370.0
+        ],
+        [
+          13883.2,
+          11347.5
+        ],
+        [
+          13907.3,
+          11297.0
+        ],
+        [
+          13914.7,
+          11244.0
+        ],
+        [
+          13994.3,
+          11237.1
+        ],
+        [
+          14054.1,
+          11261.3
+        ],
+        [
+          14113.9,
+          11296.6
+        ],
+        [
+          14097.8,
+          11352.6
+        ],
+        [
+          14017.9,
+          11362.7
+        ]
+      ],
+      "20": [
+        [
+          17794.2,
+          9157.0
+        ],
+        [
+          17717.2,
+          9171.0
+        ],
+        [
+          17653.9,
+          9181.3
+        ],
+        [
+          17597.5,
+          9158.9
+        ],
+        [
+          17603.4,
+          9124.8
+        ],
+        [
+          17640.4,
+          9094.1
+        ],
+        [
+          17720.2,
+          9089.7
+        ],
+        [
+          17761.3,
+          9120.8
+        ]
+      ],
+      "21": [
+        [
+          19039.0,
+          14577.3
+        ],
+        [
+          19100.4,
+          14560.1
+        ],
+        [
+          19163.6,
+          14563.8
+        ],
+        [
+          19226.9,
+          14575.2
+        ],
+        [
+          19255.1,
+          14608.5
+        ],
+        [
+          19215.8,
+          14637.4
+        ],
+        [
+          19167.8,
+          14653.2
+        ],
+        [
+          19111.8,
+          14655.0
+        ],
+        [
+          19050.9,
+          14644.6
+        ],
+        [
+          19062.4,
+          14612.0
+        ]
+      ],
+      "22": [
+        [
+          22889.4,
+          4316.7
+        ],
+        [
+          22862.4,
+          4284.6
+        ],
+        [
+          22890.9,
+          4253.1
+        ],
+        [
+          22934.0,
+          4241.7
+        ],
+        [
+          22974.0,
+          4253.8
+        ],
+        [
+          23007.1,
+          4276.7
+        ],
+        [
+          22996.4,
+          4310.4
+        ],
+        [
+          22978.6,
+          4336.2
+        ],
+        [
+          22944.4,
+          4345.4
+        ],
+        [
+          22906.4,
+          4344.3
+        ]
+      ],
+      "23": [
+        [
+          26510.1,
+          8075.5
+        ],
+        [
+          26473.5,
+          8134.7
+        ],
+        [
+          26407.3,
+          8166.2
+        ],
+        [
+          26363.2,
+          8109.7
+        ],
+        [
+          26331.7,
+          8037.3
+        ],
+        [
+          26407.7,
+          8013.5
+        ],
+        [
+          26482.0,
+          8002.7
+        ]
+      ],
+      "24": [
+        [
+          488.1,
+          18979.8
+        ],
+        [
+          505.5,
+          19042.1
+        ],
+        [
+          533.7,
+          19088.8
+        ],
+        [
+          502.9,
+          19138.4
+        ],
+        [
+          438.9,
+          19166.1
+        ],
+        [
+          373.9,
+          19143.8
+        ],
+        [
+          310.3,
+          19114.7
+        ],
+        [
+          330.9,
+          19059.1
+        ],
+        [
+          367.2,
+          19026.1
+        ],
+        [
+          412.0,
+          19003.6
+        ]
+      ],
+      "25": [
+        [
+          451.3,
+          19706.2
+        ],
+        [
+          492.6,
+          19680.5
+        ],
+        [
+          537.1,
+          19699.4
+        ],
+        [
+          555.3,
+          19749.7
+        ],
+        [
+          566.7,
+          19811.7
+        ],
+        [
+          521.1,
+          19842.8
+        ],
+        [
+          473.2,
+          19851.1
+        ],
+        [
+          445.7,
+          19804.3
+        ],
+        [
+          444.2,
+          19757.2
+        ]
+      ],
+      "26": [
+        [
+          909.6,
+          20016.2
+        ],
+        [
+          908.4,
+          19970.8
+        ],
+        [
+          921.1,
+          19930.7
+        ],
+        [
+          969.5,
+          19923.7
+        ],
+        [
+          1006.4,
+          19943.2
+        ],
+        [
+          1022.5,
+          19976.5
+        ],
+        [
+          1006.8,
+          20012.7
+        ],
+        [
+          961.7,
+          20035.9
+        ]
+      ],
+      "27": [
+        [
+          884.4,
+          20510.9
+        ],
+        [
+          930.4,
+          20535.9
+        ],
+        [
+          915.6,
+          20579.4
+        ],
+        [
+          866.4,
+          20599.2
+        ],
+        [
+          794.1,
+          20597.9
+        ],
+        [
+          775.9,
+          20539.7
+        ],
+        [
+          820.1,
+          20491.9
+        ]
+      ],
+      "28": [
+        [
+          1463.8,
+          20560.4
+        ],
+        [
+          1524.4,
+          20573.8
+        ],
+        [
+          1584.3,
+          20582.2
+        ],
+        [
+          1574.5,
+          20648.9
+        ],
+        [
+          1560.9,
+          20707.5
+        ],
+        [
+          1501.8,
+          20742.3
+        ],
+        [
+          1467.4,
+          20678.8
+        ],
+        [
+          1458.9,
+          20629.4
+        ]
+      ],
+      "29": [
+        [
+          1145.7,
+          20956.0
+        ],
+        [
+          1199.9,
+          20962.8
+        ],
+        [
+          1238.3,
+          20971.4
+        ],
+        [
+          1277.9,
+          20993.6
+        ],
+        [
+          1273.1,
+          21034.8
+        ],
+        [
+          1258.1,
+          21078.1
+        ],
+        [
+          1206.2,
+          21087.3
+        ],
+        [
+          1161.0,
+          21072.4
+        ],
+        [
+          1137.8,
+          21038.8
+        ],
+        [
+          1125.1,
+          20999.3
+        ]
+      ],
+      "30": [
+        [
+          909.2,
+          19420.3
+        ],
+        [
+          959.3,
+          19455.0
+        ],
+        [
+          959.6,
+          19498.8
+        ],
+        [
+          956.8,
+          19540.4
+        ],
+        [
+          910.2,
+          19574.8
+        ],
+        [
+          843.6,
+          19565.3
+        ],
+        [
+          779.2,
+          19531.8
+        ],
+        [
+          789.9,
+          19471.3
+        ],
+        [
+          838.3,
+          19428.8
+        ]
+      ],
+      "31": [
+        [
+          863.0,
+          18844.6
+        ],
+        [
+          784.9,
+          18855.1
+        ],
+        [
+          731.1,
+          18805.4
+        ],
+        [
+          729.9,
+          18739.7
+        ],
+        [
+          801.5,
+          18712.6
+        ],
+        [
+          888.8,
+          18679.6
+        ],
+        [
+          912.6,
+          18753.4
+        ],
+        [
+          914.8,
+          18807.1
+        ]
+      ],
+      "32": [
+        [
+          1867.6,
+          21086.9
+        ],
+        [
+          1824.3,
+          21035.5
+        ],
+        [
+          1853.2,
+          20981.7
+        ],
+        [
+          1869.4,
+          20935.5
+        ],
+        [
+          1924.1,
+          20912.6
+        ],
+        [
+          1980.5,
+          20938.7
+        ],
+        [
+          2001.7,
+          20993.1
+        ],
+        [
+          1995.6,
+          21054.8
+        ],
+        [
+          1937.5,
+          21088.7
+        ]
+      ],
+      "33": [
+        [
+          2028.8,
+          21470.5
+        ],
+        [
+          2018.8,
+          21522.7
+        ],
+        [
+          1987.9,
+          21557.9
+        ],
+        [
+          1953.1,
+          21593.7
+        ],
+        [
+          1900.3,
+          21583.3
+        ],
+        [
+          1835.7,
+          21577.1
+        ],
+        [
+          1839.6,
+          21521.0
+        ],
+        [
+          1825.1,
+          21470.7
+        ],
+        [
+          1865.1,
+          21428.8
+        ],
+        [
+          1925.9,
+          21428.4
+        ],
+        [
+          1964.9,
+          21458.3
+        ]
+      ],
+      "34": [
+        [
+          2487.6,
+          21596.8
+        ],
+        [
+          2534.7,
+          21643.2
+        ],
+        [
+          2495.9,
+          21693.1
+        ],
+        [
+          2466.1,
+          21743.8
+        ],
+        [
+          2388.9,
+          21759.2
+        ],
+        [
+          2315.4,
+          21732.6
+        ],
+        [
+          2295.4,
+          21676.2
+        ],
+        [
+          2295.3,
+          21620.9
+        ],
+        [
+          2362.8,
+          21600.4
+        ],
+        [
+          2418.3,
+          21593.9
+        ]
+      ],
+      "35": [
+        [
+          3098.6,
+          21669.3
+        ],
+        [
+          3102.4,
+          21718.7
+        ],
+        [
+          3029.1,
+          21734.5
+        ],
+        [
+          2970.3,
+          21720.8
+        ],
+        [
+          2914.5,
+          21685.4
+        ],
+        [
+          2963.1,
+          21642.2
+        ],
+        [
+          3045.2,
+          21631.8
+        ]
+      ],
+      "36": [
+        [
+          3202.4,
+          22067.9
+        ],
+        [
+          3234.9,
+          22017.9
+        ],
+        [
+          3309.8,
+          21999.5
+        ],
+        [
+          3388.7,
+          22013.6
+        ],
+        [
+          3399.4,
+          22068.4
+        ],
+        [
+          3398.1,
+          22114.2
+        ],
+        [
+          3351.5,
+          22154.1
+        ],
+        [
+          3284.9,
+          22134.0
+        ],
+        [
+          3212.4,
+          22121.9
+        ]
+      ],
+      "37": [
+        [
+          3696.9,
+          21574.4
+        ],
+        [
+          3756.6,
+          21525.6
+        ],
+        [
+          3835.9,
+          21536.3
+        ],
+        [
+          3925.3,
+          21578.5
+        ],
+        [
+          3890.1,
+          21663.6
+        ],
+        [
+          3789.6,
+          21658.5
+        ],
+        [
+          3690.0,
+          21654.3
+        ]
+      ],
+      "38": [
+        [
+          4707.2,
+          21652.8
+        ],
+        [
+          4688.6,
+          21720.5
+        ],
+        [
+          4632.6,
+          21742.8
+        ],
+        [
+          4576.6,
+          21733.6
+        ],
+        [
+          4566.9,
+          21675.1
+        ],
+        [
+          4570.0,
+          21623.2
+        ],
+        [
+          4611.4,
+          21582.2
+        ],
+        [
+          4669.1,
+          21597.8
+        ]
+      ],
+      "39": [
+        [
+          2122.0,
+          19561.4
+        ],
+        [
+          2098.4,
+          19496.1
+        ],
+        [
+          2104.2,
+          19436.2
+        ],
+        [
+          2117.1,
+          19366.5
+        ],
+        [
+          2168.5,
+          19374.8
+        ],
+        [
+          2202.9,
+          19407.1
+        ],
+        [
+          2220.9,
+          19457.8
+        ],
+        [
+          2202.1,
+          19506.3
+        ],
+        [
+          2172.4,
+          19540.4
+        ]
+      ],
+      "40": [
+        [
+          1639.4,
+          18825.1
+        ],
+        [
+          1600.4,
+          18852.6
+        ],
+        [
+          1570.8,
+          18877.8
+        ],
+        [
+          1511.3,
+          18883.9
+        ],
+        [
+          1475.6,
+          18854.1
+        ],
+        [
+          1458.9,
+          18819.2
+        ],
+        [
+          1498.5,
+          18791.8
+        ],
+        [
+          1551.3,
+          18793.7
+        ],
+        [
+          1617.1,
+          18786.8
+        ]
+      ],
+      "41": [
+        [
+          1934.3,
+          18924.7
+        ],
+        [
+          1981.7,
+          18903.8
+        ],
+        [
+          2055.6,
+          18888.2
+        ],
+        [
+          2105.3,
+          18917.9
+        ],
+        [
+          2145.1,
+          18946.3
+        ],
+        [
+          2111.9,
+          18976.3
+        ],
+        [
+          2065.9,
+          19000.8
+        ],
+        [
+          2000.7,
+          18989.1
+        ],
+        [
+          1931.8,
+          18984.9
+        ],
+        [
+          1901.4,
+          18953.9
+        ]
+      ],
+      "42": [
+        [
+          2027.5,
+          18401.1
+        ],
+        [
+          2081.4,
+          18401.2
+        ],
+        [
+          2110.4,
+          18424.5
+        ],
+        [
+          2141.7,
+          18448.3
+        ],
+        [
+          2156.5,
+          18488.0
+        ],
+        [
+          2095.3,
+          18513.9
+        ],
+        [
+          2021.4,
+          18505.5
+        ],
+        [
+          1963.5,
+          18491.6
+        ],
+        [
+          1941.7,
+          18461.7
+        ],
+        [
+          1930.5,
+          18430.2
+        ],
+        [
+          1964.0,
+          18401.3
+        ]
+      ],
+      "43": [
+        [
+          1616.0,
+          19268.6
+        ],
+        [
+          1643.8,
+          19295.7
+        ],
+        [
+          1671.6,
+          19344.9
+        ],
+        [
+          1585.8,
+          19342.8
+        ],
+        [
+          1531.4,
+          19350.5
+        ],
+        [
+          1477.4,
+          19328.4
+        ],
+        [
+          1477.9,
+          19287.5
+        ],
+        [
+          1506.9,
+          19250.5
+        ],
+        [
+          1573.1,
+          19235.2
+        ]
+      ],
+      "44": [
+        [
+          1247.6,
+          18362.5
+        ],
+        [
+          1190.5,
+          18332.4
+        ],
+        [
+          1164.5,
+          18285.8
+        ],
+        [
+          1188.2,
+          18235.8
+        ],
+        [
+          1258.8,
+          18209.7
+        ],
+        [
+          1336.4,
+          18216.3
+        ],
+        [
+          1382.7,
+          18253.0
+        ],
+        [
+          1430.6,
+          18296.4
+        ],
+        [
+          1392.2,
+          18344.9
+        ],
+        [
+          1319.9,
+          18363.0
+        ]
+      ]
+    },
+    "REEF_OUTLINES": {
+      "0": [
+        [
+          14795.4,
+          5322.0
+        ],
+        [
+          14800.3,
+          5337.2
+        ],
+        [
+          14802.1,
+          5355.0
+        ],
+        [
+          14780.0,
+          5370.0
+        ],
+        [
+          14743.5,
+          5374.1
+        ],
+        [
+          14711.0,
+          5368.3
+        ],
+        [
+          14681.4,
+          5362.1
+        ],
+        [
+          14652.4,
+          5350.8
+        ],
+        [
+          14646.6,
+          5332.3
+        ],
+        [
+          14667.2,
+          5317.2
+        ],
+        [
+          14688.6,
+          5304.9
+        ],
+        [
+          14718.4,
+          5296.7
+        ],
+        [
+          14754.1,
+          5295.9
+        ],
+        [
+          14785.1,
+          5305.2
+        ]
+      ],
+      "1": [
+        [
+          15348.2,
+          7575.4
+        ],
+        [
+          15297.9,
+          7629.4
+        ],
+        [
+          15200.0,
+          7642.9
+        ],
+        [
+          15122.4,
+          7666.3
+        ],
+        [
+          15028.0,
+          7664.3
+        ],
+        [
+          14947.6,
+          7630.2
+        ],
+        [
+          14916.9,
+          7574.2
+        ],
+        [
+          14940.8,
+          7520.9
+        ],
+        [
+          14960.1,
+          7468.4
+        ],
+        [
+          15017.6,
+          7417.4
+        ],
+        [
+          15119.2,
+          7415.0
+        ],
+        [
+          15206.9,
+          7434.4
+        ],
+        [
+          15272.6,
+          7470.4
+        ],
+        [
+          15333.8,
+          7514.5
+        ]
+      ],
+      "2": [
+        [
+          15742.3,
+          8166.7
+        ],
+        [
+          15711.2,
+          8198.6
+        ],
+        [
+          15652.4,
+          8216.2
+        ],
+        [
+          15605.9,
+          8241.9
+        ],
+        [
+          15529.4,
+          8247.0
+        ],
+        [
+          15464.7,
+          8228.5
+        ],
+        [
+          15424.5,
+          8201.9
+        ],
+        [
+          15408.6,
+          8171.8
+        ],
+        [
+          15403.0,
+          8138.1
+        ],
+        [
+          15448.7,
+          8109.9
+        ],
+        [
+          15522.3,
+          8101.1
+        ],
+        [
+          15591.7,
+          8102.4
+        ],
+        [
+          15654.2,
+          8114.5
+        ],
+        [
+          15723.6,
+          8131.8
+        ]
+      ],
+      "3": [
+        [
+          18051.8,
+          10025.8
+        ],
+        [
+          18036.0,
+          10037.9
+        ],
+        [
+          18006.2,
+          10047.2
+        ],
+        [
+          17967.1,
+          10047.4
+        ],
+        [
+          17940.8,
+          10036.8
+        ],
+        [
+          17918.1,
+          10028.4
+        ],
+        [
+          17899.9,
+          10017.0
+        ],
+        [
+          17900.4,
+          10002.7
+        ],
+        [
+          17927.5,
+          9992.8
+        ],
+        [
+          17959.3,
+          9987.7
+        ],
+        [
+          17993.1,
+          9986.1
+        ],
+        [
+          18029.5,
+          9988.6
+        ],
+        [
+          18053.2,
+          9999.6
+        ],
+        [
+          18056.6,
+          10013.1
+        ]
+      ],
+      "4": [
+        [
+          18225.6,
+          12222.2
+        ],
+        [
+          18244.8,
+          12273.4
+        ],
+        [
+          18182.3,
+          12322.7
+        ],
+        [
+          18050.8,
+          12336.1
+        ],
+        [
+          17934.2,
+          12321.0
+        ],
+        [
+          17833.3,
+          12305.2
+        ],
+        [
+          17727.7,
+          12278.5
+        ],
+        [
+          17683.4,
+          12228.4
+        ],
+        [
+          17739.2,
+          12180.7
+        ],
+        [
+          17816.6,
+          12145.4
+        ],
+        [
+          17915.7,
+          12121.5
+        ],
+        [
+          18041.8,
+          12099.5
+        ],
+        [
+          18160.2,
+          12127.4
+        ],
+        [
+          18201.4,
+          12178.4
+        ]
+      ],
+      "5": [
+        [
+          19072.1,
+          14026.0
+        ],
+        [
+          19081.7,
+          14068.2
+        ],
+        [
+          19028.0,
+          14101.1
+        ],
+        [
+          18958.4,
+          14117.6
+        ],
+        [
+          18888.2,
+          14127.7
+        ],
+        [
+          18811.4,
+          14123.6
+        ],
+        [
+          18732.4,
+          14105.6
+        ],
+        [
+          18716.9,
+          14063.2
+        ],
+        [
+          18733.7,
+          14025.9
+        ],
+        [
+          18767.3,
+          13994.5
+        ],
+        [
+          18808.9,
+          13957.0
+        ],
+        [
+          18893.9,
+          13950.1
+        ],
+        [
+          18967.2,
+          13969.4
+        ],
+        [
+          19017.9,
+          13996.4
+        ]
+      ],
+      "6": [
+        [
+          6677.3,
+          7599.3
+        ],
+        [
+          6677.6,
+          7613.9
+        ],
+        [
+          6659.0,
+          7625.1
+        ],
+        [
+          6636.0,
+          7631.8
+        ],
+        [
+          6612.6,
+          7639.4
+        ],
+        [
+          6582.2,
+          7638.8
+        ],
+        [
+          6559.9,
+          7629.9
+        ],
+        [
+          6551.1,
+          7618.2
+        ],
+        [
+          6543.0,
+          7606.6
+        ],
+        [
+          6548.1,
+          7593.5
+        ],
+        [
+          6567.8,
+          7582.5
+        ],
+        [
+          6599.4,
+          7581.9
+        ],
+        [
+          6626.5,
+          7584.8
+        ],
+        [
+          6650.1,
+          7590.9
+        ]
+      ],
+      "7": [
+        [
+          17061.4,
+          14139.2
+        ],
+        [
+          17039.2,
+          14185.6
+        ],
+        [
+          16985.7,
+          14227.4
+        ],
+        [
+          16899.7,
+          14259.6
+        ],
+        [
+          16799.9,
+          14243.2
+        ],
+        [
+          16732.6,
+          14206.2
+        ],
+        [
+          16684.7,
+          14166.1
+        ],
+        [
+          16639.7,
+          14116.7
+        ],
+        [
+          16680.1,
+          14065.9
+        ],
+        [
+          16765.0,
+          14040.9
+        ],
+        [
+          16844.6,
+          14023.2
+        ],
+        [
+          16933.5,
+          14023.0
+        ],
+        [
+          17031.5,
+          14037.1
+        ],
+        [
+          17064.5,
+          14089.6
+        ]
+      ],
+      "8": [
+        [
+          12189.1,
+          2716.8
+        ],
+        [
+          12198.4,
+          2740.1
+        ],
+        [
+          12199.1,
+          2767.4
+        ],
+        [
+          12150.1,
+          2786.9
+        ],
+        [
+          12083.4,
+          2789.6
+        ],
+        [
+          12023.6,
+          2786.2
+        ],
+        [
+          11963.1,
+          2777.6
+        ],
+        [
+          11909.1,
+          2758.2
+        ],
+        [
+          11901.0,
+          2728.6
+        ],
+        [
+          11943.0,
+          2705.1
+        ],
+        [
+          11991.6,
+          2689.2
+        ],
+        [
+          12046.6,
+          2675.0
+        ],
+        [
+          12118.6,
+          2671.2
+        ],
+        [
+          12167.7,
+          2692.8
+        ]
+      ],
+      "9": [
+        [
+          16043.2,
+          3125.9
+        ],
+        [
+          16033.4,
+          3139.7
+        ],
+        [
+          16008.0,
+          3148.5
+        ],
+        [
+          15978.6,
+          3151.8
+        ],
+        [
+          15949.5,
+          3151.7
+        ],
+        [
+          15915.5,
+          3150.2
+        ],
+        [
+          15898.1,
+          3137.8
+        ],
+        [
+          15897.1,
+          3124.2
+        ],
+        [
+          15912.5,
+          3113.4
+        ],
+        [
+          15921.4,
+          3100.2
+        ],
+        [
+          15950.6,
+          3092.9
+        ],
+        [
+          15983.6,
+          3096.0
+        ],
+        [
+          16004.6,
+          3105.7
+        ],
+        [
+          16025.1,
+          3113.8
+        ]
+      ],
+      "10": [
+        [
+          25528.4,
+          2328.5
+        ],
+        [
+          25504.5,
+          2386.8
+        ],
+        [
+          25418.7,
+          2423.3
+        ],
+        [
+          25337.9,
+          2453.0
+        ],
+        [
+          25234.6,
+          2473.9
+        ],
+        [
+          25118.4,
+          2462.0
+        ],
+        [
+          25059.5,
+          2410.3
+        ],
+        [
+          25046.3,
+          2358.3
+        ],
+        [
+          25019.6,
+          2303.6
+        ],
+        [
+          25068.6,
+          2249.7
+        ],
+        [
+          25177.8,
+          2228.7
+        ],
+        [
+          25284.0,
+          2231.4
+        ],
+        [
+          25383.3,
+          2244.4
+        ],
+        [
+          25466.7,
+          2278.2
+        ]
+      ],
+      "11": [
+        [
+          27835.1,
+          7905.0
+        ],
+        [
+          27825.1,
+          7939.9
+        ],
+        [
+          27749.8,
+          7952.7
+        ],
+        [
+          27677.7,
+          7948.1
+        ],
+        [
+          27612.2,
+          7943.4
+        ],
+        [
+          27551.6,
+          7927.1
+        ],
+        [
+          27502.7,
+          7899.6
+        ],
+        [
+          27521.8,
+          7865.9
+        ],
+        [
+          27572.7,
+          7842.7
+        ],
+        [
+          27628.4,
+          7826.3
+        ],
+        [
+          27696.2,
+          7813.2
+        ],
+        [
+          27770.0,
+          7821.8
+        ],
+        [
+          27817.4,
+          7846.7
+        ],
+        [
+          27828.6,
+          7876.2
+        ]
+      ],
+      "12": [
+        [
+          27600.1,
+          12843.7
+        ],
+        [
+          27589.8,
+          12859.8
+        ],
+        [
+          27570.9,
+          12872.9
+        ],
+        [
+          27544.8,
+          12885.3
+        ],
+        [
+          27503.0,
+          12892.3
+        ],
+        [
+          27459.3,
+          12886.9
+        ],
+        [
+          27434.0,
+          12873.5
+        ],
+        [
+          27410.7,
+          12861.0
+        ],
+        [
+          27404.6,
+          12844.9
+        ],
+        [
+          27422.8,
+          12829.8
+        ],
+        [
+          27458.3,
+          12820.1
+        ],
+        [
+          27500.4,
+          12821.9
+        ],
+        [
+          27539.1,
+          12822.4
+        ],
+        [
+          27580.9,
+          12828.2
+        ]
+      ],
+      "13": [
+        [
+          21900.6,
+          14868.2
+        ],
+        [
+          21921.9,
+          14920.9
+        ],
+        [
+          21877.1,
+          14971.9
+        ],
+        [
+          21777.0,
+          14993.3
+        ],
+        [
+          21680.2,
+          14993.3
+        ],
+        [
+          21577.5,
+          14996.7
+        ],
+        [
+          21491.9,
+          14964.2
+        ],
+        [
+          21471.4,
+          14911.7
+        ],
+        [
+          21483.1,
+          14863.5
+        ],
+        [
+          21518.0,
+          14818.1
+        ],
+        [
+          21582.5,
+          14772.9
+        ],
+        [
+          21692.9,
+          14759.4
+        ],
+        [
+          21781.6,
+          14795.8
+        ],
+        [
+          21844.8,
+          14829.2
+        ]
+      ],
+      "14": [
+        [
+          18079.6,
+          15844.1
+        ],
+        [
+          18090.9,
+          15877.5
+        ],
+        [
+          18068.6,
+          15908.5
+        ],
+        [
+          18019.5,
+          15924.9
+        ],
+        [
+          17976.5,
+          15945.1
+        ],
+        [
+          17915.9,
+          15949.2
+        ],
+        [
+          17859.2,
+          15934.4
+        ],
+        [
+          17838.4,
+          15902.5
+        ],
+        [
+          17828.4,
+          15873.0
+        ],
+        [
+          17832.0,
+          15841.2
+        ],
+        [
+          17861.8,
+          15809.7
+        ],
+        [
+          17926.7,
+          15806.0
+        ],
+        [
+          17981.1,
+          15813.2
+        ],
+        [
+          18035.7,
+          15821.0
+        ]
+      ],
+      "15": [
+        [
+          5224.7,
+          8241.3
+        ],
+        [
+          5214.7,
+          8260.6
+        ],
+        [
+          5209.5,
+          8278.5
+        ],
+        [
+          5192.2,
+          8295.8
+        ],
+        [
+          5160.4,
+          8303.3
+        ],
+        [
+          5128.1,
+          8297.4
+        ],
+        [
+          5106.2,
+          8283.2
+        ],
+        [
+          5090.4,
+          8267.6
+        ],
+        [
+          5079.6,
+          8248.3
+        ],
+        [
+          5094.8,
+          8230.0
+        ],
+        [
+          5120.5,
+          8218.9
+        ],
+        [
+          5149.1,
+          8214.3
+        ],
+        [
+          5178.9,
+          8215.2
+        ],
+        [
+          5210.7,
+          8222.1
+        ]
+      ],
+      "16": [
+        [
+          15427.8,
+          14953.0
+        ],
+        [
+          15416.1,
+          14999.8
+        ],
+        [
+          15354.6,
+          15044.7
+        ],
+        [
+          15236.0,
+          15060.8
+        ],
+        [
+          15125.9,
+          15040.8
+        ],
+        [
+          15019.0,
+          15027.7
+        ],
+        [
+          14937.7,
+          14991.2
+        ],
+        [
+          14905.5,
+          14940.7
+        ],
+        [
+          14961.7,
+          14894.5
+        ],
+        [
+          15050.5,
+          14864.8
+        ],
+        [
+          15148.3,
+          14844.0
+        ],
+        [
+          15269.1,
+          14832.7
+        ],
+        [
+          15371.6,
+          14862.3
+        ],
+        [
+          15418.9,
+          14907.7
+        ]
+      ],
+      "17": [
+        [
+          18462.9,
+          6658.8
+        ],
+        [
+          18419.9,
+          6683.3
+        ],
+        [
+          18351.5,
+          6691.5
+        ],
+        [
+          18287.1,
+          6694.1
+        ],
+        [
+          18214.5,
+          6692.3
+        ],
+        [
+          18159.9,
+          6671.2
+        ],
+        [
+          18146.9,
+          6641.2
+        ],
+        [
+          18177.4,
+          6615.6
+        ],
+        [
+          18200.2,
+          6590.2
+        ],
+        [
+          18254.6,
+          6571.6
+        ],
+        [
+          18328.2,
+          6564.7
+        ],
+        [
+          18387.6,
+          6583.7
+        ],
+        [
+          18424.9,
+          6605.5
+        ],
+        [
+          18465.6,
+          6628.8
+        ]
+      ],
+      "18": [
+        [
+          5452.9,
+          3252.1
+        ],
+        [
+          5440.3,
+          3273.2
+        ],
+        [
+          5415.1,
+          3286.4
+        ],
+        [
+          5390.5,
+          3298.2
+        ],
+        [
+          5358.5,
+          3301.0
+        ],
+        [
+          5326.9,
+          3294.2
+        ],
+        [
+          5312.1,
+          3275.5
+        ],
+        [
+          5306.3,
+          3257.3
+        ],
+        [
+          5307.5,
+          3238.4
+        ],
+        [
+          5320.4,
+          3219.3
+        ],
+        [
+          5350.6,
+          3210.4
+        ],
+        [
+          5381.6,
+          3215.1
+        ],
+        [
+          5410.9,
+          3219.3
+        ],
+        [
+          5436.0,
+          3232.2
+        ]
+      ],
+      "19": [
+        [
+          26808.8,
+          14919.7
+        ],
+        [
+          26761.3,
+          14953.2
+        ],
+        [
+          26702.3,
+          14991.3
+        ],
+        [
+          26602.2,
+          14992.8
+        ],
+        [
+          26523.1,
+          14967.7
+        ],
+        [
+          26462.9,
+          14938.7
+        ],
+        [
+          26419.6,
+          14901.4
+        ],
+        [
+          26420.8,
+          14856.7
+        ],
+        [
+          26478.0,
+          14821.1
+        ],
+        [
+          26563.5,
+          14807.3
+        ],
+        [
+          26646.2,
+          14801.3
+        ],
+        [
+          26744.2,
+          14800.4
+        ],
+        [
+          26816.6,
+          14833.0
+        ],
+        [
+          26837.5,
+          14878.3
+        ]
+      ]
+    }
   },
   "BOARDING_CONFIG": {
     "under_crew_curve": 2.0,

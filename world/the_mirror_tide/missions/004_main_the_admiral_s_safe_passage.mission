@@ -21,7 +21,7 @@ mission "The Admiral's Safe Passage"
         conversation
             `Ors receives you aboard the harbour office's veranda. He studies the signal chart and offers an escort if Seris surrenders all her findings to the Court. "A new passage is a new invasion route," he says. He has already sent a patrol after her cutter.`
     on complete
-        remove_port_service "Veyr's Crossing" special_jobs
+        remove_port_service "Veyr's Crossing" job_board
         modify_entity port "Veyr's Crossing" description "Admiral Ors has suspended private commissions while his patrol searches for Seris."
         set mirror_revised_04 true
         conversation

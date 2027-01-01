@@ -1,5 +1,6 @@
 from ..common import *
 from ..voyage_calendar import SIMULATION_SECONDS_PER_GAME_DAY
+from ..sailing import Helm
 from ..ship_rendering import ship_hull_world_polygon
 
 
@@ -10,7 +11,6 @@ ENEMY_PROJECTILE_OWNERS = frozenset({"npc_pirate", "event_pirate", "npc_traffic_
 NPC_PIRATE_PROJECTILE_OWNERS = frozenset({"npc_pirate", "event_pirate", "event_friendly"})
 
 
-BOAT_TURNS_ON_THE_SPOT = 26.0
 MOST_PIRATES = 24
 MOST_PIRATES_NEARBY = 10
 PIRATE_FORGOTTEN_AT = 5000.0
@@ -86,7 +86,7 @@ class VesselsMixin:
             vessel.disabled = True
             vessel.heading = float(vessel.disabled_heading) % 360.0
             vessel.vx = vessel.vy = 0.0
-            vessel.npc_oars_deployed = False
+            vessel.oars_deployed = False
         return disabled
 
     def report_crippled_ship(self, vessel):
@@ -132,7 +132,7 @@ class VesselsMixin:
             vessel.disabled = True
             vessel.heading = float(getattr(vessel, "disabled_heading", vessel.heading)) % 360.0
             vessel.vx = vessel.vy = 0.0
-            vessel.npc_oars_deployed = False
+            vessel.oars_deployed = False
             if newly_disabled:
                 self.report_crippled_ship(vessel)
                 self.dispatch_mission_trigger("disabled", {
@@ -453,98 +453,32 @@ class VesselsMixin:
                     self.fire_single_cannon(side, index, gun_count)
                     timers[index] = rates[index] * self.rng.uniform(0.88, 1.16)
 
+    def helm_by_hand(self):
+        """What the keys ask for. Holding Down once the sails are in backs them, and stops her."""
+        keys = pygame.key.get_pressed()
+        rudder = float(keys[pygame.K_RIGHT]) - float(keys[pygame.K_LEFT])
+        sail = 1.0 if keys[pygame.K_UP] and not keys[pygame.K_DOWN] else 0.0 if keys[pygame.K_DOWN] else self.sail_setting
+        return Helm(rudder, sail, self.oars_deployed, float(keys[pygame.K_DOWN] and self.sail_setting <= 0.0))
+
     def update_player_sailing(self, dt):
         if self.docked_port or self.player_sinking_active or self.player_lost or self.ship_is_disabled(self):
             return
-        autopilot_controls = self.autopilot_control_inputs(dt) if self.autopilot_active() else None
-        if self.docked_port:
+        helm = self.first_mates_helm(dt) if self.autopilot_active() else self.helm_by_hand()
+        if helm is None or self.docked_port:
             return
-        keys = pygame.key.get_pressed() if autopilot_controls is None else None
-        if autopilot_controls is None:
-            if keys[pygame.K_UP]:
-                self.sail_setting = clamp(self.sail_setting + 0.58 * dt, 0.0, 1.0)
-            if keys[pygame.K_DOWN]:
-                self.sail_setting = clamp(self.sail_setting - 0.75 * dt, 0.0, 1.0)
-            rudder = 0.0
-            if keys[pygame.K_LEFT]:
-                rudder -= 1.0
-            if keys[pygame.K_RIGHT]:
-                rudder += 1.0
-        else:
-            if autopilot_controls.get("docked"):
-                return
-            rudder = autopilot_controls["rudder"]
-        instability = self.vessel_crew_instability(self)
-        if instability > 0.0:
-            rudder = clamp(rudder + self.vessel_crew_steering_error(self) / 90.0, -1.0, 1.0)
-            if self.rng.random() < instability * max(0.0, dt) * 0.18:
-                rudder *= -0.35
-        speed = math.hypot(self.ship_vx, self.ship_vy)
-        stats = self.player_ship_stats()
-        turn_rate = (7.0 + min(speed, 170.0) * 0.19) * stats["turn"] * (1.0 + self.upgrades["rudder"] * 0.12) * self.weather_turn_factor()
-        if self.in_boat():
-            turn_rate += BOAT_TURNS_ON_THE_SPOT
-        oars_only = stats.get("base_sail_force", 1.0) <= 0.0
-        if oars_only:
-            self.oars_deployed = self.sail_setting > 0.02
-        self.ship_heading = (self.ship_heading + rudder * turn_rate * dt) % 360.0
-        angle = math.radians(self.ship_heading)
-        forward = (math.cos(angle), math.sin(angle))
-        side = (-forward[1], forward[0])
-        thrust, wind_power, sail_thrust, oar_thrust = calculate_propulsion(
-            self.ship_heading,
-            self.wind_angle,
-            self.sail_setting,
-            self.wind_strength,
-            self.upgrades["rigging"],
-            self.oars_deployed,
-            stats.get("oar_power", 34.0),
-            self.world_time,
-        )
-        if oars_only:
-            oar_thrust *= self.sail_setting
-        thrust = oar_thrust + sail_thrust * stats.get("sail_force", 1.0) * self.weather_sailing_factor()
-        self.ship_vx += forward[0] * thrust * dt
-        self.ship_vy += forward[1] * thrust * dt
-        forward_speed = self.ship_vx * forward[0] + self.ship_vy * forward[1]
-        lateral_speed = self.ship_vx * side[0] + self.ship_vy * side[1]
-        lateral_speed *= math.exp(-(0.92 + self.WEATHER_PROFILES[self.weather_name]["sea"] * 1.1) * dt)
-        forward_speed *= math.exp(-(0.115 + self.WEATHER_PROFILES[self.weather_name]["sea"] * 0.24) * dt)
-        if autopilot_controls is not None:
-            current_speed = math.hypot(self.ship_vx, self.ship_vy)
-            target_speed = autopilot_controls["target_speed"]
-            if current_speed > target_speed:
-                damping = math.exp(-autopilot_controls["extra_drag"] * dt)
-                forward_speed *= damping
-                lateral_speed *= damping
-        self.ship_vx = forward[0] * forward_speed + side[0] * lateral_speed
-        self.ship_vy = forward[1] * forward_speed + side[1] * lateral_speed
-        current_speed = math.hypot(self.ship_vx, self.ship_vy)
-        max_speed = stats["speed"] * (1.0 + self.upgrades["rigging"] * 0.08)
-        if current_speed > max_speed:
-            factor = max_speed / current_speed
-            self.ship_vx *= factor
-            self.ship_vy *= factor
-        self.ship_x += self.ship_vx * dt
-        self.ship_y += self.ship_vy * dt
-        ship_radius = SHIP_COLLISION_RADII.get(self.current_ship, PLAYER_RADIUS)
-        self.ship_x, self.ship_y, self.ship_vx, self.ship_vy, collided = self.resolve_ship_land_collision(
-            self.ship_x, self.ship_y, self.ship_vx, self.ship_vy, ship_radius
-        )
+        self.sails_backed = helm.backing > 0.0
+        collided = self.sail_ship(self, helm, dt) is not None
         if collided and self.autopilot_active():
             self.invalidate_navigation_route(self)
             self.autopilot_collision_brake_timer = max(
                 float(getattr(self, "autopilot_collision_brake_timer", 0.0)), 2.2
             )
-            self.ship_vx *= 0.72
-            self.ship_vy *= 0.72
         if collided and not getattr(self, "shore_warning", False):
             self.toast_message("You are scraping the shallows.", 1.7)
             self.hear_grounding(0.4)
             self.shore_warning = True
         if not collided:
             self.shore_warning = False
-        self.apply_reef_damage(self, dt, kind="player", ship_radius=ship_radius)
         self.note_loss_of_anchored_ship()
         self.near_port = None
         nearest_distance = math.inf
@@ -678,27 +612,6 @@ class VesselsMixin:
             )
         return spawned
 
-    def npc_propulsion_thrust(self, vessel, base_thrust):
-        stats = SHIP_CLASSES.get(getattr(vessel, "ship_type", "Sloop"), SHIP_CLASSES["Sloop"])
-        heading = math.radians(float(getattr(vessel, "heading", 0.0)))
-        wind_power = max(0.075, 0.5 + 0.5 * math.cos(heading - math.radians(self.wind_angle)))
-        wind_strength = max(0.0, float(self.wind_strength))
-        sail_factor = float(stats.get("base_sail_force", 1.0))
-        sail_thrust = base_thrust * wind_power * wind_strength * self.weather_sailing_factor() * sail_factor
-        rowers = ship_rower_count(vessel.ship_type, getattr(vessel, "crew", None))
-        minimum_rowers = max(1, int(stats.get("minimum_rowers", rowers or 1)))
-        oar_power = float(stats.get("oar_power", 0.0)) * math.sqrt(max(0.0, rowers) / minimum_rowers)
-        rowing = pulls_oars(vessel.ship_type, rowers) and (sail_factor < 0.6 or wind_power < 0.32 or wind_strength < 0.22)
-        sail_thrust *= self.vessel_crew_efficiency(vessel, "movement")
-        oar_thrust = 0.0
-        if rowing:
-            stroke_power = 0.90 + 0.10 * (0.5 + 0.5 * math.sin(self.world_time * 8.0))
-            oar_thrust = oar_power * 0.30 * stroke_power
-            if sail_factor >= 0.6:
-                oar_thrust = min(oar_thrust, max(4.0, base_thrust * 0.48))
-        vessel.npc_oars_deployed = rowing
-        return sail_thrust + oar_thrust
-
     def update_pirates(self, dt):
         if not self.battle_in_hand() and not self.docked_port:
             self.reinforcement_timer -= dt
@@ -716,53 +629,7 @@ class VesselsMixin:
                 if pirate.temporary_seconds <= 0.0:
                     pirate.temporary_seconds = -1.0
                     pirate.retreating = True
-            desired, thrust = self.pirate_course(pirate, dt)
-            desired = self.npc_yielding_heading(pirate, desired, target_player=pirate.npc_target_name == "__player__")
-            desired = self.navigation_heading_for_course(
-                pirate, desired, dt,
-                clearance=SHIP_COLLISION_RADII.get(getattr(pirate, "ship_type", "Sloop"), 21.0) + 120.0,
-                horizon=1900.0, repath_interval=1.55,
-            )
-            desired += self.vessel_crew_steering_error(pirate)
-            difference = angle_difference(desired, pirate.heading)
-            pirate_stats = SHIP_CLASSES.get(getattr(pirate, "ship_type", "Sloop"), SHIP_CLASSES["Sloop"])
-            pirate_speed = math.hypot(pirate.vx, pirate.vy)
-            turn_rate = (7.0 + min(pirate_speed, 170.0) * 0.19) * float(pirate_stats.get("turn", 1.0))
-            turn_rate *= ship_customisation_effects(getattr(pirate, "customisation", None))["turn"]
-            turn_rate *= 0.96 + normalise_ship_quality(getattr(pirate, "quality", None))["crew"] * 0.04
-            turn_rate *= self.vessel_crew_efficiency(pirate, "movement")
-            turn_rate *= self.weather_turn_factor()
-            pirate.heading = (pirate.heading + clamp(difference, -turn_rate * dt, turn_rate * dt)) % 360.0
-            no_safe_heading = bool(getattr(pirate, "_navigation_no_safe_heading", False))
-            if no_safe_heading:
-                thrust = 0.0
-                pirate.npc_oars_deployed = False
-            else:
-                thrust = self.npc_propulsion_thrust(pirate, thrust)
-            angle = math.radians(pirate.heading)
-            pirate.vx += math.cos(angle) * thrust * dt
-            pirate.vy += math.sin(angle) * thrust * dt
-            drag = 0.72 if no_safe_heading else 0.11
-            pirate.vx *= math.exp(-drag * dt)
-            pirate.vy *= math.exp(-drag * dt)
-            speed = math.hypot(pirate.vx, pirate.vy)
-            maximum_speed = min(135.0 * self.vessel_crew_efficiency(pirate, "movement"), self.quarry_speed_limit(pirate))
-            approach = self.ship_to_come_alongside(pirate)
-            if approach is not None:
-                maximum_speed = min(maximum_speed, self.closing_speed_limit(pirate, approach))
-            if speed > maximum_speed:
-                pirate.vx *= maximum_speed / speed
-                pirate.vy *= maximum_speed / speed
-            pirate.x += pirate.vx * dt
-            pirate.y += pirate.vy * dt
-            pirate_radius = SHIP_COLLISION_RADII.get(getattr(pirate, "ship_type", "Sloop"), 21.0)
-            pirate.x, pirate.y, pirate.vx, pirate.vy, collided = self.resolve_ship_land_collision(
-                pirate.x, pirate.y, pirate.vx, pirate.vy, pirate_radius
-            )
-            if collided:
-                self.invalidate_navigation_route(pirate)
-                setattr(pirate, "_navigation_course_heading", None)
-            self.apply_reef_damage(pirate, dt, kind="npc", ship_radius=SHIP_COLLISION_RADII.get(getattr(pirate, "ship_type", "Sloop"), 21.0))
+            self.follow_course(pirate, self.pirate_course(pirate, dt), dt, target_player=pirate.npc_target_name == "__player__")
 
     def update_port_defences(self, dt):
         """Harbour guns defend against pirates and captains who have made an enemy of the port."""

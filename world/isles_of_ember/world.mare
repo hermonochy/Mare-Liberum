@@ -783,7 +783,7 @@
           "Fluyt"
         ],
         "hull": 7,
-        "speed": 58.0
+        "sail": 0.6
       },
       "fishing": {
         "types": [
@@ -793,7 +793,7 @@
           "Yawl"
         ],
         "hull": 4,
-        "speed": 66.0
+        "sail": 0.5
       },
       "naval patrol": {
         "types": [
@@ -805,7 +805,7 @@
           "Razee"
         ],
         "hull": 9,
-        "speed": 61.0
+        "sail": 0.7
       },
       "mail packet": {
         "types": [
@@ -816,7 +816,7 @@
           "Windrunner"
         ],
         "hull": 5,
-        "speed": 78.0
+        "sail": 0.95
       },
       "whaler": {
         "types": [
@@ -828,7 +828,7 @@
           "Fluyt"
         ],
         "hull": 8,
-        "speed": 48.0
+        "sail": 0.5
       }
     },
     "SHIP_ATTRIBUTES": {
@@ -1049,7 +1049,6 @@
       "PORT_SERVICE_KEYS": [
         "trade",
         "job_board",
-        "special_jobs",
         "shipyard",
         "outfitter",
         "repairs",
@@ -1060,7 +1059,6 @@
       "PORT_SERVICE_LABELS": {
         "trade": "Trade market",
         "job_board": "Job board",
-        "special_jobs": "Special commissions",
         "shipyard": "Shipyard",
         "outfitter": "Outfitter",
         "repairs": "Repairs",
@@ -1071,7 +1069,6 @@
       "PORT_SERVICE_PROSPERITY_MINIMUMS": {
         "trade": 10.0,
         "job_board": 0.0,
-        "special_jobs": 32.0,
         "shipyard": 12.0,
         "outfitter": 18.0,
         "repairs": 0.0,
@@ -1201,7 +1198,6 @@
       "PORT_FACILITY_KEYS": [
         "trade",
         "job_board",
-        "special_jobs",
         "shipyard",
         "outfitter",
         "repairs"
@@ -1215,7 +1211,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -1242,7 +1237,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
           "shipyard": false,
           "outfitter": true,
           "repairs": true,
@@ -1263,7 +1257,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
           "shipyard": false,
           "outfitter": false,
           "repairs": true,
@@ -1284,7 +1277,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": false,
           "repairs": true,
@@ -1309,7 +1301,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -1336,7 +1327,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
           "shipyard": false,
           "outfitter": false,
           "repairs": true,
@@ -1357,7 +1347,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
           "shipyard": false,
           "outfitter": false,
           "repairs": true,
@@ -1378,7 +1367,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -1405,7 +1393,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": true,
           "shipyard": true,
           "outfitter": false,
           "repairs": true,
@@ -1430,7 +1417,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
           "shipyard": false,
           "outfitter": false,
           "repairs": true,
@@ -1451,7 +1437,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
           "shipyard": true,
           "outfitter": true,
           "repairs": true,
@@ -1478,7 +1463,6 @@
         "services": {
           "trade": true,
           "job_board": true,
-          "special_jobs": false,
           "shipyard": false,
           "outfitter": false,
           "repairs": true,
@@ -1883,9 +1867,7 @@
         "port_clearance": 900.0,
         "treasure_clearance": 420.0,
         "harbour_length": 180.0,
-        "skip_grouped_ports": [
-          "Puerto Escondido"
-        ],
+        "skip_grouped_ports": [],
         "island_index_offset": 100
       },
       "scattered_cays": {

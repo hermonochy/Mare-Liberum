@@ -1,3 +1,1 @@
-from .app import run_editor
-
-__all__ = ["run_editor"]
+"""The world editor. Run editor.py from the project folder."""

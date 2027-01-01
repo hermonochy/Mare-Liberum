@@ -5,8 +5,6 @@ from ..mission_expression import MissionExpressionError
 from ..mission_progress import MissionProgress
 from ..voyage_calendar import SIMULATION_SECONDS_PER_GAME_DAY
 
-ANY_PORT = {"", "any port", "any harbour", "any harbor", "*"}
-IN_A_PORT = {"port", "any_port", "any_harbour", "any_harbor"}
 DEADLINE_WARNINGS = ((5.0, "{days} days are left for {mission}."), (1.5, "Time is nearly up for {mission}."))
 
 
@@ -17,8 +15,7 @@ class MissionMixin:
         self.mission_states = {mission.mission_id: "available" for mission in self.missions}
         self.missions_in_hand = {}
         self.tracked_mission_id = None
-        self.offer_made_this_call = False
-        self.mission_taken_this_call = False
+        self.initialise_offers()
         self.mission_fleet_action_serial = 0
         self.mission_result_title = ""
         self.mission_result_reward = 0
@@ -81,16 +78,6 @@ class MissionMixin:
     def mission_state(self, mission):
         return self.mission_states.get(mission.mission_id, "available")
 
-    def decline_mission_offer(self, mission):
-        if mission is None or mission.mission_id in self.missions_in_hand:
-            return False
-        if mission.repeatable or mission.category == "main":
-            self.add_journal(f"Declined offer: {mission.name}. This offer may return later.")
-            return True
-        self.mission_states[mission.mission_id] = "declined"
-        self.add_journal(f"Declined: {mission.name}. This offer will not be available again.")
-        return True
-
     def credit_earlier_missions(self):
         """A story that has grown since the voyage was saved carries on from where the captain had got to."""
         _, by_label = self._mission_lookup_maps()
@@ -118,30 +105,6 @@ class MissionMixin:
         except MissionExpressionError:
             return False
 
-    def mission_offer_location_matches(self, mission):
-        location = str(getattr(mission, "offer_at", "port") or "port").lower()
-        if location == "anywhere":
-            return True
-        if location == "sea":
-            return self.docked_port is None
-        if location in {"port", "any_port", "any_harbour", "any_harbor"}:
-            return self.docked_port is not None
-        if location.startswith(("near:", "at:", "port:")):
-            selector, port_name = location.split(":", 1)
-            port = self.ports_by_name.get(port_name.strip())
-            if selector in {"at", "port"}:
-                return bool(port and self.docked_port == port.name)
-            return bool(port and math.hypot(port.x - self.ship_x, port.y - self.ship_y) <= 1500.0)
-        if location in {"near_ship", "near_vessel"}:
-            vessels = [ship for ship in self.traffic_ships if ship.hull > 0]
-            vessels.extend(ship for ship in self.pirates if not ship.dead and ship.hull > 0)
-            return any(math.hypot(ship.x - self.ship_x, ship.y - self.ship_y) <= 650.0 for ship in vessels)
-        if location in {"near_wreck", "near_shipwreck"}:
-            return any(math.hypot(site.x - self.ship_x, site.y - self.ship_y) <= 700.0 for site in self.shipwrecks if not site.surface_salvaged)
-        if location.startswith("region:"):
-            return self.current_player_region() == location.split(":", 1)[1].strip()
-        return self.docked_port == location
-
     def mission_is_visible(self, mission):
         if mission.category != "intro" and not self.intro_mission_completed():
             return False
@@ -168,41 +131,6 @@ class MissionMixin:
         if mission.category == "intro" and self.world_flags.get("tutorial_complete", False):
             return False
         return self.mission_is_visible(mission) and self.requirements_met(mission)
-
-    def special_jobs_here(self):
-        """The missions on offer in this port, looked up again only when something has had time to change."""
-        moment = (self.docked_port, tuple(self.missions_in_hand), self.mission_taken_this_call, self.conversation is None, int(self.world_time), pygame.time.get_ticks() // 700)
-        if getattr(self, "_special_jobs_moment", None) != moment:
-            self._special_jobs_moment = moment
-            self._special_jobs = self.available_missions_at_port()
-        return self._special_jobs
-
-    def mission_was_put_off(self, mission):
-        return self.ambient_mission_states.get(mission.mission_id, {}).get("status") == "put_off"
-
-    def available_missions_at_port(self):
-        if self.docked_port is None or self.mission_taken_this_call or not self.intro_mission_completed():
-            return []
-        available = [
-            mission for mission in self.missions
-            if mission.category not in {"intro", "ambient", "event"} and not mission.ambient and not mission.event_expression
-            and self.mission_state(mission) == "available"
-            and (not mission.offer_expression or self.offer_made_this_call or self.mission_was_put_off(mission))
-            and (mission.source == self.docked_port or mission.source.lower() in ANY_PORT and mission.offer_at in IN_A_PORT)
-            and self.mission_offer_location_matches(mission) and not self.reason_not_to_start(mission)
-            and self.mission_is_visible(mission) and self.requirements_met(mission)
-        ]
-        priority = {"main": 0, "side": 1}
-        return sorted(available, key=lambda mission: (priority.get(mission.category, 2), mission.name))
-
-    def available_intro_mission_at_port(self):
-        if self.active_missions() or self.docked_port is None:
-            return None
-        return next((
-            mission for mission in self.missions
-            if mission.category == "intro" and mission.source == self.docked_port and self.mission_state(mission) == "available"
-            and self.mission_offer_location_matches(mission) and self.mission_is_visible(mission) and self.requirements_met(mission)
-        ), None)
 
     def mission_spawn_position(self, mission, index, count):
         center_x = mission.battlefield_x
@@ -450,51 +378,17 @@ class MissionMixin:
         self.open_conversation(mission.section_speakers.get("complete", mission.speaker), mission, nodes, "complete",
                                continuation={"action": "complete_mission", "mission_id": mission.mission_id})
 
-    def open_port_talk(self):
-        """The harbour office: what is in hand, what else is wanted, and who is about on the quay."""
-        if not self.intro_mission_completed():
-            intro = self.available_intro_mission_at_port()
-            if intro is not None:
-                self.start_conversation(intro, "offer")
-            else:
-                self.start_custom_conversation("Harbour Office", [TextNode("The clerk looks you over and asks whether you have finished learning which end of the ship is the front. There will be work when you have.")])
+    def ask_what_to_give_up(self):
+        """Cross a mission out of the log, after thinking about it."""
+        missions = [mission for mission in self.active_missions() if mission.category != "intro"]
+        if not missions:
+            self.toast_message("You have given nobody your word about anything.", 3.0)
             return
-        active = self.active_missions()
-        options = [
-            OptionNode(f"{mission.name}: {self.mission_route_label(mission)}, {self.mission_terms_label(mission)}. {mission.description}",
-                       [CommandNode("mission_offer", mission.mission_id)])
-            for mission in self.available_missions_at_port()
-        ]
-        if self.mission_taken_this_call:
-            greeting = "The harbourmaster blots your name in the other ledger and shuts it. One promise to a visit is the custom here. He'll have something else for you when you've been to sea and come back."
-        elif not self.port_service_available("special_jobs"):
-            greeting = f"Nobody keeps that sort of ledger at {self.docked_port}."
-        elif options:
-            greeting = "The harbourmaster turns the other ledger round to face you. This is the one for people with a reason that they would rather not put on a noticeboard."
-        else:
-            greeting = "The harbourmaster runs a finger down the other ledger and shakes his head. There is nothing out of the ordinary today. Ordinary work is on the job board."
-        if active:
-            greeting += " He has your business written down already: " + "; ".join(mission.name for mission in active) + "."
-        options.append(OptionNode("Take a turn along the quay and see who's about.", [CommandNode("curiosities")]))
-        options += [OptionNode(f"Give up on this: {mission.name}.", [CommandNode("abort_mission", mission.mission_id)]) for mission in active if mission.category != "intro"]
-        options.append(OptionNode("That's all, thank you.", [CommandNode("close")]))
-        self.start_custom_conversation("Harbour Office", [TextNode(greeting), ChoiceNode(options)])
-
-    def mission_terms_label(self, mission):
-        days = self.mission_days_allowed(mission)
-        return self.mission_reward_label(mission) + (f", {days} days" if days else "")
-
-    def mission_route_label(self, mission):
-        objective = next((objective.target for objective in mission.objectives if objective.target), "")
-        calls = [stop.port for stop in mission.waypoints] + [place for place in (mission.destination or mission.battlefield or objective,) if place]
-        return "to " + ", then ".join(calls) if calls else "wherever it leads"
-
-    def show_mission_offer_by_id(self, mission_id):
-        mission = next((item for item in self.available_missions_at_port() if item.mission_id == mission_id), None)
-        if mission is None:
-            self.toast_message("That posting has already been taken or is no longer available.", 3.0)
-            return
-        self.start_conversation(mission, "offer")
+        options = [OptionNode(f"Give up on this: {mission.name}.", [CommandNode("abort_mission", mission.mission_id)]) for mission in missions]
+        self.start_custom_conversation("The Captain's Log", [
+            TextNode("You uncork the ink. A story will wait, and can be taken up again. Anything else that you cross out is gone for good."),
+            ChoiceNode([*options, OptionNode("Put the cork back.", [CommandNode("close")])]),
+        ])
 
     def open_curiosities(self):
         stall = PORT_CURIOSITIES.get(self.docked_port) or PORT_CURIOSITIES.get("default")
@@ -587,7 +481,7 @@ class MissionMixin:
         self.mission_states[mission.mission_id] = state
         self.missions_in_hand.pop(mission.mission_id, None)
         if state == "available" and mission.mission_id in self.ambient_mission_states:
-            self.ambient_mission_states[mission.mission_id]["status"] = "put_off"
+            self.ambient_mission_states[mission.mission_id]["status"] = "waiting"
         self.pirates = [pirate for pirate in self.pirates if pirate.mission_id != mission.mission_id or not pirate.objective_target]
         if self.tracked_mission_id == mission.mission_id:
             self.tracked_mission_id = None
@@ -689,9 +583,6 @@ class MissionMixin:
 
     def trigger_port_visit(self, port):
         """Everything that follows from coming into harbour, for every mission in hand."""
-        for mission in self.missions:
-            if mission.category == "main" and self.mission_was_put_off(mission):
-                self.ambient_mission_states[mission.mission_id]["status"] = "waiting"
         self.dispatch_mission_trigger("landing", {
             "port": port.name, "name": port.name, "faction": port.faction, "prosperity": float(port.local_prosperity),
             "services": [key for key, enabled in (port.services or {}).items() if enabled],

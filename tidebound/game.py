@@ -2,6 +2,7 @@ import gc
 import threading
 
 from .common import *
+from .archipelago import Archipelago
 from .audio import AudioEngine
 from .harbour_geometry import position_port_anchor
 from .graphics import Interface, TextureLibrary
@@ -23,11 +24,13 @@ from .mixins import (
     HarboursMixin,
     HudMixin,
     IslandsMixin,
+    KeysPageMixin,
     LedgersMixin,
     LogbookMixin,
     MenusMixin,
     MissionEventsMixin,
     MissionMixin,
+    MissionOffersMixin,
     MissionSavingMixin,
     MissionScenesMixin,
     MissionShipsMixin,
@@ -42,6 +45,7 @@ from .mixins import (
     SaveLoadMixin,
     ScriptActionsMixin,
     ScriptExpressionsMixin,
+    SailingMixin,
     SeaRoutesMixin,
     ShipwreckMixin,
     ShipyardFleetMixin,
@@ -75,11 +79,13 @@ class Game(
     HarboursMixin,
     HudMixin,
     IslandsMixin,
+    KeysPageMixin,
     LedgersMixin,
     LogbookMixin,
     MenusMixin,
     MissionEventsMixin,
     MissionMixin,
+    MissionOffersMixin,
     MissionSavingMixin,
     MissionScenesMixin,
     MissionShipsMixin,
@@ -94,6 +100,7 @@ class Game(
     SaveLoadMixin,
     ScriptActionsMixin,
     ScriptExpressionsMixin,
+    SailingMixin,
     SeaRoutesMixin,
     ShipwreckMixin,
     ShipyardFleetMixin,
@@ -260,7 +267,8 @@ class Game(
             self.toast_time = 6.0
             self.message_log = [STARTING_TOAST] if STARTING_TOAST else []
             self.message_log_scroll = 0
-            self.show_help = bool(getattr(self, "show_help", DEFAULT_SHOW_HELP))
+            self.keys_page_open = False
+            self.sails_backed = False
             self.journal_open = False
             self.treasure_chart_open = False
             self.treasure_chart_selected_id = None
@@ -346,14 +354,7 @@ class Game(
             self.logbook_page = "voyage"
             self.logbook_scroll = 0
             self._startup_status = f"Charting {ACTIVE_WORLD_NAME} coastlines..."
-            self.land = [list(map(tuple, polygon)) for polygon in BASE_LAND_POLYGONS]
-            self.land_origins = [("island", ISLAND_NAMES.get(str(index), "")) for index in range(len(self.land))]
-            self.ports = [Port(*data) for data in STARTING_PORT_DATA]
-            self.add_regional_islands_and_ports()
-            self.treasure_sites = [TreasureSite(*data) for data in STARTING_TREASURE_DATA]
-            self.add_scattered_cays()
-            self.add_faction_ports()
-            self.add_reefs()
+            self.chart_archipelago(Archipelago(WORLD_OBJECTS))
             self.expand_world_layout(WORLD_SCALE)
             self._startup_status = "Preparing islands, shoals and anchorages..."
             for port in self.ports:
@@ -472,251 +473,17 @@ class Game(
         self.autopilot_course_heading = self.ship_heading
         self.camera_x, self.camera_y = self.ship_x, self.ship_y
 
-    def make_regional_island_polygon(self, cx, cy, index, size_profile=None, size_scale=1.0):
-        settings = WORLD_GENERATION["regional_island"]
-        shape_rng = random.Random(int(settings["seed"]) + index * int(settings["seed_stride"]))
-        vertex_count = shape_rng.randint(*settings["vertex_count"])
-        rotation = shape_rng.uniform(*settings["rotation"])
-        profile = size_profile or settings["size_classes"][index % len(settings["size_classes"])]
-        rx = shape_rng.uniform(profile[0], profile[1]) * float(size_scale)
-        ry = shape_rng.uniform(profile[2], profile[3]) * float(size_scale)
-        points = []
-        for point_index in range(vertex_count):
-            angle = rotation + math.tau * point_index / vertex_count
-            broad_coast = 1.0 + settings["broad_coast_amplitude"] * math.sin(
-                angle * settings["broad_coast_frequency"] + shape_rng.uniform(*settings["rotation_jitter"])
-            )
-            small_bays = 1.0 + shape_rng.uniform(*settings["small_bays_range"])
-            spur = settings["spur_amplitude"] * math.sin(
-                angle * settings["spur_frequency"] + index * settings["spur_index_phase"]
-            )
-            cove_angle = rotation + math.tau * ((index * settings["cove_index_stride"]) % vertex_count) / vertex_count
-            angle_delta = abs((angle - cove_angle + math.pi) % math.tau - math.pi)
-            cove_notch = settings["cove_notch_amplitude"] * math.exp(
-                -0.5 * (angle_delta / settings["cove_notch_width"]) ** 2
-            )
-            variation = max(settings["minimum_variation"], broad_coast * small_bays + spur - cove_notch)
-            points.append((cx + math.cos(angle) * rx * variation, cy + math.sin(angle) * ry * variation))
-        return points
-
-    def make_megaisland_polygon(self, cx, cy, rx, ry, index):
-        shape_rng = random.Random(8419 + index * 187)
-        vertex_count = shape_rng.randint(22, 30)
-        rotation = shape_rng.uniform(-0.12, 0.12)
-        points = []
-        for point_index in range(vertex_count):
-            angle = rotation + math.tau * point_index / vertex_count
-            broad_coast = 1.0 + 0.10 * math.sin(angle * 2.0 + index * 0.7)
-            bays = 1.0 + shape_rng.uniform(-0.09, 0.09)
-            long_inlets = 0.06 * math.sin(angle * 5.0 + index)
-            cove_angle = rotation + math.tau * ((index * 11) % vertex_count) / vertex_count
-            angle_delta = abs((angle - cove_angle + math.pi) % math.tau - math.pi)
-            cove_notch = 0.25 * math.exp(-0.5 * (angle_delta / 0.19) ** 2)
-            factor = max(0.70, broad_coast * bays + long_inlets - cove_notch)
-            points.append((cx + math.cos(angle) * rx * factor,
-                           cy + math.sin(angle) * ry * factor))
-        return points
-
-    @staticmethod
-    def port_coast_point(polygon, cx, cy, bearing_degrees):
-        angle = math.radians(bearing_degrees)
-        dx, dy = math.cos(angle), math.sin(angle)
-        nearest_distance = None
-        shoreline = None
-        for index, (edge_x, edge_y) in enumerate(polygon):
-            next_x, next_y = polygon[(index + 1) % len(polygon)]
-            edge_dx = next_x - edge_x
-            edge_dy = next_y - edge_y
-            denominator = dx * edge_dy - dy * edge_dx
-            if abs(denominator) < 1e-9:
-                continue
-            offset_x = edge_x - cx
-            offset_y = edge_y - cy
-            distance = (offset_x * edge_dy - offset_y * edge_dx) / denominator
-            edge_amount = (offset_x * dy - offset_y * dx) / denominator
-            if distance < 0.0 or edge_amount < -1e-8 or edge_amount > 1.0 + 1e-8:
-                continue
-            if nearest_distance is None or distance < nearest_distance:
-                nearest_distance = distance
-                shoreline = (cx + dx * distance, cy + dy * distance)
-        if shoreline is None:
-            shoreline = max(
-                polygon,
-                key=lambda point: (point[0] - cx) * dx + (point[1] - cy) * dy,
-            )
-        return shoreline[0], shoreline[1], dx, dy
-
-    def add_regional_islands_and_ports(self):
-        regional_rows = {row[0]: row for row in REGIONAL_PORT_DATA}
-        faction_rows = {row[0]: row for row in FACTION_PORT_DATA}
-        grouped_names = set()
-
-        for index, group in enumerate(MULTI_PORT_ISLAND_GROUPS):
-            cx, cy = group["center"]
-            rx, ry = group["radius"]
-            polygon = group.get("outline") or self.make_megaisland_polygon(cx, cy, rx, ry, index)
-            self.land.append(polygon)
-            self.land_origins.append(("mainland", group.get("name", "")))
-            for port_name, bearing in group["ports"]:
-                if port_name in regional_rows:
-                    _, _, _, region, description = regional_rows[port_name]
-                    faction = REGIONAL_PORT_FACTIONS.get(port_name, FACTION_SETTINGS["DEFAULT_FACTION"])
-                elif port_name in faction_rows:
-                    _, _, _, region, description, faction = faction_rows[port_name]
-                else:
-                    continue
-                shore_x, shore_y, dx, dy = self.port_coast_point(polygon, cx, cy, bearing)
-                harbour_length = float(WORLD_GENERATION["regional_port_harbour_length"])
-                berth_x = shore_x + dx * harbour_length
-                berth_y = shore_y + dy * harbour_length
-                self.ports.append(Port(
-                    port_name, berth_x, berth_y, shore_x, shore_y,
-                    float(bearing) % 360.0, description, region, faction,
-                ))
-                grouped_names.add(port_name)
-
-        for index, (name, cx, cy, region, description) in enumerate(REGIONAL_PORT_DATA):
-            if name in grouped_names:
-                continue
-            layout = SINGLE_PORT_LAYOUT.get(name, {})
-            size_profile = WORLD_GENERATION["abandoned_islands"]["size_profile"] if layout.get("abandoned") else None
-            polygon = layout.get("outline") or self.make_regional_island_polygon(
-                cx, cy, index, size_profile=size_profile, size_scale=layout.get("size_scale", 1.0)
-            )
-            self.land.append(polygon)
-            self.land_origins.append(("island", layout.get("island", "")))
-            bearing = float(layout.get("bearing", (index * 137.508) % 360.0))
-            shore_x, shore_y, dx, dy = self.port_coast_point(polygon, cx, cy, bearing)
-            harbour_length = float(WORLD_GENERATION["regional_port_harbour_length"])
-            berth_x = shore_x + dx * harbour_length
-            berth_y = shore_y + dy * harbour_length
-            faction = REGIONAL_PORT_FACTIONS.get(name, FACTION_SETTINGS["DEFAULT_FACTION"])
-            self.ports.append(
-                Port(name, berth_x, berth_y, shore_x, shore_y, bearing % 360.0, description, region, faction)
-            )
-
-    def make_scattered_cay_polygon(self, cx, cy, index):
-        shape_rng = random.Random(42137 + index * 613)
-        vertex_count = shape_rng.randint(7, 11)
-        rotation = shape_rng.uniform(0.0, math.tau)
-        rx = shape_rng.uniform(62.0, 118.0)
-        ry = shape_rng.uniform(48.0, 91.0)
-        points = []
-        for point_index in range(vertex_count):
-            angle = rotation + math.tau * point_index / vertex_count
-            variation = shape_rng.uniform(0.76, 1.22)
-            variation += 0.08 * math.sin(angle * 3.0 + index)
-            points.append((cx + math.cos(angle) * rx * variation, cy + math.sin(angle) * ry * variation))
-        return points
-
-    def add_faction_ports(self):
-        anchor_offset = float(HARBOUR_GEOMETRY["HARBOUR_BERTH_ANCHOR_DISTANCE"]) / WORLD_SCALE
-        anchor_clearance = 35.0
-        generation = WORLD_GENERATION["faction_ports"]
-        grouped_names = {
-            str(port_ref[0])
-            for group in MULTI_PORT_ISLAND_GROUPS
-            for port_ref in group.get("ports", [])
-            if isinstance(port_ref, (list, tuple)) and port_ref
-        }
-        skip_grouped = set(generation.get("skip_grouped_ports", [])) | grouped_names
-        for index, (name, anchor_x, anchor_y, region, description, faction) in enumerate(FACTION_PORT_DATA):
-            if name in skip_grouped:
-                continue
-            layout = SINGLE_PORT_LAYOUT.get(name, {})
-            bearing = float(layout.get("bearing", ((100 + index) * 137.508) % 360.0))
-            placement_rng = random.Random(9900 + index * 137)
-            accepted = None
-            for attempt in range(900):
-                cx = anchor_x + placement_rng.uniform(-650.0, 650.0)
-                cy = anchor_y + placement_rng.uniform(-500.0, 500.0)
-                base_width = WORLD_WIDTH / WORLD_SCALE
-                base_height = WORLD_HEIGHT / WORLD_SCALE
-                if not (350.0 < cx < base_width - 350.0 and 350.0 < cy < base_height - 350.0):
-                    continue
-                polygon = self.make_regional_island_polygon(cx, cy, 100 + index)
-                if any(point_in_polygon((cx, cy), existing) or is_near_polygon_edge(cx, cy, existing, 520.0) for existing in self.land):
-                    continue
-                if any(math.hypot(cx - port.x, cy - port.y) < 900.0 for port in self.ports):
-                    continue
-                if any(point_in_polygon((cx, cy), site.polygon) or is_near_polygon_edge(cx, cy, site.polygon, 420.0) for site in self.treasure_sites):
-                    continue
-                obstructs_existing_port = False
-                for port in self.ports:
-                    dx = float(port.x) - float(port.shore_x)
-                    dy = float(port.y) - float(port.shore_y)
-                    length = max(1.0, math.hypot(dx, dy))
-                    anchor = (
-                        float(port.shore_x) + dx / length * anchor_offset,
-                        float(port.shore_y) + dy / length * anchor_offset,
-                    )
-                    if (point_in_polygon(anchor, polygon)
-                            or is_near_polygon_edge(anchor[0], anchor[1], polygon, anchor_clearance)):
-                        obstructs_existing_port = True
-                        break
-                if obstructs_existing_port:
-                    continue
-                shore_x, shore_y, dx, dy = self.port_coast_point(polygon, cx, cy, bearing)
-                new_anchor = (shore_x + dx * anchor_offset, shore_y + dy * anchor_offset)
-                if any(
-                    point_in_polygon(new_anchor, existing)
-                    or is_near_polygon_edge(new_anchor[0], new_anchor[1], existing, anchor_clearance)
-                    for existing in self.land
-                ):
-                    continue
-                if (point_in_polygon(new_anchor, polygon)
-                        or is_near_polygon_edge(new_anchor[0], new_anchor[1], polygon, anchor_clearance)):
-                    continue
-                accepted = (polygon, cx, cy, shore_x, shore_y, dx, dy)
-                break
-            if accepted is None:
-                continue
-            polygon, cx, cy, shore_x, shore_y, dx, dy = accepted
-            self.land.append(polygon)
-            self.land_origins.append(("island", layout.get("island", "")))
-            harbour_length = float(WORLD_GENERATION["faction_ports"]["harbour_length"])
-            berth_x = shore_x + dx * harbour_length
-            berth_y = shore_y + dy * harbour_length
-            self.ports.append(Port(name, berth_x, berth_y, shore_x, shore_y, bearing % 360.0, description, region, faction))
-
-    def add_scattered_cays(self):
-        cay_rng = random.Random(86420)
-        for anchor_index, (anchor_x, anchor_y) in enumerate(SCATTERED_CAY_ANCHORS):
-            accepted = None
-            authored_outline = SCATTERED_CAY_OUTLINES.get(str(anchor_index))
-            if authored_outline:
-                accepted = authored_outline
-                if any(point_in_polygon((anchor_x, anchor_y), existing) for existing in self.land):
-                    accepted = None
-                if accepted is not None:
-                    self.add_cay(accepted, anchor_index)
-                    continue
-            for attempt in range(80):
-                cx = anchor_x + cay_rng.uniform(-340.0, 340.0)
-                cy = anchor_y + cay_rng.uniform(-300.0, 300.0)
-                polygon = SCATTERED_CAY_OUTLINES.get(str(anchor_index)) or self.make_scattered_cay_polygon(cx, cy, anchor_index)
-                if any(point_in_polygon((cx, cy), existing) for existing in self.land):
-                    continue
-                clear_of_land = True
-                for existing in self.land:
-                    _, edge_distance = nearest_polygon_edge(cx, cy, existing)
-                    if edge_distance < 360.0:
-                        clear_of_land = False
-                        break
-                if not clear_of_land:
-                    continue
-                if any(math.hypot(cx - port.x, cy - port.y) < 720.0 for port in self.ports):
-                    continue
-                if any(point_in_polygon((cx, cy), site.polygon) or is_near_polygon_edge(cx, cy, site.polygon, 340.0) for site in self.treasure_sites):
-                    continue
-                accepted = polygon
-                break
-            if accepted is not None:
-                self.add_cay(accepted, anchor_index)
-
-    def add_cay(self, polygon, index):
-        self.land.append(polygon)
-        self.land_origins.append(("cay", SCATTERED_CAY_NAMES.get(str(index), "")))
+    def chart_archipelago(self, archipelago):
+        self.land = [mass.outline for mass in archipelago.land]
+        self.land_origins = [({"coast": "island", "faction island": "island"}.get(mass.kind, mass.kind), mass.name) for mass in archipelago.land]
+        self.treasure_sites = [TreasureSite(*row) for row in STARTING_TREASURE_DATA]
+        self.ports = [
+            Port(*STARTING_PORT_DATA[harbour.key]) if harbour.kind == "starting"
+            else Port(harbour.name, harbour.x, harbour.y, *harbour.shore, harbour.heading, harbour.description, harbour.region, harbour.faction)
+            for harbour in archipelago.harbours
+        ]
+        self.reefs = [Reef(shoal.name, shoal.outline, *shoal.centre, *shoal.radius, polygon_bounds(shoal.outline)) for shoal in archipelago.shoals]
+        self.reef_damage_notice_timer = 0.0
 
     def make_tree_positions_for_polygon(self, polygon, count):
         positions = []
@@ -803,7 +570,7 @@ class Game(
                     self.process_pending_mission_triggers()
                     self.update_mission_script_conditions(0.0)
                 self.update_ambient_missions(0.0)
-        elif not self.menu_mode and not getattr(self, "save_dialog_open", False) and not self.docked_port and not self.conversation:
+        elif not self.menu_mode and not getattr(self, "save_dialog_open", False) and not self.docked_port and not self.conversation and not self.keys_page_open:
             self._docked_mission_check_elapsed = 0.0
             remaining_real = frame_dt
             while remaining_real > 1e-9:
@@ -837,7 +604,10 @@ class Game(
             self.process_navigation_tasks()
         self.update_soundscape(frame_dt)
 
-    def run(self):
+    def run(self, world_id=""):
+        """Play until the window is closed. With the name of a world's folder, a new voyage begins there straight away."""
+        if world_id:
+            self.begin_in_world(world_id)
         while self.running:
             dt = min(self.clock.tick(GAME_TARGET_FPS) / 1000.0, GAME_FRAME_TIME_LIMIT)
             events = pygame.event.get()

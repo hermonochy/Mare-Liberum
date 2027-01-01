@@ -23,7 +23,7 @@ mission "The Gate at Last Meridian"
     on complete
         modify_entity port "Reedhaven" prosperity 65
         modify_entity port "Reedhaven" description "The repaired gate holds. Families return to the lower streets and the Iri welcome visiting captains."
-        add_port_service "Veyr's Crossing" special_jobs
+        add_port_service "Veyr's Crossing" job_board
         modify_entity port "Veyr's Crossing" description "The Court has recalled Ors. Civilian passage and private commissions have resumed."
         set mirror_revised_12 true
         conversation

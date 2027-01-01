@@ -245,9 +245,13 @@ class DayJobOffersMixin:
         objective = f"Be the first to make fast at {destination.name}."
         return {"title": title, "speaker": speaker, "offer_text": offer_text, "payload": payload, "objective": objective, "ship_classes": rivals}
 
+    def has_work_to_offer(self, port):
+        """A job board is no use without somewhere else to go."""
+        return port is not None and len(self.ports) > 1 and self.port_service_available("job_board", port)
+
     def ensure_day_job_board(self, source_name):
         port = self.ports_by_name.get(source_name)
-        if port is None or not self.port_service_available("job_board", port):
+        if not self.has_work_to_offer(port):
             return []
         first_visit = source_name not in self.day_job_offers
         offers = self.day_job_offers.setdefault(source_name, [])
@@ -282,7 +286,7 @@ class DayJobOffersMixin:
         while self.day_job_refresh_timer <= 0.0:
             self.day_job_refresh_timer += self.rng.uniform(35.0, 55.0)
             for port in self.ports:
-                if not self.port_service_available("job_board", port):
+                if not self.has_work_to_offer(port):
                     continue
                 port_name = port.name
                 offers = self.day_job_offers.get(port_name, [])
@@ -298,7 +302,7 @@ class DayJobOffersMixin:
 
     def refresh_day_job_board_on_docking(self, source_name):
         port = self.ports_by_name.get(source_name)
-        if port is None or not self.port_service_available("job_board", port):
+        if not self.has_work_to_offer(port):
             return []
         offers = self.ensure_day_job_board(source_name)
         self.expire_day_job_offers(source_name)

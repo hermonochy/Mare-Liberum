@@ -11,18 +11,18 @@ SETTING_STEP = 0.05
 
 GUIDE_PAGES = (
     ("Getting under way", (
-        "Up sets more sail and Down reefs it. Left and Right steer. O runs out the oars when the wind is unkind. A ship carries her way, so take in sail before you make a harbour.",
+        "Up sets more sail and Down reefs it. Left and Right steer. O runs out the oars when the wind is unkind. A ship carries her way, so take in sail before you make a harbour. Hold Down after the sails are in and she will back them, and stop.",
         "L takes the nearest berth, or casts off if you are lying at one. The prompt tells you when you are close enough. E opens the harbour's services while you are berthed.",
         "Double-click open water, here or on the chart, and the first mate will take her there; double-click a port and he will bring her into its harbour. He steers around islands and reefs. Touch an arrow key and the helm is yours again.",
-        "The wheel zooms, dragging looks about, and C brings the view back to your ship. + and - hurry the voyage along.",
+        "The wheel zooms, dragging looks about, and C brings the view back to your ship. + and - hurry the voyage along. F1 lists the keys.",
     )),
     ("People and the story", (
-        "Some people will find you as soon as you dock. Others wait to be asked after: Q lists everybody in port who wants a captain, what they will pay, and how long you have.",
-        "You can have several voyages in hand, but a harbour will only give you one each time you put in. Tab, or a click on its slip, chooses which one the compass points to.",
+        "Anybody who wants a captain will come and find you when you dock, one at a time. If several are waiting, put to sea and come in again, and the next of them will speak up.",
+        "You can have several voyages in hand, as long as you take them on one landing at a time. Tab, or a click on its slip, chooses which one the compass points to.",
         "J opens your logbook. Voyage is what has happened and what you are doing now. Loose threads is where the story can be picked up next, and where to go for it. People is what you know about everyone you have met.",
         "When you have nothing in hand, the slip at the bottom right tells you which harbour the story is waiting in, and the chart marks it.",
         "In a conversation, Up and Down choose and Enter answers. Escape skips ahead to the next thing you have to decide, and walks away from an offer you have not accepted.",
-        "Failing or abandoning a voyage never closes the main story. Go back to where it began and take it up again.",
+        "Failing or abandoning a voyage never closes the main story. Go back to where it began and take it up again. To give one up, press X in the logbook.",
     )),
     ("Guns and company", (
         "Hold A to fire the port guns and D for starboard. If you carry chasers, W fires the bow gun and S the stern. Keep the enemy abeam and give each gun time to be loaded.",
@@ -50,7 +50,7 @@ GUIDE_PAGES = (
         "Bottles hold treasure charts. T reads them, and R digs once you are at the right beach.",
     )),
     ("Harbours, trade and the log", (
-        "In harbour, B opens the shipyard, Y the market and Q the special jobs. Any number of day jobs can be carried at once, and some of them are convoys or races.",
+        "In harbour, B opens the shipyard and Y the market. Any number of day jobs can be carried at once, and some of them are convoys or races.",
         "Prices move with what a harbour lacks. Your hold has a fixed size, which a cargo refit improves.",
         "I shows how you stand with each faction, and N follows the captains whose names are known.",
         "F5 saves the voyage at your last berth, even from the open sea. Every captain has an autosave of their own, made each time you dock. P or Escape opens the pause menu.",
@@ -66,6 +66,14 @@ class MenusMixin:
         self.world_selection_action = action
         self.pending_load_world_record = None
         self.show_menu("world_select")
+
+    def begin_in_world(self, world_id):
+        record = next((record for record in world_data.discover_worlds() if record["id"] == world_id), None)
+        if record is None:
+            self.menu_error = f"There is no world in a folder called {world_id}."
+            return
+        self.world_selection_action = "new"
+        self.select_world_for_menu(record)
 
     def select_world_for_menu(self, record):
         if self.world_selection_action == "load":
@@ -171,7 +179,6 @@ class MenusMixin:
             (f"Wind and waves: {round(self.ambience_volume * 100)}%", volume("ambience")),
             (f"Day and night: {state('daylight_cycle')}", toggle("daylight_cycle")),
             (f"Slow down when attacked: {state('auto_slowdown_under_attack')}", toggle("auto_slowdown_under_attack", self.set_auto_combat_slowdown)),
-            (f"Show the list of keys: {state('show_help')}", toggle("show_help")),
             ("Restore defaults", lambda direction: self.reset_user_settings() if direction is None else None),
             ("Back", lambda direction: self.leave_menu() if direction is None else None),
         ]

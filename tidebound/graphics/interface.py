@@ -66,11 +66,11 @@ class Interface:
             return tag
         screen.blit(self.panels.get(key, build), rect)
 
-    def draw_button(self, screen, rect, text, font, selected=False, enabled=True):
+    def draw_button(self, screen, rect, text, font, selected=False, enabled=True, closing=False):
         rect = pygame.Rect(rect)
-        face = self.panels.get(("button", rect.size, selected, enabled), lambda: self.build_button(rect.size, selected, enabled))
+        face = self.panels.get(("button", rect.size, selected, enabled, closing), lambda: self.build_button(rect.size, selected, enabled, closing))
         screen.blit(face, rect)
-        colour = self.INK if selected else self.CREAM if enabled else (156, 138, 112)
+        colour = self.CREAM if closing else self.INK if selected else self.CREAM if enabled else (156, 138, 112)
         label = self.lettering(font, text, colour, rect.width - 14, rect.height + 4)
         screen.blit(label, label.get_rect(center=rect.center))
 
@@ -338,9 +338,12 @@ class Interface:
         panel.blit(plate, (margin, margin))
         return panel
 
-    def build_button(self, size, selected, enabled):
+    def build_button(self, size, selected, enabled, closing=False):
         plate = self.textured_plate(size, "wood", 6, SEAMLESS_TIMBER)
-        if selected:
+        if closing:
+            plate.fill((170, 84, 66, 255), special_flags=pygame.BLEND_RGBA_MULT)
+            plate.fill((96, 18, 10, 0), special_flags=pygame.BLEND_RGBA_ADD)
+        elif selected:
             plate.fill((214, 170, 96, 255), special_flags=pygame.BLEND_RGBA_MULT)
             plate.fill((132, 98, 46, 0), special_flags=pygame.BLEND_RGBA_ADD)
         elif enabled:
@@ -348,7 +351,7 @@ class Interface:
         else:
             plate.fill((104, 98, 92, 210), special_flags=pygame.BLEND_RGBA_MULT)
         body = plate.get_rect()
-        pygame.draw.rect(plate, self.CREAM if selected else self.BRASS if enabled else (104, 88, 66), body, 1, border_radius=6)
+        pygame.draw.rect(plate, self.CREAM if selected or closing else self.BRASS if enabled else (104, 88, 66), body, 1, border_radius=6)
         pygame.draw.rect(plate, (30, 18, 10), body.inflate(-2, -2), 1, border_radius=5)
         return plate
 

@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from tidebound.world_editor import run_editor
+from tidebound.world_editor.app import run_editor
 
 
 parser = argparse.ArgumentParser(prog="Mare Liberum World Editor")

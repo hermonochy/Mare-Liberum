@@ -3,7 +3,7 @@ from .outfit_catalogue import OUTFITTER_CATEGORIES
 
 
 SHIPYARD_CATEGORIES = tuple(
-    (name, tuple(ship_types) if ship_types is not None else None)
+    (name, tuple(ship_types) if ship_types else None)
     for name, ship_types in PORT_CATALOGUE_DATA["SHIPYARD_CATEGORIES"]
 )
 

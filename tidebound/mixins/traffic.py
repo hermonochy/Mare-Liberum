@@ -1,5 +1,10 @@
 from ..common import *
-from .conduct import CHASE_SPEED, FLIGHT_SPEED
+from ..sailing import Course
+from .controls import CLOSE_ENOUGH_TO_DOCK
+
+BERTHING_DISTANCE = 205.0
+HARBOUR_SPEED = 42.0
+PATROL_TURNS_WITHIN = 145.0
 
 
 class TrafficMixin:
@@ -397,9 +402,8 @@ class TrafficMixin:
                     else:
                         away = leader.heading
                 for member in living:
-                    if self.ship_is_disabled(member) or not member.retreating:
-                        continue
-                    member.heading = (member.heading + clamp(angle_difference(away, member.heading), -30*dt, 30*dt)) % 360
+                    if member.retreating:
+                        member.retreat_course = away
 
     def rebuild_npc_target_lookup(self, force=False):
         signature = (
@@ -446,13 +450,6 @@ class TrafficMixin:
         if target is None:
             target = self._npc_traffic_target_lookup.get(pirate.npc_target_name) or self._npc_pirate_target_lookup.get(pirate.npc_target_name)
         return target if target is not None and target.hull > 0 and not self.ship_is_disabled(target) else None
-
-    @staticmethod
-    def _broadside_course(bearing, current_heading, distance):
-        if distance > 820.0:
-            return bearing
-        choices = ((bearing - 90.0) % 360.0, (bearing + 90.0) % 360.0)
-        return min(choices, key=lambda course: abs(angle_difference(course, current_heading)))
 
     def fire_npc_broadside(self, attacker, target, owner, shot_count=3):
         if self.ship_is_disabled(attacker) or self.vessel_crew_misfires(attacker):
@@ -556,16 +553,6 @@ class TrafficMixin:
                 continue
             target_x, target_y = self._battle_target_position(target)
             distance = math.hypot(target_x - ship.x, target_y - ship.y)
-            bearing = math.degrees(math.atan2(target_y - ship.y, target_x - ship.x))
-            desired = self.flight_course(ship) if ship.running_from else self._broadside_course(bearing, ship.heading, distance)
-            ship_stats = SHIP_CLASSES.get(ship.ship_type, SHIP_CLASSES["Sloop"])
-            speed = math.hypot(ship.vx, ship.vy)
-            turn_rate = (7.0 + min(speed, 170.0) * 0.19) * float(ship_stats.get("turn", 1.0))
-            turn_rate *= ship_customisation_effects(getattr(ship, "customisation", None))["turn"]
-            turn_rate *= 0.96 + normalise_ship_quality(getattr(ship, "quality", None))["crew"] * 0.04
-            turn_rate *= self.vessel_crew_efficiency(ship, "movement")
-            turn_rate *= self.weather_turn_factor()
-            ship.heading = (ship.heading + clamp(angle_difference(desired, ship.heading), -turn_rate * dt, turn_rate * dt)) % 360.0
             ship.combat_cooldown = max(0.0, ship.combat_cooldown - dt)
             shot_limit = 820.0 if ship.role == "naval patrol" else 730.0
             if distance <= shot_limit and ship.combat_cooldown <= 0.0:
@@ -616,8 +603,7 @@ class TrafficMixin:
 
             if ship.route_wait > 0.0 and combat_target is None and not ship.retreating:
                 ship.route_wait = max(0.0, ship.route_wait - dt)
-                ship.vx *= math.exp(-1.1 * dt)
-                ship.vy *= math.exp(-1.1 * dt)
+                self.heave_to(ship, dt)
                 if ship.route_wait > 0.0:
                     continue
                 self.advance_traffic_route(ship)
@@ -632,8 +618,9 @@ class TrafficMixin:
                         ship.port_dwell = max(0.0, ship.port_dwell - dt)
                         ship.x, ship.y, ship.heading = self.berth_pose(berth, ship.berth_slot)
                         ship.vx = ship.vy = 0.0
-                        if ship.port_dwell > 0.0 or ship.running_from:
+                        if ship.running_from:
                             ship.port_dwell = max(ship.port_dwell, 0.5)
+                        if ship.port_dwell > 0.0:
                             continue
                     current_port = self.ports_by_name.get(ship.berth_port)
                     ship.berth_port = ""
@@ -668,7 +655,7 @@ class TrafficMixin:
             dy = target_y - ship.y
             distance = math.hypot(dx, dy)
 
-            if combat_target is None and not ship.retreating and target_port is not None and distance < 205.0:
+            if combat_target is None and not ship.retreating and target_port is not None and distance < BERTHING_DISTANCE and math.hypot(ship.vx, ship.vy) <= CLOSE_ENOUGH_TO_DOCK:
                 used = occupied_berths.setdefault(target_port.name, set())
                 available = [slot for slot in self.berth_slots(target_port) if slot not in used]
                 if len(available) > 1:
@@ -691,141 +678,63 @@ class TrafficMixin:
                 continue
 
             if (combat_target is None and not searching and not ship.retreating and target_port is None
-                    and ship.route_kind == "naval patrol" and distance < 145.0):
-                ship.x, ship.y = target_x, target_y
-                ship.vx = ship.vy = 0.0
+                    and ship.route_kind == "naval patrol" and distance < PATROL_TURNS_WITHIN):
                 ship.route_wait = self.rng.uniform(7.0, 13.0)
                 continue
 
-            navigation_target = (target_x, target_y)
-            if ship.retreating:
-                desired = ship.heading
+            if searching:
+                course = Course(math.degrees(math.atan2(dy, dx)))
+            elif ship.retreating:
+                course = Course(self.retreat_heading(ship))
             elif ship.running_from:
-                desired = self.flight_course(ship)
+                course = Course(self.flight_course(ship), speed=self.quarry_speed_limit(ship))
             elif approach_target is not None:
-                battle_target_x, battle_target_y = self._npc_approach_target_position(approach_target)
-                navigation_target = (battle_target_x, battle_target_y)
-                battle_dx = battle_target_x - ship.x
-                battle_dy = battle_target_y - ship.y
-                battle_bearing = math.degrees(math.atan2(battle_dy, battle_dx))
-                desired = battle_bearing
+                course = self.course_alongside(ship, approach_target)
             elif combat_target is not None:
-                battle_target_x, battle_target_y = self._battle_target_position(combat_target)
-                battle_dx = battle_target_x - ship.x
-                battle_dy = battle_target_y - ship.y
-                battle_distance = math.hypot(battle_dx, battle_dy)
-                battle_bearing = math.degrees(math.atan2(battle_dy, battle_dx))
-                desired = self._broadside_course(battle_bearing, ship.heading, battle_distance)
+                course = self.battle_course(ship, combat_target)
             else:
-                desired = math.degrees(math.atan2(dy, dx))
-                point = self.fleet_formation_point(ship)
-                if point and not ship.retreating:
-                    members = self.fleet_members(ship)
-                    leader = min(members, key=lambda member: getattr(member, "formation_slot", 0))
-                    leader_at_port = bool(getattr(leader, "berth_port", "") and getattr(leader, "port_dwell", 0.0) > 0.0)
-                    if not leader_at_port:
-                        navigation_target = point
-                        desired = math.degrees(math.atan2(point[1] - ship.y, point[0] - ship.x))
+                self.sail_in_company(ship, target_x, target_y, distance, target_port, dt)
+                continue
+            self.follow_course(ship, course, dt, target_player=combat_target is self)
 
-            ship_clearance_radius = SHIP_COLLISION_RADII.get(ship.ship_type, 32.0)
-            if combat_target is None and not ship.retreating and not ship.running_from:
-                route_distance = math.hypot(navigation_target[0] - ship.x, navigation_target[1] - ship.y)
-                turn_margin = 18.0 if route_distance < 480.0 else 42.0 + min(55.0, route_distance * 0.028)
-                desired = self.navigation_heading_for_vessel(
-                    ship, navigation_target[0], navigation_target[1], dt,
-                    clearance=ship_clearance_radius + turn_margin,
-                    horizon=3200.0, repath_interval=1.6,
-                )
-            else:
-                desired = self.navigation_heading_for_course(
-                    ship, desired, dt, clearance=ship_clearance_radius + 82.0,
-                    horizon=1900.0, repath_interval=1.5,
-                )
-            desired += self.vessel_crew_steering_error(ship)
-            desired = self.npc_yielding_heading(ship, desired, target_player=(combat_target is self),
-                                                target_x=navigation_target[0], target_y=navigation_target[1])
-            difference = angle_difference(desired, ship.heading)
-            ship_stats = SHIP_CLASSES.get(ship.ship_type, SHIP_CLASSES["Sloop"])
-            speed = math.hypot(ship.vx, ship.vy)
-            turn_rate = (7.0 + min(speed, 170.0) * 0.19) * float(ship_stats.get("turn", 1.0))
-            turn_rate *= ship_customisation_effects(getattr(ship, "customisation", None))["turn"]
-            turn_rate *= 0.96 + normalise_ship_quality(getattr(ship, "quality", None))["crew"] * 0.04
-            turn_rate *= self.vessel_crew_efficiency(ship, "movement")
-            turn_rate *= self.weather_turn_factor()
-            ship.heading = (ship.heading + clamp(difference, -turn_rate * dt, turn_rate * dt)) % 360.0
-            heading = math.radians(ship.heading)
-            forward_x, forward_y = math.cos(heading), math.sin(heading)
-            side_x, side_y = -forward_y, forward_x
-            pace = TRAFFIC_ROLES[ship.role]["speed"]
-            if ship.running_from:
-                pace *= FLIGHT_SPEED
-            elif ship.has("aggressive") and (searching or combat_target is not None):
-                pace *= CHASE_SPEED
-            if approach_target is not None:
-                approach_distance = math.hypot(navigation_target[0] - ship.x, navigation_target[1] - ship.y)
-                approach_thrust = 48.0 if approach_distance > 420.0 else (24.0 if approach_distance > 185.0 else 7.0)
-                thrust = self.npc_propulsion_thrust(ship, approach_thrust)
-            else:
-                thrust = self.npc_propulsion_thrust(ship, pace * 0.62)
-            ship.vx += forward_x * thrust * dt
-            ship.vy += forward_y * thrust * dt
-            forward_speed = ship.vx * forward_x + ship.vy * forward_y
-            lateral_speed = ship.vx * side_x + ship.vy * side_y
-            sea_drag = self.WEATHER_PROFILES[self.weather_name]["sea"]
-            lateral_speed *= math.exp(-(0.92 + sea_drag * 1.1) * dt)
-            forward_speed *= math.exp(-(0.115 + sea_drag * 0.24) * dt)
-            ship.vx = forward_x * forward_speed + side_x * lateral_speed
-            ship.vy = forward_y * forward_speed + side_y * lateral_speed
-            speed = math.hypot(ship.vx, ship.vy)
-            maximum = min(pace * self.vessel_crew_efficiency(ship, "movement"), self.quarry_speed_limit(ship))
-            if approach_target is not None:
-                maximum = min(maximum, self.closing_speed_limit(ship, approach_target))
-            if speed > maximum:
-                ship.vx *= maximum / speed
-                ship.vy *= maximum / speed
-            ship.x += ship.vx * dt
-            ship.y += ship.vy * dt
-            old_heading = ship.heading
-            ship.x, ship.y, ship.vx, ship.vy, collided = self.resolve_ship_land_collision(
-                ship.x, ship.y, ship.vx, ship.vy, SHIP_COLLISION_RADII.get(ship.ship_type, 32.0)
-            )
-            if collided:
-                ship.heading = (old_heading + self.rng.choice([-1, 1]) * self.rng.uniform(48.0, 82.0)) % 360.0
-                ship.vx *= 0.42
-                ship.vy *= 0.42
-                self.invalidate_navigation_route(ship)
-                setattr(ship, "_navigation_course_heading", None)
-            self.apply_reef_damage(ship, dt, kind="npc", ship_radius=SHIP_COLLISION_RADII.get(ship.ship_type, 32.0))
+    def sail_in_company(self, ship, x, y, distance, port, dt):
+        """Get on with the voyage: behind the leader of her fleet, if there is one at sea, or straight for the next call."""
+        point = self.fleet_formation_point(ship)
+        leader = min(self.fleet_members(ship), key=lambda member: member.formation_slot) if point else None
+        if leader is not None and not (leader.berth_port and leader.port_dwell > 0.0):
+            self.keep_station(ship, *point, leader, dt)
+            return
+        coming_in = HARBOUR_SPEED + max(0.0, distance - BERTHING_DISTANCE) * 0.16 if port is not None else math.inf
+        self.make_for(ship, x, y, dt, self.press_of(ship), coming_in)
 
     def _ship_collision_bodies(self):
         bodies = []
         bodies.append({
             "entity": self,
             "x_key": "ship_x", "y_key": "ship_y", "vx_key": "ship_vx", "vy_key": "ship_vy",
-            "radius": SHIP_COLLISION_RADII.get(self.current_ship, 34.0) + 3.0,
-            "mass": max(1.0, self.player_max_hull / 95.0), "player": not self.in_boat(),
-            "static": bool(self.docked_port),
+            "radius": SHIP_COLLISION_RADII.get(self.current_ship, 34.0),
+            "mass": SHIP_CLASSES[self.current_ship]["hull"], "player": True, "static": bool(self.docked_port),
         })
         for ship in self.fleet:
             if ship.hull > 0 and not getattr(ship, "parked_port", ""):
                 bodies.append({
                     "entity": ship, "x_key": "x", "y_key": "y", "vx_key": "vx", "vy_key": "vy",
                     "radius": SHIP_COLLISION_RADII.get(ship.ship_type, 32.0),
-                    "mass": max(0.9, ship.max_hull / 100.0), "player": False, "static": ship.left_at_anchor,
+                    "mass": SHIP_CLASSES[ship.ship_type]["hull"], "player": False, "static": ship.left_at_anchor,
                 })
         for ship in self.pirates:
             if not ship.dead:
                 bodies.append({
                     "entity": ship, "x_key": "x", "y_key": "y", "vx_key": "vx", "vy_key": "vy",
                     "radius": SHIP_COLLISION_RADII.get(ship.ship_type, 32.0),
-                    "mass": max(0.9, ship.max_hull / 6.5), "player": False, "static": False,
+                    "mass": SHIP_CLASSES[ship.ship_type]["hull"], "player": False, "static": False,
                 })
         for ship in self.traffic_ships:
             if ship.hull > 0:
                 bodies.append({
                     "entity": ship, "x_key": "x", "y_key": "y", "vx_key": "vx", "vy_key": "vy",
                     "radius": SHIP_COLLISION_RADII.get(ship.ship_type, 32.0),
-                    "mass": max(0.9, ship.max_hull / 6.5), "player": False, "static": bool(getattr(ship, "port_dwell", 0.0) > 0.0),
+                    "mass": SHIP_CLASSES[ship.ship_type]["hull"], "player": False, "static": ship.port_dwell > 0.0,
                 })
         return bodies
 
@@ -877,8 +786,8 @@ class TrafficMixin:
                                 else:
                                     nx, ny = dx / distance, dy / distance
                                 overlap = minimum - distance + 0.8
-                                inverse_a = 0.0 if a["static"] or a["player"] else 1.0 / max(0.25, a["mass"])
-                                inverse_b = 0.0 if b["static"] or b["player"] else 1.0 / max(0.25, b["mass"])
+                                inverse_a = 0.0 if a["static"] else 1.0 / a["mass"]
+                                inverse_b = 0.0 if b["static"] else 1.0 / b["mass"]
                                 inverse_total = inverse_a + inverse_b
                                 if inverse_total <= 0.0:
                                     continue

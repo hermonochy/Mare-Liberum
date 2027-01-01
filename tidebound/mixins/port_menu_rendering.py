@@ -7,7 +7,7 @@ from ..rich_text import curl_quotes
 PAGE_TITLES = {
     "overview": "The Harbour", "trade": "Trade and Cargo", "jobs": "Work Going", "shipyard": "Shipyard",
     "outfitter": "Outfitter", "repairs": "Repairs", "fleet": "Fleet Orders", "crew": "The Crew",
-    "diplomacy": "Flags and Treaties", "harbourmaster": "Special Jobs", "captain": "Captain's Affairs",
+    "diplomacy": "Flags and Treaties", "captain": "Captain's Affairs",
 }
 CONDITION_LABELS = ((80, "excellent"), (60, "steady"), (40, "uneasy"), (20, "poor"), (0, "mutinous"))
 
@@ -69,12 +69,9 @@ class PortMenuRenderingMixin:
             y += 34
             if expanded:
                 for page, label in entries:
-                    waiting = len(self.special_jobs_here()) if page == "harbourmaster" else 0
                     row = pygame.Rect(nav.x + 12, y, nav.width - 22, 31)
                     self.ui.draw_row(self.screen, row, selected=page == self.port_menu_page)
-                    ui.draw_line(self.screen, label, self.tiny_font, ui.INK, (row.x + 10, row.centery), row.width - 48, "midleft")
-                    if waiting:
-                        ui.draw_line(self.screen, str(waiting), self.tiny_font, ui.RUBRIC, (row.right - 10, row.centery), 30, "midright")
+                    ui.draw_line(self.screen, label, self.tiny_font, ui.INK, (row.x + 10, row.centery), row.width - 20, "midleft")
                     y += 34
             y += 6
         ui.draw_line(self.screen, "Esc closes  ·  L casts off", self.map_font, ui.INK_FADED, (nav.centerx, nav.bottom - 6), nav.width - 12, "midbottom")
@@ -157,6 +154,8 @@ class PortMenuRenderingMixin:
         if lead:
             here = lead.source == port.name
             paragraphs += [("Your business here" if here else "Your next lead", rubric), (self.mission_lead_text(lead), ink)]
+        if self.offer_made_this_call and any(mission.mission_id != self.last_mission_offered for mission in self.missions_waiting_here()):
+            paragraphs += [("Somebody else", rubric), ("There is another person on the quay who wants a captain. They will find you the next time you dock here.", ink)]
         facilities = [PORT_SERVICE_LABELS[service].lower() for service in PORT_FACILITY_KEYS if self.port_service_available(service, port)]
         battery = f" A battery of {port.cannon_count} guns covers the entrance." if port.cannon_count > 0 else ""
         paragraphs += [
@@ -230,8 +229,7 @@ class PortMenuRenderingMixin:
             if marked:
                 self.ui.draw_tick(self.screen, (row.right - 16, row.centery), 14)
         if not items:
-            reason = "One promise to a visit is the custom here, and you have made yours. Put to sea, and ask again next time." if page == "harbourmaster" and self.mission_taken_this_call else "There is nothing on this page today."
-            self.draw_paragraphs(detail.inflate(-24, -30), [reason], self.italic_font, self.ui.INK_FADED, "topleft")
+            self.draw_paragraphs(detail.inflate(-24, -30), ["There is nothing on this page today."], self.italic_font, self.ui.INK_FADED, "topleft")
             return
         index = max(0, min(len(items) - 1, self.port_menu_selection))
         item = items[index]
@@ -362,18 +360,6 @@ class PortMenuRenderingMixin:
             paragraphs = [(job.offer_text, ink), ("The terms", self.ui.RUBRIC), (f"{self.job_board_detail(job)}.", ink), (f"{job.reward:,} gold on completion.", ink)]
             if job.kind == "smuggling":
                 paragraphs.append((f"About {int(job.inspection_chance * 100)} in a hundred that customs will look.", self.ui.BLOOD))
-        elif page == "harbourmaster":
-            mission = item["mission"]
-            paragraphs += [("The voyage", self.ui.RUBRIC), (f"{self.docked_port} {self.mission_route_label(mission)}.", ink)]
-            days = self.mission_days_allowed(mission)
-            paragraphs.append((f"It pays {self.mission_reward_label(mission)}.", ink))
-            if mission.is_battle:
-                paragraphs.append(("There will be fighting.", self.ui.BLOOD))
-            if mission.passengers:
-                paragraphs.append((f"{mission.passengers:.0f} passenger{'s' if mission.passengers != 1 else ''} to find berths for.", ink))
-            if days:
-                paragraphs.append((f"To be done within {days} days." + (" There is no time to lose." if mission.deadline_mode == "express" else ""), self.ui.BLOOD if mission.deadline_mode == "express" else ink))
-            paragraphs += [(f"{'If you can: ' if objective.optional else ''}{objective.describe()}.", faded) for objective in mission.objectives if objective.kind != "kills"]
         elif page == "shipyard":
             paragraphs += [
                 ("She joins you as an escort. To take her yourself, drag her to the top of your ships.", faded),

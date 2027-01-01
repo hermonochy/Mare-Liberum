@@ -1,7 +1,7 @@
 from ..common import *
-from .conduct import QUARRY_SPEED
 
-PACES = {"urgent": 0.62, "steady": 0.46, "leisurely": 0.30}
+PACES = {"urgent": 1.0, "steady": 0.65, "leisurely": 0.35}
+RACING_PRESS = 0.85
 ARRIVING_AT_PORT = 150.0
 ARRIVING_AT_SEA = 170.0
 CALL_SECONDS = 7.0
@@ -96,17 +96,13 @@ class OrdersMixin:
         x, y = self._battle_target_position(threat)
         return math.degrees(math.atan2(ship.y - y, ship.x - x))
 
-    def pace_of(self, ship):
-        """Her speed when left to herself: what her orders say, or else what she is like."""
-        alarmed = bool(getattr(ship, "running_from", ""))
-        named = "urgent" if alarmed else ship.orders.get("pace") or next((pace for pace in PACES if ship.has(pace)), "steady")
-        top = SHIP_CLASSES[ship.ship_type]["speed"] * PACES[named] * self.vessel_crew_efficiency(ship, "movement")
-        if self.is_wanted(ship):
-            top = min(top, SHIP_CLASSES[self.current_ship]["speed"] * QUARRY_SPEED)
+    def press_of(self, ship):
+        """The share of her canvas she carries when left to herself: what her orders say, or else what she is like."""
+        named = "urgent" if getattr(ship, "running_from", "") else ship.orders.get("pace") or next((pace for pace in PACES if ship.has(pace)), "")
         if getattr(ship, "racing", False):
             lead = self.player_race_distance(ship.mission_id) - self.racer_distance(ship)
-            top *= clamp(1.0 - lead / RACE_STAGGER, 0.6, 1.5)
-        return top
+            return clamp(RACING_PRESS - lead / RACE_STAGGER, 0.4, 1.0)
+        return PACES[named] if named else TRAFFIC_ROLES.get(getattr(ship, "role", ""), {}).get("sail", PACES["steady"])
 
     def stop_position(self, stop):
         port = self.ports_by_name.get(stop.get("port", ""))
@@ -130,11 +126,10 @@ class OrdersMixin:
             return None
         if kind == "repair":
             return self.go_and_repair(ship, other)
-        x, y = self._battle_target_position(other)
         if kind == "follow":
-            heading = math.radians(self.ship_heading if other is self else other.heading)
-            return x - math.cos(heading) * KEEPING_COMPANY, y - math.sin(heading) * KEEPING_COMPANY
-        return x, y
+            heading = math.radians(other.heading)
+            return other.x - math.cos(heading) * KEEPING_COMPANY, other.y - math.sin(heading) * KEEPING_COMPANY
+        return other.x, other.y
 
     def next_stop_for(self, ship, dt):
         orders = ship.orders
@@ -263,38 +258,23 @@ class OrdersMixin:
         """Sail a ship on her own errand for one step. False if she is to be handled in the ordinary way."""
         if not ship.orders:
             return False
+        kind = ship.orders["kind"]
         if ship.orders.get("arrived"):
             ship.vx = ship.vy = 0.0
             return True
-        if ship.orders["kind"] != "attack" and self.stands_to_fight(ship):
+        if kind != "attack" and self.stands_to_fight(ship):
             return False
         target = self.ordered_point(ship, dt)
         if target is None:
             return False
-        if ship.orders.get("kind") == "attack" and math.dist(target, (ship.x, ship.y)) < ATTACK_BEGINS:
+        distance = math.dist(target, (ship.x, ship.y))
+        if kind == "attack" and distance < ATTACK_BEGINS:
             return False
-        target = self.next_mark(ship, *target)
-        distance = math.hypot(target[0] - ship.x, target[1] - ship.y)
-        radius = SHIP_COLLISION_RADII.get(ship.ship_type, 32.0)
-        if distance > 26.0:
-            desired = self.navigation_heading_for_vessel(
-                ship, *target, dt, clearance=radius + (18.0 if distance < 480.0 else 42.0 + min(55.0, distance * 0.028)), horizon=3200.0, repath_interval=1.5,
-            )
-            desired = self.npc_yielding_heading(ship, desired + self.vessel_crew_steering_error(ship), target_x=target[0], target_y=target[1])
-            speed = math.hypot(ship.vx, ship.vy)
-            turn = (9.0 + min(speed, 170.0) * 0.19) * float(SHIP_CLASSES[ship.ship_type].get("turn", 1.0)) * self.weather_turn_factor()
-            ship.heading = (ship.heading + clamp(angle_difference(desired, ship.heading), -turn * dt, turn * dt)) % 360.0
-        wanted = 0.0 if distance <= 26.0 or getattr(ship, "_navigation_no_safe_heading", False) else min(self.pace_of(ship), 14.0 + distance * (0.34 if ship.orders.get("kind") in {"follow", "hold", "repair"} else 0.9))
-        angle = math.radians(ship.heading)
-        ease = 1.0 - math.exp(-0.55 * dt)
-        ship.vx += (math.cos(angle) * wanted - ship.vx) * ease
-        ship.vy += (math.sin(angle) * wanted - ship.vy) * ease
-        ship.x += ship.vx * dt
-        ship.y += ship.vy * dt
-        ship.x, ship.y, ship.vx, ship.vy, collided = self.resolve_ship_land_collision(ship.x, ship.y, ship.vx, ship.vy, radius)
-        if collided:
-            self.invalidate_navigation_route(ship)
-        self.apply_reef_damage(ship, dt, kind="npc", ship_radius=radius)
+        if kind == "follow":
+            self.keep_station(ship, *target, self.vessel_named(ship.orders["ship"]), dt)
+            return True
+        easing = 14.0 + distance * (0.34 if kind in {"hold", "repair"} else 0.9)
+        self.make_for(ship, *self.next_mark(ship, *target), dt, self.press_of(ship), min(easing, self.quarry_speed_limit(ship)))
         return True
 
     def ships_answering_to(self, who, mission=None):

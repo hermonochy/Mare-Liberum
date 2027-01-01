@@ -1,22 +1,8 @@
 """What each ship is like. Missions, events and the world's own traffic all use these words."""
 
 from . import world_data
+from .world_format import SHIP_ATTRIBUTES
 
-SHIP_ATTRIBUTES = {
-    "aggressive": "Goes looking for enemies",
-    "fighting": "Fights whatever comes near",
-    "fleeing": "Runs from danger",
-    "hunting": "Is after you in particular",
-    "guarding": "Keeps watch over these waters",
-    "escort": "Protects the ship she sails with",
-    "stubborn": "Never breaks off a fight",
-    "yielding": "Will strike her colours if boarded",
-    "veteran": "A practised crew",
-    "laden": "Her hold is full",
-    "bounty": "There is a price on her",
-    "urgent": "Pressing on with all the sail she'll carry",
-    "leisurely": "In no hurry to be anywhere",
-}
 CONDUCT = ("aggressive", "fighting", "fleeing")
 CONTRADICTIONS = (
     ("aggressive", "fleeing"), ("stubborn", "fleeing"), ("stubborn", "yielding"),

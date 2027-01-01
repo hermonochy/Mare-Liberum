@@ -81,7 +81,7 @@ class MissionEventsMixin:
                     continue
                 current = self.ambient_mission_states[mission_id]
                 status = str(saved.get("status", "waiting"))
-                current["status"] = status if status in {"waiting", "active", "completed", "put_off"} else "waiting"
+                current["status"] = status if status in {"waiting", "active", "completed"} else "waiting"
                 current["trigger_count"] = max(0, int(saved.get("trigger_count", 0)))
                 current["cooldown_remaining"] = max(0.0, float(saved.get("cooldown_remaining", 0.0)))
         if isinstance(saved_islands, list):
@@ -986,90 +986,6 @@ class MissionEventsMixin:
                     self.set_world_flag(key, True)
                     self.play_scene(mission, "encounter", context={"name": "encounter", "payload": {"name": name, "ship_class": vessel.ship_type, "faction": vessel.faction}})
                     return
-
-    def update_ambient_missions(self, dt):
-        if self.conversation is not None or self.scene_queue or not self.intro_mission_completed():
-            return
-        cache_key = (id(self.missions), len(self.missions))
-        if getattr(self, "_ambient_mission_candidates_key", None) != cache_key:
-            self._ambient_mission_candidates = tuple(sorted(
-                (mission for mission in self.missions
-                 if getattr(mission, "ambient", False)
-                 or getattr(mission, "offer_at", "port") not in {"port", "any_port", "any_harbour", "any_harbor"}
-                 or getattr(mission, "offer_expression", "")),
-                key=lambda item: (-int(getattr(item, "priority", 0)), item.name),
-            ))
-            self._ambient_mission_candidates_key = cache_key
-        candidates = self._ambient_mission_candidates
-        for mission in candidates:
-            state = self.ambient_mission_states.setdefault(mission.mission_id, {
-                "status": "waiting", "trigger_count": 0, "cooldown_remaining": 0.0
-            })
-            if self.mission_state(mission) != "available":
-                state["status"] = "completed"
-                continue
-            if state["status"] == "active":
-                state["status"] = "waiting"
-            if state["status"] == "put_off":
-                continue
-            if state["cooldown_remaining"] > 0.0:
-                state["cooldown_remaining"] = max(0.0, state["cooldown_remaining"] - dt)
-                continue
-            maximum = int(getattr(mission, "max_triggers", 0))
-            repeatable = bool(getattr(mission, "repeatable", False))
-            if state["status"] == "completed" and not repeatable:
-                continue
-            if maximum and state["trigger_count"] >= maximum:
-                state["status"] = "completed"
-                continue
-            if not mission.ambient and (self.reason_not_to_start(mission) or self.docked_port and self.offer_made_this_call):
-                continue
-            if not self.mission_offer_location_matches(mission):
-                continue
-            if not self.mission_is_visible(mission) or not self.requirements_met(mission):
-                continue
-            if mission.source and self.docked_port and mission.source != self.docked_port and mission.offer_at == "port":
-                continue
-            expression = getattr(mission, "offer_expression", "")
-            try:
-                if expression and not self.evaluate_mission_script_expression(expression, mission):
-                    continue
-            except MissionExpressionError as error:
-                self.add_journal(f"Mission scene '{mission.title}' has an invalid condition: {error}")
-                state["status"] = "completed"
-                continue
-            state["status"] = "active"
-            if not mission.ambient:
-                self.offer_made_this_call = True
-            self.start_conversation(
-                mission, "offer",
-                continuation={"action": "finish_ambient_scene", "mission_id": mission.mission_id},
-            )
-            if self.conversation is not None:
-                return
-
-    def finish_ambient_scene(self, mission_id):
-        mission = next((item for item in self.missions if item.mission_id == mission_id), None)
-        if mission is None:
-            return
-        current = self.ambient_mission_states.setdefault(mission_id, {
-            "status": "active", "trigger_count": 0, "cooldown_remaining": 0.0,
-        })
-        deferred = bool(self.world_flags.pop(f"mission_deferred:{mission.mission_id}", False))
-        if deferred and mission.category in {"main", "side"} and mission.source == self.docked_port:
-            current["status"] = "put_off"
-        elif deferred:
-            current["status"] = "waiting"
-            current["cooldown_remaining"] = max(12.0, min(30.0, float(mission.cooldown_seconds)))
-        else:
-            current["trigger_count"] += 1
-            if self.mission_state(mission) in {"declined", "active", "done"}:
-                current["status"] = "completed"
-            elif mission.repeatable and (not mission.max_triggers or current["trigger_count"] < mission.max_triggers):
-                current["status"] = "waiting"
-                current["cooldown_remaining"] = max(0.0, float(mission.cooldown_seconds))
-            else:
-                current["status"] = "completed"
 
     @staticmethod
     def compare_event_value(current, expected, operator):

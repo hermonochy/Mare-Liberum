@@ -7,6 +7,11 @@ from .mission_system import AskNode, BranchNode, ChoiceNode, CommandNode, GotoNo
 
 ACTION_ALIASES = {"spawn_entity", "set_entity_property", "remove_entity"}
 LONGEST_ANSWER = 24
+CLOSING_COMMANDS = frozenset({
+    "accept", "close", "launch", "decline", "defer", "depart", "flee", "end", "abort_mission", "hail", "mission_offer", "day_jobs", "shipyard",
+    "curiosities", "purchase_unique", "inspect_scam", "learn_secret", "treasure_solve", "treasure_wrong", "wreck_surface", "wreck_deep",
+    "wreck_abandon", "wreck_haul", "wreck_personal_dive",
+})
 
 
 class Conversation:
@@ -28,6 +33,7 @@ class Conversation:
         self.scroll_offset = 0
         self.read_history = []
         self.ended = False
+        self.looked_ahead_from = None
         self.flatten(nodes)
         self.advance()
 
@@ -325,6 +331,36 @@ class Conversation:
             return True
         return False
 
+    def is_last_line(self):
+        """Whether the next press of Enter closes this conversation, as far as anybody can tell beforehand."""
+        if not isinstance(self.current, TextNode):
+            return False
+        if self.looked_ahead_from != self.index:
+            self.looked_ahead_from = self.index
+            with self.game.speaking_for(self.mission, self.trigger_context):
+                self.nothing_more_to_say = not self.more_to_come(self.index)
+        return self.nothing_more_to_say
+
+    def more_to_come(self, index):
+        visited = set()
+        while index < len(self.nodes) and index not in visited:
+            visited.add(index)
+            node = self.nodes[index]
+            index += 1
+            if isinstance(node, (TextNode, ChoiceNode, AskNode)):
+                return True
+            if isinstance(node, CommandNode) and node.command in CLOSING_COMMANDS:
+                return False
+            if isinstance(node, GotoNode) or isinstance(node, BranchNode) and self.branch_is_taken(node):
+                index = self.labels.get(node.label, len(self.nodes))
+        return False
+
+    def branch_is_taken(self, node):
+        try:
+            return bool(node.expression and self.game.evaluate_mission_script_expression(node.expression, self.mission))
+        except (ValueError, TypeError):
+            return False
+
     def advance(self):
         with self.game.speaking_for(self.mission, self.trigger_context):
             self.go_on()
@@ -458,6 +494,7 @@ class Conversation:
         history = data.get("read_history", [])
         conversation.read_history = [str(value) for value in history] if isinstance(history, list) else []
         conversation.ended = False
+        conversation.looked_ahead_from = None
         return conversation
 
     def type_text(self, text):

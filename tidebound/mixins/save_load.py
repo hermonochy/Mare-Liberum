@@ -33,7 +33,6 @@ class SaveLoadMixin:
         self.effects_volume = DEFAULT_EFFECTS_VOLUME
         self.ambience_volume = DEFAULT_AMBIENCE_VOLUME
         self.auto_slowdown_under_attack = True
-        self.show_help = DEFAULT_SHOW_HELP
         self.daylight_cycle = DEFAULT_DAYLIGHT_CYCLE
         for path in (self.settings_path(), legacy_settings_path()):
             try:
@@ -46,7 +45,6 @@ class SaveLoadMixin:
                 self.effects_volume = max(0.0, min(1.0, float(settings.get("effects_volume", DEFAULT_EFFECTS_VOLUME))))
                 self.ambience_volume = max(0.0, min(1.0, float(settings.get("ambience_volume", DEFAULT_AMBIENCE_VOLUME))))
                 self.auto_slowdown_under_attack = bool(settings.get("auto_slowdown_under_attack", True))
-                self.show_help = bool(settings.get("show_help", DEFAULT_SHOW_HELP))
                 self.daylight_cycle = bool(settings.get("daylight_cycle", DEFAULT_DAYLIGHT_CYCLE))
                 break
             except (OSError, ValueError, TypeError, json.JSONDecodeError):
@@ -59,7 +57,6 @@ class SaveLoadMixin:
             "effects_volume": round(self.effects_volume, 2),
             "ambience_volume": round(self.ambience_volume, 2),
             "auto_slowdown_under_attack": bool(self.auto_slowdown_under_attack),
-            "show_help": bool(self.show_help),
             "daylight_cycle": bool(self.daylight_cycle),
         }
         try:
@@ -104,7 +101,6 @@ class SaveLoadMixin:
         self.effects_volume = DEFAULT_EFFECTS_VOLUME
         self.ambience_volume = DEFAULT_AMBIENCE_VOLUME
         self.auto_slowdown_under_attack = True
-        self.show_help = DEFAULT_SHOW_HELP
         self.daylight_cycle = DEFAULT_DAYLIGHT_CYCLE
         if getattr(self, "_world_state_ready", False):
             self.combat_speed_override_timer = 3.0 if self.player_under_attack() else 0.0
@@ -760,13 +756,11 @@ class SaveLoadMixin:
             return
         self._new_voyage_preinitialised = False
         self.menu_mode = None
-        self.show_help = bool(getattr(self, "show_help", DEFAULT_SHOW_HELP))
         self.open_port_menu("overview")
         self.close_port_menu()
         intro = self.intro_mission_record()
         if intro is not None and self.mission_state(intro) == "available":
-            self.start_conversation(intro, "offer")
-
+            self.offer_mission(intro)
 
     def load_selected_save(self):
         saves = self.load_menu_save_files()

@@ -1,6 +1,7 @@
 from collections import namedtuple
 
 from ..common import *
+from ..sailing import Course
 
 SIGHT = 2000.0
 AGGRESSIVE_REACH = 1700.0
@@ -14,12 +15,14 @@ GUARD_RADIUS = 1500.0
 HUNTING_RANGE = 6000.0
 REPORT_RANGE = 7000.0
 PLAYER_REPORT_RANGE = 2600.0
-CHASE_SPEED = 1.9
-FLIGHT_SPEED = 1.35
 QUARRY_SPEED = 0.58
 PURSUIT_RANGE = 2600.0
 SHAKEN_OFF_AFTER = 10.0
 CLOSING_SPEED = 22.0
+OUT_OF_GUNSHOT = 820.0
+LONG_SHOT = 660.0
+GUN_RANGE = 460.0
+FIGHTING_SPEED = 62.0
 
 Sighting = namedtuple("Sighting", "name ship distance score threat")
 
@@ -232,14 +235,10 @@ class ConductMixin:
         return max((away + lean for lean in (-50.0, -25.0, 0.0, 25.0, 50.0)), key=merit)
 
     def quarry_speed_limit(self, vessel):
-        """A ship the player has been sent after must be possible to catch in the ship they have."""
-        if vessel.running_from and self.is_wanted(vessel):
+        """The captain of a ship that the player has been sent after never quite crowds on enough sail to get away."""
+        if self.is_wanted(vessel) and (vessel.running_from or vessel.orders):
             return SHIP_CLASSES[self.current_ship]["speed"] * QUARRY_SPEED
         return math.inf
-
-    def closing_speed_limit(self, vessel, target):
-        """Fast over the open water, and slow enough at the end to come alongside without ramming."""
-        return CLOSING_SPEED + self.distance_between(vessel, target) * 0.22
 
     def send_out_searchers(self):
         """Give aggressive ships with nobody to fight the last report of an enemy to follow."""
@@ -270,41 +269,57 @@ class ConductMixin:
             return []
         return [enemy.x + self.rng.uniform(-300.0, 300.0), enemy.y + self.rng.uniform(-300.0, 300.0)]
 
+    def battle_course(self, ship, foe):
+        """Close with an enemy, then run alongside him at gun range and match his pace."""
+        bearing, distance = self.bearing_and_distance(ship, foe.x, foe.y)
+        if distance > OUT_OF_GUNSHOT:
+            return Course(bearing)
+        side = min((-1.0, 1.0), key=lambda side: abs(angle_difference(bearing + side * 90.0, ship.heading))
+                   + 1.2 * abs(angle_difference(bearing + side * 90.0, foe.heading)))
+        lean = clamp((distance - GUN_RANGE) * 0.06, -18.0, 12.0) + max(0.0, distance - LONG_SHOT) * 0.22
+        pace = math.hypot(foe.vx, foe.vy) + (distance - GUN_RANGE) * 0.12
+        return Course(bearing + side * (90.0 - lean), speed=max(FIGHTING_SPEED, pace))
+
+    def course_alongside(self, ship, target):
+        """Fast over the open water, and slow enough at the end to come alongside without ramming."""
+        bearing, distance = self.bearing_and_distance(ship, target.x, target.y)
+        return Course(bearing, speed=CLOSING_SPEED + distance * 0.22)
+
     def pirate_course(self, pirate, dt):
-        """The heading she wants and how hard she is pressing on."""
         if pirate.retreating:
-            return pirate.heading, 43.0
+            return Course(self.retreat_heading(pirate))
         if pirate.running_from:
-            return self.flight_course(pirate), 52.0
+            return Course(self.flight_course(pirate), speed=self.quarry_speed_limit(pirate))
         approach = self.ship_to_come_alongside(pirate)
         if approach is not None:
-            bearing, distance = self.bearing_and_distance(pirate, *self._npc_approach_target_position(approach))
-            return bearing, 48.0 if distance > 420.0 else (26.0 if distance > 190.0 else 8.0)
+            return self.course_alongside(pirate, approach)
         foe = self._combat_target_for_pirate(pirate)
         if foe is not None:
-            bearing, distance = self.bearing_and_distance(pirate, *self._battle_target_position(foe))
-            thrust = 46.0 if distance > 760.0 else (34.0 if distance > 480.0 else (22.0 if distance > 235.0 else 26.0))
-            return self._broadside_course(bearing, pirate.heading, distance), thrust
+            return self.battle_course(pirate, foe)
         charge = self.charge_of(pirate) if pirate.has("escort") else None
         if charge is not None:
             return self.station_beside(pirate, charge)
         if pirate.has("hunting") and self.distance_between(pirate, self) <= HUNTING_RANGE:
             bearing, distance = self.bearing_and_distance(pirate, self.ship_x, self.ship_y)
-            return (bearing, 44.0) if distance > 900.0 else (bearing + 90.0 * pirate.side_choice, 20.0)
+            return Course(bearing) if distance > 900.0 else Course(bearing + 90.0 * pirate.side_choice, 0.45)
         if pirate.search_point:
             bearing, distance = self.bearing_and_distance(pirate, *pirate.search_point)
             if distance > 300.0:
-                return bearing, 40.0
+                return Course(bearing, 0.85)
         if pirate.post:
             return self.beat_around(pirate, *pirate.post)
         pirate.wander += dt * 0.22
-        return pirate.heading + math.sin(pirate.wander) * 17.0, 8.0
+        return Course(pirate.heading + math.sin(pirate.wander) * 17.0, 0.25)
+
+    @staticmethod
+    def retreat_heading(ship):
+        return ship.heading if ship.retreat_course is None else ship.retreat_course
 
     def beat_around(self, vessel, x, y):
         """Sail an easy circle round a point, coming straight back to it from any distance."""
         bearing, distance = self.bearing_and_distance(vessel, x, y)
         lean = 90.0 * clamp(1.0 - (distance - 260.0) / 200.0, 0.0, 1.25)
-        return bearing + lean * vessel.side_choice, 30.0 if distance > 700.0 else 8.0
+        return Course(bearing + lean * vessel.side_choice, 0.7 if distance > 700.0 else 0.25)
 
     @staticmethod
     def bearing_and_distance(vessel, x, y):
@@ -318,8 +333,5 @@ class ConductMixin:
                      and ((escort.fleet_id and ship.fleet_id == escort.fleet_id) or (escort.mission_id and ship.mission_id == escort.mission_id))), None)
 
     def station_beside(self, escort, charge):
-        x, y = self._battle_target_position(charge)
-        heading = self.ship_heading if charge is self else charge.heading
-        abeam = math.radians(heading + 90.0 * escort.side_choice)
-        bearing, distance = self.bearing_and_distance(escort, x + math.cos(abeam) * 210.0, y + math.sin(abeam) * 210.0)
-        return (bearing if distance > 90.0 else heading), min(50.0, 8.0 + distance * 0.09)
+        abeam = math.radians(charge.heading + 90.0 * escort.side_choice)
+        return self.station_course(escort, charge.x + math.cos(abeam) * 210.0, charge.y + math.sin(abeam) * 210.0, charge)

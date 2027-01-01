@@ -13,14 +13,6 @@ MESSAGE_LOG_LIMIT = 250
 UNITS_PER_LEAGUE = 300.0
 WIND_NAMES = ((0.35, "light airs"), (0.65, "a gentle breeze"), (0.95, "a fair wind"), (1.2, "a strong wind"), (9.0, "a gale"))
 ORDER_NAMES = {"fight": "fighting", "hold_fire": "holding fire", "gather": "gathering", "follow": "following"}
-KEY_HELP = (
-    ("Up, Down", "set or reef sail"), ("Left, Right", "steer"), ("A, D", "broadsides"), ("W, S", "chase guns"),
-    ("F H G V", "fleet orders"), ("X, Z", "scatter, flee"), ("Shift+click", "send escorts"), ("+, -", "speed up time"),
-    ("L", "dock or cast off"), ("R", "hail, or search"), ("B", "boat, or shipyard"), ("O", "oars"),
-    ("Q", "special jobs"), ("Y", "market"), ("Tab", "next mission"), ("J", "logbook"), ("M", "chart"), ("T", "treasure charts"),
-    ("I, N", "who is who"), ("C", "centre the view"), ("F5", "save"), ("P", "pause"), ("F1", "hide this"),
-)
-
 
 class Notice(NamedTuple):
     """A slip of paper about something the captain has undertaken. Only one is unfolded at a time."""
@@ -73,6 +65,7 @@ class HudMixin:
         self.draw_calendar()
         self.draw_course()
         self.draw_wind_rose()
+        self.draw_keys_button()
         self.draw_mini_map()
         slips = self.notice_layout()
         self.draw_notices(slips)
@@ -111,7 +104,7 @@ class HudMixin:
         disabled = self.ship_is_disabled(self)
         crew_only_rows = SHIP_CLASSES[self.current_ship].get("base_sail_force", 1.0) <= 0.0
         way = "disabled" if disabled else f"{math.hypot(self.ship_vx, self.ship_vy) / 10:.0f} knots"
-        sails = f"{self.sail_setting * 100:.0f}% oars" if crew_only_rows else "oars out" if self.oars_deployed else "sails furled" if self.sail_setting < 0.02 else f"{self.sail_setting * 100:.0f}% sail"
+        sails = f"{self.sail_setting * 100:.0f}% oars" if crew_only_rows else "oars out" if self.oars_deployed else "sails backed" if self.sails_backed else "sails furled" if self.sail_setting < 0.02 else f"{self.sail_setting * 100:.0f}% sail"
         write(f"{way}  ·  {sails}", hud.tiny, (255, 176, 146) if disabled else ui.CREAM, right, 98, px(180), "topright")
 
         crew = self.player_ship_stats()
@@ -238,7 +231,7 @@ class HudMixin:
         return False
 
     def click_lands_on_hud(self, position):
-        panels = [self.status_panel_rect(), self.calendar_rect(), self.selected_ship_panel_rect(), *(rect for rect, _, _ in self.notice_layout())]
+        panels = [self.status_panel_rect(), self.calendar_rect(), self.keys_button_rect(), self.selected_ship_panel_rect(), *(rect for rect, _, _ in self.notice_layout())]
         return any(panel is not None and panel.collidepoint(position) for panel in panels)
 
     def notice_layout(self):
@@ -285,7 +278,7 @@ class HudMixin:
         cap = letter.get_width() + px(16) if letter else 0
         plate = pygame.Rect(0, 0, words.get_width() + cap + px(34), px(40))
         plate.midbottom = (self.screen.get_width() // 2, self.screen.get_height() - px(18))
-        obstacles = [rect for rect, _, _ in slips] + [self.message_log_rect()] + ([self.help_rect()] if self.show_help else [])
+        obstacles = [rect for rect, _, _ in slips] + [self.message_log_rect()]
         while (index := plate.collidelist(obstacles)) >= 0:
             plate.bottom = obstacles.pop(index).top - px(10)
         ui.draw_tag(self.screen, plate)
@@ -338,26 +331,9 @@ class HudMixin:
         near_reef = self.reef_contact(self.ship_x, self.ship_y, 170.0) is not None
         return ("B", f"lower the {self.boat_name(boat)}") if near_reef or self.lying_off_a_beach() else None
 
-    def help_rect(self):
-        px = self.hud.px
-        rows = (len(KEY_HELP) + 1) // 2
-        box = pygame.Rect(0, 0, *px(452, rows * 23 + 24))
-        box.bottomleft = (px(16), self.screen.get_height() - px(16))
-        return box
-
-    def draw_help(self):
-        hud, px, box = self.hud, self.hud.px, self.help_rect()
-        rows = (len(KEY_HELP) + 1) // 2
-        self.ui.draw_tag(self.screen, box)
-        for index, (key, meaning) in enumerate(KEY_HELP):
-            x = box.x + px(14 + (index // rows) * 236)
-            y = box.y + px(11 + (index % rows) * 23)
-            self.ui.draw_line(self.screen, key, hud.tiny, self.ui.GOLD, (x, y), px(84))
-            self.ui.draw_line(self.screen, meaning, hud.tiny, self.ui.CREAM, (x + px(90 if index < rows else 60), y), px(142))
-
     def message_log_rect(self):
         px = self.hud.px
-        bottom = self.help_rect().top - px(12) if self.show_help else self.screen.get_height() - px(18)
+        bottom = self.screen.get_height() - px(18)
         above = self.selected_ship_panel_rect() or self.status_panel_rect()
         top = max(bottom - px(150), above.bottom + px(14))
         return pygame.Rect(px(18), top, min(px(440), self.screen.get_width() // 2 - px(40)), max(0, bottom - top))

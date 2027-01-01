@@ -18,7 +18,7 @@ SHIPS_BOATS_GROUP = "Ship's Boats"
 
 class PortMenuMixin:
     PORT_MENU_PAGES = (
-        ("PORT", (("overview", "Port Overview"), ("trade", "Trade & Cargo"), ("jobs", "Job Board"), ("harbourmaster", "Special Jobs"))),
+        ("PORT", (("overview", "Port Overview"), ("trade", "Trade & Cargo"), ("jobs", "Job Board"))),
         ("VESSELS", (("shipyard", "Shipyard"), ("outfitter", "Outfitter"), ("repairs", "Repairs"), ("crew", "Crew Management"), ("fleet", "Fleet Orders"))),
         ("CAPTAIN", (("diplomacy", "Diplomacy"), ("captain", "Captain's Log"))),
     )
@@ -108,7 +108,6 @@ class PortMenuMixin:
         return {
             "trade": "trade",
             "jobs": "job_board",
-            "harbourmaster": "special_jobs",
             "shipyard": "shipyard",
             "outfitter": "outfitter",
             "repairs": "repairs",
@@ -120,8 +119,6 @@ class PortMenuMixin:
         port = port or self.ports_by_name.get(self.docked_port)
         if page == "crew":
             return bool(port and str(port.faction).lower() != "derelict" and self.port_local_prosperity(port) > 0.0)
-        if page == "harbourmaster" and self.special_jobs_here():
-            return True
         service = self.port_page_service(page)
         return not service or self.port_service_available(service, port)
 
@@ -167,7 +164,7 @@ class PortMenuMixin:
         nav = pygame.Rect(panel.x + 26, body_y, nav_w, body_h)
         fleet = pygame.Rect(panel.right - 26 - fleet_w, body_y, fleet_w, body_h)
         content = pygame.Rect(nav.right + 24, body_y, fleet.left - nav.right - 48, body_h)
-        content_list_w = max(132, int(content.width * (0.47 if self.port_menu_page in {"outfitter", "shipyard", "jobs", "fleet", "harbourmaster"} else 0.405)))
+        content_list_w = max(132, int(content.width * (0.47 if self.port_menu_page in {"outfitter", "shipyard", "jobs", "fleet"} else 0.405)))
         list_rect = pygame.Rect(content.x + 8, content.y + 62, content_list_w - 12, content.height - 78)
         detail_rect = pygame.Rect(list_rect.right + 14, list_rect.y,
                                   content.right - list_rect.right - 22, list_rect.height)
@@ -214,7 +211,8 @@ class PortMenuMixin:
     def port_menu_actions(self):
         page = self.port_menu_page
         if page == "overview":
-            return [("depart", "Depart")]
+            stall = [("curiosities", "See Who's About")] if PORT_CURIOSITIES.get(self.docked_port, PORT_CURIOSITIES.get("default")) else []
+            return [*stall, ("depart", "Depart")]
         if page == "trade":
             lot = str(self.selected_trade_quantity()).replace("MAX", "all")
             return [("quantity_down", "Smaller lots"), ("quantity_up", "Bigger lots"), ("buy", f"Buy {lot}"), ("sell", f"Sell {lot}")]
@@ -249,9 +247,6 @@ class PortMenuMixin:
             return actions
         if page == "diplomacy":
             return [("safe_conduct", "Request Safe Conduct"), ("gift", "Present Gift")]
-        if page == "harbourmaster":
-            hear = [("hear_out", "Hear Them Out")] if self.special_jobs_here() else []
-            return [*hear, ("talk", "Harbour Office")]
         if page == "captain":
             return [("journal", "Open Captain's Log")]
         return []
@@ -532,9 +527,6 @@ class PortMenuMixin:
 
     def port_menu_current_items(self):
         page = self.port_menu_page
-        if page == "harbourmaster":
-            return [{"key": mission.mission_id, "mission": mission, "label": f"{mission.name}  ·  {self.mission_reward_label(mission)}",
-                     "detail": mission.description} for mission in self.special_jobs_here()]
         service = self.port_page_service(page)
         if service and not self.port_service_available(service):
             return []
@@ -643,8 +635,8 @@ class PortMenuMixin:
         if action == "shipyard":
             self.port_menu_set_page("shipyard")
             return
-        if action == "talk":
-            self.open_port_talk()
+        if action == "curiosities":
+            self.open_curiosities()
             return
         if action == "journal":
             self.close_port_menu()
@@ -660,10 +652,6 @@ class PortMenuMixin:
                 self.market_quantity_index = max(0, self.market_quantity_index - 1)
             elif action == "quantity_up":
                 self.market_quantity_index = min(2, self.market_quantity_index + 1)
-            return
-        if action == "hear_out":
-            if selected:
-                self.show_mission_offer_by_id(selected["key"])
             return
         if page == "jobs":
             if action == "toggle_job" and selected:
@@ -1209,7 +1197,7 @@ class PortMenuMixin:
         if key == pygame.K_ESCAPE:
             self.close_port_menu()
             return
-        if self.port_menu_page in {"jobs", "overview", "harbourmaster", "captain", "crew"} and key in (pygame.K_PAGEUP, pygame.K_PAGEDOWN, pygame.K_HOME, pygame.K_END):
+        if self.port_menu_page in {"jobs", "overview", "captain", "crew"} and key in (pygame.K_PAGEUP, pygame.K_PAGEDOWN, pygame.K_HOME, pygame.K_END):
             detail_panel = self.port_menu_page not in PAGES_OF_PROSE
             scroll = self.port_menu_detail_scroll if detail_panel else self.port_menu_content_scroll
             maximum = self.port_menu_detail_scroll_max if detail_panel else self.port_menu_content_scroll_max
@@ -1257,7 +1245,7 @@ class PortMenuMixin:
         elif key in (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE):
             defaults = {"overview": "depart", "trade": "buy", "jobs": "accept_jobs", "shipyard": "hire_escort",
                         "outfitter": "install", "repairs": "repair_selected", "fleet": "set_order",
-                        "diplomacy": "gift", "harbourmaster": "hear_out" if self.special_jobs_here() else "talk", "captain": "journal"}
+                        "diplomacy": "gift", "captain": "journal"}
             action = defaults.get(self.port_menu_page)
             if action:
                 self.port_menu_activate_action(action)
@@ -1269,8 +1257,6 @@ class PortMenuMixin:
             self.port_menu_set_page("shipyard")
         elif key == pygame.K_y:
             self.port_menu_set_page("trade")
-        elif key == pygame.K_q:
-            self.port_menu_set_page("harbourmaster")
 
     def handle_port_menu_click(self, position, modifiers=0):
         if self.conversation:

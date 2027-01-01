@@ -153,7 +153,9 @@ class PirateShip(Vessel):
     bounty_reward: int = 0
     temporary_seconds: float = 0.0
     temporary_owner: str = ""
-    npc_oars_deployed: bool = False
+    oars_deployed: bool = False
+    sail_setting: float = 0.7
+    retreat_course: float | None = None
     disabled: bool = False
     crew: int | None = None
     crew_morale: float = 65.0
@@ -200,6 +202,8 @@ class FleetShip(Vessel):
     mission_support_for: str = ""
     left_at_anchor: bool = False
     parked_port: str = ""
+    oars_deployed: bool = False
+    sail_setting: float = 0.7
     disabled: bool = False
     crew: int | None = None
     crew_morale: float = 65.0
@@ -251,7 +255,9 @@ class TrafficShip(Vessel):
     port_queue_wait: float = 0.0
     trade_good: str = ""
     trade_cargo: int = 0
-    npc_oars_deployed: bool = False
+    oars_deployed: bool = False
+    sail_setting: float = 0.7
+    retreat_course: float | None = None
     sinking: bool = False
     sink_elapsed: float = 0.0
     sink_cause: str = ""

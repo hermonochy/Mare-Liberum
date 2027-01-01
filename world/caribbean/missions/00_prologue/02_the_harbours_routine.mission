@@ -1,6 +1,6 @@
 mission "The Harbour's Routine"
     category "intro"
-    description "Press E to open port services, and look over the Job Board and Special Jobs."
+    description "Press E to open port services, and look over the Job Board."
     reward 0
     to start
         expression (docked and flag('ward_aboard') and mission("An Old Captain's Farewell") == 'done')
@@ -8,7 +8,7 @@ mission "The Harbour's Routine"
         set tutorial_port_basics_done true
         conversation
             `"Harbours," says Ward, leaning on the rail and watching Tortuga go about its business. "They all look different and they all work the same. Press E to see what services the harbour offers."`
-            `"The Job Board is ordinary work: cargo, letters, people who want to be somewhere else. That will keep you fed. Look under Special Jobs for the more unusual commissions, the sort people would rather discuss in person. As for trade, buy where goods are plentiful and sell where they are scarce. Whole empires have been built on that and nobody's added a second idea."`
+            `"The Job Board is ordinary work: cargo, letters, people who want to be somewhere else. That will keep you fed. The more unusual commissions will come and find you. There's generally somebody on the quay with a reason they'd rather not pin to a board. One to a visit: put to sea and come in again, and there may be another. As for trade, buy where goods are plentiful and sell where they are scarce. Whole empires have been built on that and nobody's added a second idea."`
             `"You needn't take everything you're offered," he adds. "I've known captains sunk by weather, and by guns, but mostly by saying yes."`
     to complete
         expression (flag('tutorial_port_basics_done'))

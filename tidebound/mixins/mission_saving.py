@@ -16,6 +16,8 @@ class MissionSavingMixin:
             "mission_result_reward": self.mission_result_reward,
             "offer_made_this_call": self.offer_made_this_call,
             "mission_taken_this_call": self.mission_taken_this_call,
+            "last_mission_offered": self.last_mission_offered,
+            "missions_put_off": list(self.missions_put_off),
             "pursued_by": list(self.pursued_by),
         }
 
@@ -42,6 +44,8 @@ class MissionSavingMixin:
         self.mission_result_reward = max(0, int(story.get("mission_result_reward", 0)))
         self.offer_made_this_call = bool(story.get("offer_made_this_call", False))
         self.mission_taken_this_call = bool(story.get("mission_taken_this_call", False))
+        self.last_mission_offered = str(story.get("last_mission_offered", ""))
+        self.missions_put_off = [mission_id for mission_id in story.get("missions_put_off", []) if mission_id in by_id]
         self.pursued_by = list(story.get("pursued_by", []))
 
     def old_mission_in_hand(self, story):

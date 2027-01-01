@@ -146,8 +146,11 @@ class DialogueRenderingMixin:
         elif isinstance(current, TextNode):
             row = pygame.Rect(0, 0, 220, 42)
             row.midbottom = (area.centerx, area.bottom)
-            self.draw_conversation_history(pygame.Rect(area.x, area.y, area.width, row.top - area.y - 14))
-            self.ui.draw_button(self.screen, row, "Go on", self.small_font, selected=True)
+            last = self.conversation.is_last_line()
+            self.draw_conversation_history(pygame.Rect(area.x, area.y, area.width, row.top - area.y - (30 if last else 14)))
+            if last:
+                self.ui.draw_rule(self.screen, area.x + 40, area.right - 40, row.top - 14)
+            self.ui.draw_button(self.screen, row, "Finish" if last else "Go on", self.small_font, selected=not last, closing=last)
             self._dialogue_click_targets.append((row, None))
 
     def dialogue_sheet(self):
