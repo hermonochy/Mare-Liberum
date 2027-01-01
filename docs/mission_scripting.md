@@ -105,6 +105,7 @@ choice
 | Directive | Effect |
 | --- | --- |
 | `reward 300` | 300 gold. The price of every mission is written in its file. Leave it out, or write 0, when there is no pay. |
+| `reward auto` | Works the pay out from the distance, the danger and the hurry. `reward auto 1.5` pays half as much again. Add `cargo_tons 20` or `risk 2` to have them counted. The worlds that come with the game don't use it. |
 | `passengers 3` | People to be carried, for `<passengers>`. |
 | `deadline auto` | Time for the whole voyage three times over, and a week besides, with more for every battle and task. It leaves room for weather, delays and a detour or two. |
 | `deadline express` | Enough time, and none to spare. |
@@ -422,7 +423,7 @@ These work in scenes, in replies and in events, along with the world commands in
 | `complete_objective 2` | Ticks off the second objective. |
 | `set_deadline 5`, `extend_deadline 3` | Days from now, and days more. A minus sign takes some away. |
 | `play_scene secret_door` | Plays `on secret_door`, which can have any name. |
-| `discover_island "Whisper Cay"`, `hide_island "Whisper Cay"` | Puts an island on the chart, or takes it off. |
+| `discover_island "Whisper Cay"`, `reveal_island "Whisper Cay"`, `hide_island "Whisper Cay"` | Finds an island, as if the lookout had just seen it; puts it on the chart, unseen; or takes it off the chart. None of them does anything for an island that [isn't discoverable](#islands) yet. |
 | `pass_days 2` | Lets time go by, for deadlines as well. |
 | `damage_ship 30` | Takes 30 parts in a hundred off the flagship's hull, but never sinks her. |
 | `move_flagship 5200 3100` | Puts the flagship and her escorts somewhere else, if she is at sea. |
@@ -440,7 +441,7 @@ The following commands work in dialogue actions, choice actions, and ambient mis
 ### Create entities
 
 ```text
-create_entity island "Whisper Cay" '{"x": 17000, "y": 11000, "radius": 420, "revealed": true}'
+create_entity island "Whisper Cay" '{"x": 17000, "y": 11000, "radius": 420, "hidden": true}'
 create_entity reef "Black Teeth" '{"x": 18000, "y": 10500, "radius": 170}'
 create_entity wreck "Lost Meridian" '{"x": 17700, "y": 11200, "surface_gold": 100}'
 create_entity faction "Salt League" '{"colour": [80, 120, 150], "initial_relation": 10, "produces": ["rum"], "wants": ["timber"]}'
@@ -455,13 +456,31 @@ create_entity fleet "Salt League Squadron" '{"attitude": "friendly", "ships": [{
 
 ### Islands
 
-Every island has a name and a set of properties, whether it was drawn in `world.mare`, generated, or made by a script. `island(name, property)` reads them in a condition: `kind`, `size` (small, middling or large), `shape` (round, oval, long or ragged), `width`, `height`, `area`, `coastline`, `region`, `description`, `terrain`, `harbours`, `hidden` and `discovered`. Distances are in units of the finished map.
+Every island has a name and a set of properties, whether it was drawn in `world.mare`, generated, or made by a script. `island(name, property)` reads them in a condition: `kind`, `size` (small, middling or large), `shape` (round, oval, long or ragged), `width`, `height`, `area`, `coastline`, `region`, `description`, `terrain`, `harbours`, `hidden`, `discoverable` and `found`. Distances are in units of the finished map.
 
-`hidden` islands are there to be found, but no chart shows them. `discovered` is set when the lookout sees one, which also sends out `island_discovered`. To hide one from the start, name it in the world's `ISLAND_PROPERTIES`:
+Two attributes say whether an island can be found. Set them in the world's `ISLAND_PROPERTIES`, on the island's panel in the world editor, or with `modify_entity`.
+
+| `discoverable` | `hidden` | What happens |
+| --- | --- | --- |
+| true | false | The island is on the chart. This is the usual thing. |
+| true | true | It's there, but no chart shows it. It goes on the chart when a ship comes close enough to see it. |
+| false | either | It isn't there at all. Nobody can see it, run aground on it or land on it, not even a ship that is right on top of it. |
+
+An island takes its harbours with it. While it isn't discoverable they don't exist either: no ship calls at them, no job mentions them, and a mission that begins in one waits. A mission that sends the player to a hidden harbour should put it on the chart when it's accepted, with `reveal_island`. While it's only hidden, its harbours are open to a captain who finds them, but they aren't on the chart, in anybody's conversation or on the job board until he has. The same goes for a region, or a faction, that has no other harbours.
+
+This is how to keep a lost people lost until the expedition that is meant to find them:
 
 ```json
-"ISLAND_PROPERTIES": {"Driftwood Cay": {"hidden": true, "description": "Nobody will say why it isn't on the chart."}}
+"ISLAND_PROPERTIES": {"Xanadu": {"discoverable": false, "hidden": true, "description": "There are roofs among the trees. They're made of gold."}}
 ```
+
+```text
+modify_entity island "Xanadu" discoverable true
+```
+
+Put the second in the mission that sends the expedition out. From then on, she's found by whoever sails close enough. With `"hidden": false` in the world, or `modify_entity island "Xanadu" hidden false` in the mission, she'd have gone straight on to the chart instead. Setting `discoverable` back to false takes her away again, unless the captain is lying in one of her harbours.
+
+`found` can only be read. It is true once the lookout has seen an island, which also sends out `island_discovered`.
 
 `"volcano": 900` puts one in the middle of the island, with slopes that reach that far. `LAND_TINTS` dyes the land of the whole world: `{"sand": [128, 120, 122], "grass": [226, 224, 176], "jungle": [214, 226, 196], "rock": [176, 160, 158]}` is black sand and dry grass.
 
@@ -491,6 +510,7 @@ modify_entity port "Port Royal" prosperity 70
 modify_entity port "Port Royal" services.trade true
 modify_entity ship "The Red Osprey" hull 24
 modify_entity wreck "Lost Meridian" discovered true
+modify_entity island "Whisper Cay" discoverable true
 modify_entity shipyard "salt_yard" description "The League's expanded naval yard."
 modify_entity shipyard "salt_yard" ship_classes '["Sloop", "Brig", "Sable Frigate"]'
 move_entity port "Port Royal" 12345 6789

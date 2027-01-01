@@ -126,6 +126,12 @@ class ChartsMixin:
             self.scene.mini_map, self.scene.mini_map_key = self.screen.subsurface(view).copy(), key
         self.screen.blit(self.scene.mini_map, view)
 
+    def known_region_labels(self):
+        """A region where people live isn't named on the chart before one of its harbours is on it."""
+        known = {port.region for port in self.known_ports()}
+        secret = {port.region for port in self.every_port()} - known
+        return [label for label in REGION_MAP_LABEL_DATA if label.get("region") not in secret]
+
     def charted_coasts(self):
         """Every island that the charts show, or that the captain has found."""
         return [island.polygon for island in self.islands if island.charted and self.island_is_there(island)]
@@ -153,7 +159,7 @@ class ChartsMixin:
         for reef in self.reefs:
             if abs(reef.center_x - self.ship_x) < reach_x and abs(reef.center_y - self.ship_y) < reach_y:
                 pygame.draw.polygon(self.screen, (178, 96, 72), [place(x, y) for x, y in reef.polygon], 1)
-        for port in self.ports:
+        for port in self.known_ports():
             if abs(port.x - self.ship_x) < reach_x and abs(port.y - self.ship_y) < reach_y:
                 pygame.draw.circle(self.screen, self.ui.INK, place(port.x, port.y), 5)
                 pygame.draw.circle(self.screen, FACTION_COLOURS.get(port.faction, (243, 210, 139)), place(port.x, port.y), 4)
@@ -254,7 +260,7 @@ class ChartsMixin:
             for step in range(-reach, reach + 1, 4):
                 pygame.draw.line(paper, (164, 72, 52), (x + step - 1, y - 1), (x + step + 1, y + 1))
                 pygame.draw.line(paper, (164, 72, 52), (x + step + 1, y - 1), (x + step - 1, y + 1))
-        for name, position in region_map_label_positions(REGION_MAP_LABEL_DATA, REGION_MAP_LABELS, self.ports, WORLD_SCALE, place):
+        for name, position in region_map_label_positions(self.known_region_labels(), REGION_MAP_LABELS, self.known_ports(), WORLD_SCALE, place):
             letters = self.label_font.render("  ".join(name.title()), True, self.ui.INK_FADED)
             letters.set_alpha(170)
             paper.blit(letters, letters.get_rect(center=position))
@@ -298,7 +304,7 @@ class ChartsMixin:
                 self.draw_chart_cross(self.world_map_point(wreck.x, wreck.y), 4, self.ui.INK_FADED)
         occupied = [pygame.Rect(ship[0] - 9, ship[1] - 9, 18, 18)]
         hovered = self.world_map_port_at_screen(pygame.mouse.get_pos()) if chart.collidepoint(pygame.mouse.get_pos()) else None
-        markers = list(zip(self.ports, self.world_map_port_marker_positions()))
+        markers = list(zip(self.known_ports(), self.world_map_port_marker_positions()))
         for port, (x, y) in markers:
             anchor = self.world_map_point(port.x, port.y)
             if math.dist(anchor, (x, y)) > 4:
@@ -321,7 +327,7 @@ class ChartsMixin:
     def name_islands(self, chart, occupied):
         """The names of the islands the captain has seen, where no harbour speaks for them."""
         for island in self.islands:
-            if island.discovered and not island.harbours:
+            if island.found and not island.harbours:
                 name = self.map_font.render(island.name, True, self.ui.INK_FADED)
                 place = name.get_rect(center=self.world_map_point(*island.centre)).move(0, 13)
                 if chart.contains(place) and place.collidelist(occupied) < 0:

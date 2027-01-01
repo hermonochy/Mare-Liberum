@@ -139,7 +139,7 @@ class TreasureMixin:
         if not treasure_id:
             return None
         site = next((item for item in self.treasure_sites if item.treasure_id == treasure_id), None)
-        if site is None or not site.map_found or site.dug:
+        if site is None or not site.map_found or site.dug or self.is_withheld(site.polygon):
             self.treasure_navigation_id = None
             self.treasure_navigation_point = None
             return None
@@ -190,7 +190,7 @@ class TreasureMixin:
 
     def update_treasure_discovery(self):
         for site in self.treasure_sites:
-            if site.revealed:
+            if site.revealed or self.is_withheld(site.polygon):
                 continue
             _, edge_distance = nearest_polygon_edge(self.ship_x, self.ship_y, site.polygon)
             reveal_distance = 1450.0 if site.map_found else 1250.0

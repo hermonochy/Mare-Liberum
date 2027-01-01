@@ -68,6 +68,11 @@ class TerrainRenderer:
         for island in self.painter.islands.values():
             island.sheltered
 
+    def shore_of(self, polygon):
+        """Where the sand of an island begins, which is some way inside the outline that stops a ship."""
+        island = self.painter.islands.get(id(polygon))
+        return island.coast.shore if island else polygon
+
     def close(self):
         if self.crew:
             self.crew.close()

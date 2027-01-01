@@ -67,7 +67,7 @@ class ConductMixin:
             if pirate.dead or not self.fit_to_fight(pirate):
                 pirate.npc_target_name = pirate.running_from = ""
                 continue
-            foe = self.choose_foe(pirate, self.foes_of_pirate(pirate, pirates, player_side, crowding, squadron_choice))
+            foe = self.stay_with_opponent(pirate, self.choose_foe(pirate, self.foes_of_pirate(pirate, pirates, player_side, crowding, squadron_choice)))
             pirate.npc_target_name = self.foe_under_orders(pirate, foe)
             if pirate.npc_target_name in player_side:
                 crowding[pirate.npc_target_name] = crowding.get(pirate.npc_target_name, 0) + 1
@@ -75,9 +75,16 @@ class ConductMixin:
                     squadron_choice.setdefault(pirate.fleet_id, pirate.npc_target_name)
         for ship in self.traffic_ships:
             if self.fit_to_fight(ship):
-                ship.combat_target_name = self.foe_under_orders(ship, self.choose_foe(ship, self.foes_of_traffic(ship, pirates, player_side)))
+                ship.combat_target_name = self.foe_under_orders(ship, self.stay_with_opponent(ship, self.choose_foe(ship, self.foes_of_traffic(ship, pirates, player_side))))
             else:
                 ship.combat_target_name = ship.running_from = ""
+
+    def stay_with_opponent(self, ship, foe):
+        """Nobody turns away to another enemy in the middle of a broadside."""
+        opponent = self.opponent_of(ship)
+        if opponent is None or ship.running_from:
+            return foe
+        return "__player__" if opponent is self else opponent.name
 
     def fit_to_fight(self, ship):
         return ship.hull > 0 and not ship.sinking and not self.ship_is_disabled(ship)
@@ -270,7 +277,10 @@ class ConductMixin:
         return [enemy.x + self.rng.uniform(-300.0, 300.0), enemy.y + self.rng.uniform(-300.0, 300.0)]
 
     def battle_course(self, ship, foe):
-        """Close with an enemy, then run alongside him at gun range and match his pace."""
+        """Close with an enemy, then fight him side by side, or run along at gun range and match his pace."""
+        alongside = self.side_by_side_course(ship, foe)
+        if alongside is not None:
+            return alongside
         bearing, distance = self.bearing_and_distance(ship, foe.x, foe.y)
         if distance > OUT_OF_GUNSHOT:
             return Course(bearing)

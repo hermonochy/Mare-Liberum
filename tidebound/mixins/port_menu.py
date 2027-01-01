@@ -8,7 +8,7 @@ from ..port_catalogue import (
     filter_ship_types,
 )
 from ..port_services import (
-    PORT_SERVICE_LABELS, PORT_SERVICE_PROSPERITY_MINIMUMS, PORT_FACILITY_KEYS, shipyard_stock_for,
+    DERELICT_FACTION, PORT_SERVICE_LABELS, PORT_SERVICE_PROSPERITY_MINIMUMS, PORT_FACILITY_KEYS, shipyard_stock_for,
     outfitter_categories_for, filter_outfitter_categories,
 )
 
@@ -115,10 +115,13 @@ class PortMenuMixin:
             "diplomacy": "diplomacy",
         }.get(page, "")
 
+    def port_is_inhabited(self, port):
+        return port is not None and port.faction != DERELICT_FACTION and self.port_local_prosperity(port) > 0.0
+
     def port_page_available(self, page, port=None):
         port = port or self.ports_by_name.get(self.docked_port)
         if page == "crew":
-            return bool(port and str(port.faction).lower() != "derelict" and self.port_local_prosperity(port) > 0.0)
+            return self.port_is_inhabited(port)
         service = self.port_page_service(page)
         return not service or self.port_service_available(service, port)
 
@@ -211,7 +214,7 @@ class PortMenuMixin:
     def port_menu_actions(self):
         page = self.port_menu_page
         if page == "overview":
-            stall = [("curiosities", "See Who's About")] if PORT_CURIOSITIES.get(self.docked_port, PORT_CURIOSITIES.get("default")) else []
+            stall = [("curiosities", "See Who's About")] if self.person_on_the_quay() else []
             return [*stall, ("depart", "Depart")]
         if page == "trade":
             lot = str(self.selected_trade_quantity()).replace("MAX", "all")
@@ -559,7 +562,7 @@ class PortMenuMixin:
             return [{"key": key, "label": f"{label}{'  ·  in force' if self.fleet_order == key else ''}", "detail": detail}
                     for key, label, detail in orders]
         if page == "diplomacy":
-            return [{"key": faction, "label": faction} for faction in FACTION_NAMES]
+            return [{"key": faction, "label": faction} for faction in self.known_factions()]
         return []
 
     def port_menu_reset_invalid_category(self):
@@ -600,7 +603,7 @@ class PortMenuMixin:
         if page in {"shipyard", "outfitter"}:
             self.port_menu_reset_invalid_category()
         if page == "diplomacy":
-            self.port_menu_faction_selection = max(0, min(len(FACTION_NAMES) - 1, self.port_menu_faction_selection))
+            self.port_menu_faction_selection = max(0, min(len(self.known_factions()) - 1, self.port_menu_faction_selection))
 
     def port_menu_select_ship(self, selection, shift=False):
         records = self.port_menu_ship_records()
@@ -731,7 +734,7 @@ class PortMenuMixin:
             return
         if page == "diplomacy" and selected:
             faction = selected["key"]
-            self.port_menu_faction_selection = FACTION_NAMES.index(faction)
+            self.port_menu_faction_selection = self.known_factions().index(faction)
             if action == "gift":
                 self.offer_diplomatic_gift(faction)
             elif action == "safe_conduct":

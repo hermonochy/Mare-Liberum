@@ -16,6 +16,7 @@ SLOWEST_TURN = 10.0
 HAULS_OFF_FOR = 40.0
 WARPING_SPEED = 45.0
 CLOSE_COMPANY = 320.0
+WAKE = 230.0
 BARELY_MOVING = 12.0
 STILL = 0.0
 
@@ -161,7 +162,19 @@ class SailingMixin:
             return Course(ship.heading, speed=STILL)
         return Course(math.degrees(math.atan2(want_y, want_x)), speed=math.hypot(want_x, want_y))
 
+    def follow_in_wake(self, ship, leader, dt):
+        """Her place in the company is ashore, or there is land in the way, so she keeps near the leader until it isn't."""
+        distance = math.hypot(leader.x - ship.x, leader.y - ship.y)
+        if distance < WAKE:
+            self.steer(ship, leader.heading, dt, speed=math.hypot(leader.vx, leader.vy) * distance / WAKE)
+        else:
+            self.make_for(ship, leader.x, leader.y, dt, speed=math.hypot(leader.vx, leader.vy) + (distance - WAKE) * 0.3)
+
     def keep_station(self, ship, x, y, leader, dt):
+        radius = SHIP_COLLISION_RADII.get(ship.ship_type, PLAYER_RADIUS)
+        if not self._navigation_segment_clear((ship.x, ship.y), (x, y), radius + 8.0, self.navigation_obstacles()):
+            self.follow_in_wake(ship, leader, dt)
+            return
         course = self.station_course(ship, x, y, leader)
         if math.hypot(x - ship.x, y - ship.y) > CLOSE_COMPANY:
             self.make_for(ship, x + leader.vx * CLOSING_SECONDS, y + leader.vy * CLOSING_SECONDS, dt, speed=course.speed, yielding=False)

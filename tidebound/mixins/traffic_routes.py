@@ -28,7 +28,7 @@ class TrafficRoutesMixin:
     def merchant_route_destination(self, origin, exclude=None):
         candidates = []
         origin_produces = FACTION_PRODUCES.get(origin.faction, set())
-        for destination in self.ports:
+        for destination in self.known_ports():
             if destination.name == origin.name or destination.name == exclude:
                 continue
             distance = math.hypot(destination.x - origin.x, destination.y - origin.y)
@@ -193,7 +193,7 @@ class TrafficRoutesMixin:
                 ship.route_index = 0
                 ship.destination = home_port.name
                 return
-        candidates = [port for port in self.ports if port.name != home_port.name]
+        candidates = [port for port in self.known_ports() if port.name != home_port.name]
         same_faction = [port for port in candidates if port.faction == ship.faction]
         preferred = same_faction or candidates
         preferred.sort(key=lambda port: math.hypot(port.x - home_port.x, port.y - home_port.y))

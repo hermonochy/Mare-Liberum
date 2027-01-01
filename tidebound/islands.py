@@ -1,4 +1,4 @@
-"""What is known about every island: its size and shape, its harbours, and whether anybody has found it."""
+"""What is known about every island: its size and shape, its harbours, and whether it can be found."""
 import math
 from dataclasses import dataclass, field
 
@@ -17,7 +17,8 @@ class Island:
     description: str = ""
     harbours: list = field(default_factory=list)
     hidden: bool = False
-    discovered: bool = False
+    discoverable: bool = True
+    found: bool = False
     terrain: str = ""
     volcano: float = 0.0
 
@@ -55,7 +56,7 @@ class Island:
 
     @property
     def charted(self):
-        return self.discovered or not self.hidden
+        return self.discoverable and not self.hidden
 
     def nearest_shore(self, x, y):
         """(point, distance) of the nearest piece of coast."""
@@ -76,5 +77,5 @@ class Island:
             "x": self.centre[0], "y": self.centre[1], "width": self.width, "height": self.height, "area": self.area,
             "coastline": self.coastline, "shape": self.shape, "size": self.size, "harbours": list(self.harbours),
             "harbour_count": len(self.harbours), "inhabited": self.inhabited, "hidden": self.hidden,
-            "discovered": self.discovered, "charted": self.charted,
+            "discoverable": self.discoverable, "found": self.found, "charted": self.charted,
         }

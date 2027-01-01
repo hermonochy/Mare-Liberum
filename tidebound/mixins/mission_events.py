@@ -92,7 +92,7 @@ class MissionEventsMixin:
                 if len(polygon) < 3:
                     continue
                 name = str(island.get("name", "Uncharted Cay"))
-                if self.island_named(name) is None:
+                if self.any_island_named(name) is None:
                     self.add_scripted_island(name, polygon, hidden=not island.get("revealed", True))
         if isinstance(saved_variables, dict):
             for scope in self.script_variables:
@@ -208,9 +208,9 @@ class MissionEventsMixin:
         kind = self.script_entity_kind(kind)
         target = str(entity_id)
         if kind == "port":
-            return self.ports_by_name.get(target)
+            return self.ports_by_name.get(target) or self.withheld_ports.get(target)
         if kind == "island":
-            return self.island_named(target)
+            return self.any_island_named(target)
         if kind == "reef":
             return next((item for item in getattr(self, "reefs", []) if item.name == target), None)
         if kind == "wreck":
@@ -245,7 +245,7 @@ class MissionEventsMixin:
             }
         if kind == "island":
             return {"polygon": [[float(x), float(y)] for x, y in entity.polygon], "hidden": entity.hidden,
-                    "discovered": entity.discovered, "description": entity.description}
+                    "discoverable": entity.discoverable, "description": entity.description, "terrain": entity.terrain}
         if kind == "reef":
             return {"polygon": [[float(x), float(y)] for x, y in entity.polygon],
                     "x": float(entity.center_x), "y": float(entity.center_y),
@@ -451,17 +451,9 @@ class MissionEventsMixin:
                     profile["cannon_count"], profile["services"], profile["prosperity"],
                     values.get("ship_stock"), profile["outfitter_categories"], str(values.get("harbour", "")),
                 )
-                self.ports.append(entity)
-                self.ports_by_name[entity.name] = entity
-                self.rebuild_harbour(entity)
-                if hasattr(self, "port_greetings"):
-                    self.port_greetings[entity.name] = str(values.get("greeting") or f"The harbour office at {entity.name} flies the colours of the {entity.faction}.")
-                if hasattr(self, "news_by_port") and entity.services.get("harbour_news", False):
-                    self.news_by_port[entity.name] = str(values.get("news") or f"News from {entity.region}: a new harbour has opened at {entity.name}.")
-                if hasattr(self, "port_defence_cooldowns"):
-                    self.port_defence_cooldowns[entity.name] = 0.0
-                if entity.name not in self.market_state:
-                    self.open_market(entity, len(self.ports) - 1)
+                self.open_port(entity, str(values.get("greeting") or f"The harbour office at {entity.name} flies the colours of the {entity.faction}."),
+                               str(values.get("news") or f"News from {entity.region}: a new harbour has opened at {entity.name}."))
+                self.settle_harbours()
             elif kind == "island":
                 polygon = values.get("polygon")
                 if not isinstance(polygon, list) or len(polygon) < 3:
@@ -475,10 +467,10 @@ class MissionEventsMixin:
                     raise ValueError(f"Island {entity_id} requires at least three polygon points")
                 hidden = bool(values.get("hidden", not values.get("revealed", True)))
                 entity = self.add_scripted_island(
-                    entity_id, polygon, hidden=hidden, discovered=bool(values.get("discovered", False)),
+                    entity_id, polygon, hidden=hidden, discoverable=bool(values.get("discoverable", True)),
                     description=str(values.get("description", "")), terrain=str(values.get("terrain", "")),
                 )
-                self.set_world_flag(f"island_discovered:{entity_id}", not hidden)
+                self.set_world_flag(f"island_discovered:{entity_id}", entity.charted)
             elif kind == "reef":
                 polygon = values.get("polygon")
                 cx = float(values.get("x", self.ship_x + 850.0))
@@ -694,11 +686,15 @@ class MissionEventsMixin:
                 if outline != [tuple(point) for point in entity.polygon]:
                     self.reshape_island(entity, outline)
                     current["polygon"] = [list(point) for point in outline]
+                for key in ("description", "terrain"):
+                    setattr(entity, key, str(current.get(key, getattr(entity, key))))
+                wanted = {key: bool(value) for key, value in (current if replace else updates).items() if key in {"hidden", "discoverable"}}
                 if "revealed" in updates:
-                    current["hidden"] = not updates["revealed"]
-                for key in ("hidden", "discovered", "description", "terrain"):
-                    if key in current:
-                        setattr(entity, key, type(getattr(entity, key))(current[key]))
+                    wanted["hidden"] = not updates["revealed"]
+                changed = self.change_island_knowledge(entity, **wanted, announce=record)
+                current.update(hidden=entity.hidden, discoverable=entity.discoverable)
+                if not changed:
+                    raise ValueError(f"The captain is lying at {self.docked_port}")
             elif kind == "reef":
                 old_x, old_y = float(entity.center_x), float(entity.center_y)
                 polygon = [(float(point[0]), float(point[1])) for point in current.get("polygon", entity.polygon)]
@@ -854,26 +850,19 @@ class MissionEventsMixin:
         if entity is None:
             return False
         if kind == "port":
-            if self.docked_port == entity_id or len(self.ports) <= 1:
-                return False
-            self.ports = [item for item in self.ports if item is not entity]
-            self.ports_by_name.pop(entity_id, None)
+            if self.withheld_ports.pop(entity_id, None) is None:
+                if self.docked_port == entity_id or len(self.ports) <= 1:
+                    return False
+                self.close_port(entity)
             world_data_module.PORT_SERVICE_DATA.pop(entity_id, None)
-            self.forget_harbour(entity_id)
-            self.market_state.pop(entity_id, None)
-            self.forget_day_jobs_about(entity_id)
-            for ship in self.traffic_ships:
-                if ship.destination == entity_id:
-                    ship.destination = min(self.ports, key=lambda port: math.hypot(port.x - ship.x, port.y - ship.y)).name
-            for mapping_name in ("port_greetings", "news_by_port", "port_defence_cooldowns"):
-                mapping = getattr(self, mapping_name, None)
-                if isinstance(mapping, dict):
-                    mapping.pop(entity_id, None)
-            if getattr(self, "last_docked_port", None) == entity_id:
-                replacement = min(self.ports, key=lambda port: math.hypot(port.x - self.ship_x, port.y - self.ship_y), default=None)
-                self.last_docked_port = replacement.name if replacement else None
+            self.port_greetings.pop(entity_id, None)
+            self.news_by_port.pop(entity_id, None)
+            self.note_harbours_of_islands()
         elif kind == "island":
+            for name in entity.harbours:
+                self.withheld_ports.pop(name, None)
             self.remove_island(entity)
+            self.settle_harbours()
         elif kind == "reef":
             self.reefs = [item for item in self.reefs if item is not entity]
         elif kind == "wreck":
@@ -1382,7 +1371,7 @@ class MissionEventsMixin:
 
     def spawn_event_island(self, action, event_id, trigger_count, action_index):
         name = str(action.get("name", "Uncharted Cay"))
-        if self.island_named(name) is not None:
+        if self.any_island_named(name) is not None:
             return False
         offset_x = float(action.get("offset_x", 1800.0))
         offset_y = float(action.get("offset_y", 900.0))

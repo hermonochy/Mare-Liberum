@@ -55,7 +55,7 @@ class ObjectivesMixin:
 
     def look_up_discover(self, objective, *_):
         island = self.island_named(objective.target)
-        return int(bool(island and island.discovered)), 1
+        return int(bool(island and island.found)), 1
 
     def look_up_reach(self, objective, *_):
         return int(objective.x is not None and math.hypot(objective.x * WORLD_SCALE - self.ship_x, objective.y * WORLD_SCALE - self.ship_y) <= SITE_REACH * 2), 1
@@ -166,7 +166,7 @@ class ObjectivesMixin:
         if objective.x is not None:
             return objective.target or "the place", objective.x * WORLD_SCALE, objective.y * WORLD_SCALE, "site"
         if objective.kind == "visit_port":
-            port = self.ports_by_name.get(objective.target)
+            port = self.port_on_chart(objective.target)
             return (port.name, port.x, port.y, "port") if port else None
         if objective.kind in {"destroy", "capture", "board", "disable", "hail", "repair"}:
             ship = next((ship for ship in (*self.pirates, *self.traffic_ships, *self.fleet) if ship.name in objective.names and ship.hull > 0), None)

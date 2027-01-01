@@ -15,7 +15,7 @@ class TrafficMixin:
             self.spawn_traffic_ship()
 
     def choose_traffic_destination(self, exclude=None):
-        choices = [port for port in self.ports if port.name != exclude]
+        choices = [port for port in self.known_ports() if port.name != exclude]
         if not choices:
             return None
         weights = [0.65 + float(getattr(self, "faction_economies", {}).get(port.faction, {}).get("prosperity", 50.0)) / 100.0 for port in choices]

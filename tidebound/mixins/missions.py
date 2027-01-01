@@ -219,7 +219,7 @@ class MissionMixin:
             return None
         progress = self.mission_progress(mission) or MissionProgress(mission.mission_id).prepare(mission.objectives)
         if progress.waypoint_index < len(mission.waypoints):
-            port = self.ports_by_name.get(mission.waypoints[progress.waypoint_index].port)
+            port = self.port_on_chart(mission.waypoints[progress.waypoint_index].port)
             if port:
                 return port.name, port.x, port.y, "waypoint"
         if not progress.returning:
@@ -230,13 +230,13 @@ class MissionMixin:
                         return place
                     if objective.kind == "kills":
                         return mission.battlefield or "Enemy waters", self.ship_x, self.ship_y, "battlefield"
-        port = self.ports_by_name.get(mission.destination)
+        port = self.port_on_chart(mission.destination)
         return (port.name, port.x, port.y, "port") if port else None
 
     def lead_navigation_target(self):
         """The harbour where the main story is waiting, when nothing else is under way."""
         lead = self.next_story_mission()
-        port = self.ports_by_name.get(lead.source) if lead else None
+        port = self.port_on_chart(lead.source) if lead else None
         return (port.name, port.x, port.y, "lead") if port else None
 
     def navigation_target(self):
@@ -393,10 +393,15 @@ class MissionMixin:
             ChoiceNode([*options, OptionNode("Put the cork back.", [CommandNode("close")])]),
         ])
 
+    def person_on_the_quay(self):
+        """Whoever the world says is about in this harbour. The usual stranger turns up anywhere that people still live."""
+        usual = PORT_CURIOSITIES.get("default") if self.port_is_inhabited(self.ports_by_name.get(self.docked_port)) else None
+        return PORT_CURIOSITIES.get(self.docked_port) or usual
+
     def open_curiosities(self):
-        stall = PORT_CURIOSITIES.get(self.docked_port) or PORT_CURIOSITIES.get("default")
+        stall = self.person_on_the_quay()
         if not stall:
-            self.toast_message("There is nobody selling curiosities here.", 3.0)
+            self.toast_message("There is nobody about.", 3.0)
             return
         options = [
             OptionNode(offer["text"], [CommandNode(offer["command"], offer["payload"].replace("{port}", self.docked_port))])

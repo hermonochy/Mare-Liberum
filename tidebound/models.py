@@ -2,6 +2,7 @@ from .ship_fittings import default_ship_customisation
 from .ship_quality import default_ship_quality, veteran_ship_quality
 from .port_services import default_local_prosperity, default_service_profile, port_profile_for, normalise_services, normalise_ship_stock
 
+import math
 from dataclasses import dataclass, field
 
 
@@ -92,6 +93,10 @@ class Reef:
 
 class Vessel:
     """What every ship other than the flagship has in common. Her orders are described in mixins/orders.py."""
+
+    # When she may next fight side by side, and when she was last in action. See mixins/broadsides.py. Not saved.
+    next_engagement = 0.0
+    in_action_since = -math.inf
 
     def __post_init__(self):
         self.crew = _normalise_model_crew(self.ship_type, self.crew)
@@ -299,6 +304,7 @@ class Cannonball:
     source_fleet_id: str = ""
     damage: float = 1.0
     friendly_target: object = None
+    spent: bool = False
 
 @dataclass
 class TreasureSite:

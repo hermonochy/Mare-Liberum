@@ -272,20 +272,21 @@ class DiplomacyMixin:
         self.cannon_held[-1] = False
         self.cannon_held[1] = False
         self.diplomacy_open = True
-        self.diplomacy_selection = max(0, min(self.diplomacy_selection, len(FACTION_NAMES) - 1))
+        self.diplomacy_selection = max(0, min(self.diplomacy_selection, len(self.known_factions()) - 1))
         self.diplomacy_scroll = 0
 
     def handle_diplomacy_key(self, key):
+        factions = self.known_factions()
         if key in (pygame.K_i, pygame.K_ESCAPE):
             self.diplomacy_open = False
         elif key in (pygame.K_UP, pygame.K_w):
-            self.diplomacy_selection = (self.diplomacy_selection - 1) % len(FACTION_NAMES)
+            self.diplomacy_selection = (self.diplomacy_selection - 1) % len(factions)
         elif key in (pygame.K_DOWN, pygame.K_s):
-            self.diplomacy_selection = (self.diplomacy_selection + 1) % len(FACTION_NAMES)
+            self.diplomacy_selection = (self.diplomacy_selection + 1) % len(factions)
         elif key == pygame.K_p:
-            self.request_safe_conduct(FACTION_NAMES[self.diplomacy_selection])
+            self.request_safe_conduct(factions[self.diplomacy_selection])
         elif key == pygame.K_g:
-            self.offer_diplomatic_gift(FACTION_NAMES[self.diplomacy_selection])
+            self.offer_diplomatic_gift(factions[self.diplomacy_selection])
 
     def diplomatic_action_hint(self):
         port = self.nearest_port_for_parley()

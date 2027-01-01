@@ -352,7 +352,7 @@ class TradeMixin:
         buy_price = self.market_buy_price(origin_port_name, good_id)
         offers = [
             (self.market_sell_price(port.name, good_id) - buy_price - math.hypot(port.x - origin.x, port.y - origin.y) * 0.0005 - 2.0, port.name)
-            for port in self.ports
+            for port in self.known_ports()
             if port is not origin and float((self.market_record(port.name, good_id) or {}).get("stock", 0.0)) <= 150
         ]
         profit, name = max(offers, default=(0.0, ""))

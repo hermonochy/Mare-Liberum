@@ -19,6 +19,7 @@ mission "A Hostile Offer"
                 `Leave it to the family.`
                     defer
     on accept
+        reveal_island "Rookery Cove"
         log "Pomfret and Sons have sent a corvette to shut down Pomfret and Daughter. Going back to Rookery Cove."
     on victory
         conversation

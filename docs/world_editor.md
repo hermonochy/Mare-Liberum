@@ -26,6 +26,8 @@ Click on anything to choose it. Its particulars appear on the right, with its na
 
 This works for every island: the ones with a hand-drawn coast, the ones that the game used to grow from a seed, the large ones with several harbours, cays, treasure isles and reefs. Before the first change to a chart, the editor writes down where everything on it is, so that moving one thing never disturbs another.
 
+An island's panel says whether it's **hidden**, and so on no chart until somebody finds it, and whether it's **discoverable** at all. One that isn't is drawn pale, with a broken line round it. It and its harbours won't be in the game until [a mission says so](./mission_scripting.md#islands).
+
 A harbour always stands on a coast. Drag it along its island, or across to another one. It faces out to sea by itself, and **Faces** turns it. If its island is reshaped, it stays on the shore.
 
 Other keys: **F2** renames, **Delete** deletes, **Ctrl+D** copies, the arrows nudge, **F** shows what is chosen, **0** shows the whole chart, and **Ctrl+Z** and **Ctrl+Y** undo and redo. On a Mac, use **Cmd**.

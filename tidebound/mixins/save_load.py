@@ -288,7 +288,7 @@ class SaveLoadMixin:
                     for island in self.scripted_islands()
                 ],
                 "islands": self.island_state_for_save(),
-                "port_factions": {port.name: port.faction for port in self.ports},
+                "port_factions": {port.name: port.faction for port in self.every_port()},
                 "diplomacy": {
                     "faction_relations": dict(getattr(self, "faction_relations", {})),
                     "port_standings": dict(getattr(self, "port_standings", {})),
@@ -410,14 +410,14 @@ class SaveLoadMixin:
         self.fleet_serial = max(1, int(ship.get("fleet_serial", 1)))
 
         self.mission_wind_override = world.get("mission_wind_override")
-        for port_name, faction in world.get("port_factions", {}).items():
-            if port_name in self.ports_by_name:
-                port = self.ports_by_name[port_name]
-                port.faction = DERELICT_FACTION if is_derelict_name(port.name) else self.migrate_saved_faction(faction)
+        for port in self.every_port():
+            if port.name in world.get("port_factions", {}):
+                port.faction = DERELICT_FACTION if is_derelict_name(port.name) else self.migrate_saved_faction(world["port_factions"][port.name])
                 port.refresh_service_profile()
         self.landfalls = dict(story.get("landfalls", {}))
         self.landfalls_seen = [int(index) for index in story.get("landfalls_seen", [])]
         self.restore_missions(story)
+        self.docked_port = None
         self.restore_mission_event_state(
             story.get("mission_event_states", {}),
             story.get("world_flags", {}),
@@ -428,8 +428,8 @@ class SaveLoadMixin:
             story.get("scheduled_script_actions", []),
             story.get("script_deleted_entities", {}),
         )
-        self.restore_berth(berth)
         self.restore_island_state(world.get("islands", {}))
+        self.restore_berth(berth)
         for port in self.ports:
             self.refresh_harbour_kind(port)
         intro = self.intro_mission_record()
@@ -691,6 +691,7 @@ class SaveLoadMixin:
             self.board_from_boat(waiting)
 
         self.projectiles = []
+        self.engagements = []
         self.cannon_smoke = []
         self.cannon_held = {-1: False, 1: False}
         self.cannon_first_volley_fired = {-1: False, 1: False}

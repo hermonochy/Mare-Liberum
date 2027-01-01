@@ -208,10 +208,10 @@ class ScriptExpressionsMixin:
 
     def ask_island_known(self, name):
         island = self.island_named(name)
-        return bool(self.world_flags.get(f"island_discovered:{name}", False) or island and island.discovered)
+        return bool(self.world_flags.get(f"island_discovered:{name}", False) or island and island.found)
 
     def ask_island(self, name, key):
-        island = self.island_named(name)
+        island = self.any_island_named(name)
         return island.properties().get(str(key), False) if island else False
 
     def ask_near_wreck(self, name):

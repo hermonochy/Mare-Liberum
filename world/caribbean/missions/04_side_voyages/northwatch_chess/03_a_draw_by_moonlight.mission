@@ -17,6 +17,7 @@ mission "A Draw by Moonlight"
                 `"Perhaps he's sulking."`
                     defer
     on accept
+        reveal_island "Rookery Cove"
         log "Going to Rookery Cove to look for Edwin's opponent. The light has stopped."
     on visit
         conversation

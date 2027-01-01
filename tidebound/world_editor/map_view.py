@@ -214,7 +214,9 @@ class MapView(tk.Canvas):
         hidden = self.desk.look(("ISLAND_PROPERTIES", place.name, "hidden"), place.kind == "treasure")
         if self.scale > 0.03:
             self.create_polygon(points, fill="", outline=theme.SHALLOW, width=max(3, 46 * self.scale), joinstyle="round")
-        self.create_polygon(points, fill=theme.ISLE if place.kind == "treasure" else theme.LAND, outline=theme.LAND_EDGE, **({"dash": (4, 3)} if hidden else {}))
+        absent = not self.desk.look(("ISLAND_PROPERTIES", place.name, "discoverable"), True)
+        fill = theme.ABSENT if absent else theme.ISLE if place.kind == "treasure" else theme.LAND
+        self.create_polygon(points, fill=fill, outline=theme.LAND_EDGE, **({"dash": (4, 3)} if hidden or absent else {}))
         if place.kind == "treasure":
             px, py = self.to_screen(*self.chart.objects["STARTING_TREASURE_DATA"][place.key[0]][3:5])
             for dx in (-4, 4):

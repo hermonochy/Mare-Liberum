@@ -680,7 +680,9 @@ class NavigationMixin:
         desired_y = math.sin(desired_angle)
         player_radius = SHIP_COLLISION_RADII.get(self.current_ship, 34.0)
         distance_to_player = math.hypot(self.ship_x - x, self.ship_y - y)
-        going_alongside = self.ship_to_come_alongside(vessel)
+        going_alongside, opponent = self.ship_to_come_alongside(vessel), self.opponent_of(vessel)
+        if opponent is not None and not self.keeps_her_distance(vessel, opponent):
+            opponent = None
         if distance_to_player < 620.0 and going_alongside is not self:
             other_vx, other_vy = self.ship_vx, self.ship_vy
             rel_x, rel_y = self.ship_x - x, self.ship_y - y
@@ -690,7 +692,7 @@ class NavigationMixin:
             closest_x = rel_x + rel_vx * closest_time
             closest_y = rel_y + rel_vy * closest_time
             closest_distance = math.hypot(closest_x, closest_y)
-            separation = SHIP_COLLISION_RADII.get(getattr(vessel, "ship_type", "Sloop"), 30.0) + player_radius + (205.0 if target_player else 235.0)
+            separation = SHIP_COLLISION_RADII.get(getattr(vessel, "ship_type", "Sloop"), 30.0) + player_radius + (60.0 if opponent is self else 205.0 if target_player else 235.0)
             if closest_distance < separation:
                 strength = clamp((separation - closest_distance) / separation, 0.0, 1.0)
                 if closest_distance < 1.0:
@@ -706,7 +708,7 @@ class NavigationMixin:
                 + [("pirate", other) for other in getattr(self, "pirates", ())]
             )
         for group_name, other in nearby_entries:
-            if other is vessel or other is going_alongside:
+            if other is vessel or other is going_alongside or other is opponent:
                 continue
             dx = other.x - x
             dy = other.y - y

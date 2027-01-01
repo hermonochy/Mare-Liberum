@@ -18,6 +18,8 @@ PIRATE_FORGOTTEN_AT = 5000.0
 PORT_GUN_ARC = 105.0
 PORT_SHOT_LIFE = 1.45
 PORT_SHOT_CLEARS_SHORE = 0.3
+FLIES_INLAND_FOR = 0.14
+TOWN_REACHES = 1600.0
 
 
 class VesselsMixin:
@@ -975,16 +977,30 @@ class VesselsMixin:
             self.toast_message(f"{source_name} struck {target.name}. Hull: {int(round(target.hull))}/{int(round(target.max_hull))}.", 2.2)
         return True
 
+    def is_dry_land(self, x, y):
+        """Whether there is ground here to be hit, and not only the shallows that keep ships off it."""
+        ground = [polygon for polygon, (left, top, right, bottom) in self.collision_land_candidates(x, y, 1.0) if left <= x <= right and top <= y <= bottom]
+        return any(point_in_polygon((x, y), polygon) and not any(polygon is wall for wall in self.harbour_wall_polygons)
+                   and point_in_polygon((x, y), self.scene.terrain.shore_of(polygon)) for polygon in ground)
+
+    def building_in_the_way(self, start, end):
+        for port in self.ports:
+            if math.hypot(port.shore_x - end[0], port.shore_y - end[1]) > TOWN_REACHES:
+                continue
+            for building in self.port_settlements.get(port.name, {}).get("buildings", ()):
+                if len(building.get("footprint", ())) >= 3 and segment_intersects_polygon(start, end, building["footprint"]):
+                    return building
+        return None
+
     def update_projectiles(self, dt):
         remaining = []
-        wall_ids = {id(polygon) for polygon in self.harbour_wall_polygons} if self.projectiles else ()
         for ball in self.projectiles:
             previous_x, previous_y = ball.x, ball.y
             ball.x += ball.vx * dt
             ball.y += ball.vy * dt
             ball.life -= dt
             if ball.life <= 0:
-                self.spawn_cannon_impact(ball.x, ball.y, "splash")
+                self.spawn_cannon_impact(ball.x, ball.y, "ground" if self.is_dry_land(ball.x, ball.y) else "splash")
                 continue
             check_pirates = ball.owner in PIRATE_TARGET_PROJECTILE_OWNERS
             check_traffic = ball.owner in TRAFFIC_TARGET_PROJECTILE_OWNERS
@@ -995,39 +1011,14 @@ class VesselsMixin:
                 )
             else:
                 pirate_candidates, traffic_candidates = (), ()
-            middle_x = (previous_x + ball.x) * 0.5
-            middle_y = (previous_y + ball.y) * 0.5
-            land_radius = math.hypot(ball.x - previous_x, ball.y - previous_y) * 0.5 + 24.0
             over_its_own_shore = ball.owner in PORT_PROJECTILE_OWNERS and ball.life > PORT_SHOT_LIFE - PORT_SHOT_CLEARS_SHORE
-            land_candidates = () if over_its_own_shore else [
-                entry for entry in self.collision_land_candidates(middle_x, middle_y, land_radius)
-                if id(entry[0]) not in wall_ids
-            ]
-            segment_min_x = min(previous_x, ball.x)
-            segment_max_x = max(previous_x, ball.x)
-            segment_min_y = min(previous_y, ball.y)
-            segment_max_y = max(previous_y, ball.y)
-            blocked = False
-            for polygon, bounds in land_candidates:
-                if (segment_max_x < bounds[0] or segment_min_x > bounds[2]
-                        or segment_max_y < bounds[1] or segment_min_y > bounds[3]):
+            if not over_its_own_shore and self.is_dry_land(ball.x, ball.y):
+                building = self.building_in_the_way((previous_x, previous_y), (ball.x, ball.y))
+                if building is not None:
+                    self.spawn_cannon_impact(ball.x, ball.y, "ground", building)
                     continue
-                if segment_intersects_polygon((previous_x, previous_y), (ball.x, ball.y), polygon):
-                    blocked = True
-                    hit_building = None
-                    for settlement in getattr(self, "port_settlements", {}).values():
-                        for building in settlement.get("buildings", []):
-                            footprint = building.get("footprint", [])
-                            if len(footprint) >= 3 and segment_intersects_polygon((previous_x, previous_y), (ball.x, ball.y), footprint):
-                                hit_building = building
-                                break
-                        if hit_building is not None:
-                            break
-                    self.spawn_cannon_impact(ball.x, ball.y, "ground", hit_building)
-                    blocked = True
-                    break
-            if blocked:
-                continue
+                if not ball.spent:
+                    ball.spent, ball.life = True, min(ball.life, self.rng.uniform(0.0, FLIES_INLAND_FOR))
             if ball.owner in PIRATE_TARGET_PROJECTILE_OWNERS:
                 hit = False
                 for pirate in pirate_candidates:
@@ -1411,6 +1402,7 @@ class VesselsMixin:
         self._npc_target_elapsed = getattr(self, "_npc_target_elapsed", 0.0) + dt
         if self._npc_target_elapsed >= 0.20:
             self._npc_target_elapsed = 0.0
+            self.update_engagements()
             self.assign_npc_battle_targets()
             self.assign_npc_boarding_and_rescue_targets()
         self._npc_search_elapsed = getattr(self, "_npc_search_elapsed", 0.0) + dt

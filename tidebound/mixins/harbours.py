@@ -26,7 +26,42 @@ class HarboursMixin:
         neighbours = [other for name, other in self.port_settlements.items() if name != port.name and other["island_polygon"] is land]
         self.port_settlements[port.name] = build_port_settlement(port, layout, land, neighbours)
 
+    def open_port(self, port, greeting="", news=""):
+        """Put a harbour into the world, with everything a harbour needs."""
+        self.ports.append(port)
+        self.ports_by_name[port.name] = port
+        self.rebuild_harbour(port)
+        self.set_port_words(port, greeting, news)
+        self.port_defence_cooldowns[port.name] = 0.0
+        if port.name not in self.market_state:
+            self.open_market(port, len(self.ports) - 1)
+
+    def close_port(self, port):
+        """Take a harbour out of the world, along with any business that anybody had there."""
+        self.ports = [other for other in self.ports if other is not port]
+        self.ports_by_name.pop(port.name, None)
+        self.forget_harbour(port.name)
+        self.market_state.pop(port.name, None)
+        self.port_defence_cooldowns.pop(port.name, None)
+        self.forget_day_jobs_about(port.name)
+        for ship in self.traffic_ships:
+            if ship.destination == port.name or any(stop.get("port") == port.name for stop in ship.route_plan):
+                ship.destination = min(self.ports, key=lambda other: math.hypot(other.x - ship.x, other.y - ship.y)).name
+                ship.route_plan, ship.route_index = [], 0
+        if self.last_docked_port == port.name:
+            self.last_docked_port = min(self.ports, key=lambda other: math.hypot(other.x - self.ship_x, other.y - self.ship_y)).name
+
+    def set_port_words(self, port, greeting="", news=""):
+        """What the harbour office says, and the talk on the quay."""
+        known = PORT_GREETING_TEXT.get(port.name, f"The harbour office at {port.name} smells of tar, salt, and damp ledgers. A clerk looks up as you enter.")
+        self.port_greetings[port.name] = greeting or f"{known} The harbour flies the colours of the {port.faction}."
+        if port.services.get("harbour_news", False):
+            self.news_by_port[port.name] = news or self.news_by_port.get(port.name) or PORT_NEWS_TEXT.get(
+                port.name, f"Word from {port.region}: merchant captains report strange sails, missing cargoes, and unfamiliar agents asking after old charts.")
+
     def rebuild_harbour(self, port):
+        if port.name in self.withheld_ports:
+            return
         self.lay_out_harbour(port)
         self.gather_harbour_walls()
         if self.docked_port == port.name:

@@ -40,9 +40,9 @@ The harbour navigation column provides access to the overview, market, jobs, shi
 
 ## Conversations, missions and jobs
 
-If anybody in a harbour wants a captain, one of them finds you when you dock. Only one, each time. If there are others, the overview says so, and the next of them speaks up the next time you put in. If you put somebody off, they let the others have a turn and then ask again. **See Who's About**, on the overview of some harbours, is for people with something to sell or to tell you.
+If anybody in a harbour wants a captain, one of them finds you when you dock. Only one, each time. If there are others, the overview says so, and the next of them speaks up the next time you put in. If you put somebody off, they let the others have a turn and then ask again. **See Who's About**, on the overview, is for people with something to sell or to tell you. In a derelict place there's usually nobody, and so no button.
 
-You can have as many missions in hand as you like. To take on another, put to sea and dock again, or try the next harbour. To give one up, press **X** in the captain's log. Pay goes by the distance, the cargo or passengers, the danger and the hurry. Every mission and job has a deadline. Express work leaves no time for anything else, and the rest allows for bad weather, delays and a detour or two. The clock only runs while you are at sea.
+You can have as many missions in hand as you like. To take on another, put to sea and dock again, or try the next harbour. To give one up, press **X** in the captain's log. What a job pays goes by the distance, the cargo or passengers, the danger and the hurry. Every mission and job has a deadline. Express work leaves no time for anything else, and the rest allows for bad weather, delays and a detour or two. The clock only runs while you are at sea.
 
 Failing or abandoning a story voyage never closes the main story; go back to where it began to try again. Use the job board for routine work such as cargo deliveries, passenger transport and rescues. Select offers with the mouse or arrow keys; **Space** toggles job selection and **Enter** accepts selected jobs. Several routine jobs can be active together. In a **convoy**, two or three merchants sail for their harbour as soon as you cast off, and you are paid for each one that gets there. In a **race**, the first ship to make fast at the other end takes the purse, and nobody else gets anything. For multi-stop missions, visit each required waypoint in order; arriving at the final port early does not replace an outstanding intermediate stop.
 
@@ -109,6 +109,8 @@ Use **F** to order escorts to fight, **H** to hold fire, **G** to gather close t
 Use Fleet Orders at a port to park selected escorts or recommission ships parked at that port. Parked ships do not participate in active fleet simulation.
 
 Disabled vessels cannot operate normally. Double-click a disabled friendly vessel while your own flagship is operational and at sea to instruct the first mate to approach and assist it. Double-click a disabled enemy instead and he will lay you alongside to board her: take her cargo, or send your people over the rail for the whole ship. That goes for the ships a mission sends you after as well, and taking one counts just as much as sinking her.
+
+Two ships that mean to settle it will often lie side by side, a ship's length apart, and give each other their broadsides for half a minute or so. Then they haul off to draw breath, and may close again. An enemy will try it with you as well: hold a steady course to let him, or put the wheel over if you'd sooner not. Close in, hardly anybody misses.
 
 No ship goes from fighting to sunk in one broadside. She's crippled first, and what happens next is up to you. Your escorts leave a crippled ship alone.
 

@@ -376,7 +376,7 @@ class PortMenuRenderingMixin:
             economy = self.faction_economy_summary(item["key"])
             paragraphs += [
                 (f"They are {self.faction_attitude(item['key']).lower()} towards you ({self.faction_standing(item['key']):+d}).", ink),
-                (f"{sum(port.faction == item['key'] for port in self.ports)} harbours, {economy['treasury']:,} gold in the treasury, prosperity {economy['prosperity']:.0f}.", ink),
+                (f"{sum(port.faction == item['key'] for port in self.known_ports())} harbours, {economy['treasury']:,} gold in the treasury, prosperity {economy['prosperity']:.0f}.", ink),
             ]
         elif page == "fleet":
             ship = self.port_menu_selected_ship()

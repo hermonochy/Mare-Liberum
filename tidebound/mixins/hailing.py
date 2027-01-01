@@ -179,12 +179,12 @@ class HailingMixin:
         if raider is not None and self.distance_between(raider, ship) < 9000.0:
             items.append(f"\"We saw {raider.name} {self.distance_between(raider, self) / LEAGUE:.0f} leagues to the {self.bearing_name(raider)} of here. Go round her, if you've any sense.\"")
         if self.last_docked_port and getattr(ship, "trade_good", "") in TRADE_GOODS_BY_ID:
-            dearest = max((port for port in self.ports if self.market_record(port.name, ship.trade_good)), key=lambda port: self.market_sell_price(port.name, ship.trade_good), default=None)
+            dearest = max((port for port in self.known_ports() if self.market_record(port.name, ship.trade_good)), key=lambda port: self.market_sell_price(port.name, ship.trade_good), default=None)
             if dearest is not None:
                 items.append(f"\"They're paying {self.market_sell_price(dearest.name, ship.trade_good)} gold for {TRADE_GOODS_BY_ID[ship.trade_good]['name'].lower()} at {dearest.name}. I'd go myself, but I've promised this lot elsewhere.\"")
         wreck = next((wreck for wreck in self.shipwrecks if not wreck.discovered and math.hypot(wreck.x - ship.x, wreck.y - ship.y) < 6000.0), None)
         if wreck is not None:
-            port = min(self.ports, key=lambda port: math.hypot(port.x - wreck.x, port.y - wreck.y))
+            port = min(self.known_ports(), key=lambda port: math.hypot(port.x - wreck.x, port.y - wreck.y))
             items.append(f"\"There's something on the bottom not far from {port.name}. We saw timbers. We didn't stop.\"")
         items.append(f"\"Nothing worth shouting. It's {self.weather_name.lower()} where you are and it was {self.weather_name.lower()} where we were.\"")
         heard = ship.hail_memory.get("news", 0)
@@ -432,7 +432,7 @@ class HailingMixin:
             self.toast_message(f"The signal is up, and {len(ships)} ships answer it.", 3.2)
 
     def hail_where(self, ship, page):
-        ports = sorted(self.ports, key=lambda port: math.hypot(port.x - ship.x, port.y - ship.y))
+        ports = sorted(self.known_ports(), key=lambda port: math.hypot(port.x - ship.x, port.y - ship.y))
         shown = ports[page * PORTS_TO_OFFER:(page + 1) * PORTS_TO_OFFER]
         replies = [(f"{port.name}, {math.hypot(port.x - ship.x, port.y - ship.y) / LEAGUE:.0f} leagues off.", {"say": "order", "order": "sail_to", "port": port.name}) for port in shown]
         if (page + 1) * PORTS_TO_OFFER < len(ports):

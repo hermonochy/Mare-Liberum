@@ -75,7 +75,7 @@ class AtlasMixin:
         return map_x * WORLD_WIDTH / chart.width, map_y * WORLD_HEIGHT / chart.height
 
     def world_map_port_marker_positions(self):
-        points = [self.world_map_point(port.x, port.y) for port in self.ports]
+        points = [self.world_map_point(port.x, port.y) for port in self.known_ports()]
         if self.world_map_zoom < 2.2:
             return self.spread_world_map_points(points, 20)
         return points
@@ -142,7 +142,7 @@ class AtlasMixin:
 
     def world_map_port_groups(self):
         mode = self.world_map_sort_mode
-        ports = list(enumerate(self.ports, start=1))
+        ports = list(enumerate(self.known_ports(), start=1))
         self.world_map_port_colours = {}
         self.world_map_port_details = {}
         faction_colours = FACTION_COLOURS

@@ -24,6 +24,7 @@ mission "The Black Fleet at Supper"
                 `"I need to get some stores aboard first."`
                     defer
     on accept
+        reveal_island "Rookery Cove"
         log "Captain Lisle wants me to take the Black Fleet's purser to Rookery Cove with the pay. I can't very well say no. I'm a pirate now. Two of Lisle's people are coming with me, to keep an eye on us."
     on depart
         conversation

@@ -163,14 +163,10 @@ class ScriptActionsMixin:
         return True
 
     def script_hide_island(self, action, mission):
-        island = self.island_named(action["island"])
-        if island is not None:
-            island.hidden, island.discovered = True, False
-            self.world_flags.pop(f"island_discovered:{island.name}", None)
-        return island is not None
+        return self.hide_island(action["island"])
 
     def script_discover_island(self, action, mission):
-        island = self.island_named(action["island"])
+        island = self.any_island_named(action["island"])
         return island is not None and (self.discover_island(island) or True)
 
     def script_pass_days(self, action, mission):

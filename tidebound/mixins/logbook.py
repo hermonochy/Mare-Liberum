@@ -49,7 +49,7 @@ class LogbookMixin:
             (mission, False) for mission in self.missions
             if mission.category == "side"
             and mission.requires_done
-            and mission.source in self.ports_by_name
+            and self.port_on_chart(mission.source)
             and self.mission_state(mission) == "available"
             and self.prerequisites_met(mission)
         )

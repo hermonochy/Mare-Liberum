@@ -19,6 +19,7 @@ mission "The Second Best Ship in the Fleet"
                 `"Change the name."`
                     defer
     on accept
+        reveal_island "Rookery Cove"
         log "Going after a pirate corvette called The Best. He's robbed four hospitals. He also waves."
     on victory
         conversation

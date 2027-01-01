@@ -11,6 +11,7 @@ from .mixins import (
     AutopilotMixin,
     BoardingMixin,
     BoatsMixin,
+    BroadsidesMixin,
     CameraMixin,
     CaptainMixin,
     ChartsMixin,
@@ -66,6 +67,7 @@ class Game(
     AutopilotMixin,
     BoardingMixin,
     BoatsMixin,
+    BroadsidesMixin,
     CameraMixin,
     CaptainMixin,
     ChartsMixin,
@@ -348,6 +350,7 @@ class Game(
             self.chaser_cooldowns = {"bow": 0.0, "stern": 0.0}
             self.chaser_held = {"bow": False, "stern": False}
             self.projectiles = []
+            self.engagements = []
             self.cannon_smoke = []
             self.journal = list(STARTING_JOURNAL)
             self.people_notes = {}
@@ -370,17 +373,9 @@ class Game(
             for site in self.treasure_sites:
                 site.trees = self.make_tree_positions_for_polygon(site.polygon, 7)
             self.ports_by_name = {port.name: port for port in self.ports}
-            self.port_greetings = dict(PORT_GREETING_TEXT)
+            self.port_greetings, self.news_by_port = {}, {}
             for port in self.ports:
-                self.port_greetings.setdefault(port.name, f"The harbour office at {port.name} smells of tar, salt, and damp ledgers. A clerk looks up as you enter.")
-                self.port_greetings[port.name] += f" The harbour flies the colours of the {port.faction}."
-            self.news_by_port = {}
-            for port in self.ports:
-                if bool((getattr(port, "services", {}) or {}).get("harbour_news", False)):
-                    self.news_by_port[port.name] = PORT_NEWS_TEXT.get(
-                        port.name,
-                        f"Word from {port.region}: merchant captains report strange sails, missing cargoes, and unfamiliar agents asking after old charts.",
-                    )
+                self.set_port_words(port)
             self._startup_status = "Loading voyages and world events..."
             self.missions = load_missions(MISSION_DIR)
             self.mission_events = load_mission_events(MISSION_DIR)
@@ -427,6 +422,7 @@ class Game(
             self.save_name_input = ""
             self._startup_status = "Stocking the harbours and preparing the ledgers..."
             self.initialise_trade_economy()
+            self.withhold_undiscoverable_islands()
             self.initialise_boarding()
             self.hold_left_aboard = None
             self.landfalls = {}
@@ -505,6 +501,7 @@ class Game(
         key = (id(self.land), len(self.land), revealed, id(walls), len(walls))
         if getattr(self, "_collision_land_cache_key", None) != key:
             self._collision_land_cache_key = key
+            self._collision_land_cached_for = self.land, walls  # held on to, so that no later list can have the same id
             self._collision_land_cache = list(self.land) + [site.polygon for site in self.treasure_sites if site.revealed] + list(walls)
             entries = [(polygon, polygon_bounds(polygon)) for polygon in self._collision_land_cache]
             cell_size = 1000.0

@@ -15,7 +15,7 @@ class AutopilotMixin:
         radius = max(13.0, min(21.0, 12.0 + zoom * 2.0))
         best = None
         best_distance = radius
-        for port, marker in zip(self.ports, points):
+        for port, marker in zip(self.known_ports(), points):
             distance = math.hypot(position[0] - marker[0], position[1] - marker[1])
             if distance <= best_distance:
                 best = port

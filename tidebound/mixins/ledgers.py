@@ -80,14 +80,14 @@ class LedgersMixin:
         self.ui.draw_footer(self.screen, sheet, f"{len(records)} known  ·  Up and Down turn the page  ·  N or Esc closes", self.tiny_font)
 
     def draw_diplomacy_ledger(self):
-        factions = list(FACTION_NAMES)
+        factions, ports = self.known_factions(), self.known_ports()
         sheet, area = self.open_page((880, 330 + len(factions) * 54), "Flags and Treaties", "They remember what you do, and their harbours behave accordingly.")
         for index, faction in enumerate(factions):
             row = pygame.Rect(area.x, area.y + index * 54, area.width, 48)
             self.ui.draw_row(self.screen, row, selected=index == self.diplomacy_selection, alternate=index % 2 == 0)
             pygame.draw.polygon(self.screen, FACTION_COLOURS.get(faction, (89, 89, 89)), [(row.x + 14, row.y + 12), (row.x + 40, row.centery), (row.x + 14, row.bottom - 12)])
             score = self.faction_standing(faction)
-            harbours = sum(1 for port in self.ports if port.faction == faction)
+            harbours = sum(port.faction == faction for port in ports)
             self.ui.draw_line(self.screen, faction, self.small_font, self.ui.INK, (row.x + 54, row.centery), 280, "midleft")
             self.ui.draw_line(self.screen, f"{harbours} harbour{'s' if harbours != 1 else ''}", self.tiny_font, self.ui.INK_FADED, (row.centerx + 40, row.centery), 140, "midleft")
             self.ui.draw_line(self.screen, f"{self.relation_label(score).lower()} ({score:+d})", self.small_font, self.ui.INK, (row.right - 14, row.centery), 220, "midright")

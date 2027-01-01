@@ -41,7 +41,8 @@ class DayJobOffersMixin:
 
     def make_day_job(self, source_name, kind=None, exclude_destinations=None):
         excluded = {source_name, *(exclude_destinations or ())}
-        destinations = [port for port in self.ports if port.name not in excluded] or [port for port in self.ports if port.name != source_name]
+        elsewhere = [port for port in self.known_ports() if port.name != source_name]
+        destinations = [port for port in elsewhere if port.name not in excluded] or elsewhere
         source, destination = self.ports_by_name[source_name], self.rng.choice(destinations)
         kind = kind or self.rng.choices(list(JOB_KINDS), weights=list(JOB_KINDS.values()))[0]
         if kind in {"convoy", "race"}:
@@ -247,7 +248,7 @@ class DayJobOffersMixin:
 
     def has_work_to_offer(self, port):
         """A job board is no use without somewhere else to go."""
-        return port is not None and len(self.ports) > 1 and self.port_service_available("job_board", port)
+        return port is not None and len(self.known_ports()) > 1 and self.port_service_available("job_board", port)
 
     def ensure_day_job_board(self, source_name):
         port = self.ports_by_name.get(source_name)

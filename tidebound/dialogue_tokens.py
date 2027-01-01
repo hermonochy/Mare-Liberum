@@ -8,7 +8,7 @@ PATTERN = re.compile(r"<([a-z_]+)(?::([^<>]+))?>")
 
 
 def nearest_port(game):
-    port = min(game.ports, key=lambda port: math.hypot(port.x - game.ship_x, port.y - game.ship_y), default=None)
+    port = min(game.known_ports(), key=lambda port: math.hypot(port.x - game.ship_x, port.y - game.ship_y), default=None)
     return port.name if port else "the nearest harbour"
 
 

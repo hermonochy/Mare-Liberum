@@ -62,14 +62,14 @@ SECTIONS = {
     "REGION_MAP_LABEL_DATA": Section("Regions on the map", WORLD, "The names written across the sea. They can be dragged about on the chart."),
     "REGION_MAP_LABELS": Section("Other names for regions", WORLD, "What is shown for each name that a mission or a harbour might use."),
     "LAND_TINTS": Section("Colours of the land", WORLD, "What the sand, the grass, the woods and the rock are dyed with. White leaves them as they are."),
-    "ISLAND_PROPERTIES": Section("Islands worth knowing about", WORLD, "What islands are like, by name: whether they start hidden or discovered, and how they are described."),
+    "ISLAND_PROPERTIES": Section("Islands worth knowing about", WORLD, "What islands are like, by name: whether they are hidden, whether they can be discovered yet, and how they are described."),
 
     "PORT_SERVICE_DATA": Section("What each harbour has", HARBOURS, "Faction, prosperity, guns, services and yards. Choosing a harbour on the chart shows the same things."),
     "PORT_GREETING_TEXT": Section("Greetings", HARBOURS, "What is read on arriving. Harbours that aren't here get the usual words."),
     "PORT_NEWS_TEXT": Section("News", HARBOURS, "Harbour news, by harbour."),
     "PORT_TEXT_TEMPLATES": Section("The usual words", HARBOURS, "For harbours with no greeting or news of their own. {port} and {faction} are filled in."),
     "PORT_VISTAS": Section("Pictures", HARBOURS, "The picture shown in each harbour. It can be given by harbour or by faction, and default is for the rest."),
-    "PORT_CURIOSITIES": Section("People with something to offer", HARBOURS, "Who is about in each harbour, and what they sell or know."),
+    "PORT_CURIOSITIES": Section("People with something to offer", HARBOURS, "Who is about in each harbour, and what they sell or know. The default one turns up wherever people still live, and so not in a derelict place."),
     "SHIPYARD_DEFINITIONS": Section("Shipyards", HARBOURS, "The sorts of yard there are, and which ships each one builds."),
     "PORT_SERVICE_CONFIG": Section("Services", HARBOURS, "What a service is called, and how prosperous a harbour has to be to have it."),
     "PORT_CATALOGUE_DATA": Section("Headings in the shipyard", HARBOURS, "How ships are sorted when they are for sale."),
@@ -165,7 +165,7 @@ FIELDS = {
     "REGION_MAP_LABEL_DATA/*/fallback": Field("numbers", label="Place, if it has no harbours", help="East and south."),
     "REGION_MAP_LABEL_DATA/*/offset": Field("numbers", label="Moved by", help="East and south of the middle of its harbours."),
     "ISLAND_PROPERTIES/*/hidden": Field("flag", help="Not on the map, and not pointed out, until somebody finds it."),
-    "ISLAND_PROPERTIES/*/discovered": Field("flag", help="Known about from the start."),
+    "ISLAND_PROPERTIES/*/discoverable": Field("flag", help="If not, the island and its harbours aren't there at all, even for a ship right on top of them, until a mission makes it discoverable."),
     "ISLAND_PROPERTIES/*/description": LONG,
     "ISLAND_PROPERTIES/*/region": REGION,
     "ISLAND_PROPERTIES/*/terrain": Field("choice", "terrain"),
@@ -294,7 +294,7 @@ TABLES = {
 
 # Values that a record may have but usually leaves out.
 EXTRAS = {
-    "ISLAND_PROPERTIES/*": {"hidden": False, "discovered": False, "description": "", "region": "", "terrain": "", "volcano": 0},
+    "ISLAND_PROPERTIES/*": {"hidden": False, "discoverable": True, "description": "", "region": "", "terrain": "", "volcano": 0},
     "LAND_TINTS": {name: [255, 255, 255] for name in ("sand", "grass", "jungle", "rock")},
     "PORT_SERVICE_DATA/*": {"harbour": ""},
     "SINGLE_PORT_LAYOUT/*": {"island": "", "abandoned": False, "size_scale": 1.0},
@@ -307,7 +307,7 @@ EXTRAS = {
 # What a new entry looks like when there is none to copy.
 BLANKS = {
     "PORT_GREETING_TEXT/*": "", "PORT_NEWS_TEXT/*": "", "PORT_VISTAS/*": "harbour_day",
-    "ISLAND_PROPERTIES/*": {"hidden": False, "discovered": False, "description": ""},
+    "ISLAND_PROPERTIES/*": {"hidden": False, "discoverable": True, "description": ""},
     "TRADE_GOODS/*": {"id": "new_goods", "name": "New Goods", "base": 10, "space": 1.0, "description": "Nobody has described these yet."},
     "SHIPYARD_DEFINITIONS/*": {"name": "New Yard", "description": "Nobody has described this yard yet.", "ship_classes": []},
     "PORT_CURIOSITIES/*": {"speaker": "Somebody", "intro": "Somebody has something to show you.", "offers": []},

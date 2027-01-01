@@ -96,6 +96,9 @@ def overlap(one, other):
 
 def wrong_odds_and_ends(chart):
     objects, width, height = chart.objects, *chart.size
+    for place in chart.of_kind("island"):
+        if not objects.get("ISLAND_PROPERTIES", {}).get(place.name, {}).get("discoverable", True) and any(harbour.name == objects["STARTING_PORT_NAME"] for harbour in chart.harbours_on(place)):
+            yield Problem(f"The voyage begins on {place.name}, so it will be there even though it isn't discoverable.", False, place.id, True)
     if not str(objects["WORLD_SETTINGS"].get("WORLD_NAME", "")).strip():
         yield Problem("The world has no name.", False, ("WORLD_SETTINGS",))
     for place in chart.of_kind("harbour", "wreck"):

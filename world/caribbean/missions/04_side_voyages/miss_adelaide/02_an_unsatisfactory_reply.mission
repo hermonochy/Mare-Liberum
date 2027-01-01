@@ -16,6 +16,7 @@ mission "An Unsatisfactory Reply"
                 `Give him one more chance.`
                     defer
     on accept
+        reveal_island "Rookery Cove"
         log "Going back to Rookery Cove to tell Miss Pomfret that her father won't pay."
     on visit
         conversation

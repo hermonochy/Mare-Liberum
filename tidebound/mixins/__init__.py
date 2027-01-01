@@ -2,6 +2,7 @@ from .atlas import AtlasMixin
 from .autopilot import AutopilotMixin
 from .boarding import BoardingMixin
 from .boats import BoatsMixin
+from .broadsides import BroadsidesMixin
 from .camera import CameraMixin
 from .captain import CaptainMixin
 from .charts import ChartsMixin
@@ -55,6 +56,7 @@ __all__ = [
     "AutopilotMixin",
     "BoardingMixin",
     "BoatsMixin",
+    "BroadsidesMixin",
     "CameraMixin",
     "CaptainMixin",
     "ChartsMixin",

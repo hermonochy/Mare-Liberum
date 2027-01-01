@@ -7,6 +7,7 @@ ENGAGES_WITHIN = {"gather": 690.0, "follow": 920.0, "anchor": 920.0}
 GUNS_TRAVERSE = 24.0
 TOO_CLOSE_TO_FIRE = 105.0
 LONGEST_SHOT = 1080.0
+GRAPPLED = 2400.0
 
 
 class ShipyardFleetMixin:
@@ -562,6 +563,7 @@ class ShipyardFleetMixin:
             target_pirate = None
             target_score = float("inf")
             danger = None
+            opponent = self.opponent_of(escort)
             engage_radius = next((reach for attribute, reach in SUPPORT_REACH.items() if escort.has(attribute)), 2300.0) if mission_support else (1600.0 if escort_order == "fight" else (980.0 if escort_order == "follow" else 660.0))
             if mission_support:
                 mission_targets = [
@@ -576,7 +578,7 @@ class ShipyardFleetMixin:
                     distance = math.hypot(pirate.x - escort.x, pirate.y - escort.y)
                     if distance > engage_radius:
                         continue
-                    score = distance + target_load.get(pirate.name, 0) * 310.0
+                    score = distance + target_load.get(pirate.name, 0) * 310.0 - (GRAPPLED if pirate is opponent else 0.0)
                     if score < target_score:
                         target_score = score
                         target_pirate = pirate
@@ -596,6 +598,8 @@ class ShipyardFleetMixin:
                         score -= 245.0
                     if getattr(pirate, "objective_target", False):
                         score -= 85.0
+                    if pirate is opponent:
+                        score -= GRAPPLED
                     if score < target_score:
                         target_score = score
                         target_pirate = pirate
