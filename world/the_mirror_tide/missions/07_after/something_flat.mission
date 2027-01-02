@@ -12,7 +12,7 @@ mission "Something Flat"
         has "The Wall in the Chapel: done"
     on offer
         conversation
-            `Wyn's measured it. She's got a ruler. "It's a quarter of an inch," she says. "It's nine inches across. I tried a scone." There's a good deal of scone on the floor. She puts her hands on her hips. "It's her *birthday*. I've missed *nineteen*. I'm not sending her a *scone*."`
+            `At number nine in Farrow, Wyn asks you to help find a birthday present small enough to pass through the remaining crack between worlds. She has measured it with a ruler. "Quarter of an inch thick. Nine inches across. I tried a scone." There is a good deal of scone on the floor. "It's her *birthday*. I've missed *nineteen*. I'm not sending her a *scone*."`
             choice
                 `"What does she want?"`
                     `"She says, *don't go to any trouble*," says Wyn. You both wince.`
@@ -41,11 +41,11 @@ mission "Something Flat"
                     `"He'd have to put it *back*," says Wyn. "We could *break* it," she says slowly. "We could send it in bits. She'd have something to *do*."`
     on visit
         conversation
-            `You do it on the step, with a hammer, in a tea towel. You number all of the pieces. There are forty-one. Wyn's drawn a map, so that she'll know how it goes. It's the best chart that she has ever done. She's put in soundings.`
+            `You break it on the step with a hammer and tea towel, numbering all forty-one pieces. Wyn draws a map to show how they fit together. It's the best chart she's ever done. She's put in soundings.`
             `You post them one at a time. It takes an hour and a half. They don't make any noise when they land.`
             `The last thing that goes is the good paper. You still haven't been allowed to see it. She holds it against her front.`
             `"It's only *me*," says Wyn. She's scarlet. She turns it round.`
-            `It's the kitchen, at number nine. It's got the table, and the lamp, and the three chairs. There's you, and there's Tib, with his elbows in the butter. There's a cat. She's drawn herself with toast. It's all perfectly flat, and it's all there.`
+            `The drawing depicts the kitchen at number nine: the table, lamp, three chairs, the cat, you and Tib with his elbows in the butter. Wyn has drawn herself holding toast. Everything is there, perfectly flat.`
             `She's drawn it backwards. It's so that it'll be the right way round, when it gets to them.`
     on complete
         conversation

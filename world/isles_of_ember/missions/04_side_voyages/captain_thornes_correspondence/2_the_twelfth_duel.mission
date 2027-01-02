@@ -12,7 +12,7 @@ mission "The Twelfth Duel"
         has "Pistols, and a Dictionary: done"
     on offer
         conversation
-            `"I've got as far as H," says Mr Fripp. He's carrying the dictionary in both arms. He's very pale, and he's had his hair cut. "It's *wonderful*. There are words in it for *everything*. I'd just been sort of pointing at things."`
+            `On your return to see how Mr Fripp is preparing, he greets you with the dictionary in both arms. He is pale and newly shorn. "I've got as far as H. It's *wonderful*. Words for *everything*. I'd just been sort of pointing at things."`
             choice
                 `"Have you ever fired a pistol?"`
                     `"I shall be firing into the air," says Mr Fripp. "I've looked it up. It's called a *delope*."`
@@ -25,7 +25,7 @@ mission "The Twelfth Duel"
         log "Taking Mr Fripp to the Understudy, to fight Captain Thorne. He has got as far as H."
     on objective_1
         conversation
-            `It's a flat little island, with a mist on it. She's there. She's been there since five. She has on a plain coat, and there's a folding table, with the pistols on it in a row, and a pot of coffee.`
+            `At the appointed island, mist lies across the flat ground. Captain Thorne is already there, wearing a plain coat. She's been there since five. On a folding table stand the pistols in a row, beside a pot of coffee.`
             `"Mr Fripp," says Captain Thorne.`
             `"*Tart*," says Mr Fripp. It bursts out of him. "I meant *tart*. I didn't *know*. I've been spelling it like that all my life, and nobody had ever... I've brought you something." He puts down the dictionary, and it goes into the sand. He gives her a piece of paper. It's been written out again. He's done it in his best hand, and he's ruled the lines.`
             `She reads it. She gets out a pencil. You see her stop herself, and then you see that she can't.`

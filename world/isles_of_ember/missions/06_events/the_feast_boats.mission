@@ -4,7 +4,7 @@ mission "The Feast Boats"
     event_delay 40 120
     event_action spawn_fleet "The Feast Boats" "Somebody's uncle" 2 3 4 0.4 900 "Cutter" "Yawl" "Sloop" fleeing attitude=friendly faction="Free Harbours" temporary=300
     event_action set_flag "feast_boats_seen" true
-    event_announcement "There's singing. Four boats go by you with paper lanterns up, full of people in paper hats. They throw you a bun. It's got a *1* on it." 8
+    event_announcement "Four boats pass amid singing and paper lanterns, their passengers in paper hats. Somebody throws you a bun. It's got a *1* on it." 8
     event_journal_entry "We met some people on their way to the Feast. They were so happy. They threw us a bun. Ione sat and held it, and didn't eat it."
     event_max_triggers 1
     event_pause_while_docked true

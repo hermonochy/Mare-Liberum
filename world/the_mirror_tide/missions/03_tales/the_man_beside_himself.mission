@@ -10,7 +10,7 @@ mission "The Man Who Was Beside Himself"
         expression mission('One for One') == 'done' and jobs >= 4
     on offer
         conversation
-            `"It came out *even*," says Tib. He's beside himself. "I *counted*."`
+            `At Tallowmere, Tib comes to find you after making a discovery he can scarcely explain. "It came out *even*," he says. "I *counted*."`
             `They're sitting side by side on a bench, in two brown overcoats, with their hands on their knees. They're both bald. They're both eating the same bun.`
             `"He came to give back my umbrella," says Mr Pettigrew.`
             `"And then there was the soup," says Mr Pettigrew.`
@@ -27,8 +27,8 @@ mission "The Man Who Was Beside Himself"
         log "There are two Mr Pettigrews at Tallowmere. Tib's very upset. I'm taking them both to Auntie Teasel."
     on visit
         conversation
-            `Auntie Teasel puts out three chairs.`
-            `She listens to the one, on the left, and she listens to the other one, on the right. She has them both put out their tongues. She has some tea.`
+            `At Reedhaven, you bring the puzzle to Auntie Teasel. She puts out three chairs.`
+            `Teasel hears out the man on the left and then the man on the right. She examines both tongues. She has some tea.`
             `"There'll be somebody, over there, who's gone without a *husband*," says Auntie Teasel.`
             `The one on the right turns his hat round. "There isn't," he says. "She died in the spring. I'd just, I was only bringing back his umbrella. There was a light on. She said, *wipe your feet.*" He's got a crumb on his chin, and his eyes are swimming. "Nobody'd *said* it to me since March."`
             `The other Mr Pettigrew gives him half of the bun.`

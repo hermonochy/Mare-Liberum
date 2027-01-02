@@ -13,7 +13,7 @@ mission "Eleven Ducks"
         expression mission('Croquet') != 'done' and jobs >= 3
     on offer
         conversation
-            `"It doesn't look *right*," says Granny Tench. You're both standing at the edge of the duck pond, in Warehouse Thirty-One. It's very well drawn. "We had eleven. Sir Ambrose took them off us. He'd got a lake that wanted something on it." She rubs out a bit of bulrush with her boot, and she does it again. "They won't be *happy*, Captain. He's given them a *fountain*."`
+            `Granny Tench takes you to the duck pond drawn on the floor of Warehouse Thirty-One. "It doesn't look *right*. We had eleven. Sir Ambrose took them off us. He'd got a lake that wanted something on it." She redraws a bulrush with her foot. "They won't be *happy*, Captain. He's given them a *fountain*."`
             choice
                 `"Eleven ducks. Right."`
                     accept
@@ -23,14 +23,14 @@ mission "Eleven Ducks"
         log "We're going to Glasshaven, to get eleven ducks back from Sir Ambrose Gilt's ornamental water."
     on waypoint_1
         conversation
-            `There's a marble lake, with a marble lady in it, and she's got a jug. There are eleven ducks, going round and round her, in single file. They're beautifully clean. You've never seen anything so depressed.`
+            `At Glasshaven, you find the ducks on a marble lake with a marble lady pouring water from a jug. Eleven beautifully clean ducks swim round her in single file. You've never seen anything so depressed.`
             `You've brought bread. You've brought a sack. You're just working out how to do it, when the bosun clears his throat.`
             `"*Mind the GATE!*" says the bosun. He does a very good Granny Tench.`
             `Eleven heads come up.`
-            `They come out of that lake like a boarding party. They go by you, and across the terrace, and through a gentleman's lunch. They're sitting on your deck, in a row, when you get back to it. They're furious with you for being late.`
+            `The ducks leave the lake like a boarding party, charge across the terrace and through a gentleman's lunch. By the time you reach the ship they are sitting in a row on your deck. They are furious with you for being late.`
     on visit
         conversation
-            `They stop at the chalk line. They look at it, eleven of them, with their heads on one side. There's chalk water, and chalk reeds. Nobody breathes.`
+            `All eleven stop at the chalk line, tilting their heads at the chalk water and reeds. Nobody breathes.`
             `The one in front puts out a foot. She gets in. She goes round, twice. Then she sits down on the bare boards, and shakes out her tail, and tucks her head under her wing. And the rest of them get in after her.`
             `"*There*," says Granny Tench.`
     on complete

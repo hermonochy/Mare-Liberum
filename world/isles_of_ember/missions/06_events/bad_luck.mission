@@ -10,7 +10,7 @@ mission "Bad Luck"
     event_faction "Subscribers' Club"
     event_attitude "hostile"
     event_action spawn_fleet "The Each-Ways" "A younger son" 1 2 3 0.55 1200 "Schooner" "Brigantine" "Brig" aggressive attitude=hostile faction="Subscribers' Club"
-    event_announcement "Somebody has hoisted a skull and crossbones, and somebody else has straightened it. You can hear them taking bets." 8
+    event_announcement "A skull and crossbones goes up; somebody aboard the attacking ship straightens it. You can hear them taking bets." 8
     event_journal_entry "Sir Ambrose Gilt has sent some friends of his to stop us. It's nothing personal. There's money on it."
     event_on_complete journal "I made eleven shillings on that. One of them had me at four to one."
     event_on_repelled journal "They've gone home to lunch."

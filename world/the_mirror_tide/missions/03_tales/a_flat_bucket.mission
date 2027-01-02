@@ -10,7 +10,7 @@ mission "A Flat Bucket"
         expression time >= 700 and jobs >= 1
     on offer
         conversation
-            `The Conductor of the Rain is seven feet tall, and he whispers. He takes you along the rows by the elbow. *Plink. Plonk. Plink.* He stops. There's a gap in the wall, with nothing in it. The rain falls through it, and lands on the grass.`
+            `At Serein's rain gardens, you ask the Conductor why one part of the melody is missing. He is seven feet tall and speaks in a whisper. Taking your elbow, he guides you along the rows. *Plink. Plonk. Plink.* He stops at a gap in the wall. Rain falls through it onto the grass.`
             `He shuts his eyes, as if he'd been hit.`
             `"It was a fire bucket," he breathes. "A *child* took it. To put *crabs* in. I've got the whole of the slow movement, and there's a *hole* in it." He gives you a tuning fork. He folds your fingers over it. "B flat," says the Conductor. "It mustn't be *new*. New ones are so pleased with themselves."`
             choice
@@ -23,7 +23,7 @@ mission "A Flat Bucket"
         log "Serein needs a bucket in B flat. It mustn't be a new one. They've given me a fork."
     on waypoint_1
         conversation
-            `There are four hundred and six buckets at Greywater. You go along with a spoon. The crew come behind you with the fork, and shake their heads. They don't ask. They do start to keep a bit further off.`
+            `At Greywater, there are four hundred and six buckets to choose from. You test them with a spoon. The crew follow with the fork, shaking their heads. They don't ask. They do start to keep a bit farther off.`
             `It's the last one. It's round the back of the smithy, and there's a hen in it. You give it a tap. The fork's humming in your hand before you've even looked at it.`
             `"That's *Gladys's*," says the smith.`
             `So you've got the hen as well. She won't get out.`
@@ -31,7 +31,7 @@ mission "A Flat Bucket"
         conversation
             `They put it up in the wall. It's one minute to four. The Conductor's looking at the hen.`
             `"She comes with it," you tell him.`
-            `The rain starts. It goes along the rows. It goes *plink*, and *plonk*, and it comes up to the gap, and you can see him brace himself.`
+            `The rain begins to work its way along the rows: *plink*, *plonk*. As the first drops reach the gap, the Conductor braces himself.`
             `*Bonk*, it goes. It's low, and it's round, and it's rather sad. And then, a beat and a half later, very softly, there's a cluck.`
             `There isn't a dry eye in the place. It wasn't dry to begin with.`
     on complete

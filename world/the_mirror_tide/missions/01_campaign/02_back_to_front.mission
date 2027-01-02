@@ -11,7 +11,7 @@ mission "Back to Front"
         has "A Hundred and Fourteen Eggs: done"
     on offer
         conversation
-            `"She's at Vigil," says the lieutenant. "She says that if you can't walk then we're to carry you. She says that if you're dead, then she wants it in *writing*."`
+            `At Pearlward, two marines approach you on the quay with orders to bring you before their superior. "She's at Vigil," says the lieutenant. "She says if you can't walk we're to carry you. If you're dead, she wants it in *writing*."`
             `"What's the report about?" you ask him.`
             `"She didn't say," says the lieutenant. "She said that you would."`
             choice
@@ -27,14 +27,14 @@ mission "Back to Front"
         log "I'm late with a report for Admiral Lady Vaunt, at Vigil. I don't know what it's about."
     on visit
         conversation
-            `You can hear her from the quay. She's seventy, and she's got a nose like a ship's rudder, and a hat with a whole bird on it. She's shouting at a wall. It's been built a foot to the left.`
+            `At Vigil, you can hear the Admiral from the quay. Seventy years old, with a nose like a ship's rudder and a whole bird on her hat, she is shouting at a wall. It's been built a foot too far to the left.`
             `"*There* you are!" says Admiral Lady Hesper Vaunt. She dismisses the wall. She has you into her office, and puts a glass in front of you, and sits. You find that you're standing to attention. "Well? Nineteen days! Which of them is it? Is it *Marl?*"`
             goto how
             label how
                 choice
                     `Tell her the truth. "I'm not who you think I am."`
                         set told_vaunt_truth true
-                        `She looks at you. She looks at the glass. You've picked it up in your left hand.`
+                        `Her eyes move from your face to the glass you have picked up with your left hand.`
                         `"Hm," says Lady Vaunt. "So you're the *other* one. I did wonder. You haven't insulted me yet." She doesn't seem to be at all put out. "Can you count?"`
                         `"Yes, ma'am."`
                         `"Then I don't give a fig which of you it is," says Lady Vaunt.`
@@ -49,7 +49,7 @@ mission "Back to Front"
                 `"They had a go," says Lady Vaunt. She brightens up. "In June. I was on my own quarterdeck, and it came down thick, and there was this woman, coming up the other ladder, in my hat! *Dreadful* person. Opinionated. I broke her nose." She sighs, as you do over an old friend. "She'd a very decent right hook."`
     on complete
         conversation
-            `She's got nine little portraits in a drawer. She deals them out on the desk, like patience. Three of them are face down.`
+            `When you ask about the other gentlemen, she takes nine little portraits from a drawer and deals them onto the desk like patience. Three are face down.`
             `"It takes five to carry a vote," says Lady Vaunt. "They've got the three. I don't know what it is that they want to vote *for*. That's what I was paying you to find out. It'll be Cressida Marl next. I can't stand her. She's a cat, and she's as honest as a brick. She's been asked to go out for a sail, by moonlight, by somebody who's too polite to say who." She turns the card round, and pushes it over the desk to you. It's a thin, cross, clever face. There's a ring on her left hand. "Get after her," says the Admiral. "And *write it down*, this time."`
         log "The Lights are going out into the fog, and somebody else is coming back. It's the same person, but it's another one. Lady Vaunt met hers, in June, and broke her nose."
         log "They need five, to win a vote. They've got three. Lady Marl's going to be next. I'm to follow her."

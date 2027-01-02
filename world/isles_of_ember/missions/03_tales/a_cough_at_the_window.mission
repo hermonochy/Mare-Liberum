@@ -13,7 +13,7 @@ mission "A Cough at the Window"
         expression mission("Six O'Clock") != 'done' and jobs >= 4
     on offer
         conversation
-            `A sheet comes down from a back window of the palace, on a string. There's a note pinned to it. *HELP. Have lost voice. That's all right as He doesn't speak. But have got it in the ELBOW. B.Q. (A.R.)*`
+            `As you pass the palace, a sheet is lowered from a back window on a string, with a note pinned to it: *HELP. Have lost voice. That's all right as He doesn't speak. But have got it in the ELBOW. B.Q. (A.R.)*`
             `You go up by the drainpipe. He's in bed, in the crown, with a mustard plaster on. He can lift his arm as high as his ear.`
             `"*They'll think that he's being short with them,*" whispers Mr Quill. He's in despair.`
             choice
@@ -26,8 +26,8 @@ mission "A Cough at the Window"
         log "Mr Quill has got a cold in his elbow. I'm going to Lanternfall, to find somebody else to be the King."
     on waypoint_1
         conversation
-            `There are three of them who'd do it at the Theatre Royal, Lanternfall. The first one wants to know what the King's *motive* is. The second wants a song.`
-            `The third's been sweeping the stage. She's about fifty-five, and she's got a duster on her head. "I could do you his wave," she says. She leans the broom up against the wall. She puts up her hand. It's weary, and it's kind, and you feel that she knew you in particular.`
+            `At the Theatre Royal in Lanternfall, you explain the need for a substitute. Three actors volunteer. The first wants to know what the King's *motive* is. The second wants a song.`
+            `The third candidate has been sweeping the stage. She is about fifty-five, a duster tied round her head. "I could do you his wave," she says, leaning the broom against the wall. She raises one hand: weary, kind, addressed to every one of you individually.`
             `"Where did you learn that?" you say.`
             `"Oh, it isn't the King's," says Mrs Quill. "That's how he used to wave to *me*. From the coach. He told me that he'd got a fortnight's work." She picks up the broom again. "I go over and stand in the square, on my day off. He's never seen me. I didn't like to put him off."`
     on visit

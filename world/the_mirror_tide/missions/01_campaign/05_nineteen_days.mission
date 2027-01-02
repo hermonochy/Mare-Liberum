@@ -10,7 +10,7 @@ mission "Nineteen Days"
         has "The Brother: done"
     on offer
         conversation
-            `"What's at Asterport, Tib?"`
+            `Before casting off from Veyr's Crossing, you show Tib the letter and ask about its destination. "What's at Asterport, Tib?"`
             `He's gone stiff all over, like a big dog that's been told to stay. "You said not to say," says Tib.`
             `"Is it bad?"`
             `"*No*," says Tib. And then, "I don't know. You went there on the last night. You stood outside in the road for an hour. You didn't go in. You said to me, *Tib, if you had to choose.* And then you said never mind, and you bought me a pie."`
@@ -23,20 +23,20 @@ mission "Nineteen Days"
         log "I'm going to Asterport. Tib won't tell me what's there. The other me stood outside in the road for an hour, and didn't go in."
     on visit
         conversation
-            `There's a tide clock on the front at Asterport. It's as tall as a mast. The pendulum goes over, *thud*, and comes back. There's something wrong with it. It takes you a minute to see what it is. It's going round the wrong way.`
+            `At Asterport, you stop beside a tide clock as tall as a mast. The pendulum swings with a heavy thud. It takes a moment to see what's wrong: the hands are going round the wrong way.`
             `Nobody else seems to mind.`
             `You go up the steps by yourself. You sit down on the top one. You've got the handkerchief. You feel a fool.`
             `"*Nineteen days!*" says somebody.`
-            `She's coming along the quay. She's about thirty. She's got ink on her fingers, and a rolled-up chart under one arm, and a piece of toast in her hand, and she's pointing it at you. She's stopped. She's put both her hands on her hips, toast and all.`
+            `A woman of about thirty comes along the quay with ink on her fingers, a chart under one arm and a piece of toast in her hand. She points the toast at you, stops and plants both hands on her hips, toast and all.`
             `You know those hands. You know how she's standing. You were always being stood at like that. It was usually about your shoes.`
             `"Nineteen days, and not one *word*," she says. "I've had Tib's mother round here in *tears*. I've burned every single thing that I've cooked. Did you get there? Did you see them? You might at least have— What? What's the matter? What are you *looking* at me like that for?"`
             `She's got a scar on her chin. She had that from the harbour steps, when she was nine. You were there. You were the one who'd pushed her.`
-            `She was eleven. They'd put her name on the wall in the chapel. You had carried one corner of the box, and you weren't tall enough, and somebody had to hold it up for you. There wasn't anything in it. They had never found her.`
+            `She was eleven. Her name went on the chapel wall. You had carried one corner of the box, but you weren't tall enough and somebody had to hold it up for you. There was nothing inside. They had never found her.`
             `"You've got my *doll*," says Wyn.`
             `You look down. You don't remember having taken it off the wheel. You're holding it in both hands.`
     on complete
         conversation
-            `She waits. She's going to say something else. And then she sees your face, and the hands come down off her hips. She sits down on the step, next to you, and she holds out the toast.`
+            `She is about to speak again when she sees your face. Her hands fall from her hips. She sits beside you on the step and holds out the toast.`
             `"Go on," says Wyn. "You look as if you'd seen a ghost."`
             `You take it. You can't think of anything else to do. It's burned.`
             `It's the best thing that you ever ate in your life.`

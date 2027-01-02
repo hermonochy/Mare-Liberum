@@ -12,7 +12,7 @@ mission "What I Did"
         expression jobs >= 4
     on offer
         conversation
-            `He lives behind the hat office. He's called Mr Abel Strake. He's got a fire lit, and two cups out. He looks up when you come in, and then he looks down again.`
+            `At Saltward, you find Mr Abel Strake in his house behind the hat office. He has lit a fire and laid out two cups. He looks up as you enter, then down again.`
             `"Well," says Mr Strake. "You've come, then. I said that I wasn't going to speak to you until you'd said it." He folds his arms. He waits.`
             choice
                 `"I'm sorry."`
@@ -23,7 +23,7 @@ mission "What I Did"
                     `"If you don't know, then I'm not going to *tell* you," says Mr Strake. His chin's wobbling.`
                     goto box
             label box
-                `There's a box on the shelf. It's been pushed right to the back. There's a label, from a shop at Morrowglass, and it's got your name on, and *for A.S.* It hasn't been opened.`
+                `At the back of the shelf is a box from a shop in Morrowglass. Its label bears your name and the words *for A.S.* It has never been opened.`
                 `"You can take that away with you," says Mr Strake to the fire.`
                 choice
                     `Take the box.`
@@ -40,8 +40,8 @@ mission "What I Did"
             `"Thursday," says the girl. "You said that it was *always* Thursday."`
     on visit
         conversation
-            `He hasn't let the fire go out. There are still two cups.`
-            `You sit down in the other chair. You put the box on the table, and you undo it yourself, and tip them out, face down. You start to stir them round. It's a nice sound.`
+            `When you return to Mr Strake's house, the fire is still burning. There are still two cups.`
+            `You sit in the other chair, undo the box yourself and tip its contents onto the table, face down. As you stir them round, they make a pleasant sound.`
             `"I said that I'd come on the Thursday," you say. "I didn't. You'd have sat up. I'm sorry, Mr Strake."`
             `He doesn't say anything for rather a while. He's got out his handkerchief.`
             `"I'd made a *seed cake*," says Mr Strake.`

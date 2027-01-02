@@ -4,7 +4,7 @@ mission "The Sea Goes Out"
     event_delay 30 90
     event_action set_wind 90 0.2 120
     event_action set_flag "sea_went_out" true
-    event_announcement "The ship sinks about two feet, all at once, like a lift of the stomach. So does everything else. There are rocks standing up along the shore that nobody has ever seen dry." 8
+    event_announcement "The ship drops about two feet, abruptly enough to turn your stomach. So does every other vessel. Along the shore, rocks emerge that nobody remembers seeing dry." 8
     event_journal_entry "The tide went out today when it was supposed to be coming in. We all felt it. Wyn wrote down the time. Her hand wasn't steady."
     event_max_triggers 1
     event_pause_while_docked true

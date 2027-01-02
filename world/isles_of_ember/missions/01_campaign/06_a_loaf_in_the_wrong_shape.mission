@@ -11,7 +11,7 @@ mission "A Loaf in the Wrong Shape"
         has "Noted: done"
     on offer
         conversation
-            `Miss Marchbanks has eleven thousand index cards, in shoe boxes. She's put them all on the quay, in order, and she's sitting on *S to T*.`
+            `At Tally, you find Miss Marchbanks on the quay to hear what she has in mind for the voyage to Hearthmere. Her eleven thousand index cards are arranged in shoe boxes. She's sitting on *S to T*.`
             `"Every island's got one," she says. "There's a bell that they ring wrong at Lanternfall. At the Sable Steps they've got a statue, and they *turn* it. I've been everywhere except Hearthmere. They make a loaf. They won't tell anybody why it's that shape. I wrote to them, and they sent me back a picture of a fist."`
             choice
                 `"Bring your boxes aboard."`
@@ -26,15 +26,15 @@ mission "A Loaf in the Wrong Shape"
         log "Taking Miss Marchbanks to Hearthmere, and eleven thousand index cards. She has to see a loaf."
     on depart
         conversation
-            `By supper she has interviewed the whole crew. She's found out that the cook touches the mast for luck, and that two of the hands won't whistle on a Friday, and that they've all got a different reason.`
+            `By supper she has interviewed the entire crew. The cook touches the mast for luck; two hands refuse to whistle on Fridays, for entirely different reasons.`
             `"What do *you* do?" she asks Mrs Hale.`
             `"Mind my own business," says Mrs Hale.`
             `Miss Marchbanks writes that down. *Rare*, she puts.`
     on visit
         conversation
-            `The oldest baker at Hearthmere is called Mrs Bunce. She's got her arms folded. So has her daughter, and so has *her* daughter. The smallest one's about six. She has to stand on a flour bin.`
+            `At Hearthmere, you and Ione visit the oldest baker, Mrs Bunce. Her arms are folded, as are her daughter's and her granddaughter's. The youngest, about six, has to stand on a flour bin.`
             `"It's the Long Loaf," says Mrs Bunce. "You start off with a quarter turn. Then you leave it. Then you bring it half a turn back."`
-            `There's one on the table, a yard long and shining. It's plaited one way, and then there's a gap, and then it's plaited the other way. Miss Marchbanks goes all round it with a ruler. She's got the tip of her tongue out.`
+            `A shining loaf a yard long lies on the table, plaited one way until a gap and then the other. Miss Marchbanks measures it from every side, the tip of her tongue sticking out.`
             `"Why do you leave it?" she says.`
             `"That's where you wait."`
             `"What for?"`
@@ -53,7 +53,7 @@ mission "A Loaf in the Wrong Shape"
             `There's an old iron wheel sticking up out of the corner of the field, as big as a cart's. There are hens sitting on it.`
             `"What's that?" you ask.`
             `"That's the old pump," says Mrs Bunce's daughter. "It was never joined on to anything."`
-            `Miss Marchbanks has sat down on the bank to sort her cards. She's humming again. You know the tune, and you can't think from where, and then you can. It's what the little girls were skipping to at Mothlight.`
+            `Ione sits on the bank sorting her cards and humming. The tune is familiar, although it takes you a moment to place it: the little girls at Mothlight were skipping to it.`
             `"You said that there was singing," you say. "At Underhearth."`
             `"Oh, everybody knows *that*," says Ione Marchbanks. "You have to put your ear to the door."`
         modify_entity port "Hearthmere" news "A young lady came to look at the Long Loaf. She measured it. Mrs Bunce says that she was very respectful, and she only had to be told twice."

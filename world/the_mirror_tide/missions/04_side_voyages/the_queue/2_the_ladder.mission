@@ -11,7 +11,7 @@ mission "The Ladder"
         has "What's It For?: done"
     on offer
         conversation
-            `"It's the one that I'd *bought*," says Walter Prigg. "That day. I never sold it." It's a good ladder. He's sanded it. His hair's wet, and it's been combed. "I don't know what to say to her. Fifty-one years! I've been going through it. *The traffic was terrible.*"`
+            `When you return to collect Walter Prigg, his hair is wet and freshly combed. He has sanded his ladder. "It's the one I *bought* that day. Never sold it. I don't know what to say to her. Fifty-one years! I've been practising. *The traffic was terrible.*"`
             choice
                 `"You could say that you're sorry to have kept her."`
                     `He tries it, under his breath. His lips shake.`
@@ -25,8 +25,8 @@ mission "The Ladder"
         log "Taking Walter Prigg to Last Meridian, with a ladder."
     on visit
         conversation
-            `They let him through. Nobody has to say anything. It goes ahead of him, all the way up the hill, like wind in a field. The nuns have stood up. The man with the dog's got his hat off.`
-            `She's in her chair. She's looking south. She sees him come round the end of the wall, with the ladder over his shoulder, and his good leg first.`
+            `At Last Meridian, the queue parts before him without a word, all the way up the hill like wind through a field. The nuns stand. The man with the dog removes his hat.`
+            `Miss Loam sits facing south. She sees him come round the wall with his ladder over his shoulder, good leg first.`
             `She looks at her watch.`
             `"They were out of the *long* ones," says Walter Prigg.`
             `"I thought that it'd be something like that," says Miss Loam.`
@@ -36,7 +36,7 @@ mission "The Ladder"
     on complete
         conversation
             `"But that's what we came for," she says. "You said that you'd take me to tea."`
-            `There's a pause. And then somebody tries the handle of the door. It was never locked. There's dust on the tables, and there's a tea urn. One of the nuns has rolled up her sleeves.`
+            `After a pause, somebody tries the door. It was never locked. Dust covers the tables; a tea urn stands waiting. One of the nuns has already rolled up her sleeves.`
             `"*Well*," says the man with the dog. He has to call it out, because there are four hundred people behind him who can't see. "It's *tea!*"`
             `You've never heard a cheer like it. They keep in line, though. They've got used to it.`
         modify_entity port "Last Meridian" news "The queue's moving. It's for tea. Miss Loam and Mr Prigg are at the table by the window, and they've been told that they can have it for as long as they like."

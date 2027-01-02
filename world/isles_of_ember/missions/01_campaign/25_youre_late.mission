@@ -11,7 +11,7 @@ mission "You're Late"
         has "The Dividend: done"
     on offer
         conversation
-            `There are six of them, sitting along the quay on their trunks. There's Hob. There's Hatty Dace, who's got her caulking hammer. There's Brother Anselm, and a big quiet girl from Kindling, and one of the strong men from the Sable Steps, who's still got a cold. And there's a midshipman. He's got a letter from his captain. It says, *He has excellent handwriting.*`
+            `At Vesper Quay, the replacement Watch is waiting for passage to Underhearth. Six people sit on their trunks: Hob, Hatty Dace with her caulking hammer, Brother Anselm, a big quiet girl from Kindling, a strong man from the Sable Steps who still has a cold, and a midshipman. His captain's letter says, *He has excellent handwriting.*`
             `"It ought to be seven," says Juno.`
             `"We asked," says Hob. "There were hundreds. They'd all do it *next* year."`
             `"It's three in the morning," says Ione. "It's pitch dark, and the Needles are in between. Nobody goes through the Needles in the dark."`
@@ -37,9 +37,9 @@ mission "You're Late"
             `"Well, don't *stare*," says Mrs Hale.`
     on visit
         conversation
-            `They're all out in the street at Underhearth. There's a light in every house. Nobody makes a noise, and they've all got their hats in their hands. You go up between them, to the yard, in front of the Door.`
-            `It's groaning. There's rust coming off it in flakes as big as plates. THE SEVEN FIRST, AND THEN THE DOOR. It moves an inch. A line of red light comes down the one side of it. It moves a foot. There's a hot wind, and it smells of coal, and old tea.`
-            `There's a staircase, and it goes down for ever. There's somebody coming up. They're taking their time about it.`
+            `At Underhearth, the entire street is lined with people holding their hats in silence. A light burns in every house. You walk between them towards the yard and the Door.`
+            `The Door groans; flakes of rust as large as plates fall from the iron. THE SEVEN FIRST, AND THEN THE DOOR. It opens an inch, revealing a line of red light, then a foot. Hot air pours out, smelling of coal and old tea.`
+            `A staircase descends into the darkness. Far below, somebody is coming up, taking their time.`
             `It's the one pair of boots.`
             `Osric's standing next to you. He's had his collar on since yesterday. You can feel him listening to them. It's a light step, and it's a quick one. You feel him know it.`
             `There's a man at the top of the stairs, with a beard down to his belt. He's as thin as a rake, and he's as black as a stove. He's got his arm in a sling. He's blinking at the stars.`
@@ -50,7 +50,7 @@ mission "You're Late"
             `"WHO'S LET ALL THE *HEAT* OUT?" says somebody, down below.`
             goto nell
             label nell
-                `She's got a kettle in one hand. She's short, and square, and sixty. She's got *arms* on her. Her hair has gone white, and she's tied it up in a duster. She comes up the last three steps, and she puts down the kettle. She looks at him.`
+                `The woman carries a kettle in one hand. She is short, square, about sixty, with white hair tied up in a duster. She's got *arms* on her. At the top of the last three steps she sets the kettle down and looks at him.`
                 `"You're late," says Nell Tallow.`
                 `"I've been knocking," says Osric.`
                 `"I *know* you have," says Nell. "I heard you. Every morning." Her mouth's gone all out of shape. "You had a cold in January."`

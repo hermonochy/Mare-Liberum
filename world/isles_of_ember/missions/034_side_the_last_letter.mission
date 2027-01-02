@@ -10,7 +10,7 @@ mission "The Last Letter"
     offer_expression "flag('ember_revised_07') and not flag('ember_revised_side_04')"
     on offer
         conversation
-            `A retired sailor presses a letter into your hand. He has written to his former captain, Tess, whom he deserted during a storm. He does not ask forgiveness; he wants her to know why he left.`
+            `While you are arranging your next passage, a retired sailor asks whether you ever call at Blackwake. He has a letter for Tess, the captain he deserted during a storm. He is not asking to be forgiven; he wants her to know why he left.`
             `The old sailor has addressed the envelope three times and crossed out every attempt at a title. "She was my captain. I suppose that is enough."`
             choice
                 `"Very well. We sail for Blackwake."`

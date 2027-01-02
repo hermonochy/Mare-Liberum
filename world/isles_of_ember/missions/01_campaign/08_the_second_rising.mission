@@ -17,7 +17,7 @@ mission "The Second Rising"
         has "Seven Coats: done"
     on offer
         conversation
-            `The old man on the jetty at Underhearth has been waiting for you to ask. He's been waiting for about thirty years.`
+            `Before leaving Underhearth, you ask around for someone who remembers how the old Watch used to enter the mountain. An old man on the jetty has been waiting for you to ask. He's been waiting about thirty years.`
             `"You won't shift that Door," he says. "You could put all the powder in the isles under it. There's only the one way, and it was in a book, and they burned the book. You want the Guild."`
             `"There isn't a Guild."`
             `"No," says the old man. "There's the *Compact*. What did you think we all did for a living, after? We'd had our notice. They'd told everybody that it was us who did the Cough." He spits, but he does it carefully, over the side. "Ask for Hob Carrow. You'll know him. You'll smell him first."`
@@ -38,13 +38,13 @@ mission "The Second Rising"
         log "The Ashen Compact used to be the Stokers' Guild, before the Throne turned them out and blamed them for the Cough. I'm going to Blackwake to ask for a man called Hob Carrow. I'll apparently smell him first."
     on depart
         conversation
-            `There are two ships waiting for you, outside. The one's a beacon tender, the *Trimmer*. Juno's written to somebody. The other's from Kindling, and she's an hour late. She's called the *Day Behind*. "Hatty sent us," shouts her captain. "She says, if you lose him, then don't bother coming home!"`
+            `Two vessels are waiting outside the harbour. One is the beacon tender *Trimmer*, answering a message from Juno; the other, from Kindling, arrives an hour late. She's called the *Day Behind*. "Hatty sent us," her captain shouts. "She says, if you lose him, then don't bother coming home!"`
             `"*Pirates*," says Mrs Hale. She doesn't care for it at all. "You'll be murdered, and then where shall I be?"`
             `"Here," says Osric. "With your chair."`
-            `She writes something in the small grey book, and then she looks at it, and doesn't shut it. "You will be careful," she says. She says it quite crossly.`
+            `She makes an entry in the small grey book, then leaves it open on her knee. "You will be careful," she says, quite crossly.`
     on victory
         conversation
-            `There were two of them, and they were waiting. They had black flags up, and skulls on the flags. One of your hands has fished a man out. He's sitting on the deck, in a puddle, in a pair of white gloves.`
+            `Both attackers had flown black flags bearing skulls. One of your hands fishes a man out of the water. He sits on the deck in a puddle, still wearing a pair of white gloves.`
             `"Are you from the Compact?" you ask him.`
             `"Absolutely," says the man. "Arr."`
             `Juno's turning over one of their powder bags. It's silk. There's a small gold crest on it. "This is from Glasshaven," she says. "It's four guineas a pound."`
@@ -61,7 +61,7 @@ mission "The Second Rising"
             `Nobody can think how.`
     on visit
         conversation
-            `You smell him from half a mile out. It's wonderful. The black ships close in on both sides of you, and there's a row of terrible faces along every rail, and all your crew are leaning forward with their noses up.`
+            `On approaching the anchorage to find Hob, you catch a wonderful smell from half a mile out. Black ships close in on either side, terrible faces lining their rails. Your own crew are leaning forward with their noses in the air.`
             `The biggest of the black ships is called the *Second Rising*. Her captain has to turn sideways to get through the door. He's got a beard with flour in it. He has a tray in his hands, straight out of the oven, and he hasn't got any gloves on. His hands are all over old burns.`
             `"Mind," says Hob Carrow. "They're hot." He's got a small, anxious voice. "Did we frighten you? We do try. People expect it."`
             `There's a bun for everybody. He watches you all take the first bite, and doesn't breathe till you've done it.`
@@ -78,7 +78,7 @@ mission "The Second Rising"
                 `"We thought that they were all dead," he says. "We thought that it was just *him*. Knocking. We thought that he was *grieving*."`
     on complete
         conversation
-            `He tells you about it while he kneads. He can't do one without the other.`
+            `Once Hob has shown you the bakery, you ask him how to open the Door safely. He explains as he kneads. He can't do one without the other.`
             `"You can't just *open* it. It's all steam, behind that. If you let it out all at once then there wouldn't be a Door, and there wouldn't be a mountain. You go and look at Cold Harbour, if you want to see. There's seven gates, on seven islands, down by the sea, and you've got to let him out a bit at a time. You do them in order, and you do them in a night. Then the Door'll open. A child could do it."`
             `"How do you work the gates?" says Juno. She's got the book open on her knee.`
             `"Ah," says Hob. "It was in the book. The Regency had it burned. My gran stood there and watched them. And she said, *never you mind, Hob. That was only the spare.*" He thumps the dough. "The Guild never thought much of books. They catch fire. They'd given every island its own bit to look after. Ours is the sixth. We've got a song." He goes pink. "There's a verse about a mother-in-law. But it's no good having the one. The others have all *lost* theirs. I've asked. They don't remember anything, on those islands. It's all bells, and skipping, and *bread*—"`

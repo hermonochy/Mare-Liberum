@@ -11,7 +11,7 @@ mission "A Misplaced Comma"
         has "Six O'Clock: done"
     on offer
         conversation
-            `"I got seven out of ten," says Mr Fripp. He's holding on to your coat. "Last week. *Seven!* She wrote, *This is almost a poem.* I had it framed." There's an envelope in his other hand. He has sealed it in four places. "I've said it in prose. I thought that it was safer. You won't *read* it, will you? Is it all right to start with a *But?*"`
+            `On your return to Lanternfall, Mr Fripp catches you by the coat. "I got seven out of ten last week. *Seven!* She wrote, *This is almost a poem.* I had it framed." His other hand holds an envelope sealed in four places. "I've said it in prose. Thought it was safer. You won't *read* it, will you? Is it all right to start with a *But?*"`
             choice
                 `"Give it here, before you eat it."`
                     accept
@@ -21,10 +21,10 @@ mission "A Misplaced Comma"
         log "Mr Fripp has written Captain Thorne a letter. He did it in prose, because he thought that it was safer."
     on visit
         conversation
-            `She opens it standing up, at the window. She's got the pencil in her hand already.`
+            `At Cinderwatch, you present Fripp's letter to Captain Thorne. She opens it at the window, pencil already in hand.`
             `She reads it. She doesn't move for so long that the midshipman starts to look worried.`
             `"Captain," says Captain Thorne. She's having some difficulty. "Would you be so good as to look at this? I should like a second opinion."`
-            `It's quite short. It's about how he'd never known that there was a right way to say things, until there was somebody that he wanted to say them to. It's good. At the bottom of it, on a line by itself, he's put:`
+            `The letter is short. He writes that he never understood why it mattered how you said something until he met somebody to whom he wanted to say it properly. It's good. At the bottom, on a line by itself, he has put:`
             `*Will you marry, me?*`
             choice
                 `"It's that comma."`

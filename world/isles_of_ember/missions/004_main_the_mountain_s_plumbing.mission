@@ -19,7 +19,7 @@ mission "The Mountain's Plumbing"
                     defer
     on visit
         conversation
-            `Brother Pell leads you into a dry storehouse overlooking the sea. Its shelves contain clay models of the islands, each pierced by channels. The models fit together into a single diagram. The islands' ancestors built a network of relief shafts to divert volcanic gases away from inhabited valleys. They called its central regulator the Ember Crown.`
+            `At Starfall Abbey, Brother Pell agrees to show you the old engineering records. In a dry storehouse overlooking the sea, clay models of the islands fit together into a network of channels. Their builders used relief shafts to divert volcanic gases away from the inhabited valleys. The central regulator was called the Ember Crown.`
     on complete
         set ember_revised_04 true
         conversation

@@ -12,7 +12,7 @@ mission "Luggage"
         expression since_mission('Likewise') >= 300
     on offer
         conversation
-            `"It's my *birthday*," says Tib. "Mam says that I've got to ask you. She says that you'll say no, and I've got to ask you anyway." He's got a new notebook. It's got one page done. "I've been a mate for seven years. I know it all. I did it for two of you. And there's a sloop, at Greywater, and she wants a bit doing to her, and I've got sixty gold. I thought that I could, that is, if you didn't *need*..." He runs out of breath. "I'd still come when you called me," says Tib.`
+            `At Farrow, Tib asks you to spare him a minute. He has a new notebook with just one page filled in. "It's my *birthday*. Mam says I've got to ask you. She says you'll say no and I've got to ask anyway. I've been a mate seven years. I know it all. Did it for two of you. There's a sloop at Greywater, wants a bit doing to her, and I've got sixty gold. Thought I could, if you didn't *need*..." He runs out of breath. "I'd still come when you called me."`
             choice
                 `"Get your coat. I want to see her."`
                     accept
@@ -23,7 +23,7 @@ mission "Luggage"
         log "Tib's twenty. He wants a ship of his own. He thought that I'd say no."
     on visit
         conversation
-            `She's leaning up against the wall at Greywater, with no paint on. They don't ask whose she was. She's about the size of the *Likewise*. Somebody's had a go at the rot. It's been done very neatly, and there's a pile of sandwiches where they'd been sitting.`
+            `At Greywater, Tib shows you the unpainted sloop leaning against the wall. She is about the size of the *Likewise*. Someone has repaired the rot very neatly, leaving a pile of sandwiches where they had been sitting.`
             `"I've been coming over on Sundays," says Tib.`
             `You go all round her. You kick her. You always kick them. She's sound.`
             `"Sixty gold won't do it," you say. You see him nod. He's been expecting it. He's already putting on his face for *never mind*. "So you'd better have six years' wages," you tell him. "I don't think that either of us ever paid you any."`

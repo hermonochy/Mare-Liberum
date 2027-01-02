@@ -14,7 +14,7 @@ mission "The Wall in the Chapel"
         expression since_mission('Likewise') >= 1500
     on offer
         conversation
-            `They've swept it. It's still damp, and there's a sort of green light. Jessamy's sitting in the front pew with a list. It's a long one. She's been doing it from memory, and there's people who come in, all day long, and say, *and there was old Mr Ashby. And there was Kit.*`
+            `At Farrow, Jessamy Reave asks you to visit the reopened chapel. The floor has been swept, but the stone is still damp and the light has a greenish cast. Jessamy sits in the front pew with a long list she has compiled from memory. People keep coming in to add a name: *And there was old Mr Ashby. And there was Kit.*`
             `There's the wall, where yours was. You don't look straight at it. There's nothing on this one. It's only plaster.`
             `"Three thousand, nine hundred, and eighty-eight," says Jessamy. "I want it done *properly*. I want them all the same size. There's a man at Greywater." She's got her finger on a place on the list. She doesn't say anything. She just moves it over, so that you can read it. They're next to each other, between Mardle and Mears. They're Mum and Dad.`
             choice
@@ -27,11 +27,11 @@ mission "The Wall in the Chapel"
         log "There's going to be a wall, in the chapel, with everybody on it. I'm fetching the mason. Mum and Dad are on the list. I'd had a letter from them on Tuesday."
     on waypoint_1
         conversation
-            `He's called Mr Ost. He's got a leather apron, and a slow way of looking at things. He wants to know how many letters. You tell him. He nods. He doesn't say that it's a lot.`
+            `At the stonecutter's workshop you present the list to Mr Ost, who wears a leather apron and looks at things slowly and carefully. He asks how many letters, listens to the number and nods. He doesn't say that it's a lot.`
             `"I did one for a man once," says Mr Ost, when you're halfway home, "and he walked in, while I was on the last letter. He'd been in *Saltward*." He's sharpening a chisel. "He asked me if he could keep the stone. He's got it for a doorstep."`
     on visit
         conversation
-            `It takes him all the winter. They hold up lanterns for him. He does Mum and Dad on a Wednesday. You and Wyn sit in the front pew, and you listen to it. *Tink. Tink. Tink.*`
+            `The work lasts through the winter. People hold lanterns for him. On a Wednesday he cuts the names of Mum and Dad. You and Wyn sit in the front pew and listen. *Tink. Tink. Tink.*`
             `"It isn't as though they're *not*," says Wyn. She stops. "It's not as if they're... I had a *letter*. She wants to know if I'm eating."`
             `"These ones aren't," you say.`
             `She thinks about it. You hear him start on the D.`

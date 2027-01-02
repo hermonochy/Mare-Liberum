@@ -10,7 +10,7 @@ mission "The Ship That Returned Empty"
     offer_expression "flag('mirror_revised_04') and not flag('mirror_revised_05')"
     on offer
         conversation
-            `Mira meets you at the quay with a torn dispatch. A survey cutter has drifted into Greywater. Its name is Seris's. No one aboard has answered the harbour signals.`
+            `Before you cast off from Veyr's Crossing, Mira intercepts you with a torn dispatch. Seris's survey cutter has drifted into Greywater. Nobody aboard has answered the harbour signals.`
             `Mira has not put on her uniform coat properly. She keeps asking the dockhands whether anyone saw a boat leave the cutter. Nobody has an answer.`
             choice
                 `"Very well. We sail for Greywater."`
@@ -19,7 +19,7 @@ mission "The Ship That Returned Empty"
                     defer
     on visit
         conversation
-            `The cutter lies against the dry dock, its sails neatly furled. There is no blood and no sign of a fight. In the cabin, a pot of tea has dried into a black ring. The lifeboat is gone. On the table is a drawing of a creature with four long fingers and a note: They asked us to come ashore.`
+            `At Greywater, you board the cutter beside the dry dock. Her sails are neatly furled, with no sign of a fight. Tea has dried to a black ring in its pot. The lifeboat is missing. On the cabin table lies a sketch of a figure with four long fingers and a note: *They asked us to come ashore.*`
     on complete
         set mirror_revised_05 true
         conversation

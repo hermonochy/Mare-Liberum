@@ -11,7 +11,7 @@ mission "A Boy with His Back to the Water"
     speaker offer "A boy, fishing"
     on offer
         conversation
-            `He's got his line over his shoulder, and he's looking at the village.`
+            `At Stillwater, a boy with a fishing line over his shoulder catches your attention. He is looking towards the village rather than the water.`
             `"You don't want to look down," says the boy. "Not this year. They look *up*." He pulls in the line. There's a fish on it. There's also a very small, neat knot, that he didn't tie. "He always does that," says the boy. "I do him one back."`
             choice
                 `"What's he like?"`

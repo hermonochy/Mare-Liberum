@@ -9,7 +9,7 @@ mission "Yesterday, in a Frame"
         expression time >= 1200 and jobs >= 2
     on offer
         conversation
-            `"It's *slow*," says the apprentice. Her name's Nan Silver. She's about fifteen, with plaits. There's a cloth over it. She takes it off, and you look in, and there isn't anybody there. There's just the shop. The sun's in a different place.`
+            `At the glazier's shop in Morrowglass, an apprentice asks whether you would look at an extraordinary piece of glass. Her name is Nan Silver. At about fifteen, she still wears her hair in plaits. "It's *slow*," she says, lifting the cloth. The mirror shows the shop, but nobody is standing in it and the sun is in a different place.`
             `And the door opens, in the mirror, and a man comes in, and buys a shaving glass.`
             `"That's *yesterday*," says Nan. "It's exactly a day. Mr Pane won't have it in the window. He says that it's indecent." She's put the cloth back. She's got it tucked in all round, as you'd do with a baby. "I've sold it, though. There's a lady who wrote. She didn't ask what it cost."`
             choice
@@ -22,7 +22,7 @@ mission "Yesterday, in a Frame"
         log "Taking a mirror to Serein that's a day behind. There's nobody in it until tomorrow."
     on visit
         conversation
-            `It's a tall house by the rain gardens. The lady's called Mrs Amory Vale. She's all in grey, with a little lace. She's had a place cleared for it, next to the nursery fire.`
+            `At Serein, you deliver the glass to a tall house overlooking the rain gardens. Mrs Amory Vale, dressed in grey with a little lace, has cleared a place beside the nursery fire.`
             `She doesn't look into it herself. There's an old dog in front of the fire, on a rug. He can hardly lift his head. She has you tilt it, so that it's facing him.`
             `"The doctor says that it'll be tonight," says Mrs Vale. "He was my husband's. And before that he was my son's." She's quite steady. "I thought that I'd like just one day more. I know that it's only the one. I know that it runs *out*."`
             choice

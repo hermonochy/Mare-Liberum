@@ -12,7 +12,7 @@ mission "Mr Orme Writes to Mr Orme"
         has "Nearly Comfortable: done"
     on offer
         conversation
-            `You've been thinking about it since the jigsaw. There are two of them, and they've never once disagreed. They've got a fleet on each side, and they've got the door, one at each end. You could beat one. You can't beat *two*, when each of them always knows precisely what the other's going to do.`
+            `Since finding the missing Lights at the hotel, you have been considering the problem of the two Ormes. They have a fleet on each side of the Seam and control both ends of the passage. Neither has ever disagreed with the other. Defeating one will do little good if the other knows exactly what to expect.`
             `"That's what's the matter with them," you say aloud.`
             `"What is?" says Tib.`
             `"He knows *precisely* what the other one's going to do. And it's only ever worked because he's never had to look at it."`
@@ -26,10 +26,10 @@ mission "Mr Orme Writes to Mr Orme"
         log "There are two Mr Ormes, and they've never disagreed. Each of them always knows exactly what the other one's going to do. I want to see what happens if I make one of them think about that."
     on waypoint_1
         conversation
-            `The other one has covered the whole of the kitchen table. There's paper everywhere. They've got Mr Orme's G, and they've got his full stops. Dad's ruling the lines.`
+            `At Worraf, you find your counterpart has turned the kitchen table into a forgery workshop. Sheets cover every inch: Mr Orme's G, his full stops. Dad is ruling the lines.`
             `"I've done eleven," says the other <player_name>. "I've had him plotting. I've had him with a *knife*. They're all rubbish. Nobody'd believe it. He wouldn't."`
             `"No," you say. "He'd never say anything nasty. It's got to be *nice*."`
-            `You sit down. You both reach for the same pen. You look at one another across the eggs. It's a strange thing. You've never in your life had anybody to do this with.`
+            `You sit down and reach for the same pen. Across the plates of eggs, you look at one another. For once there is someone else who knows exactly how you would do this.`
             `"*My dear fellow,*" you say.`
             `"*I can't tell you how I'm looking forward to it,*" says the other one, scribbling.`
             `"*I've had the desk done.*"`
@@ -40,7 +40,7 @@ mission "Mr Orme Writes to Mr Orme"
             `"You *are* horrible," says Wyn. She's leaning in the doorway, with a tea towel. She's so proud of you both that she has to go out again.`
     on visit
         conversation
-            `The other Mr Orme has the same wide desk, and the same two chairs. His hair's parted on the right. He's just as pleased to see you. He gives you a cup of coffee, and he watches which hand.`
+            `At Drawlraep, the other Mr Orme receives you at the same wide desk with the same two chairs. His hair is parted on the right. He seems just as pleased to see you, offers you coffee and watches which hand you use.`
             `"Oh, but you're *ours*," says Mr Orme. "How nice. How did you find it, over there? I've always wondered. He says that the light's very good."`
             `"He asked me to bring you this," you say.`
             `He knows the writing. His whole face warms up. He slits it open with a silver knife, and he leans back, and reads it the way that you'd eat a peach.`
@@ -57,7 +57,7 @@ mission "Mr Orme Writes to Mr Orme"
                 `"He's never given me any cause," says Mr Orme. He isn't talking to you.`
     on complete
         conversation
-            `He sees you to the door. He's perfectly charming. But you look back, from the end of the passage. He's sitting down again, at the wide desk, with his hands flat on the top of it. He's looking at the empty chair.`
+            `He sees you to the door with perfect courtesy. When you glance back from the end of the passage, he is seated with his palms flat on the wide desk, staring at the empty chair.`
             `He puts out one finger, and pushes it about an inch further off.`
         log "We wrote Mr Orme a letter from Mr Orme. There isn't an unkind word in it. It only says that he's ordered *the chair*."
         log "I've never worked with anybody before. It was like having two hands."

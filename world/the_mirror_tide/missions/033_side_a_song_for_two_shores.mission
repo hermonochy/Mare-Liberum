@@ -10,7 +10,7 @@ mission "A Song for Two Shores"
     offer_expression "flag('mirror_revised_08') and not flag('mirror_revised_side_03')"
     on offer
         conversation
-            `Kesh has heard a human sailor singing a tune familiar from Iri childhood. He asks you to take him to Eno, who keeps the oldest songs of the archipelago.`
+            `At Last Meridian, Kesh asks whether you would help him trace a tune he heard a human sailor singing. He knows it from childhood. Eno at Sunken Choir keeps some of the oldest songs in the archipelago.`
             `Kesh hums the first notes and stops when a sailor on the quay answers them. "That is not our ending," he says, delighted rather than offended.`
             choice
                 `"Very well. We sail for Sunken Choir."`
@@ -19,7 +19,7 @@ mission "A Song for Two Shores"
                     defer
     on visit
         conversation
-            `Eno sings the first verse; Kesh answers with a melody in his own language. The rhythms fit. The words describe different things: a human voyage and an Iri harvest. Both remember a shared festival lost to history.`
+            `At the archive, Eno sings the first verse and Kesh joins in with the Iri version. The words concern different things, a human voyage and an Iri harvest, but the rhythms fit. Both songs describe the same festival, now forgotten on either shore.`
     on complete
         set mirror_revised_side_03 true
         conversation

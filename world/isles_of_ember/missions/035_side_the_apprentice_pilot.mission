@@ -10,7 +10,7 @@ mission "The Apprentice Pilot"
     offer_expression "flag('ember_revised_01') and not flag('ember_revised_side_05')"
     on offer
         conversation
-            `A young pilot named Fen has drawn a route around the shoals that saves a considerable distance. Ilya wants an independent captain to take the chart to the fort's survey office before Fen attempts the passage alone.`
+            `At Vesper Quay, Ilya introduces you to Fen, an apprentice pilot with a shortcut marked on her chart. Before she attempts the passage alone, he would like an independent captain to carry the chart to the fort's survey office.`
             `Fen has drawn her route in bright red ink and signed it in letters large enough to be read across the room. Ilya asks her to bring the sounding notes as well.`
             choice
                 `"Very well. We sail for Cinderwatch."`

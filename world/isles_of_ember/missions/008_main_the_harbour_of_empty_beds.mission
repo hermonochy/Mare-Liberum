@@ -19,7 +19,7 @@ mission "The Harbour of Empty Beds"
                     defer
     on visit
         conversation
-            `Ada has reached Embercross with the first families. She commandeers a warehouse and assigns Bram to move beds. He protests that he is an engineer. "Then engineer me another bed," she replies. At the quay, the Throne's officers are refusing entry to unregistered Compact vessels.`
+            `Once ashore, you find Ada settling the first families in a warehouse. She puts Bram to work moving beds. He protests that he's an engineer. "Then engineer me another bed," she replies. At the quay, Throne officers are turning away unregistered Compact vessels.`
     on complete
         modify_entity port "Embercross" prosperity 35
         add_port_service "Embercross" repairs

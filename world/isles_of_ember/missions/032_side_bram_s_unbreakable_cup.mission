@@ -10,7 +10,7 @@ mission "Bram's Unbreakable Cup"
     offer_expression "flag('ember_revised_02') and not flag('ember_revised_side_02')"
     on offer
         conversation
-            `Bram has made a glass cup that he claims will survive a fall from a mast. He wants you to take it to a merchant who has offered to buy a hundred. "Do not test it," he adds, rather too quickly.`
+            `At Glasshaven, Bram approaches you with his latest invention: a glass cup which, he claims, will survive a fall from a mast. A merchant has offered to buy a hundred if he can see a sample. "Do not test it," Bram adds rather too quickly.`
             `Bram offers to demonstrate the cup by dropping it from your rail. Maelin suggests he stand underneath it. He decides the merchant can perform the demonstration instead.`
             choice
                 `"Very well. We sail for Vesper Quay."`
@@ -19,7 +19,7 @@ mission "Bram's Unbreakable Cup"
                     defer
     on visit
         conversation
-            `The merchant drops the cup onto a folded cloth. It survives. He drops it again onto the stone floor. It shatters. Bram stares at the pieces, then admits he has been testing cups over his workshop's wooden floor.`
+            `At Vesper Quay the merchant drops the cup onto a folded cloth, then onto the stone floor. The first test goes splendidly. The second does not. Staring at the pieces, Bram admits he has been testing his cups over the wooden floor of his workshop.`
     on complete
         set ember_revised_side_02 true
         conversation

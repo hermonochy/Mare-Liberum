@@ -9,7 +9,7 @@ mission "What You've Crossed"
         expression time >= 1100 and jobs >= 2
     on offer
         conversation
-            `He rings the bell at you. Then he looks up and down the sea wall, to see that there isn't anybody about.`
+            `At Veyr's Crossing, the keeper of the line rings his bell to attract your attention. He checks both directions along the sea wall to make sure nobody is watching.`
             `"You're a traveller," says Enoch Tare. He's got a cap, and a white line of his own, across his forehead, where it stops. "I wonder if you'd do something for me. It's forty-one years that I've been saying it. *You've crossed it. That'll be four gold.* And yesterday there was this little lad. He says, *crossed* what?" He's been awake all night. You can tell. "I said, *move along*," says Enoch. "But I didn't feel right about it."`
             choice
                 `"Somebody must know."`
@@ -22,8 +22,8 @@ mission "What You've Crossed"
         log "Enoch Tare has taken the toll at Veyr's Crossing for forty-one years, and nobody knows what the line is. I've said that I'll look up the deeds for him."
     on visit
         conversation
-            `They bring up the tin. It's been under water twice a day for two hundred years. There's a crab in it. He's asked to step outside.`
-            `There's only the one paper. It's a sketch of the strait, and it's been done by somebody who couldn't draw. There's a line across it. And there are some words, in big wet letters. *Put the* WALL *here. G. Veyr.*`
+            `The tin is brought up at Halfpenny Bank after two hundred years of being submerged twice a day. A crab is inside. He's asked to step outside.`
+            `The only document is a clumsy sketch of the strait with a line across it. In large, waterlogged letters: *Put the* WALL *here. G. Veyr.*`
             `"It's for the builders," says the cashier. He turns it round. "It's just where he wanted the *wall*."`
             `"They painted the line," you say. "And they built the wall somewhere else."`
             `The cashier has gone quite pale. He's lifted up his feet, and the tide isn't even in. "We've got two hundred years of four gold in the *vault*," he says.`

@@ -19,7 +19,7 @@ mission "The Glass That Sang"
                     defer
     on visit
         conversation
-            `Glassmaker Bram is a broad man with burned fingertips and a habit of answering questions by performing experiments. He hangs the lens on a wire and strikes a tuning fork. A second lens across the room answers. Then every window in his workshop begins to rattle. He cuts the wire with his shears. Silence returns.`
+            `You find Bram at his glassworks and explain what happened at Cinderwatch. A broad man with burned fingertips, he prefers experiments to explanations. He hangs the lens from a wire and strikes a tuning fork. A second lens answers from across the room, followed by a rattle from every window. He snips the wire. Silence.`
     on complete
         set ember_revised_02 true
         conversation

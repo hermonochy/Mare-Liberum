@@ -11,7 +11,7 @@ mission "Turned to the Wall"
         has "Which Side Your Heart's On: done"
     on offer
         conversation
-            `It's the one that he'd had turned to the wall. Nan's sitting in front of it, on the floor, in her nightgown. So's Nan. They've got a candle each.`
+            `At Morrowglass, a light burns late in the glazier's shop. Inside, Nan sits in her nightgown before the mirror that used to face the wall. So does Nan. They have a candle each.`
             `"She *stopped*," says Nan. "I was doing my plaits, and she just stopped and looked at me. And then she held up a *note*." She shows you. It's backwards. You don't have any difficulty with it. *I LIKE YOUR RIBBON. WHERE DID YOU GET IT?* "We've been doing it for a week. She's called Nan as well. She wants to be a *diver*. I do, too! I'd never *told* anybody!" The one in the mirror's nodding as hard as she can. "Only Mr Pane has sold it," says Nan. "It's going to Nacre. It's going to be in the *Customs* house."`
             choice
                 `"Then you'd better come along, and see that it doesn't break."`
@@ -24,12 +24,12 @@ mission "Turned to the Wall"
         log "There's a girl in Mr Pane's mirror, and she's Nan, and they've made friends. He's sold it to the Customs at Nacre. I've told Nan that she had better come along, to see that it doesn't break."
     on visit
         conversation
-            `The customs officer's waiting, with a hammer and some nails. Behind him there's the diver, mending her net. She looks at Nan's hands. They're square, and they've got cuts on them. She looks at how she's holding on to the frame.`
+            `At Nacre, the customs officer is waiting with a hammer and nails. Behind him, a diver stops mending her net to study Nan's square, cut-marked hands and the way she grips the frame.`
             `"Can you hold your breath?" says the diver.`
             `"Two minutes and eleven seconds," says Nan. She's had it ready since she was six.`
             `"Hm," says the diver. "I could do with a girl." She looks past her. She looks at the mirror, and it doesn't seem to bother her at all. "I could do with two," she says.`
     on complete
         conversation
-            `They've hung it on the end of the jetty, where the light's good. The customs officer says that there isn't a rule against it. Nan's down there every morning, with a knife, and a bag, and her plaits tied up. She waves. Then they both take a breath, and they go in off the two sides of the same plank.`
+            `The mirror now hangs at the end of the jetty, where the light is good. The customs officer says there is no rule against it. Every morning Nan comes down with her knife and bag, plaits tied up. She waves. Then both girls take a breath and dive from opposite sides of the same plank.`
             `"She beat me," says Nan, when you next come by. "She was up by nearly a *second*."`
         log "Nan's going to be a diver. So's the other one. They go in off the same plank."

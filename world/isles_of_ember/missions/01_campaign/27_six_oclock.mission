@@ -12,7 +12,7 @@ mission "Six O'Clock"
         has "Shut It After You: done"
     on offer
         conversation
-            `He's had a wash. He's got on a habit, because there wasn't much left of the cardigan. He's packed a clean shirt, and a pencil, and the folder with the soft corners. He's looking at that as if he's not sure how it got there.`
+            `When you return for Mr Voss at the Abbey, he has washed and borrowed a habit; little remains of his cardigan. He has packed a clean shirt, a pencil and the soft-cornered folder, which he regards as though he were not quite sure how it got there.`
             `"It really was a very good plan," says Mr Voss.`
             choice
                 `"Come aboard, Mr Voss."`
@@ -24,13 +24,13 @@ mission "Six O'Clock"
     on waypoint_1
         conversation
             `Nobody at Underhearth says anything to him. They stand on either side of the street, with their arms folded, and he walks up the middle. He doesn't look at the ground.`
-            `There's one empty peg in the shed. He hangs the habit on it. Somebody has pinned up a new list. RELIEF, it says, and there are six names, and he takes his pencil, in those hands, and he writes *P. Voss* at the bottom. It's as neat as print. He looks at the date for a bit. It says that he's to be let out a year from today.`
+            `An empty peg awaits him in the shed. He hangs up the habit. The new list reads RELIEF, with six names already entered. Taking his pencil in his bandaged hands, he adds *P. Voss*, as neat as print. He studies the date. He is to be let out a year from today.`
             `"They'll come for you," says Nell Tallow. She's leaning in the doorway. "On the day. I'll *see* to it." She's got something for him. It's a hammer. It's worn down to the shape of somebody's hand. "It's the one knock," says Nell. "At six. Don't be clever with it."`
             `"No," says Mr Voss. He looks at it. Then he says, "I did read them, Mrs Tallow."`
             `"I know you did," says Nell. "I got back the one about the jug."`
     on visit
         conversation
-            `It's five to six in the morning, and they're all out in the street. They haven't heard a thing for two days. They've still got some of the hats on, but nobody's singing. The book from Cold Harbour has gone round, and there's been ash on the washing. They've got hold of each other's hands.`
+            `Back at Ashen Crown, you join the gathering on the street before six. The town has heard nothing for two days. Some people still wear their paper hats, but nobody is singing. The book from Cold Harbour has gone round, ash has fallen on the washing, and neighbours are holding hands.`
             `The crowd opens. There's a very small old woman in black coming down the steps from the palace, with a stick. She hasn't been out of doors for thirty-one years.`
             `The King has had a shave. He looks like somebody's uncle. He's standing on the quay, in Osric's second-best coat, and he doesn't know what to do with his hands.`
             `She stops in front of him. She puts on her glasses. She looks at him for a good long time.`
@@ -52,7 +52,7 @@ mission "Six O'Clock"
             `Nobody cheers. They stand there in their nightshirts. You see them all look at the ground, and they're thinking of who's under it. It's going to be very awkward, you think. Nobody knows what to *do*.`
             `And then there's a tap. It's an old man at the end of the quay, next to a bollard. He's got his stick back. He's got his wife on his arm. He's knocking back.`
             `"It seems rude not to," says Osric.`
-            `The baker looks at him. He gets down on his knees, in his nightshirt, and he knocks on the pavement with his knuckles. Somebody does it with a saucepan. Somebody's doing it with a shoe. And then it's all of them. It's the whole street, and the steps, and the square, it's four thousand people, in their bare feet, in the cold, banging on the ground with whatever they've got. They're saying good morning.`
+            `The baker looks at Osric, kneels in his nightshirt and knocks on the pavement with his knuckles. Somebody joins in with a saucepan, somebody else with a shoe. Soon four thousand barefoot people fill the street, the steps and the square, knocking on the ground in the cold. They're saying good morning.`
             `It takes them some time to get it together. But they've got it, by the seventh.`
             `"Well," says Mrs Hale. She's sitting down. She's looking up at the mountain, and she doesn't crackle at all. "So much for lying *in*."`
         set campaign_complete true

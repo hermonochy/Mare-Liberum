@@ -19,7 +19,7 @@ mission "The Western Gauge"
                     defer
     on visit
         conversation
-            `The keeper at Dawn's Lantern takes you to the station entrance. A crack runs across the stone floor, and steam hisses from a joint in the old pipe. Sorn fits the gauge. The needle rises, hesitates, then climbs again. He calculates that the western ridge will fail if the central regulator is opened too quickly.`
+            `At Dawn's Lantern, the keeper guides you to the western station. A crack crosses the stone floor; steam hisses from a pipe joint. Once Sorn fits the new gauge, the needle climbs towards the danger mark. His calculations show that opening the central regulator too quickly could bring down the western ridge.`
     on complete
         remove_port_service "Dawn's Lantern" shipyard
         modify_entity port "Dawn's Lantern" description "The western relief station is under emergency control. Steam escapes through cracks beside the quay."

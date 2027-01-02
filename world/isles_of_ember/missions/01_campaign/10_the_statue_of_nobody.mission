@@ -10,8 +10,8 @@ mission "The Statue of Nobody"
         has "A Very Quiet Feast: done"
     on offer
         conversation
-            `Ione has got all eleven thousand cards out, over the whole of the church. She's put seven pews aside. There are cards on five of them.`
-            `"That's the loaf," she says. "It's the first gate. Quarter turn, and wait, and half a turn back. Then there's Mothlight, and that's the skipping, and there's the bell at Lanternfall. And the statue must be the fourth. They turn it a quarter round, on Founders' Day, and everybody cheers, and has a pie. I've got nobody for the fifth, and nobody for the seventh." She wipes her nose on Hob's sleeve. It goes down a long way past her hand. "Founders' Day's on Thursday," says Ione.`
+            `Back from Cold Harbour, Ione sorts the customs into the order in which the gates must open. Her eleven thousand cards cover the church. She has reserved seven pews, one for each gate; five are occupied.`
+            `"The loaf's the first gate: quarter turn, wait, half a turn back. Mothlight is the skipping; Lanternfall, the bell. The statue must be fourth. They turn it a quarter round on Founders' Day, cheer and have a pie. I've nothing for the fifth or seventh." She wipes her nose on Hob's enormous sleeve. "Founders' Day's on Thursday."`
             choice
                 `"Then we'll want to be there for the pie."`
                     accept
@@ -21,7 +21,7 @@ mission "The Statue of Nobody"
         log "We've got five of the seven customs, if the statue at the Sable Steps is one of them. They turn it on Founders' Day. Ione wants to see what it does."
     on visit
         conversation
-            `There are four hundred steps, and there's a brass band on every one. At the top there's the Mayor, and the statue. It's a big plain man in an apron. His nose has worn off. The plate on the bottom says NOBODY.`
+            `At the Sable Steps, you climb to watch the ceremony with Ione. There are four hundred steps and what seems to be a brass band on every one. At the top stands the Mayor beside a statue of a broad man in an apron, his nose worn away. The plate reads NOBODY.`
             `"We don't know who he is," says the Mayor. He's extremely proud of it. "Some people say he's a founder. We say that if he wanted to be known, he ought to have said so. But there's a bit of a difficulty, Captain. We have two strong men over for the turning, every year, and they've both got a *cold*."`
             `He looks at your bosun. Then he looks at you.`
             choice
@@ -31,7 +31,7 @@ mission "The Statue of Nobody"
                     `"I don't *know*," says the Mayor, with round eyes. "We don't know why we do it! Just think what it might *be!*"`
                     goto turn
             label turn
-                `You get hold of an elbow each. You push. Nothing happens, and then it does. He goes round with a groan, as smooth as butter. He's been greased. Somebody's been greasing him for three hundred years, and nobody's ever asked what for.`
+                `You each take an elbow and push. At first the statue will not budge; then it turns with a groan, as smoothly as butter. Somebody has been greasing him for three hundred years. Nobody has ever asked what for.`
                 `The band strikes up, and everybody cheers. But you've got your hands on him, and you can feel it. A long way down, under the steps, under the harbour, something lets go. It's a long, slow, comfortable sigh, like an old dog's.`
                 `Out past the mole, there's a patch of sea as big as a field. It has gone white, and it's steaming.`
                 `"That happens every year," says the Mayor. "It's good luck."`

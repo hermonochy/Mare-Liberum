@@ -10,7 +10,7 @@ mission "A Roof for the Observatory"
     offer_expression "flag('mirror_revised_07') and not flag('mirror_revised_side_06')"
     on offer
         conversation
-            `A storm has torn a section of the observatory roof away. Neral has moved his instruments under the stairs and is attempting to observe the stars through a keyhole. He asks you to carry a timber order to Greywater.`
+            `On visiting Hollow Star, you find that a storm has carried off part of the observatory roof. Neral has sheltered his instruments beneath the stairs and is attempting to observe the stars through a keyhole. Would you take his timber order to Greywater?`
             `Neral has tied a cloth over his most valuable instrument. A drop lands precisely in the middle of his notebook. "The heavens are becoming excessively accessible."`
             choice
                 `"Very well. We sail for Greywater."`
@@ -19,7 +19,7 @@ mission "A Roof for the Observatory"
                     defer
     on visit
         conversation
-            `Rell finds suitable planks in his yard, but they are reserved for a merchant's new cabin. He offers to use sound timber salvaged from an old vessel instead. Neral is delighted by the idea.`
+            `At Greywater, Rell explains that his new planks are already promised for a merchant's cabin. Instead, he suggests sound timber salvaged from an old ship. Neral is delighted by the prospect.`
     on complete
         set mirror_revised_side_06 true
         conversation

@@ -19,7 +19,7 @@ mission "The Brother"
         has "Tuesday, and Wednesday: done"
     on offer
         conversation
-            `"Ampersand," says the diver. She jerks her thumb. "It's where they always go. It's a firm. They do coffee."`
+            `You ask the diver at Nacre where the grey ship was heading. "Ampersand." She jerks her thumb. "It's where they always go. It's a firm. They do coffee."`
             `"Orme and Orme," says Tib. He's got a page for it. "*Nobody's ever seen the brother,*" he reads. "You've put a ring round that. And there's a stain." He sniffs it. "Coffee," says Tib.`
             `There are two of the Admiral's ships, waiting off the bar. They're called the *Brusque* and the *Curt*. She named them herself.`
             choice
@@ -31,8 +31,8 @@ mission "The Brother"
         log "The grey ship belongs to Orme and Orme. They've got their own harbour, at Ampersand. Nobody has ever seen the brother."
     on waypoint_1
         conversation
-            `There are two front doors, next to each other. They've got two brass bells, and two mats. You ring one. They both open.`
-            `There's only the one Mr Orme. He comes out from behind a very wide desk with two chairs at it. He's about fifty, slim, and quiet, in grey. His hair's parted on the left. He's so pleased to see you that it takes you a moment to notice that he isn't surprised.`
+            `At Ampersand, you find two adjoining front doors with identical brass bells and mats. You ring one. They both open.`
+            `There is only one Mr Orme. Slim, quiet and about fifty, dressed in grey, he rises from behind a very wide desk with two chairs in front of it. His hair is parted on the left. He is so pleased to see you that it takes a moment to realise he isn't surprised.`
             `"Do sit," says Mr Cassian Orme. He's the Secretary to the Court, as well. He does it in the mornings. "You'll have coffee. You don't care for it, but you'll have it." He watches you take the cup. He watches which hand. "Oh, how *nice*," says Mr Orme softly. "You're very like you."`
             choice
                 `"Where's your brother, Mr Orme?"`
@@ -56,7 +56,7 @@ mission "The Brother"
             `"You get so you'd rather not," says the captain.`
     on visit
         conversation
-            `There's a white line painted down the wall at Veyr's Crossing. An old man rings a bell at you. He's got a long list.`
+            `At Veyr's Crossing, you go ashore to enquire about the passage. An old man with a long list rings a bell at you. A white line runs down the wall beside him.`
             `"That's four gold," he says. "You've crossed it." He licks his pencil. "I don't know what it is. I only do the counting. There's fourteen gone out into that fog since Sunday, and there's fourteen come back. It's *right*. It always comes out right." He looks unhappy. "So how is it," says the old man, "that nobody's *dog* knows them?"`
     on complete
         conversation

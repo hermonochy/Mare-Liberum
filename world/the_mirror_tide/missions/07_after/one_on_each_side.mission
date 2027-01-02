@@ -14,7 +14,7 @@ mission "One on Each Side"
         expression since_mission('Likewise') >= 900
     on offer
         conversation
-            `"They've been out there for weeks," says the cashier. "The herring boats go round them. They've got one oar each. They're both very *polite*, but they won't speak to each other, so you have to say everything twice." He looks at his feet. "There's four hundred thousand in each of the accounts. We don't know which is which. Nor do *they*. They'd each like to be certain that the other one hasn't touched it."`
+            `At Halfpenny Bank, the cashier calls you over about two unclaimed accounts. "They've been out there for weeks. Herring boats go round them. One oar each. Both very *polite*, but won't speak to one another, so you say everything twice." He studies his feet. "Four hundred thousand in each account. We don't know which is which. Nor do *they*. Each wants to be certain the other hasn't touched it."`
             choice
                 `"I'll go and get them."`
                     accept
@@ -25,7 +25,7 @@ mission "One on Each Side"
         log "It's the Ormes. They've been rowing round in a circle for weeks. They aren't speaking."
     on objective_1
         conversation
-            `They've each got a beard. They've each got a side of the boat. They're sitting with their backs to each other, pulling in beautiful time, and she's going round like a top.`
+            `You find both men in the same boat, bearded and sitting back to back. Each rows on his own side in beautiful time. She's going round like a top.`
             `"Would you tell my colleague," says the one with his hair parted on the left, "that I've never ordered a chair in my life?"`
             `"Would you tell *mine*," says the one with his hair parted on the right, "that I know that? I've known it for a month. It was the sort of thing that I'd have done. That's all."`
             `Neither of them stops rowing.`

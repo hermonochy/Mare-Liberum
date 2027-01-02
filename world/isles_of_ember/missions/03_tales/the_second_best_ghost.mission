@@ -10,7 +10,7 @@ mission "The Second-Best Ghost"
         expression time >= 1500 and jobs >= 3 and mission('Seven Coats') == 'done'
     on offer
         conversation
-            `"She moans," says the landlord of the *Lamp and Trimmer*. "I don't mind a moan. But it's the same one every night, and there's no *heart* in it. The *Anchor's* got a headless drummer." He puts a small leather trunk on the bar. It's cold to the touch. "That's her. She goes with the trunk. Could you find her a nice quiet house somewhere? She's no trouble. She's only a bit low."`
+            `At the *Lamp and Trimmer*, the landlord calls you over to discuss an unusual passenger. "She moans. I don't mind a moan, but it's the same one every night. No *heart* in it. The *Anchor's* got a headless drummer." He puts a cold leather trunk on the bar. "That's her. Goes with the trunk. Could you find her a nice quiet house? She's no trouble. Only a bit low."`
             `You lift the trunk. It sighs.`
             choice
                 `"I know a street with thirty-five empty houses."`
@@ -24,7 +24,7 @@ mission "The Second-Best Ghost"
         log "We've got a ghost in a trunk, from the inn at Vesper Quay. She's only a bit low. I thought that she might like Underhearth."
     on depart
         conversation
-            `You hear it at about two in the morning. It's coming from the hold. It's just as he said. It's thin, and it's sad, and it goes up a bit at the end.`
+            `At about two in the morning, a sound rises from the hold, thin and sad, lifting a little at the end. Just as the landlord described it.`
             `"Excuse me, miss," says the bosun, through the hatch. He's got his hat in his hands. "But is that a *question?*"`
             `There's a silence. Then it comes again. It's a good deal clearer. "*Has anybody,*" it says, "*seen my other glove?*"`
     on visit

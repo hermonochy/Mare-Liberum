@@ -9,7 +9,7 @@ mission "Pistols, and a Dictionary"
         expression time >= 1800 and jobs >= 3 and mission('The Statue of Nobody') == 'done'
     on offer
         conversation
-            `You've come in to Cinderwatch as quietly as you could. It's no good. There's a midshipman on the quay, with a tray.`
+            `You put in at Cinderwatch as quietly as you can, hoping to avoid further correspondence from Captain Thorne. It's no good. A midshipman is waiting on the quay with a tray.`
             `"It isn't a warrant," he says quickly. "It's a *favour*. She says that she wouldn't ask, only you're the one person who's never kept her waiting." There's a book on the tray. It's thin, and pink. ODES TO THE FLEET, it says, *by Orlando Fripp*. There's a page that's been marked with a hairpin.`
             `*O stately Ship! O noble, floating Fort!*`
             `*Thy Captain's like an Apple, sweet and tort*`

@@ -11,10 +11,10 @@ mission "The Flower Woman"
     speaker offer "The flower woman in the square"
     on offer
         conversation
-            `"That Lord Finch," says the flower woman. She's got a gold tooth, and a new shawl. "He's had me out of stock every day since the fog. He used to send a *constable*." She's doing up a bunch of violets. "He says good morning to me by *name*. And I ought to be glad, and I *am* glad." She pulls the string tight. "Only, where's the other one? He was an old misery. But he was *our* old misery. Somebody ought to be asking."`
+            `At Pearlward, the flower woman calls you over while tying a bunch of violets. She has a new shawl and a gold tooth. "That Lord Finch. He's had me out of stock every day since the fog. He used to send a *constable*. Now he says good morning by *name*. I ought to be glad, and I *am*." She pulls the string tight. "Only, where's the other one? He was an old misery. But he was *our* old misery. Somebody ought to be asking."`
             choice
                 `"Somebody is."`
-                    `She looks you over. She sticks a violet in your buttonhole. It's on the wrong side. She frowns at it, and looks at the coat, and she doesn't say anything.`
+                    `She looks you over and slips a violet into your buttonhole. It is on the wrong side. She frowns at the flower and your coat, but says nothing.`
                     set_flag "flower_woman_met" true
                     close
                 `"Do you miss him?"`

@@ -10,7 +10,7 @@ mission "The Inspector's Hat"
         expression time >= 1500 and jobs >= 3
     on offer
         conversation
-            `There's a clerk at Tally who's called Miss Ogle, and she does Outlying Establishments. She has one file. She's put flowers on it.`
+            `While looking for work at Tally, you are sent to Miss Ogle, the clerk responsible for Outlying Establishments. She has one file. She's put flowers on it.`
             `"It's the Customs Post," says Miss Ogle. "It was closed in my grandmother's time. We had to let everybody go, but we couldn't let *him* go, you see, because he's exempt." She opens up the file. *One goat*, it says. *Inspector, Acting.* "So he's gone on. We've had a goat there for ninety years. There's an allowance. It's mostly hay. And every seven years he's entitled to a new *hat*."`
             `It's in a box, in tissue paper. It's blue, with a badge. There are two holes in it, for the horns.`
             choice
@@ -25,8 +25,8 @@ mission "The Inspector's Hat"
         log "There's a goat at the old Customs Post who's an Acting Inspector, and he's entitled to a new hat every seven years. I've got it in a box."
     on objective_1
         conversation
-            `He's standing on the desk. He's very large, and he's the colour of old rope. He has on a hat with no top.`
-            `You hold out the new one. He looks at it. He looks at you, and at your boat, and your crew, all the way along the row, and you find that you're trying to remember if you've got anything to declare.`
+            `At the old customs post, you find the Inspector standing on the desk. He is large, the colour of old rope, and wears a hat with no top.`
+            `You hold out the new hat. He studies it, then your boat, then each member of your crew. You find yourself trying to remember whether you have anything to declare.`
             choice
                 `Salute, and put it on him.`
                     `It takes two of you. When it's on, he holds his head up, and he walks once round the desk. Then he sits down, and eats the box.`

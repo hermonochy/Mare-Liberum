@@ -9,7 +9,7 @@ mission "A Portrait, Facing Left"
         expression time >= 1900 and jobs >= 3 and mission('Tuesday, and Wednesday') == 'done'
     on offer
         conversation
-            `It's Lady Finch who asks you. She's got it under a sheet, in the boot room.`
+            `During a visit to Ninth Light, Lady Finch asks whether you would help her with a portrait. She takes you into the boot room, where it stands under a sheet.`
             `"It's Finch's great-grandfather," she says. She keeps her voice down. "He's always faced *right*. He's looked out of the window for a hundred years. And on Tuesday morning I came down, and he'd turned *round*. He was looking at the breakfast table." She lifts up a corner. There's an old man, in a red coat. He's looking straight at you, with very sharp eyes, as if you'd been late. "I don't mind a *haunting*," says Lady Finch. "We've got a monk. But he was looking at *Finch*. He looked as though he'd never seen him before in his life."`
             choice
                 `"He mightn't have, Lady Finch."`
@@ -24,7 +24,7 @@ mission "A Portrait, Facing Left"
         log "There's a portrait at Ninth Light, of Lord Finch's great-grandfather. He's turned round to have a look at Lord Finch. I'm taking him to be seen to."
     on visit
         conversation
-            `The painter's grandson has still got the shop. He props it up against the easel. He and the old man look at one another.`
+            `At Morrowglass, the painter's grandson takes the portrait into the old shop and props it against his easel. He and the old man look at one another.`
             `"Oh, he does that," says the grandson. "Grandad said that he was the nosiest sitter that he'd ever had. He couldn't keep his head still. He had to know who was *in*." He's cleaning off a bit of varnish, at the bottom, with some spit. There's something written there. It's tiny. "There you are," he says. "I knew that there was a note." *Looks at whoever isn't telling the truth*, it says. *Do not hang in dining room.*`
             `You both move, slightly, to one side.`
             `The eyes come with you. They're not unkind. They go from your face to your hand, the left one, and then up again. He seems to be waiting.`

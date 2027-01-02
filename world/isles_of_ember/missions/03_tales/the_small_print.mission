@@ -10,7 +10,7 @@ mission "The Small Print"
         expression time >= 1400 and jobs >= 2 and mission('One Knock') != 'done'
     on offer
         conversation
-            `Miss Euphemia Lamb is eighty-eight. She's got a Quiet Bond, and a glass, and a list.`
+            `At the bond office, Miss Euphemia Lamb asks whether you would accompany her to make a complaint. She is eighty-eight and has brought a Quiet Bond, a magnifying glass and a list.`
             `"It's on the *back*," says Miss Lamb. "I don't suppose that anybody's ever turned it over. It's in very small letters, and it goes round the edge. *Payable upon the Last Knock, should there be anybody to pay.*" She takes off her spectacles. "I was a governess for sixty years, Captain. I know what it looks like when somebody has done something, and is hoping that one won't *ask*."`
             choice
                 `"I'll take you to ask."`

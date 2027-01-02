@@ -10,7 +10,7 @@ mission "A Pillow for the Spare Room"
         expression time >= 1200 and jobs >= 2
     on offer
         conversation
-            `He's a marine sergeant, with a neck like a tree, and he's holding a pillow with roses on.`
+            `At Vigil, a marine sergeant asks for a peculiar delivery. He has a neck like a tree and is holding a pillow with roses on it.`
             `"It's for the island," he says. He won't look at you. "There's a rota. It's been going since my grandfather's time. The one who's on does the sheets on a Monday. Only, I've got guard, and it's *damp* out there. It wants changing." He's put some lavender in it. You can smell it from here. "I'd take it as a kindness if you didn't mention it in the mess," says the sergeant.`
             choice
                 `"Who sleeps in it?"`
@@ -25,8 +25,8 @@ mission "A Pillow for the Spare Room"
         log "The garrison at Vigil has kept a bed made up on a desert island for about a hundred years. It's in case. I'm taking them a clean pillow."
     on objective_1
         conversation
-            `It's forty yards of grass, with some rocks. There's a brass bedstead in the middle of it, with a canopy. It's been turned down. There's a candle, and a glass of water with a saucer on it, and a book. Somebody's put a marker in, at page one.`
-            `There's a board at the foot of it. It's got the names of ships on. It's every one that was ever lost in these waters, as far as you can see, and there's space at the bottom. Over the top it says: *IF YOU GET THIS FAR.*`
+            `On landing, you find forty yards of grass and rocks. In the middle stands a brass bedstead with a canopy, neatly turned down. Beside it are a candle, a glass of water covered with a saucer and a book with a marker at page one.`
+            `A board at the foot of the bed lists the ships lost in these waters, with space left at the bottom. Above the names is an inscription: *IF YOU GET THIS FAR.*`
             `The bosun plumps up the pillow. He does it several times. He puts a biscuit on it.`
     on visit
         conversation

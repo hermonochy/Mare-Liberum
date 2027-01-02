@@ -9,7 +9,7 @@ mission "Captain Ames, and Captain Ames"
         expression time >= 1300 and jobs >= 2
     on offer
         conversation
-            `Captain Ames hauls a sack across the floor to you. She's a big, windblown woman, with a pipe.`
+            `At Saltward, Captain Ames asks if you would carry something to Nacre. The big, windblown woman hauls a sack across the floor towards you, her pipe still in her mouth.`
             `"Captain Ames's letters," she shouts. It's Saltward. You have to. "*The other one!* They always come here! I've had his *tailor!* I've had his *teeth!* I've had his mother, every month, telling him to wear a *hat!*"`
             `"Do you read them?" you shout.`
             `"*Certainly* not!" yells Captain Ames. Then the wind drops, all of a sudden, and everybody can hear her. "She worries about his chest," she says.`
@@ -25,7 +25,7 @@ mission "Captain Ames, and Captain Ames"
         log "Captain Ames has asked me to take a sack of letters to Captain Ames. She's had his post for twenty years. She never reads it. His mother worries about his chest."
     on visit
         conversation
-            `Captain Ames is a small, tidy man, in a very old hat. He's got a sack as well. It's been ironed.`
+            `At Nacre, you find Captain Ames: a small, tidy man wearing a very old hat. He has brought a sack as well. It's been ironed.`
             `"I've kept hers in order," says Captain Ames. He's blushing. "I would never *open* them. But one can't help seeing the outsides. There's a niece who's doing ever so well. There's somebody called Bertram, and he wrote every day for a year, and then he *stopped*. I'd got rather fond of Bertram." He's looking in the sack that you've brought. There are all his mother's letters. They've been tied up in ribbon. There's a bit of paper on the top, in another hand. It's only a line. He holds it out to you, as if he wasn't sure that he was reading it right.`
             `*She's quite right about the hat*, it says. *I've wondered about that chest for twenty years. H. Ames.*`
             choice

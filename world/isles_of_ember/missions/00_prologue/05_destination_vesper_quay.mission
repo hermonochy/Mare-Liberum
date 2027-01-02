@@ -7,6 +7,6 @@ mission "Destination: Vesper Quay"
         expression (at_sea and flag('tutorial_combat_practised') and mission('Mrs Hale on Gunnery') == 'done')
     on accept
         conversation
-            `"That's the wet half," says Mrs Hale. "There's a dry half as well, and it'll cost you. Make for Vesper Quay. It's north of the mountain. Press M, and there's your chart. Click on a harbour twice, and she'll steer herself there, near enough."`
+            `With the sailing and gunnery lessons out of the way, you ask Mrs Hale where to head next. "That's the wet half. There's a dry half as well, and it'll cost you. Make for Vesper Quay. It's north of the mountain. Press M, and there's your chart. Click on a harbour twice, and she'll steer herself there, near enough."`
             `"Is she any good at it?"`
             `"She's better than you are, dear," says Mrs Hale. "She doesn't look at the birds."`

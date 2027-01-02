@@ -8,7 +8,7 @@ mission "You Always Say: Write It Down"
         set tutorial_charts_done true
         set tutorial_complete true
         conversation
-            `It's the last page. He's smoothed it out so often that it's gone soft.`
+            `Before the two of you set out in search of work, Tib opens the notebook at the last page. He has smoothed it out so often that the paper has gone soft.`
             `"*Write it all down,*" reads Tib. "*Not for you. You'll think that you remember. Write it for whoever's going to have to be you next.*"`
             `He waits, in case you want to say something.`
             `"*J's the journal. M's the chart. T's for treasure, and you needn't tell me about that, because I know what you're like. If there's anything floating, go up to it gently, and press R.*" He shuts the book. He puts the string round it. "And that's all you taught me, Captain," says Tib. "I've done it every night. I did it while you were gone. I thought that if I kept on doing it, then you'd be bound to come back."`

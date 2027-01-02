@@ -6,7 +6,7 @@ mission "You Always Say: Oars"
         expression (at_sea and flag('tutorial_port_basics_done') and mission('You Always Say: Harbours') == 'done')
     on accept
         conversation
-            `The wind drops, all at once. There's no reason for it. The sea goes as flat as a plate, and there's the whole ship, hanging upside down underneath you. You try not to look at who's at the wheel.`
+            `Once you are out in open water, Tib turns to the instructions for rowing. The ship's reflection hangs beneath you, distorted by the little ripples along the hull. You try not to look at who is at the wheel of the other ship.`
             `"*Press O,*" reads Tib. "*Do it before they've had time to sit down. They'll tell you that they've got backs. Press it again when you've made your point.*"`
             `"Did I really say that?" you ask him.`
             `One of the hands has known you for eleven years. "Yes," he says.`
@@ -14,5 +14,5 @@ mission "You Always Say: Oars"
         expression (flag('tutorial_oars_practised'))
     on complete
         conversation
-            `The oars come in. So does the wind. The other ship breaks up into bits, and goes off in all directions.`
+            `The oars come in, breaking the reflected ship into pieces that drift away across the water.`
             `"*The wind was only waiting to be asked,*" reads Tib. "You always say that." He's got a very peaceful face. He's had nineteen days of wondering if you were dead.`

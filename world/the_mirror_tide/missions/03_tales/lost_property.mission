@@ -10,7 +10,7 @@ mission "Lost Property"
         expression time >= 2400 and jobs >= 4 and mission('Bell Street') == 'done'
     on offer
         conversation
-            `He's called Ben Tully. He's got a beard that he can tuck in. He's sitting on the jetty, with a fishing line, and no hook.`
+            `At Nacre, you meet an elderly fisherman named Ben Tully on the jetty. He has a beard long enough to tuck in. There is no hook on his fishing line.`
             `"It's the currents," says Ben. "It all goes down the same hole, and it comes up the same place. I worked it out. It's an island. There's a feller there who sorts it." He looks at you, to see if you're laughing. "I lost something over the side in the year of the big wind. I've never told anybody what it was. If you find it, you'll know that it's mine. It's got my name on."`
             choice
                 `"I'll have a look."`
@@ -25,14 +25,14 @@ mission "Lost Property"
     on objective_1
         discover_island "Lost Property"
         conversation
-            `There are rows, and rows. It's all in order. There are oars, and hats, and a hundred and eleven anchors. There's a shelf for spectacles. There's a shelf for false teeth, and they're smiling. There's a thin young man with a pencil behind his ear, writing labels.`
+            `The lost property is arranged in orderly rows: oars, hats, a hundred and eleven anchors. There is a shelf for spectacles and another for false teeth. They're smiling. A thin young man with a pencil behind his ear is writing labels.`
             `"Name?" he says. He goes along with his finger. "*Tully, B.* Oh, yes. We've been wondering about that one." He goes into the back. It takes two of you to lift it out.`
-            `It's a ship's figurehead. It's a girl, with a blue dress, and a crooked sort of smile. Somebody has carved a word down the side of her, where you'd hardly see it. It's been done with a penknife. It says, *SORRY.* And then there's the name.`
+            `It is a ship's figurehead, a girl in a blue dress with a crooked smile. On her side, where you would scarcely notice, someone has scratched a word with a penknife: *SORRY*. Then a name.`
     on visit
         conversation
             `He doesn't get up. He puts out his hand, and he touches her face.`
-            `"I did her from *life*," says Ben Tully. "I did it in secret. It was going to be a surprise. And I got the mouth wrong, and she *laughed* at it. So I picked it up, and chucked it in the sea, and I went away for forty years." He's got his thumb on the corner of the smile. "I've been thinking about it," he says. "I don't think that I did get it wrong. I think that was just what it was *like*."`
-            `There's somebody coming along the jetty. She's got a stick, and a basket, and she's come to tell him that his dinner's getting cold. She's about seventy-five. She stops.`
+            `"I did her from *life*," Ben says. "In secret. It was going to be a surprise. I got the mouth wrong and she *laughed* at it. I picked it up, chucked it in the sea and went away for forty years." He runs a thumb over the corner of the smile. "I've been thinking. Don't believe I did get it wrong. Think that was just what it was *like*."`
+            `A woman of about seventy-five approaches along the jetty with a stick and basket, calling to Ben that his dinner is getting cold. She stops.`
             `She's got a crooked sort of smile.`
             `"You *found* it," says Mrs Tully.`
     on complete

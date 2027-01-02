@@ -11,7 +11,7 @@ mission "An Offence to Knock"
         has "One for Yes: done"
     on offer
         conversation
-            `There are notices all along the quay. They've been put up perfectly straight. IT IS AN OFFENCE TO KNOCK, they say, BETWEEN SIX AND SEVEN IN THE MORNING, UPON ANY BOLLARD, WALL, PAVEMENT OR OTHER PUBLIC SURFACE. OFFICE OF THE QUIET. Under that, it says, *Please.*`
+            `When you next walk along the Ashen Crown quay to meet Osric, you find a row of perfectly straight notices. IT IS AN OFFENCE TO KNOCK, they say, BETWEEN SIX AND SEVEN IN THE MORNING, UPON ANY BOLLARD, WALL, PAVEMENT OR OTHER PUBLIC SURFACE. OFFICE OF THE QUIET. Underneath: *Please.*`
             `Osric's sitting on his bed with his hands between his knees. There's a pale place on the wall where he used to hang his stick.`
             `"They gave me a receipt for it," he says. He shows you. *Stick, one. Lamplighter, one (to follow).*`
             `"To follow?"`
@@ -29,14 +29,14 @@ mission "An Offence to Knock"
     on accept
         set osric_aboard true
         conversation
-            `You take him down the back steps at midnight, inside a roll of sailcloth. He apologises to everybody that he bumps into.`
-            `There's somebody on the quay. It's a square shape, with a bundle over its shoulder. You've got a hand on your pistol.`
+            `To get Osric away without drawing the Office's attention, you take him down the back steps at midnight inside a roll of sailcloth. He apologises to everybody he bumps into.`
+            `A square figure stands on the quay with a bundle over its shoulder. Your hand goes to your pistol.`
             `"Six o'clock, isn't it?" says Hatty Dace. She drops the bundle next to the bollard. It's a carpet. She's brought a beater as well. "I read their notice," says Hatty. "It doesn't say anything about *housework*."`
         log "The Office of the Quiet has taken Osric's stick, and was going to take Osric. I've got him aboard, in a roll of sailcloth. Hatty Dace will be on the quay at six every morning with a carpet and a beater. There's no law against that."
     on depart
         spawn_ship "Hush" "Cutter" hostile hunting near="Kindling" faction="Office of the Quiet"
         conversation
-            `You're hardly clear of the harbour when there's a light astern. It's a neat little grey cutter, and there isn't a sound out of her. They've greased everything.`
+            `Barely clear of the harbour, you spot a light astern. A neat grey cutter is following in silence. They've greased everything.`
             `"*Hush*," Mrs Hale reads, over her shoulder. She's moved the chair so that she can see. "She's quick. You don't have to fight her, you know. You only have to be somewhere else."`
             `From inside the sailcloth, somebody says, "Is it far?"`
     on destroyed "Hush" once
@@ -56,7 +56,7 @@ mission "An Offence to Knock"
             `"You'll be Miss Pell," says Osric. "I'm better, thank you. I had it on my chest."`
     on complete
         conversation
-            `By the evening he's done all her brass. You find them up in the lamp room with the book between them. She's reading out the numbers, and he's shutting his eyes, and telling her which one it was.`
+            `By evening Osric has polished all her brass. In the lamp room you find Juno reading out the numbers from her book while he listens with his eyes shut, identifying each knock.`
             `"Heavy. Quick. The bad knee," says Osric. "Heavy, quick, bad knee. Ah, now, that morning he was *cross*."`
             `"He?" says Juno.`
             `Osric opens his eyes. "I don't know why I said that," he says.`

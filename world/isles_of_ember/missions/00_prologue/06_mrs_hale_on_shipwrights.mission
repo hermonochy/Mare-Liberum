@@ -7,7 +7,7 @@ mission "Mrs Hale on Shipwrights"
     on accept
         set tutorial_shipwright_done true
         conversation
-            `There are eleven chandlers on the front at Vesper Quay, and eleven men come out to tell you what's wrong with your ship. Mrs Hale sits down in the middle of them. They go back in.`
+            `At Vesper Quay, Mrs Hale takes you along the waterfront to point out the ship services. There are eleven chandlers, and eleven men come out to tell you what's wrong with your ship. Mrs Hale sits down in the middle of them. They go back in.`
             `"Repairs is where you get her mended. Do it before you have to. The Shipyard'll sell you another one, and the Outfitter will sell you everything that goes on her, and then the things that hold it on. If you ever get so rich that you've got two, there's the Fleet page. You tell them what to do, and some of the time they'll do it."`
             `"And have a look at Diplomacy. It's a list of who you've annoyed." She nods over at a cutter with the Cinder Throne's flag on it. "The Throne's got the forts, and the Compact's got the grievances, and the Club at Glasshaven's got the money. The Free Harbours have got us. It's as well to know whose harbour you're in before you start singing."`
     to complete

@@ -11,7 +11,7 @@ mission "Whoever Finds It"
         has "Six O'Clock: done"
     on offer
         conversation
-            `The gates are shut at MARROW'S SUPERIOR PRESERVES. Mrs Marrow's sitting on a crate. She hasn't got the hat on.`
+            `When you return to Glasshaven, the gates of MARROW'S SUPERIOR PRESERVES are shut. Mrs Marrow is sitting on a crate. She hasn't got the hat on.`
             `"I went to look for it myself," she says. "I went to a beach. I've never been to one. There was a table with a cloth on it." She looks at her hands. "I put in a shilling. I sat there and ate the whole jar with my finger, and I thought, I used to *like* making this." She's got something in a basket. They're strawberries. There isn't any turnip anywhere. "I want to ask whoever it is how they get it to set," says Mrs Marrow. "You know who it is. Don't you? I don't want to ruin them. I want to know what they do about the *pips*."`
             choice
                 `"Bring the basket. I'll introduce you."`
@@ -22,9 +22,9 @@ mission "Whoever Finds It"
         log "Mrs Marrow went to a beach, and ate a whole jar of it with her finger. She'd like to be introduced. She's bringing strawberries."
     on visit
         conversation
-            `You go in by the kitchen. The Dowager Regent Ottoline is standing at the stove, on a box, in an apron. She's got a wooden spoon as long as she is.`
+            `At the palace you take the jar in through the kitchen. The Dowager Regent Ottoline is standing on a box at the stove, in an apron, wielding a wooden spoon almost as long as she is.`
             `The King's sitting at the kitchen table. You've brought him something. It's from the very end of the bottom shelf. The label's gone brown. *Alaric*, it says.`
-            `He gets the lid off. He hasn't got his full strength back yet, and it takes him some time. He puts some on a bit of bread. He eats it. Nobody says anything, and the clock ticks.`
+            `His strength has not fully returned, so it takes him some time to loosen the lid. He spreads a little jam on bread and eats it. In the silence, the clock ticks.`
             `"It's gone a little bit *hard*, Mama," says the King.`
             `"You were late for your tea," says the Regent. She's got her back to him. She's stirring, very fast.`
             `"How do you stop it from catching?" says Mrs Marrow, in the silence, in a small voice.`

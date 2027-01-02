@@ -7,7 +7,7 @@ mission "You Always Say: Shipyards"
     on accept
         set tutorial_shipwright_done true
         conversation
-            `It's raining at Serein. They've put out pots for it. There are two hundred people under umbrellas, with their eyes shut, and it's going *plink*, and *plonk*, and *plink-plink*, and something down by the harbour wall is doing the bass.`
+            `At Serein, you ask Tib to show you the harbour services. Rain falls into pots arranged along the waterfront. Two hundred people listen beneath umbrellas, eyes closed: *plink*, *plonk*, *plink-plink*, with something down by the harbour wall doing the bass.`
             `Tib has to whisper. "*Repairs,*" he breathes. "*Have it done while you can still float. The Shipyard will sell you another one. The Outfitter's got all the things that you've managed without up to now. If you ever have two ships, go to the Fleet page, and tell them who's in charge.*"`
             `"*Diplomacy's a list of who's stopped speaking to you. There's the Court, and they're very grand. There's the Concord, and they're most people. The League have got a reason. Be polite to the Iri.*"`
             `"Why?"`

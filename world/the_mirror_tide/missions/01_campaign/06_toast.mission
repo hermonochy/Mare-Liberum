@@ -11,7 +11,7 @@ mission "Toast"
         has "Nineteen Days: done"
     on offer
         conversation
-            `She lives over a chart shop, in Anchor Lane. There are charts on the walls, and charts on the floor, and a cat asleep on the Halfpenny Banks. She draws them. It says *W.* in the corner of each one, and nobody in the whole Mirror Sea would put to sea with anybody else's.`
+            `After your extraordinary reunion, you accept Wyn's invitation to breakfast at her rooms above the chart shop in Anchor Lane. Charts cover the walls and floor; a cat sleeps on the Halfpenny Banks. Each chart bears a *W.* in the corner. Nobody in the Mirror Sea, it seems, would put to sea with anybody else's.`
             `She's burning some toast. She's got her back to you.`
             `"*Well?*" says Wyn. "I've been good. I haven't asked. Did you find them?"`
             `You don't know what the right answer is. You say, "Who?"`
@@ -43,13 +43,13 @@ mission "Toast"
         log "People" "Wyn" "My sister. She draws charts at Asterport, and lives on toast. She's thirty. She drowned when she was eleven."
     on depart
         conversation
-            `She's brought a hamper, and a sextant, and a cushion. Inside ten minutes she's corrected your chart, and rehung the lantern, and told the cook about his onions. They all love her. You can't stop looking. It's as if somebody had put a lamp on in a room that you'd always kept shut.`
+            `Wyn brings a hamper, a sextant and a cushion. Within ten minutes she has corrected your chart, rehung the lantern and spoken to the cook about his onions. You keep catching yourself watching her.`
             `"You're coiling that the wrong way round," says Wyn.`
             `You look at the rope in your hands. You've always done it like that.`
             `"So I am," you say.`
     on visit
         conversation
-            `"Here's the two of you," says Mrs Prawle, and she kisses Wyn. Wyn goes off up the steps, with her tables, to tell the harbourmaster that he's wrong.`
+            `At Tallowmere, Mrs Prawle greets you both. "Here's the two of you." She kisses Wyn, who goes up the steps with her tables to tell the harbourmaster he's wrong.`
             `Mrs Prawle waits until the door has shut. She's looking at you over her spectacles.`
             `"You haven't told her," she says.`
             choice
@@ -59,11 +59,11 @@ mission "Toast"
                 `"I can't. I've only just got her back."`
                     goto prawle
             label prawle
-                `She comes out from behind the counter. She's got a cardigan on. She shows you the front of it. All of the buttons are on the left. They've been moved there, one by one, and you can see the old holes.`
+                `She comes round the counter to show you her cardigan. Every button has been moved to the left. You can still see the old holes.`
                 `"I came over in the *last* one," says Mrs Prawle. "Nineteen years ago. I'd had a row with my sister. I went for a walk in the fog, and when I came home she was ever so *nice*." She does up a button. "I've got used to it. It's mostly doors. You go to push, and it's pull. But I never told her, you see. I thought, I'll do it tomorrow. And then she died. And she'd been so nice to me, all that time, and I never knew which of us it was that she was being nice *to*."`
     on complete
         conversation
-            `You find Wyn sitting on the harbour steps. She's got her shoes off.`
+            `After leaving Mrs Prawle's shop, you find Wyn on the harbour steps with her shoes off.`
             `"Look at that," she says. The tide's out. It's so far out that you can see the chains. There's a boat lying on its side, and there's a man walking round it, scratching his head. Wyn isn't smiling now. "It did that before," she says. "It went right out, like that. I saw it. I was the only one who did." She's rubbing her arms. "I want to take some soundings," says Wyn. "I want to go to the Choir."`
         log "Mrs Prawle isn't from here either. She came over in the last one. She never told her sister, and then it was too late."
         log "The tide's going out too far. Wyn has seen it do that once before."

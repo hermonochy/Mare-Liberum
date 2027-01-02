@@ -11,7 +11,7 @@ mission "Nearly Comfortable"
         has "The Two of Us: done"
     on offer
         conversation
-            `"It was the *quiet*," says Lord Finch. "He said, here's a place where nobody will ask you for anything. And nobody *has*. I've been here for three months. I've read the fire regulations. I miss my wife. She shouts."`
+            `At the hotel, you ask Lord Finch how Orme persuaded him to leave. "It was the *quiet*. He said nobody would ask me for anything here. And nobody *has*. Three months. I've read the fire regulations. I miss my wife. She shouts."`
             `"He told me that there was somewhere I'd never made That Speech," says Lord Dunmow. He goes dark red. "And it's quite true. Nobody mentions it. But *I* still know."`
             `Lord Bree hasn't said anything. He's a round old man with a sunburned nose. He's got a fishing rod across his knees, and it's wet. "I'm not going," says Lord Bree.`
             choice
@@ -32,7 +32,7 @@ mission "Nearly Comfortable"
         log "Nobody was locked up. They'd just each been given what they'd asked for."
     on visit
         conversation
-            `There's a white villa at the end of a lawn. It's on the other end, here. Lady Marl's in the garden. She's got a rug, and there's an old man in a basket chair, and he won't have it.`
+            `At Drawlraep, you find the villa at the opposite end of the familiar lawn. Lady Marl is trying to cover an elderly man in a basket chair with a rug. He won't have it.`
             `"Put it *on*, Edwin," says Cressida Marl.`
             `"I'm *boiling*, you dreadful woman," says Edwin. He's got a cough. He takes her hand, and he doesn't look at it. He just has it.`
             `She sees you over the top of his head. Her face shuts like a door.`

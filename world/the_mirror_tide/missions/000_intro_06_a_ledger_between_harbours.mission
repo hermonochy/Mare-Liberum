@@ -10,16 +10,16 @@ mission "A Ledger Between Harbours"
     start_expression "docked and docked_port == 'Asterport' and mission('A Chart for the Unsteady Tide') == 'done'"
     on accept
         conversation
-            `Neral leads you to the harbour office, where a clerk keeps the service register beside the tide clock's maintenance book. Asterport has a market, repair hands and an outfitter, but no shipyard. Pearlward has a larger yard and a different range of services. Neither port is better in every respect; each has been built around the work its people can sustain.`
+            `Before you leave Asterport, Neral offers to show you how to check a port's facilities. Beside his clock's maintenance book, a clerk keeps the service register. Asterport has a market, repair hands and an outfitter, but no shipyard; Pearlward has a larger yard and a different range of services.`
             `A merchant at the office is trying to buy a replacement mast from a clerk who only sells provisions. Neral points discreetly at the service register. "That is why we keep this."`
-            `E opens the port overview, where the local services can be inspected. The trade market shows current prices, which respond to supply and demand. Repairs restore hull and fittings. An outfitter supplies equipment, while a shipyard sells vessels and is a separate service. Crew management is available only where a port can hire and maintain a complement. The same marks appear beside ports on the world map.`
+            `Press E to open the port overview. The market displays prices, which vary with supply and demand. Use the repairs service to restore damage, the outfitter for equipment and crew management to hire or dismiss sailors where available. New vessels are sold at a shipyard, not an outfitter. The chart displays the same service marks.`
             `The job board lists ordinary local work. The harbour office handles special commissions, while news and diplomacy provide different views of events beyond the quay. Fleet management and the captain's records have their own ledgers. A port's service list is not decoration: a captain should know where to repair, where to buy, and where to take on crew before a passage becomes urgent.`
             `Asterport offers trade, outfitting and repairs, but no shipyard. Pearlward's service book is different. Neral asks you to record both accurately rather than copy one port's list onto another.`
         set mirror_intro_services_seen true
         log "Neral Voss has reviewed the Mirror Sea's port-service ledger. Asterport offers trade, outfitting and repairs, but has no shipyard."
     on complete
         conversation
-            `Neral signs the comparison and places it with the tide measurements. "A chart must tell a captain what can be relied upon. A service mark that was true last year may be false today; a tide reading that was true yesterday may be wrong tomorrow. The record must remain open to correction."`
+            `Neral signs the comparison and adds it to the tide measurements. "Keep the old readings as well. When a service closes or a tide changes, somebody will need to know what used to be there."`
             `He asks you to carry the verified table back to Pearlward, calling at Tallowmere on the way. The chandler there keeps an independent tide post. Its reading will show whether the shift is common to both sides of the archipelago or whether the two ports have begun to measure different waters.`
             `Neral folds the service list into your chart. "A useful harbour is not always a large one. Remember that when you need repairs."`
         log "Completed A Ledger Between Harbours. The harbour-service system has been explained."

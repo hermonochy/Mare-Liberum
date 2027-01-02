@@ -10,7 +10,7 @@ mission "Forty Left Boots"
         expression time >= 800 and jobs >= 2
     on offer
         conversation
-            `They're drawn up on the parade ground, in two ranks. They've each got one boot on. It's the same one.`
+            `At the barracks, you are called over to inspect the consequences of a recent boot delivery. The men are drawn up in two ranks. They've each got one boot on. It's the same one.`
             `"*Marching's* out," says the sergeant. "We did try. We went round in a circle." He gives you a crate. "There's some other poor beggar out there, who's going the other way. It stands to reason."`
             choice
                 `"I'll look into it."`
@@ -22,9 +22,9 @@ mission "Forty Left Boots"
         log "The garrison at Cinderwatch has been sent forty left boots, and they can only march in a circle. I'm going to see if Clinker's got the right ones."
     on waypoint_1
         conversation
-            `Mr Prewitt has got a crate. He's been waiting for somebody to come and ask about it. He's done a regulation.`
+            `At the workhouse, you ask Mr Prewitt what became of the missing boots. He has a crate ready and has clearly been waiting for somebody to ask. He's done a regulation.`
             `"They won't wear them," he says. "I've told them that it's only the one foot. There's an old man who says that it's an insult to the other one." He brightens up. "I could do you a *swap*."`
-            `So you do. You give him twenty left, and you take away twenty right. You have to sit on the floor to do it. It's only when you're back aboard that you find that they're all the same size, and it's enormous.`
+            `You sit on the floor and exchange twenty left boots for twenty right. Only when you get back aboard do you discover that the boots are all one size. Enormous.`
     on visit
         conversation
             `The sergeant gets his on. He stands up. There's room for him to turn right round in them without moving the boots.`

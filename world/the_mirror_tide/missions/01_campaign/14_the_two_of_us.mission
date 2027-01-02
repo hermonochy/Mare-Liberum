@@ -11,7 +11,7 @@ mission "The Two of Us"
         has "Somebody in My Chair: done"
     on offer
         conversation
-            `They're sitting at the end of the mole, with their feet hanging over. It's where you always go. You sit down next to them. You both hold out a hand, to shake, and it's the wrong one. You both change. It's the wrong one again.`
+            `After the encounter at number nine, you arrange to talk to your counterpart at the end of the mole, where you always used to go. You sit beside them with your feet hanging over the edge. Both of you offer a hand; neither is the right one. You both switch. It's the wrong one again.`
             `"Oh, for goodness' sake," you both say.`
             `The old bell tower's behind you. Nobody has been up it since. They'd mended the rope.`
             `"Did you like the letters?" says the other <player_name>.`
@@ -40,11 +40,11 @@ mission "The Two of Us"
             `"No, *you* go," says the other one. "They'll know me. I've been thrown out of it twice. I'm going to go on with his handwriting." They've got a folder. It's got a coffee ring on it. "He writes to himself. It's once a month. I've been getting them out of the post."`
     on depart
         conversation
-            `Wyn's not come. She's in the kitchen. She's been in the kitchen for two days. When you went by the window she was sitting with her chin in her hands, and Mum was telling her the whole of it, all nineteen years, who'd married, and who'd moved, and what the cat had died of.`
+            `Wyn has stayed behind at the house. Passing the kitchen window, you saw her with her chin in her hands while Mum told her about the nineteen years she had missed: who married, who moved and what the cat died of.`
             `"She'll be along," says Tib. He's steering. He's taken to holding the chart up to a mirror. He looks back at the mole. "Captain," says Tib. "The other Captain never told me off, for the same things. It was always different ones." He works it out. "I've had *twice* as much telling off as anybody," says Tib, with quiet pride.`
     on visit
         conversation
-            `It's the Grand Hotel, Ercan. There are palms in pots. There are three gentlemen in the lounge, in dressing gowns, doing the same jigsaw. They look up when you come in. You know them from the portraits. Their hair's parted on the left, all three of them, and they're bored to the edge of tears.`
+            `At the Grand Hotel in Ercan, you find three gentlemen in dressing gowns doing a jigsaw beneath the potted palms. You recognise them from the Admiral's portraits. All three have their hair parted on the left. They look bored to the edge of tears.`
             `"I say," says Lord Finch. It's the *real* one. He sneezes. Somebody's put flowers in the room. "You haven't come to let us *out*, have you?"`
     on complete
         log "I've found the real Lights. They're in a good hotel, at Ercan, doing a jigsaw. It's got a piece missing."

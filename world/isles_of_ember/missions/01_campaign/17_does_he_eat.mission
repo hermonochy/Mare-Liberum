@@ -11,7 +11,7 @@ mission "Does He Eat?"
         has "The Abbey Joke: done"
     on offer
         conversation
-            `"Nobody sees the Regent," says Juno. "She's eighty-four. She doesn't come out. And there are guards, and they'll have our *names*."`
+            `To settle what happened to the King, you and Juno discuss obtaining an audience at the palace. "Nobody sees the Regent," Juno warns. "She's eighty-four. She doesn't come out. And there are guards. They'll have our *names*."`
             `"The King comes out," says Osric. "He's at his window every day, at noon. He waves. He's been resting, the poor man, for thirty-one years, but he's never missed his wave."`
             `There's something the matter with that. You all stand there and look at it.`
             `*A. King*, you think. It was the last peg in the row.`
@@ -27,8 +27,8 @@ mission "Does He Eat?"
         log "The King's been resting for thirty-one years. He waves from his window every day at noon. There was a coat on the last peg at Underhearth, and the name over it was A. KING."
     on visit
         conversation
-            `You get in by way of the laundry. It's one minute to twelve. The King's standing at the window in his dressing gown, and a crown, with his back to you. He's got a sandwich.`
-            `"Put the sheets on the chair, dear," says the King. He steps forward. He waves. It's the loveliest wave. It's weary, and it's kind, and you feel that he knew you in particular. You can hear them all cheering, down in the square. He steps back, and takes off the crown, and scratches. Then he sees who you are, and he drops the sandwich.`
+            `You enter the palace by way of the laundry to see the King's daily appearance for yourselves. It is one minute to twelve. His back is towards you as he stands at the window in a dressing gown and crown, holding a sandwich.`
+            `"Put the sheets on the chair, dear," says the King. He steps forward to wave, with such weary kindness that you could almost imagine he knows each person in the square. The crowd cheers. He steps back, removes his crown and scratches his head. Then he sees you and drops the sandwich.`
             `"I can explain," says the King. "It's a long *engagement*."`
             `His name's Barnaby Quill. He was giving his Third Gravedigger, at Lanternfall, thirty-one years ago, when a lady in a veil had come round to the stage door. She'd said that it would be for a fortnight. "I've been King for longer than *he* was," says Mr Quill. "I'm rather good. I had a cold once, and there were *prayers*." He picks a bit of ham off the carpet. "You won't tell them, will you? Only, I don't think that I could do anything else now."`
             choice
@@ -41,7 +41,7 @@ mission "Does He Eat?"
                 `He takes you down the back stairs. He's put the crown in his pocket. "She'll be at supper," he says. "It's only noon, I know, but she likes to be in good time. You'll see that there are two places. Don't sit down in the other one."`
     on complete
         conversation
-            `It's a very long table. She's at the one end of it, in black, very small and very straight. There's a place laid at the other. There's a clean napkin in a ring.`
+            `When you are shown in to see the Regent, you find her at one end of a very long dining table, small and straight in black. A place is laid at the other end, complete with a clean napkin in a ring.`
             `"You'll have come from the mountain," says the Dowager Regent Ottoline. "You've got it on your boots." She doesn't ring for anybody. She looks at Osric, with his cap in his hands. "And you're the one who knocks."`
             `"Yes, ma'am," says Osric.`
             `"I hear you," says the Regent. "I've got the window over the quay."`

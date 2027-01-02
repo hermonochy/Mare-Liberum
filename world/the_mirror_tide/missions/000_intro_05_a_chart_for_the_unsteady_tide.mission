@@ -11,7 +11,7 @@ mission "A Chart for the Unsteady Tide"
     start_expression "at_sea and flag('tutorial_combat_practised')"
     on accept
         conversation
-            `Lio gives you a folded sheet sealed with the mark of Pearlward's archive. It contains the last three tide readings from the outer pier, including the time at which the water reached the lower steps. The sheet is not a chart of the whole sea; it is a record that can be compared with the clock at Asterport.`
+            `For your first dispatch job, Lio hands you a sealed sheet from the Pearlward archive. It contains three recent tide readings from the outer pier, including the time the water reached the lower steps. He asks you to take it to Asterport for comparison with the clock there.`
             `Lio shows you the three measurements on the sheet. "Neral can compare these with Asterport. Do not let him persuade you to carry his entire observatory back."`
             `Press M to open the world map. Pan and zoom to inspect the islands, use the side list to compare ports and sort them by services or faction, and double-click a port marker or its name to plot autopilot. The gold route shows the course. The arrow keys interrupt autopilot when you need to take the helm yourself.`
             `The journal records instructions and discoveries. Treasure charts and site records are separate from the navigational map. A chart can show where a port lies, but it cannot promise that the port has repairs, a shipyard or a market. Check the service marks before you plan around them.`
@@ -19,12 +19,12 @@ mission "A Chart for the Unsteady Tide"
         log "Carry the tide measurements to Asterport. Use M to inspect the map and double-click the port marker or name to plot autopilot."
     on visit
         conversation
-            `Clockmaker Neral Voss places the sheet beneath a brass weight and compares it with the clock's last record. He checks the mechanism twice before speaking. "The clock is not running fast. Its escapement is clean, and the weights have not been altered. The sea reached the high mark a day after the clock recorded it."`
+            `At Asterport, you ask clockmaker Neral Voss to check the observations. He compares the sheet with his clock's record and inspects the mechanism twice. "The escapement's clean. Nobody has altered the weights. The sea reached the high mark a day after the clock said it should."`
             `Neral shows you a second sheet kept by the pilots. It records a current arriving from the east before the usual spring tide. The same current was reported at two ports, but the reports were filed under different dates because each harbour uses its own local hour. The difference is real; the records have made it look like a disagreement.`
             `He thanks you for bringing the original measurements. A copy will go to the Concord, but the signed sheet must be returned to Pearlward so the archive can preserve the source of the observation.`
     on complete
         conversation
-            `Neral pays the agreed 90 gold and gives you a signed note explaining that the clock is accurate. "The instruments agree with themselves," he says. "The water is what has changed. If the chart is to remain useful, the people who take the readings must compare them before they argue over which clock is wrong."`
+            `Neral pays the agreed 90 gold and gives you a signed statement. "My clock and Pearlward's agree. It's the water that doesn't. We'd better get the people taking the readings to compare them before somebody takes a perfectly good clock to pieces."`
             `He has marked a second task in the ledger: Asterport's own service list needs to be compared with Pearlward's, then a corrected tide table must be carried home. The two ports do not offer identical facilities, and the archive wants the distinction recorded as carefully as the water levels.`
             `Neral takes the packet, checks the seal and immediately asks for the time of your departure. He is already reaching for another notebook.`
         log "Completed A Chart for the Unsteady Tide. Received 90 gold and Neral Voss's verification."

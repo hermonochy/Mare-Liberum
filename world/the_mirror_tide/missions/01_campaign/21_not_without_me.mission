@@ -12,7 +12,7 @@ mission "Not Without Me"
         has "Would You?: done"
     on offer
         conversation
-            `The sea's gone. That's what it looks like. You could walk down Chapel Street. There are lamp posts, and doors. There are boats lying on their sides in the market place. Everything's black, and dripping, and there isn't a breath of wind. There's the tower, at the end of the mole, with the door hanging open.`
+            `With the sea retreating farther than ever, Wyn calls you out onto the roofs. The exposed streets of Farrow are black and dripping: doors, lamp posts and boats lying on their sides in the market place. Not a breath of wind. At the end of the mole stands the tower, its door hanging open.`
             `Wyn's standing there, looking at it. All of her buttons are done up.`
             `"It was just like this," she says. "I got out over the wash house. You were asleep. I thought that I'd be back before you woke up." She stops. "No, I didn't," says Wyn. "That was *her*. I didn't go anywhere. I was in bed." She's shaking all over. "I keep on thinking that I can remember it."`
             `She starts to climb down. She gets to the last of the rungs. She looks back up at you, and she's got her chin out. You know what she's going to say. She'd said it the last time.`
@@ -32,7 +32,7 @@ mission "Not Without Me"
     on objective_1
         set_weather Fog 200
         conversation
-            `There are a hundred and two steps. They're all over weed. She goes in front, and you've got hold of the back of her coat. It's the same coat, or it's very like it. You didn't know that you'd been waiting to do that for the whole of your life.`
+            `Inside the tower, all hundred and two steps are slippery with weed. Wyn goes first; you hold on to the back of her coat as you climb. It is the same coat, or very like it.`
             `The bell's as big as a shed. There's a rope. There's a window on the east side, with no glass in it.`
             `And you can hear it. It's a long way off, yet. It's like somebody breathing in.`
             `"It's coming back," says Wyn. She's spat on her hands. She takes hold. She looks at you, across the rope, and she's as white as paper. "What if they've fallen asleep? What if they don't *hear?*"`
@@ -43,13 +43,13 @@ mission "Not Without Me"
                     goto ring
             label ring
                 `You pull.`
-                `You'd heard it before, from the top of a hill, in your nightshirt. You had thought that it was loud. You'd had no idea. It goes through you like a door. It's so big that there isn't any room for being frightened. It rolls out over the roofs, and the black streets, and over two hundred people with their hands over their mouths. It goes off into the fog.`
+                `You heard it once before from the hill, in your nightshirt, and thought it was loud. You had no idea. The sound goes through you like a door. There is no room in it for fear. It rolls across the roofs and black streets, over the two hundred people with hands to their mouths, and out into the fog.`
                 `*Again.* You can see her lips. *Again.* Your hands are skinned. There's white, out there, right along the edge of the dark, from the one end to the other, and it's getting higher.`
                 `Nobody's answering.`
                 `*Again!*`
                 `"*Come ON!*" screams Wyn, out of the window, into the fog. "*Come on, you lazy, useless, goose-stealing LUMP! Wake UP!*"`
                 `And there it is.`
-                `It's exactly the same note. It's only coming from the other side. It fits in between yours. *You*, it goes, and *me*, and *you*, and *me*, until you can't any longer tell which of them's which. The whole tower's humming, and the dust's dancing on the sill, and a mile of white water comes up over the harbour wall, as high as a church.`
+                `The answering bell sounds exactly the same note, from the other side. Its strokes fit between yours: *you, me, you, me*, until you can no longer distinguish the two. The tower hums and dust dances on the sill. A mile of white water surges over the harbour wall, as high as a church.`
                 `And it stops.`
                 `It stands there. You could count the fish in it. It's as though it had come into a room, and had forgotten what it came for.`
                 `"*Go HOME!*" bawls your sister.`
@@ -72,7 +72,7 @@ mission "Not Without Me"
         set farrow_risen true
         conversation
             `The sun comes up, and there isn't any sea.`
-            `That is, there is. But it's down there, where it ought to be, at the bottom of the harbour steps. And there's the harbour, and there's the mole. There's the market, and the school, and the Ropewalk. There's Bell Street. It goes up and up, all of it, the whole of the hill, green with weed, and pouring. There are two thousand chimneys with the light on them. The water's running down the gutters with a noise like clapping.`
+            `That is, there is. It lies where it belongs, at the bottom of the harbour steps. The mole, market, school and Ropewalk have emerged. Bell Street climbs the hill, green with weed and streaming. Sunlight falls on two thousand chimneys. The gutters run with a noise like clapping.`
             `They're all out on the roofs. Nobody's saying anything. Jessamy Reave has got down on her hands and knees. She's climbed over the edge of a gutter, and she's let herself down, and she's standing in the road. She's standing on the actual road. She stamps on it.`
             `"It's gone out," she says. "It's gone *out!*" She's laughing and crying, and she's gone round in a circle with her arms held out. "Mind the *step!*" shouts Captain Jessamy Reave to the whole of the Tidebound League. "*Mind the third step! There's a CRAB!*"`
         log "She asked me to promise that I'd stay behind. I didn't promise. I went up with her, and I had hold of her coat."

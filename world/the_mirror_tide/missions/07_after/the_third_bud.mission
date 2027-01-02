@@ -12,7 +12,7 @@ mission "The Third Bud"
         expression since_mission('Likewise') >= 600
     on offer
         conversation
-            `It's come in under the blue door, with one of yours. It's been folded very small. There's a note from the other one. *She came all the way down from Drawlraep on the packet, and stood in the kitchen with her gloves on, and asked if we'd mind. Mum gave her some cake. Could you see that it gets there? Me.*`
+            `At Farrow, a letter slips under the blue door with one of yours, folded very small. It carries a note from your counterpart: *She came all the way down from Drawlraep on the packet, stood in the kitchen in her gloves and asked if we'd mind. Mum gave her some cake. Could you see that it gets there? Me.*`
             `*Lady Marl, Ninth Light*, it says, in a thin, cross, clever hand.`
             choice
                 `"I'll take it over."`
@@ -23,7 +23,7 @@ mission "The Third Bud"
         log "There's a letter for Lady Marl, from Lady Marl. It came under our door. I'm taking it to Ninth Light."
     on visit
         conversation
-            `She's in the garden, in an old hat. It's November. She's got a pair of secateurs, and she's standing in front of the roses as if she were going to be sick.`
+            `At Ninth Light, you find Lady Marl in the garden wearing an old hat. She stands before the roses with a pair of secateurs, looking thoroughly apprehensive.`
             `"*Hard*," says Lady Marl. "She said, *cut them hard*. I can't. They look so *cold*." She wipes her hands down her skirt, and takes the letter. She reads it, standing there. It's quite a long one. She gets to the bottom of the second page. She puts her hand over her mouth.`
             `"He's put on the *scarf*," says Lady Marl. "He did it by himself. She came down, and he'd got it on. He said, *don't look so pleased, woman.*" She's laughing, and her eyes have filled right up. "He never would for *me*. I nagged him, and I nagged him. I suppose that she must ask him in a different way." She reads the last bit again. She holds it out, for you to see.`
             `*I have been thinking about what you said, regarding quiet. I find it's very loud here, and that I don't mind. I hope that you have got enough of it. If it's ever too much, there's a loose board in the summer house, and a bottle of his father's brandy. He never found it. C.M.*`

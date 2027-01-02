@@ -10,7 +10,7 @@ mission "The Machines That Moved the Sea"
     offer_expression "flag('mirror_revised_08') and not flag('mirror_revised_09')"
     on offer
         conversation
-            `Seris draws a cross-section of a tidal pump. "They do not command the sea. They move water through channels, just as a miller does. Only their channels are very large." She wants Kesh to explain the old machinery to the local pilots.`
+            `Before the voyage to Serein, Seris sketches a cross-section of the tidal pump to help you explain it to the local pilots. "They don't command the sea. They move water through channels, just as a miller does. Only their channels are very large."`
             `Kesh places two cups on the table and pours water between them through a narrow trough. "Your people ask how we move the sea. We ask why you think it must be moved all at once."`
             choice
                 `"Very well. We sail for Serein."`

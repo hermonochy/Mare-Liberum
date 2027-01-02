@@ -10,7 +10,7 @@ mission "The Gate at Last Meridian"
     offer_expression "flag('mirror_revised_11') and not flag('mirror_revised_12')"
     on offer
         conversation
-            `Seris has not slept. She keeps checking the cargo list and the tide table. Kesh sits beside her, carving a small wooden model of the broken gate. "You worry very loudly," Kesh tells her.`
+            `As the convoy prepares for Reedhaven, Seris checks the cargo list against the tide table for what must be the twentieth time. She has not slept. Kesh sits beside her carving a model of the broken gate. "You worry very loudly."`
             `Kesh sets the wooden gate model beside Seris's tide table. "We know what must happen. We do not know whether the old stone will bear it."`
             choice
                 `"Very well. We sail for Reedhaven."`
@@ -19,7 +19,7 @@ mission "The Gate at Last Meridian"
                     defer
     on visit
         conversation
-            `The Iri delegation meets the convoy at Reedhaven. Their engineers inspect the timber and metal, then load them aboard their own vessels. Kesh invites you to watch from the quay as the repair boats depart. The tide rises almost to the top step before the current begins to ease.`
+            `At Reedhaven, Iri engineers inspect the timber and metal before loading them onto their own repair vessels. Kesh invites you to watch from the quay. The rising water nearly reaches the top step before the current begins to ease.`
     on complete
         modify_entity port "Reedhaven" prosperity 65
         modify_entity port "Reedhaven" description "The repaired gate holds. Families return to the lower streets and the Iri welcome visiting captains."

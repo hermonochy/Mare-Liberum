@@ -11,7 +11,7 @@ mission "A Flat Roof"
         has "Noise, Fire and Subsidence: done"
     on offer
         conversation
-            `She comes out from the bond window, walking very stiffly. She crackles.`
+            `At Tally, you accompany Mrs Hale to the bond office. She emerges from the window's queue walking very stiffly. She crackles.`
             `"Well," says Mrs Hale. "There it is." She sits down. She looks at the sea for some time. "There's a house for sale at Kindling," she tells it. "It's only small. It's near to the chair man. I don't suppose that you'd be going that way."`
             choice
                 `"We might be."`
@@ -22,7 +22,7 @@ mission "A Flat Roof"
         log "Mrs Hale has got her money. We're taking her to look at a house. Nobody's saying very much. The bosun has oiled her chair."
     on visit
         conversation
-            `It's got a red door, and a flat roof. There's a ladder. She goes up it by herself, with the chair. You all wait down in the street, looking at the soles of her shoes.`
+            `At Kindling, Mrs Hale shows you the house she has had her eye on. It has a red door, a flat roof and a ladder. She goes up by herself with the chair while you wait in the street, looking at the soles of her shoes.`
             `There's a creak.`
             `"Well?" shouts the bosun.`
             `"It's a good view," says Mrs Hale, after a while.`

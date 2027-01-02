@@ -11,7 +11,7 @@ mission "Your Objection Has Been Noted"
         has "Nineteen, and Not Thirteen: done"
     on offer
         conversation
-            `"He's read it," says Ione. "He goes there every *summer*. He knows all about it."`
+            `The book you have recovered changes the purpose of your visit: you can now ask Mr Voss directly about what the Office knows. Ione is incredulous. "He's read it. He goes there every *summer*. He knows all about it."`
             `"He brought me a cup of tea," you say. "He isn't a monster."`
             `"He's P.V.," says Juno. "He did it with a *ruler*."`
             `Osric's sitting on a coil of rope, with his hands between his knees. "You'd want to ask him, though," says Osric. "Wouldn't you? You'd want to hear him say it." He looks up. "I mean, he might just say *yes*."`
@@ -27,7 +27,7 @@ mission "Your Objection Has Been Noted"
         log "We're going to Tally, to ask the Comptroller of the Quiet to open the Door. Osric says that he might just say yes."
     on visit
         conversation
-            `He hasn't got a clerk with him. He's put out two chairs. He sees the book that you've got under your arm, with its edges all burned, and he shuts his eyes for a moment.`
+            `Mr Voss receives you alone, with two chairs set out and no clerk. At the sight of the scorched book under your arm, he closes his eyes for a moment.`
             `"It's page two hundred and six," says Mr Voss. "I always think that I'll get used to it."`
             choice
                 `"There are two people alive in there."`
@@ -52,8 +52,8 @@ mission "Your Objection Has Been Noted"
                 `"After the Feast," says Mr Voss. "I give you my word. I only want to get them past the Feast." He rings a little bell. He looks as if he might be ill. "I'm so very sorry. Your objection has been noted."`
     on complete
         conversation
-            `There are four men in grey hats in the passage. There's somebody sitting on a kitchen chair.`
-            `She's got the small grey book on her knee. She's the first thing that you see, and she doesn't look away. You'll say that for her.`
+            `When you leave Voss's office, four men in grey hats are waiting in the passage. Between them sits somebody on a kitchen chair.`
+            `The small grey book rests on her knee. She is the first person you notice. She does not look away; you'll say that for her.`
             `"Six hundred and forty," says Mrs Hale. It comes out very quickly. "It's all I've got. They said that it was only to *mention* it, if anybody was taking an interest. They paid me five shillings. I didn't know it'd be *you*. And then I did know, and I'd *started*." There's nothing crackling. She's holding herself too still. "I'm sixty-three. I can't stand up all day, Captain. I've *stood*."`
             choice
                 `"You could have asked me."`

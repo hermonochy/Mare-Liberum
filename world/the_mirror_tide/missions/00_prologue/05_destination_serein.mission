@@ -7,6 +7,6 @@ mission "Destination: Serein"
         expression (at_sea and flag('tutorial_combat_practised') and mission('You Always Say: Guns') == 'done')
     on accept
         conversation
-            `"*Serein,*" reads Tib. "*Press M for the chart. Click on it twice, and she'll take herself there. Get there by four o'clock, if you can. It's worth hearing.*"`
+            `When you ask Tib where the two of you should go next, he consults the notebook. "*Serein. Press M for the chart. Click on the harbour twice and she'll take herself there. Get there by four o'clock if you can. It's worth hearing.*"`
             `"Hearing?" you say.`
             `He's turned over the page, and he's turned it back. "That's the end of that bit," says Tib. "There's only some sums. They're about eggs."`

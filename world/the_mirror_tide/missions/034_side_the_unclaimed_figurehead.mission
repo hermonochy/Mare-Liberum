@@ -10,7 +10,7 @@ mission "The Unclaimed Figurehead"
     offer_expression "flag('mirror_revised_05') and not flag('mirror_revised_side_04')"
     on offer
         conversation
-            `Rell has recovered a carved wooden bird from a wreck. Three captains claim it, but only one can describe the inscription hidden beneath its wing. He asks you to take it to the carver at Morrowglass.`
+            `At Greywater, Rell shows you a carved wooden bird recovered from a wreck. Three captains claim it, so he asks you to take it to the carver at Morrowglass and discover who commissioned it. There is an inscription hidden beneath its wing.`
             `Rell has placed the bird on his counter, facing away from the three claimants. "They can all describe its beak. I want someone who remembers what is underneath."`
             choice
                 `"Very well. We sail for Morrowglass."`
@@ -19,7 +19,7 @@ mission "The Unclaimed Figurehead"
                     defer
     on visit
         conversation
-            `The carver recognises the bird as his father's work. The inscription is not a ship's name but a child's birthday. The owner is a retired captain who commissioned it when his daughter was born.`
+            `At Morrowglass, the carver recognises his father's work. The inscription records a child's birthday rather than the name of a ship. A retired captain commissioned it when his daughter was born.`
     on complete
         set mirror_revised_side_04 true
         conversation

@@ -9,7 +9,7 @@ mission "Godparent"
         expression time >= 1400 and jobs >= 2 and mission('A Hundred and Fourteen Eggs') == 'done'
     on offer
         conversation
-            `"Is it *Sunday?*" says Tib. He's going through his notebook as if it was on fire. "It is, it's Sunday. Oh, no. *Third Sunday after I've gone. Tallowmere, twelve o'clock. Nora's baby. Wear the good hat. You PROMISED.*" He shows you. It's been underlined until the paper's given way. There's a silver spoon, in a bit of flannel, pinned on to the page.`
+            `While you are at Pearlward, Tib suddenly begins rifling through his notebook. "Is it *Sunday?* It is! Oh, no. *Third Sunday after I've gone. Tallowmere, twelve o'clock. Nora's baby. Wear the good hat. You PROMISED.*" The reminder has been underlined until the paper gives way. Pinned to the page is a silver spoon wrapped in flannel.`
             choice
                 `"Who's Nora?"`
                     `"She's your *friend*," says Tib. He's shocked.`
@@ -23,7 +23,7 @@ mission "Godparent"
         log "I promised somebody called Nora that I'd be godparent to her baby. I've never met her. It's at twelve o'clock on Sunday."
     on visit
         conversation
-            `There's a small church, with four hundred candles. There's a young man with a very tight collar, and a thin, laughing girl. She sees you in the doorway, and she bursts into tears.`
+            `At Tallowmere, you follow Tib to a small church lit by four hundred candles. A young man wears an uncomfortably tight collar beside a thin, laughing girl. She sees you in the doorway and bursts into tears.`
             `"I told Jem that you'd come," says Nora Candlish. "I *told* him. He said, nobody comes back out of that." She puts the baby into your arms. It happens quite suddenly. It weighs about as much as a loaf. It's asleep. It's called <player_name>.`
             `The parson's got a cold. He reads it out of the book. Will you look after this child, when it can't look after itself? Will you tell it the truth? Will you *be there?*`
             `Everybody's looking at you. You think about the other one, who'd said yes to this, in some kitchen, and had meant it. You think that they'd known then that they were going.`
@@ -34,7 +34,7 @@ mission "Godparent"
                     `There's a bit of a laugh. Nora isn't laughing. She's looking at you, quite hard. "That's good enough for me," she says.`
                     goto will
             label will
-                `The baby wakes up. It looks at you. It's got very dark eyes, and it's working something out. Then it puts up a hand, about the size of a walnut, and it takes hold of your finger. It uses its left.`
+                `The baby wakes and regards you with very dark, thoughtful eyes. A hand the size of a walnut rises and closes around your finger. The left hand.`
                 `"Well, look at *that*," says Nora. "He wouldn't do that for *anybody*."`
     on complete
         crew_morale 6

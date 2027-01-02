@@ -13,7 +13,7 @@ mission "Compound Interest"
         has "Bad Luck, Sir Ambrose: done"
     on offer
         conversation
-            `The whole Club has come down to see it, in last night's paper hats. His yacht's as thin as a knife, and as white as a tooth. She's called the *Compound Interest*.`
+            `You take Sir Ambrose up on his challenge and find the entire Club gathered to watch the race, still in last night's paper hats. His yacht is thin as a knife and white as a tooth. She's called the *Compound Interest*.`
             `"She doesn't look like a lot, to begin with," says Sir Ambrose fondly. "And then before you know it... Well! Out to Sandglass, and get your ticket stamped, and then home to Quietwater. If I win, you go away. If *you* win, you can have my lawn for a day. Any day you like."`
             choice
                 `"The fourteenth."`
@@ -33,7 +33,7 @@ mission "Compound Interest"
             `"Lean," says Juno Pell.`
     on waypoint_1
         conversation
-            `There's an old woman at a table at the end of the jetty, with four hundred hourglasses. She stamps your ticket. She turns one of them over, and she gives you a nod, and a wink.`
+            `At Sandglass you bring your race ticket to the old woman at the end of the jetty. Four hundred hourglasses stand on her table. She stamps the ticket, turns one over and gives you a nod and a wink.`
             `"You've got a minute more than you think," she says.`
     on race_won
         conversation

@@ -13,7 +13,7 @@ mission "Seven Coats"
         has "A Loaf in the Wrong Shape: done"
     on offer
         conversation
-            `"It's in the G's," says Miss Marchbanks. She's got a card out. "*Ghosts, misc. Underhearth, children of, will dare one another to listen at the Old Door. One hears a woman singing. She is reported to be very bad at it.*" She turns it over. "I put it down as wind."`
+            `While packing up at Hearthmere, Ione looks for the card about the singing you asked her about. "It's in the G's. *Ghosts, misc. Underhearth, children of, will dare one another to listen at the Old Door. One hears a woman singing. She is reported to be very bad at it.*" She turns the card over. "I put it down as wind."`
             `"Osric's wife was a stoker," you say. "He says that she sang."`
             `"Well?"`
             `"He didn't say that she could do it *well*."`
@@ -33,7 +33,7 @@ mission "Seven Coats"
     on visit
         conversation
             `The street at Underhearth is black, and it goes straight up. There are faces at some of the windows. Nobody comes out.`
-            `At the top there's a yard cut back into the mountain, and at the end of the yard there's the Door. It's iron. It's thirty feet high. There's no handle, and there isn't any keyhole. Over it there are letters as long as your arm. THE SEVEN FIRST, they say, AND THEN THE DOOR.`
+            `At the top, a yard has been cut into the mountain. The iron Door stands thirty feet high, without handle or keyhole. Letters as long as your arm spell out the instruction: THE SEVEN FIRST, AND THEN THE DOOR.`
             `There's a shed next to it, where they used to get changed. It isn't locked. There's a bench, and a row of pegs, with a name over each one in white paint.`
             `There are seven pegs. There are seven coats.`
             `RUDDOCK. ASHBY. CARROW. TALLOW. WICK. PELL. KING. They've been hanging there for thirty-one years, and they've still got the shape of people's shoulders.`
@@ -54,9 +54,9 @@ mission "Seven Coats"
                 `Ione Marchbanks has gone quite still. She's got a card in her hand, and nothing on it. "They knock one each," she says. "Don't they? It isn't the mountain at all. It's just one each. There were seven of them, and there were seven knocks. And then there were six, and we—" She stops. "We had a *holiday*," says Ione.`
     on complete
         conversation
-            `Nobody can think what to do, and so you go and put your ears against the Door. It's as warm as a cow. You're all in a line, you, and Ione, and Juno Pell, and Osric with his collar on.`
-            `There's the mountain, breathing. There's a sort of clank, and a hiss, and then after a bit there's another clank. Somebody's *working* in there.`
-            `And there's somebody singing. It's a long way down. It's "The Ploughboy". It goes up for the high note, and misses, and comes back and takes another run at it.`
+            `For want of a better idea, you all put your ears against the Door. It's as warm as a cow. You stand in a row: Ione, Juno, Osric in his good collar and you.`
+            `The mountain seems to breathe. A metallic clank, a hiss, a pause, another clank. Somebody's *working* in there.`
+            `From far below comes a voice singing "The Ploughboy". It goes up for the high note, misses and comes back for another run at it.`
             `"Oh, that's *dreadful*," says Osric Tallow. The tears are running down into his collar. "Oh, just *listen* to her. Oh, that's terrible."`
             `He joins in. He's flat.`
         modify_entity port "Underhearth" news "There was a party at the old Door, and one of them was singing. An old man watches you go past. He says, \"We did tell people.\" He says it quite gently."

@@ -10,7 +10,7 @@ mission "A Crown Without a King"
     offer_expression "flag('ember_revised_04') and not flag('ember_revised_05')"
     on offer
         conversation
-            `Maelin lays out the political situation on your chart. "The Throne runs the forts and the mines. The Free Harbours run their own towns. Blackwake's Ashen Compact sells protection to anyone who pays. None of them can move a mountain. We need Vale to understand that."`
+            `Before meeting Regent Vale, Maelin marks the rival territories on your chart. "The Throne runs the forts and mines. The Free Harbours govern their own towns. The Ashen Compact at Blackwake sells protection to anyone who can afford it. None of them can move a mountain. We need Vale to understand that."`
             `Bram wants to take the clay models. Pell refuses. Maelin settles the argument by drawing the channels on a fresh sheet. "We need the regent to understand the danger, not to inherit an abbey."`
             choice
                 `"Very well. We sail for The Sable Steps."`

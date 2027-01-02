@@ -9,7 +9,7 @@ mission "The Dishonest Sort"
         expression time >= 1200 and jobs >= 2
     on offer
         conversation
-            `MARROW'S SUPERIOR PRESERVES, it says over the gate. Mrs Marrow has got a hat on with fruit on it. It's wax.`
+            `A complaint about a rival jam maker brings you to Mrs Marrow's establishment at Glasshaven. MARROW'S SUPERIOR PRESERVES reads the sign over the gate. Her hat is decorated with fruit. It's wax.`
             `"Taste that," she says. You do. It's red, and it's sweet, and it gets between your teeth. "That's our Strawberry. Now taste *this*." It's a plain little jar, with a cloth top. There's a label. HONEST JAM, it says, in small black writing. It's guava. Your whole head lights up.`
             `"Well?" says Mrs Marrow.`
             choice
@@ -29,7 +29,7 @@ mission "The Dishonest Sort"
         log "Somebody's leaving honest jam on beaches, with a tablecloth and a box for the money. Mrs Marrow of Glasshaven makes the other sort. She'd like to know who it is, so that she can buy them, or ruin them."
     on visit
         conversation
-            `They all know about guavas at Hearthmere. They've tried. An old man takes you to see where. There's a row of sticks, with labels on.`
+            `At Hearthmere, you ask where the guavas used in the mysterious jam might have been grown. Everyone knows about guavas there. They've tried. An old man shows you a row of labelled sticks.`
             `"They don't like it," he says. "It's the wind. You'd want a wall. You'd want a good high wall, that's been in the one family, and about eleven gardeners." He thinks. "There was only ever the one tree that took. They had it off a ship, in my grandad's day. It was a present for the King."`
             `"Where is it now?"`
             `"Well, it'll be in the palace," says the old man. "I don't suppose that they'd do anything *useful* with it."`

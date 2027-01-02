@@ -12,7 +12,7 @@ mission "Ten Yards of Water"
         has "Not Without Me: done"
     on offer
         conversation
-            `"It's not shut yet," says Wyn. She's been up on the hill with the glass. She's got both of her hands bandaged, and she's holding it between her wrists. "It's closing up, like a cut does. It'll be another day." She looks at you, and then she looks away, rather fast. "You could go home," says your sister. "If you meant it. I only thought that somebody should *say* so."`
+            `When you join Wyn on the hill above the recovered town, she is examining the Seam through a glass held between her bandaged wrists. "It's not shut yet. Closing like a cut. Another day, perhaps." She glances at you and quickly away. "You could go home. If you meant it. I only thought somebody should *say* so."`
             choice
                 `"Let's go out there, and see."`
                     accept
@@ -23,7 +23,7 @@ mission "Ten Yards of Water"
         log "The Seam's closing. We're going out there. Wyn told me that I could go home, if I meant it. She said that somebody ought to say so."
     on objective_1
         conversation
-            `There isn't much of it left. It's a strip of white, about as wide as a street. You go in under oars, very slowly, and you put the helm over, and wait.`
+            `You approach what remains of the Seam under oars. The strip of white is no wider than a street. Slowly you put the helm over and wait.`
             `There's a splash of oars. A boat comes up out of it. It's Dad's. It leaks. Dad's rowing, and there's Mum, in the stern, with a hamper on her knees, and in the bow there's somebody in a coat like yours, holding a boathook. Their hands are bandaged.`
             `They stop. You could throw a biscuit across. There's ten yards of water, and it's as flat as a looking glass.`
             `"Well, you took your *time*," you both say.`
@@ -33,7 +33,7 @@ mission "Ten Yards of Water"
                 `Nobody says it, for a bit. The boats go up and down.`
                 `"You could come back," says the other one. "I mean, if you wanted. You'd have Mum and Dad. And I'd be, I'd go *home*. I'd have her. It'd all be as it was."`
                 `"Yes," you say.`
-                `You look at Mum. She's got her hands folded on the lid of the hamper, quite tight, and she's looking back at you as though she was learning you by heart. You look at Wyn. She's very busy with a rope.`
+                `Mum clasps her hands tightly on the hamper, looking at you as though learning your face by heart. Wyn is making herself very busy with a rope.`
                 `"I had them for nineteen years," you say. "You didn't."`
                 `"I had *her*," says the other <player_name>. "You didn't."`
                 choice
@@ -48,7 +48,7 @@ mission "Ten Yards of Water"
                 `It's the easiest thing that you've ever had to do, and you can hardly stand up.`
                 `"Captain?" says Tib. He's taken his hat off. He's looking from one of you to the other. He's had it on his mind for weeks. "Which of you am I the mate of?"`
                 `"*Me,*" you both say. And then you both say, "*Them.*"`
-                `Tib nods. He seems to find that it's just about what he had expected. He gets out the notebook. It's gone soft, and it's tied with string, and he looks at it, and then he throws it, underarm, over ten yards of water. The other one catches it against their chest. "You'll want it," says Tib. He's having some trouble. "In case you forget anything. I know it all by *heart*."`
+                `Tib nods, as though this were much as he expected. He takes out the soft, string-bound notebook and throws it underarm across ten yards of water. Your counterpart catches it against their chest. "You'll want it," Tib manages. "In case you forget anything. I know it all by *heart*."`
     on visit
         conversation
             `You don't remember a lot of it. Dad had brought a clock. He held it up, so that you could see it was going. Mum threw you the scarf. She'd put a stone in it, and it still fell short, and the bosun went in after it in all his clothes.`

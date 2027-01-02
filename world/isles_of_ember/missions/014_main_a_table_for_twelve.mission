@@ -10,7 +10,7 @@ mission "A Table for Twelve"
     offer_expression "flag('ember_revised_13') and not flag('ember_revised_14')"
     on offer
         conversation
-            `Maelin asks you to attend a meeting at Bram's workshop. "No regents, no admirals, no grand titles. Twelve harbours, twelve chairs. And Ada says there will be food."`
+            `With the immediate danger past, Maelin invites you to a meeting at Bram's workshop to decide how the stations will be run. "No regents, no admirals, no grand titles. Twelve harbours, twelve chairs. Ada says there will be food."`
             `Maelin has brought a clean shirt for the meeting and managed to stain it with coffee before boarding. "If anyone asks, this is the ceremonial uniform of the Free Harbours."`
             choice
                 `"Very well. We sail for Glasshaven."`

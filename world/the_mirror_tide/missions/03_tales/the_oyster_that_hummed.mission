@@ -10,7 +10,7 @@ mission "The Oyster That Hummed"
         expression time >= 1000 and jobs >= 2
     on offer
         conversation
-            `It's in a bucket, with a cloth over it. The diver's sitting with her hand on the lid.`
+            `At Nacre, a diver asks whether you would take a remarkable oyster to Pearlward. She has it in a bucket under a cloth and is keeping her hand firmly on the lid.`
             `"She only does it when she thinks that there's nobody about," she says. You all keep still. After quite some time there's a small, wavering, tuneful noise. It's "The Maid of the Mill". "There's a man from the Court," whispers the diver. "He says that there's a pearl in her as big as a plum. He's going to have her opened, at a dinner. He's given me forty gold." The bucket has gone quiet. "I didn't like to tell her," says the diver.`
             choice
                 `"I'll take her there. I'll see what I can do."`
@@ -24,13 +24,13 @@ mission "The Oyster That Hummed"
         log "I'm taking an oyster to Pearlward. She hums. They want to open her, at a dinner. Nobody's told her."
     on depart
         conversation
-            `She's shy, for the first day. But one of the hands has a concertina, and he leaves it about. By the second night they're doing the whole of "The Maid of the Mill", with a harmony. The cook wants to know if there's a part for him.`
+            `The oyster is shy for the first day. One of the hands leaves his concertina out, however, and by the second evening they are performing the whole of "The Maid of the Mill", complete with harmony. The cook wants to know if there's a part for him.`
     on visit
         conversation
-            `There are sixty people at the table. There's a man with a mallet, and a small gold chisel. They put her down in the middle, on a plate.`
-            `The crew weren't invited. They've come in all the same, and they're standing along the wall, with their hats held in front of them. They're looking at the plate. The one with the concertina takes a breath. He gives her the note.`
+            `At Pearlward, the oyster is placed on a plate at a table laid for sixty. A man stands ready with a mallet and a little gold chisel.`
+            `Your crew have not been invited, but have come in all the same. They stand against the wall, hats held before them, watching the plate. The concertina player takes a breath and gives her the note.`
             `Nothing happens.`
-            `And then she starts. It's very small, in that great big room. She gets through the first verse by herself. Nobody's eating. There's an old duchess at the far end, and her mouth's moving. They used to sing it to her, you can see that, when she was quite little, and she'd thought that everyone who knew it was dead.`
+            `Her voice is tiny in the great room. She sings the first verse by herself. Nobody is eating. At the far end an old duchess is mouthing the words, as though remembering a song she had not heard since childhood.`
             `The man has put down the mallet.`
             `"I've gone off oysters," says the duchess, rather loudly. And there's a scraping of chairs. All the way down the table, people are pushing back their plates.`
     on complete

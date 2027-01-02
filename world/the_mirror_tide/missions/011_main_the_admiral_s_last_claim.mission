@@ -10,7 +10,7 @@ mission "The Admiral's Last Claim"
     offer_expression "flag('mirror_revised_10') and not flag('mirror_revised_11')"
     on offer
         conversation
-            `Mira has exchanged her uniform for a borrowed coat that is much too large. "I am now a private citizen. Apparently that means I have to buy my own breakfast." She asks you to help the supply convoy reach Morrowglass.`
+            `Having resigned her commission, Mira arrives to help organise the convoy wearing a borrowed coat several sizes too large. "I'm a private citizen now. Apparently that means I've got to buy my own breakfast."`
             `Mira tries to salute a passing officer out of habit, catches herself and laughs. "Apparently I have resigned everything except my right arm."`
             choice
                 `"Very well. We sail for Morrowglass."`
@@ -19,7 +19,7 @@ mission "The Admiral's Last Claim"
                     defer
     on visit
         conversation
-            `The harbour is preparing the cargo when Ors's patrol arrives. His officers demand the Iri plans and threaten to seize the convoy. Mira shows them the unsigned order. Several sailors refuse to obey; the admiral's loyal vessels remain outside the harbour.`
+            `At Morrowglass, the cargo is being prepared when Ors's patrol arrives demanding the Iri plans. Mira shows the officers the admiral's unauthorised order. Several refuse to obey him; his remaining loyal vessels wait outside the harbour.`
     on complete
         set_variable world mirror_convoy_authorised true
         modify_entity port "Morrowglass" description "The Concord has authorised a relief convoy to Reedhaven despite the admiral's embargo."

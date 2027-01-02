@@ -6,7 +6,7 @@ mission "Mrs Hale on Rowing"
         expression (at_sea and flag('tutorial_port_basics_done') and mission('Mrs Hale on Harbours') == 'done')
     on accept
         conversation
-            `Just outside the harbour the wind stops. It's as if somebody had shut a door on it. The crew look at the oars, and then they all look at something else.`
+            `Once clear of the quay, Mrs Hale announces that it is time to try the oars. Your crew look at the racks, then find several other things worth looking at.`
             `"Press O," says Mrs Hale comfortably. She's got her feet up on a coil of rope. "It'll do them good. You want your oars in a calm, or when you're up against a reef, or if somebody with more guns than you is stuck in the same calm. Press it again when you've had enough."`
             `"Enough of what?" says one of the crew.`
             `"I wasn't talking to you, dear," says Mrs Hale.`

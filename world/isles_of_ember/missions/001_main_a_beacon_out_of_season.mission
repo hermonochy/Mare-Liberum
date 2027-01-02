@@ -10,7 +10,7 @@ mission "A Beacon Out of Season"
     offer_expression "flag('tutorial_complete') and not flag('ember_revised_01')"
     on offer
         conversation
-            `Maelin Vey catches you on the quay with a brass signal lamp tucked under one arm. She sets it on a bollard and opens its shutter. Inside, the glass is cracked into a perfect circle. "You brought Edda that altered register. Now look at this. Cinderwatch signalled an evacuation last night. Nobody there admits sending it."`
+            `Word of the altered register has reached Maelin Vey, who catches you on the quay with a brass signal lamp under her arm. She sets it on a bollard and opens its shutter. The glass has cracked in a perfect circle. "You brought Edda that register. Cinderwatch signalled an evacuation last night, yet nobody there admits sending it. Look at this."`
             `A fisherman interrupts Maelin to ask whether he should take his sons out tonight. She looks at the cracked lamp, then at him. "Not east of the headland. I cannot tell you why yet." When he leaves she turns to you. "That is why I need a captain, not another clerk."`
             choice
                 `"Very well. We sail for Cinderwatch."`

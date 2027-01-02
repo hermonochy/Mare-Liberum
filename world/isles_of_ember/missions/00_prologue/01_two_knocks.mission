@@ -17,12 +17,12 @@ mission "Two Knocks"
             `You wait. Everybody's waiting. A dog yawns.`
             `"That's it," says the baker. He sounds as if he might cry. "That's *two*. He's going to *sleep!*"`
             `The whole street roars. Nightcaps go up in the air. Somebody lets off a rocket that they must have had by the door for years. Two people who haven't spoken since the spring are kissing each other outside the bond shop.`
-            `There's one man who isn't cheering. He's the old lamplighter, and he's standing right down at the end of the quay by himself, next to a bollard. He's got a stick. He knocks on the bollard with it, twice, and then he puts his head on one side, as if he were waiting to be let in.`
+            `Only the old lamplighter isn't cheering. He stands alone beside a bollard at the far end of the quay, strikes it twice with his stick and inclines his head as though waiting to be let in.`
             `He knocks again. He's gone quite white.`
             goto hale
             label hale
                 `"Don't you mind Osric," says somebody by your elbow. "He does that."`
-                `It's a broad woman of about sixty, in a pilot's hat. She has a kitchen chair hooked over one arm. She's looking along the quay at your ship. You've had her since last night. Her last owner had been owing you eleven months' wages, and he'd given you the ship instead, and gone off whistling.`
+                `A broad woman of about sixty in a pilot's hat stands beside you, a kitchen chair hooked over one arm. She is inspecting your ship along the quay. You have owned her since last night: the previous owner owed you eleven months' wages, gave you the vessel in settlement and went off whistling.`
                 `"*Tolerable*," the woman reads off the stern. "Well, that's honest. Is she?"`
                 choice
                     `"She's afloat. I've checked several times."`
@@ -79,7 +79,7 @@ mission "Two Knocks"
     on accept
         set hale_aboard true
         conversation
-            `She puts the chair by the wheel, where you'll have to walk round it. She sits down. She looks at the sails, and at the sea, and at you, and gives a short sigh, like somebody rolling up her sleeves.`
+            `She puts her chair beside the wheel, where you will have to walk round it, and sits. After inspecting the sails, the sea and finally you, she gives a short sigh, like somebody rolling up her sleeves.`
             `"Press L, and she'll cast off," says Mrs Hale. "And then we'll see."`
         log "Two knocks this morning. The whole town was up cheering. I'm taking a pilot called Mrs Hale across to Kindling, with her chair, because one of them has got a loose leg. She's going to tell me what I'm doing wrong."
         log "People" "Mrs Dorcas Hale" "A harbour pilot, forty-one years at it. Brings her own kitchen chair aboard, and sits in it. She doesn't stand. She has stood. Has six hundred and forty gold in Quiet Bonds down her front, and they crackle."
@@ -92,7 +92,7 @@ mission "Two Knocks"
             `"There you are," says Mrs Hale. She hasn't held on to anything. "Nothing wrong with her. She's only surprised."`
     on visit
         conversation
-            `Kindling smells of sawdust. There are six ships being built at once, and people are shouting numbers at one another. Mrs Hale goes through the lot of them like a barge, with the chair over her head.`
+            `Kindling smells of sawdust. Six ships are being built at once, with men shouting measurements across the yard. You follow Mrs Hale towards the chair-mender's workshop as she ploughs through the commotion like a barge, her chair held overhead.`
             `The chair-mender's about ninety. He turns it upside down. He looks at the leg for a long time.`
             `"You've been *leaning*," he says.`
             `"I was *provoked*," says Mrs Hale.`

@@ -14,13 +14,13 @@ mission "A Copy for the Pearlward Clock"
     start_expression "docked and docked_port == 'Asterport' and flag('mirror_intro_services_seen')"
     on accept
         conversation
-            `Neral seals the corrected table in a flat case. The original observations, his clockmaker's note and the comparison with Asterport's service register are all included. He explains that the archive must be able to distinguish the first measurement from the corrected one; otherwise, a future reader will know what the tide did but not how the record came to describe it.`
+            `For the return voyage, Neral packs the original observations, his own note and Asterport's service register in a flat case. "Let the archivist keep both readings," he says. "Otherwise the next person to open the book will never know what we've corrected."`
             `Call at Tallowmere and ask chandler Sella Venn to compare the independent tide post. Then return the case to Seris Anwen at Pearlward. The gold route marks the next required port, and the journal will retain the names of the witnesses who checked the figures.`
             `Neral looks once more at the clock. "The instrument will continue to tell the time it was made to tell. It is our responsibility to ask whether the water still keeps that time."`
         log "Carry the corrected tide table via Tallowmere to Pearlward."
     on waypoint_1
         conversation
-            `Sella Venn keeps Tallowmere's tide post beside the chandlery door. It is a simple instrument: a graduated stone, a marked chain and a small ledger protected from the rain. She compares the latest level with Neral's corrected table and finds the same one-day shift, though the highest water has arrived in two shorter pulses rather than one long rise.`
+            `At Tallowmere, you call on Sella Venn to compare the readings. Her tide post stands beside the chandlery: a graduated stone, a marked chain and a ledger sheltered from the rain. Her observations confirm the one-day shift, but the high water here has arrived in two shorter pulses rather than a single rise.`
             `Sella says the old readings should not be erased. They are the only proof that the sea has changed its pattern rather than the clocks. Neral's corrected table is useful for present navigation, but the first observations should remain beside it so pilots can see the difference for themselves.`
             `How should the archive keep the record?`
             `Neral has packed the readings in a case with a label on every sheet. "Seris will ask which observation came first. I intend to survive the interrogation."`
@@ -41,12 +41,12 @@ mission "A Copy for the Pearlward Clock"
                 expression flag('mirror_intro_preserve_record')
             goto mirror_intro_corrected_outcome
             label mirror_intro_preserve_outcome
-                `Seris enters the original observations, Sella's independent reading and Neral's correction in the same archive bundle. The Concord will have a current table for navigation and a complete record of how it was made. Sella's small pulses remain visible; a later reader will not mistake the corrected line for the only line ever recorded.`
+                `Seris files the original observations, Sella's independent reading and Neral's correction together. The Concord has an updated tide table, but the evidence of the two smaller pulses has not been lost.`
                 goto mirror_intro_record_end
             label mirror_intro_corrected_outcome
                 `Seris issues the corrected table for immediate use and seals the original observations with Sella's duplicate. The pilots receive a clear instruction, while the archive retains the evidence needed to compare future readings. Sella would have preferred the original to be displayed, but agrees that a usable table must reach the ships before the next tide.`
             label mirror_intro_record_end
                 `Seris pays the 175 gold and returns the case to the archive. "You have learned the first duty of this sea," she says. "A measurement is not made true by being written down. It becomes useful when another person can test it, challenge it and still understand where it came from."`
-            `A note has arrived from the Drowned Bell. A tide clock has recorded a high water that the sea has not yet delivered, and Admiral Thane Ors has asked the Court to close the eastern passage until the discrepancy is explained. Seris believes the order is premature. She has been seeking a captain who can carry evidence without turning it into a weapon. When you are ready, she will tell you what the note contains.`
+            `A note has arrived from Sunken Choir. A tide clock has recorded a high water that the sea has not yet delivered, and Admiral Thane Ors has asked the Court to close the eastern passage until the discrepancy is explained. Seris believes the order is premature. She has been seeking a captain who can carry evidence without turning it into a weapon. When you are ready, she will tell you what the note contains.`
             `Seris compares the returned figures with the chalk mark on the pier. She rubs out the predicted line, but leaves the measured one untouched.`
         log "Completed A Copy for the Pearlward Clock. The introductory voyage is complete; Archivist Seris Anwen has a new matter to discuss at Pearlward."

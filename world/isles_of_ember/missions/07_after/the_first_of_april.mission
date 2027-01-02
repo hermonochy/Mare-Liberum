@@ -14,7 +14,7 @@ mission "The First of April"
         expression since_mission("Six O'Clock") >= 4200
     on offer
         conversation
-            `"I said that I'd see to it," says Nell Tallow. She's got her hat on. Osric's behind her, with a basket. There's a blue jug in it. "The others do a week. He'd signed for the year, and he wouldn't have it altered. He's done every day of it." She looks up at the mountain. "I want to be *early*."`
+            `On the quay at Ashen Crown, Nell Tallow asks you to take her to Underhearth. She has her hat on and Osric is behind her carrying a basket with a blue jug. "I said I'd see to it. The others do a week, but he'd signed for the year and wouldn't have it altered. Done every day of it." She looks up at the mountain. "I want to be *early*."`
             choice
                 `"So do I."`
                     accept
@@ -26,7 +26,7 @@ mission "The First of April"
     on visit
         conversation
             `You're two hours early. You all sit on the bench in the shed, in a row, and look at his peg.`
-            `He comes up at twelve o'clock exactly. He's browner, and he's got shoulders. His hands have healed up shiny. He's blinking. He sees you, and then he sees Nell, and the clean shirt that she's got over her arm. You see him begin to say that he's sorry for having troubled you, and then not be able to.`
+            `He comes up at twelve exactly, browner and broader in the shoulders. His hands have healed shiny. Blinking, he sees you, then Nell with a clean shirt over her arm. He starts to apologise for troubling you, but cannot get the words out.`
             `"You *came*," says Perrin Voss.`
             `"Well, of *course* we came," says Nell. She's gruff about it. "It was on the *list*."`
             choice

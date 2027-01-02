@@ -12,7 +12,7 @@ mission "A Week"
         expression since_mission("Six O'Clock") >= 400
     on offer
         conversation
-            `They've stopped doing it by the year. There's a list, outside what used to be the bond shop. It goes all the way down the street. There are bakers on it, and bargees, and a bishop. It's a week each, and you get eleven shillings a day.`
+            `When you next visit Ashen Crown, you find the new Watch rota outside the former bond shop. It extends all the way down the street: bakers, bargees, even a bishop. A week each, at eleven shillings a day.`
             `You go down it with your finger. It isn't under C, for *Captain*. Somebody has put you under your own name.`
             choice
                 `"Is it hot?"`
@@ -26,7 +26,7 @@ mission "A Week"
         log "It's my turn to do a week."
     on visit
         conversation
-            `There's a peg, with your name over it in chalk. You hang up your coat.`
+            `At Underhearth, you report for your own turn and are shown a peg bearing your name in chalk. You hang up your coat.`
             `It's nine hundred and four steps. It *is* hot. There's a passage with seven wheels in it, and a big brass needle that you have to keep looking at. Somebody has worn a groove in the floor with their boots, going round. By the second day you've found that you're walking in it.`
             `The quiet one from Kindling shows you how. She doesn't say so. She just does it, slowly, when you're there. There's a shelf, with a tin of buns on it, and a pack of cards. There's a wall with five names.`
             `And there's a pipe. It's as thick as your arm, and it's got a dent in it. At six in the morning you all stand round it. You've each got the one knock.`

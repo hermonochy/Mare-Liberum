@@ -12,8 +12,8 @@ mission "Page Nine"
         expression jobs >= 3
     on offer
         conversation
-            `"It's a poem," says Mr Tidy.`
-            `It was on page nine, eleven years ago. It's by a Miss Clara Penhallow, of Lanternfall. It's about a heron. She'd sent it in, and they'd printed it, and there'd been some trouble with the type. In the last line it ought to have said *and all my heart went after him*. And it had come out as *and all my ham went after him*.`
+            `On your next visit to Errata, Mr Tidy intercepts you with another correction he has never dared send. "It's a poem," he says.`
+            `Eleven years ago, Miss Clara Penhallow of Lanternfall submitted a poem about a heron. It appeared on page nine. Owing to some trouble with the type, its last line, *and all my heart went after him*, came out as *and all my ham went after him*.`
             `"She never sent us another one," says Mr Tidy. "I did put it right. On the Thursday. But she won't have seen it." He's got it in an envelope. "I've read it a good many times, Captain. It's a very good heron."`
             choice
                 `"Give it to me. I'll see that she gets it."`
@@ -25,7 +25,7 @@ mission "Page Nine"
         log "A lady at Lanternfall had a poem in the paper, eleven years ago, and they spoiled the last line of it. Mr Tidy has never got over it. I'm taking her the correction."
     on visit
         conversation
-            `Miss Penhallow grinds lenses. She's a brisk woman of fifty. She doesn't ask you to sit down. Then you say the word *heron*, and she does.`
+            `At Lanternfall, you find Miss Penhallow grinding lenses. The brisk woman of fifty does not ask you to sit until you mention the word *heron*.`
             `"They *sang* it," she says. "At the Glassgrinders' Dinner. They had it to a tune. *And all my ham...* I couldn't go to the butcher's." She's looking at the envelope. She opens it with the edge of a lens. She reads it, and she reads it again.`
             `"He's put it in the middle of the page," says Miss Penhallow. "He's put a *border* on it."`
             choice
@@ -34,7 +34,7 @@ mission "Page Nine"
                 `"Have you written anything since?"`
                     goto good
             label good
-                `She doesn't say anything for a while. Then she gets up, and she unlocks a cupboard. It's full. It's right up to the top with paper, and some of it falls out on to the floor. There are eleven years of them.`
+                `After a long silence, she gets up to unlock a cupboard. It is so full of papers that some spill onto the floor. Eleven years of them.`
                 `"I've got a kingfisher," says Miss Penhallow gruffly. "If he'd care to *look*."`
     on complete
         log "Miss Penhallow hasn't forgotten it. They'd sung it at the Glassgrinders' Dinner. She's got eleven years of poems in a cupboard. She's sending Mr Tidy a kingfisher, and I think that she's sending it by hand. She was looking for her gloves."

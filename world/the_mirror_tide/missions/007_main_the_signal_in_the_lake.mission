@@ -10,7 +10,7 @@ mission "The Signal in the Lake"
     offer_expression "flag('mirror_revised_06') and not flag('mirror_revised_07')"
     on offer
         conversation
-            `Eno asks you to take the greeting signals to the observatory. He has added a note in the margin: do not fire a salute. The old account says the visitors mistook cannon fire for a threat.`
+            `Eno gives you the old greeting signals to take to the observatory. He has added a warning in the margin: do not fire a salute. According to the account, the visitors once mistook cannon fire for a threat.`
             `Neral sets his mirror on a stand and asks you to hold a shutter steady. "We are not sending a naval signal. We are trying to say hello."`
             choice
                 `"Very well. We sail for Hollow Star."`

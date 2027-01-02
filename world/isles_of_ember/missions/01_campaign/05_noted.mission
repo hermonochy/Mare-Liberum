@@ -11,7 +11,7 @@ mission "Noted"
         has "An Offence to Knock: done"
     on offer
         conversation
-            `"It'll be written down," says Juno Pell. "Everything is. It's only a matter of whose drawer." She's been up all night, and so has the lamp. "If there are people in there, then somebody had to send them. Somebody had to send them their dinners. There'll be a *file*."`
+            `At Mothlight, the three of you discuss how to establish whether the knocks really come from people. "It'll be written down," says Juno Pell. "Everything is. It's only a matter of whose drawer. If somebody sent them down there, somebody had to send their dinners. There'll be a *file*."`
             `"All the Guild's papers went to Tally," says Osric. "When they shut us up. It took four carts."`
             choice
                 `"I'll go and ask."`
@@ -25,15 +25,15 @@ mission "Noted"
         log "The Guild's papers are in the archive at Tally. I'm going to ask to see them. Juno says that I'm the public."
     on visit
         conversation
-            `The archive has nine hundred windows, and a clerk at every one. You say what you want to the man on the door. He writes it down. He shows it to another man. It goes up some stairs. You can hear it going from desk to desk, like a mouse.`
-            `The person who comes down isn't what you'd expected. He's about fifty, small and neat, with tired eyes, and a cardigan. He's carrying the file himself. He's brought you a cup of tea.`
+            `At the archive you explain your request to the doorkeeper. The building has nine hundred windows and apparently a clerk at each. He writes it down and passes it on; you can almost hear it scurrying from desk to desk like a mouse.`
+            `The man who comes downstairs is not what you expected: a small, neat fellow of about fifty, tired-eyed and wearing a cardigan. He has brought the file himself, along with a cup of tea.`
             `"Perrin Voss," he says. "I'm the Comptroller. I'm so sorry about the stairs. Nobody's *asked* for this one before. I thought that I'd like to see who it was."`
             choice
                 `"Why didn't they?"`
                     `"I've often wondered," says Mr Voss. He seems to have done.`
                 `"You're the one who took a man's stick away."`
                     `"Yes," he says. "I signed that. I didn't care for it." He puts your teaspoon straight in the saucer. "I do hope that he's got another."`
-            `It's all there. It's in beautiful order. There's the night of the Cough, and how hot it was. There are seven names, and the time that each of them went down. *Martha Ruddock. Thos. Ashby. G. Carrow. E. Tallow. S. Wick. C. Pell. A. King.* There's a line ruled underneath, and then it says, *Lost with the Watch, all seven.* It's been signed by three people. There's a stamp.`
+            `The file is in beautiful order. It records the night of the Cough, the temperature and the time each worker descended: *Martha Ruddock. Thos. Ashby. G. Carrow. E. Tallow. S. Wick. C. Pell. A. King.* A ruled line separates their names from the verdict: *Lost with the Watch, all seven.* Three signatures. A stamp.`
             `"It's a dreadful thing," says Mr Voss. "I think about them a good deal. But you can see that it's quite certain."`
             `And you can. That's what's so bad about it. It's so *tidy*. You drink your tea, and you start to wonder just what it was that you heard, on a cold morning, when nobody had been to bed.`
             `You turn over the last page, and there's an index. *Map, one. Reports, three. Letters from Underhearth, two hundred and twelve: see below.*`

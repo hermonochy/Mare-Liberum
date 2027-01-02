@@ -26,7 +26,7 @@ mission "The Regent's Decision"
                     defer
     on visit
         conversation
-            `Vale studies the readings in silence. Outside his office, bells announce another tremor. He dismisses the officials who supplied the false reports and unlocks a cabinet containing the eastern key. He admits that the Throne has no complete understanding of the Crown; its engineers have been operating it by inherited instructions.`
+            `At Ashen Crown, Vale studies the readings while bells announce another tremor outside his office. He dismisses the officials responsible for the false reports and unlocks a cabinet containing the eastern key. His engineers, he admits, have been following inherited instructions without fully understanding the Crown.`
     on complete
         set ember_revised_10 true
         conversation

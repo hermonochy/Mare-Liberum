@@ -10,7 +10,7 @@ mission "A Kettle for Ada"
     offer_expression "flag('ember_revised_14') and not flag('ember_revised_side_06')"
     on offer
         conversation
-            `Ada has finally found time to replace the kettle Bram broke while testing his pressure gauge. She asks you to accompany her to Glasshaven, where she intends to make him pay for it.`
+            `When you next call on Ada, she asks for a passage to Glasshaven and produces the remains of a kettle. Bram broke it testing his pressure gauge. She intends to make him pay for it.`
             `Ada produces the kettle from a sack. Its spout points sideways. "He said it would withstand pressure. It did not withstand Bram."`
             choice
                 `"Very well. We sail for Glasshaven."`

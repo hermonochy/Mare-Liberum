@@ -13,7 +13,7 @@ mission "An Inspection in Person"
         expression jobs >= 6 and since_mission("The Inspector's Hat") >= 700
     on offer
         conversation
-            `He's on the quay, next to a small trunk. He's got the hat on. There's a label round his neck. INSP. WILFRED, it says, ON HIS MAJESTY'S SERVICE.`
+            `Miss Ogle has asked you to carry her Inspector to Glasshaven. On the quay he waits beside a little trunk, wearing his hat and a label around his neck: INSP. WILFRED, ON HIS MAJESTY'S SERVICE.`
             `"They've been making fools of us," says Miss Ogle. She's holding on to her hands. "It's Gilt's people. They ship it out at night, as gravel. I've written eleven times. They wrote back, and said that they'd be *happy to assist any Inspector who cared to call in person*. They know that we've only got the one." Two spots of colour have come up in her cheeks. "So he's calling," says Miss Ogle.`
             choice
                 `"This way, Inspector."`
@@ -27,8 +27,8 @@ mission "An Inspection in Person"
         log "Inspector Wilfred is going to Glasshaven, to make an inspection in person. He's in my cabin. He's eaten the curtains."
     on visit
         conversation
-            `There are four gentlemen waiting, in white gloves. They're smiling already. "We understand that there's an *Inspector*," says the first of them.`
-            `He comes down the gangway by himself. He goes along the quay, with his hooves clicking. He goes by the barrels, and he goes by the crates, and the four gentlemen follow along behind him, nudging each other. He gets to a heap of forty sacks. GRAVEL, it says on them.`
+            `At Glasshaven, four gentlemen in white gloves meet you to receive the Inspector. They are smiling already. "We understand there's an *Inspector*," says the first.`
+            `The Inspector descends the gangway alone, hooves clicking on the planks. He passes the barrels and crates while the four gentlemen follow, nudging one another. He stops beside forty sacks labelled GRAVEL.`
             `He stops.`
             `"It's only gravel, old boy," says the first gentleman.`
             `The Inspector eats the string.`

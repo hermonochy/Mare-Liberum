@@ -11,7 +11,7 @@ mission "Two Women on a Wall"
     speaker offer "Two women on a wall"
     on offer
         conversation
-            `There are two old women on the wall at Kindling, shelling peas.`
+            `As you walk past two old women shelling peas on the wall at Kindling, one calls you over.`
             `"My mam had them all named," says the one. "She'd lie there and say, *there's Martha. There's Tom, he's been at the cheese.* I thought that it was a game."`
             `"What was the one that used to come in late?" says the other.`
             `"Oh, *him*," says the first. She smiles. "He'd got a little girl."`

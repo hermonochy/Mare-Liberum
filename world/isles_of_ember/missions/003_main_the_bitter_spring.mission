@@ -19,7 +19,7 @@ mission "The Bitter Spring"
                     defer
     on visit
         conversation
-            `The village spring has turned cloudy. Bram's sister Ada pours a little water into a copper bowl; a yellow crust forms around its rim. Children are carrying empty buckets back up the hill. Ada has closed the spring and is distributing stored rainwater. Bram kneels beside a pipe emerging from the rock. It bears the three-circle mark.`
+            `At Hearthmere, Ada leads you to the communal spring she has closed. The water is cloudy; a yellow crust forms around a copper bowl when she pours some in. Children trudge uphill with empty buckets while she distributes stored rainwater. Bram examines a pipe emerging from the rock. It bears the three-circle mark.`
     on complete
         modify_entity port "Hearthmere" prosperity 30
         modify_entity port "Hearthmere" description "The communal spring is closed. Ada distributes rainwater while the engineers investigate the pressure shafts."

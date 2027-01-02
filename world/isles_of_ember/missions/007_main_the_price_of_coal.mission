@@ -19,7 +19,7 @@ mission "The Price of Coal"
                     defer
     on visit
         conversation
-            `Blackwake's broker, Tess, reads the confession over a bowl of fish stew. She calls in three captains and asks whether they knew what the payments were for. Two deny it. The third, Captain Rusk, overturns the table and leaves. Tess opens her warehouse to the relief crews. "I sell coal. I do not sell funerals."`
+            `At Blackwake, Tess reads Sorn's confession over a bowl of fish stew and summons three of her captains. Two deny knowing what the payments were for. Captain Rusk overturns the table and walks out. Tess orders her warehouses opened to the relief crews. "I sell coal. I do not sell funerals."`
     on complete
         modify_entity port "Blackwake" description "Tess has opened the coal warehouses to relief crews. Rusk and his raiders have broken with the Compact."
         set ember_revised_07 true

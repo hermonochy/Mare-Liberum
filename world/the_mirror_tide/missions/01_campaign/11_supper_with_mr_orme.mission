@@ -11,7 +11,7 @@ mission "Supper with Mr Orme"
         has "Your Move. Back Thursday.: done"
     on offer
         conversation
-            `It's very good paper. *Mr Cassian Orme, at home. Supper for two.* There's a line by hand, at the bottom. *I know that you know. It's such a relief. Do come.*`
+            `At Hollow Star, a grey boat delivers an invitation in an envelope made of remarkably good paper. *Mr Cassian Orme, at home. Supper for two.* In his own hand beneath it: *I know that you know. It's such a relief. Do come.*`
             `"It's a trap," says Wyn.`
             `"He's very polite," says Tib. He's worried about it. "I don't think that he'd do it at *supper*."`
             `"Somebody's got to find out when," you say.`
@@ -25,7 +25,7 @@ mission "Supper with Mr Orme"
         log "Mr Orme's asked me to supper. Wyn says that it's a trap. I think that he only wants somebody to talk to."
     on visit
         conversation
-            `There's a small round table, with two candles. He's cut up your meat for you. He's done it from the left.`
+            `When you arrive at Orme's home, supper is waiting at a small round table with two candles. He has cut up your meat for you. From the left.`
             `"I did think that you'd mind about Farrow," says Mr Orme. "And I want to say that I mind, too. It was never on purpose. We'd simply lost track of the time."`
             `He means it. You can see that he does. He's got a small crease between his eyes.`
             choice

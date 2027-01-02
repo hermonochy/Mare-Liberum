@@ -10,7 +10,7 @@ mission "The Crab in Accounts"
         expression time >= 1800 and jobs >= 3
     on offer
         conversation
-            `"It's nine million and four," says the cashier. He's lifted up his feet, and he's forgotten to put them down again. "It's over. It isn't *under*, it's *over*. We've got nine million and four gold that we don't know anything about. It was perfectly all right on Friday."`
+            `At Halfpenny Bank, the cashier asks you to help with a discrepancy in the accounts. His feet are lifted off the floor and he has forgotten to put them down again. "Nine million and four. Over, Captain, not *under*. Nine million and four gold we can't account for. It was perfectly all right on Friday."`
             `They all look at the crab. He's on a ledger. He goes sideways, by about a column.`
             `"He's been here for thirty years," says the cashier. "He's never put a foot wrong. But he was the last one *out*." He drops his voice. "There's an Iri woman, at Stillwater, who can talk to them. We'd like it done *quietly*. He's very well thought of."`
             choice
@@ -23,7 +23,7 @@ mission "The Crab in Accounts"
         log "The bank has got nine million and four gold too much. They suspect the crab. I'm taking him to Stillwater to be questioned. He's travelling as a passenger. They were firm about it."
     on visit
         conversation
-            `She's about ninety, and she's sitting in the shallows, with her skirts tucked up. You put him down next to her. They look at one another. She clicks her tongue a bit. He clicks. It goes on for an hour. At one point she laughs so much that she has to hold on to a post.`
+            `At Stillwater, you find the elderly woman sitting in the shallows with her skirts tucked up. You set him beside her. She clicks her tongue; he clicks back. Their conversation lasts an hour. At one point she laughs so hard she has to hold on to a post.`
             `"He wants to know if you've ever been *happy* in your work," she says to you.`
             choice
                 `"What's that got to do with the nine million?"`

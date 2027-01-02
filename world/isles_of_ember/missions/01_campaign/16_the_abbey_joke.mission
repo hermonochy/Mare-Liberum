@@ -11,7 +11,7 @@ mission "The Abbey Joke"
         has "One Goat, Exempt: done"
     on offer
         conversation
-            `"I left the Abbey out," says Ione. "I didn't think that it counted. I've got it in the box for *Other*." She holds out the card at arm's length. "*Starfall Abbey. The monks tell one another a joke at supper. It is the same joke. They have told it every night for three hundred years. I stayed for it. I do not recommend this.*"`
+            `With the dance recorded, Ione searches her cards for the remaining gate. "I left the Abbey out. Didn't think it counted. It's in *Other*." She holds up the card. *Starfall Abbey. The monks tell one another a joke at supper. It is the same joke. They have told it every night for three hundred years. I stayed for it. I do not recommend this.*`
             `"Was it funny?"`
             `"It was three *hours*," says Ione.`
             choice
@@ -23,7 +23,7 @@ mission "The Abbey Joke"
         log "The seventh custom is a joke that they tell every night at supper, at Starfall Abbey. Ione has heard it. She doesn't recommend it."
     on visit
         conversation
-            `There are forty monks at a long table. There's soup. It's Brother Anselm's week. He's round, and about thirty, and he's shaking like a leaf.`
+            `At Starfall Abbey, you accept an invitation to supper so that Ione can hear the joke again. Forty monks sit at a long table over bowls of soup. It is Brother Anselm's week. He's round, about thirty and shaking like a leaf.`
             `"There was a stoker," says Brother Anselm, "who came up from his year below. It was in the depths of winter."`
             `All the monks put down their spoons. Some of them have got their eyes shut. They're all moving their lips.`
             `You find out about the winter. You find out about the stoker's boots. He'd had seven doors to go through, on the way up, and they tell you about every one of those. He'd been told how to treat them. He was ever so careful. He was careful with the first door, and he was careful with the second. Somebody lights the candles. Somebody puts a blanket over Osric.`
@@ -40,7 +40,7 @@ mission "The Abbey Joke"
                     goto said
             label said
                 `Brother Anselm's face crumples up. "We don't *know*," he says.`
-                `They give you a drop of something, in the kitchen. It was Abbot Fulke, they say. Only the Abbot ever told the end. That was the Rule. He'd tell it, and they'd laugh till they wept. They'd laugh at it *every night*. And then there was the Cough, and the bell was ringing, and Abbot Fulke put down his spoon, and stood up to go and see to something. He'd got his mouth open. And he died. He was ninety-one.`
+                `In the kitchen they give you a drop of something and explain. Only Abbot Fulke ever told the ending. That was the Rule. Every night he told it and every night they laughed until they wept. On the night of the Cough, the bell was ringing. Fulke put down his spoon and stood up to see to something. He died with his mouth open. He was ninety-one.`
                 `"We thought that somebody would remember it," says Brother Anselm. "But we'd all been *laughing*. You don't listen, when you know what's coming." He blows his nose on his sleeve. "So we leave a gap for him."`
                 `"Hasn't anybody else ever heard it?" says Ione. "Any visitors? Anyone who *left?*"`
                 `They think about it. "There was a novice," says the oldest of them. "She'd not got the knees for it. That'd be sixty years back. She used to laugh so much that they'd to take her out. Ottoline, her name was. She went off to get married." He scratches his ear. "I did hear that she'd done quite well."`

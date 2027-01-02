@@ -12,7 +12,7 @@ mission "Your Move. Back Thursday."
         has "The Wrong Hand: done"
     on offer
         conversation
-            `She's pinned them up in a row. She's been charting the fog since it came. She's measured it every day, and it isn't where fog should be.`
+            `At Asterport, Wyn shows you her charts of the fog, pinned in a row. She has measured its position every day since it appeared. The fog is not behaving like fog at all.`
             `"It's *thin* here," says Wyn. She puts her finger on it. It's in the far east, right on the edge. After that, the Court's own survey says, in capitals, NOTHING WHATEVER. "There's a seam. It's like where you've sewn up a sleeve. That's where you went through. I want to know who's holding it open." She turns round. There's jam on her elbow. "There's an astronomer at Hollow Star. She's mad. She's been playing chess with nobody for eighteen years, on a beach. I've sailed past it. And it came to me in the night. There *is* somebody."`
             choice
                 `"Let's go and see whose move it is."`
@@ -23,20 +23,20 @@ mission "Your Move. Back Thursday."
         log "Wyn's found the place where the two seas join. She thinks that Dr Oriel, at Hollow Star, has been playing chess through it for eighteen years."
     on objective_1
         conversation
-            `There's a flat rock, above the tide line. There's a board on it. The pieces are all shells. There's a note, under a stone. *Your move*, it says. *Back Thursday.*`
+            `Following her chart to the marked rock, you find a board above the tide line with shells for pieces. A note is tucked under a stone: *Your move. Back Thursday.*`
             `"That's the astronomer's," says Wyn. "I know her writing. I do her charts." She turns the note over. She frowns. There's another one under it. It's in the same hand, and it slopes the other way. *Yes, I know. I'm THINKING. What did you have for breakfast?*`
             `There's a big whelk, standing where the black king ought to be. Something's been pushed up inside it. You work it out with a hairpin.`
-            `*Dear Me,* it says. It's got very small, to fit. *If you've found this then you've found W., and you've told her. Well done. I hadn't the nerve. Ask Dr O. about the door. It's being held. I know by whom. I've got something going, over here, but I need you. Come and find me. I'm in your chair. Me.*`
+            `*Dear Me,* it begins in tiny writing. *If you've found this then you've found W., and you've told her. Well done. I hadn't the nerve. Ask Dr O. about the door. It's being held. I know by whom. I've got something going over here, but I need you. Come and find me. I'm in your chair. Me.*`
     on visit
         conversation
-            `Dr Septima Oriel has got a dressing gown on, with moons. She's about fifty. She's so excited that she's put her spectacles on over her other spectacles.`
+            `At Hollow Star, you bring your findings to Dr Septima Oriel. She is about fifty and wears a dressing gown patterned with moons. In her excitement she has put her spectacles on over her other spectacles.`
             `"You're *it!*" she says. "You're from *there!* Oh, turn round. Oh, look at your *parting!* Do you know her? Does she still have the blue teapot? I sent her a drawing of mine. She says that hers has got the spout on the other—" She has to sit down. "I left out the board by mistake, you see. Eighteen years ago. I went back, and somebody had *moved*. I've never had anyone to play with. I'd been letting myself win."`
             `"It's you," says Wyn. "You've been playing against *you*."`
             `"Well, yes," says Dr Oriel. "But I'm *much* better company over there."`
     on complete
         conversation
             `She draws it for you, on the back of a star chart. There are two circles, and they touch.`
-            `"It's *meant* to open. It opens for a night or so, every nineteen years, and then it shuts itself. But there's somebody leaning on it. It's just like a door, when two people are saying goodnight, and they've each got a foot in it, and they *will* go on talking. It was the same last time. It was open for an hour too long." Her pencil stops. "There's a bit more water in the one than the other, you see," says Dr Oriel. "It's always wanted to even itself out. If you don't shut the door, then it goes *through*. It goes straight over anything that's low."`
+            `"It's *meant* to open. A night or so every nineteen years, then it shuts by itself. But somebody's holding it open, like two people saying goodnight at a door with a foot each in it. It happened last time. An hour too long." Her pencil stops. "One sea has a little more water than the other. Leave the door open and the water goes through. Straight over anything that's low."`
             `"An hour," says Wyn. Her voice isn't like hers.`
             `"They had a *bell* for it," says Dr Oriel. "I've read about it. There used to be one on each side. You'd ring them both together, and it told the tide to go home. I don't know whatever became of it."`
             `Nobody says anything. Dr Oriel looks from one of you to the other. She takes off one pair of spectacles.`

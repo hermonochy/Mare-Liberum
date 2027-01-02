@@ -11,7 +11,7 @@ mission "The Widow Ruddock's Parrot"
         expression time >= 2400 and mission('The Second Rising') == 'done' and jobs >= 4
     on offer
         conversation
-            `He's grey, and he's going bald. He's sitting on the till. "*Not again, Gerald,*" says the parrot. He says it in a woman's voice. It's fond, and it's extremely tired.`
+            `At the shop, you hear a voice from the till. A grey, balding parrot sits on it. "*Not again, Gerald*," it says in a woman's voice, fond and extremely tired.`
             `"That was Martha Ruddock's," says the girl at the counter. "She was on the last Watch. She went down, and he stopped here. Nobody knows who Gerald *is*. Her husband was called Bert." She lowers her voice. "It's caused a good deal of *talk*."`
             choice
                 `"I know an island that's full of them."`
@@ -24,7 +24,7 @@ mission "The Widow Ruddock's Parrot"
         conversation
             `They go quiet when he comes up the beach on the bosun's shoulder. There must be four hundred of them. He looks along the branches.`
             `"*Not again, Gerald,*" says the old parrot.`
-            `There's a sort of rustle. They all shuffle up. And out from the back, there comes the oldest, scruffiest, *wickedest* looking bird that you've ever set eyes on. He's only got one leg. He's holding a spoon.`
+            `The birds rustle and shuffle aside. From the back emerges the oldest, scruffiest, *wickedest* bird you've ever seen. He has only one leg. He's holding a spoon.`
             `"*Gerald,*" says Martha Ruddock's parrot.`
             `"He was hers as *well*," says the bosun slowly. "There were two of them. Gerald's the other *parrot*. He got *out*." Gerald has put his head on one side. He looks at the old grey bird. He drops the spoon. Then he walks along the branch to him, as if it was nothing in particular, and they sit there, leaning.`
     on visit

@@ -10,7 +10,7 @@ mission "The Garden of Rain"
     offer_expression "flag('mirror_revised_07') and not flag('mirror_revised_side_05')"
     on offer
         conversation
-            `A gardener at Serein has built glass gutters to collect rainwater. The plants are dying despite the abundance of water. Neral asks you to carry a sample to the observatory.`
+            `At Serein, a gardener asks Neral to find out why the plants are dying. His glass gutters collect a remarkable amount of water, yet the leaves are withering. Neral asks you to take a sample to the observatory for examination.`
             `Neral examines a wilted leaf and asks whether the gardener has tasted the water. The gardener looks horrified. "It was meant for the plants."`
             choice
                 `"Very well. We sail for Hollow Star."`
@@ -19,7 +19,7 @@ mission "The Garden of Rain"
                     defer
     on visit
         conversation
-            `The sample leaves a crust of salt on a heated plate. The gutters are collecting sea spray rather than rain. The gardener has placed them facing the prevailing wind, precisely where they collect the most moisture.`
+            `At the observatory, the water evaporates from a heated plate, leaving a crust of salt. The gutters face the prevailing wind, collecting sea spray along with the rain.`
     on complete
         set mirror_revised_side_05 true
         conversation

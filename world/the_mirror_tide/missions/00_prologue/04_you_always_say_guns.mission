@@ -6,7 +6,7 @@ mission "You Always Say: Guns"
         expression (at_sea and flag('tutorial_oars_practised') and mission('You Always Say: Oars') == 'done')
     on accept
         conversation
-            `"*Guns,*" reads Tib. "*I don't like them, and neither do you.* You've underlined that." He turns the page round, so as to read up the side. "*A's the left, and D's the right. W's the front, if you've got any there, and S is the back. They only point sideways. You've got to show him your whole side before you can do anything to him, and then he can see yours. I've always thought that there was a lesson in that.*"`
+            `For the next lesson Tib turns to the page marked *Guns*. "*I don't like them, and neither do you.* You've underlined that." He turns the notebook sideways. "*A's the left, D's the right. W's the front if you've got guns there, S is the back. To fire a broadside you've got to show him your whole side, and then he can see yours. I've always thought that there was a lesson in that.*"`
             `"What was the lesson?"`
             `"You never said," says Tib. "*Fire one off, and don't stand behind it.*"`
     to complete

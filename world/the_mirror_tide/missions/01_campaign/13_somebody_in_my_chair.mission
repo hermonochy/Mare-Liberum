@@ -11,7 +11,7 @@ mission "Somebody in My Chair"
         has "Nothing Whatever: done"
     on offer
         conversation
-            `There's a crab on the third step. There's always a crab on the third step. Somebody's singing in the bakery. It's Farrow. It's all there, all the way up the hill, with its washing out.`
+            `Following Wyn's chart beyond the Seam brings you to Worraf. There is a crab on the third step. There always was a crab on the third step. Somebody is singing in the bakery. It's Farrow, all the way up the hill, with its washing out.`
             `Wyn has got as far as the top of the gangway. She's holding on to the rope.`
             `"It's got *chimneys*," she says.`
             `She's got her good coat on. She's standing there with her feet together, in the sun, and there's a boy going by with a tray of buns on his head. He says good morning to her. He was in your class. In the other place, there's an eel in his kitchen.`
@@ -24,7 +24,7 @@ mission "Somebody in My Chair"
                     defer
     on accept
         conversation
-            `There are eleven steps, and there's a blue door. It isn't locked. It never is.`
+            `You make for number nine. Eleven steps lead to a blue door. It isn't locked. It never is.`
             `"You go first," says Wyn. She's got her back against the wall. "I'll just, I'll be along in a minute. I've got something in my shoe."`
             `You go in.`
             `There's the plate on the wall, with Pearlward on it. There's the clock in bits, all over the one end of the table. Dad has his glass in his eye. Mum's at the stove. And there's somebody in your chair.`
@@ -52,7 +52,7 @@ mission "Somebody in My Chair"
             complete_mission
     on complete
         conversation
-            `There are four chairs, round the table. There always were. Nobody had ever moved the fourth one. You'd used to put your coat on it, and then you'd see what you had done, and take it off again.`
+            `Four chairs stand around the kitchen table. There always were four. Nobody had ever moved the empty one. You used to put your coat on it, then realise what you had done and take it off again.`
             `"We're one short," says Dad. He's counting. He counts twice. He has got a look on his face that you've never seen there. It's as if somebody had paid back a debt. "We're *one short!*" he says. "I'll go and get the stool."`
             `The other one has got up, out of your chair. They're holding it for you, by the back. They look shy.`
             `"I kept it warm," says the other <player_name>.`

@@ -9,7 +9,7 @@ mission "A Portrait of Grandfather"
         expression time >= 2600 and jobs >= 4 and mission('The Statue of Nobody') == 'done'
     on offer
         conversation
-            `There are seven thousand of them. They're all the same picture. They're in racks, all the way up to the roof.`
+            `When you visit the picture shop, you discover seven thousand copies of the same painting arranged in racks that reach the roof.`
             `"They're *not* the same," says Mr Ferris Dole. He's got paint in his ears. "Look at the *light*." It's the mountain, from his back window, at ten past nine. He can't ever have sold one. He gives you a parcel. "The college wrote to me. They want the last six months. Somebody's finally noticed the *light*."`
             choice
                 `"I'm sure they have."`
@@ -20,7 +20,7 @@ mission "A Portrait of Grandfather"
         log "Mr Ferris Dole has painted the mountain every day for twenty years, from his back window. The college wants to see the last six months. He thinks that it's because of the light."
     on visit
         conversation
-            `They stand them up in a row, all round the observatory. There are a hundred and eighty of them. Nobody says anything about the light. There's a professor with a ruler, and he's measuring the smoke.`
+            `At the observatory, the pictures are propped up in a row around the room. There are a hundred and eighty of them. Nobody comments on the light; a professor is measuring the smoke with a ruler.`
             `"It *leans*," says the professor. He's gone pale. "It's been getting thicker since November. Nobody had any *records*. And there's this man, with a *brush*..." He goes on along the row. He slows down. By the time that he's got to February, he isn't using the ruler. He's just standing there, with his hands hanging.`
             `"Who is he?" says the professor. "Look what he's done with that *blue*."`
     on complete

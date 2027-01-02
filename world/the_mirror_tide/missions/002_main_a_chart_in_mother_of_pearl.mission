@@ -2,7 +2,7 @@ mission "A Chart in Mother of Pearl"
     category "main"
     name "A Chart in Mother of Pearl"
     description "Identify the ceramic navigation mark at Nacre."
-    source "The Drowned Bell"
+    source "Sunken Choir"
     destination "Nacre"
     reward auto
     deadline auto
@@ -10,7 +10,7 @@ mission "A Chart in Mother of Pearl"
     offer_expression "flag('mirror_revised_01') and not flag('mirror_revised_02')"
     on offer
         conversation
-            `Sella wraps the ceramic in sailcloth. "Do not let a collector buy it. The last man who bought something from this tower spent three years insisting it was a soup plate."`
+            `Before you leave Sunken Choir, Sella wraps the ceramic fragment in sailcloth for its journey to Nacre. "Don't let a collector buy it. The last man who bought something from this tower spent three years insisting it was a soup plate."`
             `Sella traces the unfamiliar mark with a fingernail. "Lio knows the old shell charts. If anyone can tell a harbour from a decorative fish, it is him."`
             choice
                 `"Very well. We sail for Nacre."`

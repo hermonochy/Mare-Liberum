@@ -20,7 +20,7 @@ mission "The Dividend"
         has "Croquet: done"
     on offer
         conversation
-            `"He's going to run down the relief," says Juno. "If they don't get there, it won't *matter* about the gates."`
+            `With the gates opening in sequence, your remaining task is to get the replacement Watch to Underhearth. Juno has news of Sir Ambrose. "He's going to run down the relief. If they don't get there, it won't *matter* about the gates."`
             `The steam's still going up, behind you. They're all dancing in it, guests and everybody. Mrs Hale's by the wheel already. She has tied her hat on.`
             `"*Well?*" says Mrs Hale.`
             choice
@@ -42,10 +42,10 @@ mission "The Dividend"
             `"Oh, good *shot*, sir!" it says. "Bad luck, us!"`
     on victory
         conversation
-            `It's over. There's just the smoke, and a lot of paper hats floating about. Hob's people are fishing for swimmers. They've got a tray out.`
+            `The fighting ends, leaving smoke and paper hats drifting on the water. Hob's people are hauling swimmers aboard. They've brought a tray out.`
             `Sir Ambrose Gilt comes over your rail in a blanket, with a bun in his hand. He's wet through, and he's pink, and he's having the time of his life.`
             `"I say," says Sir Ambrose, "what's that *light?*"`
-            `You all look. It's in the north-east, very low down. It's red, and it's leaping about. They've set fire to something, up at Blackwake. They were always going to overdo it.`
+            `Everyone turns north-east. A red light flickers low on the horizon. At Blackwake they have set fire to something. They were always going to overdo it.`
             `"That's *ours!*" says Hob. His voice goes up till it cracks. "That's the sixth! That's the *left-hand wheel!* Oh, listen, they'll be doing the *mother-in-law*..."`
             choice
                 `"Six, Sir Ambrose."`
@@ -54,12 +54,12 @@ mission "The Dividend"
                     `"Awfully decent," says Sir Ambrose. He eats it. He's got one eye on that light. "It isn't the *Door*, though, is it?" he says. "I'll give you *evens*."`
     on visit
         conversation
-            `Every window at Vesper Quay has got somebody in it, and they're all looking east.`
+            `At Vesper Quay, people crowd every window, looking east. You make for the Beacon Office to see what news the lamps have brought.`
             `"That's Blackwake," whispers Mr Loomis, at the Beacon Office. He's got hold of your sleeve. "And there ought to be one from the Abbey. It ought to have come by now. It's an old wheel. They're rather *elderly*." Nobody's breathing. Somebody has turned round, so as not to have to watch.`
             `And a little white light comes on, in the east, quite steady. It's only a candle, by the look of it, in a window. It's the kind of light that you'd put out for somebody who was coming home late.`
             `"That's seven," says Mr Loomis, at the top of his voice.`
             `The lamp over the door goes out.`
-            `They all look at it. It has been burning for two hundred years. Mr Loomis puts his hand over his mouth. And then Osric Tallow reaches up, and takes it down, and he gets out his matches, and lights it. He hangs it up again. It takes him about six seconds.`
+            `Everyone stares at the lamp. It has been burning for two hundred years. Mr Loomis puts a hand over his mouth. Osric Tallow reaches up, takes it down and relights it with a match. He hangs it back up. It takes about six seconds.`
             `"There," says Osric. "That's all it wants."`
     on complete
         log "The Dividend's sunk, and so are the others. Captain Thorne was there at a quarter past, as she'd said. Hob's people had a tray out for the survivors."

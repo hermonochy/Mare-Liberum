@@ -3,25 +3,25 @@ mission "The Tide Arrived Early"
     name "The Tide Arrived Early"
     description "Compare the abnormal tide with Sella’s observations."
     source "Pearlward"
-    destination "The Drowned Bell"
+    destination "Sunken Choir"
     reward auto
     deadline auto
     speaker offer "Seris Anwen"
     offer_expression "flag('tutorial_complete') and not flag('mirror_revised_01')"
     on offer
         conversation
-            `Seris Anwen is waiting beside the harbour clock, holding a strip of paper covered in tide measurements. "The clock is right. The sea is wrong." She points to the waterline on the quay. The predicted high tide has passed, yet the water is still rising. She asks you to carry her observations to the bell keeper.`
+            `Having compared the readings you brought back, Seris asks you to meet her at Pearlward's clock. She holds a strip of tide measurements. "The clock is right. The sea is wrong." The predicted high tide has passed, yet the water is still rising against the quay. She wants the bell keeper to see the figures.`
             `Seris holds a pocket watch beside the harbour clock. Both agree. A mooring rope creaks as the water rises another inch. "I need an observation from another harbour, not another clock."`
             choice
-                `"Very well. We sail for The Drowned Bell."`
+                `"Very well. We sail for Sunken Choir."`
                     accept
                 `"Not just yet."`
                     defer
     on visit
         conversation
-            `At the Drowned Bell, keeper Sella lowers a weighted line from the tower steps. The line pulls sideways against the current. She retrieves it and shows you a piece of blue ceramic caught on the weight. It is stamped with a navigational symbol neither of you recognises.`
+            `At Sunken Choir, Sella lowers a weighted line from the tower steps. The current pulls it sideways. When she retrieves it, a fragment of blue ceramic has caught on the weight, stamped with a navigational symbol neither of you recognises.`
     on complete
-        modify_entity port "The Drowned Bell" description "An abnormal current pulls against the harbour steps. Sella records the rising tide from the bell tower."
+        modify_entity port "Sunken Choir" description "An abnormal current pulls against the harbour steps. Sella records the rising tide from the bell tower."
         set mirror_revised_01 true
         conversation
             `Sella compares the measurements with her own. The current is drawing water through a passage absent from every chart. She gives you the ceramic fragment and asks you to visit Nacre, where the shell engravers preserve older maps. Seris sends word that she will meet you there.`

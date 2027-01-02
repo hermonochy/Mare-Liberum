@@ -10,7 +10,7 @@ mission "The Drowned Archive"
     offer_expression "flag('mirror_revised_05') and not flag('mirror_revised_06')"
     on offer
         conversation
-            `Mira has copied the note and returned the original to the cutter. "If Ors asks, I have been inspecting the dock's accounts. Which is technically true. I inspected them for nearly a minute."`
+            `Mira gives you a copy of Seris's note for the archivist at Sunken Choir. The original is back aboard the cutter. "If Ors asks, I've been inspecting the dock's accounts. Technically true. I inspected them for nearly a minute."`
             `Mira studies the drawing of the hand. "Four fingers. Either Seris has forgotten how to draw, or the admiral has considerably underestimated this expedition."`
             choice
                 `"Very well. We sail for Sunken Choir."`
@@ -19,7 +19,7 @@ mission "The Drowned Archive"
                     defer
     on visit
         conversation
-            `At Sunken Choir, the old archive stands above the flooded streets. Keeper Eno recognises the drawing. His grandfather described people with four fingers who came to the harbour during a famine and taught the locals to build tidal pumps. The records were later dismissed as sailors' tales.`
+            `At Sunken Choir, you show the drawing to Keeper Eno in the archive above the flooded streets. He recognises the figure: his grandfather told him about four-fingered visitors who arrived during a famine and taught the town to build tidal pumps. Later archivists dismissed the accounts as sailors' tales.`
     on complete
         set mirror_revised_06 true
         conversation

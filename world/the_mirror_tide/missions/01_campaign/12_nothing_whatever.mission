@@ -11,7 +11,7 @@ mission "Nothing Whatever"
         has "Supper with Mr Orme: done"
     on offer
         conversation
-            `"They've shut the harbour," says Lady Vaunt. "So I've had it opened. There's a man on the boom who used to be one of mine." She's wiping soup off the bird. "I can hold the Court up for a week or two. I'll read them the *minutes*. Go and find the real ones. Finch, and Marl, and the rest of them. They've got to be *somewhere*. Bring them home."`
+            `After Orme's threat to keep you in Pearlward, you seek Lady Vaunt's help. "They've shut the harbour. So I've had it opened. There's a man on the boom who used to be one of mine." She wipes soup off the bird. "I'll hold the Court up for a week or two. Read them the *minutes*. Go and find the real ones, Finch and Marl and the rest. They've got to be *somewhere*. Bring them home."`
             `"There's the rule," you say. "One for one. If I go over, and I mean it, then somebody's got to come back. It'll be the other me. We'd only be swapping chairs."`
             `"It needn't be *that* one," says Wyn. She's been talking to Dr Oriel. "It only needs to be *one*. There's somebody over there who's been packed since Thursday." She rolls up her chart. She doesn't look at you. "And I'm coming."`
             choice
@@ -39,9 +39,9 @@ mission "Nothing Whatever"
     on objective_1
         set_weather Fog 240
         conversation
-            `It's warm, and it's the wrong colour, and there's no sound at all. The bow's gone. You can see your hand on the wheel, and a bit of brass, and that's all that there is in the world.`
+            `The Seam closes around the ship in a warm, strangely coloured silence. The bow disappears. You can see your hand on the wheel and a bit of brass. Nothing else.`
             `There's a bell. It isn't yours. It's coming towards you.`
-            `It's a rowing boat. There's a woman in it, in a dressing gown, with moons on. She's got a suitcase, and a blue teapot with the spout on the left. She's rowing like a mad thing, and she's beaming all over her face.`
+            `A rowing boat emerges. Its occupant wears a dressing gown patterned with moons and has brought a suitcase and a blue teapot with the spout on the left. She is rowing like a mad thing and beaming all over her face.`
             `"Straight on!" calls Dr Oriel. "You can't miss it! Is she *in?* Has she put the *kettle* on?" She's gone by. Her voice comes back to you, getting fainter. "*I'm going to take her bishop...*"`
             `"One for one," says Wyn. She's got hold of the back of your coat.`
             `And then it happens. You don't see it. It's only that you've been carrying something heavy, for weeks, on the one side, and somebody has taken it off you.`
@@ -59,7 +59,7 @@ mission "Nothing Whatever"
         create_entity port "Rats Wolloh" "{\"x\":87108.2,\"y\":49802.9,\"shore_x\":87241.9,\"shore_y\":50395.8,\"exit_heading\":257.3,\"faction\":\"Concord of Isles\",\"prosperity\":46,\"cannon_count\":4,\"region\":\"Nothing Whatever\",\"harbour\":\"jetty\",\"description\":\"An observatory, and a lake, and a smell of toast.\",\"greeting\":\"There's a note on the door of the harbour office. *Gone to play chess. Back when I've won.*\",\"news\":\"You can hear somebody laughing, up in the dome.\",\"services\":{\"trade\":true,\"job_board\":true,\"shipyard\":false,\"outfitter\":true,\"repairs\":true,\"harbour_news\":true,\"fleet\":true,\"diplomacy\":true},\"outfitter_categories\":[\"Hull\",\"Sails\",\"Cargo & Handling\"],\"shipyards\":[]}"
         conversation
             `The fog's gone. It's morning. There's a gull, and it's going the right way.`
-            `There's land ahead of you. It's where the chart says NOTHING WHATEVER. There are islands, and there's smoke, and a white town with the sun on it. You know where you are. You've known these stars for your whole life.`
+            `Land appears ahead, where the chart says NOTHING WHATEVER. Islands, smoke and a white town in the sunlight. You recognise the sky above it. These stars have been familiar all your life.`
             `Wyn has unrolled the chart. She's got a pencil in her teeth, and she's drawing as fast as she can go. She stops, and she writes something in.`
             `"*Drawlraep*," you read. "What's that?"`
             `"It's Pearlward," says Wyn. "I've put them all in backwards. It's so that nobody gets on the wrong *boat*."`

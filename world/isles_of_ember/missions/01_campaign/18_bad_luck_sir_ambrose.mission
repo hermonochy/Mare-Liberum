@@ -11,7 +11,7 @@ mission "Bad Luck, Sir Ambrose"
         has "Does He Eat?: done"
     on offer
         conversation
-            `It's an invitation. It's so thick that you could mend a boat with it. SIR AMBROSE GILT AND THE SUBSCRIBERS' CLUB, AT HOME, it says. FANCY DRESS. CARRIAGES AT SIX. There's a note with it, in a small black hand. *They always ask me. I never go. O.*`
+            `An invitation arrives through the palace: card thick enough to mend a boat with. SIR AMBROSE GILT AND THE SUBSCRIBERS' CLUB, AT HOME. FANCY DRESS. CARRIAGES AT SIX. A note in a small black hand accompanies it: *They always ask me. I never go. O.*`
             `"We've got to dig up the man's lawn," says Ione. "We can't just *do* it. There'll be a hundred people there, and they've all got mallets."`
             `"He's only rich," says Osric. "He might be very nice."`
             choice
@@ -24,7 +24,7 @@ mission "Bad Luck, Sir Ambrose"
         log "I've been asked to a ball at Glasshaven, by way of the Dowager Regent. I'm going to ask Sir Ambrose Gilt if we can dig up his croquet lawn."
     on visit
         conversation
-            `There are six hundred candles, and eleven people have come as the mountain. Everybody's got a paper hat on that says ONE. There's a man by the punch bowl, in a toga. He's large and pink, and he's laughing before you've got to him.`
+            `You arrive at the Club in search of Sir Ambrose. Six hundred candles are burning; eleven guests have come dressed as the mountain, and every paper hat says ONE. A large pink man in a toga is laughing beside the punch bowl before you even reach him.`
             `"A *captain!*" he says. "Oh, that's very good. That's *awfully* good. I'll give you three to one that you've got a parrot." He pumps your arm up and down. "Ambrose Gilt! Bad luck! No parrot! You owe me a shilling."`
             `You say who you are. It doesn't make any difference to the smile. But he takes you out on to the terrace, and shuts the glass doors behind you.`
             `"You're the one with the lamplighter," says Sir Ambrose happily. "My chaps missed you off Blackwake. Bad luck! Well, now. You've been to Cold Harbour, and so have I. Voss thinks that he's the only one who can *read*."`

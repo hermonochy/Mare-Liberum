@@ -10,7 +10,7 @@ mission "A Berth Beneath the Clock"
     speaker complete "Archivist Seris Anwen"
     on offer
         conversation
-            `The harbour office at Pearlward is built beneath a tide clock whose face can be read from the outer pier. Its brass hands move with a quiet regularity, but the harbourmaster has placed a folded chart beneath the glass. The chart marks a high tide that has not yet arrived. Several captains have already asked whether their ships should leave before the water falls.`
+            `You go ashore at Pearlward to register your ship. The harbour office stands beneath a tide clock whose face is visible from the outer pier. Its brass hands move steadily, but a chart propped beneath the glass predicts a high tide that has not arrived. Several captains are waiting for advice on whether to sail.`
             `Archivist Seris Anwen is examining the figures. She explains that the Mirror Sea is held together by three powers: the Luminous Court, the Concord of Isles and the Tidebound League. Their navigators share observations because no single port can measure every current. They disagree over who owns a channel, but until recently they have agreed on the time at which a channel may safely be crossed.`
             ask player_name `She looks up from the figures and finds you there. "Forgive me. I have been talking to you as if I knew you. What is your name?"`
             `"<player_name>," says Seris. "Then you should see this for yourself." The tide clock's reading is a day ahead of the water. The error may be in the instrument, the chart or the sea itself. Seris does not want a new captain blamed for a mistake made by older hands, but she asks whether you will help carry a copy of the measurements to the people who know the passages.`
@@ -26,15 +26,15 @@ mission "A Berth Beneath the Clock"
                     defer
     on accept
         conversation
-            `Seris gives you a small tide almanac. It lists the services offered by the known ports, along with the names of their chart offices and the last date on which their soundings were confirmed. She warns that a port's reputation is not a guarantee of its facilities. A place famous for shipbuilding may have closed its yards, while a quieter harbour may still have sound repair hands.`
-            `E opens the port overview, and L casts off when you are ready. Anybody in a harbour who wants a captain will come and find you, one at a time, whenever you dock. M opens the world map, where you can inspect known ports, compare services and plot a route. The journal keeps the written instructions and the discoveries you make along the way. Seris says the chart should be read as a record of evidence, not as an authority that cannot be questioned.`
+            `Seris gives you a tide almanac listing the ports, their services and the dates of their last confirmed soundings. She recommends checking the chart before setting out for repairs or a new ship: a famous shipbuilding town may have closed its yards, while a modest harbour may still have good repair hands.`
+            `Press E to inspect the port's services and L to cast off. M opens the chart, where you can compare harbours and plot a course. Special assignments may be offered when you dock; the journal records the instructions and discoveries from your voyages. Seris reminds you to check the date of a sounding before trusting it.`
             `Lio takes the almanac and checks the tide marks. "We will begin with the canvas. The clock can wait a little. The sea will not."`
         set mirror_intro_harbour_ready true
         log "Seris Anwen has introduced you to the factions of the Mirror Sea and given you a tide almanac. Pilot Lio Meret is ready to teach you at sea."
     on complete
         conversation
             `Seris enters your name in the Pearlward register and adds a note that you have agreed to carry the measurements without altering them. "The first duty of a navigator is to preserve what was observed. The second is to say when the observation no longer describes the water."`
-            `Lio waits at the gangplank. The Wayfarer is provisioned and the berth is clear. Beyond the harbour mouth the sea is bright enough to show the bottom in places, though the chart says the channel is much deeper. He asks you to cast off when ready.`
+            `Lio waits at the gangplank. The Likewise is provisioned and the berth is clear. Beyond the harbour mouth the sea is bright enough to show the bottom in places, though the chart says the channel is much deeper. He asks you to cast off when ready.`
             `Lio waits at the gangplank with a chart rolled under his arm. "Seris can argue with the clock. We shall learn how to get a ship out of the harbour."`
         log "Completed A Berth Beneath the Clock. The harbour introduction has begun."
     complete_expression "flag('mirror_intro_harbour_ready')"

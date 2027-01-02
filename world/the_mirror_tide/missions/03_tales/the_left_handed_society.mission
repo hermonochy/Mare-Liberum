@@ -9,8 +9,8 @@ mission "The Left-Handed Society"
         expression time >= 900 and jobs >= 2
     on offer
         conversation
-            `A man brushes past you on the steps. He's left a card in your pocket. It's in the *other* pocket. It says, *WE SAW YOU SIGN THE REGISTER.*`
-            `They meet over a fishmonger's. There are eleven of them, and they've got masks on. They do the secret handshake. It's just an ordinary handshake, but it's wonderful. For once nobody has to change.`
+            `As you climb the steps at Pearlward, a man brushes past and slips a card into your pocket. The *other* pocket. It reads: *WE SAW YOU SIGN THE REGISTER.*`
+            `The society meets above a fishmonger's. Eleven masked members greet you with their secret handshake. It is an ordinary handshake, but wonderful. For once nobody has to change hands.`
             `"Brother," says the Grand Master. "Or sister. *Ladles*."`
             `There's a low groan, all round the table.`
             `"*Scissors*," says somebody, and breaks down.`

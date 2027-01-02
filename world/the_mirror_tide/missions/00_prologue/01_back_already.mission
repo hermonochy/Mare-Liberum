@@ -8,7 +8,7 @@ mission "Back Already?"
     illustration "havana"
     on offer
         conversation
-            `You came out of the fog at six this morning, and there was a harbour in front of you. It's very white. It must be Pearlward. You've never been this far from home, but your mother's got it on a plate. You'd have said that it faced the other way.`
+            `You came out of the fog at six this morning to find a white harbour ahead. It must be Pearlward. You have never sailed this far from home, though you know it from a plate in your mother's kitchen. You would have sworn it faced the other way.`
             `You've got a sloop called the *Likewise*, with eight hands, and a cargo of salt that's gone damp. There's a cork doll tied to the wheel. It was your sister's. You don't talk about that.`
             `The harbour clerk has round spectacles, and a clean collar. He looks up. His whole face opens.`
             `"Back already?" he says.`
@@ -77,7 +77,7 @@ mission "Back Already?"
     on accept
         set tib_aboard true
         conversation
-            `He goes aboard ahead of you. He knows where everything is. He ducks under the beam without looking, and he puts his bag down on the third bunk, and then he stops.`
+            `He goes aboard ahead of you, ducks under the beam without looking and puts his bag on the third bunk. Then he stops.`
             `"You've moved the stove," says Tib.`
             `It's always been there. You don't say so.`
             `"Press L to cast off," he tells you. He blushes. "You always say."`
@@ -86,14 +86,14 @@ mission "Back Already?"
         log "People" "Tib Marrable" "Nineteen years old, and enough of him for two. Says that he's been my mate for six years. I've never seen him before in my life. He'd been waiting for me on a bollard, as he'd been told to."
     on depart
         conversation
-            `You put the wheel over, and you look round, and there he is at your elbow, with the notebook open.`
+            `As you put the wheel over, you find Tib at your elbow with the notebook already open.`
             `"*UP's for more sail, and DOWN's for less,*" reads Tib. "*Take it in before you want to. LEFT and RIGHT turn her, and she'll be late, so ask her early.* You always say that it's like talking to your uncle."`
             `It is what you always say. You've never said it to anybody but the cat.`
             `"Am I testing you?" you ask.`
             `"I don't *mind*," says Tib.`
     on visit
         conversation
-            `There are candles in all the windows at Tallowmere, and it's the middle of the afternoon. Mrs Prawle keeps the shop by the steps. She's small and brown, with wax on her sleeves. She's taking a letter out from under the till before you've got the door shut.`
+            `At Tallowmere, candles burn in the windows despite the afternoon light. You follow Tib's directions to Mrs Prawle's shop beside the steps. Small and brown, with wax on her sleeves, she has a letter out from under the till before you have shut the door.`
             `"You said you'd come in and look as if you'd seen a ghost," says Mrs Prawle. "I said, *what for?* And you said, *you'll see.*" She has a good look. "Well, I do see. Sit down, lovey."`
             `It's got your name on it, in your hand. You break the seal. It's your own seal. It's the button off your good coat.`
             `*Dear Me,*`
@@ -104,7 +104,7 @@ mission "Back Already?"
             `*P.S. I can explain the goose.*`
     on complete
         conversation
-            `You read it again. You look for something in it that you wouldn't have said, and there isn't anything. You'd have put in that bit about the goose.`
+            `You read the letter again, searching for something you wouldn't have said. There isn't anything. You would have put in that bit about the goose.`
             `"You left some money," says Mrs Prawle. She counts it out. "A hundred and twenty. You said that it was so you'd start off on the right foot." She stops, with the last coin in her hand. She's looking at yours.`
             `"Funny," says Mrs Prawle. "I'd have sworn that you did that with the other one."`
         log "I had written to myself. I've got a lot to apologise for, it seems. I'm not to tell anybody that I'm not me. I'm to trust Tib, and look at people's hair, and pay for the eggs."

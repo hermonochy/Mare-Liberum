@@ -11,7 +11,7 @@ mission "Shut It After You"
         has "You're Late: done"
     on offer
         conversation
-            `It's five to six. Nobody's been to bed. The new Watch has gone down, and they've been shown where everything is. Hob's going to do the first knock. He's nervous about it. He's been practising on a saucepan.`
+            `You stay at Underhearth to hear the first knocks of the new Watch. At five to six nobody has been to bed. The replacements have gone down and been shown the machinery. Hob will make the first knock. He's nervous about it; he's been practising on a saucepan.`
             `You're all out in the yard, to hear it. Nell's got her head on Osric's shoulder. The King's asleep, sitting up.`
             `Six o'clock.`
             `There isn't anything.`
@@ -38,7 +38,7 @@ mission "Shut It After You"
             `"It was a very *quiet* night," says Ione. She's holding on to the rail. "That's what they put. I've been thinking that it would be *quiet*."`
     on when "near_port('Starfall Abbey', 2400)" once
         conversation
-            `The sea's hot. There are fish coming up, and they aren't well. Over the Abbey there's a column of steam a mile high, roaring like a train of carts going over a bridge, for ever.`
+            `Near Starfall Abbey, the sea is hot and ailing fish rise to the surface. A column of steam towers over the monastery, roaring like an endless procession of carts crossing a bridge.`
             `And then it coughs. It catches, and it starts again. You can see the top of it swaying about.`
             `It gets lower.`
             `"That isn't *us*," says Juno. "We haven't *done* anything."`
@@ -46,10 +46,10 @@ mission "Shut It After You"
             `It's so quiet that you can hear the ash landing on the deck.`
     on visit
         conversation
-            `The monks are all out on the quay, on their knees. They get up when they see you. They all begin to talk at the same time. It's down in the cellar, they say, behind the cheeses. They'd opened it. They'd been so *pleased*. And then it had gone on, and it had got louder, and nobody could get down the steps. Brother Cellarer had tried it, and he'd got no eyebrows.`
+            `At the Abbey the monks rise from their knees on the quay and start talking all at once. The trouble is in the cellar behind the cheeses. They opened the gate and were so *pleased*, until the noise grew so loud that nobody could get down the steps. Brother Cellarer tried. He's got no eyebrows.`
             `"Who shut it?" you say.`
             `They don't know. There was a boat, they say, at about five o'clock. There was only the one man in it. He'd asked if he might come through.`
-            `There's somebody sitting on the cellar step. He's small, and he's neat, or he was. His cardigan's burned off at the elbows. He's got his hands in a bucket of water. He's shaking all over.`
+            `A small man sits on the cellar step. Once he was very neat; now his cardigan is burned away at the elbows. Both hands are in a bucket of water. He is shaking all over.`
             `"Number fifty-seven," says Perrin Voss. His teeth are chattering. "The nineteenth of May. *Kindly remind the Abbey to shut the seventh after use, as it is most important.* I was going to make a speech, you see. At the Feast. They'd all got their hats on. And the lamps started, and I was counting them, and I'd got as far as *Friends*." He looks up at you. "I had it on *file*," he says.`
             choice
                 `Sit down next to him.`
@@ -67,7 +67,7 @@ mission "Shut It After You"
             `Mr Voss looks at you. You nod.`
             `"I believe," says the Comptroller of the Quiet, "that he said, *And shut it after you, it's draughty.*"`
             `For as long as it takes to draw a breath, there isn't a sound.`
-            `Then it starts. It's Brother Cellarer. He gives a sort of hiccup. The oldest one has sat down on the floor. And then it's all of them, it's forty monks, hanging round one another's necks, and howling. They're beating on the table. It has been thirty-one years. It goes on until the candles shake, and every time that it starts to stop, somebody says "*Draughty!*" and they're off again.`
+            `Brother Cellarer is the first to break, with a sort of hiccup. The oldest monk sits down on the floor. Soon forty monks are howling, clinging to one another and beating on the table. It has been thirty-one years. The candles shake; whenever the laughter begins to subside, somebody says "*Draughty!*" and they're off again.`
             `Mr Voss waits until it's over. He's put the salt straight.`
             `"I understand," he says, "that there's a place going. Underhearth. I understand that they're one short."`
         modify_entity port "Starfall Abbey" news "They've been heard laughing from two miles out. Supper now takes until midnight. Brother Cellarer's eyebrows are expected back by the summer."

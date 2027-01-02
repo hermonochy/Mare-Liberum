@@ -10,7 +10,7 @@ mission "The Sallow Reel"
         has "One Knock: done"
     on offer
         conversation
-            `There's one knock in the morning, and it's late, and it doesn't say whose it is. Osric's gone back to the bollard every day, with the carpet. Nobody's troubling him. The town thinks that he's celebrating.`
+            `The mountain now gives a single, late knock each morning. Osric keeps his vigil at the bollard with the carpet; the townspeople assume he is celebrating. With no way to tell who is still knocking, your best hope is to complete the missing gate instructions.`
             `"We've got to have the fifth," says Ione. "I've been all through the boxes. There are seven islands that had a gate. I've got a card for every one of them but the Abbey, and *this*." It's blank. It says *Old Sallow* on it. "There was a village there. I wrote to them last spring, and it came back. *Gone away.* It's all villas, now. They call it Quietwater."`
             `"Where did they go?" you say.`
             `"Embercross," says Hatty Dace, and she hits the carpet. "Warehouse Thirty-One. They had them out in a week. My cousin lent them a pot."`
@@ -23,7 +23,7 @@ mission "The Sallow Reel"
         log "We need the fifth gate. It's at Quietwater, where there used to be a village called Old Sallow. They turned everybody out, to build villas. They're in a warehouse at Embercross."
     on visit
         conversation
-            `They've chalked the village out on the floor. There are two hundred people living in Warehouse Thirty-One, and everyone's in the right place. There's a chalk street, and a chalk pump. An old woman lets you in at a chalk gate. She waits for you to shut it.`
+            `At Warehouse Thirty-One you ask the displaced villagers about their old dance. Two hundred people are living in a village drawn in chalk on the floor, each in the right place. There is a street, a pump and a gate. An old woman lets you in through the gate and waits for you to shut it.`
             `"Granny Tench," she says. "That's the duck pond. Go *round*."`
             `You go round.`
             choice

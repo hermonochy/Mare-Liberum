@@ -13,7 +13,7 @@ mission "Six Dozen Gross"
         expression time >= 2100 and jobs >= 4 and combat_rating >= 3
     on offer
         conversation
-            `"It's six dozen gross," says the egg factor. He's holding his hands about an inch away from everything. "It's for the Court. They've got a *craze*. Lord Finch saw somebody having six of them, fried, at the Oyster and Lamp, every night, by the window, and looking so *mysterious*. Now they're all doing it. They sit there and stare at a boot scraper."`
+            `At Plenty, an egg factor asks whether you will escort his shipment to the Court. He holds his hands an inch clear of everything. "Six dozen gross. They've got a *craze*. Lord Finch saw somebody eating six fried eggs every night at the Oyster and Lamp, by the window, looking so *mysterious*. Now they're all doing it. They sit there and stare at a boot scraper."`
             `There's a skull and crossbones, out beyond the bar. It's got a bit of toast painted under it.`
             choice
                 `"Nobody's to sneeze. Cast off."`
@@ -31,6 +31,6 @@ mission "Six Dozen Gross"
             `"If only we'd had a *pan*," says the cook.`
     on visit
         conversation
-            `They unload them by hand. There's a line of people from the quay to the kitchens, all holding their breath. There's only the one broken. It's the last one. The factor was so relieved that he'd sat down on it.`
+            `At Pearlward, a chain of people stretches from quay to kitchens, unloading the eggs by hand and holding their breath. Only one breaks. The last one. The factor was so relieved he'd sat down on it.`
     on complete
         log "Got the eggs in. They're all sitting in the windows along the square, looking out. None of them knows what for."

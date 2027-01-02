@@ -10,7 +10,7 @@ mission "The Observatory's Missing Night"
     offer_expression "flag('mirror_revised_02') and not flag('mirror_revised_03')"
     on offer
         conversation
-            `Seris spends the voyage trying to teach you the difference between a bearing and a longitude. When you ask whether the stars can simply be wrong, she grins. "That is a much better question than you think."`
+            `Before you leave Nacre for the observatory, Seris tries to teach you the difference between a bearing and a longitude. When you ask whether the stars can simply be wrong, she grins. "That's a much better question than you think."`
             `Seris has brought a notebook with a blank page headed EASTERN HARBOUR. "If Neral proves me wrong, I shall use it for shopping lists."`
             choice
                 `"Very well. We sail for Last Meridian."`

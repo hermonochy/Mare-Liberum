@@ -14,7 +14,7 @@ mission "Noise, Fire and Subsidence"
         expression since_mission("Six O'Clock") >= 700
     on offer
         conversation
-            `He's from over the water. He's called Mr Pinner, and he's got a cold, and galoshes. He's been sent by Messrs Pym and Son.`
+            `At Embercross, a stranger with a briefcase asks whether you witnessed the events at Quietwater. Mr Pinner, sent from overseas by Messrs Pym and Son, has galoshes and a cold.`
             `"It's the policy on these islands," says Mr Pinner. "*Noise, fire, and subsidence*. Eleven millions. We'd understood that it was a formality." He looks at his notes. "I'm told that on the night of the fourteenth there was a *noise*."`
             `There was. You remember it. When the seventh gate went, they'd heard it two hundred miles off.`
             `"There was a fire," says somebody helpfully. "That was Blackwake. They got carried away."`
@@ -35,7 +35,7 @@ mission "Noise, Fire and Subsidence"
         log "It's been in my hat."
     on visit
         conversation
-            `They stamp it at Tally. It takes nine clerks. It goes up the stairs, and it comes down again, and there isn't a sound in the whole building.`
+            `At Tally, the document passes through nine clerks before it is stamped. It goes upstairs and comes down again without a sound in the building.`
             `"What would you like done with it?" says Miss Ogle. She's in charge of the Quiet now. There isn't very much of it. "It's yours."`
             `There's a pile on the counter, next to her. They've been coming in all week, by every boat. They're Quiet Bonds. There are forty thousand of them. People haven't asked for anything. They'd just thought that they ought to hand them in. The one on the top is for six hundred and forty.`
             choice

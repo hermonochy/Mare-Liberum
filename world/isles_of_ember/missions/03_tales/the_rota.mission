@@ -9,7 +9,7 @@ mission "The Rota"
         expression jobs >= 2
     on offer
         conversation
-            `They've got it on a board. MONDAY, it says, LAMP: JEM. GOAT: PRU. SOUP: EVERYBODY. They've been round it two hundred and eight times.`
+            `At the settlement, you ask about a schedule posted on a board. MONDAY: LAMP: JEM. GOAT: PRU. SOUP: EVERYBODY. The inhabitants have been round it two hundred and eight times.`
             `"There was going to be a boat," says the tallest. "For the changeover. It was going to be at Michaelmas." He doesn't say which one. "We wondered if they'd moved it. It isn't that we *mind*. Only, Pru's been down for a bath since the Tuesday."`
             `"Did you never think of just stopping?" you ask them.`
             `They all look at each other, going down in order of height. It's plain that they've talked about it. "Well, it's a *lamp*," says the smallest.`

@@ -10,7 +10,7 @@ mission "The Meridian Agreement"
     offer_expression "flag('mirror_revised_12') and not flag('mirror_revised_13')"
     on offer
         conversation
-            `Seris asks Kesh whether the Iri would prefer a private meeting. Kesh considers this. "No. Your people should see us. But no guns." She promises there will be no salute.`
+            `Before departing for Pearlward, Seris asks whether Kesh would prefer the meeting with the human authorities to be private. Kesh considers it. "No. Your people should see us. But no guns." She promises there will be no salute.`
             `Seris asks whether you remember the chalk mark at Pearlward. "I thought the tide was the mystery. I was rather pleased with myself. Imagine how much I had missed."`
             choice
                 `"Very well. We sail for Pearlward."`
@@ -19,7 +19,7 @@ mission "The Meridian Agreement"
                     defer
     on visit
         conversation
-            `The harbour clock strikes noon as the Iri delegation steps ashore. The Court and Concord agree to keep the passage open under joint pilotage. The Iri retain their machinery and decide which designs to share. The Tidebound League offers salvage and transport services under the same rules.`
+            `The harbour clock strikes noon as the delegation lands. The Court and Concord agree on joint pilotage through the reopened passage. The Iri will retain control of their machinery and decide which designs to share. The Tidebound League offers its salvage and transport services under the agreement.`
     on complete
         add_port_service "Reedhaven" trade
         add_port_service "Reedhaven" repairs

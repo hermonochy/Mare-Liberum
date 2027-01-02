@@ -10,7 +10,7 @@ mission "The Clockmaker's Holiday"
     offer_expression "flag('mirror_revised_03') and not flag('mirror_revised_side_02')"
     on offer
         conversation
-            `Neral's friend, clockmaker Joss, has not left his workshop in eleven years. He has finally agreed to spend a day fishing, provided someone can carry him and his absurd collection of clocks to Tallowmere.`
+            `At Asterport, Neral introduces you to his fellow clockmaker Joss, who has scarcely left his workshop in eleven years. He has agreed to a day's fishing at Tallowmere, provided he can bring his rather extensive collection of clocks.`
             `Joss arrives with a clock wrapped in each spare shirt. Neral asks him which one tells the time for fishing. Joss considers this a serious question.`
             choice
                 `"Very well. We sail for Tallowmere."`
@@ -19,7 +19,7 @@ mission "The Clockmaker's Holiday"
                     defer
     on visit
         conversation
-            `Joss spends the first hour comparing his watch with the harbour bell. A fisherman takes the watch away and hands him a line. By sunset Joss has caught nothing, but he has stopped checking the time.`
+            `At Tallowmere, Joss spends his first hour comparing his watch with the harbour bell. A fisherman confiscates the watch and puts a fishing line into his hands. By sunset Joss has caught nothing, but has ceased to enquire what time it is.`
     on complete
         set mirror_revised_side_02 true
         conversation

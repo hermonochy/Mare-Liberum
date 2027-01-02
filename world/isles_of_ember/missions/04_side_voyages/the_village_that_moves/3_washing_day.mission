@@ -13,7 +13,7 @@ mission "Washing Day"
         expression since_mission('The Small Girl with the String') >= 500 and jobs >= 4
     on offer
         conversation
-            `She's rowed eleven miles. She's got blisters, and the exercise book is down the front of her jersey.`
+            `At Lanternfall, a small rowing boat comes in and its exhausted captain makes straight for you. Tilly has rowed eleven miles. Her hands are blistered and the exercise book is tucked down the front of her jersey.`
             `"It's Mrs Dunnet's," says Tilly Gudgeon. She's so out of breath that she has to draw it for you. Mrs Dunnet's is an island, about a quarter of a mile across, with one house on it, and one Mrs Dunnet. There's a dotted line going straight into the front door. "We got a wind I didn't know about. I've got out all the sheets, and the tablecloths, and the curate's *things*, and it isn't enough. I can't get her head round. I need ten lots of sailcloth. I've got four pounds."`
             `"Have you told your uncle?"`
             `"He's made a speech," says Tilly bitterly. "He says that Mrs Dunnet is to *stand back*."`
@@ -30,7 +30,7 @@ mission "Washing Day"
     on visit
         remove_cargo canvas 10
         conversation
-            `You can see Mrs Dunnet. She's on her doorstep with a broom. She's about sixty yards away, and there's a good deal less of it every minute.`
+            `As you draw near Flotsam, you can see Mrs Dunnet standing on her doorstep with a broom. Sixty yards separate her from the drifting village, with a good deal less every minute.`
             `They're all out on the front with their arms folded, telling her to move. Nobody's looking up the hill. That's as well. Your whole crew's up there, with ten lots of sailcloth, and every clothes peg in the village, and a child of nine is telling them what to do.`
             `"*Haul!*" says Tilly. "Not you, you're pulling the *vicarage!* Now *let go!*"`
             `It goes up with a crack like a gun. The whole of Flotsam leans over. There are ducks sliding down the high street. The church bell rings, all by itself. Very slowly, with a noise like a cow getting up, thirty houses and a pond start to turn.`

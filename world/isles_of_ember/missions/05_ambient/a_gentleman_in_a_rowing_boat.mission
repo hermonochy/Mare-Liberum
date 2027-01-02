@@ -10,7 +10,7 @@ mission "A Gentleman in a Rowing Boat"
     speaker offer "A gentleman in a rowing boat"
     on offer
         conversation
-            `He's rowed out to you, in a good suit. He's got a case on his knees. "Quiet Bonds!" he says. "Have you thought about your *future*, Captain? When the Last Knock comes, will you be lying in bed with your feet up? Or will you be out *here?*"`
+            `A gentleman in a good suit rows out to your ship, a case balanced on his knees. "Quiet Bonds! Have you thought about your *future*, Captain? When the Last Knock comes, will you be lying in bed with your feet up? Or will you be out *here?*"`
             choice
                 `"I rather like it out here."`
                     `"Oh," says the gentleman. He looks about him. It's a lovely morning. He takes off his hat, and the wind gets at his hair. "Do you know," he says, "I've never looked up."`

@@ -9,6 +9,6 @@ mission "Terribly Sorry"
     event_faction "Ashen Compact"
     event_attitude "hostile"
     event_action spawn_fleet "Captain Crumb's Ships" "Captain Crumb" 1 2 2 0.45 900 "Sloop" "Brigantine" fighting bounty attitude=hostile faction="Ashen Compact" bounty=30
-    event_announcement "Black sails. A very large man is waving a tray at you. \"We're ever so sorry about this!\" he shouts. \"Would you mind *stopping?*\"" 8
+    event_announcement "Black sails. A very large man waves a tray at you. \"We're ever so sorry about this!\" he shouts. \"Would you mind *stopping?*\"" 8
     event_journal_entry "We were set on by the Ashen Compact. They apologised before they started."
     event_on_complete journal "The Compact have gone. There was a basket of rolls floating where they'd been."

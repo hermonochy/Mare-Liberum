@@ -10,7 +10,7 @@ mission "A Fishing Boat with a Question"
     speaker offer "A woman in a fishing boat"
     on offer
         conversation
-            `She's hove to, right across your bow. She's got her nets in, and it's the middle of the day.`
+            `A fishing boat heaves to across your bow. Her nets are in, although it's the middle of the day. Somebody aboard signals for a word.`
             `"You're the one who's been to Cold Harbour," she says. "I'm not asking you what you saw. I've got three children. I just want to know if I ought to take them a long way off." She's holding on to the tiller with both hands.`
             choice
                 `"Yes. Until the fourteenth."`

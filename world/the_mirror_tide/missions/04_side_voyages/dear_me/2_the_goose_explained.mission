@@ -10,7 +10,7 @@ mission "The Goose Explained"
         has "A Warrant About a Goose: done"
     on offer
         conversation
-            `"It was tied on to her foot," says Cutlass Meg. She gives it to you. It's a blue ribbon, and there's something written along it, in ink, very small. *Dear Me*, it says. *Sorry. Look under her.*`
+            `When you return to Meg's stall, she hands you a blue ribbon she removed from the goose's foot. Tiny letters in ink read: *Dear Me. Sorry. Look under her.*`
             choice
                 `"Under the goose?"`
                     `"*I* wasn't going to," says Meg. She shows you her thumb.`
@@ -21,7 +21,7 @@ mission "The Goose Explained"
         log "There's a note for me, on the goose's ribbon. It says to look under her."
     on visit
         conversation
-            `There's bunting up at Seldom. They've all come down to the quay, with the chairs. The band's playing its tune.`
+            `At Seldom, bunting decorates the waterfront and the townspeople have gathered on the quay with their chairs. The band is playing its tune.`
             `In the middle of it there's the goose. She's sitting on a velvet cushion, in the Mayor's chair, with a chain on. She looks at you. You've seldom felt so inadequate.`
             `"We'd never had a *mayor*," says an old woman. "Nobody'd come. We thought, well, she's been to places. And she doesn't make speeches." She lowers her voice. "She hasn't sneezed since. We don't *mind*. It's nice to have somebody to ask."`
             `You take off your hat to her. You hold your breath, and slide your hand underneath.`

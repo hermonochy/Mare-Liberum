@@ -10,7 +10,7 @@ mission "The Pearl That Wasn't"
     offer_expression "flag('mirror_revised_02') and not flag('mirror_revised_side_01')"
     on offer
         conversation
-            `Lio has been asked to certify a pearl the size of a plum. He suspects it is a clever imitation, but the buyer has already promised it to his intended bride. He asks you to carry it to a diver who knows genuine pearls.`
+            `At Nacre, Lio asks whether you would take an unusually large pearl to an expert in Pearlward. It is the size of a plum. He suspects an imitation, but the buyer has already promised it to his intended bride.`
             `Lio holds the pearl beside a genuine one. "The large one is suspiciously perfect. Unfortunately the buyer has already composed a poem about it."`
             choice
                 `"Very well. We sail for Pearlward."`
@@ -19,7 +19,7 @@ mission "The Pearl That Wasn't"
                     defer
     on visit
         conversation
-            `The diver turns the object in the light and finds a seam. It is made of two shells glued together. The buyer is devastated until the diver offers to show him a smaller, genuine pearl within his means.`
+            `The diver at Pearlward turns the pearl in the light and finds a seam: two shells glued together. The buyer looks crestfallen. She takes him aside to show him a smaller, genuine pearl he can afford.`
     on complete
         set mirror_revised_side_01 true
         conversation

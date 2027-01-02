@@ -12,7 +12,7 @@ mission "One for Yes"
         has "It Seems Rude Not To: done"
     on offer
         conversation
-            `Osric hasn't sat down since. He's polished every lamp in the store twice.`
+            `After the morning's extraordinary exchange, you return to the lamp store to see what Osric intends to do. He hasn't sat down since; every lamp has been polished twice.`
             `"I can't *say* anything to her," he says. "That's what it is. I've only got the one knock, and all it means is, I've forgotten my key." He's got a lamp in each hand. He puts them down, and picks up two others. "She's got a sister, Hatty. At Kindling. They had the one bedroom between two rooms, when they were girls. They used to rap on the wall all night. It drove their mother mad."`
             `"Would she remember it?"`
             `"Hatty remembers what I had on at the *wedding*," says Osric. "She brings it up."`
@@ -35,9 +35,9 @@ mission "One for Yes"
                     `"Shopping," says Mrs Hale, when she sees you looking.`
     on waypoint_1
         conversation
-            `Hatty Dace caulks boats. She's under one. You talk to her boots.`
+            `At the boatyard, you find Hatty Dace caulking the underside of a boat. You explain what you need to her boots.`
             `"Is he eating?" says the nearer boot.`
-            `You say that you think so. You say what you've come for. There's a good deal of hammering, and then it stops.`
+            `You tell her what you have come for. For a while the hammering continues; then it stops.`
             `She slides out on her back. She's a square woman of sixty with tar up to the elbows. She has a look at you, and then she has a look at the mountain. He's sitting there over the sheds, with his bit of smoke.`
             `"One was yes," says Hatty. "Two was no. Three was, *blow the candle out, she's coming.*" She gets up. It takes her some time. "Why does he want to know?"`
             choice
@@ -73,13 +73,13 @@ mission "One for Yes"
                 goto seven
             label seven
                 `There's a shutter going up, somewhere behind you. You haven't got long. Osric's trying to think of thirty-one years' worth of things, and none of them has got a yes or no in it.`
-                `But she's started again by herself. It isn't one, and it isn't two. It's slow, and steady, and there's a gap at the end, and then she does it over.`
+                `But she has started knocking again, neither one nor two. A slow, steady pattern with a pause at the end, repeated over and over.`
                 `*Seven*, you count. Then there's the gap. *Seven.*`
                 `"Seven what?" says Osric. "Nell? Seven *what*, love?"`
                 `*Seven. Seven. Seven.*`
     on complete
         conversation
-            `It stops when the sun gets on to the quay. You both look round. There's a man in a grey hat standing outside the bond shop. He's got a grey book, and he's writing in it.`
+            `The knocking stops when the sun reaches the quay. Outside the bond shop, a man in a grey hat has been watching you both. He is writing in a grey book.`
             `"Good morning," he calls. "Lovely and quiet, isn't it?"`
             `He lifts up his hat to you as he goes.`
         log "It's her. She says that there's somebody with her. She doesn't seem to be sure whether she's all right. Then she knocked seven, over and over, and we don't know what it means."

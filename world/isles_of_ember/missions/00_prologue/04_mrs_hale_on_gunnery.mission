@@ -6,7 +6,7 @@ mission "Mrs Hale on Gunnery"
         expression (at_sea and flag('tutorial_oars_practised') and mission('Mrs Hale on Rowing') == 'done')
     on accept
         conversation
-            `"I don't hold with guns," says Mrs Hale. "You'd better know how they work."`
+            `When you have open water around the ship, Mrs Hale suggests practising with the guns. "I don't hold with guns," she says. "You'd better know how they work."`
             `"A's for the left, and D's for the right. There's W for the front and S for the back, if you ever buy any. But what you've got points out of the *sides*. So if there's somebody you don't care for, you've to turn your shoulder to him first. It's just like a party."`
             `She puts a finger in each ear. "Let one off," she says, rather loudly. "Go on! At nobody!"`
     to complete

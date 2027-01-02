@@ -13,7 +13,7 @@ mission "The Reflection of Captain Twelve"
         expression time >= 2200 and jobs >= 4 and combat_rating >= 4
     on offer
         conversation
-            `He's called Twelve because he's fought eleven duels. He's very proud, and he's very handsome, and he's got his arm in a sling.`
+            `At Mercy's Price, a handsome captain with his arm in a sling asks for assistance. He's called Twelve because he's fought eleven duels, of which he is extremely proud.`
             `"I was *practising*," says Captain Twelve. "In front of the glass. One does. And he *lunged*." He turns back the sling. It's only a scratch. He shows you as if it had been a letter from a lady. "He's better than I am. He's *always* been a fraction quicker. I'd thought that I was imagining it." There's a ship, he says. She's just like his, and she lies out there, in the flat water, and waits for him. Her name's on backwards. "I can't do it. I know everything that I'm going to do, and so does *he*. It wants somebody who fights like a *pig*." He bows. "I've heard you recommended."`
             choice
                 `"I'll take that as it was meant."`
@@ -34,7 +34,7 @@ mission "The Reflection of Captain Twelve"
             `"Neither had I," he says. "I haven't felt like that for *years*."`
     on visit
         conversation
-            `You've brought him back with you. You thought that it was time. They stand on the quay, with a yard between them. They both put up an eyebrow. They both look away, and smooth down their coats, and they both look back.`
+            `Back at Mercy's Price, you bring the two captains together. They stand a yard apart on the quay. Both raise an eyebrow, look away, smooth their coats and look back at precisely the same moment.`
             `"You drop your shoulder," says Captain Twelve stiffly. "In the third position."`
             `"I *know* I do," says Captain Twelve. "Nobody had ever been good enough to *see*."`
     on complete

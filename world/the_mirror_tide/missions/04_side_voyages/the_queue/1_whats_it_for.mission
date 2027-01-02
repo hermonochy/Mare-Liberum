@@ -9,9 +9,9 @@ mission "What's It For?"
         expression time >= 1600 and jobs >= 3
     on offer
         conversation
-            `You join on at the end. It seems the easiest way. There's a man in front of you with a stool, and a thermometer, and a small dog.`
+            `At Last Meridian, you discover a queue stretching uphill. You join the end to find out what it is for. The man ahead has a stool, a thermometer and a small dog.`
             `"I saw a queue," he says. "And I thought, well, it must be for something *good*." He's been there for six years. He's got married. She was two in front.`
-            `You go up along the line. There's a cobbler, and there are some nuns. There's a school. It goes by the beacon, and round the back of it, and in the end there's a door in a wall. There's a very old woman in front of it, on a camp chair, in a hat with cherries. Her name's Miss Hetty Loam.`
+            `You follow the queue past a cobbler, some nuns, a school and the beacon. At last it ends at a door in a wall. Before it sits a very old woman on a camp chair, wearing a hat decorated with cherries. Her name is Miss Hetty Loam.`
             `"I'm first," says Miss Loam. She says it pleasantly, but she puts a hand on the doorknob.`
             choice
                 `"What are you waiting for, Miss Loam?"`
@@ -34,7 +34,7 @@ mission "What's It For?"
         log "I've found the front of the queue. It's an old lady called Hetty Loam. Her young man went to get a ladder, and said that he wouldn't be a minute. Everybody else just stood behind her."
     on visit
         conversation
-            `There's a shop at Greywater with ladders outside it. There's a little old man up one of them, cleaning the sign. PRIGG, it says. He's got one leg that's shorter than the other.`
+            `At Greywater, you find a shop with ladders outside. An old man with one leg shorter than the other is cleaning the sign from the top of one of them. PRIGG, it reads.`
             `"Walter Prigg?" you call up. "Hetty Loam would like to know if you've got that ladder."`
             `He doesn't fall off. You'd been afraid that he would. He comes down it, very slowly, one rung after another, and he sits on the bottom.`
             `"I fell off the boat," says Walter. "I broke it in three places. I was in the hospital until the spring. And I thought, well, she'll have gone home. And then it was a year, and I thought, what would I *say?* And then it was ten." He's looking down at his hands. "She'll have got married," he says. "She'll have grandchildren. I used to think about them. I'd given them names."`

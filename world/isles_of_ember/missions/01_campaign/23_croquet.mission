@@ -13,7 +13,7 @@ mission "Croquet"
         has "Captain Thorne Regrets: done"
     on offer
         conversation
-            `They've all gone. The harbour's empty. Mrs Bunce has taken the whole family back to Hearthmere, and there are nine little girls at Mothlight with a rope, standing round an iron wheel. The ringers have put on clean slippers. Hob's people are singing at Blackwake, and the monks at Starfall Abbey are having their supper early.`
+            `At last the night of the opening approaches. The harbour is empty: Mrs Bunce has taken her family back to Hearthmere, nine little girls at Mothlight stand with their skipping rope around an iron wheel, and the ringers have put on clean slippers. Hob's people are singing at Blackwake; the monks of Starfall Abbey are having supper early.`
             `Hob himself is off Embercross, with the relief. There are six of them. He's been round twice to see if they're warm enough.`
             `"It starts at Hearthmere, when the sun goes," says Juno. "They'll light up, and then Mothlight goes. And then Lanternfall, and the Sable Steps. Four lamps. When you can see four, it's *you*." She's done it in columns. She looks dreadful. She looks as if somebody had lit a lamp in her.`
             choice
@@ -25,23 +25,23 @@ mission "Croquet"
         log "It's the fourteenth. Everybody's at their gate. We've got to have the croquet lawn up by sunset, and then wait for four lamps."
     on waypoint_1
         conversation
-            `They're all out on the quay, in their good boots. There are forty of them, and Amos. Granny Tench has swept out Warehouse Thirty-One, and washed the floor. There isn't a chalk mark left.`
+            `Before going to the fifth gate, you collect the villagers and Amos. Forty people in their good boots are waiting on the quay. Granny Tench has swept Warehouse Thirty-One and washed the floor; not a chalk mark remains.`
             `"Well, we shan't be *needing* it," says Granny Tench.`
             `They've brought eleven spades, and a pickaxe, and the babies.`
     on visit
         conversation
-            `There are bunting, and strawberries, and three hundred people in paper hats. There's a band. There's a cake in the shape of the mountain, and it's as big as a hen house. The man in the striped waistcoat comes running. His name's Dabney. He's so happy. He's had *guests*.`
+            `At Quietwater, the croquet party is in full swing: bunting, strawberries, three hundred people in paper hats and a cake shaped like the mountain, as big as a hen house. The man in the striped waistcoat comes running to greet you. Dabney is delighted. He's had *guests*.`
             `"We've come about the lawn," you say. You take the card out of your hat.`
             `Mr Dabney reads it. He looks at forty people in heavy boots. "He did say that a bet's a bet," says Mr Dabney faintly. "Would you, that is, do you think that you could go *round* the hoops?"`
             `Granny Tench spits on her hands.`
             `It takes until the evening. The turf comes up in rolls. After that there's a foot of cement, and the bosun goes at it as if it had said something about his mother. The guests have brought their chairs closer. They think that it's part of the entertainment. Some of them have started to bet.`
             `The sun's on the water when the pickaxe rings.`
-            `It's black, and it's round, and it's twelve feet across. There are marks worn in the iron. They're the marks of feet.`
+            `The exposed iron is black, circular and twelve feet across. Worn marks score its surface: the marks of feet.`
     on complete
         conversation
             `It gets dark. Nobody's told the band to stop, but they have.`
             `"There," says Juno.`
-            `It's very small, and it's a long way off. It's only a spark. It's Mrs Bunce. *Quarter turn, and wait, and half a turn back.* You all stand there and look at it. After a while there's another. That'll be the little girls. They'll have got to twelve, and stood on one leg. Then there's Lanternfall. *Shh.* Then there's a long gap, and somebody's baby starts up, and is hushed. And there it is, high up, at the top of four hundred steps. That's four.`
+            `A distant spark marks the first signal. Mrs Bunce: *Quarter turn, wait, half a turn back.* A second light follows from Mothlight, where the little girls will have reached twelve and stood on one leg. Then Lanternfall. *Shh.* A long pause; a baby starts crying and is hushed. At last a light appears atop the four hundred steps. That's four.`
             `"Amos," says Granny Tench.`
             `He tucks it in under his chin, and he leans.`
             `*Three steps forward.* You can feel the lid go round. *One step back.* They've got their heads up. They're dancing it on the Stamping Ground, at home, with the whole sky over them. They're *flying*. He's holding the note, and holding it, and there are eighty boots in the air.`

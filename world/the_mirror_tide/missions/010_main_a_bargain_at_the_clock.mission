@@ -10,7 +10,7 @@ mission "A Bargain at the Clock"
     offer_expression "flag('mirror_revised_09') and not flag('mirror_revised_10')"
     on offer
         conversation
-            `Seris asks you to carry Kesh's list of materials to the Concord council. The Iri offer their pump designs in return, but will not surrender control of the regulator.`
+            `With the danger to Reedhaven now clear, Seris asks you to carry Kesh's list of repair materials to the Concord council. The Iri will share their pump designs in exchange for supplies, but will not surrender control of the regulator.`
             `Kesh has drawn the required pieces to scale. Seris points to the largest beam. "This is not a gift of curiosity. It is the difference between a working gate and a flooded home."`
             choice
                 `"I will ask the council to publish the Iri designs only with their permission."`
@@ -25,7 +25,7 @@ mission "A Bargain at the Clock"
                     defer
     on visit
         conversation
-            `The council is astonished by Kesh's drawings. A shipwright immediately proposes a contract; a pilot asks whether the pumps could keep the dry docks open at low tide. The councillors agree to provide materials. Then a Court officer arrives with an order forbidding the export of metal to the eastern harbour.`
+            `At Asterport, the councillors pore over Kesh's drawings. A shipwright proposes a contract; a pilot wonders whether the pumps could keep the dry docks open at low tide. Just as they agree to supply the Iri, a Court officer arrives with an order forbidding the export of metal to the eastern harbour.`
     on complete
         set mirror_revised_10 true
         conversation

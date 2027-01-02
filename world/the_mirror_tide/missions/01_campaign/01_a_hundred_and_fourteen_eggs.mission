@@ -10,7 +10,7 @@ mission "A Hundred and Fourteen Eggs"
         has "You Always Say: Write It Down: done"
     on offer
         conversation
-            `The rain stops at a quarter to five. They all clap, in gloves. A girl in an apron works her way along the row, and she gives you a piece of paper.`
+            `While ashore at Serein, you join the crowd listening to the rain gardens. The rain stops at a quarter to five and everyone applauds, in gloves. A girl in an apron works her way along the row, asks for your name and hands you a bill.`
             `*The Oyster and Lamp, Pearlward. To Capt. <player_name>. Eggs, fried, 114. Table by the window, 19 nights. Mrs Gammon would be glad to see you, and will be gladder when she has.*`
             `"A hundred and *fourteen*," you say.`
             `"You had six every night," says Tib. "I had to help you with them. You said that you'd got to look as if you were there for something."`
@@ -34,15 +34,15 @@ mission "A Hundred and Fourteen Eggs"
         log "I owe the Oyster and Lamp, at Pearlward, for a hundred and fourteen fried eggs. I had six every night for nineteen nights, at the table by the window. Tib says that I didn't like them."
     on visit
         conversation
-            `Mrs Gammon's got forearms like a coachman. She doesn't ask what you'd like. She puts six of them down in front of you.`
-            `It's a small table, in the bow window. You can see right across the square. There's the Luminous Court, with its nine tall lamps along the front. There's a side door, and a step, and a boot scraper. That's all. You look at the boot scraper for an hour. The eggs go cold.`
+            `At the Oyster and Lamp in Pearlward, you ask Mrs Gammon to explain the bill. She has forearms like a coachman and does not ask what you would like. She puts six eggs down in front of you.`
+            `Your table in the bow window overlooks the Luminous Court, with nine tall lamps across its front. A side door, a step, a boot scraper. For an hour you study the boot scraper. The eggs go cold.`
             `"You always sat on the *other* side," says Mrs Gammon, going by. "So's you'd have your fork hand free."`
-            `You get up, and go round. You drop your fork. You bend down for it, and you see the underneath of the table.`
+            `You circle the table, drop your fork and bend to retrieve it. From there you can see the underside of the table.`
             `It's been written on, with a knife, in very small letters. It's your writing. There are nine names. VAUNT. FINCH. MARL. DUNMOW. TOLLIVER. ASH. BREE. CARNOW. SELWYN. Those are the Lights. There are nine of them, and they sit in the Court, and they're the nearest thing that there is to a government. There's something next to three of the names. *FINCH, Tues., L to R. DUNMOW, Fri., L to R. BREE, Sun., L to R.*`
             `And then, at the bottom, and it's been cut deeper: *NOT JUST HAIR. LOOK WHO'S HAPPY.*`
     on complete
         conversation
-            `The side door opens. A gentleman comes out on to the step. He's got a gold chain on, and grey hair, with a parting in it as straight as a ruler. It's on the right. He breathes in. He looks at the sky. He goes straight across to the flower woman, and he buys the lot.`
+            `Outside the Oyster and Lamp, a side door opens. A gentleman with a gold chain and an immaculate parting steps into the street. His hair is parted on the right. He takes a deep breath, looks up at the sky and crosses straight to the flower woman. He buys the lot.`
             `"Well, *I* never," says Mrs Gammon. "That's Lord Finch, that is. He had her moved on, last winter. He's allergic." She watches him go skipping down the steps with his arms full. "They do say that he's had a *change*," says Mrs Gammon.`
             `You pay for the eggs. She bites one of the coins.`
             choice

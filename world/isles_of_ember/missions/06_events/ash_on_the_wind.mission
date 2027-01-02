@@ -4,7 +4,7 @@ mission "Ash on the Wind"
     event_delay 20 60
     event_action set_sea_state rough 200
     event_action set_flag "ash_seen" true
-    event_announcement "It starts to snow. It isn't cold. The bosun holds out his hand, and looks at what's in it, and wipes it off on his trousers." 8
+    event_announcement "Something like snow begins to fall, though the air is warm. The bosun catches a little in his palm, examines it and wipes the ash on his trousers." 8
     event_journal_entry "There was ash coming down today, a long way out. It was as fine as flour. It hasn't done that in anybody's memory."
     event_max_triggers 1
     event_pause_while_docked true

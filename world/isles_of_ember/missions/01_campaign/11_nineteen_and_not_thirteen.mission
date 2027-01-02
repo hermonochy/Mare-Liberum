@@ -17,7 +17,7 @@ mission "Nineteen, and Not Thirteen"
         has "The Statue of Nobody: done"
     on offer
         conversation
-            `"The bell's third," says Ione. "I've heard it. They do eleven, and then they wait, and then they do the last one. I asked them what they were waiting for, and an old man said *shh*." She's walking up and down your deck, with the cards in her hand. "I want to ask them again. I think I said it wrong."`
+            `The statue has confirmed the fourth gate, but Ione is still uncertain about Lanternfall's instructions. She paces your deck with the relevant cards. "The bell's third. I've heard eleven strokes, a pause, then one more. I asked what they were waiting for and an old man said *shh*. I want to ask them again. I think I said it wrong."`
             `"How did you say it?"`
             `"I laughed," says Ione.`
             choice
@@ -50,11 +50,11 @@ mission "Nineteen, and Not Thirteen"
             `"Somebody's telling them," says Juno. She says it under her breath, and she looks all round the deck. She's counting people.`
     on visit
         conversation
-            `The ringers at Lanternfall are six old men in felt slippers. They look at Ione. They remember her.`
+            `At Lanternfall, you ask the bell-ringers to show Ione their ceremony again. Six old men in felt slippers eye her. They remember her.`
             `"I'm sorry that I laughed," says Ione. "I think that it might be the most sensible thing that I've ever heard of in my life."`
             `They talk about it in a corner. Then the oldest one gives you all a pair of slippers.`
-            `It's very high up. There's a grating in the middle of the floor, and if you look down it then you can see all the way through the tower, and through the crypt, to something that's moving in the dark and might be the sea. The bell's as big as a cottage. They ring eleven. Your teeth hum.`
-            `And then they wait. They've got their heads bent, and they're all holding their breath, and so you do as well. You can hear your own blood. It goes on, and on. One of the hands has started to go blue.`
+            `High in the tower, a grating lets you look straight down through the crypt to something moving in the dark, perhaps the sea. The bell is as big as a cottage. At the eleventh stroke your teeth are humming.`
+            `The ringers bow their heads and hold their breath. You follow suit. In the silence you can hear your own pulse. One of the hands has started to go blue.`
             `And up through the floor, from a long way down, there comes a sigh.`
             `*Now*, says the old man's finger. They ring the twelfth.`
             choice

@@ -11,7 +11,7 @@ mission "The Boy with the Big Glass"
     speaker offer "A boy at the top of two hundred and six steps"
     on offer
         conversation
-            `The boy who's minding the light is called Wilf. He's ten. He's got Juno's list pinned on his front, all four pages of it.`
+            `On a visit to Mothlight, you stop to ask after Juno. The ten-year-old boy minding the light introduces himself as Wilf. All four pages of her list are pinned to his front.`
             `"I've done everything but thirty-one," he says. He holds it out to you, so that you can see. *31. If you get lonely, there's somebody on the quay at Ashen Crown every morning with a carpet. You can wave. She won't see you. It does help.*`
             choice
                 `"Have you waved?"`

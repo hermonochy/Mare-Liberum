@@ -10,7 +10,7 @@ mission "An Hour and One Minute"
         expression time >= 1700 and jobs >= 3
     on offer
         conversation
-            `Professor Umber has got a stopwatch in either hand. He clicks them both.`
+            `Professor Umber has asked you to help investigate a fault in the local timepieces. When you meet him, he has a stopwatch in either hand. He clicks them both.`
             `"It's every *single one*," he says. "I've tested forty. The parson's sermons are a minute over. The eggs are *hard*. There are four thousand of these in the isles, and she's been selling them for fifty years." He works it out. He's the kind who does it with his lips. "It comes to three hundred and eighty *years*. She's put an extra three hundred and eighty years into circulation, and she hasn't told *anybody*."`
             choice
                 `"I'll take you to see her."`
@@ -24,7 +24,7 @@ mission "An Hour and One Minute"
         log "Every hourglass from Sandglass runs for an hour and a minute. Professor Umber is going to have it out with the woman who makes them."
     on visit
         conversation
-            `Tamsin Grit's turning them over. She doesn't stop for a professor. She's got four hundred to do.`
+            `At Sandglass, you bring the Professor to Tamsin Grit's workshop. She keeps turning her hourglasses over. Professor or no professor, she has four hundred to do.`
             `"Yes, I know," says Tamsin. "I put it in."`
             `"*Why?*" says Professor Umber.`
             `"My husband was going out," she says. "He'd got his boots on. He said, *I'll stop another minute, shall I?* And I said, *no, you get off.*" She turns one over. She turns over the next. "He'd have missed the tide, if he'd stopped. He'd have been so *cross*." She wipes her hands down her apron. "I thought that people might like to have one. In case."`

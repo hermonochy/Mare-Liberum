@@ -12,7 +12,7 @@ mission "A Starfall G"
         expression jobs >= 3
     on offer
         conversation
-            `"It's an educated hand," says the bosun. He's soaked the label off, and dried it flat in his hat. "Look at the J. And there's a G in *Guava*, down the side, here. I've never seen a G with a *foot* on it."`
+            `Before leaving Hearthmere, the bosun shows you what he has done with the jar. "It's an educated hand." He has soaked the label off and dried it flat in his hat. "Look at the J. And the G in *Guava*, down the side. Never seen a G with a *foot* on it."`
             `The cook's looking over his shoulder. "I have," he says. "It was on a hymn book. It was off those monks."`
             choice
                 `"Then we'll ask the monks."`
@@ -23,7 +23,7 @@ mission "A Starfall G"
         log "The label on the jam has got a G with a foot on it. The cook says that he's seen one like it, on a hymn book from Starfall Abbey."
     on visit
         conversation
-            `Brother Librarian puts the label on a velvet cushion. He's got a glass for each eye.`
+            `At Starfall Abbey, you ask Brother Librarian to identify the handwriting. He places the label on a velvet cushion and produces a magnifying glass for each eye.`
             `"Oh, that's one of *ours*," he says. "That's a Starfall G. You see the foot? We put it on so that it won't fall over. It's only ever been taught here." He bends closer. He's quite moved. "That was learned a long time ago. It's been kept up *beautifully*. But it isn't a monk's. Look at the way it hurries. It's somebody who wanted to get outside."`
             `"Did anybody leave?"`
             `"One does, now and then," says Brother Librarian. He gives the label back to you, and then he doesn't let go of it. "You won't be *stopping* them, will you? Only, I found a jar of it on Upper Nothing, in the autumn. I'd been having rather a bad year."`

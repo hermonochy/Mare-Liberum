@@ -12,7 +12,7 @@ mission "The Early One"
         expression jobs >= 4
     on offer
         conversation
-            `"It's *worse*," says Nan. She's got this one in a cupboard. "I looked in it on Monday, and I'd got a plaster on my thumb. And then all of Tuesday I was being so *careful*." She holds the thumb up.`
+            `On your next visit to the glazier, Nan leads you to a cupboard where she has hidden another mirror. "It's *worse*. I looked in it on Monday and I'd got a plaster on my thumb. All Tuesday I was being so *careful*." She holds up the thumb.`
             `"It's for a Mr Crake, at the bank. He's going to buy things the day before they go up. He's offered Mr Pane nine thousand gold." She's twisting the end of her plait. "He's ever so excited. He hasn't asked me if it's *nice*."`
             choice
                 `"I'll take it to him. I'll keep the cloth on."`
@@ -28,7 +28,7 @@ mission "The Early One"
         log "This one's a day ahead. It's for a banker. He's going to buy things the day before they go up."
     on visit
         conversation
-            `Mr Crake's got an office with a door that locks. He's a neat, yellow, hungry man, and he rubs his hands. He whips the cloth off. He puts on his spectacles.`
+            `At Halfpenny Bank, Mr Crake receives you in a locked office. A neat, yellow, hungry-looking man, he rubs his hands, whisks away the cloth and puts on his spectacles.`
             `It's the same office. It's tomorrow. You can see the calendar.`
             `There's nobody in it.`
             `"I'll be at lunch," says Mr Crake. He watches. He looks at the clock in the mirror, and it says ten in the morning. The desk's been cleared. There's a cashier, and he comes in, and takes Mr Crake's hat down off the hook. He looks at it. He puts it in a box. He's crying a bit, and he looks as if he were surprised at it.`
@@ -39,10 +39,10 @@ mission "The Early One"
                 `"What would you like to be doing tomorrow, at ten in the morning?"`
                     goto alive
             label alive
-                `He thinks about it. It's plainly the first time. "There's a hill at Plenty," says Mr Crake. "I used to roll down it." He looks at the door. He looks at his hat. He makes a small noise, and then he has gone past you, and you can hear his feet on the stairs, two at a time. He's splashing.`
+                `For the first time, he seems to give the matter some thought. "There's a hill at Plenty. I used to roll down it." Mr Crake glances at the door, then his hat. He makes a small noise and rushes past you. His feet descend the stairs two at a time, splashing.`
     on complete
         conversation
-            `The cashier comes in. He sees the empty chair, and the hat, left behind on the hook. He takes it down. His lip's trembling.`
+            `The cashier comes in and finds the empty chair. Mr Crake's hat is still on its hook. He takes it down, his lip trembling.`
             `"He's *gone*," says the cashier. "He's just *gone*. He was *laughing*. I've worked for him for twenty years. I never knew that he had any *teeth*."`
             `He puts the hat in a box.`
         log "Mr Crake looked into tomorrow, and he wasn't there. He's run away to Plenty, to roll down a hill. He left the hat."

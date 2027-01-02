@@ -10,7 +10,7 @@ mission "The Cartographer's Shore"
     offer_expression "flag('mirror_revised_07') and not flag('mirror_revised_08')"
     on offer
         conversation
-            `Neral packs his instruments and then unpacks half of them. "If I arrive with twelve boxes of apparatus, they will think I am selling something." He settles on a notebook and a telescope.`
+            `With permission to visit the Iri at Reedhaven, you arrange for Neral to accompany you. He packs his instruments, then removes half of them. "If I arrive with twelve boxes of apparatus, they'll think I'm selling something." He settles on a notebook and telescope.`
             `Seris's letter includes a small sketch of the quay at Reedhaven and a warning not to sound a gun salute. Neral reads the warning twice before packing.`
             choice
                 `"Very well. We sail for Reedhaven."`
@@ -19,7 +19,7 @@ mission "The Cartographer's Shore"
                     defer
     on visit
         conversation
-            `Seris runs down the quay as you arrive, her coat patched with unfamiliar cloth. Behind her stands an Iri named Kesh, tall and narrow-shouldered, with four long fingers on each hand. Kesh touches the quay with a cane before stepping onto it. Seris introduces you using a series of gestures and words. Kesh replies in halting human speech: "Your ships are loud."`
+            `As you moor at Reedhaven, Seris runs down the quay, her coat patched with unfamiliar cloth. Beside her stands Kesh, a tall, narrow-shouldered Iri with four long fingers on each hand. Kesh tests the quay with a cane before stepping onto it. Seris introduces you with a mixture of gestures and words. In hesitant human speech, Kesh replies: "Your ships are loud."`
     on complete
         add_port_service "Reedhaven" harbour_news
         modify_entity port "Reedhaven" description "The Iri have welcomed a human expedition. Kesh and Seris arrange meetings on the quay; cannon salutes are forbidden."

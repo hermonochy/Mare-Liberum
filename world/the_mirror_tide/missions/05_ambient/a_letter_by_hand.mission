@@ -10,7 +10,7 @@ mission "A Letter by Hand"
     speaker offer "The mate of a fishing boat"
     on offer
         conversation
-            `A fishing boat comes alongside. There's a woman in the bow, with her sleeves rolled up, and she's holding out an envelope on the end of a boathook.`
+            `A fishing boat draws alongside. In the bow, a woman with rolled-up sleeves holds an envelope out to you on the end of a boathook.`
             `"You said that we'd meet you about here," she calls. "You gave me five shillings!" It's damp, and it smells of mackerel.`
             `*Dear Me,* it says. *I'm writing this one on a fish box. I only wanted to say that it gets easier. It doesn't, actually, but I thought that you might like to hear it from somebody. Have you had anything to eat? Me.*`
             choice

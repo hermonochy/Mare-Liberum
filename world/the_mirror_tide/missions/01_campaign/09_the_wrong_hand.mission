@@ -10,7 +10,7 @@ mission "The Wrong Hand"
         has "Which Side Your Heart's On: done"
     on offer
         conversation
-            `"She wouldn't *tell* me," says Wyn. "I asked her if you were dying. She said, *not especially*." She's got straw in her hair. She won't look at you. "Are you going to tell me?"`
+            `When you join Wyn on the quay at Reedhaven to discuss the return voyage, she has straw in her hair and won't meet your eye. "She wouldn't *tell* me. I asked if you were dying. She said, *not especially*. Are you going to tell me?"`
             choice
                 `"Yes. On the way home."`
                     accept
@@ -21,7 +21,7 @@ mission "The Wrong Hand"
         log "I'm going to tell her tonight."
     on depart
         conversation
-            `It's the middle watch. There's no moon. She's taken the wheel, and she's got the cork doll propped up against the binnacle. You've been standing there for an hour, with your mouth open.`
+            `During the middle watch, with no moon, Wyn takes the wheel and props the cork doll against the binnacle. You've spent an hour trying to find the words.`
             `"Wyn," you say. "I'm not—"`
             `"You held the cup in the wrong hand," says Wyn.`
             `She's looking straight ahead.`
@@ -57,16 +57,16 @@ mission "The Wrong Hand"
                 `"Well, that's just *stupid*," says Wyn. Her whole face is wet. "That's the most stupid thing that I ever heard." She puts the wheel over. The sails fill. "Go and make some toast," says your sister. "You do it. I always burn it."`
     on visit
         conversation
-            `The sun's coming up when you get in. She makes you carry the hamper.`
+            `The sun is rising as you return to Asterport. She makes you carry the hamper.`
             `"What did I look like?" says Wyn, on the steps. "I've always wondered. Was I in my *nightie?*"`
             `"You had your good coat on over it. You'd done up all the buttons."`
             `She thinks about that. You can see that she likes it.`
     on complete
         conversation
-            `The cat's on the Halfpenny Banks. She puts the kettle on. She gets down two cups, and she puts them on the table, and then she turns yours round, so that the handle's on the left.`
+            `Back in Anchor Lane, the cat is on the Halfpenny Banks. Wyn puts the kettle on, sets two cups on the table and turns yours so that its handle is on the left.`
             `"So where's *mine?*" says Wyn. "If you're here. Where's mine gone?"`
             `"Home," you say. "To see Mum and Dad. They're *there*, Wyn. They're at number nine. Dad's got a clock in bits all over the table."`
-            `She doesn't drop the teapot. She holds it in both hands. She puts it down as if it had been made of eggshell.`
+            `She grips the teapot with both hands and lowers it to the table as though it were made of eggshell.`
             `"*Right*," says Wyn. She goes to the wall. She starts to take down charts.`
         set wyn_knows true
         log "I told her. She knew. She'd known since the first cup of tea. She'd been waiting to see if I would say."

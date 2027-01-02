@@ -11,7 +11,7 @@ mission "The Tongue of the Bell"
         has "The List: done"
     on offer
         conversation
-            `"It's no good going up there," says Jessamy Reave. She's wringing out a sock. "I've dived on it. It's still hanging. It's as green as a frog. But it's got no *tongue*. Somebody had it away, the year after. It'd be about so long, and it's bronze, and it weighs as much as a horse. It had a ring on the top, with a fish."`
+            `After the vote, Jessamy Reave has stayed at Pearlward to help you work out how to close the Seam. She wrings out a sock. "No good going up there. I've dived on it. Still hanging, green as a frog, but it's got no *tongue*. Somebody had it away the year after. Bronze, about so long, weighs as much as a horse. A ring on top, with a fish."`
             `Wyn's got a very odd expression on.`
             `"With a fish," she says.`
             `"What?" you say.`
@@ -26,12 +26,12 @@ mission "The Tongue of the Bell"
         log "The bell at Farrow has lost its tongue. Jessamy says that it was bronze, as long as a man, with a fish on the ring. Wyn knows where it is. It's the pendulum of the tide clock at Asterport. It's been telling the wrong time for eighteen years."
     on waypoint_1
         conversation
-            `You do it at two in the morning. You've got a block and tackle, and eleven people in their socks. Wyn's holding a dark lantern. It's as quiet as the grave.`
+            `You undertake the recovery at two in the morning with block and tackle, eleven people in their socks and Wyn holding a shuttered lantern. It is as quiet as the grave.`
             `The pendulum goes over. *Thud.* It comes back. There's a fish on it.`
             `"On three," you whisper. "And nobody drop it."`
             `They drop it.`
-            `You wouldn't think that a thing could be so loud. It goes down the front at Asterport, *bong*, and off the customs house, and back. The pigeons go up. There's a light, in a window. There's another. The whole of the sea front's lit up like a theatre, and you're standing in the middle of it, in your socks, with one arm round a pendulum.`
-            `There's a man on the steps of the harbour office, in a nightcap. It's the harbourmaster. He's got his watch in his hand. Behind him there's half of the town. They look at you. They look at the clock.`
+            `The crash echoes along Asterport's waterfront, *bong*, off the customs house and back again. Pigeons scatter. One window lights up, then another, until the whole front is illuminated like a theatre. There you stand in the middle of it, in your socks, with an arm around a pendulum.`
+            `The harbourmaster appears on the office steps in his nightcap, watch in hand, with half the town behind him. They look from you to the clock.`
             `"It's stopped," says the harbourmaster slowly.`
             `"Yes," you say. "We can explain."`
             `"It's *stopped*," he says. He comes down the steps. He's got tears in his eyes. "It's been wrong since I was a *midshipman*. I've had to take off eleven minutes, and carry one. I do it in my *sleep*. And now it's stopped. It'll be *right*. It'll be right *twice a day!*" He takes you by the hand. He turns round to them all. "I didn't see anything," says the harbourmaster. "Did anybody see anything?"`
@@ -39,7 +39,7 @@ mission "The Tongue of the Bell"
             `They carry it down to the ship for you.`
     on visit
         conversation
-            `The tide's gone out again. It's further than it has ever been. At the Sunken Choir there's a whole new row of roofs, and you can see the top of the bell tower. It's black, and streaming, and there's a heron on it.`
+            `At the Sunken Choir the receding tide has uncovered another row of roofs, as well as the top of the bell tower, black and streaming. A heron stands on it.`
             `"It'll stand clear tomorrow night," says Jessamy Reave. "Right down to the door. It'll be an hour. It mightn't be that." She's running her thumb round the fish. She used to polish it on Saturdays. "Then it'll all come back," she says. "It'll be looking for the way through."`
             choice
                 `"Can you hang it?"`
@@ -48,7 +48,7 @@ mission "The Tongue of the Bell"
                     `"Lovey," says Jessamy Reave, "I've never been anywhere *else*."`
     on complete
         conversation
-            `They get it up there that night, by boat, with ropes, and a good deal of language. You hold the lantern. When she's put in the pin, she pats it, and it swings, just an inch, and it just touches.`
+            `That night they raise the clapper by boat, using ropes and a good deal of language. You hold the lantern while she fits the pin. She pats the clapper. It swings an inch, just far enough to touch the bell.`
             `It makes hardly any noise. It's about as loud as somebody putting down a spoon.`
             `Every single person on the roofs has stopped talking. There are two hundred of them. They're all that there is. Some of them hadn't been born.`
             `"*That's* it," says an old man. "That's what it did on *Sundays*."`

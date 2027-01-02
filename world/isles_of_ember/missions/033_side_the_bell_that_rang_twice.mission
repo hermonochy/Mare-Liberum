@@ -10,7 +10,7 @@ mission "The Bell That Rang Twice"
     offer_expression "flag('ember_revised_01') and not flag('ember_revised_side_03')"
     on offer
         conversation
-            `Brother Pell has received a letter from a keeper who heard the abbey's old bell twice in the night. The bell was sold years ago. He asks you to help him find out where it went.`
+            `During a call at the Abbey, Brother Pell asks you to investigate a letter from Mothlight. A keeper there heard the abbey's old bell twice in the night, although it was sold years ago. He wants to know where it ended up.`
             `Pell brings the old sale receipt, folded into a square no bigger than a coin. "I do not want to take the bell back. I want to know why it is ringing again."`
             choice
                 `"Very well. We sail for Mothlight."`

@@ -16,7 +16,7 @@ mission "The Fleet at the Gate"
     support_ship "Cinder Guard" "Brigantine"
     on offer
         conversation
-            `Maelin studies the dispatch. Rusk intends to seize the eastern station and demand payment for access. "He thinks the gate is a tollhouse. We need to get past him before he discovers what it really is."`
+            `With the eastern key secured, you join Maelin to consider the warning about Rusk's ships. He intends to seize the Cinderwatch station and charge for access. "He thinks the gate is a tollhouse. We need to get past him before he discovers what it really is."`
             `Bram looks at the eastern key in your hand. "If Rusk gets that, he can hold an entire island to ransom without firing another shot." Maelin asks you to keep the station road in mind when engaging the raiders.`
             choice
                 `"I will help clear the raiders."`
@@ -25,7 +25,7 @@ mission "The Fleet at the Gate"
                     defer
     on visit
         conversation
-            `The fort commander meets you after the battle. The fort's quay is lined with sailors carrying powder and medical supplies. Bram points out the station house below the wall. The raiders are gone and the harbour guard has secured the station road.`
+            `After the battle, the fort commander meets you at Cinderwatch. Sailors are carrying powder and medical supplies along the quay. Bram points out the station house below the wall; the guard has secured the road to it.`
     on complete
         set ember_revised_11 true
         conversation

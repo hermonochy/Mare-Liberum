@@ -10,7 +10,7 @@ mission "The Last Boats"
     offer_expression "flag('ember_revised_11') and not flag('ember_revised_12')"
     on offer
         conversation
-            `The evacuation order is short enough to fit on a single sheet. Maelin folds it into her coat. "No speeches. No inspection fees. If it floats, it carries people."`
+            `Before the engineers can open the valves, somebody must confirm that the western villages are empty. Maelin folds the evacuation order into her coat. "No speeches. No inspection fees. If it floats, it carries people."`
             `Maelin reads the evacuation order aloud to the crew. A sailor asks whether the refugees will have room for their livestock. "If we have room for your ridiculous collection of shells, we have room for a goat."`
             choice
                 `"Very well. We sail for Embercross."`

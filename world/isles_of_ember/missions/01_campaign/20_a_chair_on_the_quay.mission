@@ -10,7 +10,7 @@ mission "A Chair on the Quay"
         has "Compound Interest: done"
     on offer
         conversation
-            `The man in the striped waistcoat has got it on a tray. It's a page out of a small grey notebook, folded in four. *Tally*, it says.`
+            `Before you leave Quietwater, the man in the striped waistcoat brings a message on a tray. It is a page torn from a small grey notebook and folded in four. *Tally*, it says.`
             `That's all that it says. But it crackles when you open it. There's another bit of paper inside. It's a receipt.`
             `*Received from Mrs D. Hale, Quiet Bonds to the value of six hundred and forty. Returned at holder's own request. P. Voss.*`
             `Nobody says a word. The bosun goes off, and starts to scrub a square of deck that's clean already.`
@@ -23,7 +23,7 @@ mission "A Chair on the Quay"
         log "There's a message from Tally. Mrs Hale has given them back her bonds."
     on visit
         conversation
-            `It's raining. It's coming down in rods. There's a kitchen chair at the very end of the quay, and she's sitting on it. She hasn't got an umbrella. By the look of her, she's been there since yesterday.`
+            `Following the message to Tally, you find a kitchen chair at the far end of the quay. Rain is coming down in rods. Mrs Hale sits without an umbrella; by the look of her, she has been there since yesterday.`
             `You stop in front of her. There's water running off both your hats.`
             `"I said I'd been mentioning things," says Mrs Hale. "And I said that I'd be stopping now. And I gave them back their paper. It was only ever for the roof." She looks a good deal older. "I'd like it put down that nobody made me."`
             choice
@@ -34,19 +34,19 @@ mission "A Chair on the Quay"
                     `"I don't feel that I've the right to be," says Mrs Hale.`
                     goto seat
             label seat
-                `She gets up. That is, she bends forward, and she gets hold of the seat of the chair, and lifts it an inch or two with herself still on it. Something falls out on the stones. It's a bundle of letters, tied up in tens, with tape. There's another. There are twenty-one, and a bit over.`
+                `Mrs Hale leans forward and grips the seat, lifting the chair a little while still sitting in it. A bundle of letters, tied in tens with tape, falls onto the stones. Then another. Twenty-one bundles and a bit over.`
                 `"Two hundred and twelve," says Mrs Hale. "I walked out with them. I went right past his desk, and I'd a bosom like a figurehead. He looked straight at me." She wipes the rain off her nose. "He got up, and held the door."`
     on complete
         conversation
             choice
                 `"Bring your chair aboard, Mrs Hale."`
                     set hale_forgiven true
-                    `She doesn't answer. She can't. She gets hold of the chair, and she goes past you up the gangway with it over her head, straight to the square by the wheel. It's very clean there. She puts it down. It fits.`
+                    `She cannot answer. She hoists the chair above her head, carries it past you up the gangway and sets it in its old square by the wheel. The boards there are very clean. It fits.`
                 `"You can come. But you'll have to earn that chair back."`
                     set hale_forgiven true
                     `"That's fair," says Mrs Hale. "That's more than fair." She carries it up the gangway, and she doesn't sit down in it. She stands next to it, holding on to the back, the whole way out of the harbour. You see what it costs her. At the harbour mouth, you tell her to sit down.`
                 `"Give me the letters."`
-                    `You take them, and go aboard. You leave the gangway down. You stand there by the wheel with your back to it, and look at the rain. After a while there's a small scrape behind you, and then a creak.`
+                    `You take them aboard and leave the gangway down. Standing by the wheel, you watch the rain with your back to the quay. After a while comes a small scrape, followed by a familiar creak.`
                     set hale_forgiven true
             `Osric's got the letters in the cabin. He's put his spectacles on. They take it in turns, down there. There are a good many from C. Pell, and Juno has gone off by herself with those. But he's found some that are in a big round hand, and he's sitting with one of them under the lamp.`
             `*Dear Sirs*, it says. *We are all well but would like to be relieved. It is very warm. Could somebody please tell my husband that the blue jug is on the top shelf behind the flour. He won't have looked. Yrs respectfully, E. Tallow (Mrs).*`

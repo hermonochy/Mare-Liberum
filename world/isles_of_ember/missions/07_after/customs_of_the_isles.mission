@@ -14,7 +14,7 @@ mission "Customs of the Isles"
         expression since_mission("Six O'Clock") >= 1100
     on offer
         conversation
-            `It's a fat blue book, and it smells of glue. *CUSTOMS OF THE ISLES*, it says. *By I. Marchbanks.*`
+            `At Errata, Ione invites you to the printer's to collect the first copy. It's a fat blue book smelling of glue: *CUSTOMS OF THE ISLES. By I. Marchbanks.*`
             `"I took out the *Vulgar*," says Ione. She's got ink on her nose. "I'd got it in eleven hundred times. I went through with a pen." She turns to the front. There's a page with just the one line on it. *To six old men in slippers, who were right.*`
             choice
                 `"Mrs Bunce'll want to check it."`
@@ -26,7 +26,7 @@ mission "Customs of the Isles"
         log "Ione has finished the first volume. She's taken out the word *vulgar*, eleven hundred times. We're taking a copy to Mrs Bunce."
     on waypoint_1
         conversation
-            `It's the little girls. They're skipping. You stand there and listen. It's the same rope, and the same tune, and they all stop at twelve, and stand on one leg.`
+            `At Mothlight, you stop to check the account of the skipping game against the real thing. The little girls are using the same rope and tune. At twelve, every one of them stops on one leg.`
             `But there's a new bit on the end. It's only been there for a week or two.`
             `*"One for the lady, and one for the King,*`
             `*Knock on the floor when you've done with your string."*`

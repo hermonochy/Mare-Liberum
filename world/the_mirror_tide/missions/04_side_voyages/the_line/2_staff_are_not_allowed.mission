@@ -10,7 +10,7 @@ mission "Staff Are Not Allowed"
         has "What You've Crossed: done"
     on offer
         conversation
-            `"It was stuck to the bottom," says the cashier. It's a letter. It's from George Veyr, and it's to his mother. It was never posted.`
+            `Back at Halfpenny Bank, the cashier shows you what else was found in the tin. "It was stuck to the bottom." A letter from George Veyr to his mother, never posted.`
             `*Dear Mother. They've built it all wrong, and there's only a line of paint to show for it. But I did stand there this morning and look at it, and I thought of Father. He always said that I was a boy who'd never cross the road by himself. So I went over it. It was a good deal harder than you would think. I've told them to leave it there. There'll be other people.*`
             `"It's not worth anything," says the cashier. He's blowing his nose. "I thought that you'd like it."`
             choice
@@ -23,7 +23,7 @@ mission "Staff Are Not Allowed"
         log "George Veyr had told them to leave the line there. His father had said that he'd never cross the road by himself."
     on visit
         conversation
-            `Enoch reads it. He has to take off the cap. He reads it a second time, with his finger.`
+            `At Veyr's Crossing, Enoch removes his cap to read the letter. He reads it again, following the lines with one finger.`
             `"He never said that they'd got to *pay*," says Enoch.`
             `"No."`
             `"It was only so there'd be something to—" He looks at the line. It's three inches wide. He's painted it himself, every spring. He's kept it so straight. "I've never been over there," he says. "I had a *note* about it. When I started. *Staff are not allowed.* My wife goes. She's got a sister." There's a house on the other side. It has red shutters. "I've looked at that door for forty-one *years*," says Enoch.`
@@ -40,7 +40,7 @@ mission "Staff Are Not Allowed"
                 `"It's just the same," says Enoch. And then, after a time, "No, it isn't. You can see the *back* of it."`
     on complete
         conversation
-            `The little lad has been sitting on a bollard the whole time. He's about six. He gets down. He goes up to the line, and squares his shoulders, and jumps it with both feet.`
+            `A little boy, about six, has been sitting on a bollard throughout. He climbs down, squares his shoulders before the line and jumps it with both feet.`
             `"What've I crossed?" he demands.`
             `"Well, now," says Enoch Tare. He squats down, so as to get a proper look at him. "How did it *feel?*"`
         modify_entity port "Veyr's Crossing" news "There isn't a toll any more. There's a box, and you can put in what you like. The man with the bell rings it for you, and asks you how it felt. There's a queue on Sundays."

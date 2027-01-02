@@ -10,7 +10,7 @@ mission "The Engineer Who Lied"
     offer_expression "flag('ember_revised_05') and not flag('ember_revised_06')"
     on offer
         conversation
-            `Bram insists on taking the gauge apart aboard your ship. Inside is a tiny stop made from fresh brass. He recognises the workmanship of his former teacher, engineer Sorn. "He taught me never to trust a measurement I couldn't repeat. I hope he remembers."`
+            `Bram takes the discarded gauge apart aboard your ship. A freshly made brass stop prevents the needle reaching the danger mark. He recognises his former teacher's workmanship. "Sorn taught me never to trust a measurement I couldn't repeat. I wonder what he'd say about this."`
             `Bram rehearses what he intends to say to Sorn, then gives up. "I used to think he knew everything. I would rather be wrong about this than right."`
             choice
                 `"Very well. We sail for Lanternfall."`

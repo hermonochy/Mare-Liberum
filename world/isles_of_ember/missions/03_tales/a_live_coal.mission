@@ -9,7 +9,7 @@ mission "A Live Coal"
         expression time >= 2200 and jobs >= 3
     on offer
         conversation
-            `The harbourmaster's in his pool. There's an old man on the edge, with his trousers rolled up. He's from Cold Harbour. He came for a week, eleven years ago, and he's ashamed of himself.`
+            `While visiting the harbourmaster at the baths, you meet an elderly man sitting on the edge of the pool with his trousers rolled up. He came from Cold Harbour for a week's visit eleven years ago, a fact of which he is deeply ashamed.`
             `"They have to burn *furniture*," he says. "It never draws. It's the ground. It sucks it out of you. I've been thinking, if they'd got a fire that came from *here*." He's got an iron pot, with a lid. There's a coal in it, out of the vent at the bottom of the pool. It's been burning since before there were people. "You'd have to feed it. It wants something every watch. It likes a bit of oak."`
             choice
                 `"Give it here. Bosun, we've got a guest."`
@@ -23,7 +23,7 @@ mission "A Live Coal"
             `They fight over who's to sit up with it. By the second night it has got a name. By the third one, the cook's singing to it.`
     on visit
         conversation
-            `You put it in the grate in the church, because that's the biggest. They all stand round it in their two coats. Nobody says anything. It's just a small red thing in a lot of black.`
+            `At Cold Harbour, you carry the coal to the largest grate, in the church. The inhabitants gather around it in their two coats. Nobody speaks. A single red glow in all that black.`
             `It spits. It catches hold of a hymn book. Then it goes up the chimney with a roar, as if it had been waiting for somewhere to be *needed*.`
             `"Oh," says the sexton. He undoes a button. He looks down at it, as if he'd forgotten that it did that.`
     on complete

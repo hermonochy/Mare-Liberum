@@ -13,7 +13,7 @@ mission "A Convoy of Pies"
         expression time >= 2000 and jobs >= 4 and combat_rating >= 3
     on offer
         conversation
-            `"They've got to get there *hot*," says Mrs Bunce. There are eleven thousand pies, in three ships. They've got straw round them, and the hatches are down, and there's a slow brown smell rolling out over the water like a fog. There are gulls coming from *Simmer*.`
+            `At Hearthmere, Mrs Bunce asks you to help escort an extraordinary delivery. "They've got to get there *hot*." Eleven thousand pies are packed into three ships, insulated with straw beneath the hatches. A slow brown smell rolls across the water like fog. There are gulls coming from *Simmer*.`
             `There's a good deal of quiet traffic outside the harbour, for a Tuesday. None of it's got any flags up.`
             `"You'll have to go in the middle," says Mrs Bunce. "And you'll have to keep your own lot from *breathing* in."`
             choice
@@ -34,7 +34,7 @@ mission "A Convoy of Pies"
             `The crew take their hats off. Some of them are crying.`
     on visit
         conversation
-            `They've got the whole town on the quay, with forks. Somebody cuts into the first one. The steam comes up.`
+            `At the destination, the entire town is waiting on the quay with forks. Somebody cuts into the first pie. Up comes the steam.`
             `"Still hot," says the man. He can hardly get it out.`
     on complete
         log "Got the pies into Embercross, and they were still hot. We had to have the crew's noses tied up."

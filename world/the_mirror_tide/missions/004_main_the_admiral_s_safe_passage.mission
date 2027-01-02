@@ -10,7 +10,7 @@ mission "The Admiral's Safe Passage"
     offer_expression "flag('mirror_revised_03') and not flag('mirror_revised_04')"
     on offer
         conversation
-            `Neral gives you Seris's survey papers. The Luminous Court controls the eastern passage; the Concord of Isles funds the observatories and merchant ports. The Tidebound League runs salvage boats and illicit trade. Admiral Thane Ors commands the Court's patrols. Neral warns that Ors has been closing routes without consulting the Concord.`
+            `Before you leave Hollow Star to request permission to enter the eastern waters, Neral hands you Seris's survey papers. The Luminous Court controls the passage; the Concord funds the observatories and merchant ports. The Tidebound League makes its living from salvage and illicit trade. Admiral Thane Ors commands the Court's patrols and has been closing routes without consulting the Concord.`
             `Mira is visible on the patrol quay, checking the names of arriving vessels. Neral warns you that Ors regards every unknown ship as a potential military problem.`
             choice
                 `"Very well. We sail for Veyr's Crossing."`
@@ -19,7 +19,7 @@ mission "The Admiral's Safe Passage"
                     defer
     on visit
         conversation
-            `Ors receives you aboard the harbour office's veranda. He studies the signal chart and offers an escort if Seris surrenders all her findings to the Court. "A new passage is a new invasion route," he says. He has already sent a patrol after her cutter.`
+            `At Veyr's Crossing, Ors receives you on the harbour office veranda. After examining the signal chart, he offers an escort on condition that Seris surrenders her findings to the Court. "A new passage is a new invasion route." He has already sent a patrol after her cutter.`
     on complete
         remove_port_service "Veyr's Crossing" job_board
         modify_entity port "Veyr's Crossing" description "Admiral Ors has suspended private commissions while his patrol searches for Seris."

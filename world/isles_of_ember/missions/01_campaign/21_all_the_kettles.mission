@@ -11,7 +11,7 @@ mission "All the Kettles"
         has "A Chair on the Quay: done"
     on offer
         conversation
-            `Juno's got the chart out on the cabin table. She's put a mug on every gate. Her father's mug is on Underhearth.`
+            `Now that the gate sequence is known, you gather aboard to plan the opening. Juno has spread the chart across the cabin table, marking each gate with a mug. Her father's mug stands on Underhearth.`
             `"Seven islands," she says. "One night. It has to be in the right order. Nobody can sail it. You'd need to have somebody at every single one of them, all waiting, and they'd have to know when the one before had finished." She's got a moth on her collar. She's counting beacons. There's one at Mothlight, and there's one at Vesper Quay, and there's Cinderwatch. They go right round the chain, every one in sight of the next. "Oh," says Juno Pell. "We light a *lamp*."`
             `"Who's going to be at the gates?" says Osric.`
             `"The people who know how to do it," says Ione. "They've been practising for three hundred years."`
@@ -26,8 +26,8 @@ mission "All the Kettles"
         log "We're going to ask the Free Harbours to do it. We need somebody at every gate, and a lamp on every island, so that each one knows when to start. It'll go to the vote. I've been told to bring a kettle."
     on visit
         conversation
-            `They meet in Warehouse Nineteen. There are sixty people on benches, with a harbour to each of them, and there's an iron stove down the middle of the room as long as a ship. Everybody's brought a kettle. If you're for a thing, you put it on. They count them when they boil.`
-            `You tell them. You tell them about the coats, and the letters, and Cold Harbour, and you hold up the book with its edges burned. It's so quiet that you can hear the stove.`
+            `At Warehouse Nineteen, you put the plan to the assembled harbour representatives. Sixty people sit on benches beside an iron stove as long as a ship. Each has brought a kettle: to vote in favour, they put it on the stove. Votes are counted when the kettles boil.`
+            `You tell the representatives about the coats, the letters and Cold Harbour, holding up the scorched parish book. The room is quiet enough to hear the stove.`
             `"You're telling us," says a man from Kindling, "that when he knocked six, and we'd all that *beer*..."`
             `"Yes," says Juno Pell.`
             `"And five? I got *married* on Five."`
@@ -45,7 +45,7 @@ mission "All the Kettles"
                 `"Six hundred and forty," says Mrs Hale, to everyone. "That was my flat roof." She bangs the kettle down on the stove. It spits. "I'd sooner get up at *six*," she says.`
     on complete
         conversation
-            `The man from Kindling puts his on. He's crying. Then there's a woman from Simmer, and there's both of the ones from Ninepins, who have never been known to agree. There's Mrs Bunce. Somebody's brought a teapot by mistake, and they let him.`
+            `The man from Kindling puts his kettle on, in tears. A woman from Simmer follows, then both representatives from Ninepins, who have never been known to agree. Mrs Bunce joins them. Somebody has brought a teapot by mistake. They let him.`
             `They all start to sing at once. There are sixty of them, on a red-hot stove. It's so loud that the chairman has to write it on a slate. He holds it up. It says CARRIED.`
             `The mayor of Flotsam would like it to be noted that his kettle was first, and that it was the others that had moved.`
         modify_entity port "Embercross" news "It's been carried, with sixty kettles and a teapot. Nobody's supposed to talk about it until the fourteenth. Everybody's talking about it."

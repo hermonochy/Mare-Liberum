@@ -9,6 +9,6 @@ mission "The League's Due"
     event_faction "Tidebound League"
     event_attitude "hostile"
     event_action spawn_fleet "The Choristers" "Old Halliard" 1 2 2 0.45 900 "Sloop" "Schooner" "Brigantine" fighting bounty attitude=hostile faction="Tidebound League" bounty=30
-    event_announcement "Black sails, and somebody singing. It's a hymn. You find that you know the descant, and you can't think where from." 8
+    event_announcement "Black sails approach to the sound of a hymn. You know the descant, though you cannot think where you learnt it." 8
     event_journal_entry "We were attacked by the Tidebound League. They sing when they're coming at you. I knew the tune. We used to have it on Sundays."
     event_on_complete journal "The League have sheered off. I've still got that hymn in my head."

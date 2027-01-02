@@ -11,7 +11,7 @@ mission "It Seems Rude Not To"
         has "Seventeen Weeks' Wages: done"
     on offer
         conversation
-            `Juno has rolled the page up, and tied it with lamp wick. She's put *L.* on the outside.`
+            `Before you leave Mothlight to find the lamplighter, Juno gives you the relevant page, rolled up and tied with lamp wick. She has written *L.* on the outside.`
             `"I've done him a fair copy," she says. "I left out the cold."`
             choice
                 `"I'll see that he gets it."`
@@ -22,8 +22,8 @@ mission "It Seems Rude Not To"
         log "Taking a page of Juno Pell's book to the lamplighter at Ashen Crown."
     on visit
         conversation
-            `Osric Tallow lives over the lamp store, with a hundred and forty lamps. He's got a kettle on. He's a long, stooping old man, with very clean hands.`
-            `He sits down on the bed, and reads the page. He goes all the way down it with his finger. You can see when he gets to his own column, because the finger stops.`
+            `At Ashen Crown, you ask for the old lamplighter. Osric Tallow lives above the lamp store, surrounded by a hundred and forty lamps. A long, stooping man with very clean hands, he invites you in and puts the kettle on.`
+            `He sits on the bed to read, running his finger down the page. When he reaches the column devoted to him, the finger stops.`
             `"That's me," says Osric. "L. That's for *lamplighter*, is it?" He clears his throat. "Sixteen years. Fancy somebody noticing."`
             choice
                 `"Why do you do it?"`
@@ -33,7 +33,7 @@ mission "It Seems Rude Not To"
                     goto why
             label why
                 `"It seems rude not to," says Osric.`
-                `He gets up, and sees to the kettle. He talks to that. "There used to be a Guild, see. They went down inside him, seven at a time, for a year, and they let the steam out. The knocking was part of it. It was all before the bonds. My Nell was a stoker. She'd got *arms* on her." He shows you where. "And then there was the Cough, and they were all killed, all seven of them. They sent me a card."`
+                `Osric gets up to see to the kettle. "There used to be a Guild, see. Seven of them went down inside him for a year at a time, to let the steam out. The knocking was part of it, before the bonds. My Nell was a stoker. She'd got *arms* on her." He indicates the size. "Then there was the Cough. All seven killed, they said. They sent me a card."`
                 `It's in a frame, over the bed. THE REGENCY REGRETS, it says, in very nice printing. Then in ink: *No. 4 of 7.*`
                 `"So I know she isn't there," says Osric. "I'm not soft. But she'd always knocked at six, and I'd always knocked back, so that she'd know I was up. And the morning after they sent the card, he knocked again, just the same. Six of them. There'd been seven. And I thought, well." He pours the tea. "You can't be polite to somebody for all that time, and then just *stop*."`
                 `Nobody says anything for a bit. The lamps are ticking as they cool.`
@@ -50,14 +50,14 @@ mission "It Seems Rude Not To"
                 `"It's only silly," says Osric again, and he's gone as white as he was on the quay.`
     on complete
         conversation
-            `It's five minutes to six. You've neither of you been to bed. The town's coming out of its doors, in its nightshirts, yawning, to hear him knock twice.`
+            `Having agreed to listen together, you join Osric on the quay before six. Neither of you has slept. People emerge yawning in their nightshirts to hear the mountain knock twice.`
             `*Knock.* It's the heavy one. You can tell, now that you've been told. *Knock.* That one's quicker.`
             `The baker takes his hat off and puts it on again. Everybody goes in to their breakfast. Osric stands by his bollard. He lifts up the stick, and then he can't do it.`
             `"You do it," he says.`
             `"She doesn't know me."`
             `So Osric does. He does it very quietly, as if somebody were asleep. *Tap, tap-tap. Tap.*`
             `A gull walks along the edge of the quay. Somebody's frying something. It's a long way down.`
-            `And then it comes up through the stone, and your boots, and the bones of your legs. It's slow, and it's heavy, and it's got it exactly right.`
+            `The answer rises through the stone, through your boots and into the bones of your legs. Slow and heavy. Exactly right.`
             `*Knock, knock-knock. Knock.*`
             `Osric Tallow sits down on the bollard.`
             `"Well, she took her *time*," he says.`

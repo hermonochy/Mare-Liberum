@@ -10,7 +10,7 @@ mission "A House of Warm Bread"
     offer_expression "flag('ember_revised_03') and not flag('ember_revised_side_01')"
     on offer
         conversation
-            `Ada has sent a boy down to the quay with a basket of bread and a request. The baker at Lanternfall has lent her his oven, but his flour is almost gone. He refuses payment from the families who have fled the springs. Would you carry his order to the mill at Hearthmere?`
+            `At Lanternfall, a boy sent by Ada finds you at the quay with a basket of bread. She has borrowed the baker's oven to feed the families displaced from the springs, but the flour is nearly gone. He refuses payment from the refugees. Could you take his order to the mill at Hearthmere?`
             `The bread is still warm, but the basket is much too small for the queue behind Ada. She tears a loaf in half for two children and asks the boy to fetch her accounts.`
             choice
                 `"Very well. We sail for Hearthmere."`
@@ -19,7 +19,7 @@ mission "A House of Warm Bread"
                     defer
     on visit
         conversation
-            `The miller has set aside two sacks, but insists on being paid for the third. His own children need to eat. Ada counts her coins and comes up short. She asks whether you can spare part of your fee.`
+            `At the mill, two sacks are set aside for Ada, but the miller cannot afford to give her the third. His own children need to eat. Ada counts her coins, finds herself short and asks whether you can spare part of the fee.`
     on complete
         set ember_revised_side_01 true
         conversation

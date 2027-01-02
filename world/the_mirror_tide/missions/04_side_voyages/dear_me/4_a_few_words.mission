@@ -9,7 +9,7 @@ mission "A Few Words"
         expression time >= 1900 and jobs >= 3
     on offer
         conversation
-            `There are two gentlemen at the bank, and they're both from Otherwise. They've come separately. They've each got a contract, and it has your signature on it.`
+            `At Halfpenny Bank, the cashier asks you to meet two gentlemen from Otherwise. They have arrived separately, each carrying a contract signed in your name.`
             `"You're speaking for *us*," says the tall one. "You said so. You said that on the one hand there was a very great deal to be said for it."`
             `"On the *other* hand," says the short one. "That was the bit that I liked. You came down for the other hand."`
             `"What's the question?" you ask them.`
@@ -25,7 +25,7 @@ mission "A Few Words"
         log "I'm making the speech at Otherwise, at the Annual Disagreement. I've agreed to speak for both sides. I don't know what it's about. Nor do they."
     on visit
         conversation
-            `There's a hall, with a line down the middle. There are two hundred on the one side, and two hundred on the other. There's a chair on the line. They sing the anthem. It's got two tunes.`
+            `At Otherwise, you are escorted into a hall divided by a line on the floor. Two hundred people sit on each side, with a single chair astride the line. They sing the anthem. It's got two tunes.`
             `You get up. You can see a boy, in the front row, with his foot an inch over, and his mother moving it back.`
             choice
                 `Agree with everybody.`
@@ -33,7 +33,7 @@ mission "A Few Words"
                     `"They *are*," says somebody on the right.`
                     goto worst
                 `Tell them about the goose.`
-                    `You hadn't meant to. You only wanted to fill in some time. You do the voices. You do the pram. You get to the end, and you sit down, and there's an awful silence.`
+                    `You only intended to fill a little time. Instead, you find yourself doing the voices and the pram. When you finish and sit down, there is an awful silence.`
                     `"What's that got to do with *anything?*" says somebody on the left.`
                     `"That's *just* what I was going to say," says somebody on the right.`
                     goto worst

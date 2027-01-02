@@ -10,7 +10,7 @@ mission "The Weather Salesman"
         expression time >= 1000 and jobs >= 2
     on offer
         conversation
-            `He's got a tray of little bottles round his neck. They're all empty. They've all got labels on. A NICE DRYING WIND. SHOWERS, CLEARING LATER. There's some shouting, coming from the next street.`
+            `As you walk along the quay, a salesman with a tray of empty bottles round his neck catches your attention. The labels promise A NICE DRYING WIND or SHOWERS, CLEARING LATER. Shouting comes from the next street.`
             `"Cornelius Bright," he says, walking quite fast. "You have the look of somebody who could do with a *Light Breeze from the South-West*. On the house! Is that your ship? Is it *going* anywhere?"`
             choice
                 `"Do they work?"`
@@ -24,7 +24,7 @@ mission "The Weather Salesman"
         log "We've got a Mr Bright aboard, who sells weather in bottles. He left Embercross in a hurry. There'd been some hail."
     on visit
         conversation
-            `He shakes hands with everybody. He gives you one bottle, out of his waistcoat, and not off the tray. It's very old, and the cork's been waxed.`
+            `He shakes everyone's hand before producing a bottle from his waistcoat rather than his tray. The glass is very old; wax seals the cork.`
             `"I didn't make that one," says Mr Bright. He isn't selling anything now. "It was my father's. He said that it was the only real one. I've never had the nerve to open it."`
             `There's a label. It's in pencil. *The morning that your mother and I*, it says, and then the damp has got at it.`
     on complete

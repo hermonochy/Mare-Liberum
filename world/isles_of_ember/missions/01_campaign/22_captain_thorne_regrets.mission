@@ -18,7 +18,7 @@ mission "Captain Thorne Regrets"
         has "All the Kettles: done"
     on offer
         conversation
-            `It's the same midshipman. He's holding the tray as if there was a bomb on it.`
+            `While preparations are underway, the same midshipman returns with a message from Captain Thorne. He carries the tray as though there were a bomb on it.`
             `*Captain Lucasta Thorne presents her compliments to <captain>. She finds that her warrant is now correctly spelt. She will be south of the Doorstep, and would be obliged if <captain> would meet her there, as she would rather not do it in front of people. She has the honour to add that she has enjoyed the pursuit. L.T.*`
             `"She did that one herself," says the midshipman. "It took her three goes." He looks at his shoes. "She isn't happy about it, if you don't mind my saying. She's been reading something, at night. It's a big old book. The Comptroller sent it to her."`
             goto questions
@@ -40,15 +40,15 @@ mission "Captain Thorne Regrets"
             `"Do we have to *hurt* her?" he calls. "Only, she always paid for her rolls."`
     on victory
         conversation
-            `She fought like somebody doing up buttons. There wasn't one shot fired out of turn. She's settling on the sand now, off the end of the Doorstep, bolt upright, and the flag's still up. Her captain comes across to you in a boat, standing in the stern, with her sword held out flat on both hands. She's a tall woman, and there's blood on her cuff. She's folded it back, so as not to be a nuisance.`
+            `She fought like somebody doing up buttons: not one shot fired out of turn. Now she settles upright on the sand off the Doorstep, her flag still flying. Her tall captain comes across in a boat, standing in the stern and offering her sword flat on both palms. There is blood on her cuff, which she has folded back so as not to be a nuisance.`
             `"Captain," she says. "I've been ordered to stop you, and I've done my best, and I can't. I'm most awfully grateful." She takes a breath. "Would you mind very much *explaining?*"`
     on capture
         conversation
-            `You take the sword from her on her own quarterdeck. She holds it out flat, on both hands. She's a tall woman, and there's blood on her cuff. She's folded it back, so as not to be a nuisance.`
+            `On her quarterdeck, the tall captain presents her sword flat on both palms. Blood marks her cuff, which she has folded back so as not to be a nuisance.`
             `"Captain," she says. "I've been ordered to stop you, and I've done my best, and I can't. I'm most awfully grateful." She takes a breath. "Would you mind very much *explaining?*"`
     on visit
         conversation
-            `You explain it in the great cabin at Cinderwatch. It takes until the candles have burned down. She's got the other copy of the parish book in front of her, and it's open at the twentieth of October.`
+            `At Cinderwatch, you spend the rest of the evening explaining the conspiracy in the great cabin. The candles burn low. Before Captain Thorne lies the other copy of the parish book, open at the twentieth of October.`
             `"I was sent it in a plain wrapper," says Captain Thorne. "It said, *With the Comptroller's compliments.* I thought that it was a mistake. He doesn't make mistakes." She puts her finger on the line. "*It is a very quiet night.* There's a full stop after it. I've been looking at that full stop for a week."`
             choice
                 `"He wanted you to know."`
@@ -59,7 +59,7 @@ mission "Captain Thorne Regrets"
                 `"Then he ought to have *said* so," says Captain Thorne. "I can't bear people who don't say what they mean. I've shot three." But she says it quite gently.`
     on complete
         conversation
-            `She gets out a sheet of paper, and writes on it for a while. She blots it. She reads it over twice, and she moves a comma.`
+            `She writes on a fresh sheet of paper, blots it and reads it through twice. She moves a comma.`
             `*Captain Thorne regrets that she is unable to carry out her orders, as they are wrong.*`
             `"I think that's clear," says Captain Lucasta Thorne. She signs it. "They can have her off the sand by Thursday. The fourteenth, you said?" She's rolling down her cuff. "I'll be there at a quarter past."`
         set thorne_with_us true

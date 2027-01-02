@@ -4,7 +4,7 @@ mission "A Hundred and Eleven Umbrellas"
     event_delay 15 40
     event_action add_cargo "canvas" 2
     event_action set_flag "umbrellas_seen" true
-    event_announcement "There's a great raft of umbrellas coming along on the swell, all open, and the right way up. There's a cat in the one in front. He looks as if he knows where he's going." 7
+    event_announcement "A raft of open umbrellas rides the swell, every one the right way up. In the foremost one sits a cat who looks as though he knows where he's going." 7
     event_journal_entry "We met a hundred and eleven umbrellas, out of Serein, heading west. We picked up the ones that had turned over. There's a lot of good cloth in an umbrella. We let the cat go."
     event_max_triggers 1
     event_pause_while_docked true

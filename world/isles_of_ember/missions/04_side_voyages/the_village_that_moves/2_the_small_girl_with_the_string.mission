@@ -12,7 +12,7 @@ mission "The Small Girl with the String"
         expression since_mission('A Complaint About the Coast') >= 300
     on offer
         conversation
-            `"He'll want this for his wall," says the clerk. It's been sealed with about half a pound of wax. "Mind how you go, when you get there. The Beacon Office has given up putting it on the chart. They had a man who did nothing else, and it made him seasick."`
+            `When you collect the reply at Embercross, the clerk examines its half-pound of sealing wax. "He'll want this for his wall. Mind how you go when you get there. The Beacon Office's given up putting Flotsam on the chart. They had a man who did nothing else. It made him seasick."`
             choice
                 `"I'll track it down."`
                     accept
@@ -22,7 +22,7 @@ mission "The Small Girl with the String"
         log "Taking the reply to the Mayor of Flotsam. It's gone west, they think."
     on visit
         conversation
-            `He reads it out on the steps of the church. There's a good deal of cheering. Somebody lets a duck off.`
+            `At Flotsam, the mayor reads the letter aloud from the church steps. The villagers cheer. Somebody lets a duck off.`
             `The small girl's on the wall again. She's letting down her string, and there's a stone on the end of it. She looks at a mark on the wall, and writes something in an exercise book.`
             `"Two knots, and a bit," she says, when you go over. "West and a half south. We go right round, you know. It takes seven years. It's Lanternfall, and then it's Hearthmere, and then there's a sort of bend." She shows you. It's all there, in red crayon. She has got every island in the chain, and a dotted line going round them like a dog round a table. "I'm Tilly," she says. "That's Uncle Septimus. He knows, *really*. He gets seasick. He tells people that it's the herring."`
             choice

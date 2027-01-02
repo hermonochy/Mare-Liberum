@@ -7,5 +7,5 @@ mission "White Sails and Black"
     event_max_triggers 4
     event_cooldown 900
     event_action spawn_fleet "White Sails and Black" "Lieutenant Mimm" 2 2 3 0.5 900 "Sloop" "Brigantine" "Corvette" escort fighting attitude=friendly faction="Luminous Court" temporary=420
-    event_announcement "There's a white ship and a black one, in company. They've been told off to keep you out of trouble. They're having an argument about which of them is in front." 8
+    event_announcement "A white ship and a black one fall in beside you, sent to keep you out of trouble. They're arguing about which of them is in front." 8
     event_journal_entry "One of Lady Vaunt's and one of Jessamy's came along with us for a while. They don't agree about anything. They wouldn't have missed it."

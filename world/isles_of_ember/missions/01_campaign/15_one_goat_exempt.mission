@@ -11,7 +11,7 @@ mission "One Goat, Exempt"
         has "The Sallow Reel: done"
     on offer
         conversation
-            `"We could pay the four shillings," you say.`
+            `After learning why Amos cannot return to the villagers, you discuss the workhouse fee. "We could pay the four shillings," you say.`
             `"We *did*," says Granny Tench. "We sent it. They sent us back a receipt. It says, *Received, four shillings. Amos Thring, retained.*" She gives you something in a cloth. It's a bit of rosin. "He'll be wanting that."`
             choice
                 `"I'll bring him back."`
@@ -22,7 +22,7 @@ mission "One Goat, Exempt"
         log "Going to Clinker, to get Amos Thring out of the workhouse. Granny Tench has given me his rosin."
     on waypoint_1
         conversation
-            `The Governor of the workhouse is called Mr Prewitt. He's got a long, conscientious face, and a large book.`
+            `At the workhouse, you ask the governor to explain the rules for releasing Amos. Mr Prewitt has a long, conscientious face and a large book.`
             `"I should *like* to let him go," says Mr Prewitt. "He plays at night. It's very upsetting. But it's Regulation Ninety. *Nothing that has come in shall be let out.*" He turns the book round, so that you can see. "It was meant to be about soup."`
             choice
                 `"His rent's been paid."`
@@ -44,7 +44,7 @@ mission "One Goat, Exempt"
                 `There's a silence. It's quite a long one.`
                 `"Is there a form?" you say.`
                 `There's a form. You fill it in. *Goat, one. Name: Amos. Colour: grey. Distinguishing marks: fiddle.* You sign it. Mr Prewitt reads it all the way through, and he goes a little pink.`
-                `They bring him out. He's a small, grey, bewildered man of seventy. He hasn't got a collar.`
+                `The warders bring out a small, bewildered grey-haired man of seventy. He hasn't even got a collar.`
                 `"Is this the goat?" says Mr Prewitt.`
                 choice
                     `"That's him."`
@@ -63,7 +63,7 @@ mission "One Goat, Exempt"
             `He goes in by the chalk gate. He shuts it after him.`
     on complete
         conversation
-            `Forty of them line up. He tucks the fiddle under his chin, and he leans, and you can feel it pull at your own feet.`
+            `Forty villagers line up. Amos tucks the fiddle under his chin and leans into the first phrase; you can feel the rhythm pulling at your own feet.`
             `*Three steps forward.* They're all as one. It's like watching a tide. *One step back.* The whole floor shakes. Then there's a bit where he holds the note, and they all hang there, forty big boots in the air.`
             `*Stamp. Stamp.*`
             `There's dust coming down from the roof. All the babies are laughing.`

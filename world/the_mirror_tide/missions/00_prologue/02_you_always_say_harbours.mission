@@ -7,9 +7,9 @@ mission "You Always Say: Harbours"
     on accept
         set tutorial_port_basics_done true
         conversation
-            `Tib's got his finger on the place. He clears his throat. He does a voice. You realise after a bit that it's meant to be you.`
+            `While you are moored, Tib offers to show you the harbour services using his notebook. He finds the page, clears his throat and puts on a voice. After a moment you realise it's meant to be you.`
             `"*A harbour's a shop, with boats,*" reads Tib. "*Press E, and see what it sells. The Job Board's for when you need to eat. It's all crates, and aunts.*"`
-            `"*If it's interesting, then it won't be on the board. It'll come up to you on the quay, and look both ways. You'll get the one each time you put in. Go out and come back, and there may be another. And you can carry as many as you like, so long as you remember who's who.*"`
+            `"*If it's interesting, it won't be on the board. It'll come up to you on the quay and look both ways. Keep an eye out whenever you put in. And you can carry as many as you can manage, so long as you remember who's who.*"`
             `"*Buy it where they're sick of it, and sell it where they've never seen one.*" He looks up. "And then you've done a drawing," he says. "It's of a fish."`
             `It's quite a good fish. It's how you'd have done it.`
     to complete
